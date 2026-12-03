@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:31; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 07:04; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -10526,7 +10526,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for 
 *[Called mcp__claude-code-remote__send_message.  
 Set task 13 to completed.]*
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10550,3 +10550,1280 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for 
 ```
 
 </details>
+
+The pad part now uses g1-pad-devices' renamed pad file exactly as delivered, and my own cell renames are gone. The coordinator said they would accept the pad part on this commit, `claude/l2-input-pad` a3bb07f8.
+
+The geometry is unchanged: a flat comparison against the previous pad part (6cffbf50) finds no difference on any layer; only cell names changed. I reran everything on the new commit:
+- **DRC:** 0 items on 743 rules. The full deck flags only the die-level fill rules PL.8 and DCF.1a.
+- **LVS:** matches, and my LVS reference is equivalent to g2-input-pad's split sheet.
+- **Pad contact check:** passes against the renamed pad.
+- **Cells shared with the PDK pad library:** all 16 are identical to the library's copies, per the new `check_pdk_cells.py` (flat comparison per layer, plus text labels). Only the two renamed pad cells and my top cell are not in the library.
+- **Harness edge check:** ok.
+- **Latch-up:** tail wells at 6.0 % of contact area (guideline 3 %), tap distances at most 9.53 µm (limit 15).
+- **Wiring capacitance:** unchanged (outp 5.7 fF, outn 5.5 fF, x 41.0 fF, y 39.1 fF), and the core-edge pins are where they were.
+
+Notes and the chat log are on `sudel_buecher` at b15b6ede. The slot part `s2d_slot` is still waiting for l2-slot to give me its box: size, position and pin edge.
+
+## Turn 28 — 2026-12-03 05:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted the pad part (`a3bb07f8`) after rerunning every check. That record lives in the coordinator's acceptance notes, so nothing on my side needs changing.
+
+It goes onto `migration` once g2-input-pad's split lands. That split is held until the test decks switch their device under test to `s2d_sys`. My LVS reference is that split, so the pad part follows it.
+
+The slot part `s2d_slot` is next, but I'm still waiting for l2-slot to give me its box: size, position and which edge carries the pins.
+
+## Turn 29 — 2026-12-03 06:02
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check tree state and fetch latest branches (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git log --oneline -1 | cat; git fetch -q origin migration claude/l2-slot 2>&1 | tail -1; git log --oneline -3 origin/claude/l2-slot | cat; git log --oneline -2 origin/migration | cat
+```
+
+</details>
+
+The working tree is clean; the on-disk changes flagged were my own committed edits. l2-slot has just pushed a slot_16 floorplan (1e76e21b); reading its entry for `s2d_slot`.
+
+*[Find l2-slot's floorplan entry for s2d_slot (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat 1e76e21b | cat | head -30; git grep -n -i "s2d_slot" origin/claude/l2-slot -- docs scripts | head -30
+```
+
+</details>
+
+*[Read l2-slot's SLOT_PLAN.md (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l2-slot:docs/migration/l2-slot/SLOT_PLAN.md | head -58
+```
+
+</details>
+
+*[Per-well LU.7 of the slot part's PMOS cells (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I scripts/l2_slot/lu_check.py --per-well macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array2_g50.gds 2>&1 | head; for c in pmos_s2d_loads pmos_s2d_load_cascodes pmos_s2d_bias_tails pmos_s2d_pd_switches; do python3 -I scripts/l2_slot/lu_check.py --per-well macros/l1_pmos_primitives/layout/$c.gds 2>&1 | grep -v "^| region\|^| ---" | sed "s/^/$c /"; done; python3 -I scripts/l2_slot/lu_check.py --per-well macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_s2d_ip.gds | tail -2
+```
+
+</details>
+
+*[Per-well/substrate LU of the slot part's NMOS cells (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el ncasc_s2d_pad nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad; do python3 -I scripts/l2_slot/lu_check.py --per-well macros/nmos_primitives/layout/gds/$c.gds 2>&1 | grep -v "^| region\|^| ---" | sed "s/^/$c /"; done; python3 -I scripts/l2_slot/lu_check.py --per-well macros/passives/layout/gds/capl_pair.gds | tail -1
+```
+
+</details>
+
+*[Survey l2-slot's scripts on my branch (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls scripts/l2_slot/ | head -50; wc -l scripts/l2_slot/*.py 2>/dev/null | sort -n | tail -12
+```
+
+</details>
+
+*[Read l2-slot's router interface (in the cloud container; 94 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/l2_slot/router.py; grep -n "^def \|^class \|^    def " scripts/l2_slot/router.py scripts/l2_slot/p3block.py | head -50
+```
+
+</details>
+
+*[Read l2-slot's block builder (in the cloud container; 208 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,208p scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read p3block build/check and p3prims (in the cloud container; 145 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 360,454p scripts/l2_slot/p3block.py; sed -n 1,50p scripts/l2_slot/p3prims.py
+```
+
+</details>
+
+*[Read the s16_core glue-mode router API (in the cloud container; 126 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p scripts/l2_slot/s16_core.py; grep -n "prims\.\|prim_gds\|GLUE\b\|def \|M2_PIN_JOG\|PORT_EDGE\|KEEPOUT\|GLUE_COST" scripts/l2_slot/s16_core.py | head -80
+```
+
+</details>
+
+*[Read s16_core build() setup and port handling (in the cloud container; 221 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 80,300p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read the grid router's engine (in the cloud container; 171 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 56,225p scripts/l2_slot/router.py; git log --oneline -1 -- scripts/l2_slot/router.py | cat
+```
+
+</details>
+
+*[Read glue-mode pin access code (in the cloud container; 116 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 355,470p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read port realization and output of s16_core build (in the cloud container; 197 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 520,716p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Check outlines and label layers of slot primitives (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "LABEL_LAYERS\|^def path" -A3 scripts/l2_slot/prims.py | head -12; python3 - <<'EOF'
+import klayout.db as k, os
+R="/home/user/gf180_cm_ip__single2diff2single/macros"
+cells={"nsink_s2d_pad":f"{R}/nmos_primitives/layout/gds","ncasc_s2d_pad":f"{R}/nmos_primitives/layout/gds","nmirror_tree_s2d_pad":f"{R}/nmos_primitives/layout/gds","nsw_s2d_pad":f"{R}/nmos_primitives/layout/gds","nen_s2d_pad":f"{R}/nmos_primitives/layout/gds",
+"pmos_s2d_loads":f"{R}/l1_pmos_primitives/layout","pmos_s2d_load_cascodes":f"{R}/l1_pmos_primitives/layout","pmos_s2d_bias_tails":f"{R}/l1_pmos_primitives/layout","pmos_s2d_pd_switches":f"{R}/l1_pmos_primitives/layout",
+"pmos_s2d_ip":f"{R}/gf180mcu_IOPadSingle2Diff/layout/klayout/prims","pmos_unit_array2_g50":f"{R}/gf180mcu_IOPadSingle2Diff/layout/klayout/prims","deg_r2_ab":f"{R}/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/passives/layout/gds","capl_pair":f"{R}/passives/layout/gds"}
+for c,d in cells.items():
+    ly=k.Layout(); ly.read(os.path.join(d,c+".gds")); t=ly.top_cells()[0]
+    li=ly.find_layer(0,0); pr=k.Region(t.shapes(li)).bbox().to_dtype(ly.dbu) if li is not None else None
+    labs=sorted({str(ly.get_info(l)) for l in ly.layer_indexes() if any(True for s in t.shapes(l).each(k.Shapes.STexts))})
+    print(f"{c:24s} top={t.name:24s} PR={pr} bbox={t.dbbox()} labels on {labs}")
+EOF
+```
+
+</details>
+
+*[Pin commit for l2-slot router files; check resistor pins (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log -1 --format=%h origin/migration -- scripts/l2_slot/s16_core.py scripts/l2_slot/router.py scripts/l2_slot/prims.py | cat; sed -n 1,50p scripts/l2_slot/prims.py | grep -n "^import\|^from\|CACHE\|subprocess" | head; cat macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/passives/layout/gds/deg_r2_ab.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['size_um'], d['pins'])"; cat .gitignore | head -20
+```
+
+</details>
+
+*[Check room around deg_r2_ab vss inside the array (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as k
+a=json.load(open("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array2_g50.json"))
+print(a["channel"], a["size"]); ch=a["channel"]; rw,rh=17.0,42.89
+rx=ch[0]+(ch[2]-ch[0]-rw)/2; ry=ch[1]+(ch[3]-ch[1]-rh)/2; print("res at",rx,ry, "vss x",rx+0.55)
+ly=k.Layout(); ly.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array2_g50.gds"); t=ly.top_cells()[0]; u=1/ly.dbu
+for (l,d),n in {(34,0):"M1",(36,0):"M2",(42,0):"M3"}.items():
+    li=ly.find_layer(l,d)
+    if li is None: print(n,"none"); continue
+    r=k.Region(t.begin_shapes_rec(li)).merged()&k.Region(k.Box(0,int(ch[1]*u),int(rx*u+1*u),int(ch[3]*u)))
+    for p in r.each(): print(" ",n,p.bbox().to_dtype(ly.dbu))
+ly=k.Layout(); ly.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/passives/layout/gds/deg_r2_ab.gds"); t=ly.top_cells()[0]
+for (l,d),n in {(34,0):"M1",(36,0):"M2"}.items():
+    r=k.Region(t.begin_shapes_rec(ly.find_layer(l,d))).merged()&k.Region(k.Box(0,0,int(2*u),int(42.89*u)))
+    for p in r.each(): print(" res",n,p.bbox().to_dtype(ly.dbu))
+EOF
+```
+
+</details>
+
+*[Wrote build_slot.py (in the cloud container; 1 lines of output).]*
+
+*[First run of the slot builder (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && printf '.cache/\n' > .gitignore && time python3 build_slot.py 2>&1 | tail -15
+```
+
+</details>
+
+The first routing run is taking more than 10 minutes and is now in the background; I'll be notified when it finishes. Meanwhile, checking for messages (l2-slot's pin spec).
+
+*[Called ReadNotifications (35 lines of output).]*
+
+*[Check the background build progress (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bbat91t3z.output | tail -5; ls -la /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/ 2>/dev/null; ps aux | grep build_slot | grep -v grep | head -2
+```
+
+</details>
+
+*[Read the first attempt's route report (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; r=json.load(open('/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/s2d_slot_route.json'))
+print('failed', r['failed']); print('time', r.get('time_s')); print({n:v for n,v in r['nets'].items()})"
+```
+
+</details>
+
+*[Inspect ncasc edge metal and labels (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+ly=k.Layout(); ly.read("macros/nmos_primitives/layout/gds/ncasc_s2d_pad.gds"); t=ly.top_cells()[0]; u=1/ly.dbu
+for (l,d),n in {(34,0):"M1",(36,0):"M2"}.items():
+    r=k.Region(t.begin_shapes_rec(ly.find_layer(l,d))).merged()
+    for win in [(0,0,2.5,14.44),(32.5,0,34.96,14.44)]:
+        w=k.Region(k.Box(*[int(v*u) for v in win]))
+        print(n, win, [str(p.bbox().to_dtype(ly.dbu)) for p in (r&w).each()])
+for li in ly.layer_indexes():
+    for s in t.shapes(li).each(k.Shapes.STexts):
+        if ly.get_info(li).layer==36: print(s.text_string, round(s.text.x*ly.dbu,2), round(s.text.y*ly.dbu,2))
+EOF
+```
+
+</details>
+
+*[Pin positions of loads, nsw and other PMOS cells (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+for g in ["macros/l1_pmos_primitives/layout/pmos_s2d_loads.gds","macros/nmos_primitives/layout/gds/nsw_s2d_pad.gds","macros/l1_pmos_primitives/layout/pmos_s2d_load_cascodes.gds","macros/l1_pmos_primitives/layout/pmos_s2d_bias_tails.gds","macros/l1_pmos_primitives/layout/pmos_s2d_pd_switches.gds"]:
+    ly=k.Layout(); ly.read(g); t=ly.top_cells()[0]
+    labs=[]
+    for li in ly.layer_indexes():
+        if ly.get_info(li).layer!=36: continue
+        for s in t.shapes(li).each(k.Shapes.STexts): labs.append((s.text_string, round(s.text.x*ly.dbu,2), round(s.text.y*ly.dbu,2)))
+    print(t.name, t.dbbox()); print("  ", sorted(labs, key=lambda a:(a[2],a[1])))
+EOF
+```
+
+</details>
+
+*[Add CAS prefab, l2-slot pin spec, new placement (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_slot.py"; s=open(p).read()
+rep=[
+('''Box 150 x 140 um at slot_16 (0, 225) (l2-slot's floorplan, docs/migration/l2-slot/SLOT_PLAN.md), its west edge on the
+input pad's core edge. Block-local um; slot y = 225 + local y; the pad's core-edge pin at pad x lands at local
+y = 107.355 - pad x.''',
+'''Box 150 x 140 um, R0, lower left at slot_16 (4.2, 225.4) (l2-slot's message of 2026-12-03 05:04 and
+docs/migration/l2-slot/SLOT_PLAN.md); its west edge faces the input pad's core edge across l2-slot's 4.2 um lane.
+Block-local um; slot y = 225.4 + local y; the pad's core-edge pin at pad x lands at local y = 106.955 - pad x.'''),
+('''  - pins: small Metal2 pin cells at the box edges. West: outn outp vbp vcm x y at the pad's pin positions (they
+    overlap the pad's Metal2 pins in the 0.24 um strip at the slot's west edge); vref is not a port: its lane at the
+    west edge (Metal2 x 0..3, y 77.355) and Metal3 over the whole box stay free. East: vdd vss iref en_3v3 en_3v3_b.''',
+'''  - s2d_cas: ncasc_s2d_pad (buses at 0.66 um pitch, too dense for the router's 0.40 um access jogs) with every other
+    bus extended 2.0 um out of the cell: the even ones (from the bottom) on the west side, the odd ones on the east
+    side, so that the router meets pins at 1.32 um pitch.
+  - pins: small Metal2 pin cells at the box edges (l2-slot's spec). West: outn outp vbp vcm x y at exactly the y of
+    the pad's pins, 0.38 um high, from x 0, labelled at the edge; Metal2 / Via1 / Via2 kept out of x 0..0.6 elsewhere
+    on that edge (vref's pad pin at y 76.955 is l2-slot's). South: iref en_3v3 en_3v3_b on x = 0.35 + 0.7 k in
+    10..60; vdd vss 2 um wide at x >= 110. Metal3 is free over the whole box.'''),
+('''PAD_X = {"outn": 20.0, "outp": 25.0, "vbp": 36.97, "vcm": 39.8, "x": 45.0, "y": 50.0}   # pad-part pins (pad x)
+WEST = {n: round(107.355 - x, 3) for n, x in PAD_X.items()}                            # local y on the west edge
+VREF_Y = round(107.355 - 30.0, 3)
+EAST = {"vss": 20.0, "iref": 40.0, "en_3v3": 45.0, "en_3v3_b": 50.0, "vdd": 100.0}     # provisional (l2-slot)
+PIN_L, PIN_W = 1.2, 0.38''',
+'''PAD_X = {"outn": 20.0, "outp": 25.0, "vbp": 36.97, "vcm": 39.8, "x": 45.0, "y": 50.0}   # pad-part pins (pad x)
+WEST = {n: round(106.955 - x, 3) for n, x in PAD_X.items()}                            # local y on the west edge
+VREF_Y = round(106.955 - 30.0, 3)                                                       # l2-slot's, kept clear
+SOUTH = {"iref": (round(0.35 + 0.7 * 21, 3), 0.38), "en_3v3": (round(0.35 + 0.7 * 36, 3), 0.38),
+         "en_3v3_b": (round(0.35 + 0.7 * 72, 3), 0.38), "vdd": (120.05, 2.0), "vss": (135.05, 2.0)}   # x centre, width
+PIN_L, PIN_W = 1.2, 0.38'''),
+('''def pin_cell(path, net, side):
+    """A Metal2 pin PIN_L x PIN_W um, outline = the pin, label at the box edge side."""
+    b = L.Builder(f"s2dpin_{net}")
+    L.m_box(b, "m2", 0, 0, PIN_L, PIN_W)
+    L.label(b, "m2", 0.2 if side == "W" else PIN_L - 0.2, PIN_W / 2, net)
+    b.cell.shapes(b.layout.layer(0, 0)).insert(kdb.DBox(0, 0, PIN_L, PIN_W))
+    b.write(path)
+    return path''',
+'''def pin_cell(path, net, side, w=PIN_W):
+    """A Metal2 pin, outline = the pin, label at the box edge: side W (PIN_L long in x, w high) or S (w wide,
+    PIN_L long in y)."""
+    b = L.Builder(f"s2dpin_{net}")
+    wx, wy = (PIN_L, w) if side == "W" else (w, PIN_L)
+    L.m_box(b, "m2", 0, 0, wx, wy)
+    L.label(b, "m2", 0.2 if side == "W" else wx / 2, wy / 2 if side == "W" else 0.2, net)
+    b.cell.shapes(b.layout.layer(0, 0)).insert(kdb.DBox(0, 0, wx, wy))
+    b.write(path)
+    return path
+
+
+def cas_cell(path, ext=2.0):
+    """ncasc_s2d_pad with every other bus extended `ext` um out of the cell (even buses west, odd buses east); labels
+    on the extensions only; outline grown by `ext` on both sides."""
+    src = os.path.join(N, "ncasc_s2d_pad.gds")
+    pins, (w, h), _ = read_pins(src)
+    buses = sorted({(py, n) for n, v in pins.items() for ly, px, py in v if ly == 36 and px < 1.0})
+    b = L.Builder("s2d_cas")
+    c = L.load_cell(b, src, "ncasc_s2d_pad")
+    L.place(b, c, ext, 0.0)
+    for k, (yb, n) in enumerate(buses):
+        if k % 2 == 0:
+            L.m_box(b, "m2", 0.0, yb - 0.19, ext + 0.5, yb + 0.19)
+            L.label(b, "m2", 0.3, yb, n)
+        else:
+            L.m_box(b, "m2", ext + w - 0.5, yb - 0.19, 2 * ext + w, yb + 0.19)
+            L.label(b, "m2", 2 * ext + w - 0.3, yb, n)
+    for inst in list(b.cell.each_inst()):
+        inst.flatten()
+    b.layout.cleanup()
+    for cc in list(b.layout.top_cells()):
+        if cc.cell_index() != b.cell.cell_index():
+            b.layout.prune_cell(cc.cell_index(), -1)
+    lb = b.layout.layer(0, 0)
+    b.cell.shapes(lb).clear()
+    b.cell.shapes(lb).insert(kdb.DBox(0, 0, w + 2 * ext, h))
+    b.write(path)
+    return path'''),
+('''from l2route import Inst, Router  # noqa: E402''','''from l2route import Inst, Router, read_pins  # noqa: E402'''),
+]
+for a,b in rep:
+    assert a in s, a[:70]; s=s.replace(a,b)
+# placement
+i=s.index("PLACE = ["); j=s.index("]\n\n\ndef load_router")
+s=s[:i]+'''PLACE = [
+    ("SNK", "nsink_s2d_pad", 5.0, 22.0, None, dict(x="x", y="y", xc="xc", yc="yc", vbn="vbn", vss="vss")),
+    ("CAS", "s2d_cas", 5.0, 62.0, None, dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn",
+                                              y="y", yc="yc", vdd="vdd", vss="vss", vbnc="vbnc")),
+    ("CL", "capl_pair", 6.0, 84.0, None, dict(voutp="outp", voutn="outn", vss="vss")),
+    ("TR", "nmirror_tree_s2d_pad", 5.0, 104.0, None, dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="vss")),
+    ("IP", "pmos_s2d_ip", 6.0, 131.0, None, dict(vss="vss", en_b="en_b", vdd="vdd")),
+    ("SW", "nsw_s2d_pad", 8.0, 3.0, None, dict(iref="iref", ni="ni", voutp="outp", vcm="vcm", voutn="outn",
+                                               vbnc="vbnc", en_3v3="en_3v3", en_3v3_b="en_b", vss="vss")),
+    ("EN", "nen_s2d_pad", 40.0, 3.0, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
+    ("M12", "s2d_m12", 74.0, 14.0, None, dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u1_gp="outn",
+                                               u1_gn="vcm", u1_x="xc", u1_y="yc", vdd="vdd", vbp="vbp", vss="vss")),
+    ("LD", "pmos_s2d_loads", 102.0, 112.0, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
+    ("LC", "pmos_s2d_load_cascodes", 104.0, 90.0, None, dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd",
+                                                               voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd")),
+    ("PD", "pmos_s2d_pd_switches", 126.0, 92.0, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
+                                                            vbpc="vbpc", vcm="vcm", vdd="vdd")),
+    ("TL", "pmos_s2d_bias_tails", 104.0, 58.0, None, dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd")),
+'''+s[j:]
+rep2=[
+('''    gds["s2d_m12"] = m12_cell(os.path.join(CACHE, "s2d_m12.gds"))
+    place = list(PLACE)
+    for net, y in WEST.items():
+        gds[f"s2dpin_{net}"] = pin_cell(os.path.join(CACHE, f"s2dpin_{net}.gds"), net, "W")
+        place.append((f"PW_{net}", f"s2dpin_{net}", 0.0, y - PIN_W / 2, None, {net: net}))
+    for net, y in EAST.items():
+        gds[f"s2dpin_{net}"] = pin_cell(os.path.join(CACHE, f"s2dpin_{net}.gds"), net, "E")
+        place.append((f"PE_{net}", f"s2dpin_{net}", BOX[0] - PIN_L, y - PIN_W / 2, None,
+                      {net: ("_" + net if net == "en_3v3_b" else net)}))''',
+'''    gds["s2d_m12"] = m12_cell(os.path.join(CACHE, "s2d_m12.gds"))
+    gds["s2d_cas"] = cas_cell(os.path.join(CACHE, "s2d_cas.gds"))
+    place = list(PLACE)
+    for net, y in WEST.items():
+        gds[f"s2dpin_{net}"] = pin_cell(os.path.join(CACHE, f"s2dpin_{net}.gds"), net, "W")
+        place.append((f"PW_{net}", f"s2dpin_{net}", 0.0, y - PIN_W / 2, None, {net: net}))
+    for net, (x, w) in SOUTH.items():
+        gds[f"s2dpin_{net}"] = pin_cell(os.path.join(CACHE, f"s2dpin_{net}.gds"), net, "S", w)
+        place.append((f"PS_{net}", f"s2dpin_{net}", x - w / 2, 0.0, None,
+                      {net: ("_" + net if net == "en_3v3_b" else net)}))'''),
+('''    B.KEEPOUT = [(2, 0.0, 0.0, BOX[0], BOX[1]),                          # no Metal3 from the router
+                 (1, 0.0, VREF_Y - 0.95, 3.0, VREF_Y + 0.95)]             # vref's landing at the west edge''',
+'''    B.KEEPOUT = [(2, 0.0, 0.0, BOX[0], BOX[1]),                          # no Metal3 from the router
+                 (1, 0.0, 0.0, 0.6, BOX[1]), (0, 0.0, VREF_Y - 0.45, 0.6, VREF_Y + 0.45)]   # west strip (l2-slot)'''),
+('''    print(f"wrote {out}; failed {r['failed']}; Metal3 shapes {m3.count()}; west pins {WEST}; vref lane y {VREF_Y}; "
+          f"east pins {EAST}")''','''    print(f"wrote {out}; failed {r['failed']}; Metal3 shapes {m3.count()}; west pins {WEST}; vref clear at y {VREF_Y}; "
+          f"south pins {SOUTH}")'''),
+]
+for a,b in rep2:
+    assert a in s, a[:70]; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+python3 -c "
+import sys; sys.path.insert(0,'.'); import build_slot as S, os
+S.cas_cell('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/s2d_cas_test.gds')
+import l2route as R; p,(w,h),n=R.read_pins('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/s2d_cas_test.gds'); print(n,w,h); print(sorted((v[0][2],k,v[0][1]) for k,v in p.items()))"
+```
+
+</details>
+
+The CAS prefab exposes its 10 pins alternately on the west and east ends, as intended. Stopping the obsolete first run if it's still going, then starting the rebuild in the background.
+
+*[Check whether the old build is still running (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps aux | grep "build_slot.py" | grep -v grep | awk '{print $2, $10}'; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bbat91t3z.output
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Called TaskStop (1 lines of output).]*
+
+*[Run the slot builder in the background (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -u build_slot.py > .cache/build_slot.log 2>&1
+```
+
+</details>
+
+While it routes, I'll acknowledge l2-slot's spec.
+
+*[Called ToolSearch (0 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The slot part `s2d_slot` is being routed now, in the background, against l2-slot's box. I'll get the result when the run finishes.
+
+**Box and pins:** 150 × 140 µm at slot (4.2, 225.4).
+- **West edge:** the six pad-side pins sit at exactly the y of the pad's own pins. l2-slot bridges each with a straight 4.2 µm Metal2 stub.
+- **South edge:** iref, en_3v3 and en_3v3_b on l2-slot's 0.7 µm routing grid, plus 2 µm-wide vdd and vss pins at the east end.
+- **Metal3:** the router keeps it out of the whole box. The only Metal3 is one short strap inside the 2-unit array, which brings the degeneration resistor's body tie out of the array's channel.
+
+**Routing:** I reuse l2-slot's accepted router, read at a fixed commit (eea9710f) and not edited, so their later changes can't alter my result. It routes on Metal1 and Metal2 only.
+
+**First run:** a trial with my provisional placement routed every net except one cell's pins. `ncasc_s2d_pad` has its buses 0.66 µm apart, too tight for the router's access stubs. I now pre-extend every other bus 2 µm out of that cell, alternating west and east sides, so the router meets them at twice the spacing.
+
+The LVS reference for this block is already equivalent to g2-input-pad's `s2d_slot` sheet. Once routing completes I run DRC, LVS, the latch-up check and extraction. After that comes the bandwidth and phase-margin check with both parts' wiring, plus an estimate for l2-slot's roughly 100 µm `outp`/`outn` branch down to the control block.
+
+None of the slot-part code is committed yet.
+
+The hook wants the untracked files committed: the new slot builder and the `.gitignore` for its cache. Committing them as work in progress; the build is still running.
+
+*[Commit and push the WIP slot builder (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short; git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_slot.py macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.gitignore && git commit -q -m "l2-input-pad: s2d_slot builder (work in progress): l2-slot's box and pins, glue-mode router at eea9710f
+
+build_slot.py: box 150 x 140 at slot (4.2, 225.4) (l2-slot's spec of 05:04): west pins at the pad
+pins' y, south pins iref / en_3v3 / en_3v3_b on l2-slot's grid, vdd / vss 2 um wide at x >= 110.
+Pre-assembled cells s2d_m12 (2-unit array + deg_r2_ab + jogs, the resistor's tie out on one Metal3
+strap) and s2d_cas (ncasc_s2d_pad with every other bus extended: its 0.66 um bus pitch is too dense
+for the router's access jogs). Routing by l2-slot's s16_core glue mode + router.py, read at eea9710f
+into a git-ignored cache, not edited; Metal1 / Metal2 only. First routing run in progress; no
+layout or results committed yet.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git status --short | wc -l
+```
+
+</details>
+
+I committed and pushed the slot-part builder and the `.gitignore` for its cache as work in progress (`claude/l2-input-pad` at df99fb8a); the working tree is clean. No `s2d_slot` layout or check results are committed yet. The routing run is still going in the background, and DRC, LVS, the latch-up check and extraction follow once it finishes.
+
+## Turn 30 — 2026-12-03 06:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (17 lines of output).]*
+
+*[Check slot build progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/build_slot.log 2>/dev/null | tail -5
+```
+
+</details>
+
+l2-slot has recorded the pins exactly as I confirmed them (claude/l2-slot 0ac80fac). They won't route Metal3 over the box, so the resistor-tie strap can stay; they want its exact coordinates as an obstacle, which I'll send with the final pin list. The first routing attempt is still running, with no log output yet; I'll continue when it finishes.
+
+## Turn 31 — 2026-12-03 06:47
+
+**User:**
+
+<task-notification>
+<task-id>bth6ourxw</task-id>
+<tool-use-id>toolu_01Aksis5mH813GbdBkrE2rkN</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bth6ourxw.output</output-file>
+<status>failed</status>
+<summary>Background command "Run the slot builder in the background" failed with exit code 1</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the slot build log (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && cat .cache/build_slot.log | cut -c1-600
+```
+
+</details>
+
+*[Add a stub-extension prefab for the loads (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="build_slot.py"; s=open(p).read()
+rep=[
+('''def cas_cell(path, ext=2.0):''','''def ext_cell(path, src, cname, name, exts):
+    """A primitive with some Metal2 pin stubs lengthened: exts = [(net, edge N/S/E/W, length)]; the pin's label moves to
+    the new end; the outline grows on that edge by the length (so the stub stays inside)."""
+    pins, (w, h), _ = read_pins(src)
+    b = L.Builder(name)
+    c = L.load_cell(b, src, cname, strip_labels=True)
+    grow = {"N": 0.0, "S": 0.0, "E": 0.0, "W": 0.0}
+    for net, edge, ln in exts:
+        grow[edge] = max(grow[edge], ln)
+    ox, oy = grow["W"], grow["S"]
+    L.place(b, c, ox, oy)
+    ly = kdb.Layout()
+    ly.read(src)
+    m2 = kdb.Region(ly.top_cells()[0].begin_shapes_rec(ly.layer(36, 0))).merged()
+    moved = set()
+    for net, edge, ln in exts:
+        for lay, px, py in pins[net]:
+            hit = [q for q in m2.each() if q.inside(kdb.Point(int(round(px / ly.dbu)), int(round(py / ly.dbu))))]
+            bb = hit[0].bbox().to_dtype(ly.dbu)
+            l, bo, r, t = bb.left + ox, bb.bottom + oy, bb.right + ox, bb.top + oy
+            if edge == "N":
+                L.m_box(b, "m2", l, t - 0.3, r, oy + h + ln)
+                L.label(b, "m2", (l + r) / 2, oy + h + ln - 0.3, net)
+            elif edge == "S":
+                L.m_box(b, "m2", l, oy - ln, r, bo + 0.3)
+                L.label(b, "m2", (l + r) / 2, oy - ln + 0.3, net)
+            moved.add((net, px, py))
+    for net, v in pins.items():
+        for lay, px, py in v:
+            if (net, px, py) not in moved:
+                L.label(b, "m2" if lay == 36 else "m1", px + ox, py + oy, net)
+    for inst in list(b.cell.each_inst()):
+        inst.flatten()
+    b.layout.cleanup()
+    for cc in list(b.layout.top_cells()):
+        if cc.cell_index() != b.cell.cell_index():
+            b.layout.prune_cell(cc.cell_index(), -1)
+    lb = b.layout.layer(0, 0)
+    b.cell.shapes(lb).clear()
+    b.cell.shapes(lb).insert(kdb.DBox(0, 0, w + grow["W"] + grow["E"], h + grow["S"] + grow["N"]))
+    b.write(path)
+    return path
+
+
+def cas_cell(path, ext=2.0):'''),
+('''    gds["s2d_cas"] = cas_cell(os.path.join(CACHE, "s2d_cas.gds"))''','''    gds["s2d_cas"] = cas_cell(os.path.join(CACHE, "s2d_cas.gds"))
+    gds["s2d_ld"] = ext_cell(os.path.join(CACHE, "s2d_ld.gds"), os.path.join(P, "pmos_s2d_loads.gds"),
+                             "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5)])'''),
+('''    ("LD", "pmos_s2d_loads", 102.0, 112.0, None,''','''    ("LD", "s2d_ld", 102.0, 112.0, None,'''),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+s=s.replace('''  - pins: small Metal2 pin cells''','''  - s2d_ld: pmos_s2d_loads with its lp stub 1.5 um longer at the north edge (its pins dd / lp / ln are 0.70 um apart,
+    0.12 um off the router's grid: the middle one had no access).
+  - pins: small Metal2 pin cells''')
+open(p,"w").write(s)
+EOF
+python3 -c "
+import sys; sys.path.insert(0,'.'); import build_slot as S, os, l2route as R
+p=S.ext_cell('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/s2d_ld.gds', os.path.join(S.P,'pmos_s2d_loads.gds'),'pmos_s2d_loads','s2d_ld',[('lp','N',1.5)])
+pins,(w,h),n=R.read_pins(p); print(n,w,h,pins)"
+```
+
+</details>
+
+The prefab has the `lp` label at the extended end. Rerunning the build in the background.
+
+*[Rerun the slot builder in the background (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -u build_slot.py > .cache/build_slot.log 2>&1
+```
+
+</details>
+
+While it routes, computing the exact box of the Metal3 strap for l2-slot.
+
+*[Exact Metal3 strap box in the block frame (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import klayout.db as k
+ly=k.Layout(); ly.read('.cache/s2d_m12.gds'); t=ly.top_cells()[0]
+r=k.Region(t.begin_shapes_rec(ly.layer(42,0))).merged()
+for p in r.each():
+    b=p.bbox().to_dtype(ly.dbu); print('m12-local', b, ' box frame (M12 at 74,14):', round(b.left+74,3), round(b.bottom+14,3), round(b.right+74,3), round(b.top+14,3))
+print('outline', t.dbbox())"; tail -2 .cache/build_slot.log
+```
+
+</details>
+
+*[Commit builder change, remove stale GDS (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short; rm -f macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot.gds.gz; git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_slot.py && git commit -q -m "l2-input-pad: s2d_slot builder: s2d_ld (loads with the lp stub 1.5 um longer); first full run routed all but lp
+
+The loads' dd / lp / ln stubs are 0.70 um apart and 0.12 um off the router's grid, so the middle
+one had no access in 10 attempts (every other net routed). ext_cell() lengthens chosen pin stubs
+and moves their labels. Work in progress, no layout committed yet.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git status --short | wc -l
+```
+
+</details>
+
+The slot part routes except for one pin, `lp` of the loads cell; a rerun with a fix for it is in progress.
+
+The first full routing run connected every net except `lp`. Its pins sit 0.70 µm apart and 0.12 µm off the router's grid, so the middle one had nowhere to land. I've added a version of the loads cell with that pin lengthened 1.5 µm out of the cell, and the rerun is going in the background.
+
+The builder is committed and pushed (`claude/l2-input-pad` at e05e0891), and the working tree is clean. I deleted the half-routed layout from the first run; the new run writes it again.
+
+For l2-slot, the only Metal3 in the block is one strap at x 74.41–79.11, y 74.20–74.58. It stays there as long as the 2-unit array stays where it is now. I'll send this with the final pin list once the block passes DRC and LVS.
+
+## Turn 32 — 2026-12-03 06:51
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Slot build log; orphan 36/10 boxes in _cdmr pad (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/build_slot.log | cut -c1-400; python3 - <<'EOF'
+import klayout.db as k
+ly=k.Layout(); ly.read("macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz")
+for c in ly.each_cell():
+    li=ly.find_layer(36,10)
+    if li is None: continue
+    for s in c.shapes(li).each():
+        if s.is_box() or s.is_polygon():
+            b=s.bbox().to_dtype(ly.dbu)
+            if b.top>348: print("36/10 box in", c.name, b)
+EOF
+```
+
+</details>
+
+Confirmed: the `_cdmr` pad has the same three orphan 36/10 boxes. Telling the coordinator; the slot build is on attempt 1 (`lp` now has an access and only needs a path).
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The slot build is still running (attempt 1 of up to 10). I'll pick it up when it finishes.
+
+g1-pad-devices' fix for the three stray 36/10 label boxes only covered the 155 µm wide pad, which I no longer use. The cdm_right pad behind the accepted pad part (a3bb07f8) has the same three boxes, and I've told the coordinator. Once g1 cleans that file and it reaches `migration`, I'll rebuild the pad part on it; the only expected difference is those three boxes.
+
+## Turn 33 — 2026-12-03 06:52
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Created task "Rebuild the pad part on the cleaned asig_in_cdmr (migration 60643a0c), after s2d_slot".]*
+
+The coordinator corrected me: the cdm_right files are already cleaned on `migration` (60643a0c). My check had read the older copy on my branch, because I haven't merged that commit yet. I'll merge after the slot build finishes, so the primitives don't change under the running router. Then I rebuild the pad part on the cleaned pad; the only expected difference is the three boxes.
+
+## Turn 34 — 2026-12-03 06:56
+
+**User:**
+
+<task-notification>
+<task-id>bsuyu6m93</task-id>
+<tool-use-id>toolu_01JYMaQXfQJKMJMjBgMGZNe6</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bsuyu6m93.output</output-file>
+<status>completed</status>
+<summary>Background command "Rerun the slot builder in the background" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the slot build result (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && cut -c1-300 scripts/layout/.cache/build_slot.log; ls -la layout/klayout/s2d_slot.gds.gz
+```
+
+</details>
+
+Fully routed on attempt 2 (all nets, one Metal3 shape). Running DRC and Magic/netgen LVS against the `s2d_slot` reference.
+
+*[DRC and LVS of s2d_slot (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+time bash scripts/layout/run_checks.sh layout/klayout/s2d_slot.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice verification/s2d_slot 2>&1 | tail -4
+```
+
+</details>
+
+LVS matches on the first run. DRC has a single Metal2 spacing item (M2.2a); the all-decks extras are density and fill rules, checked at chip level. Locating the M2.2a item.
+
+*[Locate the M2.2a violation (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import klayout.rdb as r; d=r.ReportDatabase(''); d.load('verification/s2d_slot/s2d_slot.drc.lyrdb')
+for c in d.each_category():
+  if c.num_items():
+    print(c.name(), c.description)
+    for it in d.each_item_per_category(c.rdb_id()):
+      for v in it.each_value(): print('  ', str(v)[:200])
+"; grep -E "Number of devices|Final" verification/s2d_slot/magic_lvs/s2d_slot.lvs.out
+```
+
+</details>
+
+One Metal2 notch of 0.13 µm at (91.72–91.85, ≈14.14), at the bottom edge of the 2-unit array where its south pin stubs end. Looking at the shapes there.
+
+*[Inspect geometry at the M2.2a notch (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+ly=k.Layout(); ly.read("layout/klayout/s2d_slot.gds.gz"); t=ly.top_cell(); u=1/ly.dbu
+w=k.Region(k.Box(int(90.5*u),int(12.5*u),int(93*u),int(15.5*u)))
+for (l,d),n in {(36,0):"M2",(35,0):"V1",(34,0):"M1"}.items():
+    r=k.Region(t.begin_shapes_rec(ly.layer(l,d))).merged()&w
+    for p in r.each(): print(n, p.to_dtype(ly.dbu))
+ly2=k.Layout(); ly2.read("scripts/layout/.cache/s2d_m12.gds"); t2=ly2.top_cell()
+r=k.Region(t2.begin_shapes_rec(ly2.layer(36,0))).merged()&k.Region(k.Box(int((90.5-74)*u),0,int((93-74)*u),int(1.5*u)))
+for p in r.each(): print("m12 M2", p.to_dtype(ly2.dbu).moved(74,14))
+EOF
+```
+
+</details>
+
+*[Add notch fill, re-finish, rerun DRC/LVS (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_slot.py"; s=open(p).read()
+a='''    top.flatten(-1, True)
+    lb = ly.layer(0, 0)'''
+b='''    top.flatten(-1, True)
+    fills = fill_notches(ly, top)
+    lb = ly.layer(0, 0)'''
+assert a in s; s=s.replace(a,b)
+a='''    print(f"wrote {out}; failed {r['failed']}; Metal3 shapes {m3.count()};'''
+b='''    print(f"wrote {out}; failed {r['failed']}; notch fills {fills}; Metal3 shapes {m3.count()};'''
+assert a in s; s=s.replace(a,b)
+a='''def finish(raw, out, r):'''
+b='''def fill_notches(ly, top, layers=((34, 0), (36, 0), (42, 0)), half=0.135):
+    """Notches inside one metal polygon (a router pad or wire beside a cell's pin stub of the same net, e.g. 0.13 um
+    wide): closing by `half` per side (gaps below 2 * half = 0.27 um), and a filled piece is kept only if it touches
+    exactly one polygon, so that two polygons (two nets) are never joined. Returns {layer: pieces filled}."""
+    out = {}
+    h = int(round(half / ly.dbu))
+    for l, d in layers:
+        li = ly.layer(l, d)
+        reg = kdb.Region(top.shapes(li)).merged()
+        added = (reg.sized(h).sized(-h) - reg).merged()
+        n = 0
+        for piece in added.each():
+            pr = kdb.Region(piece)
+            if reg.interacting(pr).count() == 1:
+                top.shapes(li).insert(piece)
+                n += 1
+        out[f"{l}/{d}"] = n
+    return out
+
+
+def finish(raw, out, r):'''
+assert a in s; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+cd ../.. && python3 - <<'EOF'
+# apply finish() to the existing routed GDS without rerouting
+import sys, json; sys.path.insert(0, "scripts/layout"); import build_slot as S
+r=json.load(open("scripts/layout/.cache/s2d_slot_route.json"))
+S.finish("scripts/layout/.cache/s2d_slot_routed.gds", "layout/klayout/s2d_slot.gds.gz", r)
+EOF
+bash scripts/layout/run_checks.sh layout/klayout/s2d_slot.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice verification/s2d_slot 2>&1 | tail -3
+```
+
+</details>
+
+*[lu_check, negative LVS, extraction of s2d_slot (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/s2d_slot; G=layout/klayout/s2d_slot.gds.gz; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; (echo "# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  ($(git log -1 --format=%h -- ../../scripts/l2_slot/lu_check.py))"; python3 -I ../../scripts/l2_slot/lu_check.py --per-well $G) > $V/lu_check_per_well.md 2>&1; cat $V/lu_check_per_well.md; mkdir -p $V/negative; sed -E '/^Xa2 /{s/\boutp\b/TMPX/g;s/\boutn\b/outp/g;s/\bTMPX\b/outn/g}' netlist/lvs/s2d_slot_lvs.spice > $V/negative/s2d_slot_wrong_m12_gates.spice; diff netlist/lvs/s2d_slot_lvs.spice $V/negative/s2d_slot_wrong_m12_gates.spice | head -3; bash ../gf180_cm_io/scripts/lvs_magic.sh $G s2d_slot $V/negative/s2d_slot_wrong_m12_gates.spice s2d_slot $V/negative/magic_lvs 2>&1 | tail -1; bash scripts/layout/pex_magic.sh $G s2d_slot $V/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn" 2>&1 | tail -1; python3 scripts/sim_l2/net_caps.py $V/pex/s2d_slot.pex.spc outp outn x y xc yc vcm vbp vbpc vbnc vcmfb | tee $V/pex/net_caps.md
+```
+
+</details>
+
+*[Negative LVS with a real topology defect (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/s2d_slot; G=layout/klayout/s2d_slot.gds.gz; rm -rf "${V:?}/negative"; mkdir -p $V/negative; python3 - <<'EOF'
+import re
+s=open("netlist/lvs/s2d_slot_lvs.spice").read()
+lines=s.split("\n")
+for i,l in enumerate(lines):
+    if l.startswith("Xa2 "):
+        t=l.split()
+        # port order of pmos_unit_array2_g50: u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa vdd vbp
+        assert t[2]=="yc" and t[5]=="xc", t
+        t[2], t[5] = "xc", "yc"          # unit u0 (M1) only: drains x / y swapped
+        lines[i]=" ".join(t)
+open("verification/s2d_slot/negative/s2d_slot_wrong_u0_xy.spice","w").write("\n".join(lines))
+EOF
+diff netlist/lvs/s2d_slot_lvs.spice $V/negative/s2d_slot_wrong_u0_xy.spice; bash ../gf180_cm_io/scripts/lvs_magic.sh $G s2d_slot $V/negative/s2d_slot_wrong_u0_xy.spice s2d_slot $V/negative/magic_lvs 2>&1 | tail -1
+```
+
+</details>
+
+The negative test now fails as it must. Next, renders, then commit.
+
+*[Render the slot part (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/s2d_slot; G=layout/klayout/s2d_slot.gds.gz; mkdir -p $V/render; R=../../scripts/primitives/render.py; python3 -I $R $G $V/render/s2d_slot.png 1400 >/dev/null 2>&1 || echo fail1; python3 -I $R $G $V/render/s2d_slot_west.png 1400 --box=0,40,50,100 >/dev/null 2>&1 || echo fail2; ls $V/render
+```
+
+</details>
+
+*[Read s2d_slot.png (in the cloud container; image shown to the assistant).]*
+
+*[Routed-metal summary and RESULTS.txt for s2d_slot (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/s2d_slot; python3 - <<'EOF'
+import json
+r=json.load(open("scripts/layout/.cache/s2d_slot_route.json"))
+m=r.get("metal_um2",{})
+tot={}
+for n,d in m.items():
+    for k,v in d.items(): tot[k]=tot.get(k,0)+v
+print("routed metal um2 per layer:", {k: round(v,1) for k,v in tot.items()}, "time", r.get("time_s"))
+EOF
+cat > $V/RESULTS.txt <<'EOF'
+s2d_slot, SLOT PART of the split (sheet s2d_slot of g2-input-pad, claude/g2-input-pad 98cbd21c), built by
+scripts/layout/build_slot.py; session l2-input-pad, 2026-12-03. Box 150 x 140 um (PR boundary 0 0 150 140), R0 at
+slot_16 (4.2, 225.4) (l2-slot's spec, 05:04). Routing: l2-slot's glue-mode router (scripts/l2_slot/s16_core.py,
+router.py at eea9710f, read only), Metal1 / Metal2; one Metal3 strap (the 2-unit array's resistor tie).
+
+scripts/layout/run_checks.sh layout/klayout/s2d_slot.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice verification/s2d_slot
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 9 {'DCF.1a': 2, 'DCF.1b': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}  (density / dummy fill, chip level)
+magic+netgen: LVS s2d_slot vs s2d_slot: MATCH (magic_lvs/s2d_slot.lvs.out; 51 devices)
+negative test (unit u0 of the 2-unit array with its drains xc / yc swapped, negative/s2d_slot_wrong_u0_xy.spice):
+  macros/gf180_cm_io/scripts/lvs_magic.sh ... -> MISMATCH (negative/magic_lvs/)
+
+scripts/layout/lvs_equiv.py --top s2d_slot --rev origin/claude/g2-input-pad --ref netlist/lvs/s2d_slot_lvs.spice --out verification/s2d_slot/lvs_equiv
+EQUIV: MATCH (the LVS reference = g2-input-pad's s2d_slot sheet netlist at 98cbd21c; 45 devices each side after reduction)
+
+lu_check.py --per-well (scripts/l2_slot/lu_check.py, eea9710f): 11 n-wells LU.4 <= 9.64 um, LU.7 >= 3.2 %; substrate
+LU.3 10.43 um, LU.7 6.0 % (lu_check_per_well.md): all ok
+
+scripts/layout/pex_magic.sh layout/klayout/s2d_slot.gds.gz s2d_slot verification/s2d_slot/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"
+252 capacitors, no floating node; wiring C per port net: pex/net_caps.md (outp 71.8, outn 85.6, x 46.5, y 46.8, vcm 59.0 fF)
+
+Pins (box frame): west Metal2 x 0..1.2, 0.38 high: outn 86.955, outp 81.955, vbp 69.985, vcm 67.155, x 61.955, y 56.955;
+south Metal2 y 0..1.2: iref x 15.05, en_3v3 25.55, en_3v3_b 50.75 (0.38 wide; en_3v3_b connects to nothing inside),
+vdd x 119.05..121.05, vss 134.05..136.05 (2.0 wide). Metal3: one strap x 74.41..79.11, y 74.20..74.58.
+EOF
+git -C ../.. status --short | head
+```
+
+</details>
+
+*[Commit and push the routed slot part (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadSingle2Diff && git commit -q -m "l2-input-pad: s2d_slot routed and checked: DRC 0, LVS match (51 devices), negative LVS fails, LU ok
+
+Slot part of the split in l2-slot's box (150 x 140 um at slot (4.2, 225.4)), pins as agreed:
+west outn outp vbp vcm x y at the pad pins' y, south iref en_3v3 en_3v3_b and 2 um vdd / vss.
+build_slot.py: notch fill in the flattening step (closing below 0.27 um, a piece kept only if it
+touches one polygon), which removed the one M2.2a item. KLayout DRC 743 rules 0 items (all decks:
+density / fill only); Magic/netgen LVS match against s2d_slot_lvs.spice (= g2's sheet by lvs_equiv,
+cfa921fa); negative test (u0's drains swapped) MISMATCH; lu_check --per-well all ok; extraction
+252 C: outp 71.8, outn 85.6, x 46.5, y 46.8 fF. Metal3: one strap (resistor tie). Not yet
+compacted (outlines fill about half of the box).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Find how the bandwidth was measured before (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadSingle2Diff/scripts/layout/deck_typ.py; grep -n "1.82\|phase margin\|deck_typ\|bandwidth" docs/migration/l2-input-pad/SUMMARY.md | head -12
+```
+
+</details>
+
+*[Read the deck rerun commands and deck structure (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 240,262p docs/migration/l2-input-pad/SUMMARY.md; ls macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/ macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models 2>/dev/null | head -30; grep -n "^#\|phase\|bandwidth\|pm\b" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml | head -30
+```
+
+</details>
+
+*[Inspect pex model, deck params, run_deck options (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; head -12 $M/models/gf180mcu_IOPadSingle2Diff_pex.spice; grep -n "^  [a-z_]*:$\|^    [a-z_]*_params:\|^  [a-z_]*_params:" $M/gf180mcu_IOPadSingle2Diff_typ.yaml | head -30; python3 scripts/acceptance/run_deck.py -h 2>&1 | head -20; ls $M/results/
+```
+
+</details>
+
+*[How models include extracted netlists; old summary (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "@include" scripts/acceptance/run_deck.py | head; sed -n 12,30p macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pex.spice; cat macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pex_typ/summary.md | head -30
+```
+
+</details>
+
+*[Wrote split_pex_model.py (in the cloud container; 1 lines of output).]*
+
+*[Write the split pex model and inspect it (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; python3 $M/scripts/sim_l2/split_pex_model.py && grep -n "^\.subckt\|^\.ends\|^X" $M/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexsplit.spice | head -20; head -8 $M/verification/s2d_slot/pex/s2d_slot_pex.spice
+```
+
+</details>
+
+*[Verify renaming; read AC deck parameters (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; grep -n "^\.subckt s2d_slot\|^\.ends s2d_slot\|^Xpex.*s2d_slot" $M/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexsplit.spice | head; grep -c "" $M/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexsplit.spice; grep -n "ac_params:" -A40 $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml | grep -n "display\|spec\|minimum\|maximum" | head -20
+```
+
+</details>
+
+*[Run the AC deck on the split extracted model (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; M=macros/gf180mcu_IOPadSingle2Diff; time python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplit --tag typ -p ac_params -j 6 2>&1 | tail -15
+```
+
+</details>
+
+*[Read the AC results vs the 155 um layout (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; grep -v "Skip" $M/verification/acceptance/results/pexsplit_typ/summary.md | head -20; grep -i "Bandwidth\|Phase margin" $M/verification/acceptance/results/pex_typ/summary.md | head -6
+```
+
+</details>
+
+*[Sensitivity run with 100 fF per output (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; M=macros/gf180mcu_IOPadSingle2Diff; python3 $M/scripts/sim_l2/split_pex_model.py 100 1 >/dev/null && python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplit --tag typ_cw100 -p ac_params -j 6 2>&1 | grep -i "Closed-loop -3\|Phase margin, diff\|Phase margin, common"; python3 $M/scripts/sim_l2/split_pex_model.py 20 1 >/dev/null; git status --short | head
+```
+
+</details>
+
+*[Wrote SLOT_PART.md (in the cloud container; 1 lines of output).]*
+
+*[Commit bandwidth results and SLOT_PART.md (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A macros/gf180mcu_IOPadSingle2Diff docs/migration/l2-input-pad/SLOT_PART.md && git commit -q -m "l2-input-pad: amplifier with both parts extracted: bandwidth 2.01 MHz (>= 1 MHz), PM 89.1 / 75.0 deg
+
+split_pex_model.py: deck model pexsplit = the extracted pad part + the extracted slot part, joined
+as g2's s2d_sys, with l2-slot's wiring estimated (20 fF per output, 1 fF on x y vbp vcm). Typical
+deck, ac_params: f3dB 2.000 .. 2.018 MHz, PM_eq 89.1 deg, PMcm_eq 75.0 deg; with 100 fF per
+output 1.837 MHz. Docs: SLOT_PART.md (build method, pins, checks, Metal3 strap, bandwidth).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git log --oneline -1 | cat; git status --short | wc -l
+```
+
+</details>
+
+*[Set task 10 to completed.  
+Set task 11 to completed.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both reports are sent. Next, the pad-part rebuild on the cleaned pad file: merging migration, first checking what else changed there that could affect either part.
+
+*[See migration changes affecting my parts (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline HEAD..origin/migration | cat; git diff --stat HEAD...origin/migration -- macros/nmos_primitives/layout macros/l1_pmos_primitives/layout macros/passives/layout macros/gf180_cm_io/layout scripts/l2_slot | tail -8
+```
+
+</details>
+
+*[Check primitive changes on migration (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat HEAD...origin/migration -- macros/nmos_primitives/layout macros/l1_pmos_primitives/layout macros/passives/layout macros/gf180_cm_io/layout macros/nmos_primitives/netlist macros/l1_pmos_primitives/netlist | cat; git diff HEAD...origin/migration --stat -- scripts/l2_slot/lu_check.py | cat
+```
+
+</details>
+
+*[Merge, rebuild pad part, XOR against a3bb07f8 (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit origin/migration 2>&1 | tail -1; M=macros/gf180mcu_IOPadSingle2Diff; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cp $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $SP/pad75_a3bb07f8.gds.gz; cd $M && python3 scripts/layout/build_pad75.py 2>&1 | tail -1 | cut -c1-150; python3 - <<EOF
+import klayout.db as k
+a=k.Layout(); a.read("$SP/pad75_a3bb07f8.gds.gz"); b=k.Layout(); b.read("layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+ta=a.cell("gf180mcu_IOPadSingle2Diff"); tb=b.cell("gf180mcu_IOPadSingle2Diff")
+infos={str(a.get_info(l)) for l in a.layer_indexes()}|{str(b.get_info(l)) for l in b.layer_indexes()}
+for s in sorted(infos):
+    l,d=map(int,s.split("/")); la=a.find_layer(l,d); lb=b.find_layer(l,d)
+    ra=k.Region(ta.begin_shapes_rec(la)) if la is not None else k.Region(); rb=k.Region(tb.begin_shapes_rec(lb)) if lb is not None else k.Region()
+    x=ra^rb
+    if not x.is_empty(): print("XOR", s, x.count(), [str(p.bbox().to_dtype(a.dbu)) for p in x.each()][:5])
+print("done")
+EOF
+```
+
+</details>
+
+The XOR against a3bb07f8 is exactly the three 36/10 boxes, as expected. Rerunning all pad-part checks, including the extraction, which should now have no floating nodes.
+
+*[Rerun all pad-part checks on the cleaned pad (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/gf180mcu_IOPadSingle2Diff; G=layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz; H=/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; bash scripts/layout/run_checks.sh $G gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice $V 2>&1 | tail -3; python3 scripts/layout/lvs_equiv.py --rev origin/claude/g2-input-pad --ref netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice --out $V/lvs_equiv_pad75 2>&1 | tail -1; python3 scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz gf180_cm_io__asig_in_cdmr $G gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; tail -1 $V/contacts.txt; (echo "# python3 scripts/layout/check_pdk_cells.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz  (library \$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds)"; python3 scripts/layout/check_pdk_cells.py $G) > $V/pdk_cells.txt 2>&1; tail -1 $V/pdk_cells.txt; (echo "# python3 -I custom_pads/tools/pad_edge_check.py --pins gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff  (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm @ $(git -C $H log -1 --format=%h))"; python3 -I $H/custom_pads/tools/pad_edge_check.py --pins $G gf180mcu_IOPadSingle2Diff 2>&1) > $V/pad_edge_check.txt; grep "SUMMARY" $V/pad_edge_check.txt; LU=../../scripts/l2_slot/lu_check.py; (echo "# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  ($(git log -1 --format=%h -- $LU))"; python3 -I $LU --per-well $G) > $V/lu_check_per_well.md 2>&1; cat $V/lu_check_per_well.md | tail -8; bash scripts/layout/pex_magic.sh $G gf180mcu_IOPadSingle2Diff $V/pex "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y" 2>&1 | tail -1
+```
+
+</details>
+
+*[Refresh net caps and rerun the split AC deck (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; M=macros/gf180mcu_IOPadSingle2Diff; V=$M/verification/gf180mcu_IOPadSingle2Diff; python3 $M/scripts/sim_l2/net_caps.py $V/pex/gf180mcu_IOPadSingle2Diff.pex.spc outn outp x y vref vcm vbp "gf180_cm_io__asig_in_cdmr_0/GF_NI_IN_C_BASE_0/comp018green_esd_cdm_0.IP_IN" > $V/pex/net_caps.md; cut -c1-100 $V/pex/net_caps.md; python3 $M/scripts/sim_l2/split_pex_model.py 20 1 >/dev/null && python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplit --tag typ -p ac_params -j 6 2>&1 | grep -i "Closed-loop -3\|Phase margin, diff\|Phase margin, common"; head -20 $V/lu_check_per_well.md | grep "n-well 2\|substrate"
+```
+
+</details>
+
+Bandwidth and phase margins are unchanged: 2.008 MHz, 89.1°, 75.0°. Updating PAD_PART.md and RESULTS.txt for the cleaned pad and the new `lu_check` behaviour.
+
+*[Find doc lines to update for the cleaned pad (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "31a2a1c5\|Latchup_MK\|22.66\|eea9710f\|314 capacitors\|floating" docs/migration/l2-input-pad/PAD_PART.md macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt | cut -c1-260
+```
+
+</details>
+
+*[Update pad-part docs for the cleaned pad (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+LUREV=$(git log -1 --format=%h -- scripts/l2_slot/lu_check.py) && echo $LUREV && python3 - "$LUREV" <<'EOF'
+import sys, re
+lurev=sys.argv[1]
+p="docs/migration/l2-input-pad/PAD_PART.md"; s=open(p).read()
+s=s.replace("cell `gf180_cm_io__asig_in_cdmr`, `31a2a1c5`): resistor-and-diode block moved 19.6 um right",
+            "cell `gf180_cm_io__asig_in_cdmr`, `36276de7`: names `31a2a1c5`, three orphan 36/10 boxes removed): resistor-and-diode block moved 19.6 um right")
+s=s.replace("**Cell names:** the pad file is used as g1-pad-devices delivers it (`31a2a1c5`)",
+            "**Cell names:** the pad file is used as g1-pad-devices delivers it (`31a2a1c5`, cleaned in `36276de7`)")
+i=s.index("| Latch-up, core rules |"); j=s.index("\n", i)
+s=s[:i]+f"| Latch-up, core rules | `lu_check.py --per-well <gds>` (`scripts/l2_slot/lu_check.py` as on migration, `{lurev}`: diffusion under Latchup_MK reported separately, I/O rules IO.1-IO.4) | `lu_check_per_well.md` | amplifier wells: LU.4 <= 9.53 um (ok); LU.7 15.5 % (eight tub wells) and 6.0 % (the two tail wells, two contact rows; 2.9 % with the one-row array, section 4); substrate LU.3 0.84 um. The pad's own clamps (Latchup_MK, 2136 um2 in n-wells, 1798 um2 in the substrate) are under IO.1-IO.4 (coordinator, 02:23) |"+s[j:]
+s=s.replace("pad `cdm_right` `_cdmr` `31a2a1c5`, pad", "pad `cdm_right` `_cdmr` `36276de7`, pad")
+s=s.replace("(device capacitances stay in the models). With the two-row array (314 capacitors):",
+            "(device capacitances stay in the models). With the two-row array and the cleaned pad (301 capacitors, no floating node;\nthe three orphan 36/10 boxes were the floating nodes tied by 1 TOhm before):")
+s=s.replace("## 5. Next", "## 5. Rebuild on the cleaned pad (2026-12-03)\n\ng1-pad-devices removed three orphan 36/10 boxes (in_c's PU / PD / Y pins) from the pads' top cells (`36276de7`, migration\n`60643a0c`). The pad part rebuilt on it: flat XOR against `a3bb07f8` = those three 36/10 boxes, nothing else [V].\nAll checks of section 2 rerun on the rebuild with the same results; the extraction has no floating node any more.\n\n## 6. Next",1)
+open(p,"w").write(s)
+p="macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt"; s=open(p).read()
+s=s.replace("Pad: g1-pad-devices' gf180_cm_io__asig_in_cdmr (31a2a1c5), used as delivered.",
+            "Pad: g1-pad-devices' gf180_cm_io__asig_in_cdmr (31a2a1c5; orphan 36/10 boxes removed in 36276de7), used as delivered.")
+s=s.replace("lu_check.py --per-well (scripts/l2_slot/lu_check.py, eea9710f): amplifier wells LU.4 <= 9.53 um; LU.7 15.5 % (tubs),\n6.0 % (the two tail wells; 2.9 % with the one-row array); pad clamps under Latchup_MK as in the bare pad (lu_check_per_well.md)",
+            f"lu_check.py --per-well (scripts/l2_slot/lu_check.py, {lurev}): amplifier wells LU.4 <= 9.53 um; LU.7 15.5 % (tubs),\n6.0 % (the two tail wells; 2.9 % with the one-row array); substrate LU.3 0.84 um; the pad's clamps (Latchup_MK) reported\nseparately under IO.1-IO.4 (lu_check_per_well.md)")
+s=s.replace("314 capacitors; wiring C per net", "301 capacitors, no floating node; wiring C per net")
+open(p,"w").write(s)
+EOF
+grep -n "36276de7\|301 cap" docs/migration/l2-input-pad/PAD_PART.md macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt | cut -c1-140
+```
+
+</details>
+
+The `s2d_slot` latch-up check was run with the older `lu_check.py`. Its cells carry no Latchup_MK, so the result should be identical; rerunning it for consistency, then committing.
+
+*[Rerun slot lu_check, commit and push the rebuild (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && V=verification/s2d_slot; LU=../../scripts/l2_slot/lu_check.py; cp $V/lu_check_per_well.md /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/lu_slot_old.md; (echo "# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  ($(git log -1 --format=%h -- $LU))"; python3 -I $LU --per-well layout/klayout/s2d_slot.gds.gz) > $V/lu_check_per_well.md 2>&1; diff <(tail -n +2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/lu_slot_old.md) <(tail -n +2 $V/lu_check_per_well.md) && echo "slot lu unchanged"; sed -i 's/lu_check.py --per-well (scripts\/l2_slot\/lu_check.py, eea9710f): 11 n-wells/lu_check.py --per-well (scripts\/l2_slot\/lu_check.py, 1e76e21b; same as with eea9710f): 11 n-wells/' $V/RESULTS.txt; grep -n "lu_check" $V/RESULTS.txt | cut -c1-120; cd ../.. && git add -A docs/migration/l2-input-pad macros/gf180mcu_IOPadSingle2Diff && git commit -q -m "l2-input-pad: pad part rebuilt on the cleaned asig_in_cdmr (g1-pad-devices 36276de7, migration 60643a0c)
+
+Flat XOR against a3bb07f8: the three orphan 36/10 boxes only. Rerun: KLayout DRC 743 rules 0
+items; Magic/netgen LVS match; lvs_equiv MATCH vs claude/g2-input-pad 98cbd21c; contacts PASS;
+PDK CELLS SAME (16); edge check ok; lu_check (migration 1e76e21b, Latchup_MK reported separately):
+amplifier wells ok, tails 6.0 %; extraction 301 C, no floating node (the boxes were the three
+floating nodes before); split model unchanged: f3dB 2.008 MHz, PM 89.1 / 75.0 deg. s2d_slot's
+lu_check rerun with 1e76e21b: identical.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git log --oneline -1 | cat; git status --short | wc -l
+```
+
+</details>
+
+*[Set task 14 to completed.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*

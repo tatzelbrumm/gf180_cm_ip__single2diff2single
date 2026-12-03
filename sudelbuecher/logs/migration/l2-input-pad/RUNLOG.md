@@ -220,3 +220,22 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   comparison is right. The new check XORs merged regions.
 - a3bb07f8: pad part on gf180_cm_io__asig_in_cdmr; flat XOR vs 6cffbf50 = 0; DRC 0, LVS match, equiv MATCH,
   contacts PASS, PDK CELLS SAME (16), edge ok, tails LU.7 6.0 %, extraction unchanged. Reported.
+
+## 2026-12-03 05:00-06:10 UTC: s2d_slot built and checked; bandwidth with both parts; pad part on the cleaned pad
+
+- Box from l2-slot (05:04): 150 x 140 at slot (4.2, 225.4); west pins at the pad pins' y (box y = 106.955 - pad x);
+  south iref / en_3v3 / en_3v3_b on l2-slot's grid, vdd / vss 2 um at x >= 110; vref is l2-slot's lane, outside.
+- build_slot.py: placement mine; routing by l2-slot's glue-mode router (s16_core.py / router.py / prims.py at
+  eea9710f, git show into a git-ignored cache, not edited), Metal1 / Metal2 only (Metal3 kept out). Prefabs:
+  s2d_m12 (arr2 + deg_r2_ab + jogs, resistor tie out on one Metal3 strap), s2d_cas (ncasc buses at 0.66 um pitch:
+  the router's 0.40 um jogs leave 0.27 < 0.28; every other bus extended 2 um), s2d_ld (loads' lp stub +1.5 um: 0.70
+  um pitch, 0.12 um off grid). Runs: ~170 s per attempt; all nets on attempt 2.
+- One M2.2a notch (0.13 um, router pad beside a pin stub of the same net): notch fill in finish() (closing below
+  0.27 um, a piece kept only if it touches one polygon). DRC 0, LVS match (51 devices). My first negative LVS
+  (outp/outn swapped on the CMFB units) matched: the two units are identical, the swap tests nothing; replaced by
+  u0's xc/yc swapped: MISMATCH. lu_check ok. Extraction: outp 71.8, outn 85.6, x 46.5, y 46.8 fF.
+- split_pex_model.py: deck model pexsplit (both parts extracted, joined as s2d_sys, 20 fF per output for l2-slot's
+  wiring): f3dB 2.008 MHz, PM 89.1 / 75.0 deg; 100 fF per output: 1.837 MHz. Pushed d062c2ed / ee02c918; reported to
+  the coordinator and l2-slot (pins, the Metal3 strap box).
+- Orphan 36/10 boxes: I first thought cdm_right still had them; my branch had not merged 60643a0c yet. Merged; pad
+  part rebuilt: XOR = the 3 boxes; all checks rerun, no floating node any more. Pushed 76aaa1ec.
