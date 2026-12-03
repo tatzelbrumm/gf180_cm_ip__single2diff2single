@@ -2,7 +2,9 @@
 
 Session `l2-slot`, 2026-12-03. Task: `docs/launch/l2_s16_core_REPARTITION_TASK.md` on `migration` @ `847e50f6`
 (owner: "the `s16_core` layout is a mess; partition it and correlate it to the drawn schematic macros, then lay it
-out"; schematic is master). This file is phase 1 only; nothing in the layout changed.
+out"; schematic is master). This file is phase 1 only; nothing in the layout changed. Items of the amended task (`eec51b5e`): 1 and 2 = sections 1
+and 2, 3 = section 3, 4 (MOSFET primitive inventory) = section 7, 5 (primitive-to-schematic map) = section 6 and
+`PRIM_SHEET_MAP.md`; the owner's decisions are in section 4.
 
 Sources. Sheets: `migration` @ `847e50f6`, netlisted with xschem by g2-slot's own helper (`scripts/g2slot/xs.py`,
 the sheets' rc `macros/slot_16/schematic/xschem/xschemrc`): `oa_core_pd`, `bias_dist_pd`, `bg_core_pd`,
@@ -204,7 +206,7 @@ Ports (sheet = s16_core net): `vdd`, `vss`, `vpg` = `vpg_bg`, `vpc` = `vpc_bg`, 
 | E | `pmos_oa_cascodes` | POC0 (bias_dist_pd), POC1 (bias_dist_pd), POC2 (bias_dist_pd), P8C (oa_core_pd), P0C (oa_core_pd), P2C (oa_core_pd) | 2: bias_dist_pd, oa_core_pd |
 | F | `pmos_slot_switches` | PS0 (bias_dist_pd), PS1 (bias_dist_pd), PS2 (bias_dist_pd), SVPG (oa_core_pd), SPG (bg_core_pd), TSP (bias_dist_pd), SPU (bias_dist_pd) | 3: bg_core_pd, bias_dist_pd, oa_core_pd |
 
-## 3. Proposed hierarchy (phase 2)
+## 3. Proposed hierarchy (the phase 3 blocks)
 
 ### 3.1 Cells
 
@@ -260,6 +262,10 @@ away, `pmos_bg_cascodes` would hold PBC / PAC only. That needs to be settled bef
 Per-sheet cells give two arrays and two rows; placed abutting (the `oa_core_pd` array next to the PO array) the
 distance is a few um [I]. Recommendation: split, abutted.
 
+**Decision 3, cross-sheet copies in the replica bias.** BT (`vcm_rb`) is a copy of BP (`bias_tree_rb`) and SF
+(`vref_s2d_rb`) a copy of NI (`bias_tree_rb`); today each pair shares one array. Per-sheet cells separate them
+(section 7.4). Recommendation: separate, placed next to each other.
+
 **Dummies the layout needs that no sheet has** (proposed connections; the owner decides whether they go on the
 sheets; until then each cell's LVS reference is "sheet + this list"):
 
@@ -280,11 +286,12 @@ sheets; until then each cell's LVS reference is "sheet + this list"):
 device connects there [V]. `bias_dist_pd`'s cascode nodes are unnamed (`net1` .. `net7`); names like `co0` / `cb0`
 would make the layout's net names follow the sheet (optional).
 
-## 5. Phase 2 outline (after acceptance)
+## 5. Phase 2 and 3 outline (after acceptance)
 
-1. One generator per cell (the L1 generators at their pinned commits, the same KLayout flow), reference netlist =
-   xschem netlist of the sheet (+ section 4); per cell: KLayout DRC 0, KLayout LVS match, Magic DRC 0, netgen match,
-   one negative test (a changed device must fail).
+1. Phase 2 (L1 sessions): the new primitive cells of section 7.4, each KLayout DRC 0, LVS against its own netlist,
+   Magic DRC 0. Phase 3 (here): one block per sheet built only from those primitives plus routing (no flat
+   generator), reference netlist = xschem netlist of the sheet (+ section 4); per block: KLayout DRC 0, KLayout LVS
+   match, Magic DRC 0, netgen match, one negative test (a changed device must fail).
 2. `s16_core` assembled from the cells (placement of 3.2, Metal3 wiring, Metal4 shield as now); `slot_16` rebuilt;
    slot-level LVS against the `slot_16` sheet's netlist; box check; `lvs_equiv_all.sh` updated.
 3. The old flat cell stays in git history and on the branch until the new block is accepted. If decision 1 is (a),
@@ -297,3 +304,87 @@ xschem x / y, finger / row / slot index inside the primitive), and one annotated
 (`render/<sheet>_prims.svg` / `.png`, xschem export, every MOSFET boxed and labelled with its primitive), with the
 primitive dummies that have no sheet instance listed under each image. Sheets netlisted again on `migration` @
 `eec51b5e`: 13 sheets, 0 mismatches [V].
+
+## 7. MOSFET primitive inventory (task item 4)
+
+The owner's amendment (2026-12-03): the blocks are re-laid out from MOSFET primitives, one block per sheet, built
+only from primitives plus routing. So no primitive should hold devices of two sheets any more (section 2.9 lists
+the seven that do now). Sizes are the sheets' (W / L in um, nf; m = 1 everywhere, the vector instances MDT[1:0]
+and MDM[1:0] are two devices each) [V, section 2]. "Fits" means the existing cell holds exactly that group of this
+sheet and nothing else. Existing cells: `macros/nmos_primitives` (l1-nmos-arrays, `2686c53`; `69808bb` adds the
+stacked `bg_npair_slot`), `macros/l1_pmos_primitives` (l1-pmos-arrays, `ff6264e`; `3225e7f6` is unfinished work on
+hold), `macros/passives` (`a242703`), and my `l2s_*` cells made with those generators. The owner's request for
+`s16_bg` (2026-12-02, "transistors side by side, with abutted gates") is noted per group where devices share a gate
+(column "shared gate"): those can be one stack on common poly fingers (l1-nmos-arrays' `stack_array.py`, the
+unfinished PMOS counterpart in `3225e7f6`).
+
+### 7.1 oa_core_pd (17 devices)
+
+| group | devices (W / L / nf) | nets | matching, abutment | shared gate | existing cell | verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| PMOS mirror | P0 4/4/1 (diode), P2 8/4/2, P8 32/4/8: 11 units of 4/4 | G `vpg`, S `vdd`, D `vpg` / `c2` / `c8` | ratio 1 : 2 : 8, common centroid, end dummies | yes (`vpg`) | `pmos_oa_mirror` holds them with PO0..2 of `bias_dist_pd` | **new cell**: `mirror_array` with P0, P2, P8 only (2 rows of 6 pair slots; P0's partner finger an off dummy as now) |
+| PMOS cascodes | P0C 1/1/1 (diode), P2C 2/1/1, P8C 8/1/2 | G `vpc`, S `vpg` / `c2` / `c8`, D `vpc` / `vbr` / `vnc` | same orientation, row | yes (`vpc`) | `pmos_oa_cascodes` holds them with POC0..2 | **new cell**: `device_row` P0C, P8C, P2C |
+| NMOS pair | M10 90/2/18, M11 45/2/9 (diode) | G `vnc`; S `vres` / `vss`; D `d10` / `vnc` | ratio 2 : 1 interdigitated (ABA), end dummies | yes (`vnc`) | `oa_npair_slot` (+ DNPR) | **fits** |
+| NMOS triode pair | MCS 2/17.5/2 (diode), MCL 2/17.5/2 | G `vbr`; D `vbr` / `vres`; S `vss` | matched, common centroid (SLLS), end dummies | yes (`vbr`) | `oa_triode_slot` (+ DTRI) | **fits** |
+| small NMOS | MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | MC10 `vpc` `vbr` `d10`; MS2 `ks` `vbr` `vss`; MS3 `vpc` `ks` `vss`; SKS `ks` `en_b` `vss` | none; MS2 / SKS share both diffusions (`ks`, `vss`) | MC10 / MS2 (`vbr`) | `oa_nsmall_slot` | **fits** |
+| PMOS start-up and enable | MS1A 0.5/50, MS1B 0.5/50 (series, gate `en_b`), SVPG 1/1 (gate `en`) | `vdd` - `ms1` - `ks`; SVPG `vpg` - `vdd` | none; one n-well on `vdd` | MS1A / MS1B (`en_b`) | `l2s_su_oa` (MS1A / MS1B), SVPG in `pmos_slot_switches` (three sheets) | **new cell**: `switch_row` MS1A, MS1B, SVPG (replaces `l2s_su_oa`) |
+| dummies (not on the sheet) | mirror row ends, P0 partner, pair and triode row ends | section 4 | | | in the cells above | owner's list, section 4 |
+
+### 7.2 bias_dist_pd (20 devices)
+
+| group | devices (W / L / nf) | nets | matching, abutment | shared gate | existing cell | verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| OA leg mirror | PO0, PO1, PO2: 80/4/20 each (60 units of 4/4) | G `vpg_oa`, S `vdd`, D `net1` / `net3` / `net5` | equal legs, common centroid; must copy P0 of `oa_core_pd` (decision 2) | yes (`vpg_oa`) | `pmos_oa_mirror` (with P0 / P2 / P8) | **new cell**: `mirror_array` PO0..2 (3 rows x 10 pair slots, end dummies) |
+| OA leg cascodes | POC0..2: 20/1/5 each | G `vpc_oa`, S `net1/3/5`, D `d0` / `d1` / `d2` | equal, row | yes (`vpc_oa`) | `pmos_oa_cascodes` (with P0C / P2C / P8C) | **new cell**: `device_row` POC0..2 |
+| BG leg mirror | PB0, PB1, PB2, PBV: 24/4/4 each | G `vpg_bg`, S `vdd`, D `net2/4/6/7` | equal, common centroid; copy PB of `bg_core_pd` (decision 1) | yes (`vpg_bg`) | `pmos_bg_mirror` (with PA / PB, `s16_bg`) | **new cell** (decision 1 a): `mirror_array` PB0..2, PBV (2 rows x 4 pair slots, 6 um fingers) |
+| BG leg cascodes | PBC0..2: 12/1/2 (gate `vpcl`); PBCV 12/1/2 (gate `vpc_bg`) | S `net2/4/6/7`, D `d0..2` / `ivcm` | equal, row | PBC0..2 (`vpcl`); PBCV shares `vpc_bg` with `bg_core_pd`'s PBC / PAC, not with these | `pmos_bg_leg_cascodes` (PBC0..2, fits); PBCV in `pmos_bg_cascodes` (with PBC / PAC) | **fits** for PBC0..2 (or its stacked version); **new cell** for PBCV alone, or one `device_row` PBC0..2 + PBCV (two gate nets, so not one abutted-gate stack) |
+| output switches | PS0, PS1, PS2: 4/1/1 | G `en0_b` / `en1_b` / `en2_b`, S `d0..2`, D `iout0..2` | none | no (three gate pins, one net at the block level) | `pmos_slot_switches` (three sheets) | **new cell**: `switch_row` PS0..2, TSP, SPU |
+| select | TSN (NMOS) 1/1; TSP, SPU (PMOS) 1/1 | TSN / TSP `vpc_bg` - `vpcl`, gates `selbg` / `selbg_b`; SPU `vpcl` - `vdd`, gate `selbg` | none | TSN / SPU (`selbg`, different types) | TSN: `l2s_tsn` (fits); TSP, SPU: in `pmos_slot_switches` | TSN **fits**; TSP, SPU go in the new switch row above |
+| dummies (not on the sheet) | mirror row ends | `vdd` | | | | owner's list, section 4 |
+
+### 7.3 pad_ref_rb sub-sheets
+
+| sheet | group | devices (W / L / nf) | nets | matching, abutment | shared gate | existing cell | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| bias_tree_rb | NMOS mirror | NI 6/6/5 (diode), NBP 2.4/6/2; dummies MDTN6 2/6, MDTN7 2.4/6 | G `ni`, S `vss`, D `ni` / `vbp`; dummies D = S = `vss` | ratio 5 : 2, interdigitated, the sheet's two dummies | yes (`ni`) | `nmirror_rb_slot` (with SF of `vref_s2d_rb`; dummy W 2.4 only) | **new cell**: finger row NI, NBP + MDTN6, MDTN7 as on the sheet |
+| bias_tree_rb | PMOS mirror | BP 8/4 (diode), PBNC 8/4; dummy MDPBN 8/4 | G `vbp`, S `vdd`, D `vbp` / `vbnc`; MDPBN D = S = `vdd` | equal, common centroid; BT of `vcm_rb` copies BP (cross-sheet) | yes (`vbp`) | `pmos_rb_tails` (with BT of `vcm_rb`) | **new cell**: `tail_row` BP, PBNC, MDPBN |
+| bias_tree_rb | NMOS diode | BNC 1/15 | `vbnc` diode to `vss` | none | - | in `nfold_rb_slot` (with F of `vref_s2d_rb`) | **new cell**: one strip (with TGN / TDN below) |
+| bias_tree_rb | switches | TGN (N) 1/1 gate `en`, TDN (N) 1/1 gate `en_b`; TGP (P) 1/1 gate `en_b` | TGN / TGP `iref` - `ni`, TDN `ni` - `vss` | none | TDN / TGP (`en_b`, different types) | TGN / TDN in `nsw_rb_slot` (three sheets); TGP `l2s_tgp` (fits) | **new cell**: NMOS strips TGN, TDN, BNC; TGP **fits** |
+| vcm_rb | PMOS tail | BT 20/4/2; dummies MDT[1:0] 10/4 each | G `vbp`, S `vdd`, D `bt`; MDT D = S = `vdd` | BT copies BP (cross-sheet); dummies at its ends | yes (`vbp`) | in `pmos_rb_tails` (with BP / PBNC) | **new cell**: `tail_row` MDT0, BT, MDT1 |
+| vcm_rb | PMOS pair | BA, BB: 20/1/2 each (BB diode), bulk = `bt` | G `ivcm` / `vcm`, S `bt`, D `bd` / `vcm` | matched pair in their own well (`bt`) | no | `pmos_rb_tubs` | **fits** |
+| vcm_rb | NMOS mirror | BD 6/6/4 (diode), BM 6/6/4; dummies MDM[1:0] 2/6 each | G `bd`, S `vss`, D `bd` / `vcm` | equal, ABBA, the sheet's two dummies | yes (`bd`) | `nmirror_bd_slot` (dummies one W 3 in all) | **fits except the dummies**: regenerate with MDM as 2 x W 2 |
+| vcm_rb | switch | SPD (N) 1/1 gate `en_b` | `vcm` - `vss` | none | - | in `nsw_rb_slot` (three sheets) | **new cell** (one strip), or a strip at the end of the BD / BM row |
+| vcm_rb | MOS capacitor | CB 12 x 12 `cap_nmos_06v0_b` | `vcm` - `vss` | - | - | `capb_cb` (passives) | **fits** |
+| vref_s2d_rb | NMOS follower | F 40/2/4 | G `vbnc`, D `vdd`, S `vref` | end dummies (DFLD, owner's list) | - | in `nfold_rb_slot` (with BNC) | **new cell**: finger row F |
+| vref_s2d_rb | NMOS sink | SF 2/6/2 | G `ni`, S `vss`, D `vref` | copies NI of `bias_tree_rb` (cross-sheet) | `ni` (with NI / NBP, other sheet) | in `nmirror_rb_slot` | **new cell**: strip, with F and SPD in one `vref_s2d_rb` cell |
+| vref_s2d_rb | switch | SPD (N) 1/1 gate `en_b` | `vref` - `vss` | none | - | in `nsw_rb_slot` | in the new `vref_s2d_rb` cell |
+| bypass_rb | MOS capacitors | CBM 24 x 24, CBR 36 x 36 | `vcm` / `vref` - `vss` | - | - | `capb_vcm`, `capb_vref` (passives) | **fit** |
+
+### 7.4 New cells needed (phase 2), by session
+
+| session | new cell (name proposed) | sheet | contents | generator |
+| --- | --- | --- | --- | --- |
+| l1-pmos-arrays | `pmos_oa_core_mirror` | oa_core_pd | P0, P2, P8 (11 units 4/4) + end dummies + P0 partner | `mirror_array` |
+| l1-pmos-arrays | `pmos_oa_core_cascodes` | oa_core_pd | P0C, P8C, P2C | `device_row` |
+| l1-pmos-arrays | `pmos_oa_core_misc` | oa_core_pd | MS1A, MS1B (0.5/50), SVPG | `switch_row` |
+| l1-pmos-arrays | `pmos_dist_oa_mirror` | bias_dist_pd | PO0..2 (60 units 4/4) + end dummies | `mirror_array` |
+| l1-pmos-arrays | `pmos_dist_oa_cascodes` | bias_dist_pd | POC0..2 | `device_row` |
+| l1-pmos-arrays | `pmos_dist_bg_mirror` | bias_dist_pd | PB0..2, PBV (decision 1 a) + end dummies | `mirror_array` |
+| l1-pmos-arrays | `pmos_dist_bg_cascodes` | bias_dist_pd | PBC0..2, PBCV (or PBC0..2 stays `pmos_bg_leg_cascodes` and PBCV alone) | `device_row` |
+| l1-pmos-arrays | `pmos_dist_switches` | bias_dist_pd | PS0..2, TSP, SPU | `switch_row` |
+| l1-pmos-arrays | `pmos_tree_mirror` | bias_tree_rb | BP, PBNC, MDPBN | `tail_row` |
+| l1-pmos-arrays | `pmos_vcm_tail` | vcm_rb | MDT0, BT, MDT1 | `tail_row` |
+| l1-nmos-arrays | `nmirror_tree_rb` | bias_tree_rb | NI, NBP, MDTN6, MDTN7 | finger row |
+| l1-nmos-arrays | `nsw_tree_rb` | bias_tree_rb | TGN, TDN, BNC (strips) | strips |
+| l1-nmos-arrays | `nmirror_bd_slot` (regenerated) | vcm_rb | BD, BM, MDM[1:0] as 2 x W 2 | `nmirror` |
+| l1-nmos-arrays | `nsw_vcm_rb` | vcm_rb | SPD (one strip; or appended to the BD / BM row) | strips |
+| l1-nmos-arrays | `nfold_vref_rb` | vref_s2d_rb | F (finger row, end dummies), SF, SPD (strips) | finger row + strips |
+
+Unchanged and reused as they are: `oa_npair_slot`, `oa_triode_slot`, `oa_nsmall_slot`, `l2s_tsn`, `l2s_tgp`, `pmos_rb_tubs`,
+`capb_cb`, `capb_vcm`, `capb_vref`, `l2s_rvcm` (resistor), and `pmos_bg_leg_cascodes` if PBCV gets its own cell.
+Retired once the blocks are rebuilt: `pmos_oa_mirror`, `pmos_oa_cascodes`, `pmos_slot_switches`, `pmos_rb_tails`,
+`nmirror_rb_slot`, `nfold_rb_slot`, `nsw_rb_slot`, `l2s_su_oa` (all mix sheets). Two cross-sheet copies lose their
+shared array this way: BT (`vcm_rb`) copies BP (`bias_tree_rb`), and SF (`vref_s2d_rb`) copies NI
+(`bias_tree_rb`). Both are bias currents of the replica, where a gradient between neighbouring cells counts little
+next to the devices' random mismatch [I]. They are added to the owner's decisions (decision 3: keep these two
+pairs per sheet, as proposed, or in one shared cell).
