@@ -192,3 +192,12 @@ p+ ring is the substrate tie only, so the stretto stage can share it with the ne
 4. End dummies on gate lines take the gate net (section 4).
 5. Metal1 to Metal3 only, no Metal4 shield; the art is no constraint (owner, migration f381e89e;
    `S16_CORE_PARTITION.md` 5.1, with the open question of the wrapper's Metal5 supply pins).
+6. Compactness is the main layout goal outside the pads (owner, migration 7d7948c7: "Outside the pad, the
+   constraint for layout is mostly compactness, and for current bias and voltage replica bias, try to stick to
+   metals 1 and 2, metal 3 if necessary is ok").
+7. The current bias (`oa_core_pd`, `bias_dist_pd`, `bg_core_pd`) and the voltage replica bias (`bias_tree_rb`,
+   `vcm_rb`, `vref_s2d_rb`, `bypass_rb`) are routed in Metal1 / Metal2. Each Metal3 segment is listed with where
+   and why in the block's results. Metal3 elsewhere (pads to the core, control row) stays within rule 5.
+8. LU.7 shortfalls of cells (`l2s_n_w10l1` 1.9 %, l1-pmos-arrays' `pmos_oa_mirror` 2.3 %) are not fixed in
+   the cells (no second ring row). `lu_check.py` runs on the flattened assembled block, which counts the taps
+   the neighbours share, and its LU.3 / LU.4 / LU.7 values per well are reported with the block.
