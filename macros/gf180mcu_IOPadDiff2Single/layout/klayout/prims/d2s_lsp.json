@@ -338,5 +338,6 @@
   "E": true,
   "W": true
  },
- "tap_strips": []
+ "tap_strips": [],
+ "merged_channels": {}
 }
