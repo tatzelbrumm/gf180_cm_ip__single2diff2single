@@ -860,3 +860,12 @@ Clean worktree @ aaab30c9, `cd macros/gf180_cm_io; python3 -I scripts/make_harne
 exit 0; lef, mag, spice, verilog identical to the commit; the four top-cell gds flat XOR 0 against the commit. Old
 (a1e5727e) vs new: 36/10 only, asig_in / _w4_4 3 boxes at y 348.705, asig_out / _w4_4 8 boxes at y 348.795 (the
 orphan boxes of 36276de7); all other layers 0. Only macros/gf180_cm_io/harness/ changed. **ACCEPTED, merged** (4fab7e04).
+
+## g2-slot 4ddc8bfa / b05fcece (crit3 after the input pad split), 2026-12-03 11:00 UTC
+
+Clean worktree @ 4ddc8bfa, my own parallel driver over `crit3.deck()` / `simlib.run_deck()` in crit3's loop order
+(G2_TIMEOUT=3000, G2_JOBS=4, 31.5 min): text and json identical to `results/slot_modes_split/crit3_split.txt` / `.json`
+(72 / 72). b05fcece adds g2-slot's driver `scripts/g2slot/crit3_par.py` (no result change). Reported: new core-edge nets
+vbp0 / x0 / y0 draw about 0 mA with the slot unpowered (old pins 0.4-4.6 mA); vbp0 forced to -0.5 V with the slot
+powered pulls 2.9 mA from vdd_5v0 (fault case only, no change proposed); worst case unchanged, about 4.6 mA (slot
+unpowered, pad net at 5.5 V). **ACCEPTED, merged** (c32b4f8a). ramp_glitch d38f5862 and devv b9433f86 pending.
