@@ -6,8 +6,9 @@ parts joined by the seven core-edge nets (en_hvd en_bd vfb dabp a dabn b). Asked
 split; the deck (g1-test-decks) runs the full enable_3v3 / enable_5v0 parameters on d2s_sys later.
 
 Bench = the deck's tb_enable (head_d2s.inc): en_3v3 edge at 1 us (5 ns), vd = 0, vref = 1.0 V, 1 kOhm to vref || 100 pF,
-iref 5 uA. Netlists: the split (netlist/source as sim_split.py arranges it: d2s_sys as the 11-pin cell, the slot and pad
-sides of each core-edge net joined by 1 mOhm) and the unsplit (netlist/source/unsplit/), both with CMA / CMB as linear
+iref 5 uA. Netlists: the split (netlist/source as sim_split.py arranges it, d2s_sys as the 11-pin cell, each core-edge
+signal ONE net as in d2s_sys: with sim_split_cut's 1 mOhm links the enable glitch moved by up to 53 mV although
+nothing physical changes; one net reproduces the unsplit glitch, RUNLOG 2026-12-03) and the unsplit (netlist/source/unsplit/), both with CMA / CMB as linear
 capacitors (the deck's 'linc' workaround: ngspice cannot step the disabled-state transient with cap_nmos_06v0_b; values
 from verification/sim/results/cmiller.json). Measured after the edge: pad - vref max / min, t_settle (last exit from
 the 1 mV band around the final value), I(DVDD) at the end, the OP-gate node a before the edge and its minimum in the
@@ -43,7 +44,7 @@ def linc(path):
 
 
 def folders():
-    sp = sim_split.folder()
+    sp = sim_split.folder(links=False)   # one net per core-edge signal, as in d2s_sys
     linc(os.path.join(sp, S.TOPFILE))
     us = tempfile.mkdtemp(prefix='unsplit_linc_')
     for f in os.listdir(SRC0):
@@ -93,18 +94,26 @@ meas tran iio_end find iio at={tstop * 0.999}
 
 
 def run(args):
+    """One transient; if it gives no result (the disabled-state initial op can fail gmin and source stepping, and the
+    transient then stalls before the edge), once more with itl1 = itl2 = 500 (as the deck's tb_drive); marked 'retry'."""
     name, src, mos, temp, vdd, up = args
-    d = tempfile.mkdtemp(prefix='ens_', dir=S.RUNROOT if os.path.isdir(S.RUNROOT) else None)
-    open(os.path.join(d, '.spiceinit'), 'w').write(S.SPICEINIT)
-    open(os.path.join(d, 'deck.spice'), 'w').write(deck(src, mos, temp, vdd, up))
-    try:
-        r = subprocess.run(['ngspice', '-b', 'deck.spice'], cwd=d, capture_output=True, text=True, timeout=1500)
-        out = r.stdout + r.stderr
-    except subprocess.TimeoutExpired:
-        out = 'TIMEOUT'
-    open(os.path.join(d, 'ngspice.log'), 'w').write(out)
-    v = {k.lower(): float(x) for k, x in re.findall(r'^(\w+)\s*=\s*([-+\d.eE]+)', out, re.M)}
-    v['dir'] = d
+    for retry in (False, True):
+        d = tempfile.mkdtemp(prefix='ens_', dir=S.RUNROOT if os.path.isdir(S.RUNROOT) else None)
+        open(os.path.join(d, '.spiceinit'), 'w').write(S.SPICEINIT)
+        dk = deck(src, mos, temp, vdd, up)
+        if retry:
+            dk = dk.replace('.options savecurrents method=gear reltol=1e-4', '.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500')
+        open(os.path.join(d, 'deck.spice'), 'w').write(dk)
+        try:
+            r = subprocess.run(['ngspice', '-b', 'deck.spice'], cwd=d, capture_output=True, text=True, timeout=1500)
+            out = r.stdout + r.stderr
+        except subprocess.TimeoutExpired:
+            out = 'TIMEOUT'
+        open(os.path.join(d, 'ngspice.log'), 'w').write(out)
+        v = {k.lower(): float(x) for k, x in re.findall(r'^(\w+)\s*=\s*([-+\d.eE]+)', out, re.M)}
+        v['dir'], v['retry'] = d, retry
+        if 'tset' in v:
+            break
     return v
 
 
@@ -129,10 +138,11 @@ def main():
         for c, r in zip(cases, res):
             if c[5] != up:
                 continue
-            L.append(f'| {c[4]} | {c[2]} | {c[3]} | {c[0]} | {f(r, "tset", 1e6)} | {f(r, "gmax", 1e3, 1)} | {f(r, "gmin", 1e3, 1)} | '
+            L.append(f'| {c[4]} | {c[2]} | {c[3]} | {c[0]}{" (retry)" if r.get("retry") else ""} | {f(r, "tset", 1e6)} | {f(r, "gmax", 1e3, 1)} | {f(r, "gmin", 1e3, 1)} | '
                      f'{f(r, "e_end", 1e3)} | {f(r, "iio_end", 1e6, 1)} | {f(r, "a_pre", 1, 3)} | {f(r, "a_min", 1, 3)} |')
         L.append('')
     bad = [c for c, r in zip(cases, res) if 'tset' not in r]
+    L.append('(retry) = the first run gave no result (disabled-state initial op failed, transient stalled before the edge); rerun with itl1 = itl2 = 500.')
     L.append(f'Runs without a result: {len(bad)}' + ('' if not bad else ': ' + '; '.join(f'{c[0]} {c[2]} {c[3]} C {c[4]} V {"up" if c[5] else "down"}' for c in bad)))
     open(OUT, 'w').write('\n'.join(L) + '\n')
     print('\n'.join(L))
