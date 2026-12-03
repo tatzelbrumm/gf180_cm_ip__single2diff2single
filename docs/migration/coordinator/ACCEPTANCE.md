@@ -899,3 +899,13 @@ only in the retired flat build. Checked in a clean worktree @ 618f9d01: only l2-
 deletion of the retired macros/s16_ctrl/layout/klayout/s16_ctrl.gds; slot_16.gds, s16_ctrl.gds, s16_ls5.gds identical;
 `import p3slot, p3slotroute, p3block, p3prims, p3report, p3slotcells` ok without loading slot16_top;
 `python3 slot16_top.py` exits 1 with the retirement message. **ACCEPTED, merged** (7370af22).
+
+## l1-logic-macros e67fee05 (lvlshift_up, level_shift_5v fail-safe rerun; delivered 2 Dec 13:15), 2026-12-03 11:45 UTC
+
+Delivered 2 Dec 13:15 and not reviewed by the coordinator until now (missed). Clean worktree @ e67fee05:
+`run_levelshift.py` (lvlshift_up, 7.5 min) and `level_shift_5v/.../run_levelshift.py failsafe` (6.8 min): all result files
+(md, csv) identical to the commit. `make magic-drc klayout-drc magic-lvs klayout-lvs CELL=lvlshift_up_glue`: Magic DRC
+COUNT 0, KLayout DRC no errors, Magic/netgen LVS OK, KLayout LVS "Netlists match"; regenerated netlists differ only in
+paths / net numbering. Reported: lvlshift_up powers up low with slot 3.3 V off, latches high if switched off while high
+(30/30); level_shift_5v powers up high (30/30). Not used in slot_16 (s16_ls5 uses level_shift_5v; no keepers, owner 3 Dec).
+Changes only in macros/glue and docs/migration/l1-logic-macros. **ACCEPTED, merged** (0678f878).
