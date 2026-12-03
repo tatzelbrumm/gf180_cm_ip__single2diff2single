@@ -531,3 +531,38 @@ Every row: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen ma
 | bypass_rb (capb_vref + capb_vcm, a242703) | 79.18 x 46.27 | no MOS, nothing to check | 7 shapes |
 
 **ACCEPTED**. bias_dist_pd is rebuilt next with the fddad169 mirrors and this PBCV.
+
+## l1-nmos-arrays: one S/D channel for facing rows (owner remark on nsink_s2d_pad), 2026-12-03 04:10 UTC
+
+`claude/l1-nmos-arrays` @ 20604d0c. Rerun `run_nmos.py all --out <tmp>` (USER=root, PDK=gf180mcuD): rc 0, all 22 cells
+PASS (KLayout DRC, KLayout LVS, Magic DRC, netgen, negative test). XOR 0 against the commit for the 8 changed cells.
+
+| Cell | W x H um before | after | LU.3 um | LU.7 |
+| --- | --- | --- | --- | --- |
+| nsink_d2s_pad | 58.46 x 27.89 | 58.46 x 24.91 | 7.12 | 3.2 % |
+| nsink_s2d_pad | 62.18 x 40.57 | 62.18 x 35.79 | 6.32 | 3.4 % |
+| nsink_s2d_narrow | 41.66 x 68.18 | 41.66 x 64.10 | 5.43 | 3.5 % |
+| nsink_s2d_el | 33.86 x 98.49 | 33.86 x 88.45 | 8.48 | 3.2 % |
+| nmirror_tree_pad | 59.24 x 28.26 | 59.24 x 27.16 | 12.78 | 6.4 % |
+| nmirror_tree_s2d_pad | 31.28 x 25.71 | 30.50 x 22.61 | 10.43 | 6.3 % |
+| nen_s2d_pad | 31.26 x 15.61 | 30.48 x 14.51 | 2.84 | 16.2 % |
+| nmisc_d2s_pad | 59.38 x 25.41 | 58.60 x 24.31 | 10.02 | 20.6 % |
+
+**ACCEPTED**. nmirror_rb_slot retired (files kept, `macros/nmos_primitives/RETIRED.md`). Pins per net before / after:
+`macros/nmos_primitives/verification/MERGED_PINS.txt`; users l2-input-pad and l2-output-pad re-place the cells.
+
+## g2-slot: NMOS sheet dummies, block testbench limits, pad_ref_rb deck 35 / 46 uA, 2026-12-03 04:10 UTC
+
+`claude/g2-slot` @ fd5d2c48. Rerun: `scripts/g2slot/check_sheets.py` (13 sheets, 0 mismatches); all 11
+`macros/<block>/testbenches/xschem/run_<block>_tb.py --corners all`: rc 0, no FAIL row (CT-P1 <= 10 kOhm: 0.67 .. 5.98
+kOhm; LS-P1 0.2 .. 0.8: 0.283 .. 0.483; PRB-R1 9.6 .. 12.7 uA: 10.68 .. 11.56 uA);
+`scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4`:
+49 pass, 0 fail. **ACCEPTED**. Layout blocks are LVS-checked against these sheets from now on (l2-slot told).
+
+## g2-input-pad: split into pad part, s2d_slot, s2d_sys (owner: input pair in the 75 um pad), 2026-12-03 04:10 UTC
+
+`claude/g2-input-pad` @ 98cbd21c, in `macros/gf180mcu_IOPadSingle2Diff/`: `python3 -I scripts/check_split.py` and
+`--sheet`: PASS, 89 devices, 59 nets, 0 mismatches against the unsplit amplifier; `check_xschem.py` 10 of 10 sheets
+match; `--unsplit` 1 of 1. Negative test (XTPN drain and source swapped in `s2d_slot.spice`): mismatches reported.
+**ACCEPTED**. Not merged yet: the acceptance deck's `--model design` still netlists `gf180mcu_IOPadSingle2Diff.sch`,
+now the pad part alone; merge after g1-test-decks switches that DUT to `s2d_sys`.
