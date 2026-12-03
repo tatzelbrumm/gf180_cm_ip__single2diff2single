@@ -7,7 +7,7 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 2.99,
+   "y": 21.17,
    "width": 0.5
   },
   {
@@ -15,8 +15,8 @@
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 113.48,
-   "y": 2.99,
+   "x": 13.06,
+   "y": 21.17,
    "width": 0.5
   },
   {
@@ -25,7 +25,7 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 2.09,
+   "y": 22.07,
    "width": 0.5
   },
   {
@@ -33,33 +33,15 @@
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 113.48,
-   "y": 2.09,
-   "width": 0.5
-  },
-  {
-   "net": "vbr",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 5.44,
-   "width": 0.5
-  },
-  {
-   "net": "vbr",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 113.48,
-   "y": 5.44,
+   "x": 13.06,
+   "y": 22.07,
    "width": 0.5
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "S",
-   "x": 56.81,
+   "x": 6.6,
    "y": 0.82,
    "width": 0.84
   },
@@ -67,8 +49,8 @@
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "N",
-   "x": 56.81,
-   "y": 6.71,
+   "x": 6.6,
+   "y": 23.34,
    "width": 0.84
   },
   {
@@ -76,15 +58,15 @@
    "layer": "Metal1 ring",
    "side": "W",
    "x": 0.82,
-   "y": 3.765,
+   "y": 12.08,
    "width": 0.84
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "E",
-   "x": 112.8,
-   "y": 3.765,
+   "x": 12.38,
+   "y": 12.08,
    "width": 0.84
   }
  ],
@@ -92,92 +74,101 @@
   {
    "row": 0,
    "g": "vbr",
-   "a": "vbr",
-   "b": "vbr",
-   "x": 11.07,
+   "a": "vss",
+   "b": "vss",
+   "x": 3.1,
+   "y": 11.29,
    "w": 1.0,
-   "l": 17.5
+   "l": 17.5,
+   "dev": "dummy"
   },
   {
    "row": 0,
    "g": "vbr",
-   "a": "vbr",
-   "b": "vss",
-   "x": 29.17,
+   "a": "vss",
+   "b": "vbr",
+   "x": 4.5,
+   "y": 11.29,
    "w": 1.0,
-   "l": 17.5
+   "l": 17.5,
+   "dev": "MCS"
   },
   {
    "row": 0,
    "g": "vbr",
    "a": "vss",
    "b": "vres",
-   "x": 47.27,
+   "x": 5.9,
+   "y": 11.29,
    "w": 1.0,
-   "l": 17.5
+   "l": 17.5,
+   "dev": "MCL"
   },
   {
    "row": 0,
    "g": "vbr",
-   "a": "vres",
-   "b": "vss",
-   "x": 65.37,
+   "a": "vss",
+   "b": "vres",
+   "x": 7.3,
+   "y": 11.29,
    "w": 1.0,
-   "l": 17.5
+   "l": 17.5,
+   "dev": "MCL"
   },
   {
    "row": 0,
    "g": "vbr",
    "a": "vss",
    "b": "vbr",
-   "x": 83.47,
+   "x": 8.7,
+   "y": 11.29,
    "w": 1.0,
-   "l": 17.5
+   "l": 17.5,
+   "dev": "MCS"
   },
   {
    "row": 0,
    "g": "vbr",
-   "a": "vbr",
-   "b": "vbr",
-   "x": 101.57,
+   "a": "vss",
+   "b": "vss",
+   "x": 10.1,
+   "y": 11.29,
    "w": 1.0,
-   "l": 17.5
+   "l": 17.5,
+   "dev": "dummy"
   }
  ],
  "rows": [
   {
    "row": 0,
-   "orient": "up",
+   "orient": "up, gate vbr",
    "comp_y": [
-    3.86,
-    4.86
+    0.22,
+    18.68
+   ],
+   "comp_x": [
+    0.76,
+    8.76
    ],
    "sd_buses": {
-    "vbr": 2.99,
-    "vres": 2.09
+    "vres": 20.23
    },
    "gate_buses": {
-    "vbr": 5.44
+    "vbr": 19.33
    },
-   "length": 108.96,
-   "comp_x": [
-    1.84,
-    110.8
-   ]
+   "length": 9.52
   }
  ],
  "outline": [
-  0.0,
-  0.0,
-  113.62,
-  7.53
+  0,
+  0,
+  13.2,
+  24.16
  ],
- "width": 113.62,
- "height": 7.53,
- "area": 855.56,
- "straps": [
-  "vbr"
- ],
+ "width": 13.2,
+ "height": 24.16,
+ "area": 318.91,
+ "straps": [],
  "w": 1.0,
  "l": 17.5,
  "model": "nfet_06v0",
@@ -188,45 +179,32 @@
   "E": true,
   "W": true
  },
+ "abutment": [
+  {
+   "line": 0,
+   "gate": "vbr",
+   "l": 17.5,
+   "islands": 6
+  }
+ ],
  "meta": {
-  "kind": "segment",
+  "kind": "gate lines",
   "pattern": [
-   "*SLLS*"
-  ],
-  "legend": {
-   "MCS": "S",
-   "MCL": "L"
-  },
-  "devices": {
-   "S": {
-    "s": "vss",
-    "d": "vbr",
-    "g": "vbr"
-   },
-   "L": {
-    "s": "vss",
-    "d": "vres",
-    "g": "vbr"
-   }
-  },
-  "dummy_gate": "vbr",
-  "end_dummies": 1
+   "*  MCS MCL MCL MCS  *"
+  ]
  },
  "centroids": {
-  "vbr vbr vbr": {
-   "fingers": 2,
-   "dx_um": -0.0,
-   "drow": 0.0
-  },
-  "vbr vbr vss": {
+  "MCL": {
    "fingers": 2,
    "dx_um": 0.0,
-   "drow": 0.0
+   "dy_um": 0.0,
+   "drow": 0
   },
-  "vres vbr vss": {
+  "MCS": {
    "fingers": 2,
    "dx_um": 0.0,
-   "drow": 0.0
+   "dy_um": 0.0,
+   "drow": 0
   }
  }
 }
