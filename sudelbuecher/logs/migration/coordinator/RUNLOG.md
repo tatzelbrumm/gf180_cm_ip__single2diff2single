@@ -359,3 +359,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - All sessions stopped at the shared usage limit at 07:16; reruns had completed. g2-slot and l2-input-pad told to continue.
 - Accepted: l2-input-pad e28c3c62 (s2d_slot 112 x 133), g1-test-decks a2f967c2 (conditional op retry, 77/6/0), l2-slot 3f5dbfdc (slot_16 re-routed). Merged: bc87c28a (0662d4b9), a2f967c2 (2887266e); acceptance 535c29db.
 - Held: g2-slot (patch 1e44b227 applied, slot_modes report pending), then l2-slot 3f5dbfdc, then h-harness.
+
+### 2026-12-03 09:15 UTC — check-in
+
+- No blocked session; l2-slot's turn had failed at the usage limit (07:18), told its state, stands by.
+- g2-slot 2289080c (patch applied, slot_modes 14/14 identical to g1-test-decks): my slot_modes rerun running; merge on match, then l2-slot 3f5dbfdc, then h-harness go. crit3 / ramp_glitch / devv follow separately (2.5-4 h).
+- l2-input-pad: split-model deck comparison running.
