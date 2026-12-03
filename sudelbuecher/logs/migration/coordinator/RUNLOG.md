@@ -403,3 +403,20 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - STATUS decision point 12:00 written (ffecbeec): both pads DRC/LVS clean, no gutted fallback.
 - Split the output pad "for now" (11:45): l2-output-pad proposal and l2-slot position due 13:30; g2-output-pad, g1-test-decks, h-harness told.
 - Found: l1-logic-macros' lvlshift_up characterization of 2 Dec 13:15 never accepted; rerun running.
+
+### 2026-12-03 11:20 - 11:35 UTC (by commit times; the owner times quoted above are as given in chat)
+
+- l2-slot 618f9d01 (slot_16 re-routed): rerun clean, merged 7370af22, record a143794d.
+- l1-logic-macros e67fee05 (lvlshift_up characterization, unreviewed since 2 Dec): rerun identical, merged 0678f878, record c5d5048e. Apology sent to the session.
+- Frame crossings: owner "in case of conflict, replace existing frames with yours". g2-slot 1f80aa66: my check 0 crossings, idempotent, check_sheets 0.
+- g2-slot devv with the fixed devv.py: ff -40 (my rerun started 11:31 in acc_dv) and ss 125 (281261bb, 555 devices, none above its supply). Old devv files marked SUPERSEDED. SUMMARY line on the sequencing rule (6fe2325d).
+- Merge of g2-slot (frames + devv) held until my ff -40 rerun matches.
+- Next: 13:30 output pad split proposal (l2-output-pad), l2-slot position.
+
+### 2026-12-03 11:35 - 13:20 UTC
+
+- Owner: offsets tolerated (input ~11:40, output ~11:45), known deviations (LIMIT_CHANGES aa4f2061, f34e774f).
+- h-harness test build: frame Metal3 strips (s16_an[0] / [1], slot x 0.24..4.24) shorted the pad nets in the chip. Confirmed against Tim's wrapper. l2-slot 775ceee1 fixed it (rerun XOR 0, strips clear), merged a519931d. h-harness package rebuild (rerun XOR 0) merged 085c9753; test build rerun: 13/13 pins, no shared nets. OPERATING_LIMITS with today's decisions merged e4a50d8a.
+- Input range: owner found it too small; g2-input-pad / g2-slot estimated vcm-law (6-7 h) and vcm+vref (9-10 h); owner ~12:15 "keep today's design" (e9823d06). g1-test-decks deck at +-0.35 V and v_cm 1.12 V (rerun identical), merged eb286d50: 82/1/0; INL 4.31 mV at 3.0 V / -40 C (ss, res ss) added to the known limit.
+- devv ff -40 rerun identical (47 min), ss 125 default spot rerun identical; g2-slot merged 140ff016.
+- Output pad split rev 2 (l2-output-pad, G7 default, option (c) pass switch): sim rerun identical; pins moved to pad x 26..56 to fit 155 x 135 without moving l2s_pd; merged 5633df2b. Owner asked 12:20, no answer by 13:15: work continues on (c) (STATUS bb445f6a); g2-output-pad go for sheets.

@@ -213,3 +213,76 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   - DRC coverage only, antenna 0, conn clean, Magic/netgen LVS match;
   - lvs_equiv match (97 devices, 55 nets); lu_block 12.78 / 9.53 um; ESD contacts pass; PDK cells same; edge ok.
 - PEX: 0 FLOATING nodes. Fail-safe unchanged (534.63 uA in C), no ties used. Design branch cfefa3e2.
+
+## 2026-12-03 11:18-11:52: output pad split proposal (owner: "for now, split the output pad")
+
+- Coordinator: cfefa3e2 accepted (migration 5b46acea); then the owner's decision: pad part on the standard 75 um
+  `gf180_cm_io__asig_out`, the rest a compact slot block; proposal first, no layout.
+- Merged migration ffecbeec. Rewrote `docs/migration/l2-output-pad/PARTITION_75UM.md` in the form of l2-input-pad's
+  SPLIT_PROPOSAL: pad part `gf180mcu_IOPadDiff2Single`, slot part `d2s_slot`, wrapper `d2s_sys`.
+- New `scripts/l2_output_pad/sim_split_cut.py`: the source netlist regrouped into the cuts G (6 pins), G+AB (7), and
+  G+AB with a pass switch XPS on the OP gates, the slot on its own gated supply nodes. Sections:
+  - equivalence: identical;
+  - pi lines 250 um / 1 mm / 2 mm: PM >= 74.0 deg;
+  - dead slot (5 V gated off, ring up, dead domain as 10k / 1k): G's disabled pad drives, 0.72 mA / 5.1 mA at
+    5.5 V, through XPCR's drain junction; G+AB 64 uA worst; G+AB + XPS 0, no back-power;
+  - short circuit: 34-117 mA, unchanged by the split;
+  - headroom: identical.
+- Proposed: G+AB + XPS, 7 pins: en_hvd vfb vabp a vcn2 b vabn at pad x 20..50.
+- Design branch 21abc351, reported to the coordinator. Results file copied here: `split_cut_tt.txt`.
+- The headroom sweep (0.01 V steps) timed out at d2s_sim's 180 s; rerun at 0.05 V steps with the timeout raised.
+
+## 2026-12-03 11:50-11:58: split proposal revision 2 (coordinator inputs read late)
+
+- Three coordinator messages (11:20 l2-slot box; 11:20 rulings: up to 7 nets, prefer no added devices, en_bd crosses
+  if needed, no keepers, risk 4 with options (a) rule / (b) weak pull-up; 11:41 Tim's Metal3 strip at the slot's west
+  edge) were read only after 21abc351 had been reported.
+- Added cut G7 to `sim_split_cut.py`: cut G with en_bd crossing, no added devices. Results:
+  - normal case exact;
+  - lines: PM 76.0 / 75.5 / 75.0 deg;
+  - dead slot: the disabled pad passes 2.9 mA sunk at 3.0 V, and 0.72 mA sourced / 5.43 mA sunk at 5.5 V. `b`
+    floats up with en_bd undriven, and `a` sags through XPCR's junction.
+- PARTITION_75UM.md revision 2:
+  - G7 proposed per the rulings, valid under (a);
+  - options (b) and (c) (= revision 1's G+AB + XPS) listed for the owner;
+  - d2s_slot 155 x 135 at (4.2, 2), else 155 x 145;
+  - pins at slot y = 162.355 - pad x;
+  - Metal3 strip rule; the output stage stays in the pad.
+- Design branch f256b36f, reported to the coordinator.
+
+## 2026-12-03 12:22-12:30: revision 2 reproduced; pins shifted
+
+- Coordinator: revision 2 (f256b36f) reproduced, every table row identical (ACCEPTANCE, migration 8c413aff). The
+  choice between G7 + rule and option (c) is with the owner; the coordinator recommended (c), because slot 16's 5 V is
+  off whenever other slots are under test. No drawing before the go.
+- Pins shifted 6 um to pad x 26 .. 56 (slot y 136.355 .. 106.355) to lie inside l2-slot's 155 x 135 box (ends at
+  y 137); they stay inside Tim's strip range. sim_split_cut.py title names G7.
+- Design branch 6596c001 (with a migration merge), reported.
+
+## 2026-12-03 13:16-13:35: floorplans for option (c) (plan only)
+
+- Coordinator 13:16: 6596c001 merged (migration 5633df2b). Option (c) G+AB + XPS is the working assumption (STATUS
+  bb445f6a); the owner has not answered. g2-output-pad draws the sheets. Prepare floorplans and placement scripts; no
+  final layout before the sheets are accepted.
+- `plan_split_cells.py`: the divided cells re-made with the l1 generators (tub_row, switch_row, MosArray; parameters
+  as the owners'), as plan stand-ins with true sizes. XPDH at L 50 is 55.5 um wide with Metal2 across its width and
+  fits nowhere, so the plan uses L 30, as XPDE in the 155 um layout.
+- `plan_split.py`:
+  - pad part on the standard asig_out: about 2610 um2 in D0-D3, pins at x 26..56, lanes; checks pass;
+  - d2s_slot in 155 x 135: columns W / M / E, deg in the units' channel, outlines 64.4 %, frame keep-out clean.
+- Output in `plan_split_output.txt` here. FLOORPLAN_SPLIT.md, renders. Design branch 41578f29, reported.
+
+## 2026-12-03 13:27-13:40: d2s_slot ports per l2-slot; p3d2s.py pre-check
+
+- Coordinator relayed l2-slot's port requests (b4e1a753):
+  - vdd / vss on the north edge at slot x about 140-158;
+  - vdd3 on the east edge near y 10;
+  - slot nets north or east; iref toward bias_dist_pd;
+  - no Metal4 / Metal5;
+  - outline exactly 155 x 135;
+  - cell / subcircuit names identical in body to slot_16's or new.
+- Added the ports to the plan. Top cell renamed to d2s_slot. Fixed stray duplicate cell loads, and removed the
+  annotation layer from the d2s_slot plan.
+- p3d2s.py (run in a detached worktree of b4e1a753): outline, west pins and strip pass. Three cell-name clashes
+  (std_inv_2 and its std cells) are a false positive: the shapes and texts are identical, and LayoutDiff counts layers
+  present only in one file's layer table. Reported. Output `p3d2s_plan.json` here. Design branch 31a75b82.
