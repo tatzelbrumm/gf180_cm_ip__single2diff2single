@@ -1,4 +1,4 @@
-# Output pad split: cuts G7 (proposed), G, G+AB (GAB) and G+AB with the pass switch (GABS) on the source netlist (typical, 27 C)
+# Output pad split: cuts G7 (proposed, no added devices), G, G+AB (GAB) and G+AB with the pass switch (GABS) on the source netlist (typical, 27 C)
 
 Made by `python3 scripts/l2_output_pad/sim_split_cut.py` (docs/migration/l2-output-pad/PARTITION_75UM.md).
 

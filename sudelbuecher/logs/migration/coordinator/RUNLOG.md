@@ -412,3 +412,27 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - g2-slot devv with the fixed devv.py: ff -40 (my rerun started 11:31 in acc_dv) and ss 125 (281261bb, 555 devices, none above its supply). Old devv files marked SUPERSEDED. SUMMARY line on the sequencing rule (6fe2325d).
 - Merge of g2-slot (frames + devv) held until my ff -40 rerun matches.
 - Next: 13:30 output pad split proposal (l2-output-pad), l2-slot position.
+
+### 2026-12-03 11:35 - 13:20 UTC
+
+- Owner: offsets tolerated (input ~11:40, output ~11:45), known deviations (LIMIT_CHANGES aa4f2061, f34e774f).
+- h-harness test build: frame Metal3 strips (s16_an[0] / [1], slot x 0.24..4.24) shorted the pad nets in the chip. Confirmed against Tim's wrapper. l2-slot 775ceee1 fixed it (rerun XOR 0, strips clear), merged a519931d. h-harness package rebuild (rerun XOR 0) merged 085c9753; test build rerun: 13/13 pins, no shared nets. OPERATING_LIMITS with today's decisions merged e4a50d8a.
+- Input range: owner found it too small; g2-input-pad / g2-slot estimated vcm-law (6-7 h) and vcm+vref (9-10 h); owner ~12:15 "keep today's design" (e9823d06). g1-test-decks deck at +-0.35 V and v_cm 1.12 V (rerun identical), merged eb286d50: 82/1/0; INL 4.31 mV at 3.0 V / -40 C (ss, res ss) added to the known limit.
+- devv ff -40 rerun identical (47 min), ss 125 default spot rerun identical; g2-slot merged 140ff016.
+- Output pad split rev 2 (l2-output-pad, G7 default, option (c) pass switch): sim rerun identical; pins moved to pad x 26..56 to fit 155 x 135 without moving l2s_pd; merged 5633df2b. Owner asked 12:20, no answer by 13:15: work continues on (c) (STATUS bb445f6a); g2-output-pad go for sheets.
+
+### 2026-12-03 13:20 - 14:10 UTC
+
+- g2-output-pad 3a9bd7de (option (c) sheets): rerun check_sheets 0 / 0, check_split 0 mismatches with the 5 added devices, sim_split identical; merged 7b459279, record f2e62c3d. Now superseded.
+- Owner 13:42 "Rule, for now": cut G7 plus the operating rule "slot 16's vdd_5v0 on whenever the pad ring is up" (STATUS / LIMIT_CHANGES 23076f62). I first wrote the time as ~13:50; corrected to 13:42 in 98b32e74.
+- 13:43 messages: g2-output-pad redraws for G7, l2-output-pad switches placement to G7, g2-slot and g1-test-decks on hold, l2-slot keeps the G7 net names, h-harness adds the rule to OPERATING_LIMITS.
+- 13:44 usage limit: g2-output-pad, l2-output-pad, l2-slot, h-harness and g2-slot stopped. After the 14:00 reset, the 13:43 instructions were resent with the corrected time. g1-test-decks restarted on its own: unsplit reference run (results/unsplit/); d2s_sys run waits for the G7 sheets.
+
+### 2026-12-03 14:10 - 15:16 UTC
+
+- h-harness found in the harness RTL (housekeeping.v porb reset, user_project_control_base.v select gating; checked by me at ba94c12): slot 16's supplies are off after every reset and whenever another slot is selected, so the 13:42 rule cannot be met. Owner ~14:10: back to option (c) (STATUS 1b8f9b01). OPERATING_LIMITS 1.1 with two firmware requirements [O] merged (41667ed2, b9cb0067).
+- Accepted and merged: g2-output-pad 3165a258 (XPDH L 30, 446c6090), g2-slot eeca35f8 (XD2S, 0d3c2188; tb_sheets +0.82 uA from XPDH L 30 explained), g2-output-pad f4c3f46e (enable transients, 6325b3d8; G7 commits reverted on the branch), g1-test-decks 9a1f520c (d2s_sys deck, df6c8650), g2-output-pad 87f2970d (XPS 40u nf 5, delta-T, 94c63917).
+- d2s_sys deck: new Fail Zout_1k 10.305 Ohm (limit 10, unsplit 9.313) at ff / ss R / 125 C / 3.0 V; cause proven XPS on-resistance (XPS -> 1 Ohm: 9.314); XPS 40u nf 5: max 9.514 Ohm over 180 conditions; fits in the pad part (d2s_pps, up to 64 um).
+- l2-output-pad: option (c) layouts 61ae4656 (d2s_slot 155 x 135 closes, 64 % fill, no fallback), pad part with XPS 40u 16c69ca0. My check_split.sh rerun of 61ae4656 (rebuild): all checks as reported (DRC fill / coverage only, LVS match uniquely pad / slot / sys, LU ok, p3d2s PASS), but the rebuilt GDS files are not byte-identical to the committed ones: XOR pending.
+- Messages to sessions in long turns arrived up to 22 min late (default priority waits for the turn end); this is how g2-output-pad and l2-output-pad kept working on G7 after the reversal. Time-critical messages now go with priority next / now.
+- ~15:00 owner: HOLD (Chipalooza office hours, plan may change). All sessions told; acknowledged. Still running to completion: g1-test-decks d2s_sys rerun (XPS 40u), g2-slot slot_modes 3.3 V typical (with XPS 8u). No merges during the hold.

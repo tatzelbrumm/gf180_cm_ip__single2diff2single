@@ -249,3 +249,73 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   - pins at slot y = 162.355 - pad x;
   - Metal3 strip rule; the output stage stays in the pad.
 - Design branch f256b36f, reported to the coordinator.
+
+## 2026-12-03 12:22-12:30: revision 2 reproduced; pins shifted
+
+- Coordinator: revision 2 (f256b36f) reproduced, every table row identical (ACCEPTANCE, migration 8c413aff). The
+  choice between G7 + rule and option (c) is with the owner; the coordinator recommended (c), because slot 16's 5 V is
+  off whenever other slots are under test. No drawing before the go.
+- Pins shifted 6 um to pad x 26 .. 56 (slot y 136.355 .. 106.355) to lie inside l2-slot's 155 x 135 box (ends at
+  y 137); they stay inside Tim's strip range. sim_split_cut.py title names G7.
+- Design branch 6596c001 (with a migration merge), reported.
+
+## 2026-12-03 13:16-13:35: floorplans for option (c) (plan only)
+
+- Coordinator 13:16: 6596c001 merged (migration 5633df2b). Option (c) G+AB + XPS is the working assumption (STATUS
+  bb445f6a); the owner has not answered. g2-output-pad draws the sheets. Prepare floorplans and placement scripts; no
+  final layout before the sheets are accepted.
+- `plan_split_cells.py`: the divided cells re-made with the l1 generators (tub_row, switch_row, MosArray; parameters
+  as the owners'), as plan stand-ins with true sizes. XPDH at L 50 is 55.5 um wide with Metal2 across its width and
+  fits nowhere, so the plan uses L 30, as XPDE in the 155 um layout.
+- `plan_split.py`:
+  - pad part on the standard asig_out: about 2610 um2 in D0-D3, pins at x 26..56, lanes; checks pass;
+  - d2s_slot in 155 x 135: columns W / M / E, deg in the units' channel, outlines 64.4 %, frame keep-out clean.
+- Output in `plan_split_output.txt` here. FLOORPLAN_SPLIT.md, renders. Design branch 41578f29, reported.
+
+## 2026-12-03 13:27-13:40: d2s_slot ports per l2-slot; p3d2s.py pre-check
+
+- Coordinator relayed l2-slot's port requests (b4e1a753):
+  - vdd / vss on the north edge at slot x about 140-158;
+  - vdd3 on the east edge near y 10;
+  - slot nets north or east; iref toward bias_dist_pd;
+  - no Metal4 / Metal5;
+  - outline exactly 155 x 135;
+  - cell / subcircuit names identical in body to slot_16's or new.
+- Added the ports to the plan. Top cell renamed to d2s_slot. Fixed stray duplicate cell loads, and removed the
+  annotation layer from the d2s_slot plan.
+- p3d2s.py (run in a detached worktree of b4e1a753): outline, west pins and strip pass. Three cell-name clashes
+  (std_inv_2 and its std cells) are a false positive: the shapes and texts are identical, and LayoutDiff counts layers
+  present only in one file's layer table. Reported. Output `p3d2s_plan.json` here. Design branch 31a75b82.
+
+## 2026-12-03 13:45-14:25: option (c) layout proper, pad part; d2s_slot first routing
+
+- Coordinator GO for the layout of option (c); the owner reversed to G7 and back to (c) at about 14:10. G7 stays a
+  configuration only (`SPLIT_CUT=g7`), not built or pushed; no extra branch.
+- `split_cells.py` makes the divided cells with the owners' generators (only device lists divided) into
+  `layout/klayout/prims/`. `build_split_pad.py` configures build_pad.py for the 75 um asig_out.
+- Pad part DRC: V2.4a (a supply Via2 at a Metal3 rail notch) fixed by a Metal3 cover check in `via_stack`; M2.1 (a
+  neck where a wire met an offset via pad) fixed by `fix_same_net_necks`. Magic CO.4 in `d2s_dio` is the PDK diode
+  PCell, the same boxes as in the 155 um layout: not changed, reported as pre-existing.
+- d2s_slot: middle plan left 8 nets open (all crossing the unit array); east plan (units at the east edge) and a
+  local-first net order brought it to 2-3 open nets. WIP commit bf21c346.
+
+## 2026-12-03 14:32-15:15: XPS room; d2s_slot closes; all checks; 61ae4656
+
+- Coordinator 14:32: XPS may get wider (16..32 um); leave room, say how wide without moving other cells.
+  - XPS out of the switch row into its own cell `d2s_pps` (multi-finger PMOS, own n-well / ring on DVDD), in the
+    largest free rectangle of D0 (x 58..72.5, y 222.4..236.8). `XPS_W` in split_cells.py.
+  - Built and checked at 8 / 16 / 32 / 48 / 64 um, nothing else moved: DRC die-coverage only, antenna 0, Magic CO.4
+    only, struct LVS match, LU ok (LU.4 2.10 -> 5.68 um). 32 um as 8 x 4 um left ag open; 4 x 8 um routes, so 8 um
+    fingers from 16 um on. Answer sent: up to 64 um.
+- d2s_slot: the open nets (x, y, vbn, vbnc) failed at the ends of the sink / tree Metal2 rails: another net's wire ran
+  along the cell edge in front of them. Seeded orders did not help. Access lanes (0.9 um in front of each long rail
+  end, foreign metal for every other net; `router.Router.reserve`) route all 41 nets in pass 0 (also at 0.6 um).
+  155 x 135 closes; fill 64.4 % by outlines.
+- check_split.sh first run: Magic DRC and LVS vs the design netlists had no result (relative paths: fixed); p3d2s
+  FAIL because the en_hvd label (stub centre x 1.0, 0.645 um below the north edge) was filed as north: labels now
+  0.25 um inside their edge; slot / sys LVS "match uniquely" with a property error on FNL (w={3*wab_n} unresolved by
+  netgen): lvs_split.py now evaluates the expressions.
+- Final (check_split.txt here as `split_check_c.txt`, p3d2s output `p3d2s_slot_c.json`): pad and slot DRC only
+  die-coverage / fill; antenna 0; Magic CO.4 (d2s_dio) / CO.1 (pmos_d2s_loads corners, located at x 7.1-39.2,
+  y 9.3-29.8) only, both pre-existing; LVS struct, vs sheets (pad, d2s_slot) and d2s_sys: match; LU ok; p3d2s PASS.
+- Design branch 61ae4656 pushed, reported with the check commands. The divided cells need nothing from their owners.

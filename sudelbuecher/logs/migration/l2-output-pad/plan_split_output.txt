@@ -1,0 +1,46 @@
+## Pad part (pad coordinates, um)
+
+| instance | cell | x0 .. x1 | y0 .. y1 | size | why here |
+| --- | --- | --- | --- | --- | --- |
+| Xnab | `d2s_nab_pad` | 2.60 .. 18.52 | 211.00 .. 229.66 | 15.92 x 18.66 | NCA ABN RN2: over the nrep stubs ng2 / ng3 (dabn) and ng0 / ng1 (b) |
+| Xpsw | `d2s_psw_pad` | 19.60 .. 33.16 | 211.00 .. 225.81 | 13.56 x 14.81 | XSA XSABP XPIP XPS: XPS between a and the OP gates ag, beside the PMOS stubs |
+| Xpab | `d2s_pab_pad` | 46.00 .. 56.14 | 211.00 .. 223.76 | 10.14 x 12.76 | ABP RP2: right of the PAD strap, ABP between ag and b |
+| Xnsw | `d2s_nsw_pad` | 60.00 .. 69.44 | 211.00 .. 220.41 | 9.44 x 9.41 | XSB XSABN XPIN: over the ON stubs ng4..ng7 (b) |
+| Xdio | `d2s_dio` | 31.60 .. 34.80 | 228.00 .. 243.68 | 3.20 x 15.68 | as in the 155 um layout |
+| Xcma | `d2s_cma` | 2.60 .. 29.04 | 237.80 .. 264.17 | 26.44 x 26.37 | as in the 155 um layout |
+| Xrsa | `d2s_rsa` | 29.65 .. 36.25 | 250.00 .. 259.40 | 6.60 x 9.40 | as in the 155 um layout |
+| Xrsb | `d2s_rsb` | 39.00 .. 45.60 | 250.00 .. 259.40 | 6.60 x 9.40 | as in the 155 um layout |
+| Xcmb | `d2s_cmb` | 46.20 .. 72.64 | 237.80 .. 264.17 | 26.44 x 26.37 | as in the 155 um layout (right edge 72.64: 0.14 um into D0's 2 um margin to the side tap ring; DRC to confirm) |
+| Xpdh | `d2s_npdh30` | 3.00 .. 12.16 | 271.00 .. 306.48 | 9.16 x 35.48 | XPDH1 / XPDH2 (L 30) in D2, beside the left lane |
+
+cells 2610 um2; overlaps (gap 1.0 um): none; outside D0-D3: none
+- (34, 0) closer than 0.23 um to the pad's own (34, 0): none
+- (36, 0) closer than 0.28 um to the pad's own (36, 0): none
+
+## d2s_slot (box coordinates, um; slot = box + (4.2, 2))
+
+| instance | cell | x0 .. x1 | y0 .. y1 | size | why here |
+| --- | --- | --- | --- | --- | --- |
+| Xlcasc | `pmos_d2s_load_cascodes` | 6.00 .. 26.34 | 113.50 .. 134.12 | 20.34 x 20.62 | PCR drives a (pin y 119.4) |
+| Xpabs | `d2s_pab_slot` | 27.50 .. 32.22 | 113.50 .. 126.26 | 4.72 x 12.76 | FPL (l1 / l2) next to PCL |
+| Xbpc | `d2s_pbpc` | 27.50 .. 36.02 | 127.50 .. 133.97 | 8.52 x 6.47 | BPC (vbpc) next to the cascodes |
+| Xedp | `d2s_edp` | 37.50 .. 49.00 | 112.00 .. 126.86 | 11.50 x 14.86 | XD3 drives en_hvd (pin y 134.4) |
+| Xloads | `pmos_d2s_loads` | 6.00 .. 40.28 | 83.00 .. 105.88 | 34.28 x 22.88 | PL PR under their cascodes |
+| Xedn | `d2s_edn3` | 41.30 .. 50.80 | 96.00 .. 105.31 | 9.50 x 9.31 | en_delay NMOS |
+| Xpt2 | `d2s_ptails2` | 6.00 .. 29.84 | 52.00 .. 75.27 | 23.84 x 23.27 | PABN / PCN2 drive vabn / vcn2 (pins y 104.4 / 114.4) |
+| Xnabs | `d2s_nab_slot` | 32.00 .. 47.14 | 56.00 .. 72.86 | 15.14 x 16.86 | NCL FNL (l1 / l2 / ndl) |
+| Xptails | `pmos_d2s_bias_tails` | 6.00 .. 32.48 | 20.00 .. 42.52 | 26.48 x 22.52 | BP PBN PBNC |
+| Xedc | `d2s_edc` | 34.00 .. 47.72 | 25.00 .. 38.81 | 13.72 x 13.81 | en_delay gate capacitor |
+| Xunits | `d2s_units4` | 52.50 .. 88.22 | 5.00 .. 129.08 | 35.72 x 124.08 | A B C1 C2 (vinp vinn vref from the north edge, vfb from the west) |
+| Xdeg | `deg_r4_ab` | 54.86 .. 85.86 | 44.99 .. 89.09 | 31.00 x 44.09 | in the units' channel, as in the 155 um layout |
+| Xnmisc | `d2s_nmisc4` | 91.50 .. 150.10 | 1.50 .. 24.91 | 58.60 x 23.41 | TGN TDN TDI IEN BNC DC1-3 PDE1-2 (DC3 on vcn2) |
+| Xtree | `nmirror_tree_pad` | 91.50 .. 150.74 | 30.50 .. 57.66 | 59.24 x 27.16 | NI NBP NABP NBPC BN (NABP drives vabp) |
+| Xsink | `nsink_d2s_pad` | 91.50 .. 149.96 | 63.50 .. 88.41 | 58.46 x 24.91 | SX SY (x / y) |
+| Xncasc | `d2s_ncasc2` | 91.50 .. 122.48 | 94.50 .. 123.96 | 30.98 x 29.46 | CX CY (x / y, l1, b) |
+| Xinv1 | `std_inv_2` | 124.50 .. 128.72 | 101.50 .. 106.28 | 4.22 x 4.78 | en_3v3 -> ls_inn (slot vdd_3v3), en_3v3 from the north edge |
+| Xinv2 | `std_inv_2` | 130.50 .. 134.72 | 101.50 .. 106.28 | 4.22 x 4.78 | ls_inn -> ls_inp |
+| Xlsn | `d2s_lsn` | 124.50 .. 137.90 | 110.00 .. 125.86 | 13.40 x 15.86 | level shifter NMOS |
+| Xlsp | `d2s_lsp2` | 139.50 .. 153.56 | 108.50 .. 127.61 | 14.06 x 19.11 | level shifter PMOS + XIEP |
+
+box 155.0 x 135.0 = 20925 um2; cell outlines 13478 um2 = 64.4 %; overlaps (gap 1.0 um): none; outside the box: none; Metal3 / Via2 in the frame-strip keep-out: none
+west pins (box y): en_hvd 134.355, vfb 129.355, vabp 124.355, a 119.355, vcn2 114.355, b 109.355, vabn 104.355
