@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:18; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 06:46; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6270,7 +6270,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[RUNLOG, outputs, chat log; push notes (in the cloud container).]*
+*[RUNLOG, outputs, chat log; push notes (in the cloud container; 6 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6301,3 +6301,148 @@ done; git log --oneline -1 | cat; git status --short | head -3
 ```
 
 </details>
+
+I've renamed the moved-CDM (`cdm_right`) pad variant's cells, but only 4 of them: the top cell and base cell of each pad. They are the only cells whose content differs from the default pad. The four cells l2-input-pad named are not all different. Commit is `31a2a1c5` on `claude/g1-pad-devices`; I've reported to the coordinator.
+
+**What was renamed:**
+- `gf180_cm_io__asig_in` and `gf180_cm_io__asig_out` became `..._cdmr`. They carry the moved `ana` label.
+- `gf180_cm_io__asig_in_base` and `gf180_cm_io__asig_out_base` became `..._cdmr`. They carry the moved wiring and the rerouted PAD strap.
+- The files are now `macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_{in,out}_cdmr.gds.gz`. I removed the old un-renamed files from the branch; they remain in history at `0615202e`.
+- The new script is `scripts/rename_variant_cells.py`. Run it from `macros/gf180_cm_io`:
+  `python3 -I scripts/rename_variant_cells.py layout/<cell>.gds.gz layout/variants/cdm_right/<cell>.gds.gz layout/variants/cdm_right`
+
+**Not renamed:** `comp018green_esd_cdm`, `comp018green_out_paddrv_4T_PMOS_GROUP` and every other PDK cell are identical across the variant, the default pad and the PDK library. That covers shapes, labels and placements. l2-input-pad's list most likely comes from a comparison artifact: KLayout's text form of a cell placement includes an internal cell number that differs between files. My first run hit the same thing and flagged eight cells.
+
+**l2-input-pad's own GDS has two problems.** Their renamed copies of those two PDK cells are content-identical to the PDK cells, so those renames aren't needed. Worse, their `comp018green_out_paddrv_16T` keeps the PDK name but now places the renamed PMOS cell. That creates exactly the name collision the rename was meant to prevent. Switching to my `_cdmr` files and dropping their own rename fixes both.
+
+**Checks:**
+
+| Check | Result |
+| --- | --- |
+| Geometry, renamed vs previous variant | identical (flat XOR, all 30 layers and labels), both pads |
+| All four pads loaded into one layout, as a chip GDS would hold them | each pad still matches its own file. With the old names, the default `asig_in` picked up the variant's `ana` label. |
+| LVS (Magic/netgen), both extraction modes | match, both pads |
+| DRC (KLayout, PDK deck) | only `PL.8` and `DCF.1a`, the die-coverage rules, both pads |
+
+One command was blocked: a safety check stopped the removal of a temporary DRC file because the path was built from unguarded shell variables. I wrote the temporary GDS to the scratchpad instead, so nothing needs deleting. The run log, the check outputs and the chat log export are pushed to `sudel_buecher`, after a clean merge with newer commits there.
+
+## Turn 19 — 2026-12-03 05:24
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Log acceptance in RUNLOG and push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cd /home/user/sudel && echo "- 3 Dec 04:24 Coordinator: \`31a2a1c5\` accepted (migration \`8e6ad16d\`; its rerun: flat XOR 0 vs \`0615202e\`, combined-layout round trip XOR 0); l2-input-pad finding passed on. Standing by." >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md && git add sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md && git commit -q -m "g1-pad-devices: RUNLOG, cdm_right rename accepted
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done
+```
+
+</details>
+
+The coordinator accepted the `cdm_right` rename (`31a2a1c5`) and merged it into `migration` as `8e6ad16d`. Its own rerun gave the same results as mine: the geometry is unchanged from `0615202e`, and both pad forms survive being loaded into one layout.
+
+It has passed my finding about l2-input-pad's GDS on to them. I logged the acceptance in the run log on `sudel_buecher` and am standing by for the next request.
+
+## Turn 20 — 2026-12-03 06:45
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Find where the wr4_4 pad files live (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin 2>&1 | tail -1; for b in $(git branch -r | grep -v HEAD); do git ls-tree -r --name-only $b 2>/dev/null | grep -i "wr4_4" | sed "s|^|$b: |"; done | sort -u | head
+```
+
+</details>
+
+Locating every 36/10 box (drawn shapes, not texts) near the core edge, per cell, in my pad forms, the archived `wr4_4` files and the stock PDK cells:
+
+*[List 36/10 boxes near the core edge per cell (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; mkdir -p $S/m2iso && cd /home/user/gf180_cm_ip__single2diff2single && B=origin/claude/archive-wide-pads-20261202; git show $B:macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180_cm_io__asig_out_wr4_4.gds.gz > $S/m2iso/asig_out_wr4_4.gds.gz; git show $B:macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz > $S/m2iso/asig_in_wr4_4.gds.gz; cat > $S/m2iso/boxes.py <<'EOF'
+import sys, klayout.db as kdb
+# 36/10 drawn shapes (not texts) per cell, with their position in the top cell; y window near the core edge
+for f in sys.argv[1:]:
+    ly = kdb.Layout(); ly.read(f)
+    li = ly.find_layer(36, 10)
+    for top in ly.top_cells():
+        if li is None: print(f"{f.split('/')[-1]} [{top.name}]: no 36/10"); continue
+        it = top.begin_shapes_rec(li); hits = {}
+        while not it.at_end():
+            s = it.shape()
+            if not s.is_text():
+                b = s.bbox().transformed(it.trans())
+                if b.top > 340000:
+                    hits.setdefault(ly.cell(it.cell_index()).name, []).append(f"x {b.left/1e3:.3f}-{b.right/1e3:.3f} y {b.bottom/1e3:.3f}-{b.top/1e3:.3f}")
+            it.next()
+        print(f"{f.split('/')[-1]} [{top.name}]: " + ("; ".join(f"{c}: {len(v)} [{', '.join(v)}]" for c, v in hits.items()) or "none above y 340"))
+EOF
+P=$S/lu; M=macros/gf180_cm_io/layout; python3 -I $S/m2iso/boxes.py $P/gf180mcu_ocd_io__asig_5p0.gds $P/gf180mcu_ocd_io__bi_24t.gds $P/gf180mcu_ocd_io__in_c.gds $M/gf180_cm_io__asig_in.gds.gz $M/gf180_cm_io__asig_out.gds.gz $M/gf180_cm_io__asig_in_w4_4.gds.gz $M/gf180_cm_io__asig_out_w4_4.gds.gz $M/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz $M/variants/cdm_right/gf180_cm_io__asig_out_cdmr.gds.gz $S/m2iso/asig_in_wr4_4.gds.gz $S/m2iso/asig_out_wr4_4.gds.gz macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_out.gds
+```
+
+</details>
+
+*[Check Metal2 under the 36/10 boxes and pin texts (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single && cat > $S/m2iso/under.py <<'EOF'
+import sys, klayout.db as kdb
+for f in sys.argv[1:]:
+    ly = kdb.Layout(); ly.read(f); t = ly.top_cells()[0]
+    pin = kdb.Region([s.box for s in t.shapes(ly.find_layer(36, 10)).each() if s.is_box() and s.box.top > 340000])
+    m2 = kdb.Region(t.begin_shapes_rec(ly.find_layer(36, 0))).merged()
+    texts = {}
+    for s in t.shapes(ly.find_layer(36, 10)).each():
+        if s.is_text() and s.text.y > 340000: texts[(s.text.x, s.text.y)] = s.text.string
+    out = []
+    for p in pin.each():
+        b = p.bbox(); cov = (m2 & kdb.Region(b)).area() / b.area()
+        tx = [v for (x, y), v in texts.items() if b.contains(kdb.Point(x, y))]
+        out.append(f"x {b.left/1e3:.3f}: Metal2 36/0 under {cov*100:.0f}%, text {tx or '-'}")
+    print(f.split('/')[-1], t.name); print("   " + "\n   ".join(out))
+EOF
+M=macros/gf180_cm_io/layout; python3 -I $S/m2iso/under.py $S/lu/gf180mcu_ocd_io__bi_24t.gds $S/lu/gf180mcu_ocd_io__in_c.gds $M/gf180_cm_io__asig_out.gds.gz $M/gf180_cm_io__asig_in.gds.gz; git log --oneline -1 -- scripts/pad_gut/gut_pad.py | cat; grep -n "36, 10\|36/10\|pin_dt\|PIN" scripts/pad_gut/gut_pad.py | head
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*

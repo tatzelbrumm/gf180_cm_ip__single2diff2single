@@ -161,3 +161,9 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   MATCH both modes, DRC PL.8 + DCF.1a (`outputs/cdmr_lvs_drc.txt`). A DRC temp-file `rm` with unguarded variables was
   blocked by the safety check; temp GDS went to the scratchpad instead. Pushed `31a2a1c5`, reported.
 - 3 Dec 04:24 Coordinator: `31a2a1c5` accepted (migration `8e6ad16d`; its rerun: flat XOR 0 vs `0615202e`, combined-layout round trip XOR 0); l2-input-pad finding passed on. Standing by.
+- 3 Dec 05:45 Coordinator (information request, answer only): l2-output-pad's 8 floating Metal2 islands in
+  `gf180_cm_io__asig_out_wr4_4` (36/10 boxes, y 348.795-349.76). They are the digital-pin boxes of the stock source
+  pads (bi_24t: CS PU PD IE SL A OE Y; in_c: PU PD Y), in the top cell; gut_pad.py removed the 36/0 stubs and the pin
+  texts but left the boxes (0 % 36/0 under them, no text; 100 % with text in the stock cells). Present in every form of
+  both pads (default, w4_4, cdmr, wr4_4, harness views). Not from asig_5p0 (its own 8 boxes are elsewhere).
+  `outputs/orphan_m2pin_boxes.txt`. Replied with cell names and coordinates; offered a prune step, no change made.
