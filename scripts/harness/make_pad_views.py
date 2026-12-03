@@ -31,8 +31,12 @@ import make_harness_views as mhv  # noqa: E402
 # of l2-input-pad d5a19fc7, "The 7 signals across the pad's core edge"): vbp, outn, outp (gates driven by s2d_slot),
 # vref, vcm (driven by the slot's replica bias) are inputs; x, y (A/F drains) are outputs. outp / outn were outputs of
 # the earlier whole-converter input pad (wide-pad views, frozen). Output pad: vinp, vinn, vref, iref, en_3v3, en_3v3_b.
+# The 75 um output pad of the split, option (c) (l2-output-pad 16c69ca0, PARTITION_75UM.md, crossing-net table and
+# "Option (c)"): en_hvd (en_delay in the slot), vabp / vabn (10 uA feeds of the slot's tree), vcn2 (cascode bias),
+# a / b (the slot's folded-cascode nodes) are inputs; vfb (the pad's protected node `ana`) is an output.
 DIRS = {"outp": "input", "outn": "input", "vbp": "input", "vcm": "input", "vref": "input", "x": "output", "y": "output",
-        "iref": "inout", "en_3v3": "input", "en_3v3_b": "input", "vinp": "input", "vinn": "input"}
+        "iref": "inout", "en_3v3": "input", "en_3v3_b": "input", "vinp": "input", "vinn": "input",
+        "en_hvd": "input", "vfb": "output", "vabp": "input", "a": "input", "vcn2": "input", "b": "input", "vabn": "input"}
 
 
 def subckt_blocks(lines):
@@ -124,15 +128,32 @@ def main():
     n = round(-bb.left / 10)                                  # fill10 stripes absorbed per side
     mhv.BOX[cell] = kdb.DBox(-10 * n, 0, 75 + 10 * n, 350)
     # pin labels only over the end of each pin's Metal2 at the core edge (y 348.4 to 350), as the dummies' stubs:
-    # stub_labels() takes the whole Metal2 rectangle, which for a routed pin runs far into the pad, and the harness's
-    # label_left_signal moves its strap by the label's length
+    # stub_labels() takes a whole Metal2 rectangle, which for a routed pin runs far into the pad (and for a pin whose
+    # Metal2 is one large routed polygon need not reach the edge at all), and the harness's label_left_signal moves its
+    # strap by the label's length. So each pin's label rectangle is taken from the Metal2 at the core edge itself:
+    # x = the Metal2 crossing y 349.9..350 at the label, y = 348.4..350 where that column is all Metal2, else 349.9..350.
+    m2 = kdb.Region(top.begin_shapes_rec(ly.layer(36, 0))); m2.merge()
+    unit = 200                                                # Magic internal units per um (magscale 1 10, lambda 0.05)
+    edge_rect = {}
+    for sh in top.shapes(ly.layer(36, 10)).each():
+        if not sh.is_text() or sh.dtext.y <= 349:
+            continue
+        x = sh.dtext.x
+        cut = m2 & kdb.Region(kdb.DBox(x - 1, 349.9, x + 1, 350).to_itype(ly.dbu))
+        polys = [p.bbox().to_dtype(ly.dbu) for p in cut.each() if p.bbox().to_dtype(ly.dbu).left <= x <= p.bbox().to_dtype(ly.dbu).right]
+        if not polys:
+            sys.exit(f"pin {sh.text_string}: no Metal2 at the core edge at x {x}")
+        x0, x1 = polys[0].left, polys[0].right
+        full = kdb.Region(kdb.DBox(x0, 348.4, x1, 350).to_itype(ly.dbu))
+        y0 = 348.4 if (full - m2).is_empty() else 349.9
+        edge_rect[sh.text_string] = tuple(round(v * unit) for v in (x0, y0, x1, 350))
     orig = mhv.stub_labels
 
     def stub_labels_clipped(txt, names):
         txt = orig(txt, names)
         return re.sub(r"^rlabel metal2 s (-?\d+) (-?\d+) (-?\d+) (-?\d+) 0 (\S+)$",
-                      lambda m: (f"rlabel metal2 s {m.group(1)} {max(int(m.group(2)), 69680)} {m.group(3)} {m.group(4)} 0 "
-                                 f"{m.group(5)}") if m.group(5) in names and int(m.group(4)) == 70000 else m.group(0),
+                      lambda m: ("rlabel metal2 s {} {} {} {} 0 {}".format(*edge_rect[m.group(5)], m.group(5))
+                                 if m.group(5) in names and m.group(5) in edge_rect else m.group(0)),
                       txt, flags=re.M)
     mhv.stub_labels = stub_labels_clipped
     r = mhv.write_mag_lef(out, rtdir)

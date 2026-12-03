@@ -1,9 +1,9 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 41194925
+timestamp 1321977722
 << checkpaint >>
-rect -10042 -2010 25042 71978
+rect -2042 -2010 17042 71978
 << metal2 >>
 rect 14660 69508 14820 69678
 rect 14660 69452 14712 69508
@@ -671,42 +671,10 @@ rect 14000 17200 15000 20200
 rect 0 14000 1000 17000
 rect 14000 14000 15000 17000
 rect 1500 400 13500 12400
-use 5LM_METAL_RAIL_PAD_60_wro4_4 5LM_METAL_RAIL_PAD_60_0
-timestamp 1101513275
+use 5LM_METAL_RAIL_PAD_60 5LM_METAL_RAIL_PAD_60_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
+timestamp 1291414447
 transform 1 0 0 0 1 0
-box -8032 0 23032 69968
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_0
-timestamp 1894454677
-transform 1 0 21000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_1
-timestamp 1894454677
-transform 1 0 19000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_2
-timestamp 1894454677
-transform 1 0 17000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_3
-timestamp 1894454677
-transform 1 0 15000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_4
-timestamp 1894454677
-transform 1 0 -8000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_5
-timestamp 1894454677
-transform 1 0 -6000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_6
-timestamp 1894454677
-transform 1 0 -4000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_7
-timestamp 1894454677
-transform 1 0 -2000 0 1 0
-box 0 14000 2000 69678
+box -32 0 15032 69968
 use gf180_cm_io__asig_out_base GF_NI_BI_24T_BASE_0
 timestamp 1283261783
 transform 1 0 -32 0 1 12382
@@ -816,7 +784,7 @@ flabel metal5 s 0 49200 1000 50600 0 FreeSans 2000 0 0 0 VSS
 port 56 nsew
 << properties >>
 string FIXED_BBOX 0 0 15000 70000
-string GDS_END 9778406
+string GDS_END 9019324
 string GDS_FILE ../gds/gf180mcu_IOPadDiff2Single.gds
-string GDS_START 9757164
+string GDS_START 8998488
 << end >>
