@@ -190,3 +190,5 @@ p+ ring is the substrate tie only, so the stretto stage can share it with the ne
 3. Tap contacts on the full strip length at the contact pitch, aiming at LU.7's 3 %. Where a source is on the bulk
    rail, its contact is butted to the tap (LU.8).
 4. End dummies on gate lines take the gate net (section 4).
+5. Metal1 to Metal3 only, no Metal4 shield; the art is no constraint (owner, migration f381e89e;
+   `S16_CORE_PARTITION.md` 5.1, with the open question of the wrapper's Metal5 supply pins).
