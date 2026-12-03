@@ -208,3 +208,6 @@ p+ ring is the substrate tie only, so the stretto stage can share it with the ne
 8. LU.7 shortfalls of cells (`l2s_n_w10l1` 1.9 %, l1-pmos-arrays' `pmos_oa_mirror` 2.3 %) are not fixed in
    the cells (no second ring row). `lu_check.py` runs on the flattened assembled block, which counts the taps
    the neighbours share, and its LU.3 / LU.4 / LU.7 values per well are reported with the block.
+9. Cells with their own rings that sit side by side share the facing ring side (one ring strip between them, rule 1).
+   The coordinator (2026-12-03 02:04): `pmos_tree_mirror` and `pmos_vcm_tail` (l1-pmos-arrays f1a75251) take
+   686 um2 side by side against 529 um2 for the old `pmos_rb_tails`, because of the second ring.
