@@ -1,0 +1,29 @@
+{
+ "cell": "oa_nsmall_slot_preview",
+ "drc": 0,
+ "drc_per": {},
+ "drc_report": "macros/l2_slot_primitives/verification/oa_nsmall_slot_preview/drc/oa_nsmall_slot_preview.klayout.drc/oa_nsmall_slot_preview.lyrdb",
+ "size": [
+  15.0,
+  12.68
+ ],
+ "before": "oa_nsmall_slot 14.58 x 19.23",
+ "devices": [
+  [
+   "MC10",
+   "l2s_n_w10l1"
+  ],
+  [
+   "MS2",
+   "l2s_n_w10l1"
+  ],
+  [
+   "SKS",
+   "l2s_n_w1l1"
+  ],
+  [
+   "MS3",
+   "l2s_n_w0p5l2"
+  ]
+ ]
+}

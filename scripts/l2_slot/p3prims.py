@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Phase 3 primitives (session l2-slot): the cells the per-sheet blocks are built from, pinned to the commits the
+coordinator accepted (migration ACCEPTANCE.md, 2026-12-03): l1-pmos-arrays f1a75251 (three mirrors fddad169), l1-nmos-arrays 89ed17e7 (slot
+cells), passives a242703, l2-slot's own cells (b7ad4fa8; l2s_n_w2l6nf2 75230c7b). Read with `git show` into
+scripts/l2_slot/.cache/p3/ (git-ignored), separate from prims.py's cache (the retired s16_core / s16_bg builds).
+
+    python3 scripts/l2_slot/p3prims.py fetch            # fill the cache
+    python3 scripts/l2_slot/p3prims.py pins [cell ...]  # outline and labelled pins
+"""
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CACHE = os.path.join(ROOT, "scripts", "l2_slot", ".cache", "p3")
+
+PMOS = ("f1a75251", "macros/l1_pmos_primitives/layout/{c}.gds", "macros/l1_pmos_primitives/netlist/schematic/{c}.cdl")
+NMOS = ("89ed17e7", "macros/nmos_primitives/layout/gds/{c}.gds",
+        "macros/nmos_primitives/netlist/schematic/{c}_klayout.cdl")
+PASS = ("a242703", "macros/passives/layout/gds/{c}.gds", "macros/passives/netlist/source/{c}.spice")
+MINE = ("b7ad4fa8", "macros/l2_slot_primitives/layout/{c}.gds", "macros/l2_slot_primitives/netlist/{c}.cdl")
+MINE_SF = ("75230c7b", MINE[1], MINE[2])
+MINE_PBCV = ("797633ce", MINE[1], MINE[2])     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
+NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
+# glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
+GLUE = ("2475ada6", "macros/glue/{c}/layout/{c}.gds", "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
+MAGIC = {"glue": "macros/glue/{c}/netlist/schematic/{c}_magic.spice"}   # netgen references of the glue cells
+OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
+
+LOCK = {
+    # PMOS (decisions 1-3)
+    "pmos_oa_core_mirror": PMOS2, "pmos_dist_oa_mirror": PMOS2, "pmos_oa_cascodes": PMOS, "pmos_dist_bg_mirror": PMOS2,
+    "pmos_dist_bg_cascodes": PMOS, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS,
+    "pmos_vcm_tail": PMOS, "pmos_rb_tubs": PMOS,
+    # NMOS
+    "oa_npair_slot": NMOS, "oa_triode_slot": NMOS, "bg_npair_slot": NMOS, "nmirror_bd_slot": NMOS,
+    "nfold_rb_slot": NMOS, "nmirror_tree_rb": NMOS_TREE,
+    # passives
+    "capb_cb": PASS, "capb_vcm": PASS, "capb_vref": PASS, "pnp8": PASS, "bg_res": PASS,
+    # l2-slot: single transistors and own cells
+    "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
+    "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,
+    "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
+    # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
+    "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
+    "xgate": GLUE,
+}
+LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
+
+
+def path(cell, kind="gds"):
+    return os.path.join(CACHE, f"{cell}.{kind if kind in ('gds', 'mspice') else 'net'}")
+
+
+def fetch(cells=None):
+    os.makedirs(CACHE, exist_ok=True)
+    prov = {}
+    for cell in cells or LOCK:
+        commit, gpath, npath = LOCK[cell]
+        for kind, p in (("gds", gpath), ("net", npath)):
+            data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
+                                  check=True).stdout
+            with open(path(cell, kind), "wb") as f:
+                f.write(data)
+        prov[cell] = {"commit": commit, "gds": gpath.format(c=cell), "netlist": npath.format(c=cell)}
+        if LOCK[cell] is GLUE:          # the glue cells' netgen (Magic dialect) netlist as well
+            mp = MAGIC["glue"].format(c=cell)
+            data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{mp}"], capture_output=True, check=True).stdout
+            with open(path(cell, "mspice"), "wb") as f:
+                f.write(data)
+            prov[cell]["netgen"] = mp
+    with open(os.path.join(CACHE, "provenance.json"), "w") as f:
+        json.dump(prov, f, indent=1)
+    # the check library (l1_checks, render) the blocks' checks use: relayout_prims.py's pinned generator sources
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relayout_prims
+    relayout_prims.fetch()
+    print(f"fetched {len(prov)} primitives into {CACHE} (and the check library)")
+
+
+def pins(cell):
+    """Outline (PR boundary 0/0, else bounding box) and the top cell's labelled pins: [(net, layer, x, y, bbox)]."""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(path(cell))
+    top = ly.top_cell()
+    bnd = db.Region(top.begin_shapes_rec(ly.layer(0, 0))).bbox()
+    bnd = (top.bbox() if bnd.empty() else bnd).to_dtype(ly.dbu)
+    out = []
+    for (ll, ld), (dl, dd) in LABEL_LAYERS.items():
+        li = ly.find_layer(ll, ld)
+        if li is None:
+            continue
+        draw = db.Region(top.begin_shapes_rec(ly.layer(dl, dd))).merged()
+        for sh in top.shapes(li).each():
+            if not sh.is_text():
+                continue
+            t = sh.text
+            p = db.Point(t.x, t.y)
+            hit = [poly for poly in draw.each() if poly.inside(p) or poly.bbox().contains(p)]
+            out.append((t.string, (dl, dd), t.x * ly.dbu, t.y * ly.dbu, hit[0].bbox().to_dtype(ly.dbu) if hit else None))
+    return bnd, out
+
+
+def subckt_ports(cell):
+    for line in open(path(cell, "net")):
+        t = line.split()
+        if t and t[0].lower() == ".subckt" and t[1] == cell:
+            return [x for x in t[2:] if "=" not in x]
+    return []
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "pins"
+    if cmd == "fetch":
+        fetch(sys.argv[2:] or None)
+    else:
+        for cell in sys.argv[2:] or LOCK:
+            bnd, ps = pins(cell)
+            print(f"## {cell}: {bnd.width():.2f} x {bnd.height():.2f} ports {subckt_ports(cell)}")
+            for n, lay, x, y, bb in sorted(ps, key=lambda q: (q[0], q[2])):
+                print(f"   {n:10s} {lay[0]}/{lay[1]} ({x:7.2f},{y:6.2f}) {bb}")

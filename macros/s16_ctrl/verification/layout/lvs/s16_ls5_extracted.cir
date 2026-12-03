@@ -1,0 +1,22 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 04:04
+
+.SUBCKT s16_ls5 in out out_b vdd3 vdd5 vss
+M$1 out out_b vss vss nfet_05v0 L=0.6U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$2 out out_b vdd5 vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$3 vdd5 \$I1 \$I2 vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.52P PS=5.76U
++ PD=3.04U
+M$4 \$I1 \$I2 vdd5 vdd5 pfet_05v0 L=0.5U W=2U AS=0.52P AD=0.88P PS=3.04U
++ PD=5.76U
+M$7 vdd5 \$I1 \$I3 vdd5 pfet_05v0 L=0.5U W=4U AS=1.76P AD=1.04P PS=9.76U
++ PD=5.04U
+M$8 out_b \$I3 vdd5 vdd5 pfet_05v0 L=0.5U W=8U AS=2.08P AD=2.8P PS=10.08U
++ PD=14.8U
+M$13 \$I2 \$5 vss vss nfet_05v0 L=0.6U W=8U AS=2.8P AD=2.08P PS=13.4U PD=9.04U
+M$15 \$I1 in vss vss nfet_05v0 L=0.6U W=8U AS=2.08P AD=2.8P PS=9.04U PD=13.4U
+M$17 out_b \$I3 vss vss nfet_05v0 L=0.6U W=4U AS=1.4P AD=1.4P PS=8.8U PD=8.8U
+M$21 \$I3 \$I1 vss vss nfet_05v0 L=0.6U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$23 \$5 in vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P PS=5.54U
++ PD=5.54U
+M$25 \$5 in vss vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+.ENDS s16_ls5
