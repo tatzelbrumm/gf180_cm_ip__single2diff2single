@@ -109,16 +109,17 @@ B.PLACE = [
     ("Xnsb", "d2s_nsb", 63.35, 213.0, 0, dict(b="b", en_b="en_bd", vss=DS)),
     ("Xrsb", "d2s_rsb", 39.0, 250.0, 0, dict(pb="pb", pad="PAD", vss=DS)),
     ("Xcmb", "d2s_cmb", 46.2, 237.8, 0, dict(pb="pb", b="b", vss=DS)),
-    # --- EH: mirror, bias tree, enable; talks to the pad part through the right crossing window (y 210-229.5:
+    # --- EH: mirror, bias tree, enable (since ae7d3e20 d2s_nmisc3 above the tree, right under the shifter whose en_b /
+    #     en_hv it takes; the tree next to the PMOS legs it feeds); talks to the pad part through the right crossing window (y 210-229.5:
     #     Metal1 under the pad's DVDD strap, Metal2 over its VSS ring)
-    ("Xtree", "nmirror_tree_pad", 80.0, 265.0, 90,
+    ("Xtree", "nmirror_tree_pad", 80.0, 190.0, 90,
      dict(ni="ni", vabp="vabp", vbp="vbp", vbpc="vbpc", vbn="vbn", vss=DS)),
     ("Xptails", "pmos_d2s_bias_tails", 80.0, 128.0, 0, dict(vbp="vbp", vbn="vbn", vbnc="vbnc", vdd=DV)),
     ("Xlcasc", "pmos_d2s_load_cascodes", 80.0, 104.0, 0, dict(a="a", l2="l2", pl="pl", pr="pr", vbpc="vbpc",
                                                                vdd=DV)),
     ("Xloads", "pmos_d2s_loads", 79.6, 78.0, 0, dict(l2="l2", pl="pl", pr="pr", vdd=DV)),
     ("Xptails2", "d2s_ptails2", 80.0, 154.0, 0, dict(vbp="vbp", vabn="vabn", vcn2="vcn2", vdd=DV)),
-    ("Xnmisc", "d2s_nmisc3", 80.0, 190.0, 90,
+    ("Xnmisc", "d2s_nmisc3", 80.0, 265.6, 90,
      dict(iref="iref", ni="ni", en_hv="en_hv", en_b="en_b", en_bd="en_bd", vabn="vabn", vbnc="vbnc", vcn2="vcn2",
           dc1=None, dc2=None, pde=None, en_3v3="en_3v3", vss=DS)),
     # --- D top right, right of the CDM block: en_delay (XED), the delayed release of the switches. The MOS cells'
