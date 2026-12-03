@@ -197,6 +197,70 @@ def precheck(gds, net=None, slot_gds=None):
     return res
 
 
+def cell_labels(path):
+    """top-level label names of a cell GDS (the router's pins: Metal1 / Metal2 / Metal3 labels)"""
+    ly = read(path)
+    t = ly.top_cell()
+    out = set()
+    for a in (34, 36, 42):
+        li = ly.find_layer(a, 10)
+        if li is not None:
+            out |= {s.text_string for s in t.shapes(li).each() if s.is_text()}
+    return out
+
+
+def plan_check(sheets, gds, net):
+    """everything up to routing with g2-slot's sheet with XD2S, d2s_slot taken from `gds` / `net` (stand-ins until the
+    accepted cell exists): the output pad stubs' names, the placements, every placed cell's pins present as labels,
+    terminals per net, the slot LVS reference (KLayout reads it; d2s_slot's calls match its subcircuit) and its ports
+    against the top-level labels the layout will carry. Works in a temp dir; routes nothing, writes nothing else"""
+    import shutil
+    d = tempfile.mkdtemp()
+    if gds.endswith(".gz"):
+        g = os.path.join(d, "d2s_slot.gds")
+        open(g, "wb").write(gzip.open(gds).read())
+        gds = g
+    orig_path, orig_help = P.path, PR.HELP
+    P.path = lambda c, kind="gds": (gds if kind == "gds" else net) if c == "d2s_slot" else orig_path(c, kind)
+    PR.HELP = os.path.join(d, "p3")
+    res = {}
+    try:
+        pad1 = PR.d2s_pad1(sheets)
+        res["pad1"] = pad1
+        pins, m5 = PR.wrapper()
+        boxes = PR.helper_cells(pins, pad1)
+        pl = PR.placements(sheets, boxes, pad1)
+        missing, terms = {}, {}
+        labels = {}
+        for name, cell, x, y, orient, nets in pl:
+            if cell not in labels:
+                labels[cell] = cell_labels(PR.prim_gds(cell))
+            miss = [p for p in nets if p not in labels[cell]]
+            if miss:
+                missing[name] = miss
+            for p, n in nets.items():
+                terms.setdefault(n, []).append(f"{name}.{p}")
+        res["instances"] = len(pl)
+        res["xd2s_nets"] = next(nets for name, cell, x, y, o, nets in pl if name == "XD2S")
+        res["pins_without_label"] = missing
+        res["single_terminal_nets"] = {n: t for n, t in terms.items() if len(t) < 2}
+        r = PR.refs(sheets, os.path.join(d, "lvs"))
+        sk = subckts(open(r["cdl"]).read())           # the CDL as the LVS deck reads it (PDK models, X calls)
+        top, sub = sk.get("slot_16"), sk.get("d2s_slot")
+        calls = [ln.split() for ln in (top[1] if top else []) if ln.split()[-1] == "d2s_slot"]
+        res["reference"] = dict(ports=r["ports"], slot_pins=len(top[0]) if top else None,
+                                d2s_slot_pins=len(sub[0]) if sub else None, d2s_calls=len(calls),
+                                call_nodes=[len(c) - 2 for c in calls], lines=len(top[1]) if top else 0)
+        calls = [c for c in calls if sub and len(c) - 2 == len(sub[0])]
+        expect = {n for n in pins if not n.startswith(("s16_an_0_", "s16_an_1_"))} | set(SL.PAD0) | set(pad1) | set(m5)
+        res["ports_without_layout_label"] = [p for p in r["ports"] if p not in expect]
+        res["ok"] = bool(pad1) and not missing and not res["ports_without_layout_label"] and bool(sub) and len(calls) == 1
+    finally:
+        P.path, PR.HELP = orig_path, orig_help
+        shutil.rmtree(d, ignore_errors=True)
+    return res
+
+
 def selftest():
     """mock d2s_slot cells in a temporary directory: a good one (with a copy of slot_16's std_inv_2 tree in a layout
     with another layer table) passes; each planted fault is caught"""
@@ -264,6 +328,11 @@ def selftest():
 if __name__ == "__main__":
     if sys.argv[1] == "--selftest":
         sys.exit(0 if selftest() else 1)
+    if sys.argv[1] == "--plan":          # --plan <sheets checkout> <d2s_slot gds> <d2s_slot netlist>
+        r = plan_check(*sys.argv[2:5])
+        print(json.dumps(r, indent=1))
+        print("d2s_slot plan check:", "PASS" if r["ok"] else "FAIL")
+        sys.exit(0 if r["ok"] else 1)
     r = precheck(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
     print(json.dumps(r, indent=1))
     print("d2s_slot precheck:", "PASS" if r["ok"] else "FAIL")

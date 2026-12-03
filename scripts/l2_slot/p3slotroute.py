@@ -545,6 +545,14 @@ RN = {"en_3v3": "s16_an_1_en_3v3", "en_3v3_b": "s16_an_1_en_3v3_b", "vcm": "s16_
       "vref": "s16_an_0_vref", "bg5": "en5", "bg5_b": "en5_b", "vss_3v3": "vss_5v0",
       # the harness pins' names in the wrapper (dig_out[k], dig_in[k]); the sheet writes dig_outk, dig_ink
       **{f"dig_out{k}": f"dig_out[{k}]" for k in range(12)}, **{f"dig_in{k}": f"dig_in[{k}]" for k in range(7)}}
+def rn_for(sheet):
+    """RN restricted to the sheet's own joins: an entry applies if its net is on the sheet and its name is a net of the
+    sheet too (or a wrapper bus name dig_out[k] / dig_in[k]). The output pad split (XD2S) removed the joins
+    en_3v3 = s16_an_1_en_3v3, en_3v3_b = s16_an_1_en_3v3_b, vcm = s16_an_1_vref: en_3v3 / en_3v3_b are internal now"""
+    nets = set(sheet["ports"]) | {n for ins in sheet["insts"].values() for n in ins["nodes"]}
+    return {k: v for k, v in RN.items() if k in nets and (v in nets or "[" in v)}
+
+
 BLOCK_CELLS = ["s16_ctrl", "pad_ref_rb", "bias_dist_pd", "oa_core_pd", "bg_core_pd"]
 
 
@@ -567,7 +575,8 @@ def refs(sheets, d):
     subs = xs.read_spice(os.path.join(sheets, SHEET))
     rev = subprocess.run(["git", "-C", sheets, "rev-parse", "--short=8", "HEAD"], capture_output=True,
                          text=True).stdout.strip()
-    rn = lambda n: RN.get(n, n)  # noqa: E731
+    rnm = rn_for(subs["slot_16"])
+    rn = lambda n: rnm.get(n, n)  # noqa: E731
     ports = list(dict.fromkeys(rn(p) for p in subs["slot_16"]["ports"]))
     used = {ins["cell"] for ins in subs["slot_16"]["insts"].values()}
     part_refs = {c: P.path(c, "net") for c in SLOT_PARTS if c in used}      # s2d_slot, and d2s_slot after the split
@@ -588,7 +597,7 @@ def refs(sheets, d):
             lines.append(PB.card({"join": {}}, subs, iname, ins2, "X"))
     os.makedirs(d, exist_ok=True)
     top = (f"* slot_16: slot-level LVS reference from g2-slot's sheet ({SHEET} at {rev}), written by "
-           f"scripts/l2_slot/p3slotroute.py; joined nets: {RN}\n.subckt slot_16 {' '.join(ports)}\n"
+           f"scripts/l2_slot/p3slotroute.py; joined nets: {rnm}\n.subckt slot_16 {' '.join(ports)}\n"
            + "\n".join(lines) + "\n.ends slot_16\n")
     sp_top = os.path.join(d, "slot_16_top.spice")
     open(sp_top, "w").write(top)
