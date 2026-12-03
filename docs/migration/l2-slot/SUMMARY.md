@@ -216,6 +216,9 @@ python3 scripts/l2_slot/tb_mc.py macros/s16_core/netlist/source/s16_core.spice \
   macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/mc_reference.json reference 200
 python3 scripts/l2_slot/idd_split.py corners macros/slot_16/verification/sim/idd_split_corners.json \
   macros/slot_16/verification/sim/corners_extracted.json
+# Retired 3 Dec (coordinator): the flat control row scripts/l2_slot/s16_ctrl.py and its build
+# macros/s16_ctrl/layout/klayout/s16_ctrl.gds / s16_ctrl_route.json were removed (git history keeps them); the next three
+# lines and slot16_top.py no longer run. The phase 3 s16_ctrl and slot_16: BLOCKS.md, SLOT_16.md.
 python3 scripts/l2_slot/s16_ctrl.py                    # control row (git show of migration 2475ada6; glue cells: prims.py fetch)
 bash scripts/l2_slot/drc.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/verification/drc
 bash scripts/l2_slot/lvs.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/netlist/lvs/s16_ctrl.cdl macros/s16_ctrl/verification/lvs

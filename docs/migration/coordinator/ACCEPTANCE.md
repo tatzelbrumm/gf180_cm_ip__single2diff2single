@@ -891,3 +891,74 @@ g1-test-decks, clean worktree @ 0fd0d8cb: `run_deck.py ... --model design --tag 
 Removed (g1-test-decks' files): models *_sysbodytie.spice, *_presplitbodytie.spice and their results (last at dba1ba5d).
 Changes only in g1-test-decks' folders. **ACCEPTED, merged** (a3508bbd). l2-input-pad to switch its rerun commands
 (results/sysbodytie_mc, sysbodytie_typ17, SPLIT_DECK.md) to --model design.
+
+## l2-slot 1da17851 / 618f9d01 (no keepers; retired flat s16_ctrl build), 2026-12-03 11:35 UTC
+
+Owner 11:35: no keepers. The accepted s16_ls5 / s16_ctrl / slot_16 never had keeper room; the 58 x 8 um strips existed
+only in the retired flat build. Checked in a clean worktree @ 618f9d01: only l2-slot's files; the only GDS change is the
+deletion of the retired macros/s16_ctrl/layout/klayout/s16_ctrl.gds; slot_16.gds, s16_ctrl.gds, s16_ls5.gds identical;
+`import p3slot, p3slotroute, p3block, p3prims, p3report, p3slotcells` ok without loading slot16_top;
+`python3 slot16_top.py` exits 1 with the retirement message. **ACCEPTED, merged** (7370af22).
+
+## l1-logic-macros e67fee05 (lvlshift_up, level_shift_5v fail-safe rerun; delivered 2 Dec 13:15), 2026-12-03 11:45 UTC
+
+Delivered 2 Dec 13:15 and not reviewed by the coordinator until now (missed). Clean worktree @ e67fee05:
+`run_levelshift.py` (lvlshift_up, 7.5 min) and `level_shift_5v/.../run_levelshift.py failsafe` (6.8 min): all result files
+(md, csv) identical to the commit. `make magic-drc klayout-drc magic-lvs klayout-lvs CELL=lvlshift_up_glue`: Magic DRC
+COUNT 0, KLayout DRC no errors, Magic/netgen LVS OK, KLayout LVS "Netlists match"; regenerated netlists differ only in
+paths / net numbering. Reported: lvlshift_up powers up low with slot 3.3 V off, latches high if switched off while high
+(30/30); level_shift_5v powers up high (30/30). Not used in slot_16 (s16_ls5 uses level_shift_5v; no keepers, owner 3 Dec).
+Changes only in macros/glue and docs/migration/l1-logic-macros. **ACCEPTED, merged** (0678f878).
+
+## l2-slot 775ceee1 (slot_16 off the harness analog-pin strips), 2026-12-03 12:05 UTC
+
+Finding: h-harness test build (sudel_buecher `sudelbuecher/logs/migration/h-harness/outputs/testbuild_912d235b/`):
+Tim's `slot16_wrapper.gds` (harness `main`) has Metal3 strips at slot x 0.24..4.24, y 272.695..317.015 (`s16_an[0]`)
+and y 102.695..147.015 (`s16_an[1]`); on the previous slot_16 they touched 7 / 6 slot Metal3 polygons (coordinator's
+own check, `m3short.py` against the wrapper at harness main and at cd187f2).
+
+Rerun in a clean worktree @ 775ceee1, `SLOT16_GDS=<gf180_cm_slot16 0033b25>/final/gds/slot_16.gds`,
+`p3prims.py fetch; p3slotroute.py <g2-slot 6d458b1e> route / supplies / check / report`: routing attempt 1, no failed
+nets; rebuilt `macros/slot_16/layout/slot_16.gds` = committed (flat per-layer XOR 0); `RESULTS.json` equal to the
+committed one as data: KLayout DRC 0, LVS match, Magic DRC 0, netgen match, LU ok; harness_strips: Metal3 / Via2 within
+0.28 and 0.30 um of the strips none; strip probe (strips inserted) LVS match, 7 + 6 pad labels on separate nets.
+Independent coordinator check on the rebuilt GDS: wrapper Metal3 strips touch 0 slot Metal3 polygons; Metal3 and Via2
+within strip + 0.28 um: 0. **ACCEPTED**, merged a519931d. The hand-off copy in `handoff/gf180_cm_slot16/` is
+h-harness's to regenerate.
+
+## h-harness 1c4eea28 (package with strip-fixed slot_16, test build rerun, OPERATING_LIMITS), 2026-12-03 12:15 UTC
+
+Rerun in a clean worktree @ 1c4eea28 (`hh4_rerun.sh`: make_pad_views for both pads, build_handoff with
+`macros/slot_16/layout/slot_16.gds`): BUILD_HANDOFF ok, CHECK top / pins (63 labels) / source PASS, art SKIP (absent).
+Flat XOR 0: package slot_16 vs committed and vs `macros/slot_16/layout/slot_16.gds`; both package pad GDS vs committed;
+output pad view GDS vs committed. PROVENANCE differs only in build paths, gzip hashes and the commit field. Test build
+(scratch clone of harness absorb-fill10-example cd187f2, nothing pushed) not rerun by the coordinator: h-harness's
+RESULTS on sudel_buecher f34af63 (`sudelbuecher/logs/migration/h-harness/outputs/testbuild_ec6bbe15/RESULTS.md`): 13/13
+pad pins reach slot metal, no shared nets, strips touch 0 slot Metal3. OPERATING_LIMITS.md (8cfe993 / 3e6ad8f /
+1c4eea28) read: written for migration ffecbeec; still to add today's owner decisions (offsets tolerated, input range
+known limit +-0.35 V, output pad split). **ACCEPTED**, merged 085c9753. Fallback variant `handoff/variants/fallback_75um/`
+kept frozen (option a).
+
+## g2-slot 281261bb (devv fix and rerun, sequencing rule, frame crossings), 2026-12-03 12:20 UTC
+
+- devv (b9433f86 / 4e994ed0 fix: every node and every cell read): clean worktree @ 0f11a3da,
+  `cd scripts/g2slot; G2_TIMEOUT=3000 python3 devv.py 5.5 ff -40 default,bg_select,disabled` (47 min):
+  output identical to `docs/migration/g2-slot/results/slot_modes_split/devv_5v5_ff_m40_split.txt` (diff: SAME).
+  555 devices, 0 without node data, worst 5.50 V = the ring. devv.py unchanged up to 281261bb.
+- devv ss 125 C (281261bb): same script, other corner; not rerun at merge time; spot rerun of the `default` case
+  started 12:20 UTC, result appended below.
+- Frame crossings (1f80aa66, owner: the [P] frames win): checked earlier in a clean worktree @ 1f80aa66: 0 crossings left,
+  drop_crossing_frames.py idempotent, check_sheets 0 mismatches. Later commits: docs and results only.
+- Sequencing rule (2ef727b4, 6fe2325d): documentation of the owner's decision; matches OPERATING_LIMITS (h-harness).
+**ACCEPTED**, merged 140ff016.
+
+## l2-output-pad f256b36f (output pad split proposal, revision 2), 2026-12-03 12:21 UTC
+
+Clean worktree @ f256b36f, `python3 scripts/l2_output_pad/sim_split_cut.py` (one sequential run, 20 min): every table
+row identical to `docs/migration/l2-output-pad/results/split_cut_tt.txt` (all sections, cuts source / G7 / G / GAB /
+GABS). Differences only in text: the title line (the script still prints "cuts G, G+AB ..." without G7), section 5's
+title ("in 0.05 V steps") and the committed file's closing note on the parallel parts. Simulation **reproduced**.
+Proposal (PARTITION_75UM.md) read: default cut G7 (7 nets, no added devices) is fail-safe only with the rule "slot
+vdd_5v0 on whenever the ring is up"; option (c) G+AB + pass switch XPS (5 added devices) is fail-safe without it.
+**Option is the owner's; go pending.** Pin box: l2-slot's room check (12:10) needs the pins 6 um lower (pad x 26..56)
+to fit 155 x 135 at slot (4.2, 2) without moving l2s_pd.
