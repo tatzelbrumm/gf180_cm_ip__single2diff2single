@@ -732,3 +732,61 @@ _cdmr 3 boxes at x 5.965, 10.330, 70.860, y 348.705; asig_out, _w4_4, _cdmr 8 bo
 68.670, 69.400, 70.130, 70.860, y 348.795. All other layers 0. Its LVS (16 runs) reported MATCH with byte-identical
 outputs (not rerun: only unconnected pin-datatype boxes removed). **ACCEPTED, merged.** Consumers rebuild at their next
 build: `*_wr4_4` (l2-input-pad `make_pad_lohi.py`, l2-output-pad `make_pad_wr.py`), harness view (h-harness).
+
+## l2-input-pad: s2d_slot ee02c918 (layout d062c2ed) and pad part 76aaa1ec, 2026-12-03 06:45 UTC
+
+s2d_slot, clean worktree @ ee02c918, in `macros/gf180mcu_IOPadSingle2Diff/`: `scripts/layout/build_slot.py` rebuilds
+the committed GDS (flat per-layer XOR: none); `run_checks.sh ... s2d_slot netlist/lvs/s2d_slot_lvs.spice`: DRC 743 rules
+0 items (all decks: density / fill only), Magic/netgen MATCH; negative (`s2d_slot_wrong_u0_xy.spice`): MISMATCH;
+`lvs_equiv.py --top s2d_slot --rev 98cbd21c`: EQUIV MATCH; `lu_check.py --per-well` (1e76e21b): 11 n-wells LU.4 <= 9.64
+um, LU.7 >= 3.2 %, substrate LU.3 10.43 um, 6.0 %. Box 150 x 140, pins as l2-slot 0ac80fac. **ACCEPTED as fallback**;
+compaction (about 110 x 120) requested (owner: compactness first), new box to be confirmed by l2-slot first.
+
+Pad part, clean worktree @ 76aaa1ec: `build_pad75.py <out>` = committed GDS (XOR none); vs a3bb07f8 only 36/10, 3
+boxes (orphan pins removed, g1-pad-devices 36276de7). `run_checks.sh`: DRC 0 (all decks PL.8 1, DCF.1a 2), Magic/netgen
+MATCH; `lvs_equiv.py --rev origin/claude/g2-input-pad` (98cbd21c): MATCH; contacts vs cleaned asig_in_cdmr: PASS;
+PDK cells SAME (16); lu_check --per-well: amplifier wells ok (LU.4 <= 9.53 um, LU.7 6.0 % / 15.5 %), substrate LU.3
+0.84 um, Latchup_MK diffusion reported separately (IO.1-IO.4). **ACCEPTED**. Merge held with g2-input-pad (g1-test-decks
+s2d_sys deck).
+
+## l2-output-pad 82d06f94 (extracted-pad decks of dd26b72b), 2026-12-03 06:55 UTC
+
+Clean worktree @ 82d06f94: `sim_failsafe.py`, `sim_extracted.py`, `sim_stress.py` rerun; all three results files
+byte-identical to the commit; no "singular matrix" in any log. Case C I(DVDD) 534.63 uA = 2 Dec extraction (schematic
+534.04 uA); typical gain 0.5000, I(DVDD) 294 / 302 / 333 / 339 uA, BW 1.78 MHz at all four supplies; stress values
+identical to 2 Dec, including the known disabled-pad overstress (6.07 / 6.15 V at -1 / +6.5 V on the pin). Supersedes
+the bd14eb6c fail-safe file. **ACCEPTED, merged.** I_Q trace (`iq_trace.py`) not rerun (identical to 2 Dec as reported).
+
+## l2-output-pad cfefa3e2 (output pad on the cleaned asig_out_w4_4), 2026-12-03 07:05 UTC
+
+Clean worktree @ cfefa3e2: `make_pad_wr.py 4 4` = committed asig_out_wr4_4 (XOR none); vs migration: 36/10 only, 8
+boxes (x 3.360 ... 70.860, y 348.795). `check_all.sh` rebuild: block = committed (XOR none); vs migration 36/10 only,
+the same 8 boxes; DRC coverage only (DCF.1a 5, PL.8, M1.4, M2.4); conn 49 / 333 no open, no short; Magic/netgen MATCH.
+Everything else as accepted for dd26b72b (only unconnected pin-datatype boxes removed). **ACCEPTED, merged.**
+
+## l2-slot slot_16 5657c983 (assembled, routed; docs b97ef54d), 2026-12-03 07:20 UTC
+
+Clean worktree @ 5657c983, `SLOT16_GDS=<gf180_cm_slot16 0033b25>/final/gds/slot_16.gds`, `p3prims.py fetch;
+p3slotroute.py <g2-slot 6d458b1e> route / supplies / check / report`: routing succeeds on attempt 1; rebuilt
+`macros/slot_16/layout/slot_16.gds` = committed (flat per-layer XOR none). KLayout DRC 0; KLayout LVS match, 39 ports
+(joined: s16_an_0_vcm = s16_an_1_vref by the sheet's 0 V source, vss_3v3 = vss_5v0 by the substrate; deck run with
+check_ports=false plus port_check, documented in SLOT_16.md); negative fails; Magic DRC 0; netgen match; lu_check
+--per-well ok in every well, substrate LU.3 10.52 um; the seven Metal2 stubs overlap the input pad pins; Metal5 trunks
+vdd_5v0 / vss_5v0 / vdd_3v3, short vss_3v3. 10a65e41 / b97ef54d: docs and docstrings only; retired
+klayout/slot_16.gds removed (one slot_16.gds outside handoff/). **ACCEPTED as baseline.** Contains s2d_slot 150 x 140
+(l2-input-pad d062c2ed); re-route follows the compacted s2d_slot (112 x 133, confirmed by l2-slot). Merge held with
+the s2d group (g2-input-pad, g2-slot, l2-input-pad).
+
+## g1-test-decks f719affa (input-pad deck on s2d_sys) and the held s2d merges, 2026-12-03 07:35 UTC
+
+`--model design` hangs: the R1..R4 bodies of `gf180_cm_io__asig_in.sch` float since the owner's hand edit e218eb73
+(confirmed by xschem netlist: `XR1 ana PAD net1 ...`; layout LVS reference has DVDD). Owner asked. Workaround models
+with only that tie: presplitbodytie 72 / 6 / 5 error, sysbodytie 72 / 6 / 5 (pre-split b3fa81da: 77 / 6 / 0). Split
+alone: 86 of 92 rows identical to the printed digit, the other 6 are mismatch Monte Carlo (sampling, all pass); the 5
+errors (pd_3v3, 2 of 96 operating points) occur identically unsplit and split. Rerun in a clean worktree @ f719affa:
+`run_deck.py ... --model sysbodytie -p dc_3v3_params pd_3v3_params ac_params -j 4`: dc_3v3 and ac parameter files
+identical to the commit, pd_3v3 errors reproduced. **ACCEPTED**; the split changes no deterministic result.
+
+Merged in order: g2-input-pad 98cbd21c (4594f724), l2-input-pad 76aaa1ec (ca85fc73, pad part + s2d_slot 150 x 140),
+g1-test-decks f719affa (ca2fadce). g2-slot held until it applies the slot_modes patch (3802dea2). Open: R1..R4 body
+fix (owner), then `--model design` rerun and removal of the *bodytie models; tb_pd op aid (g1-test-decks 60aa58e0).
