@@ -1,4 +1,4 @@
-* harness view of gf180mcu_IOPadDiff2Single (made by scripts/harness/make_pad_views.py from claude/l2-output-pad 16c69ca0:macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single_sch_lvs.spice)
+* harness view of gf180mcu_IOPadDiff2Single (made by scripts/harness/make_pad_views.py from macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single_sch_lvs.spice)
 ** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_inv_2/schematic/xschem/std_inv_2.sch
 *.PININFO PAD:B ana:B ng0:B ng1:B nrep:B ng4:B ng5:B ng6:B ng7:B pg0:B pg1:B pg2:B prep:B pg4:B pg5:B pg6:B pg7:B DVDD:B DVSS:B VDD:B VSS:B
 
@@ -142,7 +142,7 @@ XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
 XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
 XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=30u nf=1
 XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=30u nf=1
-XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1
+XPS a en_bdp ag DVDD pfet_06v0 w=40u l=0.7u nf=5
 * dummies of the primitives (lvs_split.py)
 X3_Xnab DVSS DVSS DVSS DVSS nfet_06v0 L=1u W=11.25u nf=4
 .ends gf180mcu_IOPadDiff2Single
