@@ -453,8 +453,55 @@ class Build:
                     break
 
     def write(self, path):
+        drop_close_vias(self.ly, self.top)
         finalize_hierarchy(self.ly, self.top, self.pad)
         self.ly.write(path)
+
+
+def drop_close_vias(ly, top, cuts=(((35, 0), (34, 0), (36, 0), 0.26), ((38, 0), (36, 0), (42, 0), 0.26))):
+    """The grid router can put two vias of one net on neighbouring grid points (0.29 um: closer than the via spacing
+    V1.2a / V2.2 of 0.26 um between the cuts, diagonal or straight). Where both cuts of such a pair sit in one merged
+    polygon of the metal below and one of the metal above, the second cut is redundant: it is removed (connectivity
+    unchanged). Top-level cuts only (the router's and the prewires'); the cells' own vias are left alone."""
+    dbu = ly.dbu
+    removed = 0
+    for cut, lo, hi, space in cuts:
+        li = ly.find_layer(*cut)
+        if li is None:
+            continue
+        rlo = db.Region(top.begin_shapes_rec(ly.find_layer(*lo))).merged()
+        rhi = db.Region(top.begin_shapes_rec(ly.find_layer(*hi))).merged()
+        lo_polys, hi_polys = list(rlo.each()), list(rhi.each())
+
+        def owner(polys, box):
+            c = box.center()
+            for i, p in enumerate(polys):
+                if p.bbox().contains(c) and p.inside(c):
+                    return i
+            return None
+        shapes = [s for s in top.shapes(li).each() if s.is_box()]
+        gone = set()
+        lim = int(round(space / dbu))
+        for i, a in enumerate(shapes):
+            if i in gone:
+                continue
+            ba = a.box
+            for j in range(i + 1, len(shapes)):
+                if j in gone:
+                    continue
+                bb = shapes[j].box
+                dx = max(0, max(ba.left, bb.left) - min(ba.right, bb.right))
+                dy = max(0, max(ba.bottom, bb.bottom) - min(ba.top, bb.top))
+                if (dx * dx + dy * dy) >= lim * lim or ba == bb:
+                    continue
+                if owner(lo_polys, ba) is not None and owner(lo_polys, ba) == owner(lo_polys, bb) and \
+                        owner(hi_polys, ba) is not None and owner(hi_polys, ba) == owner(hi_polys, bb):
+                    gone.add(j)
+        for j in sorted(gone, reverse=True):
+            top.shapes(li).erase(shapes[j])
+        removed += len(gone)
+    if removed:
+        print(f"drop_close_vias: {removed} redundant cut(s) closer than the via spacing removed")
 
 
 def finalize_hierarchy(ly, top, pad):

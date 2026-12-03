@@ -101,12 +101,12 @@ B.PLACE = [
     ("Xcma", "d2s_cma", 2.6, 237.8, 0, dict(a="a", pa="pa", vss=DS)),
     ("Xrsa", "d2s_rsa", 29.65, 250.0, 0, dict(pa="pa", pad="PAD", vss=DS)),
     ("Xdio", "d2s_dio", 31.6, 228.0, 90, dict(pa="pa", pb="pb", vss=DS, vdd=DV)),
-    ("Xtubs", "pmos_d2s_classab_tubs", 46.2, 213.0, 0,
+    ("Xtubs", "pmos_d2s_classab_tubs", 46.09, 213.0, 0,
      dict(ABP_g="vabp", ABP_d="b", ABP_s="a", FPL_g="vabp", FPL_d="l1", FPL_s="l2", RP2_d="vabp", RP2_s="dabp")),
     # switches: SA / SABP on en_hvd, SB on en_bd (g2-output-pad, en_delay)
-    ("Xpsw", "d2s_psw2", 46.2, 227.6, 0,
+    ("Xpsw", "d2s_psw2", 46.09, 227.6, 0,
      dict(a="a", en_b="en_b", en_hv="en_hv", en_hvd="en_hvd", vabp="vabp", vbpc="vbpc", vdd=DV)),
-    ("Xnsb", "d2s_nsb", 63.6, 213.0, 0, dict(b="b", en_b="en_bd", vss=DS)),
+    ("Xnsb", "d2s_nsb", 63.35, 213.0, 0, dict(b="b", en_b="en_bd", vss=DS)),
     ("Xrsb", "d2s_rsb", 39.0, 250.0, 0, dict(pb="pb", pad="PAD", vss=DS)),
     ("Xcmb", "d2s_cmb", 46.2, 237.8, 0, dict(pb="pb", b="b", vss=DS)),
     # --- EH: mirror, bias tree, enable; talks to the pad part through the right crossing window (y 210-229.5:
@@ -206,7 +206,7 @@ def prewire_ncasc(b):
 # um at (2.6, 213)). Its Metal2 buses (0.38 um at 0.66 um pitch, finer than the router grid) end at x 2.74 and 35.0; the
 # west end faces the pad's Metal2 strap (x 0.67-1.76), the east end the PAD strap (x 36.5-38.5). Every signal bus leaves
 # at the east end: Via1 in the bus end, Metal1 under the PAD strap into the channel x 38.8-46 (Xtubs, Xpsw, Xnsb moved
-# right for it), there Via1 up to a Metal2 stub at its own x. a: down onto the a bus (Metal1, y 209.9). b and dabn: down,
+# right for it, by whole router grid steps), there Via1 up to a Metal2 stub at its own x. a: down onto the a bus (Metal1, y 209.9). b and dabn: down,
 # back west on Metal1 under the PAD strap and on Metal2 under the cell to the pad's gate stubs ng0 / ng1 (b) and the
 # replica leg ng2 / ng3 (dabn, which is then complete); b also up to a pad at y 227. vcn2, l2, vabn, l1: up to pads
 # at y 227 for the router.
@@ -214,8 +214,11 @@ NAB_X0, NAB_Y0 = 2.6, 213.0
 _NABJ = json.load(open(os.path.join(R, "macros", "nmos_primitives", "layout", "nab_d2s_pad.json")))
 NAB_Y = {p["net"]: NAB_Y0 + p["y"] for p in _NABJ["pins"] if p["side"] == "E" and p["layer"] == "Metal2"}
 NAB_E = NAB_X0 + max(p["x"] for p in _NABJ["pins"] if p["side"] == "E" and p["layer"] == "Metal2")   # bus end, 35.0
-NAB_ESC = [("dabn", 39.3, "down"), ("b", 40.2, "down"), ("a", 41.1, "down"), ("vcn2", 42.0, "up"), ("l2", 42.9, "up"),
-           ("vabn", 43.8, "up"), ("l1", 44.7, "up")]
+# stub x on router grid points (B.GRID x0 -39.5 + k * 0.29), pads at the grid row y 226.95: router wires meet them
+# without slivers
+NAB_ESC = [("dabn", 39.38, "down"), ("b", 40.25, "down"), ("a", 41.12, "down"), ("vcn2", 41.99, "up"), ("l2", 42.86, "up"),
+           ("vabn", 43.73, "up"), ("l1", 44.60, "up")]
+NAB_PAD_Y = 226.95
 
 
 def _v1(b, x, y):
@@ -238,8 +241,8 @@ def prewire_nab(b):
         _box(b, "m1", xv - w, y - w, xs + w, y + w)  # Metal1 under the PAD strap
         _v1(b, xs, y)
         if d == "up":
-            _box(b, "m2", xs - w, y - w, xs + w, 227.0 + w)
-            b.add_term(net, "m2", _v1(b, xs, 227.0))
+            _box(b, "m2", xs - w, y - w, xs + w, NAB_PAD_Y + w)
+            b.add_term(net, "m2", _box(b, "m2", xs - w, NAB_PAD_Y - w, xs + w, NAB_PAD_Y + w))
     # a: Metal2 down onto the a bus (Metal1, y 209.65-210.15)
     xa = dict((n, x) for n, x, _ in NAB_ESC)["a"]
     _box(b, "m2", xa - w, 209.9 - w, xa + w, NAB_Y["a"] + w)
@@ -258,8 +261,8 @@ def prewire_nab(b):
             b.terms["dabn"] = [("m2", stub)]
         else:                   # ng0 / ng1 are joined here; the router connects the rest of b to this wire
             b.terms["b"] = [t for t in b.terms["b"] if t[1].bbox().right > B.um(9.0) or t[1].bbox().bottom > B.um(209.7)]
-            _box(b, "m2", xs - w, NAB_Y[net], xs + w, 227.0 + w)      # on up to the channel's open top
-            b.add_term("b", "m2", _box(b, "m2", xs - w, 227.0 - w, xs + w, 227.0 + w))
+            _box(b, "m2", xs - w, NAB_Y[net], xs + w, NAB_PAD_Y + w)  # on up to the channel's open top
+            b.add_term("b", "m2", _box(b, "m2", xs - w, NAB_PAD_Y - w, xs + w, NAB_PAD_Y + w))
     print("prewire: nab_d2s_pad escapes (east end; a onto the a bus, b to ng0/ng1, dabn to the replica leg)")
 
 
