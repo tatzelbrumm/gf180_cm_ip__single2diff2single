@@ -600,3 +600,12 @@ Metal3: short port stubs, crossings and pin jogs, a few um2 per net, listed per 
 Frame list `claude/l2-slot` @ 7c94103e (supersedes 56ed83e6): `python3 scripts/l2_slot/frame_list.py <g2-slot fd5d2c48
 checkout> docs/migration/l2-slot/render docs/migration/l2-slot/frames` reproduces `frames/` exactly (renders differ in
 the timestamp only); 74 rectangles, none enclosing another instance. **ACCEPTED**; g2-slot draws the frames.
+
+## l1-pmos-arrays: pmos_unit_array4_g53 with two contact rows on the tail-well rings (owner: LU.7 < 3 %), 2026-12-03 04:45 UTC
+
+`claude/l1-pmos-arrays` @ af5c76d1. Rerun: `python3 -I scripts/primitives/pmos_build.py` (all cells) and
+`--magic pmos_unit_array4_g53`: rc 0, every cell DRC clean, LVS match, negative test fails; Magic DRC 0, netgen match.
+XOR 0 for all 31 GDS in `macros/l1_pmos_primitives/layout/` against the commit. pmos_unit_array4_g53 37.42 x 125.78 um
+(was 36.42 x 123.78); lu_check --per-well: tail wells LU.4 9.53 um, LU.7 6.0 % (was 2.9 %); 8 tub wells 15.5 %.
+New generator option `tail_ring_rows` (default 1). Pins +0.50 x; top-edge pins +2.00 y, channel-edge and vbp +1.00 y
+(OUTLINES.md, pmos_unit_array4_g53.json). **ACCEPTED**. l2-input-pad places it in the pad part.
