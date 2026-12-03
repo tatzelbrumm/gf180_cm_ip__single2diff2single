@@ -13,7 +13,7 @@ Terminals the router sees (all as labelled pins of cells it places):
   p3_pad1        after the split (g2-slot's sheet with XD2S): Metal2 stubs x 0 .. 4.2 over the output pad's seven
                  core-edge pins (p3slot.PAD1_Y), abutting d2s_slot's west pins, each named by the sheet net on that
                  XD2S port; d2s_slot itself is placed at p3slot.D2S (pre-check of its GDS: p3d2s.py), its supply ports
-                 need TAPS entries (route() stops without them)
+                 need D2S_TAPS entries (route() stops without them)
   p3_fane        the east harness pins: dig_out0..11, dig_in0..6 and enable, 0.58 um apart, each with a Metal3 stub
                  to a staggered column of its own, Via2 and an on-grid Metal2 landing (as slot_route.py did); the
                  unused pins of that run are drawn too (obstacles)
@@ -81,6 +81,16 @@ TAPS = {
     ("XDO", "g"): (1220.1, 128.1), ("XDO", "vss"): (1242.5, 125.3),
 }
 TAP_NET = {("XDO", "g"): "vdd_3v3", ("XDO", "vss"): "vss_3v3"}
+# d2s_slot's taps (only with XD2S on the sheet), from l2-output-pad's plan GDS (31a75b82: vdd north x 140.7 .. 146.7,
+# vss north x 149.7 .. 155.7, vdd3 east y 9 .. 11); recheck against the accepted GDS (p3d2s.py "supplies"). vdd / vss
+# in the 3 um band between the box top (137) and l2s_pd (140), east of l2s_pd and its Metal4 drop (x 138.8 .. 139.8),
+# drops straight up (s16_ctrl, s2d_slot: no Metal4); vdd3 east of the box under the vdd_3v3 trunk's west end (x 160)
+D2S_TAPS = {("XD2S", "vdd"): (143.15, 137.55), ("XD2S", "vss"): (152.05, 137.55), ("XD2S", "vdd3"): (159.85, 9.3)}
+
+
+def taps(pad1=None):
+    """the supply taps in use: d2s_slot's only once it is placed (pad1 given)"""
+    return {**TAPS, **D2S_TAPS} if pad1 else TAPS
 
 
 def tap_net(iname, port):
@@ -290,7 +300,7 @@ def placements(sheets, boxes, pad1=None):
                 a, b = inst[f"XRB{k}"]["nodes"][:2]
                 nets[a] = a
                 nets[{0: "bus0_i", 1: "bus1_i", 2: "vcm", 3: "vref"}[k]] = j(b)
-        for (iname, port) in TAPS:                # supply ports: a net of their own, to the tap
+        for (iname, port) in taps(pad1):          # supply ports: a net of their own, to the tap
             if iname == name:
                 nets[port] = tap_net(iname, port)
         out.append((name, cell, x, y, orient, nets))
@@ -309,7 +319,7 @@ def placements(sheets, boxes, pad1=None):
         else:
             nets = {f"analog_bus{k}": f"analog_bus{k}" for k in range(4)}
         out.append((c.upper(), c, bb.left, bb.bottom, None, nets))
-    for (iname, port), (x, y) in TAPS.items():
+    for (iname, port), (x, y) in taps(pad1).items():
         net = tap_net(iname, port)
         out.append((f"T_{iname}_{port}", "p3_tap", x, y, None, {"t": net}))
     return out
@@ -331,9 +341,9 @@ def route(sheets):
         R.Grid.route = route_more
     pins, m5 = wrapper()
     pad1 = d2s_pad1(sheets)
-    missing = [p for p in ("vdd", "vss", "vdd3") if pad1 is not None and ("XD2S", p) not in TAPS]
+    missing = [p for p in ("vdd", "vss", "vdd3") if pad1 is not None and ("XD2S", p) not in taps(pad1)]
     if missing:
-        raise SystemExit(f"d2s_slot: set TAPS[('XD2S', port)] for {missing} (beside its supply pins) before routing")
+        raise SystemExit(f"d2s_slot: set D2S_TAPS[('XD2S', port)] for {missing} (beside its supply pins) first")
     boxes = helper_cells(pins, pad1)
     pl = placements(sheets, boxes, pad1)
     B.I.clear()
@@ -381,7 +391,7 @@ def supplies(routed, final, pad1=None):
         trunks[n].insert(db.Box(um(TRUNK_X0[n]), um(y0), um(x1), um(y1)))
     trunks["vdd_5v0"].insert(db.Box(*[um(v) for v in VDD5_RISER]))
     trunks["vdd_5v0"].insert(db.Box(um(VDD5_RISER[0]), um(VDD5_RISER[1]), um(W - 0.02), um(VDD5_RISER[1] + 10.0)))
-    for (iname, port), (x, y) in TAPS.items():
+    for (iname, port), (x, y) in taps(pad1).items():
         net = TAP_NET.get((iname, port)) or SUPPLY_PORT[port]
         y0, y1 = TRUNK[net]
         xc = x + 0.7

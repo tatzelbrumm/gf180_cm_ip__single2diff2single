@@ -15,9 +15,11 @@ Checks:
   ports       every label with its edge and position; supply ports (vdd, vss, vdd3) for slot_16's taps
   netlist     (with the LVS netlist) .subckt d2s_slot ports = the cell's labels; subcircuit names shared with the other
               references of slot_16 (s2d_slot, the blocks) must have the same body
-  cells       GDS cell names shared with slot_16's cells must have the same content
+  cells       GDS cell names shared with slot_16's cells must have the same content: flattened, every layer that
+              carries shapes in either cell has the same merged region and texts (layer tables may differ)
 
     python3 scripts/l2_slot/p3d2s.py <d2s_slot.gds[.gz]> [<d2s_slot_lvs.spice>]
+    python3 scripts/l2_slot/p3d2s.py --selftest      # mock cells: a good one passes, planted faults are caught
 """
 import gzip
 import json
@@ -69,7 +71,34 @@ def subckts(text):
     return out
 
 
-def precheck(gds, net=None):
+def layer_content(ly, c):
+    """{(layer, datatype): (merged region in um-scaled dbu 0.001, sorted texts)} of a cell, flattened, for the layers
+    that carry shapes in it (a layer that is only in the file's layer table counts as empty)"""
+    mag = db.ICplxTrans(ly.dbu / 0.001)
+    out = {}
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li)
+        r = db.Region(c.begin_shapes_rec(li)).transformed(mag).merged()
+        tx = sorted((t.string, t.x, t.y) for t in db.Texts(c.begin_shapes_rec(li)).transformed(mag).each())
+        if not r.is_empty() or tx:
+            out[(inf.layer, inf.datatype)] = (r, tx)
+    return out
+
+
+def same_cell(la, ca, lb, cb):
+    """two cells (of two layouts) are the same if, flattened, every layer carrying shapes in either has the same
+    merged region (XOR empty) and the same texts; layer tables and hierarchy may differ (LayoutDiff compares those)"""
+    a, b = layer_content(la, ca), layer_content(lb, cb)
+    empty = (db.Region(), [])
+    for key in set(a) | set(b):
+        ra, ta = a.get(key, empty)
+        rb, tb = b.get(key, empty)
+        if not (ra ^ rb).is_empty() or ta != tb:
+            return False
+    return True
+
+
+def precheck(gds, net=None, slot_gds=None):
     ly = read(gds)
     u = ly.dbu
     res = {"gds": gds}
@@ -138,18 +167,12 @@ def precheck(gds, net=None):
                 used[name] = round(r.area() * u * u, 1)
     res["layers_um2"] = used
     res["supplies"] = [lab for lab in labels if lab["name"] in SUPPLIES]
-    # GDS cell names shared with slot_16's cells
+    # GDS cell names shared with slot_16's cells: the same name must carry the same geometry
     s16 = db.Layout()
-    s16.read(os.path.join(PR.OUT, "slot_16.gds"))
-    clash = []
-    for c in ly.each_cell():
-        o = s16.cell(c.name)
-        if o is not None and c.name != "slot_16":
-            a, b = db.Layout(), db.Layout()
-            a.create_cell(c.name).copy_tree(c)
-            b.create_cell(c.name).copy_tree(o)
-            if not db.LayoutDiff().compare(a, b):
-                clash.append(c.name)
+    s16.read(slot_gds or os.path.join(PR.OUT, "slot_16.gds"))
+    shared = [c.name for c in ly.each_cell() if s16.has_cell(c.name) and c.name != "slot_16"]
+    clash = [n for n in shared if not same_cell(ly, ly.cell(n), s16, s16.cell(n))]
+    res["cells_shared"] = dict(same=[n for n in shared if n not in clash], clash=clash)
     res["cell_name_clashes"] = clash
     # netlist
     if net:
@@ -171,7 +194,70 @@ def precheck(gds, net=None):
     return res
 
 
+def selftest():
+    """mock d2s_slot cells in a temporary directory: a good one (with a copy of slot_16's std_inv_2 tree in a layout
+    with another layer table) passes; each planted fault is caught"""
+    import shutil
+    d = tempfile.mkdtemp()
+    um = lambda v: int(round(v * 1000))  # noqa: E731
+    s16 = db.Layout()
+    s16.read(os.path.join(PR.OUT, "slot_16.gds"))
+
+    def mock(name, pin_shift=0.0, strip=False, borrow=False, alter_inv=False):
+        ly = db.Layout()
+        ly.dbu = 0.001
+        t = ly.create_cell("d2s_slot")
+        t.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, um(155), um(135)))
+        for k, (n, y) in enumerate(zip(SL.PAD1_NETS["c"], SL.PAD1_Y)):
+            yc = y - SL.D2S[1] + (pin_shift if k == 3 else 0.0)
+            t.shapes(ly.layer(36, 0)).insert(db.Box(0, um(yc - 0.19), um(1.2), um(yc + 0.19)))
+            t.shapes(ly.layer(36, 10)).insert(db.Text(n, db.Trans(um(0.3), um(yc))))
+        inv = ly.create_cell("std_inv_2")
+        inv.copy_tree(s16.cell("std_inv_2"))                 # same geometry, another layer table
+        if alter_inv:           # a shape where the cell has none (Metal3: std_inv_2 carries no Metal3)
+            inv.shapes(ly.layer(42, 0)).insert(db.Box(0, 0, 300, 300))
+        t.insert(db.CellInstArray(inv.cell_index(), db.Trans(um(60), um(60))))
+        if strip:
+            t.shapes(ly.layer(42, 0)).insert(db.Box(um(0.2), um(120), um(3), um(120.4)))
+            t.shapes(ly.layer(38, 0)).insert(db.Box(um(0.1), um(130), um(0.36), um(130.26)))
+        if borrow:
+            c = ly.create_cell("s16_ctrl")
+            c.shapes(ly.layer(34, 0)).insert(db.Box(0, 0, 1000, 1000))
+            t.insert(db.CellInstArray(c.cell_index(), db.Trans(um(20), um(20))))
+        p = os.path.join(d, name + ".gds")
+        ly.write(p)
+        return p
+    s2d = subckts(open(P.path("s2d_slot", "net")).read())
+    body = "\n".join(s2d["deg_r2_ab"][1])
+    ports = " ".join(SL.PAD1_NETS["c"])
+    net_ok = os.path.join(d, "ok.spice")
+    open(net_ok, "w").write(f".subckt d2s_slot {ports}\n.ends d2s_slot\n.subckt deg_r2_ab {' '.join(s2d['deg_r2_ab'][0])}"
+                            f"\n{body}\n.ends\n")
+    net_bad = os.path.join(d, "bad.spice")
+    open(net_bad, "w").write(f".subckt d2s_slot {ports}\n.ends d2s_slot\n.subckt deg_r2_ab a b\nR1 a b 1k\n.ends\n")
+    cases = [("good", precheck(mock("good"), net_ok), lambda r: r["ok"] and "std_inv_2" in r["cells_shared"]["same"]),
+             ("pin shifted 0.7 um", precheck(mock("shift", pin_shift=0.7)), lambda r: not r["west_pins"]["ok"]),
+             ("Metal3 / Via2 in the strip zone", precheck(mock("strip", strip=True)),
+              lambda r: set(r["strip"]["hits"]) == {"Metal3", "Via2"}),
+             ("borrowed name s16_ctrl, other body", precheck(mock("borrow", borrow=True)),
+              lambda r: r["cell_name_clashes"] == ["s16_ctrl"] and not r["ok"]),
+             ("std_inv_2 with an extra shape", precheck(mock("alter", alter_inv=True)),
+              lambda r: "std_inv_2" in r["cell_name_clashes"] and not r["ok"]),
+             ("subcircuit deg_r2_ab with another body", precheck(mock("net"), net_bad),
+              lambda r: r["netlist"]["shared_subckts_same_body"] == {"deg_r2_ab": False} and not r["ok"])]
+    shutil.rmtree(d, ignore_errors=True)
+    ok = True
+    for name, r, want in cases:
+        good = want(r)
+        ok &= good
+        print(f"  {name}: {'as expected' if good else 'UNEXPECTED'} (ok={r['ok']}, clashes={r['cell_name_clashes']})")
+    print("p3d2s selftest:", "PASS" if ok else "FAIL")
+    return ok
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--selftest":
+        sys.exit(0 if selftest() else 1)
     r = precheck(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
     print(json.dumps(r, indent=1))
     print("d2s_slot precheck:", "PASS" if r["ok"] else "FAIL")
