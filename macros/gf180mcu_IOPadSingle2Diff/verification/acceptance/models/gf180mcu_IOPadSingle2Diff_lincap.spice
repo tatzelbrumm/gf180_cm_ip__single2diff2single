@@ -1,0 +1,8 @@
+* g2-input-pad: the source netlists with the two load capacitors linear (netlist/sim/s2d_mpdda_lincap.spice, made by
+* scripts/sim/make_lincap.py), for the transient groups only; everything else is the design. See SUMMARY.md, "Deck".
+*@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice
+*@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice
+*@include macros/gf180mcu_IOPadSingle2Diff/netlist/sim/s2d_mpdda_lincap.spice
+*@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice
+*@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pad_in.spice
+*@include macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice

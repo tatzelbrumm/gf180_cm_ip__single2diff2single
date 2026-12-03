@@ -12,6 +12,9 @@ Xtr1 rt2 rt3 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.2u
 Xtr0 rt3 rt4 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.2u
 Vtrs rt4 0 0
 Ftrk 0 iref Vtrs 1'''
+# Wiring capacitance of the outputs as laid out (l2-input-pad BACKANNOTATION.md, Magic extraction): about 170 fF per
+# output to ground and 52 fF between the outputs. Set S2D_NO_WIRING=1 to leave it out (schematic-only comparisons).
+WIRING = '' if os.environ.get('S2D_NO_WIRING') else "Cwp outp 0 170f\nCwn outn 0 170f\nCwpn outp outn 52f\n"
 def bench(vdd=3.3, vcm=1.2, vref=1.0, vpad=None, iref='5u', en=1, cl='0.5p', extra=''):
     vpad = vref if vpad is None else vpad
     isrc = f"Iiref 0 iref {iref}" if iref!='track' else TRACK
@@ -27,5 +30,5 @@ Vpad pad 0 {vpad}
 X1 DVDD 0 VDD 0 pad outp outn vcm vref iref en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
 Clp outp 0 {cl}
 Cln outn 0 {cl}
-{extra}
+{WIRING}{extra}
 """

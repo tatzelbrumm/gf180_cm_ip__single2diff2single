@@ -36,7 +36,7 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |
 | --- | --- | --- | --- | --- | --- | --- |
 | `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_pad` | 60.88 x 24.68 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_pad` | 60.16 x 29.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_npair_slot` | 93.38 x 12.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_d2s_pad` | 59.38 x 27.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -55,7 +55,7 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | `nen_s2d_pad` | 32.18 x 16.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nab_d2s_pad` | 25.46 x 23.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `bg_npair_slot` | 71.50 x 14.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_npair_slot` | 39.04 x 33.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,

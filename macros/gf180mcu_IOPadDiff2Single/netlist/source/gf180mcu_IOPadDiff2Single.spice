@@ -3,7 +3,7 @@
 * gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.
 * Port of IHP sg13cmos5l_IOPadDiff2Single (branch claude/c4-replica-bias) into the gutted pad gf180_cm_io__asig_out
 * (layout/klayout/custom_pads/, scripts/pad_gut/README.md): pad - vref = (vinp - vinn) / 2.
-* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),
+* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD supplies the level shifter's input inverters),
 *   pad, vinp vinn vref (from the slot), iref (5 uA sourced into the pin), en_3v3 / en_3v3_b (3.3 V logic).
 * Blocks:
 *   Xt   bias_tree_pd: bias lines from iref
@@ -15,32 +15,61 @@
 *        (222 um, ng0 ng1 ng4 ng5 ng6 ng7 on b); replicas RP1 = prep (120 um) on dabp, RN1 = nrep (74 um) on dabn.
 *   XCMA, XCMB  Miller capacitors, cap_nmos_06v0_b (NMOS in n-well, accumulation): CMA gate a, n-well on pa;
 *        CMB gate pb, n-well on b; pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad
+*        (resistor body on vss = DVSS, the p-substrate as laid out: back-annotation item 2)
 *   vfb (Kelvin tap) is the pad's protected node ana (no DC current flows there).
-*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
-*        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring
+*   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
+*        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
+*        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
+*        minimum lengths; no static current in either state. Polarity (coordinator, 2026-12-02): the shifter's inputs are
+*        swapped (XM8 gate ls_inn, XM1 gate ls_inp), so its output is en_b, and XIEP / XIEN (sized as the shifter's output
+*        stage, 8 / 4 um nf 4) make en_hv from it. The cross-coupled pair comes up with ls_s1n high when the ring rises
+*        with VDD off (l1-logic-macros, glue README section 3); in this polarity that state means DISABLED
+*        (verification/sim/results/POWERUP_LS.md)
+*   XED  en_delay: delayed release of the output-gate clamps SA / SB (en_hvd, en_bd), see the subcircuit
 *   XPDE1, XPDE2 weak pull-down on en_3v3 (two diode-connected NMOS 0.5 x 50 um in series, about 1 uA from the slot's 3.3 V logic while enabled): the pad is disabled when
 *        en_3v3 is low or floating, whatever en_3v3_b does (slot interface, session g2-slot, 2026-12-01: en_3v3_b is
 *        also near 0 V while the slot is unpowered). The pin en_3v3_b is kept and not connected inside.
 * Parameters: wab_p, wab_n, wrp2, wrn2 (class-AB control), wcm, lcm (Miller capacitors).
 .subckt d2s_sp2k core vdd vss pad
-XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u
+XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u
 D1 vss core diode_nd2ps_06v0 area=2e-12 pj=6e-6
 D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
 .ends d2s_sp2k
 
-.subckt ls_ideal in out vdd vss dvdd dvss
-BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
-.ends ls_ideal
+.subckt en_delay en_b vbp en_hvd en_bd dvdd dvss
+* Delayed release of the output-gate clamps (enable sequencing). Disabled (en_b high): XDIN holds x low at once,
+* en_bd high, en_hvd low: clamps on without delay. Enabled (en_b low): x is charged by XDLP, a 2u / 4u PMOS on the
+* tree's vbp (1/10 of BP, about 0.5 uA once the tree runs), into the gate of XDC (nfet 10u x 10u, about 0.3 pF), so
+* the clamps let go only after the bias tree has started; XD2 / XD3 square the ramp.
+XDLP xs vbp dvdd dvdd pfet_06v0 w=2u l=4u nf=1
+XDIP x en_b xs dvdd pfet_06v0 w=1u l=0.7u nf=1
+XDIN x en_b dvss dvss nfet_06v0 w=1u l=0.7u nf=1
+XDC dvss x dvss dvss nfet_06v0 w=10u l=10u nf=1
+XD2P en_bd x dvdd dvdd pfet_06v0 w=1u l=0.7u nf=1
+XD2N en_bd x dvss dvss nfet_06v0 w=1u l=0.7u nf=1
+XD3P en_hvd en_bd dvdd dvdd pfet_06v0 w=2u l=0.7u nf=1
+XD3N en_hvd en_bd dvss dvss nfet_06v0 w=1u l=0.7u nf=1
+.ends en_delay
 
 .subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
 + wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wcm=20u lcm=20u
-XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal
-XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
-XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+XI1 VDD DVSS en_3v3 ls_inn std_inv_2
+XI2 VDD DVSS ls_inn ls_inp std_inv_2
+XM8 ls_net1 ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
+XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
+XM2 en_b ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_b ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
+XIEP en_hv en_b DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XIEN en_hv en_b DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
 XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1
 XPDE2 pde en_3v3 DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
 Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
-Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b d2s_mpdda_pd
+XED en_b vbp en_hvd en_bd DVDD DVSS en_delay
+Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd d2s_mpdda_pd
 + wab_p={wab_p} wab_n={wab_n} wrp2={wrp2} wrn2={wrn2} lab={lab} lcn={lcn} lcp={lcp} wcn={wcn} wcp={wcp}
 Xpad pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out
 XSPA pa DVDD DVSS pad d2s_sp2k

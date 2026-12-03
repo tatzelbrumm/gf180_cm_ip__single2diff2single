@@ -1,0 +1,160 @@
+{
+ "name": "l2s_pd",
+ "pins": [
+  {
+   "net": "vcm",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "vcm",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 7.1,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "vref",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "vref",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 7.1,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.44,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 7.1,
+   "y": 5.44,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 3.62,
+   "y": 0.82,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 3.62,
+   "y": 6.71,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.82,
+   "y": 3.765,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 6.42,
+   "y": 3.765,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vcm",
+   "b": "vss",
+   "x": 2.82,
+   "w": 1.0,
+   "l": 1.0
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vss",
+   "b": "vref",
+   "x": 4.42,
+   "w": 1.0,
+   "l": 1.0
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    3.86,
+    4.86
+   ],
+   "sd_buses": {
+    "vcm": 2.99,
+    "vref": 2.09
+   },
+   "gate_buses": {
+    "en_b": 5.44
+   },
+   "length": 3.56,
+   "comp_x": [
+    1.84,
+    5.4
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  7.24,
+  7.53
+ ],
+ "width": 7.24,
+ "height": 7.53,
+ "area": 54.52,
+ "straps": [],
+ "w": 1.0,
+ "l": 1.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "strips",
+  "pattern": [
+   "l2s_pd"
+  ],
+  "legend": {}
+ }
+}

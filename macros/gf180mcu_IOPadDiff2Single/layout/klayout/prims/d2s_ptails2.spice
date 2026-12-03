@@ -1,0 +1,7 @@
+* d2s_ptails2: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_ptails2 vabn vcn2 vbp vdd
+XPABN_0 vabn vbp vdd vdd pfet_06v0 W=40u L=4u nf=4
+XPCN2_1 vcn2 vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+XTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

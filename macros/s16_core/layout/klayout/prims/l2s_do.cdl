@@ -1,0 +1,15 @@
+* l2s_do: reference netlist (M cards) for layout-versus-schematic
+.subckt l2s_do do0 do1 do2 do3 do4 do5 g do6 do7 do8 do9 do10 do11 vss
+M0 do0 g vss vss nfet_06v0 L=0.7u W=1u
+M1 do1 g vss vss nfet_06v0 L=0.7u W=1u
+M2 do10 g vss vss nfet_06v0 L=0.7u W=1u
+M3 do11 g vss vss nfet_06v0 L=0.7u W=1u
+M4 do2 g vss vss nfet_06v0 L=0.7u W=1u
+M5 do3 g vss vss nfet_06v0 L=0.7u W=1u
+M6 do4 g vss vss nfet_06v0 L=0.7u W=1u
+M7 do5 g vss vss nfet_06v0 L=0.7u W=1u
+M8 do6 g vss vss nfet_06v0 L=0.7u W=1u
+M9 do7 g vss vss nfet_06v0 L=0.7u W=1u
+M10 do8 g vss vss nfet_06v0 L=0.7u W=1u
+M11 do9 g vss vss nfet_06v0 L=0.7u W=1u
+.ends l2s_do

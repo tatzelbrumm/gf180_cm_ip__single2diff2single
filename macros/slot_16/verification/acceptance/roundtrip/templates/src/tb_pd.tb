@@ -9,7 +9,7 @@
 .control
 save all
 alter @RL[resistance] = 1e-3
-alter @Vterm[dc] = CACE{vout_pd=1.25}
+alter @Vterm[dc] = CACE[CACE{vout_pd=1.25} - CACE{v_cm=1.25}]
 op
 let Iring_pd = -i(VDVDD)
 let Ipad_in = -i(Vpin)

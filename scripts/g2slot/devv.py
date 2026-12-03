@@ -7,8 +7,7 @@ import slot_modes
 ROOT = slot_modes.ROOT
 FILES = [f"{ROOT}/macros/{m}/netlist/source/{m}.spice" for m in
          ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "s16_ctrl", "slot_16"]]
-FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice")
-FILES.append(f"{ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice")
+FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice")
 
 def parse():
     subs = {}

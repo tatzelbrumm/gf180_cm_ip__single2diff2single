@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 23:06
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 09:04
 
 .SUBCKT l2s_tgp en_b iref ni vdd
 M$1 ni en_b iref vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U

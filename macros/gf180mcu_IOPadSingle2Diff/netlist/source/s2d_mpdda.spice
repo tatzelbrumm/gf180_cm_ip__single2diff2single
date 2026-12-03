@@ -20,8 +20,8 @@ XSY y vbn vss vss nfet_06v0 W=30u L=6u nf=5
 XCX voutp vbnc x vss nfet_06v0 W=10u L=2u nf=1
 XCY voutn vbnc y vss nfet_06v0 W=10u L=2u nf=1
 * --- PMOS loads (10 uA), cascoded, gates on vcmfb
-XLP lp vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=2
-XLN ln vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=2
+XLP lp vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
+XLN ln vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
 XLPC voutp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
 XLNC voutn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
 * --- CMFB: two units, same polarity (20 uA sinks: 2 x 5 uA from the units + 10 uA branch)
@@ -32,9 +32,14 @@ XSYC yc vbn vss vss nfet_06v0 W=18u L=6u nf=3
 XCXC vcmfb vbnc xc vss nfet_06v0 W=10u L=2u nf=1
 XCYC vdd vbnc yc vss nfet_06v0 W=10u L=2u nf=1
 * CMFB diode: replica of a load with its cascode (gate at the cascode's drain)
-XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=2
+XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
 XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
 * --- built-in load: cap_nmos_06v0, gate on the output, 10 x 10 um = 0.22 pF above 1 V (coordinator 2026-12-01, area; was 15 x 15) (2.18 fF/um2)
 XCLP voutp vss cap_nmos_06v0 c_width=10u c_length=10u
 XCLN voutn vss cap_nmos_06v0 c_width=10u c_length=10u
+* --- layout back-annotation (l2-input-pad BACKANNOTATION.md): loads LP LN D drawn as 4 fingers of 6 um (item 7);
+*     19 dummy sink fingers W 6 L 6 in nsink_s2d_el (item 6), gate vbn, source and drain on vss, here as two devices
+*     (the model bins end at W 100 um per device)
+XMDS1 vss vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XMDS2 vss vbn vss vss nfet_06v0 W=54u L=6u nf=9
 .ends s2d_mpdda

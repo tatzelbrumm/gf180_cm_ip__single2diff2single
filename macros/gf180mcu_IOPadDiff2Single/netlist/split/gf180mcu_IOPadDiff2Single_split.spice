@@ -1,0 +1,13 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180mcu_IOPadDiff2Single as the two parts of the split (assumption A1, session l2-output-pad), with the same pins as
+* netlist/source/gf180mcu_IOPadDiff2Single.spice, for the existing test harness (scripts/d2s_sim.py). Include after
+* units.spice, bias_tree_pd.spice, the pad device netlist, d2s_pad_c.spice (or its extracted layout) and
+* d2s_frontend.spice. ls_ideal as in the source netlist.
+.subckt ls_ideal in out vdd vss dvdd dvss
+BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
+.ends ls_ideal
+.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
+Xf DVDD DVSS VDD vinp vinn vref vfb iref en_3v3 x y vabp vabn vbnc vbpc vcn2 en_hv d2s_frontend
+Xp DVDD DVSS VDD VSS pad x y vfb vabp vabn vbnc vbpc vcn2 en_hv d2s_pad_c
+.ends gf180mcu_IOPadDiff2Single

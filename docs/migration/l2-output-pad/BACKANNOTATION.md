@@ -1,0 +1,64 @@
+# Back-annotation from the output pad layout (session l2-output-pad, for g2-output-pad)
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-output-pad`. Layout:
+`macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` (wide pad, ring widened:
+`gf180_cm_io__asig_out_wr4_4`, 155 x 350 um), built by `scripts/l2_output_pad/build_wide.py`. Common rules: "Layout
+decides"; the schematic follows these points. Source netlists referred to:
+`macros/gf180mcu_IOPadDiff2Single/netlist/source/*.spice` (g2-output-pad, as merged on `migration` 2026-12-02 incl.
+`en_delay`, f3cb84d / 2533d14). The layout's LVS references: `netlist/layout/gf180mcu_IOPadDiff2Single_struct.spice`
+(the cells as drawn; Magic + netgen match the layout to it) and, compared with the source + this file by
+`scripts/l2_output_pad/lvs_equiv.py`, `verification/lvs/equiv/gf180mcu_IOPadDiff2Single_sch_lvs.spice`.
+Sheets: `macros/gf180mcu_IOPadDiff2Single/schematic/xschem/`.
+
+| # | What the layout does | Source netlist today | Change asked for in the schematic | Electrical effect | xschem sheet |
+|---|---|---|---|---|---|
+| 1 | Level shifter `en_3v3 -> en_hv`: the circuit of glue `level_shift_5v` (`macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_magic.spice`), same topology, widths and finger counts, re-laid on Metal1 / Metal2 in 6 V devices at their minimum lengths (NMOS L 0.7, PMOS L 0.55 instead of the glue cell's `*_05v0` at 0.6 / 0.5 um); inputs from two glue `std_inv_2` on the pad's always-on `VDD` (ground `DVSS`): `ls_inn = not en_3v3`, `ls_inp = not ls_inn`. Cells `d2s_lsn`, `d2s_lsp`, 2 x `std_inv_2` at the top of strip EH | was `XLS ... ls_ideal` (behavioural); **taken** (source on `migration`, 2026-12-02) | done | static current 0 in both states; disabled when `en_3v3` is low or floating (PDE1 / PDE2 pull it down) while `VDD` is up. Fail-safe rerun on the extracted pad: `scripts/l2_output_pad/sim_failsafe.py` | `gf180mcu_IOPadDiff2Single.sch` (instance XLS; `ls_ideal.sch` no longer used) |
+| 2 | 2 kOhm resistors of the two `d2s_sp2k` stages on the p-substrate (cells `d2s_rsa`, `d2s_rsb`, made like `rser_pair`) | was body terminal `vdd`; **taken** (`XR0 pad core vss`, source on `migration`, 2026-12-02) | done | parasitic resistor-to-body capacitance to ground instead of the ring: a few fF | `d2s_sp2k.sch` |
+| 3 | `std_inv_2`'s ground on `DVSS` | (new, with item 1) | as item 1 | `vss5v0` and `vss3v3` are one net in this harness (`docs/migration/g2-slot/INTERFACE.md` section 1) | `gf180mcu_IOPadDiff2Single.sch` |
+| 4 | Units: XA = u0, XB = u1, XC1 = u2, XC2 = u3 of `d2s_units4` (`pmos_unit_array4` regenerated with a 54 um resistor channel); tails as 4 fingers of 5 um | unit_r2 tails nf 2 | tails nf 4 (W, L unchanged) | none (same W, L) | `unit_r2.sch` |
+| 5 | NCL, NCA as 4 fingers of 2 um (`nab_d2s_pad`) | nf 1 | nf 4 | none (checked: one finger instead of four changes I_Q by < 0.1 uA) | `d2s_mpdda_pd.sch` |
+| 6 | Fold cascodes CX / CY in two rows (`d2s_ncasc2`, 4 fingers of 7.5 um each) | nf 4 | none | none | `d2s_mpdda_pd.sch` |
+| 7 | Dummies added by the primitives (end strips on `DVSS`, tail dummies on `DVDD`, resistor dummies on `DVSS`) | not in the schematic | none (listed in the structural reference) | none | none |
+| 8 | Eight nets cross between the strips and the pad part on Metal3, in the 1 um gaps between the pad's Metal3 rail bands (COMMON_RULES "Metal3 crossings in wide pads"): bias lines and the enable only, table below | (wiring) | none; the added capacitance is stated below for the schematic's parasitic estimate | about 0.22 fF per um to the two neighbouring bands, 11 to 25 fF per net; all eight are low-impedance nodes | none |
+| 9 | TDN and SABN at the schematic's W 1 um: drawn in `d2s_nmisc2` (a variant of `nmisc_d2s_pad`, made here with the l1 generator; the l1 cell has them at 2 um) | `w=1u` | none (resolved in the layout) | none | none |
+| 10 | BN (the `vbn` diode) as one finger of 6 um: `nmirror_tree_pad` redrawn by `l1-nmos-arrays` (2fb5dac) after this item showed the 4 x 1.5 um form raising the output stage's I_Q by 15 % | `XBN ... w=6u l=6u nf=1` | none (resolved in the layout) | I_Q at typical as the schematic (SUMMARY) | none |
+| 11 | `en_delay` (XED) drawn as three cells: `d2s_edp` (XDLP, XDIP, XD2P, XD3P), `d2s_edn3` (XDIN, XD2N, XD3N) and `d2s_edc` (XDC, one finger 10 / 10 um), all at the schematic's sizes, nf 1, in the pad part right of the CDM block | `XED en_b vbp en_hvd en_bd DVDD DVSS en_delay` | none | none | `en_delay.sch` (unchanged) |
+| 12 | Switch gates as the new schematic: `d2s_psw2` (variant of `pmos_d2s_switches`: SA, SABP on `en_hvd`, IEP on `en_hv`), `d2s_nsb` (SB on `en_bd`), `d2s_nmisc2` (SABN on `en_bd`, XTDI added, iref to DVSS, gate `en_b`) | as drawn | none | none | none |
+| 13 | Pad cell: `gf180_cm_io__asig_out_wr4_4`, the VSS tap ring of the pad's rail cell moved out to the wide cell's edges (x -40 / 115), rail cells renamed `*_wro4_4` (`scripts/l2_output_pad/make_pad_wr.py`, the procedure of l2-input-pad) | pad symbol `gf180_cm_io__asig_out` | none (same pins, same devices) | none | none |
+| 14 | NMOS bulks (and the bodies of the resistors, capacitors and diodes) on DVSS through the cells' own p+ rings; each such cell stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS devices do; outside them the substrate is VSS (the pad's tap ring) | DVSS | as drawn | substrate under the amplifier tied to DVSS locally; DVSS and VSS separate nodes in the extraction too (the harness's pad-frame LVS) | none | every sheet with NMOS |
+
+No device size had to change for the floorplan on the wide pad.
+
+## Item 8: the Metal3 crossings
+
+Gap y (pad-local um), span, the two rail bands it runs between, and its capacitance to them: sidewall coupling 54.507 aF/um / (0.31 + 0.188) um per side, from `$PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD-extract.tech` (`defaultsidewall allm3`), over the drawn length. The last column is the net's whole wiring capacitance in the extraction (`scripts/l2_output_pad/pex_netcap.py`, output `results/pex_netcap.txt`: every capacitor on the net, cell-internal metal included; largest partners in brackets; Magic's extraction names DVSS `VSS`, the two are one node through the substrate). Device capacitances are in the models, not here.
+
+| Net | Gap y | Span x (um) | Length (um) | Bands below / above | Crossing C (fF) | Net wiring C, PEX (fF), largest partners |
+|---|---|---|---|---|---|---|
+| `vbn` | 197.5 | -1.69 ... 109.69 | 111.4 | DVDD / DVSS | 24.4 | 251.5 (VSS 117.0, DVDD 61.4) |
+| `en_hv` | 229.5 | 58.31 ... 108.39 | 50.1 | DVDD / DVSS | 11.0 | 79.3 (VSS 32.8, DVDD 15.7) |
+| `vabp` | 245.5 | 39.81 ... 108.39 | 68.6 | DVSS / VSS | 15.0 | 123.8 (VSS 57.5, DVDD 24.1) |
+| `vabn` | 253.5 | 1.11 ... 108.39 | 107.3 | VSS / VDD | 23.5 | 204.3 (VSS 94.4, DVDD 36.0) |
+| `vcn2` | 261.5 | 29.81 ... 108.39 | 78.6 | VDD / DVDD | 17.2 | 110.3 (VSS 28.9, DVDD 24.1) |
+| `vbp` | 285.5 | -1.69 ... 111.19 | 112.9 | DVDD / DVSS | 24.7 | 376.8 (DVDD 199.9, VSS 76.7) |
+| `vbnc` | 325.5 | 44.41 ... 112.09 | 67.7 | VSS / DVSS | 14.8 | 122.8 (VSS 64.7, DVDD 15.1) |
+| `iref` | 333.5 | 52.81 ... 112.09 | 59.3 | DVSS / DVDD | 13.0 | 65.3 (VSS 33.0, DVDD 13.5) |
+
+`vbnc`'s crossing is drawn by `prewire_ncasc` in `build_wide.py` (it leaves the fold cascodes' bus ends through the pocket right of `d2s_ncasc2`); the others by `build_pad.bridges` from `build_wide.BRIDGES`.
+
+## Netlist of item 1 (replaces `XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal` in `gf180mcu_IOPadDiff2Single`)
+
+```spice
+* input inverters: glue std_inv_2 (Avalon gf180mcu_as_sc_mcu7t3v3__inv_2) on the pad's VDD, ground DVSS
+XI1 VDD DVSS en_3v3 ls_inn std_inv_2
+XI2 VDD DVSS ls_inn ls_inp std_inv_2
+* level_shift_5v (glue) on the ring, 6 V devices: cross-coupled pair and two-stage buffer; out = en_hv
+XM8  ls_net1 ls_inp DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2
+XM1  ls_s1n  ls_inn DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 W=2u L=0.55u nf=2
+XM9  ls_s1n  ls_net1 DVDD DVDD pfet_06v0 W=2u L=0.55u nf=2
+XM4  ls_s2n  ls_s1n DVDD DVDD pfet_06v0 W=4u L=0.55u nf=2
+XM3  ls_s2n  ls_s1n DVSS DVSS nfet_06v0 W=2u L=0.7u nf=2
+XM2  en_hv   ls_s2n DVDD DVDD pfet_06v0 W=8u L=0.55u nf=4
+XM5  en_hv   ls_s2n DVSS DVSS nfet_06v0 W=4u L=0.7u nf=4
+```

@@ -1,84 +1,92 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* s16_ctrl (gf180mcuD, g2-slot 2026-12-01): enable, mode decode and switch matrix of slot 16. Function of IHP slot 7's
-* s7_ctrl (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias, macros/slot_7/netlist/
-* source/slot_7.spice) plus the reference select. Three parts, so that the mode set can be changed late:
-*   s16_mode  : the ONLY place where pins are mapped to functions (behavioural gates on vdd_3v3 until macros/glue/ has
-*               the cells; then gf180mcu_as_sc_mcu7t3v3 gates). Reassign or tie off modes here and nowhere else.
-*   s16_ls5   : 3.3 V -> vdd_5v0 level shift (stand-in: the harness's sw_lvl_shift, inputs from 3.3 V inverters).
-*   switches  : analog_switch_small of the harness (3.3 V enable, its own shift to vdd_5v0, 6 V transmission gate).
-* Modes (only with the key d3 = 1, d4 = 0; any other key = default; everything off while enable = 0):
-*   d0 swap: loop S2D -> D2S crossed.  d1 mon: S2D outp / outn -> analog_bus0 / 1 (loop stays on).
-*   d2 feed: analog_bus0 / 1 -> D2S vinp / vinn, loop off (wins over swap and mon).
-*   d5 ext : replica bias disconnected from the pads, which take vcm / vref from analog_bus2 / 3.
-*   d6 bg  : bandgap reference instead of the Oguey-Aebischer one for the pads' iref and the replica tree (the OA core
-*            is powered down; the bandgap core runs whenever the slot is enabled, because it makes vcm).
-*            bs (bandgap legs selected) does not depend on enable (g1-test-decks' en_ctrl convention; harmless:
-*            with enable = 0 both cores are off).
-* en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two hv_inv_1 of macros/glue (5 V devices), so it is high only when
-* enable = 1 AND vdd_3v3 is on AND vdd_5v0 is on (docs/migration/g2-slot/INTERFACE.md, enable rule).
+* s16_ctrl (gf180mcuD, g2-slot; gate level since 2026-12-02): enable, mode decode and switch matrix of slot 16.
+* Function of IHP slot 7's s7_ctrl (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias,
+* macros/slot_7/netlist/source/slot_7.spice) plus the reference select. Every cell is from the glue library macros/glue
+* (session l1-logic-macros); no logic cell is designed here:
+*   std_inv_2 (VDD VSS A Y), std_nand2_2 / std_nor2_2 (VDD VSS A B Y)  3.3 V gates on the slot's vdd_3v3
+*   level_shift_5v (in_n in_p out vdd vss)  the harness's latch shifter (R. T. Edwards), 3.3 V -> vdd_5v0
+*   xgate (ena_b vdd in out vss ena)   transmission gate on vdd_5v0, driven by one level_shift_5v per enable pair
+*   hv_inv_1 (vdd A X vss)             5 V-device inverter: the true output of each shifter (on vdd_5v0) and the
+*                                      en_3v3 / en_3v3_b drivers (on vdd_3v3, input from the 5 V domain)
+* Owner decision 2026-12-02: infrastructure shifters only (no ls_up_fs). level_shift_5v is a latch: with vdd_3v3 off
+* both inputs are 0 and it keeps its state. Each shifter is wired inverted (in_p = NOT bit, in_n = bit, latch out =
+* NOT bit), so its power-up state (out high, glue README section 3) is 'bit off'. Removing vdd_3v3 while a bit is on
+* keeps that bit on (operating rule: enable = 0 before the vdd_3v3 power bit is cleared; SUMMARY section 8).
+* en_3v3 is high only when enable = 1, vdd_3v3 on and vdd_5v0 on (INTERFACE.md, enable rule).
+* Modes (only with the key d3 = 1, d4 = 0; any other key = default; all switches open while enable = 0):
+*   d0 swap: loop S2D -> D2S crossed.  d1 mon: S2D outp / outn -> bus0 / 1 (loop stays on).
+*   d2 feed: bus0 / 1 -> D2S vinp / vinn, loop off (wins over swap and mon).
+*   d5 ext : replica bias disconnected from the pads, which take vcm / vref from the buses.
+*   d6 bg  : bandgap legs instead of the Oguey-Aebischer core for the pads' iref and the replica tree (the OA core is
+*            powered down; the bandgap core runs whenever the slot is enabled: it makes vcm). bs does not depend on
+*            enable (g1-test-decks' en_ctrl convention; harmless, both cores are off with enable = 0).
+* To retire or reassign a mode later: tie its input with std_tiel_4 / std_tieh_4 in place of the pin (one cell each).
 
-* --- behavioural mode decoder (3.3 V logic on vdd3 / vss). Outputs 0 / v(vdd3) through 1 kOhm / 1 pF (1 ns edges);
-*     input threshold half of vdd3.
-.subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg bs
-Ben en_r vss V = { (v(enable,vss) > 0.5*v(vdd3,vss)) ? v(vdd3,vss) : 0 }
-Ren en_r en 1k
-Cen en vss 1p
-Bld ld_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss))) && !((v(d0,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
-Rld ld_r ld 1k
-Cld ld vss 1p
-Blx lx_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss))) &&  ((v(d0,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
-Rlx lx_r lx 1k
-Clx lx vss 1p
-Bsb sb_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && ((v(d1,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss))) && !((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
-Rsb sb_r sb 1k
-Csb sb vss 1p
-Bbd bd_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && ((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
-Rbd bd_r bd 1k
-Cbd bd vss 1p
-Brc rc_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d5,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
-Rrc rc_r rc 1k
-Crc rc vss 1p
-Boa oa_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
-Roa oa_r oa 1k
-Coa oa vss 1p
-Bbg bg_r vss V = { (v(enable,vss) > 0.5*v(vdd3,vss)) ? v(vdd3,vss) : 0 }
-Rbg bg_r bg 1k
-Cbg bg vss 1p
-Bbs bs_r vss V = { (((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
-Rbs bs_r bs 1k
-Cbs bs vss 1p
+* --- mode decoder (22 gates). en = enable through two inverters on vdd_3v3, so it is 0 whenever vdd_3v3 is off. Logic: valid = d3 AND NOT d4; s / m / f / x / b = d0 / d1 / d2 / d5 / d6 AND valid;
+*     ld = en AND NOT f AND NOT s; lx = en AND NOT f AND s; sb = en AND m AND NOT f; bd = en AND f;
+*     rc = en AND NOT x; oa = en AND NOT b; bs = b.
+.subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs
+XI3 vdd3 vss d3 d3_b std_inv_2
+XIE vdd3 vss enable en_b std_inv_2
+XIE2 vdd3 vss en_b en std_inv_2
+XNV vdd3 vss d3_b d4 valid std_nor2_2
+XAS vdd3 vss d0 valid s_b std_nand2_2
+XAM vdd3 vss d1 valid m_b std_nand2_2
+XAF vdd3 vss d2 valid f_b std_nand2_2
+XAX vdd3 vss d5 valid x_b std_nand2_2
+XAB vdd3 vss d6 valid b_b std_nand2_2
+XIS vdd3 vss s_b s std_inv_2
+XIM vdd3 vss m_b m std_inv_2
+XIX vdd3 vss x_b x std_inv_2
+XIB vdd3 vss b_b bs std_inv_2
+XT1 vdd3 vss f_b s_b t1 std_nand2_2
+XT2 vdd3 vss f_b s t2 std_nand2_2
+XT3 vdd3 vss m f_b t3 std_nand2_2
+XOLD vdd3 vss en_b t1 ld std_nor2_2
+XOLX vdd3 vss en_b t2 lx std_nor2_2
+XOSB vdd3 vss en_b t3 sb std_nor2_2
+XOBD vdd3 vss en_b f_b bd std_nor2_2
+XORC vdd3 vss en_b x rc std_nor2_2
+XOOA vdd3 vss en_b bs oa std_nor2_2
 .ends s16_mode
 
-* --- 3.3 V -> 5 V level shift with complementary outputs (stand-in for the glue cell)
+* --- 3.3 V -> 5 V shift with complementary outputs: in_b from a std_inv_2 on vdd_3v3; level_shift_5v wired inverted
+*     (in_p = in_b, in_n = in: its out = out_b, high at power-up = bit off); hv_inv_1 on vdd_5v0 makes out.
 .subckt s16_ls5 vdd3 vdd5 vss in out out_b
-XI1 vdd3 vdd3 vss vss inb in gf180mcu_as_sc_mcu7t3v3__inv_2
-XI2 vdd3 vdd3 vss vss inbb inb gf180mcu_as_sc_mcu7t3v3__inv_2
-XL inbb inb out out_b vdd5 vss sw_lvl_shift
+XI vdd3 vss in in_b std_inv_2
+XL in in_b out_b vdd5 vss level_shift_5v
+XO vdd5 out_b out vss hv_inv_1
 .ends s16_ls5
-
 
 .subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6
 + en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b bs5 bs5_b
 + outp outn vinp vinn bus0 bus1 vcm_rb vref_rb vcm_pad vref_pad
-XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg bs s16_mode
-* 5 V-domain enables: master (replica bias, distribution) and the two reference cores
+XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs s16_mode
+* 5 V-domain enables: master (replica bias, distribution, bandgap core: bg5 = en5) and the core / leg selects
 XLE vdd3 vdd5 vss en en5 en5_b s16_ls5
+Vbg5 en5 bg5 0
+Vbg5b en5_b bg5_b 0
 XLO vdd3 vdd5 vss oa oa5 oa5_b s16_ls5
-XLB vdd3 vdd5 vss bg bg5 bg5_b s16_ls5
 XLS vdd3 vdd5 vss bs bs5 bs5_b s16_ls5
+* switch enables (one shifter per switch pair)
+XLLD vdd3 vdd5 vss ld ld5 ld5_b s16_ls5
+XLLX vdd3 vdd5 vss lx lx5 lx5_b s16_ls5
+XLSB vdd3 vdd5 vss sb sb5 sb5_b s16_ls5
+XLBD vdd3 vdd5 vss bd bd5 bd5_b s16_ls5
+XLRC vdd3 vdd5 vss rc rc5 rc5_b s16_ls5
 * en_3v3 / en_3v3_b to the pads on vdd_3v3, from the 5 V domain (falls when either supply is off)
 XH1 vdd3 en5 en_3v3_b vss hv_inv_1
 XH2 vdd3 en_3v3_b en_3v3 vss hv_inv_1
-* switch matrix (analog_switch_small: dvdd dvss avdd in avss enable out)
-XT1 vdd3 vss vdd5 outp vss ld vinp analog_switch_small
-XT2 vdd3 vss vdd5 outn vss ld vinn analog_switch_small
-XT3 vdd3 vss vdd5 outp vss lx vinn analog_switch_small
-XT4 vdd3 vss vdd5 outn vss lx vinp analog_switch_small
-XT5 vdd3 vss vdd5 outp vss sb bus0 analog_switch_small
-XT6 vdd3 vss vdd5 outn vss sb bus1 analog_switch_small
-XT7 vdd3 vss vdd5 bus0 vss bd vinp analog_switch_small
-XT8 vdd3 vss vdd5 bus1 vss bd vinn analog_switch_small
-XT9 vdd3 vss vdd5 vcm_rb vss rc vcm_pad analog_switch_small
-XT10 vdd3 vss vdd5 vref_rb vss rc vref_pad analog_switch_small
+* switch matrix (xgate: ena_b vdd in out vss ena) on vdd_5v0
+XT1 ld5_b vdd5 outp vinp vss ld5 xgate
+XT2 ld5_b vdd5 outn vinn vss ld5 xgate
+XT3 lx5_b vdd5 outp vinn vss lx5 xgate
+XT4 lx5_b vdd5 outn vinp vss lx5 xgate
+XT5 sb5_b vdd5 outp bus0 vss sb5 xgate
+XT6 sb5_b vdd5 outn bus1 vss sb5 xgate
+XT7 bd5_b vdd5 bus0 vinp vss bd5 xgate
+XT8 bd5_b vdd5 bus1 vinn vss bd5 xgate
+XT9 rc5_b vdd5 vcm_rb vcm_pad vss rc5 xgate
+XT10 rc5_b vdd5 vref_rb vref_pad vss rc5 xgate
 .ends s16_ctrl

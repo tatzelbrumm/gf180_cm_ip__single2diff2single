@@ -222,7 +222,7 @@ def finger_row(seq, devs, dummy_gate, end_dummies=1, outer=("vss", "vdd"), dummy
 # ---- primitives ------------------------------------------------------------------------------------
 def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1.5, l=6.0, rows=1,
             dummy_gate=None, end_dummies=1, ring=None, extra=None, extra_row=False, gates=None,
-            side=None, grid=None, **kw):
+            side=None, grid=None, strips=None, **kw):
     """NMOS current-mirror array, common source, one gate net, ratios in legs (2 fingers of w x l).
     legs: {device: number of legs}; drains: {device: drain net}. A device whose drain net equals
     the gate net is the diode (strapped in the side gap). extra: {device: (drain, fingers, w)}:
@@ -243,8 +243,10 @@ def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1
     for r, q in enumerate(seqs):
         q = q if r % 2 == 0 else q[::-1]
         rws.append([legs_to_segment(q, drains, gmap, source, dg, end_dummies)])
-    if (extra and extra_row) or side:
+    if (extra and extra_row) or side or strips:
         rws.append([])
+    for seg in (strips or []):    # strips of their own (own w / l / gate) at the start of the extra row
+        rws[-1].append(seg)
     if side:      # devices of their own gate (e.g. a diode of another bias line) as legs in the extra row
         q = symmetric(side)
         rws[-1].append(legs_to_segment(q, drains, gmap, source, gmap[q[0]], end_dummies))
@@ -253,7 +255,7 @@ def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1
         gates = []
         for k in range(nfing):
             terms.append(dn if k % 2 == 0 else source); gates.append(gate)
-        (rws[-1] if (extra_row or side) else rws[0]).append(Segment(terms, gates, w=wx))
+        (rws[-1] if (extra_row or side or strips) else rws[0]).append(Segment(terms, gates, w=wx))
     spec = ArraySpec(name=name, rows=rws, w=w, l=l, polarity="n", ring_net=source,
                      ring=ring or dict(N=True, S=True, E=True, W=True), **kw)
     spec.meta = dict(kind="nmirror", legs=legs, drains=drains, gate=gate, source=source, rows=rows,
@@ -286,9 +288,12 @@ def nmirror_tree_slot(**k):
 
 def nmirror_tree_pad(**k):
     """The same mirror, pad form: NI, NBP, NABP (8 legs and one dummy leg) on a 3 x 3 grid of legs placed by
-    search for common centroids (cc_grid); BN (2 legs, gate `vbn`) and NBPC (strip) in a fourth, short row.
+    search for common centroids (cc_grid); BN (the `vbn` diode, ONE finger 6 / 6 um as in the schematic and
+    near the fold sinks' 4.5 um fingers: narrow fingers raised the output stage's I_Q by 15 %, l2-output-pad
+    BACKANNOTATION.md item 10) and NBPC (strip) in a fourth, short row.
     Width under 70 um for the pad's device zone."""
-    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA, side=dict(BN=2), gates=dict(BN="vbn"),
+    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA, gates=dict(BN="vbn"),
+                strips=[Segment(["vss", "vbn"], ["vbn"], w=6.0)],   # BN: one finger 6 / 6 um, as in the schematic
                 grid=(3, 3))
     args.update(k)
     args.setdefault("extra_row", True)
@@ -541,15 +546,24 @@ def nmisc_d2s_pad(**k):
 
 
 # Bandgap of the slot (claude/g2-slot, macros/bg_core_pd/netlist/source/bg_core_pd.spice, fde9cd5).
-def bg_npair_slot(**k):
-    """Bandgap NMOS pair (`bg_core_pd`): NA (diode `g`, s `ea`) and NB (d `vpc`, g `g`, s `eb`), 10 / 10 um each
-    as 2 fingers of 5 um, interdigitated A B B A (sources differ: NA's fingers are single strips, NB's two a
-    leg); end dummies as off strips on `vss` (no load on the emitter nodes)."""
-    devs = dict(A=dict(s="ea", d="g", g="g"), B=dict(s="eb", d="vpc", g="g"))
-    row = finger_row(list("ABBA"), devs, dummy_gate="g", dummy_strip="vss")
-    spec = ArraySpec(name="bg_npair_slot", rows=[row], w=5.0, l=10.0, polarity="n", ring_net="vss", **k)
-    spec.meta = dict(kind="finger_row", pattern=["ABBA"], legend=dict(NA="A", NB="B"),
-                     devices=dict(NA=devs["A"], NB=devs["B"]), dummy_gate="vss (off strips)", end_dummies=1)
+def bg_npair_slot(dummies=1, **k):
+    """Bandgap NMOS pair (`bg_core_pd`): NA (diode `g`, s `ea`) and NB (d `vpc`, g `g`, s `eb`), W 10 / L 10 um
+    each, as ONE vertical stack with abutted gates (owner, 2026-12-02): a single poly finger, L 10 um, runs
+    through four islands of 5 um, NA NB NB NA from the bottom (common centroid in y, same x), every island with
+    its source on the left (same orientation for NA and NB). The two NB islands are joined by Metal1 across
+    their gap. Dummy columns (one finger through four 5 um islands each, D = S = G = `vss`) on both sides;
+    `dummies=0` leaves them out. Layout decision: NA and NB nf 2 as two 5 um islands each, as in the schematic
+    (W 10 nf 2)."""
+    from stack_array import StackSpec
+    spec = StackSpec(name="bg_npair_slot", rows=[], w=5.0, l=10.0, polarity="n", ring_net="vss", **k)
+    spec.stack = dict(dummies=dummies, levels=[
+        dict(dev="NA", s="ea", d="g", g="g", route="down"),
+        dict(dev="NB", s="eb", d="vpc", g="g", route="join"),
+        dict(dev="NB", s="eb", d="vpc", g="g", route="down"),
+        dict(dev="NA", s="ea", d="g", g="g", route="down")])
+    spec.meta = dict(kind="stack", pattern=["NA / NB / NB / NA (bottom to top), one finger, abutted gates"],
+                     legend=dict(NA="level 0, 3", NB="level 1, 2"), dummy_gate="vss (dummy columns)",
+                     end_dummies=dummies)
     return spec
 
 

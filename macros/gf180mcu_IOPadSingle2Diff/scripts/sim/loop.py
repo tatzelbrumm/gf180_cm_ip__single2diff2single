@@ -1,7 +1,7 @@
-from tb import INC
+from tb import INC, WIRING
 from ng import run, TMP
 import numpy as np, tempfile
-def loop(vdd=3.3, vcm=1.2, vref=1.0, corner='typical', temp=27, cl='0.5p', iref='5u', mode='dm'):
+def loop(vdd=3.3, vcm=1.2, vref=1.0, corner='typical', temp=27, cl='0.5p', iref='5u', mode='dm', res=None):
     d=tempfile.mkdtemp(dir=TMP)
     sn = '-0.5' if mode=='dm' else '0.5'
     body=INC+f"""
@@ -18,7 +18,7 @@ Xt DVDD 0 iref vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_bias_tree
 Xa DVDD 0 ana vref vcm outp outn vfbp vfbn vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_mpdda_pd
 Clp outp 0 {cl}
 Cln outn 0 {cl}
-Lp outp vfbp 1e12
+{WIRING}Lp outp vfbp 1e12
 Ln outn vfbn 1e12
 Cp vfbp sp 1
 Cn vfbn sn 1
@@ -26,7 +26,7 @@ Vsp sp 0 dc 0 ac 0.5
 Vsn sn 0 dc 0 ac {sn}
 """
     ctl=f"ac dec 40 1 1e9\nwrdata {d}/ac.txt v(outp) v(outn)\n"
-    v,o=run(body,ctl,corner,temp,keep=d)
+    v,o=run(body,ctl,corner,temp,keep=d,res=res)
     a=np.loadtxt(f'{d}/ac.txt')
     f=a[:,0]; op=a[:,1]+1j*a[:,2]; on=a[:,4]+1j*a[:,5]
     T = -(op-on) if mode=='dm' else -(op+on)

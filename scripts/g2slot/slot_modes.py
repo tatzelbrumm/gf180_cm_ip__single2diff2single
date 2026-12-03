@@ -15,9 +15,8 @@ def _inline_linear_caps(path):
         out.append(f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {2.0e-15*float(m.group(4))*float(m.group(5))}\n" if m else l)
     return "".join(out)
 
-INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\n"
+INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/glue_cells.spice\n"
        f".include {ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice\n"
-       f".include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice\n"
        + "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\n" for m in
                  ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "slot_16"])
        + _inline_linear_caps(f"{ROOT}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice"))
@@ -36,33 +35,46 @@ CASES = {
     "v3_off_en1":     (1, {}, 0, 1, 0),
     "v5_off_en1":     (1, {}, 1, 0, 0),
     "both_off":       (0, {}, 0, 0, 0),
+    # vdd_3v3 removed at 60 us while the slot runs (v3 = "drop"): a latching shifter keeps its last state
+    "v3_drop_def":    (1, {}, "drop", 1, 0),
+    "v3_drop_mon":    (1, {3: 1, 1: 1}, "drop", 1, 0),
 }
+
+def _inc():
+    """G2_CTRL=<file>: an alternative s16_ctrl netlist (e.g. the B-source version) with the harness switch stand-ins."""
+    alt = os.environ.get("G2_CTRL")
+    if not alt:
+        return INC
+    return (INC.replace(f"{ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", alt)
+               .replace(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice",
+                        f"{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\n.include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice"))
 
 def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     en, bits, v3, v5, ext = CASES[case]
     d = [bits.get(k, 0) for k in range(7)]
-    L = [header(corner, temp=temp), INC]
+    L = [header(corner, temp=temp), _inc()]
     L.append(f"Vring ring 0 {ring}\nVddd vddd 0 3.3\n")
-    L.append(f"V3 v3 0 PWL(0 0 5u {3.3*v3})\nV5 v5 0 PWL(0 0 5u {ring*v5})\n")
+    v3pwl = "PWL(0 0 5u 3.3 60u 3.3 62u 0)" if v3 == "drop" else f"PWL(0 0 5u {3.3*v3})"
+    L.append(f"V3 v3 0 {v3pwl}\nV5 v5 0 PWL(0 0 5u {ring*v5})\n")
     L.append(f"Ven enable 0 PWL(0 0 5u 0 10u {3.3*en})\n" + "".join(f"Vd{k} d{k} 0 {3.3*d[k]}\n" for k in range(7)))
     # input pad signal: pad = vref + 0.1 V (follows the slot's vref; ideal source in the testbench)
-    L.append("Bpad padin 0 V = { v(vref_n) + 0.1 }\n")
+    L.append("Bpad padin 0 V = { v(vref_s) + 0.1 }\n")
     # buses: monitor loads 1 MOhm; feed sources on bus0/1 = vcm +- 0.2 V through 1 kOhm only in feed
     feed = case == "feed"
-    L.append("Rb0 bus0 0 1Meg\nRb1 bus1 0 1Meg\n")
+    L.append("Rb0 bus0 0 100Meg\nRb1 bus1 0 100Meg\n")  # a meter on the bus pins (>= 10 MOhm needed with the 50 kOhm bus resistors)
     if feed:
-        L.append("Bf0 f0 0 V = { v(vcm_n) + 0.2 }\nBf1 f1 0 V = { v(vcm_n) - 0.2 }\nRf0 f0 bus0 1k\nRf1 f1 bus1 1k\n")
+        L.append("Bf0 f0 0 V = { v(vcm_s) + 0.2 }\nBf1 f1 0 V = { v(vcm_s) - 0.2 }\nRf0 f0 bus0 1k\nRf1 f1 bus1 1k\n")
     if ext:
         L.append("Ve2 e2 0 PWL(0 0 20u 0 25u 1.25)\nVe3 e3 0 PWL(0 0 20u 0 25u 0.55)\nRe2 e2 vcm_n 10k\nRe3 e3 vref_n 10k\n")
     L.append("XS v3 0 v5 0 enable d0 d1 d2 d3 d4 d5 d6 bus0 bus1 vcm_n vref_n "
              "outp outn vcm_s vref_s ir0 en0 en0b vinp vinn vref1 ir1 en1 en1b "
              + " ".join(f"do{k}" for k in range(12)) + " slot_16\n")
-    # vcm_s, vref1, vref_s are joined to vcm_n / vref_n inside slot_16 (same-net sources)
+    # vcm_s / vref1 / vref_s: the pads' vcm and vref nets; vcm_n / vref_n: the analog_bus2 / 3 pins (50 kOhm in the slot)
     L.append("Vai0 ir0 ir0p 0\nVai1 ir1 ir1p 0\n")
     L.append("XP0 ring 0 vddd 0 padin outp outn vcm_s vref_s ir0p en0 en0b s2d_beh\n")
     L.append("XP1 ring 0 vddd 0 padout vinp vinn vref1 ir1p en1 en1b d2s_beh\nRload padout 0 1k\n")
-    meas = [("en3", "v(en0)"), ("en3b", "v(en0b)"), ("iref0", "i(vai0)"), ("iref1", "i(vai1)"), ("vcm", "v(vcm_n)"),
-            ("vref", "v(vref_n)"), ("outp", "v(outp)"), ("outn", "v(outn)"), ("vinp", "v(vinp)"), ("vinn", "v(vinn)"),
+    meas = [("en3", "v(en0)"), ("en3b", "v(en0b)"), ("iref0", "i(vai0)"), ("iref1", "i(vai1)"), ("vcm", "v(vcm_s)"),
+            ("vref", "v(vref_s)"), ("outp", "v(outp)"), ("outn", "v(outn)"), ("vinp", "v(vinp)"), ("vinn", "v(vinn)"),
             ("padout", "v(padout)"), ("bus0", "v(bus0)"), ("bus1", "v(bus1)"), ("i5", "i(v5)"), ("i3", "i(v3)")]
     L.append(".option rshunt=1e12\n" + f".control\ntran 0.5u {tstop} 0 {TMAX}\n" + "".join(
         f"meas tran {n} avg {e} from={tstop*0.8} to={tstop}\necho MEAS {n} $&{n}\n" for n, e in meas) + ".endc\n.end\n")
@@ -72,8 +84,12 @@ if __name__ == "__main__":
     ring = float(sys.argv[1]) if len(sys.argv) > 1 else 3.3
     corner = sys.argv[2] if len(sys.argv) > 2 else "typical"
     rows = []
-    for case in CASES:
-        vals, out = run_deck(deck(case, ring, corner))
+    only = [c for c in os.environ.get("G2_CASES", "").split(",") if c]
+    cases = [c for c in CASES if not only or c in only]
+    from concurrent.futures import ThreadPoolExecutor   # G2_JOBS: decks in parallel (default 1)
+    with ThreadPoolExecutor(int(os.environ.get("G2_JOBS", "1"))) as ex:
+        results = list(ex.map(lambda c: run_deck(deck(c, ring, corner)), cases))
+    for case, (vals, out) in zip(cases, results):
         if "en3" not in vals:
             print(case, "FAILED", out[-1500:]); continue
         r = dict(case=case, ring=ring, corner=corner, **vals)

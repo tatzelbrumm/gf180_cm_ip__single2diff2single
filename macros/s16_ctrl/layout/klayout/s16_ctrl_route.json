@@ -1,0 +1,735 @@
+{
+ "nets": {
+  "XLS_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bs": {
+   "terminals": 4,
+   "ok": true
+  },
+  "XLLD_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLSB_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vss": {
+   "terminals": 58,
+   "ok": true
+  },
+  "vdd3": {
+   "terminals": 32,
+   "ok": true
+  },
+  "vdd5": {
+   "terminals": 26,
+   "ok": true
+  },
+  "XM_en_b": {
+   "terminals": 8,
+   "ok": true
+  },
+  "XM_valid": {
+   "terminals": 6,
+   "ok": true
+  },
+  "XM_f_b": {
+   "terminals": 5,
+   "ok": true
+  },
+  "bd5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "ld5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "lx5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "outn": {
+   "terminals": 3,
+   "ok": true
+  },
+  "outp": {
+   "terminals": 3,
+   "ok": true
+  },
+  "rc5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "sb5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vinn": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vinp": {
+   "terminals": 3,
+   "ok": true
+  },
+  "XM_s_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bd": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bd5": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bs5_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bus0": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bus1": {
+   "terminals": 2,
+   "ok": true
+  },
+  "en": {
+   "terminals": 3,
+   "ok": true
+  },
+  "en5": {
+   "terminals": 2,
+   "ok": true
+  },
+  "en5_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "en_3v3_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ld": {
+   "terminals": 3,
+   "ok": true
+  },
+  "ld5": {
+   "terminals": 3,
+   "ok": true
+  },
+  "lx": {
+   "terminals": 3,
+   "ok": true
+  },
+  "lx5": {
+   "terminals": 3,
+   "ok": true
+  },
+  "oa": {
+   "terminals": 3,
+   "ok": true
+  },
+  "oa5_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "rc": {
+   "terminals": 3,
+   "ok": true
+  },
+  "rc5": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb5": {
+   "terminals": 3,
+   "ok": true
+  },
+  "XLBD_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLE_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLLX_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLO_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLRC_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_b_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_d3_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_m": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_m_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_s": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_t1": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_t2": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_t3": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_x": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XM_x_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bs5": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d0": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d1": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d2": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d3": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d4": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d5": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d6": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_3v3": {
+   "terminals": 1,
+   "ok": true
+  },
+  "enable": {
+   "terminals": 1,
+   "ok": true
+  },
+  "oa5": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vcm_pad": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vcm_rb": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vref_pad": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vref_rb": {
+   "terminals": 1,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "XLS_in_b",
+  "bs",
+  "XLLD_in_b",
+  "XLSB_in_b",
+  "vss",
+  "vdd3",
+  "vdd5",
+  "XM_en_b",
+  "XM_valid",
+  "XM_f_b",
+  "bd5_b",
+  "ld5_b",
+  "lx5_b",
+  "outn",
+  "outp",
+  "rc5_b",
+  "sb5_b",
+  "vinn",
+  "vinp",
+  "XM_s_b",
+  "bd",
+  "bd5",
+  "bs5_b",
+  "bus0",
+  "bus1",
+  "en",
+  "en5",
+  "en5_b",
+  "en_3v3_b",
+  "ld",
+  "ld5",
+  "lx",
+  "lx5",
+  "oa",
+  "oa5_b",
+  "rc",
+  "rc5",
+  "sb",
+  "sb5",
+  "XLBD_in_b",
+  "XLE_in_b",
+  "XLLX_in_b",
+  "XLO_in_b",
+  "XLRC_in_b",
+  "XM_b_b",
+  "XM_d3_b",
+  "XM_m",
+  "XM_m_b",
+  "XM_s",
+  "XM_t1",
+  "XM_t2",
+  "XM_t3",
+  "XM_x",
+  "XM_x_b",
+  "bs5",
+  "d0",
+  "d1",
+  "d2",
+  "d3",
+  "d4",
+  "d5",
+  "d6",
+  "en_3v3",
+  "enable",
+  "oa5",
+  "vcm_pad",
+  "vcm_rb",
+  "vref_pad",
+  "vref_rb"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "vss": 681.45,
+  "vdd3": [
+   "right",
+   38.15
+  ],
+  "vdd5": 676.55,
+  "outn": [
+   "left",
+   47.25
+  ],
+  "outp": [
+   "left",
+   47.95
+  ],
+  "vinn": [
+   "left",
+   38.15
+  ],
+  "vinp": [
+   "left",
+   37.45
+  ],
+  "bs5_b": 615.65,
+  "bus0": [
+   "right",
+   33.25
+  ],
+  "bus1": [
+   "right",
+   47.25
+  ],
+  "en5": 365.05,
+  "en5_b": 362.25,
+  "en_3v3_b": [
+   "left",
+   42.35
+  ],
+  "oa5_b": 540.05,
+  "bs5": 614.95,
+  "d0": [
+   "right",
+   57.75
+  ],
+  "d1": [
+   "right",
+   48.65
+  ],
+  "d2": [
+   "right",
+   58.45
+  ],
+  "d3": [
+   "right",
+   45.85
+  ],
+  "d4": [
+   "right",
+   59.15
+  ],
+  "d5": [
+   "right",
+   59.85
+  ],
+  "d6": [
+   "right",
+   45.15
+  ],
+  "en_3v3": [
+   "left",
+   45.15
+  ],
+  "enable": [
+   "right",
+   60.55
+  ],
+  "oa5": 540.75,
+  "vcm_pad": [
+   "left",
+   33.95
+  ],
+  "vcm_rb": 240.45,
+  "vref_pad": [
+   "left",
+   33.25
+  ],
+  "vref_rb": 241.15
+ },
+ "time_s": 174.2,
+ "instances": {
+  "XH1": {
+   "cell": "hv_inv_1",
+   "x": 4.0,
+   "y": 40.0
+  },
+  "XH2": {
+   "cell": "hv_inv_1",
+   "x": 11.0,
+   "y": 40.0
+  },
+  "XT1": {
+   "cell": "xgate",
+   "x": 24.0,
+   "y": 40.0
+  },
+  "XT2": {
+   "cell": "xgate",
+   "x": 42.0,
+   "y": 40.0
+  },
+  "XT3": {
+   "cell": "xgate",
+   "x": 60.0,
+   "y": 40.0
+  },
+  "XT4": {
+   "cell": "xgate",
+   "x": 78.0,
+   "y": 40.0
+  },
+  "XT5": {
+   "cell": "xgate",
+   "x": 96.0,
+   "y": 40.0
+  },
+  "XT6": {
+   "cell": "xgate",
+   "x": 114.0,
+   "y": 40.0
+  },
+  "XT7": {
+   "cell": "xgate",
+   "x": 132.0,
+   "y": 40.0
+  },
+  "XT8": {
+   "cell": "xgate",
+   "x": 150.0,
+   "y": 40.0
+  },
+  "XT9": {
+   "cell": "xgate",
+   "x": 168.0,
+   "y": 40.0
+  },
+  "XT10": {
+   "cell": "xgate",
+   "x": 186.0,
+   "y": 40.0
+  },
+  "XLLD_XL": {
+   "cell": "level_shift_5v",
+   "x": 225.0,
+   "y": 6.0
+  },
+  "XLLD_XI": {
+   "cell": "std_inv_2",
+   "x": 218.0,
+   "y": 12.0
+  },
+  "XLLD_XO": {
+   "cell": "hv_inv_1",
+   "x": 237.75,
+   "y": 10.0
+  },
+  "XLLX_XL": {
+   "cell": "level_shift_5v",
+   "x": 350.0,
+   "y": 6.0
+  },
+  "XLLX_XI": {
+   "cell": "std_inv_2",
+   "x": 343.0,
+   "y": 12.0
+  },
+  "XLLX_XO": {
+   "cell": "hv_inv_1",
+   "x": 362.75,
+   "y": 10.0
+  },
+  "XLSB_XL": {
+   "cell": "level_shift_5v",
+   "x": 475.0,
+   "y": 6.0
+  },
+  "XLSB_XI": {
+   "cell": "std_inv_2",
+   "x": 468.0,
+   "y": 12.0
+  },
+  "XLSB_XO": {
+   "cell": "hv_inv_1",
+   "x": 487.75,
+   "y": 10.0
+  },
+  "XLBD_XL": {
+   "cell": "level_shift_5v",
+   "x": 600.0,
+   "y": 6.0
+  },
+  "XLBD_XI": {
+   "cell": "std_inv_2",
+   "x": 593.0,
+   "y": 12.0
+  },
+  "XLBD_XO": {
+   "cell": "hv_inv_1",
+   "x": 612.75,
+   "y": 10.0
+  },
+  "XLRC_XL": {
+   "cell": "level_shift_5v",
+   "x": 225.0,
+   "y": 50.0
+  },
+  "XLRC_XI": {
+   "cell": "std_inv_2",
+   "x": 218.0,
+   "y": 56.0
+  },
+  "XLRC_XO": {
+   "cell": "hv_inv_1",
+   "x": 237.75,
+   "y": 54.0
+  },
+  "XLE_XL": {
+   "cell": "level_shift_5v",
+   "x": 350.0,
+   "y": 50.0
+  },
+  "XLE_XI": {
+   "cell": "std_inv_2",
+   "x": 343.0,
+   "y": 56.0
+  },
+  "XLE_XO": {
+   "cell": "hv_inv_1",
+   "x": 362.75,
+   "y": 54.0
+  },
+  "XLO_XL": {
+   "cell": "level_shift_5v",
+   "x": 475.0,
+   "y": 50.0
+  },
+  "XLO_XI": {
+   "cell": "std_inv_2",
+   "x": 468.0,
+   "y": 56.0
+  },
+  "XLO_XO": {
+   "cell": "hv_inv_1",
+   "x": 487.75,
+   "y": 54.0
+  },
+  "XLS_XL": {
+   "cell": "level_shift_5v",
+   "x": 600.0,
+   "y": 50.0
+  },
+  "XLS_XI": {
+   "cell": "std_inv_2",
+   "x": 593.0,
+   "y": 56.0
+  },
+  "XLS_XO": {
+   "cell": "hv_inv_1",
+   "x": 612.75,
+   "y": 54.0
+  },
+  "XM_XI3": {
+   "cell": "std_inv_2",
+   "x": 1060.0,
+   "y": 52.0
+  },
+  "XM_XIE": {
+   "cell": "std_inv_2",
+   "x": 1065.46,
+   "y": 52.0
+  },
+  "XM_XIE2": {
+   "cell": "std_inv_2",
+   "x": 1070.92,
+   "y": 52.0
+  },
+  "XM_XNV": {
+   "cell": "std_nor2_2",
+   "x": 1076.38,
+   "y": 52.0
+  },
+  "XM_XAS": {
+   "cell": "std_nand2_2",
+   "x": 1083.5200000000002,
+   "y": 52.0
+  },
+  "XM_XAM": {
+   "cell": "std_nand2_2",
+   "x": 1090.6600000000003,
+   "y": 52.0
+  },
+  "XM_XAF": {
+   "cell": "std_nand2_2",
+   "x": 1097.8000000000004,
+   "y": 52.0
+  },
+  "XM_XAX": {
+   "cell": "std_nand2_2",
+   "x": 1104.9400000000005,
+   "y": 52.0
+  },
+  "XM_XAB": {
+   "cell": "std_nand2_2",
+   "x": 1112.0800000000006,
+   "y": 52.0
+  },
+  "XM_XIS": {
+   "cell": "std_inv_2",
+   "x": 1119.2200000000007,
+   "y": 52.0
+  },
+  "XM_XIM": {
+   "cell": "std_inv_2",
+   "x": 1124.6800000000007,
+   "y": 52.0
+  },
+  "XM_XIX": {
+   "cell": "std_inv_2",
+   "x": 1060.0,
+   "y": 34.0
+  },
+  "XM_XIB": {
+   "cell": "std_inv_2",
+   "x": 1065.46,
+   "y": 34.0
+  },
+  "XM_XT1": {
+   "cell": "std_nand2_2",
+   "x": 1070.92,
+   "y": 34.0
+  },
+  "XM_XT2": {
+   "cell": "std_nand2_2",
+   "x": 1078.0600000000002,
+   "y": 34.0
+  },
+  "XM_XT3": {
+   "cell": "std_nand2_2",
+   "x": 1085.2000000000003,
+   "y": 34.0
+  },
+  "XM_XOLD": {
+   "cell": "std_nor2_2",
+   "x": 1092.3400000000004,
+   "y": 34.0
+  },
+  "XM_XOLX": {
+   "cell": "std_nor2_2",
+   "x": 1099.4800000000005,
+   "y": 34.0
+  },
+  "XM_XOSB": {
+   "cell": "std_nor2_2",
+   "x": 1106.6200000000006,
+   "y": 34.0
+  },
+  "XM_XOBD": {
+   "cell": "std_nor2_2",
+   "x": 1113.7600000000007,
+   "y": 34.0
+  },
+  "XM_XORC": {
+   "cell": "std_nor2_2",
+   "x": 1120.9000000000008,
+   "y": 34.0
+  },
+  "XM_XOOA": {
+   "cell": "std_nor2_2",
+   "x": 1128.0400000000009,
+   "y": 34.0
+  }
+ }
+}

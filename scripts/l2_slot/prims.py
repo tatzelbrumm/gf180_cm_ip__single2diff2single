@@ -22,6 +22,12 @@ NMOS = ("2686c53", "claude/l1-nmos-arrays", "macros/nmos_primitives/layout/gds/{
         "macros/nmos_primitives/netlist/schematic/{c}_klayout.cdl")
 PASS = ("a242703", "claude/l1-passives", "macros/passives/layout/gds/{c}.gds",
         "macros/passives/netlist/source/{c}.spice")
+# bandgap group with abutted gates (owner, 2 Dec 17:59 UTC, handed down to the L1 sessions): newer commits per cell
+NMOS_BG = ("69808bb", "claude/l1-nmos-arrays", NMOS[2], NMOS[3])
+# glue cells (l1-logic-macros, unchanged harness / PDK cells + ls_up_fs) for the control blocks; migration @ 2475ada6
+# (macros/glue identical to be8e28c, used before)
+GLUE = ("2475ada6", "migration", "macros/glue/{c}/layout/{c}.gds",
+        "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
 
 LOCK = {
     # Oguey-Aebischer core + OA legs of the distribution
@@ -29,13 +35,16 @@ LOCK = {
     "oa_npair_slot": NMOS, "oa_triode_slot": NMOS, "oa_nsmall_slot": NMOS,
     # bandgap core + BG legs + vcm leg
     "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_bg_leg_cascodes": PMOS,
-    "bg_npair_slot": NMOS, "bg_nsmall_slot": NMOS, "pnp8": PASS, "bg_res": PASS,
+    "bg_npair_slot": NMOS_BG, "bg_nsmall_slot": NMOS, "pnp8": PASS, "bg_res": PASS,
     # switches and start-up of cores and distribution
     "pmos_slot_switches": PMOS, "pmos_slot_misc": PMOS,
     # replica bias
     "nmirror_rb_slot": NMOS, "nmirror_bd_slot": NMOS, "nfold_rb_slot": NMOS, "nsw_rb_slot": NMOS,
     "pmos_rb_tails": PMOS, "pmos_rb_tubs": PMOS,
     "capb_cb": PASS, "rvcm": PASS, "capb_vcm": PASS, "capb_vref": PASS,
+    # control: mode decoder gates, fail-safe shifters, 5 V inverters for en_3v3, switch matrix
+    "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "ls_up_fs": GLUE, "hv_inv_1": GLUE,
+    "analog_switch_small": GLUE, "xgate": GLUE, "level_shift_5v": GLUE,
 }
 
 
@@ -53,9 +62,21 @@ def fetch():
             with open(path(cell, kind), "wb") as f:
                 f.write(data)
         prov[cell] = {"commit": commit, "branch": branch, "gds": gpath.format(c=cell), "netlist": npath.format(c=cell)}
+    # generator sources at the same commits (extra_prims.py builds the extra cells with them)
+    import shutil
+    import tarfile
+    import io
+    for d, (commit, _, _, _), sub in (("src_pmos", PMOS, "scripts/primitives"), ("src_nmos", NMOS, "scripts/primitives"),
+                                      ("src_pass", PASS, "scripts/primitives/passives")):
+        tgt = os.path.join(CACHE, d)
+        shutil.rmtree(tgt, ignore_errors=True)
+        os.makedirs(tgt)
+        tar = subprocess.run(["git", "-C", ROOT, "archive", commit, sub], capture_output=True, check=True).stdout
+        tarfile.open(fileobj=io.BytesIO(tar)).extractall(tgt, filter="data")
+        prov[d] = {"commit": commit, "path": sub}
     with open(os.path.join(CACHE, "provenance.json"), "w") as f:
         json.dump(prov, f, indent=1)
-    print(f"fetched {len(LOCK)} primitives into {CACHE}")
+    print(f"fetched {len(LOCK)} primitives and the generator sources into {CACHE}")
 
 
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}

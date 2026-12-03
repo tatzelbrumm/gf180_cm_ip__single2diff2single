@@ -112,8 +112,69 @@ fallback costs about 0.1 V of window at 3.0 / 3.3 V.
 
 ### Acceptance deck of g1-test-decks (task item 5)
 
-See section "Acceptance deck" at the end (results in
-`macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md`).
+Deck `gf180mcu_IOPadSingle2Diff.yaml` as merged from `migration` 74fedad (template fixes of 6b5a4d9: `cload` no longer
+scaled twice, default `abstol`/`gmin`; iref compliance clamp; fault 2 / 3 through 1 kOhm). Netlist: v5 (back-annotated). The deck runs at its
+own defaults vcm = vref = 1.2 V. Two runs, because the transient groups stall on `cap_nmos_06v0` (see below):
+
+| Run | Groups | Command (from the repository root) | Result |
+| --- | --- | --- | --- |
+| design | all except `enable`, `tran` (17 groups) | `run_deck.py <deck> --model design -p dc_3v3_params ... track_ref_5v0_params -j 4`, 333 s | `results/design/summary.md`: 77 pass, 6 fail, 0 error (9 rows skipped = the two transient groups) |
+| lincap | `enable`, `tran` | `run_deck.py <deck> --model lincap -p enable_params tran_params -j 4`, 84 s | `results/lincap/summary.md`: 9 pass |
+
+(`results/` is `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/`; exact commands in each `COMMAND.txt`,
+per-condition tables in `parameters/`.) **Together: of 92 rows, 86 pass and 6 fail; no row is without a value.**
+
+The six fails, all the input window at the fixed vcm = 1.2 V, none a circuit fault:
+
+| Fail | Limit | Worst (corner) | Cause | Status |
+| --- | --- | --- | --- | --- |
+| INL, dc_3v3, over u = +-0.5 V | <= 2 mV | 43.3 mV (ss, res ss, 3.0 V, -40 C) | 3.0 V window at vcm 1.2 V is about +-0.29 V | limit changed (LIMIT_CHANGES): INL <= 2 mV over +-0.35 V at vcm ~1.12 V; holds over all joint corners (section 4). At 3.3 V the deck's INL passes |
+| INL, dc_5v0, over u = +-0.758 V | <= 2 mV | 19.9 mV (ss, res ff, 5.5 V, 125 C) | u = 0.758 V drives one output to about 0.44 V at vcm 1.2 V, under the output floor (about 0.7 V) | limit question; over +-0.35 V: 0.11 / 0.13 mV (typical, 5.0 / 5.5 V); passes at vcm 1.6 V (0.2 mV over +-0.758 V); proposed: the same +-0.35 V limit as at 3.3 V |
+| Input range low / high, window_3v3 | <= 0.1 V / >= 1.0 V (vref 0.5 V) | 0.186 / 0.840 V | same 3.0 V window | same limit change |
+| Input range low / high, window_5v0 (proposed limits) | <= 0.152 / >= 1.515 V | 0.758 (template artifact, see below; otherwise 0.310) / 1.239 V | fixed vcm, window set by the output swing | replaced by +-0.35 V (coordinator) |
+
+**Rerun after g1-test-decks' fallback fix** (migration 145d268, "a failed measure never reads as the best case"; same
+three commands, design 340 s, lincap 82 s, pexlincap 151 s): counts unchanged (design 77 / 6 / 0, lincap 9, pexlincap
+9); every per-condition table identical except one value: `window_5v0`, ff, 5.5 V, -40 C, Vin_min 0.000 -> 0.758 V.
+That is an artifact of the new template: the error crosses 1 mV inside the first sweep step (err 1.145 mV at
+u = -0.758 V, 0.964 mV at u = -0.748 V, printed by rerunning that run's `tb_range.spice` with a `print`, notes
+`deck_v5/fallback/`), so the true edge is u = -0.750 V (Vin_min = 0.008 V); `meas dc ulo when err=1m fall=last to=0`
+reports "out of interval" for a crossing in the first interval, and the fallback then sets the edge to the centre
+(u = 0). The row fails either way. Reported to g1-test-decks: interpolate between the first two points (or start the
+sweep one step lower) before falling back to the centre.
+
+The common-mode phase margin fail of the first run is gone with the `cload` fix: 70.9 .. 79.2 deg (limit 55 deg),
+differential 88.2 .. 89.5 deg, bandwidth 1.91 .. 2.93 MHz, all at 0.5 pF. Other numbers from `results/design/summary.md`:
+gain 1.9978 .. 1.9996, PSRR >= 122.9 dB at 1 kHz, CMRR >= 117.1 dB, output noise 453 .. 474 uV (10 Hz .. 10 MHz),
+off ring current <= 2.5 nA (3.3 V) / 3.1 nA (5.5 V), mismatch (30 seeds) offset -10.7 .. +17.6 mV, gain 1.9974 .. 2.0011,
+CM error -36.3 .. +21.5 mV. Transient (lincap): enable time 0.96 .. 1.27 us (limit 3 us), settling to 1 % <= 328 ns
+(limit 1 us), overshoot 0 %, CM deviation during the step <= 46.2 mV (limit 50 mV: the closest margin of the deck).
+
+**Simulator limit, `cap_nmos_06v0` in transients (ngspice-47).** With the two MOS load capacitors as the PDK model, the
+`enable` group did not finish in two hours (the first full run, `--model design`, was stopped by the time limit with
+17 enable conditions done; `/var/tmp/deck_design2.log`, run folder `_work/design/runs/RUN_2026-12-02_03-28-21`). The
+model's capacitance `A*(cvar1 + cvar2*tanh(...))` becomes a 1 F auxiliary capacitor and the step size collapses
+(l2-input-pad found the same). Rechecked after the iref clamp (`run_deck.py <deck> --model design -p enable_params
+tran_params -j 4 --tag clampcheck`, stopped after 15 min, `/var/tmp/deck_design_clamp.log`, notes `deck_v5/clampcheck.txt`):
+all 18 enable conditions now abort within the first nanosecond (`Timestep too small ... trouble with node "vcm#branch"`) instead of
+hanging, and none of the 36 tran conditions finished (four ran 7.5 min of CPU each); `lincap` does both groups in 84 s.
+So the clamp does not remove this limit on the design. The `lincap` model (`netlist/sim/s2d_mpdda_lincap.spice`, generated by
+`scripts/sim/make_lincap.py`) replaces only those two capacitors by linear 0.2177 pF (2.177 fF/um2 x 100 um2, the
+model's value above 1 V); the design and LVS keep `cap_nmos_06v0`. Simulation only.
+
+**Extracted netlist (`pexlincap`): 9 of 9 pass** (`run_deck.py <deck> --model pexlincap -p enable_params tran_params
+-j 4`, 147 s, `results/pexlincap/summary.md`; the same linear-cap substitution on l2-input-pad's Magic extraction, the
+linear caps named `Clin_*` because the extraction's own `C<n>` names are taken). Enable time 1.06 .. 1.60 us (limit
+3 us), output CM glitch -0.12 .. +0.52 V, end value 0.500 .. 0.501 V; settling to 1 % 184 .. 429 ns (1 us), overshoot
+0 %, CM deviation during the step <= 45.2 mV (50 mV). Before g1-test-decks' iref compliance clamp
+(`scripts/acceptance/iref_source.spice`, merged from `migration` 74fedad) 7 of the 18 enable conditions had no value
+(`Timestep too small` at the enable edge) and others showed output CM dips to -16.9 V; the clamp removed both
+(diagnosis: l2-input-pad `ENABLE_DIAG.md`). The earlier run is in the notes (`deck_v5/pexlincap_enable.txt`).
+
+**Fault group.** With the pad source behind 1 kOhm (g1-test-decks, 74fedad) fault 2 (ring off, pad forced to vdd)
+draws 2.5 .. 4.7 mA into the unpowered ring (before: 1.6 .. 3.9 kA from an ideal source); fault 3 (ring floating)
+back-powers DVDD to 2.74 .. 5.07 V through the pad diodes at 2.7 .. 5.1 uA; both outputs stay below 1.1 uV in
+faults 2 and 3 (`results/design/parameters/fault_params.md`). Report-only rows.
 
 ## 3. Enable and power down
 
@@ -147,6 +208,24 @@ At a constant vcm of 1.15 V the window above 3.3 V is limited by the output swin
 (`LOG/vrefscan_v4_vcm1p15.txt`, `vcmscan_v4_quick.txt`). vcm usable range: 1.0 .. 1.25 V at 3.0 V, 1.0 .. 1.5 V at
 3.3 V, 1.0 .. 3.2 V at 5.0 V, 1.0 .. 3.6 V at 5.5 V.
 
+### vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (coordinator, replica-bias limit proposal)
+
+`cd scripts/sim; python3 vrefscan_inl.py 1.12 0.10 1.60 0.01` (669 s; INL as in the deck's `tb_dc`, MOS ss / typical
+/ ff, resistors typical, ideal iref 5 uA, vref in 10 mV steps; notes `vref_inl/vrefscan_inl_vcm1p12.txt`, worst
+INL in the slot's bands `vref_inl/slot_bands.txt`). Contiguous vref range with worst-corner INL <= 2 mV ("<" / ">":
+the scan's end, 0.10 / 1.60 V, is still inside), and the worst INL inside the vref band the slot delivers
+(g1-test-decks `pad_ref_rb`: -40 C 0.470 .. 0.548, 27 C 0.562 .. 0.655, 125 C 0.688 .. 0.803 V):
+
+| Supply | -40 C | 27 C | 125 C | worst INL in the slot band, -40 / 27 / 125 C |
+| --- | --- | --- | --- | --- |
+| 3.0 V | < 0.10 .. 1.15 V | 0.12 .. 1.20 V | 0.35 .. 1.28 V | 0.87 / 0.55 / 0.73 mV |
+| 3.3 V | < 0.10 .. 1.43 V | 0.12 .. 1.49 V | 0.36 .. 1.58 V | 0.27 / 0.26 / 0.63 mV |
+| 5.0 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.20 / 0.24 / 0.73 mV |
+| 5.5 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.13 / 0.19 / 0.76 mV |
+
+The slot's bands lie well inside at every supply and temperature: the nearest edges are the lower end at 125 C
+(0.35 .. 0.37 V against 0.688 V) and the upper end at 3.0 V, -40 C (1.15 V against 0.548 V).
+
 ## 5. Area (task: estimate against the free zone)
 
 Drawn gate and resistor area, v4: about 3780 um2 (`DEVICES.md` section 7); must stay in the pad about 3190 um2
@@ -160,13 +239,22 @@ tree is the owner's.**
 
 ## 6. Schematics
 
-`schematic/xschem/`: sheets and symbols for `unit_r2`, `s2d_mpdda`, `s2d_mpdda_pd`, `s2d_bias_diodes`,
-`s2d_bias_tree`, `s2d_en`, `s2d_pad_in`, `gf180mcu_IOPadSingle2Diff`, generated from the netlists by
-`scripts/gen_xschem.py`. **Draft style** (devices in rows, nets joined by labels, not wires). Round trip:
-`python3 -I scripts/check_xschem.py` netlists each sheet with xschem and compares device by device with
-`netlist/source`: **8 of 8 equal** (`LOG/check_xschem.log`); the checker was shown to fail on a renamed port, a wrong
-internal label and a wrong W. The PDK transistor symbols add ad/as/pd/ps, which the source netlists do not have; the
-checker ignores them.
+`schematic/xschem/`: **drawn sheets** (wires, analog style; owner's request 2 Dec) and symbols for `unit_r2`,
+`s2d_bias_diodes`, `s2d_en`, `s2d_pad_in`, `s2d_bias_tree`, `s2d_mpdda`, `s2d_mpdda_pd`, `gf180mcu_IOPadSingle2Diff`.
+Layout after the IHP sheets of `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (branch `claude/c5-slot7-schematics`,
+2c1903e): `s2d_mpdda` and `s2d_mpdda_pd` carried over by `scripts/port_ihp_sheet.py` (same placement and wires,
+gf180mcuD devices; the load caps are `cap_nmos_06v0`, the IHP dummies removed, the sink dummies MDS1 / MDS2 added;
+TPN / TNN mirrored because the IHP sheet has their drain and source the other way round than its netlist), the others
+drawn by `scripts/draw_xschem.py` in the same style (`unit_r2` after the IHP `unit_r2` of the output pad, the top
+sheet in the arrangement of the IHP top sheet; `s2d_en`, `s2d_bias_tree`, `s2d_bias_diodes`, `s2d_pad_in` have no IHP
+counterpart). The symbols of `unit_r2`, `s2d_mpdda`, `s2d_mpdda_pd` and the top cell have the IHP pin geometry.
+Labels only where a wire would cross a whole signal bundle (block supplies in the top sheet, `en_b` at Xa, resistor
+bodies in `s2d_pad_in`). Once edited by hand, a sheet is the source; do not rerun the generators over it.
+Round trip: `python3 -I scripts/check_xschem.py` netlists each sheet with xschem and compares device by device with
+`netlist/source`: **8 of 8 equal** (notes `xschem_drawn/check_xschem.log`, PNGs `xschem_drawn/<cell>.png` on
+`sudel_buecher`); negative test: a renamed internal net (`n1` -> `n9` in `unit_r2`) fails with 2 differences. xschem
+exits with status 10 on three correct sheets while writing complete netlists. The label-only drafts of
+`scripts/gen_xschem.py` now go to `schematic/xschem_draft/` (not committed; 8 of 8 equal as well).
 
 ## 7. Open problems
 
@@ -188,5 +276,13 @@ pip install --break-system-packages docopt-ng; export USER=root PDK_ROOT=/foss/p
                                     # vcmscan.py, takes another 20 minutes)
 python3 mc.py 200 3.3               # mismatch Monte Carlo alone
 cd ../.. && python3 -I scripts/gen_xschem.py && python3 -I scripts/check_xschem.py   # sheets and round trip
-cd ../.. && python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design
+python3 scripts/sim/make_lincap.py                  # lincap / pexlincap netlists (after any change of s2d_mpdda.spice)
+cd ../.. ; D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml
+python3 scripts/acceptance/run_deck.py $D --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params \
+  window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params \
+  fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params -j 4   # 6 min
+python3 scripts/acceptance/run_deck.py $D --model lincap -p enable_params tran_params -j 4      # 1 min
+python3 scripts/acceptance/run_deck.py $D --model pexlincap -p enable_params tran_params -j 4   # 2.5 min
 ```
+
+`--model design` with `enable_params` does not finish (cap_nmos_06v0 in ngspice-47, section 2).

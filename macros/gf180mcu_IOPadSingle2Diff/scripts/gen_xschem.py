@@ -6,7 +6,7 @@
     python3 -I scripts/gen_xschem.py            (from the macro folder or anywhere)
 
 Reads   netlist/source/{s2d_units,s2d_mpdda,s2d_pd,s2d_pad_in,gf180mcu_IOPadSingle2Diff}.spice
-Writes  schematic/xschem/<cell>.sch and <cell>.sym for unit_r2, s2d_mpdda, s2d_mpdda_pd, s2d_bias_diodes,
+Writes  schematic/xschem_draft/<cell>.sch and <cell>.sym (label drafts; the drawn sheets: scripts/draw_xschem.py) for unit_r2, s2d_mpdda, s2d_mpdda_pd, s2d_bias_diodes,
         s2d_bias_tree, s2d_en, s2d_pad_in, gf180mcu_IOPadSingle2Diff.
 Places the pad cell gf180_cm_io__asig_in of session g1-pad-devices from macros/gf180_cm_io/schematic/xschem (on the xschemrc path).
 
@@ -21,7 +21,7 @@ import os, re, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 MACRO = os.path.normpath(os.path.join(HERE, '..'))
 SRC = os.path.join(MACRO, 'netlist', 'source')
-OUT = os.path.join(MACRO, 'schematic', 'xschem')
+OUT = os.path.join(MACRO, 'schematic', 'xschem_draft')   # label drafts; the drawn sheets are in schematic/xschem (draw_xschem.py)
 FILES = ['s2d_units.spice', 's2d_mpdda.spice', 's2d_pd.spice', 's2d_pad_in.spice', 'gf180mcu_IOPadSingle2Diff.spice']
 CELLS = ['unit_r2', 's2d_mpdda', 's2d_mpdda_pd', 's2d_bias_diodes', 's2d_bias_tree', 's2d_en', 's2d_pad_in',
          'gf180mcu_IOPadSingle2Diff']
@@ -171,11 +171,11 @@ def read_sym_pins(path):
 ROWS = {
     'unit_r2': [['!Ta', 'Tb'], ['R3', 'R2', 'R1', 'R0'], ['Ma', '!Mb']],
     's2d_mpdda': [['LP', '!LN', 'D'], ['LPC', '!LNC', 'DC'], ['XA1', 'XA2', 'XF1', 'XF2'], ['XM1', 'XM2'],
-                  ['CX', '!CY', 'CXC', 'CYC'], ['SX', '!SY', 'SXC', '!SYC'], ['CLP', 'CLN']],
+                  ['CX', '!CY', 'CXC', 'CYC'], ['SX', '!SY', 'SXC', '!SYC'], ['CLP', 'CLN', 'MDS1', 'MDS2']],
     's2d_mpdda_pd': [['Xs'], ['TPP', 'TNP'], ['TPN', 'TNN']],
     's2d_bias_diodes': [['BP', 'BPC'], ['BN', 'BNC']],
     's2d_bias_tree': [['PBN', 'PBNC'], ['NBP', 'NBPC', '!NI'], ['TGN', 'TDN'], ['Xd']],
-    's2d_en': [['IP'], ['IN', 'KP']],
+    's2d_en': [['IP', 'KP1'], ['IN', 'KP2']],
     's2d_pad_in': [['Xpad'], ['RN', 'RP']],
     'gf180mcu_IOPadSingle2Diff': [['Xp', 'Xe'], ['Xt', 'Xa'], ['Rsub']],
 }

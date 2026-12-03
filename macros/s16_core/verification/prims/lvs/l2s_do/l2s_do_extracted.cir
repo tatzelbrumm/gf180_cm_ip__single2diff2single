@@ -1,0 +1,16 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 09:05
+
+.SUBCKT l2s_do do0 do1 do10 do11 do2 do3 do4 do5 do6 do7 do8 do9 g vss
+M$1 vss g do10 vss nfet_06v0 L=0.7U W=1U AS=0.48P AD=0.3P PS=2.96U PD=1.6U
+M$2 do11 g vss vss nfet_06v0 L=0.7U W=1U AS=0.3P AD=0.48P PS=1.6U PD=2.96U
+M$3 vss g do8 vss nfet_06v0 L=0.7U W=1U AS=0.48P AD=0.3P PS=2.96U PD=1.6U
+M$4 do9 g vss vss nfet_06v0 L=0.7U W=1U AS=0.3P AD=0.48P PS=1.6U PD=2.96U
+M$5 vss g do0 vss nfet_06v0 L=0.7U W=1U AS=0.48P AD=0.3P PS=2.96U PD=1.6U
+M$6 do1 g vss vss nfet_06v0 L=0.7U W=1U AS=0.3P AD=0.48P PS=1.6U PD=2.96U
+M$7 vss g do2 vss nfet_06v0 L=0.7U W=1U AS=0.48P AD=0.3P PS=2.96U PD=1.6U
+M$8 do3 g vss vss nfet_06v0 L=0.7U W=1U AS=0.3P AD=0.48P PS=1.6U PD=2.96U
+M$9 vss g do6 vss nfet_06v0 L=0.7U W=1U AS=0.48P AD=0.3P PS=2.96U PD=1.6U
+M$10 do7 g vss vss nfet_06v0 L=0.7U W=1U AS=0.3P AD=0.48P PS=1.6U PD=2.96U
+M$11 vss g do4 vss nfet_06v0 L=0.7U W=1U AS=0.48P AD=0.3P PS=2.96U PD=1.6U
+M$12 do5 g vss vss nfet_06v0 L=0.7U W=1U AS=0.3P AD=0.48P PS=1.6U PD=2.96U
+.ENDS l2s_do

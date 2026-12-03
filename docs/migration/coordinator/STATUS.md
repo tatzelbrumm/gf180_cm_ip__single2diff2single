@@ -172,3 +172,94 @@ l2-slot resumed (was paused for the quota): layout move, BACKANNOTATION.md, extr
 missing (only its doc line had landed) and `custom_pads/tools/pad_edge_check.py` checked only x 0..75. Coordinator
 fixed both on `wide-custom-pads-cm` (new commits, ~04:50 UTC; `CHANGED_BUILD_FILES.md` row added). l2-input-pad
 removes 16 stray PR boundary shapes from the pad top cell. h-harness reruns on `wide-custom-pads-cm`.
+
+**2026-12-02 05:25 UTC.** l2-slot (`claude/l2-slot`, 04:45): bypass caps placed (rings tied to the shield in metal);
+s16_bg extracted; joint corners (120 runs) on extracted s16_core + s16_bg: iout 4.10..6.00 uA (OA, 3.0 V) /
+4.14..6.04 (5.5 V), bandgap selected 3.89..7.17 uA; vcm_rb 1.088..1.150 V (window 1.03..1.15 at 3.0 V, 1.03..1.25
+above: inside); vref_rb 0.461..0.852 V; slot I(vdd) 31.9..60.1 uA; extracted vs reference <= 0.002 uA / 0.21 mV.
+Control row blocked on the gate-level s16_mode decoder: g2-slot resumed for it (glue cells, `ls_up_fs` shifter).
+Fork `wide-custom-pads-cm`: `pad_abutment_check_custom.tcl` wide-pad support restored (h-harness finding).
+h-harness rerun on the fixed fork: real input pad edge check ok, pad-frame LVS match, one net per bus.
+
+**2026-12-02 05:15 UTC.** g2-slot (`claude/g2-slot`): control block gate-level (22 glue gates, no B-sources);
+the 10 analog switches replaced by xgates, each pair driven by its own fail-safe `ls_up_fs` (8 shifters, ~25 000 um2
+outside the art): with vdd_3v3 off the slot is fully off (vdd_5v0 < 10 nA, buses isolated). Modes equal to the
+behavioural version within 2 mV / 5 nA. Netlist `macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pins
+`docs/migration/g2-slot/CONTROL_PINLIST.md`. `ls_up_fs` not yet merged: coordinator rerun found a power-up glitch
+(100 us vdd_5v0 ramp, output up to 2.2 V at fs corners); l1-logic-macros fixing. Replica-bias current over corners
+24..46 uA: proposal for the owner in LIMIT_CHANGES.
+
+**2026-12-02 05:58 UTC.** g2-input-pad (`claude/g2-input-pad`): deck with fixed templates on the back-annotated
+netlist: 86 of 92 rows pass; the 6 fails are the input window / INL at the deck's fixed vcm 1.2 V (open owner item);
+CM phase margin 70.9..79.2 deg now passes. Enable/tran from the linear-cap model (simulator limit). On the extracted
+netlist the enable test stalls / gives a non-physical -16.9 V: given to l2-input-pad. Fault 2 deck row (kA into the
+pad diode from an ideal source): note for g1-test-decks. `ls_up_fs` merged (05:58); g2-slot control rerun running.
+
+## Decision point 2 Dec 06:00 UTC — exists / missing (branch `migration`)
+
+| Part | Schematic (xschem, back-annotated) | Simulation / deck | Layout | Harness |
+| --- | --- | --- | --- | --- |
+| Input pad `gf180mcu_IOPadSingle2Diff` | exists (`claude/g2-input-pad`, not yet merged) | 86/92 rows pass; 6 = vcm item (owner) | **exists**, 155 um (4,4), DRC 0, LVS match | views + edge/abutment/frame LVS pass (`claude/h-harness`) |
+| Output pad `gf180mcu_IOPadDiff2Single` | exists incl. `en_delay` (`claude/g2-output-pad`) | all groups pass except drive (running) | **missing**: `claude/l2-output-pad` in LVS | dummy only |
+| Slot block under the art `s16_core` | exists (slot sheets) | typical + 120 corners on extracted | **exists**, DRC/LVS clean | — |
+| Bandgap `s16_bg`, bypass caps, bus resistors, straps | exists | corners on extracted | **exists** | — |
+| Slot control `s16_ctrl` (gate-level, 8 `ls_up_fs`, 10 xgates) | **exists** (merged 06:10) | en_ctrl passes except 2 static-current rows (owner) | **missing**: control row being laid out | — |
+| Slot top `slot_16.gds` with the art | — | — | exists without control row; check_box PASS | re-pin to real pads: scratch, after output pad |
+| Harness fork `wide-custom-pads(-cm)` | — | — | — | parse_config, edge and abutment checks fixed for wide pads |
+| Full harness run 7 (real pads) | — | — | — | **missing**: after the output pad |
+
+**2026-12-02 06:15 UTC.** l2-output-pad (`claude/l2-output-pad`): layout routed (46 nets), DRC clean (coverage only),
+Magic/netgen LVS match (110 devices / 50 nets), ESD contact check pass; extracted typical gain 0.5000, BW 1.88 MHz.
+I_Q +15 % on the layout (BN drawn as 4 x 1.5 um fingers): l1-nmos-arrays redraws BN as one 6 um finger. Pad cell
+form (wide 155 um, ring, one top cell) being finalized as for the input pad. Disabled-pad overstress of the pad
+library's own output devices (6.15 V) in LIMIT_CHANGES for the owner.
+
+**2026-12-02 12:35 UTC.** Owner: no IHP-style emergency level shifters in the glue logic; use the infrastructure's
+(`level_shift_5v`, PDK `lvlshift_up`), characterized. Rule in COMMON_RULES section 2. l1-logic-macros imports and
+characterizes `lvlshift_up`; g2-slot redesigns s16_ctrl with `level_shift_5v` and reports the 3.3 V-off behaviour;
+then l2-slot relays out the control row. The output pad already uses `level_shift_5v`.
+
+**2026-12-02 15:35 UTC. Change of course (owner).** Wide pads and harness changes abandoned; state saved on
+`claude/archive-wide-pads-20261202` (= migration at "COMMON_RULES/STATUS: no IHP-style emergency level shifters").
+h-harness run 7 stopped. New target: standard 75 um gutted pads, what fits goes into the pad, the rest into the slot.
+Next: partition proposal per pad (l2-input-pad, l2-output-pad), then schematic/slot sessions.
+
+**2026-12-02 15:20 UTC.** Owner asked to move the wide pads' circuits into the slot, pads standard. Findings:
+g1-pad-devices (`claude/g1-pad-devices`, `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`): stock `asig_5p0` has
+HBM diodes only (pin->DVDD, DVSS->pin, 600 um2 each), ~2 pF at the pin, 10 mA DC; the slot must add CDM protection
+(comp018green_esd_cdm meets the library rule). l2-slot (`claude/l2-slot`, `docs/migration/l2-slot/PADS_INTO_SLOT.md`):
+as drawn the output amplifier lands ~850 um from its pin; feasible with a compact re-layout of both amplifiers and the
+output stage (paddrv, now inside the gutted pad) plus s16_ctrl compaction; pad nets < 50 um. Level shifters: plain
+level_shift_5v not reliably off at power-up (2/20 schematic, 6/20 extracted); keeper per bit or sequencing rule.
+Waiting for the owner: (1) go-ahead stock pads + compact re-layout, (2) CDM up-diode, (3) keeper vs rule,
+(4) output short-circuit current vs the pad's 10 mA.
+
+## Decision point 2 Dec 18:00 UTC
+
+| Part | State |
+| --- | --- |
+| Wide pads (155 um) | done (DRC/LVS/equiv clean), archived on `claude/archive-wide-pads-20261202`; unusable without Tim's acceptance of `absorb=` |
+| Pad strategy after 15:30 | studied, not drawn: 75 um gutted + rest in slot; stock asig_5p0 + compact re-layout; whole pad blocks at the slot's west edge if the art blocks move or are omitted |
+| Slot control level shifters | level_shift_5v not safe without a keeper (power-up / 3.3 V-off cross-conduction up to 4.1 mA); keeper or ls_up_fs: owner |
+| s16_bg | owner request in progress (l2-slot, l1-pmos-arrays, l1-nmos-arrays): common-gate transistors side by side with abutted gates |
+| Harness run 7 | aborted (wide-pad flow abandoned) |
+| Owner decisions open | pad strategy; level shifter; vcm; replica Ib; control currents; output offset sigma; disabled-pad overstress |
+
+**2026-12-02 19:15 UTC.** Owner: readable xschem sheets for the slot (g2-slot), input pad (g2-input-pad), output pad
+(g2-output-pad), plus the project top schematic `schematic/xschem/gf180_cm_ip__single2diff2single.sch` and
+testbenches in `testbenches/xschem/` (g2-slot, after its block sheets). Top-cell name conflict (CLAUDE.md section 1:
+`gf180_cm_ip__single2diff2single` vs harness `slot_16`): resolved by the owner by copying to the hand-over repository.
+l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays.
+
+**2026-12-02 23:20 UTC.** Harness run 8 (h-harness): fork `absorb-fill10-example` (cd187f2 = Tim's 1 Dec main +
+`absorb=`), real pads and slot 16 (migration 457c21d), up to gds-final; drc-final and lvs-top not run.
+
+| Result | State |
+| --- | --- |
+| gds-prefill, gds-final | rc 0; slot_16 and both pads flattened XOR 0 vs package |
+| Pad core pins to slot_16 | **all 13 open**: Tim's `gen_padframe.tcl` labels only the bond pad of a custom pad (run 7: all 13 connected) |
+| `setup_custom.sh` | drops LEF ORIGIN (pads 40 um off); rerun without pad LEFs is the result, pass 1 archived |
+| Fork branches (pushed from bundles, no force) | `chipalooza_artifacts_run8` 817b700, `custom_padframe_run8_tree` 7d1b48a, `chipalooza_logs` adffb42..cadc70d |
+| Tag | owner: `chipalooza_logs_run8_final_20261202T2310` on cadc70d |
+
+Full table: `sudelbuecher/logs/migration/h-harness/outputs/RUN8_RESULTS.md` on `sudel_buecher`.

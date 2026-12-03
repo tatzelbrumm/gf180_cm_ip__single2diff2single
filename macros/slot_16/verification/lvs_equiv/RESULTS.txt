@@ -1,0 +1,8 @@
+# lvs_equiv_all.sh, 2026-12-02 19:31 UTC, origin/migration 2475ada6
+slot   (expect MATCH):    EQUIV: MATCH
+ctrl   (expect MATCH):    EQUIV: MATCH
+N1 slot, JOINED with s16_an_1_vref on vref (expect MISMATCH):  EQUIV: MISMATCH
+N2 slot, the earlier layout b6599cd, its LVS database and reference (expect MISMATCH):  EQUIV: MISMATCH
+N3 slot, one XDO dropped from the reference (expect MISMATCH):  EQUIV: MISMATCH
+N4 slot, XPDV W 1 -> 2 um in the reference (expect MISMATCH, property):  EQUIV: MISMATCH
+N5 ctrl, one device dropped from the reference (expect MISMATCH):  EQUIV: MISMATCH
