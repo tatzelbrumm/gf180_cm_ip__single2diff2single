@@ -303,3 +303,11 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Merged into migration (6b5bf901): l1-nmos-arrays, l1-pmos-arrays, g2-slot. Held: g2-input-pad (deck --model design would netlist the pad part; g1-test-decks asked to switch DUT to s2d_sys); l2-slot (bias_dist_pd not accepted).
 - h-harness f113a30: art checks report absent art (not yet rerun by me).
 - Told: l2-input-pad, l2-output-pad (new NMOS sizes/pins), l2-slot (fd5d2c48 is the sheet reference), g2-input-pad, g1-test-decks.
+
+### 2026-12-03 04:15 - 05:42 UTC
+- Accepted and merged: l2-slot b11069af / 1e76e21b / 4daea819 (all 11 slot blocks incl. pad_ref_rb, s16_mode, s16_ctrl; bias_dist_pd LU.7 fixed; slot cells l2s_pd/do/rbus; frame lists 7c94103e, 0ac80fac) -> migration d7c918d0, 59960f6f. l1-pmos af5c76d1 (two-row tail rings) -> a96d742c. g1-pad-devices 31a2a1c5 (_cdmr rename) -> 3bd09171.
+- Accepted, held from migration until g1-test-decks' s2d_sys deck run: g2-input-pad 98cbd21c (split), l2-input-pad a3bb07f8 (pad part), g2-slot 0c4561a9 / e6ac9bcf / 9e23fa0c / 6d458b1e / b3769791 (s2d_slot in slot_16, powerup without KLU, frames, RR dummies).
+- h-harness f113a30 accepted (absent art checks).
+- Coordinator error: asked g1-test-decks to edit g2-slot's slot test scripts (rule 0); corrected 05:20 (patch for g2-slot).
+- Open owner decisions: s16_ls5 keepers (l2-slot AskUserQuestion pending); frame crossings cosmetic.
+- l2-output-pad re-routing for g2-output-pad ae7d3e20 (polarity swap).
