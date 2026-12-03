@@ -348,7 +348,7 @@ unfinished PMOS counterpart in `3225e7f6`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bias_tree_rb | NMOS mirror | NI 6/6/5 (diode), NBP 2.4/6/2; dummies MDTN6 2/6, MDTN7 2.4/6 | G `ni`, S `vss`, D `ni` / `vbp`; dummies D = S = `vss` | ratio 5 : 2, interdigitated, the sheet's two dummies | yes (`ni`) | `nmirror_rb_slot` (with SF of `vref_s2d_rb`; dummy W 2.4 only) | **new cell**: finger row NI, NBP + MDTN6, MDTN7 as on the sheet |
 | bias_tree_rb | PMOS mirror | BP 8/4 (diode), PBNC 8/4; dummy MDPBN 8/4 | G `vbp`, S `vdd`, D `vbp` / `vbnc`; MDPBN D = S = `vdd` | equal, common centroid; BT of `vcm_rb` copies BP (cross-sheet) | yes (`vbp`) | `pmos_rb_tails` (with BT of `vcm_rb`) | **new cell**: `tail_row` BP, PBNC, MDPBN |
-| bias_tree_rb | NMOS diode | BNC 1/15 | `vbnc` diode to `vss` | none | - | in `nfold_rb_slot` (with F of `vref_s2d_rb`) | **new cell**: one strip (with TGN / TDN below) |
+| bias_tree_rb | NMOS diode | BNC 1/15 | `vbnc` diode to `vss` | none | - | in `nfold_rb_slot` (with F of `vref_s2d_rb`) | ~~new cell, one strip with TGN / TDN~~ (owner, migration 67245e31): single transistor `l2s_n_w1l15`, l2-slot, stretto stage |
 | bias_tree_rb | switches | TGN (N) 1/1 gate `en`, TDN (N) 1/1 gate `en_b`; TGP (P) 1/1 gate `en_b` | TGN / TGP `iref` - `ni`, TDN `ni` - `vss` | none | TDN / TGP (`en_b`, different types) | TGN / TDN in `nsw_rb_slot` (three sheets); TGP `l2s_tgp` (fits) | **new cell**: NMOS strips TGN, TDN, BNC; TGP **fits** |
 | vcm_rb | PMOS tail | BT 20/4/2; dummies MDT[1:0] 10/4 each | G `vbp`, S `vdd`, D `bt`; MDT D = S = `vdd` | BT copies BP (cross-sheet); dummies at its ends | yes (`vbp`) | in `pmos_rb_tails` (with BP / PBNC) | **new cell**: `tail_row` MDT0, BT, MDT1 |
 | vcm_rb | PMOS pair | BA, BB: 20/1/2 each (BB diode), bulk = `bt` | G `ivcm` / `vcm`, S `bt`, D `bd` / `vcm` | matched pair in their own well (`bt`) | no | `pmos_rb_tubs` | **fits** |
@@ -375,14 +375,14 @@ unfinished PMOS counterpart in `3225e7f6`).
 | l1-pmos-arrays | `pmos_tree_mirror` | bias_tree_rb | BP, PBNC, MDPBN | `tail_row` |
 | l1-pmos-arrays | `pmos_vcm_tail` | vcm_rb | MDT0, BT, MDT1 | `tail_row` |
 | l1-nmos-arrays | `nmirror_tree_rb` | bias_tree_rb | NI, NBP, MDTN6, MDTN7 | finger row |
-| l1-nmos-arrays | `nsw_tree_rb` | bias_tree_rb | TGN, TDN, BNC (strips) | strips |
+| l1-nmos-arrays | `nsw_tree_rb` | bias_tree_rb | TGN, TDN (strips); BNC single transistor (l2-slot, `l2s_n_w1l15`) | strips |
 | l1-nmos-arrays | `nmirror_bd_slot` (regenerated) | vcm_rb | BD, BM, MDM[1:0] as 2 x W 2 | `nmirror` |
 | l1-nmos-arrays | `nsw_vcm_rb` | vcm_rb | SPD (one strip; or appended to the BD / BM row) | strips |
 | l1-nmos-arrays | `nfold_vref_rb` | vref_s2d_rb | F (finger row, end dummies), SF, SPD (strips) | finger row + strips |
 
 Single transistors placed by l2-slot at the stretto stage (update 2026-12-03 01:25, coordinator; owner): the devices of
-`pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` (`s16_bg`), and P0C / P2C, from the generic cells
-`l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2`, `l2s_p_w4l1`, `l2s_p_w2l1`, `l2s_p_w1l1`. The l1-pmos-arrays rows
+`pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` (`s16_bg`), P0C / P2C and BNC, from the generic cells
+`l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2`, `l2s_n_w1l15`, `l2s_p_w4l1`, `l2s_p_w2l1`, `l2s_p_w1l1`. The l1-pmos-arrays rows
 `pmos_oa_core_misc`, `pmos_dist_switches` (above) and `pmos_bg_startup` (`s16_bg`) are dropped. So 12 new cells remain
 (7 PMOS, 5 NMOS), against 15.
 
@@ -456,7 +456,8 @@ extents plus 14 units.
 | bias_dist_pd | `l2s_tsn` | TSN |  | 157.5 -352.5 242.5 -247.5 | yes | existing, l2-slot (relaid as a simple transistor) |
 | bias_tree_rb | `nmirror_tree_rb` | NI, NBP, MDTN6, MDTN7 |  | 397.5 -452.5 1282.5 -167.5 | **no**: the rectangle also holds BNC | new, l1-nmos-arrays |
 | bias_tree_rb | `pmos_tree_mirror` | BP, PBNC, MDPBN |  | 397.5 -952.5 802.5 -847.5 | yes | new, l1-pmos-arrays |
-| bias_tree_rb | `nsw_tree_rb` | TGN, TDN, BNC |  | 157.5 -572.5 842.5 -167.5 | **no**: the rectangle also holds NBP, NI | new, l1-nmos-arrays |
+| bias_tree_rb | `nsw_tree_rb` | TGN, TDN |  | 157.5 -572.5 242.5 -167.5 | yes | new, l1-nmos-arrays (BNC taken out, owner via migration 67245e31) |
+| bias_tree_rb | `l2s_n_w1l15` | BNC |  | 757.5 -272.5 842.5 -167.5 | yes | single transistor, l2-slot (stretto stage) |
 | bias_tree_rb | `l2s_tgp` | TGP |  | 277.5 -692.5 362.5 -587.5 | yes | existing, l2-slot |
 | vcm_rb | `pmos_vcm_tail` | MDT[1:0], BT |  | 1167.5 -1192.5 1842.5 -1007.5 | yes | new, l1-pmos-arrays |
 | vcm_rb | `pmos_rb_tubs` | BA, BB |  | 1067.5 -742.5 1392.5 -637.5 | yes | existing, l1_pmos_primitives |
@@ -468,10 +469,11 @@ extents plus 14 units.
 | bypass_rb | `capb_vcm` | CBM |  | 265 -272.5 335 -167.5 | yes | existing, passives (MOS capacitor) |
 | bypass_rb | `capb_vref` | CBR |  | 465 -272.5 535 -167.5 | yes | existing, passives (MOS capacitor) |
 
-**Not adjacent (9 of 48 frames): one rectangle would also hold another primitive's instances.** The devices are not
+**Not adjacent (8 of 49 frames): one rectangle would also hold another primitive's instances.** The devices are not
 moved without the owner. Options per case: (a) split the frame into two or more dashed rectangles with the same
 label (`[P] cell (1/2)`, `(2/2)`); (b) the owner moves the instances together; (c) another grouping into primitives.
-Each single-transistor frame (update of 2026-12-03, below) is adjacent.
+Each single-transistor frame (updates of 2026-12-03, below) is adjacent. BNC as a single transistor (owner, migration
+67245e31) made `nsw_tree_rb` (TGN, TDN) adjacent.
 
 | sheet | frame | why | proposal |
 | --- | --- | --- | --- |
@@ -479,7 +481,6 @@ Each single-transistor frame (update of 2026-12-03, below) is adjacent.
 | bg_core_pd | `pmos_bg_mirror` | PB and PA at the two sides of the core, SPG between them | (a), or the owner moves SPG out of the row |
 | bg_core_pd | `bg_res` | resistor strings spread over the core | (a), one frame per string |
 | bias_tree_rb | `nmirror_tree_rb` | NI / NBP and the dummies MDTN6 / MDTN7 apart, BNC between | (a) |
-| bias_tree_rb | `nsw_tree_rb` | TGN / TDN on the left, BNC in the middle (around NI / NBP) | (a), or BNC with `nmirror_tree_rb` |
 | vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |
 
 **Update 2026-12-03 01:25 (coordinator, owner: "need to be rearranged by the stretto stage", rule 0):** l2-slot

@@ -483,7 +483,8 @@ def bg_nsmall_slot():
 # transistors", pmos_slot_switches "break up at stretto level"); pins d (E), s (W), g (N), bulk on the tap strip
 GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_n_w0p5l2": ("n", 0.5, 2.0),
            "l2s_p_w4l1": ("p", 4.0, 1.0), "l2s_p_w1l1": ("p", 1.0, 1.0),
-           "l2s_p_w2l1": ("p", 2.0, 1.0)}   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays
+           "l2s_p_w2l1": ("p", 2.0, 1.0),   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays
+           "l2s_n_w1l15": ("n", 1.0, 15.0)}   # BNC (bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays
 # break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
 # pmos_slot_switches is broken up; its seven devices sit on three sheets, so they are grouped by destination
 # (bias_dist_pd output switches, bias_dist_pd select), and SVPG (oa_core_pd, beside l2s_su_oa) and SPG (bg_core_pd /

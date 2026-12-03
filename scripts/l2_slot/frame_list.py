@@ -64,7 +64,8 @@ FRAMES = {
     "bias_tree_rb": [
         ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "", "new, l1-nmos-arrays"),
         ("pmos_tree_mirror", ["BP", "PBNC", "MDPBN"], "", "new, l1-pmos-arrays"),
-        ("nsw_tree_rb", ["TGN", "TDN", "BNC"], "", "new, l1-nmos-arrays"),
+        ("nsw_tree_rb", ["TGN", "TDN"], "", "new, l1-nmos-arrays (BNC taken out, owner via migration 67245e31)"),
+        ("l2s_n_w1l15", ["BNC"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_tgp", ["TGP"], "", "existing, l2-slot")],
     "vcm_rb": [
         ("pmos_vcm_tail", ["MDT", "BT"], "", "new, l1-pmos-arrays"),

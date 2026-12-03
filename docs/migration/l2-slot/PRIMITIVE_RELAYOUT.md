@@ -44,7 +44,9 @@ are not regenerated.
 | `l2s_n_w1l1` | nfet_06v0 W 1 L 1 | SKS (`oa_nsmall_slot`) | 3.50 x 3.68 | g / d |
 | `l2s_n_w0p5l2` | nfet_06v0 W 0.5 L 2 | MS3 (`oa_nsmall_slot`) | 4.50 x 3.18 | g / d |
 | `l2s_p_w4l1` | pfet_06v0 W 4 L 1 | PS0, PS1, PS2 (`pmos_slot_switches`) | 4.78 x 7.48 | g / d |
-| `l2s_p_w1l1` | pfet_06v0 W 1 L 1 | SVPG, SPG, TSP, SPU (`pmos_slot_switches`) | 4.78 x 4.48 | g / d |
+| `l2s_p_w1l1` | pfet_06v0 W 1 L 1 | SVPG, SPG, TSP, SPU (`pmos_slot_switches`), P0C | 4.78 x 4.48 | g / d |
+| `l2s_p_w2l1` | pfet_06v0 W 2 L 1 | P2C (`oa_core_pd`, out of `pmos_oa_cascodes`) | 4.78 x 5.48 | g / d |
+| `l2s_n_w1l15` | nfet_06v0 W 1 L 15 | BNC (`bias_tree_rb`, out of `nfold_rb_slot`) | 17.50 x 3.68 | g / d |
 
 Ports are `d g s` plus the bulk (`vss` or `vdd`). Each cell passes all five checks. Group previews: the devices of
 each former cell sit side by side with their outlines abutting, bottom-aligned, and share one joined tap strip (the
@@ -112,7 +114,11 @@ change to `moscap.py`, the l1-passives generator, which the owner's remark did n
   - `pmos_slot_switches` (broken up, section 2): PS0..PS2 and TSP / SPU in `bias_dist_pd`, SVPG in `oa_core_pd`
     and SPG in `s16_bg`, each as simple transistors sharing the `vdd` well and tap of their neighbours.
   - P0C and P2C, broken out of `pmos_oa_cascodes` by l1-pmos-arrays (5f96ffe0): placed as simple transistors in the
-    same way.
+    same way (`l2s_p_w1l1`, `l2s_p_w2l1`).
+  - BNC (W 1 L 15, `bias_tree_rb`), taken out of `nfold_rb_slot` by l1-nmos-arrays (owner, migration 67245e31): a single
+    transistor `l2s_n_w1l15` (17.50 x 3.68 um; KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen
+    match).
+  - Guard rings and latch-up: section 5.
   - `capb_cb`: the owner (via the coordinator, 01:26): "stretto may change aspect ratio". CB's W x L (144 um2) is
     chosen at this stage to fit its row: 12 x 12, 8 x 18, 6 x 24 (section 3) or another. If it changes, the
     `vcm_rb` sheet's W / L for XCB goes on the back-annotation list (`BACKANNOTATION.md`).
@@ -120,3 +126,67 @@ change to `moscap.py`, the l1-passives generator, which the owner's remark did n
 - `s16_core` / `s16_bg` are not rebuilt with these cells; that waits for the coordinator's acceptance of the L1 cells.
   `s16_bg` stays on hold (WIP 54c47b31).
 - The primitive frames on the sheets wait for the owner's decisions 1 and 2 (`S16_CORE_PARTITION.md` section 4).
+
+
+## 5. Guard rings and latch-up (the owner: "DOUBLE GUARD RING MAY BE EXCESSIVE")
+
+The owner (via the coordinator, migration 67245e31), for the l2-slot cells and the stretto stage:
+- one contact row by default (tap strip or ring `ring_w` 0.36 um, one row of contacts);
+- cells that sit together share one ring or tap strip;
+- the block supplies the tie-down;
+- wherever a ring is dropped, the PDK latch-up rule is quoted.
+
+**The rule** (GF180MCU design manual, 14.3.1 "Core Latch-up Rules and Guidelines", gf180mcu-pdk.readthedocs.io,
+`physical_verification/design_manual/drm_14_3_1`; read 2026-12-03) [V]. For MV devices (5 / 6 V, all of ours) outside
+DNWELL:
+
+- **LU.3**: "Max. LVPWELL (Psub) tap outside DNWELL space to every point on the boundary of NCOMP outside
+  NWELL/DNWELL". The limit is 15 um for MV whatever the NWELL-to-NCOMP space y; LV gets 50 / 30 / 15 um.
+- **LU.4**: "Max. Nwell tap space to every point on the boundary of PCOMP inside Nwell". The limit is 15 um for MV.
+- **LU.7\*** (guideline, not coded): "Maximize the number of contacts in the substrate and well taps. Total equivalent
+  contact area to the channel area generating substrate current (Poly2 intersecting COMP) should be more than 3%."
+- **LU.8\*** (guideline): "Butted substrate contact to source is always the best for latch-up immunity wherever
+  possible."
+- LU.1 / LU.2 apply inside DNWELL (the `s16_bg` deep-n-well variant): 15 um for MV. LU.5 applies to native NMOS,
+  which none of these cells has.
+
+The KLayout deck codes none of these rules: its rule decks have no LU or latch-up rule [V, grep]. So
+`scripts/l2_slot/lu_check.py` checks LU.3, LU.4 and LU.7 on the flattened cell. For each cell it takes the largest
+distance from a point on the boundary of an NMOS (PMOS) source / drain diffusion to the nearest substrate (n-well) tap
+with contacts in the same cell, and the ratio of tap contact area to gate area:
+
+| cell | LU.3: NMOS diffusion to substrate tap, max (um; MV <= 15) | LU.4: PMOS diffusion to n-well tap, max (um; MV <= 15) | LU.7 NMOS: tap contacts / gate area (>= 3 %) | LU.7 PMOS |
+| --- | --- | --- | --- | --- |
+| `l2s_su_oa` | - | 0.84 (ok) | - | 21.9 % (ok) |
+| `nsw_rb_slot` | 3.12 (ok) | - | 12.1 % (ok) | - |
+| `l2s_tgp` | - | 1.52 (ok) | - | 19.4 % (ok) |
+| `l2s_tsn` | 1.52 (ok) | - | 19.4 % (ok) | - |
+| `bg_nsmall_slot` | 10.52 (ok) | - | 5.6 % (ok) | - |
+| `l2s_n_w10l1` | 10.52 (ok) | - | 1.9 % (< 3 %) | - |
+| `l2s_n_w1l1` | 1.52 (ok) | - | 19.4 % (ok) | - |
+| `l2s_n_w0p5l2` | 1.02 (ok) | - | 29.0 % (ok) | - |
+| `l2s_n_w1l15` | 1.52 (ok) | - | 10.3 % (ok) | - |
+| `l2s_p_w4l1` | - | 4.52 (ok) | - | 4.8 % (ok) |
+| `l2s_p_w2l1` | - | 2.52 (ok) | - | 9.7 % (ok) |
+| `l2s_p_w1l1` | - | 1.52 (ok) | - | 19.4 % (ok) |
+| `oa_nsmall_slot_preview` | 10.52 (ok) | - | 4.0 % (ok) | - |
+| `ps_out_switches_preview` | - | 4.52 (ok) | - | 4.8 % (ok) |
+| `ps_select_switches_preview` | - | 1.52 (ok) | - | 19.4 % (ok) |
+| `capb_cb_w12l12` | - | - | - | - |
+| `l2s_su_bg` | - | 1.28 (ok) | - | 60.1 % (ok) |
+
+All cells meet LU.3 / LU.4, with a largest distance of 10.52 um against 15. `l2s_n_w10l1` alone is under the LU.7
+guideline (1.9 %: four tap contacts under a 10 um gate). In its group (`oa_nsmall_slot_preview`, one shared strip) the
+figure is 4.0 %, and at the stretto stage the shared strip runs the length of the row with contacts on the 0.5 um
+pitch. `capb_cb` has neither NMOS diffusion in the substrate nor PCOMP in an n-well: LU.3 / LU.4 do not apply. Its
+p+ ring is the substrate tie only, so the stretto stage can share it with the neighbours' strips.
+
+**Stretto-stage rules (recorded, applied at the block rebuild after acceptance):**
+1. One contact row per ring / strip. No double rings: a cell placed against another of the same bulk shares its
+   strip (outlines abut on the strip, as in the group previews).
+2. The tie-down is the block's: every NMOS diffusion within 15 um of a substrate tap, and every PMOS diffusion within
+   15 um of an n-well tap, of the same well (LU.3 / LU.4, MV). `lu_check.py` is run on the assembled block, not only
+   on the cells.
+3. Tap contacts on the full strip length at the contact pitch, aiming at LU.7's 3 %. Where a source is on the bulk
+   rail, its contact is butted to the tap (LU.8).
+4. End dummies on gate lines take the gate net (section 4).
