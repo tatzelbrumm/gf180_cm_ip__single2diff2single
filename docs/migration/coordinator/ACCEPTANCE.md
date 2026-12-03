@@ -1067,3 +1067,13 @@ Clean worktree @ d47d3fab / 87f2970d, in `macros/gf180mcu_IOPadDiff2Single`:
 - Delta-T (pad - slot -20 .. +40 K, 3.0 / 5.5 V): gain unchanged, offset within 0.02 mV of isothermal, PM -0.4 .. +0.2 deg,
   BW 2.00 MHz, I_Q shifts within the method's uncertainty.
 **ACCEPTED**, merged 94c63917.
+
+## g1-test-decks d5973f80 (d2s_sys deck rerun with XPS 40u nf 5), 2026-12-03 16:25 UTC
+
+Same 19 groups as 9a1f520c, netlist with XPS w=40u nf=5: d2s_sys 98 pass / 1 fail / 0 error / 15 skip = unsplit's counts.
+Zout_1k Pass, max 9.514 Ohm (unsplit 9.419; XPS 8u 10.305). Only Fail: mm offset (known deviation), -24.222 / +21.148 mV.
+Largest moves vs unsplit, all Pass: peaking 10..300 pF max 2.885 -> 3.039 dB (limit 4), Zout_1M max 201.8 -> 210.7 Ohm
+(limit 300), PSRR 100 kHz min 29.35 -> 28.69 dB (limit 25), CMRR 1 kHz min 88.86 -> 87.59 dB, ring current 5 V max
+353.2 -> 363.5 uA. Clean worktree @ d5973f80, `run_deck.py ...IOPadDiff2Single.yaml --model design --tag cocheck -j 4
+-p ac_params ac_load_params`: all 13 rows identical to the committed results/design_d2ssys/summary.md.
+Closes the Zout_1k Fail of 9a1f520c. **ACCEPTED**, merged 22400431.
