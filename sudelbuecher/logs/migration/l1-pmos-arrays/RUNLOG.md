@@ -72,3 +72,15 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   four devices as rows on 5 common gate fingers (P8C 5 x 1.6 um). 11.50 x 21.60 um.
 - 01:25 Both cells: KLayout DRC 0, LVS match, negative tests fail, Magic DRC 0, netgen match at the first run.
   Pushed f88a5def, reported to the coordinator. s16_bg restack still on hold.
+- 01:30 Legible renders (black background, few layers) as default of `render.py` (coordinator: too pale) (6b6bf081).
+- 01:35 Guard rings (owner: "double guard ring may be excessive"): both cells already one n+ ring, one contact row;
+  `ring_check.py` added (222c7166). Latch-up (design manual 14.3.1, l2-slot's `lu_check.py`): LU.4 ok, LU.7 of the
+  mirror 2.3 % < 3 %; coordinator: left to the block-level check (a3a068a6, 65d67e14).
+- 01:50 to 02:05 Repartition (one cell per sheet, migration 717ddc1a): `rot_mirror` generalised (no diode: no centre
+  column, no gate track). Built `pmos_oa_core_mirror`, `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`,
+  `pmos_dist_bg_cascodes`, `pmos_dist_bgv_cascode`, and changed `pmos_oa_cascodes`, `pmos_bg_mirror`,
+  `pmos_bg_cascodes`. First run: the 2-column `pmos_bg_mirror` crashed on its zoom box (index), fixed; its negative
+  test did not fail (PA / PB equal: swapping their drains is an equivalent circuit), so equal-device arrays swap a
+  drain with the gate. Then all eight: DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, single rings;
+  LU.7 2.2 % / 2.9 % in the two distribution mirrors. Retired `pmos_oa_mirror` regenerates XOR-identical.
+  Pushed c33b0ab6, reported. s16_bg hold lifted by this repartition.
