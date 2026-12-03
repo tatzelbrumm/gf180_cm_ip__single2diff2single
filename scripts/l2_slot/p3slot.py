@@ -45,6 +45,15 @@ S2D_PINS = {"outn": ("west", 86.955), "outp": ("west", 81.955), "vbp": ("west", 
             "x": ("west", 61.955), "y": ("west", 56.955),
             "iref": ("south", 15.05), "en_3v3": ("south", 25.55), "en_3v3_b": ("south", 50.75),
             "vdd": ("south", (73.55, 75.55)), "vss": ("south", (80.55, 82.55))}     # compacted box (e28c3c62)
+# d2s_slot (l2-output-pad builds it, the output pad's split): the box the coordinator decided (3 Dec 13:16), 155 x 135
+# at (4.2, 2), directly behind the s16_an[1] pad; l2s_pd stays. Its pad-side pins on the west edge at the pad pins' y:
+# slot y = 162.355 - pad x, pad x 26 .. 56 (l2-output-pad 6596c001, on migration 5633df2b), all inside the harness
+# Metal3 strip s16_an[1] (y 102.695 .. 147.015): Metal2 only at x < 4.52 there (p3slotroute.STRIPS)
+D2S = (4.2, 2.0, 159.2, 137.0)
+PAD1_Y = [136.355, 131.355, 126.355, 121.355, 116.355, 111.355, 106.355]     # top to bottom
+# the crossing nets in that order; the names are read from d2s_slot's west pins when its GDS is accepted
+PAD1_NETS = {"c": ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"],          # option (c), working assumption
+             "G7": ["en_hvd", "en_bd", "vfb", "dabp", "a", "dabn", "b"]}
 # (instance, cell, x, y, orient): lower left of the outline after orient, slot frame; on the 0.7 um grid
 PLACE = [
     ("XC", "s16_ctrl", 8.4, 150.5, None),           # ports left (pad nets) and right (to the blocks, from the east)
@@ -65,12 +74,13 @@ PAD0 = {"s16_an_0_outn": 312.355, "s16_an_0_outp": 307.355, "s16_an_0_vref": 302
 
 
 def pad_stubs(ly, top):
-    """drop the wrapper's old s16_an_0 pins (dummy positions, old names); draw slot_16's Metal2 stubs over the input
-    pad's core-edge pins: x 0 .. 4.2 (to s2d_slot's west edge), vref 0 .. 2.8 (it turns into the lane)"""
+    """drop the wrapper's old s16_an_0 / s16_an_1 pins (dummy positions, old names, Metal3 under the harness strips);
+    draw slot_16's Metal2 stubs over the input pad's core-edge pins: x 0 .. 4.2 (to s2d_slot's west edge), vref
+    0 .. 2.8 (it turns into the lane); and over the output pad's (to d2s_slot's west edge; option (c) names)"""
     m3, lab3 = ly.layer(42, 0), ly.layer(42, 10)
     m2, lab2 = ly.layer(36, 0), ly.layer(36, 10)
     for sh in list(top.shapes(lab3).each()):
-        if sh.text_string.startswith("s16_an_0_"):
+        if sh.text_string.startswith(("s16_an_0_", "s16_an_1_")):
             y = sh.text.y
             for b in list(top.shapes(m3).each()):
                 bb = b.bbox()
@@ -81,6 +91,9 @@ def pad_stubs(ly, top):
         x1 = 2.8 if n.endswith("vref") else S2D[0]
         top.shapes(m2).insert(db.Box(0, int(round((y - 0.19) * 1000)), int(x1 * 1000), int(round((y + 0.19) * 1000))))
         top.shapes(lab2).insert(db.Text(n, db.Trans(120, int(round(y * 1000)))))
+    for n, y in zip(PAD1_NETS["c"], PAD1_Y):
+        top.shapes(m2).insert(db.Box(0, int(round((y - 0.19) * 1000)), int(D2S[0] * 1000), int(round((y + 0.19) * 1000))))
+        top.shapes(lab2).insert(db.Text("s16_an_1_" + n, db.Trans(120, int(round(y * 1000)))))
 
 
 def gds_of(cell):
@@ -127,6 +140,12 @@ def plan():
     res.shapes(ly.layer(235, 4)).insert(db.Box(0, 0, int((S2D[2] - S2D[0]) * 1000), int((S2D[3] - S2D[1]) * 1000)))
     top.insert(db.CellInstArray(res.cell_index(), db.Trans(int(S2D[0] * 1000), int(S2D[1] * 1000))))
     boxes["XS2D"] = ("s2d_slot (reserved)", db.DBox(*S2D))
+    res = ly.create_cell("d2s_slot_reserved")
+    for lay in ((0, 0), (235, 4)):
+        res.shapes(ly.layer(*lay)).insert(db.Box(0, 0, int(round((D2S[2] - D2S[0]) * 1000)),
+                                                 int(round((D2S[3] - D2S[1]) * 1000))))
+    top.insert(db.CellInstArray(res.cell_index(), db.Trans(int(round(D2S[0] * 1000)), int(round(D2S[1] * 1000)))))
+    boxes["XD2S"] = ("d2s_slot (reserved)", db.DBox(*D2S))
     # checks: inside the frame, no overlaps (halo not required between blocks, the channels are planned)
     for n, (c, b) in boxes.items():
         assert b.left >= -1e-6 and b.bottom >= -1e-6 and b.right <= W + 1e-6 and b.top <= H + 1e-6, (n, b)
@@ -171,14 +190,24 @@ def main():
                     f"{(x1 - x0) * (y1 - y0):.0f} |" for k, (x0, y0, x1, y1) in enumerate(rs[:12]))
     json.dump({n: dict(cell=c, box=[b.left, b.bottom, b.right, b.top]) for n, (c, b) in boxes.items()},
               open(os.path.join(OUT, "slot_16_plan.json"), "w"), indent=1)
+    d2 = boxes["XD2S"][1]
+    clr = []
+    for n, (c, b) in boxes.items():          # clearance of the d2s_slot box to its neighbours (within 25 um)
+        if n == "XD2S":
+            continue
+        dx = max(b.left - d2.right, d2.left - b.right, 0.0)
+        dy = max(b.bottom - d2.top, d2.bottom - b.top, 0.0)
+        if max(dx, dy) < 25.0:
+            clr.append(f"{n} ({c}) {max(dx, dy):.1f} um {'east' if dx > dy and b.left > d2.right else 'above' if dy >= dx else 'west'}")
     md = f"""# slot_16 floorplan, phase 3 (session l2-slot): placement, before routing
 
 Rerun: `SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds python3
 scripts/l2_slot/p3slot.py plan`.
 
 Slot frame 1274.27 x 412.71 um = {W * H:.0f} um2 (`gf180_cm_slot16` @ 0033b25, wrapper pins kept except the input
-pad's old ones; Metal2 stubs over the input pad's seven core-edge pins instead; art left out). Blocks: the checked
-phase 3 blocks (`BLOCKS.md`); s2d_slot: the box agreed with l2-input-pad (empty here). Script: `python3 scripts/l2_slot/p3slot.py plan` (`scripts/l2_slot/p3slot.py` holds the
+and output pads' old ones; Metal2 stubs over the two pads' seven core-edge pins each instead; art left out). Blocks: the checked
+phase 3 blocks (`BLOCKS.md`); s2d_slot and d2s_slot: the boxes agreed with l2-input-pad / decided for
+l2-output-pad (empty here). Script: `python3 scripts/l2_slot/p3slot.py plan` (`scripts/l2_slot/p3slot.py` holds the
 placement and the reasons). Render: `render/slot_16_plan.png`; GDS `macros/slot_16/layout/plan/slot_16_plan.gds`.
 
 | inst | cell | lower left (um) | size (um) | area (um2) |
@@ -206,9 +235,16 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
    l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe
    enable), routed to for LVS.
-2. Keepers on the level shifters: none (owner, 3 Dec 11:35). s16_ls5 and s16_ctrl stay as built (they never had
+2. d2s_slot (the output pad's split, built by l2-output-pad): box decided by the coordinator (3 Dec 13:16), 155 x 135
+   at ({D2S[0]}, {D2S[1]}), up to ({D2S[2]}, {D2S[3]}); nothing else moves (l2s_pd stays). Clearances: {'; '.join(clr)}.
+   The output pad's seven core-edge pins (Metal2) at slot y {', '.join(f'{y:g}' for y in PAD1_Y)} (pad x 26 .. 56,
+   l2-output-pad 6596c001), straight 4.2 um Metal2 stubs to d2s_slot's west pins; all inside the harness Metal3 strip
+   s16_an[1] (y 102.695 .. 147.015), so Metal2 only at x < 4.52 there. Crossing nets in that order: option (c)
+   (working assumption) {' '.join(PAD1_NETS['c'])}; G7 {' '.join(PAD1_NETS['G7'])}. Routing waits for d2s_slot's GDS
+   and g2-slot's sheet with XD2S.
+3. Keepers on the level shifters: none (owner, 3 Dec 11:35). s16_ls5 and s16_ctrl stay as built (they never had
    keeper room).
-3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with
+4. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with
    slot_16 on 2 Dec (coordinator); checked like the other cells by `scripts/l2_slot/p3slotcells.py` (all pass;
    l2s_rbus has four dummy stripes RR0 / RR1 / RR6 / RR7 that the sheet does not list, added to its reference).
 

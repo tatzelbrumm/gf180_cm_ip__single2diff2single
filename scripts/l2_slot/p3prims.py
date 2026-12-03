@@ -32,6 +32,11 @@ MAGIC = {"glue": "macros/glue/{c}/netlist/schematic/{c}_magic.spice"}   # netgen
 # l2-input-pad's s2d_slot_lvs.spice (= g2's sheet by lvs_equiv)
 S2D = ("e28c3c62", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
        "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/{c}_lvs.spice")
+# d2s_slot: l2-output-pad's slot part of the split output pad (box 155 x 135 at slot (4.2, 2), coordinator 3 Dec 13:16).
+# Not in LOCK until the coordinator accepts its GDS: then set the commit (and the paths, if they differ) and add
+# "d2s_slot": D2S to LOCK; p3slotroute.py places it once g2-slot's sheet has XD2S
+D2S_PENDING = (None, "macros/gf180mcu_IOPadDiff2Single/layout/klayout/{c}.gds.gz",
+               "macros/gf180mcu_IOPadDiff2Single/netlist/lvs/{c}_lvs.spice")
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 
 LOCK = {

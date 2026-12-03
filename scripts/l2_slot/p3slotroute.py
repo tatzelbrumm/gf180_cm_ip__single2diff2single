@@ -9,7 +9,11 @@ Terminals the router sees (all as labelled pins of cells it places):
   p3_pad0        Metal2 stubs over the input pad's seven core-edge pins (x 0 .. 4.2: they abut s2d_slot's west pins;
                  vref 0 .. 2.8, into the lane); the overlap with the pad pins is checked (check_pad_stubs)
   p3_pinw1       the output pad's six wrapper pins (west edge, 5 um apart: reached directly), drawn on Metal2 (the
-                 harness strip below)
+                 harness strip below); until the output pad split
+  p3_pad1        after the split (g2-slot's sheet with XD2S): Metal2 stubs x 0 .. 4.2 over the output pad's seven
+                 core-edge pins (p3slot.PAD1_Y), abutting d2s_slot's west pins, each named by the sheet net on that
+                 XD2S port; d2s_slot itself is placed at p3slot.D2S (pre-check of its GDS: p3d2s.py), its supply ports
+                 need TAPS entries (route() stops without them)
   p3_fane        the east harness pins: dig_out0..11, dig_in0..6 and enable, 0.58 um apart, each with a Metal3 stub
                  to a staggered column of its own, Via2 and an on-grid Metal2 landing (as slot_route.py did); the
                  unused pins of that run are drawn too (obstacles)
@@ -121,8 +125,9 @@ def save(ly, name):
     ly.write(os.path.join(HELP, name + ".gds"))
 
 
-def helper_cells(pins):
-    """the helper cells, in slot coordinates (each placed at its own bounding box, i.e. untransformed)"""
+def helper_cells(pins, pad1=None):
+    """the helper cells, in slot coordinates (each placed at its own bounding box, i.e. untransformed); with pad1
+    (d2s_slot placed): p3_pad1, Metal2 stubs over the output pad's core-edge pins, instead of p3_pinw1"""
     L = lambda ly, a, b: ly.layer(a, b)  # noqa: E731
     out = {}
     # input pad stubs
@@ -133,14 +138,21 @@ def helper_cells(pins):
         c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
     save(ly, "p3_pad0")
     out["p3_pad0"] = c.bbox().to_dtype(0.001)
-    # output pad pins (west): the wrapper's pin boxes, on Metal2 (the harness strip s16_an[1] is Metal3 over them)
-    ly, c = new_cell("p3_pinw1")
-    for n, bb in pins.items():
-        if n.startswith("s16_an_1_"):
-            c.shapes(L(ly, 36, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
-            c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(bb.left + 2.24), um((bb.bottom + bb.top) / 2))))
-    save(ly, "p3_pinw1")
-    out["p3_pinw1"] = c.bbox().to_dtype(0.001)
+    if pad1:        # output pad split: Metal2 stubs x 0 .. 4.2 over its core-edge pins, abutting d2s_slot's west pins
+        ly, c = new_cell("p3_pad1")
+        for n, y in pad1.items():
+            c.shapes(L(ly, 36, 0)).insert(db.Box(0, um(y - 0.19), um(SL.D2S[0]), um(y + 0.19)))
+            c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
+        save(ly, "p3_pad1")
+        out["p3_pad1"] = c.bbox().to_dtype(0.001)
+    else:           # output pad pins (west): the wrapper's pin boxes, on Metal2 (the harness strip s16_an[1] above)
+        ly, c = new_cell("p3_pinw1")
+        for n, bb in pins.items():
+            if n.startswith("s16_an_1_"):
+                c.shapes(L(ly, 36, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
+                c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(bb.left + 2.24), um((bb.bottom + bb.top) / 2))))
+        save(ly, "p3_pinw1")
+        out["p3_pinw1"] = c.bbox().to_dtype(0.001)
     # east digital run: every pin from dig_out[0] to clk (obstacles), the used ones with a staggered fan-in
     ly, c = new_cell("p3_fane")
     run = sorted([(n, bb) for n, bb in pins.items() if bb.left > 1260 and 150.0 < bb.bottom < 174.0],
@@ -194,18 +206,54 @@ def helper_cells(pins):
     return out
 
 
+SLOT_PARTS = {"s2d_slot": "gf180mcu_IOPadSingle2Diff", "d2s_slot": "gf180mcu_IOPadDiff2Single"}   # the pads' slot parts
+
+
 def sheet_ports(sheets, cell):
-    """port order of a sheet subcircuit (the block's own sheet netlist, or s2d_slot's)"""
+    """port order of a sheet subcircuit (the block's own sheet netlist, or a pad's slot part: s2d_slot, d2s_slot)"""
     if cell in PB.BLOCKS:
         f = os.path.join(sheets, PB.BLOCKS[cell]["netlist"])
     else:
-        f = os.path.join(sheets, "macros", "gf180mcu_IOPadSingle2Diff", "netlist", "source", cell + ".spice")
+        f = os.path.join(sheets, "macros", SLOT_PARTS[cell], "netlist", "source", cell + ".spice")
     txt = open(f).read().replace("\n+", " ")
     for line in txt.splitlines():
         t = line.split()
         if t and t[0].lower() == ".subckt" and t[1] == cell:
             return [x for x in t[2:] if "=" not in x]
     raise SystemExit(f"no .subckt {cell} in {f}")
+
+
+def slot_insts(sheets):
+    sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
+    import xs
+    return xs.read_spice(os.path.join(sheets, SHEET))["slot_16"]["insts"]
+
+
+def d2s_west_pins(gds):
+    """d2s_slot's pad-side pins: Metal2 labels within 1.5 um of its west edge -> slot y (placed at SL.D2S)"""
+    ly = db.Layout()
+    ly.read(gds)
+    t = ly.top_cell()
+    pr = db.Region(t.begin_shapes_rec(ly.layer(0, 0))).bbox()
+    bb = (t.bbox() if pr.empty() else pr).to_dtype(ly.dbu)
+    out = {}
+    for s in t.shapes(ly.layer(36, 10)).each():
+        if s.is_text() and s.text.x * ly.dbu - bb.left < 1.5:
+            out[s.text_string] = round(SL.D2S[1] + s.text.y * ly.dbu - bb.bottom, 3)
+    return out
+
+
+def d2s_pad1(sheets):
+    """None without XD2S on the sheet; else {slot net: slot y} of the output pad's core-edge pins: d2s_slot's west
+    pins (from its GDS), each named by the sheet net on that XD2S port; their y must be SL.PAD1_Y"""
+    inst = slot_insts(sheets)
+    if "XD2S" not in inst:
+        return None
+    ports = dict(zip(sheet_ports(sheets, "d2s_slot"), inst["XD2S"]["nodes"]))
+    west = d2s_west_pins(P.path("d2s_slot"))
+    pad1 = {ports[p]: y for p, y in west.items()}
+    assert sorted(pad1.values()) == sorted(SL.PAD1_Y), ("d2s_slot west pins", west, SL.PAD1_Y)
+    return pad1
 
 
 def prim_gds(c):
@@ -216,7 +264,7 @@ def prim_gds(c):
     return P.path(c)
 
 
-def placements(sheets, boxes):
+def placements(sheets, boxes, pad1=None):
     """(instance, cell, x, y, orient, {cell pin: slot net}) for the router"""
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
     import xs
@@ -224,8 +272,11 @@ def placements(sheets, boxes):
     inst = subs["slot_16"]["insts"]
     j = lambda n: JOIN.get(n, n)  # noqa: E731
     out = []
-    for name, cell, x, y, orient in SL.PLACE + [("XS2D", "s2d_slot", SL.S2D[0], SL.S2D[1], None)]:
-        if cell in PB.BLOCKS or cell == "s2d_slot":
+    parts = [("XS2D", "s2d_slot", SL.S2D[0], SL.S2D[1], None)]
+    if "XD2S" in inst:              # the output pad split (g2-slot's sheet with XD2S)
+        parts.append(("XD2S", "d2s_slot", SL.D2S[0], SL.D2S[1], None))
+    for name, cell, x, y, orient in SL.PLACE + parts:
+        if cell in PB.BLOCKS or cell in SLOT_PARTS:
             nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[name]["nodes"])}
             if cell == "s16_ctrl":
                 nets = {p: n for p, n in nets.items() if p not in ("bg5", "bg5_b")}   # joined inside the block
@@ -248,6 +299,8 @@ def placements(sheets, boxes):
             continue
         if c == "p3_pad0":
             nets = {n: j(n) for n in SL.PAD0}
+        elif c == "p3_pad1":
+            nets = {n: j(n) for n in pad1}
         elif c == "p3_pinw1":
             nets = {n: j(n) for n in ("s16_an_1_vinp", "s16_an_1_vinn", "s16_an_1_vref", "s16_an_1_iref",
                                       "s16_an_1_en_3v3", "s16_an_1_en_3v3_b")}
@@ -277,8 +330,12 @@ def route(sheets):
         route_more.slot_patched = True
         R.Grid.route = route_more
     pins, m5 = wrapper()
-    boxes = helper_cells(pins)
-    pl = placements(sheets, boxes)
+    pad1 = d2s_pad1(sheets)
+    missing = [p for p in ("vdd", "vss", "vdd3") if pad1 is not None and ("XD2S", p) not in TAPS]
+    if missing:
+        raise SystemExit(f"d2s_slot: set TAPS[('XD2S', port)] for {missing} (beside its supply pins) before routing")
+    boxes = helper_cells(pins, pad1)
+    pl = placements(sheets, boxes, pad1)
     B.I.clear()
     for name, cell, x, y, orient, nets in pl:
         B.place(name, cell, x, y, nets, orient)
@@ -309,7 +366,7 @@ BRANCH_W = 1.0       # Metal4 drop width (DC supply currents of a few uA to some
 VDD5_RISER = (1259.0, 300.0, 1267.0, 387.0)   # Metal5 from the vdd_5v0 pin (y 251 .. 353) up to its trunk
 
 
-def supplies(routed, final):
+def supplies(routed, final, pad1=None):
     """Metal5 trunks, Metal4 drops from every tap to its trunk with Via4 arrays, the wrapper's Metal5 pins and the
     top-level pin labels; checks that Metal4 of different supplies stays 0.3 um apart"""
     pins, m5 = wrapper()
@@ -354,24 +411,24 @@ def supplies(routed, final):
         top.shapes(M5).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
         top.shapes(ly.layer(81, 10)).insert(db.Text(n, db.Trans(um(bb.left + 3.155), um((bb.bottom + bb.top) / 2))))
     for n, bb in pins.items():
-        if n.startswith("s16_an_0_"):
+        if n.startswith("s16_an_0_") or (pad1 and n.startswith("s16_an_1_")):   # the split pads: their stubs' labels
             continue
         top.shapes(ly.layer(36 if n.startswith("s16_an_1_") else 42, 10)).insert(db.Text(n, db.Trans(um(bb.left + (2.24 if bb.left < 1 else 3.155)),
                                                                  um((bb.bottom + bb.top) / 2))))
-    for n, y in SL.PAD0.items():
+    for n, y in list(SL.PAD0.items()) + list((pad1 or {}).items()):
         top.shapes(ly.layer(36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
     ly.write(final)
     return {n: round(r.merged().area() * 1e-6, 1) for n, r in trunks.items()}
 
 
-def check_pad_stubs(final):
+def check_pad_stubs(final, pad1=None):
     """each input pad core-edge pin (Metal2, 0.38 high, at the slot's west edge) is overlapped by slot_16's Metal2 in
     the 0.24 um strip x 0 .. 0.24 over its whole height"""
     ly = db.Layout()
     ly.read(final)
     m2 = db.Region(ly.cell("slot_16").begin_shapes_rec(ly.layer(36, 0))).merged()
     res = {}
-    for n, y in SL.PAD0.items():
+    for n, y in list(SL.PAD0.items()) + list((pad1 or {}).items()):
         strip = db.Region(db.Box(0, um(y - 0.19), um(0.24), um(y + 0.19)))
         res[n] = (strip - m2).is_empty()
     return res
@@ -501,17 +558,18 @@ def refs(sheets, d):
                          text=True).stdout.strip()
     rn = lambda n: RN.get(n, n)  # noqa: E731
     ports = list(dict.fromkeys(rn(p) for p in subs["slot_16"]["ports"]))
-    s2d_ref = P.path("s2d_slot", "net")
+    used = {ins["cell"] for ins in subs["slot_16"]["insts"].values()}
+    part_refs = {c: P.path(c, "net") for c in SLOT_PARTS if c in used}      # s2d_slot, and d2s_slot after the split
     lines = []
     for iname, ins in subs["slot_16"]["insts"].items():
         cell = ins["cell"]
         if cell == "vsource":
             continue
-        if cell in BLOCK_CELLS or cell == "s2d_slot":
+        if cell in BLOCK_CELLS or cell in part_refs:
             bmap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))
             if cell == "s16_ctrl":
                 bmap = {p: (RN.get(n) if p in ("bg5", "bg5_b") else n) for p, n in bmap.items()}
-            refp = subckt_line(s2d_ref, cell) if cell == "s2d_slot" else \
+            refp = subckt_line(part_refs[cell], cell) if cell in part_refs else \
                 subckt_line(os.path.join(ROOT, "macros", PB.BLOCKS[cell]["macro"], "netlist", "lvs", cell + ".spice"), cell)
             lines.append(f"{iname} {' '.join(rn(bmap[p]) for p in refp)} {cell}")
         else:
@@ -535,10 +593,12 @@ def refs(sheets, d):
                 line = "X" + line
             fixed.append(line)
         return "\n".join(fixed) + "\n"
-    s2d_calls = set(re.findall(r"^\.subckt\s+(\S+)", open(s2d_ref).read(), re.M | re.I))
-    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(BLOCK_CELLS) | {"s2d_slot"}),
-           convert(s2d_ref, os.path.join(d, "s2d_slot.cdl"), s2d_calls)]
-    spice = [top, open(s2d_ref).read()]
+    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(BLOCK_CELLS) | set(part_refs))]
+    spice = [top]
+    for c, ref in part_refs.items():
+        calls = set(re.findall(r"^\.subckt\s+(\S+)", open(ref).read(), re.M | re.I))
+        cdl.append(convert(ref, os.path.join(d, c + ".cdl"), calls))
+        spice.append(open(ref).read())
     for c in BLOCK_CELLS:
         base = os.path.join(ROOT, "macros", PB.BLOCKS[c]["macro"], "netlist", "lvs", c)
         cdl.insert(0, open(base + ".cdl").read())
@@ -606,7 +666,7 @@ def check(sheets):
     rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
     res = dict(block="slot_16", sheets_commit=r["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok,
                lvs_log=rel(log), negative=dict(changed=r["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn,
-               netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds),
+               netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds, d2s_pad1(sheets)),
                ports=ports, harness_strips=dict(strips=STRIPS, m3_space=M3_SPACE, check=sc, probe=sp),
                primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
@@ -775,6 +835,7 @@ if __name__ == "__main__":
     if what in ("route", "all"):
         route(sheets)
     if what in ("supplies", "all"):
-        tr = supplies(os.path.join(OUT, "slot_16_routed.gds"), os.path.join(OUT, "slot_16.gds"))
+        pad1 = d2s_pad1(sheets)
+        tr = supplies(os.path.join(OUT, "slot_16_routed.gds"), os.path.join(OUT, "slot_16.gds"), pad1)
         print("Metal5 trunks (um2):", tr)
-        print("pad stub overlap:", check_pad_stubs(os.path.join(OUT, "slot_16.gds")))
+        print("pad stub overlap:", check_pad_stubs(os.path.join(OUT, "slot_16.gds"), pad1))
