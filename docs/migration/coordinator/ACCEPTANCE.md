@@ -808,3 +808,13 @@ l2-slot, clean worktree @ 3f5dbfdc, `SLOT16_GDS=<gf180_cm_slot16 0033b25>`, `p3s
 supplies / check / report`: routed on attempt 1; rebuild = commit (XOR none); KLayout DRC 0; LVS match, 39 ports
 (joined pins as documented); negative fails; Magic DRC 0; netgen match; LU ok in every well (substrate LU.3 10.52 um);
 the seven pad stubs overlap the pad pins. **ACCEPTED.** Merge after g2-slot (its sheets 6d458b1e are the LVS reference).
+
+## l2-input-pad 4e2b7315 (deck on the split extracted model), 2026-12-03 09:40 UTC
+
+Model pexsplit = extracted pad part 76aaa1ec + extracted s2d_slot e28c3c62 as s2d_sys, plus 20 fF per output [I].
+Reported: full deck 76 pass / 7 fail / 0 error (sysbodytie 72 / 6 / 5). Differences: pd_3v3 rows Pass (converge in
+the extracted netlist); input offset under mismatch Fail (min -20.539 mV vs +-20 mV; MC draws, sd 6.54 mV vs 7.45 mV
+on sysbodytie, limit about 3 sd); bandwidth -12.6..-12.9 % (min 1.665 MHz, limit 1 MHz); other rows same status.
+Rerun in a clean worktree @ 4e2b7315: `split_pex_model.py 20 1` regenerates the committed model unchanged;
+`run_deck.py ... --model pexsplit -p ac_params pd_3v3_params -j 3`: both parameter files identical. **ACCEPTED, merged.**
+Open: input offset limit vs mismatch spread (owner question 4).
