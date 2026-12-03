@@ -110,73 +110,28 @@ DN2 DVSS ana diode_nd2ps_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
 DP2 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
 .ends
 
-.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
 X0 pad ana Xp_ng Xp_ng Xp_ng Xp_ng Xp_ng Xp_ng Xp_ng Xp_ng Xp_pg Xp_pg Xp_pg Xp_pg Xp_pg Xp_pg Xp_pg Xp_pg DVDD DVSS VDD VSS gf180_cm_io__asig_in 
 X1 Xp_ng DVSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u
 X2 Xp_pg DVDD VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u
-X3 en_b en_3v3 DVSS DVSS nfet_06v0 w=2u l=1u nf=1
-X4 en_b DVSS DVDD DVDD pfet_06v0 w=1u l=50u nf=1
-X5 en_3v3 en_b Xe_kpm DVSS nfet_06v0 w=1u l=25u nf=1
-X6 Xe_kpm en_b DVSS DVSS nfet_06v0 w=1u l=25u nf=1
-X7 iref en_3v3 Xt_ni DVSS nfet_06v0 w=2u l=1u nf=1
-X8 Xt_ni en_b DVSS DVSS nfet_06v0 w=1u l=1u nf=1
-X9 Xt_ni Xt_ni DVSS DVSS nfet_06v0 w=6u l=6u nf=1
-X10 vbp Xt_ni DVSS DVSS nfet_06v0 w=6u l=6u nf=1
-X11 vbpc Xt_ni DVSS DVSS nfet_06v0 w=2.4u l=6u nf=1
-X12 vbn vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=2
-X13 vbnc vbp DVDD DVDD pfet_06v0 w=8u l=4u nf=1
-X14 vbp vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=2
-X15 vbn vbn DVSS DVSS nfet_06v0 w=6u l=6u nf=1
-X16 vbnc vbnc DVSS DVSS nfet_06v0 w=1u l=15u nf=1
-X17 vbpc vbpc DVDD DVDD pfet_06v0 w=2u l=6u nf=1
-X18 Xa_Xs_XA1_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X19 Xa_Xs_XA1_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X20 Xa_Xs_XA1_sa Xa_Xs_XA1_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
-X21 Xa_Xs_y ana Xa_Xs_XA1_sa Xa_Xs_XA1_sa pfet_06v0 w=20u l=1u nf=2
-X22 Xa_Xs_x vref Xa_Xs_XA1_sb Xa_Xs_XA1_sb pfet_06v0 w=20u l=1u nf=2
-X23 Xa_Xs_XA2_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X24 Xa_Xs_XA2_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X25 Xa_Xs_XA2_sa Xa_Xs_XA2_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
-X26 Xa_Xs_y ana Xa_Xs_XA2_sa Xa_Xs_XA2_sa pfet_06v0 w=20u l=1u nf=2
-X27 Xa_Xs_x vref Xa_Xs_XA2_sb Xa_Xs_XA2_sb pfet_06v0 w=20u l=1u nf=2
-X28 Xa_Xs_XF1_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X29 Xa_Xs_XF1_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X30 Xa_Xs_XF1_sa Xa_Xs_XF1_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
-X31 Xa_Xs_y vcm Xa_Xs_XF1_sa Xa_Xs_XF1_sa pfet_06v0 w=20u l=1u nf=2
-X32 Xa_Xs_x outp Xa_Xs_XF1_sb Xa_Xs_XF1_sb pfet_06v0 w=20u l=1u nf=2
-X33 Xa_Xs_XF2_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X34 Xa_Xs_XF2_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X35 Xa_Xs_XF2_sa Xa_Xs_XF2_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
-X36 Xa_Xs_y outn Xa_Xs_XF2_sa Xa_Xs_XF2_sa pfet_06v0 w=20u l=1u nf=2
-X37 Xa_Xs_x vcm Xa_Xs_XF2_sb Xa_Xs_XF2_sb pfet_06v0 w=20u l=1u nf=2
-X38 Xa_Xs_x vbn DVSS DVSS nfet_06v0 w=30u l=6u nf=5
-X39 Xa_Xs_y vbn DVSS DVSS nfet_06v0 w=30u l=6u nf=5
-X40 outp vbnc Xa_Xs_x DVSS nfet_06v0 w=10u l=2u nf=1
-X41 outn vbnc Xa_Xs_y DVSS nfet_06v0 w=10u l=2u nf=1
-X42 Xa_Xs_lp Xa_Xs_vcmfb DVDD DVDD pfet_06v0 w=24u l=4u nf=4
-X43 Xa_Xs_ln Xa_Xs_vcmfb DVDD DVDD pfet_06v0 w=24u l=4u nf=4
-X44 outp vbpc Xa_Xs_lp DVDD pfet_06v0 w=10u l=2u nf=1
-X45 outn vbpc Xa_Xs_ln DVDD pfet_06v0 w=10u l=2u nf=1
-X46 Xa_Xs_XM1_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X47 Xa_Xs_XM1_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X48 Xa_Xs_XM1_sa Xa_Xs_XM1_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
-X49 Xa_Xs_yc outp Xa_Xs_XM1_sa Xa_Xs_XM1_sa pfet_06v0 w=20u l=1u nf=2
-X50 Xa_Xs_xc vcm Xa_Xs_XM1_sb Xa_Xs_XM1_sb pfet_06v0 w=20u l=1u nf=2
-X51 Xa_Xs_XM2_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X52 Xa_Xs_XM2_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
-X53 Xa_Xs_XM2_sa Xa_Xs_XM2_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
-X54 Xa_Xs_yc outn Xa_Xs_XM2_sa Xa_Xs_XM2_sa pfet_06v0 w=20u l=1u nf=2
-X55 Xa_Xs_xc vcm Xa_Xs_XM2_sb Xa_Xs_XM2_sb pfet_06v0 w=20u l=1u nf=2
-X56 Xa_Xs_xc vbn DVSS DVSS nfet_06v0 w=18u l=6u nf=3
-X57 Xa_Xs_yc vbn DVSS DVSS nfet_06v0 w=18u l=6u nf=3
-X58 Xa_Xs_vcmfb vbnc Xa_Xs_xc DVSS nfet_06v0 w=10u l=2u nf=1
-X59 DVDD vbnc Xa_Xs_yc DVSS nfet_06v0 w=10u l=2u nf=1
-X60 Xa_Xs_dd Xa_Xs_vcmfb DVDD DVDD pfet_06v0 w=24u l=4u nf=4
-X61 Xa_Xs_vcmfb vbpc Xa_Xs_dd DVDD pfet_06v0 w=10u l=2u nf=1
-X62 outp DVSS cap_nmos_06v0 c_width=10u c_length=10u
-X63 outn DVSS cap_nmos_06v0 c_width=10u c_length=10u
-X64 outp en_b vcm DVSS nfet_06v0 w=1u l=1u nf=1
-X65 outp en_3v3 vcm DVDD pfet_06v0 w=1u l=1u nf=1
-X66 outn en_b vcm DVSS nfet_06v0 w=1u l=1u nf=1
-X67 outn en_3v3 vcm DVDD pfet_06v0 w=1u l=1u nf=1
+X3 XA1_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X4 XA1_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X5 XA1_sa XA1_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
+X6 y ana XA1_sa XA1_sa pfet_06v0 w=20u l=1u nf=2
+X7 x vref XA1_sb XA1_sb pfet_06v0 w=20u l=1u nf=2
+X8 XA2_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X9 XA2_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X10 XA2_sa XA2_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
+X11 y ana XA2_sa XA2_sa pfet_06v0 w=20u l=1u nf=2
+X12 x vref XA2_sb XA2_sb pfet_06v0 w=20u l=1u nf=2
+X13 XF1_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X14 XF1_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X15 XF1_sa XF1_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
+X16 y vcm XF1_sa XF1_sa pfet_06v0 w=20u l=1u nf=2
+X17 x outp XF1_sb XF1_sb pfet_06v0 w=20u l=1u nf=2
+X18 XF2_sa vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X19 XF2_sb vbp DVDD DVDD pfet_06v0 w=20u l=4u nf=4
+X20 XF2_sa XF2_sb DVSS ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
+X21 y outn XF2_sa XF2_sa pfet_06v0 w=20u l=1u nf=2
+X22 x vcm XF2_sb XF2_sb pfet_06v0 w=20u l=1u nf=2
 .ends gf180mcu_IOPadSingle2Diff
