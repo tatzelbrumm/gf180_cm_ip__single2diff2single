@@ -18,9 +18,9 @@ Class pmos_oa_cascodes (0):  Merged 13 parallel devices.
 Subcircuit summary:
 Circuit 1: pmos_oa_cascodes                |Circuit 2: pmos_oa_cascodes                
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (19->6)                          |pfet_06v0 (6)                              
-Number of devices: 6                       |Number of devices: 6                       
-Number of nets: 13                         |Number of nets: 13                         
+pfet_06v0 (17->4)                          |pfet_06v0 (4)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 10                         |Number of nets: 10                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -29,13 +29,10 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pmos_oa_cascodes                |Circuit 2: pmos_oa_cascodes                
 -------------------------------------------|-------------------------------------------
-vdd                                        |vdd                                        
 vpc                                        |vpc                                        
-vpg                                        |vpg                                        
+vdd                                        |vdd                                        
 vnc                                        |vnc                                        
 c8                                         |c8                                         
-vbr                                        |vbr                                        
-c2                                         |c2                                         
 d0                                         |d0                                         
 co0                                        |co0                                        
 d1                                         |d1                                         

@@ -46,7 +46,9 @@ PRIMITIVES = {
     # of 4 horizontal gate fingers, each finger one poly bar through all columns; was mirror_array(rows=3)
     "pmos_oa_mirror": (pmos_slot.oa_mirror_rot, dict(cell_name="pmos_oa_mirror"), ("c2", "c8")),
     # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
-    "pmos_oa_cascodes": (pmos_slot.oa_cascodes, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
+    # re-layout 2026-12-03 (owner: "abut gates, maybe rotate transistors, break out small transistors"): rot_row,
+    # POC0..2 and P8C rotated on one gate bar; P0C and P2C broken out (they leave the cell); was device_row
+    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_rot, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
     # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
     # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
     "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),

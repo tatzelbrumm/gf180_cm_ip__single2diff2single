@@ -931,6 +931,85 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     return ly, top, info, ports
 
 
+def rot_row(devices, w=4.0, l=1.0, gate="vpc", bulk="vdd", gap=0.40, cell_name="pmos_rot_row"):
+    """Single-finger PMOS transistors rotated (gate horizontal) and set side by side on ONE poly gate bar, so that
+    all gates connect by abutment (owner, 2026-12-03). devices: list of (name, fingers, source net, drain net); each
+    finger is its own COMP island w wide (x), L l; a device's fingers are adjacent, its source strips (bottom) and
+    drain strips (top) are joined by Metal1 bars. Drains leave on Metal2 to the N edge, sources to the S edge, the
+    gate bar is contacted at both ends (gate pin on the N edge at the left). One n-well, closed n+ ring (bulk)."""
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    ne, rw = R["nw_enc_n"], R["ring_w"]
+    x, pos = 0.0, []
+    for (name, n, sn, dn) in devices:
+        xs = [round(x + i * (w + gap), 3) for i in range(n)]
+        pos.append((name, n, sn, dn, xs))
+        x = round(xs[-1] + w + gap, 3)
+    x_end = round(x - gap, 3)
+    fs = {}
+    for (name, n, sn, dn, xs) in pos:
+        fs[name] = [fingers(g, xx, 0.0, w, l, 1, "p", "h", implant=False) for xx in xs]
+    f0 = fs[pos[0][0]][0]
+    (ga, gb), = f0["gates"]
+    ys_, yd_ = f0["sd_c"][0], f0["sd_c"][1]                 # y of the source (bottom) and drain (top) strips
+    lu = f0["lu"]
+    bar1, bar2 = -0.59, round(x_end + 0.59, 3)
+    g.box("poly", bar1, ga, bar2, gb)                        # the gate bar through all transistors
+    heads = ((-0.61, -0.21), (x_end + 0.21, x_end + 0.61))
+    for (h1, h2) in heads:
+        g.box("m1", h1, ga + 0.22, h2, gb - 0.22)
+        cxx = snap((h1 + h2) / 2 - R["co"] / 2)
+        for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
+            g.box("contact", cxx, yy, cxx + R["co"], yy + R["co"])
+    rin = (round(bar1 - 0.40, 3), -0.40, round(bar2 + 0.40, 3), round(lu + 0.40, 3))
+    y_n = round(rin[3] + rw + ne + 0.85 - 0.14, 3)
+    y_s = round(rin[1] - rw - ne - 0.85 + 0.14, 3)
+    xg = round((heads[0][0] + heads[0][1]) / 2, 3)
+    g.via_at(xg, (ga + gb) / 2, m1=False, m2=False)
+    g.box("m2", xg - 0.19, (ga + gb) / 2 - 0.19, xg + 0.19, y_n)
+    pins, devs = [], []
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    for (name, n, sn, dn, xs) in pos:
+        x1, x2 = xs[0], xs[-1] + w
+        g.box("m1", x1, ys_ - 0.19, x2, ys_ + 0.19)          # source bar
+        g.box("m1", x1, yd_ - 0.19, x2, yd_ + 0.19)          # drain bar
+        xc = snap((x1 + x2) / 2)
+        g.via_at(xc, yd_, m1=False, m2=False)
+        g.box("m2", xc - 0.19, yd_ - 0.19, xc + 0.19, y_n)
+        g.via_at(xc, ys_, m1=False, m2=False)
+        g.box("m2", xc - 0.19, y_s, xc + 0.19, ys_ + 0.19)
+        pin("m2", dn, xc, y_n - 0.2)
+        pin("m2", sn, xc, y_s + 0.2)
+        devs.append((name, dn, gate, sn, bulk, n * w, l, n))
+    pin("m2", gate, xg, y_n - 0.2)
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    pin("m1", bulk, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="rot_row", devices_spec=devices, w=w, l=l,
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.left + 16.0, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
+# OA cascodes after the re-layout (owner, 2026-12-03: "abut gates, maybe rotate transistors, break out small
+# transistors"): POC0..2 (5 x 4 um) and P8C (2 x 4 um), L 1, on one gate bar vpc. P0C (W 1, diode on vpc) and P2C
+# (W 2) are broken out: placed by the integration at stretto level.
+OA_CASCODES_ROT = [("POC0", 5, "co0", "d0"), ("POC1", 5, "co1", "d1"), ("P8C", 2, "c8", "vnc"), ("POC2", 5, "co2", "d2")]
+
+
+def oa_cascodes_rot(**kw):
+    kw.setdefault("cell_name", "pmos_oa_cascodes")
+    return rot_row(OA_CASCODES_ROT, w=4.0, l=1.0, gate="vpc", **kw)
+
+
 OA_DEVICES = [("P0", "vpg", 1), ("P2", "c2", 2), ("P8", "c8", 8), ("PO0", "co0", 20), ("PO1", "co1", 20),
               ("PO2", "co2", 20)]
 

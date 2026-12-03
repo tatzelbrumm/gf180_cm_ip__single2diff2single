@@ -43,7 +43,7 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
 | `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
 | `pmos_oa_mirror` | slot: OA mirror + distribution legs (rotated, abutted gates) | 125.06 x 28.50 | 2 |
-| `pmos_oa_cascodes` | slot: OA cascodes | 41.38 x 9.62 | 3 |
+| `pmos_oa_cascodes` | slot: OA cascodes POC0..2, P8C (rotated, one gate bar; P0C, P2C broken out) | 79.12 x 5.42 | 3 |
 | `pmos_s2d_loads` | input pad: LP, D, LN | 44.02 x 24.12 | 4 |
 | `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC | 15.38 x 15.62 | 4 |
 | `pmos_d2s_loads` | output pad: PL, PR | 34.28 x 22.88 | 4 |
@@ -176,9 +176,32 @@ Zoom on the left end (the four gate bars running through the columns, heads with
 
 ## 3. `pmos_oa_cascodes` (slot)
 
-`device_row`: separate devices sharing only the gate net (`vpc`) and the n-well. POC0..2 5 x 4 um, P8C 2 x 4 um,
-P0C 1 x 1 um (diode, drain `vpc`), P2C 1 x 2 um; L 1. Drains on the N edge, sources on the S edge (facing the
-mirror's drain nets). No dummies (the table asks for equal current density, not matched cascodes).
+**Re-laid out 2026-12-03** (owner: "abut gates, maybe rotate transistors, break out small transistors"). Generator
+`rot_row` in `pmos_slot.py`. Gate `vpc`, bulk `vdd`, L 1, finger 4 um wide.
+
+- **Broken out (leave the cell):** P0C (W 1 L 1, diode: drain = gate `vpc`, source `vpg`) and P2C (W 2 L 1, source
+  `c2`, drain `vbr`), to be placed by the integration at stretto level as single transistors. With them the ports
+  `vpg`, `c2` and `vbr` leave the cell; all other ports are unchanged.
+- **Rotated, gates abutted:** POC0, POC1, POC2 (5 fingers each, sources `co0..2`, drains `d0..2`) and P8C (2 fingers,
+  `c8`, `vnc`) as 17 single-finger transistors with horizontal gates side by side, **all on one poly gate bar**
+  contacted only at its two ends. A device's fingers are adjacent; its source strips (bottom) and drain strips (top)
+  are joined by Metal1 bars; drains leave on Metal2 to the N edge, sources to the S edge. Order POC0, POC1, P8C, POC2.
+
+| | Before (`device_row`, 6 devices, gate straps joined in Metal1) | After |
+| --- | --- | --- |
+| Devices | POC0..2, P8C, P0C, P2C | POC0..2, P8C (P0C, P2C broken out) |
+| Size | 41.38 x 9.62 um (398 um2) | **79.12 x 5.42 um (429 um2)** |
+
+At 5.42 um high the row fits above `pmos_oa_mirror` (28.50 um) inside the 37.35 um strip under the art (33.92 um
+together). Pins: N edge: `vpc` (gate, left end), `d0`, `d1`, `vnc`, `d2` (over their devices); S edge: `co0`, `co1`,
+`c8`, `co2`; `vdd` on the ring (coordinates in `OUTLINES.md`). Checks: KLayout DRC 0, KLayout LVS match, negative test
+(`d0` / `vnc` swapped) fails, Magic DRC 0, netgen "Circuits match uniquely".
+
+![pmos_oa_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes.png)
+
+Zoom on the left end (the gate bar running through the transistors, its contact head, the `vpc` pin):
+
+![pmos_oa_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes_detail.png)
 
 ## 4. Pad loads and load cascodes
 
