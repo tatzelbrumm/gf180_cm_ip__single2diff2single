@@ -275,3 +275,18 @@ l2-slot. claude/g2-slot 6d458b1e.
 - Owner: no keepers; the power-sequencing rule is the protection (SUMMARY 8, INTERFACE 3), 2ef727b4.
 - Heads-up: output pad split (owner 11:45); d2s_slot into slot_16 after g2-output-pad's sheets are accepted.
 Lesson: a checker that reports a count must also say what it could not read; max() over NaN hid two of the three gaps.
+
+### 2026-12-03 ~13:40-17:30 — XD2S (output pad split, option (c)), with two reversals and a hold
+- Owner went G7 (13:42) and back to option (c) (~14:10; h-harness: 0x51 power bits only for the slot selected in 0x50,
+  reset off). The option (c) work was saved as a patch during the G7 hold and re-applied unchanged.
+- XD2S in slot_16, XP1 = 12-pin pad part. Proof check_slot_split_d2s.py PASS 466 / 331 / 0 (a / b swap FAIL 4).
+  Found: two std_inv_2.sym with different pins (glue vs output pad); slot_16 rc must list the pad folder first.
+  check_d2s_sheet.py compares d2s_slot's netlist in the slot / top / testbench hierarchies to the pad's own (glue-first:
+  XI1 / XI2 silently unconnected).
+- New behaviour: after a vdd_3v3 drop the output pad stays on (d2s_slot's shifter inputs now on the slot's vdd_3v3).
+- KLU again: slot decks crawl after the output stage's enable delay (one deck > 3000 s, a 2 h run lost); no KLU: 14 cases
+  in 23 s. devv: s2d_en's keeper midpoint without junction areas floats to 139 V without KLU; rshunt 1e9 in devv.
+- Sequencing text: rule for vdd_5v0-always-on written, then removed; firmware requirements cited from OPERATING_LIMITS 1.1.
+claude/g2-slot 6553b4a1.
+Lessons: a chained background job outlives a hold unless the chain itself checks; a solver option (KLU) can turn a
+2-hour bench into a lost run, so time one deck at a few stop times before launching all of them.
