@@ -320,4 +320,63 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 
 ## s16_ctrl
 
-Not built yet.
+| item | value |
+| --- | --- |
+| cell | `macros/s16_ctrl/layout/s16_ctrl.gds`, 157.5 x 62.1 um (9781 um2) |
+| LVS reference | `macros/s16_ctrl/netlist/lvs/s16_ctrl.spice` (sheet at fd5d2c48), KLayout dialect `s16_ctrl.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MXI3_x1__M0 W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| sub-blocks / primitives | `hv_inv_1` (2475ada6), `s16_ls5` (block, own section), `s16_mode` (block, own section), `xgate` (2475ada6) |
+| routing metal | Metal1 115 um2, Metal2 964 um2, Metal3 174 um2 |
+| renders | `macros/s16_ctrl/layout/render/s16_ctrl.png` (whole, block ports labelled), `s16_ctrl_detail.png` |
+
+Parent of s16_mode and the eight s16_ls5, plus the switch matrix (ten xgate) and the en_3v3 drivers (two hv_inv_1); two rows around one 14 um channel. Top row: XLLD, XLLX, XLSB, XLBD and s16_mode (east end); bottom row: the xgate cluster (west end, four columns at most three high, grouped by shared nets; XH1 / XH2 under the short columns), then XLRC, XLE, XLO, XLS mirrored. Every sub-block on the 0.7 um grid (off-grid placement left s16_ls5's adjacent out / out_b / vdd5 stubs unreachable). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins). Ports: pad nets on the west edge, the rest on the east edge (slot floorplan, SLOT_PLAN.md). No keeper room (owner's open decision). Routed on the eighth attempt.
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vss 29.22, vdd5 23.73, vdd3 8.77, outn 8.74, outp 8.13, vinp 7.12, lx5 5.91, bd5_b 5.52, bd5 3.7, vinn 3.69, rc5 3.58, bus1 3.55, en5 2.99, sb5_b 2.91, ld5_b 2.88, vcm_pad 2.87, oa 2.83, rc5_b 2.67, bus0 2.61, lx5_b 2.5, en_3v3 2.33, oa5_b 2.33, en 1.99, vcm_rb 1.98, bs 1.9, ld5 1.81, sb5 1.79, en5_b 1.78, rc 1.78, vref_rb 1.72, bs5_b 1.7, en_3v3_b 1.59, d0 1.53, d5 1.49, enable 1.49, bs5 1.36, oa5 1.36, d4 1.28, vref_pad 1.26, d2 1.15, d6 1.15, ld 1.1, lx 0.94, sb 0.94, bd 0.9, d3 0.85, d1 0.69.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (22.0, 3.9; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 2 (31.9, 3.9; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 3 (1.8, 6.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 4 (11.7, 6.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 5 (49.5, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 6 (78.9, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 7 (108.3, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 8 (137.7, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 9 (41.6, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 10 (71.0, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 11 (100.4, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 12 (129.8, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 13 (61.8, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 14 (91.2, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 15 (120.6, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 16 (150.0, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 17 (1.8, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 18 (11.7, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 19 (21.6, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 20 (31.6, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 21 (1.8, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 22 (11.7, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 23 (21.6, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 24 (31.6, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 25 (127.7, 43.1; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 10.9 % (ok) |
+| n-well 26 (3.8, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 27 (33.2, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 28 (62.6, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 29 (92.0, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 30 (24.0, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 31 (53.4, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 32 (82.8, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 33 (112.2, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 34 (127.7, 50.9; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 11.5 % (ok) |
+| n-well 35 (11.7, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 36 (41.1, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 37 (70.5, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 38 (99.9, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| substrate | LU.3 | 4.06 (ok) | 26.3 % (ok) |

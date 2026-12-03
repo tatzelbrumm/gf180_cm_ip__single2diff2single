@@ -43,6 +43,14 @@ NOTES = {
                 "rows share a rail; cells abut within a row. One supply pin per rail is routed, the others are joined "
                 "by abutment. Bottom row the output gates (next to the ports), top row the input decoding; routing on "
                 "Metal2 / Metal3 over the cells. The cells' common tap subcell is merged into one.",
+    "s16_ctrl": "Parent of s16_mode and the eight s16_ls5, plus the switch matrix (ten xgate) and the en_3v3 drivers "
+                "(two hv_inv_1); two rows around one 14 um channel. Top row: XLLD, XLLX, XLSB, XLBD and s16_mode "
+                "(east end); bottom row: the xgate cluster (west end, four columns at most three high, grouped by "
+                "shared nets; XH1 / XH2 under the short columns), then XLRC, XLE, XLO, XLS mirrored. Every sub-block "
+                "on the 0.7 um grid (off-grid placement left s16_ls5's adjacent out / out_b / vdd5 stubs "
+                "unreachable). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins). Ports: pad nets on the west edge, "
+                "the rest on the east edge (slot floorplan, SLOT_PLAN.md). No keeper room (owner's open decision). "
+                "Routed on the eighth attempt.",
     "oa_core_pd": "Bottom row the NMOS pair (oa_npair_slot) with the start-up (l2s_su_oa) above it; upper row the "
                   "PMOS mirror, a column of PMOS single transistors (P8C, P2C, P0C, SVPG), two columns of NMOS ones "
                   "(MC10 / MS2; SKS / MS3) and the triode pair. Ports on the top edge.",
