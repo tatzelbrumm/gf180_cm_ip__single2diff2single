@@ -332,3 +332,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 
 - Orphan 36/10 boxes removed by make_pad_layouts.py. Rerun XOR 0 vs commit; vs migration only 36/10 (in: 3, out: 8 boxes). Merged 60643a0c, acceptance 04274a01.
 - l2-output-pad, l2-input-pad: regenerate *_wr4_4 at their next build. h-harness: fold into the pad-view update.
+
+### 2026-12-03 06:55 UTC — l2-input-pad accepted (held), l2-output-pad decks merged
+
+- l2-input-pad s2d_slot ee02c918: rerun all pass, accepted as fallback; compaction (~110 x 120) requested, l2-slot to confirm the box first. Pad part 76aaa1ec (cleaned cdmr pad): rerun all pass, accepted; held with g2-input-pad. migration 65722061.
+- l2-output-pad 82d06f94: fail-safe / typical / stress rerun byte-identical, no singular OP. Merged 529e2f98, acceptance f98ce6c5. Next: pad rebuild on cleaned _w4_4.
