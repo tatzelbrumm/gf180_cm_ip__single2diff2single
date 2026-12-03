@@ -767,7 +767,7 @@ def _sym_assign(rows, cols, need, pre=None):
 
 
 def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94, ncols=19,
-               cell_name="pmos_oa_mirror"):
+               cell_name="pmos_oa_mirror", ring_rows=1):
     """PMOS mirror with the transistors rotated so that their gates connect by abutment (owner, 2026-12-03), sources
     on the outside on the well tap, drain wiring in the middle of the array (owner, second remark, 2026-12-03).
 
@@ -783,6 +783,7 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     strip is cut from the bus). All other devices in 2-unit slots, point-symmetric about the centre; one dummy slot
     pair (drain on src) at the outermost positions fills the grid. Without a diode device (2026-12-03 repartition:
     PO0..2, PA / PB, PB0..2 / PBV) every column is a normal one and the channel has no gate track.
+    ring_rows: contact rows of the n+ ring (2 where LU.7 stays below 3 %, owner 2026-12-03).
     """
     diode = [d for d in devices if d[1] == gate]
     assert len(diode) <= 1, "at most one diode device"
@@ -927,7 +928,8 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
             g.box("m1", x_st[0][0] - 0.25, ty, xn + 0.19, ty + TRACK_W)
             g.via_at(xn, ty + TRACK_W / 2, m1=False, m2=False)
     g.box("pplus", rx1 + 0.20, 0.20, rx2 - 0.20, ry2 - 0.20)
-    ring = tap_ring(g, *rin, "p")
+    ring = tap_ring(g, *rin, "p", rows=ring_rows)
+    rw = round(ring[2] - rin[2], 3)                          # ring width (one or two contact rows)
     y_pin = round(ring[3] + ne + 0.85 - 0.14, 3)
     g.box("m2", vg[0] - 0.19, gates[0][0] + 0.22, vg[0] + 0.19, y_pin)       # heads, gate track, pin: one line
     for net, xn in zip(all_nets, x_net):

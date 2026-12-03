@@ -43,10 +43,10 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
 | `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
 | `pmos_oa_mirror` | **retired** by the repartition (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`); slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
-| `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates) | 26.56 x 24.46 | 9 |
-| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; abuts `pmos_oa_core_mirror`, rows aligned) | 94.46 x 24.46 | 9 |
+| `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates; two-row ring) | 27.56 x 25.46 | 9 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; abuts `pmos_oa_core_mirror`, rows aligned; two-row ring) | 95.46 x 25.46 | 9 |
 | `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot) | 11.50 x 19.10 | 3, 9 |
-| `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates) | 41.56 x 25.08 | 9 |
+| `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates; two-row ring) | 42.56 x 26.08 | 9 |
 | `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers) | 6.94 x 25.10 | 9 |
 | `pmos_dist_bgv_cascode` | **retired** (coordinator: PBCV is `l2-slot`'s single transistor `l2s_p_w12l1nf2`); `bias_dist_pd`: PBCV | 6.94 x 11.30 | 9 |
 | `pmos_s2d_loads` | input pad: LP, D, LN | 44.02 x 24.12 | 4 |
@@ -302,10 +302,10 @@ strap). Port names are the s16-level nets (S16_CORE_PARTITION.md section 2); the
 
 | cell | sheet | devices (W / L / nf) | placement (upper row / lower row) | ports | size um |
 | --- | --- | --- | --- | --- | --- |
-| `pmos_oa_core_mirror` | `oa_core_pd` | P0 4/4/1 (diode), P2 8/4/2, P8 32/4/8; P0 partner; end dummies | `P8 P0+d P8` / `P8 P2 P8` | `vpg_oa` (`vpg`), `c2`, `c8`, `vdd` | 26.56 x 24.46 |
-| `pmos_dist_oa_mirror` | `bias_dist_pd` | PO0, PO1, PO2 80/4/20 each; end dummies | 15 columns, point-symmetric (`OUTLINES`) | `vpg_oa`, `co0..2` (`net1/3/5`), `vdd` | 94.46 x 24.46 |
+| `pmos_oa_core_mirror` | `oa_core_pd` | P0 4/4/1 (diode), P2 8/4/2, P8 32/4/8; P0 partner; end dummies | `P8 P0+d P8` / `P8 P2 P8` | `vpg_oa` (`vpg`), `c2`, `c8`, `vdd` | 27.56 x 25.46 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd` | PO0, PO1, PO2 80/4/20 each; end dummies | 15 columns, point-symmetric (`OUTLINES`) | `vpg_oa`, `co0..2` (`net1/3/5`), `vdd` | 95.46 x 25.46 |
 | `pmos_oa_cascodes` | `bias_dist_pd` | POC0..2 20/1/5 each, 3 rows on 5 fingers | | `vpc_oa`, `co0..2`, `d0..2`, `vdd` | 11.50 x 19.10 |
-| `pmos_dist_bg_mirror` | `bias_dist_pd` | PB0, PB1, PB2, PBV 24/4/4 each (6 um fingers); end dummies | `PBV PB1 PB0 PB2` / `PB2 PB0 PB1 PBV` | `vpg_bg`, `cb0..2`, `cbv` (`net2/4/6/7`), `vdd` | 41.56 x 25.08 |
+| `pmos_dist_bg_mirror` | `bias_dist_pd` | PB0, PB1, PB2, PBV 24/4/4 each (6 um fingers); end dummies | `PBV PB1 PB0 PB2` / `PB2 PB0 PB1 PBV` | `vpg_bg`, `cb0..2`, `cbv` (`net2/4/6/7`), `vdd` | 42.56 x 26.08 |
 | `pmos_dist_bg_cascodes` | `bias_dist_pd` | PBC0..2 12/1/2 each, 3 rows on 2 fingers | | `vpcl`, `cb0..2`, `d0..2`, `vdd` | 6.94 x 25.10 |
 | ~~`pmos_dist_bgv_cascode`~~ (retired) | `bias_dist_pd` | PBCV 12/1/2; now `l2-slot`'s single transistor `l2s_p_w12l1nf2` | | `vpc_bg`, `cbv`, `ivcm`, `vdd` | 6.94 x 11.30 |
 | `pmos_tree_mirror` | `bias_tree_rb` | BP 8/4 (diode), PBNC 8/4, each 4 fingers of 2 um; MDPBN 8/4 = the two end dummies (4 x 1 um each) | `MDPBN BP PBNC MDPBN` | `vbp`, `vbnc`, `vdd` | 13.72 x 22.52 |
@@ -316,10 +316,16 @@ strap). Port names are the s16-level nets (S16_CORE_PARTITION.md section 2); the
 Note on placement: the JSON files hold the exact grid (`placement`, lower row first); every device of a mirror is a
 point-symmetric set of 2-finger slots about the array centre.
 
-- **Abutment of the OA mirrors:** `pmos_oa_core_mirror` and `pmos_dist_oa_mirror` have the same height (24.46 um)
-  and the same row and track positions (3 channel tracks each), so placed side by side on their outlines their rows
-  line up; P0 / P2 / P8 and PO0..2 then sit a few um apart. Together 121.02 x 24.46 um (2960 um2) against 125.06 x
-  26.32 um (3292 um2) for the retired `pmos_oa_mirror`.
+- **Abutment of the OA mirrors:** `pmos_oa_core_mirror` and `pmos_dist_oa_mirror` have the same height (25.46 um)
+  and the same row and track positions (3 channel tracks each, the same two-row ring), so placed side by side on
+  their outlines their rows line up; P0 / P2 / P8 and PO0..2 then sit a few um apart. Together 123.02 x 25.46 um
+  (3132 um2) against 125.06 x 26.32 um (3292 um2) for the retired `pmos_oa_mirror`.
+- **Second contact row (owner, migration 1e1e840c, "Second contact row" where LU.7 < 3 %):** the n+ rings of
+  `pmos_dist_oa_mirror` (LU.7 was 2.2 %) and `pmos_dist_bg_mirror` (2.9 %) have two contact rows (COMP 0.86 um
+  instead of 0.36: 2 x 0.22 contacts at 0.50 pitch + 2 x 0.07); `pmos_oa_core_mirror` (4.0 %) got the same ring to
+  stay aligned with `pmos_dist_oa_mirror`. Each cell grew by 0.50 um on every side; all pins moved by +0.50 um in x
+  and +1.00 um in y (N-edge pins), the `vdd` label by +0.25 um in y. Before: 26.56 x 24.46, 94.46 x 24.46,
+  41.56 x 25.08 um.
 - **Dummies (for `g2-slot`'s sheets, owner: "go on the sheets"; gate-line end dummies on the gate net):** each
   mirror has end dummies at both ends of both rows, 2 fingers of W 1 L 4 per row end, D = S = B = `vdd`, G = the
   mirror's gate net; in KLayout's combined netlist W 8 per cell. P0's partner finger (W 4 L 4) in
@@ -341,15 +347,16 @@ point-symmetric set of 2-finger slots about the array centre.
 
 Checks, every cell: KLayout DRC 0, KLayout LVS match, negative test fails (equal-device arrays swap a drain label
 with the gate label, because two equal drains swapped give an equivalent circuit), Magic DRC 0, netgen "Circuits
-match uniquely", `ring_check.py`: one n+ ring, COMP 0.36 um, one contact row, no COMP outside the n-well; Metal1 and
+match uniquely", `ring_check.py`: one n+ ring (COMP 0.36 um, one contact row; 0.86 um, two rows in the three mirrors above), no
+COMP outside the n-well; Metal1 and
 Metal2 only. Latch-up (`l2-slot`'s `scripts/l2_slot/lu_check.py`, design manual 14.3.1):
 
 | cell | LU.4 (MV <= 15 um) | LU.7 (guideline >= 3 %) |
 | --- | --- | --- |
-| `pmos_oa_core_mirror` | 9.80 ok | 4.0 % ok |
-| `pmos_dist_oa_mirror` | 9.80 ok | **2.2 %** |
+| `pmos_oa_core_mirror` | 9.80 ok | 8.1 % ok (two-row ring; 4.0 % with one row) |
+| `pmos_dist_oa_mirror` | 9.80 ok | 4.5 % ok (two-row ring; was 2.2 %) |
 | `pmos_oa_cascodes` | 3.88 ok | 8.2 % ok |
-| `pmos_dist_bg_mirror` | 9.80 ok | **2.9 %** |
+| `pmos_dist_bg_mirror` | 9.80 ok | 5.8 % ok (two-row ring; was 2.9 %) |
 | `pmos_dist_bg_cascodes` | 2.01 ok | 14.5 % ok |
 | `pmos_dist_bgv_cascode` | 1.84 ok | 21.0 % ok |
 | `pmos_bg_mirror` | 9.80 ok | 3.8 % ok |
@@ -357,8 +364,8 @@ Metal2 only. Latch-up (`l2-slot`'s `scripts/l2_slot/lu_check.py`, design manual 
 | `pmos_tree_mirror` | 4.99 ok | 6.2 % ok |
 | `pmos_vcm_tail` | 6.99 ok | 4.1 % ok |
 
-The two LU.7 shortfalls are left to `l2-slot`'s block-level check, as decided for `pmos_oa_mirror` (coordinator,
-owner rule migration 7d7948c7).
+The two LU.7 shortfalls of the first version (2.2 %, 2.9 %) are fixed by the second ring row (owner, migration
+1e1e840c); every cell is now at or above 3 %.
 
 ```
 export USER=root

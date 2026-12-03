@@ -4,8 +4,8 @@
 
 Usage: python3 -I scripts/primitives/ring_check.py <cell> [<cell> ...]   (reads macros/l1_pmos_primitives/layout/)
 Per cell: number of n+ tap COMP polygons (one closed ring expected), the ring's COMP width on each side, the number
-of contact rows across the bottom side, COMP outside the n-well (a second, substrate ring would show here) and the
-outline (Dualgate) size.
+of contact rows across the bottom side (1; 2 where the owner asked for a second row because LU.7 stayed below 3 %),
+COMP outside the n-well (a second, substrate ring would show here) and the outline (Dualgate) size.
 """
 import os
 import sys
@@ -41,9 +41,9 @@ def check(cell):
     d = dg.bbox()
     print(f"{cell}: n+ ring polygons {ring.count()}, COMP width bottom/top/left/right {widths} um, contact rows "
           f"{rows}, COMP outside the n-well {outside}, outline {d.width() / um:.2f} x {d.height() / um:.2f} um")
-    return ring.count() == 1 and rows == 1 and outside == 0
+    return ring.count() == 1 and rows in (1, 2) and outside == 0
 
 
 if __name__ == "__main__":
     ok = all([check(c) for c in sys.argv[1:]])
-    print("single ring, one contact row" if ok else "NOT a single one-row ring")
+    print("one ring per cell (one or two contact rows as listed)" if ok else "NOT one ring per cell")

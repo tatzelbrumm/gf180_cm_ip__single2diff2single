@@ -107,8 +107,9 @@ These are properties of the circuits; a layout primitive does not change them ex
   `pmos_oa_cascodes` (POC0..2 only), `pmos_bg_mirror` (PA / PB only), `pmos_bg_cascodes` (PBC / PAC only); retired
   `pmos_oa_mirror`, `pmos_bg_leg_cascodes` (files kept until the blocks are accepted); `pmos_bg_startup` dropped.
   PRIMITIVES.md section 9. For `g2-slot`'s sheets: P0's partner finger is D = G = S = `vpg_oa`, B = `vdd`; mirror
-  end dummies D = S = B = `vdd`, G = the gate net. LU.7 below 3 % in `pmos_dist_oa_mirror` (2.2 %) and
-  `pmos_dist_bg_mirror` (2.9 %), left to the block-level check. Then (coordinator): `pmos_dist_bgv_cascode` retired
+  end dummies D = S = B = `vdd`, G = the gate net. LU.7 was below 3 % in `pmos_dist_oa_mirror` (2.2 %) and
+  `pmos_dist_bg_mirror` (2.9 %); owner (migration 1e1e840c): second contact row on their rings, now 4.5 % / 5.8 %
+  (`pmos_oa_core_mirror` got the same ring to stay aligned, 8.1 %). Then (coordinator): `pmos_dist_bgv_cascode` retired
   (PBCV a single transistor of `l2-slot`), `pmos_tree_mirror` + `pmos_vcm_tail` built (split of `pmos_rb_tails`, now
   retired; side by side, gate bars aligned). The s16_bg hold is lifted; the unfinished abutted
   `mirror_array` / `gate_stack` work of 2026-12-02 is superseded by these cells.

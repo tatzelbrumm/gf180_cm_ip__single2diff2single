@@ -51,23 +51,27 @@ PRIMITIVES = {
     "pmos_oa_mirror": (pmos_slot.oa_mirror_rot, dict(cell_name="pmos_oa_mirror"), ("c2", "c8")),
     # repartition 2026-12-03 (migration 717ddc1a, S16_CORE_PARTITION.md section 4): one cell per sheet, style of the
     # accepted pmos_oa_mirror v2 (rot_mirror), column gap 1.60 (drain lines at +-0.34 um in the gap). The two OA
-    # arrays have the same row heights (3 channel tracks each), so they abut with their rows aligned. Negative
+    # arrays have the same row heights (3 channel tracks each), so they abut with their rows aligned. Owner (migration
+    # 1e1e840c): "second contact row" where LU.7 < 3 %: pmos_dist_oa_mirror (2.2 %) and pmos_dist_bg_mirror (2.9 %);
+    # pmos_oa_core_mirror gets the same ring so that the two OA arrays stay aligned for abutment. Negative
     # tests of arrays of equal devices swap a drain with the gate (two equal drains swapped are an equivalent circuit).
     # oa_core_pd: P0 (diode) / P2 / P8 on vpg_oa; 3 columns, centre P2 / P0 + partner, P8 in the side columns
     "pmos_oa_core_mirror": (functools.partial(pmos_slot.rot_mirror, [("P0", "vpg_oa", 1), ("P2", "c2", 2),
                                                                      ("P8", "c8", 8)]),
-                            dict(gate="vpg_oa", ncols=3, gap=1.60, cell_name="pmos_oa_core_mirror"), ("c2", "c8")),
+                            dict(gate="vpg_oa", ncols=3, gap=1.60, ring_rows=2, cell_name="pmos_oa_core_mirror"),
+                            ("c2", "c8")),
     # bias_dist_pd: OA legs PO0..2, 80/4/20 each, 15 columns x 2 rows, point-symmetric
     "pmos_dist_oa_mirror": (functools.partial(pmos_slot.rot_mirror, [("PO0", "co0", 20), ("PO1", "co1", 20),
                                                                      ("PO2", "co2", 20)]),
-                            dict(gate="vpg_oa", ncols=15, gap=1.60, cell_name="pmos_dist_oa_mirror"), ("co0", "vpg_oa")),
+                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, cell_name="pmos_dist_oa_mirror"),
+                            ("co0", "vpg_oa")),
     # bias_dist_pd: cascodes POC0..2 only (gate_stack, 3 rows on 5 common vertical gate fingers); P8C, P0C, P2C are
     # single transistors (l2-slot). Was device_row, then rot_row, then gate_stack with P8C.
     "pmos_oa_cascodes": (pmos_slot.oa_cascodes_stack, dict(cell_name="pmos_oa_cascodes"), ("d0", "d1")),
     # bias_dist_pd: BG legs PB0..2 and PBV (decision 1 a, "move the legs"), 24/4/4 each as 6 um fingers, 4 x 2
     "pmos_dist_bg_mirror": (functools.partial(pmos_slot.rot_mirror, [("PB0", "cb0", 4), ("PB1", "cb1", 4),
                                                                      ("PB2", "cb2", 4), ("PBV", "cbv", 4)]),
-                            dict(w=6.0, gate="vpg_bg", ncols=4, gap=1.60, cell_name="pmos_dist_bg_mirror"),
+                            dict(w=6.0, gate="vpg_bg", ncols=4, gap=1.60, ring_rows=2, cell_name="pmos_dist_bg_mirror"),
                             ("cb0", "vpg_bg")),
     # bias_dist_pd: the BG legs' cascodes PBC0..2 on vpcl (12/1/2, 6 um fingers), rows on 2 common gate fingers
     "pmos_dist_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [

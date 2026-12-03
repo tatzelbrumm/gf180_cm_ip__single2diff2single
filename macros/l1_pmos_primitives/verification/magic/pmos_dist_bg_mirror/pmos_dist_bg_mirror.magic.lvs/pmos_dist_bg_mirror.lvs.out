@@ -30,12 +30,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pmos_dist_bg_mirror             |Circuit 2: pmos_dist_bg_mirror             
 -------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vpg_bg                                     |vpg_bg                                     
+cb1                                        |cb1                                        
 cb2                                        |cb2                                        
 cb0                                        |cb0                                        
-cb1                                        |cb1                                        
 cbv                                        |cbv                                        
-vpg_bg                                     |vpg_bg                                     
-vdd                                        |vdd                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_dist_bg_mirror and pmos_dist_bg_mirror are equivalent.
