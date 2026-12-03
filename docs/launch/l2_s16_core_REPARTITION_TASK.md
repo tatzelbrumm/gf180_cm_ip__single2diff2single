@@ -77,3 +77,17 @@ try to stick to metals 1 and 2, metal 3 if necessary is ok."
    the Metal1-Metal3 limit of the previous section.
 3. Coordinator, following 1: the LU.7 guideline shortfall of pmos_oa_mirror (2.3 % < 3 %) is not fixed in the cell
    (no second ring row); l2-slot's block-level lu_check decides, with the shared taps of the assembled block.
+
+## Owner's answers to the partition questions, 2026-12-03 ~01:45 UTC (given in the l2-slot session)
+
+Source: `docs/migration/l2-slot/S16_CORE_PARTITION.md` section 4, `claude/l2-slot` @ e8299413 (quotes as recorded there).
+
+| Question | Owner | Who acts |
+| --- | --- | --- |
+| 1, bandgap legs | "(a) move the legs" | PB0..2 / PBV become their own array in the `bias_dist_pd` cell. In `s16_bg`: `pmos_bg_mirror` keeps PA / PB, `pmos_bg_cascodes` keeps PBC / PAC, `pmos_bg_leg_cascodes` goes away. l1-pmos-arrays (its cells; the `s16_bg` hold ends) |
+| 2, OA mirror | "split with the two arrays abutted" | `pmos_oa_mirror` splits into `pmos_oa_core_mirror` (P0, P2, P8) and `pmos_dist_oa_mirror` (PO0..2), abutted: l1-pmos-arrays. Cascodes split too. Coordinator: P8C (W 8, L 1, nf 2) becomes a single transistor placed by l2-slot at the block stage, like P0C / P2C; `pmos_oa_cascodes` keeps POC0..2 (l1-pmos-arrays) |
+| 3, cross-sheet copies | "separate cells side by side" | BT next to BP, SF next to NI, separate cells (l2-slot, block stage) |
+| 4, dummies | "go on the sheets" | g2-slot adds the dummies of section 4's table to its sheets, gate-line end dummies on the gate net; then each cell's LVS reference is the sheet alone |
+| 5, supply pins on Metal5 | "the blocks should not go above metal 3, but supply routing can, just as long as there's space for WIR SIND PAPST with metal 4 shield underneath somewhere" | Blocks: Metal1 to Metal3. Slot-level supply routing may use Via3 to Metal5. `papst_text` keeps a place in the slot with a Metal4 shield under it; `aloisius_art` may go (l2-slot) |
+
+Still open: question 6 (drawing the 8 non-adjacent frames), being explained to the owner by l2-slot.
