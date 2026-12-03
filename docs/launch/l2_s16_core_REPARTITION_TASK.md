@@ -91,3 +91,13 @@ Source: `docs/migration/l2-slot/S16_CORE_PARTITION.md` section 4, `claude/l2-slo
 | 5, supply pins on Metal5 | "the blocks should not go above metal 3, but supply routing can, just as long as there's space for WIR SIND PAPST with metal 4 shield underneath somewhere" | Blocks: Metal1 to Metal3. Slot-level supply routing may use Via3 to Metal5. `papst_text` keeps a place in the slot with a Metal4 shield under it; `aloisius_art` may go (l2-slot) |
 
 Still open: question 6 (drawing the 8 non-adjacent frames), being explained to the owner by l2-slot.
+
+## Owner, 2026-12-03 ~02:00 UTC: guard rings and per-block testbenches
+
+1. l1-nmos-arrays' other 13 cells get the single-contact-row guard ring: "yes" (done, claude/l1-nmos-arrays 89ed17e7).
+2. One xschem testbench per block, in `macros/<block>/testbenches/xschem/`: "for the slot blocks for now". g2-slot
+   (its sheets). Blocks: `oa_core_pd`, `bias_dist_pd`, `bg_core_pd`, `pad_ref_rb`, `bias_tree_rb`, `vcm_rb`,
+   `vref_s2d_rb`, `bypass_rb`, `s16_ctrl`, `s16_mode`, `s16_ls5` (`slot_16` already has its acceptance testbenches).
+   Each testbench instantiates the block's symbol alone, with ideal sources and loads standing in for its
+   neighbours, and checks the block's own job against written limits (pass / fail). The same testbench must run
+   later on the block's extracted layout netlist.
