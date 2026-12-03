@@ -963,3 +963,17 @@ Proposal (PARTITION_75UM.md) read: default cut G7 (7 nets, no added devices) is 
 vdd_5v0 on whenever the ring is up"; option (c) G+AB + pass switch XPS (5 added devices) is fail-safe without it.
 **Option is the owner's; go pending.** Pin box: l2-slot's room check (12:10) needs the pins 6 um lower (pad x 26..56)
 to fit 155 x 135 at slot (4.2, 2) without moving l2s_pd.
+
+## g1-test-decks eec84be4 (input-pad deck at the known limit and v_cm 1.12 V), 2026-12-03 12:35 UTC
+
+Clean worktree @ eec84be4, `run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml
+--model design --tag cocheck -j 4 -p dc_3v3_params dc_5v0_params dc_iref_params window_3v3_params window_5v0_params`:
+the INL and input-range rows in `results/design_cocheck/summary.md` are identical to the committed `results/design/`.
+Changed rows (412fea35, 427359e4): INL <= 2 mV over u = +-0.35 V (3.3 V and 5 V groups); window limits vref -+ 0.35 V;
+v_cm = 1.12 V in dc / window rows (interface value). Result on the design: 82 pass / 1 fail / 0 error (committed
+eec84be4; ideal 92 / 0, wrong 89 / 3 gain rows only, not rerun). **Remaining fail:** INL over +-0.35 V, 3.3 V group,
+max 4.313 mV, 4 of 90 runs, all 3.0 V / -40 C: ss MOS with res ss 4.31, res typical 3.20, res ff 2.12 mV; fs MOS with
+res ss 2.23 mV (independent resistor corners; g2-input-pad's ">= -0.37..+0.40 V" was over 15 joint corners with the
+resistor tied to the MOS corner). Left failing; recorded with the known limit (LIMIT_CHANGES). 2a1a92c3 (run_deck
+pre-run check, output-pad deck prepared for d2s_sys) merged with it; its output-pad part is verified with the d2s_sys run.
+**ACCEPTED**, merged eb286d50.
