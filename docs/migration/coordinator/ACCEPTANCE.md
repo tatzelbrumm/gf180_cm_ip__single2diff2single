@@ -575,3 +575,28 @@ handoff/gf180_cm_slot16/final/gds/slot_16.gds handoff/slot_blocks.json`: art pre
 shield, papst_m45, papst_m3, aloisius. Pruned slot against the source with art: CHECK_SLOT16 FAIL (art, source), as it
 must. `check_chip.py` not rerun here (the run 8 chip GDS is not in this container). **ACCEPTED** (check scripts only;
 the branch's other commits are not part of this acceptance and are not merged).
+
+## l2-slot: bias_dist_pd rebuilt, vcm_rb, oa_core_pd, s16_ls5; re-LVS of four blocks; frame list, 2026-12-03 04:35 UTC
+
+`claude/l2-slot` @ b11069af, sheets from `claude/g2-slot` @ fd5d2c48. Rerun in a clean worktree (the rerun bug is fixed:
+`p3prims.py fetch` now fetches the check library): `python3 scripts/l2_slot/p3prims.py fetch;
+python3 scripts/l2_slot/p3block.py <g2-slot fd5d2c48 checkout> <block> all`. Every row: KLayout DRC 0, LVS match,
+negative test fails, Magic DRC 0, netgen match, XOR 0 against the commit.
+
+| Block | W x H um | Latch-up (lu_check --per-well) | Metal3 shapes |
+| --- | --- | --- | --- |
+| bias_dist_pd (fddad169 mirrors, two-row PBCV) | 182.24 x 33.08 | 10 n-wells: LU.4 <= 9.80 um, LU.7 4.5 .. 19.4 % (was 2.2 / 2.9 / 2.8 %) | 70 |
+| vcm_rb | 80.98 x 44.92 | n-wells 15.5 / 15.5 / 4.1 %, substrate 27.1 % | 26 |
+| oa_core_pd | 66.74 x 59.96 | n-wells 4.2 .. 21.9 %, substrate LU.3 10.52 um, 5.2 % | 49 |
+| s16_ls5 | 27.13 x 23.3 | n-wells 18.8 .. 32.7 %, substrate 22.6 % | 19 |
+| bg_core_pd (re-LVS, layout unchanged) | 116.2 x 59.7 | lowest LU.7 3.8 % | 55 |
+| bias_tree_rb (re-LVS) | 40.3 x 29.52 | lowest 6.2 % | 32 |
+| vref_s2d_rb (re-LVS) | 49.16 x 18.92 | 12.4 % | 18 |
+| bypass_rb (re-LVS) | 79.18 x 46.27 | no MOS | 7 |
+
+Metal3: short port stubs, crossings and pin jogs, a few um2 per net, listed per net in `docs/migration/l2-slot/BLOCKS.md`.
+**ACCEPTED**: all eight. s16_ls5 has no keeper room (owner decision still open, l2-slot asks the owner).
+
+Frame list `claude/l2-slot` @ 7c94103e (supersedes 56ed83e6): `python3 scripts/l2_slot/frame_list.py <g2-slot fd5d2c48
+checkout> docs/migration/l2-slot/render docs/migration/l2-slot/frames` reproduces `frames/` exactly (renders differ in
+the timestamp only); 74 rectangles, none enclosing another instance. **ACCEPTED**; g2-slot draws the frames.
