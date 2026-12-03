@@ -846,3 +846,10 @@ Not rerun: view LVS, pin-name comparison (step 5), no harness test build. **ACCE
    brought to the state of migration 912d235b or left out of the merge.
 Open (owner): the output pad is still 155 um (absorb 4); the 15:30 rule of 2 Dec (standard 75 um pads, no harness
 changes) means the harness cannot take it as is.
+
+h-harness 541b1ee (10:15 UTC): the two held items fixed. `git diff migration 541b1ee` outside h-harness's own folders
+(docs/migration/h-harness, scripts/harness, handoff, macros/*/harness): only this file (older copy, not edited there);
+`make_harness_views.py` and `docs/OPERATING_LIMITS.md` identical to migration; d20c6d6..541b1ee changes no package or
+view file. `--pins` now in `scripts/harness/make_harness_views_pins.py`. **Merged** (24c0d14b). Open: OPERATING_LIMITS
+update (listed [O] in docs/migration/h-harness/SUMMARY.md); g1-pad-devices' committed views in
+macros/gf180_cm_io/harness/gf180_cm_io still carry the orphan 36/10 boxes (not regenerated after 36276de7).
