@@ -347,3 +347,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - l2-slot slot_16 5657c983: rerun (SLOT16_GDS = gf180_cm_slot16 0033b25 clone) reproduces the GDS (XOR none); DRC 0, LVS match, 39 ports, negative fails, Magic/netgen ok, LU ok. Accepted as baseline (aef98f84); merge held with the s2d group; re-route after s2d_slot compaction (112 x 133 confirmed). Render sent (renders_0720).
 - g1-test-decks: s2d_sys design deck singular because owner hand edit e218eb73 left R1..R4 (ppolyf_u ana-PAD) bodies on net1..net4 in gf180_cm_io__asig_in.sch. Confirmed by xschem netlist; layout LVS reference has DVDD. Asked the owner; g1-test-decks runs a body-tie workaround model meanwhile.
 - g2-slot: g1-test-decks' slot_modes patch (3802dea2) handed over; applies on b3769791.
+
+### 2026-12-03 07:35 UTC — s2d group merged (except g2-slot)
+
+- g1-test-decks f719affa: s2d_sys deck with body-tie workaround; split changes no deterministic row (86/92 identical, 6 MC sampling). My partial rerun (dc_3v3, pd_3v3, ac) identical. Accepted.
+- Merged: g2-input-pad 98cbd21c (4594f724), l2-input-pad 76aaa1ec (ca85fc73), g1-test-decks f719affa (ca2fadce); acceptance 51f1a34e.
+- g2-slot waits for the slot_modes patch. Pending: l2-input-pad compaction e28c3c62 report; g1-test-decks op aid 60aa58e0 report; owner: R1..R4 body, s16_ls5 keepers, frame crossings.
