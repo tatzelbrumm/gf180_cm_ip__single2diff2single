@@ -46,7 +46,7 @@ that file). Since the split:
 
 | cell (file) | sheet | content |
 |---|---|---|
-| `gf180mcu_IOPadDiff2Single` (`gf180mcu_IOPadDiff2Single.spice`) | `schematic/xschem/` | PAD PART, in the 75 x 350 um pad frame: pad cell, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN, and 5 ADDED devices (XPIP / XPIN: en_bdp = not en_hvd; XPDH1 / XPDH2: pull-down on en_hvd, 0.5 / 30 um each, `verification/sim/results/pdh_l30.md`; XPS: a -> ag). Pins `DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn` |
+| `gf180mcu_IOPadDiff2Single` (`gf180mcu_IOPadDiff2Single.spice`) | `schematic/xschem/` | PAD PART, in the 75 x 350 um pad frame: pad cell, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN, and 5 ADDED devices (XPIP / XPIN: en_bdp = not en_hvd; XPDH1 / XPDH2: pull-down on en_hvd, 0.5 / 30 um each, `verification/sim/results/pdh_l30.md`; XPS: a -> ag, 40 / 0.7 um as 5 x 8 um). Pins `DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn` |
 | `d2s_slot` (`d2s_slot.spice`) | `schematic/xschem/` | SLOT PART: enable path, level shifter, bias tree, en_delay, `d2s_amp_slot` (d2s_mpdda_pd without the moved devices). Pins `vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn` (the port order for XD2S in slot_16) |
 | `d2s_sys` (`d2s_sys.spice`) | `schematic/xschem/` | wrapper Xslot + Xpad with the 11 pins of the unsplit pad (same symbol geometry; testbenches place `d2s_sys.sym`) |
 
