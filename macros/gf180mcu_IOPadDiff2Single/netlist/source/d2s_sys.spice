@@ -3,9 +3,9 @@
 * d2s_sys: simulation wrapper of the split output pad (no layout cell): pad part + slot part with the 11 deck pins of
 * the unsplit gf180mcu_IOPadDiff2Single (unsplit/gf180mcu_IOPadDiff2Single.spice). vdd = DVDD, vss = DVSS, vdd3 = VDD;
 * en_3v3 / en_3v3_b keep their deck meaning (they enter the slot part). Flattened, it equals the unsplit pad device by
-* device, 1:1, no device added (cut G7; scripts/check_split.py).
+* device plus the five ADDED devices of the pad part (scripts/check_split.py).
 * Includes: gf180mcu_IOPadDiff2Single.spice d2s_slot.spice (and theirs)
 .subckt d2s_sys DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
-Xpad DVDD DVSS VDD VSS pad en_hvd en_bd vfb dabp a dabn b gf180mcu_IOPadDiff2Single
-Xslot DVDD DVSS VDD vinp vinn vref iref en_3v3 en_3v3_b en_hvd en_bd vfb dabp a dabn b d2s_slot
+Xpad DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn gf180mcu_IOPadDiff2Single
+Xslot DVDD DVSS VDD vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn d2s_slot
 .ends d2s_sys

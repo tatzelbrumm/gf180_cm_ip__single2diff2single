@@ -4,13 +4,13 @@ K {}
 V {}
 S {}
 E {}
-T {d2s_slot: SLOT PART of the split output pad (cut G7): enable, level shifter, bias tree, en_delay, amplifier d2s_amp_slot} 0 -1295 0 0 0.45 0.45 {}
-T {Everything of the unsplit pad (schematic/xschem_unsplit) except the pad part: the pad cell, CMA / CMB with XSPA / XSPB, and the output-gate clamps SA / SB.} 0 -1250 0 0 0.25 0.25 {}
+T {d2s_slot: SLOT PART of the split output pad (option (c)): enable, level shifter, bias tree, en_delay, amplifier d2s_amp_slot} 0 -1295 0 0 0.45 0.45 {}
+T {Everything of the unsplit pad (schematic/xschem_unsplit) except the pad part: the pad cell, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN.} 0 -1250 0 0 0.25 0.25 {}
 T {Supplies: vdd / vss = the slot's vdd_5v0 / vss_5v0 (DVDD / DVSS in d2s_sys), vdd3 = vdd_3v3 (only XI1 / XI2, on the pad's VDD before the split).} 0 -1225 0 0 0.25 0.25 {}
 T {Enable (top left): XPDE1 / XPDE2 pull en_3v3 down (disabled when low or floating; en_3v3_b is a port, not used inside). XI1 / XI2 (std_inv_2) feed the level shifter} 0 -1200 0 0 0.25 0.25 {}
-T {(XM1 .. XM10, inputs SWAPPED: its output is en_b, its power-up state with vdd3 off means disabled). XIEP / XIEN make en_hv; XED (en_delay) makes en_hvd / en_bd} 0 -1175 0 0 0.25 0.25 {}
-T {(the clamps SABP / SABN in Xd here, SA / SB in the pad part). Owner's rule (G7 is fail-safe only under it): the slot's vdd_5v0 is on whenever DVDD is up;} 0 -1150 0 0 0.25 0.25 {}
-T {no keepers: enable 0 while the supplies change, vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge ports (right): en_hvd en_bd vfb dabp a dabn b.} 0 -1125 0 0 0.25 0.25 {}
+T {(XM1 .. XM10, inputs SWAPPED: its output is en_b, its power-up state with vdd3 off means disabled). XIEP / XIEN make en_hv; XED (en_delay) makes en_hvd (to the pad part).} 0 -1175 0 0 0.25 0.25 {}
+T {en_bd of XED drives nothing now (the pad part makes its own en_bdp = not en_hvd). No keepers (owner, 2026-12-03): enable 0 while the supplies change,} 0 -1150 0 0 0.25 0.25 {}
+T {vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge outputs (right) to the pad part: en_hvd vfb vabp a vcn2 b vabn (vfb comes back from the pad).} 0 -1125 0 0 0.25 0.25 {}
 T {Netlist reference: ../../netlist/source/d2s_slot.spice (.subckt d2s_slot); placement after the IHP sheet of the same cell.} 0 -1100 0 0 0.25 0.25 {}
 C {devices/iopin.sym} 60 -1000 0 1 {name=p1 lab=vdd}
 C {devices/iopin.sym} 60 -960 0 1 {name=p2 lab=vdd3}
@@ -135,18 +135,10 @@ N 1280 -620 1280 -640 {lab=vdd}
 C {devices/lab_pin.sym} 1280 -640 0 1 {name=l22 sig_type=std_logic lab=vdd}
 N 1280 -500 1280 -480 {lab=vss}
 C {devices/lab_pin.sym} 1280 -480 0 1 {name=l23 sig_type=std_logic lab=vss}
-N 1420 -570 1470 -570 {lab=en_hvd}
-N 1470 -570 1470 -460 {lab=en_hvd}
-N 1470 -460 1520 -460 {lab=en_hvd}
-N 1420 -550 1450 -550 {lab=en_bd}
-N 1450 -550 1450 -440 {lab=en_bd}
-N 1450 -440 1520 -440 {lab=en_bd}
-C {devices/lab_wire.sym} 1490 -460 0 1 {name=l24 sig_type=std_logic lab=en_hvd}
-C {devices/lab_wire.sym} 1490 -440 0 1 {name=l25 sig_type=std_logic lab=en_bd}
-N 1470 -570 2100 -570 {lab=en_hvd}
-C {devices/opin.sym} 2100 -570 0 0 {name=p26 lab=en_hvd}
-N 1450 -550 2100 -550 {lab=en_bd}
-C {devices/opin.sym} 2100 -550 0 0 {name=p27 lab=en_bd}
+N 1420 -570 2100 -570 {lab=en_hvd}
+C {devices/opin.sym} 2100 -570 0 0 {name=p24 lab=en_hvd}
+N 1420 -550 1460 -550 {lab=en_bd}
+C {devices/lab_pin.sym} 1460 -550 0 1 {name=l25 sig_type=std_logic lab=en_bd}
 C {d2s_amp_slot.sym} 1700 -400 0 0 {name=Xd}
 N 60 -340 1480 -340 {lab=vinp}
 N 1480 -340 1480 -420 {lab=vinp}
@@ -159,13 +151,13 @@ N 1500 -300 1500 -360 {lab=vref}
 N 1500 -360 1520 -360 {lab=vref}
 N 1600 -500 1600 -1000 {lab=vdd}
 N 1580 -300 1580 -280 {lab=vss}
-C {devices/lab_pin.sym} 1580 -280 0 1 {name=l28 sig_type=std_logic lab=vss}
+C {devices/lab_pin.sym} 1580 -280 0 1 {name=l26 sig_type=std_logic lab=vss}
 C {bias_tree_pd.sym} 1400 -120 0 0 {name=Xt}
 N 60 -170 1300 -170 {lab=iref}
-C {devices/lab_pin.sym} 1300 -150 0 0 {name=l29 sig_type=std_logic lab=en_hv}
-C {devices/lab_pin.sym} 1300 -130 0 0 {name=l30 sig_type=std_logic lab=en_b}
+C {devices/lab_pin.sym} 1300 -150 0 0 {name=l27 sig_type=std_logic lab=en_hv}
+C {devices/lab_pin.sym} 1300 -130 0 0 {name=l28 sig_type=std_logic lab=en_b}
 N 1360 -210 1360 -230 {lab=vdd}
-C {devices/lab_pin.sym} 1360 -230 0 1 {name=l31 sig_type=std_logic lab=vdd}
+C {devices/lab_pin.sym} 1360 -230 0 1 {name=l29 sig_type=std_logic lab=vdd}
 N 1340 -10 1340 60 {lab=vss}
 N 1500 -170 1640 -170 {lab=vbp}
 N 1640 -170 1640 -300 {lab=vbp}
@@ -181,20 +173,22 @@ N 1500 -70 1760 -70 {lab=vbn}
 N 1760 -70 1760 -300 {lab=vbn}
 N 1500 -50 1700 -50 {lab=vcn2}
 N 1700 -50 1700 -300 {lab=vcn2}
-C {devices/lab_wire.sym} 1560 -170 0 1 {name=l32 sig_type=std_logic lab=vbp}
-C {devices/lab_wire.sym} 1560 -150 0 1 {name=l33 sig_type=std_logic lab=vbpc}
-C {devices/lab_wire.sym} 1560 -130 0 1 {name=l34 sig_type=std_logic lab=vabp}
-C {devices/lab_wire.sym} 1560 -110 0 1 {name=l35 sig_type=std_logic lab=vabn}
-C {devices/lab_wire.sym} 1560 -90 0 1 {name=l36 sig_type=std_logic lab=vbnc}
-C {devices/lab_wire.sym} 1560 -70 0 1 {name=l37 sig_type=std_logic lab=vbn}
-C {devices/lab_wire.sym} 1560 -50 0 1 {name=l38 sig_type=std_logic lab=vcn2}
-N 1880 -460 2100 -460 {lab=dabp}
-C {devices/iopin.sym} 2100 -460 0 0 {name=p39 lab=dabp}
+C {devices/lab_wire.sym} 1560 -170 0 1 {name=l30 sig_type=std_logic lab=vbp}
+C {devices/lab_wire.sym} 1560 -150 0 1 {name=l31 sig_type=std_logic lab=vbpc}
+C {devices/lab_wire.sym} 1560 -130 0 1 {name=l32 sig_type=std_logic lab=vabp}
+C {devices/lab_wire.sym} 1560 -110 0 1 {name=l33 sig_type=std_logic lab=vabn}
+C {devices/lab_wire.sym} 1560 -90 0 1 {name=l34 sig_type=std_logic lab=vbnc}
+C {devices/lab_wire.sym} 1560 -70 0 1 {name=l35 sig_type=std_logic lab=vbn}
+C {devices/lab_wire.sym} 1560 -50 0 1 {name=l36 sig_type=std_logic lab=vcn2}
+N 1680 -130 2100 -130 {lab=vabp}
+C {devices/opin.sym} 2100 -130 0 0 {name=p37 lab=vabp}
+N 1720 -110 2100 -110 {lab=vabn}
+C {devices/opin.sym} 2100 -110 0 0 {name=p38 lab=vabn}
+N 1700 -50 2100 -50 {lab=vcn2}
+C {devices/opin.sym} 2100 -50 0 0 {name=p39 lab=vcn2}
 N 1880 -440 2100 -440 {lab=a}
 C {devices/opin.sym} 2100 -440 0 0 {name=p40 lab=a}
 N 1880 -400 2100 -400 {lab=vfb}
 C {devices/ipin.sym} 2100 -400 0 1 {name=p41 lab=vfb}
 N 1880 -360 2100 -360 {lab=b}
 C {devices/opin.sym} 2100 -360 0 0 {name=p42 lab=b}
-N 1880 -340 2100 -340 {lab=dabn}
-C {devices/iopin.sym} 2100 -340 0 0 {name=p43 lab=dabn}
