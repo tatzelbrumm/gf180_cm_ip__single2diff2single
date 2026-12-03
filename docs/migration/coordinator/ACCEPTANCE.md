@@ -421,3 +421,25 @@ transistor l2s_p_w8l1nf2 (W 8, L 1, nf 2, fingers 4 um), as on the sheet; the sh
 transistor l2s_p_w12l1nf2); to be marked retired. Retired: pmos_oa_mirror, pmos_bg_leg_cascodes. Not yet built:
 pmos_tree_mirror, pmos_vcm_tail (requested). The sheets' PMOS end dummies must be copied from these cells' reference
 netlists (2 x W 4 L 4 nf 4 per mirror); sent to g2-slot.
+
+## l1-nmos-arrays: single-contact-row ring on the other 13 cells, 2026-12-03 02:15 UTC
+
+`claude/l1-nmos-arrays` @ 89ed17e7 (owner: "yes").
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild | `export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py all --out <tmp>` | rc 0; all 22 cells: KLayout DRC, KLayout LVS, Magic DRC, netgen PASS; negative LVS test PASS |
+| XOR | rebuilt vs `macros/nmos_primitives/layout/gds/<cell>.gds` | 0 for all 22 (so the nine cells accepted at 6e33ad80 are unchanged) |
+| Latch-up | `lu_check.py` (bf1f9e2e) | all ok except the four sink cells below |
+
+| Cell | LU.3 um (<= 15) | LU.7 (>= 3 %) |
+| --- | --- | --- |
+| nsink_s2d_pad | **18.47** | 2.3 % |
+| nsink_s2d_narrow | **19.82** | 1.9 % |
+| nsink_s2d_el | 15.00 | 1.8 % |
+| nsink_d2s_pad | 12.63 | 2.6 % |
+
+**ACCEPTED**: the other 18 cells, i.e. the nine accepted at 6e33ad80 plus nmirror_tree_slot, nmirror_tree_pad,
+nmirror_tree_s2d_pad, nmisc_d2s_pad, nen_s2d_pad, nsw_s2d_pad, oa_nsmall_slot, nsw_rb_slot, bg_nsmall_slot (the last
+three are not used in the rebuild; l2-slot has its own versions). **NOT ACCEPTED**: the four sink cells,
+until the internal tap strip (owner "tap strip", migration cbca8372) is in.
