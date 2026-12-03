@@ -170,3 +170,20 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   netlist. Pre-existing there (not ours): tap_2 / nand2_2 / nor2_2 missing in glue std_nand2_2 / std_nor2_2. 09d3670.
 - 3 Dec: owner decision to split the output pad (pad part on the 75 um gutted asig_out, d2s_slot, d2s_sys). Merged migration ffecbeec; read 98cbd21c (s2d split) and PARTITION_75UM.md (2 Dec, stopped). Sent the coordinator five points for the new proposal (equivalence with added pad devices, SA back-powering, class-AB loop halves co-located, level shifter on gated vdd_3v3, pin mapping). Waiting for the go.
 - Coordinator: 6-pin limit gone (up to 7 nets; prefer a cut with no added devices, strict 1:1). Owner 11:35: no keepers; sequencing rule (enable 0: vdd_3v3 before vdd_5v0 on, vdd_5v0 off before vdd_3v3) is the operating limit; noted in POWERUP_LS.md. Back-powering (a)/(b) and delta-T to simulate after the partition. Waiting for the go after 13:30.
+- Offset (open problem 2): known deviation, limit stays +-20 mV (owner via coordinator); SUMMARY updated, 01be12c9.
+  Merged migration bb445f6a (fast-forward).
+- Coordinator GO for option (c) (cut G+AB + XPS). Netlists: the main gf180mcu_IOPadDiff2Single.spice is now the pad part
+  (output stage, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN + 5 ADDED: XPIP / XPIN en_bdp = not
+  en_hvd, XPDH1 / XPDH2 0.5 / 50 on en_hvd, XPS 8 / 0.7 a -> ag); d2s_slot (+ d2s_amp_slot), d2s_sys (11 pins);
+  unsplit in netlist/source/unsplit/. scripts/check_split.py: 101 mapped 1:1 + 5 ADDED, 0 mismatches (negative tests:
+  XCY drain on a -> 23, no en_bdp identification -> 2). scripts/sim_split.py (sim_split_cut's benches): every GABS row of
+  split_cut_tt.txt reproduced exactly (3.0 V: gain 0.5000, I_Q 198.4 uA, T0 81.1 dB, PM 76.1 deg, BW 2.00 MHz; dead slot
+  12 / 12 rows zero). d2s_sim / powerup_ls / gen_devices_md / gen_tb / make_model_linc repointed to unsplit/ (linc model:
+  comments only; sim_split rerun identical). a6f4e7ad.
+- Split sheets (draw_sheets.py): pad part (ADDED devices in dashed frames), d2s_amp_slot (d2s_mpdda_pd with the 9 moved
+  devices removed and dangling wires pruned by a new prune()), d2s_slot (top(split=True)), d2s_sys (the unsplit symbol's
+  geometry), symbols; unsplit sheet + symbol in schematic/xschem_unsplit (keeper note now DECIDED: no keepers, sequencing
+  rule). check_sheets 0 (9 cells) and --unsplit 0; check_split --sheet 0. Testbenches tb_ac/dc/off on d2s_sys.sym; their
+  xschemrc lacked the gf180_cm_io path (IS MISSING since the pad symbol moved), fixed; tb_dc on the drawn d2s_sys: pad
+  1.000038 V, k 0.49997. 3a9bd7de. Reported to the coordinator with the XD2S port order and the downstream list
+  (deck design_top, g2-slot top sheet, l2_output_pad scripts).
