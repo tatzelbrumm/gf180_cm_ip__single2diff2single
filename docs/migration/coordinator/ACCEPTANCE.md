@@ -1029,3 +1029,16 @@ Clean worktree @ eeca35f8 and @ eeca35f8 merged with migration 578b493d (XPDH at
 - Noted for the owner: after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch holds the output pad enabled
   (vout 1.103 V = vcm, I(vdd_5v0) 124 uA); the sequencing rule excludes this state.
 **ACCEPTED**, merged 0d3c2188.
+
+## g2-output-pad f4c3f46e (enable / disable transients, option (c)), 2026-12-03 14:55 UTC
+
+Branch since 3165a258: G7 commits 26c2adcb / d4d46a8d / 43122820 (pushed 14:09-14:20, before the owner's reversal
+reached the session), reverted in 4c951041; `git diff 3165a258 4c951041 -- macros/gf180mcu_IOPadDiff2Single` empty.
+Net change against migration: `scripts/sim_enable_split.py` and `verification/sim/results/enable_split.md` only.
+Clean worktree @ f4c3f46e: `python3 scripts/sim_enable_split.py -j 4` -> enable_split.md byte-identical, 72 runs,
+0 without result. Split (one net per core-edge signal) vs unsplit, tt/ff/ss x -40/27/125 C x 3.0/5.5 V:
+enable t_settle <= 1.36 / 1.40 us (limit 5), pad - vref +1.8 / -201.1 vs +150.8 / -253.6 mV (limit +-400; XPS removes the
+positive overshoot); disable t_settle <= 0.19 us, +3.2 / -2.9 mV. XPS charge sharing: a and ag both at DVDD before the
+edge, no step. Solver: retries with itl1 = itl2 = 500, and one run (split, ff 125 C 5.5 V, disable) with 1 fF per node
+(floating XPDH mid node pdh), marked in the table.
+**ACCEPTED**, merged 6325b3d8.
