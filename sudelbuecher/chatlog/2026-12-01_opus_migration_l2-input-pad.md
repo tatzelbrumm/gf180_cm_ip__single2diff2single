@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:17; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:27; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -9943,7 +9943,7 @@ for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break
 
 </details>
 
-*[RUNLOG entry, chat log export, push notes (in the cloud container).]*
+*[RUNLOG entry, chat log export, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9966,6 +9966,260 @@ python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-u
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; git push origin HEAD:sudel_buecher 2>&1 | tail -1 && git status -sb | head -1 | grep -qv ahead && break; sleep $((i*4)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+I'm waiting on l2-slot's box for `s2d_slot` before starting its floorplan: a 190 × 95 µm strip and a tall column would need different layouts.
+
+**Pad part (`gf180mcu_IOPadSingle2Diff`, 75 × 350 µm), built and checked:**
+- **What's in it:**
+  - the cdm_right gutted pad with the gate ties (`rtie_pair`) placed right of the pad's riser;
+  - the 4-unit input array (`pmos_unit_array4_g53` with its degeneration resistors) in the tall free area D0';
+  - the south nets climbing beside the array;
+  - `ana` reaching the moved CDM block's node from both channels.
+- **Pins on the core edge, now fixed:** outn 20.0, outp 25.0, vref 30.0, vbp 36.97, vcm 39.8, x 45.0, y 50.0. I sent them to h-harness and the coordinator.
+- **Metal3 and above:** no wiring, only Via2 taps under the pad's own supply rails.
+- **Checks on the final layout:**
+  - DRC: 0 items. The all-decks run shows only die-level fill rules.
+  - Magic/netgen LVS: matches, 48 devices.
+  - My LVS reference is equivalent to g2-input-pad's split sheet (98cbd21c). A deliberately wrong netlist is caught.
+  - Pad contact check passes, and the harness edge check is ok.
+- **One change after the first extraction:** the fold nodes coupled onto the bias lines unevenly (`x`→`vref` 17.3 fF with nothing from `y`). I gave `vref` its own lane on the left of the array and put `vcm` between `x` and `y`. Now `vref` sees neither fold node, `vcm` sees 11.6 / 10.3 fF, and `y`→`ana` is down from 5.8 to 3.4 fF. `outp` and `outn` carry only about 6 fF inside the pad.
+- **Still open:** the two tail wells of the array are at 2.9 % on the latch-up contact rule (LU.7), below the 3 % guideline. The coordinator assigned the fix (a second contact row) to l1-pmos-arrays, who own that generator. I'll place the rebuilt array when it's accepted, and the coordinator accepts the pad part after that. g1-pad-devices will also rename four pad cells (`*_cdmr`) in the variant itself, so I'll drop my own rename then.
+- **A slip I caught:** I briefly merged g2-input-pad's branch into mine to get their sheets, and undid it before any push. Their netlists are only read, not merged.
+
+**Slot part (`s2d_slot`), started:** its primitive-level LVS reference (using the `nsink_s2d_pad` sink) is equivalent to g2's `s2d_slot` sheet, 45 devices on each side. I proposed a box of about 190 × 95 µm in l2-slot's free area above the pad pins. l2-slot will reply with size, origin and pin edge. The bandwidth and phase-margin check needs the wiring of both parts, so it comes after the slot part.
+
+Everything is pushed: branch `claude/l2-input-pad` at cfa921fa, notes and chat log on `sudel_buecher` at c6879d6e. The details are in `docs/migration/l2-input-pad/PAD_PART.md`, with renders in `macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/render/`.
+
+## Turn 25 — 2026-12-03 05:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration and locate the new array files (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -2; git log --oneline -1 | cat; ls macros/l1_pmos_primitives/layout/ | grep -i unit_array; find macros/l1_pmos_primitives -name "pmos_unit_array*" | grep -v render | head -20
+```
+
+</details>
+
+*[Inspect the new array cell geometry and netlists (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find macros/l1_pmos_primitives/netlist -name "pmos_unit_array4_g53*" | cat; git log --oneline -1 -- macros/l1_pmos_primitives/layout/pmos_unit_array4_g53.gds | cat; python3 - <<'EOF'
+import json, klayout.db as kdb
+a=json.load(open("macros/l1_pmos_primitives/layout/pmos_unit_array4_g53.json"))
+print({k:v for k,v in a.items() if k not in("pins","devices")})
+for p in a["pins"]: 
+    if p["name"] in("vbp","vdd") or p["name"].startswith("u0") : print(p)
+ly=kdb.Layout(); ly.read("macros/l1_pmos_primitives/layout/pmos_unit_array4_g53.gds"); t=ly.top_cells()[0]; print(t.name, t.dbbox())
+u=1/ly.dbu
+for (l,d),n in {(34,0):"M1",(36,0):"M2",(21,0):"NW",(22,0):"COMP"}.items():
+    r=kdb.Region(t.begin_shapes_rec(ly.find_layer(l,d))).merged(); print(n, r.bbox().to_dtype(ly.dbu))
+r=kdb.Region(t.begin_shapes_rec(ly.find_layer(36,0))).merged()
+w=kdb.Region(kdb.Box(int(33*u),0,int(37.42*u),int(125.78*u)))
+for p in (r&w).each(): print("  M2 right", p.bbox().to_dtype(ly.dbu))
+EOF
+```
+
+</details>
+
+*[Find the lines to change for the new array (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && grep -n "OWN\|X0, Y0\|TN = \|lower left" build_pad75.py | head; grep -n '"pmos_unit_array4_g53"' write_lvs_netlist.py
+```
+
+</details>
+
+*[Set task 12 to in_progress.]*
+
+*[Point builder and LVS writer at l1's new array (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="build_pad75.py"; s=open(p).read()
+rep=[
+('''OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims")''',
+'''# the 4-unit array of l1-pmos-arrays (af5c76d1, two contact rows on the tail-well rings: LU.7 >= 3 %)
+ARR4 = os.path.join(ROOT, "macros/l1_pmos_primitives/layout/pmos_unit_array4_g53")'''),
+('''X0, Y0 = 2.5, 215.5                 # array lower left: D0' left edge; south channel below it''',
+'''X0, Y0 = 2.0, 215.5                 # array lower left (its COMP from x 3.01, inside D0'); south channel below it'''),
+('''TN = [round(338.75 + PITCH * k, 3) for k in range(6)]       # north tracks (Metal1), below the tap ring (y 348.945)''',
+'''TN = [round(340.75 + PITCH * k, 3) for k in range(6)]       # north tracks (Metal1), below the tap ring (y 348.945)'''),
+('''        self.i["arr4"] = arr4 = Inst(b, "arr4", os.path.join(OWN, "pmos_unit_array4_g53.gds"), X0, Y0)
+        a4 = json.load(open(os.path.join(OWN, "pmos_unit_array4_g53.json")))''',
+'''        self.i["arr4"] = arr4 = Inst(b, "arr4", ARR4 + ".gds", X0, Y0)
+        a4 = json.load(open(ARR4 + ".json"))'''),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,"w").write(s)
+p="write_lvs_netlist.py"; s=open(p).read()
+a='''    "pmos_unit_array4_g53": f"{OWN}/pmos_unit_array4_g53.spice",'''
+assert a in s
+s=s.replace(a,'''    "pmos_unit_array4_g53": f"{M}/l1_pmos_primitives/netlist/schematic/pmos_unit_array4_g53.spice",''')
+open(p,"w").write(s)
+EOF
+grep -n "OWN" build_pad75.py; sed -n 1,30p build_pad75.py | grep -n "D0'\|lower" ; head -30 ../../../l1_pmos_primitives/netlist/schematic/pmos_unit_array4_g53.spice | grep -n "subckt"
+```
+
+</details>
+
+*[Rebuild with the new array; DRC, LVS, equivalence (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && python3 scripts/layout/build_pad75.py 2>&1 | tail -1 | cut -c1-260 && python3 scripts/layout/write_lvs_netlist.py --pad-part && V=verification/gf180mcu_IOPadSingle2Diff; G=layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz; bash scripts/layout/run_checks.sh $G gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice $V 2>&1 | tail -3 | tee $V/RESULTS.new; python3 scripts/layout/lvs_equiv.py --rev origin/claude/g2-input-pad --ref netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice --out $V/lvs_equiv_pad75 2>&1 | tail -2
+```
+
+</details>
+
+DRC 0, LVS match, and equivalence still MATCH with the new array. Now the contact check, edge check, per-well lu_check, extraction and renders.
+
+*[Contacts, edge check, lu_check, extraction, renders (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/gf180mcu_IOPadSingle2Diff; G=layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz; H=/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz gf180_cm_io__asig_in $G gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; tail -1 $V/contacts.txt; (echo "# python3 -I custom_pads/tools/pad_edge_check.py --pins gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff  (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm @ $(git -C $H log -1 --format=%h))"; python3 -I $H/custom_pads/tools/pad_edge_check.py --pins $G gf180mcu_IOPadSingle2Diff 2>&1) > $V/pad_edge_check.txt; grep "pins\|SUMMARY" $V/pad_edge_check.txt; ls ../../scripts/l2_slot/lu_check.py && LU=../../scripts/l2_slot/lu_check.py || LU=$SP/lu/lu_check.py; (echo "# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  (migration $(git log -1 --format=%h -- $LU 2>/dev/null))"; python3 -I $LU --per-well $G) > $V/lu_check_per_well.md 2>&1; cat $V/lu_check_per_well.md; bash scripts/layout/pex_magic.sh $G gf180mcu_IOPadSingle2Diff $V/pex "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y" 2>&1 | tail -1; python3 scripts/sim_l2/net_caps.py $V/pex/gf180mcu_IOPadSingle2Diff.pex.spc outn outp x y vref vcm vbp "gf180_cm_io__asig_in_cdmr_0/GF_NI_IN_C_BASE_0/comp018green_esd_cdm_0.IP_IN" | tee $V/pex/net_caps.md; D=$V/render; R=../../scripts/primitives/render.py; for a in "pad75_full.png 900" "pad75_upper.png 1400 --box=0,205,75,350" "pad75_core_edge.png 1600 --box=0,330,62,350" "pad75_south.png 1600 --box=0,206,75,232"; do set -- $a; python3 -I $R $G $D/$@ >/dev/null 2>&1 || echo "render $1 failed"; done
+```
+
+</details>
+
+*[Update PAD_PART.md for the two-row array (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p="docs/migration/l2-input-pad/PAD_PART.md"; s=open(p).read()
+rep=[
+("| `pmos_unit_array4_g53` + `deg_r4_ab` | lower left (2.5, 215.5), 36.42 x 123.78; resistor centred in the array's channel (ISOSUB box), source jogs as in the 155 um layout |",
+ "| `pmos_unit_array4_g53` + `deg_r4_ab` | lower left (2.0, 215.5), 37.42 x 125.78 (l1-pmos-arrays `af5c76d1`: two contact rows on the tail-well rings); resistor centred in the array's channel (ISOSUB box), source jogs as in the 155 um layout |"),
+("between the array's Metal1 (37.91) and the moved block's Metal1 (42.41)", "between the array's Metal1 (38.41) and the moved block's Metal1 (42.41)"),
+("between the pad's VSS ring Metal1 (0.41) and the array's Metal1 (3.51)", "between the pad's VSS ring Metal1 (0.41) and the array's Metal1 (3.01)"),
+("| North channel | Metal1 tracks y 338.75 + 0.66 k", "| North channel | Metal1 tracks y 340.75 + 0.66 k"),
+("`outn` 20.0, `outp` 25.0, `vref` 30.0, `vbp` 36.97, `vcm` 39.8, `x` 45.0, `y` 50.0. Changed",
+ "`outn` 20.0, `outp` 25.0, `vref` 30.0, `vbp` 36.97, `vcm` 39.8, `x` 45.0, `y` 50.0 (unchanged by the new array: its origin moved from x 2.5 to 2.0, so its vbp line and the lanes stay where they were). Changed"),
+("| amplifier wells: LU.4 <= 9.53 um (ok); LU.7 15.5 % (eight tub wells) and **2.9 %** (the two tail wells, < 3 %: section 4). Pad's own clamps",
+ "| amplifier wells: LU.4 <= 9.53 um (ok); LU.7 15.5 % (eight tub wells) and 6.0 % (the two tail wells, two contact rows; 2.9 % with the one-row array, section 4). Pad's own clamps"),
+("Primitives (pinned): `pmos_unit_array4_g53` `616fa52a` (generated by `gen_prims.py` with l1-pmos-arrays'\n`pmos_arrays.unit_array`),",
+ "Primitives (pinned): `pmos_unit_array4_g53` `af5c76d1` (l1-pmos-arrays, `macros/l1_pmos_primitives/layout/`; the\nearlier one-row copy in this macro's `layout/klayout/prims/` is no longer used by the pad part),"),
+("`scripts/sim_l2/net_caps.py pex/gf180mcu_IOPadSingle2Diff.pex.spc ...` -> `pex/net_caps.md`. Layout capacitance only\n(device capacitances stay in the models).",
+ "`scripts/sim_l2/net_caps.py pex/gf180mcu_IOPadSingle2Diff.pex.spc ...` -> `pex/net_caps.md`. Layout capacitance only\n(device capacitances stay in the models). With the two-row array (314 capacitors):"),
+("| `outn` | 5.8 | VSS 1.5, a tub well 1.4, y 1.2, DVSS 1.0 |\n| `outp` | 6.0 | a tub well 1.4, VSS 1.1, DVSS 0.9, x 0.9 |\n| `x` | 38.6 | vcm 11.6, VSS 7.4, DVDD 6.0, y 2.5 |\n| `y` | 39.0 | vcm 10.3, VSS 10.0, DVDD 4.7, ana 3.4 |\n| `vref` | 32.8 | VSS 13.4, DVDD 4.5, DVSS 3.0, VDD 2.5 (no x, no y) |\n| `vcm` | 34.6 | x 11.6, y 10.3, VSS 5.0, DVDD 2.6 |\n| `vbp` | 137.0 | DVDD 90.8 (the array's vbp lines run beside its vdd lines), DVSS 12.3, VSS 11.9 |\n| `ana` | 117.3 | DVDD 55.3, DVSS 35.1 (mostly the CDM block's own diodes and resistor), VSS 12.9, y 3.4 |",
+ "| `outn` | 5.5 | a tub well 1.4, VSS 1.4, y 1.2, DVSS 1.0 |\n| `outp` | 5.7 | a tub well 1.4, VSS 1.0, DVSS 0.9, x 0.9 |\n| `x` | 41.0 | vcm 11.7, DVDD 8.6 (its lane is next to the array's tail ring), VSS 6.9, y 2.4 |\n| `y` | 39.1 | vcm 10.4, VSS 9.9, DVDD 4.1, ana 3.4 |\n| `vref` | 33.3 | VSS 13.2, DVDD 5.0, DVSS 3.2, VDD 2.5 (no x, no y) |\n| `vcm` | 34.8 | x 11.7, y 10.4, VSS 5.0, DVDD 2.6 |\n| `vbp` | 133.7 | DVDD 87.1 (the array's vbp lines run beside its vdd lines), VSS 12.5, DVSS 12.0 |\n| `ana` | 117.5 | DVDD 55.5, DVSS 35.1 (mostly the CDM block's own diodes and resistor), VSS 12.9, y 3.4 |"),
+("`vcm` sits between `x` and `y` (11.6 / 10.3 fF)", "`vcm` sits between `x` and `y` (11.7 / 10.4 fF)"),
+("`outp` / `outn` carry only about 6 fF inside the pad", "`outp` / `outn` carry only about 5.6 fF inside the pad"),
+]
+for a,b in rep:
+    assert a in s, a[:80]; s=s.replace(a,b)
+i=s.index("## 4. Open: LU.7 of the two tail wells (2.9 %)"); j=s.index("## 5. Next")
+s=s[:i]+'''## 4. LU.7 of the two tail wells: resolved
+
+The one-row array had the two tail wells at 2.9 % [V] (`lu_check.py --per-well`), below the owner's 3 % guideline
+(02:35: "second contact row"). l1-pmos-arrays added a ring-rows option to `unit_array` and rebuilt
+`pmos_unit_array4_g53` with two contact rows on the tail rings (`af5c76d1`, accepted, migration `a96d742c`):
+37.42 x 125.78 um. Placed at (2.0, 215.5) instead of (2.5, 215.5): the array's Metal1 then ends at x 38.41, so the
+right lane (x 38.9 / 39.8 / 40.7), the `ana` riser (41.75) and the `vbp` pin (36.97) stay where they were; the north
+tracks moved up 2 um (y 340.75 ..). Tail wells now 6.0 % [V]; all checks of section 2 rerun on this layout.
+
+'''+s[j:]
+open(p,"w").write(s)
+EOF
+grep -n "2.9\|616fa52a\|338.75\|37.91" docs/migration/l2-input-pad/PAD_PART.md | head
+```
+
+</details>
+
+*[Update RESULTS.txt and list changes (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff && rm -f RESULTS.new && python3 - <<'EOF'
+p="RESULTS.txt"; s=open(p).read()
+rep=[("deg_r4_ab), built by scripts/layout/build_pad75.py; session l2-input-pad, 2026-12-03.",
+      "deg_r4_ab), built by scripts/layout/build_pad75.py; session l2-input-pad, 2026-12-03.\nArray: l1-pmos-arrays' pmos_unit_array4_g53 af5c76d1 (two contact rows on the tail-well rings), 37.42 x 125.78 at (2.0, 215.5)."),
+     ("magic+netgen: LVS gf180mcu_IOPadSingle2Diff vs gf180mcu_IOPadSingle2Diff: MATCH (magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out; 48 devices, 22 nets)",
+      "magic+netgen: LVS gf180mcu_IOPadSingle2Diff vs gf180mcu_IOPadSingle2Diff: MATCH (magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out)"),
+     ("lu_check.py --per-well (claude/l2-slot eea9710f): amplifier wells LU.4 <= 9.53 um; LU.7 15.5 % (tubs), 2.9 % (two tail\nwells, < 3 %, open); pad clamps under Latchup_MK as in the bare pad (lu_check_per_well.md)",
+      "lu_check.py --per-well (scripts/l2_slot/lu_check.py, eea9710f): amplifier wells LU.4 <= 9.53 um; LU.7 15.5 % (tubs),\n6.0 % (the two tail wells; 2.9 % with the one-row array); pad clamps under Latchup_MK as in the bare pad (lu_check_per_well.md)"),
+     ("313 capacitors; wiring C per net: pex/net_caps.md (scripts/sim_l2/net_caps.py)", "314 capacitors; wiring C per net: pex/net_caps.md (scripts/sim_l2/net_caps.py)")]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+grep -E "Number of devices|Final" magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -20
+```
+
+</details>
+
+*[Commit and push the rebuilt pad part (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A docs/migration/l2-input-pad macros/gf180mcu_IOPadSingle2Diff && git commit -q -m "l2-input-pad: pad part with l1-pmos-arrays' two-row pmos_unit_array4_g53 (af5c76d1): tail wells LU.7 6.0 %
+
+Array from macros/l1_pmos_primitives (37.42 x 125.78), placed at (2.0, 215.5) so that the lanes,
+the ana riser and the vbp pin keep their positions; north tracks up 2 um. LVS reference uses
+l1's netlist. Rerun on this layout: KLayout DRC 743 rules 0 items; Magic/netgen LVS match;
+lvs_equiv MATCH vs claude/g2-input-pad 98cbd21c; contacts PASS; edge check ok; lu_check
+--per-well: tails 6.0 %, tubs 15.5 %, LU.4 <= 9.53 um; extraction: outp 5.7, outn 5.5,
+x 41.0, y 39.1, vref 33.3 (no fold node), vcm 34.8 fF. Core-edge pins unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 04:24-04:35 UTC: pad part with the two-row array (l1-pmos-arrays af5c76d1)
+
+- Coordinator 04:46 (its clock): two-row pmos_unit_array4_g53 accepted (migration a96d742c). Merged (05a4b831).
+- build_pad75.py takes the array from macros/l1_pmos_primitives/layout/ (37.42 x 125.78), origin (2.0, 215.5): its
+  Metal1 ends at 38.41, so lanes / ana riser / vbp pin stay; north tracks 340.75 + 0.66 k. LVS reference with l1's
+  netlist. Rerun: DRC 0, LVS match, equiv MATCH, contacts PASS, edge ok, tails LU.7 6.0 %, extraction x 41.0 /
+  y 39.1 / outp 5.7 / outn 5.5 fF. Pushed 6cffbf50; reported. The coordinator accepts the pad part on that commit.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -m "l2-input-pad RUNLOG: pad part with the two-row array; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((i*4)); done
 ```
 
 </details>

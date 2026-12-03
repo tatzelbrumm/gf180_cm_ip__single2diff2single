@@ -202,3 +202,11 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - Box for s2d_slot: proposed about 190 x 95 um in l2-slot's O5 (x 10..232, y 312..412, slot coordinates); pad pins
   land at slot y 332.355 - pad x (outn 312.36 .. y 282.36). l2-slot answers with the box (size, origin, pin edge).
   Pins in the order outn outp vbp vcm x y on one edge; vref's lane stays free; pad-side routes on Metal2.
+
+## 2026-12-03 04:24-04:35 UTC: pad part with the two-row array (l1-pmos-arrays af5c76d1)
+
+- Coordinator 04:46 (its clock): two-row pmos_unit_array4_g53 accepted (migration a96d742c). Merged (05a4b831).
+- build_pad75.py takes the array from macros/l1_pmos_primitives/layout/ (37.42 x 125.78), origin (2.0, 215.5): its
+  Metal1 ends at 38.41, so lanes / ana riser / vbp pin stay; north tracks 340.75 + 0.66 k. LVS reference with l1's
+  netlist. Rerun: DRC 0, LVS match, equiv MATCH, contacts PASS, edge ok, tails LU.7 6.0 %, extraction x 41.0 /
+  y 39.1 / outp 5.7 / outn 5.5 fF. Pushed 6cffbf50; reported. The coordinator accepts the pad part on that commit.
