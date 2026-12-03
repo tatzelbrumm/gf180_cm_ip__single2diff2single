@@ -910,7 +910,7 @@ paths / net numbering. Reported: lvlshift_up powers up low with slot 3.3 V off, 
 (30/30); level_shift_5v powers up high (30/30). Not used in slot_16 (s16_ls5 uses level_shift_5v; no keepers, owner 3 Dec).
 Changes only in macros/glue and docs/migration/l1-logic-macros. **ACCEPTED, merged** (0678f878).
 
-## l2-slot 775ceee1 (slot_16 off the harness analog-pin strips), 2026-12-03 12:10 UTC
+## l2-slot 775ceee1 (slot_16 off the harness analog-pin strips), 2026-12-03 12:05 UTC
 
 Finding: h-harness test build (sudel_buecher `sudelbuecher/logs/migration/h-harness/outputs/testbuild_912d235b/`):
 Tim's `slot16_wrapper.gds` (harness `main`) has Metal3 strips at slot x 0.24..4.24, y 272.695..317.015 (`s16_an[0]`)
@@ -926,7 +926,7 @@ Independent coordinator check on the rebuilt GDS: wrapper Metal3 strips touch 0 
 within strip + 0.28 um: 0. **ACCEPTED**, merged a519931d. The hand-off copy in `handoff/gf180_cm_slot16/` is
 h-harness's to regenerate.
 
-## h-harness 1c4eea28 (package with strip-fixed slot_16, test build rerun, OPERATING_LIMITS), 2026-12-03 12:25 UTC
+## h-harness 1c4eea28 (package with strip-fixed slot_16, test build rerun, OPERATING_LIMITS), 2026-12-03 12:15 UTC
 
 Rerun in a clean worktree @ 1c4eea28 (`hh4_rerun.sh`: make_pad_views for both pads, build_handoff with
 `macros/slot_16/layout/slot_16.gds`): BUILD_HANDOFF ok, CHECK top / pins (63 labels) / source PASS, art SKIP (absent).
