@@ -572,10 +572,27 @@ Metal3 only.
 | Magic DRC / netgen | {r['magic_drc']} / {'match' if r['netgen'] else 'MISMATCH'} |
 | input pad stubs over the pad pins (x 0 .. 0.24, whole height) | {', '.join(k.replace('s16_an_0_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items())} |
 
-The deck's own port check (`flag_missing_ports`) compares names one to one; the two joined pins (the sheet's 0 V
-joins s16_an_0_vcm = s16_an_1_vref, and vss_3v3 = vss_5v0 through the substrate) carry both wrapper labels, so the
-extracted net is named "a,b" and that check fails although the compare matches. The LVS above runs the deck without it
-and checks the ports here instead.
+### Joined nets
+
+One net each in the layout; the LVS reference (`RN` in `p3slotroute.py`) names each group by its slot port:
+
+| nets | joined by | layout labels on the net |
+| --- | --- | --- |
+| en_3v3 = s16_an_1_en_3v3 | the sheet's 0 V source Vse1 | s16_an_1_en_3v3 (wrapper) |
+| en_3v3_b = s16_an_1_en_3v3_b | Vseb1 | s16_an_1_en_3v3_b (wrapper) |
+| vcm = s16_an_0_vcm = s16_an_1_vref | Vsv0, Vsv1 | s16_an_0_vcm (input pad stub) **and** s16_an_1_vref (wrapper) |
+| vref = s16_an_0_vref | Vsr0 | s16_an_0_vref (input pad stub) |
+| bg5 = en5, bg5_b = en5_b | s16_ctrl's 0 V sources Vbg5, Vbg5b | none (inside the slot) |
+| vss_3v3 = vss_5v0 | the substrate (XDO's source on vss_3v3 sits in the same p-substrate as every vss_5v0 tap; the harness joins the two grounds outside the slot too) | vss_3v3 **and** vss_5v0 (wrapper, Metal5) |
+
+The two nets in bold carry two wrapper labels, both kept (they are the harness's pin names; coordinator). KLayout names
+such a net "a,b", and the deck's own port check (`flag_missing_ports`) compares names one to one, so it fails although
+the compare matches. The LVS above therefore runs the deck with `check_ports=false`, and `p3slotroute.port_check`
+checks that every one of the reference's ports names a labelled net of the layout (either name of a joined net
+counts).
+
+Port names: the reference uses the wrapper's `dig_out[k]` / `dig_in[k]` where the sheet writes `dig_outk` / `dig_ink`
+(with the sheet's names the twelve identical dig_out pull-downs pair up arbitrarily).
 
 Latch-up (`lu_check.py --per-well`, whole slot):
 
