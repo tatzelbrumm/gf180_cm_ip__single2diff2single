@@ -316,3 +316,29 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   (max 10.52 um), l2s_n_w10l1 alone 1.9 % < LU.7 3 % (bf1f9e2e).
 - Owner (f381e89e): rebuild ignores the art, Metal1-Metal3 only. Inventory of Via3+ today; conflict: the wrapper's
   four supply pins are on Metal5; proposal one via stack per supply pin, exempt (4167df23). Reported.
+
+## 2026-12-03 01:40 to 05:30 phase 3: per-sheet blocks ("layout follows sheets")
+
+- Owner: every layout cell above the primitives has a sheet of the same name; blocks built only from accepted
+  primitives pinned by commit (scripts/l2_slot/p3prims.py), routed by the s16_core router (Metal1-Metal3, 0.7 um
+  grid), LVS against g2-slot's sheets (fd5d2c48) at every level: KLayout DRC (PDK deck), KLayout LVS + negative
+  test, Magic DRC + netgen, lu_check.py --per-well (LU.3 / LU.4 / LU.7), renders; report docs/migration/l2-slot/
+  BLOCKS.md (scripts/l2_slot/p3report.py). Driver scripts/l2_slot/p3block.py.
+- Built and passing all checks: bias_dist_pd (rebuilt with second contact rows: owner "Second contact row", LU.7
+  >= 3 % in every well), bg_core_pd, bias_tree_rb, vref_s2d_rb, bypass_rb, vcm_rb, oa_core_pd, s16_ls5, then
+  pad_ref_rb (parent of four sub-blocks, 136.44 x 98.79, 2 x 2 around a 5.6 um channel; 969cce3a) and s16_mode
+  (22 standard cells in four abutted rows, 29.4 x 20.58; 8019c41a).
+- Frame list rerun on g2-slot fd5d2c48 (7c94103e, supersedes 56ed83e6): 74 rectangles, none encloses another
+  instance; sent to g2-slot, cc coordinator.
+- Found and fixed: s16_core.ORIENT passed fixpoint codes as rotations ("MX" placed R0, "MY" R180); earlier blocks
+  relabelled with the orientation they got, both rebuild bit for bit. Router width patch for S-step necks (two
+  M2.1 errors in s16_mode); no-op for the nine earlier blocks (flat XOR empty).
+- A parent copies its sub-blocks' trees: identical copies of a primitive (cell$1) merged after routing.
+- s16_ctrl parent (s16_mode + 8 x s16_ls5 + 10 xgate + 2 hv_inv_1): sub-blocks must sit on the parent's 0.7 um grid
+  (s16_ls5's adjacent stubs out / out_b / vdd5 otherwise unreachable); xgate columns of four not reachable from the
+  channel, rearranged to columns of three: 157.5 x 62.1 um, routed on the eighth attempt, all checks pass
+  (1e76e21b). lu_check.py: Latchup_MK diffusion left out of LU.3 / LU.4 and reported separately (flag for the old
+  behaviour).
+- slot_16 floorplan (scripts/l2_slot/p3slot.py plan, docs/migration/l2-slot/SLOT_PLAN.md): blocks in the west
+  370 um next to the pads, s2d_slot room 150 x 140 against the input pad's pins, about 84 % of the slot free before
+  routing. Open: the s2d_slot interface (pad pins change once s2d_slot is inside the slot), keeper room in s16_ls5.

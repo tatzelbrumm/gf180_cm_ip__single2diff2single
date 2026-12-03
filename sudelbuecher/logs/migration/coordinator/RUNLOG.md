@@ -303,3 +303,22 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Merged into migration (6b5bf901): l1-nmos-arrays, l1-pmos-arrays, g2-slot. Held: g2-input-pad (deck --model design would netlist the pad part; g1-test-decks asked to switch DUT to s2d_sys); l2-slot (bias_dist_pd not accepted).
 - h-harness f113a30: art checks report absent art (not yet rerun by me).
 - Told: l2-input-pad, l2-output-pad (new NMOS sizes/pins), l2-slot (fd5d2c48 is the sheet reference), g2-input-pad, g1-test-decks.
+
+### 2026-12-03 04:15 - 05:42 UTC
+- Accepted and merged: l2-slot b11069af / 1e76e21b / 4daea819 (all 11 slot blocks incl. pad_ref_rb, s16_mode, s16_ctrl; bias_dist_pd LU.7 fixed; slot cells l2s_pd/do/rbus; frame lists 7c94103e, 0ac80fac) -> migration d7c918d0, 59960f6f. l1-pmos af5c76d1 (two-row tail rings) -> a96d742c. g1-pad-devices 31a2a1c5 (_cdmr rename) -> 3bd09171.
+- Accepted, held from migration until g1-test-decks' s2d_sys deck run: g2-input-pad 98cbd21c (split), l2-input-pad a3bb07f8 (pad part), g2-slot 0c4561a9 / e6ac9bcf / 9e23fa0c / 6d458b1e / b3769791 (s2d_slot in slot_16, powerup without KLU, frames, RR dummies).
+- h-harness f113a30 accepted (absent art checks).
+- Coordinator error: asked g1-test-decks to edit g2-slot's slot test scripts (rule 0); corrected 05:20 (patch for g2-slot).
+- Open owner decisions: s16_ls5 keepers (l2-slot AskUserQuestion pending); frame crossings cosmetic.
+- l2-output-pad re-routing for g2-output-pad ae7d3e20 (polarity swap).
+
+### 2026-12-03 05:50 UTC — l2-output-pad dd26b72b accepted, merge held
+
+- Rerun in `$S/acc_op` (clean worktree @ dd26b72b): `check_all.sh` rebuild, XOR 0 vs commit; DRC coverage only (DCF.1a 5, PL.8, M1.4, M2.4); antenna 0; conn 49/333 clean; Magic/netgen MATCH; lvs_equiv match; LU amplifier 12.78 / 9.53 um, 9.1 / 5.9 %; ESD contacts XOR 0; PDK cells same.
+- Recorded in ACCEPTANCE.md (migration 951fba64). Renders sent to the owner (renders_0550).
+- Merge held: branch carries l2-slot's `scripts/l2_slot/lu_check.py` at bf1f9e2e content (copied by 2784e7d0); add/add conflict with migration. l2-output-pad told to merge migration, take migration's copy, rerun lu_block.
+
+### 2026-12-03 06:00 UTC — l2-output-pad merged
+
+- ec2bfa47: migration merged in (b91ae85e), lu_check.py identical to migration, GDS unchanged. My lu_block rerun reproduces lu_block.txt: block LU.3 12.78 / LU.4 9.53 um, 4851 um2 under Latchup_MK (IO rules).
+- Merged into migration 6bc0bb6a, acceptance 5a6ae56f. Open: typical / stress / I_Q decks on the extracted pad; DVSS-vs-VSS difference between the 2 Dec and 3 Dec extractions to be explained.
