@@ -259,3 +259,5 @@ XRR0 / 1 / 6 / 7 (ppolyf_u_1k_6p0 1 x 50 um, all on vss_5v0, from l2-slot a6b25a
 stripe order around XRB0..3. check_sheets 0, tran / mode identical, split proof PASS with the four declared as later additions,
 frames 74 / 0. l2s_rbus frame (7c94103e) holds RB only: new rectangle x 3117.5..3187.5, y -202.5..742.5 requested from
 l2-slot. claude/g2-slot 6d458b1e.
+**~05:25** l2-slot reran its frame list on 6d458b1e (0ac80fac): l2s_rbus now around RR0..RR7. draw_frames reads 0ac80fac:
+74 / 0, nothing moved, netlists identical, check_sheets 0. claude/g2-slot b3769791. Standing by for the held merge.
