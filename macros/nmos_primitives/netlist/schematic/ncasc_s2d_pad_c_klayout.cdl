@@ -1,0 +1,8 @@
+* reference netlist of ncasc_s2d_pad_c for KLayout LVS (gf180prim)
+.SUBCKT ncasc_s2d_pad_c voutp voutn vss vbnc x y vdd vcmfb xc yc
+M0 vcmfb vbnc xc vss nfet_06v0 W=10u L=2u
+M1 vdd vbnc yc vss nfet_06v0 W=10u L=2u
+M2 voutn vbnc y vss nfet_06v0 W=10u L=2u
+M3 voutp vbnc x vss nfet_06v0 W=10u L=2u
+M4 vss vbnc vss vss nfet_06v0 W=20u L=2u
+.ENDS ncasc_s2d_pad_c

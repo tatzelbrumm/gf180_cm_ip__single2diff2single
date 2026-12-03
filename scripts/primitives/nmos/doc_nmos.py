@@ -123,6 +123,12 @@ an alternate line) go to Metal2 buses. An end dummy on such a line has D = S = `
 in seven of these cells the dummy gate changed from `vss` (or the bias net) to the line's gate. The table
 `macros/nmos_primitives/verification/RELAYOUT.md` lists sizes and dummies before and after.
 
+**Compact alternatives** (`_c`, coordinator and owner, 2026-12-03): `oa_npair_slot_c`, `nfold_rb_slot_c`,
+`nfold_rb_slot_c0`, `ncasc_d2s_pad_c`, `ncasc_s2d_pad_c`, `nab_d2s_pad_c`. Facing lines share ONE set of centre
+buses, the buses are narrower (0.38 / 0.28 um), and BNC lies above the F line. The end dummies return to their old
+D / S nets and total W. Areas before, pushed and compact: `macros/nmos_primitives/verification/COMPACT.md`. The
+owner decides between them; the pushed cells are unchanged.
+
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.
 """

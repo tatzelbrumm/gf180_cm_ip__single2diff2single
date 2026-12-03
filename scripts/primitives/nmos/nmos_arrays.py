@@ -792,3 +792,93 @@ RELAYOUT = {
 }
 PRIMITIVES.update(RELAYOUT)
 PRIMITIVES.pop("bg_npair_slot_r90", None)
+
+
+# ---- compact alternatives (coordinator, 2026-12-03: cells 6-9 and oa_npair_slot grew; owner: "ncasc_s2d_pad
+# ncasc_d2s_pad: unnecessary duplication of center routes"). Same devices; the pushed cells stay as they are.
+# - share: facing lines use ONE set of buses between them (no duplicated centre routes);
+# - Metal2 buses 0.38 um wide at 0.28 um space (Via1 land 0.38), COMP to first bus 0.15 um, islands 0.36 apart,
+#   outermost bus to ring 0.30 um, line end to west ring 0.40 um;
+# - end dummies back to their old D / S nets and old total W where the line allows (the gate is the line's).
+COMPACT = dict(share=True, tb=0.15, gap=0.36, ring_gap=0.30)
+CKW = dict(bus_w=0.38, bus_sp=0.28, side_gap=0.40)
+
+
+def _dumn(w, net):
+    return dict(dev="dummy", w=w, s=net, d=net)
+
+
+def ncasc_d2s_pad_c(**k):
+    """Compact `ncasc_d2s_pad`: two gate lines `vbnc`, L 3, each dummy CX CY CY CX dummy (CX: s `x`, d `l1`; CY:
+    s `y`, d `b`; 7.5 um islands), drain sides facing: ONE set of centre buses `vss`, `l1`, `b`, `vbnc` for both
+    lines. End dummies D = S = `vss`, 3.75 um each (15 um in total, as before the re-layout)."""
+    X, Yd = _isl("CX", 7.5, "x", "l1"), _isl("CY", 7.5, "y", "b")
+    row = [_dum(3.75), dict(X), dict(Yd), dict(Yd), dict(X), _dum(3.75)]
+    lines = [dict(gate="vbnc", l=3.0, islands=[dict(x) for x in row]) for _ in range(2)]
+    return _line_spec("ncasc_d2s_pad_c", lines, 7.5, 3.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["*XYYX*"] * 2), **{**CKW, **k})
+
+
+def ncasc_s2d_pad_c(**k):
+    """Compact `ncasc_s2d_pad`: gate lines `vbnc`, L 2: dummy CX CY dummy / dummy CXC CYC dummy (10 um islands),
+    drain sides facing: ONE set of centre buses (`voutp`, `voutn`, `vss`, `vbnc`, `vdd`, `vcmfb`). End dummies
+    D = S = `vss`, 5 um each (20 um in total, as before the re-layout)."""
+    l0 = [_dum(5.0), _isl("CX", 10.0, "x", "voutp"), _isl("CY", 10.0, "y", "voutn"), _dum(5.0)]
+    l1 = [_dum(5.0), _isl("CXC", 10.0, "xc", "vcmfb"), _isl("CYC", 10.0, "yc", "vdd"), _dum(5.0)]
+    return _line_spec("ncasc_s2d_pad_c", [dict(gate="vbnc", l=2.0, islands=l0), dict(gate="vbnc", l=2.0, islands=l1)],
+                      10.0, 2.0, opts=dict(COMPACT), meta=dict(pattern=["*  CX CY  *", "*  CXC CYC  *"]),
+                      **{**CKW, **k})
+
+
+def nab_d2s_pad_c(**k):
+    """Compact `nab_d2s_pad`: both lines turned down, so that the sources `ndl`, `nda` of line `vcn2` (NCL, NCA)
+    and the drains `ndl`, `nda` of line `vabn` (FNL, ABN) share ONE set of centre buses; no straps. Islands and
+    dummies as in `nab_d2s_pad` (dummy W 11.25 um in total, as before)."""
+    spec = nab_d2s_pad_line(**{**CKW, **k})
+    spec.name = "nab_d2s_pad_c"
+    spec.line_opts = dict(COMPACT, orient=[-1, -1])
+    return spec
+
+
+def nfold_rb_slot_c(**k):
+    """Compact `nfold_rb_slot`: F (s `vref`, d `vdd`, g `vbnc`, four 10 um islands, L 2) on one gate line with the
+    end dummies DFLD back (D = S = `vdd`, G = `vbnc`, 10 um each: as before the re-layout); BNC (the `vbnc`
+    diode, 1 / 15 um) LYING above the line's buses (gate length along the line, W across), its source straight
+    into the ring, gate and drain on the `vbnc` bus."""
+    F = _isl("F", 10.0, "vref", "vdd")
+    D = dict(dev="DFLD", w=10.0, s="vdd", d="vdd")
+    lines = [dict(gate="vbnc", l=2.0, islands=[dict(D)] + [dict(F) for _ in range(4)] + [dict(D)],
+                  lying=[dict(dev="BNC", w=1.0, l=15.0, s="vss", d="vbnc", g="vbnc", side="d")])]
+    return _line_spec("nfold_rb_slot_c", lines, 10.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["DFLD F F F F DFLD", "BNC lying"]), **{**CKW, **k})
+
+
+def nfold_rb_slot_c0(**k):
+    """As `nfold_rb_slot_c`, without the dummies DFLD (as in the pushed `nfold_rb_slot`)."""
+    F = _isl("F", 10.0, "vref", "vdd")
+    lines = [dict(gate="vbnc", l=2.0, islands=[dict(F) for _ in range(4)],
+                  lying=[dict(dev="BNC", w=1.0, l=15.0, s="vss", d="vbnc", g="vbnc", side="d")])]
+    return _line_spec("nfold_rb_slot_c0", lines, 10.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["F F F F", "BNC lying"]), **{**CKW, **k})
+
+
+def oa_npair_slot_c(**k):
+    """Compact `oa_npair_slot`: three gate lines `vnc`, L 2, of dummy A B A A B A A B A dummy (A = M10: s `vres`,
+    d `d10`; B = M11: s `vss`, d = g = `vnc`; 5 um islands), up / down / up with shared buses between facing
+    lines. End dummies D = S = `vres` (as before the re-layout), 1.665 um each (9.99 um in total; was 10)."""
+    A, B = _isl("M10", 5.0, "vres", "d10"), _isl("M11", 5.0, "vss", "vnc")
+    row = [_dumn(1.665, "vres")] + [dict(A) if c == "A" else dict(B) for c in "ABAABAABA"] + [_dumn(1.665, "vres")]
+    lines = [dict(gate="vnc", l=2.0, islands=[dict(x) for x in row]) for _ in range(3)]
+    return _line_spec("oa_npair_slot_c", lines, 5.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["*ABAABAABA*"] * 3), **{**CKW, **k})
+
+
+COMPACT_CELLS = {
+    "oa_npair_slot_c": oa_npair_slot_c,
+    "nfold_rb_slot_c": nfold_rb_slot_c,
+    "nfold_rb_slot_c0": nfold_rb_slot_c0,
+    "ncasc_d2s_pad_c": ncasc_d2s_pad_c,
+    "ncasc_s2d_pad_c": ncasc_s2d_pad_c,
+    "nab_d2s_pad_c": nab_d2s_pad_c,
+}
+PRIMITIVES.update(COMPACT_CELLS)

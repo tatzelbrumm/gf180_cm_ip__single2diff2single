@@ -1,0 +1,6 @@
+* reference netlist of nfold_rb_slot_c for Magic + netgen LVS (gf180prim)
+.subckt nfold_rb_slot_c vdd vbnc vref vss
+XM0 vbnc vbnc vss vss nfet_06v0 L=15u W=1u nf=1 m=1
+XM1 vdd vbnc vdd vss nfet_06v0 L=2u W=20u nf=2 m=1
+XM2 vdd vbnc vref vss nfet_06v0 L=2u W=40u nf=4 m=1
+.ends

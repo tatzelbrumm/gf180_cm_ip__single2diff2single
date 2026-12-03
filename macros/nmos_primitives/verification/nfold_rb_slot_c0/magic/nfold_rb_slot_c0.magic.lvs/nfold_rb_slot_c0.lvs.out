@@ -1,0 +1,41 @@
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Class nfold_rb_slot_c0 (0):  Merged 3 parallel devices.
+Subcircuit summary:
+Circuit 1: nfold_rb_slot_c0                |Circuit 2: nfold_rb_slot_c0                
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (5->2)                           |nfet_06v0 (2)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nfold_rb_slot_c0                |Circuit 2: nfold_rb_slot_c0                
+-------------------------------------------|-------------------------------------------
+vref                                       |vref                                       
+vdd                                        |vdd                                        
+vbnc                                       |vbnc                                       
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfold_rb_slot_c0 and nfold_rb_slot_c0 are equivalent.
+
+Final result: Circuits match uniquely.
+.

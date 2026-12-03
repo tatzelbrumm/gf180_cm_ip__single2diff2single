@@ -1,0 +1,9 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:22
+
+.SUBCKT oa_npair_slot_c d10 vnc vres vss
+M$1 vres vnc vres vss nfet_06v0 L=2U W=9.99U AS=4.7952P AD=4.7952P PS=25.74U
++ PD=25.74U
+M$2 d10 vnc vres vss nfet_06v0 L=2U W=90U AS=43.2P AD=43.2P PS=197.28U
++ PD=197.28U
+M$7 vss vnc vnc vss nfet_06v0 L=2U W=45U AS=21.6P AD=21.6P PS=98.64U PD=98.64U
+.ENDS oa_npair_slot_c

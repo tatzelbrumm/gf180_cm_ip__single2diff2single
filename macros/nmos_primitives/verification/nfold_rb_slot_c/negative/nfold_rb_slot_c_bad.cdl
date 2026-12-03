@@ -1,0 +1,6 @@
+* reference netlist of nfold_rb_slot_c for KLayout LVS (gf180prim)
+.SUBCKT nfold_rb_slot_c vdd vbnc vref vss
+M0 vbnc vbnc vss vss nfet_06v0 W=0.75u L=15u
+M1 vdd vbnc vdd vss nfet_06v0 W=20u L=2u
+M2 vdd vbnc vref vss nfet_06v0 W=40u L=2u
+.ENDS nfold_rb_slot_c
