@@ -3,7 +3,7 @@
 Before the blocks are built, each layout cell of the frame list is compared with the devices of its frame on the
 sheets the block LVS will use: claude/g2-slot 11839d6e, accepted with the dummies. The cells are taken at their
 accepted commits: l1-pmos-arrays f1a75251, l1-nmos-arrays 89ed17e7, passives a242703, l2-slot b7ad4fa8.
- compares the device sizes. LVS merges parallel fingers, units and dummies of
+`scripts/l2_slot/cell_vs_sheet.py` compares the device sizes. LVS merges parallel fingers, units and dummies of
 equal nets, so a MOS group counts as matching when its total W per (model, L) is the same. Nets are not compared by
 the script; the dummies' nets were compared by hand (section 2).
 
