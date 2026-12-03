@@ -48,3 +48,15 @@ comes after this and is not part of it.
    A cell broken up at stretto level is replaced by its devices in the block, not by a new primitive.
 4. The pad blocks (l2-input-pad: `ncasc_s2d_pad`; l2-output-pad: `nab_d2s_pad`, `ncasc_d2s_pad`) rebuild only after
    the coordinator accepts the new cells.
+
+## Owner, 2026-12-03 ~01:35 UTC
+
+1. `nfold_rb_slot` (compact form without DFLD, `_c0`): "maybe the long narrow transistor on top should be taken out
+   of the array structure." BNC (W 1, L 15, `bias_tree_rb`) leaves the cell; the cell keeps F (+ its gate-line end
+   dummies). BNC becomes a single transistor placed by l2-slot at the stretto stage (generic cell, its style).
+2. To the stretto stage (l2-slot, l2-input-pad, l2-output-pad) and every layout-primitive session (l1-nmos-arrays,
+   l1-pmos-arrays, l2-slot's own cells): "DOUBLE GUARD RING MAY BE EXCESSIVE." Applies to rings two contact rows wide
+   and to a cell ring sitting inside a block ring or next to a neighbour's ring. Default from now on: single contact
+   row; at the stretto stage, cells that sit together share one ring or tap strip and the block supplies the
+   tie-down. Each session lists its cells with a double ring and the area a single ring saves; latch-up spacing rules
+   of the PDK (LU.*) are checked and quoted where a ring is dropped.
