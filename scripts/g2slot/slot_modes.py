@@ -66,7 +66,10 @@ def _inc():
 def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     en, bits, v3, v5, ext = CASES[case]
     d = [bits.get(k, 0) for k in range(7)]
-    L = [header(corner, temp=temp), _inc()]
+    # no KLU (2026-12-03): with the real output pad part (d2s_slot + pad part) KLU crawls after the output stage's
+    # enable delay (about 30 us: 37 us not done in 250 s); the default sparse solver runs it in 4 s with the same values
+    # (as in tb_sheets' power-up deck). crit3 / ramp_glitch / devv build their decks here too.
+    L = [header(corner, temp=temp).replace(".option savecurrents=0 klu", ".option savecurrents=0"), _inc()]
     L.append(f"Vring ring 0 {ring}\nVddd vddd 0 3.3\n")
     v3pwl = "PWL(0 0 5u 3.3 60u 3.3 62u 0)" if v3 == "drop" else f"PWL(0 0 5u {3.3*v3})"
     L.append(f"V3 v3 0 {v3pwl}\nV5 v5 0 PWL(0 0 5u {ring*v5})\n")
