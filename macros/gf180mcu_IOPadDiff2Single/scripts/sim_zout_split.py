@@ -10,7 +10,7 @@ DUT netlists (one file each, the d2s_sys wrapper renamed gf180mcu_IOPadDiff2Sing
   split        netlist/source as is (option (c): XPS 8u / 0.7u, XPDH L 30)
   xps_r1       XPS replaced by a 1 Ohm resistor a - ag
   no_xpdh      XPDH1 / XPDH2 removed
-  xps_w<W>     XPS width W um (L 0.7 um, nf 1)
+  xps_w<W>     XPS width W um (L 0.7 um, nf 1); xps_w<W>n<NF>: total width W um in NF fingers
 
     python3 scripts/sim_zout_split.py run131                 # run_131's corner, every variant
     python3 scripts/sim_zout_split.py sweep <variant> [...]  # all 180 ac_params conditions of the deck
@@ -52,9 +52,10 @@ def dut(variant):
     elif variant == 'no_xpdh':
         pad, n = re.subn(r'^XPDH[12] .*\n', '', pad, flags=re.M)
         assert n == 2
-    elif variant.startswith('xps_w'):
-        w = variant[5:]
-        pad, n = re.subn(r'^(XPS a en_bdp ag DVDD pfet_06v0) w=\S+', r'\1 w=%su' % w, pad, flags=re.M)
+    elif variant.startswith('xps_w'):   # xps_w<W> or xps_w<W>n<NF> (total width W um, NF fingers)
+        m = re.match(r'xps_w([\d.]+)(?:n(\d+))?$', variant)
+        w, nf = m.group(1), m.group(2) or '1'
+        pad, n = re.subn(r'^(XPS a en_bdp ag DVDD pfet_06v0) w=\S+ (l=\S+) nf=\S+', r'\1 w=%su \2 nf=%s' % (w, nf), pad, flags=re.M)
         assert n == 1
     else:
         assert variant == 'split', variant
