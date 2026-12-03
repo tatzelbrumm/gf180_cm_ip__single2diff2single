@@ -63,20 +63,23 @@ FRAMES = {
         ("pnp8", ["Q1", "Q2"], "", "existing, passives (PNP, not a MOSFET)"),
         ("bg_res", ["RC", "R1A", "R1B", "R0", "DR0", "DR1", "DR2", "DR3"], "DR0..DR3", "existing, passives (resistors)")],
     "bias_tree_rb": [
-        ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "MDTN6, MDTN7", "new, l1-nmos-arrays"),
+        ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "MDTN6, MDTN7", "l1-nmos-arrays, being built (coordinator 02:09); nmirror_rb_slot retired"),
         ("pmos_tree_mirror", ["BP", "PBNC", "MDPBN"], "MDPBN", "l1-pmos-arrays, being built under this name (decision 3)"),
-        ("nsw_tree_rb", ["TGN", "TDN"], "", "new, l1-nmos-arrays (BNC taken out, owner via migration 67245e31)"),
+        ("l2s_n_w1l1", ["TGN"], "", "single transistor, l2-slot (stretto stage); nsw_tree_rb not built (coordinator 02:09)"),
+        ("l2s_n_w1l1", ["TDN"], "", "single transistor, l2-slot (stretto stage); nsw_tree_rb not built (coordinator 02:09)"),
         ("l2s_n_w1l15", ["BNC"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_tgp", ["TGP"], "", "existing, l2-slot")],
     "vcm_rb": [
         ("pmos_vcm_tail", ["MDT", "BT"], "MDT[1:0]", "l1-pmos-arrays, being built under this name (decision 3)"),
         ("pmos_rb_tubs", ["BA", "BB"], "", "existing, l1_pmos_primitives"),
         ("nmirror_bd_slot", ["BD", "BM", "MDM"], "MDM[1:0]", "existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays)"),
-        ("nsw_vcm_rb", ["SPD"], "", "new, l1-nmos-arrays"),
+        ("l2s_n_w1l1", ["SPD"], "", "single transistor, l2-slot (stretto stage); nsw_vcm_rb not built (coordinator 02:09)"),
         ("capb_cb", ["CB"], "", "existing, passives (MOS capacitor)"),
         ("l2s_rvcm", [f"RVCM_{k}" for k in range(26)] + ["DRV0", "DRV1", "DRV2", "DRV3"], "DRV0..DRV3", "existing, l2-slot (resistor)")],
     "vref_s2d_rb": [
-        ("nfold_vref_rb", ["F", "SF", "SPD"], "", "new, l1-nmos-arrays (no F end dummies: DFLD removed by the owner)")],
+        ("nfold_rb_slot", ["F"], "", "accepted, l1-nmos-arrays 89ed17e7 (F only; no DFLD, no BNC)"),
+        ("l2s_n_w2l6nf2", ["SF"], "", "single transistor, l2-slot, next to NI (decision 3; coordinator 02:09)"),
+        ("l2s_n_w1l1", ["SPD"], "", "single transistor, l2-slot (stretto stage); nfold_vref_rb not built (coordinator 02:09)")],
     "bypass_rb": [
         ("capb_vcm", ["CBM"], "", "existing, passives (MOS capacitor)"),
         ("capb_vref", ["CBR"], "", "existing, passives (MOS capacitor)")],

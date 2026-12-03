@@ -353,7 +353,7 @@ def simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf=1, name="M0"):
     pins = []
     # one Metal2 bar per net at mid-width; with more than one finger a net's bar spans the other net's column, so the
     # source bar runs 0.4 um below and the drain bar 0.4 um above the middle (single-finger cells keep y = w / 2)
-    multi = len(sc) > 1 or len(dc) > 1
+    multi = any(len(cols) > 1 for net, cols in ((snet, sc), (d, dc)) if net != bulk)   # bulk-net columns go down
     if multi and w < 1.2:
         raise ValueError(f"{cell}: finger width {w} too narrow for separate source / drain bars")
     for (net, cols, edge) in ((snet, sc, "W"), (d, dc, "E")):
@@ -491,8 +491,10 @@ GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_
            "l2s_p_w2l1": ("p", 2.0, 1.0),   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays
            "l2s_n_w1l15": ("n", 1.0, 15.0),   # BNC (bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays
            "l2s_p_w8l1nf2": ("p", 8.0, 1.0, 2),    # P8C (oa_core_pd), out of pmos_oa_cascodes (decision 2; 717ddc1a)
-           "l2s_p_w12l1nf2": ("p", 12.0, 1.0, 2)}  # PBCV (bias_dist_pd, gate vpc_bg; coordinator 2026-12-03 01:48)
-# Entries: (polarity, total W as on the sheet, L[, nf]); each finger is W / nf wide.
+           "l2s_p_w12l1nf2": ("p", 12.0, 1.0, 2),  # PBCV (bias_dist_pd, gate vpc_bg; coordinator 2026-12-03 01:48)
+           "l2s_n_w2l6nf2": ("n", 2.0, 6.0, 2, "s=bulk")}  # SF (vref_s2d_rb, source on vss; coordinator 02:09)
+# Entries: (polarity, total W as on the sheet, L[, nf[, "s=bulk"]]); each finger is W / nf wide; "s=bulk": the
+# source is the bulk net (ports d g <bulk>), its fingers go down to the tap strip.
 # break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
 # pmos_slot_switches is broken up; its seven devices sit on three sheets, so they are grouped by destination
 # (bias_dist_pd output switches, bias_dist_pd select), and SVPG (oa_core_pd, beside l2s_su_oa) and SPG (bg_core_pd /
@@ -512,8 +514,11 @@ def generic(cell):
     pol, w, l, *rest = GENERIC[cell]
     nf = rest[0] if rest else 1
     bulk = "vss" if pol == "n" else "vdd"
-    return build_simple(cell, pol, round(w / nf, 3), l, "d", "g", "s", bulk, ["d", "g", "s", bulk], ("g", "d"), None,
-                        nf=nf, name="M0")
+    sb = "s=bulk" in rest[1:]
+    snet = bulk if sb else "s"
+    ports = ["d", "g", bulk] if sb else ["d", "g", "s", bulk]
+    return build_simple(cell, pol, round(w / nf, 3), l, "d", "g", snet, bulk, ports, ("g", "d"), None, nf=nf,
+                        name="M0")
 
 
 def group_preview(group):
