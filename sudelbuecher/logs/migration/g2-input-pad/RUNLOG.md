@@ -138,3 +138,4 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   at any vcm (0.7 V output span). Recommended A.
 - Coordinator: input window with g2-slot's vcm law (range_vcmlaw/): 3.0 V +-0.39..0.43 (floor), 3.3 V -0.48..+0.50 (meets), 5 V +-0.758 needs vref ~1.0 V (pad >= 0.05 V; at vref 0.758 -0.71..+0.73).
 - g2-slot: vref band at the vcm law (range_vcmlaw/vrefscan_law.txt): 0.48..0.66 inside at 3.0/3.3 V all temps (worst 0.96 mV); 5 V INL fine, but pad 0 V not reachable (0.05 V) and 1.515 V needs vref >= ~0.78 V.
+- Owner, ~12:15 UTC: keep today's design (vcm ~1.12 V fixed, vref = fold-node replica); limit INL <= 2 mV over +-0.35 V at every supply (LIMIT_CHANGES, migration e9823d06). The vcm-law scans in range_vcmlaw/ stay as reference only.
