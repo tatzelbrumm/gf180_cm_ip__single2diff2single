@@ -341,3 +341,8 @@ bg_nsmall_slot, 5 generic l2s_n/p cells, 3 capb_cb variants, pmos_oa_mirror, pmo
 **ACCEPTED** as layouts. Owner decisions still open: capb_cb variant (l2-slot recommends 12 x 12). Back-annotation
 for g2-slot: P8C 2 x 4 um -> 5 x 1.6 um (W 8 unchanged); P0C, P2C leave pmos_oa_cascodes. l1-nmos-arrays' 9 cells:
 not yet accepted (owner: dummy gate net in 7 cells, DFLD removed in nfold_rb_slot, five cells larger than before).
+
+Addendum 01:35 UTC: `claude/l2-slot` @ 826d5eb6 (renders redone, cropped, sizes in the image). KLayout XOR of all
+15 changed GDS files against 833c8481 (the accepted state): 0 each. Acceptance carries over; only renders and docs
+changed. Owner (in l2-slot's session): bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches (and P0C / P2C) are the
+starting point for the block (stretto) stage, not final.
