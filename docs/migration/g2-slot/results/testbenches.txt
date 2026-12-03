@@ -14,7 +14,15 @@ mode
   disabled  (100-109 us) en_3v3 0.00, I(vdd_5v0) 0.25 uA (0.20 before)
   (en_3v3 is now read on s16_an_1_en_3v3, the same net; s16_an_0_en_3v3 is no longer a top-level net)
 
-powerup: running at the time of this commit (results follow in the next commit)
+powerup (now without KLU: with KLU the run stops at 6.6 us in the vdd_5v0 ramp, "timestep too small" reported in the D2S pad's
+         ESD diode, and the 140 us run did not finish in 30 min; the default sparse solver runs the deck in 6 s)
+  vdd_5v0 on, vdd_3v3 off (30-39 us): I(vdd_5v0) 0.033 uA (0.014 before), vcm 0.000 V, en_3v3 0.00   -> power-up means off
+  peak I(vdd_5v0) while vdd_3v3 is off: 8.48 uA (0.91 before) at 9.8 us, inside the vdd_5v0 ramp (5-10 us): charging current,
+         23 pC over 4-12 us (about 7 pF at 3.3 V; s2d_slot's capacitors now hang on vdd_5v0); after the ramp <= 0.43 uA
+  all on, enabled         (85-94 us): I(vdd_5v0) 98.20 uA (43.75 before; the S2D core), I(vdd_3v3) 1.26 uA, vcm 1.104 V,
+         s16_an_1 1.203 V (1.20318 before)
+  after the vdd_3v3 drop (125-134 us): I(vdd_5v0) 38.89 uA (38.87 before), vcm 1.103 V, en_3v3 0.00: the S2D core is off with
+         en_3v3, the latches hold 'on' as before
 
 ---------------------------------------------------------------------------------------------------------------------
 Before the split (2026-12-02):

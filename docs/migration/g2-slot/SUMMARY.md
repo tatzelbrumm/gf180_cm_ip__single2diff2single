@@ -379,6 +379,10 @@ P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is l2-slot
   signal number as before (gain 0.997, offset -0.36 mV, mode windows within 0.3 mV); `I(vdd_5v0)` 43.75 -> 98.2 uA because the
   S2D core now draws from the slot's 5 V. **Total slot 5 V + ring current unchanged: 434.021 uA vs 434.022 uA before**
   (`results/split/ring_check.txt`, old tree = fd5d2c48).
+- **Power-up** (`results/testbenches.txt`): off with `vdd_3v3` off 0.033 uA (0.014 before); on 98.20 uA; after the 3.3 V drop
+  38.89 uA (38.87; the S2D core goes off with `en_3v3`). Peak during the `vdd_5v0` ramp 8.48 uA (0.91 before): charging
+  current, 23 pC (about 7 pF now on `vdd_5v0`). The deck now runs **without KLU**: with KLU it stopped at 6.6 us in the ramp
+  ("timestep too small") and the full run did not finish in 30 min; without, 6 s.
 - **New state to note (INTERFACE N6):** with the slot's 5 V off and the ring up, `vbp` is undriven (0 V), so the pad part's
   tails are on; `x` / `y` see only NMOS in the slot and rise to the ring: 1.8 nA ring current (2.1 nA before), no device above 5.5 V.
 - **Not updated (not requested):** the behavioural-pad slot decks (`slot_modes.py`, `pads_behavioural` `s2d_beh`) still model
