@@ -14,7 +14,7 @@ import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import xs
 
-LIST = "7c94103e"                      # claude/l2-slot, accepted by the coordinator
+LIST = "0ac80fac"                      # claude/l2-slot (7c94103e rerun on 6d458b1e: l2s_rbus holds the RR dummies)
 FDIR = "docs/migration/l2-slot/frames"
 
 

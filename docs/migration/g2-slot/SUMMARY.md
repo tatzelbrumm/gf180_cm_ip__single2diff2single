@@ -415,3 +415,6 @@ each sheet, nothing else changed. Log: `results/frames.txt`.
   the four listed as later additions (checked: all terminals on `vss_5v0`; not compared). The `[P] l2s_rbus` frame of
   7c94103e still holds RB0..3 only (moved with them by (560, 30)); **l2-slot asked for a new rectangle** enclosing RR0..RR7:
   x 3117.5 .. 3187.5, y -202.5 .. 742.5 on the current sheet (`Vsr0` at y -270 stays outside).
+- **Frame list 0ac80fac** (l2-slot's rerun of 7c94103e on 6d458b1e): `[P] l2s_rbus` now encloses RR0 RR1 RB0..3 RR6 RR7
+  (x 3117.5 .. 3187.5, y -202.5 .. 742.5); the other frames are unchanged. `draw_frames.py` now reads 0ac80fac: 74 frames, 0 errors,
+  netlists identical, nothing moved; `check_sheets` 0 mismatches.
