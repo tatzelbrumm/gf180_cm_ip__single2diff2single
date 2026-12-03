@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 06:50; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 10:52; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6871,6 +6871,246 @@ Magic/netgen LVS (16 runs): match, reports and extracted netlists byte-identical
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1; git log --oneline -1 | cat; git status --short | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[RUNLOG, outputs, chat log; push notes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; O=/home/user/sudel/sudelbuecher/logs/migration/g1-pad-devices/outputs/orphan_fix; mkdir -p $O && cp $S/orphan/xor_table.txt $S/orphan/lvs_all.txt $S/orphan/build_all.sh $S/orphan/xor_table.py $S/orphan/lvs_all.sh $O/ && cp $S/orphan/new/build_*.log $O/ && cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md <<'EOF'
+- 3 Dec 05:47 Coordinator: prepare the fix. `make_pad_layouts.py` step 3 `drop_orphan_pin_boxes()` (top-cell 36/10
+  boxes with no 36/0 under them). Baseline first: unchanged script rebuilt all six committed forms XOR-identical
+  (`outputs/orphan_fix/build_all.sh`); l2's `make_pad_lohi.py` / `make_pad_wr.py` (archive branch, unchanged, in a
+  scratch mirror of the tree) rebuilt the archived `_wr4_4` XOR-identical. After the change: per-layer XOR old vs new for
+  all eight forms, only 36/10, 3 boxes per input form and 8 per output form, all removed (`xor_table.txt`); 16 LVS runs
+  MATCH, tracked reports byte-identical (`lvs_all.txt`). Harness views (h-harness) and l2's `_wr4_4` not touched.
+  Pushed `36276de7`, reported.
+EOF
+cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md sudelbuecher/logs/migration/g1-pad-devices/outputs/orphan_fix && git commit -q -m "g1-pad-devices: orphan pin box fix (RUNLOG, XOR table, LVS, scripts), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done; git status --short | head -3
+```
+
+</details>
+
+I've removed the leftover pin boxes (3 in the input pad, 8 in the output pad) from all of my pad layouts. Only those boxes changed, and LVS is unchanged. The commit is `36276de7` on `claude/g1-pad-devices`, and I've reported it to the coordinator, who decides when to merge.
+
+**What changed:** `make_pad_layouts.py` now deletes any pin box (layer 36/10) in a pad's top cell that has no Metal2 under it. Pin names and all other shapes stay. I rebuilt both default pads, both `_w4_4` wide pads and both `_cdmr` variants with it.
+
+**Before the change:** the unmodified script rebuilt all six committed layouts exactly. l2-input-pad's and l2-output-pad's scripts, run unchanged on a scratch copy of the tree, rebuilt their archived `_wr4_4` pads exactly from my committed `_w4_4`.
+
+**Comparison of old and new, layer by layer, for all eight pad forms:**
+
+| Forms | What differs |
+| --- | --- |
+| `asig_in`, `_w4_4`, `_cdmr`, `_wr4_4` | only 36/10: 3 boxes removed at x 5.965, 10.330, 70.860, y 348.705–349.850 |
+| `asig_out`, `_w4_4`, `_cdmr`, `_wr4_4` | only 36/10: 8 boxes removed at x 3.360, 5.965, 10.330, 11.385, 68.670, 69.400, 70.130, 70.860, y 348.795–349.760 |
+
+Each box is 0.38 µm wide. Every other layer is unchanged, and so are all pin names.
+
+**LVS:** all 16 Magic/netgen runs match, covering both default pads, both variants, both wide pads and the no-replica output pad. The stored LVS reports and extracted netlists are byte-identical to before. I did not rerun DRC, since only the pin boxes were removed.
+
+**Not touched, as the coordinator asked:**
+- **`_wr4_4` pads:** these belong to l2-input-pad and l2-output-pad. Their scripts produce the fixed versions from my new `_w4_4` without any change; I built them only in my scratchpad and didn't commit them.
+- **Harness views** in `harness/gf180_cm_io/`: they belong to h-harness and still contain the boxes until h-harness regenerates them after the merge.
+
+The change is documented in `docs/ROOM_AND_LAYERS.md` section 9 and `SUMMARY.md`. The run log, comparison table, LVS results and chat log export are pushed to `sudel_buecher`.
+
+## Turn 22 — 2026-12-03 06:51
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Log acceptance in RUNLOG and push notes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cd /home/user/sudel && echo "- 3 Dec 05:51 Coordinator: \`36276de7\` accepted and merged (migration \`60643a0c\`); its rerun XOR 0 against the commit, only the 3 / 8 boxes against migration. No further action." >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md && git add sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md && git commit -q -m "g1-pad-devices: RUNLOG, orphan pin box fix accepted
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done
+```
+
+</details>
+
+The coordinator accepted the pin-box fix (`36276de7`) and merged it into `migration` as `60643a0c`. Its own rebuild matches my commit exactly, and against the previous `migration` only the 3 boxes in the input pad and 8 in the output pad differ.
+
+No further action was requested. I logged the acceptance in the run log on `sudel_buecher` and am standing by.
+
+## Turn 23 — 2026-12-03 10:49
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Compare my branch with migration a1e5727e (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration 2>&1|tail -1; git cat-file -t a1e5727e; git log --oneline -1 a1e5727e | cat; git merge-base --is-ancestor HEAD a1e5727e && echo "my HEAD is in a1e5727e"; git diff --stat HEAD a1e5727e -- macros/gf180_cm_io | tail -15
+```
+
+</details>
+
+My branch is an ancestor of `a1e5727e`, so I'm fast-forwarding to it, saving the current harness views as the "old" set, and regenerating them with my script:
+
+*[Fast-forward to migration, save old views, read script usage (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --ff-only a1e5727e 2>&1 | tail -1 && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/hv && mkdir -p $S && rm -rf "${S:?}/old" && cp -r macros/gf180_cm_io/harness/gf180_cm_io $S/old && ls $S/old/* | head -40; sed -n 1,40p macros/gf180_cm_io/scripts/make_harness_views.py | grep -v "^#" | head -40
+```
+
+</details>
+
+*[Regenerate harness views with my script (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/hv && PDK_ROOT=/foss/pdks PDK=gf180mcuD python3 -I scripts/make_harness_views.py harness/gf180_cm_io $S/rt > $S/make_harness_views.log 2>&1; echo "exit $?"; tail -8 $S/make_harness_views.log; git -C /home/user/gf180_cm_ip__single2diff2single status --short | cat
+```
+
+</details>
+
+*[Per-cell XOR, 36/10 area, labels, round trip (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; H=harness/gf180_cm_io; { echo "== flat per-layer XOR old vs new (texts as sets)"; for c in gf180_cm_io__asig_in gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out gf180_cm_io__asig_out_w4_4; do python3 -I $S/orphan/xor_table.py $S/hv/old/gds/$c.gds $H/gds/$c.gds $c; python3 -I - $S/hv/old/gds/$c.gds $H/gds/$c.gds $c <<'EOF'
+import sys, klayout.db as kdb
+a=kdb.Layout(); a.read(sys.argv[1]); b=kdb.Layout(); b.read(sys.argv[2])
+ra=kdb.Region(a.cell(sys.argv[3]).begin_shapes_rec(a.find_layer(36,10))).merged(); rb=kdb.Region(b.cell(sys.argv[3]).begin_shapes_rec(b.find_layer(36,10))).merged()
+print("    36/10 area removed %.3f um2, added %.3f um2" % ((ra-rb).area()/1e6, (rb-ra).area()/1e6))
+def labels(ly,c):
+    out=set()
+    for li in ly.layer_indexes():
+        it=c.begin_shapes_rec(li)
+        while not it.at_end():
+            s=it.shape()
+            if s.is_text(): t=s.text.transformed(it.trans()); i=ly.get_info(li); out.add((i.layer,i.datatype,t.string,t.x,t.y))
+            it.next()
+    return out
+la,lb=labels(a,a.cell(sys.argv[3])),labels(b,b.cell(sys.argv[3]))
+print("    labels (all layers, flat): old %d, new %d, identical %s" % (len(la),len(lb),la==lb))
+EOF
+done; echo "== round trip: Magic writes GDS from the saved .mag views, XOR against gds/"; for c in gf180_cm_io__asig_in gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out gf180_cm_io__asig_out_w4_4; do echo -n "$c: "; python3 -I scripts/xor_gds.py $H/gds/$c.gds $S/hv/rt/roundtrip_$c.gds $c | tail -1; done; } 2>&1 | tee $S/hv/xor_labels.txt
+```
+
+</details>
+
+*[Summarize LEF and mag diffs old vs new (in the cloud container; 90 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/hv; H=harness/gf180_cm_io; { echo "== LEF diff (old -> new)"; for c in gf180_cm_io__asig_in gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out gf180_cm_io__asig_out_w4_4; do echo "-- $c.lef: removed $(diff $S/old/lef/$c.lef $H/lef/$c.lef | grep -c '^<'), added $(diff $S/old/lef/$c.lef $H/lef/$c.lef | grep -c '^>')"; diff $S/old/lef/$c.lef $H/lef/$c.lef | grep '^[<>]' | sed 's/^/   /'; done; echo "== mag diff (old -> new)"; for c in gf180_cm_io__asig_in gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out gf180_cm_io__asig_out_w4_4; do echo "-- $c.mag: removed $(diff $S/old/mag/$c.mag $H/mag/$c.mag | grep -c '^<'), added $(diff $S/old/mag/$c.mag $H/mag/$c.mag | grep -c '^>')"; diff $S/old/mag/$c.mag $H/mag/$c.mag | grep '^[<>]' | sed 's/^/   /' | head -14; done; } 2>&1 | tee $S/lef_mag_diff.txt | head -90
+```
+
+</details>
+
+*[Full mag diff for both 75 um pads (in the cloud container; 87 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/hv; diff $S/old/mag/gf180_cm_io__asig_in.mag harness/gf180_cm_io/mag/gf180_cm_io__asig_in.mag; echo ======; diff $S/old/mag/gf180_cm_io__asig_out.mag harness/gf180_cm_io/mag/gf180_cm_io__asig_out.mag | grep -v timestamp | head -40; grep -n "rect 1193 69741\|<< metal2 >>\|<< labels >>" $S/old/mag/gf180_cm_io__asig_in.mag | head; grep -c "^port" $S/old/mag/gf180_cm_io__asig_in.mag harness/gf180_cm_io/mag/gf180_cm_io__asig_in.mag
+```
+
+</details>
+
+*[Check how harness LVS was invoked (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,25p verification/lvs/harness_gf180_cm_io__asig_in.magic.lvs/*.netgen.log 2>/dev/null | grep -i "reading netlist" ; ls verification/lvs/harness_gf180_cm_io__asig_in.magic.lvs/ | cat; grep -n "extract unique" verification/lvs/harness_gf180_cm_io__asig_in.magic.lvs/ext_*.tcl
+```
+
+</details>
+
+*[Rerun harness-view LVS, check tracked reports (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/hv; for c in gf180_cm_io__asig_in gf180_cm_io__asig_out gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out_w4_4; do NOTOPPORTS=0 bash scripts/lvs_magic.sh harness/gf180_cm_io/gds/$c.gds $c harness/gf180_cm_io/spice/gf180_cm_io.spice $c verification/lvs/harness_$c.magic.lvs 2>&1 | tail -1 | sed 's| (/home.*||'; done | tee $S/harness_lvs.txt; git -C /home/user/gf180_cm_ip__single2diff2single status --short | grep -v "harness/gf180_cm_io/" | cat; git -C /home/user/gf180_cm_ip__single2diff2single diff --stat -- macros/gf180_cm_io/verification | cat
+```
+
+</details>
+
+The harness-view LVS matches for all four pads, and the tracked reports are byte-identical. Adding a note to `harness/README.md`, then committing:
+
+*[Note in harness README; commit and push views (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p = "harness/README.md"; s = open(p).read()
+old = "## Checks (2026-12-01)"
+assert old in s
+s = s.replace(old, """Regenerated 2026-12-03 from `migration` `a1e5727e`, after the orphaned digital-pin 36/10 boxes were removed from the
+pad layouts (`36276de7`, `docs/ROOM_AND_LAYERS.md` section 9). Flat XOR against the previous views: only 36/10 differs,
+3 boxes (1.305 um2) per input pad and 8 (2.934 um2) per output pad, all removed; labels identical. The top cells' `.mag`
+files lose those Metal2 rectangles, and the core-pin port indices shift down by 3 or 8; the number of ports is unchanged.
+The LEF Metal2 obstructions at the core edge now end at y 348.39 (before: 349.85 / 349.76). Base cells, replica block,
+spice and verilog are unchanged. Magic round trip identical; LVS (plain extraction) match, reports unchanged.
+
+""" + old, 1)
+open(p, "w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180_cm_io/harness && git status --short | cat && git commit -q -m "macros/gf180_cm_io/harness: views regenerated without the orphaned 36/10 pin boxes
+
+make_harness_views.py from migration a1e5727e (after 36276de7). Flat XOR old vs new per cell: only
+36/10, 3 boxes (1.305 um2) per input pad, 8 (2.934 um2) per output pad, all removed; labels identical.
+Top-cell .mag: the Metal2 rects of those boxes gone, core-pin port indices shifted (count unchanged);
+LEF: Metal2 OBS at the core edge ends at y 348.39 instead of 349.85 / 349.76. Base cells, replica
+block, spice, verilog unchanged. Magic round trip identical; LVS (plain) match, reports unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1; git log --oneline -1 | cat
 ```
 
 </details>

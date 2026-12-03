@@ -175,3 +175,9 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   MATCH, tracked reports byte-identical (`lvs_all.txt`). Harness views (h-harness) and l2's `_wr4_4` not touched.
   Pushed `36276de7`, reported.
 - 3 Dec 05:51 Coordinator: `36276de7` accepted and merged (migration `60643a0c`); its rerun XOR 0 against the commit, only the 3 / 8 boxes against migration. No further action.
+- 3 Dec 09:49 Coordinator: harness views (`harness/gf180_cm_io`, my `make_harness_views.py`) still carried the orphan
+  boxes (h-harness's finding). Fast-forwarded my branch to migration `a1e5727e`, regenerated. XOR old vs new per cell:
+  only 36/10, 3 boxes (1.305 um2) per input pad, 8 (2.934 um2) per output pad, removed; labels identical; LEF Metal2 OBS
+  strips at the core edge now end at 348.39; mag: box rects gone, core-pin port indices shifted (count unchanged);
+  base cells, replica block, spice, verilog byte-identical; round trip identical; harness LVS (plain) MATCH, reports
+  unchanged (`outputs/harness_regen/`). Pushed `aaab30c9`, reported.

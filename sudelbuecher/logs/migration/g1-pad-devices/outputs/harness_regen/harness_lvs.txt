@@ -1,0 +1,4 @@
+LVS gf180_cm_io__asig_in vs gf180_cm_io__asig_in: MATCH
+LVS gf180_cm_io__asig_out vs gf180_cm_io__asig_out: MATCH
+LVS gf180_cm_io__asig_in_w4_4 vs gf180_cm_io__asig_in_w4_4: MATCH
+LVS gf180_cm_io__asig_out_w4_4 vs gf180_cm_io__asig_out_w4_4: MATCH
