@@ -10,3 +10,4 @@ Metal1 blue, Via1 yellow, Metal2 pink, PR_bndry white.
 | --- | --- | --- | --- | --- | --- | --- |
 | `bg_npair_slot` | 39.04 x 33.31 (vertical stack) | 37.20 x 18.24 | 1 line `g`, L 10: * NA NB NB NA * | vss/vss/vss W 40 -> D = S = vss, G = g, W 10 | 4 / 4 PASS | PASS |
 | `oa_triode_slot` | 113.62 x 7.53 | 13.20 x 24.16 | 1 line `vbr`, L 17.5: * MCS MCL MCL MCS * | vbr/vbr/vbr W 2 -> D = S = vss, G = vbr, W 2 | 4 / 4 PASS | PASS |
+| `oa_npair_slot` | 93.38 x 12.43 | 66.74 x 25.46 | 3 lines `vnc`, L 2: * ABAABAABA * each (A M10, B M11), up/down/up | vres/vnc/vres W 10 -> D = S = vss, G = vnc, W 30 | 4 / 4 PASS | PASS |
