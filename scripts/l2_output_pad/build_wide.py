@@ -135,7 +135,7 @@ B.PLACE = [
     ("Xlsn", "d2s_lsn", 77.6, 329.0, 0, dict(net1="ls_net1", in_p="ls_inn", s1n="ls_s1n", in_n="ls_inp",
                                               s2n="ls_s2n", out="en_b", vss=DS)),
     ("Xlsp", "d2s_lsp", 93.8, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_b", vdd=DV)),
-    ("Xiep", "d2s_iep", 87.81, 254.5, 0, dict(en_hv="en_hv", en_b="en_b", vdd=DV)),
+    ("Xiep", "d2s_iep", 106.2, 160.0, 90, dict(en_hv="en_hv", en_b="en_b", vdd=DV)),   # right of d2s_ptails2, off the bus ends
     ("Xinv1", "std_inv_2", 109.8, 339.9, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
     ("Xinv2", "std_inv_2", 109.8, 334.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
 ]
