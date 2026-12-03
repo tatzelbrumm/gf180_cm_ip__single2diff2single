@@ -175,6 +175,15 @@ This session adds no devices. The numbers are those of the sessions that own the
 
 ## Open problems
 
+- **`docs/OPERATING_LIMITS.md` is not updated [O].** Left at `migration`'s content (coordinator, 2026-12-03; my 1 Dec
+  rewrite is in `b288e392`). An update to `migration` `912d235b` needs: the slot and pads as layouts (rebuilt `slot_16`
+  of l2-slot `3f5dbfdc`, no art), the input pad split (75 um pad part `gf180mcu_IOPadSingle2Diff` + `s2d_slot`), the
+  output pad still 155 um (`absorb=4`, which Tim's harness does not take: owner's decision pending), the merged
+  test-deck results, and the open items with their status marks.
+- **`macros/gf180_cm_io/harness/gf180_cm_io/` (g1-pad-devices' views) is stale [V]:** regenerated with its own script on
+  `912d235b` it differs only on 36/10 (the orphan boxes removed at the source in `36276de7`; XOR 1.31 um2 per input pad,
+  2.93 um2 per output pad, labels identical). Not mine to change (`outputs/pins_wrapper_912d235b/`).
+
 - **The gutted pads do not pass the harness's pad-frame LVS at cell level.** Inside a gutted pad the DVDD bands (4
   pieces in `asig_in`), DVSS (3) and VDD (2) are no longer joined; the PDK pads join them inside. At the top they join
   through the neighbouring pads, so the frame result equals the baseline, but a harness owner reading

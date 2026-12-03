@@ -20,9 +20,7 @@ From macros/gf180_cm_io/layout/<cell>.gds.gz:
            netlist/schematic/<cell>.spice inline (PAD -> pad), the core pins unconnected.
   verilog  one module per pad with the port directions as seen from the pad (read by scripts/parse_config.py).
 
-usage: PDK_ROOT=... PDK=gf180mcuD python3 -I make_harness_views.py [--pins <pins.json>] <outdir> [<rtdir>]
-       --pins: core-side pin lists other than CELLS below, {"<cell>": [["pin", "input|output|inout"], ...]}
-       (pin-list variants, e.g. harness/variants/split/pins.json; added by h-harness)
+usage: PDK_ROOT=... PDK=gf180mcuD python3 -I make_harness_views.py <outdir> [<rtdir>]
        (e.g. macros/gf180_cm_io/harness/gf180_cm_io; rtdir default <outdir>/../roundtrip, not for the repository)
 """
 import os
@@ -187,15 +185,8 @@ def write_spice_verilog(out):
 
 
 def main():
-    args = sys.argv[1:]
-    if args[:1] == ["--pins"]:
-        import json
-        pins = json.load(open(args[1]))
-        CELLS.clear()
-        CELLS.update({c: [tuple(p) for p in v] for c, v in pins.items() if not c.startswith("_")})
-        args = args[2:]
-    out = os.path.abspath(args[0])
-    rtdir = os.path.abspath(args[1]) if len(args) > 1 else os.path.join(out, "..", "roundtrip")
+    out = os.path.abspath(sys.argv[1])
+    rtdir = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(out, "..", "roundtrip")
     os.makedirs(rtdir, exist_ok=True)
     for cell, pins in CELLS.items():
         print("gds", write_gds(cell, pins, out))
