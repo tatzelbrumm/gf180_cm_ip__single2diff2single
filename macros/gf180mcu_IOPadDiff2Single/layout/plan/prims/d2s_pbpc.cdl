@@ -1,0 +1,4 @@
+* d2s_pbpc: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_pbpc vbpc vdd
+MXBPC vbpc vbpc vdd vdd pfet_06v0 W=1u L=4u nf=1
+.ends
