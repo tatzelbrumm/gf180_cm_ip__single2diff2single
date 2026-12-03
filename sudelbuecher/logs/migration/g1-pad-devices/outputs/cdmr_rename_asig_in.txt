@@ -1,0 +1,19 @@
+same     pmos_6p0_esd_40
+same     3LM_METAL_RAIL
+same     GR_NMOS_4T
+same     nmos_4T_metal_stack
+same     comp018green_out_drv_nleg_4T
+same     PMOS_4T_metal_stack
+same     comp018green_out_drv_pleg_4T_X
+same     comp018green_out_drv_pleg_4T_Y
+same     4LM_METAL_RAIL
+same     comp018green_out_paddrv_4T_NMOS_GROUP
+same     comp018green_out_paddrv_4T_PMOS_GROUP
+same     5LM_METAL_RAIL
+same     Bondpad_5LM
+same     comp018green_esd_cdm
+same     comp018green_out_paddrv_16T
+same     5LM_METAL_RAIL_PAD_60
+renamed  gf180_cm_io__asig_in_base -> gf180_cm_io__asig_in_base_cdmr  (shapes 34/0 12, 35/0 174, 36/0 22, 38/0 60; instances)
+renamed  gf180_cm_io__asig_in -> gf180_cm_io__asig_in_cdmr  (shapes 36/10 2; instances)
+RENAMED 2: gf180_cm_io__asig_in_base, gf180_cm_io__asig_in; top gf180_cm_io__asig_in_cdmr; written layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz
