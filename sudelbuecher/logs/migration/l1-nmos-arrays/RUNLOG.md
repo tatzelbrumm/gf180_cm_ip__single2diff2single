@@ -428,3 +428,21 @@ l2-input-pad and l2-output-pad.
 Slip: one edit script ran in an unquoted heredoc, so the shell tried to run the backtick-quoted names as commands
 (all failed with "not found"). I checked the diffs: the documents were right, and the one missed edit (doc
 generator) was redone with a quoted heredoc.
+
+## 2026-12-03, about 02:09 to 02:25: new cell nmirror_tree_rb
+
+Coordinator, owner decision 3: SF is separate from NI. New cell `nmirror_tree_rb` for the `bias_tree_rb` sheet,
+from g2-slot 11839d6e (`pad_ref_rb.spice`), all on gate `ni`:
+- NI: d = g = `ni`, 6/6 nf 5;
+- NBP: d `vbp`, 2.4/6 nf 2;
+- MDTN6: D = S = `vss`, 2/6;
+- MDTN7: D = S = `vss`, 2.4/6.
+SF is l2-slot's single transistor.
+
+Layout:
+- One gate line `ni`, L 6: MDTN7 MDTN6 NI NI NBP NI NBP NI NI MDTN6 MDTN7.
+- Islands 1.2 / 1.0 um; NI and NBP centred exactly.
+- Compact settings, one-row ring: 20.28 x 10.53 um, 214 um2 (`nmirror_rb_slot` with SF: 266 um2).
+
+All checks and the negative test pass (6a567e6a); lu_check LU.3 1.97 um, LU.7 7.4 %. MDTN6 and MDTN7 merge in
+LVS (same terminals). `nmirror_rb_slot` is retired once the coordinator accepts.
