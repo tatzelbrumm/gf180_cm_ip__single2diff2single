@@ -18,6 +18,13 @@ Checks (common rules section 2, "Slot layout under the art"; task H item 1):
   papst_m3   Metal3 of circuit blocks inside the papst_text box (allowed, "if possible none": reported, WARN)
   aloisius   no block shape on any layer inside the aloisius_art box
   upper      Metal4 / Metal5 of role "circuit" blocks outside the box (guideline: WARN)
+  shield     Metal4 of slot_16 (flattened) inside the papst_text box: reported only
+
+Absent art (owner, 2026-12-03: "ignore the art and its shield for now; I'll add them back in the end if there is
+space"): a piece of art missing from BOTH the slot and the source is reported "SKIP ... absent, not checked", and so
+are the checks tied to it (papst_m45, papst_m3 and shield to papst_text; aloisius to aloisius_art); "upper" then counts
+Metal4 / Metal5 of circuit blocks anywhere. Art in only one of slot and source is still a FAIL. When the art is
+present, every check is as before.
 """
 import json
 import sys
@@ -114,10 +121,10 @@ def xor_layouts(la, ca, lb, cb):
 def check(slot_gds, src_gds, blocks, wrapper_gds=None):
     lines, ok = [], True
 
-    def rec(name, passed, detail, warn=False):
+    def rec(name, passed, detail, warn=False, skip=False):
         nonlocal ok
-        tag = "PASS" if passed else ("WARN" if warn else "FAIL")
-        if not passed and not warn:
+        tag = "SKIP" if skip else "PASS" if passed else ("WARN" if warn else "FAIL")
+        if not passed and not warn and not skip:
             ok = False
         lines.append(f"CHECK {name:<10} {tag}  {detail}")
 
@@ -160,9 +167,14 @@ def check(slot_gds, src_gds, blocks, wrapper_gds=None):
     # art
     art_detail = []
     art_ok = True
+    present = {}
     for name in ART:
         ia = [i.dcplx_trans for i in top.each_inst() if i.cell.name == name]
         ib = [i.dcplx_trans for i in stop.each_inst() if i.cell.name == name]
+        present[name] = bool(ia)
+        if not ia and not ib:
+            art_detail.append(f"{name}: absent, not checked")
+            continue
         if len(ia) != 1 or [str(t) for t in ia] != [str(t) for t in ib]:
             art_ok = False
             art_detail.append(f"{name}: instances {ia} vs source {ib}")
@@ -172,7 +184,15 @@ def check(slot_gds, src_gds, blocks, wrapper_gds=None):
         if d or not same_txt:
             art_ok = False
         art_detail.append(f"{name} at {ia[0].disp}: XOR {d or 0}, texts {'same' if same_txt else 'DIFFER'}")
-    rec("art", art_ok, "; ".join(art_detail))
+    rec("art", art_ok, "; ".join(art_detail), skip=art_ok and not any(present.values()))
+    if present["papst_text"]:
+        li = lay.find_layer(*L["metal4"])
+        m4 = (db.Region(top.begin_shapes_rec(li)) & db.Region(dbox(lay, PAPST_BOX))) if li is not None else db.Region()
+        m4a = m4.area() * lay.dbu * lay.dbu
+        rec("shield", True, f"Metal4 of slot_16 in the papst_text box: {m4a:.2f} um2" +
+            ("" if m4a else " (shield absent, not checked)"), skip=not m4a)
+    else:
+        rec("shield", True, "papst_text absent: shield not checked", skip=True)
 
     # source preserved: remove block instances from a copy
     src_cells = {i.cell.name for i in stop.each_inst()}
@@ -196,8 +216,9 @@ def check(slot_gds, src_gds, blocks, wrapper_gds=None):
     role_of = {b["cell"]: b.get("role", "circuit") for b in blocks}
     lm = layer_map(lay)
     outline = db.Region(dbox(lay, (0, 0, SLOT_W, SLOT_H)))
-    papst = db.Region(dbox(lay, PAPST_BOX))
-    alois = db.Region(dbox(lay, ALOIS_BOX))
+    # an absent piece of art has no box: nothing lies inside it
+    papst = db.Region(dbox(lay, PAPST_BOX)) if present["papst_text"] else db.Region()
+    alois = db.Region(dbox(lay, ALOIS_BOX)) if present["aloisius_art"] else db.Region()
     per_role = {}
     for inst in top.each_inst():
         if inst.cell.name in src_cells:
@@ -215,7 +236,11 @@ def check(slot_gds, src_gds, blocks, wrapper_gds=None):
             per_role[role][k] += r
     if not per_role:
         for n in ("inside", "papst_m45", "papst_m3", "aloisius", "upper"):
-            rec(n, True, "no blocks")
+            if (n in ("papst_m45", "papst_m3") and not present["papst_text"]) or \
+                    (n == "aloisius" and not present["aloisius_art"]):
+                rec(n, True, "no blocks; art absent, not checked", skip=True)
+            else:
+                rec(n, True, "no blocks")
         return {"ok": ok, "lines": lines}
     out_area, alois_area = {}, {}
     m45, m4_nonshield, m3, upper = {}, {}, {}, {}
@@ -241,12 +266,20 @@ def check(slot_gds, src_gds, blocks, wrapper_gds=None):
                 if not o.is_empty():
                     upper[key] = o.area() * a2
     rec("inside", not out_area, f"block area outside the slot outline (um2): {out_area or 0}")
-    rec("papst_m45", not m45 and not m4_nonshield,
-        f"Metal5/Via4 of blocks in the papst_text box: {m45 or 0}; Metal4/Via3 of non-shield blocks there: "
-        f"{m4_nonshield or 0}")
-    rec("papst_m3", not m3, f"Metal3 of circuit blocks in the papst_text box (um2): {m3 or 0}", warn=True)
-    rec("aloisius", not alois_area, f"block area in the aloisius_art box (um2): {alois_area or 0}")
-    rec("upper", not upper, f"Metal4/Metal5 of circuit blocks outside the papst_text box (um2): {upper or 0}",
+    if present["papst_text"]:
+        rec("papst_m45", not m45 and not m4_nonshield,
+            f"Metal5/Via4 of blocks in the papst_text box: {m45 or 0}; Metal4/Via3 of non-shield blocks there: "
+            f"{m4_nonshield or 0}")
+        rec("papst_m3", not m3, f"Metal3 of circuit blocks in the papst_text box (um2): {m3 or 0}", warn=True)
+    else:
+        rec("papst_m45", True, "papst_text absent, not checked", skip=True)
+        rec("papst_m3", True, "papst_text absent, not checked", skip=True)
+    if present["aloisius_art"]:
+        rec("aloisius", not alois_area, f"block area in the aloisius_art box (um2): {alois_area or 0}")
+    else:
+        rec("aloisius", True, "aloisius_art absent, not checked", skip=True)
+    rec("upper", not upper, (f"Metal4/Metal5 of circuit blocks outside the papst_text box (um2): {upper or 0}"
+        if present["papst_text"] else f"Metal4/Metal5 of circuit blocks (no papst_text box) (um2): {upper or 0}"),
         warn=True)
     return {"ok": ok, "lines": lines}
 

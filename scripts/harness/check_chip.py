@@ -2,7 +2,7 @@
 
 In a harness chip GDS (pre-fill or final): the cell slot_16 against <package dir>/final/gds/slot_16.gds (flat XOR,
 every layer), where it is placed, the two custom pads against <package dir>/pads/<pad>/<pad>.gds.gz, and the fill
-shapes (datatype 4) inside the two art boxes of slot_16."""
+shapes (datatype 4) inside the two art boxes of slot_16 (for the art present in the package's slot_16 only)."""
 import sys, klayout.db as db
 chip, pkg, tag = sys.argv[1:4]
 L = db.Layout(); L.read(chip)
@@ -47,9 +47,14 @@ for pad in sorted(d for d in os.listdir(pkg + "/pads") if os.path.isdir(f"{pkg}/
     Q = db.Layout(); Q.read(f"{pkg}/pads/{pad}/{pad}.gds.gz")
     c = find(pad)
     print(tag, pad, "cell", c.name if c else None, "XOR vs package:", xor(L, c, Q, Q.cell(pad)) if c else "MISSING")
-# fill inside the art boxes, in chip coordinates
+# fill inside the art boxes, in chip coordinates; art absent from the package's slot_16 has no box (owner,
+# 2026-12-03: the art may be left out and added back at the end)
+art_in_pkg = {i.cell.name for i in P.cell("slot_16").each_inst()}
 for p in paths:
     for name, b in (("papst_text", (232.0, 187.7, 687.25, 225.05)), ("aloisius_art", (70.0, 103.2, 207.3, 310.0))):
+        if name not in art_in_pkg:
+            print(tag, name, "absent from the package's slot_16: fill in its box not checked")
+            continue
         box = db.Region(db.DBox(*b).transformed(p).to_itype(L.dbu))
         cnt = {}
         for li in L.layer_indexes():
