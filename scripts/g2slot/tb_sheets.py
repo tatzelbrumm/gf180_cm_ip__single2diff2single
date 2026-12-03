@@ -43,12 +43,12 @@ C1 1 2 \{2.1e-3*c_length*c_width\}
 """
 
 MODE_WIN = [("default", 20, [("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)"),
-             ("d2s_in", "v(x1.s16_an_1_vinp)-v(x1.s16_an_1_vinn)"), ("vbus0", "v(analog_bus0)"),
-             ("vbus1", "v(analog_bus1)"), ("en3", "v(x1.s16_an_1_en_3v3)"), ("i5_ua", "-1e6*i(V5)")])]
+             ("d2s_in", "v(x1.xs.d2s_vinp)-v(x1.xs.d2s_vinn)"), ("vbus0", "v(analog_bus0)"),
+             ("vbus1", "v(analog_bus1)"), ("en3", "v(x1.xs.en_3v3)"), ("i5_ua", "-1e6*i(V5)")])]
 MODE_WIN = [(n, t, MODE_WIN[0][2]) for n, t in (("default", 20), ("mon", 40), ("swap", 60), ("bg_select", 80),
                                                   ("disabled", 100))]
 PUP_WIN = [(n, t, [("i5_ua", "-1e6*i(V5)"), ("i3_ua", "-1e6*i(V3)"), ("vout", "v(s16_an_1)"),
-                   ("vcm_s", "v(x1.s16_an_0_vcm)"), ("en3", "v(x1.s16_an_1_en_3v3)")])
+                   ("vcm_s", "v(x1.s16_an_0_vcm)"), ("en3", "v(x1.xs.en_3v3)")])
            for n, t in (("v5_on_v3_off", 30), ("all_on_enabled", 85), ("after_v3_drop", 125))]
 
 def _windows(wins, span=9):
