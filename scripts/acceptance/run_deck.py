@@ -5,7 +5,11 @@
 
     run_deck.py DECK.yaml [--model design|ideal|wrong] [-p PARAM ...] [-j JOBS] [--tag TAG]
 
-design  the block's own schematic (CACE netlists paths.schematic/<name>.sch as usual)
+design  the block's own schematic (CACE netlists paths.schematic/<name>.sch as usual). If the deck folder holds a
+        file design_top.txt naming another cell (or --design-top CELL is given), that cell's schematic is the DUT
+        instead: it is netlisted here exactly as CACE would (xschem -n -s -r -x -q, top_is_subckt 1, the
+        project xschemrc), its subckt is renamed to <name> (a subckt already called <name> inside it becomes
+        <name>__part) and it must have the deck's pins in the deck's order.
 <m>     models/<name>_<m>.spice next to the deck, used as the DUT netlist (no schematic needed); lines
         '*@include <repo-relative path>' in it are replaced by that file. Every deck has 'ideal' (must pass) and
         'wrong' (must fail; see the header of that file for what is wrong).
@@ -20,6 +24,7 @@ import argparse
 import datetime
 import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -47,6 +52,37 @@ def expand(path):
     return "".join(out)
 
 
+def design_netlist(ds, deckdir, work, top, name):
+    """Netlist <schematic>/<top>.sch as CACE does and rename its subckt to the deck name. Returns the file."""
+    root = os.path.normpath(os.path.join(deckdir, ds["paths"].get("root", ".")))
+    sdir = os.path.join(root, ds["paths"]["schematic"])
+    out = os.path.join(work, "design_top")
+    os.makedirs(out)
+    cmd = ["xschem", "-n", "-s", "-r", "-x", "-q", "--tcl", "set top_is_subckt 1", "-o", out, "-N", top + ".spice",
+           top + ".sch"]
+    if not os.path.isfile(os.path.join(sdir, "xschemrc")):
+        sys.exit(f"no xschemrc in {sdir}")
+    p = subprocess.run(cmd, cwd=sdir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    src = os.path.join(out, top + ".spice")
+    # like CACE: xschem's exit code is ignored (pin-direction mismatches make it non-zero); a missing netlist is fatal
+    open(os.path.join(work, "xschem_design_top.log"), "w").write(p.stdout)
+    if not os.path.isfile(src):
+        sys.exit(p.stdout[-3000:] + f"\nxschem wrote no netlist for {top}.sch")
+    txt = open(src).read()
+    if "IS MISSING" in txt:
+        sys.exit(f"{top}.sch: a symbol IS MISSING in the netlist {src}")
+    # rename on netlist lines only (the '** sch_path:' comments hold the macro folder of the same name)
+    txt = "".join(l if l.startswith("*") else re.sub(rf"\b{re.escape(name)}\b", name + "__part", l)
+                  for l in txt.splitlines(keepends=True))
+    txt = re.sub(rf"^\.subckt {re.escape(top)} ", f".subckt {name} ", txt, flags=re.M)
+    m = re.search(rf"^\.subckt {re.escape(name)} (.*)$", txt, flags=re.M)
+    if not m or m.group(1).split() != list(ds["pins"]):
+        sys.exit(f"{top}: pins {m.group(1).split() if m else None} differ from the deck's {list(ds['pins'])}")
+    dst = os.path.join(out, name + ".spice")
+    open(dst, "w").write(f"* DUT = schematic {top}.sch, subckt renamed to {name} by run_deck.py\n" + txt)
+    return dst
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("deck")
@@ -54,6 +90,8 @@ def main():
     ap.add_argument("-p", "--parameter", nargs="+", default=None)
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--tag", default=None, help="suffix for the results folder")
+    ap.add_argument("--design-top", default=None, help="with --model design: netlist this cell's schematic as the DUT "
+                    "(default: the name in design_top.txt next to the deck, else the deck name)")
     ap.add_argument("--plot", action="store_true", help="let CACE plot (its plotting crashes in CACE 2.11 on some decks)")
     a = ap.parse_args()
 
@@ -68,8 +106,19 @@ def main():
     os.makedirs(work)
 
     run_yaml = deck
-    if a.model != "design":
-        model = os.path.join(deckdir, "models", f"{name}_{a.model}.spice")
+    top = None
+    if a.model == "design":
+        top = a.design_top
+        dt = os.path.join(deckdir, "design_top.txt")
+        if top is None and os.path.isfile(dt):
+            top = open(dt).read().split()[0]
+        if top == name:
+            top = None
+    if a.model != "design" or top:
+        if top:
+            model = design_netlist(ds, deckdir, work, top, name)
+        else:
+            model = os.path.join(deckdir, "models", f"{name}_{a.model}.spice")
         if not os.path.isfile(model):
             sys.exit(f"no model {model}")
         # DUT = the model: CACE takes <netlist>/schematic/<name>.spice; with no schematic it accepts the
@@ -97,7 +146,7 @@ def main():
         # condition defaults that belong to the models, not to the design (e.g. probe vectors of the output
         # stage): models/model_conditions.yaml, {condition: typical value}
         mc = os.path.join(deckdir, "models", "model_conditions.yaml")
-        if os.path.isfile(mc):
+        if not top and os.path.isfile(mc):
             for c, v in (yaml.safe_load(open(mc)) or {}).items():
                 ds["default_conditions"].setdefault(c, {})["typical"] = v
         # and per model: models/<name>_<model>.conditions.yaml (applied after the shared file)
@@ -142,9 +191,12 @@ def main():
     rel_deck = os.path.relpath(deck, os.path.join(HERE, "..", ".."))
     with open(os.path.join(out, "COMMAND.txt"), "w") as f:
         f.write(f"python3 scripts/acceptance/run_deck.py {rel_deck} --model {a.model}"
+                + (f" --design-top {a.design_top}" if a.design_top else "")
                 + (f" --tag {a.tag}" if a.tag else "")
                 + (" -p " + " ".join(a.parameter) if a.parameter else "") + "\n")
         f.write(f"started {t0.isoformat(timespec='seconds')}, CACE exit code {p.returncode}\n")
+        if top:
+            f.write(f"DUT: schematic {top}.sch (netlist renamed to {name}), see run_deck.py --design-top\n")
     if not summaries:
         print(log[-4000:])
         sys.exit("no summary.md written")
