@@ -878,3 +878,16 @@ to `results/slot_modes_split/ramp_glitch_split.txt` / `.json`. All 20 end off (v
 latch-ups are gone, not counted as a fix (only the en_3v3 load changed; keeper question open). New coupling during the
 1 us ramp from s2d_slot's PMOS capacitances: en_3v3 0.24-0.33 V, vcm 0.13-0.32 V, outp up to 0.63 V, peak I5 39-87 uA.
 **ACCEPTED, merged** (fdc8552d). devv b9433f86 (blind spot fix) pending its rerun.
+
+## R1..R4 body fix (owner 5d7b49dd) and g1-test-decks 0fd0d8cb (deck on the drawn sheets), 2026-12-03 11:30 UTC
+
+Owner decision 11:10: R1..R4 (ppolyf_u, PAD - ana) bodies on DVDD; sheet fixed by the owner (5d7b49dd, merged with
+c82b18e0). xschem netlist of gf180_cm_io__asig_in.sch: only XR1..XR4 change, net1..net4 -> DVDD (vs e218eb73); equal to
+macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice and _magic.spice. The owner's oa_core_pd.sch hand edits
+(ca61c82d) were lost in c82b18e0 and are worked in by dba1ba5d (three-way merge; netlist identical to migration).
+
+g1-test-decks, clean worktree @ 0fd0d8cb: `run_deck.py ... --model design --tag cocheck -j 4 -p <17 parameter sets>`
+(3 min 51 s): all 17 parameter tables identical to results/design/, summary table identical: 77 pass / 6 fail / 0 error.
+Removed (g1-test-decks' files): models *_sysbodytie.spice, *_presplitbodytie.spice and their results (last at dba1ba5d).
+Changes only in g1-test-decks' folders. **ACCEPTED, merged** (a3508bbd). l2-input-pad to switch its rerun commands
+(results/sysbodytie_mc, sysbodytie_typ17, SPLIT_DECK.md) to --model design.
