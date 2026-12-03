@@ -94,7 +94,17 @@ These are properties of the circuits; a layout primitive does not change them ex
   each has one closed n+ tap ring, COMP 0.36 um wide on all four sides (contact 0.22 + 2 x 0.07), one contact row,
   and no second ring (no COMP outside the n-well). Nothing to remove; areas unchanged (3292 um2, 248 um2). The
   1.01 um between ring and outline is the outline convention (n-well 0.16 over the ring + 0.85 to the edge), not a
-  ring. The PDK KLayout deck has no latch-up tap-distance rule (GR.* apply to the die's GUARD_RING_MK only).
+  ring. The latch-up rules are not in the KLayout deck but in the GF180MCU design manual, section 14.3.1; checked
+  with `l2-slot`'s `scripts/l2_slot/lu_check.py` (`claude/l2-slot` bf1f9e2e):
+
+  | cell | LU.4: PMOS diffusion to n-well tap, max (MV <= 15 um) | LU.7 (guideline): tap contact area / gate area >= 3 % |
+  | --- | --- | --- |
+  | `pmos_oa_mirror` | 9.80 um, ok | **2.3 %** (584 contacts, 28.3 um2, over 1248 um2 of gate) |
+  | `pmos_oa_cascodes` | 3.88 um, ok | 8.0 %, ok |
+
+  LU.3 does not apply (no NMOS). The mirror misses the LU.7 guideline (a guideline, not a rule): 190 more tap contacts
+  would reach 3 %, e.g. a second contact row on one long side of its ring (+245 contacts, 3.2 %, +0.50 um height).
+  Not changed: left to the owner / coordinator, since it widens the ring the owner's note wants single.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.
