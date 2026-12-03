@@ -403,3 +403,12 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - STATUS decision point 12:00 written (ffecbeec): both pads DRC/LVS clean, no gutted fallback.
 - Split the output pad "for now" (11:45): l2-output-pad proposal and l2-slot position due 13:30; g2-output-pad, g1-test-decks, h-harness told.
 - Found: l1-logic-macros' lvlshift_up characterization of 2 Dec 13:15 never accepted; rerun running.
+
+### 2026-12-03 11:20 - 11:35 UTC (by commit times; the owner times quoted above are as given in chat)
+
+- l2-slot 618f9d01 (slot_16 re-routed): rerun clean, merged 7370af22, record a143794d.
+- l1-logic-macros e67fee05 (lvlshift_up characterization, unreviewed since 2 Dec): rerun identical, merged 0678f878, record c5d5048e. Apology sent to the session.
+- Frame crossings: owner "in case of conflict, replace existing frames with yours". g2-slot 1f80aa66: my check 0 crossings, idempotent, check_sheets 0.
+- g2-slot devv with the fixed devv.py: ff -40 (my rerun started 11:31 in acc_dv) and ss 125 (281261bb, 555 devices, none above its supply). Old devv files marked SUPERSEDED. SUMMARY line on the sequencing rule (6fe2325d).
+- Merge of g2-slot (frames + devv) held until my ff -40 rerun matches.
+- Next: 13:30 output pad split proposal (l2-output-pad), l2-slot position.
