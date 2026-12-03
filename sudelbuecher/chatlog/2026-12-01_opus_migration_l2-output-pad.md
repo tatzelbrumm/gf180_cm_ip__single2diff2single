@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 13:23; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 14:26; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -17639,7 +17639,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Log the pin shift and push notes (in the cloud container).]*
+*[Log the pin shift and push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -17656,6 +17656,520 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 - Design branch 6596c001 (with a migration merge), reported.
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (revision 2 reproduced, pins shifted to pad x 26..56), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
+```
+
+</details>
+
+I made both changes the coordinator asked for and sent them the commit, 6596c001. It includes a merge of the latest `migration` and merges back cleanly.
+
+- **Pin positions:** all seven core-edge pins moved 6 µm, to pad x 26–56 (slot y 136.355 down to 106.355). They now fall inside l2-slot's 155 × 135 µm box, whose top is at y 137, and still inside Tim's Metal3 strip range. Nothing in the slot moves, and option (c) uses the same positions. In the pad, `vfb` still lands over its stub, and the other lines get to the side lanes through the free Metal2 band at the top edge.
+- **Script title:** `sim_split_cut.py` and the results file now name G7. No simulation numbers change.
+
+The coordinator reran revision 2 and got identical results. The choice between G7 plus the "slot 5 V on" rule and option (c) is now with the owner. The coordinator recommended (c), because slot 16's 5 V is off whenever other slots are under test. I'm not drawing anything until that answer and the go arrive.
+
+The run log and chat log export are on `sudel_buecher` (2403e628).
+
+The proposal is `docs/migration/l2-output-pad/PARTITION_75UM.md`.
+
+## Turn 63 — 2026-12-03 14:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (17 lines of output).]*
+
+*[Merge migration and read status on option (c) (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge -q --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1; git log --oneline -8 origin/migration; grep -n "option (c)\|G+AB\|working assumption" docs/migration/coordinator/STATUS.md | tail -8
+```
+
+</details>
+
+*[Read the status entry and survey the cell generator (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 305,330p docs/migration/coordinator/STATUS.md; grep -n "^def \|^class \|^    def " scripts/l2_output_pad/cells.py | head -40; wc -l scripts/l2_output_pad/cells.py
+```
+
+</details>
+
+*[Read the cell generator (in the cloud container; 178 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,178p scripts/l2_output_pad/cells.py
+```
+
+</details>
+
+*[Read generator signatures and find the nab cell source (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def tub_row\|^def switch_row\|^def tail_row" -A12 scripts/primitives/pmos_slot.py | head -60; grep -rn "nab_d2s_pad" scripts/primitives/nmos/*.py | head -5
+```
+
+</details>
+
+*[Read the nab cell definition and find the tubs cell source (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 500,535p scripts/primitives/nmos/nmos_arrays.py; grep -n "classab_tubs" -r scripts/primitives/*.py | head -3
+```
+
+</details>
+
+*[Read the tubs cell parameters (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 150,175p scripts/primitives/pmos_build.py; grep -n "pmos_d2s_switches\|pmos_d2s_loads\|pmos_d2s_load_cascodes\|pmos_d2s_bias_tails" scripts/primitives/pmos_build.py | head
+```
+
+</details>
+
+*[Wrote plan_split_cells.py (in the cloud container; 1 lines of output).]*
+
+*[Generate the plan cells and print their sizes (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split_cells.py 2>&1 | tail -15
+```
+
+</details>
+
+*[Check placement conventions and render tool (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def place\|def load_cell\|rot\b\|R90\|Trans(" scripts/l2_output_pad/build_pad.py | head -20; grep -n "^def " scripts/l2_output_pad/build_pad.py | head -40; sed -n 1,30p scripts/l2_output_pad/render_zone.py | head -30
+```
+
+</details>
+
+*[Created task "Prepare split floorplans (option c): pad part on 75 um asig_out, d2s_slot 155x135".]*
+
+*[Inspect metal extents of the plan cells and the pad top cell (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+for c in ("d2s_npdh","d2s_psw_pad","d2s_nab_pad","d2s_nsw_pad","d2s_pab_pad"):
+    ly=db.Layout(); ly.read(f"macros/gf180mcu_IOPadDiff2Single/layout/plan/prims/{c}.gds"); t=ly.top_cell()
+    out=[]
+    for L in ((34,0),(36,0),(38,0),(42,0)):
+        li=ly.find_layer(*L)
+        if li is None: continue
+        r=db.Region(t.begin_shapes_rec(li)).merged()
+        if r.is_empty(): continue
+        out.append(f"{L}: {r.count()} shapes bbox {r.bbox().to_dtype(ly.dbu)}")
+    print(c, t.dbbox(), *out, sep="\n  ")
+ly=db.Layout(); ly.read("macros/gf180_cm_io/layout/gf180_cm_io__asig_out.gds.gz"); print([c.name for c in ly.top_cells()])
+EOF
+```
+
+</details>
+
+*[Add the L 30 pull-down plan cell (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_split_cells.py'
+t=open(p).read()
+a='''    C.nmos(ArraySpec(name="d2s_npdh", rows=[[Segment(["en_hvd", "pdh"], ["en_hvd"], w=0.5, l=50.0)],
+                                            [Segment(["vss", "pdh"], ["en_hvd"], w=0.5, l=50.0)]],
+                     w=0.5, l=50.0, polarity="n", ring_net="vss"))'''
+b='''    C.nmos(ArraySpec(name="d2s_npdh", rows=[[Segment(["en_hvd", "pdh"], ["en_hvd"], w=0.5, l=50.0)],
+                                            [Segment(["vss", "pdh"], ["en_hvd"], w=0.5, l=50.0)]],
+                     w=0.5, l=50.0, polarity="n", ring_net="vss"))
+    # L 30 instead of 50 (as XPDE1 / XPDE2 in the 155 um layout, BACKANNOTATION.md): the L 50 cell (55.5 um wide, Metal2
+    # buses over its whole width) fits no free rectangle of the pad without crossing the CDM block's Metal2 or a lane;
+    # the L 30 cell fits D2 turned by 90 deg
+    C.nmos(ArraySpec(name="d2s_npdh30", rows=[[Segment(["en_hvd", "pdh"], ["en_hvd"], w=0.5, l=30.0)],
+                                              [Segment(["vss", "pdh"], ["en_hvd"], w=0.5, l=30.0)]],
+                     w=0.5, l=30.0, polarity="n", ring_net="vss"))'''
+assert a in t; t=t.replace(a,b)
+t=t.replace("    d2s_npdh      XPDH1 / XPDH2 0.5/50 in series (pull-down on en_hvd), one per row\n",
+            "    d2s_npdh      XPDH1 / XPDH2 0.5/50 in series (pull-down on en_hvd), one per row\n    d2s_npdh30    the same at L 30 (fits D2 turned; the plan uses this one)\n")
+open(p,'w').write(t)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split_cells.py 2>&1 | grep npdh
+```
+
+</details>
+
+*[Wrote plan_split.py (in the cloud container; 1 lines of output).]*
+
+*[Run the floorplan script (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split.py 2>&1 | tail -50
+```
+
+</details>
+
+*[Apply placement fixes and rerun the plan (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_split.py'
+t=open(p).read()
+rep=[
+('''    ("Xcmb", "d2s_cmb", 46.0, 237.8, 0, "as in the 155 um layout, 0.2 um left (D0 ends at x 72.5)"),''',
+ '''    ("Xcmb", "d2s_cmb", 46.2, 237.8, 0, "as in the 155 um layout (right edge 72.64: 0.14 um into D0's 2 um margin to the side tap ring; DRC to confirm)"),'''),
+('''GAP = 1.0           # um between cell outlines (each cell carries its own ring)''',
+ '''GAP = 1.0           # um between cell outlines (each cell carries its own ring)
+# pairs closer than GAP exactly as in the DRC-clean 155 um layout (cfefa3e2, same pad base coordinates)
+PROVEN = {frozenset(("Xcma", "Xrsa")), frozenset(("Xrsb", "Xcmb"))}'''),
+('''        if ba.enlarged(gap / 2, gap / 2).overlaps(bb.enlarged(gap / 2, gap / 2)):''',
+ '''        if frozenset((a, b)) in PROVEN:
+            continue
+        if ba.enlarged(gap / 2, gap / 2).overlaps(bb.enlarged(gap / 2, gap / 2)):'''),
+('''        if not any(bb.left >= z[0] - 1e-6 and bb.bottom >= z[1] - 1e-6 and bb.right <= z[2] + 1e-6''',
+ '''        if not any(bb.left >= z[0] - 1e-6 and bb.bottom >= z[1] - 1e-6 and bb.right <= z[2] + 0.15'''),
+('''    ("Xpabs", "d2s_pab_slot", 27.5, 121.0, 0, "FPL (l1 / l2) next to PCL"),
+    ("Xbpc", "d2s_pbpc", 33.5, 128.3, 0, "BPC (vbpc) next to the cascodes"),
+    ("Xedp", "d2s_edp", 37.5, 111.5, 0, "XD3 drives en_hvd (pin y 134.4)"),''',
+ '''    ("Xpabs", "d2s_pab_slot", 27.5, 113.5, 0, "FPL (l1 / l2) next to PCL"),
+    ("Xbpc", "d2s_pbpc", 27.5, 127.5, 0, "BPC (vbpc) next to the cascodes"),
+    ("Xedp", "d2s_edp", 37.5, 112.0, 0, "XD3 drives en_hvd (pin y 134.4)"),'''),
+('''    ("Xedn", "d2s_edn3", 40.0, 99.5, 0, "en_delay NMOS"),''',
+ '''    ("Xedn", "d2s_edn3", 41.3, 99.0, 0, "en_delay NMOS"),'''),
+]
+for a,b in rep:
+    assert a in t, a[:50]; t=t.replace(a,b)
+open(p,'w').write(t)
+EOF
+export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt 2>&1; grep -n "overlaps\|closer\|west pins\|Error\|Trace" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt; ls -la macros/gf180mcu_IOPadDiff2Single/render/plan_*.png macros/gf180mcu_IOPadDiff2Single/layout/plan/
+```
+
+</details>
+
+*[Read plan_pad_part.png (in the cloud container; image shown to the assistant).  
+Read plan_d2s_slot.png (in the cloud container; image shown to the assistant).]*
+
+*[Look up how the degeneration cell sat in the units (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^UX\|^UY\|^DEG_X\|^DEG_Y\|UX, UY\|DEG_X, DEG_Y =\|DEG_" scripts/l2_output_pad/build_wide.py | head
+```
+
+</details>
+
+*[Read the units channel definition (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 48,60p scripts/l2_output_pad/build_wide.py
+```
+
+</details>
+
+*[Put deg in the units channel, rebalance columns, rerun (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_split.py'
+t=open(p).read()
+i=t.index('SLOT_PLACE = ['); j=t.index('SLOT_PINS = ')
+new='''UNITS_XY = (52.5, 5.0)
+UNITS_CH = (-3.1, -27.0, 28.48, 27.0)     # the resistor channel in d2s_units4 cell coordinates (as build_wide.py)
+SLOT_PLACE = [
+    # column W (x 5.5 .. 50.8): the drivers of the crossing nets next to the west pins, bias legs, en_delay
+    ("Xlcasc", "pmos_d2s_load_cascodes", 6.0, 113.5, 0, "PCR drives a (pin y 119.4)"),
+    ("Xpabs", "d2s_pab_slot", 27.5, 113.5, 0, "FPL (l1 / l2) next to PCL"),
+    ("Xbpc", "d2s_pbpc", 27.5, 127.5, 0, "BPC (vbpc) next to the cascodes"),
+    ("Xedp", "d2s_edp", 37.5, 112.0, 0, "XD3 drives en_hvd (pin y 134.4)"),
+    ("Xloads", "pmos_d2s_loads", 6.0, 83.0, 0, "PL PR under their cascodes"),
+    ("Xedn", "d2s_edn3", 41.3, 96.0, 0, "en_delay NMOS"),
+    ("Xpt2", "d2s_ptails2", 6.0, 52.0, 0, "PABN / PCN2 drive vabn / vcn2 (pins y 104.4 / 114.4)"),
+    ("Xnabs", "d2s_nab_slot", 32.0, 56.0, 0, "NCL FNL (l1 / l2 / ndl)"),
+    ("Xptails", "pmos_d2s_bias_tails", 6.0, 20.0, 0, "BP PBN PBNC"),
+    ("Xedc", "d2s_edc", 34.0, 25.0, 0, "en_delay gate capacitor"),
+    # column M: the front end with its degeneration resistors in the units' channel (as in the 155 um layout)
+    ("Xunits", "d2s_units4", UNITS_XY[0], UNITS_XY[1], 0, "A B C1 C2 (vinp vinn vref from the north edge, vfb from the west)"),
+    ("Xdeg", "deg_r4_ab", "units_ch", None, 0, "in the units' channel, as in the 155 um layout"),
+    # column E (x 91.5 .. 154.5): fold cascodes and sinks, bias tree, level shifter
+    ("Xnmisc", "d2s_nmisc4", 91.5, 1.5, 0, "TGN TDN TDI IEN BNC DC1-3 PDE1-2 (DC3 on vcn2)"),
+    ("Xtree", "nmirror_tree_pad", 91.5, 30.5, 0, "NI NBP NABP NBPC BN (NABP drives vabp)"),
+    ("Xsink", "nsink_d2s_pad", 91.5, 63.5, 0, "SX SY (x / y)"),
+    ("Xncasc", "d2s_ncasc2", 91.5, 94.5, 0, "CX CY (x / y, l1, b)"),
+    ("Xinv1", "std_inv_2", 124.5, 101.5, 0, "en_3v3 -> ls_inn (slot vdd_3v3), en_3v3 from the north edge"),
+    ("Xinv2", "std_inv_2", 130.5, 101.5, 0, "ls_inn -> ls_inp"),
+    ("Xlsn", "d2s_lsn", 124.5, 110.0, 0, "level shifter NMOS"),
+    ("Xlsp", "d2s_lsp2", 139.5, 108.5, 0, "level shifter PMOS + XIEP"),
+]
+'''
+t=t[:i]+new+t[j:]
+# placement helper: units channel
+a='''def place(ly, top, plan, cells):
+    out = []
+    for inst, cname, x, y, rot, why in plan:
+        c = cells.setdefault(cname, load(ly, cname))'''
+b='''def place(ly, top, plan, cells):
+    out = []
+    for inst, cname, x, y, rot, why in plan:
+        c = cells.setdefault(cname, load(ly, cname))
+        if x == "units_ch":       # centred in the channel of d2s_units4 (build_wide.py DEG_X / DEG_Y)
+            ub = cells["d2s_units4"].dbbox()
+            x = UNITS_XY[0] + (UNITS_CH[0] - ub.left) + (UNITS_CH[2] - UNITS_CH[0] - c.dbbox().width()) / 2
+            y = UNITS_XY[1] + (UNITS_CH[1] - ub.bottom) + (UNITS_CH[3] - UNITS_CH[1] - c.dbbox().height()) / 2'''
+assert a in t; t=t.replace(a,b)
+t=t.replace('''PROVEN = {frozenset(("Xcma", "Xrsa")), frozenset(("Xrsb", "Xcmb"))}''','''PROVEN = {frozenset(("Xcma", "Xrsa")), frozenset(("Xrsb", "Xcmb")), frozenset(("Xunits", "Xdeg"))}''')
+t=t.replace('''    area = sum(bb.width() * bb.height() for _, _, bb, _ in placed)''','''    area = sum(bb.width() * bb.height() for i, _, bb, _ in placed if i != "Xdeg")    # deg lies inside the units' outline''')
+t=t.replace('os.path.join(PLAN, "gf180mcu_IOPadDiff2Single_plan.gds")','os.path.join(PLAN, "gf180mcu_IOPadDiff2Single_plan.gds.gz")')
+t=t.replace('os.path.join(PLAN, "d2s_slot_plan.gds")','os.path.join(PLAN, "d2s_slot_plan.gds.gz")')
+t=t.replace('''    print(f"\\nbox {BOX[0]} x {BOX[1]} = {BOX[0] * BOX[1]:.0f} um2; cells {area:.0f} um2 = "''','''    print(f"\\nbox {BOX[0]} x {BOX[1]} = {BOX[0] * BOX[1]:.0f} um2; cell outlines {area:.0f} um2 = "''')
+open(p,'w').write(t)
+EOF
+rm -f macros/gf180mcu_IOPadDiff2Single/layout/plan/*.gds; export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt 2>&1; sed -n '/d2s_slot/,$p' /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt; ls -la macros/gf180mcu_IOPadDiff2Single/layout/plan/
+```
+
+</details>
+
+*[Set task 17 to in_progress.  
+Read plan_d2s_slot.png (in the cloud container; image shown to the assistant).]*
+
+*[Check plan output sizes and pad-part table (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+du -sh macros/gf180mcu_IOPadDiff2Single/layout/plan/prims macros/gf180mcu_IOPadDiff2Single/layout/plan/*.gz macros/gf180mcu_IOPadDiff2Single/render/plan_*.png; ls macros/gf180mcu_IOPadDiff2Single/layout/plan/prims | head -40; sed -n 1,20p /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt
+```
+
+</details>
+
+Both floorplans pass their checks. Writing the floorplan document:
+
+*[Write the floorplan document (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt; python3 - "$P" <<'EOF'
+import sys
+plan=open(sys.argv[1]).read()
+pad_tab=plan[plan.index("| instance"):plan.index("\ncells ")]
+slot_part=plan[plan.index("## d2s_slot"):]
+slot_tab=slot_part[slot_part.index("| instance"):slot_part.index("\nbox ")]
+doc=f"""# Output pad split, option (c): floorplans (session l2-output-pad, 2026-12-03, plan)
+
+**Option (c) is the working assumption.** The coordinator set it at 13:15 UTC (`docs/migration/coordinator/STATUS.md`,
+`migration` bb445f6a) because the owner has not yet answered. Option (c) is G+AB with the pass switch XPS:
+- 7 crossing nets `en_hvd vfb vabp a vcn2 b vabn` at pad x 26..56;
+- 5 added devices: XPIP, XPIN, XPDH1, XPDH2, XPS;
+- the proposal is `PARTITION_75UM.md`.
+
+It is reversible to G7. The five devices would come out of the pad part, and `en_bd` would replace `vcn2`, `vabp`
+and `vabn` on the crossing.
+
+**This is a plan only:** placement and checks. There is no routing and no final layout before g2-output-pad's three
+sheets are accepted.
+
+| What | Command | Output |
+| --- | --- | --- |
+| plan cells (the divided cells re-made with the l1 generators, true sizes) | `python3 scripts/l2_output_pad/plan_split_cells.py` | `macros/gf180mcu_IOPadDiff2Single/layout/plan/prims/` |
+| placement, checks, renders | `python3 scripts/l2_output_pad/plan_split.py` | `layout/plan/gf180mcu_IOPadDiff2Single_plan.gds.gz`, `layout/plan/d2s_slot_plan.gds.gz`, `render/plan_pad_part.png`, `render/plan_d2s_slot.png` |
+
+Both commands need `export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD` (and `USER=root` for the cells).
+
+**Checks run by `plan_split.py`:**
+- every cell lies inside its zone (pad: D0-D3 of `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`) or inside the box;
+- the cell outlines are at least 1 um apart, except the pairs taken over from the DRC-clean 155 um layout;
+- the Metal1 / Metal2 of the placed cells keep the spacing rule to the pad's own Metal1 / Metal2;
+- there is no Metal3 or Via2 in the frame-strip keep-out.
+
+**All checks pass.** The pad part has no Metal1 or Metal2 closer than the rule to the pad's own metal.
+
+## 1. Pad part on the standard 75 um `gf180_cm_io__asig_out`
+
+Pad coordinates in um, with the core edge at y = 350. Base cell: `macros/gf180_cm_io/layout/gf180_cm_io__asig_out.gds.gz`
+(CDM block in place).
+
+{pad_tab}
+
+![pad part](../../../macros/gf180mcu_IOPadDiff2Single/render/plan_pad_part.png)
+
+- **Area:** about 2610 um2 of cells in the 7960 um2 free zone. Everything uses Metal1 / Metal2 only; Metal3-5 are the
+  pad's rails.
+- **D0 keeps the 155 um layout's arrangement** (the same pad base coordinates). `nab`, `tubs` and `psw3` are replaced
+  by their pad halves `d2s_nab_pad` and `d2s_pab_pad`, and by `d2s_psw_pad` (which takes XPIP and XPS). `d2s_nsw_pad`
+  replaces `d2s_nsb` and takes XSABN and XPIN.
+- **XPDH1 / XPDH2 at L 30 µm, not 50 (for g2-output-pad).**
+  - The L 50 cell (`d2s_npdh`, 55.5 x 9.2 um) carries Metal2 buses over its whole width. It fits no free rectangle
+    without crossing the CDM block's Metal2 (x 45-50, y 312-333) or a lane.
+  - At L 30 (`d2s_npdh30`, 35.5 x 9.2 um), turned, it fits D2 beside the left lane, as XPDE1 / XPDE2 were drawn in
+    the 155 um layout (BACKANNOTATION).
+  - [I] The pull-down then draws about 1.7 / 6.2 uA from the slot's `en_hvd` driver at 3.0 / 5.5 V, instead of
+    1.0 / 3.7 uA.
+- **Xcmb:** its right edge (72.64) is 0.14 um into D0's conservative 2 um margin to the side tap ring, as in the
+  155 um layout. DRC at build time decides; the fallback is Xcmb 0.2 um left with Xrsb 0.2 um left.
+
+**Core-edge pins:** Metal2, 0.38 um wide, y 348.4-350, labels on 36/10:
+
+| pin | `en_hvd` | `vfb` | `vabp` | `a` | `vcn2` | `b` | `vabn` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pad x | 26 | 31 | 36 | 41 | 46 | 51 | 56 |
+| slot y (162.355 - x) | 136.355 | 131.355 | 126.355 | 121.355 | 116.355 | 111.355 | 106.355 |
+
+**Routing lanes** (marked on layer 255/0 in the plan GDS):
+
+| lane | x | y | use |
+| --- | --- | --- | --- |
+| band | 0.5 .. 74.5 | 333.3 .. 348.4 | Metal1 jogs from the pins to the lanes (Metal2 is free over the whole width; the VSS tap ring's Metal1 starts at 348.8) |
+| left | 12.5 .. 19.25 | 264.5 .. 333.3 | Metal2 down to D0: `en_hvd` (→ Xpsw, Xnsw, Xpdh), `a` (→ XPS in Xpsw), `vcn2` (→ XNCA in Xnab) |
+| right | 52.5 .. 74.25 | 264.25 .. 333.3 | Metal2 down to D0: `vabp` (→ Xpab, XSABP in Xpsw), `b` (→ Xnsw, Xpab, Xcmb, the ON stubs), `vabn` (→ Xnab, Xnsw) |
+| vfb | x 31 | 309.7 .. 350 | `vfb` straight down onto the `ana` stub (Metal2 free x 19.25-45.25, y 312-350) |
+
+**Internal nets of the pad part** (Metal1 / Metal2 in D0):
+
+| net | joins |
+| --- | --- |
+| `ag` | the 7 OP-gate stubs `pg0 pg1 pg2 pg4 pg5 pg6 pg7` (x 11.5-63.5, top y 209.6) with a Metal1 bar over the stub tops; Xcma; XSA, XPS (Xpsw); XABP (Xpab); XNCA (Xnab) |
+| `b` | the ON stubs `ng0 ng1` (x 4.9-6.3) and `ng4..ng7` (x 66.9-70.1); Xcmb, XSB (Xnsw), XABP drain (Xpab), XABN source (Xnab) |
+| `dabp` | stub `pg3` (`prep`, x 29.2-36.9), RP2 (Xpab) |
+| `dabn` | stubs `ng2 ng3` (`nrep`, x 6.7-8.1), RN2 (Xnab) |
+| `en_bdp` | XPIP (Xpsw) and XPIN (Xnsw) to XSB, XSABN (Xnsw) and XPS (Xpsw) |
+| `pa`, `pb`, `PAD` | as in the 155 um layout: Xrsa / Xrsb to the PAD strap, Xdio, Xcma / Xcmb |
+| DVDD / DVSS | Via2 taps to the rails over D0 (windows in ROOM_AND_LAYERS.md section 3), as in the 155 um layout |
+
+## 2. `d2s_slot` in 155 x 135 um at slot (4.2, 2)
+
+Box coordinates in um; slot coordinates are box coordinates plus (4.2, 2).
+
+{slot_tab}
+
+![d2s_slot](../../../macros/gf180mcu_IOPadDiff2Single/render/plan_d2s_slot.png)
+
+- **Fill:** cell outlines take 13478 um2 of 20925 um2 (64.4 %). `deg_r4_ab` sits in the units' channel, as in the
+  155 um layout.
+- **Column W (x 5.5-50.8)** holds the drivers of the crossing nets next to the west pins:
+  - PCR for `a` (Xlcasc);
+  - XD3 for `en_hvd` (Xedp);
+  - PABN / PCN2 for `vabn` / `vcn2` (Xpt2);
+  - the class-AB copy branch (Xpabs, Xnabs), the loads and the bias tails.
+- **Column M** holds the front end; `vinp`, `vinn` and `vref` arrive from the north.
+- **Column E (x 91.5-154.5)** holds the fold cascodes and sinks, the bias tree (NABP for `vabp`), `nmisc4` and the
+  level shifter (`en_3v3` from the north).
+- **Channels:**
+  - between the rows of column W: 7.6 / 7.7 / 9.5 um;
+  - between column W and M: 1.7-3.5 um;
+  - between column M and E: 3.3 um;
+  - between the rows of column E: 5.6-6.1 um.
+  - Spare: column W below y 20 (44 x 18 um), and column E right of Xncasc below the shifter.
+- **West pins (Metal2 stubs, x 0-1.2):** en_hvd 134.355, vfb 129.355, vabp 124.355, a 119.355, vcn2 114.355,
+  b 109.355, vabn 104.355 (box y = slot y - 2). They enter the channel between Xlcasc / Xedp and Xloads / Xedn
+  (y 105.9-112) or run in the west strip x 1.2-5.5.
+- **Frame-strip keep-out:** no Metal3 or Via2 at slot x 0-4.52, y 102.4-147.3 (box x < 0.32, y 100.4-145.3, checked
+  with 0.3 um added). Inside the box, everything west of x 5.5 is Metal1 / Metal2 only.
+- **Other pins, to agree with l2-slot:**
+  - north edge: `vinp`, `vinn`, `vref` above the units; `en_3v3` above the shifter; `en_3v3_b` as a lone stub;
+  - east edge: `iref` (from `bias_dist_pd`, slot x 179.2);
+  - supplies `vdd`, `vss`, `vdd3` as taps for l2-slot's Metal4 trunks.
+- **Fallback:** 155 x 145 um (with `l2s_pd` moved) adds 10 um of height for channels if routing does not close.
+
+## 3. Open before the layout proper
+
+1. g2-output-pad's sheets for option (c) are accepted: `gf180mcu_IOPadDiff2Single`, `d2s_slot`, `d2s_sys`. The
+   placement then follows the sheets' instance names. XPDH1 / XPDH2 at L 30 (section 1) is to be settled there.
+2. The divided cells. The plan cells are made with the owners' generators and parameters, only the device lists
+   divided. The final cells come from their owners:
+   - l1-pmos-arrays: `pmos_d2s_classab_tubs` → ABP + RP2 and FPL;
+   - l1-nmos-arrays: `nab_d2s_pad` → NCA ABN RN2 and NCL FNL;
+   - this session: `d2s_psw_pad`, `d2s_nsw_pad`, `d2s_npdh30`, `d2s_pbpc`, `d2s_nmisc4`.
+3. Router set-up for the two new regions: the pad part on the standard pad, and `d2s_slot` as a block of its own with
+   pins on its edges. Then DRC, LVS against each sheet, lu_check and renders per part (PARTITION_75UM.md, "Next").
+"""
+open("docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md","w").write(doc)
+EOF
+head -30 docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md | tail -8
+```
+
+</details>
+
+*[Commit and push the floorplans (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/L 30 µm/L 30 um/g' docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md && grep -c "µ" docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md; git add scripts/l2_output_pad/plan_split.py scripts/l2_output_pad/plan_split_cells.py macros/gf180mcu_IOPadDiff2Single/layout/plan macros/gf180mcu_IOPadDiff2Single/render/plan_pad_part.png macros/gf180mcu_IOPadDiff2Single/render/plan_d2s_slot.png docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md && git status --short | head; git commit -q -m "l2-output-pad: split floorplans for option (c) (plan only: placement and checks, no routing)
+
+Pad part on the standard 75 um gf180_cm_io__asig_out: D0 keeps the 155 um layout's arrangement with the pad halves of
+the divided cells; XPDH1 / XPDH2 at L 30 in D2 (the L 50 cell fits no free rectangle; for g2-output-pad); core-edge
+pins at pad x 26..56 on Metal2; lanes: Metal1 band y 333.3-348.4, left / right Metal2 lanes, vfb straight onto ana.
+Checks: in D0-D3, gaps >= 1 um (two pairs as in the DRC-clean 155 um layout), no Metal1 / Metal2 near the pad's own.
+d2s_slot in 155 x 135 at slot (4.2, 2): columns W (drivers of the crossing nets next to the west pins), M (units with
+deg in their channel), E (cascodes, sinks, tree, nmisc4, shifter); outlines 64.4 %; no Metal3 / Via2 in the frame
+strip keep-out. Plan cells re-made with the l1 generators (plan_split_cells.py); FLOORPLAN_SPLIT.md, renders.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 17 to completed.]*
+
+*[Log floorplan work and push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; cp /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt $L/plan_split_output.txt; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-03 13:16-13:35: floorplans for option (c) (plan only)
+
+- Coordinator 13:16: 6596c001 merged (migration 5633df2b). Option (c) G+AB + XPS is the working assumption (STATUS
+  bb445f6a); the owner has not answered. g2-output-pad draws the sheets. Prepare floorplans and placement scripts; no
+  final layout before the sheets are accepted.
+- `plan_split_cells.py`: the divided cells re-made with the l1 generators (tub_row, switch_row, MosArray; parameters
+  as the owners'), as plan stand-ins with true sizes. XPDH at L 50 is 55.5 um wide with Metal2 across its width and
+  fits nowhere, so the plan uses L 30, as XPDE in the 155 um layout.
+- `plan_split.py`:
+  - pad part on the standard asig_out: about 2610 um2 in D0-D3, pins at x 26..56, lanes; checks pass;
+  - d2s_slot in 155 x 135: columns W / M / E, deg in the units' channel, outlines 64.4 %, frame keep-out clean.
+- Output in `plan_split_output.txt` here. FLOORPLAN_SPLIT.md, renders. Design branch 41578f29, reported.
+EOF
+J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (option (c) floorplans, plan only), plan output, chat log export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"

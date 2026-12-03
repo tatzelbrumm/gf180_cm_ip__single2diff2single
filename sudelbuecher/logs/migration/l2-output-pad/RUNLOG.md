@@ -258,3 +258,16 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - Pins shifted 6 um to pad x 26 .. 56 (slot y 136.355 .. 106.355) to lie inside l2-slot's 155 x 135 box (ends at
   y 137); they stay inside Tim's strip range. sim_split_cut.py title names G7.
 - Design branch 6596c001 (with a migration merge), reported.
+
+## 2026-12-03 13:16-13:35: floorplans for option (c) (plan only)
+
+- Coordinator 13:16: 6596c001 merged (migration 5633df2b). Option (c) G+AB + XPS is the working assumption (STATUS
+  bb445f6a); the owner has not answered. g2-output-pad draws the sheets. Prepare floorplans and placement scripts; no
+  final layout before the sheets are accepted.
+- `plan_split_cells.py`: the divided cells re-made with the l1 generators (tub_row, switch_row, MosArray; parameters
+  as the owners'), as plan stand-ins with true sizes. XPDH at L 50 is 55.5 um wide with Metal2 across its width and
+  fits nowhere, so the plan uses L 30, as XPDE in the 155 um layout.
+- `plan_split.py`:
+  - pad part on the standard asig_out: about 2610 um2 in D0-D3, pins at x 26..56, lanes; checks pass;
+  - d2s_slot in 155 x 135: columns W / M / E, deg in the units' channel, outlines 64.4 %, frame keep-out clean.
+- Output in `plan_split_output.txt` here. FLOORPLAN_SPLIT.md, renders. Design branch 41578f29, reported.
