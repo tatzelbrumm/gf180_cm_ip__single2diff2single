@@ -43,6 +43,8 @@ LOCK = {
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
     "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
+    # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
+    "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
     "xgate": GLUE,
@@ -71,7 +73,10 @@ def fetch(cells=None):
             with open(path(cell, "mspice"), "wb") as f:
                 f.write(data)
             prov[cell]["netgen"] = mp
-    with open(os.path.join(CACHE, "provenance.json"), "w") as f:
+    pf = os.path.join(CACHE, "provenance.json")
+    if cells and os.path.exists(pf):         # a partial fetch updates the record, it does not replace it
+        prov = dict(json.load(open(pf)), **prov)
+    with open(pf, "w") as f:
         json.dump(prov, f, indent=1)
     # the check library (l1_checks, render) the blocks' checks use: relayout_prims.py's pinned generator sources
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

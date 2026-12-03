@@ -12,9 +12,18 @@ Rerun (repository root, IIC-OSIC-TOOLS, `source .designinit`):
     python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot fd5d2c48> <block> all
     python3 scripts/l2_slot/p3report.py                       # this file
 
-LU.7 (guideline, not coded) below 3 % appears in the large mirror wells, which have their cells' single-row rings
-(owner: "double guard ring may be excessive"); reaching 3 % there needs a second contact row or tap strips inside the
-arrays, not added. LU.3 / LU.4 (rules) hold in every block.
+LU.3 / LU.4 (rules) and LU.7 (guideline, >= 3 % tap contact per gate area) hold in every well of every block. The
+large mirror wells reach LU.7 with a second contact row in their rings (owner: "Second contact row"; l1-pmos-arrays
+fddad169, l2s_p_w12l1nf2 797633ce). Wells without gates (the PNP wells of bg_core_pd) show "-" for LU.7.
+
+Width patch (2026-12-03, `s16_core.WIDTH_FIX`, set by `p3block.py`): a via pad overlapping a wire end at one
+corner leaves an S-step whose concave corners are closer than the Metal width rule (Euclidean, as the deck measures);
+the router now puts a square of the minimum width on each such pair. Found in s16_mode (M2.1 x 2); a no-op for the
+blocks built before (all nine rebuild with an empty flat XOR against their committed GDS).
+
+Orientation (fixed 2026-12-03): `s16_core.ORIENT` passed KLayout fixpoint codes as a rotation, so "MX" placed a cell
+R0 and "MY" placed it R180. Blocks built before the fix are labelled with the orientation they got (bias_dist_pd's
+BG mirror R180, kept) and rebuild bit for bit; bypass_rb was rebuilt with the true MX (coordinator), pad_ref_rb on it.
 
 ## bias_dist_pd
 
@@ -30,7 +39,7 @@ arrays, not added. LU.3 / LU.4 (rules) hold in every block.
 | routing metal | Metal1 29 um2, Metal2 245 um2, Metal3 50 um2 |
 | renders | `macros/bias_dist_pd/layout/render/bias_dist_pd.png` (whole, block ports labelled), `bias_dist_pd_detail.png` |
 
-One row of 25.1 um cells: OA mirror, OA cascodes, BG cascodes, BG mirror (mirrored so that its cb pins face the cascodes), then the single transistors in two abutted columns (PBCV, PS0, PS1 | PS2, TSP, SPU, TSN).
+One row of 26 um cells: OA mirror, OA cascodes, BG cascodes, BG mirror (rotated by 180 degrees so that its cb pins face the cascodes), then the single transistors in two abutted columns (PBCV, PS0, PS1 | PS2, TSP, SPU, TSN).
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
 vpcl 3.66, selbg 3.57, cbv 3.5, vpc_bg 3.21, cb1 2.93, cb2 2.93, co1 2.92, vdd 2.82, d2 2.43, en2_b 2.22, ivcm 2.2, co2 2.08, selbg_b 1.84, cb0 1.81, d1 1.77, co0 1.73, d0 1.36, en1_b 0.96, vpc_oa 0.94, iout2 0.86, vpg_bg 0.77, en0_b 0.75, iout0 0.72, iout1 0.63, vpg_oa 0.63, vss 0.41.
@@ -152,13 +161,13 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | negative LVS (CCBR W doubled in the reference) | fails as expected |
 | Magic DRC / netgen | 0 / match |
 | primitives | `capb_vcm` (a242703), `capb_vref` (a242703) |
-| routing metal | Metal1 0 um2, Metal2 27 um2, Metal3 3 um2 |
+| routing metal | Metal1 0 um2, Metal2 9 um2, Metal3 2 um2 |
 | renders | `macros/pad_ref_rb/bypass_rb/layout/render/bypass_rb.png` (whole, block ports labelled), `bypass_rb_detail.png` |
 
-CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored so that their top plates face the ports on the bottom edge.
+CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored (MX) so that their top plates face the ports on the bottom edge. Rebuilt on 2026-12-03 with the true MX (coordinator); the first build had the capacitors R0 (orientation bug in s16_core.ORIENT).
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
-vref 1.1, vcm 1.09, vss 0.62.
+vref 0.9, vcm 0.67, vss 0.62.
 
 Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 
@@ -224,21 +233,51 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | n-well 6 (3.0, 31.9; 25.9 x 23.8 um) | LU.4 | 9.80 (ok) | 8.1 % (ok) |
 | substrate | LU.3 | 10.52 (ok) | 5.2 % (ok) |
 
+## pad_ref_rb
+
+| item | value |
+| --- | --- |
+| cell | `macros/pad_ref_rb/layout/pad_ref_rb.gds`, 136.44 x 98.79 um (13479 um2) |
+| LVS reference | `macros/pad_ref_rb/netlist/lvs/pad_ref_rb.spice` (sheet at fd5d2c48), KLayout dialect `pad_ref_rb.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MTGN W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| sub-blocks / primitives | `bias_tree_rb` (block, own section), `bypass_rb` (block, own section), `vcm_rb` (block, own section), `vref_s2d_rb` (block, own section) |
+| routing metal | Metal1 18 um2, Metal2 212 um2, Metal3 23 um2 |
+| renders | `macros/pad_ref_rb/layout/render/pad_ref_rb.png` (whole, block ports labelled), `pad_ref_rb_detail.png` |
+
+Parent of the four sub-blocks, 2 x 2 around one 5.6 um channel: bias_tree_rb and vcm_rb on top (ports facing down), vref_s2d_rb (under bias_tree_rb: ni / vbnc short) and bypass_rb (under vcm_rb: vcm short) mirrored (MX) below, ports facing up. The block's ports leave on the left edge. Sub-blocks are the committed, checked GDS of each; the three copies of l2s_n_w1l1 (one per sub-block) are merged into one cell after routing (identical geometry).
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vbnc 3.32, vcm 2.6, vdd 2.58, vss 2.57, ni 2.4, en_b 2.16, vref 2.05, en 1.91, vbp 1.44, ivcm 1.27, iref 0.78.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 3 (27.9, 74.2; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 4 (5.0, 57.8; 12.0 x 20.3 um) | LU.4 | 4.99 (ok) | 6.2 % (ok) |
+| n-well 5 (75.1, 72.6; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 6 (82.1, 72.6; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 8 (56.3, 73.2; 15.0 x 20.3 um) | LU.4 | 6.99 (ok) | 4.1 % (ok) |
+| substrate | LU.3 | 2.88 (ok) | 25.9 % (ok) |
+
 ## s16_ls5
 
 | item | value |
 | --- | --- |
-| cell | `macros/s16_ctrl/layout/s16_ls5.gds`, 27.13 x 23.3 um (632 um2) |
-| LVS reference | `macros/s16_ctrl/netlist/lvs/s16_ls5.spice` (sheet at 11839d6e), KLayout dialect `s16_ls5.cdl` (PDK converter) |
+| cell | `macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds`, 27.13 x 23.3 um (632 um2) |
+| LVS reference | `macros/s16_ctrl/s16_ls5/netlist/lvs/s16_ls5.spice` (sheet at fd5d2c48), KLayout dialect `s16_ls5.cdl` (PDK converter) |
 | KLayout DRC (PDK deck) | 0 |
 | KLayout LVS | match |
 | negative LVS (MXI_x1__M0 W doubled in the reference) | fails as expected |
 | Magic DRC / netgen | 0 / match |
 | primitives | `hv_inv_1` (2475ada6), `level_shift_5v` (2475ada6), `std_inv_2` (2475ada6) |
 | routing metal | Metal1 0 um2, Metal2 39 um2, Metal3 12 um2 |
-| renders | `macros/s16_ctrl/layout/render/s16_ls5.png` (whole, block ports labelled), `s16_ls5_detail.png` |
+| renders | `macros/s16_ctrl/s16_ls5/layout/render/s16_ls5.png` (whole, block ports labelled), `s16_ls5_detail.png` |
 
-
+Input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat s16_ctrl before. No keeper room (owner's open decision; compactness first). Moved to macros/s16_ctrl/s16_ls5/ on 2026-12-03 (s16_mode and s16_ctrl have their own directories); re-checked against fd5d2c48.
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
 in 3.54, out_b 2.43, in_b 2.08, vdd5 1.35, vss 1.22, out 0.46, vdd3 0.46.
@@ -251,3 +290,93 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | n-well 2 (21.9, 10.4; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
 | n-well 3 (9.6, 11.6; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
 | substrate | LU.3 | 3.12 (ok) | 22.6 % (ok) |
+
+## s16_mode
+
+| item | value |
+| --- | --- |
+| cell | `macros/s16_ctrl/s16_mode/layout/s16_mode.gds`, 29.4 x 20.58 um (605 um2) |
+| LVS reference | `macros/s16_ctrl/s16_mode/netlist/lvs/s16_mode.spice` (sheet at fd5d2c48), KLayout dialect `s16_mode.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MXI3_x1__M0 W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `std_inv_2` (2475ada6), `std_nand2_2` (2475ada6), `std_nor2_2` (2475ada6) |
+| routing metal | Metal1 3 um2, Metal2 159 um2, Metal3 55 um2 |
+| renders | `macros/s16_ctrl/s16_mode/layout/render/s16_mode.png` (whole, block ports labelled), `s16_mode_detail.png` |
+
+The decoder's 22 standard cells in four abutted rows, alternately mirrored (MX) so that neighbouring rows share a rail; cells abut within a row. One supply pin per rail is routed, the others are joined by abutment. Bottom row the output gates (next to the ports), top row the input decoding; routing on Metal2 / Metal3 over the cells. The cells' common tap subcell is merged into one.
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+t1 4.33, t3 3.98, x_b 3.4, d2 3.01, s 2.91, m 2.86, t2 2.64, b_b 2.4, f_b 2.28, d6 2.26, d4 2.1, s_b 1.88, en_b 1.77, vdd3 1.74, d5 1.7, valid 1.45, bs 1.41, d1 1.38, d3 1.37, d3_b 1.12, m_b 1.02, bd 0.96, sb 0.94, vss 0.89, lx 0.88, enable 0.85, en 0.84, rc 0.84, x 0.72, d0 0.46, ld 0.39, oa 0.22.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (1.7, 5.3; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 10.9 % (ok) |
+| n-well 2 (1.7, 13.1; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 11.5 % (ok) |
+| substrate | LU.3 | 4.06 (ok) | 10.3 % (ok) |
+
+## s16_ctrl
+
+| item | value |
+| --- | --- |
+| cell | `macros/s16_ctrl/layout/s16_ctrl.gds`, 157.5 x 62.1 um (9781 um2) |
+| LVS reference | `macros/s16_ctrl/netlist/lvs/s16_ctrl.spice` (sheet at fd5d2c48), KLayout dialect `s16_ctrl.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MXI3_x1__M0 W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| sub-blocks / primitives | `hv_inv_1` (2475ada6), `s16_ls5` (block, own section), `s16_mode` (block, own section), `xgate` (2475ada6) |
+| routing metal | Metal1 115 um2, Metal2 964 um2, Metal3 174 um2 |
+| renders | `macros/s16_ctrl/layout/render/s16_ctrl.png` (whole, block ports labelled), `s16_ctrl_detail.png` |
+
+Parent of s16_mode and the eight s16_ls5, plus the switch matrix (ten xgate) and the en_3v3 drivers (two hv_inv_1); two rows around one 14 um channel. Top row: XLLD, XLLX, XLSB, XLBD and s16_mode (east end); bottom row: the xgate cluster (west end, four columns at most three high, grouped by shared nets; XH1 / XH2 under the short columns), then XLRC, XLE, XLO, XLS mirrored. Every sub-block on the 0.7 um grid (off-grid placement left s16_ls5's adjacent out / out_b / vdd5 stubs unreachable). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins). Ports: pad nets on the west edge, the rest on the east edge (slot floorplan, SLOT_PLAN.md). No keeper room (owner's open decision). Routed on the eighth attempt.
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vss 29.22, vdd5 23.73, vdd3 8.77, outn 8.74, outp 8.13, vinp 7.12, lx5 5.91, bd5_b 5.52, bd5 3.7, vinn 3.69, rc5 3.58, bus1 3.55, en5 2.99, sb5_b 2.91, ld5_b 2.88, vcm_pad 2.87, oa 2.83, rc5_b 2.67, bus0 2.61, lx5_b 2.5, en_3v3 2.33, oa5_b 2.33, en 1.99, vcm_rb 1.98, bs 1.9, ld5 1.81, sb5 1.79, en5_b 1.78, rc 1.78, vref_rb 1.72, bs5_b 1.7, en_3v3_b 1.59, d0 1.53, d5 1.49, enable 1.49, bs5 1.36, oa5 1.36, d4 1.28, vref_pad 1.26, d2 1.15, d6 1.15, ld 1.1, lx 0.94, sb 0.94, bd 0.9, d3 0.85, d1 0.69.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (22.0, 3.9; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 2 (31.9, 3.9; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 3 (1.8, 6.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 4 (11.7, 6.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 5 (49.5, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 6 (78.9, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 7 (108.3, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 8 (137.7, 4.3; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 9 (41.6, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 10 (71.0, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 11 (100.4, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 12 (129.8, 10.0; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 13 (61.8, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 14 (91.2, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 15 (120.6, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 16 (150.0, 9.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 17 (1.8, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 18 (11.7, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 19 (21.6, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 20 (31.6, 12.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 21 (1.8, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 22 (11.7, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 23 (21.6, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 24 (31.6, 18.8; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 25 (127.7, 43.1; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 10.9 % (ok) |
+| n-well 26 (3.8, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 27 (33.2, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 28 (62.6, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 29 (92.0, 49.1; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 30 (24.0, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 31 (53.4, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 32 (82.8, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 33 (112.2, 48.2; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 34 (127.7, 50.9; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 11.5 % (ok) |
+| n-well 35 (11.7, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 36 (41.1, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 37 (70.5, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 38 (99.9, 49.4; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| substrate | LU.3 | 4.06 (ok) | 26.3 % (ok) |
