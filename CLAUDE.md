@@ -19,12 +19,17 @@ in the cloud for all of them (results in each `verification/cace/results/`). Run
 GF180 re-design with CACE results; handover §9, log `…/logs/main/2026-10-08_fable_reference_redesign_log.md`. **No layout exists**; DRC/LVS/PEX targets have not
 been run. Open items: `docs/IHP_TO_GF180_PORT_MAP.md`, `docs/OPERATING_LIMITS.md`, handover file §7–8.
 
-## 1. Hard invariant: the top-cell name
+## 1. Hard invariant: the two top-cell names (resolved 2026-12-03)
 
-Intended name: `gf180_cm_ip__single2diff2single` (matches the folder; not final until confirmed).
-It must read the same in `Makefile` (`TOP =`), `submission.yaml` (`top-cell:`), the file names in
-`layout/`, `schematic/xschem/`, `testbenches/xschem/`, and as the **GDS cell name inside**
-`layout/gds/<TOP>.gds` and `layout/klayout/<TOP>.klay.gds`. `make check-boundary` is the cheapest validator.
+Owner, 2026-12-03: "In case of doubt, slot_16.gds in https://github.com/tatzelbrumm/gf180_cm_slot16 is mandatory."
+
+| Name | Role | Where it must read the same |
+| --- | --- | --- |
+| **`slot_16`** | the **tapeout deliverable**: the GDS the harness collects (`scripts/get_project_gds.sh`: file `slot_16.gds`, top cell `slot_16`) | `final/gds/slot_16.gds` in `tatzelbrumm/gf180_cm_slot16` (authoritative; the owner pushes there); prepared in this repository as `macros/slot_16/layout/slot_16.gds` and copied to `handoff/gf180_cm_slot16/final/gds/slot_16.gds` |
+| `gf180_cm_ip__single2diff2single` | this design repository and the **schematic / testbench top** (pads + slot, for simulation and the CACE decks); not a layout deliverable | `Makefile` (`TOP =`), `submission.yaml` (`top-cell:`), `schematic/xschem/`, `testbenches/xschem/`, `netlist/source/` |
+
+The pad layouts are delivered beside `slot_16` in the package (`handoff/gf180_cm_slot16/pads/`). No `layout/gds/<TOP>.gds`
+is required; Makefile layout targets that expect one do not apply to the harness flow.
 
 ## 2. Environment
 
@@ -65,7 +70,7 @@ are one device (`*_06v0`, usable at 5 V), digital slot I/O at 3.3 V, pads may se
     `dig_out[…]` (12), `reset`, `enable`, `clk`. That file is the authority, not this list.
   - The harness collects a project's layout with `scripts/get_project_gds.sh`: a file **`slot_<N>.gds` (or `.gds.gz`) whose top cell is named `slot_<N>`**, searched in
     `final/gds/`, then `gds/`, then anywhere in the repository; for this project that is `slot_16.gds` with top cell `slot_16`. As of 2026-11-25 this repository has no such GDS
-    (`make projects-gds` reported `no slot_16.gds`). **This conflicts with section 1** (top cell `gf180_cm_ip__single2diff2single`): unresolved, ask the user and the harness maintainer.
+    (`make projects-gds` reported `no slot_16.gds`). Resolved 2026-12-03 (section 1): `slot_16` is the deliverable's top cell; the slot GDS is in `handoff/gf180_cm_slot16/final/gds/` on `migration`.
   - `harness_stub/`, `slot-size: tiny` and `analog-pins: 3` in `submission.yaml` are still the old IHP-based assumptions and have NOT been updated; the numbers above supersede them.
 - Analog pad: `gf180mcu_ocd_io__asig_5p0` of [RTimothyEdwards/gf180mcu_ocd_io](https://github.com/RTimothyEdwards/gf180mcu_ocd_io) is **now installed in the PDK** (open_pdks `e7a6777`):
   `$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/` has `mag`, `gds`, `lef`, `lib`, `spice` and `verilog`. Its spice subcircuit `gf180mcu_ocd_io__asig_5p0` has the ports

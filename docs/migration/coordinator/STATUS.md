@@ -332,3 +332,9 @@ selected in 0x50. So slot 16's supplies are off after every power-on reset and w
 consequence above are void. The sequencing rule stays; firmware requirements from the RTL [O]: power-up as two 0x51
 writes (bit 2, then bit 1); clear bit 1, then bit 2, before changing 0x50. g2-output-pad reverts its G7 commits
 26c2adcb / d4d46a8d with new commits.
+
+**2026-12-03 ~16:40 UTC. Owner: "In case of doubt, slot_16.gds in https://github.com/tatzelbrumm/gf180_cm_slot16 is
+mandatory. Resolve the name discrepancy as you see fit."** Resolved in CLAUDE.md section 1: `slot_16` (file `slot_16.gds`,
+top cell `slot_16`) is the tapeout deliverable, authoritative in `tatzelbrumm/gf180_cm_slot16` `final/gds/` (the owner
+pushes there; agents do not); `gf180_cm_ip__single2diff2single` stays the repository name and the schematic / testbench
+top (Makefile `TOP`, submission.yaml), not a layout deliverable.
