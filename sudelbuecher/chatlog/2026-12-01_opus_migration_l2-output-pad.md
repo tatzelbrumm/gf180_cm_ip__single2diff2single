@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 12:58; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 13:23; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -17417,7 +17417,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Log revision 2 and push notes (in the cloud container).]*
+*[Log revision 2 and push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -17443,6 +17443,219 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 - Design branch f256b36f, reported to the coordinator.
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (split proposal revision 2, cut G7), results, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
+```
+
+</details>
+
+I revised the split proposal and sent it to the coordinator. Revision 1 (21abc351) went out before I'd read three coordinator messages from 11:20 and 11:41. Revision 2 (f256b36f) is the one to read; it merges into `migration` without conflicts.
+
+**Proposed now: cut G7, no added devices.**
+- **Why it changed:** the coordinator ruled "prefer a cut that adds no devices; `en_bd` crosses if it must". Revision 1 had added five devices.
+- **What stays in the pad:**
+  - the output stage;
+  - the Miller capacitors with their 2 kΩ stages;
+  - the two output-gate clamps SA and SB.
+
+  Only one existing cell (`psw3`) needs dividing.
+- **Seven crossing nets:** `en_hvd en_bd vfb dabp a dabn b`, at slot y = 162.355 − pad x.
+- **Normal operation:** identical to the unsplit amplifier in gain, offset, quiescent current, supply current, phase margin, bandwidth and headroom.
+- **Slot block placement:** it uses l2-slot's box, 155 × 135 µm at slot (4.2, 2). That needs 73 % fill; the input pad's slot block reached 74 %. The fallback is 155 × 145 µm if `l2s_pd` moves.
+- **Output stage and Metal3 strip:** the output stage stays in the pad, so no wide stub is needed in the slot. Tim's Metal3 strip at the slot edge is covered: Metal2 only there, no Metal3 or Via2.
+
+**G7 is fail-safe only under the rule "slot 5 V on whenever the ring is up".** Simulated without that rule, with the slot's 5 V off:
+- **What fails:** `en_bd` is undriven, so SB stays off. `b` then floats up to 2.1–4.8 V and turns ON on, while `a` sags and turns OP on.
+- **Result:** the disabled pad passes up to 2.9 mA at 3.0 V. At 5.5 V it sources 0.72 mA or sinks 5.43 mA.
+- **The owner's options:**
+  - (a) that operating rule;
+  - (b) a weak pull-up in place of SA, which would also need a new device on the `b` side;
+  - (c) revision 1's circuit: 5 added devices and 4 divided cells, but no pad current and no back-powering of the slot in every case I simulated.
+
+**Other risks, with numbers:**
+- **Phase margin with lines between the parts:** 75–76° for 250 µm to 2 mm.
+- **Quiescent current:** rises about 1.4 % per 100 Ω of line resistance on `dabp`/`dabn`, so at most about 1.4 % at the expected 110–240 µm.
+- **Short-circuit current:** 34–117 mA against the 10 mA rating. The split doesn't change this, and it was already open for the owner.
+
+All simulations are on the schematic netlist at typical corner, 27 °C only; no corners or extraction yet. The run log and chat log export are on `sudel_buecher` (a3bbc316). I'm waiting for the coordinator's go; no layout before that.
+
+Files are in `docs/migration/l2-output-pad/`:
+- PARTITION_75UM.md
+- results/split_cut_tt.txt
+
+## Turn 62 — 2026-12-03 13:22
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+*[Merge migration and find pin positions to update (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge -q --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1; grep -n "142.355\|137.355\|132.355\|127.355\|122.355\|117.355\|112.355\|pad x 20\|x 20 /\|20 \.\. 50\|x 20\|162.355\|162.165" docs/migration/l2-output-pad/PARTITION_75UM.md scripts/l2_output_pad/sim_split_cut.py docs/migration/l2-output-pad/SUMMARY.md; grep -n "Output pad split: cuts" scripts/l2_output_pad/sim_split_cut.py
+```
+
+</details>
+
+*[Read the pin order and placement sections (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 145,190p docs/migration/l2-output-pad/PARTITION_75UM.md
+```
+
+</details>
+
+*[Move pins to pad x 26..56 and fix the script title (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+rep=[
+("""**Pin order on the core edge.** Pad-local x, y = 350, Metal2 labels 36/10 on Metal2 reaching y = 350, as the input
+pad. Slot y = 162.355 - pad x (l2-slot, measured on the accepted `slot_16`):
+
+| `en_hvd` | `en_bd` | `vfb` | `dabp` | `a` | `dabn` | `b` |
+| --- | --- | --- | --- | --- | --- | --- |
+| x 20 / slot y 142.355 | 25 / 137.355 | 30 / 132.355 | 35 / 127.355 | 40 / 122.355 | 45 / 117.355 | 50 / 112.355 |
+
+- All seven pins sit at 5 um pitch inside the PDK pad's core-edge strip x 15.34 .. 59.66, clear of the rail straps
+  from x 71.8.""",
+"""**Pin positions on the core edge.** Pad-local x, y = 350, Metal2 labels 36/10 on Metal2 reaching y = 350, as the
+input pad. Slot y = 162.355 - pad x (l2-slot, measured on the accepted `slot_16`).
+
+Coordinator, 12:22: all seven pins are shifted by 6 um, to pad x 26 .. 56. The 155 x 135 box at slot (4.2, 2) ends at
+slot y 137, so pins at pad x 20 / 25 (slot y 142.355 / 137.355) would fall outside it:
+
+| `en_hvd` | `en_bd` | `vfb` | `dabp` | `a` | `dabn` | `b` |
+| --- | --- | --- | --- | --- | --- | --- |
+| x 26 / slot y 136.355 | 31 / 130.355 | 36 / 126.355 | 41 / 121.355 | 46 / 116.355 | 51 / 111.355 | 56 / 106.355 |
+
+- All seven pins lie inside the box: top pin edge at slot y 136.545, below 137.
+- They also lie inside Tim's Metal3 strip range: lowest pin edge 106.165, above 102.695.
+- Nothing in the slot has to move.
+- In the pad, all seven sit at 5 um pitch inside the PDK pad's core-edge strip x 15.34 .. 59.66 (the last pin's edge
+  at 56.19), clear of the rail straps from x 71.8."""),
+("""- Inside the pad, `vfb` lands above the `ana` stub (Metal2 free for x 19.25-45.25, y 312-350). `a`, `dabp`, `dabn`
+  and `b` run down the Metal2 side lanes (x 2.25-19.25 and 52.5-74.25) to D0 and the stubs.
+- The positions are proposed. They are fixed when the pad part is drawn and then sent to h-harness and the
+  coordinator; h-harness regenerates the views and the slot labels. Tim's harness is not changed.""",
+"""- Inside the pad, `vfb` (x 36) lands above the `ana` stub (x 19.7-38.0; Metal2 free for x 19.25-45.25, y 312-350).
+  `a`, `dabp`, `dabn` and `b` run through the band y 333.3-350, where Metal2 is free across the whole width, to the
+  Metal2 side lanes (x 2.25-19.25 and 52.5-74.25) and down them to D0 and the stubs.
+- The positions are agreed with l2-slot's box. They are final once the pad part is drawn, then go to h-harness and
+  the coordinator; h-harness regenerates the views and the slot labels. Tim's harness is not changed."""),
+("""- **Pins:** on the box's west edge at slot y = 162.355 - pad x (142.355 .. 112.355), each a 4.2 um Metal2 stub from
+  the pad pin, as for `s2d_slot`.""",
+"""- **Pins:** on the box's west edge at slot y = 162.355 - pad x: pad x 26 .. 56, slot y 136.355 .. 106.355. Each is a
+  4.2 um Metal2 stub from the pad pin, as for `s2d_slot`. The box ends at y 137, and the top pin edge is at 136.545."""),
+("""  - all seven pins (y 112.355 .. 142.355) lie inside the strip's y range;""",
+"""  - all seven pins (edges y 106.165 .. 136.545) lie inside the strip's y range;"""),
+("""- **Crossing nets:** `en_hvd vfb vabp a vcn2 b vabn`, at pad x 20 .. 50 in that order.""",
+"""- **Crossing nets:** `en_hvd vfb vabp a vcn2 b vabn`, at pad x 26 .. 56 in that order (same positions as G7)."""),
+]
+for a,b in rep:
+    assert a in t, a[:60]
+    t=t.replace(a,b)
+open(p,'w').write(t)
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+a='''    hdr("# Output pad split: cuts G, G+AB (GAB) and G+AB with the pass switch (GABS) on the source netlist (typical, 27 C)",'''
+b='''    hdr("# Output pad split: cuts G7 (proposed, no added devices), G, G+AB (GAB) and G+AB with the pass switch (GABS) "
+        "on the source netlist (typical, 27 C)",'''
+assert a in t; t=t.replace(a,b)
+a="    # pin order on the core edge, pad x = 20, 25, ... um (slot y = 162.165 - pad x)"
+b="    # pin order on the core edge, pad x = 26, 31, ... 56 um (slot y = 162.355 - pad x); the order sets the neighbour coupling"
+assert a in t; t=t.replace(a,b)
+open(p,'w').write(t)
+p='docs/migration/l2-output-pad/results/split_cut_tt.txt'
+t=open(p).read()
+t=t.replace("# Output pad split: cuts G7 (proposed), G, G+AB (GAB) and G+AB with the pass switch (GABS) on the source netlist (typical, 27 C)",
+"# Output pad split: cuts G7 (proposed, no added devices), G, G+AB (GAB) and G+AB with the pass switch (GABS) on the source netlist (typical, 27 C)")
+open(p,'w').write(t)
+EOF
+head -1 docs/migration/l2-output-pad/results/split_cut_tt.txt; python3 scripts/l2_output_pad/sim_split_cut.py --sec 4 2>/dev/null | head -1; grep -n "130.355" docs/migration/l2-output-pad/PARTITION_75UM.md
+```
+
+</details>
+
+*[Fix the en_bd slot y and review the pin section (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "sim_split_cut.py --sec 4"; sed -i 's#| x 26 / slot y 136.355 | 31 / 130.355 |#| x 26 / slot y 136.355 | 31 / 131.355 |#' docs/migration/l2-output-pad/PARTITION_75UM.md && sed -n 145,172p docs/migration/l2-output-pad/PARTITION_75UM.md; python3 -c "print([round(162.355-x,3) for x in range(26,57,5)])"
+```
+
+</details>
+
+Moved the seven pins to pad x 26–56 and fixed the script's title line. Committing and sending the commit to the coordinator:
+
+*[Commit and push the pin shift and title fix (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+a="""- **Inputs:**
+  - l2-slot's box for `d2s_slot`;
+  - Tim's Metal3 strip at the slot's west edge."""
+b="""- **Inputs:**
+  - l2-slot's box for `d2s_slot`;
+  - Tim's Metal3 strip at the slot's west edge;
+  - 12:22: the pins shifted by 6 um to pad x 26 .. 56, to lie inside the box."""
+assert a in t; t=t.replace(a,b)
+open(p,'w').write(t)
+EOF
+git add docs/migration/l2-output-pad/PARTITION_75UM.md docs/migration/l2-output-pad/results/split_cut_tt.txt scripts/l2_output_pad/sim_split_cut.py && git commit -q -m "l2-output-pad: split proposal, pins shifted to pad x 26..56 (slot y 136.355..106.355, inside l2-slot's box); sim_split_cut.py title names G7
+
+Coordinator 12:22: the 155 x 135 box at slot (4.2, 2) ends at y 137; all seven pins move 6 um (top pin edge 136.545,
+lowest 106.165 > 102.695, inside Tim's Metal3 strip range); nothing in the slot moves. Same positions for option (c).
+Inside the pad the lines reach the side lanes through the Metal2-free band y 333.3-350. No simulation result changes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Log the pin shift and push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single; cp $R/docs/migration/l2-output-pad/results/split_cut_tt.txt $L/; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-03 12:22-12:30: revision 2 reproduced; pins shifted
+
+- Coordinator: revision 2 (f256b36f) reproduced, every table row identical (ACCEPTANCE, migration 8c413aff). The
+  choice between G7 + rule and option (c) is with the owner; the coordinator recommended (c), because slot 16's 5 V is
+  off whenever other slots are under test. No drawing before the go.
+- Pins shifted 6 um to pad x 26 .. 56 (slot y 136.355 .. 106.355) to lie inside l2-slot's 155 x 135 box (ends at
+  y 137); they stay inside Tim's strip range. sim_split_cut.py title names G7.
+- Design branch 6596c001 (with a migration merge), reported.
+EOF
+J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (revision 2 reproduced, pins shifted to pad x 26..56), chat log export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"

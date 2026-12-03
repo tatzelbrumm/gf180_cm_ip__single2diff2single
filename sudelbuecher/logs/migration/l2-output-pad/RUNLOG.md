@@ -249,3 +249,12 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   - pins at slot y = 162.355 - pad x;
   - Metal3 strip rule; the output stage stays in the pad.
 - Design branch f256b36f, reported to the coordinator.
+
+## 2026-12-03 12:22-12:30: revision 2 reproduced; pins shifted
+
+- Coordinator: revision 2 (f256b36f) reproduced, every table row identical (ACCEPTANCE, migration 8c413aff). The
+  choice between G7 + rule and option (c) is with the owner; the coordinator recommended (c), because slot 16's 5 V is
+  off whenever other slots are under test. No drawing before the go.
+- Pins shifted 6 um to pad x 26 .. 56 (slot y 136.355 .. 106.355) to lie inside l2-slot's 155 x 135 box (ends at
+  y 137); they stay inside Tim's strip range. sim_split_cut.py title names G7.
+- Design branch 6596c001 (with a migration merge), reported.
