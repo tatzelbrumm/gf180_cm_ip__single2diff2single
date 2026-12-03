@@ -149,4 +149,4 @@ extracted by h-harness.
 | Output pad split into a 75 um pad part + slot block, re-routed `slot_16`, new views and package | [O] split decided (owner 11:45), option (c) (owner ~14:10), not done |
 | Harness build with the current package | quick build to `gds-prefill` [V] (`outputs/testbuild_ec6bbe15/` on `sudel_buecher`): placement and XOR ok, all 13 pad pins reach slot metal, no shared nets, frame strips clear; gds-final, extraction, LVS, DRC not run [O] |
 | Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, `vdd_3v3` static current, disabled-pad overvoltage) | [P] |
-| Order of the slot power bits at chip reset (harness document) | [O] |
+| Order of the slot power bits at chip reset | answered in section 1.1: all 0x51 bits reset to 0, so the order is the firmware's; firmware requirements 1 / 2 of section 1.1 [O] |
