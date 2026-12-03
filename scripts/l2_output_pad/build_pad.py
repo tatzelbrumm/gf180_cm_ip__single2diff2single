@@ -469,6 +469,7 @@ class Build:
 
     def write(self, path):
         drop_close_vias(self.ly, self.top)
+        fill_same_net_notches(self.ly, self.top)
         finalize_hierarchy(self.ly, self.top, self.pad)
         self.ly.write(path)
 
@@ -517,6 +518,46 @@ def drop_close_vias(ly, top, cuts=(((35, 0), (34, 0), (36, 0), 0.26), ((38, 0), 
         removed += len(gone)
     if removed:
         print(f"drop_close_vias: {removed} redundant cut(s) closer than the via spacing removed")
+
+
+def fill_same_net_notches(ly, top, rules=(((34, 0), 0.23), ((36, 0), 0.28))):
+    """Spacing violations inside one net (a router wire meeting a cell pin a few nm off, a notch between a wire and its
+    own via pad, two corners of the same net): extract Metal1 / Via1 / Metal2 / Via2 / Metal3 connectivity, run the
+    spacing check on each net's own metal, and fill each violating gap with its bounding box where no other net's metal
+    comes within the spacing rule of the fill. Top-level fills only."""
+    dbu = ly.dbu
+    l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    names = [("m1", (34, 0)), ("v1", (35, 0)), ("m2", (36, 0)), ("v2", (38, 0)), ("m3", (42, 0))]
+    R = {n: l2n.make_polygon_layer(ly.layer(*ld), n) for n, ld in names}
+    for n, _ in names:
+        l2n.connect(R[n])
+    for a, b in zip([n for n, _ in names], [n for n, _ in names][1:]):
+        l2n.connect(R[a], R[b])
+    l2n.extract_netlist()
+    nl = l2n.netlist()
+    circ = nl.circuit_by_name(top.name)
+    n_fill = 0
+    for (lay, sp) in rules:
+        key = "m1" if lay == (34, 0) else "m2"
+        allm = db.Region(top.begin_shapes_rec(ly.layer(*lay))).merged()
+        sp_i = int(round(sp / dbu))
+        fills = db.Region()
+        for net in circ.each_net():
+            own = l2n.shapes_of_net(net, R[key], True).merged()
+            if own.count() == 0:
+                continue
+            for ep in own.space_check(sp_i).each():
+                box = ep.bbox()
+                if box.width() == 0 or box.height() == 0:
+                    box = box.enlarged(1 if box.width() == 0 else 0, 1 if box.height() == 0 else 0)
+                f = db.Region(box)
+                if ((f.sized(sp_i) & (allm - own)).is_empty()):
+                    fills += f
+        if not fills.is_empty():
+            top.shapes(ly.layer(*lay)).insert(fills.merged())
+            n_fill += fills.merged().count()
+    if n_fill:
+        print(f"fill_same_net_notches: {n_fill} same-net gap(s) closer than the spacing rule filled")
 
 
 def finalize_hierarchy(ly, top, pad):

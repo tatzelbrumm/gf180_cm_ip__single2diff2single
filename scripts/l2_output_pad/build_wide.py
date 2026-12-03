@@ -143,13 +143,13 @@ B.PLACE = [
 B.PIN_VIAS = {"Xinv1", "Xinv2"}          # cells whose small Metal1 signal pins get a Via1 + Metal2 pad (router access from above)
 # Metal3 crossings (COMMON_RULES "Metal3 crossings in wide pads"): bias lines and enables only; the EH tap sits in the
 # lane right of the EH cells, next to the cells that use the net. en_b (since ae7d3e20 the shifter's output, at the
-# top of EH) crosses at y 317.5 and enters en_delay from above (d2s_edp), clear of ed_x between d2s_edc, d2s_edn3 and
+# top of EH) crosses at y 309.5 (317.5 is narrowed by a base-cell Metal3 piece at x 74.6) and enters en_delay at d2s_edp's top, clear of ed_x between d2s_edc, d2s_edn3 and
 # d2s_edp; en_hv no longer crosses (XIEP is in d2s_lsp2 at the top of EH, XIEN and TGN in d2s_nmisc3). vabn crosses at y 229.5 (the gap en_hv used) straight from
 # the nab escape stub (x 43.73), so it needs no routing in the pad part. vbnc's crossing (gap y 325.5) is drawn by
 # prewire_ncasc below.
 B.BRIDGES = [("vbp", 285.5, [-1.5, 111.0]), ("vbn", 197.5, [-1.5, 109.5]),
              ("iref", 333.5, [53.0, 111.9]), ("vabp", 245.5, [40.0, 108.2]),
-             ("en_b", 317.5, [66.0, 110.0]),
+             ("en_b", 309.5, [55.3, 110.0]),
              ("vabn", 229.5, [43.73, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
 
 # --- hand-drawn escapes of the fold cascodes (d2s_ncasc2 at (NC_X0, NC_Y0), above). The cell's Metal2 buses run its full width
