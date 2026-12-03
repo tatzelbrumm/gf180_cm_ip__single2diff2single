@@ -45,30 +45,42 @@ otherwise [R] (same section 8; decks on the slot schematic):
 The rule does not cover the order of the register bits at chip reset (the harness's document) or a software fault [O].
 The power-up order itself was not simulated [R, same section].
 
-### 1.1 Slot 16's `vdd_5v0` on whenever the pad ring is up
+### 1.1 Slot 16's supplies on whenever the pad ring is up
 
-Owner 2026-12-03 ~13:50 UTC, "Rule, for now" (`docs/migration/coordinator/LIMIT_CHANGES.md` @ `23076f62`): **slot 16's
+Owner 2026-12-03 13:42 UTC, "Rule, for now" (`docs/migration/coordinator/LIMIT_CHANGES.md` @ `98b32e74`): **slot 16's
 `vdd_5v0` must be on whenever the pad ring (`vdd5v0`) is up**, together with the sequencing above. Reason [R]: with the
 output pad split, its disable signals come from the slot; with the slot's `vdd_5v0` off and the ring up the disabled pad
 sinks up to 5.43 mA through 1 kOhm at 5.5 V (2.9 mA at 3.0 V), sources 0.72 mA through 10 kOhm, and back-powers the slot
 with 74 to 202 uA (`docs/migration/l2-output-pad/results/split_cut_tt.txt`, typical 27 C, dead domain modelled as a
 resistor). The unsplit pad was fail-safe here.
 
-Whether the harness can meet it [O]; what its RTL says [V, read only; Tim's `main` `fd1c3ba` as in fork branch
-`absorb-fill10-example` `cd187f2`, `verilog/rtl/`]:
+**This pulls a second rule with it** (g2-slot, via the coordinator): with `vdd_5v0` on, `vdd_3v3` must be on too, because
+`vdd_3v3` off with `vdd_5v0` on lets the `level_shift_5v` latches float and draw up to 4.1 mA at -40 C (section 1).
+So **"slot 16 off" means `enable` = 0 with both slot supplies on**, whenever the ring is up.
 
-- `housekeeping.v:79`: "Register 0x51: user project configuration (8 bits)"; lines 608 to 613 write bit 0 `proj_ena`,
-  bit 1 `proj_5v0_ena`, bit 2 `proj_3v3_ena`, bit 3 `proj_dig_ena`, bits 7:4 `analog_bus_ena`.
-- `housekeeping.v:377` to `395`, on `porb` low (chip power-on reset): `proj_sel <= 5'h00` ("Diagnostic project
-  selected"), `proj_ena <= 1'b0`, `proj_5v0_ena <= 1'b0` ("Project 5.0V power switch disabled"), `proj_3v3_ena <= 1'b0`.
-- `user_project_control_base.v:93`: `select = (proj_sel == proj_addr)`; line 134: `proj_5v0_ena = select &
-  power_5v0_ena`; line 135 the same for 3.3 V.
+What the harness does, against its files [V, read only; Tim's `main` `fd1c3ba` as in fork branch
+`absorb-fill10-example` `cd187f2`]:
 
-So the 0x51 power bits reach **only the slot selected in register 0x50**. After power-on reset slot 16's `vdd_5v0` is
-off, and it is off again whenever any other project is selected, while the ring stays up [I, from the RTL]. As the
-harness stands, the rule cannot be met at chip power-up, nor while other slots are tested: the split output pad would
-then sit unprotected (the numbers above). Either the output pad's fail-safe must not depend on the slot's supply, or
-the harness would need a per-slot power enable (a harness change, which the owner ruled out on 2 Dec).
+- Register 0x51 (`verilog/rtl/housekeeping.v:79`, "user project configuration"); lines 608 to 613 write bit 0
+  `proj_ena`, bit 1 `proj_5v0_ena`, bit 2 `proj_3v3_ena`, bit 3 `proj_dig_ena`, bits 7:4 `analog_bus_ena`.
+- On power-on reset (`porb` low, `housekeeping.v:377` to `395`): `proj_sel <= 5'h00` ("Diagnostic project selected"),
+  `proj_ena <= 1'b0` (392), `proj_5v0_ena <= 1'b0` (394), `proj_3v3_ena <= 1'b0` (395).
+- Per slot (`verilog/rtl/user_project_control_base.v`): `select = (proj_sel == proj_addr)` (93); `proj_ena = select &
+  enable` (129); `proj_5v0_ena = select & power_5v0_ena` (134); `proj_3v3_ena = select & power_3v3_ena` (135).
+
+So the 0x51 power bits reach **only the slot selected in register 0x50**. After power-on reset both of slot 16's supplies
+are off, and both go off again whenever another project is selected, while the ring stays up [I, from the RTL]. As the
+harness stands, the rule cannot be met at chip power-up, nor while other slots are tested; the split output pad then
+sits unprotected (numbers above). Ways out, for the owner: an output pad whose fail-safe does not depend on the slot's
+supplies, or a per-slot power enable in the harness (a harness change, ruled out on 2 Dec).
+
+The three checks asked for:
+
+| # | Check | What the files say | Status |
+| --- | --- | --- | --- |
+| 1 | 0x51 bit 2 (`vdd_3v3`) on at reset no later than bit 1 (`vdd_5v0`) | both bits reset to 0 (`housekeeping.v:394`, `395`): neither is on at reset, so slot 16 is unpowered after reset with the ring up. One SPI write sets both bits on the same clock edge (`housekeeping.v:608` to `613`); the order is up to the software (write bit 2 alone first). Deselecting slot 16 drops both on the same `select` edge (`user_project_control_base.v:134`, `135`); which supply falls first is then set by the switches, not the logic | **[O]**: not met at reset; order at deselection not defined by the logic |
+| 2 | `enable` is 0 at reset | yes: `proj_ena <= 1'b0` (`housekeeping.v:392`); the slot sees `select & enable` (`user_project_control_base.v:129`) | [V] |
+| 3 | the boot firmware never turns bit 2 off while bit 1 is on | the harness repository has no firmware (no `.c`, `.h`, `.s` or `.hex` file in `git ls-files`); the only code that writes 0x51 is the test driver's encoder `verilog/dv/harness.py:296` to `300` (`proj_config()`), which sets no order | **[O]** for the owner / Tim |
 
 ## 2. Supplies
 
