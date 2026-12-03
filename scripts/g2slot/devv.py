@@ -13,6 +13,9 @@ FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice")
 FILES.append(slot_modes.AS)
 # slot_16's s2d_slot (input pad split, 2026-12-03)
 FILES += [f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/{f}.spice" for f in ("s2d_units", "s2d_pd", "s2d_slot")]
+# slot_16's d2s_slot (output pad split, 2026-12-03)
+FILES += [f"{ROOT}/macros/gf180mcu_IOPadDiff2Single/netlist/source/{f}.spice" for f in ("units", "bias_tree_pd", "d2s_slot")]
+FILES.append(f"{ROOT}/macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice")   # en_delay
 
 def parse():
     subs = {}
@@ -91,8 +94,8 @@ if __name__ == "__main__":
     raws = dict(x.split("=", 1) for x in sys.argv[5][len("--raws="):].split(",")) if len(sys.argv) > 5 else {}
     subs = parse()
     ports = subs["slot_16"]["ports"]
-    conns = ("v3 0 v5 0 enable d0 d1 d2 d3 d4 d5 d6 bus0 bus1 vcm_n vref_n outp outn vcm_s vref_s vbp0 x0 y0 vinp "
-             "vinn vref1 ir1 en1 en1b " + " ".join(f"do{k}" for k in range(12))).split()
+    conns = ("v3 0 v5 0 enable d0 d1 d2 d3 d4 d5 d6 bus0 bus1 vcm_n vref_n outp outn vcm_s vref_s vbp0 x0 y0 en_hvd1 "
+             "vfb1 vabp1 a1 vcn21 b1 vabn1 " + " ".join(f"do{k}" for k in range(12))).split()
     devs = []
     flatten(subs, "slot_16", "xs.", dict(zip(ports, conns)), devs)
     report = []
