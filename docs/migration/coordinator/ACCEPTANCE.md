@@ -489,3 +489,30 @@ sessions re-place the sink cells (pin coordinates in `macros/nmos_primitives/lay
 
 **ACCEPTED**: nmirror_tree_rb, l2s_n_w2l6nf2. nmirror_rb_slot is retired (l1-nmos-arrays removes it from the generator).
 Back-annotation for g2-slot: MDTN6 and MDTN7 are drawn as nf 2 each (LVS merges them; sheet W unchanged).
+
+## l1-pmos-arrays: second contact row where LU.7 < 3 % (owner), 2026-12-03 02:35 UTC
+
+`claude/l1-pmos-arrays` @ fddad169. Rerun of the 9-cell set (`pmos_build.py`, `--magic`, `ring_check.py`): rc 0, 9/9
+KLayout DRC clean, LVS match, negative test fails, Magic DRC 0, netgen match. XOR 0 for all 9 against the commit;
+against f1a75251 only the three mirrors changed.
+
+| Cell | W x H um | LU.7 before | LU.7 now |
+| --- | --- | --- | --- |
+| pmos_oa_core_mirror | 27.56 x 25.46 | below 3 % | 8.1 % |
+| pmos_dist_oa_mirror | 95.46 x 25.46 | 2.2 % | 4.5 % |
+| pmos_dist_bg_mirror | 42.56 x 26.08 | 2.9 % | 5.8 % |
+
+**ACCEPTED**. Pins moved by +0.5 um x / +1.0 um y; l2-slot re-places the mirrors.
+
+## l2-slot: block bg_core_pd, 2026-12-03 02:35 UTC
+
+`claude/l2-slot` @ 6b3e9b1b, sheets from `claude/g2-slot` @ 11839d6e. Rerun in a clean worktree:
+`relayout_prims.py fetch; p3prims.py fetch; p3block.py <g2-slot checkout> bg_core_pd all`. bg_core_pd 116.2 x 59.7 um:
+KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match; XOR 0 against the commit; lu_check all wells
+ok (lowest LU.7 3.8 %, the mirror well). **ACCEPTED**.
+
+Not accepted: bias_dist_pd at eea9710f / 6b3e9b1b. Checks pass and XOR is 0, but three wells have LU.7 2.2 / 2.9 / 2.8 %.
+It is rebuilt with the fddad169 mirrors and the second-row PBCV cell (l2s_p_w12l1nf2, 797633ce).
+
+Rerun note: in a clean worktree `p3block.py` fails with `ModuleNotFoundError: l1_checks` unless
+`relayout_prims.py fetch` runs first.
