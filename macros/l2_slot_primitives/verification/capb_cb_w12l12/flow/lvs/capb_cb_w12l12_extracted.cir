@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:09
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:19
 
 .SUBCKT capb_cb_w12l12 vcm vss
 C$1 vcm vss 3.312e-13 cap_nmos_06v0_b A=144P P=48U
