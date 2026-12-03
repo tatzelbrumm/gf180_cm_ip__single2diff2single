@@ -174,3 +174,4 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   all eight forms, only 36/10, 3 boxes per input form and 8 per output form, all removed (`xor_table.txt`); 16 LVS runs
   MATCH, tracked reports byte-identical (`lvs_all.txt`). Harness views (h-harness) and l2's `_wr4_4` not touched.
   Pushed `36276de7`, reported.
+- 3 Dec 05:51 Coordinator: `36276de7` accepted and merged (migration `60643a0c`); its rerun XOR 0 against the commit, only the 3 / 8 boxes against migration. No further action.
