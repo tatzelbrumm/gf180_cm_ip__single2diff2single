@@ -9,7 +9,7 @@ T {Pad cell Xpad (10 PMOS fingers on ag, 6 NMOS fingers on b, replica legs prep 
 T {CMA ag -> pa and CMB pb -> b (cap_nmos_06v0_b 20u x 20u) behind the 2 kOhm stages XSPA / XSPB. Class-AB control ABP (vabp) / NCA (vcn2) + ABN (vabn) between ag and b;} 0 -1250 0 0 0.25 0.25 {}
 T {RP2 / RN2: upper halves of the class-AB diode stacks (on the replica legs). Clamps: SA ag -> DVDD and SABP vabp -> DVDD on en_hvd; SB b -> DVSS and SABN vabn -> DVSS on en_bdp.} 0 -1225 0 0 0.25 0.25 {}
 T {ADDED by the split (5 devices; remove them to undo it, G7 alternative): XPIP / XPIN (2 / 1 um) make en_bdp = not en_hvd locally (was en_bd of en_delay);} 0 -1200 0 0 0.25 0.25 {}
-T {XPDH1 / XPDH2 (0.5 / 50 um, in series) pull en_hvd low while the slot is unpowered; XPS (8 / 0.7 um, gate en_bdp, body DVDD) passes a (slot) -> ag (OP gates), open when disabled.} 0 -1175 0 0 0.25 0.25 {}
+T {XPDH1 / XPDH2 (0.5 / 30 um, in series; L 30 so that it fits the pad) pull en_hvd low while the slot is unpowered (enabled: 1.7 / 6.1 uA at 3.0 / 5.5 V, tt 27 C); XPS (8 / 0.7 um, gate en_bdp, body DVDD) passes a (slot) -> ag (OP gates), open when disabled.} 0 -1175 0 0 0.25 0.25 {}
 T {Without them: ag = a, SB / SABN gates on en_bd (a port again). scripts/check_split.py: d2s_sys = the unsplit pad + exactly these five.} 0 -1150 0 0 0.25 0.25 {}
 T {No keepers (owner, 2026-12-03): enable 0 while the supplies change; vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge pins at pad x 26 .. 56 um: en_hvd vfb vabp a vcn2 b vabn.} 0 -1125 0 0 0.25 0.25 {}
 T {Netlist reference: ../../netlist/source/gf180mcu_IOPadDiff2Single.spice (.subckt gf180mcu_IOPadDiff2Single); output stage as in the unsplit sheet (../xschem_unsplit).} 0 -1100 0 0 0.25 0.25 {}
@@ -125,8 +125,8 @@ N 970 -580 970 -620 {lab=DVDD}
 C {devices/lab_pin.sym} 970 -620 0 1 {name=l28 sig_type=std_logic lab=DVDD}
 B 4 1530 -860 1700 -600 {dash=5 fill=false}
 T {ADDED} 1540 -910 0 0 0.3 0.3 {}
-C {symbols/nfet_06v0.sym} 1600 -800 0 0 {name=PDH1 L=50u W=0.5u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
-C {symbols/nfet_06v0.sym} 1600 -680 0 0 {name=PDH2 L=50u W=0.5u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/nfet_06v0.sym} 1600 -800 0 0 {name=PDH1 L=30u W=0.5u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/nfet_06v0.sym} 1600 -680 0 0 {name=PDH2 L=30u W=0.5u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 1580 -800 1560 -800 {lab=en_hvd}
 N 1560 -800 1560 -850 {lab=en_hvd}
 N 1560 -850 1620 -850 {lab=en_hvd}

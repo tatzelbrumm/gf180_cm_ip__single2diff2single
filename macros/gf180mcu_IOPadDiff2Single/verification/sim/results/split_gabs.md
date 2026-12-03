@@ -6,8 +6,8 @@ Made by `python3 scripts/sim_split.py`: netlist/source split (pad part, d2s_slot
 
 | netlist | DVDD (V) | gain | offset (mV) | I_Q out (uA) | I(DVDD) (uA) | T0 (dB) | fc (MHz) | PM (deg) | BW (MHz) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| this netlist | 3.0 | 0.5000 | -0.11 | 198.4 | 294.3 | 81.1 | 1.44 | 76.1 | 2.00 |
-| this netlist | 5.5 | 0.5000 | -0.02 | 236.0 | 342.4 | 81.9 | 1.49 | 77.1 | 2.00 |
+| this netlist | 3.0 | 0.5000 | -0.11 | 198.4 | 295.0 | 81.1 | 1.44 | 76.1 | 2.00 |
+| this netlist | 5.5 | 0.5000 | -0.02 | 236.0 | 344.8 | 81.9 | 1.49 | 77.1 | 2.00 |
 
 ## 3. Slot unpowered (vdd_5v0 and vdd_3v3 gated off, ring up, VDD 3.3 V), pad forced through 1 kOhm
 
