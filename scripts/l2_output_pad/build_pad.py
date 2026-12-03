@@ -542,16 +542,25 @@ def fill_same_net_notches(ly, top, rules=(((34, 0), 0.23), ((36, 0), 0.28))):
         allm = db.Region(top.begin_shapes_rec(ly.layer(*lay))).merged()
         sp_i = int(round(sp / dbu))
         fills = db.Region()
+        g = 5                                                   # 5 nm grid
         for net in circ.each_net():
             own = l2n.shapes_of_net(net, R[key], True).merged()
             if own.count() == 0:
                 continue
             for ep in own.space_check(sp_i).each():
-                box = ep.bbox()
-                if box.width() == 0 or box.height() == 0:
-                    box = box.enlarged(1 if box.width() == 0 else 0, 1 if box.height() == 0 else 0)
-                f = db.Region(box)
-                if ((f.sized(sp_i) & (allm - own)).is_empty()):
+                b = ep.bbox()
+                b = db.Box(b.left // g * g, b.bottom // g * g, -(-b.right // g) * g, -(-b.top // g) * g)
+                if b.width() == 0 or b.height() == 0:
+                    b = b.enlarged(g if b.width() == 0 else 0, g if b.height() == 0 else 0)
+                # the free area around the violation that touches it: the pocket between the two edges, closed
+                # out to the rule distance
+                free = db.Region(b.enlarged(sp_i, sp_i)) - own
+                f = free.interacting(db.Region(b)).merged()
+                if f.is_empty() or f.area() > int(1.0 / dbu / dbu):
+                    continue
+                if any(e.dx() != 0 and e.dy() != 0 for poly in f.each() for e in poly.each_edge()):
+                    continue
+                if (f.sized(sp_i) & (allm - own)).is_empty():
                     fills += f
         if not fills.is_empty():
             top.shapes(ly.layer(*lay)).insert(fills.merged())
