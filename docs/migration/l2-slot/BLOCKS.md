@@ -8,7 +8,7 @@ section 5. LVS reference: the block's sheet netlist at claude/g2-slot fd5d2c48 (
 
 Rerun (repository root, IIC-OSIC-TOOLS, `source .designinit`):
 
-    python3 scripts/l2_slot/p3prims.py fetch                  # primitives at their accepted commits + check library
+    python3 scripts/l2_slot/p3prims.py fetch                  # primitives at their accepted commits
     python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot fd5d2c48> <block> all
     python3 scripts/l2_slot/p3report.py                       # this file
 

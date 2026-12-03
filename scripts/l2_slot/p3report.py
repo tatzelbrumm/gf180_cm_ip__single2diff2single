@@ -81,12 +81,12 @@ The owner (2026-12-03): every layout cell above the primitives has a sheet of th
 `macros/<block>/layout/`. Blocks are built only from accepted primitives plus routing, by
 `scripts/l2_slot/p3block.py` with the router of `s16_core.py` (Metal1 to Metal3, 0.70 um grid; Metal2 preferred
 over Metal3 by cost, Metal2 pins reached on Metal2 where the cells' Metal2 leaves room). Rules: `PRIMITIVE_RELAYOUT.md`
-section 5. LVS reference: the block's sheet netlist at claude/g2-slot 11839d6e (accepted, with the dummies).
+section 5. LVS reference: the block's sheet netlist at claude/g2-slot fd5d2c48 (accepted; the NMOS dummies as the accepted cells draw them).
 
 Rerun (repository root, IIC-OSIC-TOOLS, `source .designinit`):
 
     python3 scripts/l2_slot/p3prims.py fetch                  # primitives at their accepted commits
-    python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot 11839d6e> <block> all
+    python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot fd5d2c48> <block> all
     python3 scripts/l2_slot/p3report.py                       # this file
 
 LU.7 (guideline, not coded) below 3 % appears in the large mirror wells, which have their cells' single-row rings
