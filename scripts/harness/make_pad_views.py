@@ -27,8 +27,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "macros", "gf180_cm_io", "scripts"))
 import make_harness_views as mhv  # noqa: E402
 
-DIRS = {"outp": "output", "outn": "output", "vcm": "input", "vref": "input", "iref": "inout", "en_3v3": "input",
-        "en_3v3_b": "input", "vinp": "input", "vinn": "input"}
+# Port directions as seen from the pad. The 75 um input pad of the split (l2-input-pad a3bb07f8; SPLIT_PROPOSAL.md
+# of l2-input-pad d5a19fc7, "The 7 signals across the pad's core edge"): vbp, outn, outp (gates driven by s2d_slot),
+# vref, vcm (driven by the slot's replica bias) are inputs; x, y (A/F drains) are outputs. outp / outn were outputs of
+# the earlier whole-converter input pad (wide-pad views, frozen). Output pad: vinp, vinn, vref, iref, en_3v3, en_3v3_b.
+DIRS = {"outp": "input", "outn": "input", "vbp": "input", "vcm": "input", "vref": "input", "x": "output", "y": "output",
+        "iref": "inout", "en_3v3": "input", "en_3v3_b": "input", "vinp": "input", "vinn": "input"}
 
 
 def subckt_blocks(lines):
