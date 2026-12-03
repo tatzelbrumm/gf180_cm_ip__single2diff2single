@@ -1,0 +1,12 @@
+negative test: x and y swapped at XS2D in slot_16.spice (temporary copy, restored)
+FAIL: 362 devices, 274 nets, 8 mismatch(es); declared supply move applied to 49 devices of XS.XS2D (vdd_5v0 / vss_5v0 -> ring vdd5v0 / vss5v0)
+internal nets renamed by the split (old -> new): [('s16_an_0_iref', 'xs.s2d_iref'), ('xp0.en_b', 'xs.xs2d.en_b'), ('xp0.vbn', 'xs.xs2d.vbn'), ('xp0.vbnc', 'xs.xs2d.vbnc'), ('xp0.vbp', 's16_an_0_vbp'), ('xp0.vbpc', 'xs.xs2d.vbpc'), ('xp0.xa.xs.dd', 'xs.xs2d.dd'), ('xp0.xa.xs.ln', 'xs.xs2d.ln'), ('xp0.xa.xs.lp', 'xs.xs2d.lp'), ('xp0.xa.xs.vcmfb', 'xs.xs2d.vcmfb'), ('xp0.xa.xs.x', 's16_an_0_x'), ('xp0.xa.xs.xa1.n1', 'xp0.xa1.n1'), ('xp0.xa.xs.xa1.n2', 'xp0.xa1.n2'), ('xp0.xa.xs.xa1.n3', 'xp0.xa1.n3'), ('xp0.xa.xs.xa1.sa', 'xp0.xa1.sa'), ('xp0.xa.xs.xa1.sb', 'xp0.xa1.sb'), ('xp0.xa.xs.xa2.n1', 'xp0.xa2.n1'), ('xp0.xa.xs.xa2.n2', 'xp0.xa2.n2'), ('xp0.xa.xs.xa2.n3', 'xp0.xa2.n3'), ('xp0.xa.xs.xa2.sa', 'xp0.xa2.sa'), ('xp0.xa.xs.xa2.sb', 'xp0.xa2.sb'), ('xp0.xa.xs.xc', 'xs.xs2d.xc'), ('xp0.xa.xs.xf1.n1', 'xp0.xf1.n1'), ('xp0.xa.xs.xf1.n2', 'xp0.xf1.n2'), ('xp0.xa.xs.xf1.n3', 'xp0.xf1.n3'), ('xp0.xa.xs.xf1.sa', 'xp0.xf1.sa'), ('xp0.xa.xs.xf1.sb', 'xp0.xf1.sb'), ('xp0.xa.xs.xf2.n1', 'xp0.xf2.n1'), ('xp0.xa.xs.xf2.n2', 'xp0.xf2.n2'), ('xp0.xa.xs.xf2.n3', 'xp0.xf2.n3'), ('xp0.xa.xs.xf2.sa', 'xp0.xf2.sa'), ('xp0.xa.xs.xf2.sb', 'xp0.xf2.sb'), ('xp0.xa.xs.xm1.n1', 'xs.xs2d.xm1.n1'), ('xp0.xa.xs.xm1.n2', 'xs.xs2d.xm1.n2'), ('xp0.xa.xs.xm1.n3', 'xs.xs2d.xm1.n3'), ('xp0.xa.xs.xm1.sa', 'xs.xs2d.xm1.sa'), ('xp0.xa.xs.xm1.sb', 'xs.xs2d.xm1.sb'), ('xp0.xa.xs.xm2.n1', 'xs.xs2d.xm2.n1'), ('xp0.xa.xs.xm2.n2', 'xs.xs2d.xm2.n2'), ('xp0.xa.xs.xm2.n3', 'xs.xs2d.xm2.n3'), ('xp0.xa.xs.xm2.sa', 'xs.xs2d.xm2.sa'), ('xp0.xa.xs.xm2.sb', 'xs.xs2d.xm2.sb'), ('xp0.xa.xs.y', 's16_an_0_y'), ('xp0.xa.xs.yc', 'xs.xs2d.yc'), ('xp0.xe.kpm', 'xs.xs2d.xe.kpm'), ('xp0.xt.ni', 'xs.xs2d.xt.ni')]
+    XS.XS2D.XCX: net xp0.xa.xs.x maps to s16_an_0_x and s16_an_0_y
+    XS.XS2D.XCX: net s16_an_0_y after the split comes from xp0.xa.xs.y and xp0.xa.xs.x
+    XS.XS2D.XCY: net xp0.xa.xs.y maps to s16_an_0_y and s16_an_0_x
+    XS.XS2D.XCY: net s16_an_0_x after the split comes from xp0.xa.xs.x and xp0.xa.xs.y
+    XS.XS2D.XSX: net xp0.xa.xs.x maps to s16_an_0_x and s16_an_0_y
+    XS.XS2D.XSX: net s16_an_0_y after the split comes from xp0.xa.xs.y and xp0.xa.xs.x
+    XS.XS2D.XSY: net xp0.xa.xs.y maps to s16_an_0_y and s16_an_0_x
+    XS.XS2D.XSY: net s16_an_0_x after the split comes from xp0.xa.xs.x and xp0.xa.xs.y
+exit 1

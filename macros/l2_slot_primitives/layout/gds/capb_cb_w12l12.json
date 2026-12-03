@@ -1,0 +1,48 @@
+{
+ "cell": "capb_cb_w12l12",
+ "gds": "/home/user/gf180_cm_ip__single2diff2single/macros/l2_slot_primitives/layout/gds/capb_cb_w12l12.gds",
+ "device": "cap_nmos_06v0_b",
+ "W_um": 12.0,
+ "L_um": 12.0,
+ "caps": [
+  [
+   "vcm",
+   "vss"
+  ]
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  18.44,
+  17.77
+ ],
+ "size_um": [
+  18.44,
+  17.77
+ ],
+ "area_um2": 327.7,
+ "gate_area_um2_each": 144.0,
+ "pins": {
+  "vcm": [
+   "Metal2",
+   9.22,
+   17.57
+  ],
+  "vss": [
+   "Metal1",
+   0.8,
+   8.885
+  ]
+ },
+ "gate_x_um": [
+  3.22
+ ],
+ "comp_y_um": [
+  3.0,
+  15.0
+ ],
+ "ports": [
+  "vcm",
+  "vss"
+ ]
+}

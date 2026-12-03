@@ -1,0 +1,55 @@
+{
+ "cell": "l2s_tgp",
+ "size": [
+  4.78,
+  4.48
+ ],
+ "pins": [
+  {
+   "name": "iref",
+   "layer": "m2",
+   "x": 1.63,
+   "y": 2.39,
+   "edge": "W"
+  },
+  {
+   "name": "ni",
+   "layer": "m2",
+   "x": 3.15,
+   "y": 2.39,
+   "edge": "E"
+  },
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 2.39,
+   "y": 3.39,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 2.39,
+   "y": 1.19,
+   "edge": "-"
+  }
+ ],
+ "devices": [
+  [
+   "TGP",
+   "ni",
+   "en_b",
+   "iref",
+   "vdd",
+   "pfet_06v0",
+   1.0,
+   1.0,
+   1
+  ]
+ ],
+ "before": [
+  6.22,
+  5.94
+ ],
+ "kind": "simple transistor"
+}

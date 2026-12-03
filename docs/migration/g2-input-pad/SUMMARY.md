@@ -256,6 +256,32 @@ Round trip: `python3 -I scripts/check_xschem.py` netlists each sheet with xschem
 exits with status 10 on three correct sheets while writing complete netlists. The label-only drafts of
 `scripts/gen_xschem.py` now go to `schematic/xschem_draft/` (not committed; 8 of 8 equal as well).
 
+### Split into pad part and slot part (owner 2026-12-03, option B: input pair in the 75 um pad)
+
+After l2-input-pad's `docs/migration/l2-input-pad/SPLIT_PROPOSAL.md` (claude/l2-input-pad d5a19fc7), merged `migration`
+e14b7995 first:
+
+| Cell = sheet | Content | Ports | Netlist / sheet |
+| --- | --- | --- | --- |
+| `gf180mcu_IOPadSingle2Diff` (pad part) | `Xp` (s2d_pad_in), the four signal units `XA1 XA2 XF1 XF2`, `Rsub` | `DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y` | `netlist/source/gf180mcu_IOPadSingle2Diff.spice`; drawn by `scripts/draw_xschem.py` |
+| `s2d_slot` (new) | rest of `s2d_mpdda` (M1 M2, sinks, cascodes, loads, CMFB diode, CLP CLN, MDS1 MDS2), the switches TPN TPP TNN TNP, `Xe` (s2d_en), `Xt` (s2d_bias_tree) | `vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn` | `s2d_slot.spice`; sheet derived from the drawn `s2d_mpdda` by `scripts/split_sheets.py` |
+| `s2d_sys` (sheet only) | `Xpad` + `Xslot`, vdd = DVDD, vss = DVSS | today's 12 deck pins | `s2d_sys.spice`; drawn by `scripts/draw_xschem.py` |
+
+`Rsub` (VSS to DVSS) is not in the proposal's lists; it stays in the pad part, the only part with both rails.
+`s2d_mpdda` / `s2d_mpdda_pd` (sheets and netlists) are unchanged and used only by the unsplit cell.
+**Reversible:** the unsplit amplifier is `netlist/source/unsplit/gf180mcu_IOPadSingle2Diff.spice` and its sheet (the
+owner's hand-edited top, e218eb73) `schematic/xschem_unsplit/` (README there: how to revert).
+**Checks** (logs in the notes, `xschem_split/`): `python3 -I scripts/check_xschem.py`: 10 of 10 sheets equal to their
+netlists (the three new ones included); `--unsplit`: the unsplit sheet equals its moved netlist;
+`python3 -I scripts/check_split.py --sheet`: flattened `s2d_sys` equals the unsplit amplifier device by device, 89
+devices, 59 nets, 0 mismatches, both from the source netlists and from xschem's netlist of the drawn `s2d_sys` sheet
+(negative test: one device's nets reversed gives 8 mismatches). Simulation: `dc.py` at 3.3 V, typical, vcm 1.12,
+vref 0.65 gives gain 1.99653, INL 0.5444 mV, CM error 2.529 mV for both `s2d_sys` and the unsplit amplifier.
+**Consequences:** the simulation scripts (`scripts/sim/tb.py`, `devtable.py`) now include the unsplit netlist (same
+numbers as before). The acceptance deck's `--model design` netlists `schematic/xschem/gf180mcu_IOPadSingle2Diff.sch`,
+which is now the pad part: until g1-test-decks switches the DUT to `s2d_sys` (as the proposal says), do not run
+`--model design`; the behavioural and extracted models (`models/`) are unaffected.
+
 ## 7. Open problems
 
 1. Area: probably over the free zone until the owner decides on moving the bias tree (section 5).

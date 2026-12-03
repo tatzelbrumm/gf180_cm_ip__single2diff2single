@@ -1,6 +1,6 @@
 * reference netlist of oa_triode_slot for Magic + netgen LVS (gf180prim)
 .subckt oa_triode_slot vbr vres vss
-XM0 vbr vbr vbr vss nfet_06v0 L=17.5u W=2u nf=2 m=1
-XM1 vbr vbr vss vss nfet_06v0 L=17.5u W=2u nf=2 m=1
-XM2 vres vbr vss vss nfet_06v0 L=17.5u W=2u nf=2 m=1
+XM0 vbr vbr vss vss nfet_06v0 L=17.5u W=2u nf=2 m=1
+XM1 vres vbr vss vss nfet_06v0 L=17.5u W=2u nf=2 m=1
+XM2 vss vbr vss vss nfet_06v0 L=17.5u W=2u nf=2 m=1
 .ends

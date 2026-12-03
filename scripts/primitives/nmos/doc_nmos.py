@@ -83,27 +83,28 @@ n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 | Primitive | Source (branch, file, 2026-12-01) | As drawn |
 | --- | --- | --- |
 | `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6, BN 6/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4, BN 2; NBPC 2 fingers of 1.2 um as its own strip (not in the common centroid; a cascode bias). Pad form: NI, NBP, NABP on a 3 x 3 grid of legs (`cc_grid`), BN (**one finger 6 / 6 um**, l2-output-pad BACKANNOTATION.md item 10) and NBPC in a fourth row |
-| `oa_npair_slot` | `claude/g2-slot`, `macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `docs/migration/g2-slot/DEVICES.md` (matching group "OA NMOS pair"): M11 9 x 5/2, M10 18 x 5/2 um | 27 fingers of 5 / 2 um, `ABAABAABA` x 3 in one row |
-| `oa_triode_slot` | the same, MCS and MCL 2/17.5 um, nf 1 | **nf 2**: 2 fingers of 1 / 17.5 um each, `MCS MCL MCL MCS` in one strip (layout decision, to be back-annotated) |
+| `oa_npair_slot` | `claude/g2-slot`, `macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `docs/migration/g2-slot/DEVICES.md` (matching group "OA NMOS pair"): M11 9 x 5/2, M10 18 x 5/2 um | **gate lines**, compact: 27 islands of 5 / 2 um on three `vnc` lines of `* ABAABAABA *`, up / down / up, one bus set between facing lines |
+| `oa_triode_slot` | the same, MCS and MCL 2/17.5 um, nf 1 | **nf 2**: 2 islands of 1 / 17.5 um each on ONE `vbr` line `* MCS MCL MCL MCS *` (layout decision, to be back-annotated) |
 | `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um (group G4; nf 8 taken over from this session) | legs of 2 x 4.5 / 6 um, 4 each, on a 3 x 3 grid of legs with a dummy leg in the centre: both centred exactly |
-| `ncasc_d2s_pad` | the same, XCX / XCY 30/3 um nf 2 (group G5) | 4 fingers of 7.5 / 3 um each (**nf 4** instead of 2), `CX CX CY CY CY CY CX CX` |
+| `ncasc_d2s_pad` | the same, XCX / XCY 30/3 um nf 2 (group G5) | 4 islands of 7.5 / 3 um each (**nf 4** instead of 2) on two `vbnc` lines `* CX CY CY CX *`, up / down, ONE set of centre buses |
 
-| `nmirror_rb_slot` | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2 as `IIPIPII` (both centred); SF 2 x 1.0 um own strip |
-| `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | legs of 2 x 1.5 / 6 um, 2 each |
-| `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | 4 fingers of 10 / 2 um, end dummies on `vdd`; BNC own strip |
+| `nmirror_rb_slot` (**retired**, replaced by `nmirror_tree_rb`) | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | ONE `ni` line, L 6: islands of 1.2 um NI 5, NBP 2 as `IIPIPII` (both centred), then SF 2 x 1.0 um |
+| `nmirror_tree_rb` | `claude/g2-slot` 11839d6e, `pad_ref_rb.spice` `bias_tree_rb`: NI 6/6 nf 5, NBP 2.4/6 nf 2, MDTN6 2/6, MDTN7 2.4/6 (D = S = `vss`) | **new** (owner decision 3: SF separate from NI): ONE `ni` line, L 6: MDTN7 MDTN6 I I P I P I I MDTN6 MDTN7 (1.2 / 1.0 um islands); replaces `nmirror_rb_slot` (accepted, 6a567e6a) |
+| `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | ONE `bd` line, L 6: four 1.5 um islands each, `* BD BD BM BM BM BM BD BD *` |
+| `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | **rearranged** (owner): F as four 10 / 2 um islands on one `vbnc` line; BNC 1 / 15 **taken out** (owner: l2-slot places it as a single transistor); the end dummies DFLD (on no sheet) removed (owner decision) |
 | `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
 | `nsw_rb_slot` | `pad_ref_rb.spice` (v3): TGN, TDN, SPD (vcm), SPD (vref), 1/1 each | two strips |
 
 | `nsink_s2d_pad`, `nsink_s2d_narrow` | `claude/g2-input-pad` `docs/migration/g2-input-pad/DEVICES.md` (group S): SX 30/6 nf 5, SY 30/6 nf 5, SXC 18/6 nf 3, SYC 18/6 nf 3, BN 6/6 | 17 fingers of 6 / 6 um placed by `cc_grid` (search for centred centroids, SX / SY weighted 10 and their centroid difference 40): 3 x 6 grid (zone D0), or 6 x 3 (narrow form) |
 | `nsink_s2d_el` | the same group, for the side strip EL of the wide input pad (`l2-input-pad`: at most 35.0 um wide) | 9 x 2 grid, Metal1 straps at 0.28 um space |
-| `ncasc_s2d_pad` | the same (group CN): CX, CY, CXC, CYC 10/2 nf 1 | one finger each, CXC CX CY CYC |
+| `ncasc_s2d_pad` | the same (group CN): CX, CY, CXC, CYC 10/2 nf 1 | two `vbnc` lines, L 2: `* CX CY *` and `* CXC CYC *` (10 um islands), ONE set of centre buses |
 | `nmirror_tree_s2d_pad` | the same (`s2d_bias_tree`): NI 6/6, NBP 6/6, NBPC 2.4/6 | legs of 2 x 1.5 / 6 um, one per row, A B B A in four rows; NBPC 2 x 1.2 um in a fifth row |
 | `nsw_s2d_pad` | the same: TGN 2/1, TDN 1/1, TPN / TNN 1/1, BNC 1/15 | strips |
 
 | `nen_s2d_pad` | `claude/g2-input-pad` (ea1ed0b) `s2d_pd.spice`, `s2d_en`: IN 2/1, KP 1/50 | IN one strip; **KP as two fingers 1 / 25 um in series** (node `kpm`), one per row, for the 37 um strip |
-| `nab_d2s_pad` | `claude/g2-output-pad` DEVICES.md (5336c22), groups G10 (NCL, NCA 8/1) and G9 (FNL 12/1 nf 3, ABN 4/1, RN2 3.25/1) | G10: 4 fingers of 2 um each, `LLAAAALL`; G9: one strip each |
+| `nab_d2s_pad` | `claude/g2-output-pad` DEVICES.md (5336c22), groups G10 (NCL, NCA 8/1) and G9 (FNL 12/1 nf 3, ABN 4/1, RN2 3.25/1) | two lines, L 1, both turned down: `vcn2` `* LLAAAALL *` (G10, 2 um islands); `vabn` `* FNL FNL FNL ABN RN2 *` (G9); `ndl`, `nda` shared in the centre |
 | `nmisc_d2s_pad` | the same: TGN 2/0.7, TDN, SABN, IEN 1/0.7, BNC 1/12, DC1-3 2/2, PDE1/2 0.5/50 | strips; PDE1 and PDE2 in rows of their own |
-| `bg_npair_slot` | `claude/g2-slot` `macros/bg_core_pd/netlist/source/bg_core_pd.spice` (DEVICES.md v4 cd9e1fb): NA, NB 10/10 nf 2 | **vertical stack with abutted gates** (owner, 2026-12-02): one L 10 um poly finger through four 5 um islands NA / NB / NB / NA, sources all on the left; dummy columns (one finger through four `vss` islands each) on both sides (`scripts/primitives/nmos/stack_array.py`) |
+| `bg_npair_slot` | `claude/g2-slot` `macros/bg_core_pd/netlist/source/bg_core_pd.spice` (DEVICES.md v4 cd9e1fb): NA, NB 10/10 nf 2 | **one horizontal gate line** (owner, 2026-12-03, after the vertical stack of 2026-12-02): L 10 um poly through `* NA NB NB NA *`, 5 um islands |
 | `bg_nsmall_slot` | the same: MS2 10/1, SKS 1/1, MS3 0.5/2 | strips |
 
 The tree primitives also hold BN (the `vbn` diode, 6 / 6 um, own gate `vbn`; group G13 of `g2-output-pad`): in the
@@ -111,8 +112,36 @@ slot form in the common-centroid row, in the pad form in the third row.
 
 **End dummies** sit on a quiet net: the outer finger of a row is turned so that its `vss` (or `vdd`) terminal faces
 outward, and the dummy has D = S on that net and its gate on the row's gate (as in IHP). Where a device has neither
-(the fold cascodes), the end dummies are strips of their own, off (D = S = G = `vss`). Exceptions, on bias nodes
-where extra capacitance does no harm: `oa_npair_slot` (dummies on `vres`), `oa_triode_slot` (on `vbr`).
+(the fold cascodes of the older layouts), the end dummies are strips of their own, off (D = S = G = `vss`). The
+cells on gate lines (below) follow their own rule.
+
+**Gate lines** (`docs/launch/PRIMITIVE_RELAYOUT_TASK.md`, owner 2026-12-03; builder
+`scripts/primitives/nmos/line_array.py`): in `bg_npair_slot`, `oa_npair_slot`, `oa_triode_slot`, `nmirror_tree_rb`,
+`nmirror_bd_slot`, `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad` and `nab_d2s_pad`, the devices that share a gate
+net sit on ONE horizontal poly line that runs through their COMP islands (gates connected by abutment; gate
+contacts at both ends of the line). Sources below and drains above the line (or the reverse) go to Metal2 buses.
+An end dummy on such a line has D = S on a quiet net and the line's gate net as G (owner decision: "whatever is
+more compact", for all cells).
+
+**Compact form** (`oa_npair_slot`, `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad`, `nab_d2s_pad`; owner
+decisions 2026-12-03):
+- Facing lines share ONE set of centre buses; the owner: "unnecessary duplication of center routes".
+- Metal2 buses 0.38 um wide at 0.28 um space; COMP to the first bus 0.15 um; islands 0.36 um apart; outermost bus
+  0.30 um from the ring.
+- BNC is no longer in `nfold_rb_slot` (owner: "maybe the long narrow transistor on top should be taken out of the
+  array structure"); l2-slot places it as a single transistor.
+Sizes before / after: `macros/nmos_primitives/verification/RELAYOUT.md`; the alternatives as proposed: `COMPACT.md`.
+
+**Guard ring: one contact row**, 0.38 um, instead of 0.84 um with two rows (owner: "DOUBLE
+GUARD RING MAY BE EXCESSIVE"). Latch-up rule LU.3 of the design manual (MV: every NCOMP edge point within 15 um
+of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7.83 um. Since the owner's "Yes"
+(2026-12-03) the other 13 cells have the single ring too (row builder default 0.38 um). LU.3 and LU.7 of all 22
+cells: `macros/nmos_primitives/verification/RING.md`. The four sink cells (`nsink_*`) have P+ tap strips between
+their grid rows (owner: "tap strip"), so that LU.3 and the LU.7 guideline hold with the one-row ring.
+
+**Merged S/D channels** (owner: "the wires between the top rows look redundant"): in the row builder, two rows that
+face each other with their source/drain sides share ONE Metal2 channel (`share_sd`). A tap strip there is the
+channel's `vss` track. Track order and pin changes: `macros/nmos_primitives/verification/RING.md`.
 
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.
@@ -170,9 +199,17 @@ def main(out="macros/nmos_primitives", doc="docs/migration/l1-nmos-arrays/PRIMIT
                          f"y {rw['comp_y'][0]} to {rw['comp_y'][1]} um; S/D buses (y um) "
                          + ", ".join(f"`{k}` {v}" for k, v in rw["sd_buses"].items())
                          + "; gate buses " + ", ".join(f"`{k}` {v}" for k, v in rw["gate_buses"].items()) + ".")
-        parts.append("")
-        parts.append(f"![{name}]({rel}/render/{name}.png)\n")
-        parts.append(f"Detail, west end: ![{name} detail]({rel}/render/{name}_detail.png)\n")
+        if info.get("abutment"):
+            parts.append("- Gate lines (one poly line each, bottom first): " + "; ".join(
+                f"`{a['gate']}` L {a['l']} um through {a['islands']} islands" for a in info["abutment"])
+                + ". Patterns: " + " / ".join(f"`{p}`" for p in meta.get("pattern", [])) + ".")
+            parts.append("")
+            parts.append(f"![{name}]({rel}/render/{name}_legible.png)\n")
+            parts.append(f"Gate abutment, zoom: ![{name} abutment]({rel}/render/{name}_abutment.png)\n")
+        else:
+            parts.append("")
+            parts.append(f"![{name}]({rel}/render/{name}.png)\n")
+            parts.append(f"Detail, west end: ![{name} detail]({rel}/render/{name}_detail.png)\n")
         parts.append("Pins:\n\n" + pins_table(info) + "\n")
         p = os.path.join(out, "verification", name, "summary.txt")
         if os.path.exists(p):

@@ -1,0 +1,36 @@
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+
+Subcircuit summary:
+Circuit 1: bypass_rb                       |Circuit 2: bypass_rb                       
+-------------------------------------------|-------------------------------------------
+cap_nmos_06v0_b (2)                        |cap_nmos_06v0_b (2)                        
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bypass_rb                       |Circuit 2: bypass_rb                       
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+vcm                                        |vcm                                        
+vref                                       |vref                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bypass_rb and bypass_rb are equivalent.
+
+Final result: Circuits match uniquely.
+.

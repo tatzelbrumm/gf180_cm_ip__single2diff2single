@@ -1,13 +1,14 @@
 # SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
 """Flat XOR of two GDS top cells, every layer (shapes; texts compared as sets). Exit 0 if identical.
-usage: python3 -I xor_gds.py <a.gds> <b.gds> <top cell>"""
+usage: python3 -I xor_gds.py <a.gds> <b.gds> <top cell> [<top cell in b, default the same>]"""
 import sys
 import klayout.db as kdb
 a, b, top = sys.argv[1:4]
+top_b = sys.argv[4] if len(sys.argv) > 4 else top
 la, lb = kdb.Layout(), kdb.Layout()
 la.read(a); lb.read(b)
-ca, cb = la.cell(top), lb.cell(top)
+ca, cb = la.cell(top), lb.cell(top_b)
 keys = {(i.layer, i.datatype) for i in la.layer_infos()} | {(i.layer, i.datatype) for i in lb.layer_infos()}
 bad = 0
 for l, d in sorted(keys):

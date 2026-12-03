@@ -17,6 +17,7 @@ netgen (PDK pad setup) then compares the two reduced flat netlists (topology and
 usage: lvs_equiv.py                             (source netlists of the working tree)
        lvs_equiv.py --rev origin/migration       (source netlists as on that git revision)
        lvs_equiv.py --rev <r> --ref <wrong.spice> --out <dir>   (negative test with a deliberately wrong reference)
+       lvs_equiv.py --top s2d_slot --rev <r> --ref netlist/lvs/s2d_slot_lvs.spice --out <dir>   (slot part of the split)
 writes verification/gf180mcu_IOPadSingle2Diff/lvs_equiv/{ref_reduced,src_reduced}.spice, equiv.out, report.txt;
 last line: "EQUIV: MATCH" or "EQUIV: MISMATCH"
 """
@@ -33,6 +34,7 @@ REF = os.path.join(ROOT, MAC, "netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice")
 SRC_FILES = [f"{MAC}/netlist/source/{f}.spice" for f in
              ("gf180mcu_IOPadSingle2Diff", "s2d_units", "s2d_mpdda", "s2d_pd", "s2d_pad_in")] + \
             ["macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice"]
+SLOT_FILES = [f"{MAC}/netlist/source/{f}.spice" for f in ("s2d_slot", "s2d_units", "s2d_pd")]
 OUT = os.path.join(ROOT, MAC, "verification/gf180mcu_IOPadSingle2Diff/lvs_equiv")
 SETUP = os.path.join(ROOT, "macros/gf180_cm_io/scripts/netgen_setup_pads.tcl")
 TOP = "gf180mcu_IOPadSingle2Diff"
@@ -181,7 +183,11 @@ def write(devs, ports, fn, extra_subckts):
 
 def main():
     args = sys.argv[1:]
-    global REF, OUT
+    global REF, OUT, TOP, SRC_FILES
+    if "--top" in args:
+        TOP = args[args.index("--top") + 1]
+        if TOP == "s2d_slot":
+            SRC_FILES = SLOT_FILES
     if "--ref" in args:                      # negative tests: a deliberately wrong reference, output elsewhere
         REF = os.path.abspath(args[args.index("--ref") + 1])
         OUT = os.path.abspath(args[args.index("--out") + 1])
@@ -214,7 +220,7 @@ def main():
         sides[side] = (devs, ports, subs)
     pad_txt = ""
     m = re.search(rf"^\.subckt\s+{PAD}\b.*?^\.ends.*?$", open(REF).read(), re.S | re.M | re.I)
-    pad_txt = m.group(0) + "\n\n"
+    pad_txt = m.group(0) + "\n\n" if m else ""
     for side, (devs, ports, subs) in sides.items():
         write(devs, ports, os.path.join(OUT, f"{side}_reduced.spice"), pad_txt)
     r = subprocess.run(["netgen", "-batch", "lvs", f"{OUT}/ref_reduced.spice {TOP}", f"{OUT}/src_reduced.spice {TOP}",

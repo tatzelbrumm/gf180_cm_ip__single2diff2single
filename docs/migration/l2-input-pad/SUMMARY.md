@@ -5,6 +5,12 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-inpu
 (COMMON_RULES section 2, "Wide pads"). Notes and tool logs: branch `sudel_buecher`,
 `sudelbuecher/logs/migration/l2-input-pad/` (`RUNLOG.md`, `wide/`).
 
+**2026-12-03, split (owner: "input pair in the 75um pad for now", option B):** the cell `gf180mcu_IOPadSingle2Diff` is
+now the PAD PART (75 x 350 um, `cdm_right` pad, `rtie_pair`, the 4-unit array with `deg_r4_ab`; `build_pad75.py`):
+DRC 0, LVS match, equivalent to g2-input-pad's split sheet (`98cbd21c`), contacts PASS, edge check ok, core-edge pins
+fixed. Details and numbers: `PAD_PART.md`; proposal `SPLIT_PROPOSAL.md`. The slot part `s2d_slot` is next. What
+follows below is the 155 um wide pad (archived on `claude/archive-wide-pads-20261202`).
+
 **First criteria at a glance** (details in "The three first criteria"): (1) headroom at 3.0 V passes on the
 extracted layout, input range up to 1.080 V (limit 1.0 V), INL <= 1.12 mV; (2) at 5.5 V no device sees more than
 5.5 V, all 6 V devices; (3) with the pad outside the rails or the ring unpowered only the pad's own diodes conduct,

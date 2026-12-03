@@ -255,6 +255,19 @@ class StackArray(MosArray):
                                           gate_buses={gate: round((ygate + dy) / 1000, 3)},
                                           length=x_end / 1000))
         W_, H_ = ox1 - ox0, oy1 - oy0
+        if st.get("rotate") == 90:
+            # turn the whole drawing by 90 degrees counter-clockwise, origin back to the lower-left corner:
+            # (x, y) -> (H - y, x); the shared gate then runs horizontally, the transistors sit side by side
+            self.cell.transform(kdb.Trans(kdb.Trans.R90, H_, 0))
+            side_map = dict(W="S", E="N", N="W", S="E")
+            for p in self.info["pins"]:
+                p["x"], p["y"] = round(H_ / 1000 - p["y"], 3), p["x"]
+                p["side"] = side_map[p["side"]]
+            for f in self.info["fingers"]:
+                f["x"], f["y"] = round(H_ / 1000 - f["y"], 3), f["x"]
+            for rw in self.info["rows"]:
+                rw["orient"] += " (cell rotated 90 deg: y here is x in the cell)"
+            W_, H_ = H_, W_
         self.info.update(outline=(0, 0, W_ / 1000, H_ / 1000), width=W_ / 1000, height=H_ / 1000,
                          area=round(W_ * H_ / 1e6, 2), straps=list(straps), w=s.w, l=s.l, model=s.model,
                          ring_net=ring_net, ring=dict(N=True, S=True, E=True, W=True))
