@@ -22,7 +22,8 @@ in `layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` and stays in the history (`
   antenna 0; Magic DRC only the pre-existing CO.4 (PDK diode PCell) / CO.1 (`pmos_d2s_loads`); LVS against the
   structural references and against g2-output-pad's netlists for the pad part, `d2s_slot` and `d2s_sys`: match; LU
   ok; l2-slot's `p3d2s.py` (28626503): PASS.
-- XPS is its own cell `d2s_pps`, with room for up to 64 um without moving other cells (checked at 8-64 um).
+- XPS is its own cell `d2s_pps`, with room for up to 64 um without moving other cells (checked at 8-64 um); now
+  40u nf 5 per the sheet (`migration` a315b53d). On hold: LVS against the 40u sheet and `d2s_sys` not yet rerun.
 - Pins `en_hvd vfb vabp a vcn2 b vabn` at pad x 26..56 (Metal2, core edge).
 
 **Split proposal (2026-12-03, owner: "for now, split the output pad"):** `PARTITION_75UM.md`, revision 2.

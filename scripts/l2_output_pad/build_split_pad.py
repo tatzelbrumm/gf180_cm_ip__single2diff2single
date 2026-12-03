@@ -57,8 +57,9 @@ if CUT == "c":
         # XSA XSABP XPIP beside the PMOS gate stubs
         ("Xpsw", "d2s_psw_pad", 19.6, 211.0, 0, dict(vdd=DV, ag="ag", en_hvd="en_hvd", vabp="vabp", en_bdp="en_bdp")),
         # XPS (d2s_pps) in the largest free rectangle of D0, x 57.1..72.5, y 221.4..236.8, from its lower left corner:
-        # 8 um (2 x 4 um) = 5.72 x 9.61; from 16 um on 8 um fingers, 13.61 high, 3.12 + 1.30 nf wide: up to 64 um
-        # (8 x 8 um, 13.52 x 13.61, x 58.0..71.52, y 222.4..236.01) without moving other cells (coordinator 3 Dec 14:32)
+        # 40 um (the sheet, 5 x 8 um) = 9.62 x 13.61; from 16 um on 8 um fingers, 13.61 high, 3.12 + 1.30 nf wide: up
+        # to 64 um (8 x 8 um, 13.52 x 13.61, x 58.0..71.52, y 222.4..236.01) without moving other cells (coordinator
+        # 3 Dec 14:32); 8 um (2 x 4 um) = 5.72 x 9.61
         ("Xpps", "d2s_pps", 58.0, 222.4, 0, dict(vdd=DV, ag="ag", a="a", en_bdp="en_bdp")),
         # ABP RP2 right of the PAD strap
         ("Xpab", "d2s_pab_pad", 46.0, 211.0, 0, dict(ABP_g="vabp", ABP_d="b", ABP_s="ag", RP2_d="vabp", RP2_s="dabp")),

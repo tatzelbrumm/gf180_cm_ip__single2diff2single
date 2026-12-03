@@ -12,7 +12,10 @@
   `build_wide.py`, which writes the same file name;
 - `d2s_slot`, 155 x 135 um, for slot (4.2, 2): `macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz`.
 
-Results: section 3. Cut G7 is kept as a configuration only (`SPLIT_CUT=g7` in the scripts); its pad part is not
+Results: section 3. **Hold (coordinator, about 15:30):** the pad part now carries XPS 40u / 0.7u nf 5, the sheet
+accepted on `migration` (a315b53d). For it, KLayout DRC, antenna, Magic DRC, structural LVS and LU are done (as in
+section 3, LU.4 3.68 um); LVS against the 40u sheet and `d2s_sys` are not rerun yet (the section 3 rows for them are
+from the 8 um build against the 8u sheet). Cut G7 is kept as a configuration only (`SPLIT_CUT=g7` in the scripts); its pad part is not
 built or pushed.
 
 | What | Command | Output |
@@ -35,7 +38,7 @@ Pad coordinates in um, with the core edge at y = 350. Base cell: `macros/gf180_c
 | --- | --- | --- | --- | --- | --- |
 | Xnab | `d2s_nab_pad` | 2.60 .. 18.52 | 211.00 .. 229.66 | 15.92 x 18.66 | NCA ABN RN2: over the nrep stubs ng2 / ng3 (dabn) and ng0 / ng1 (b) |
 | Xpsw | `d2s_psw_pad` | 19.60 .. 30.38 | 211.00 .. 218.47 | 10.78 x 7.47 | XSA XSABP XPIP: beside the PMOS gate stubs |
-| Xpps | `d2s_pps` | 58.00 .. 63.72 | 222.40 .. 232.01 | 5.72 x 9.61 | XPS 8 / 0.7 um (2 x 4 um) between a and the OP gates ag, with room to grow (below) |
+| Xpps | `d2s_pps` | 58.00 .. 67.62 | 222.40 .. 236.01 | 9.62 x 13.61 | XPS 40 / 0.7 um (5 x 8 um, the sheet since `migration` a315b53d) between a and the OP gates ag, with room to grow (below) |
 | Xpab | `d2s_pab_pad` | 46.00 .. 56.14 | 211.00 .. 223.76 | 10.14 x 12.76 | ABP RP2: right of the PAD strap, ABP between ag and b |
 | Xnsw | `d2s_nsw_pad` | 60.00 .. 69.44 | 211.00 .. 220.41 | 9.44 x 9.41 | XSB XSABN XPIN: over the ON stubs ng4..ng7 (b) |
 | Xdio | `d2s_dio` | 31.60 .. 34.80 | 228.00 .. 243.68 | 3.20 x 15.68 | as in the 155 um layout |

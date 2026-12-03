@@ -8,7 +8,8 @@ macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/:
       owners' generators and parameters, only the device lists divided: d2s_pab_pad, d2s_nab_pad, d2s_psw_pad,
       d2s_nsw_pad, d2s_npdh30 (XPDH1 / XPDH2 0.5 / 30, the sheet since 3165a258) in the pad part; d2s_pab_slot,
       d2s_nab_slot, d2s_pbpc, d2s_nmisc4 in d2s_slot. XPS is not in the switch row d2s_psw_pad but its own cell
-      d2s_pps (multi-finger, width XPS_W, default 8 um = the sheet), so that it can grow without moving other cells
+      d2s_pps (multi-finger, width XPS_W, default 40 um = 5 x 8 um, the sheet since 1ec72d79), so that its width can change
+      without moving other cells
   --g7, cut G7 (kept, not in use since the owner's reversal): d2s_psa (XSA) and d2s_psw4 (XSABP, XBPC), d2s_psw3
       divided
 
@@ -33,7 +34,7 @@ PRIMS = os.environ.get("SPLIT_PRIMS") or os.path.join(C.R, "macros", "gf180mcu_I
                                                      "prims")
 
 
-XPS_W = float(os.environ.get("XPS_W", "8"))     # the sheet's 8u / 0.7u; g2-output-pad may widen it (16..32 um)
+XPS_W = float(os.environ.get("XPS_W", "40"))    # the sheet: 40u / 0.7u nf 5 (g2-output-pad 1ec72d79, migration a315b53d)
 
 
 def pass_switch(w=XPS_W, name="d2s_pps"):

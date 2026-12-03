@@ -1,3 +1,7 @@
+# 2026-12-03 ~15:30, HOLD (coordinator): the pad part is now XPS 40u / 0.7u nf 5 (the sheet since migration a315b53d).
+# For it: KLayout DRC {DCF.1a: 1, PL.8: 1}, antenna 0, Magic CO.4 x16 (d2s_dio) only, Magic/netgen LVS vs the structural
+# reference MATCH, LU.3 7.16 / LU.4 3.68 um (pad/ updated). NOT yet rerun for 40 um: LVS against the 40u sheet (pad/lvs_src)
+# and d2s_sys (sys/); the lines below for those are from the 8 um build against the 8u sheet. d2s_slot is unchanged.
 DRC gf180mcu_IOPadDiff2Single.klayout.lyrdb {'DCF.1a': 1, 'PL.8': 1}
 DRC gf180mcu_IOPadDiff2Single.antenna.lyrdb {}
 MAGIC DRC gf180mcu_IOPadDiff2Single 8 drc(fast) drc(full) drc(routing) empty {'MV P-Diffusion overlap of contact < 0.065um (CO.4)': 16}

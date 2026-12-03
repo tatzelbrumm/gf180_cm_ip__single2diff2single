@@ -11,7 +11,7 @@ XXSABP vabp en_hvd vdd vdd pfet_06v0 W=1u L=0.7u nf=1
 XXPIP en_bdp en_hvd vdd vdd pfet_06v0 W=2u L=0.7u nf=1
 .ends d2s_psw_pad
 .subckt d2s_pps ag a en_bdp vdd
-X0 a en_bdp ag vdd pfet_06v0 L=0.7u W=8u nf=2
+X0 a en_bdp ag vdd pfet_06v0 L=0.7u W=40u nf=5
 .ends d2s_pps
 .subckt d2s_pab_pad ABP_g ABP_d ABP_s RP2_d RP2_s
 XABP ABP_d ABP_g ABP_s ABP_s pfet_06v0 W=8u L=1u nf=1
