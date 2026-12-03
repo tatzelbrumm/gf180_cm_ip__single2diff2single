@@ -1,0 +1,608 @@
+* bg_core_pd: block reference from its sheet (macros/bg_core_pd/netlist/source/bg_core_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+.subckt bg_core_pd vdd vss vpg vpc en en_b
+MPB cb vpg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBC vpg vpc cb vdd pfet_06v0 W=12u L=1u nf=2
+MPA ca vpg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPAC g vpc ca vdd pfet_06v0 W=12u L=1u nf=2
+RRC_0 vpg rc_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_1 rc_1 rc_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_2 rc_2 rc_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_3 rc_3 rc_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_4 rc_4 rc_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_5 rc_5 rc_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_6 rc_6 rc_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_7 rc_7 rc_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_8 rc_8 vpc vss ppolyf_u_1k_6p0 W=1u L=7.9u
+MNA g g ea vss nfet_06v0 W=10u L=10u nf=2
+MNB vpc g eb vss nfet_06v0 W=10u L=10u nf=2
+Q1 vss vss ea pnp_05p00x05p00 NE=1
+RR1A_0 ea r1a_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_1 r1a_1 r1a_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_2 r1a_2 r1a_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_3 r1a_3 r1a_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_4 r1a_4 r1a_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_5 r1a_5 r1a_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_6 r1a_6 r1a_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_7 r1a_7 r1a_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_8 r1a_8 r1a_9 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_9 r1a_9 r1a_10 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_10 r1a_10 r1a_11 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_11 r1a_11 r1a_12 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_12 r1a_12 r1a_13 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_13 r1a_13 r1a_14 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_14 r1a_14 r1a_15 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_15 r1a_15 r1a_16 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_16 r1a_16 r1a_17 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_17 r1a_17 r1a_18 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_18 r1a_18 r1a_19 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_19 r1a_19 r1a_20 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_20 r1a_20 r1a_21 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_21 r1a_21 r1a_22 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_22 r1a_22 r1a_23 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_23 r1a_23 r1a_24 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_24 r1a_24 r1a_25 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_25 r1a_25 r1a_26 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_26 r1a_26 r1a_27 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_27 r1a_27 r1a_28 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_28 r1a_28 r1a_29 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_29 r1a_29 r1a_30 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_30 r1a_30 r1a_31 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_31 r1a_31 vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR0_0 eb r0_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR0_1 r0_1 r0_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR0_2 r0_2 e2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+Q2 vss vss e2 pnp_05p00x05p00 NE=8
+RR1B_0 eb r1b_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_1 r1b_1 r1b_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_2 r1b_2 r1b_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_3 r1b_3 r1b_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_4 r1b_4 r1b_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_5 r1b_5 r1b_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_6 r1b_6 r1b_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_7 r1b_7 r1b_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_8 r1b_8 r1b_9 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_9 r1b_9 r1b_10 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_10 r1b_10 r1b_11 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_11 r1b_11 r1b_12 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_12 r1b_12 r1b_13 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_13 r1b_13 r1b_14 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_14 r1b_14 r1b_15 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_15 r1b_15 r1b_16 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_16 r1b_16 r1b_17 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_17 r1b_17 r1b_18 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_18 r1b_18 r1b_19 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_19 r1b_19 r1b_20 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_20 r1b_20 r1b_21 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_21 r1b_21 r1b_22 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_22 r1b_22 r1b_23 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_23 r1b_23 r1b_24 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_24 r1b_24 r1b_25 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_25 r1b_25 r1b_26 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_26 r1b_26 r1b_27 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_27 r1b_27 r1b_28 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_28 r1b_28 vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+MMS1A ms1m en_b vdd vdd pfet_06v0 W=0.36u L=30u nf=1
+MMS1B ks en_b ms1m vdd pfet_06v0 W=0.36u L=30u nf=1
+MMS2 ks g vss vss nfet_06v0 W=10u L=1u nf=1
+MMS3 vpg ks vss vss nfet_06v0 W=0.5u L=2u nf=1
+MSPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
+MSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MDPL vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDPR vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDNP vss g vss vss nfet_06v0 W=10u L=10u nf=2
+RDR0 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDR1 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDR2 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDR3 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+.ends bg_core_pd
+
+* oa_core_pd: block reference from its sheet (macros/oa_core_pd/netlist/source/oa_core_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+.subckt oa_core_pd vdd vss vpg vpc en en_b
+MP0 vpg vpg vdd vdd pfet_06v0 W=4u L=4u nf=1
+MP0C vpc vpc vpg vdd pfet_06v0 W=1u L=1u nf=1
+MP8 c8 vpg vdd vdd pfet_06v0 W=32u L=4u nf=8
+MP8C vnc vpc c8 vdd pfet_06v0 W=8u L=1u nf=2
+MP2 c2 vpg vdd vdd pfet_06v0 W=8u L=4u nf=2
+MP2C vbr vpc c2 vdd pfet_06v0 W=2u L=1u nf=1
+MM11 vnc vnc vss vss nfet_06v0 W=45u L=2u nf=9
+MM10 d10 vnc vres vss nfet_06v0 W=90u L=2u nf=18
+MMC10 vpc vbr d10 vss nfet_06v0 W=10u L=1u nf=1
+MMCS vbr vbr vss vss nfet_06v0 W=2u L=17.5u nf=2
+MMCL vres vbr vss vss nfet_06v0 W=2u L=17.5u nf=2
+MMS1A ms1 en_b vdd vdd pfet_06v0 W=0.5u L=50u nf=1
+MMS1B ks en_b ms1 vdd pfet_06v0 W=0.5u L=50u nf=1
+MMS2 ks vbr vss vss nfet_06v0 W=10u L=1u nf=1
+MMS3 vpc ks vss vss nfet_06v0 W=0.5u L=2u nf=1
+MSVPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
+MSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MDMPL vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDMPR vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDP0 vpg vpg vpg vdd pfet_06v0 W=4u L=4u nf=1
+MDN vss vnc vss vss nfet_06v0 W=9.99u L=2u nf=6
+MDT vss vbr vss vss nfet_06v0 W=2u L=17.5u nf=2
+.ends oa_core_pd
+
+* bias_dist_pd: block reference from its sheet (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+.subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b
+MPO0 co0 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+MPOC0 d0 vpc_oa co0 vdd pfet_06v0 W=20u L=1u nf=5
+MPB0 cb0 vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBC0 d0 vpcl cb0 vdd pfet_06v0 W=12u L=1u nf=2
+MPS0 iout0 en0_b d0 vdd pfet_06v0 W=4u L=1u nf=1
+MPO1 co1 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+MPOC1 d1 vpc_oa co1 vdd pfet_06v0 W=20u L=1u nf=5
+MPB1 cb1 vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBC1 d1 vpcl cb1 vdd pfet_06v0 W=12u L=1u nf=2
+MPS1 iout1 en1_b d1 vdd pfet_06v0 W=4u L=1u nf=1
+MPO2 co2 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+MPOC2 d2 vpc_oa co2 vdd pfet_06v0 W=20u L=1u nf=5
+MPB2 cb2 vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBC2 d2 vpcl cb2 vdd pfet_06v0 W=12u L=1u nf=2
+MPS2 iout2 en2_b d2 vdd pfet_06v0 W=4u L=1u nf=1
+MTSN vpc_bg selbg vpcl vss nfet_06v0 W=1u L=1u nf=1
+MTSP vpc_bg selbg_b vpcl vdd pfet_06v0 W=1u L=1u nf=1
+MSPU vpcl selbg vdd vdd pfet_06v0 W=1u L=1u nf=1
+MPBV cbv vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBCV ivcm vpc_bg cbv vdd pfet_06v0 W=12u L=1u nf=2
+MDPOL vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDPOR vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDPBL vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDPBR vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends bias_dist_pd
+
+* pad_ref_rb: block reference from its sheet (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+.subckt bias_tree_rb vdd vss iref ni vbp vbnc en en_b
+MTGN iref en ni vss nfet_06v0 W=1u L=1u nf=1
+MTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1
+MTDN ni en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MNI ni ni vss vss nfet_06v0 W=6u L=6u nf=5
+MNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=2
+MBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+MPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+MBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
+MMDPBN vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+MMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=2
+MMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=2
+.ends bias_tree_rb
+.subckt vcm_rb vdd vss vbp ivcm vcm en_b
+RRVCM_0 ivcm rvcm_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_1 rvcm_1 rvcm_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_2 rvcm_2 rvcm_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_3 rvcm_3 rvcm_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_4 rvcm_4 rvcm_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_5 rvcm_5 rvcm_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_6 rvcm_6 rvcm_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_7 rvcm_7 rvcm_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_8 rvcm_8 rvcm_9 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_9 rvcm_9 rvcm_10 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_10 rvcm_10 rvcm_11 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_11 rvcm_11 rvcm_12 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_12 rvcm_12 rvcm_13 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_13 rvcm_13 rvcm_14 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_14 rvcm_14 rvcm_15 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_15 rvcm_15 rvcm_16 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_16 rvcm_16 rvcm_17 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_17 rvcm_17 rvcm_18 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_18 rvcm_18 rvcm_19 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_19 rvcm_19 rvcm_20 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_20 rvcm_20 rvcm_21 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_21 rvcm_21 rvcm_22 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_22 rvcm_22 rvcm_23 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_23 rvcm_23 rvcm_24 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_24 rvcm_24 rvcm_25 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_25 rvcm_25 vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+MBT bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+MBA bd ivcm bt bt pfet_06v0 W=20u L=1u nf=2
+MBB vcm vcm bt bt pfet_06v0 W=20u L=1u nf=2
+MBD bd bd vss vss nfet_06v0 W=6u L=6u nf=4
+MBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=4
+CCB vcm vss cap_nmos_06v0_b W=12u L=12u
+MSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
+MMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
+MMDM vss bd vss vss nfet_06v0 W=3u L=6u nf=2
+RDRV0 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDRV1 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDRV2 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDRV3 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+.ends vcm_rb
+.subckt vref_s2d_rb vdd vss ni vbnc vref en_b
+MF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=4
+MSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2
+MSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
+.ends vref_s2d_rb
+.subckt bypass_rb vss vcm vref
+CCBR vref vss cap_nmos_06v0_b W=36u L=36u
+CCBM vcm vss cap_nmos_06v0_b W=24u L=24u
+.ends bypass_rb
+.subckt pad_ref_rb vdd vss iref ivcm vcm vref en en_b
+Xt vdd vss iref ni vbp vbnc en en_b bias_tree_rb
+Xc vdd vss vbp ivcm vcm en_b vcm_rb
+Xr vdd vss ni vbnc vref en_b vref_s2d_rb
+Xb vss vcm vref bypass_rb
+.ends pad_ref_rb
+
+* s16_ctrl: block reference from its sheet (macros/s16_ctrl/netlist/source/s16_ctrl.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+* 0 V joins as one net: {'bg5': 'en5', 'bg5_b': 'en5_b'}
+.subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs
+MXI3_x1__M0 vdd3 d3 d3_b vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXI3_x1__M1 d3_b d3 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXI3_x1__M2 d3_b d3 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXI3_x1__M3 vss d3 d3_b vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIE_x1__M0 vdd3 enable en_b vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIE_x1__M1 en_b enable vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIE_x1__M2 en_b enable vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIE_x1__M3 vss enable en_b vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIE2_x1__M0 vdd3 en_b en vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIE2_x1__M1 en en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIE2_x1__M2 en en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIE2_x1__M3 vss en_b en vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXNV_x1__M0 XNV_x1_a_28_440# d3_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXNV_x1__M1 valid d3_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXNV_x1__M2 valid d4 XNV_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXNV_x1__M3 vss d4 valid vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXNV_x1__M4 XNV_x1_a_28_440# d4 valid vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXNV_x1__M5 valid d4 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXNV_x1__M6 vdd3 d3_b XNV_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXNV_x1__M7 vss d3_b valid vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAS_x1__M0 vdd3 d0 s_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAS_x1__M1 vss d0 XAS_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAS_x1__M2 s_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAS_x1__M3 XAS_x1_a_28_68# valid s_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAS_x1__M4 vdd3 valid s_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAS_x1__M5 s_b valid XAS_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAS_x1__M6 s_b d0 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAS_x1__M7 XAS_x1_a_28_68# d0 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAM_x1__M0 vdd3 d1 m_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAM_x1__M1 vss d1 XAM_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAM_x1__M2 m_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAM_x1__M3 XAM_x1_a_28_68# valid m_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAM_x1__M4 vdd3 valid m_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAM_x1__M5 m_b valid XAM_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAM_x1__M6 m_b d1 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAM_x1__M7 XAM_x1_a_28_68# d1 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAF_x1__M0 vdd3 d2 f_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAF_x1__M1 vss d2 XAF_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAF_x1__M2 f_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAF_x1__M3 XAF_x1_a_28_68# valid f_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAF_x1__M4 vdd3 valid f_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAF_x1__M5 f_b valid XAF_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAF_x1__M6 f_b d2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAF_x1__M7 XAF_x1_a_28_68# d2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAX_x1__M0 vdd3 d5 x_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAX_x1__M1 vss d5 XAX_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAX_x1__M2 x_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAX_x1__M3 XAX_x1_a_28_68# valid x_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAX_x1__M4 vdd3 valid x_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAX_x1__M5 x_b valid XAX_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAX_x1__M6 x_b d5 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAX_x1__M7 XAX_x1_a_28_68# d5 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAB_x1__M0 vdd3 d6 b_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAB_x1__M1 vss d6 XAB_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAB_x1__M2 b_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAB_x1__M3 XAB_x1_a_28_68# valid b_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAB_x1__M4 vdd3 valid b_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAB_x1__M5 b_b valid XAB_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAB_x1__M6 b_b d6 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAB_x1__M7 XAB_x1_a_28_68# d6 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXIS_x1__M0 vdd3 s_b s vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIS_x1__M1 s s_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIS_x1__M2 s s_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIS_x1__M3 vss s_b s vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIM_x1__M0 vdd3 m_b m vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIM_x1__M1 m m_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIM_x1__M2 m m_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIM_x1__M3 vss m_b m vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIX_x1__M0 vdd3 x_b x vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIX_x1__M1 x x_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIX_x1__M2 x x_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIX_x1__M3 vss x_b x vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIB_x1__M0 vdd3 b_b bs vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIB_x1__M1 bs b_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIB_x1__M2 bs b_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIB_x1__M3 vss b_b bs vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M0 vdd3 f_b t1 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M1 vss f_b XT1_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT1_x1__M2 t1 s_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M3 XT1_x1_a_28_68# s_b t1 vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M4 vdd3 s_b t1 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M5 t1 s_b XT1_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M6 t1 f_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT1_x1__M7 XT1_x1_a_28_68# f_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M0 vdd3 f_b t2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M1 vss f_b XT2_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT2_x1__M2 t2 s vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M3 XT2_x1_a_28_68# s t2 vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M4 vdd3 s t2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M5 t2 s XT2_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M6 t2 f_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT2_x1__M7 XT2_x1_a_28_68# f_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M0 vdd3 m t3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M1 vss m XT3_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT3_x1__M2 t3 f_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M3 XT3_x1_a_28_68# f_b t3 vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M4 vdd3 f_b t3 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M5 t3 f_b XT3_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M6 t3 m vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT3_x1__M7 XT3_x1_a_28_68# m vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLD_x1__M0 XOLD_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLD_x1__M1 ld en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOLD_x1__M2 ld t1 XOLD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLD_x1__M3 vss t1 ld vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLD_x1__M4 XOLD_x1_a_28_440# t1 ld vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLD_x1__M5 ld t1 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLD_x1__M6 vdd3 en_b XOLD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOLD_x1__M7 vss en_b ld vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLX_x1__M0 XOLX_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLX_x1__M1 lx en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOLX_x1__M2 lx t2 XOLX_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLX_x1__M3 vss t2 lx vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLX_x1__M4 XOLX_x1_a_28_440# t2 lx vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLX_x1__M5 lx t2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLX_x1__M6 vdd3 en_b XOLX_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOLX_x1__M7 vss en_b lx vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOSB_x1__M0 XOSB_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOSB_x1__M1 sb en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOSB_x1__M2 sb t3 XOSB_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOSB_x1__M3 vss t3 sb vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOSB_x1__M4 XOSB_x1_a_28_440# t3 sb vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOSB_x1__M5 sb t3 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOSB_x1__M6 vdd3 en_b XOSB_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOSB_x1__M7 vss en_b sb vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOBD_x1__M0 XOBD_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOBD_x1__M1 bd en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOBD_x1__M2 bd f_b XOBD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOBD_x1__M3 vss f_b bd vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOBD_x1__M4 XOBD_x1_a_28_440# f_b bd vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOBD_x1__M5 bd f_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOBD_x1__M6 vdd3 en_b XOBD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOBD_x1__M7 vss en_b bd vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXORC_x1__M0 XORC_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXORC_x1__M1 rc en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXORC_x1__M2 rc x XORC_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXORC_x1__M3 vss x rc vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXORC_x1__M4 XORC_x1_a_28_440# x rc vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXORC_x1__M5 rc x vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXORC_x1__M6 vdd3 en_b XORC_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXORC_x1__M7 vss en_b rc vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOOA_x1__M0 XOOA_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOOA_x1__M1 oa en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOOA_x1__M2 oa bs XOOA_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOOA_x1__M3 vss bs oa vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOOA_x1__M4 XOOA_x1_a_28_440# bs oa vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOOA_x1__M5 oa bs vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOOA_x1__M6 vdd3 en_b XOOA_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOOA_x1__M7 vss en_b oa vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+.ends s16_mode
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+MXI_x1__M0 vdd3 in in_b vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXI_x1__M1 in_b in vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXI_x1__M2 in_b in vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXI_x1__M3 vss in in_b vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXL_8 XL_net1 in_b vss vss nfet_05v0 L=0.6u W=4.0u nf=1 m=2
+MXL_10 XL_net1 XL_S1_N vdd5 vdd5 pfet_05v0 L=0.5u W=1.0u nf=1 m=2
+MXL_2 out_b XL_S2_N vdd5 vdd5 pfet_05v0 L=0.5u W=2.0u nf=1 m=4
+MXL_9 XL_S1_N XL_net1 vdd5 vdd5 pfet_05v0 L=0.5u W=1.0u nf=1 m=2
+MXL_4 XL_S2_N XL_S1_N vdd5 vdd5 pfet_05v0 L=0.5u W=2.0u nf=1 m=2
+MXL_1 XL_S1_N in vss vss nfet_05v0 L=0.6u W=4.0u nf=1 m=2
+MXL_3 XL_S2_N XL_S1_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 m=2
+MXL_5 out_b XL_S2_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 m=4
+MXO_3 out out_b vdd5 vdd5 pfet_05v0 L=0.50u W=2.00u nf=1
+MXO_4 out out_b vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+.ends s16_ls5
+.subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6 en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bs5 bs5_b outp outn vinp vinn bus0 bus1 vcm_rb vref_rb vcm_pad vref_pad
+XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs s16_mode
+XLE vdd3 vdd5 vss en en5 en5_b s16_ls5
+XLO vdd3 vdd5 vss oa oa5 oa5_b s16_ls5
+XLS vdd3 vdd5 vss bs bs5 bs5_b s16_ls5
+XLLD vdd3 vdd5 vss ld ld5 ld5_b s16_ls5
+XLLX vdd3 vdd5 vss lx lx5 lx5_b s16_ls5
+XLSB vdd3 vdd5 vss sb sb5 sb5_b s16_ls5
+XLBD vdd3 vdd5 vss bd bd5 bd5_b s16_ls5
+XLRC vdd3 vdd5 vss rc rc5 rc5_b s16_ls5
+MXH1_3 en_3v3_b en5 vdd3 vdd3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXH1_4 en_3v3_b en5 vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+MXH2_3 en_3v3 en_3v3_b vdd3 vdd3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXH2_4 en_3v3 en_3v3_b vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+MXT1_3 outp ld5 vinp vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT1_4 outp ld5_b vinp vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT2_3 outn ld5 vinn vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT2_4 outn ld5_b vinn vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT3_3 outp lx5 vinn vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT3_4 outp lx5_b vinn vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT4_3 outn lx5 vinp vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT4_4 outn lx5_b vinp vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT5_3 outp sb5 bus0 vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT5_4 outp sb5_b bus0 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT6_3 outn sb5 bus1 vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT6_4 outn sb5_b bus1 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT7_3 bus0 bd5 vinp vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT7_4 bus0 bd5_b vinp vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT8_3 bus1 bd5 vinn vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT8_4 bus1 bd5_b vinn vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT9_3 vcm_rb rc5 vcm_pad vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT9_4 vcm_rb rc5_b vcm_pad vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT10_3 vref_rb rc5 vref_pad vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT10_4 vref_rb rc5_b vref_pad vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+.ends s16_ctrl
+
+* slot_16: slot-level LVS reference from g2-slot's sheet (macros/slot_16/netlist/source/slot_16.spice at 6d458b1e), written by scripts/l2_slot/p3slotroute.py; joined nets: {'en_3v3': 's16_an_1_en_3v3', 'en_3v3_b': 's16_an_1_en_3v3_b', 'vcm': 's16_an_0_vcm', 's16_an_1_vref': 's16_an_0_vcm', 'vref': 's16_an_0_vref', 'bg5': 'en5', 'bg5_b': 'en5_b', 'vss_3v3': 'vss_5v0'}
+.subckt slot_16 vdd_3v3 vss_5v0 vdd_5v0 enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6 analog_bus0 analog_bus1 analog_bus2 analog_bus3 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_1_vinp s16_an_1_vinn s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b dig_out0 dig_out1 dig_out2 dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10 dig_out11
+XC vdd_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6 s16_an_1_en_3v3 s16_an_1_en_3v3_b en5 en5_b oa5 oa5_b bs5 bs5_b s16_an_0_outp s16_an_0_outn s16_an_1_vinp s16_an_1_vinn bus0_i bus1_i vcm_rb vref_rb s16_an_0_vcm s16_an_0_vref s16_ctrl
+XOA vdd_5v0 vss_5v0 vpg_oa vpc_oa oa5 oa5_b oa_core_pd
+XBG vdd_5v0 vss_5v0 vpg_bg vpc_bg en5 en5_b bg_core_pd
+XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s2d_iref s16_an_1_iref ivcm en5_b en5_b en5_b bs5 bs5_b bias_dist_pd
+XR vdd_5v0 vss_5v0 irb ivcm vcm_rb vref_rb en5 en5_b pad_ref_rb
+MPDV s16_an_0_vcm en5_b vss_5v0 vss_5v0 nfet_06v0 W=2u L=1u nf=1
+MPDR s16_an_0_vref en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1
+XS2D vdd_5v0 vss_5v0 s2d_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b s16_an_0_vcm s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_0_outp s16_an_0_outn s2d_slot
+RRB0 analog_bus0 bus0_i vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+RRB1 analog_bus1 bus1_i vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+RRB2 analog_bus2 s16_an_0_vcm vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+RRB3 analog_bus3 s16_an_0_vref vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+RRR0 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+RRR1 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+RRR6 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+RRR7 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
+MDO0 dig_out0 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO1 dig_out1 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO2 dig_out2 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO3 dig_out3 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO4 dig_out4 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO5 dig_out5 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO6 dig_out6 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO7 dig_out7 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO8 dig_out8 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO9 dig_out9 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO10 dig_out10 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO11 dig_out11 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+.ends slot_16
+
+* LVS reference of the wide input pad layout (build_pad_wide.py), session l2-input-pad.
+* 
+* The layout is built from primitives whose own netlists were checked against their layouts (KLayout and netgen).
+* This netlist instantiates exactly those netlists and wires them as the source netlists of g2-input-pad
+* (netlist/source/s2d_*.spice, gf180mcu_IOPadSingle2Diff.spice) prescribe: unit assignment A1 A2 = u0 u1, F1 = u3,
+* F2 = u2 of the 4-unit array; M1 M2 = u0 u1 of the 2-unit array; one deg_r*_ab resistor (4 x 37.6 kOhm) per unit
+* between its sources. Differences from the source netlist (BACKANNOTATION.md): the primitives' dummies and finger
+* splits; KP as two series devices (nen_s2d_pad); the gate ties' resistor bodies on VSS; NMOS bulks on DVSS through
+* their own taps (ISOSUB regions); the unused port en_3v3_b.
+
+* this file: slot part s2d_slot of the split (sink form nsink_s2d_pad)
+
+* --- pmos_unit_array2_g50: macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array2_g50.spice
+.subckt pmos_unit_array2_g50 u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa vdd vbp
+MMa_u0 u0_y u0_gp u0_sa u0_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u0 u0_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u0 u0_x u0_gn u0_sb u0_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u0 u0_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u1 u1_x u1_gn u1_sb u1_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u1 u1_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMa_u1 u1_y u1_gp u1_sa u1_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u1 u1_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD3 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends
+
+* --- deg_r2_ab: macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/passives/netlist/source/deg_r2_ab.spice
+.subckt deg_r2_ab a0 b0 a1 b1 vss
+RR0 vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR1 u0_n1 a0 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR2 u0_n1 u0_n2 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR3 u1_n1 a1 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR4 u1_n1 u1_n2 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR5 u1_n3 b1 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR6 u1_n3 u1_n2 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR7 u0_n3 b0 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR8 u0_n3 u0_n2 vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR9 vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+.ends deg_r2_ab
+
+* --- nsink_s2d_pad: macros/nmos_primitives/netlist/schematic/nsink_s2d_pad_magic.spice
+.subckt nsink_s2d_pad x y vbn xc yc vss
+MM0 vbn vbn vss vss nfet_06v0 L=6u W=6u nf=1 m=1
+MM1 vss vbn vss vss nfet_06v0 L=6u W=42u nf=7 m=1
+MM2 vss vbn x vss nfet_06v0 L=6u W=30u nf=5 m=1
+MM3 vss vbn xc vss nfet_06v0 L=6u W=18u nf=3 m=1
+MM4 vss vbn y vss nfet_06v0 L=6u W=30u nf=5 m=1
+MM5 vss vbn yc vss nfet_06v0 L=6u W=18u nf=3 m=1
+.ends
+
+* --- capl_pair: macros/passives/netlist/source/capl_pair.spice
+.subckt capl_pair voutp voutn vss
+CC0 voutp vss cap_nmos_06v0 W=10.000u L=10.000u
+CC1 voutn vss cap_nmos_06v0 W=10.000u L=10.000u
+.ends capl_pair
+
+* --- ncasc_s2d_pad: macros/nmos_primitives/netlist/schematic/ncasc_s2d_pad_magic.spice
+.subckt ncasc_s2d_pad voutp voutn vss vbnc x y vdd vcmfb xc yc
+MM0 vcmfb vbnc xc vss nfet_06v0 L=2u W=10u nf=1 m=1
+MM1 vdd vbnc yc vss nfet_06v0 L=2u W=10u nf=1 m=1
+MM2 voutn vbnc y vss nfet_06v0 L=2u W=10u nf=1 m=1
+MM3 voutp vbnc x vss nfet_06v0 L=2u W=10u nf=1 m=1
+MM4 vss vbnc vss vss nfet_06v0 L=2u W=20u nf=4 m=1
+.ends
+
+* --- nmirror_tree_s2d_pad: macros/nmos_primitives/netlist/schematic/nmirror_tree_s2d_pad_magic.spice
+.subckt nmirror_tree_s2d_pad ni vss vbp vbpc
+MM0 ni ni vss vss nfet_06v0 L=6u W=6u nf=4 m=1
+MM1 vbp ni vss vss nfet_06v0 L=6u W=6u nf=4 m=1
+MM2 vbpc ni vss vss nfet_06v0 L=6u W=2.4u nf=2 m=1
+MM3 vss ni vss vss nfet_06v0 L=6u W=12u nf=8 m=1
+.ends
+
+* --- nsw_s2d_pad: macros/nmos_primitives/netlist/schematic/nsw_s2d_pad_magic.spice
+.subckt nsw_s2d_pad iref ni voutp vcm voutn vbnc en_3v3 en_3v3_b vss
+MM0 iref en_3v3 ni vss nfet_06v0 L=1u W=2u nf=1 m=1
+MM1 ni en_3v3_b vss vss nfet_06v0 L=1u W=1u nf=1 m=1
+MM2 vbnc vbnc vss vss nfet_06v0 L=15u W=1u nf=1 m=1
+MM3 vcm en_3v3_b voutn vss nfet_06v0 L=1u W=1u nf=1 m=1
+MM4 vcm en_3v3_b voutp vss nfet_06v0 L=1u W=1u nf=1 m=1
+.ends
+
+* --- nen_s2d_pad: macros/nmos_primitives/netlist/schematic/nen_s2d_pad_magic.spice
+.subckt nen_s2d_pad en_b en_3v3 kpm vss
+MM0 en_3v3 en_b kpm vss nfet_06v0 L=25u W=1u nf=1 m=1
+MM1 en_b en_3v3 vss vss nfet_06v0 L=1u W=2u nf=1 m=1
+MM2 kpm en_b vss vss nfet_06v0 L=25u W=1u nf=1 m=1
+.ends
+
+* --- pmos_s2d_loads: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_loads.spice
+.subckt pmos_s2d_loads vcmfb dd lp ln vdd
+MLP_r0c0 lp vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+MD_r0c1 dd vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+MLN_r0c2 ln vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+MDE0_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+MDE7_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+MLN_r1c0 ln vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+MD_r1c1 dd vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+MLP_r1c2 lp vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+MDE0_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+MDE7_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+.ends
+
+* --- pmos_s2d_load_cascodes: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_load_cascodes.spice
+.subckt pmos_s2d_load_cascodes voutp lp vcmfb dd voutn ln vbpc vdd
+MLPC voutp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
+MDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
+MLNC voutn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
+.ends
+
+* --- pmos_s2d_bias_tails: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_bias_tails.spice
+.subckt pmos_s2d_bias_tails vbn vbnc vbp vdd
+MBP_0 vbp vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MPBN_1 vbn vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MPBNC_2 vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+MTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends
+
+* --- pmos_s2d_pd_switches: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_pd_switches.spice
+.subckt pmos_s2d_pd_switches en_3v3 voutp voutn vbpc vcm vdd
+MTPP voutp en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+MTNP voutn en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+MBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
+.ends
+
+* --- pmos_s2d_ip: macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_s2d_ip.spice
+.subckt pmos_s2d_ip vss en_b vdd
+MIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
+.ends
+
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn
+Xa2 outp yc a2_u0_sa vcm xc a2_u0_sb vcm xc a2_u1_sb outn yc a2_u1_sa vdd vbp pmos_unit_array2_g50
+Xra2 a2_u0_sa a2_u0_sb a2_u1_sa a2_u1_sb vss deg_r2_ab
+Xsink x y vbn xc yc vss nsink_s2d_pad
+Xcapl outp outn vss capl_pair
+Xncasc outp outn vss vbnc x y vdd vcmfb xc yc ncasc_s2d_pad
+Xtree ni vss vbp vbpc nmirror_tree_s2d_pad
+Xnsw iref ni outp vcm outn vbnc en_3v3 en_b vss nsw_s2d_pad
+Xnen en_b en_3v3 kpm vss nen_s2d_pad
+Xloads vcmfb dd lp ln vdd pmos_s2d_loads
+Xlcas outp lp vcmfb dd outn ln vbpc vdd pmos_s2d_load_cascodes
+Xtails vbn vbnc vbp vdd pmos_s2d_bias_tails
+Xpdsw en_3v3 outp outn vbpc vcm vdd pmos_s2d_pd_switches
+Xip vss en_b vdd pmos_s2d_ip
+.ends s2d_slot
