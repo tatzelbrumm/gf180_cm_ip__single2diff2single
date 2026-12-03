@@ -2,7 +2,9 @@ import os
 import sys
 from ng import run
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','netlist','source')
-INC=''.join(f'.include {SRC}/{f}\n' for f in ['s2d_units.spice','s2d_mpdda.spice','s2d_pd.spice','s2d_pad_in.spice','../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice','gf180mcu_IOPadSingle2Diff.spice'])
+# the unsplit amplifier (identical to s2d_sys flattened, scripts/check_split.py); since the 2026-12-03 split the cell
+# gf180mcu_IOPadSingle2Diff in netlist/source is the pad part only
+INC=''.join(f'.include {SRC}/{f}\n' for f in ['s2d_units.spice','s2d_mpdda.spice','s2d_pd.spice','s2d_pad_in.spice','../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice','unsplit/gf180mcu_IOPadSingle2Diff.spice'])
 # iref following the unit resistor: 0.75 V across 150 kOhm of ppolyf_u_1k_6p0 (4 x 1u x 36.2u, as in unit_r2),
 # same corner and temperature as the pad; 5.0 uA at typical, 27 C
 TRACK='''Vtrk rt0 0 0.75

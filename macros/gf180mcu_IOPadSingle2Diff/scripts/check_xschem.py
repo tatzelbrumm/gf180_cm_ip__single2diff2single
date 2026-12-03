@@ -3,7 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Round-trip check: netlist each sheet with xschem and compare it device by device with the source subcircuit.
 
-    python3 -I scripts/check_xschem.py [--sheets DIR] [--log FILE] [cell ...]
+    python3 -I scripts/check_xschem.py [--sheets DIR] [--log FILE] [--unsplit] [cell ...]
+
+--unsplit: check the unsplit amplifier sheet (schematic/xschem_unsplit) against netlist/source/unsplit/.
 
 For every cell (default: the seven cells of scripts/gen_xschem.py) the sheet DIR/<cell>.sch is netlisted with
 xschem in batch mode as a .subckt (top_is_subckt 1), with DIR/xschemrc, absolute paths and PWD set; the old netlist
@@ -146,8 +148,15 @@ def main():
         i = args.index('--sheets'); sheet_dir = os.path.abspath(args[i + 1]); del args[i:i + 2]
     if '--log' in args:
         i = args.index('--log'); log = args[i + 1]; del args[i:i + 2]
-    cells = args or G.CELLS
-    subs = G.parse()
+    if '--unsplit' in args:   # the unsplit amplifier (schematic/xschem_unsplit, netlist/source/unsplit)
+        args.remove('--unsplit')
+        if '--sheets' not in sys.argv:
+            sheet_dir = os.path.join(G.MACRO, 'schematic', 'xschem_unsplit')
+        subs = G.parse(G.FILES[:4] + ['unsplit/gf180mcu_IOPadSingle2Diff.spice'])
+        cells = args or ['gf180mcu_IOPadSingle2Diff']
+    else:
+        subs = G.parse()
+        cells = args or G.CELLS
     outdir = tempfile.mkdtemp(prefix='check_xschem_')
     report, bad = [], 0
     for cell in cells:
