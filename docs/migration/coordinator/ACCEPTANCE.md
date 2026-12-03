@@ -1118,3 +1118,19 @@ migration side changes only `macros/slot_16/netlist/lvs/`, no sheet).
 Known (owner report): after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch holds the output pad on (I5 124.8 uA);
 excluded by the sequencing rule. devv uses rshunt 1e9 because s2d_en's keeper midpoint kpm has no junction areas.
 **ACCEPTED**, merged 64d82d26.
+
+## h-harness eddfd8e0 -> 3a78851c (hand-off package, two 75 um pads, harness run 11), 2026-12-03 17:00 UTC
+
+eddfd8e0 held (16:40): Magic/netgen LVS of the output pad view against its package spice (`NOTOPPORTS=0 lvs_magic.sh`)
+matched uniquely but with property errors: the view spice had `XPS ... w=8u l=0.7u nf=1` (made from the lvs_src netlist at
+16c69ca0), the layout 40u (5 x 8u). Fixed in 3a78851c (on migration 984115a7); `scripts/harness/view_lvs.sh` now fails on
+property errors. Clean worktree @ 3a78851c:
+- `final/gds/slot_16.gds` md5 e6867f65 = `macros/slot_16/layout/slot_16.gds`; `check_slot16.py` ok (art absent, not checked).
+- Both pad GDS XOR 0 against `macros/<pad>/layout/klayout/<pad>.gds.gz`; LEF 75 x 350, LEF pins = spice ports.
+- `lvs_magic.sh` (NOTOPPORTS=0) of each pad view against its package spice: MATCH, no property errors (input 48 / 48,
+  output 46 / 46 devices with dummies). Output spice line 145: `XPS a en_bdp ag DVDD pfet_06v0 w=40u l=0.7u nf=5`.
+Harness run 11 (h-harness, Tim's main fd1c3ba, scratch clone, no absorb; evidence on sudel_buecher): both pads at standard
+positions (pitch 170 um), gds-prefill and gds-final rc 0, slot and both pads XOR 0 in the final chip GDS, pin_reach 14 / 14,
+no shared nets, frame strips clear. The harness LVS (lvs-top, lvs-padframe) reads no custom pad spice: the pads are black
+boxes on the reference side, so the XPS error did not affect run 11. extract-top / lvs-top results pending.
+**ACCEPTED**, merged (this commit's parent). The owner pushes the package to tatzelbrumm/gf180_cm_slot16.
