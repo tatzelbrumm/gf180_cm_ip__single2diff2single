@@ -112,8 +112,7 @@ XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
 * layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
 XDPL vdd vpg vdd vdd pfet_06v0 W=4u L={lpm} nf=4
 XDPR vdd vpg vdd vdd pfet_06v0 W=4u L={lpm} nf=4
-XDNP0 vss g vss vss nfet_06v0 W={wn/2} L={lnp} nf=1
-XDNP1 vss g vss vss nfet_06v0 W={wn/2} L={lnp} nf=1
+XDNP vss g vss vss nfet_06v0 W={wn} L={lnp} nf=2
 XDR0 vss vss vss ppolyf_u_1k_6p0 r_width={rw} r_length=7.9u
 XDR1 vss vss vss ppolyf_u_1k_6p0 r_width={rw} r_length=7.9u
 XDR2 vss vss vss ppolyf_u_1k_6p0 r_width={rw} r_length=7.9u

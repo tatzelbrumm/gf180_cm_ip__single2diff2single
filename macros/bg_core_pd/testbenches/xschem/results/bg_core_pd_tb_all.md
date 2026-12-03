@@ -1,6 +1,6 @@
 # bg_core_pd: block testbench results
 
-Testbench `macros/bg_core_pd/testbenches/xschem/bg_core_pd_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `all` (60: joint corners x -40 / 27 / 125 C x supplies vdd 3.0, vdd 3.3, vdd 5.0, vdd 5.5); git 11839d6e.
+Testbench `macros/bg_core_pd/testbenches/xschem/bg_core_pd_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `all` (60: joint corners x -40 / 27 / 125 C x supplies vdd 3.0, vdd 3.3, vdd 5.0, vdd 5.5); git 454f3bd9-dirty (the working tree committed right after 454f3bd9).
 
 Rerun: `python3 macros/bg_core_pd/testbenches/xschem/run_bg_core_pd_tb.py --corners all` (add `--dut <extracted.spice>` for a layout netlist with the same subckt name and ports).
 

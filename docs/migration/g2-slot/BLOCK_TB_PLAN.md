@@ -134,8 +134,11 @@ visible in the results' source column:
    from the net currents (they form a tree in every mode), and the unexplained current must stay below 100 nA (an
    unexpectedly closed switch leaves microamps); leakage from a separate disabled case with >= 1 V across every switch.
 
-Open for the coordinator (proposed limits that fail at a corner, not changed here):
-- LS-P1, s16_ls5 input threshold / vdd3 >= 0.3: 0.283 at fs 125 C. The shifter's input comes from s16_mode's
-  CMOS outputs (level error <= 8 mV, MOD-S2), so a threshold of 0.2 .. 0.8 x vdd3 is enough; proposal: 0.2 .. 0.8.
-- CT-P1, s16_ctrl on-resistance <= 5 kOhm: 5.98 kOhm at sf 125 C with vdd_5v0 = 3.0 V. Its loads are gates (the
-  D2S inputs, vcm / vref) and the 50 kOhm bus resistors: 6 kOhm x 1 pF = 6 ns. Proposal: 10 kOhm.
+Decided by the coordinator (2026-12-03 02:24, on 454f3bd9): departures 1-6 accepted; LS-P1 threshold 0.2 .. 0.8 x vdd3
+(was 0.3 .. 0.7; fs 125 C gave 0.283); CT-P1 R_on <= 10 kOhm (was 5 kOhm; sf 125 C 3.0 V gave 5.98 kOhm). Both pass now.
+
+pad_ref_rb supply current: the owner's limit (LIMIT_CHANGES.md, migration 95f8bf7a) is <= 35 uA typical (27 C, typical
+MOS / R, 3.0 .. 5.5 V) and <= 46 uA over all joint corners, for the deck's measurement (replica bias with the bandgap core
+and the vcm leg). It is in the deck (`macros/slot_16/verification/acceptance/pad_ref_rb/`, gen_deck.py: the vcm groups
+and the new group ib_typ_params). In the block testbench the block-alone current (10.7 .. 11.6 uA) is a regression row
+(PRB-R1), not that spec.

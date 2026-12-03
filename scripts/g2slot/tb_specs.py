@@ -7,7 +7,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 
 def GIT_REF():
     try:
-        return subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+        return subprocess.run(["git", "-C", ROOT, "describe", "--always", "--dirty", "--abbrev=8"], capture_output=True,
+                              text=True).stdout.strip()
     except Exception:
         return "?"
 
@@ -356,7 +357,7 @@ BLOCKS["pad_ref_rb"] = dict(
     title="Replica bias (tree + vcm + vref + bypass): the deck's vcm / vref / Ib rows, power-down.",
     notes=["DUT x1 = pad_ref_rb. iref = 5 uA ideal (distribution leg); vcm / vref loaded by 1 pF.",
            "Stand-in (STANDIN): [N-ivcm] the bandgap leg as a current following 1 / R. Ib = I(vdd) of the block alone; the "
-           "deck's model also contained the bandgap core and the vcm leg (its 32 uA fail).", "Cases: on, off (en = 0, iref = ivcm = 0)."],
+           "deck's model also contains the bandgap core and the vcm leg; the owner's 35 / 46 uA limit applies there (LIMIT_CHANGES 95f8bf7a).", "Cases: on, off (en = 0, iref = ivcm = 0)."],
     sup={"vdd": "vdd5", "vss": "GND"}, supsrc=SUP5,
     left={"iref": ("I", "Iref", "dc {iref}"), "ivcm": ("lab", None, "ivcm"), "en": ("V", "Ven", "dc {en_v}"),
           "en_b": ("V", "Venb", "dc {enb_v}")},
@@ -371,11 +372,10 @@ BLOCKS["pad_ref_rb"] = dict(
         win_check("PRB-S2", "vref in the deck's window (cold / room / hot)", "on", "vref", VREF_WIN, "deck pad_ref_rb"),
         dict(id="PRB-S3", kind="S", what="vref >= 0.45 V", unit="V", limit=(0.45, None), fn=lambda R, c: g(R, c, "on", "vref"),
              src="INTERFACE.md"),
-        dict(id="PRB-S4", kind="S", what="Ib at 3.0 / 3.3 V", unit="uA", scale=1e6, limit=(None, 25), known=True,
-             when=lambda c: vdd_of(c) <= 3.3, fn=lambda R, c: g(R, c, "on", "ib"),
-             src="deck pad_ref_rb (vcm_3v0 / 3v3 Ib <= 25 uA); known fail in the slot run (32.0 uA, with the bandgap core), open owner item"),
-        dict(id="PRB-S5", kind="S", what="Ib at 5.0 V", unit="uA", scale=1e6, limit=(None, 38), when=lambda c: vdd_of(c) == 5.0,
-             fn=lambda R, c: g(R, c, "on", "ib"), src="deck pad_ref_rb (vcm_5v0 Ib <= 38 uA)"),
+        dict(id="PRB-R1", kind="R", what="Ib of the block alone (10.68 .. 11.56 uA in the source run)", unit="uA", scale=1e6,
+             limit=(9.6, 12.7), fn=lambda R, c: g(R, c, "on", "ib"),
+             src="pad_ref_rb_tb all-corner run @ 454f3bd9. The owner's Ib limit (<= 35 uA typical, <= 46 uA over corners; "
+                 "LIMIT_CHANGES.md, migration 95f8bf7a) applies to the deck's measurement with the bandgap core and the vcm leg"),
         dict(id="PRB-S6", kind="S", what="power-down: vcm, vref", unit="mV", scale=1e3, limit=(None, 1),
              fn=lambda R, c: [g(R, c, "off", "vcm"), g(R, c, "off", "vref")], src="deck pad_ref_rb, pd_params"),
         dict(id="PRB-S7", kind="S", what="power-down: Ib", unit="uA", scale=1e6, limit=(None, 0.1),
@@ -480,7 +480,8 @@ BLOCKS["s16_ls5"] = dict(
         dict(id="LS-S1", kind="S", what="output levels, in = 0 and in = vdd3 (error vs the rail)", unit="V", limit=(None, 0.1),
              fn=lambda R, c: [g(R, c, "lo", "out"), c[2]["vdd"] - g(R, c, "lo", "outb"), c[2]["vdd"] - g(R, c, "hi", "out"),
                               g(R, c, "hi", "outb")], src="deck en_ctrl (Verr <= 0.1 V)"),
-        dict(id="LS-P1", kind="P", what="input threshold / vdd3", unit="", limit=(0.3, 0.7), fn=ls_threshold, src="proposed"),
+        dict(id="LS-P1", kind="P", what="input threshold / vdd3", unit="", limit=(0.2, 0.8), fn=ls_threshold,
+             src="proposed; 0.2 .. 0.8 accepted by the coordinator (the driver is s16_mode's CMOS output); was 0.3 .. 0.7"),
         dict(id="LS-S2", kind="S", what="power-up with vdd3 off: out low and out_b high (error vs the rail)", unit="V",
              limit=(None, 0.1), fn=lambda R, c: [g(R, c, "powerup", "pout"), c[2]["vdd"] - g(R, c, "powerup", "poutb")],
              src="owner decision 2026-12-02 (power-up means off); schematic only"),
@@ -580,8 +581,8 @@ BLOCKS["s16_ctrl"] = dict(
              "(an unexpectedly closed switch leaves microamps)", unit="nA", scale=1e9, limit=(None, 100),
              fn=lambda R, c: [switch_g(R, c, m)[1] for m in MODES], src="mode table (s16_ctrl.spice header; slot_modes.py modes)"),
         dict(id="CT-P1", kind="P", what="on-resistance of the closed switches (near 1.1 / 1.15 / 0.6 V)", unit="kOhm", scale=1e-3,
-             limit=(None, 5), fn=lambda R, c: [1 / gk for m in MODES for gk in switch_g(R, c, m)[0]],
-             src="proposed (a closed switch reading open fails here)"),
+             limit=(None, 10), fn=lambda R, c: [1 / gk for m in MODES for gk in switch_g(R, c, m)[0]],
+             src="proposed; 10 kOhm accepted by the coordinator (loads are gates and the 50 kOhm bus resistors); was 5 kOhm"),
         dict(id="CT-P2", kind="P", what="all switches open (disabled), >= 1 V across each: largest net current", unit="nA",
              scale=1e9, limit=(None, 1), fn=lambda R, c: max(abs(g(R, c, "leak", f"i_{n}")) for n in SW_NETS), src="proposed"),
         dict(id="CT-S2", kind="S", what="logic outputs (en_3v3 .. bs5_b) vs expected rail, every mode", unit="V", limit=(None, 0.1),

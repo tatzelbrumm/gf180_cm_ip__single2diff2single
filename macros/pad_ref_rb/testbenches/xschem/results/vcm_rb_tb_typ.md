@@ -1,6 +1,6 @@
 # vcm_rb: block testbench results
 
-Testbench `macros/pad_ref_rb/testbenches/xschem/vcm_rb_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `typ` (4: typical 27 C x supplies vdd 3.0, vdd 3.3, vdd 5.0, vdd 5.5); git 11839d6e.
+Testbench `macros/pad_ref_rb/testbenches/xschem/vcm_rb_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `typ` (4: typical 27 C x supplies vdd 3.0, vdd 3.3, vdd 5.0, vdd 5.5); git 454f3bd9-dirty (the working tree committed right after 454f3bd9).
 
 Rerun: `python3 macros/pad_ref_rb/testbenches/xschem/run_vcm_rb_tb.py --corners typ` (add `--dut <extracted.spice>` for a layout netlist with the same subckt name and ports).
 

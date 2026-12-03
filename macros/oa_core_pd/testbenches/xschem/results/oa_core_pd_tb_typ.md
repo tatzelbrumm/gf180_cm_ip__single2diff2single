@@ -1,6 +1,6 @@
 # oa_core_pd: block testbench results
 
-Testbench `macros/oa_core_pd/testbenches/xschem/oa_core_pd_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `typ` (4: typical 27 C x supplies vdd 3.0, vdd 3.3, vdd 5.0, vdd 5.5); git 11839d6e.
+Testbench `macros/oa_core_pd/testbenches/xschem/oa_core_pd_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `typ` (4: typical 27 C x supplies vdd 3.0, vdd 3.3, vdd 5.0, vdd 5.5); git 454f3bd9-dirty (the working tree committed right after 454f3bd9).
 
 Rerun: `python3 macros/oa_core_pd/testbenches/xschem/run_oa_core_pd_tb.py --corners typ` (add `--dut <extracted.spice>` for a layout netlist with the same subckt name and ports).
 
@@ -10,8 +10,8 @@ Rerun: `python3 macros/oa_core_pd/testbenches/xschem/run_oa_core_pd_tb.py --corn
 
 | id | check | limit | min .. max over the runs | runs | result | source |
 | --- | --- | --- | --- | --- | --- | --- |
-| OA-P1 | disabled: supply current of the core | <= 10 nA | 0.01644 .. 0.03168 | 4 | **pass** | INTERFACE.md section 3 (disabled = 0); number proposed |
-| OA-P2 | disabled: vdd - vpg (SVPG holds the mirror off) | <= 50 mV | 0.0001353 .. 0.0001635 | 4 | **pass** | sheet note (SVPG pulls vpg to vdd); number proposed |
+| OA-P1 | disabled: supply current of the core | <= 10 nA | 0.01696 .. 0.03219 | 4 | **pass** | INTERFACE.md section 3 (disabled = 0); number proposed |
+| OA-P2 | disabled: vdd - vpg (SVPG holds the mirror off) | <= 50 mV | 0.0001466 .. 0.0001711 | 4 | **pass** | sheet note (SVPG pulls vpg to vdd); number proposed |
 
 ## regression (not a spec) rows
 

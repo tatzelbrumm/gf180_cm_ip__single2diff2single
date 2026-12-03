@@ -7,7 +7,7 @@ F {}
 E {}
 T {pad_ref_rb_tb: Replica bias (tree + vcm + vref + bypass): the deck's vcm / vref / Ib rows, power-down.} -80 -1900 0 0 0.5 0.5 {}
 T {DUT x1 = pad_ref_rb. iref = 5 uA ideal (distribution leg); vcm / vref loaded by 1 pF.} -80 -1840 0 0 0.33 0.33 {}
-T {Stand-in (STANDIN): [N-ivcm] the bandgap leg as a current following 1 / R. Ib = I(vdd) of the block alone; the deck's model also contained the bandgap core and the vcm leg (its 32 uA fail).} -80 -1804 0 0 0.33 0.33 {}
+T {Stand-in (STANDIN): [N-ivcm] the bandgap leg as a current following 1 / R. Ib = I(vdd) of the block alone; the deck's model also contains the bandgap core and the vcm leg; the owner's 35 / 46 uA limit applies there (LIMIT_CHANGES 95f8bf7a).} -80 -1804 0 0 0.33 0.33 {}
 T {Cases: on, off (en = 0, iref = ivcm = 0).} -80 -1768 0 0 0.33 0.33 {}
 C {pad_ref_rb.sym} 1220 -900 0 0 {name=x1}
 N -80 -220 1680 -220 {lab=GND}

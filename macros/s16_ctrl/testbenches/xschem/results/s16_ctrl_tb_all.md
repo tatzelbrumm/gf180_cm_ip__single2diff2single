@@ -1,6 +1,6 @@
 # s16_ctrl: block testbench results
 
-Testbench `macros/s16_ctrl/testbenches/xschem/s16_ctrl_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `all` (75: joint corners x -40 / 27 / 125 C x supplies v3 3.0/vdd 3.0, v3 3.3/vdd 3.3, v3 3.3/vdd 5.0, v3 3.6/vdd 5.5, v3 3.0/vdd 5.5); git 11839d6e.
+Testbench `macros/s16_ctrl/testbenches/xschem/s16_ctrl_tb.sch`; DUT: sheet (xschem netlist of the hierarchy); conditions: `all` (75: joint corners x -40 / 27 / 125 C x supplies v3 3.0/vdd 3.0, v3 3.3/vdd 3.3, v3 3.3/vdd 5.0, v3 3.6/vdd 5.5, v3 3.0/vdd 5.5); git 454f3bd9-dirty (the working tree committed right after 454f3bd9).
 
 Rerun: `python3 macros/s16_ctrl/testbenches/xschem/run_s16_ctrl_tb.py --corners all` (add `--dut <extracted.spice>` for a layout netlist with the same subckt name and ports).
 
@@ -22,50 +22,5 @@ Rerun: `python3 macros/s16_ctrl/testbenches/xschem/run_s16_ctrl_tb.py --corners 
 
 | id | check | limit | min .. max over the runs | runs | result | source |
 | --- | --- | --- | --- | --- | --- | --- |
-| CT-P1 | on-resistance of the closed switches (near 1.1 / 1.15 / 0.6 V) | <= 5 kOhm | 0.6745 .. 5.982 | 2400 | **FAIL** (49 of 2400) | proposed (a closed switch reading open fails here) |
+| CT-P1 | on-resistance of the closed switches (near 1.1 / 1.15 / 0.6 V) | <= 10 kOhm | 0.6745 .. 5.982 | 2400 | **pass** | proposed; 10 kOhm accepted by the coordinator (loads are gates and the 50 kOhm bus resistors); was 5 kOhm |
 | CT-P2 | all switches open (disabled), >= 1 V across each: largest net current | <= 1 nA | 0.006247 .. 0.01484 | 75 | **pass** | proposed |
-
-## Failing runs (first 40)
-
-| id | corner | temp | supplies | value |
-| --- | --- | --- | --- | --- |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5723.7 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5564.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5982.3 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5723.7 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5564.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5982.3 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5723.7 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5564.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5982.3 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5677.1 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5608.5 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5982.3 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5723.7 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5564.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5632.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5712.9 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5982.3 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5413.9 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5620.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5982.3 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5723.7 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5564.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5723.7 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5564.2 |
-| CT-P1 | ss | 125 | v3=3.0 vdd=3.0 | 5982.3 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5130.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5000.3 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5333.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5130.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5000.3 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5333.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5130.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5000.3 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5333.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5095.8 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5033.7 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5333.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5130.1 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5000.3 |
-| CT-P1 | sf | 125 | v3=3.0 vdd=3.0 | 5062.2 |

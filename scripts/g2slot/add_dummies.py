@@ -35,17 +35,15 @@ SPEC = {
         frame=(1000, -440, 1800, -90),
         title="[D] layout dummies (owner 2026-12-03, S16_CORE_PARTITION section 4)",
         sub=["DMPL, DMPR: pmos_oa_core_mirror end dummies (XDEL / XDER), W 4 L 4 nf 4, gate on vpg; DP0: P0's partner finger, D = G = S = vpg (continuous gate bar)",
-             "DN0, DN1: M10 / M11 row ends, W 5 L 2, gate vnc, D = S = vres; DT0, DT1: MCS / MCL row ends, W 1 L 17.5, all on vbr"],
+             "DN: oa_npair_slot's dummy (W 9.99 L 2 nf 6, gate vnc, D = S = vss); DT: oa_triode_slot's dummy (W 2 L 17.5 nf 2, gate vbr, D = S = vss)"],
         rows=[("pmos_rail", -330, 1060, 120, [
                   ("DMPL", "4u", "4u", 4, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
                   ("DMPR", "4u", "4u", 4, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}")]),
               ("labels", -330, 1620, 0, [
                   ("DP0", "4u", "4u", 1, "vpg", "vpg", "vpg", "vdd", "{wpu}", "{lpm}")]),
               ("nmos_labels", -170, 1080, 200, [
-                  ("DN0", "5u", "2u", 1, "vres", "vnc", "vres", "vss", "{wnu}", "{lnm}"),
-                  ("DN1", "5u", "2u", 1, "vres", "vnc", "vres", "vss", "{wnu}", "{lnm}"),
-                  ("DT0", "1u", "17.5u", 1, "vbr", "vbr", "vbr", "vss", "{wcl/2}", "{lcl}"),
-                  ("DT1", "1u", "17.5u", 1, "vbr", "vbr", "vbr", "vss", "{wcl/2}", "{lcl}")])]),
+                  ("DN", "9.99u", "2u", 6, "vss", "vnc", "vss", "vss", "9.99u", "{lnm}"),
+                  ("DT", "2u", "17.5u", 2, "vss", "vbr", "vss", "vss", "{wcl}", "{lcl}")])]),
     "bias_dist_pd": dict(
         sch="macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch",
         src="macros/bias_dist_pd/netlist/source/bias_dist_pd.spice",
@@ -60,13 +58,13 @@ SPEC = {
         sch="macros/bg_core_pd/schematic/xschem/bg_core_pd.sch",
         src="macros/bg_core_pd/netlist/source/bg_core_pd.spice",
         frame=None, title="[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md, l1-nmos-arrays bg_npair_slot)",
-        sub=["DNP0, DNP1: NA / NB pair end fingers (bg_npair_slot), W 5 L 10, gate on g, D = S = B = vss",
+        sub=["DNP: bg_npair_slot's dummy (XM2, W 10 L 10 nf 2; claude/l1-nmos-arrays 89ed17e7), gate on g, D = S = B = vss",
              "DR0..3: bg_res dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss",
              "DPL, DPR: pmos_bg_mirror end dummies (XDEL / XDER, l1-pmos-arrays c33b0ab6), W 4 L 4 nf 4, gate on vpg"],
         rows=[("pmos_rail", None, None, 120, [
                   (f"DP{i}", "4u", "4u", 4, "vdd", "vpg", "vdd", "vdd", "4u", "{lpm}") for i in "LR"]),
               ("nmos_rail", None, None, 120, [
-                  (f"DNP{i}", "5u", "10u", 1, "vss", "g", "vss", "vss", "{wn/2}", "{lnp}") for i in range(2)]),
+                  ("DNP", "10u", "10u", 2, "vss", "g", "vss", "vss", "{wn}", "{lnp}")]),
               ("res_rail", None, None, 120, [
                   (f"DR{i}", "1e-6", "7.9e-6", 1, "vss", None, "vss", "vss", "{rw}", "7.9u") for i in range(4)])]),
     "vcm_rb": dict(
