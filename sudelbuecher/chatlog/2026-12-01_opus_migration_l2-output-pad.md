@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 14:26; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 14:30; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -18149,7 +18149,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for 
 *[Called mcp__claude-code-remote__send_message.  
 Set task 17 to completed.]*
 
-*[Log floorplan work and push notes (in the cloud container).]*
+*[Log floorplan work and push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -18176,3 +18176,348 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i 
 ```
 
 </details>
+
+The floorplans for option (c) are prepared and pushed (41578f29), and I've reported them to the coordinator. This is placement plus checks only; I haven't routed or drawn the final layout. That waits until g2-output-pad's sheets are accepted.
+
+So the plan uses real cell sizes, I regenerated the cells the split divides with their owners' own generators and parameters. Only the device lists are divided. They are stand-ins; the owners make the final versions.
+
+**Pad part, on the standard 75 µm pad**
+- About 2610 µm² of cells in the pad's 7960 µm² free zone. The bottom area keeps the 155 µm layout's arrangement, with the pad halves of the divided cells.
+- The seven pins sit at pad x 26–56 on Metal2, in the order `en_hvd vfb vabp a vcn2 b vabn`.
+- Routing plan:
+  - horizontal jogs in a band just below the core edge;
+  - one vertical lane on each side of the CDM block;
+  - `vfb` straight down onto its stub.
+- All checks pass: every cell is inside the free zone with at least 1 µm gaps, and none of the plan's Metal1 or Metal2 comes too close to the pad's own.
+
+**`d2s_slot`, 155 × 135 µm at slot (4.2, 2)**
+- Three columns:
+  - west: the drivers of the crossing nets, next to the pins;
+  - middle: the input units, with their degeneration resistors in the units' internal channel as in the 155 µm layout;
+  - east: the cascodes, sinks, bias tree and level shifter.
+- Cell outlines fill 64.4 % of the box, and the routing channels are 1.7–9.5 µm wide.
+- Nothing on Metal3 or Via2 in the frame-strip keep-out.
+
+**Decisions or confirmations needed**
+- **Pull-down length:** the two pull-down devices on `en_hvd` are planned at L 30 µm instead of 50. At L 50 the cell is 55 µm wide with Metal2 across its whole width, and it fits nowhere without crossing the CDM block's Metal2 or a routing lane. At L 30 the pull-down current should rise to roughly 1.7 / 6.2 µA (estimated, not simulated). g2-output-pad needs to set this in the sheet.
+- **Capacitor `Xcmb` edge:** its right edge is 0.14 µm inside the free zone's conservative 2 µm margin, as in the 155 µm layout. DRC at build time will settle it.
+- **Remaining `d2s_slot` pins:** the north- and east-edge pins and the supply taps still need agreeing with l2-slot.
+
+I'll tell the coordinator when I start the layout proper. The run log, plan output and chat log export are on `sudel_buecher` (d749c569).
+
+Files are in `macros/gf180mcu_IOPadDiff2Single/`:
+- render/plan_pad_part.png
+- render/plan_d2s_slot.png
+
+Floorplan note: `docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md`
+
+## Turn 64 — 2026-12-03 14:26
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (31 lines of output).]*
+
+*[Fetch l2-slot branch and read p3d2s.py (in the cloud container; 102 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l2-slot 2>&1 | tail -1; git cat-file -t b4e1a753 && git show b4e1a753 --stat | head -20; git show b4e1a753:scripts/l2_slot/p3d2s.py | head -80; git show b4e1a753:scripts/l2_slot/p3d2s.py | wc -l
+```
+
+</details>
+
+*[Check how p3d2s locates the repo root and its checks (in the cloud container; 99 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show b4e1a753:scripts/l2_slot/p3block.py | grep -n "ROOT\s*=" | head -3; git show b4e1a753:scripts/l2_slot/p3d2s.py | sed -n 80,177p
+```
+
+</details>
+
+*[Add north/east ports and rename the plan top cell (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_split.py'
+t=open(p).read()
+a='''SLOT_PINS = [(n, 162.355 - x - BOX_ORG[1]) for n, x in PAD_PINS]          # box y of the west pins'''
+b='''SLOT_PINS = [(n, 162.355 - x - BOX_ORG[1]) for n, x in PAD_PINS]          # box y of the west pins
+# north / east ports as l2-slot asked (coordinator 13:22, claude/l2-slot b4e1a753 p3d2s.py): (net, edge, centre, width)
+#   vdd / vss on the north edge at slot x about 140..158 (east of l2s_pd and its Metal4 drop), vdd3 on the east edge
+#   near slot y 10 (the vdd_3v3 Metal5 trunk y 9..17 from x 160), the slot nets on the north / east edges, iref toward
+#   bias_dist_pd (slot x 179.2, y 101.5..134.6); no Metal4 / Metal5 in the cell
+EDGE_PINS = [
+    ("vinp", "north", 62.0, 0.38), ("vinn", "north", 68.0, 0.38), ("vref", "north", 74.0, 0.38),   # above the units
+    ("en_3v3", "north", 126.6, 0.38), ("en_3v3_b", "north", 131.0, 0.38),                          # above the shifter
+    ("vdd", "north", 139.5, 6.0), ("vss", "north", 148.5, 6.0),                                     # slot x 140.7..156.7
+    ("iref", "east", 112.0, 0.38),                                                                  # slot y 114
+    ("vdd3", "east", 8.0, 2.0),                                                                     # slot y 10
+]'''
+assert a in t; t=t.replace(a,b)
+a='''    top = ly.create_cell("d2s_slot_plan")'''
+b='''    top = ly.create_cell("d2s_slot")             # the cell name slot_16 places (p3d2s.py checks it)'''
+assert a in t; t=t.replace(a,b)
+a='''    box_bad = [f"{i} {bb}" for i, _, bb, _ in placed'''
+b='''    for n, edge, c, w in EDGE_PINS:
+        if edge == "north":
+            top.shapes(m2).insert(db.DBox(c - w / 2, BOX[1] - 1.2, c + w / 2, BOX[1]))
+            top.shapes(lbl).insert(db.DText(n, db.DTrans(c, BOX[1] - 0.2)))
+        else:
+            top.shapes(m2).insert(db.DBox(BOX[0] - 1.2, c - w / 2, BOX[0], c + w / 2))
+            top.shapes(lbl).insert(db.DText(n, db.DTrans(BOX[0] - 0.2, c)))
+    box_bad = [f"{i} {bb}" for i, _, bb, _ in placed'''
+assert a in t; t=t.replace(a,b)
+a='''    print("west pins (box y): " + ", ".join(f"{n} {y:.3f}" for n, y in SLOT_PINS))'''
+b='''    print("west pins (box y): " + ", ".join(f"{n} {y:.3f}" for n, y in SLOT_PINS))
+    print("north / east ports (box): " + ", ".join(f"{n} {e} {c:g} (w {w:g})" for n, e, c, w in EDGE_PINS))
+    li = {lay: ly_layers for lay, ly_layers in ()}
+    del li'''
+assert a in t; t=t.replace(a,b)
+open(p,'w').write(t)
+EOF
+grep -n "def slot_plan" -A3 scripts/l2_output_pad/plan_split.py | head; export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt 2>&1; tail -4 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt
+```
+
+</details>
+
+*[Run l2-slot's pre-check on the plan GDS in a detached worktree (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_split.py'
+t=open(p).read()
+t=t.replace('''    li = {lay: ly_layers for lay, ly_layers in ()}
+    del li
+''','')
+open(p,'w').write(t)
+EOF
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/l2slot_wt; [ -d $W ] || git worktree add -q --detach $W b4e1a753 2>&1 | tail -1; ls $W/macros/slot_16/layout/ | head; cd $W && python3 scripts/l2_slot/p3d2s.py /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/plan/d2s_slot_plan.gds.gz > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p3d2s.json 2>&1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p3d2s.json
+```
+
+</details>
+
+*[Fix duplicate cell loading and rerun the pre-check (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_split.py'
+t=open(p).read()
+a='''        c = cells.setdefault(cname, load(ly, cname))'''
+b='''        if cname not in cells:
+            cells[cname] = load(ly, cname)
+        c = cells[cname]'''
+assert a in t; t=t.replace(a,b)
+open(p,'w').write(t)
+EOF
+export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt 2>&1; grep -n "overlaps\|closer" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt; W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/l2slot_wt; cd $W && python3 scripts/l2_slot/p3d2s.py /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/plan/d2s_slot_plan.gds.gz > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p3d2s.json 2>&1; python3 - <<'EOF'
+import json
+t=open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p3d2s.json').read()
+print(t.splitlines()[-1])
+r=json.loads(t[:t.rindex('}')+1])
+print('top', r['top_cell']); print('outline', r['outline']); print('west ok', r['west_pins']['ok'], [(p['name'],p['slot_y'],p['reaches_x0'],p['height_at_edge']) for p in r['west_pins']['pins']])
+print('strip', r['strip']); print('layers', r['layers_um2']); print('supplies', [(s['name'],s['edge'],s['slot']) for s in r['supplies']]); print('clashes', r['cell_name_clashes'])
+print('labels', [(l['name'],l['edge'],l['slot']) for l in r['labels'] if l['edge']!='west'])
+EOF
+```
+
+</details>
+
+*[Compare std_inv_2 variants between my plan and slot_16 (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/l2slot_wt; python3 - "$W" <<'EOF'
+import sys, klayout.db as db
+W=sys.argv[1]
+a=db.Layout(); a.read('macros/glue/std_inv_2/layout/std_inv_2.gds')
+b=db.Layout(); b.read(W+'/macros/slot_16/layout/slot_16.gds')
+for n in ('std_inv_2','gf180mcu_as_sc_mcu7t3v3__inv_2','gf180mcu_as_sc_mcu7t3v3__tap_2'):
+    ca, cb = a.cell(n), b.cell(n)
+    print(n, ca.dbbox() if ca else None, cb.dbbox() if cb else None)
+    la={ (a.get_info(li).layer,a.get_info(li).datatype): ca.shapes(li).size() for li in a.layer_indexes() if ca.shapes(li).size()}
+    lb={ (b.get_info(li).layer,b.get_info(li).datatype): cb.shapes(li).size() for li in b.layer_indexes() if cb.shapes(li).size()}
+    print('  only/diff:', {k:(la.get(k),lb.get(k)) for k in set(la)|set(lb) if la.get(k)!=lb.get(k)})
+EOF
+grep -rn "std_inv_2" scripts/l2_slot/*.py 2>/dev/null | head -5; git -C $W log --oneline -1 -- macros/glue/std_inv_2/layout/std_inv_2.gds; git log --oneline -1 -- macros/glue/std_inv_2/layout/std_inv_2.gds
+```
+
+</details>
+
+*[Find what differs in the clashing cells (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/l2slot_wt; python3 - "$W" <<'EOF'
+import sys, gzip, tempfile, klayout.db as db
+W=sys.argv[1]
+p='macros/gf180mcu_IOPadDiff2Single/layout/plan/d2s_slot_plan.gds.gz'
+tmp=tempfile.NamedTemporaryFile(suffix='.gds',delete=False); tmp.write(gzip.open(p).read()); tmp.close()
+ly=db.Layout(); ly.read(tmp.name)
+s16=db.Layout(); s16.read(W+'/macros/slot_16/layout/slot_16.gds')
+print('dbu', ly.dbu, s16.dbu)
+for n in ('std_inv_2','gf180mcu_as_sc_mcu7t3v3__tap_2'):
+    c=ly.cell(n); o=s16.cell(n)
+    a,b=db.Layout(),db.Layout()
+    a.create_cell(n).copy_tree(c); b.create_cell(n).copy_tree(o)
+    print(n, 'a.dbu', a.dbu, 'b.dbu', b.dbu)
+    d=db.LayoutDiff()
+    msgs=[]
+    d.on_text_in_a_only(lambda anotb, prop: msgs.append(('textA', str(anotb))))
+    d.on_text_in_b_only(lambda anotb, prop: msgs.append(('textB', str(anotb))))
+    d.on_polygon_in_a_only(lambda x, prop: msgs.append(('polyA', str(x))))
+    d.on_polygon_in_b_only(lambda x, prop: msgs.append(('polyB', str(x))))
+    d.on_box_in_a_only(lambda x, prop: msgs.append(('boxA', str(x))))
+    d.on_box_in_b_only(lambda x, prop: msgs.append(('boxB', str(x))))
+    d.on_layer_in_a_only(lambda x: msgs.append(('layerA', str(x))))
+    d.on_layer_in_b_only(lambda x: msgs.append(('layerB', str(x))))
+    d.on_cell_in_a_only(lambda x: msgs.append(('cellA', x.name)))
+    d.on_cell_in_b_only(lambda x: msgs.append(('cellB', x.name)))
+    d.on_per_layer_bbox_differs(lambda ba, bb: msgs.append(('bbox', str(ba), str(bb))))
+    d.on_dbu_differs(lambda x, y: msgs.append(('dbu', x, y)))
+    r=d.compare(a,b,db.LayoutDiff.Verbose)
+    print(r, msgs[:10])
+EOF
+```
+
+</details>
+
+*[Remove the annotation layer and rerun the pre-check (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_split.py'
+t=open(p).read()
+a='''    note = ly.layer(255, 0)
+    top.shapes(note).insert(db.DBox(*KEEPOUT))
+    top.shapes(note).insert(db.DText("frame Metal3 strip: no Metal3 / Via2", db.DTrans(0.1, KEEPOUT[1] + 0.5)))
+'''
+b='''    # (no annotation shapes in d2s_slot: l2-slot's p3d2s.py wants nothing outside the outline and compares cells with
+    # slot_16's; the keep-out is checked below and described in FLOORPLAN_SPLIT.md)
+'''
+assert a in t; t=t.replace(a,b)
+open(p,'w').write(t)
+EOF
+export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/plan_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/plan.txt 2>&1; W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/l2slot_wt; cd $W && python3 scripts/l2_slot/p3d2s.py /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/plan/d2s_slot_plan.gds.gz > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p3d2s.json 2>&1; cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+import json
+t=open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p3d2s.json').read()
+print(t.splitlines()[-1])
+r=json.loads(t[:t.rindex('}')+1])
+print('outline', r['outline']['ok'], r['outline']['shapes_bbox']); print('west', r['west_pins']['ok']); print('strip', r['strip']['ok']); print('layers', r['layers_um2']); print('clashes', r['cell_name_clashes'])
+EOF
+cp /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p3d2s.json docs/migration/l2-output-pad/results/p3d2s_plan.json
+```
+
+</details>
+
+Everything passes except the three name "clashes". Confirming they are layer-table effects only, by comparing the cells' actual shapes layer by layer:
+
+*[Compare clashing cells shape by shape, ignoring empty layers (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/l2slot_wt; python3 - "$W" <<'EOF'
+import sys, gzip, tempfile, klayout.db as db
+W=sys.argv[1]
+tmp=tempfile.NamedTemporaryFile(suffix='.gds',delete=False); tmp.write(gzip.open('macros/gf180mcu_IOPadDiff2Single/layout/plan/d2s_slot_plan.gds.gz').read()); tmp.close()
+a=db.Layout(); a.read(tmp.name); b=db.Layout(); b.read(W+'/macros/slot_16/layout/slot_16.gds')
+def shapes(ly, c):
+    out={}
+    for li in ly.layer_indexes():
+        info=ly.get_info(li); key=(info.layer,info.datatype)
+        r=db.Region(c.begin_shapes_rec(li))
+        texts=sorted((t.text.string, t.text.x, t.text.y) for t in c.begin_shapes_rec(li).each() if False)
+        if not r.is_empty(): out[key]=r
+        it=c.begin_shapes_rec(li); tx=[]
+        while not it.at_end():
+            s=it.shape()
+            if s.is_text(): tx.append((s.text_string, (it.trans()*s.text.trans).disp.x, (it.trans()*s.text.trans).disp.y))
+            it.next()
+        if tx: out[('txt',)+key]=sorted(tx)
+    return out
+for n in ('std_inv_2','gf180mcu_as_sc_mcu7t3v3__inv_2','gf180mcu_as_sc_mcu7t3v3__tap_2'):
+    sa, sb = shapes(a, a.cell(n)), shapes(b, b.cell(n))
+    same = set(sa)==set(sb) and all(((sa[k]^sb[k]).is_empty() if not k[0]=='txt' else sa[k]==sb[k]) for k in sa)
+    print(n, 'layers with shapes', sorted(k for k in sa if k[0]!='txt'), 'identical shapes and texts:', same)
+EOF
+```
+
+</details>
+
+*[Commit and push the ports update and pre-check (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md'
+t=open(p).read()
+a=t[t.index("- **Other pins, to agree with l2-slot:**"):t.index("- **Fallback:**")]
+b="""- **North and east ports**, as l2-slot asked (coordinator 13:22; claude/l2-slot b4e1a753). Each is a Metal2 stub at
+  the edge with a label on 36/10:
+
+  | port | edge | box | slot | why |
+  | --- | --- | --- | --- | --- |
+  | `vinp`, `vinn`, `vref` | north | x 62 / 68 / 74 | x 66.2 / 72.2 / 78.2 | above the units; from `s16_ctrl` / `pad_ref_rb` |
+  | `en_3v3`, `en_3v3_b` | north | x 126.6 / 131 | x 130.8 / 135.2 | above the shifter; `en_3v3_b` is a lone stub |
+  | `vdd`, `vss` | north | x 136.5-142.5 / 145.5-151.5 | x 140.7-146.7 / 149.7-155.7 | east of `l2s_pd` (x 128.8-136.04) and its Metal4 drop (x 138.8-139.8) |
+  | `iref` | east | y 112 | y 114 | toward `bias_dist_pd` (slot x 179.2, y 101.5-134.6) |
+  | `vdd3` | east | y 7-9 | y 9-11 | beside the west end of the `vdd_3v3` Metal5 trunk (y 9-17 from x 160) |
+
+  - The cell uses Metal1, Via1 and Metal2 only (pre-check below). Supply drops and trunk extensions on Metal4 /
+    Metal5 can cross it.
+- **l2-slot's pre-check `p3d2s.py`** (claude/l2-slot b4e1a753, run in a detached worktree on
+  `layout/plan/d2s_slot_plan.gds.gz`; output `results/p3d2s_plan.json`):
+  - **outline: pass.** Top cell `d2s_slot`, 155 x 135, with nothing outside it. The plan's annotation layer was
+    dropped for this.
+  - **west pins: pass.** Seven Metal2 pins at slot y 136.355 .. 106.355, each reaching x 0 and 0.38 um high.
+  - **strip: pass.** No Metal3 or Via2 in x < 0.32, y 100.415-145.295.
+  - **layers:** Metal1 2135, Via1 87, Metal2 2031 um2; no Metal4 / Metal5.
+  - **cell names: three reported clashes**: `std_inv_2`, `gf180mcu_as_sc_mcu7t3v3__inv_2` and
+    `gf180mcu_as_sc_mcu7t3v3__tap_2`.
+    - These are a false positive of the check. Compared layer by layer, their shapes and texts are identical to
+      `slot_16`'s; both come from `macros/glue/std_inv_2/layout/std_inv_2.gds`.
+    - `p3d2s.py` compares the copies with `LayoutDiff`, which also reports layers that exist in only one file's layer
+      table. The plan file lacks 23/5, 30/10, 38/0, 40/0, 41/0, 42/0, 42/10, 46/0, 81/0, which `slot_16.gds` uses
+      elsewhere.
+    - Any `d2s_slot` GDS with a different layer set fails the same way. Reported to the coordinator for l2-slot.
+"""
+t=t.replace(a,b)
+open(p,'w').write(t)
+EOF
+git add -A docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md docs/migration/l2-output-pad/results/p3d2s_plan.json scripts/l2_output_pad/plan_split.py macros/gf180mcu_IOPadDiff2Single/layout/plan macros/gf180mcu_IOPadDiff2Single/render/plan_d2s_slot.png macros/gf180mcu_IOPadDiff2Single/render/plan_pad_part.png && git status --short | head; git commit -q -m "l2-output-pad: d2s_slot plan with l2-slot's ports (vdd / vss north at slot x 140.7-155.7, vdd3 east at y 10, slot nets north, iref east); top cell d2s_slot; p3d2s.py pre-check
+
+l2-slot's p3d2s.py (claude/l2-slot b4e1a753) on the plan: outline, west pins and frame strip pass; Metal1 / Via1 /
+Metal2 only. Its three cell-name clashes (std_inv_2 and its two std cells) are a false positive: shapes and texts are
+identical to slot_16's; LayoutDiff also reports layers present only in one file's layer table. Also: plan cells are
+loaded once (no stray top cells); the d2s_slot plan carries no annotation layer.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*

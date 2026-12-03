@@ -271,3 +271,18 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   - pad part on the standard asig_out: about 2610 um2 in D0-D3, pins at x 26..56, lanes; checks pass;
   - d2s_slot in 155 x 135: columns W / M / E, deg in the units' channel, outlines 64.4 %, frame keep-out clean.
 - Output in `plan_split_output.txt` here. FLOORPLAN_SPLIT.md, renders. Design branch 41578f29, reported.
+
+## 2026-12-03 13:27-13:40: d2s_slot ports per l2-slot; p3d2s.py pre-check
+
+- Coordinator relayed l2-slot's port requests (b4e1a753):
+  - vdd / vss on the north edge at slot x about 140-158;
+  - vdd3 on the east edge near y 10;
+  - slot nets north or east; iref toward bias_dist_pd;
+  - no Metal4 / Metal5;
+  - outline exactly 155 x 135;
+  - cell / subcircuit names identical in body to slot_16's or new.
+- Added the ports to the plan. Top cell renamed to d2s_slot. Fixed stray duplicate cell loads, and removed the
+  annotation layer from the d2s_slot plan.
+- p3d2s.py (run in a detached worktree of b4e1a753): outline, west pins and strip pass. Three cell-name clashes
+  (std_inv_2 and its std cells) are a false positive: the shapes and texts are identical, and LayoutDiff counts layers
+  present only in one file's layer table. Reported. Output `p3d2s_plan.json` here. Design branch 31a75b82.
