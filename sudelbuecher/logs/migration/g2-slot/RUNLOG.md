@@ -246,3 +246,10 @@ at 6.6 us in the vdd_5v0 ramp and the 140 us run timed out after 30 min; bisecti
 the ramp, and of five option variants (rshunt 1e9, trap, default tolerances, gmin, no KLU) only "no KLU" ran (12 us in 2 s,
 the whole deck in 6 s). Off 0.033 uA, on 98.20 uA, after the 3.3 V drop 38.89 uA; ramp peak 8.48 uA = 23 pC of charging.
 Reported to the coordinator (two messages).
+
+### 2026-12-03 ~05:00 — primitive frames from l2-slot 7c94103e (coordinator: accepted list, draw now)
+Coordinator accepted 0c4561a9 and e6ac9bcf by rerun; merge to migration waits for g1-test-decks' DUT switch. Frames drawn by
+draw_frames.py: per frame the enclosed instance set on fd5d2c48 must equal the set on the current sheet; slot_16's l2s_do /
+l2s_rbus move with their instances (s2d_slot column), the other 7 sheets take l2-slot's lines verbatim. 74 frames, 0 errors;
+netlists before / after identical (8 of 8); check_sheets 0. Edge crossings and title overlaps sent to l2-slot (cc
+coordinator). claude/g2-slot 9e23fa0c. SUMMARY: behavioural slot decks listed as out of date (g1-test-decks).
