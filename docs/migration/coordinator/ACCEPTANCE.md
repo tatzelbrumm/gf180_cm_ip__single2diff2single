@@ -790,3 +790,21 @@ identical to the commit, pd_3v3 errors reproduced. **ACCEPTED**; the split chang
 Merged in order: g2-input-pad 98cbd21c (4594f724), l2-input-pad 76aaa1ec (ca85fc73, pad part + s2d_slot 150 x 140),
 g1-test-decks f719affa (ca2fadce). g2-slot held until it applies the slot_modes patch (3802dea2). Open: R1..R4 body
 fix (owner), then `--model design` rerun and removal of the *bodytie models; tb_pd op aid (g1-test-decks 60aa58e0).
+
+## l2-input-pad e28c3c62 (s2d_slot compacted), g1-test-decks a2f967c2 (tb_pd op aid), l2-slot 3f5dbfdc (slot_16 re-routed), 2026-12-03 09:10 UTC
+
+l2-input-pad, clean worktree @ e28c3c62, `build_slot.py` (variant compact, default): rebuild = commit (flat XOR none),
+box 0 0 112 133; `run_checks.sh`: DRC 743 rules 0 items (all decks: density / fill only), Magic/netgen MATCH;
+negative `s2d_slot_wrong_u0_xy.spice`: MISMATCH; `lvs_equiv.py --top s2d_slot --rev 98cbd21c`: MATCH; lu_check
+--per-well: every well and the substrate ok. Reported: outp / outn layout C 71.8 / 85.6 -> 64.3 / 72.9 fF, coupling
+21.2 -> 9.5 fF, f3dB 2.053..2.072 MHz, PM 89.1 / 75.5 deg. **ACCEPTED, merged** (bc87c28a = e28c3c62 + migration).
+
+g1-test-decks, clean worktree @ a2f967c2: `run_deck.py ... --model sysbodytie --tag opaid -p pd_3v3_params -j 3`:
+parameter file identical to the commit; rows 45-49 Pass (ring current off 0.468 / 0.689 / 2.864 nA). The retry runs only
+when the first op fails (the unconditional 60aa58e0 moved 58 of 94 points and was replaced). Reported: all previously
+converged points bit-identical; both tie models 77 / 6 / 0. **ACCEPTED, merged.**
+
+l2-slot, clean worktree @ 3f5dbfdc, `SLOT16_GDS=<gf180_cm_slot16 0033b25>`, `p3slotroute.py <g2-slot 6d458b1e> route /
+supplies / check / report`: routed on attempt 1; rebuild = commit (XOR none); KLayout DRC 0; LVS match, 39 ports
+(joined pins as documented); negative fails; Magic DRC 0; netgen match; LU ok in every well (substrate LU.3 10.52 um);
+the seven pad stubs overlap the pad pins. **ACCEPTED.** Merge after g2-slot (its sheets 6d458b1e are the LVS reference).
