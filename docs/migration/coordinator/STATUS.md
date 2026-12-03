@@ -263,3 +263,32 @@ l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays.
 | Tag | owner: `chipalooza_logs_run8_final_20261202T2310` on cadc70d |
 
 Full table: `sudelbuecher/logs/migration/h-harness/outputs/RUN8_RESULTS.md` on `sudel_buecher`.
+
+## Decision point 3 Dec 12:00 UTC — exists / missing (branch `migration` @ 9582a0be, written 11:40)
+
+| Part | Schematic (drawn sheets) | Deck | Layout | Harness view / package |
+| --- | --- | --- | --- | --- |
+| Input pad, pad part `gf180mcu_IOPadSingle2Diff` (75 x 350 um, cdm_right) | exists; R1..R4 bodies fixed (owner 5d7b49dd) | on the drawn sheets 77 / 6 / 0 (Fails: INL, input range rows); on extracted pad + s2d_slot 76 / 7 / 0 (+ input offset MC -20.54 mV vs +-20 mV) | **exists**: DRC 0 (density / fill only), LVS match | views exist (h-harness 541b1ee): box 0 0 75 350, LVS match |
+| Input amplifier `s2d_slot` (112 x 133 um, in the slot) | exists | in the decks above | **exists**: DRC 0, LVS match, LU ok | inside slot_16 |
+| Output pad `gf180mcu_IOPadDiff2Single` | exists | extracted: gain 0.5000, BW 1.78 MHz, fail-safe and stress as 2 Dec | **exists, 155 um wide** (absorb 4): DRC coverage only, LVS match | views exist, but the harness takes only 75 um pads (owner rule 2 Dec 15:30): **owner decision open** |
+| Slot `slot_16` (1274.27 x 412.71, top cell slot_16) | exists (g2-slot, 12 sheets, 0 mismatches) | slot_modes 14 / 14, crit3 72 / 72, ramp_glitch 20 / 20 end off; devv rerun pending (blind spot fixed) | **exists**: re-routed on s2d_slot, DRC 0, LVS match (39 ports), LU ok | in the package, CHECK_SLOT16 ok (art absent, not checked) |
+| Hand-off package `handoff/gf180_cm_slot16/` | — | — | slot_16 + both pad views | **exists** (h-harness 541b1ee); test build not run yet; OPERATING_LIMITS.md still the 1 Dec text |
+
+**Decision per pad (COORDINATOR_TASK section 4):** both pads have an integrated layout that passes DRC and LVS, so
+neither falls back to the gutted pad. The output pad's width is not a DRC / LVS question but a harness one: it waits for
+the owner (split like the input pad, or ask Tim to accept the 155 um pad). If still open at 18:00, the coordinator
+reports the consequences again; no fallback is called for it.
+
+Owner decisions this morning: R1..R4 bodies to DVDD (fixed by the owner, deck rerun on the drawn sheets, body-tie
+models removed); **no keepers** on the s16_ls5 level shifters (11:35): the power sequencing rule (enable 0, slot
+vdd_3v3 before vdd_5v0 on; enable 0, vdd_5v0 before vdd_3v3 off) is an operating limit for the harness owner.
+Open for the owner: frame crossings on the slot sheets (cosmetic), input offset limit (+-20 mV vs sd about 7 mV),
+output pad width. l1-logic-macros' lvlshift_up characterization (2 Dec 13:15) was never accepted: rerun running.
+
+**2026-12-03 11:45 UTC. Owner: "for now, split the output pad".** Same scheme as the input pad: pad part on the
+standard 75 x 350 um gutted `asig_out` (name `gf180mcu_IOPadDiff2Single` kept), the rest a slot block `d2s_slot`,
+wrapper `d2s_sys` for the decks; the 155 um layout stays until the split is merged. Order: l2-output-pad updates its
+partition proposal (`PARTITION_75UM.md`, due 13:30) and l2-slot reports the slot position (due 13:30); after the
+coordinator's acceptance g2-output-pad draws the sheets (equivalence to the unsplit pad), then l2-output-pad lays out
+pad part and `d2s_slot`, l2-slot places and routes, g1-test-decks runs the `d2s_sys` deck, h-harness regenerates views.
+Deadline for the layout: 4 Dec 12:00 UTC.

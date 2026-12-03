@@ -1,5 +1,10 @@
 # Input-pad deck on s2d_sys (after the split 98cbd21c)
 
+> **Final (2026-12-03 11:06 UTC):** the owner fixed the sheet (R1..R4 bodies to DVDD, 5d7b49dd, migration dba1ba5d), and
+> `--model design` now runs: **77 pass / 6 fail / 0 error**. The workaround models `sysbodytie` / `presplitbodytie` and their
+> results (`results/{sys,presplit}bodytie{,_opaid}/`), cited below, were removed after that run. They are in git at
+> dba1ba5d. See "Final design run" at the end.
+
 Coordinator's task of 2026-12-03 04:12 UTC: switch the input-pad acceptance deck's `--model design` DUT to `s2d_sys`
 (pad part + slot part), rerun it, and compare it row by row with the pre-split result (77 pass / 6 fail). Limits unchanged.
 
@@ -80,3 +85,62 @@ They were started at 07:00:29 and 06:55:44 UTC (see each folder's COMMAND.txt).
    of the op, in the design or in the deck. The template uses the ngspice defaults. A `.nodeset` or an op aid in
    `tb_pd` would be a deck change, not made here: the coordinator decides.
 3. Six Fail rows remain, as before the split. They are not limit changes.
+
+## pd_3v3 op aid (coordinator 2026-12-03 07:07)
+
+`templates/src/tb_pd.tb`, control block only: after `op`, if `v(outp)` does not exist (the op failed), the template
+prints `op aid: first op failed, retry with itl1=1000` and runs `op` again with the DC iteration limit raised from 100 to
+1000. There is no new element, no `.nodeset`, and no limit change.
+
+A first attempt set `itl1=1000` unconditionally (60aa58e0). It made the 2 points converge but moved 58 of the 94
+converged points at the printed digit, because it changed the solver path. Hence the conditional retry.
+
+Rerun: the command above with `--model sysbodytie --tag opaid -p pd_3v3_params pd_5v0_params` and the same with
+`--model presplitbodytie --tag opaid` (`results/*_opaid/`, started 07:13:48 / 07:15:03 UTC).
+
+| Model | Parameter | Converged before | Bit-identical after | Retried (now converge) |
+| --- | --- | ---: | ---: | --- |
+| sysbodytie | pd_3v3 | 94 / 96 | 94 | run_32, run_34 (typical, ring 3.0 V, pad 3.0 V, pdstate 0 / 1) |
+| sysbodytie | pd_5v0 | 96 / 96 | 96 | none |
+| presplitbodytie | pd_3v3 | 92 / 96 | 92 | run_32, run_34 (as above), run_16, run_18 (typical, ring 3.0 V, pad 1.5 V, pdstate 0 / 1) |
+| presplitbodytie | pd_5v0 | 96 / 96 | 96 | none |
+
+Values of the retried points (Iio, Icore, Ipad, Vod, Voc):
+- sysbodytie run_32 / run_34: 0.863 nA, 3.3 pA, 0.244 nA, -12.6 nV, -0.194 uV.
+- presplitbodytie run_32 / run_34: 0.863 nA, 3.3 pA, 0.244 nA, -12.4 nV, -0.194 uV.
+- presplitbodytie run_16 / run_18: 0.918 nA, 3.3 pA, 0.068 nA, -2.1 nV, -0.199 uV.
+
+Rows 45-49 (pd_3v3), min / typ / max:
+
+| Row | Pre-split 77/6 | Before aid (both tie models) | After aid: sysbodytie | After aid: presplitbodytie |
+| --- | --- | --- | --- | --- |
+| Ring current, off (limit 1000 nA) | 0.468 / 0.681 / 2.864 nA Pass | Error | 0.468 / 0.689 / 2.864 Pass | 0.468 / 0.711 / 2.864 Pass |
+| VDD current, off (100 nA) | 0.003 / 0.003 / 0.003 nA Pass | Error | 0.003 / 0.003 / 0.003 Pass | 0.003 / 0.003 / 0.003 Pass |
+| Pad leakage, off (+-100 nA) | -0.887 / 0.095 / 7.727 nA Pass | Error | -0.887 / 0.095 / 7.727 Pass | -0.887 / 0.110 / 7.727 Pass |
+| Differential output, off (+-1 mV) | -0.003 / 0.000 / 0.002 mV Pass | Error | -0.003 / 0.000 / 0.002 Pass | same |
+| Output CM - vcm, off (+-1 mV) | -0.000 / 0.000 / 0.002 mV Pass | Error | -0.000 / 0.000 / 0.002 Pass | same |
+
+The typ moves (0.681 -> 0.689 / 0.711 nA; 0.095 -> 0.110 nA) come from the retried points, whose currents are near the solver's
+tolerance level (abstol 1 pA, reltol 1e-4 on nA currents). pd_5v0 rows 50-54 are unchanged. With the aid, both tie models
+give **77 pass / 6 fail / 0 error**, the same counts as before the split.
+
+## Final design run (after the owner's fix)
+
+Merged migration dba1ba5d (sheet fix 5d7b49dd). Command:
+`python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -j 4 -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params`
+(started 11:06:28 UTC, `results/design/`).
+
+- **Counts:** 77 pass / 6 fail / 0 error (92 rows; the same counts as the pre-split b3fa81da).
+- **Netlist:** the DUT netlist that run_deck wrote from `s2d_sys.sch` equals the `sysbodytie` model with its comment lines
+  removed: `diff` is empty. The fixed sheet gives exactly the netlist the workaround had.
+- **Against sysbodytie:** all 17 per-parameter tables are byte-identical to `results/sysbodytie/parameters/*.md`; the
+  pd tables are compared with `results/sysbodytie_opaid/`, the rerun with the op aid. The summary differs only in rows
+  45-49: the old sysbodytie run (without the op aid) had Error there. Those 5 rows, and all 10 pd rows, are verbatim the
+  `sysbodytie_opaid` rows. **No unexplained difference.**
+- **Against the pre-split 77/6:** the numbers differ exactly as the table above says. The deterministic rows differ only
+  through netlist line order (d2d92dce / e218eb73); the mismatch MC rows differ by sampling.
+- **Removed:** both models and the four results folders. References outside my files are not edited:
+  - l2-input-pad's `results/sysbodytie_mc/`, `results/sysbodytie_typ17/`, and `docs/migration/l2-input-pad/SPLIT_DECK.md`
+    with its `split_deck_*_vs_sysbodytie.md` files (their runs used `--model sysbodytie`; `--model design` now
+    reproduces that DUT exactly);
+  - `docs/migration/coordinator/ACCEPTANCE.md` (history).

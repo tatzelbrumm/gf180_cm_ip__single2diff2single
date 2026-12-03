@@ -27,6 +27,11 @@ NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
 GLUE = ("2475ada6", "macros/glue/{c}/layout/{c}.gds", "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
 MAGIC = {"glue": "macros/glue/{c}/netlist/schematic/{c}_magic.spice"}   # netgen references of the glue cells
+# s2d_slot: l2-input-pad's slot part of the split input pad, compacted to 112 x 133 (claude/l2-input-pad e28c3c62,
+# DRC 0, LVS match; the first build, 150 x 140, was d062c2ed), placed by l2-slot in slot_16; its LVS reference is
+# l2-input-pad's s2d_slot_lvs.spice (= g2's sheet by lvs_equiv)
+S2D = ("e28c3c62", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
+       "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/{c}_lvs.spice")
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 
 LOCK = {
@@ -45,6 +50,7 @@ LOCK = {
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
     # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
     "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
+    "s2d_slot": S2D,
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
     "xgate": GLUE,
@@ -64,6 +70,9 @@ def fetch(cells=None):
         for kind, p in (("gds", gpath), ("net", npath)):
             data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
                                   check=True).stdout
+            if p.endswith(".gz"):
+                import gzip
+                data = gzip.decompress(data)
             with open(path(cell, kind), "wb") as f:
                 f.write(data)
         prov[cell] = {"commit": commit, "gds": gpath.format(c=cell), "netlist": npath.format(c=cell)}
