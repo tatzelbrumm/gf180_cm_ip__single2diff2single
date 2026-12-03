@@ -41,10 +41,46 @@ PRIMITIVES = {
     "pmos_unit_stack6": (pmos_arrays.unit_stack, dict(n_units=6, cell_name="pmos_unit_stack6"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack4": (pmos_arrays.unit_stack, dict(n_units=4, cell_name="pmos_unit_stack4"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack2": (pmos_arrays.unit_stack, dict(n_units=2, cell_name="pmos_unit_stack2"), ("u1_x", "u1_y")),
-    # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
-    "pmos_oa_mirror": (pmos_slot.oa_mirror, dict(rows=3, cell_name="pmos_oa_mirror"), ("c2", "c8")),
-    # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
-    "pmos_oa_cascodes": (pmos_slot.oa_cascodes, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
+    # RETIRED by the repartition (2026-12-03, owner: "split with the two arrays abutted"): replaced by
+    # pmos_oa_core_mirror + pmos_dist_oa_mirror; kept buildable until l2-slot's blocks are accepted.
+    # slot: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
+    # re-layout 2026-12-03 (owner: "rotate transistors so gates are connected by abutment", then "source contacts
+    # on the outside, if connected to well tap, and wiring in the middle of the array"): rot_mirror, 19 columns,
+    # two rows of 2 horizontal gate fingers, each finger one poly bar through all columns, outer sources on the
+    # ring, one drain channel between the rows; was mirror_array(rows=3), then 4 fingers with channels outside
+    "pmos_oa_mirror": (pmos_slot.oa_mirror_rot, dict(cell_name="pmos_oa_mirror"), ("c2", "c8")),
+    # repartition 2026-12-03 (migration 717ddc1a, S16_CORE_PARTITION.md section 4): one cell per sheet, style of the
+    # accepted pmos_oa_mirror v2 (rot_mirror), column gap 1.60 (drain lines at +-0.34 um in the gap). The two OA
+    # arrays have the same row heights (3 channel tracks each), so they abut with their rows aligned. Owner (migration
+    # 1e1e840c): "second contact row" where LU.7 < 3 %: pmos_dist_oa_mirror (2.2 %) and pmos_dist_bg_mirror (2.9 %);
+    # pmos_oa_core_mirror gets the same ring so that the two OA arrays stay aligned for abutment. Negative
+    # tests of arrays of equal devices swap a drain with the gate (two equal drains swapped are an equivalent circuit).
+    # oa_core_pd: P0 (diode) / P2 / P8 on vpg_oa; 3 columns, centre P2 / P0 + partner, P8 in the side columns
+    "pmos_oa_core_mirror": (functools.partial(pmos_slot.rot_mirror, [("P0", "vpg_oa", 1), ("P2", "c2", 2),
+                                                                     ("P8", "c8", 8)]),
+                            dict(gate="vpg_oa", ncols=3, gap=1.60, ring_rows=2, cell_name="pmos_oa_core_mirror"),
+                            ("c2", "c8")),
+    # bias_dist_pd: OA legs PO0..2, 80/4/20 each, 15 columns x 2 rows, point-symmetric
+    "pmos_dist_oa_mirror": (functools.partial(pmos_slot.rot_mirror, [("PO0", "co0", 20), ("PO1", "co1", 20),
+                                                                     ("PO2", "co2", 20)]),
+                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, cell_name="pmos_dist_oa_mirror"),
+                            ("co0", "vpg_oa")),
+    # bias_dist_pd: cascodes POC0..2 only (gate_stack, 3 rows on 5 common vertical gate fingers); P8C, P0C, P2C are
+    # single transistors (l2-slot). Was device_row, then rot_row, then gate_stack with P8C.
+    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_stack, dict(cell_name="pmos_oa_cascodes"), ("d0", "d1")),
+    # bias_dist_pd: BG legs PB0..2 and PBV (decision 1 a, "move the legs"), 24/4/4 each as 6 um fingers, 4 x 2
+    "pmos_dist_bg_mirror": (functools.partial(pmos_slot.rot_mirror, [("PB0", "cb0", 4), ("PB1", "cb1", 4),
+                                                                     ("PB2", "cb2", 4), ("PBV", "cbv", 4)]),
+                            dict(w=6.0, gate="vpg_bg", ncols=4, gap=1.60, ring_rows=2, cell_name="pmos_dist_bg_mirror"),
+                            ("cb0", "vpg_bg")),
+    # bias_dist_pd: the BG legs' cascodes PBC0..2 on vpcl (12/1/2, 6 um fingers), rows on 2 common gate fingers
+    "pmos_dist_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
+        ("PBC0", 6.0, "cb0", "d0"), ("PBC1", 6.0, "cb1", "d1"), ("PBC2", 6.0, "cb2", "d2")]),
+        dict(nf=2, l=1.0, gate="vpcl", cell_name="pmos_dist_bg_cascodes"), ("d0", "vpcl")),
+    # RETIRED (coordinator, 2026-12-03): PBCV is a single transistor of l2-slot (l2s_p_w12l1nf2); kept buildable.
+    # bias_dist_pd: PBCV (12/1/2) alone, gate vpc_bg (no gate shared with PBC0..2)
+    "pmos_dist_bgv_cascode": (functools.partial(pmos_slot.gate_stack, [("PBCV", 6.0, "cbv", "ivcm")]),
+                              dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_dist_bgv_cascode"), ("ivcm", "vpc_bg")),
     # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
     # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
     "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),
@@ -68,30 +104,39 @@ PRIMITIVES = {
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
                             dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+    # RETIRED by the repartition (2026-12-03, owner decision 3 "separate cells side by side"): replaced by
+    # pmos_tree_mirror (bias_tree_rb) + pmos_vcm_tail (vcm_rb); kept buildable until l2-slot's blocks are accepted.
     # slot, replica bias (g2-slot DEVICES.md v3, pad_ref_rb.spice): BP, PBNC (W 8) and the replica tail BT (W 20, the
     # pad's unit tail); TR dropped in v3
     "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("BT", 5.0, "bt"),
                                                              ("PBNC", 2.0, "vbnc")]),
                       dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("bt", "vbnc")),
+    # repartition 2026-12-03: the two halves of pmos_rb_tails, drawn to sit side by side (same height, gate bars at
+    # the same y). tail_row (horizontal gates, 4 fingers stacked in y, one poly bar per finger across the row, outer
+    # sources on the ring), column gap 1.0. The end dummies are the sheets' dummies.
+    # bias_tree_rb: BP (diode) and PBNC, W 8 L 4 as 4 x 2 um; MDPBN (W 8 L 4, D = S = vdd) = the two end dummies of
+    # 4 x 1 um
+    "pmos_tree_mirror": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("PBNC", 2.0, "vbnc")]),
+                         dict(l=4.0, nf=4, gap=1.0, w_dum=1.0, dummy_names=("MDPBN_0", "MDPBN_1"),
+                              cell_name="pmos_tree_mirror"), ("vbnc", "vbp")),
+    # vcm_rb: BT W 20 L 4 as 4 x 5 um (the fingers of the pads' unit tails); MDT0 / MDT1 (W 10 L 4 each) = the end
+    # dummies, 4 x 2.5 um
+    "pmos_vcm_tail": (functools.partial(pmos_slot.tail_row, [("BT", 5.0, "bt")]),
+                      dict(l=4.0, nf=4, gap=1.0, w_dum=2.5, dummy_names=("MDT0", "MDT1"), cell_name="pmos_vcm_tail"),
+                      ("bt", "vbp")),
     # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
     "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
                      ("BA_g", "BB_d")),
-    # slot, bandgap (g2-slot bg_core_pd.spice, bias_dist_pd.spice): core mirror PA, PB and the distribution's BG legs
-    # PB0..PB2, all W 24 L 4 (4 fingers of 6 um), gate vpg_bg; 2 x 5 slots, PA / PB innermost
-    # (v3: + the vcm leg PBV, drain cbv); 2 x 6 slots, PA / PB innermost
-    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PBV", "cbv", 4),
-                                                                  ("PB0", "cb0", 4), ("PB1", "cb1", 4),
-                                                                  ("PB2", "cb2", 4)]),
-                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
-    # slot, bandgap: core cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the vcm leg's PBCV, gate vpc_bg,
-    # W 12 L 1, 2 x 6 um
-    "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"), ("PBCV", 6.0, 2, "cbv", "ivcm")]),
-        dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
-    # slot, distribution (v3): the BG legs' cascodes PBC0..2 on the switched gate vpcl
-    "pmos_bg_leg_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("PBC0", 6.0, 2, "cb0", "d0"), ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
-        dict(gate="vpcl", l=1.0, cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),
+    # s16_bg, bg_core_pd (repartition 2026-12-03; the hold is lifted): core mirror PA, PB only, 24/4/4 each as 6 um
+    # fingers, gate vpg_bg; rot_mirror, 2 columns x 2 rows, cross-coupled. The legs PB0..2 / PBV moved to
+    # pmos_dist_bg_mirror; pmos_bg_leg_cascodes (PBC0..2) retired (-> pmos_dist_bg_cascodes); pmos_bg_startup dropped
+    "pmos_bg_mirror": (functools.partial(pmos_slot.rot_mirror, [("PA", "ca", 4), ("PB", "cb", 4)]),
+                       dict(w=6.0, gate="vpg_bg", ncols=2, gap=1.60, cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
+    # bg_core_pd: cascodes on vpc_bg, PBC (drain vpg_bg, closes the diode), PAC (drain g), 12/1/2 as 2 fingers of
+    # 6 um, rows on common gate fingers (PBCV moved to pmos_dist_bgv_cascode)
+    "pmos_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
+        ("PBC", 6.0, "cb", "vpg_bg"), ("PAC", 6.0, "ca", "g")]),
+        dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
     # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
@@ -128,12 +173,15 @@ VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
 def finalize(ly, top, info, margin=0.85, pin_in=0.14):
-    """Common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
+    """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
     outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
     NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
     bounding box of all shapes. Pin lines (Metal2, 0.38 wide) within 1.5 um of the top or bottom edge are extended to
     `pin_in` inside that edge; pins further inside are left where they are."""
     import klayout.db as kdb
+    # one flat cell: Magic extracts each cell on its own, and a subcell without its own Dualgate (the tubs, the
+    # halves) came out as pfet_03v3 there; KLayout's deep extraction saw the parent's Dualgate
+    top.flatten(True)
     dg = ly.layer(55, 0)
     top.shapes(dg).clear()
     for ci in top.called_cells():
@@ -141,6 +189,8 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14):
     nw = kdb.Region(top.begin_shapes_rec(ly.layer(21, 0)))
     wb = nw.bbox().to_dtype(ly.dbu).enlarged(margin, margin)
     ob = top.dbbox() + wb
+    if "outline_min" in info:                     # room a generator reserves (tail_row: the diode jumper level)
+        ob = ob + kdb.DBox(*info["outline_min"])
     ob = kdb.DBox(round(ob.left - 0.0, 3), round(ob.bottom, 3), round(ob.right, 3), round(ob.top, 3))
     m2 = ly.layer(36, 0)
     for p in info["pins"]:
@@ -150,6 +200,10 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14):
         d = {"n": ob.top - y, "s": y - ob.bottom}
         side = min(d, key=d.get)
         if d[side] > 1.5:                 # an inside pin (e.g. on a line across the channel): leave it
+            dw = {"w": x - ob.left, "e": ob.right - x}           # pins drawn to the W / E edge by the generator
+            sw = min(dw, key=dw.get)
+            if dw[sw] <= 0.5:
+                p["edge"] = sw.upper()
             continue
         if side == "n":
             top.shapes(m2).insert(kdb.DBox(x - 0.19, y, x + 0.19, ob.top - pin_in))
@@ -199,9 +253,9 @@ def build(name):
     neg_ok, nlog = l1_checks.lvs_negative(gds, cell, os.path.join(net, cell + ".cdl"), vn, *neg)
     os.remove(os.path.join(vn, cell + ".gds"))           # the deliberately wrong copy is not kept
     lays = VIEW_LAYERS.split("=", 1)[1].split(",")
-    render.render(gds, os.path.join(img, cell + ".png"), 1000, lays)
-    if "detail" in info:                                  # close-up of the lower left corner of the upper half
-        render.render(gds, os.path.join(img, cell + "_detail.png"), 1000, lays, info["detail"])
+    render.render(gds, os.path.join(img, cell + ".png"), 1600, lays)
+    if "detail" in info:                                  # close-up (for the abutted gates: the left end)
+        render.render(gds, os.path.join(img, cell + "_detail.png"), 1200, lays, info["detail"])
     line = l1_checks.summary_line(cell, n, per, ok, neg_ok)
     print(line, flush=True)
     rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
@@ -276,10 +330,21 @@ def magic_all(names):
         good &= (n == 0 and ok)
         rows.append(f"| `{name}` | {n} (`{rel(rpt)}`) | {'Circuits match uniquely' if ok else 'MISMATCH'} (`{rel(out)}`) |")
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    with open(os.path.join(OUT, "verification", "RESULTS_MAGIC.md"), "w") as f:
-        f.write(f"# Magic DRC and Magic + netgen LVS of the PMOS primitives ({stamp}; pmos_build.py --magic)\n\n")
-        f.write("| Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) |\n| --- | --- | --- |\n")
-        f.write("\n".join(rows) + "\n")
+    path = os.path.join(OUT, "verification", "RESULTS_MAGIC.md")
+    old = {}
+    if os.path.exists(path):                       # keep the rows of cells not rerun now
+        for ln in open(path):
+            if ln.startswith("| `"):
+                old[ln.split("`")[1]] = ln.rstrip("\n")
+    for r in rows:
+        old[r.split("`")[1]] = r + f" {stamp} |"
+    with open(path, "w") as f:
+        f.write("# Magic DRC and Magic + netgen LVS of the PMOS primitives (pmos_build.py --magic)\n\n")
+        f.write("| Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) | Run |\n| --- | --- | --- | --- |\n")
+        for k in PRIMITIVES:
+            if k in old:
+                ln = old[k]
+                f.write((ln if ln.count("|") >= 5 else ln + " (before 2026-12-03) |") + "\n")
     return good
 
 

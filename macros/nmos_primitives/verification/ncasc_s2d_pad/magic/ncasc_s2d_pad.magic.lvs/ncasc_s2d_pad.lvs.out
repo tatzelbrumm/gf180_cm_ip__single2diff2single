@@ -14,11 +14,11 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class ncasc_s2d_pad (0):  Merged 1 parallel devices.
+Class ncasc_s2d_pad (0):  Merged 3 parallel devices.
 Subcircuit summary:
 Circuit 1: ncasc_s2d_pad                   |Circuit 2: ncasc_s2d_pad                   
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (6->5)                           |nfet_06v0 (5)                              
+nfet_06v0 (8->5)                           |nfet_06v0 (5)                              
 Number of devices: 5                       |Number of devices: 5                       
 Number of nets: 10                         |Number of nets: 10                         
 ---------------------------------------------------------------------------------------
@@ -29,15 +29,15 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: ncasc_s2d_pad                   |Circuit 2: ncasc_s2d_pad                   
 -------------------------------------------|-------------------------------------------
-vbnc                                       |vbnc                                       
-xc                                         |xc                                         
-vcmfb                                      |vcmfb                                      
 x                                          |x                                          
 voutp                                      |voutp                                      
-yc                                         |yc                                         
-vdd                                        |vdd                                        
-voutn                                      |voutn                                      
 y                                          |y                                          
+voutn                                      |voutn                                      
+vcmfb                                      |vcmfb                                      
+xc                                         |xc                                         
+vdd                                        |vdd                                        
+yc                                         |yc                                         
+vbnc                                       |vbnc                                       
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

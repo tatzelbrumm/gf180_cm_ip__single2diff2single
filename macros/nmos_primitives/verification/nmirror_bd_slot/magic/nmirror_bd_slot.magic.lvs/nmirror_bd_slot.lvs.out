@@ -27,9 +27,9 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nmirror_bd_slot                 |Circuit 2: nmirror_bd_slot                 
 -------------------------------------------|-------------------------------------------
-vcm                                        |vcm                                        
-bd                                         |bd                                         
 vss                                        |vss                                        
+bd                                         |bd                                         
+vcm                                        |vcm                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nmirror_bd_slot and nmirror_bd_slot are equivalent.

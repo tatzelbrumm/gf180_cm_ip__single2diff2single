@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:58
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 18:05
 
 .SUBCKT pmos_slot_switches d0 d1 d2 en en0_b en1_b en2_b en_bg iout0 iout1
 + iout2 selbg selbg_b vdd vpc_bg vpcl vpg vpg_bg
