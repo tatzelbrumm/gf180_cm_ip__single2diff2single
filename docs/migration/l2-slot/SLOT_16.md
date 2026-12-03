@@ -173,6 +173,10 @@ Rectangle 1 is free on every layer, Metal4 and Metal5 included (room for the art
 
 ## Rerun
 
+The slot frame (wrapper pins) is read from tatzelbrumm/gf180_cm_slot16 @ 0033b25: set `SLOT16_GDS` to its
+`final/gds/slot_16.gds` (default `/home/user/ext/gf180_cm_slot16/final/gds/slot_16.gds`, `slot16_top.SLOT16`).
+
+    export SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds
     python3 scripts/l2_slot/p3prims.py fetch
     python3 scripts/l2_slot/p3slotroute.py <checkout of claude/g2-slot 6d458b1e> route
     python3 scripts/l2_slot/p3slotroute.py <same> supplies

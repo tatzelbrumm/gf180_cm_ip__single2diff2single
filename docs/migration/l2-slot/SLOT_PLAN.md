@@ -1,5 +1,8 @@
 # slot_16 floorplan, phase 3 (session l2-slot): placement, before routing
 
+Rerun: `SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds python3
+scripts/l2_slot/p3slot.py plan`.
+
 Slot frame 1274.27 x 412.71 um = 525904 um2 (`gf180_cm_slot16` @ 0033b25, wrapper pins kept except the input
 pad's old ones; Metal2 stubs over the input pad's seven core-edge pins instead; art left out). Blocks: the checked
 phase 3 blocks (`BLOCKS.md`); s2d_slot: the box agreed with l2-input-pad (empty here). Script: `python3 scripts/l2_slot/p3slot.py plan` (`scripts/l2_slot/p3slot.py` holds the
