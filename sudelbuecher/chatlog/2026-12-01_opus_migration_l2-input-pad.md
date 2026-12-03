@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:27; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:31; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -10201,7 +10201,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for 
 *[Called ToolSearch (0 lines of output).  
 Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10217,6 +10217,333 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md
   y 39.1 / outp 5.7 / outn 5.5 fF. Pushed 6cffbf50; reported. The coordinator accepts the pad part on that commit.
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -m "l2-input-pad RUNLOG: pad part with the two-row array; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((i*4)); done
+```
+
+</details>
+
+*[Set task 12 to completed.]*
+
+The pad part now uses l1-pmos-arrays' rebuilt array with two contact rows on the tail-well rings. That closes the last open item, and the coordinator said they would accept the pad part on this commit (6cffbf50).
+
+Moving the array's origin from x 2.5 to 2.0 kept the right-hand lane, the `ana` route and every core-edge pin where they were. Only the north tracks moved up 2 µm.
+
+Rerun on this layout:
+- **DRC:** 0 items on 743 rules; the all-decks run shows only the die-level fill rules PL.8 and DCF.1a.
+- **LVS:** matches, and my LVS reference is still equivalent to g2-input-pad's split sheet.
+- **Pad contact check:** passes.
+- **Harness edge check:** ok.
+- **Latch-up contact rule (LU.7):** tail wells now at 6.0 %, up from 2.9 % (guideline 3 %); the unit wells are at 15.5 %.
+- **Wiring capacitance inside the pad:** outp 5.7 fF and outn 5.5 fF; x 41.0 fF and y 39.1 fF. `vref` still couples to neither `x` nor `y`.
+
+| Pin | outn | outp | vref | vbp | vcm | x | y |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| x on the core edge (µm) | 20.0 | 25.0 | 30.0 | 36.97 | 39.8 | 45.0 | 50.0 |
+
+I'm still renaming four cells of the moved-block pad variant (suffix `_cdmr`) so they can't clash with the default pad in the chip GDS. g1-pad-devices will rename them in the variant itself, and I'll drop my rename when that lands.
+
+For the slot part, the LVS reference is ready and equivalent to g2's `s2d_slot` sheet. The floorplan waits for l2-slot to tell me the block's size, position and pin edge. The bandwidth and phase-margin check needs both parts' wiring, so it comes after.
+
+Everything is pushed: branch `claude/l2-input-pad` at 6cffbf50, notes and chat log on `sudel_buecher` at 8cd590ee. Details are in `docs/migration/l2-input-pad/PAD_PART.md`.
+
+## Turn 26 — 2026-12-03 05:27
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration and inspect the renamed variant (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; ls macros/gf180_cm_io/layout/variants/cdm_right/; python3 -c "
+import klayout.db as k; ly=k.Layout(); ly.read('macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz'); print([c.name for c in ly.top_cells()], sorted(c.name for c in ly.each_cell()))"; ls $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/
+```
+
+</details>
+
+*[Check whether migration holds the rename yet (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -3 origin/migration | cat; git fetch origin migration 2>&1 | tail -2; git log --oneline -3 origin/migration | cat; git branch -r --contains 31a2a1c5 2>/dev/null | cat; git fetch -q origin claude/g1-pad-devices; git log --oneline -1 FETCH_HEAD | cat
+```
+
+</details>
+
+*[Check if g1's rename is actually on migration (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat 8e6ad16d | cat | tail -5; git merge-base --is-ancestor 8e6ad16d HEAD && echo "8e6ad16d in my branch"; git merge-base --is-ancestor 31a2a1c5 origin/migration && echo "g1 31a2a1c5 on migration" || echo "g1 31a2a1c5 NOT on migration"; git show --stat 31a2a1c5 | cat | head -30
+```
+
+</details>
+
+*[Wrote check_pdk_cells.py (in the cloud container; 1 lines of output).]*
+
+*[Run the PDK-cell check on the current pad part (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && time python3 scripts/layout/check_pdk_cells.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz 2>&1 | tail -25
+```
+
+</details>
+
+*[Switch builder to the _cdmr pad file, drop renames (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/layout/build_pad75.py"; s=open(p).read()
+rep=[
+('''PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz")
+PAD_CELL = "gf180_cm_io__asig_in"
+RENAME = ("gf180_cm_io__asig_in", "gf180_cm_io__asig_in_base", "comp018green_esd_cdm",
+          "comp018green_out_paddrv_4T_PMOS_GROUP")      # content differs from the default pad's cells of these names
+TAG = "_cdmr"
+''','''# g1-pad-devices' cdm_right pad with its own cell names (31a2a1c5): the top and base cells, whose content differs from
+# the default pad's, are *_cdmr; all other cells keep the PDK names and content (check_pdk_cells.py)
+PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz")
+PAD_CELL = "gf180_cm_io__asig_in_cdmr"
+'''),
+('''        for c in b.layout.each_cell():
+            if c.name in RENAME:
+                c.name = c.name + TAG
+''',''),
+('''Cells of the base pad that differ from the default gutted pad under the same name are renamed with the suffix
+`_cdmr`, so that they cannot clash with the default pad's cells in the merged chip GDS.
+''','''The pad is used as g1-pad-devices delivers it: its top and base cells are *_cdmr, every other cell has the PDK name
+and the PDK content (scripts/layout/check_pdk_cells.py checks the result against gf180mcu_ocd_io.gds).
+'''),
+('''usage: build_pad75.py [out.gds.gz]   (default''','''usage: build_pad75.py [out.gds.gz] [--pad <gds>]   (--pad: another copy of the same pad file; default'''),
+('''def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(''','''def main():
+    global PAD
+    args = sys.argv[1:]
+    if "--pad" in args:
+        k = args.index("--pad")
+        PAD = os.path.abspath(args[k + 1])
+        del args[k:k + 2]
+    out = args[0] if args else os.path.join('''),
+]
+for a,b in rep:
+    assert a in s, a[:70]; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+grep -n "sys.argv\|RENAME\|TAG" scripts/layout/build_pad75.py; grep -n "pad_cell\|def build" scripts/layout/build_pad_in.py | head -5
+```
+
+</details>
+
+*[Build with g1's _cdmr pad; PDK-cell check; XOR vs before (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; mkdir -p $SP/g1 && git show 31a2a1c5:macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz > $SP/g1/gf180_cm_io__asig_in_cdmr.gds.gz && sha256sum $SP/g1/*.gz | cut -c1-16; python3 scripts/layout/build_pad75.py $SP/pad75_cdmr/gf180mcu_IOPadSingle2Diff.gds.gz --pad $SP/g1/gf180_cm_io__asig_in_cdmr.gds.gz 2>&1 | tail -1 | sed 's/core-edge.*cells/cells/' | cut -c1-600; python3 scripts/layout/check_pdk_cells.py $SP/pad75_cdmr/gf180mcu_IOPadSingle2Diff.gds.gz | tail -3; python3 - <<EOF
+import klayout.db as k
+a=k.Layout(); a.read("layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz"); b=k.Layout(); b.read("$SP/pad75_cdmr/gf180mcu_IOPadSingle2Diff.gds.gz")
+ta=a.cell("gf180mcu_IOPadSingle2Diff"); tb=b.cell("gf180mcu_IOPadSingle2Diff"); n=0
+for li in a.layer_indexes():
+    info=a.get_info(li); lb=b.find_layer(info)
+    ra=k.Region(ta.begin_shapes_rec(li)); rb=k.Region(tb.begin_shapes_rec(lb)) if lb is not None else k.Region()
+    x=ra^rb
+    if not x.is_empty(): n+=1; print("XOR", info, x.count())
+print("flat XOR vs the committed layout (old pad file + own renames): layers differing", n)
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Created task "Switch the pad part to g1's _cdmr pad file once it is on migration".]*
+
+The `_cdmr` switch is prepared but not committed. g1-pad-devices' renamed pad files aren't on `migration` yet: 8e6ad16d only records the acceptance. I've asked the coordinator to merge them.
+
+- **Pad file:** the builder now takes g1's `gf180_cm_io__asig_in_cdmr.gds.gz` as delivered, and my own cell renames are gone.
+- **New check:** `check_pdk_cells.py` compares every cell in my layout that shares a name with the PDK pad library, using a flat XOR per layer and the text labels. Tested with g1's file read from their branch, all 16 such cells are identical to the library's.
+- **Geometry:** the flat XOR against the committed pad part (6cffbf50) is empty on every layer, so only cell names change. I'll still rerun all checks on the actual commit.
+- **Correction to an earlier claim:** I had reported that two pad cells (`comp018green_esd_cdm` and the PMOS group cell) differ from the default pad. That came from a comparison that depended on shape order. They are identical, as g1 found, and the new check doesn't depend on order.
+
+Still waiting on two answers: the coordinator's merge of g1's files, and l2-slot's box for `s2d_slot`.
+
+The hook wants the working tree committed. The builder switch points at a file that isn't on my branch yet, and committing it would leave the builder unrunnable until migration merges g1. So I'll commit only the new check script. The builder diff goes to the scratchpad, to reapply after the merge.
+
+*[Commit the check script; park the builder diff (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; git status --short; git diff macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad75.py > $SP/build_pad75_cdmr.patch && wc -l $SP/build_pad75_cdmr.patch && git checkout -- macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad75.py && git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/check_pdk_cells.py && git commit -q -m "l2-input-pad: check_pdk_cells.py, flat XOR of every PDK-named cell against gf180mcu_ocd_io.gds
+
+Coordinator's request: every cell of a layout whose name exists in the PDK pad library must have
+the same content (merged-region XOR per layer, texts compared). On the pad part 6cffbf50:
+PDK CELLS: SAME (14 common cells). The switch to g1-pad-devices' *_cdmr pad file follows once
+31a2a1c5 is on migration (tested from a read-only copy: 16 common cells SAME, flat XOR 0 vs 6cffbf50).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git status --short | wc -l
+```
+
+</details>
+
+I pushed the new PDK-cell check script; the working tree is clean (`claude/l2-input-pad` at c1417b0c).
+
+On the committed pad part (6cffbf50), the check finds all 14 cells that share a name with the PDK pad library identical to the library's.
+
+I did not commit the builder's switch to g1-pad-devices' `_cdmr` pad file. That file isn't on `migration` yet; the coordinator has only recorded its acceptance. Committing the switch now would leave the builder pointing at a file my branch doesn't have. The diff is parked at `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/build_pad75_cdmr.patch`. Once g1's commit 31a2a1c5 lands on `migration`, I'll merge, reapply it, rerun all checks, commit and push.
+
+The slot part `s2d_slot` is still waiting for l2-slot to send the box it reserves (size, position, pin edge).
+
+## Turn 27 — 2026-12-03 05:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration with g1, reapply builder patch (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1 && git merge-base --is-ancestor 31a2a1c5 HEAD && echo "g1 in branch"; ls macros/gf180_cm_io/layout/variants/cdm_right/; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; git apply $SP/build_pad75_cdmr.patch && git diff --stat | cat; cmp <(gunzip -c macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz) <(gunzip -c $SP/g1/gf180_cm_io__asig_in_cdmr.gds.gz) && echo "same file as tested"
+```
+
+</details>
+
+g1's files are on migration and in my branch; the builder patch reapplied cleanly, and the pad file is byte-identical to the one I tested. Rebuilding and rerunning every check.
+
+*[Rebuild with _cdmr pad and rerun all checks (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && V=verification/gf180mcu_IOPadSingle2Diff; G=layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz; H=/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; python3 scripts/layout/build_pad75.py 2>&1 | tail -1 | cut -c1-200; bash scripts/layout/run_checks.sh $G gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice $V 2>&1 | tail -3; python3 scripts/layout/lvs_equiv.py --rev origin/claude/g2-input-pad --ref netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice --out $V/lvs_equiv_pad75 2>&1 | tail -1; python3 scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz gf180_cm_io__asig_in_cdmr $G gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; tail -1 $V/contacts.txt; (echo "# python3 scripts/layout/check_pdk_cells.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz  (library \$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds)"; python3 scripts/layout/check_pdk_cells.py $G) > $V/pdk_cells.txt 2>&1; tail -2 $V/pdk_cells.txt; (echo "# python3 -I custom_pads/tools/pad_edge_check.py --pins gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff  (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm @ $(git -C $H log -1 --format=%h))"; python3 -I $H/custom_pads/tools/pad_edge_check.py --pins $G gf180mcu_IOPadSingle2Diff 2>&1) > $V/pad_edge_check.txt; grep "SUMMARY" $V/pad_edge_check.txt; LU=../../scripts/l2_slot/lu_check.py; (echo "# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  ($(git log -1 --format=%h -- $LU))"; python3 -I $LU --per-well $G) > $V/lu_check_per_well.md 2>&1; grep -c "ok" $V/lu_check_per_well.md; grep "n-well 7\|n-well 11\|substrate" $V/lu_check_per_well.md; bash scripts/layout/pex_magic.sh $G gf180mcu_IOPadSingle2Diff $V/pex "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y" 2>&1 | tail -1 | cut -c1-120; grep -o "^C[0-9]* [^ ]*" $V/pex/gf180mcu_IOPadSingle2Diff.pex.spc | grep -o "gf180_cm_io__asig_in_cdmr_0[^ ]*IP_IN" | head -1
+```
+
+</details>
+
+*[Wiring caps and list changed files (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/gf180mcu_IOPadSingle2Diff; python3 scripts/sim_l2/net_caps.py $V/pex/gf180mcu_IOPadSingle2Diff.pex.spc outn outp x y vref vcm vbp "gf180_cm_io__asig_in_cdmr_0/GF_NI_IN_C_BASE_0/comp018green_esd_cdm_0.IP_IN" > $V/pex/net_caps.md; cat $V/pex/net_caps.md | cut -c1-110; git diff --stat | cat | tail -20
+```
+
+</details>
+
+All results identical to 6cffbf50, and the new PDK-cell check gives SAME for all 16 common cells. Updating PAD_PART.md and RESULTS.txt for the `_cdmr` pad, then committing.
+
+*[Update docs for the _cdmr pad and PDK-cell check (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p="docs/migration/l2-input-pad/PAD_PART.md"; s=open(p).read()
+rep=[
+("| Pad | `cdm_right` variant of g1-pad-devices (`macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz`, `0615202e`): resistor-and-diode block moved 19.6 um right |",
+ "| Pad | `cdm_right` variant of g1-pad-devices (`macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz`, cell `gf180_cm_io__asig_in_cdmr`, `31a2a1c5`): resistor-and-diode block moved 19.6 um right |"),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+i=s.index("**Cell names:**"); j=s.index("**Room left in the pad")
+s=s[:i]+'''**Cell names:** the pad file is used as g1-pad-devices delivers it (`31a2a1c5`): its top and base cells, whose
+content differs from the default pad's, are `gf180_cm_io__asig_in_cdmr` / `gf180_cm_io__asig_in_base_cdmr`; every
+other cell keeps its PDK name and content. Check [V] (`scripts/layout/check_pdk_cells.py <gds>`, file `pdk_cells.txt`):
+every cell of this GDS whose name is in `gf180mcu_ocd_io.gds` is flat-identical there (merged-region XOR per layer
+empty, texts equal): **PDK CELLS: SAME (16 common cells)**. (Until 6cffbf50 this builder renamed four cells itself,
+two of them on a wrong, shape-order-dependent comparison; geometry unchanged by the switch, flat XOR 0.) The
+primitives are flattened into the top cell; one top cell.
+
+'''+s[j:]
+s=s.replace("| Contacts of the kept ESD blocks | `scripts/layout/check_pad_contacts.py <cdm_right pad> gf180_cm_io__asig_in <gds> gf180mcu_IOPadSingle2Diff --internal ana` |",
+            "| Contacts of the kept ESD blocks | `scripts/layout/check_pad_contacts.py <cdm_right pad _cdmr> gf180_cm_io__asig_in_cdmr <gds> gf180mcu_IOPadSingle2Diff --internal ana` |")
+s=s.replace("| Harness pad edge check |", "| PDK-named cells = PDK library | `scripts/layout/check_pdk_cells.py <gds>` | `pdk_cells.txt` | **SAME**, 16 common cells (flat XOR 0, texts equal) |\n| Harness pad edge check |")
+s=s.replace("pad `cdm_right` `0615202e`, pad\nnetlist `92bbe8d6`.", "pad `cdm_right` `_cdmr` `31a2a1c5`, pad\nnetlist `92bbe8d6`.")
+open(p,"w").write(s)
+p="macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt"; s=open(p).read()
+a="scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz gf180_cm_io__asig_in layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana\nCONTACT CHECK: PASS (contacts.txt)"
+assert a in s
+s=s.replace(a,"scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz gf180_cm_io__asig_in_cdmr layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana\nCONTACT CHECK: PASS (contacts.txt)\n\nscripts/layout/check_pdk_cells.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz\nPDK CELLS: SAME (16 common cells; pdk_cells.txt)")
+a="Array: l1-pmos-arrays' pmos_unit_array4_g53 af5c76d1"
+s=s.replace(a,"Pad: g1-pad-devices' gf180_cm_io__asig_in_cdmr (31a2a1c5), used as delivered. "+a)
+open(p,"w").write(s)
+EOF
+grep -n "0615202e\|cdm_right pad>" docs/migration/l2-input-pad/PAD_PART.md | head; head -4 macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt
+```
+
+</details>
+
+*[Commit and push the _cdmr switch with results (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "PDK-named\|_cdmr pad\|31a2a1c5" docs/migration/l2-input-pad/PAD_PART.md | head; git add -A docs/migration/l2-input-pad macros/gf180mcu_IOPadSingle2Diff && git status --short | head; git commit -q -m "l2-input-pad: pad part on g1-pad-devices' gf180_cm_io__asig_in_cdmr (31a2a1c5), own renames dropped
+
+build_pad75.py uses the _cdmr pad file as delivered; no cell is renamed here any more. Flat XOR
+of the GDS against 6cffbf50: 0 on every layer (names only). Rerun on this layout: KLayout DRC 743
+rules 0 items (all decks: PL.8 1, DCF.1a 2); Magic/netgen LVS match; lvs_equiv MATCH vs
+claude/g2-input-pad 98cbd21c; contacts PASS (against the _cdmr pad); check_pdk_cells.py: PDK CELLS
+SAME (16 common cells with gf180mcu_ocd_io.gds); edge check ok; lu_check --per-well tails 6.0 %,
+LU.4 <= 9.53 um; extraction unchanged (outp 5.7, outn 5.5, x 41.0, y 39.1 fF).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git log --oneline -1 | cat; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 13 to completed.]*
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 04:24-04:40 UTC: _cdmr pad file, own renames dropped; check_pdk_cells.py
+
+- Coordinator: g1-pad-devices renamed the cdm_right cells itself (31a2a1c5); my renames go. Its acceptance commit
+  8e6ad16d was docs only; 31a2a1c5 merged into migration after I pointed it out. Meanwhile: check_pdk_cells.py
+  committed (c1417b0c; 6cffbf50 gave SAME for 14 cells), the builder switch parked as a patch in the scratchpad.
+- My earlier "comp018green_esd_cdm / PMOS_GROUP differ" came from a shape-order-dependent hash: wrong; g1's
+  comparison is right. The new check XORs merged regions.
+- a3bb07f8: pad part on gf180_cm_io__asig_in_cdmr; flat XOR vs 6cffbf50 = 0; DRC 0, LVS match, equiv MATCH,
+  contacts PASS, PDK CELLS SAME (16), edge ok, tails LU.7 6.0 %, extraction unchanged. Reported.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -m "l2-input-pad RUNLOG: _cdmr pad file, check_pdk_cells; chat log export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((i*4)); done

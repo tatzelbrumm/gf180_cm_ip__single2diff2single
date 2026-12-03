@@ -210,3 +210,13 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   Metal1 ends at 38.41, so lanes / ana riser / vbp pin stay; north tracks 340.75 + 0.66 k. LVS reference with l1's
   netlist. Rerun: DRC 0, LVS match, equiv MATCH, contacts PASS, edge ok, tails LU.7 6.0 %, extraction x 41.0 /
   y 39.1 / outp 5.7 / outn 5.5 fF. Pushed 6cffbf50; reported. The coordinator accepts the pad part on that commit.
+
+## 2026-12-03 04:24-04:40 UTC: _cdmr pad file, own renames dropped; check_pdk_cells.py
+
+- Coordinator: g1-pad-devices renamed the cdm_right cells itself (31a2a1c5); my renames go. Its acceptance commit
+  8e6ad16d was docs only; 31a2a1c5 merged into migration after I pointed it out. Meanwhile: check_pdk_cells.py
+  committed (c1417b0c; 6cffbf50 gave SAME for 14 cells), the builder switch parked as a patch in the scratchpad.
+- My earlier "comp018green_esd_cdm / PMOS_GROUP differ" came from a shape-order-dependent hash: wrong; g1's
+  comparison is right. The new check XORs merged regions.
+- a3bb07f8: pad part on gf180_cm_io__asig_in_cdmr; flat XOR vs 6cffbf50 = 0; DRC 0, LVS match, equiv MATCH,
+  contacts PASS, PDK CELLS SAME (16), edge ok, tails LU.7 6.0 %, extraction unchanged. Reported.
