@@ -94,3 +94,8 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   `rot_mirror(ring_rows=2)` for `pmos_dist_oa_mirror` (2.2 -> 4.5 %), `pmos_dist_bg_mirror` (2.9 -> 5.8 %) and, to
   stay aligned, `pmos_oa_core_mirror` (4.0 -> 8.1 %). +0.50 um on every side; all checks pass at the first run; a
   one-row cell regenerates XOR-identical. fddad169, reported.
+- 04:15 to 04:40 Coordinator: `pmos_unit_array4_g53` (l2-input-pad's integration form of the 4-unit array, its
+  `gen_prims.py` at 616fa52a) has LU.7 2.9 % in its two tail wells. `unit_array(tail_ring_rows=...)` added (default
+  1): with 1 it reproduces their GDS XOR-identical; all 29 cells of `pmos_build` regenerate XOR-identical (every layer
+  and label). Built `pmos_unit_array4_g53` with 2 rows on the tail rings: 37.42 x 125.78 um, tail wells 6.0 %, all
+  checks pass at the first run. af5c76d1, reported.

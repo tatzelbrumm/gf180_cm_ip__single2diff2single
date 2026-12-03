@@ -228,3 +228,36 @@ regression window must come from the source run's full corner set (the bandgap's
 must match today's neighbour (the 0.788 V bandgap value was stale); supply current in a transient is not static current
 (DC sweep instead); a least-squares switch solve over loops mixes operating points (black-box residual instead).
 Two proposed limits fail at one corner (LS-P1, CT-P1): kept, proposals sent.
+
+### 2026-12-03 — s2d_slot in slot_16 (coordinator: "go for s2d_slot in slot_16")
+Merged claude/g2-input-pad @ 98cbd21c (merge 9755f0bf). slot_16 gets XS2D (s2d_slot) on vdd_5v0 / vss_5v0 with iref = the
+existing iout1 leg (now internal s2d_iref), en / vcm = slot nets, outp / outn = s16_an_0_outp / outn; new pins s16_an_0_vbp / x /
+y; s16_an_0_iref / en_3v3 / en_3v3_b dropped (Vse0 / Vseb0 removed). Top, slot_16.sym, both sheets regenerated (0 mismatches).
+Proof check_slot_split.py (imports g2-input-pad's check_split, unedited): PASS, 362 devices, 274 nets, 0 mismatches, supply move
+declared on 49 devices; negative x/y swap FAIL 8. Two pitfalls on the way: ngspice-style 0 V joins are dropped by gen_xschem's
+parser (made them JOIN leaves in temp copies, merged by union-find); a --sheet variant on xschem's flattened top failed on
+naming (vector instances, the D2S pad flattened on one side only), so the sheets are covered by check_sheets + g2-input-pad's
+check_split --sheet instead.
+Testbenches: all signal numbers as before; I(vdd_5v0) 43.75 -> 98.2 uA (core moved), slot 5 V + ring 434.021 vs 434.022 uA
+before. Slot 5 V off, ring 5.5 V: vbp undriven (0 V), x / y rise to the ring, 1.8 nA (2.1 nA before). INTERFACE.md section 2
+rewritten for the 7 input-pad nets (+ N6).
+Commits claude/g2-slot 0c4561a9 (integration, proof, INTERFACE) and e6ac9bcf (power-up). Power-up: with KLU the deck stopped
+at 6.6 us in the vdd_5v0 ramp and the 140 us run timed out after 30 min; bisecting stop times (2 / 5.5 / 7 / 12 us) put it in
+the ramp, and of five option variants (rshunt 1e9, trap, default tolerances, gmin, no KLU) only "no KLU" ran (12 us in 2 s,
+the whole deck in 6 s). Off 0.033 uA, on 98.20 uA, after the 3.3 V drop 38.89 uA; ramp peak 8.48 uA = 23 pC of charging.
+Reported to the coordinator (two messages).
+
+### 2026-12-03 ~05:00 — primitive frames from l2-slot 7c94103e (coordinator: accepted list, draw now)
+Coordinator accepted 0c4561a9 and e6ac9bcf by rerun; merge to migration waits for g1-test-decks' DUT switch. Frames drawn by
+draw_frames.py: per frame the enclosed instance set on fd5d2c48 must equal the set on the current sheet; slot_16's l2s_do /
+l2s_rbus move with their instances (s2d_slot column), the other 7 sheets take l2-slot's lines verbatim. 74 frames, 0 errors;
+netlists before / after identical (8 of 8); check_sheets 0. Edge crossings and title overlaps sent to l2-slot (cc
+coordinator). claude/g2-slot 9e23fa0c. SUMMARY: behavioural slot decks listed as out of date (g1-test-decks).
+
+### 2026-12-03 ~05:10 — l2s_rbus dummies (coordinator 05:45, owner decision 4)
+XRR0 / 1 / 6 / 7 (ppolyf_u_1k_6p0 1 x 50 um, all on vss_5v0, from l2-slot a6b25a33 l2s_rbus.spice) in slot_16 source and sheet,
+stripe order around XRB0..3. check_sheets 0, tran / mode identical, split proof PASS with the four declared as later additions,
+frames 74 / 0. l2s_rbus frame (7c94103e) holds RB only: new rectangle x 3117.5..3187.5, y -202.5..742.5 requested from
+l2-slot. claude/g2-slot 6d458b1e.
+**~05:25** l2-slot reran its frame list on 6d458b1e (0ac80fac): l2s_rbus now around RR0..RR7. draw_frames reads 0ac80fac:
+74 / 0, nothing moved, netlists identical, check_sheets 0. claude/g2-slot b3769791. Standing by for the held merge.

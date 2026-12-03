@@ -295,3 +295,86 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - h-harness: go-ahead for "absent, not checked" art checks.
 - Reruns started: l1-nmos 20604d0c (one channel for facing rows), l2-slot 0b14d29f (bias_tree_rb, vref_s2d_rb, PBCV).
 - Owner sent renders: 3 PMOS mirrors, bg_core_pd.
+
+### 2026-12-03 02:46 - 04:15 UTC
+- Accepted (migration 92b96a13): l2-slot PBCV two-row (LU.7 5.6 %), bias_tree_rb, vref_s2d_rb, bypass_rb (b8d0bd3d). Metal3 noted per net.
+- Usage limit 02:33 - 04:00 UTC stopped the child sessions mid-turn (and the owner's session).
+- Accepted (migration 8b4bccb6): l1-nmos 20604d0c (shared S/D channels, 8 cells smaller, LU ok); g2-slot fd5d2c48 (sheet dummies; 11 block testbenches --corners all, no FAIL; pad_ref_rb deck 49/0); g2-input-pad 98cbd21c (split, 0 mismatches, negative test reported).
+- Merged into migration (6b5bf901): l1-nmos-arrays, l1-pmos-arrays, g2-slot. Held: g2-input-pad (deck --model design would netlist the pad part; g1-test-decks asked to switch DUT to s2d_sys); l2-slot (bias_dist_pd not accepted).
+- h-harness f113a30: art checks report absent art (not yet rerun by me).
+- Told: l2-input-pad, l2-output-pad (new NMOS sizes/pins), l2-slot (fd5d2c48 is the sheet reference), g2-input-pad, g1-test-decks.
+
+### 2026-12-03 04:15 - 05:42 UTC
+- Accepted and merged: l2-slot b11069af / 1e76e21b / 4daea819 (all 11 slot blocks incl. pad_ref_rb, s16_mode, s16_ctrl; bias_dist_pd LU.7 fixed; slot cells l2s_pd/do/rbus; frame lists 7c94103e, 0ac80fac) -> migration d7c918d0, 59960f6f. l1-pmos af5c76d1 (two-row tail rings) -> a96d742c. g1-pad-devices 31a2a1c5 (_cdmr rename) -> 3bd09171.
+- Accepted, held from migration until g1-test-decks' s2d_sys deck run: g2-input-pad 98cbd21c (split), l2-input-pad a3bb07f8 (pad part), g2-slot 0c4561a9 / e6ac9bcf / 9e23fa0c / 6d458b1e / b3769791 (s2d_slot in slot_16, powerup without KLU, frames, RR dummies).
+- h-harness f113a30 accepted (absent art checks).
+- Coordinator error: asked g1-test-decks to edit g2-slot's slot test scripts (rule 0); corrected 05:20 (patch for g2-slot).
+- Open owner decisions: s16_ls5 keepers (l2-slot AskUserQuestion pending); frame crossings cosmetic.
+- l2-output-pad re-routing for g2-output-pad ae7d3e20 (polarity swap).
+
+### 2026-12-03 05:50 UTC — l2-output-pad dd26b72b accepted, merge held
+
+- Rerun in `$S/acc_op` (clean worktree @ dd26b72b): `check_all.sh` rebuild, XOR 0 vs commit; DRC coverage only (DCF.1a 5, PL.8, M1.4, M2.4); antenna 0; conn 49/333 clean; Magic/netgen MATCH; lvs_equiv match; LU amplifier 12.78 / 9.53 um, 9.1 / 5.9 %; ESD contacts XOR 0; PDK cells same.
+- Recorded in ACCEPTANCE.md (migration 951fba64). Renders sent to the owner (renders_0550).
+- Merge held: branch carries l2-slot's `scripts/l2_slot/lu_check.py` at bf1f9e2e content (copied by 2784e7d0); add/add conflict with migration. l2-output-pad told to merge migration, take migration's copy, rerun lu_block.
+
+### 2026-12-03 06:00 UTC — l2-output-pad merged
+
+- ec2bfa47: migration merged in (b91ae85e), lu_check.py identical to migration, GDS unchanged. My lu_block rerun reproduces lu_block.txt: block LU.3 12.78 / LU.4 9.53 um, 4851 um2 under Latchup_MK (IO rules).
+- Merged into migration 6bc0bb6a, acceptance 5a6ae56f. Open: typical / stress / I_Q decks on the extracted pad; DVSS-vs-VSS difference between the 2 Dec and 3 Dec extractions to be explained.
+
+### 2026-12-03 06:15 UTC — floating 36/10 boxes in the pad cells
+
+- l2-output-pad: fail-safe bd14eb6c came from a singular OP (8 floating Metal2 islands); fix d709fde2 ties them via 1 TOhm in the wrapper; case C I(DVDD) 534.63 uA = 2 Dec. bd14eb6c marked superseded (migration a67090a5). Decks rerunning.
+- g1-pad-devices: the boxes are orphan 36/10 digital-pin boxes left by gut_pad.py (bi_24t: 8, in_c: 3), in all pad forms and in the harness view. Told to prepare removal in make_pad_layouts.py with XOR proof (only 36/10 differs); merge held for a quiet point (l2-input-pad building, l2-output-pad decks, h-harness owns the harness view).
+
+### 2026-12-03 06:25 UTC — g1-pad-devices 36276de7 merged
+
+- Orphan 36/10 boxes removed by make_pad_layouts.py. Rerun XOR 0 vs commit; vs migration only 36/10 (in: 3, out: 8 boxes). Merged 60643a0c, acceptance 04274a01.
+- l2-output-pad, l2-input-pad: regenerate *_wr4_4 at their next build. h-harness: fold into the pad-view update.
+
+### 2026-12-03 06:55 UTC — l2-input-pad accepted (held), l2-output-pad decks merged
+
+- l2-input-pad s2d_slot ee02c918: rerun all pass, accepted as fallback; compaction (~110 x 120) requested, l2-slot to confirm the box first. Pad part 76aaa1ec (cleaned cdmr pad): rerun all pass, accepted; held with g2-input-pad. migration 65722061.
+- l2-output-pad 82d06f94: fail-safe / typical / stress rerun byte-identical, no singular OP. Merged 529e2f98, acceptance f98ce6c5. Next: pad rebuild on cleaned _w4_4.
+
+### 2026-12-03 07:05 UTC — l2-output-pad cfefa3e2 merged
+
+- Pad regenerated on the cleaned asig_out_w4_4; rerun: rebuild XOR none, vs migration 36/10 only (8 boxes); DRC / conn / LVS as before. Merged 5b46acea, acceptance 9951d5d0. Output pad milestone complete.
+
+### 2026-12-03 07:20 UTC — slot_16 baseline, R1..R4 body finding
+
+- l2-slot slot_16 5657c983: rerun (SLOT16_GDS = gf180_cm_slot16 0033b25 clone) reproduces the GDS (XOR none); DRC 0, LVS match, 39 ports, negative fails, Magic/netgen ok, LU ok. Accepted as baseline (aef98f84); merge held with the s2d group; re-route after s2d_slot compaction (112 x 133 confirmed). Render sent (renders_0720).
+- g1-test-decks: s2d_sys design deck singular because owner hand edit e218eb73 left R1..R4 (ppolyf_u ana-PAD) bodies on net1..net4 in gf180_cm_io__asig_in.sch. Confirmed by xschem netlist; layout LVS reference has DVDD. Asked the owner; g1-test-decks runs a body-tie workaround model meanwhile.
+- g2-slot: g1-test-decks' slot_modes patch (3802dea2) handed over; applies on b3769791.
+
+### 2026-12-03 07:35 UTC — s2d group merged (except g2-slot)
+
+- g1-test-decks f719affa: s2d_sys deck with body-tie workaround; split changes no deterministic row (86/92 identical, 6 MC sampling). My partial rerun (dc_3v3, pd_3v3, ac) identical. Accepted.
+- Merged: g2-input-pad 98cbd21c (4594f724), l2-input-pad 76aaa1ec (ca85fc73), g1-test-decks f719affa (ca2fadce); acceptance 51f1a34e.
+- g2-slot waits for the slot_modes patch. Pending: l2-input-pad compaction e28c3c62 report; g1-test-decks op aid 60aa58e0 report; owner: R1..R4 body, s16_ls5 keepers, frame crossings.
+
+### 2026-12-03 09:10 UTC — after the usage-limit pause (07:16 to 09:00 UTC)
+
+- All sessions stopped at the shared usage limit at 07:16; reruns had completed. g2-slot and l2-input-pad told to continue.
+- Accepted: l2-input-pad e28c3c62 (s2d_slot 112 x 133), g1-test-decks a2f967c2 (conditional op retry, 77/6/0), l2-slot 3f5dbfdc (slot_16 re-routed). Merged: bc87c28a (0662d4b9), a2f967c2 (2887266e); acceptance 535c29db.
+- Held: g2-slot (patch 1e44b227 applied, slot_modes report pending), then l2-slot 3f5dbfdc, then h-harness.
+
+### 2026-12-03 09:15 UTC — check-in
+
+- No blocked session; l2-slot's turn had failed at the usage limit (07:18), told its state, stands by.
+- g2-slot 2289080c (patch applied, slot_modes 14/14 identical to g1-test-decks): my slot_modes rerun running; merge on match, then l2-slot 3f5dbfdc, then h-harness go. crit3 / ramp_glitch / devv follow separately (2.5-4 h).
+- l2-input-pad: split-model deck comparison running.
+
+### 2026-12-03 09:20 UTC — l2-input-pad 4e2b7315
+
+- Deck on the split extracted pads (model pexsplit): 76 pass / 7 fail / 0 error. My rerun: model regenerates unchanged; ac and pd_3v3 parameter files identical. Accepted, merged (89e0df5c); acceptance ac4464f4.
+- New Fail: input offset under mismatch, min -20.539 mV vs +-20 mV (sd about 7 mV). Owner question 4.
+- Input pad complete on migration. l2-input-pad stands by.
+
+### 2026-12-03 09:35 UTC — g2-slot and l2-slot merged
+
+- g2-slot 2289080c: my slot_modes 3.3 V typical rerun (29 min) identical to its committed result, 14/14. Accepted, merged (4a5fdd84).
+- l2-slot 3f5dbfdc merged (df8a385c). Acceptance 912d235b (also corrects the 4e2b7315 entry time from 09:40 to 09:20).
+- h-harness: go sent (base migration 912d235b; steps 1-5: input pad views 75 um, output pad views, hand-off package, slot checks, pin names).
+- Running: g2-slot crit3 / ramp_glitch / devv. Open for the owner: R1..R4 body, s16_ls5 keepers, frame crossings, input offset limit.
