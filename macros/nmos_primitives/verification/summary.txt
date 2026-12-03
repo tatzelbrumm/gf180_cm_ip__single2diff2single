@@ -6,6 +6,7 @@ oa_triode_slot           12.28 x  23.24     285.4  PASS         PASS         PAS
 nsink_d2s_pad            58.46 x  27.89    1630.5  PASS         PASS         PASS       PASS        PASS
 ncasc_d2s_pad            44.84 x  15.12     678.0  PASS         PASS         PASS       PASS        PASS
 nmirror_rb_slot          21.08 x  12.64     266.4  PASS         PASS         PASS       PASS        PASS
+nmirror_tree_rb          20.28 x  10.53     213.6  PASS         PASS         PASS       PASS        PASS
 nmirror_bd_slot          22.88 x  11.74     268.6  PASS         PASS         PASS       PASS        PASS
 nfold_rb_slot            44.96 x   6.84     307.5  PASS         PASS         PASS       PASS        PASS
 oa_nsmall_slot           13.66 x  18.31     250.1  PASS         PASS         PASS       PASS        PASS

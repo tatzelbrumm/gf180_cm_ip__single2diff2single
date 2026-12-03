@@ -65,6 +65,7 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | `nsink_d2s_pad` | 58.46 x 27.89 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_d2s_pad` (gate lines, compact) | 44.84 x 15.12 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_rb_slot` (gate lines) | 21.08 x 12.64 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_rb` (gate lines, compact; new) | 20.28 x 10.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_bd_slot` (gate lines) | 22.88 x 11.74 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nfold_rb_slot` (gate lines, compact) | 44.96 x 6.84 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_nsmall_slot` | 13.66 x 18.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -107,6 +108,9 @@ schematic sessions. What the layout contributes:
   sides would bring it to 40.1 um, but its tap strips (latch-up) join the west ring, so that needs another tie.
 - **Replica bias at `g2-slot` `DEVICES.md` v3** (c3268af): `nmirror_rb_slot` (NI, NBP, SF) and `nfold_rb_slot`
   (F, BNC) are redrawn (and again as gate lines, 2026-12-03); the switches and SKS are at L 1 um. The OTA mirror `nmirror_bd_slot` is unchanged in v3.
+- **`nmirror_tree_rb`** (new, owner decision 3): the `bias_tree_rb` tree without SF (SF is l2-slot's single
+  transistor). It replaces `nmirror_rb_slot` once accepted. MDTN6 and MDTN7 have the same terminals (D = S = `vss`,
+  G = `ni`), so LVS merges them into one device of W 4.4 um.
 - **Slot height.** All slot primitives are at most 23.2 um high (`oa_triode_slot`), inside the 33 um target. The
   longest is `nmirror_tree_slot` (164.9 um); the gate-line cells are 12 to 58 um long.
 - **Not yet drawn:**

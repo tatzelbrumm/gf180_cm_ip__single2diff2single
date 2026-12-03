@@ -72,6 +72,7 @@ n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 | `ncasc_d2s_pad` | the same, XCX / XCY 30/3 um nf 2 (group G5) | 4 islands of 7.5 / 3 um each (**nf 4** instead of 2) on two `vbnc` lines `* CX CY CY CX *`, up / down, ONE set of centre buses |
 
 | `nmirror_rb_slot` | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | ONE `ni` line, L 6: islands of 1.2 um NI 5, NBP 2 as `IIPIPII` (both centred), then SF 2 x 1.0 um |
+| `nmirror_tree_rb` | `claude/g2-slot` 11839d6e, `pad_ref_rb.spice` `bias_tree_rb`: NI 6/6 nf 5, NBP 2.4/6 nf 2, MDTN6 2/6, MDTN7 2.4/6 (D = S = `vss`) | **new** (owner decision 3: SF separate from NI): ONE `ni` line, L 6: MDTN7 MDTN6 I I P I P I I MDTN6 MDTN7 (1.2 / 1.0 um islands); replaces `nmirror_rb_slot` once accepted |
 | `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | ONE `bd` line, L 6: four 1.5 um islands each, `* BD BD BM BM BM BM BD BD *` |
 | `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | **rearranged** (owner): F as four 10 / 2 um islands on one `vbnc` line; BNC 1 / 15 **taken out** (owner: l2-slot places it as a single transistor); the end dummies DFLD (on no sheet) removed (owner decision) |
 | `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
@@ -135,6 +136,7 @@ oa_triode_slot           12.28 x  23.24     285.4  PASS         PASS         PAS
 nsink_d2s_pad            58.46 x  27.89    1630.5  PASS         PASS         PASS       PASS        PASS
 ncasc_d2s_pad            44.84 x  15.12     678.0  PASS         PASS         PASS       PASS        PASS
 nmirror_rb_slot          21.08 x  12.64     266.4  PASS         PASS         PASS       PASS        PASS
+nmirror_tree_rb          20.28 x  10.53     213.6  PASS         PASS         PASS       PASS        PASS
 nmirror_bd_slot          22.88 x  11.74     268.6  PASS         PASS         PASS       PASS        PASS
 nfold_rb_slot            44.96 x   6.84     307.5  PASS         PASS         PASS       PASS        PASS
 oa_nsmall_slot           13.66 x  18.31     250.1  PASS         PASS         PASS       PASS        PASS
@@ -1432,3 +1434,45 @@ magic_drc  PASS  COUNT 0
 magic_lvs  PASS  verification/bg_nsmall_slot/magic/bg_nsmall_slot.magic_lvs.out
 ```
 - Files: `macros/nmos_primitives/layout/gds/bg_nsmall_slot.gds`, netlists `macros/nmos_primitives/netlist/schematic/bg_nsmall_slot_klayout.cdl` (KLayout LVS) and `bg_nsmall_slot_magic.spice` (netgen), reports `macros/nmos_primitives/verification/bg_nsmall_slot/`.
+
+## `nmirror_tree_rb`
+
+Bias tree of `bias_tree_rb` without SF (owner decision 3, 2026-12-03: SF separate from NI; l2-slot places SF
+as a single transistor). Sheet: claude/g2-slot 11839d6e, `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`:
+NI (d = g = `ni`, s `vss`, 6 / 6 um nf 5), NBP (d `vbp`, g `ni`, s `vss`, 2.4 / 6 um nf 2), MDTN6 (D = S = `vss`,
+G = `ni`, 2 / 6 um) and MDTN7 (D = S = `vss`, G = `ni`, 2.4 / 6 um). ONE gate line `ni`, L 6 um: MDTN7 MDTN6 NI NI
+NBP NI NBP NI NI MDTN6 MDTN7, islands of 1.2 um (NI, NBP, MDTN7) and 1.0 um (MDTN6): NI and NBP centred, MDTN7
+the end islands, MDTN6 where SF was, split over both ends (layout split: MDTN6 and MDTN7 nf 2 each).
+
+- Outline (PR_bndry): **20.28 x 10.53 um**, area 213.55 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 1.2 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `MDTN6` 2 fingers, dx 0.0 um, drow 0; `MDTN7` 2 fingers, dx 0.0 um, drow 0; `NBP` 2 fingers, dx 0.0 um, drow 0; `NI` 5 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate ni): COMP x 1.94 to 18.34 um, y 1.3 to 8.26 um; S/D buses (y um) `vbp` 9.26; gate buses `ni` 8.6.
+- Gate lines (one poly line each, bottom first): `ni` L 6.0 um through 11 islands. Patterns: `7 6 IIPIPII 6 7`.
+
+![nmirror_tree_rb](../../../macros/nmos_primitives/render/nmirror_tree_rb_legible.png)
+
+Gate abutment, zoom: ![nmirror_tree_rb abutment](../../../macros/nmos_primitives/render/nmirror_tree_rb_abutment.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `ni` | Metal2 | W | 0.140 | 8.600 | 0.38 |
+| `ni` | Metal2 | E | 20.140 | 8.600 | 0.38 |
+| `vbp` | Metal2 | W | 0.140 | 9.260 | 0.38 |
+| `vbp` | Metal2 | E | 20.140 | 9.260 | 0.38 |
+| `vss` | Metal1 ring | S | 10.140 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 10.140 | 9.940 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 5.265 | 0.38 |
+| `vss` | Metal1 ring | E | 19.690 | 5.265 | 0.38 |
+
+- Checks (`macros/nmos_primitives/verification/nmirror_tree_rb/summary.txt`):
+
+```
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/nmirror_tree_rb/magic/nmirror_tree_rb.magic_lvs.out
+```
+- Files: `macros/nmos_primitives/layout/gds/nmirror_tree_rb.gds`, netlists `macros/nmos_primitives/netlist/schematic/nmirror_tree_rb_klayout.cdl` (KLayout LVS) and `nmirror_tree_rb_magic.spice` (netgen), reports `macros/nmos_primitives/verification/nmirror_tree_rb/`.

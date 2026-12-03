@@ -807,6 +807,20 @@ def nab_d2s_pad_line(**k):
                       meta=dict(pattern=["*LLAAAALL*", "*FFF ABN RN2*"]), **{**CKW, **k})
 
 
+def nmirror_tree_rb_line(**k):
+    """Bias tree of `bias_tree_rb` without SF (owner decision 3, 2026-12-03: SF separate from NI; l2-slot places SF
+    as a single transistor). Sheet: claude/g2-slot 11839d6e, `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`:
+    NI (d = g = `ni`, s `vss`, 6 / 6 um nf 5), NBP (d `vbp`, g `ni`, s `vss`, 2.4 / 6 um nf 2), MDTN6 (D = S = `vss`,
+    G = `ni`, 2 / 6 um) and MDTN7 (D = S = `vss`, G = `ni`, 2.4 / 6 um). ONE gate line `ni`, L 6 um: MDTN7 MDTN6 NI NI
+    NBP NI NBP NI NI MDTN6 MDTN7, islands of 1.2 um (NI, NBP, MDTN7) and 1.0 um (MDTN6): NI and NBP centred, MDTN7
+    the end islands, MDTN6 where SF was, split over both ends (layout split: MDTN6 and MDTN7 nf 2 each)."""
+    I, P = _isl("NI", 1.2, "vss", "ni"), _isl("NBP", 1.2, "vss", "vbp")
+    D7, D6 = _isl("MDTN7", 1.2, "vss", "vss"), _isl("MDTN6", 1.0, "vss", "vss")
+    isl = [dict(D7), dict(D6)] + [dict(I) if c == "I" else dict(P) for c in "IIPIPII"] + [dict(D6), dict(D7)]
+    return _line_spec("nmirror_tree_rb", [dict(gate="ni", l=6.0, islands=isl)], 1.2, 6.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["7 6 IIPIPII 6 7"]), **{**CKW, **k})
+
+
 RELAYOUT = {
     "bg_npair_slot": bg_npair_slot_line,
     "oa_npair_slot": oa_npair_slot_line,
@@ -817,6 +831,7 @@ RELAYOUT = {
     "ncasc_d2s_pad": ncasc_d2s_pad_line,
     "ncasc_s2d_pad": ncasc_s2d_pad_line,
     "nab_d2s_pad": nab_d2s_pad_line,
+    "nmirror_tree_rb": nmirror_tree_rb_line,
 }
 PRIMITIVES.update(RELAYOUT)
 PRIMITIVES.pop("bg_npair_slot_r90", None)
