@@ -80,3 +80,41 @@ They were started at 07:00:29 and 06:55:44 UTC (see each folder's COMMAND.txt).
    of the op, in the design or in the deck. The template uses the ngspice defaults. A `.nodeset` or an op aid in
    `tb_pd` would be a deck change, not made here: the coordinator decides.
 3. Six Fail rows remain, as before the split. They are not limit changes.
+
+## pd_3v3 op aid (coordinator 2026-12-03 07:07)
+
+`templates/src/tb_pd.tb`, control block only: after `op`, if `v(outp)` does not exist (the op failed), the template
+prints `op aid: first op failed, retry with itl1=1000` and runs `op` again with the DC iteration limit raised from 100 to
+1000. There is no new element, no `.nodeset`, and no limit change.
+
+A first attempt set `itl1=1000` unconditionally (60aa58e0). It made the 2 points converge but moved 58 of the 94
+converged points at the printed digit, because it changed the solver path. Hence the conditional retry.
+
+Rerun: the command above with `--model sysbodytie --tag opaid -p pd_3v3_params pd_5v0_params` and the same with
+`--model presplitbodytie --tag opaid` (`results/*_opaid/`, started 07:13:48 / 07:15:03 UTC).
+
+| Model | Parameter | Converged before | Bit-identical after | Retried (now converge) |
+| --- | --- | ---: | ---: | --- |
+| sysbodytie | pd_3v3 | 94 / 96 | 94 | run_32, run_34 (typical, ring 3.0 V, pad 3.0 V, pdstate 0 / 1) |
+| sysbodytie | pd_5v0 | 96 / 96 | 96 | none |
+| presplitbodytie | pd_3v3 | 92 / 96 | 92 | run_32, run_34 (as above), run_16, run_18 (typical, ring 3.0 V, pad 1.5 V, pdstate 0 / 1) |
+| presplitbodytie | pd_5v0 | 96 / 96 | 96 | none |
+
+Values of the retried points (Iio, Icore, Ipad, Vod, Voc):
+- sysbodytie run_32 / run_34: 0.863 nA, 3.3 pA, 0.244 nA, -12.6 nV, -0.194 uV.
+- presplitbodytie run_32 / run_34: 0.863 nA, 3.3 pA, 0.244 nA, -12.4 nV, -0.194 uV.
+- presplitbodytie run_16 / run_18: 0.918 nA, 3.3 pA, 0.068 nA, -2.1 nV, -0.199 uV.
+
+Rows 45-49 (pd_3v3), min / typ / max:
+
+| Row | Pre-split 77/6 | Before aid (both tie models) | After aid: sysbodytie | After aid: presplitbodytie |
+| --- | --- | --- | --- | --- |
+| Ring current, off (limit 1000 nA) | 0.468 / 0.681 / 2.864 nA Pass | Error | 0.468 / 0.689 / 2.864 Pass | 0.468 / 0.711 / 2.864 Pass |
+| VDD current, off (100 nA) | 0.003 / 0.003 / 0.003 nA Pass | Error | 0.003 / 0.003 / 0.003 Pass | 0.003 / 0.003 / 0.003 Pass |
+| Pad leakage, off (+-100 nA) | -0.887 / 0.095 / 7.727 nA Pass | Error | -0.887 / 0.095 / 7.727 Pass | -0.887 / 0.110 / 7.727 Pass |
+| Differential output, off (+-1 mV) | -0.003 / 0.000 / 0.002 mV Pass | Error | -0.003 / 0.000 / 0.002 Pass | same |
+| Output CM - vcm, off (+-1 mV) | -0.000 / 0.000 / 0.002 mV Pass | Error | -0.000 / 0.000 / 0.002 Pass | same |
+
+The typ moves (0.681 -> 0.689 / 0.711 nA; 0.095 -> 0.110 nA) come from the retried points, whose currents are near the solver's
+tolerance level (abstol 1 pA, reltol 1e-4 on nA currents). pd_5v0 rows 50-54 are unchanged. With the aid, both tie models
+give **77 pass / 6 fail / 0 error**, the same counts as before the split.
