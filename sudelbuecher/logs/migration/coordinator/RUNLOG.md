@@ -327,3 +327,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 
 - l2-output-pad: fail-safe bd14eb6c came from a singular OP (8 floating Metal2 islands); fix d709fde2 ties them via 1 TOhm in the wrapper; case C I(DVDD) 534.63 uA = 2 Dec. bd14eb6c marked superseded (migration a67090a5). Decks rerunning.
 - g1-pad-devices: the boxes are orphan 36/10 digital-pin boxes left by gut_pad.py (bi_24t: 8, in_c: 3), in all pad forms and in the harness view. Told to prepare removal in make_pad_layouts.py with XOR proof (only 36/10 differs); merge held for a quiet point (l2-input-pad building, l2-output-pad decks, h-harness owns the harness view).
+
+### 2026-12-03 06:25 UTC — g1-pad-devices 36276de7 merged
+
+- Orphan 36/10 boxes removed by make_pad_layouts.py. Rerun XOR 0 vs commit; vs migration only 36/10 (in: 3, out: 8 boxes). Merged 60643a0c, acceptance 04274a01.
+- l2-output-pad, l2-input-pad: regenerate *_wr4_4 at their next build. h-harness: fold into the pad-view update.
