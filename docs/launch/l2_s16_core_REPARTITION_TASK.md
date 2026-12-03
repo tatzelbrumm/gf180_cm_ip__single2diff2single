@@ -21,13 +21,22 @@ macros, then lay it out. Schematic is master (COMMON_RULES section 2).
 2. List every s16_core device not in a sheet (dummies, renamed switches) and every port difference.
 3. Proposed cell hierarchy: one layout cell per drawn macro (sub-sheets of `pad_ref_rb` as cells where useful),
    placement inside the current s16_core footprint under the art (FLOORPLAN.md section 2).
-4. Push `docs/migration/l2-slot/S16_CORE_PARTITION.md` on `claude/l2-slot`, report to the coordinator.
+4. MOSFET primitive inventory (owner, 2026-12-03: the blocks are re-laid out starting from the MOSFET primitives):
+   per drawn macro, the matched groups (mirrors, pairs, cascodes, switches, dummies) with W, L, nf, m and the
+   matching or abutment each needs; for each group the existing cell in `macros/nmos_primitives` or
+   `macros/l1_pmos_primitives` that fits, or "new cell needed" with its parameters.
+5. Push `docs/migration/l2-slot/S16_CORE_PARTITION.md` on `claude/l2-slot`, report to the coordinator.
 
 Dummies or devices the layout needs that are not in a sheet: list them for the owner; do not edit the sheets.
 
-## Phase 2: layout (after the coordinator accepts phase 1)
+## Phase 2: MOSFET primitives (after the coordinator accepts phase 1)
 
-1. One cell per drawn macro; reference netlist exported from its xschem sheet; KLayout DRC 0, LVS match, Magic DRC
+New or changed primitive cells from the phase 1 inventory: NMOS by l1-nmos-arrays, PMOS by l1-pmos-arrays (on hold
+until the owner lifts it). Each primitive: KLayout DRC 0, LVS match against its own netlist, Magic DRC 0.
+
+## Phase 3: blocks from the primitives (l2-slot)
+
+1. One cell per drawn macro, built only from phase 2 primitives plus routing (no flat generator); reference netlist exported from its xschem sheet; KLayout DRC 0, LVS match, Magic DRC
    0, netgen match, negative test (one device changed must fail).
 2. Assemble them as the s16_core block in `slot_16`; slot-level LVS against the slot_16 sheet's netlist; box check.
 3. The old flat cell stays in git history; replace it on the branch, do not delete the builder outputs others use
