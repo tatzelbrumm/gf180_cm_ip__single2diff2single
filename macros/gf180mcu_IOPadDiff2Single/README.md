@@ -38,6 +38,23 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | Xcdm | `pad_cdm_block` | the pad's resistor-and-diode block (4 x ppolyf_u, two diodes); `ana` = vfb |
 | XI1, XI2, XM1 .. XM10 | glue `std_inv_2`, 6 V devices | level shifter en_3v3 -> en_hv (ring level): the circuit of glue `level_shift_5v`, as laid out (l2-output-pad back-annotation item 1) |
 
+## Split (option (c), coordinator GO 2026-12-03; `docs/migration/l2-output-pad/PARTITION_75UM.md`)
+
+The pins and structure above are those of the UNSPLIT pad: `netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice`,
+sheet `schematic/xschem_unsplit/` (the deck DUT until it switches to `d2s_sys`; `d2s_sim.py` and the scripts on it read
+that file). Since the split:
+
+| cell (file) | sheet | content |
+|---|---|---|
+| `gf180mcu_IOPadDiff2Single` (`gf180mcu_IOPadDiff2Single.spice`) | `schematic/xschem/` | PAD PART, in the 75 x 350 um pad frame: pad cell, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN, and 5 ADDED devices (XPIP / XPIN: en_bdp = not en_hvd; XPDH1 / XPDH2: pull-down on en_hvd; XPS: a -> ag). Pins `DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn` |
+| `d2s_slot` (`d2s_slot.spice`) | `schematic/xschem/` | SLOT PART: enable path, level shifter, bias tree, en_delay, `d2s_amp_slot` (d2s_mpdda_pd without the moved devices). Pins `vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn` (the port order for XD2S in slot_16) |
+| `d2s_sys` (`d2s_sys.spice`) | `schematic/xschem/` | wrapper Xslot + Xpad with the 11 pins of the unsplit pad (same symbol geometry; testbenches place `d2s_sys.sym`) |
+
+Checks: `python3 scripts/check_sheets.py` (all sheets) and `--unsplit`; `python3 -I scripts/check_split.py --sheet`
+(flattened d2s_sys = the unsplit pad + exactly the 5 ADDED devices); `python3 scripts/sim_split.py` (l2-output-pad's
+GABS rows on this netlist, `verification/sim/results/split_gabs.md`). No keepers (owner, 2026-12-03): enable 0 while the
+supplies change; vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3.
+
 ## Scripts
 
 | script | |

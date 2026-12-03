@@ -33,7 +33,7 @@ CM = {'XCMA': 0.853, 'XCMB': 0.770}   # linc values (make_model_linc.py)
 
 
 def linc_top(d):
-    t = open(os.path.join(S.SRC, 'gf180mcu_IOPadDiff2Single.spice')).read()
+    t = open(os.path.join(S.SRC, S.TOPFILE)).read()
     for inst, val in CM.items():
         t = re.sub(rf"^{inst} (\S+) (\S+) cap_nmos_06v0_b[^\n]*$", f"C{inst[1:]} \\1 \\2 {val}p", t, flags=re.M)
     if os.environ.get('LS_VARIANT') == 'keep':
