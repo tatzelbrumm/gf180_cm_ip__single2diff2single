@@ -355,7 +355,88 @@ def l2s_tsn():
                         ("selbg", "vpcl"), [5.64, 7.53], name="TSN")
 
 
-CELLS = {"l2s_su_oa": l2s_su_oa, "nsw_rb_slot": nsw_rb_slot, "l2s_tgp": l2s_tgp, "l2s_tsn": l2s_tsn}
+def bg_nsmall_slot():
+    """Bandgap core small NMOS: MS2 (ks - vss, gate g, W 10 L 1), SKS (ks - vss, gate en_b, W 1 L 1), MS3 (vpg - vss,
+    gate ks, W 0.5 L 2). Owner: completely rearranged by stretto. One diffusion, stepped in height,
+        vss | MS2 | ks | SKS | vss | MS3 | vpg
+    (MS2 / SKS share drain ks and SKS / MS3 the vss source); each step leaves 0.30 um between the next gate's field
+    poly and the taller diffusion (PL.5a_MV). Gate heads: MS2 and SKS above, MS3 (gate ks) above and tied to the ks
+    column in Metal1. No closed ring: one p+ tap strip below (vss)."""
+    D = draw_lib()
+    R = D.R
+    ly = D.new_layout()
+    top = ly.create_cell("bg_nsmall_slot")
+    g = D.Geo(ly, top)
+    se, sm, cg, pc = R["sd_end"], R["sd_mid"], R["co_gate"], R["poly_comp"]
+    # x positions
+    x_ms2 = se                      # MS2 gate
+    x_ks = x_ms2 + 1.0              # ks: tall part sd_mid, short part 0.60
+    x_sks = x_ks + sm + 0.60
+    x_vs = x_sks + 1.0              # vss: tall part sd_mid (W 1), short part 0.30 (W 0.5)
+    x_ms3 = x_vs + sm + pc
+    x_vpg = x_ms3 + 2.0
+    x_end = x_vpg + se
+    comp = [(0, 0, x_ms2, 10), (x_ms2, 0, x_ks, 10), (x_ks, 0, x_ks + sm, 10), (x_ks + sm, 0, x_sks, 1),
+            (x_sks, 0, x_vs, 1), (x_vs, 0, x_vs + sm, 1), (x_vs + sm, 0, x_ms3, 0.5), (x_ms3, 0, x_vpg, 0.5),
+            (x_vpg, 0, x_end, 0.5)]
+    for b in comp:
+        g.box("comp", *[round(v, 3) for v in b])
+    ec = R["endcap"]
+    heads = {}
+    for name, (xa, w, l) in {"MS2": (x_ms2, 10.0, 1.0), "SKS": (x_sks, 1.0, 1.0), "MS3": (x_ms3, 0.5, 2.0)}.items():
+        h1, h2 = round(w + pc, 3), round(w + pc + 0.40, 3)
+        g.box("poly", xa, -ec, xa + l, h2)
+        xc = round(xa + l / 2, 3)
+        g.box("contact", xc - 0.11, (h1 + h2) / 2 - 0.11, xc + 0.11, (h1 + h2) / 2 + 0.11)
+        g.box("m1", xc - 0.19, h1 - 0.04, xc + 0.19, h2 + 0.04)
+        heads[name] = (xc, round((h1 + h2) / 2, 3))
+    # S/D contact columns and Metal1
+    cols = {"vss_l": (round(x_ms2 - cg - 0.11, 3), 10.0), "ks": (round(x_ks + sm / 2, 3), 10.0),
+            "vss_r": (round(x_vs + sm / 2, 3), 1.0), "vpg": (round(x_vpg + cg + 0.11, 3), 0.5)}
+    for key, (c, h) in cols.items():
+        for yy in D.positions(0, h, R["co"], R["co_pitch"], R["co_enc"]):
+            g.box("contact", c - 0.11, yy, c + 0.11, yy + R["co"])
+        g.box("m1", c - 0.19, 0, c + 0.19, h)
+    ie, ig = R["imp_enc"], R["imp_gate"]
+    g.box("nplus", -ie, -ig, x_end + ie, 10 + ig)
+    ytap = round(-ec - pc - R["ring_w"], 3)
+    xl, xr = -0.20, round(x_end + 0.20, 3)
+    tap_bar(g, xl, ytap, xr, "n")
+    for key in ("vss_l", "vss_r"):
+        c = cols[key][0]
+        g.box("m1", c - 0.19, ytap, c + 0.19, 0)
+    # MS3 gate (ks) to the ks column: Metal1 above the SKS head
+    cks = cols["ks"][0]
+    x3, y3 = heads["MS3"]
+    ylk = round(heads["SKS"][1] + 0.24 + 0.23 + 0.19, 3)
+    g.box("m1", cks - 0.19, ylk - 0.19, x3 + 0.19, ylk + 0.19)
+    g.box("m1", x3 - 0.19, y3, x3 + 0.19, ylk + 0.19)
+    pins = [("ks", "m2", cks, 5.0, "W"), ("vpg", "m2", cols["vpg"][0], 0.25, "E"),
+            ("g", "m2", heads["MS2"][0], heads["MS2"][1], "N"), ("en_b", "m2", heads["SKS"][0], heads["SKS"][1], "N")]
+    for (net, _, x, y, edge) in pins:
+        g.via_at(x, y, m1=False, m2=False)
+        g.box("m2", x - 0.19, y - 0.19, x + 0.19, y + 0.19)
+    bbx = top.dbbox()
+    for (net, _, x, y, edge) in pins:
+        if edge == "W":
+            g.box("m2", bbx.left, y - 0.19, x + 0.19, y + 0.19)
+        elif edge == "E":
+            g.box("m2", x - 0.19, y - 0.19, bbx.right, y + 0.19)
+        else:
+            g.box("m2", x - 0.19, y - 0.19, x + 0.19, bbx.top)
+        g.label("m2_label", net, x, y)
+    g.label("m1_label", "vss", (xl + xr) / 2, ytap + R["ring_w"] / 2)
+    pins.append(("vss", "m1", (xl + xr) / 2, ytap + R["ring_w"] / 2, "-"))
+    size, pins = finalize_n(ly, top, pins)
+    N = "nfet_06v0"
+    devs = [("MS2", "ks", "g", "vss", "vss", N, 10, 1, 1), ("SKS", "ks", "en_b", "vss", "vss", N, 1, 1, 1),
+            ("MS3", "vpg", "ks", "vss", "vss", N, 0.5, 2, 1)]
+    write_n(ly, top, "bg_nsmall_slot", ["ks", "vpg", "g", "en_b", "vss"], devs, pins, size, dict(before=[12.26, 18.33]))
+    return check_and_render("bg_nsmall_slot", ("g", "en_b"), zoom=[0.3, 0.0, size[0] - 0.3, 3.6])
+
+
+CELLS = {"l2s_su_oa": l2s_su_oa, "nsw_rb_slot": nsw_rb_slot, "l2s_tgp": l2s_tgp, "l2s_tsn": l2s_tsn,
+         "bg_nsmall_slot": bg_nsmall_slot}
 
 if __name__ == "__main__":
     args = sys.argv[1:]
