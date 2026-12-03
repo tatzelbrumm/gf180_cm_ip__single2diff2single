@@ -353,3 +353,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - g1-test-decks f719affa: s2d_sys deck with body-tie workaround; split changes no deterministic row (86/92 identical, 6 MC sampling). My partial rerun (dc_3v3, pd_3v3, ac) identical. Accepted.
 - Merged: g2-input-pad 98cbd21c (4594f724), l2-input-pad 76aaa1ec (ca85fc73), g1-test-decks f719affa (ca2fadce); acceptance 51f1a34e.
 - g2-slot waits for the slot_modes patch. Pending: l2-input-pad compaction e28c3c62 report; g1-test-decks op aid 60aa58e0 report; owner: R1..R4 body, s16_ls5 keepers, frame crossings.
+
+### 2026-12-03 09:10 UTC — after the usage-limit pause (07:16 to 09:00 UTC)
+
+- All sessions stopped at the shared usage limit at 07:16; reruns had completed. g2-slot and l2-input-pad told to continue.
+- Accepted: l2-input-pad e28c3c62 (s2d_slot 112 x 133), g1-test-decks a2f967c2 (conditional op retry, 77/6/0), l2-slot 3f5dbfdc (slot_16 re-routed). Merged: bc87c28a (0662d4b9), a2f967c2 (2887266e); acceptance 535c29db.
+- Held: g2-slot (patch 1e44b227 applied, slot_modes report pending), then l2-slot 3f5dbfdc, then h-harness.
