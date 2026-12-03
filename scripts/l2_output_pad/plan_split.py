@@ -115,6 +115,17 @@ SLOT_PLACE = [
     ("Xlsp", "d2s_lsp2", 139.5, 108.5, 0, "level shifter PMOS + XIEP"),
 ]
 SLOT_PINS = [(n, 162.355 - x - BOX_ORG[1]) for n, x in PAD_PINS]          # box y of the west pins
+# north / east ports as l2-slot asked (coordinator 13:22, claude/l2-slot b4e1a753 p3d2s.py): (net, edge, centre, width)
+#   vdd / vss on the north edge at slot x about 140..158 (east of l2s_pd and its Metal4 drop), vdd3 on the east edge
+#   near slot y 10 (the vdd_3v3 Metal5 trunk y 9..17 from x 160), the slot nets on the north / east edges, iref toward
+#   bias_dist_pd (slot x 179.2, y 101.5..134.6); no Metal4 / Metal5 in the cell
+EDGE_PINS = [
+    ("vinp", "north", 62.0, 0.38), ("vinn", "north", 68.0, 0.38), ("vref", "north", 74.0, 0.38),   # above the units
+    ("en_3v3", "north", 126.6, 0.38), ("en_3v3_b", "north", 131.0, 0.38),                          # above the shifter
+    ("vdd", "north", 139.5, 6.0), ("vss", "north", 148.5, 6.0),                                     # slot x 140.7..156.7
+    ("iref", "east", 112.0, 0.38),                                                                  # slot y 114
+    ("vdd3", "east", 8.0, 2.0),                                                                     # slot y 10
+]
 
 
 def load(ly, name):
@@ -129,7 +140,9 @@ def load(ly, name):
 def place(ly, top, plan, cells):
     out = []
     for inst, cname, x, y, rot, why in plan:
-        c = cells.setdefault(cname, load(ly, cname))
+        if cname not in cells:
+            cells[cname] = load(ly, cname)
+        c = cells[cname]
         if x == "units_ch":       # centred in the channel of d2s_units4 (build_wide.py DEG_X / DEG_Y)
             ub = cells["d2s_units4"].dbbox()
             x = UNITS_XY[0] + (UNITS_CH[0] - ub.left) + (UNITS_CH[2] - UNITS_CH[0] - c.dbbox().width()) / 2
@@ -201,17 +214,23 @@ def pad_plan():
 def slot_plan():
     ly = db.Layout()
     ly.dbu = 0.001
-    top = ly.create_cell("d2s_slot_plan")
+    top = ly.create_cell("d2s_slot")             # the cell name slot_16 places (p3d2s.py checks it)
     cells = {}
     placed = place(ly, top, SLOT_PLACE, cells)
     top.shapes(ly.layer(0, 0)).insert(db.DBox(0, 0, *BOX))                 # outline (PR boundary layer)
-    note = ly.layer(255, 0)
-    top.shapes(note).insert(db.DBox(*KEEPOUT))
-    top.shapes(note).insert(db.DText("frame Metal3 strip: no Metal3 / Via2", db.DTrans(0.1, KEEPOUT[1] + 0.5)))
+    # (no annotation shapes in d2s_slot: l2-slot's p3d2s.py wants nothing outside the outline and compares cells with
+    # slot_16's; the keep-out is checked below and described in FLOORPLAN_SPLIT.md)
     m2, lbl = ly.layer(36, 0), ly.layer(36, 10)
     for n, y in SLOT_PINS:
         top.shapes(m2).insert(db.DBox(0, y - 0.19, 1.2, y + 0.19))
         top.shapes(lbl).insert(db.DText(n, db.DTrans(0.2, y)))
+    for n, edge, c, w in EDGE_PINS:
+        if edge == "north":
+            top.shapes(m2).insert(db.DBox(c - w / 2, BOX[1] - 1.2, c + w / 2, BOX[1]))
+            top.shapes(lbl).insert(db.DText(n, db.DTrans(c, BOX[1] - 0.2)))
+        else:
+            top.shapes(m2).insert(db.DBox(BOX[0] - 1.2, c - w / 2, BOX[0], c + w / 2))
+            top.shapes(lbl).insert(db.DText(n, db.DTrans(BOX[0] - 0.2, c)))
     box_bad = [f"{i} {bb}" for i, _, bb, _ in placed
                if bb.left < 0.5 or bb.bottom < 0.5 or bb.right > BOX[0] - 0.5 or bb.top > BOX[1] - 0.5]
     ko = db.DBox(*KEEPOUT).enlarged(0.3, 0.3)
@@ -258,6 +277,7 @@ def main():
           f"{100 * area / (BOX[0] * BOX[1]):.1f} %; overlaps (gap {GAP} um): {ov or 'none'}; outside the box: "
           f"{bb_bad or 'none'}; Metal3 / Via2 in the frame-strip keep-out: {ko_bad or 'none'}")
     print("west pins (box y): " + ", ".join(f"{n} {y:.3f}" for n, y in SLOT_PINS))
+    print("north / east ports (box): " + ", ".join(f"{n} {e} {c:g} (w {w:g})" for n, e, c, w in EDGE_PINS))
     render(gds, os.path.join(rend, "plan_d2s_slot.png"), (-2, -2, BOX[0] + 2, BOX[1] + 2), 1400)
 
 

@@ -142,10 +142,34 @@ Box coordinates in um; slot coordinates are box coordinates plus (4.2, 2).
   (y 105.9-112) or run in the west strip x 1.2-5.5.
 - **Frame-strip keep-out:** no Metal3 or Via2 at slot x 0-4.52, y 102.4-147.3 (box x < 0.32, y 100.4-145.3, checked
   with 0.3 um added). Inside the box, everything west of x 5.5 is Metal1 / Metal2 only.
-- **Other pins, to agree with l2-slot:**
-  - north edge: `vinp`, `vinn`, `vref` above the units; `en_3v3` above the shifter; `en_3v3_b` as a lone stub;
-  - east edge: `iref` (from `bias_dist_pd`, slot x 179.2);
-  - supplies `vdd`, `vss`, `vdd3` as taps for l2-slot's Metal4 trunks.
+- **North and east ports**, as l2-slot asked (coordinator 13:22; claude/l2-slot b4e1a753). Each is a Metal2 stub at
+  the edge with a label on 36/10:
+
+  | port | edge | box | slot | why |
+  | --- | --- | --- | --- | --- |
+  | `vinp`, `vinn`, `vref` | north | x 62 / 68 / 74 | x 66.2 / 72.2 / 78.2 | above the units; from `s16_ctrl` / `pad_ref_rb` |
+  | `en_3v3`, `en_3v3_b` | north | x 126.6 / 131 | x 130.8 / 135.2 | above the shifter; `en_3v3_b` is a lone stub |
+  | `vdd`, `vss` | north | x 136.5-142.5 / 145.5-151.5 | x 140.7-146.7 / 149.7-155.7 | east of `l2s_pd` (x 128.8-136.04) and its Metal4 drop (x 138.8-139.8) |
+  | `iref` | east | y 112 | y 114 | toward `bias_dist_pd` (slot x 179.2, y 101.5-134.6) |
+  | `vdd3` | east | y 7-9 | y 9-11 | beside the west end of the `vdd_3v3` Metal5 trunk (y 9-17 from x 160) |
+
+  - The cell uses Metal1, Via1 and Metal2 only (pre-check below). Supply drops and trunk extensions on Metal4 /
+    Metal5 can cross it.
+- **l2-slot's pre-check `p3d2s.py`** (claude/l2-slot b4e1a753, run in a detached worktree on
+  `layout/plan/d2s_slot_plan.gds.gz`; output `results/p3d2s_plan.json`):
+  - **outline: pass.** Top cell `d2s_slot`, 155 x 135, with nothing outside it. The plan's annotation layer was
+    dropped for this.
+  - **west pins: pass.** Seven Metal2 pins at slot y 136.355 .. 106.355, each reaching x 0 and 0.38 um high.
+  - **strip: pass.** No Metal3 or Via2 in x < 0.32, y 100.415-145.295.
+  - **layers:** Metal1 2135, Via1 87, Metal2 2031 um2; no Metal4 / Metal5.
+  - **cell names: three reported clashes**: `std_inv_2`, `gf180mcu_as_sc_mcu7t3v3__inv_2` and
+    `gf180mcu_as_sc_mcu7t3v3__tap_2`.
+    - These are a false positive of the check. Compared layer by layer, their shapes and texts are identical to
+      `slot_16`'s; both come from `macros/glue/std_inv_2/layout/std_inv_2.gds`.
+    - `p3d2s.py` compares the copies with `LayoutDiff`, which also reports layers that exist in only one file's layer
+      table. The plan file lacks 23/5, 30/10, 38/0, 40/0, 41/0, 42/0, 42/10, 46/0, 81/0, which `slot_16.gds` uses
+      elsewhere.
+    - Any `d2s_slot` GDS with a different layer set fails the same way. Reported to the coordinator for l2-slot.
 - **Fallback:** 155 x 145 um (with `l2s_pd` moved) adds 10 um of height for channels if routing does not close.
 
 ## 3. Open before the layout proper
