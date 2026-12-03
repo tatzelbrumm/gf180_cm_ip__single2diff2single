@@ -264,3 +264,11 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   (min 1.665 MHz), PSRR DVSS -5..-8 dB.
 - The full run's start was delayed until 09:04 (usage-limit pause); it took 10 min. Pushed 4e2b7315, reported.
 - compare_rows.py: row-by-row tables. SPLIT_DECK.md: the report.
+
+## 2026-12-03 11:16-11:30 UTC: reference rerun commands to --model design (coordinator 11:16)
+
+- Merged migration 9582a0be (g1-test-decks 0fd0d8cb: sysbodytie / presplitbodytie models deleted; the owner's R1..R4
+  body fix makes --model design's netlist identical to sysbodytie's).
+- results/sysbodytie_mc/COMMAND.txt, results/sysbodytie_typ17/COMMAND.txt: rerun command now --model design, with a
+  one-line note; SPLIT_DECK.md: Reference paragraph, sections 2 and 3. split_deck_*_vs_sysbodytie.md name no command:
+  unchanged. Result files and folder names kept. Pushed af1b6e48, reported. Standing by.

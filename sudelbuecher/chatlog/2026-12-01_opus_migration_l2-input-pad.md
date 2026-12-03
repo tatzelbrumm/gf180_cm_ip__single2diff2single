@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 10:16; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 12:18; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -13089,4 +13089,266 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for 
 
 </details>
 
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[RUNLOG, chat log export, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 07:15-09:20 UTC: deck on the split extracted model (coordinator 07:15)
+
+- Merged migration 51f1a34e (g1-test-decks f719affa: s2d_sys deck, sysbodytie model; my parts merged on migration).
+- pexsplit = extracted pad part 76aaa1ec + extracted compacted s2d_slot e28c3c62 + 20 fF per output.
+- Typical copy, 15 non-MC parameters: split 75 / 2 / 0, sysbodytie (same conditions) 70 / 2 / 5. MC (full yaml):
+  split 5 / 1 (offset min -20.54 mV), sysbodytie 6 / 0; per-iteration data: offset sd 6.54 vs 7.45 mV (same spread,
+  other draws). Full deck, g1's 17 parameters: split 76 / 7 / 0 vs sysbodytie 72 / 6 / 5; status differences: pd_3v3
+  rows 46-50 (Error only in the schematic), row 61 MC offset (Fail only in split, sampling). Bandwidth -12.6 %
+  (min 1.665 MHz), PSRR DVSS -5..-8 dB.
+- The full run's start was delayed until 09:04 (usage-limit pause); it took 10 min. Pushed 4e2b7315, reported.
+- compare_rows.py: row-by-row tables. SPLIT_DECK.md: the report.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -m "l2-input-pad RUNLOG: deck on the split extracted model; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((i*4)); git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; done
+```
+
+</details>
+
+The split, extracted amplifier now runs on the full acceptance deck. It loses no limit the schematic meets, except one Monte Carlo offset row that fails by chance of the random draws.
+
+I ran g1-test-decks' 17-parameter command on my split model. That model is the extracted pad part plus the compacted slot part, with my 20 fF-per-output estimate for l2-slot's wiring. I compared it row by row with g1's `sysbodytie` schematic run.
+
+| Model | Pass | Fail | Error |
+| --- | ---: | ---: | ---: |
+| Split, extracted | 76 | 7 | 0 |
+| `sysbodytie` (schematic) | 72 | 6 | 5 |
+
+- **Six fails are the same in both**, and all failed before the split too: INL (two rows), input range low and high end, and the two proposed 5 V range limits.
+- **Five rows error only in the schematic.** These are the `pd_3v3` rows, whose operating points don't converge in g1's netlist; they converge and pass on the extracted one.
+- **One row fails only on the split model:** input offset under mismatch reaches −20.54 mV against a ±20 mV limit. Across all 30 random draws the offset spread is the same on both netlists (σ 6.5 vs 7.5 mV). The extracted netlist just gets different draws because its devices are named and ordered differently. The limit is only about 3σ, so a 30-draw run crosses it roughly 10–15 % of the time on either netlist. Whether to change the limit, the number of draws or the offset itself is a call for the coordinator or the owner.
+- **Everything else is the expected effect of parasitics:**
+  - Bandwidth is 12.6–12.9 % lower at every corner. The worst corner is 1.665 MHz against the 1 MHz limit.
+  - Rejection of DVSS noise is 5–8 dB lower; DVDD rejection and common-mode rejection are 1–3 dB lower.
+  - Output noise is about 5 % lower.
+  - The output common-mode error spreads less.
+  - Phase margin moves by under a degree.
+
+A typical-corner run under identical conditions shows the same pattern: 75/2/0 for the split model against 70/2/5 for the schematic.
+
+The report is sent to the coordinator. Everything is pushed: `claude/l2-input-pad` at 4e2b7315, notes and chat log on `sudel_buecher` at 139d6f94. The full write-up with every differing row and its cause is in `docs/migration/l2-input-pad/SPLIT_DECK.md`.
+
+## Turn 46 — 2026-12-03 10:22
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge accepted migration into the branch (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v _work | wc -l; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+The input-pad milestone is complete: the coordinator reran the deck comparison, got the same results, accepted it and merged it into `migration` (89e0df5c). My branch is up to date with `migration` (ac4464f4).
+
+What is now on `migration`:
+- **Pad part** (`gf180mcu_IOPadSingle2Diff`, 75 × 350 µm): the moved-block pad with the gate ties and the 4-unit input array.
+- **Slot part** (`s2d_slot`, compacted to 112 × 133 µm): sits in the box l2-slot confirmed.
+- **Deck comparison:** the split, extracted amplifier against the schematic. Every status difference and number shift is explained in `docs/migration/l2-input-pad/SPLIT_DECK.md`.
+
+One question is open, and it is the owner's, not a layout issue. The ±20 mV input-offset limit is only about 3σ of the mismatch spread, so a 30-draw Monte Carlo run can fail it on either netlist. The coordinator has passed it to the owner as question 4.
+
+I'm standing by for the next task.
+
+## Turn 47 — 2026-12-03 12:12
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The owner fixed the pad-resistor bodies, and g1-test-decks has removed the `sysbodytie` workaround models. Once the coordinator says that change is merged, I'll switch my result folders and docs that cite `--model sysbodytie` over to `--model design`. The netlist is identical, so my comparisons stay valid. I'm waiting for the "merged" message before touching anything.
+
+## Turn 48 — 2026-12-03 12:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration and find sysbodytie references (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v _work | wc -l; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1 | cat; R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; cat $R/sysbodytie_mc/COMMAND.txt; echo ---; cat $R/sysbodytie_typ17/COMMAND.txt; echo ---; grep -n "sysbodytie" docs/migration/l2-input-pad/SPLIT_DECK.md docs/migration/l2-input-pad/split_deck_*_vs_sysbodytie.md | cut -c1-200
+```
+
+</details>
+
+*[Read the SPLIT_DECK.md lines to edit (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 10,20p docs/migration/l2-input-pad/SPLIT_DECK.md; echo ....; sed -n 54,73p docs/migration/l2-input-pad/SPLIT_DECK.md
+```
+
+</details>
+
+*[Switch rerun commands to --model design with a note (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; NOTE="Note (2026-12-03): run as --model sysbodytie; that model is deleted (g1-test-decks 0fd0d8cb). Its netlist is identical to --model design's after the owner's R1..R4 body fix (g1-test-decks 0fd0d8cb), so the rerun command is the one above; results kept under this folder name."; python3 - "$R" "$NOTE" <<'EOF'
+import sys
+R, note = sys.argv[1], sys.argv[2]
+for d in ("sysbodytie_mc", "sysbodytie_typ17"):
+    p = f"{R}/{d}/COMMAND.txt"
+    s = open(p).read()
+    assert "--model sysbodytie" in s
+    s = s.replace("--model sysbodytie", "--model design", 1)
+    s = s.rstrip("\n") + "\n" + note + "\n"
+    open(p, "w").write(s)
+p = "docs/migration/l2-input-pad/SPLIT_DECK.md"
+s = open(p).read()
+rep = [
+("""**Reference `sysbodytie`:** g1-test-decks' model, the `s2d_sys` sheet with the pad resistors' bodies tied to DVDD (the
+owner's sheet fix is pending). Numbers: [V], from the `summary.md` named. Tables: `scripts/sim_l2/compare_rows.py`.""",
+"""**Reference `sysbodytie`:** g1-test-decks' model, the `s2d_sys` sheet with the pad resistors' bodies tied to DVDD. The
+owner has since fixed the sheet and the model is deleted; its netlist is identical to `--model design`'s
+(g1-test-decks `0fd0d8cb`), so the reference runs are now rerun with `--model design` (the result folders keep their
+`sysbodytie*` names). Numbers: [V], from the `summary.md` named. Tables: `scripts/sim_l2/compare_rows.py`."""),
+("""current yaml), the 15 non-Monte-Carlo parameters of the command, on both models. `results/pexsplit_typ17/`,
+`results/sysbodytie_typ17/`; table `split_deck_typ17_vs_sysbodytie.md`.""",
+"""current yaml), the 15 non-Monte-Carlo parameters of the command, on both models (`--model pexsplit` and, for the
+reference, now `--model design`: same netlist as `sysbodytie`, g1-test-decks `0fd0d8cb`). `results/pexsplit_typ17/`,
+`results/sysbodytie_typ17/` (`COMMAND.txt` in each); table `split_deck_typ17_vs_sysbodytie.md`."""),
+("""`run_deck.py .../gf180mcu_IOPadSingle2Diff.yaml --model <m> --tag mc -p ac_mm_params mm_params`, for `pexsplit` and
+`sysbodytie`; `results/pexsplit_mc/`, `results/sysbodytie_mc/` (the latter reproduces g1's numbers exactly, seed
+12345);""",
+"""`run_deck.py .../gf180mcu_IOPadSingle2Diff.yaml --model <m> --tag mc -p ac_mm_params mm_params`, for `pexsplit` and the
+reference (run as `sysbodytie`, rerun now as `--model design`: same netlist, g1-test-decks `0fd0d8cb`);
+`results/pexsplit_mc/`, `results/sysbodytie_mc/` (the latter reproduces g1's numbers exactly, seed 12345);"""),
+]
+for a, b in rep:
+    assert a in s, a[:60]
+    s = s.replace(a, b)
+open(p, "w").write(s)
+EOF
+cat $R/sysbodytie_mc/COMMAND.txt; git diff --stat | cat
+```
+
+</details>
+
+## Turn 49 — 2026-12-03 12:18
+
+**Assistant:**
+
+*[The context was compacted automatically at 12:18. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check for remaining sysbodytie command references (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "model sysbodytie\|--model <m>" docs/migration/l2-input-pad macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/*/COMMAND.txt 2>/dev/null | cut -c1-200; ls macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/ | cat; git status --short | cat
+```
+
+</details>
+
+*[Commit and push the rerun-command change (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-input-pad/SPLIT_DECK.md macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie_mc/COMMAND.txt macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie_typ17/COMMAND.txt && git commit -q -F - <<'EOF'
+l2-input-pad: reference rerun commands use --model design
+
+The sysbodytie model is deleted (g1-test-decks 0fd0d8cb); its netlist is
+identical to --model design's after the owner's R1..R4 body fix. The two
+COMMAND.txt files and SPLIT_DECK.md now give --model design as the rerun
+command, with a one-line note. Result files and folder names unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+for i in 1 2 3 4; do git push -u origin claude/l2-input-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Inspect notes worktree and RUNLOG tail (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; ls sudelbuecher/logs/migration/l2-input-pad/; tail -15 sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md
+```
+
+</details>
+
+Committed af1b6e48 and reported it to the coordinator. Now adding the run-log entry and the chat-log export on the notes branch.
+
+*[Log the change, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 11:16-11:30 UTC: reference rerun commands to --model design (coordinator 11:16)
+
+- Merged migration 9582a0be (g1-test-decks 0fd0d8cb: sysbodytie / presplitbodytie models deleted; the owner's R1..R4
+  body fix makes --model design's netlist identical to sysbodytie's).
+- results/sysbodytie_mc/COMMAND.txt, results/sysbodytie_typ17/COMMAND.txt: rerun command now --model design, with a
+  one-line note; SPLIT_DECK.md: Reference paragraph, sections 2 and 3. split_deck_*_vs_sysbodytie.md name no command:
+  unchanged. Result files and folder names kept. Pushed af1b6e48, reported. Standing by.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 | tail -1
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -F - <<'EOF'
+l2-input-pad: RUNLOG (rerun commands to --model design), chat log
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
