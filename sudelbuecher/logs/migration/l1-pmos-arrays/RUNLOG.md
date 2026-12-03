@@ -72,3 +72,30 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   four devices as rows on 5 common gate fingers (P8C 5 x 1.6 um). 11.50 x 21.60 um.
 - 01:25 Both cells: KLayout DRC 0, LVS match, negative tests fail, Magic DRC 0, netgen match at the first run.
   Pushed f88a5def, reported to the coordinator. s16_bg restack still on hold.
+- 01:30 Legible renders (black background, few layers) as default of `render.py` (coordinator: too pale) (6b6bf081).
+- 01:35 Guard rings (owner: "double guard ring may be excessive"): both cells already one n+ ring, one contact row;
+  `ring_check.py` added (222c7166). Latch-up (design manual 14.3.1, l2-slot's `lu_check.py`): LU.4 ok, LU.7 of the
+  mirror 2.3 % < 3 %; coordinator: left to the block-level check (a3a068a6, 65d67e14).
+- 01:50 to 02:05 Repartition (one cell per sheet, migration 717ddc1a): `rot_mirror` generalised (no diode: no centre
+  column, no gate track). Built `pmos_oa_core_mirror`, `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`,
+  `pmos_dist_bg_cascodes`, `pmos_dist_bgv_cascode`, and changed `pmos_oa_cascodes`, `pmos_bg_mirror`,
+  `pmos_bg_cascodes`. First run: the 2-column `pmos_bg_mirror` crashed on its zoom box (index), fixed; its negative
+  test did not fail (PA / PB equal: swapping their drains is an equivalent circuit), so equal-device arrays swap a
+  drain with the gate. Then all eight: DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, single rings;
+  LU.7 2.2 % / 2.9 % in the two distribution mirrors. Retired `pmos_oa_mirror` regenerates XOR-identical.
+  Pushed c33b0ab6, reported. s16_bg hold lifted by this repartition.
+- 02:10 Coordinator (its 01:49 message reached me only at 01:57): PBCV a single transistor of l2-slot, so
+  `pmos_dist_bgv_cascode` retired; build `pmos_tree_mirror` (BP, PBNC, MDPBN) and `pmos_vcm_tail` (MDT0, BT, MDT1) to
+  sit side by side, retire `pmos_rb_tails`. Both as `tail_row`, gap 1.0, end dummies = the sheets' dummies. First
+  build: heights 22.52 / 21.98 (only the tree mirror has the diode jumper below the ring); `tail_row` now reserves
+  that level in the outline (`outline_min`), both 22.52 with gate bars at the same y. All checks pass. f1a75251.
+- 02:20 Coordinator: f1a75251 accepted (all 9, XOR 0). Hold.
+- 02:40 Owner (migration 1e1e840c): "Second contact row" where LU.7 < 3 %. `tap_ring(rows=2)` (COMP 0.86 um),
+  `rot_mirror(ring_rows=2)` for `pmos_dist_oa_mirror` (2.2 -> 4.5 %), `pmos_dist_bg_mirror` (2.9 -> 5.8 %) and, to
+  stay aligned, `pmos_oa_core_mirror` (4.0 -> 8.1 %). +0.50 um on every side; all checks pass at the first run; a
+  one-row cell regenerates XOR-identical. fddad169, reported.
+- 04:15 to 04:40 Coordinator: `pmos_unit_array4_g53` (l2-input-pad's integration form of the 4-unit array, its
+  `gen_prims.py` at 616fa52a) has LU.7 2.9 % in its two tail wells. `unit_array(tail_ring_rows=...)` added (default
+  1): with 1 it reproduces their GDS XOR-identical; all 29 cells of `pmos_build` regenerate XOR-identical (every layer
+  and label). Built `pmos_unit_array4_g53` with 2 rows on the tail rings: 37.42 x 125.78 um, tail wells 6.0 %, all
+  checks pass at the first run. af5c76d1, reported.

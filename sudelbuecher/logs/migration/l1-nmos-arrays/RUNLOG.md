@@ -323,3 +323,163 @@ pass, all read from the logs. XOR against the previous commit:
 - `oa_npair_slot` differs from `oa_npair_slot_c` in the dummy nets only.
 
 Pushed as 1a0459ac. The coordinator has the commit and the rerun command, and will accept by rerun and XOR.
+
+## 2026-12-03, about 01:32 to 01:55: BNC out of nfold_rb_slot, guard ring of one contact row
+
+Owner remarks, relayed by the coordinator (migration 67245e31):
+1. `nfold_rb_slot`: "maybe the long narrow transistor on top should be taken out of the array structure". BNC
+   leaves the cell, and l2-slot places it as a single transistor. The cell is now F on one `vbnc` gate line. It has
+   no end dummies, since DFLD was removed; I told the coordinator, whose message assumed end dummies.
+2. "DOUBLE GUARD RING MAY BE EXCESSIVE". The nine gate-line cells now have a ring of one contact row: 0.38 um P+
+   COMP and Metal1, one 0.22 um contact with 0.08 um enclosure. The Via1 of a `vss` bus still fits, and the contact
+   column has a gap under it. Each side is 0.46 um smaller.
+
+Latch-up:
+- The KLayout deck has no `LU.*` rule.
+- Design manual 14.3.1 (read on gf180mcu-pdk.readthedocs.io, `drm_14_3_1`), LU.3, LV / MV outside DNWELL: Psub tap
+  to every point on the NCOMP boundary at most 15 um for MV. It limits distance only, not tap width.
+- Checked per cell by sampling every NCOMP edge every 0.1 um. Worst case 7.83 um (`bg_npair_slot`).
+
+Area in um2, before -> after:
+
+| Cell | Before | After |
+| --- | --- | --- |
+| `bg_npair_slot` | 679 | 628 |
+| `oa_npair_slot` | 1007 | 938 |
+| `oa_triode_slot` | 319 | 285 |
+| `nmirror_rb_slot` | 298 | 266 |
+| `nmirror_bd_slot` | 301 | 269 |
+| `nfold_rb_slot` (also without BNC) | 455 | 308 |
+| `ncasc_d2s_pad` | 734 | 678 |
+| `ncasc_s2d_pad` | 551 | 505 |
+| `nab_d2s_pad` | 447 | 405 |
+
+All nine pass the four checks and the negative test (6e33ad80). The other 13 cells keep the double ring; their
+estimated saving (19 to 162 um2) is listed in `macros/nmos_primitives/verification/RING.md`. The coordinator has the
+commit and the rerun command.
+
+## 2026-12-03, about 01:39 to 01:45: latch-up table with l2-slot's checker
+
+The coordinator pointed to l2-slot's `scripts/l2_slot/lu_check.py` (`claude/l2-slot` bf1f9e2e), which checks LU.3,
+LU.4 and the LU.7 guideline. Run unchanged on the nine cells:
+- LU.3 (MV 15 um, source / drain diffusion only): 1.97 to 6.27 um.
+- LU.7 (tap contacts / gate area >= 3 %): 3.5 % (`bg_npair_slot`, L 10 gates) to 18.1 %.
+- Everything ok; LU.4 does not apply (no PMOS).
+
+Added to `macros/nmos_primitives/verification/RING.md` (2b1982e1) and sent to the coordinator.
+
+## 2026-12-03, 01:41: nine cells accepted
+
+The coordinator accepted the nine gate-line cells at 6e33ad80 (migration acd6d4d5, `ACCEPTANCE.md`):
+- rerun rc 0, all checks PASS;
+- XOR 0 against the committed GDS for all nine;
+- `lu_check.py` gives the same values as mine.
+
+`nfold_rb_slot` without end dummies is confirmed as correct, since the owner removed DFLD. The other 13 double-ring
+cells: no action until the owner decides. The pad blocks can now rebuild on the new cells.
+
+## 2026-12-03, about 01:45 to 02:05: one-row guard ring on the other 13 cells
+
+Owner, in this session, to "whether my other 13 cells also move to a single-contact-row guard ring": "Yes."
+
+`mos_array.py` default ring: 0.38 um, one contact row, and no contact under the vias of the ring-net buses.
+`run_nmos.py all`:
+- All 22 cells pass the four checks and the negative test, read from the logs.
+- The nine accepted gate-line cells are unchanged (XOR 0).
+- The 13 are each 0.92 um smaller in W and H (19 to 162 um2).
+- Three of them (`bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot`) are l2-slot's to break up; the coordinator was
+  told.
+
+Latch-up (`lu_check.py`, on the double-ring and on the single-ring GDS files):
+- **LU.3 > 15 um in `nsink_s2d_pad` (18.47) and `nsink_s2d_narrow` (19.82); `nsink_s2d_el` at 15.00.**
+  - The numbers are the same with the double ring: the violation predates this change.
+  - The middle of the grid is too far from every ring side, so it needs a tap strip inside the cell.
+  - Left for the owner.
+- LU.7 (guideline, 3 %): the four sink cells drop to 1.8 to 2.6 % with one contact row; they had 3.9 to 5.3 % with
+  two.
+
+Pushed 89ed17e7; table in `macros/nmos_primitives/verification/RING.md`. Reported to the coordinator.
+
+## 2026-12-03, about 01:57 to 02:20: P+ tap strips in the four sink cells
+
+Owner decision "tap strip", relayed by the coordinator: add a P+ substrate tap strip inside `nsink_d2s_pad`,
+`nsink_s2d_pad`, `nsink_s2d_narrow` and `nsink_s2d_el`, between the grid rows. Targets: LU.3 within 15 um with
+margin and LU.7 >= 3 % with the single ring.
+
+New `mos_array.py` option `taps_after`:
+- a 0.38 um P+ strip with one contact row, 0.6 um from the rows on both sides, so 0.98 um of height per strip;
+- joined to the west ring; the east end stops 0.26 um short of the Metal1 straps;
+- the strip contacts start 0.3 um inside the strip, clear of the ring's contact column.
+
+I evaluated the options with `lu_check.py` as a library and chose symmetric placements with the fewest strips that
+give LU.7 >= 3.25 %. LU.3 and LU.7, before -> after:
+
+| Cell | Strips after rows | Size (um) | LU.3 (um) | LU.7 |
+| --- | --- | --- | --- | --- |
+| `nsink_d2s_pad` | 0 | 58.46 x 27.89 | 12.63 -> 5.93 | 2.6 -> 3.4 % |
+| `nsink_s2d_pad` | 0, 1 | 62.18 x 40.57 | 18.47 -> 6.32 | 2.3 -> 3.7 % |
+| `nsink_s2d_narrow` | 0, 1, 3, 4 | 41.66 x 68.18 | 19.82 -> 9.52 | 1.9 -> 3.3 % |
+| `nsink_s2d_el` | 0, 1, 3, 4, 6, 7 | 33.86 x 98.49 | 15.00 -> 9.52 | 1.8 -> 3.3 % |
+
+All four pass the four checks and the negative test (b38a9b66). Pin shifts (W pins in x unchanged, E pins -0.92 um
+against the double ring; y +0.98 um per strip below a row) are in `RING.md`, and were sent to the coordinator for
+l2-input-pad and l2-output-pad.
+
+Slip: one edit script ran in an unquoted heredoc, so the shell tried to run the backtick-quoted names as commands
+(all failed with "not found"). I checked the diffs: the documents were right, and the one missed edit (doc
+generator) was redone with a quoted heredoc.
+
+## 2026-12-03, about 02:09 to 02:25: new cell nmirror_tree_rb
+
+Coordinator, owner decision 3: SF is separate from NI. New cell `nmirror_tree_rb` for the `bias_tree_rb` sheet,
+from g2-slot 11839d6e (`pad_ref_rb.spice`), all on gate `ni`:
+- NI: d = g = `ni`, 6/6 nf 5;
+- NBP: d `vbp`, 2.4/6 nf 2;
+- MDTN6: D = S = `vss`, 2/6;
+- MDTN7: D = S = `vss`, 2.4/6.
+SF is l2-slot's single transistor.
+
+Layout:
+- One gate line `ni`, L 6: MDTN7 MDTN6 NI NI NBP NI NBP NI NI MDTN6 MDTN7.
+- Islands 1.2 / 1.0 um; NI and NBP centred exactly.
+- Compact settings, one-row ring: 20.28 x 10.53 um, 214 um2 (`nmirror_rb_slot` with SF: 266 um2).
+
+All checks and the negative test pass (6a567e6a); lu_check LU.3 1.97 um, LU.7 7.4 %. MDTN6 and MDTN7 merge in
+LVS (same terminals). `nmirror_rb_slot` is retired once the coordinator accepts.
+
+## 2026-12-03, about 02:13 to 02:45: one S/D channel for facing rows; nmirror_rb_slot retired
+
+Coordinator, owner remark on `nsink_s2d_pad`: "the wires between the top rows look redundant". Rows 1 and 2 had a
+5-track channel each, with the same nets, back to back. Task: one channel for facing rows, in the four sink cells
+and in every other cell with back-to-back channels of the same nets; LU.3 / LU.7 must still pass.
+
+`mos_array.py` `share_sd` (default on):
+- **Track order:** where a terminal of the lower row and one of the upper row are closer in x than a via land plus
+  the Metal1 space, the lower row's net goes below the upper row's. The shortest-stub valid order is used.
+- **Split ring net:** where no order exists (`nsink_s2d_pad`), the ring net gets a bottom and a top track.
+- **Tap strip:** a strip in a merged channel is the `vss` track. P+ COMP continuous, Metal1 broken at crossing
+  stubs, no contact under a via, a via from each Metal1 piece to the `vss` bus.
+- **Strip placement:** chosen again for the lowest height with LU.7 of about 3.25 %.
+- **Regression:** with sharing off, all 23 cells are XOR 0 against HEAD.
+
+The eight cells with facing channels get lower:
+
+| Cell | Height (um) | LU.3 (um) | LU.7 |
+| --- | --- | --- | --- |
+| `nsink_d2s_pad` | 27.89 -> 24.91 | 7.12 | 3.2 % |
+| `nsink_s2d_pad` | 40.57 -> 35.79 | 6.32 | 3.4 % |
+| `nsink_s2d_narrow` | 68.18 -> 64.10 | 5.43 | 3.5 % |
+| `nsink_s2d_el` | 98.49 -> 88.45 | 8.48 | 3.2 % |
+| `nmirror_tree_pad` | 28.26 -> 27.16 | | |
+| `nmirror_tree_s2d_pad` | 25.71 -> 22.61 | | |
+| `nen_s2d_pad` | 15.61 -> 14.51 | | |
+| `nmisc_d2s_pad` | 25.41 -> 24.31 | | |
+
+The last three are also 0.78 um narrower, because fewer nets need straps. All 23 cells pass the four checks and
+the negative test; the other 15 are XOR 0. Pins: `macros/nmos_primitives/verification/MERGED_PINS.txt`.
+
+The coordinator accepted `nmirror_tree_rb` (6a567e6a). `nmirror_rb_slot` is out of the generator; its files are
+kept, with a note in `macros/nmos_primitives/RETIRED.md`. Pushed 20604d0c.
+
+The hook asked twice to commit while `run_nmos.py all` was rewriting the files. I waited for the run to finish (a
+Monitor on its result file) and committed after all checks.

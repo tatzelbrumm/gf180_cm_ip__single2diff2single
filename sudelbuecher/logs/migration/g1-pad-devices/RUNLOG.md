@@ -139,3 +139,25 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   OCD `analog.rst` (CDM R > 50 Ohm poly, diode perimeter > 25 um): input needs series poly R + CDM diodes at the
   pair (comp018green_esd_cdm meets it), output relies on _dss drains. Written as
   `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`, pushed `37c03f6`, sent to the coordinator.
+- 3 Dec 02:17 Coordinator: which latch-up rules apply to the pad devices (l2-input-pad got LU.3 21.02 / LU.4 22.66 um
+  on the gutted pad with l2-slot's `lu_check.py`), does stock `asig_5p0` meet them, does the gutted pad. Sparse clone of
+  `google/gf180mcu-pdk` `de3240d` design manual (scratchpad): DRM 14.3 / 14.3.2 assign forward-biasable, pad-connected
+  diffusions (Latchup_MK) to the I/O rules IO.1-IO.4. `lu_check.py` on stock cells: `in_c` 21.02 / 22.66 and `bi_24t`
+  20.55 / 28.09, identical to the gutted pads; `asig_5p0` 9.64 / 1.02 (`outputs/latchup/lu_core.md`); worst points
+  mid-finger in the Latchup_MK output arrays (`lu_where_and_rings.txt`). New `io_check.py` (pad net by L2N from the
+  bond pad, per-piece ring enclosure, bbox spacing, width checks): `asig_5p0` meets IO.1-IO.4 (no Latchup_MK);
+  gutted pads meet IO.1/IO.3 and IO.2/IO.4 for the output blocks; CDM block diode rings 1.95 um (IO.2/IO.4 recommend
+  2 um). First version required one ring around all pieces and missed the per-stripe holes of asig_5p0; fixed.
+  Note `docs/migration/g1-pad-devices/LATCHUP_PADS.md`, pushed `2dcde13`, reported.
+- 3 Dec 04:13 Coordinator: rename every cdm_right cell whose content differs from the default pad to `<name>_cdmr`
+  (l2-input-pad had listed four: top, base, comp018green_esd_cdm, comp018green_out_paddrv_4T_PMOS_GROUP). New
+  `scripts/rename_variant_cells.py` (bottom-up, own shapes/texts per layer + instances). First run flagged eight cells
+  because `str(CellInstArray)` carries the cell index ("#n"), which differs between files; compared transformation and
+  array instead. Then only top and base cell differ per pad; all PDK-named cells equal the default's and the PDK
+  library's. l2-input-pad's GDS: its `_cdmr` copies of the two PDK cells equal the PDK cells; its
+  `comp018green_out_paddrv_16T` keeps the PDK name but places `PMOS_GROUP_cdmr` (a collision). Renamed files
+  `layout/variants/cdm_right/<cell>_cdmr.gds.gz` (`outputs/cdmr_rename_*.txt`); flat XOR vs previous identical; four pads
+  in one layout each XOR-identical to their file, old names corrupt the default (`outputs/cdmr_combined_check.txt`); LVS
+  MATCH both modes, DRC PL.8 + DCF.1a (`outputs/cdmr_lvs_drc.txt`). A DRC temp-file `rm` with unguarded variables was
+  blocked by the safety check; temp GDS went to the scratchpad instead. Pushed `31a2a1c5`, reported.
+- 3 Dec 04:24 Coordinator: `31a2a1c5` accepted (migration `8e6ad16d`; its rerun: flat XOR 0 vs `0615202e`, combined-layout round trip XOR 0); l2-input-pad finding passed on. Standing by.

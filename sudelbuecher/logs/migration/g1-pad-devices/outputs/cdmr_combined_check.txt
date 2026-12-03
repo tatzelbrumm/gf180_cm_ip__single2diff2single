@@ -1,0 +1,4 @@
+gf180_cm_io__asig_in: IDENTICAL
+gf180_cm_io__asig_out: IDENTICAL
+gf180_cm_io__asig_in_cdmr: IDENTICAL
+gf180_cm_io__asig_out_cdmr: IDENTICAL

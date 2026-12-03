@@ -1,0 +1,8 @@
+LVS gf180_cm_io__asig_in_cdmr vs gf180_cm_io__asig_in: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/variants/cdm_right/gf180_cm_io__asig_in_cdmr.magic.lvs/gf180_cm_io__asig_in_cdmr.lvs.out)
+LVS gf180_cm_io__asig_in_cdmr vs gf180_cm_io__asig_in: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/variants/cdm_right/gf180_cm_io__asig_in_cdmr.plain.magic.lvs/gf180_cm_io__asig_in_cdmr.lvs.out)
+verification/variants/cdm_right/gf180_cm_io__asig_in_cdmr.klayout.lyrdb: 2 violations; DCF.1a 1, PL.8 1
+LVS gf180_cm_io__asig_out_cdmr vs gf180_cm_io__asig_out: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/variants/cdm_right/gf180_cm_io__asig_out_cdmr.magic.lvs/gf180_cm_io__asig_out_cdmr.lvs.out)
+LVS gf180_cm_io__asig_out_cdmr vs gf180_cm_io__asig_out: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/variants/cdm_right/gf180_cm_io__asig_out_cdmr.plain.magic.lvs/gf180_cm_io__asig_out_cdmr.lvs.out)
+verification/variants/cdm_right/gf180_cm_io__asig_out_cdmr.klayout.lyrdb: 2 violations; DCF.1a 1, PL.8 1
+
+[exited with code 0]
