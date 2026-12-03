@@ -318,3 +318,11 @@ Rerun: `python3 scripts/l2_slot/prims.py fetch; python3 scripts/l2_slot/s16_core
 48 sheet devices in s16_core, all with the sheet's model, W/L/nf and nets. **ACCEPTED** (report; no layout changed).
 Phase 2 waits for the owner: decision 1 (bandgap legs), decision 2 (OA mirror split), dummies; and the owner's request
 of 00:35: primitives annotated by dashed frames on the transistor-level sheets, as in the IHP project.
+
+## l2-slot: s16_core repartition, phase 1 complete (claude/l2-slot d4fb62f9), 2026-12-03 00:30 UTC
+
+Rerun of `s16_core_partition.py` against migration eec51b5e (with the owner's hand edits e218eb73): rc 0, all 117
+generated table lines appear verbatim in `S16_CORE_PARTITION.md`. Primitive-to-schematic map (section 6,
+`PRIM_SHEET_MAP.md`, `render/*_prims.png`, 95f2e4e9): sheets re-netlisted, 13 sheets, 0 mismatches (l2-slot's run;
+images inspected by the coordinator). Section 7 (primitive inventory: 15 new cells, 8 retired) is a proposal, not
+generated. **ACCEPTED** as the phase 1 report. Phase 2 waits for the owner's decisions 1 to 4 (section 4).
