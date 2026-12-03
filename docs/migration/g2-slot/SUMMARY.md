@@ -283,18 +283,28 @@ enable = 0, slot vdd_3v3 (register 0x51 bit 2) before vdd_5v0 (bit 1), so the la
 rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable = 0 every latch holds 'off'. The rule
 does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does.
 
-**Decided (owner, 2026-12-03 11:35 UTC): no keepers on `s16_ls5`. The operating rule is the protection.** The keeper item
-is closed.
-- **The rule is required, not optional:** l1-logic-macros (merged into `migration` at 0678f878) found that `level_shift_5v`
-  alone powers up **high in 30 / 30** runs with the slot's 3.3 V off.
-- **Switch on:** `enable` = 0; slot `vdd_3v3` on (register 0x51 bit 2) **before** slot `vdd_5v0` (bit 1); then `enable` = 1.
-- **Switch off:** `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
-- **Limits (not covered by the rule):** the order of bits 1 / 2 at chip reset (harness) and software faults that switch
-  `vdd_3v3` off while `vdd_5v0` stays on. In that state the latches are held only by leakage: **up to 4.1 mA from
-  `vdd_5v0` at -40 C** (`en_ctrl` case 4: 63 uA .. 4.1 mA over the corners at -40 C, 165 uA sf 125 C), and after a
-  `vdd_3v3` loss while enabled the slot stays on (34 uA, `vcm` / `vref` driven onto the pads' nets, in `mon` also
-  `analog_bus0` / `1` at about 1.1 V). The power-up order itself is not simulated as a sequence; with `vdd_3v3` up first
-  the latch inputs are driven when `vdd_5v0` rises (`v3_off_en1` / ramp_glitch cover the reverse order).
+**Decided (owner, 2026-12-03 11:35 UTC): no keepers on `s16_ls5`. Operating rules are the protection.** The keeper item
+is closed. **Updated 2026-12-03 (owner 13:42 UTC, migration 98b32e74 LIMIT_CHANGES): slot 16's `vdd_5v0` is on whenever
+the pad ring is up** (the output pad split, cut G7, relies on it). This replaces the switch-on / switch-off order of 11:35.
+- **"Slot 16 off" = `enable` = 0, with both slot supplies on** (register 0x51 bit 1 `vdd_5v0`, bit 2 `vdd_3v3`) whenever the
+  pad ring is up. `vdd_3v3` must not be off while `vdd_5v0` is on: that is the state the rule exists to avoid.
+- **Why it is required:** with `vdd_3v3` off the `level_shift_5v` latches have no driven input. After a `vdd_3v3` loss while
+  enabled they hold 'on' (`v3_drop_def` / `v3_drop_mon`: slot stays on, 34 uA, `vcm` / `vref` driven onto the pads' nets,
+  in `mon` also `analog_bus0` / `1` at about 1.1 V); held by leakage only they drift to cross-conduction, **up to 4.1 mA
+  from `vdd_5v0` at -40 C** (`en_ctrl` case 4: 63 uA .. 4.1 mA over the corners at -40 C, 165 uA sf 125 C; this section,
+  table above); and 2 of 20 in-slot `vdd_5v0` ramps came up wrong (`ramp_glitch_lsv`).
+  The cell alone (l1-logic-macros, `macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md`,
+  merged at 0678f878) powers up **high in 30 / 30** runs with the slot's 3.3 V off. In `s16_ls5` the shifter is wired
+  inverted (latch `out` = NOT bit), so 'high' is the **'bit off'** state: that finding is favourable for power-up and is
+  not by itself the reason for the rule; the held-on and leakage states above are.
+- **Not covered (uncovered window): chip power-up between `vdd_5v0` and `vdd_3v3`.** Until `vdd_3v3` is up the latches are
+  undriven (state as above, up to 4.1 mA at -40 C); once `vdd_3v3` is up with `enable` = 0, the static shifters force every
+  bit off. If bits 1 / 2 come up together at reset, the window lasts as long as the two ramps differ.
+- **[O] harness properties the rule depends on** (passed by the coordinator to h-harness, to check against the harness
+  files):
+  1. register 0x51 bit 2 (`vdd_3v3`) on at reset **no later than** bit 1 (`vdd_5v0`);
+  2. `enable` = 0 at reset;
+  3. firmware never turns bit 2 off while bit 1 is on.
 - The sheet notes on `s16_ls5` / `s16_ctrl` that call the keeper an open decision are left as they are (no sheet change,
   coordinator); this section is the decided state.
 Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's

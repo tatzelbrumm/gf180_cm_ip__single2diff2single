@@ -6,7 +6,7 @@ your assumptions against this file; where you need something different, say so (
 note in your SUMMARY) and this file is changed, not your pad silently.
 
 Labels: **[V]** verified in the named file, **[I]** inferred, **[A]** assumption of this session (decision that keeps
-work moving; may change).
+work moving; may change), **[O]** open: a property this file depends on that another session must confirm.
 
 ## 1. Supplies: who sits on what
 
@@ -94,15 +94,23 @@ devices of an unpowered driver, between 0 and about one diode drop). Therefore:
 
 Pads enabled while the slot is off cannot happen by this rule (`en_3v3` is low).
 
-**Power sequencing of the slot (decided, owner 2026-12-03 11:35 UTC; no keepers on the 5 V latches `s16_ls5`):**
-- switch on: `enable` = 0; slot `vdd_3v3` (register 0x51 bit 2) on **before** slot `vdd_5v0` (bit 1); then `enable` = 1;
-- switch off: `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
-
-The rows "slot 3.3 V off (5 V on)" above hold only when that state is reached by this rule. Not covered: the order of
-bits 1 / 2 at chip reset, and software faults that turn `vdd_3v3` off while `vdd_5v0` stays on. Then the latches keep
-their last state or drift (held by leakage only): after a `vdd_3v3` loss while enabled the slot stays on (`vcm` / `vref`
-driven onto the pads' nets; in `mon` mode also `analog_bus0` / `1`), and `vdd_5v0` can draw **up to 4.1 mA at -40 C**
-through cross-conducting inverters (`SUMMARY.md` section 8).
+**Power sequencing of the slot (decided; owner 2026-12-03 11:35 UTC: no keepers on the 5 V latches `s16_ls5`; owner
+13:42 UTC, migration 98b32e74: slot 16's `vdd_5v0` is on whenever the pad ring is up):**
+- **"Slot 16 off" means `enable` = 0 with both slot supplies on** (register 0x51 bit 1 `vdd_5v0`, bit 2 `vdd_3v3`) whenever
+  the pad ring is up. `vdd_3v3` must not be off while `vdd_5v0` is on.
+- The rows "slot 3.3 V off (5 V on)" and "slot 5 V off (3.3 V on)" above are therefore no longer operating states: the
+  first is the uncovered power-up window below, the second is excluded by the owner's rule.
+- **Uncovered: chip power-up between `vdd_5v0` and `vdd_3v3`.** The latches are undriven until `vdd_3v3` is up; held by
+  leakage they can cross-conduct, **up to 4.1 mA from `vdd_5v0` at -40 C** (`SUMMARY.md` section 8), and after a
+  `vdd_3v3` loss while enabled the slot stays on (`vcm` / `vref` driven onto the pads' nets; in `mon` mode also
+  `analog_bus0` / `1`). Once `vdd_3v3` is up with `enable` = 0 every bit is forced off.
+- **[O] harness properties this depends on** (to be checked by h-harness against the harness files):
+  1. register 0x51 bit 2 (`vdd_3v3`) on at reset no later than bit 1 (`vdd_5v0`);
+  2. `enable` = 0 at reset;
+  3. firmware never turns bit 2 off while bit 1 is on.
+- Source of the cell's own power-up state: l1-logic-macros,
+  `macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md` (merged at 0678f878): `level_shift_5v`
+  powers up high in 30 / 30 with the slot's 3.3 V off, which in `s16_ls5`'s inverted wiring is 'bit off'.
 
 ## 4. Harness pins used by the slot [A] (as IHP slot 7, plus the reference select)
 
