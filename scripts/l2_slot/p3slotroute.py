@@ -8,7 +8,8 @@ Terminals the router sees (all as labelled pins of cells it places):
   slot cells     l2s_pd, l2s_do, l2s_rbus (b7ad4fa8)
   p3_pad0        Metal2 stubs over the input pad's seven core-edge pins (x 0 .. 4.2: they abut s2d_slot's west pins;
                  vref 0 .. 2.8, into the lane); the overlap with the pad pins is checked (check_pad_stubs)
-  p3_pinw1       the output pad's six Metal3 wrapper pins (west edge, 5 um apart: reached directly)
+  p3_pinw1       the output pad's six wrapper pins (west edge, 5 um apart: reached directly), drawn on Metal2 (the
+                 harness strip below)
   p3_fane        the east harness pins: dig_out0..11, dig_in0..6 and enable, 0.58 um apart, each with a Metal3 stub
                  to a staggered column of its own, Via2 and an on-grid Metal2 landing (as slot_route.py did); the
                  unused pins of that run are drawn too (obstacles)
@@ -19,6 +20,13 @@ Terminals the router sees (all as labelled pins of cells it places):
                  wrapper's Metal5 supply pins (supply routing above Metal3: owner, via the coordinator)
 A keep-out over the middle of the slot (x 380 .. 1190, y above 14) keeps the routing in a corridor along the bottom
 edge, so the free area stays in one piece (art later).
+
+The harness wrapper (slot16_wrapper and chipalooza_frame of Tim's harness) draws one Metal3 strip per analog pin
+inside the slot's west edge (STRIPS); in the chip each strip is one net and would short every slot Metal3 shape it
+touches (found by h-harness's test build 912d235b, coordinator 3 Dec 11:41). The router treats both strips as fixed
+Metal3 (s16_core.FIXED_M3, from x 0, 0.02 um larger than the strip each way); the pad nets come in on Metal2 and go
+up to Metal3 only east of the strip; check() ANDs the slot's Metal3 and Via2 with the strips grown by the Metal3 space
+(must be empty) and repeats the chip-level probe (strips inserted into a copy, LVS, every pad net separate).
 
     python3 scripts/l2_slot/p3prims.py fetch
     python3 scripts/l2_slot/p3slotroute.py <checkout of claude/g2-slot> [route|supplies|all]
@@ -48,6 +56,11 @@ SHEET = "macros/slot_16/netlist/source/slot_16.spice"
 JOIN = {"s16_an_1_en_3v3": "en_3v3", "s16_an_1_en_3v3_b": "en_3v3_b", "s16_an_0_vcm": "vcm", "s16_an_1_vref": "vcm",
         "s16_an_0_vref": "vref", "bg5": "en5", "bg5_b": "en5_b"}
 KEEPOUT = [(k, 380.0, 14.0, 1190.0, H) for k in range(3)]
+# the harness wrapper's Metal3 strips over the slot's west edge (slot frame, um): one net each in the chip
+STRIPS = {"s16_an[0]": (0.24, 272.695, 4.24, 317.015), "s16_an[1]": (0.24, 102.695, 4.24, 147.015)}
+STRIP_NETS = {"s16_an[0]": "s16_an_0_", "s16_an[1]": "s16_an_1_"}     # the slot labels each strip lies over
+M3_SPACE = 0.28        # PDK deck metal.rb, Metal3 min_space (M3.2b, 0.3, is for metal wider and longer than 10 um)
+STRIP_MARGIN = 0.02    # router obstacle = strip from x 0, grown by this: the router keeps M3_SPACE + STRIP_MARGIN
 EAST_USED = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(7)] + ["enable"]
 SUPPLY_PORT = {"vdd": "vdd_5v0", "vss": "vss_5v0", "vdd5": "vdd_5v0", "vdd3": "vdd_3v3", "sub": "vss_5v0"}
 # supply taps (lower left, slot frame; 1.4 x 1.4): instance port -> position; on the 0.7 grid + 0.35 - 0.7 (centre on
@@ -120,12 +133,12 @@ def helper_cells(pins):
         c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
     save(ly, "p3_pad0")
     out["p3_pad0"] = c.bbox().to_dtype(0.001)
-    # output pad pins (west)
+    # output pad pins (west): the wrapper's pin boxes, on Metal2 (the harness strip s16_an[1] is Metal3 over them)
     ly, c = new_cell("p3_pinw1")
     for n, bb in pins.items():
         if n.startswith("s16_an_1_"):
-            c.shapes(L(ly, 42, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
-            c.shapes(L(ly, 42, 10)).insert(db.Text(n, db.Trans(um(bb.left + 2.24), um((bb.bottom + bb.top) / 2))))
+            c.shapes(L(ly, 36, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
+            c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(bb.left + 2.24), um((bb.bottom + bb.top) / 2))))
     save(ly, "p3_pinw1")
     out["p3_pinw1"] = c.bbox().to_dtype(0.001)
     # east digital run: every pin from dig_out[0] to clk (obstacles), the used ones with a staggered fan-in
@@ -273,6 +286,7 @@ def route(sheets):
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = {}, "vss_5v0", None, True
     B.GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}
     B.KEEPOUT, B.PORT_EDGE = list(KEEPOUT), "bottom"
+    B.FIXED_M3 = [(0.0, y0 - STRIP_MARGIN, x1 + STRIP_MARGIN, y1 + STRIP_MARGIN) for _, y0, x1, y1 in STRIPS.values()]
     B.prim_gds = prim_gds
     B.prims = P
     B.M2_PIN_JOG = True
@@ -342,7 +356,7 @@ def supplies(routed, final):
     for n, bb in pins.items():
         if n.startswith("s16_an_0_"):
             continue
-        top.shapes(ly.layer(42, 10)).insert(db.Text(n, db.Trans(um(bb.left + (2.24 if bb.left < 1 else 3.155)),
+        top.shapes(ly.layer(36 if n.startswith("s16_an_1_") else 42, 10)).insert(db.Text(n, db.Trans(um(bb.left + (2.24 if bb.left < 1 else 3.155)),
                                                                  um((bb.bottom + bb.top) / 2))))
     for n, y in SL.PAD0.items():
         top.shapes(ly.layer(36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
@@ -360,6 +374,100 @@ def check_pad_stubs(final):
     for n, y in SL.PAD0.items():
         strip = db.Region(db.Box(0, um(y - 0.19), um(0.24), um(y + 0.19)))
         res[n] = (strip - m2).is_empty()
+    return res
+
+
+def strip_zone(grow=0.0):
+    """the two harness strips, from the slot edge x 0 (nothing of the slot's Metal3 / Via2 may lie there), grown"""
+    z = db.Region()
+    for _, y0, x1, y1 in STRIPS.values():
+        z.insert(db.Box(0, um(y0), um(x1), um(y1)))
+    return z.sized(um(grow)) if grow else z
+
+
+def strip_check(final):
+    """slot_16's Metal3 and Via2 (flat) AND the strips grown by the Metal3 space: must be empty; also at 0.30 um"""
+    ly = db.Layout()
+    ly.read(final)
+    t = ly.cell("slot_16")
+    res = {}
+    for lname, lay in (("Metal3", (42, 0)), ("Via2", (38, 0))):
+        r = db.Region(t.begin_shapes_rec(ly.layer(*lay))).merged()
+        for g in (M3_SPACE, M3_SPACE + STRIP_MARGIN):
+            hit = r & strip_zone(g)
+            res[f"{lname}_within_{g:.2f}"] = [str(p.bbox().to_dtype(0.001)) for p in hit.each()]
+    res["ok"] = not any(v for v in res.values())
+    return res
+
+
+def label_nets(gds, strips=False):
+    """metal connectivity (Metal1 .. Metal5, Via1 .. Via4) of slot_16's labels: {label: net id}; with strips=True the
+    two harness strips are added on Metal3 with their wrapper labels (the chip as the harness builds it)"""
+    ly = db.Layout()
+    ly.read(gds)
+    t = ly.cell("slot_16")
+    if strips:
+        for n, (x0, y0, x1, y1) in STRIPS.items():
+            t.shapes(ly.layer(42, 0)).insert(db.Box(um(x0), um(y0), um(x1), um(y1)))
+            t.shapes(ly.layer(42, 10)).insert(db.Text(n, db.Trans(um((x0 + x1) / 2), um((y0 + y1) / 2))))
+    l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, t, []))
+    mets = [(34, 0), (36, 0), (42, 0), (46, 0), (81, 0)]
+    vias = [(35, 0), (38, 0), (40, 0), (41, 0)]
+    M = [l2n.make_layer(ly.layer(*m), f"m{k}") for k, m in enumerate(mets)]
+    V = [l2n.make_layer(ly.layer(*v), f"v{k}") for k, v in enumerate(vias)]
+    for k in range(5):
+        l2n.connect(M[k])
+    for k in range(4):
+        l2n.connect(V[k])
+        l2n.connect(M[k], V[k])
+        l2n.connect(V[k], M[k + 1])
+    l2n.extract_netlist()
+    out = {}
+    for k, m in enumerate(mets):          # the top cell's own labels only (the slot's pins; sub-cells repeat names)
+        for s in t.shapes(ly.layer(m[0], 10)).each():
+            if not s.is_text():
+                continue
+            net = l2n.probe_net(M[k], db.Point(s.text.x, s.text.y))
+            if net is not None:           # a label on no metal of its layer names nothing
+                out[s.text_string] = (net.circuit().name, net.cluster_id)   # ids repeat across circuits
+    return out
+
+
+def strip_probe(final, cdl, d):
+    """h-harness's chip-level probe: the strips inserted into a copy of slot_16. (1) KLayout LVS of the copy (strips
+    without labels) against the slot reference must match; (2) the labels' metal nets with the labelled strips equal
+    those without: each strip's net carries no slot label, the 7 input pad nets and the 6 output pad nets stay apart
+    (except the sheet's own join s16_an_0_vcm = s16_an_1_vref)"""
+    import shutil
+    import tempfile
+    sys.path.insert(0, PB.CHECKS)
+    import l1_checks
+    os.makedirs(d, exist_ok=True)
+    ly = db.Layout()
+    ly.read(final)
+    t = ly.cell("slot_16")
+    for x0, y0, x1, y1 in STRIPS.values():
+        t.shapes(ly.layer(42, 0)).insert(db.Box(um(x0), um(y0), um(x1), um(y1)))
+    tmp = tempfile.mkdtemp()               # the copy is slot_16.gds + STRIPS; the lvsdb below holds its geometry
+    probe = os.path.join(tmp, "slot_16.gds")
+    ly.write(probe)
+    ok, log = l1_checks.lvs(probe, "slot_16", cdl, os.path.join(d, "lvs"), check_ports=False)
+    shutil.rmtree(tmp, ignore_errors=True)
+    a, b = label_nets(final), label_nets(final, strips=True)
+    groups = lambda m: sorted(sorted(n for n in m if m[n] == v) for v in set(m.values()))  # noqa: E731
+    ga = groups(a)
+    gb = [g for g in groups(b) if not set(g) & set(STRIPS)]
+    strip_groups = {n: [m for m in b if b[m] == b[n] and m != n] for n in STRIPS}
+    pads = {}
+    for s, pre in STRIP_NETS.items():
+        lab = sorted(n for n in a if n.startswith(pre))
+        pads[s] = dict(labels=len(lab), nets=len({b[n] for n in lab}),
+                       shared=[g for g in groups({n: b[n] for n in lab}) if len(g) > 1])
+    res = dict(lvs=ok, lvs_log=os.path.relpath(log, ROOT), same_label_nets=ga == gb, strip_net_labels=strip_groups,
+               pads=pads)
+    res["ok"] = ok and ga == gb and not any(strip_groups.values())
+    with open(os.path.join(d, "probe.json"), "w") as f:
+        json.dump(res, f, indent=1)
     return res
 
 
@@ -483,6 +591,11 @@ def check(sheets):
     print(f"slot_16: KLayout LVS {'match' if ok else 'MISMATCH'}; ports {ports['ok']} (joined: {ports['joined']})",
           flush=True)
     nok, nlog = l1_checks.lvs(gds, "slot_16", r["neg"], os.path.join(vd, "lvs_negative"), check_ports=False)
+    sc = strip_check(gds)
+    print(f"slot_16: harness strips: Metal3 / Via2 within {M3_SPACE} um: {'none' if sc['ok'] else sc}", flush=True)
+    sp = strip_probe(gds, r["cdl"], os.path.join(vd, "strip_probe"))
+    print(f"slot_16: strip probe: LVS with strips {'match' if sp['lvs'] else 'MISMATCH'}; label nets unchanged "
+          f"{sp['same_label_nets']}; strip nets carry {sp['strip_net_labels']}; pads {sp['pads']}", flush=True)
     mn, mok, mrpt, mout = l1_checks.magic_netgen(gds, "slot_16", r["spice"], os.path.join(vd, "magic"))
     lu = subprocess.run([sys.executable, os.path.join(HERE, "lu_check.py"), "--per-well", gds], capture_output=True,
                         text=True).stdout.strip()
@@ -494,7 +607,7 @@ def check(sheets):
     res = dict(block="slot_16", sheets_commit=r["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok,
                lvs_log=rel(log), negative=dict(changed=r["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn,
                netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds),
-               ports=ports,
+               ports=ports, harness_strips=dict(strips=STRIPS, m3_space=M3_SPACE, check=sc, probe=sp),
                primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)
@@ -534,6 +647,13 @@ def report():
                      SL.PLACE + [("XS2D", "s2d_slot", SL.S2D[0], SL.S2D[1], None)])
     frs = "\n".join(f"| {k + 1} | {x0:.1f}, {y0:.1f} to {x1:.1f}, {y1:.1f} | {x1 - x0:.1f} x {y1 - y0:.1f} | "
                     f"{(x1 - x0) * (y1 - y0):.0f} |" for k, (x0, y0, x1, y1) in enumerate(rs[:6]))
+    hs = r["harness_strips"]
+    hs_chk = "empty" if hs["check"]["ok"] else f"NOT EMPTY {hs['check']}"
+    hs_lvs = "match" if hs["probe"]["lvs"] else "MISMATCH"
+    hs_same = "unchanged" if hs["probe"]["same_label_nets"] else "CHANGED"
+    hs_lab = "no slot label" if not any(hs["probe"]["strip_net_labels"].values()) else hs["probe"]["strip_net_labels"]
+    hs_p0, hs_p1 = (f"{hs['probe']['pads'][k]['labels']} labels on {hs['probe']['pads'][k]['nets']} nets"
+                    for k in ("s16_an[0]", "s16_an[1]"))
     md = f"""# slot_16, phase 3 (session l2-slot): assembled, routed, checked
 
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
@@ -550,9 +670,9 @@ input pad split; the l2s_rbus dummies on the sheet). Floorplan and its reasons: 
 Router of the blocks (`s16_core.py` glue mode, Metal1 to Metal3, 0.7 um grid) over the whole slot, A* limit raised to
 {MAX_EXP} expansions (the harness pins' nets detour through the bottom corridor). A keep-out over x 380 .. 1190 above
 y 14 keeps the routing in a corridor along the bottom edge. Wrapper pins: Metal2 stubs over the input pad's seven
-core-edge pins (x 0 .. 4.2, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane), the output pad's Metal3 pins
-reached directly, the east harness pins (0.58 um apart) through a staggered fan-in (`p3_fane`). Routing metal: Metal1
-{tot['M1']:.0f} um2, Metal2 {tot['M2']:.0f} um2, Metal3 {tot['M3']:.0f} um2.
+core-edge pins (x 0 .. 4.2, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane), the output pad's pins
+(Metal2, the wrapper's pin boxes) reached directly, the east harness pins (0.58 um apart) through a staggered fan-in
+(`p3_fane`). Routing metal: Metal1 {tot['M1']:.0f} um2, Metal2 {tot['M2']:.0f} um2, Metal3 {tot['M3']:.0f} um2.
 
 Supplies: every supply port of a block is routed (as its own net, e.g. `vdd_5v0~XR`) to a tap beside it (Metal3 pad,
 four Via3, Metal4 pad); Metal4 drops (1 um) join the taps to Metal5 trunks along the top edge (vss_5v0 y 391 .. 399,
@@ -560,6 +680,23 @@ vdd_5v0 y 379 .. 387 with a riser to its pin) and the bottom edge (vdd_3v3 y 9 .
 by a short trunk to its pin (y 116 .. 124); Via4 columns where a drop meets its trunk. Different supplies' Metal4 stay
 at least 0.3 um apart (checked when drawn). The owner allows supply routing above Metal3; the blocks use Metal1 to
 Metal3 only.
+
+### The harness strips over the west edge
+
+The harness wrapper (`slot16_wrapper`, `chipalooza_frame`) draws one Metal3 strip per analog pin inside the slot's
+west edge, each one net in the chip: `s16_an[0]` x 0.24 .. 4.24, y 272.695 .. 317.015 and `s16_an[1]` x 0.24 .. 4.24,
+y 102.695 .. 147.015 (slot frame). Until 3 Dec the slot had Metal3 and Via2 there (router accesses to the input pad
+stubs, the output pad's six pins on Metal3), so in the chip all seven input pad nets were one net, and all six output
+pad nets another (found by h-harness's test build of 912d235b). Now the router treats both strips, from x 0 and
+{STRIP_MARGIN} um larger each way, as fixed Metal3 (`s16_core.FIXED_M3`): grid nodes and every pin access keep the
+Metal3 space to them, so the pad nets stay on Metal1 / Metal2 there and go up to Metal3 only east of x
+{4.24 + M3_SPACE:.2f}. The output pad pins are Metal2 (also the rule for d2s_slot's pins after the split).
+
+Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification/layout/strip_probe/`):
+
+- slot Metal3 and Via2 (flat) AND the strips grown by {M3_SPACE} um, and by {M3_SPACE + STRIP_MARGIN:.2f} um: {hs_chk}
+- chip-level probe, the strips inserted into a copy of slot_16: KLayout LVS {hs_lvs}; the labels' metal nets
+  {hs_same}; the strips' nets carry {hs_lab}; input pad: {hs_p0}; output pad: {hs_p1}
 
 ## Checks
 
@@ -570,6 +707,7 @@ Metal3 only.
 | ports (each reference port a layout pin) | {'ok' if r['ports']['ok'] else 'MISSING ' + str(r['ports']['missing'])} ({r['ports']['reference']} ports; joined pins {', '.join(r['ports']['joined'])}) |
 | negative LVS ({r['negative']['changed']} W doubled in the reference) | {'fails as expected' if r['negative']['fails'] else 'DID NOT FAIL'} |
 | Magic DRC / netgen | {r['magic_drc']} / {'match' if r['netgen'] else 'MISMATCH'} |
+| harness strips: slot Metal3 / Via2 within {M3_SPACE} um; probe with the strips inserted | {'none' if hs['check']['ok'] else 'PRESENT'}; {'ok' if hs['probe']['ok'] else 'FAILS'} |
 | input pad stubs over the pad pins (x 0 .. 0.24, whole height) | {', '.join(k.replace('s16_an_0_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items())} |
 
 ### Joined nets
