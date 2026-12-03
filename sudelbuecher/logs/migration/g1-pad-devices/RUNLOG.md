@@ -181,3 +181,4 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   strips at the core edge now end at 348.39; mag: box rects gone, core-pin port indices shifted (count unchanged);
   base cells, replica block, spice, verilog byte-identical; round trip identical; harness LVS (plain) MATCH, reports
   unchanged (`outputs/harness_regen/`). Pushed `aaab30c9`, reported.
+- 3 Dec 09:53 Coordinator: `aaab30c9` accepted and merged (migration `4fab7e04`, record `7d6f4632`); its rerun: lef/mag/spice/verilog identical, gds XOR 0 against the commit. Standing by.
