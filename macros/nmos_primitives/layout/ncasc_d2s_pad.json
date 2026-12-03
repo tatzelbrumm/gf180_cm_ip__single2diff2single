@@ -2,21 +2,21 @@
  "name": "ncasc_d2s_pad",
  "pins": [
   {
-   "net": "x",
+   "net": "vss",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 4.79,
+   "y": 8.25,
    "width": 0.5
   },
   {
-   "net": "x",
+   "net": "vss",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 42.78,
-   "y": 4.79,
+   "x": 56.16,
+   "y": 8.25,
    "width": 0.5
   },
   {
@@ -25,7 +25,7 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 3.89,
+   "y": 9.15,
    "width": 0.5
   },
   {
@@ -33,26 +33,8 @@
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 42.78,
-   "y": 3.89,
-   "width": 0.5
-  },
-  {
-   "net": "y",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 2.99,
-   "width": 0.5
-  },
-  {
-   "net": "y",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 42.78,
-   "y": 2.99,
+   "x": 56.16,
+   "y": 9.15,
    "width": 0.5
   },
   {
@@ -61,7 +43,7 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 2.09,
+   "y": 10.05,
    "width": 0.5
   },
   {
@@ -69,7 +51,61 @@
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 42.78,
+   "x": 56.16,
+   "y": 10.05,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 10.95,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 56.16,
+   "y": 10.95,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 56.16,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "y",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "y",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 56.16,
    "y": 2.09,
    "width": 0.5
   },
@@ -77,43 +113,115 @@
    "net": "vss",
    "layer": "Metal2",
    "side": "W",
-   "row": 0,
+   "row": 1,
    "x": 0.14,
-   "y": 13.74,
+   "y": 14.75,
    "width": 0.5
   },
   {
    "net": "vss",
    "layer": "Metal2",
    "side": "E",
-   "row": 0,
-   "x": 42.78,
-   "y": 13.74,
+   "row": 1,
+   "x": 56.16,
+   "y": 14.75,
+   "width": 0.5
+  },
+  {
+   "net": "l1",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 13.85,
+   "width": 0.5
+  },
+  {
+   "net": "l1",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 56.16,
+   "y": 13.85,
+   "width": 0.5
+  },
+  {
+   "net": "b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 12.95,
+   "width": 0.5
+  },
+  {
+   "net": "b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 56.16,
+   "y": 12.95,
    "width": 0.5
   },
   {
    "net": "vbnc",
    "layer": "Metal2",
    "side": "W",
-   "row": 0,
+   "row": 1,
    "x": 0.14,
-   "y": 14.64,
+   "y": 12.05,
    "width": 0.5
   },
   {
    "net": "vbnc",
    "layer": "Metal2",
    "side": "E",
-   "row": 0,
-   "x": 42.78,
-   "y": 14.64,
+   "row": 1,
+   "x": 56.16,
+   "y": 12.05,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 20.01,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 56.16,
+   "y": 20.01,
+   "width": 0.5
+  },
+  {
+   "net": "y",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 20.91,
+   "width": 0.5
+  },
+  {
+   "net": "y",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 56.16,
+   "y": 20.91,
    "width": 0.5
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "S",
-   "x": 21.46,
+   "x": 28.15,
    "y": 0.82,
    "width": 0.84
   },
@@ -121,8 +229,8 @@
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "N",
-   "x": 21.46,
-   "y": 15.91,
+   "x": 28.15,
+   "y": 22.18,
    "width": 0.84
   },
   {
@@ -130,145 +238,216 @@
    "layer": "Metal1 ring",
    "side": "W",
    "x": 0.82,
-   "y": 8.365,
+   "y": 11.5,
    "width": 0.84
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "E",
-   "x": 42.1,
-   "y": 8.365,
+   "x": 55.48,
+   "y": 11.5,
    "width": 0.84
   }
  ],
  "fingers": [
   {
    "row": 0,
-   "g": "vss",
+   "g": "vbnc",
    "a": "vss",
    "b": "vss",
-   "x": 3.82,
+   "x": 6.35,
+   "y": 5.62,
    "w": 7.5,
-   "l": 3.0
+   "l": 3.0,
+   "dev": "dummy"
   },
   {
    "row": 0,
    "g": "vbnc",
    "a": "x",
    "b": "l1",
-   "x": 8.14,
+   "x": 14.25,
+   "y": 5.62,
    "w": 7.5,
-   "l": 3.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "l1",
-   "b": "x",
-   "x": 11.74,
-   "w": 7.5,
-   "l": 3.0
+   "l": 3.0,
+   "dev": "CX"
   },
   {
    "row": 0,
    "g": "vbnc",
    "a": "y",
    "b": "b",
-   "x": 16.06,
+   "x": 22.15,
+   "y": 5.62,
    "w": 7.5,
-   "l": 3.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "b",
-   "b": "y",
-   "x": 19.66,
-   "w": 7.5,
-   "l": 3.0
+   "l": 3.0,
+   "dev": "CY"
   },
   {
    "row": 0,
    "g": "vbnc",
    "a": "y",
    "b": "b",
-   "x": 23.26,
+   "x": 30.05,
+   "y": 5.62,
    "w": 7.5,
-   "l": 3.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "b",
-   "b": "y",
-   "x": 26.86,
-   "w": 7.5,
-   "l": 3.0
+   "l": 3.0,
+   "dev": "CY"
   },
   {
    "row": 0,
    "g": "vbnc",
    "a": "x",
    "b": "l1",
-   "x": 31.18,
+   "x": 37.95,
+   "y": 5.62,
    "w": 7.5,
-   "l": 3.0
+   "l": 3.0,
+   "dev": "CX"
   },
   {
    "row": 0,
    "g": "vbnc",
-   "a": "l1",
-   "b": "x",
-   "x": 34.78,
-   "w": 7.5,
-   "l": 3.0
-  },
-  {
-   "row": 0,
-   "g": "vss",
    "a": "vss",
    "b": "vss",
-   "x": 39.1,
+   "x": 45.85,
+   "y": 5.62,
    "w": 7.5,
-   "l": 3.0
+   "l": 3.0,
+   "dev": "dummy"
+  },
+  {
+   "row": 1,
+   "g": "vbnc",
+   "a": "vss",
+   "b": "vss",
+   "x": 6.35,
+   "y": 17.38,
+   "w": 7.5,
+   "l": 3.0,
+   "dev": "dummy"
+  },
+  {
+   "row": 1,
+   "g": "vbnc",
+   "a": "x",
+   "b": "l1",
+   "x": 14.25,
+   "y": 17.38,
+   "w": 7.5,
+   "l": 3.0,
+   "dev": "CX"
+  },
+  {
+   "row": 1,
+   "g": "vbnc",
+   "a": "y",
+   "b": "b",
+   "x": 22.15,
+   "y": 17.38,
+   "w": 7.5,
+   "l": 3.0,
+   "dev": "CY"
+  },
+  {
+   "row": 1,
+   "g": "vbnc",
+   "a": "y",
+   "b": "b",
+   "x": 30.05,
+   "y": 17.38,
+   "w": 7.5,
+   "l": 3.0,
+   "dev": "CY"
+  },
+  {
+   "row": 1,
+   "g": "vbnc",
+   "a": "x",
+   "b": "l1",
+   "x": 37.95,
+   "y": 17.38,
+   "w": 7.5,
+   "l": 3.0,
+   "dev": "CX"
+  },
+  {
+   "row": 1,
+   "g": "vbnc",
+   "a": "vss",
+   "b": "vss",
+   "x": 45.85,
+   "y": 17.38,
+   "w": 7.5,
+   "l": 3.0,
+   "dev": "dummy"
   }
  ],
  "rows": [
   {
    "row": 0,
-   "orient": "up",
+   "orient": "up, gate vbnc",
    "comp_y": [
-    5.66,
-    13.16
+    1.8,
+    5.76
+   ],
+   "comp_x": [
+    0.76,
+    47.76
    ],
    "sd_buses": {
-    "x": 4.79,
-    "l1": 3.89,
-    "y": 2.99,
-    "b": 2.09
+    "x": 1.15,
+    "y": 0.25,
+    "vss": 6.41,
+    "l1": 7.31,
+    "b": 8.21
    },
    "gate_buses": {
-    "vss": 13.74,
-    "vbnc": 14.64
+    "vbnc": 9.11
    },
-   "length": 39.24,
+   "length": 48.52
+  },
+  {
+   "row": 1,
+   "orient": "down, gate vbnc",
+   "comp_y": [
+    13.56,
+    17.52
+   ],
    "comp_x": [
-    1.84,
-    41.08
-   ]
+    0.76,
+    47.76
+   ],
+   "sd_buses": {
+    "x": 18.17,
+    "y": 19.07,
+    "vss": 12.91,
+    "l1": 12.01,
+    "b": 11.11
+   },
+   "gate_buses": {
+    "vbnc": 10.21
+   },
+   "length": 48.52
   }
  ],
  "outline": [
-  0.0,
-  0.0,
-  42.92,
-  16.73
+  0,
+  0,
+  56.3,
+  23.0
  ],
- "width": 42.92,
- "height": 16.73,
- "area": 718.05,
- "straps": [],
+ "width": 56.3,
+ "height": 23.0,
+ "area": 1294.9,
+ "straps": [
+  "l1",
+  "b",
+  "vbnc",
+  "x",
+  "y"
+ ],
  "w": 7.5,
  "l": 3.0,
  "model": "nfet_06v0",
@@ -279,45 +458,39 @@
   "E": true,
   "W": true
  },
+ "abutment": [
+  {
+   "line": 0,
+   "gate": "vbnc",
+   "l": 3.0,
+   "islands": 6
+  },
+  {
+   "line": 1,
+   "gate": "vbnc",
+   "l": 3.0,
+   "islands": 6
+  }
+ ],
  "meta": {
-  "kind": "finger_row",
+  "kind": "gate lines",
   "pattern": [
-   "AABBBBAA"
-  ],
-  "legend": {
-   "CX": "A",
-   "CY": "B"
-  },
-  "devices": {
-   "CX": {
-    "s": "x",
-    "d": "l1",
-    "g": "vbnc"
-   },
-   "CY": {
-    "s": "y",
-    "d": "b",
-    "g": "vbnc"
-   }
-  },
-  "dummy_gate": "vbnc",
-  "end_dummies": 1
+   "*XYYX*",
+   "*XYYX*"
+  ]
  },
  "centroids": {
-  "vss vss vss": {
-   "fingers": 2,
-   "dx_um": 0.0,
-   "drow": 0.0
-  },
-  "l1 vbnc x": {
+  "CX": {
    "fingers": 4,
    "dx_um": 0.0,
-   "drow": 0.0
+   "dy_um": 0.0,
+   "drow": 0
   },
-  "b vbnc y": {
+  "CY": {
    "fingers": 4,
    "dx_um": 0.0,
-   "drow": 0.0
+   "dy_um": 0.0,
+   "drow": 0
   }
  }
 }
