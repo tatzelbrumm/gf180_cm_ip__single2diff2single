@@ -168,3 +168,4 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   check_sheets 0, m1.py identical, CACE dc_3v3 identical. Project top of claude/g2-slot (81b5281) + this pad, netlisted with
   g2-slot's rc: no duplicate subckts, all D2S subckts complete; before the fix only the input pad's unit_r2 was in the
   netlist. Pre-existing there (not ours): tap_2 / nand2_2 / nor2_2 missing in glue std_nand2_2 / std_nor2_2. 09d3670.
+- 3 Dec: owner decision to split the output pad (pad part on the 75 um gutted asig_out, d2s_slot, d2s_sys). Merged migration ffecbeec; read 98cbd21c (s2d split) and PARTITION_75UM.md (2 Dec, stopped). Sent the coordinator five points for the new proposal (equivalence with added pad devices, SA back-powering, class-AB loop halves co-located, level shifter on gated vdd_3v3, pin mapping). Waiting for the go.
