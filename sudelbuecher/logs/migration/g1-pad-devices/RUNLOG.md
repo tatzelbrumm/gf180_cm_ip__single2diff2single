@@ -182,3 +182,7 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   base cells, replica block, spice, verilog byte-identical; round trip identical; harness LVS (plain) MATCH, reports
   unchanged (`outputs/harness_regen/`). Pushed `aaab30c9`, reported.
 - 3 Dec 09:53 Coordinator: `aaab30c9` accepted and merged (migration `4fab7e04`, record `7d6f4632`); its rerun: lef/mag/spice/verilog identical, gds XOR 0 against the commit. Standing by.
+- 3 Dec 10:53 Coordinator (owner decision): label the body pins of R1..R4 in `gf180_cm_io__asig_in.sch` DVDD (the owner's
+  hand edit `e218eb73` had dropped labels l83 l86 l89 l92). Fast-forwarded locally to migration `d6938eca`, located the
+  resistors (2600, -540..-360, rot 3 flip 1) and the symbol's body pin B (-20, 0). Then the coordinator CANCELLED the task
+  (the owner fixes the sheet himself). Nothing edited, committed or pushed; remote branch stays `aaab30c9`. Standing by.

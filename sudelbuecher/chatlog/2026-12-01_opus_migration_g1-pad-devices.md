@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 10:52; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 11:54; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -7111,6 +7111,178 @@ block, spice, verilog unchanged. Magic round trip identical; LVS (plain) match, 
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[RUNLOG, outputs, chat log; push notes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; O=/home/user/sudel/sudelbuecher/logs/migration/g1-pad-devices/outputs/harness_regen; mkdir -p $O && cp $S/hv/xor_labels.txt $S/hv/lef_mag_diff.txt $S/hv/harness_lvs.txt $S/hv/make_harness_views.log $O/ && cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md <<'EOF'
+- 3 Dec 09:49 Coordinator: harness views (`harness/gf180_cm_io`, my `make_harness_views.py`) still carried the orphan
+  boxes (h-harness's finding). Fast-forwarded my branch to migration `a1e5727e`, regenerated. XOR old vs new per cell:
+  only 36/10, 3 boxes (1.305 um2) per input pad, 8 (2.934 um2) per output pad, removed; labels identical; LEF Metal2 OBS
+  strips at the core edge now end at 348.39; mag: box rects gone, core-pin port indices shifted (count unchanged);
+  base cells, replica block, spice, verilog byte-identical; round trip identical; harness LVS (plain) MATCH, reports
+  unchanged (`outputs/harness_regen/`). Pushed `aaab30c9`, reported.
+EOF
+cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md sudelbuecher/logs/migration/g1-pad-devices/outputs/harness_regen && git commit -q -m "g1-pad-devices: harness views regenerated (RUNLOG, outputs), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done
+```
+
+</details>
+
+I've regenerated the harness views without the leftover pin boxes and reported to the coordinator. Only the boxes changed, and LVS still matches. The commit is `aaab30c9` on `claude/g1-pad-devices`. Before it, I fast-forwarded my branch to `migration` `a1e5727e`.
+
+**Command**, run from `macros/gf180_cm_io`: `PDK_ROOT=/foss/pdks PDK=gf180mcuD python3 -I scripts/make_harness_views.py harness/gf180_cm_io <scratch>/rt`. It finished without errors.
+
+**What changed:** only the four pad top cells, in their `gds`, `lef` and `mag` views. The base cells, the replica block, the fill cell, `spice` and `verilog` are byte-identical to before.
+
+**GDS, compared layer by layer against the previous views:**
+
+| Pads | What differs |
+| --- | --- |
+| `asig_in`, `asig_in_w4_4` | only 36/10: 3 boxes removed (1.305 µm²) at x 5.965, 10.330, 70.860, y 348.705–349.850 |
+| `asig_out`, `asig_out_w4_4` | only 36/10: 8 boxes removed (2.934 µm²) at x 3.360, 5.965, 10.330, 11.385, 68.670, 69.400, 70.130, 70.860, y 348.795–349.760 |
+
+Each box is 0.38 µm wide, nothing was added, and the other 29 layers are unchanged. The removed areas match h-harness's figures.
+
+**Labels:** identical, 142 in each input pad and 141 in each output pad.
+
+**LEF:** only the Metal2 obstruction strips along the core edge change. They now end at y 348.39 instead of 349.85 (input) or 349.76 (output); pins are unchanged.
+
+**mag:** the 3 or 8 Metal2 rectangles are gone. The core-side pins' port numbers shift down by 3 or 8. The number of ports (60), their names and directions are unchanged.
+
+**Checks:**
+- Rewriting the GDS from the saved mag files gives an identical result for all four pads.
+- LVS of the harness views (plain extraction, as the harness runs it) matches for all four, and the stored reports are byte-identical.
+- I didn't rerun DRC, since only the pin boxes were removed.
+
+I added a note on the regeneration to `harness/README.md`. The run log, comparison outputs and chat log export are pushed to `sudel_buecher`.
+
+## Turn 24 — 2026-12-03 10:53
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Log acceptance in RUNLOG and push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cd /home/user/sudel && echo "- 3 Dec 09:53 Coordinator: \`aaab30c9\` accepted and merged (migration \`4fab7e04\`, record \`7d6f4632\`); its rerun: lef/mag/spice/verilog identical, gds XOR 0 against the commit. Standing by." >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md && git add sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md && git commit -q -m "g1-pad-devices: RUNLOG, harness view regeneration accepted
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done
+```
+
+</details>
+
+The coordinator accepted the harness-view regeneration (`aaab30c9`) and merged it into `migration` as `4fab7e04`. Its own rerun matched my commit exactly: lef, mag, spice and verilog are identical, and the four GDS files compare equal. Against the previous views only the 3 input-pad and 8 output-pad boxes differ.
+
+Nothing further was requested. I logged the acceptance in the run log on `sudel_buecher` and am standing by.
+
+## Turn 25 — 2026-12-03 11:53
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+*[Merge migration d6938eca; list sheet history and files (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git cat-file -t d6938eca && git merge --ff-only d6938eca 2>&1 | tail -1 || git merge --no-edit d6938eca 2>&1 | tail -2; git log --oneline -1 | cat; git log --oneline -3 -- macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_in.sch | cat; ls macros/gf180_cm_io/schematic/xschem/ | cat
+```
+
+</details>
+
+*[Show resistor instances and label style in the sheet (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && F=schematic/xschem/gf180_cm_io__asig_in.sch; grep -n "ppolyf\|lab_pin\|^v {\|^C {" $F | head -60; grep -c "lab_pin" $F
+```
+
+</details>
+
+*[Show the resistor block of the sheet (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=schematic/xschem/gf180_cm_io__asig_in.sch; grep -n "ppolyf\|diode\|name=R\|name=D" $F | head; L=$(grep -n "ppolyf" $F | head -1 | cut -d: -f1); sed -n "$((L-2)),$((L+40))p" $F; grep -n "^N " $F | head -5; grep -c "^N " $F; grep -n "lab_pin" $F | tail -12
+```
+
+</details>
+
+The body labels `l83`, `l86`, `l89` and `l92` are missing from the numbering, so the hand edit most likely removed them. Comparing with the original sheet from `92bbe8d6`:
+
+*[Compare resistor block with the original sheet (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=schematic/xschem/gf180_cm_io__asig_in.sch; git show 92bbe8d6:macros/gf180_cm_io/$F | grep -n "name=R[1-4]$\|name=l8[1-9]\|name=l9[0-2]\|ppolyf_u.sym" | cat; echo ---; git show e218eb73 --stat | cat; git diff 92bbe8d6 e218eb73 -- $F | grep "^[-+]C {devices/lab_pin\|^[-+]C {symbols/ppolyf\|^[-+]N 2[5-6]" | head -20; grep -n "^N 2[4-7][0-9][0-9] -[3-5][0-9][0-9]" $F | head
+```
+
+</details>
+
+*[Read ppolyf_u symbol pins and original body wiring (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/ppolyf_u.sym | grep -n "^B 5\|^K\|^T\|^L" | head -20; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && git show 92bbe8d6:macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_in.sch | grep -n "^N 2[2-9][0-9] 150\|^N 2[2-9][0-9] [0-9]* 2[2-9][0-9] 150\|^N .* 150 .*" | head
+```
+
+</details>
+
+*[Confirm no sheet edit and nothing pushed (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | cat; git log --oneline -1 | cat; git rev-parse origin/claude/g1-pad-devices | cut -c1-8; git diff --stat HEAD -- macros/gf180_cm_io/schematic | cat
 ```
 
 </details>
