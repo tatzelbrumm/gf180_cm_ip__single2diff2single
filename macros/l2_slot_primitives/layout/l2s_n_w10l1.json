@@ -1,0 +1,52 @@
+{
+ "cell": "l2s_n_w10l1",
+ "size": [
+  3.5,
+  12.68
+ ],
+ "pins": [
+  {
+   "name": "s",
+   "layer": "m2",
+   "x": 0.99,
+   "y": 6.49,
+   "edge": "W"
+  },
+  {
+   "name": "d",
+   "layer": "m2",
+   "x": 2.51,
+   "y": 6.49,
+   "edge": "E"
+  },
+  {
+   "name": "g",
+   "layer": "m2",
+   "x": 1.75,
+   "y": 11.99,
+   "edge": "N"
+  },
+  {
+   "name": "vss",
+   "layer": "m1",
+   "x": 1.75,
+   "y": 0.79,
+   "edge": "-"
+  }
+ ],
+ "devices": [
+  [
+   "M0",
+   "d",
+   "g",
+   "s",
+   "vss",
+   "nfet_06v0",
+   10.0,
+   1.0,
+   1
+  ]
+ ],
+ "before": null,
+ "kind": "simple transistor"
+}

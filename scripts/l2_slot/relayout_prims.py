@@ -49,7 +49,7 @@ def libs():
 PALETTE = [((21, 0), "#4060ff", 1, True), ((0, 0), "#808080", 1, True), ((22, 0), "#00a000", 5, False),
            ((30, 0), "#ff6060", 0, False), ((34, 0), "#2050ff", 9, False), ((36, 0), "#c000c0", 13, False),
            ((35, 0), "#202020", 0, False), ((33, 0), "#000000", 0, False), ((34, 10), "#0000a0", 0, False),
-           ((36, 10), "#800080", 0, False)]
+           ((36, 10), "#800080", 0, False), ((63, 63), "#000000", 0, False)]
 
 
 def draw(gds, png, box=None, width=1800):
@@ -435,8 +435,92 @@ def bg_nsmall_slot():
     return check_and_render("bg_nsmall_slot", ("g", "en_b"), zoom=[0.3, 0.0, size[0] - 0.3, 3.6])
 
 
+# generic simple transistors for the cells broken up at stretto level (owner: oa_nsmall_slot "break up into simple
+# transistors", pmos_slot_switches "break up at stretto level"); pins d (E), s (W), g (N), bulk on the tap strip
+GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_n_w0p5l2": ("n", 0.5, 2.0),
+           "l2s_p_w4l1": ("p", 4.0, 1.0), "l2s_p_w1l1": ("p", 1.0, 1.0)}
+GROUPS = {
+    "oa_nsmall_slot": ("n", [("MC10", "l2s_n_w10l1"), ("MS2", "l2s_n_w10l1"), ("SKS", "l2s_n_w1l1"),
+                             ("MS3", "l2s_n_w0p5l2")], [14.58, 19.23]),
+    "pmos_slot_switches": ("p", [("PS0", "l2s_p_w4l1"), ("PS1", "l2s_p_w4l1"), ("PS2", "l2s_p_w4l1"),
+                                 ("SVPG", "l2s_p_w1l1"), ("SPG", "l2s_p_w1l1"), ("TSP", "l2s_p_w1l1"),
+                                 ("SPU", "l2s_p_w1l1")], [24.70, 9.32]),
+}
+
+
+def generic(cell):
+    pol, w, l = GENERIC[cell]
+    bulk = "vss" if pol == "n" else "vdd"
+    return build_simple(cell, pol, w, l, "d", "g", "s", bulk, ["d", "g", "s", bulk], ("g", "d"), None, name="M0")
+
+
+def group_preview(group):
+    """Preview of a broken-up cell's devices as simple transistors side by side, abutting outlines, bottom-aligned;
+    their tap strips joined into one (and, for PMOS, one n-well), as the block would share them at stretto. Device
+    names as text on 63/63 (no pins). Not a primitive (rule 3: the block places the devices): checked by KLayout DRC
+    only, the devices themselves by their generic cells' checks."""
+    import klayout.db as kdb
+    pol, items, before = GROUPS[group]
+    D = draw_lib()
+    R = D.R
+    ly = kdb.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell(group + "_preview")
+    cells, x = {}, 0.0
+    boxes = []
+    for (dev, gc) in items:
+        if gc not in cells:
+            src = kdb.Layout()
+            src.read(os.path.join(OUT, "layout", gc + ".gds"))
+            c = ly.create_cell(gc)
+            c.copy_tree(src.top_cell())
+            cells[gc] = c
+        c = cells[gc]
+        bb = c.dbbox()
+        top.insert(kdb.DCellInstArray(c.cell_index(), kdb.DTrans(x - bb.left, -bb.bottom)))
+        boxes.append((dev, x, bb.width(), bb.height()))
+        x += bb.width()
+    g = D.Geo(ly, top)
+    m = 0.45 if pol == "n" else 0.85
+    yt = m + (R["imp_enc"] if pol == "n" else R["nw_enc_n"])   # the cells' tap strip: bbox bottom is its implant / well edge
+    x1, x2 = m + 0.2, x - m - 0.2
+    g.box("comp", x1, yt, x2, yt + R["ring_w"])
+    g.box("m1", x1, yt, x2, yt + R["ring_w"])
+    ie = R["imp_enc"]
+    g.box("pplus" if pol == "n" else "nplus", x1 - ie, yt - ie, x2 + ie, yt + R["ring_w"] + ie)
+    tl = ly.layer(63, 63)
+    for (dev, x0, w, h) in boxes:
+        top.shapes(tl).insert(kdb.DText(dev, kdb.DTrans(x0 + w / 2, h + 0.4)))
+    top.flatten(True)
+    if pol == "p":         # one n-well over the row: the cells' wells and the gaps between them
+        nwr = kdb.Region(top.shapes(ly.layer(21, 0)))
+        bb = nwr.bbox()
+        lo = min(p.bbox().top for p in nwr.each())
+        top.shapes(ly.layer(21, 0)).insert(kdb.Box(bb.left, bb.bottom, bb.right, lo))
+    gds = os.path.join(OUT, "layout", group + "_preview.gds")
+    ly.write(gds)
+    _, _, _, l1_checks, _ = libs()
+    vd = os.path.join(OUT, "verification", group + "_preview")
+    shutil.rmtree(vd, ignore_errors=True)
+    n, per, rep = l1_checks.drc(gds, group + "_preview", os.path.join(vd, "drc"))
+    img = os.path.join(OUT, "render")
+    draw(gds, os.path.join(img, group + "_preview.png"))
+    span = min(x, 14.0)
+    draw(gds, os.path.join(img, group + "_preview_zoom.png"), [0.0, 0.0, span, max(b[3] for b in boxes) + 1.0])
+    w_all, h_all = round(x, 2), round(max(b[3] for b in boxes), 2)
+    res = dict(cell=group + "_preview", drc=n, drc_per=per, drc_report=os.path.relpath(rep, ROOT), size=[w_all, h_all],
+               before=before, devices=items)
+    os.makedirs(vd, exist_ok=True)
+    with open(os.path.join(vd, "RESULTS.json"), "w") as f:
+        json.dump(res, f, indent=1)
+    print(f"{group}_preview: KLayout DRC {n} {per or ''}; {w_all} x {h_all} um (cell was {before})", flush=True)
+    return res
+
+
 CELLS = {"l2s_su_oa": l2s_su_oa, "nsw_rb_slot": nsw_rb_slot, "l2s_tgp": l2s_tgp, "l2s_tsn": l2s_tsn,
          "bg_nsmall_slot": bg_nsmall_slot}
+CELLS.update({c: (lambda c=c: generic(c)) for c in GENERIC})
+CELLS.update({g + "_preview": (lambda g=g: group_preview(g)) for g in GROUPS})
 
 if __name__ == "__main__":
     args = sys.argv[1:]
