@@ -277,6 +277,26 @@ def main():
     return 1 if r["failed"] else 0
 
 
+def fill_notches(ly, top, layers=((34, 0), (36, 0), (42, 0)), half=0.135):
+    """Notches inside one metal polygon (a router pad or wire beside a cell's pin stub of the same net, e.g. 0.13 um
+    wide): closing by `half` per side (gaps below 2 * half = 0.27 um), and a filled piece is kept only if it touches
+    exactly one polygon, so that two polygons (two nets) are never joined. Returns {layer: pieces filled}."""
+    out = {}
+    h = int(round(half / ly.dbu))
+    for l, d in layers:
+        li = ly.layer(l, d)
+        reg = kdb.Region(top.shapes(li)).merged()
+        added = (reg.sized(h).sized(-h) - reg).merged()
+        n = 0
+        for piece in added.each():
+            pr = kdb.Region(piece)
+            if reg.interacting(pr).count() == 1:
+                top.shapes(li).insert(piece)
+                n += 1
+        out[f"{l}/{d}"] = n
+    return out
+
+
 def finish(raw, out, r):
     """Flatten into the top cell: primitives' labels removed, pin cells' labels kept; one 0/0 box."""
     ly = kdb.Layout()
@@ -290,13 +310,14 @@ def finish(raw, out, r):
             for s in list(sh.each(kdb.Shapes.STexts)):
                 sh.erase(s)
     top.flatten(-1, True)
+    fills = fill_notches(ly, top)
     lb = ly.layer(0, 0)
     top.shapes(lb).clear()
     top.shapes(lb).insert(kdb.DBox(0, 0, *BOX))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     ly.write(out)
     m3 = kdb.Region(top.shapes(ly.layer(42, 0))).merged()
-    print(f"wrote {out}; failed {r['failed']}; Metal3 shapes {m3.count()}; west pins {WEST}; vref clear at y {VREF_Y}; "
+    print(f"wrote {out}; failed {r['failed']}; notch fills {fills}; Metal3 shapes {m3.count()}; west pins {WEST}; vref clear at y {VREF_Y}; "
           f"south pins {SOUTH}")
 
 
