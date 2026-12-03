@@ -25,7 +25,16 @@ macros, then lay it out. Schematic is master (COMMON_RULES section 2).
    per drawn macro, the matched groups (mirrors, pairs, cascodes, switches, dummies) with W, L, nf, m and the
    matching or abutment each needs; for each group the existing cell in `macros/nmos_primitives` or
    `macros/l1_pmos_primitives` that fits, or "new cell needed" with its parameters.
-5. Push `docs/migration/l2-slot/S16_CORE_PARTITION.md` on `claude/l2-slot`, report to the coordinator.
+5. Primitive-to-schematic map (owner, 2026-12-03), human readable, for every sheet under `slot_16.sch`
+   (oa_core_pd, bg_core_pd, bias_dist_pd, pad_ref_rb and its sub-sheets, s16_ctrl, s16_ls5, s16_mode):
+   - table per primitive cell: cell name, library folder, sheet file, instance names, xschem position (x, y of
+     each instance), finger/row index inside the primitive;
+   - one image per sheet (`render/<sheet>_prims.svg` and `.png`, from xschem's own export) with every MOSFET
+     instance boxed and labelled with its primitive cell; primitive devices with no instance on the sheet
+     (dummies) listed under the image;
+   - netlist the sheets once more and state 0 mismatches, so the map refers to the sheets as they are on
+     `migration` (owner hand edits included).
+6. Push `docs/migration/l2-slot/S16_CORE_PARTITION.md` on `claude/l2-slot`, report to the coordinator.
 
 Dummies or devices the layout needs that are not in a sheet: list them for the owner; do not edit the sheets.
 
