@@ -1,0 +1,4 @@
+{
+ "comment": "Slot circuit blocks placed into slot_16 by scripts/harness/build_handoff.py --blocks. Empty until l2-slot delivers. Entry: {name, gds, cell, x, y, rot, mirror, role: circuit|shield|capacitor}; x, y in slot_16 um.",
+ "blocks": []
+}
