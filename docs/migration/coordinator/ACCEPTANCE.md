@@ -1029,3 +1029,65 @@ Clean worktree @ eeca35f8 and @ eeca35f8 merged with migration 578b493d (XPDH at
 - Noted for the owner: after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch holds the output pad enabled
   (vout 1.103 V = vcm, I(vdd_5v0) 124 uA); the sequencing rule excludes this state.
 **ACCEPTED**, merged 0d3c2188.
+
+## g2-output-pad f4c3f46e (enable / disable transients, option (c)), 2026-12-03 14:55 UTC
+
+Branch since 3165a258: G7 commits 26c2adcb / d4d46a8d / 43122820 (pushed 14:09-14:20, before the owner's reversal
+reached the session), reverted in 4c951041; `git diff 3165a258 4c951041 -- macros/gf180mcu_IOPadDiff2Single` empty.
+Net change against migration: `scripts/sim_enable_split.py` and `verification/sim/results/enable_split.md` only.
+Clean worktree @ f4c3f46e: `python3 scripts/sim_enable_split.py -j 4` -> enable_split.md byte-identical, 72 runs,
+0 without result. Split (one net per core-edge signal) vs unsplit, tt/ff/ss x -40/27/125 C x 3.0/5.5 V:
+enable t_settle <= 1.36 / 1.40 us (limit 5), pad - vref +1.8 / -201.1 vs +150.8 / -253.6 mV (limit +-400; XPS removes the
+positive overshoot); disable t_settle <= 0.19 us, +3.2 / -2.9 mV. XPS charge sharing: a and ag both at DVDD before the
+edge, no step. Solver: retries with itl1 = itl2 = 500, and one run (split, ff 125 C 5.5 V, disable) with 1 fF per node
+(floating XPDH mid node pdh), marked in the table.
+**ACCEPTED**, merged 6325b3d8.
+
+## g1-test-decks 9a1f520c (output-pad deck on d2s_sys, option (c), vs unsplit), 2026-12-03 15:00 UTC
+
+Report `docs/migration/g1-test-decks/D2S_SYS_DECK.md`. 19 groups (not tran / thd / enable_*, run on linc by g2-output-pad):
+d2s_sys 97 pass / 2 fail / 0 error / 15 skip; unsplit reference 98 / 1 / 0 / 15. Clean worktree @ 9a1f520c,
+`run_deck.py ...IOPadDiff2Single.yaml --model design --tag cocheck -j 4 -p ac_params`: all 10 ac rows identical to the
+committed `results/design_d2ssys/summary.md`, including the **new Fail** Zout_1k 10.305 Ohm (limit 10; unsplit 9.313) at
+ff MOS / ss R / 125 C / 3.0 V. Other Fail: mm offset (known deviation, both models). Accepted as a correct run of the
+deck; the Zout_1k Fail is **open**: g2-output-pad proves the cause (XPS / XPDH) and sizes XPS; no limit change.
+**ACCEPTED (deck and results)**, merged df6c8650.
+
+## g2-output-pad 87f2970d (XPS 40u / 0.7u nf 5; Zout investigation; delta-T), 2026-12-03 15:25 UTC
+
+Cause of g1-test-decks' Zout_1k Fail (10.305 Ohm at ff / ss R / 125 C / 3.0 V): XPS on-resistance (XPS -> 1 Ohm gives
+9.314 = unsplit 9.313; XPDH removed: no effect). XPS widened to 40u nf 5 (smallest width within unsplit + 0.2 Ohm at all
+180 ac conditions: max 9.514, worst +0.180 Ohm vs unsplit; l2-output-pad: fits in d2s_pps up to 64 um, nothing moved).
+Clean worktree @ d47d3fab / 87f2970d, in `macros/gf180mcu_IOPadDiff2Single`:
+- `check_sheets.py` 0 / `--unsplit` 0; `check_split.py --sheet` 101 1:1 + 5 ADDED, TOTAL MISMATCHES 0.
+- `sim_split.py`, `sim_enable_split.py -j 4` (72 runs, 0 without result) and `sim_deltat.py -j 4`: split_gabs.md,
+  enable_split.md and deltat_split.md byte-identical to the committed files.
+- `sim_zout_split.py run131 unsplit split xps_r1`: 9.313 / 9.493 / 9.314 Ohm, rows identical to zout_xps.md. The 180-
+  condition sweep was not rerun here; g1-test-decks' d2s_sys deck rerun is the independent check.
+- Delta-T (pad - slot -20 .. +40 K, 3.0 / 5.5 V): gain unchanged, offset within 0.02 mV of isothermal, PM -0.4 .. +0.2 deg,
+  BW 2.00 MHz, I_Q shifts within the method's uncertainty.
+**ACCEPTED**, merged 94c63917.
+
+## g1-test-decks d5973f80 (d2s_sys deck rerun with XPS 40u nf 5), 2026-12-03 16:25 UTC
+
+Same 19 groups as 9a1f520c, netlist with XPS w=40u nf=5: d2s_sys 98 pass / 1 fail / 0 error / 15 skip = unsplit's counts.
+Zout_1k Pass, max 9.514 Ohm (unsplit 9.419; XPS 8u 10.305). Only Fail: mm offset (known deviation), -24.222 / +21.148 mV.
+Largest moves vs unsplit, all Pass: peaking 10..300 pF max 2.885 -> 3.039 dB (limit 4), Zout_1M max 201.8 -> 210.7 Ohm
+(limit 300), PSRR 100 kHz min 29.35 -> 28.69 dB (limit 25), CMRR 1 kHz min 88.86 -> 87.59 dB, ring current 5 V max
+353.2 -> 363.5 uA. Clean worktree @ d5973f80, `run_deck.py ...IOPadDiff2Single.yaml --model design --tag cocheck -j 4
+-p ac_params ac_load_params`: all 13 rows identical to the committed results/design_d2ssys/summary.md.
+Closes the Zout_1k Fail of 9a1f520c. **ACCEPTED**, merged 22400431.
+
+## l2-output-pad 087b23cf (output pad split option (c): 75 um pad part + d2s_slot layouts), 2026-12-03 16:30 UTC
+
+Layouts in `macros/gf180mcu_IOPadDiff2Single/layout/klayout/`: `gf180mcu_IOPadDiff2Single.gds.gz` (pad part on the 75 um
+asig_out, XPS in d2s_pps 5 x 8 um, pins en_hvd vfb vabp a vcn2 b vabn at pad x 26..56) and `d2s_slot.gds.gz` (155 x 135,
+flat, Metal1-3; same file since 61ae4656). The 155 um layout stays in history (cfefa3e2).
+- Clean worktree @ 61ae4656, `L2SLOT=<l2-slot 28626503> bash scripts/l2_output_pad/check_split.sh` (with rebuild): all
+  checks as below; rebuilt GDS vs committed: XOR 0 for both (bytes differ only in the GDS / gzip timestamps).
+- Clean worktree @ 087b23cf, same command with `--no-build` (40u sheet): KLayout DRC pad DCF.1a / PL.8 only, d2s_slot fill /
+  density only (DCF.1a/b, M1.4, M2.4, M4.4, M5.4, MT.3); antenna 0 / 0; Magic DRC only the pre-existing CO.4 x16 (PDK diode
+  PCell in d2s_dio) and CO.1 x15 (l1 cell pmos_d2s_loads), both also in the accepted 155 um layout; LVS structural MATCH;
+  LVS vs g2-output-pad's netlists pad / slot / d2s_sys "Circuits match uniquely"; LU pad LU.3 7.16 / LU.4 3.68 um, slot
+  12.78 / 9.53 um, LU.7 ok; p3d2s PASS. Working tree after the run: only absolute paths in two magic_drc.tcl and p3d2s.json.
+**ACCEPTED**, merged 4d4a3708. Next: l2-slot places d2s_slot and reroutes slot_16; h-harness views (c8ec260) and package.

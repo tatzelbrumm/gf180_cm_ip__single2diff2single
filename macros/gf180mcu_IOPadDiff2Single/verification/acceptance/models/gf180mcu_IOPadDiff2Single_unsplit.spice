@@ -1,0 +1,10 @@
+* UNSPLIT reference of the output pad (g1-test-decks, 2026-12-03), for comparing the d2s_sys design run with the
+* netlist before the split (coordinator: "the netlist reference is netlist/source/unsplit/"). The reference set of
+* g2-output-pad's scripts/check_split.py (units, bias_tree_pd, d2s_mpdda_pd, unsplit/gf180mcu_IOPadDiff2Single) plus the
+* two leaf cells the drawn sheets bring in (pad cell gf180_cm_io__asig_out, std_inv_2 with its standard cells).
+*@include macros/gf180mcu_IOPadDiff2Single/netlist/source/units.spice
+*@include macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice
+*@include macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_mpdda_pd.spice
+*@include macros/gf180mcu_IOPadDiff2Single/netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice
+*@include macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
+*@include macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice
