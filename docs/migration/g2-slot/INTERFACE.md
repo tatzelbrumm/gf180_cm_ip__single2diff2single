@@ -94,6 +94,16 @@ devices of an unpowered driver, between 0 and about one diode drop). Therefore:
 
 Pads enabled while the slot is off cannot happen by this rule (`en_3v3` is low).
 
+**Power sequencing of the slot (decided, owner 2026-12-03 11:35 UTC; no keepers on the 5 V latches `s16_ls5`):**
+- switch on: `enable` = 0; slot `vdd_3v3` (register 0x51 bit 2) on **before** slot `vdd_5v0` (bit 1); then `enable` = 1;
+- switch off: `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
+
+The rows "slot 3.3 V off (5 V on)" above hold only when that state is reached by this rule. Not covered: the order of
+bits 1 / 2 at chip reset, and software faults that turn `vdd_3v3` off while `vdd_5v0` stays on. Then the latches keep
+their last state or drift (held by leakage only): after a `vdd_3v3` loss while enabled the slot stays on (`vcm` / `vref`
+driven onto the pads' nets; in `mon` mode also `analog_bus0` / `1`), and `vdd_5v0` can draw **up to 4.1 mA at -40 C**
+through cross-conducting inverters (`SUMMARY.md` section 8).
+
 ## 4. Harness pins used by the slot [A] (as IHP slot 7, plus the reference select)
 
 | Harness pin | Use | Level |
