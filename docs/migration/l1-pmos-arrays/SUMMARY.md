@@ -104,7 +104,9 @@ These are properties of the circuits; a layout primitive does not change them ex
 
   LU.3 does not apply (no NMOS). The mirror misses the LU.7 guideline (a guideline, not a rule): 190 more tap contacts
   would reach 3 %, e.g. a second contact row on one long side of its ring (+245 contacts, 3.2 %, +0.50 um height).
-  Not changed: left to the owner / coordinator, since it widens the ring the owner's note wants single.
+  **Decision (coordinator, owner rule migration 7d7948c7, compactness first outside the pads): no second contact
+  row; `l2-slot`'s block-level `lu_check` decides with the shared taps. `pmos_oa_mirror` v2 accepted as is.** Both
+  cells are routed in Metal1 and Metal2 only (no Metal3).
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.
