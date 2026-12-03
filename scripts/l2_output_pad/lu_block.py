@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
-"""Latch-up check of the output pad block with the rules of scripts/l2_slot/lu_check.py (claude/l2-slot bf1f9e2e,
+"""Latch-up check of the output pad block with the rules of scripts/l2_slot/lu_check.py (as on migration: l2-slot
+1e76e21b, Latchup_MK diffusion excluded;
 GF180MCU design manual 14.3.1: LU.3 / LU.4 <= 15 um for MV devices, LU.7 >= 3 % guideline), in three views:
   block       the whole top cell, flattened (pad cell included)
   pad         the gutted pad cell alone (its own devices, as delivered in the PDK pad, unchanged by this session)
@@ -46,6 +47,8 @@ def where(ly, top, kind):
     reg = lambda ln: L.region(ly, top, ln)  # noqa: E731
     comp, nw, poly = reg(L.COMP), reg(L.NWELL), reg(L.POLY2)
     pp, npl, cont, dnw = reg(L.PPLUS), reg(L.NPLUS), reg(L.CONT), reg(L.DNWELL)
+    if not getattr(L, "WITH_MK", True) and hasattr(L, "LATCHUP_MK"):
+        comp = comp - reg(L.LATCHUP_MK)        # as lu_check (1e76e21b): Latchup_MK diffusion is under IO.1-IO.4
     diff, gate = comp - poly, comp & poly
     if kind == "LU.3":
         src = ((comp & npl) - nw - dnw) - gate
@@ -76,7 +79,13 @@ def run(path, topname):
             i.cell.flatten(True)
     views = [("block", lambda i: True), ("pad", lambda i: i.cell.name == padname),
              ("amplifier", lambda i: i.cell.name != padname)]
-    print("| view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS |\n| --- | --- | --- | --- | --- |")
+    if hasattr(L, "LATCHUP_MK"):
+        print("Diffusion under Latchup_MK (137/5: the pad's output devices, ESD diodes) is left out of LU.3 / LU.4 / LU.7 "
+              "(lu_check.py 1e76e21b: I/O latch-up rules IO.1-IO.4, not checked here); its COMP area is the last column.\n")
+        print("| view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS | COMP under Latchup_MK (um2) |\n"
+              "| --- | --- | --- | --- | --- | --- |")
+    else:
+        print("| view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS |\n| --- | --- | --- | --- | --- |")
     far = {}
     for tag, keep in views:
         vl, vc = view(ly, top, keep)
@@ -89,8 +98,13 @@ def run(path, topname):
         tmp = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"lu_block_{tag}.gds")
         vl.write(tmp)
         name, lu3, lu4, r7n, r7p = L.check(tmp)
-        print(f"| {tag} | {L.fmt_d(lu3)} | {L.fmt_d(lu4)} | {L.fmt_r(r7n)} | {L.fmt_r(r7p)} |")
         rl = kdb.Layout(); rl.read(tmp)
+        mk = ""
+        if hasattr(L, "LATCHUP_MK"):
+            rt = rl.top_cell()
+            a = (L.region(rl, rt, L.COMP) & L.region(rl, rt, L.LATCHUP_MK)).area() * rl.dbu * rl.dbu
+            mk = f" | {a:.0f}"
+        print(f"| {tag} | {L.fmt_d(lu3)} | {L.fmt_d(lu4)} | {L.fmt_r(r7n)} | {L.fmt_r(r7p)}{mk} |")
         far[tag] = {k: where(rl, rl.top_cell(), k) for k in ("LU.3", "LU.4")}
     print()
     for tag in ("block", "pad", "amplifier"):

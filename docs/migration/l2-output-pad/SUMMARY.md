@@ -15,7 +15,7 @@ reference vs `migration`'s schematic match; latch-up of the amplifier part withi
 
 Primitives pinned: **l1-nmos-arrays `20604d0c`** (accepted, merged on `migration` 6b5bf901; files in
 `macros/nmos_primitives/` and the generator `scripts/primitives/nmos/` exactly as on `migration`), PMOS / passive
-cells unchanged; `scripts/l2_slot/lu_check.py` from `claude/l2-slot` `bf1f9e2e`. Schematic: `migration` 6b5bf901 and
+cells unchanged; `scripts/l2_slot/lu_check.py` as on `migration` (l2-slot `1e76e21b`; first run with `bf1f9e2e`). Schematic: `migration` 6b5bf901 and
 later (g2-output-pad ae7d3e20: level shifter inputs swapped, output `en_b`, `en_hv` by XIEP / XIEN 8 / 4 um nf 4;
 09d36700: `unit_r2` renamed `d2s_unit_r2`).
 
@@ -53,7 +53,7 @@ What changed in the layout (`BACKANNOTATION.md` items 1, 8, 12, 15, 16):
 | Connectivity (KLayout, whole stack) | `conn_check.py` (in `check_all.sh`) | `check_all.log` (on `sudel_buecher`, `logs/migration/l2-output-pad/`) | **pass**: 49 nets, 333 terminals, no open, no short |
 | LVS, Magic + netgen, layout vs structural reference | `lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | **pass**: "Circuits match uniquely" |
 | Structural reference vs `migration`'s schematic | `python3 scripts/l2_output_pad/lvs_equiv.py` | `lvs/equiv/equiv.lvs.out` | **pass**: "Circuits match uniquely", 97 devices, 55 nets, no property errors, no overlay (the source carries the level shifter itself) |
-| Latch-up (GF180MCU 14.3.1, `lu_check.py` bf1f9e2e rules) | `python3 scripts/l2_output_pad/lu_block.py <gds> gf180mcu_IOPadDiff2Single` | `lu_block.txt` | amplifier part: **LU.3 12.78 um, LU.4 9.53 um (<= 15), LU.7 9.1 % / 5.9 % (>= 3 %)**; the block's maxima 20.55 / 28.09 um lie in the pad cell's own output driver (x 21 ... 54, y 84 ... 183: PDK I/O structure, unchanged, I/O latch-up rules apply there) |
+| Latch-up (GF180MCU 14.3.1; `scripts/l2_slot/lu_check.py` as on `migration`, l2-slot 1e76e21b: diffusion under Latchup_MK 137/5 falls under IO.1-IO.4 and is left out) | `python3 scripts/l2_output_pad/lu_block.py <gds> gf180mcu_IOPadDiff2Single` | `lu_block.txt` | **pass**: whole block LU.3 12.78 um, LU.4 9.53 um (<= 15), LU.7 40.6 % / 23.3 %; amplifier part 12.78 / 9.53 um, 9.1 % / 5.9 % (>= 3 %); 4851 um2 of COMP under Latchup_MK (the pad's output driver and ESD diodes: I/O rules IO.1-IO.4, not checked here). With l2-slot's earlier bf1f9e2e (Latchup_MK counted) the block maxima were 20.55 / 28.09 um, all in the pad's driver |
 | Contacts of the kept ESD blocks | `python3 scripts/l2_output_pad/esd_contacts.py` | `results/esd_contacts.txt` | **pass**: 16500, XOR 0 |
 | PDK cells unchanged | `pdk_cells_check.py <gds>` | `pdk_cells_check.txt` | **PDK_CELLS SAME** |
 | Edge / abutment (fork `wide-custom-pads-cm` ba94c12) | `python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 <gds> gf180mcu_IOPadDiff2Single` | `pad_edge_check.txt` | **EDGE_SUMMARY ok**, 2 warnings (as before) |
