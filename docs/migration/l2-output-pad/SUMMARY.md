@@ -5,9 +5,77 @@ Session `l2-output-pad`, branch `claude/l2-output-pad`, 2026-12-02. Task: `docs/
 `macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` (one top cell
 `gf180mcu_IOPadDiff2Single`, pad-local um, abutment box x -40 ... 115, y 0 ... 350), built by
 `scripts/l2_output_pad/build_wide.py`; integration primitives in `layout/klayout/prims/`; `layout/gds/` is empty.
-**Status: finalized pad cell (ring-widened wide pad, one top cell, one PR boundary, fork edge check ok); schematic of
-`migration` (incl. `en_delay`) laid out; routed; DRC clean except the die coverage rules; LVS match (Magic + netgen);
-extracted and simulated at typical; I_Q equals the schematic's.**
+**Status (2026-12-03): rebuilt with the accepted single-ring NMOS primitives and the level-shifter polarity of
+g2-output-pad ae7d3e20; routed; KLayout DRC clean except the die coverage rules; Magic/netgen LVS match; structural
+reference vs `migration`'s schematic match; latch-up of the amplifier part within LU.3 / LU.4; renders in
+`macros/gf180mcu_IOPadDiff2Single/render/`.** Extraction and the decks on the extracted netlist rerun on the rebuild
+(dd26b72b, 2026-12-03): fail-safe, typical, stress and I_Q give the 2026-12-02 values (section "three first criteria"
+and the PEX rows below hold for both builds; differences listed in the rebuild section).
+
+**Split proposal (2026-12-03, owner: "for now, split the output pad"):** `PARTITION_75UM.md`, revision 2.
+- Proposed per the coordinator's rulings: cut G7. The pad part is the output stage, the Miller capacitors with their
+  2 kOhm stages, and SA / SB, on the standard 75 um `gf180_cm_io__asig_out`. No added devices.
+- 7 crossing nets: `en_hvd en_bd vfb dabp a dabn b`.
+- `d2s_slot` (about 15260 um2 of cells) in a 155 x 135 um box at slot (4.2, 2).
+- Fail-safe with the slot's 5 V off holds only under the rule "slot 5 V on whenever the ring is up". Simulated without
+  it, the disabled pad passes up to 5.4 mA. Option (c), G+AB with 5 added devices, holds without the rule.
+- Simulated by `scripts/l2_output_pad/sim_split_cut.py` → `results/split_cut_tt.txt`.
+- No layout yet: it waits for the coordinator's go.
+
+## Rebuild 2026-12-03: single-ring NMOS primitives, level-shifter polarity
+
+Primitives pinned: **l1-nmos-arrays `20604d0c`** (accepted, merged on `migration` 6b5bf901; files in
+`macros/nmos_primitives/` and the generator `scripts/primitives/nmos/` exactly as on `migration`), PMOS / passive
+cells unchanged; `scripts/l2_slot/lu_check.py` as on `migration` (l2-slot `1e76e21b`; first run with `bf1f9e2e`). Schematic: `migration` 6b5bf901 and
+later (g2-output-pad ae7d3e20: level shifter inputs swapped, output `en_b`, `en_hv` by XIEP / XIEN 8 / 4 um nf 4;
+09d36700: `unit_r2` renamed `d2s_unit_r2`).
+
+What changed in the layout (`BACKANNOTATION.md` items 1, 8, 12, 15, 16):
+- `nab_d2s_pad` is now one row, 32.54 x 12.44 um, its Metal2 buses at 0.66 um pitch, finer than the router's grid, and
+  it fills the room between the pad's Metal2 strap and the PAD strap. Hand escapes at its east end
+  (`build_wide.prewire_nab`): Via1 in the bus ends, Metal1 under the PAD strap into a channel at x 38.8 ... 46,
+  opened by moving `Xtubs`, `Xpsw`, `Xnsb` right by whole router grid steps. In that channel:
+  - `a` drops onto the a bus;
+  - `b` and `dabn` run back under the cell to the gate stubs ng0 / ng1 and the replica leg ng2 / ng3;
+  - `vabn` goes straight to a Metal3 crossing at y 229.5;
+  - `vcn2`, `l2`, `l1` and `b` end in pads on the router grid.
+- Other single-ring cells re-placed as they are (`nsink_d2s_pad` 58.46 x 24.91, `nmirror_tree_pad` 59.24 x 27.16).
+  The derived cells were regenerated; all are XOR 0 except `d2s_nmisc2`, which is now `d2s_nmisc3`.
+- Level shifter in the new polarity:
+  - `d2s_lsn` with its inputs swapped;
+  - `d2s_lsp2` = `d2s_lsp` plus XIEP as a third row;
+  - XIEN as 4 x 1 um in `d2s_nmisc3`;
+  - `d2s_psw3` without IEP.
+- Crossings: `en_b` at y 309.5, into `d2s_edp` from above; `en_hv` no longer crosses.
+- Strip EH reordered: `d2s_nmisc3` above the mirror tree, under the shifter.
+- Router inputs:
+  - a Metal3 crossing's taps are one terminal (before, the router also joined them on Metal1 / Metal2 through the
+    crossing windows);
+  - supply drops land on wire-width pads;
+  - redundant same-net cuts closer than the via spacing are removed;
+  - same-net gaps below the spacing rule are filled on the 5 nm grid.
+
+| Check (rebuild 2026-12-03) | Command | Output file | Result |
+|---|---|---|---|
+| Size | the GDS | `layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` | unchanged: top cell `gf180mcu_IOPadDiff2Single`, bbox (-40.16, 0; 115.16, 350), abutment box (-40, 0; 115, 350), 155 x 350 um |
+| Routing | `bash scripts/l2_output_pad/check_all.sh` (build) | `build.log` | all 49 nets, 333 terminals (pass 0 after rip-up); 1 same-net gap filled |
+| DRC, PDK deck (all but antenna, deep) | `check_all.sh` | `drc/gf180mcu_IOPadDiff2Single.klayout.lyrdb` | **pass**: only DCF.1a (5), PL.8, M1.4, M2.4 (die coverage / fill) |
+| DRC, antenna deck | `klayout -b -r .../gf180mcu.drc ... -rd decks=antenna` | `drc/gf180mcu_IOPadDiff2Single.antenna.lyrdb`, `.antenna.log` | **pass**: 0 violations |
+| Connectivity (KLayout, whole stack) | `conn_check.py` (in `check_all.sh`) | `check_all.log` (on `sudel_buecher`, `logs/migration/l2-output-pad/`) | **pass**: 49 nets, 333 terminals, no open, no short |
+| LVS, Magic + netgen, layout vs structural reference | `lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | **pass**: "Circuits match uniquely" |
+| Structural reference vs `migration`'s schematic | `python3 scripts/l2_output_pad/lvs_equiv.py` | `lvs/equiv/equiv.lvs.out` | **pass**: "Circuits match uniquely", 97 devices, 55 nets, no property errors, no overlay (the source carries the level shifter itself) |
+| Latch-up (GF180MCU 14.3.1; `scripts/l2_slot/lu_check.py` as on `migration`, l2-slot 1e76e21b: diffusion under Latchup_MK 137/5 falls under IO.1-IO.4 and is left out) | `python3 scripts/l2_output_pad/lu_block.py <gds> gf180mcu_IOPadDiff2Single` | `lu_block.txt` | **pass**: whole block LU.3 12.78 um, LU.4 9.53 um (<= 15), LU.7 40.6 % / 23.3 %; amplifier part 12.78 / 9.53 um, 9.1 % / 5.9 % (>= 3 %); 4851 um2 of COMP under Latchup_MK (the pad's output driver and ESD diodes: I/O rules IO.1-IO.4, not checked here). With l2-slot's earlier bf1f9e2e (Latchup_MK counted) the block maxima were 20.55 / 28.09 um, all in the pad's driver |
+| Contacts of the kept ESD blocks | `python3 scripts/l2_output_pad/esd_contacts.py` | `results/esd_contacts.txt` | **pass**: 16500, XOR 0 |
+| PDK cells unchanged | `pdk_cells_check.py <gds>` | `pdk_cells_check.txt` | **PDK_CELLS SAME** |
+| Edge / abutment (fork `wide-custom-pads-cm` ba94c12) | `python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 <gds> gf180mcu_IOPadDiff2Single` | `pad_edge_check.txt` | **EDGE_SUMMARY ok**, 2 warnings (as before) |
+| Renders for the owner | `python3 scripts/l2_output_pad/render_zone.py <gds> <png> x0 y0 x1 y1 <width> 22/0,21/0,30/0,34/0,35/0,36/0,31/0,32/0` | `macros/gf180mcu_IOPadDiff2Single/render/*.png` | whole block; amplifier y 140 ... 350; D0 with the nab escapes; strip EH |
+| Extraction (Magic, C only) | `bash scripts/l2_output_pad/pex_magic.sh` | `pex/gf180mcu_IOPadDiff2Single.pex.spice` | done; 277 MOS devices; DVSS and VSS separate pins (the 2026-12-02 extraction predated the separation); 0 floating nodes since the pad cell was regenerated from the cleaned `_w4_4` (dd26b72b had 8: the pad cell's 36/10 pin boxes, removed in g1-pad-devices 36276de7) |
+| Pad cell regenerated (2026-12-03, migration 60643a0c) | `python3 scripts/l2_output_pad/make_pad_wr.py 4 4`, then `check_all.sh` | `layout/klayout/gf180_cm_io__asig_out_wr4_4.gds.gz` | XOR against the previous pad: 36/10 only, the 8 orphan boxes, texts identical; rebuilt block XOR against dd26b72b over 35 layers: 36/10 only (8), texts identical (routing reproduced); DRC coverage only, antenna 0, conn clean, Magic/netgen LVS match, lvs_equiv match (97 / 55), lu_block 12.78 / 9.53 um, ESD contacts pass, PDK cells same, edge ok; fail-safe unchanged without ties |
+| Wiring C per net | `python3 scripts/l2_output_pad/pex_netcap.py` | `results/pex_netcap.txt` | vabn 204 -> 71 fF (crossing straight from its stub); a 302 -> 373 fF (nab escape, against about 1-2 pF of gate); b 314 -> 330 fF; bias lines equal or lower |
+| Fail-safe on the extracted pad | `python3 scripts/l2_output_pad/sim_failsafe.py` | `results/sim_failsafe_tt.txt` | **pass**: A, B inactive (B: en_3v3 0.478 V, was 0.377; I(DVDD) 0.00 uA, was 0.01), C active, pad - vref 0.2999 V, I(DVDD) 534.63 uA (= 2 Dec; schematic 534.04). A first run without the floating-node tie (bd14eb6c) gave 462.8 uA from a singular operating point (gmin and source stepping failed; KCL at DVDD off by 71.8 uA); `sim_extracted.wrap_pex` now ties FLOATING nodes to ground through 1 TOhm (d709fde2) |
+| Typical deck on the extracted pad | `python3 scripts/l2_output_pad/sim_extracted.py` | `results/sim_extracted_tt.txt` | gain 0.5000; offset <= 0.04 mV; INL 0.29 / 0.18 / 0.13 / 0.11 mV; I(DVDD) 294 / 302 / 333 / 339 uA; peaking 0.00 dB: all as 2 Dec; BW 1.78 MHz at every supply (2 Dec: 1.78, and 1.88 at 5.5 V) |
+| Three first criteria on the extracted pad | `python3 scripts/l2_output_pad/sim_stress.py` | `results/sim_stress_tt.txt` | identical to 2 Dec in every value (only the extracted device names of the worst cases differ) |
+| Output-stage I_Q | `python3 scripts/l2_output_pad/iq_trace.py` | `results/iq_trace_tt.txt` | identical to 2 Dec: layout's devices 198.9 / 205.9 / 237.0 uA, schematic 198.4 / 205.4 / 236.5 uA |
 
 ## Assumptions (read first)
 

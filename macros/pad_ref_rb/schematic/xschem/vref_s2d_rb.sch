@@ -18,10 +18,8 @@ S {}
 F {}
 E {}
 P 10 5 265 -595 975 -595 975 -430 265 -430 265 -595 {dash=6}
-P 10 5 450 -270 570 -270 570 -140 450 -140 450 -270 {dash=6}
-P 10 5 165 -270 440 -270 440 -140 165 -140 165 -270 {dash=6}
 T {[1] x-node replica} 884 -618.5 0 0 0.35 0.35 {layer=10}
-T {[1]} 465 -293.5 0 0 0.35 0.35 {layer=10}
+T {[1]} 465 -323.5 0 0 0.35 0.35 {layer=10}
 T {[2] disable} 170 -293.5 0 0 0.35 0.35 {layer=10}
 N 520 -460 520 -250 {lab=vref}
 N 440 -630 800 -630 {lab=vbnc}
@@ -121,3 +119,9 @@ T {vref_s2d_rb (gf180mcuD): the S2D pad's vref = vbnc - Vgs(F), F a source follo
 T {loaded by SF (gate ni, a copy of the tree's NMOS current); SPD pulls vref to vss when disabled (en_b high).} 60 -834 0 0 0.3 0.3 {}
 T {Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)} 60 -808 0 0 0.3 0.3 {}
 T {by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/pad_ref_rb/netlist/source/pad_ref_rb.spice. F drawn once (IHP: 4 x F1..F4), no dummies.} 60 -782 0 0 0.3 0.3 {}
+P 10 5 337.5 -572.5 422.5 -572.5 422.5 -467.5 337.5 -467.5 337.5 -572.5 {dash=6}
+T {[P] nfold_rb_slot} 342.5 -594.5 0 0 0.25 0.25 {layer=10}
+P 10 5 457.5 -272.5 542.5 -272.5 542.5 -167.5 457.5 -167.5 457.5 -272.5 {dash=6}
+T {[P] l2s_n_w2l6nf2} 462.5 -294.5 0 0 0.25 0.25 {layer=10}
+P 10 5 337.5 -272.5 422.5 -272.5 422.5 -167.5 337.5 -167.5 337.5 -272.5 {dash=6}
+T {[P] l2s_n_w1l1} 342.5 -294.5 0 0 0.25 0.25 {layer=10}

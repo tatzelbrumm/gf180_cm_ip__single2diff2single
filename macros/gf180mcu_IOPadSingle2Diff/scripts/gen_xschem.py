@@ -22,9 +22,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MACRO = os.path.normpath(os.path.join(HERE, '..'))
 SRC = os.path.join(MACRO, 'netlist', 'source')
 OUT = os.path.join(MACRO, 'schematic', 'xschem_draft')   # label drafts; the drawn sheets are in schematic/xschem (draw_xschem.py)
-FILES = ['s2d_units.spice', 's2d_mpdda.spice', 's2d_pd.spice', 's2d_pad_in.spice', 'gf180mcu_IOPadSingle2Diff.spice']
+FILES = ['s2d_units.spice', 's2d_mpdda.spice', 's2d_pd.spice', 's2d_pad_in.spice', 'gf180mcu_IOPadSingle2Diff.spice',
+         's2d_slot.spice', 's2d_sys.spice']
 CELLS = ['unit_r2', 's2d_mpdda', 's2d_mpdda_pd', 's2d_bias_diodes', 's2d_bias_tree', 's2d_en', 's2d_pad_in',
-         'gf180mcu_IOPadSingle2Diff']
+         'gf180mcu_IOPadSingle2Diff', 's2d_slot', 's2d_sys']
+# since the split (2026-12-03) gf180mcu_IOPadSingle2Diff is the pad part; the unsplit amplifier is
+# netlist/source/unsplit/gf180mcu_IOPadSingle2Diff.spice with its sheet in schematic/xschem_unsplit/
 VENDORED = {'gf180_cm_io__asig_in'}   # symbols taken from macros/gf180_cm_io (not generated here)
 HDR = 'v {xschem version=3.4.5 file_version=1.2}\n'
 
@@ -117,7 +120,9 @@ SYM_SIDES = {   # which pins go on the left; the rest on the right (order kept)
     's2d_bias_tree': ['vdd', 'vss', 'iref', 'en_3v3', 'en_3v3_b'],
     's2d_en': ['vdd', 'vss', 'en_3v3'],
     's2d_pad_in': ['DVDD', 'DVSS', 'VDD', 'VSS', 'PAD'],
-    'gf180mcu_IOPadSingle2Diff': ['DVDD', 'DVSS', 'VDD', 'VSS', 'pad', 'vcm', 'vref', 'iref', 'en_3v3', 'en_3v3_b'],
+    'gf180mcu_IOPadSingle2Diff': ['DVDD', 'DVSS', 'VDD', 'VSS', 'pad'],
+    's2d_slot': ['vdd', 'vss', 'iref', 'en_3v3', 'en_3v3_b'],
+    's2d_sys': ['DVDD', 'DVSS', 'VDD', 'VSS', 'pad', 'vcm', 'vref', 'iref', 'en_3v3', 'en_3v3_b'],
 }
 
 
@@ -177,7 +182,10 @@ ROWS = {
     's2d_bias_tree': [['PBN', 'PBNC'], ['NBP', 'NBPC', '!NI'], ['TGN', 'TDN'], ['Xd']],
     's2d_en': [['IP', 'KP1'], ['IN', 'KP2']],
     's2d_pad_in': [['Xpad'], ['RN', 'RP']],
-    'gf180mcu_IOPadSingle2Diff': [['Xp', 'Xe'], ['Xt', 'Xa'], ['Rsub']],
+    'gf180mcu_IOPadSingle2Diff': [['Xp'], ['XA1', 'XA2', 'XF1', 'XF2'], ['Rsub']],
+    's2d_slot': [['LP', '!LN', 'D'], ['LPC', '!LNC', 'DC'], ['XM1', 'XM2'], ['CX', '!CY', 'CXC', 'CYC'],
+                 ['SX', '!SY', 'SXC', '!SYC'], ['CLP', 'CLN', 'MDS1', 'MDS2'], ['TPP', 'TNP', 'TPN', 'TNN'], ['Xe', 'Xt']],
+    's2d_sys': [['Xpad', 'Xslot']],
 }
 
 

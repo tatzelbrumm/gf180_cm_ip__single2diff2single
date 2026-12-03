@@ -74,15 +74,15 @@ def group(full):
 
 def main():
     rows = []
-    rows += devices('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', '')
+    rows += devices('unsplit/gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', '')
     rows = [r for r in rows if not r[1] in ('d2s_mpdda_pd', 'bias_tree_pd', 'gf180_cm_io__asig_out', 'd2s_sp2k', 'ls_ideal', 'en_delay')]
     rows += devices('d2s_mpdda_pd.spice', 'd2s_mpdda_pd', 'Xd.')
     for u in ('XA', 'XB', 'XC1', 'XC2'):
         rows += devices('units.spice', 'd2s_unit_r2', 'Xd.%s.' % u)
     rows += devices('bias_tree_pd.spice', 'bias_tree_pd', 'Xt.')
-    rows += devices('gf180mcu_IOPadDiff2Single.spice', 'en_delay', 'XED.')
-    rows += devices('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', 'XSPA.')
-    rows += devices('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', 'XSPB.')
+    rows += devices('unsplit/gf180mcu_IOPadDiff2Single.spice', 'en_delay', 'XED.')
+    rows += devices('unsplit/gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', 'XSPA.')
+    rows += devices('unsplit/gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', 'XSPB.')
     op3 = dump_op.op_table(vdd=3.3)
     op5 = dump_op.op_table(vdd=5.5)
     def cur(op, name):

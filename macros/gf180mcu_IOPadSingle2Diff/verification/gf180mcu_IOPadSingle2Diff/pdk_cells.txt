@@ -1,0 +1,19 @@
+# python3 scripts/layout/check_pdk_cells.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz  (library $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds)
+3LM_METAL_RAIL: same
+4LM_METAL_RAIL: same
+5LM_METAL_RAIL: same
+5LM_METAL_RAIL_PAD_60: same
+Bondpad_5LM: same
+GR_NMOS_4T: same
+PMOS_4T_metal_stack: same
+comp018green_esd_cdm: same
+comp018green_out_drv_nleg_4T: same
+comp018green_out_drv_pleg_4T_X: same
+comp018green_out_drv_pleg_4T_Y: same
+comp018green_out_paddrv_16T: same
+comp018green_out_paddrv_4T_NMOS_GROUP: same
+comp018green_out_paddrv_4T_PMOS_GROUP: same
+nmos_4T_metal_stack: same
+pmos_6p0_esd_40: same
+cells of the layout not in the library (3): gf180_cm_io__asig_in_base_cdmr, gf180_cm_io__asig_in_cdmr, gf180mcu_IOPadSingle2Diff
+PDK CELLS: SAME (16 common cells)

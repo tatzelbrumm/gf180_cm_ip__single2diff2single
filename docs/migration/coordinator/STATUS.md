@@ -263,3 +263,72 @@ l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays.
 | Tag | owner: `chipalooza_logs_run8_final_20261202T2310` on cadc70d |
 
 Full table: `sudelbuecher/logs/migration/h-harness/outputs/RUN8_RESULTS.md` on `sudel_buecher`.
+
+## Decision point 3 Dec 12:00 UTC — exists / missing (branch `migration` @ 9582a0be, written 11:40)
+
+| Part | Schematic (drawn sheets) | Deck | Layout | Harness view / package |
+| --- | --- | --- | --- | --- |
+| Input pad, pad part `gf180mcu_IOPadSingle2Diff` (75 x 350 um, cdm_right) | exists; R1..R4 bodies fixed (owner 5d7b49dd) | on the drawn sheets 77 / 6 / 0 (Fails: INL, input range rows); on extracted pad + s2d_slot 76 / 7 / 0 (+ input offset MC -20.54 mV vs +-20 mV) | **exists**: DRC 0 (density / fill only), LVS match | views exist (h-harness 541b1ee): box 0 0 75 350, LVS match |
+| Input amplifier `s2d_slot` (112 x 133 um, in the slot) | exists | in the decks above | **exists**: DRC 0, LVS match, LU ok | inside slot_16 |
+| Output pad `gf180mcu_IOPadDiff2Single` | exists | extracted: gain 0.5000, BW 1.78 MHz, fail-safe and stress as 2 Dec | **exists, 155 um wide** (absorb 4): DRC coverage only, LVS match | views exist, but the harness takes only 75 um pads (owner rule 2 Dec 15:30): **owner decision open** |
+| Slot `slot_16` (1274.27 x 412.71, top cell slot_16) | exists (g2-slot, 12 sheets, 0 mismatches) | slot_modes 14 / 14, crit3 72 / 72, ramp_glitch 20 / 20 end off; devv rerun pending (blind spot fixed) | **exists**: re-routed on s2d_slot, DRC 0, LVS match (39 ports), LU ok | in the package, CHECK_SLOT16 ok (art absent, not checked) |
+| Hand-off package `handoff/gf180_cm_slot16/` | — | — | slot_16 + both pad views | **exists** (h-harness 541b1ee); test build not run yet; OPERATING_LIMITS.md still the 1 Dec text |
+
+**Decision per pad (COORDINATOR_TASK section 4):** both pads have an integrated layout that passes DRC and LVS, so
+neither falls back to the gutted pad. The output pad's width is not a DRC / LVS question but a harness one: it waits for
+the owner (split like the input pad, or ask Tim to accept the 155 um pad). If still open at 18:00, the coordinator
+reports the consequences again; no fallback is called for it.
+
+Owner decisions this morning: R1..R4 bodies to DVDD (fixed by the owner, deck rerun on the drawn sheets, body-tie
+models removed); **no keepers** on the s16_ls5 level shifters (11:35): the power sequencing rule (enable 0, slot
+vdd_3v3 before vdd_5v0 on; enable 0, vdd_5v0 before vdd_3v3 off) is an operating limit for the harness owner.
+Open for the owner: frame crossings on the slot sheets (cosmetic; decided later: the [P] frames win), input offset limit (+-20 mV vs sd about 7 mV; decided ~11:40 UTC: tolerated for now, known deviation),
+output pad width. l1-logic-macros' lvlshift_up characterization (2 Dec 13:15) was never accepted: rerun running.
+
+**2026-12-03 11:45 UTC. Owner: "for now, split the output pad".** Same scheme as the input pad: pad part on the
+standard 75 x 350 um gutted `asig_out` (name `gf180mcu_IOPadDiff2Single` kept), the rest a slot block `d2s_slot`,
+wrapper `d2s_sys` for the decks; the 155 um layout stays until the split is merged. Order: l2-output-pad updates its
+partition proposal (`PARTITION_75UM.md`, due 13:30) and l2-slot reports the slot position (due 13:30); after the
+coordinator's acceptance g2-output-pad draws the sheets (equivalence to the unsplit pad), then l2-output-pad lays out
+pad part and `d2s_slot`, l2-slot places and routes, g1-test-decks runs the `d2s_sys` deck, h-harness regenerates views.
+Deadline for the layout: 4 Dec 12:00 UTC.
+
+**2026-12-03 11:50 UTC. Blocking finding (h-harness test build, confirmed by the coordinator).** Tim's frame and
+`slot16_wrapper.gds` (harness `main`) carry one Metal3 strip per analog pin inside the slot's west edge: slot x 0.24 to
+4.24, y 272.695 to 317.015 (`s16_an[0]`) and y 102.695 to 147.015 (`s16_an[1]`). In the chip each strip shorts the
+slot Metal3 it touches: today 7 shapes on the 7 input-pad nets (all become one net) and 12 shapes on the output pad
+pin nets, all in l2-slot's cells `slot_16` / `p3_pinw1`. Fix in the slot only (the frame is Tim's): no Metal3 / Via2
+in the strips plus spacing, pad nets in on Metal2. l2-slot fixes and adds the check; h-harness reruns the test build;
+the d2s_slot pins follow the same rule. Evidence: `sudel_buecher`,
+`sudelbuecher/logs/migration/h-harness/outputs/testbuild_912d235b/`.
+
+**2026-12-03 13:15 UTC. Output pad split option: working assumption (c).** The owner was asked at about 12:20 to
+choose between cut G7 (7 nets, no added devices; fail-safe only with the rule "slot vdd_5v0 on whenever the ring is
+up") and option (c) G+AB + pass switch XPS (7 nets, 5 added devices XPIP XPIN XPDH1 XPDH2 XPS; fail-safe without a
+rule; pull-down 1.0 / 3.7 uA while enabled). No answer yet; per COORDINATOR_TASK section 3 work continues on the
+coordinator's recommendation (c), reversible: if the owner chooses G7, the five devices come out of the pad part and
+en_bd replaces vcn2 / vabp / vabn on the crossing (proposal `docs/migration/l2-output-pad/PARTITION_75UM.md` @ 6596c001).
+Pins at pad x 26..56 (slot y 136.355..106.355), d2s_slot box 155 x 135 at slot (4.2, 2), nothing in the slot moves.
+
+**2026-12-03 13:42 UTC. Owner: "Rule, for now."** Output pad split = cut G7 (`docs/migration/l2-output-pad/PARTITION_75UM.md`
+rev 2, its proposed default): 7 crossing nets `en_hvd en_bd vfb dabp a dabn b` at pad x 26..56 (slot y 136.355..106.355),
+no added devices, strict 1:1 equivalence with the unsplit pad; only `d2s_psw3` is divided (SA to the pad). Pad part:
+output stage (OP ON RP1 RN1), CMA/CMB with the 2 kOhm stages, SA, SB. New operating rule (LIMIT_CHANGES): slot 16's
+`vdd_5v0` is on whenever the pad ring is up. Option (c) (accepted 3a9bd7de, merged 7b459279) is superseded and stays in
+the history for a later switch.
+
+**2026-12-03 14:05 UTC. Consequence of the rule (g2-slot).** With `vdd_5v0` on whenever the ring is up, `vdd_3v3` must
+stay on too: `vdd_3v3` off with `vdd_5v0` on leaves the `level_shift_5v` latches floating (up to 4.1 mA at -40 C,
+l1-logic-macros). So "slot 16 off" = `enable` 0 with both slot supplies on. Uncovered: the window at chip power-up between
+`vdd_5v0` and `vdd_3v3`. Open [O], for h-harness to check against the harness files: 0x51 bit 2 on at reset no later than
+bit 1; `enable` 0 at reset; firmware never turns bit 2 off while bit 1 is on.
+
+**2026-12-03 ~14:10 UTC. Owner: back to option (c).** h-harness (claude/h-harness a8f33090), verified by the coordinator
+in the harness fork at ba94c12: `verilog/rtl/housekeeping.v` 375-396 reset `proj_sel`, `proj_5v0_ena`, `proj_3v3_ena`
+to 0 on porb; `verilog/rtl/user_project_control_base.v` 93 / 134-135 apply the 0x51 power bits only to the slot
+selected in 0x50. So slot 16's supplies are off after every power-on reset and whenever another slot is selected; the
+13:42 rule cannot be met and cut G7 is not fail-safe. Output pad split = option (c), cut G+AB + XPS (sheets accepted
+3a9bd7de, merged 7b459279), XPDH1 / XPDH2 at 0.5 / 30 um (g2-output-pad 3165a258). The vdd_5v0 rule and the 14:05
+consequence above are void. The sequencing rule stays; firmware requirements from the RTL [O]: power-up as two 0x51
+writes (bit 2, then bit 1); clear bit 1, then bit 2, before changing 0x50. g2-output-pad reverts its G7 commits
+26c2adcb / d4d46a8d with new commits.

@@ -39,6 +39,7 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | --- | --- | --- | --- |
 | `pmos_unit_array6` | input pad, 6 units with resistor channel | 50.30 x 117.28 | 1 |
 | `pmos_unit_array4` | output pad, 4 units with resistor channel | 36.42 x 117.28 | 1 |
+| `pmos_unit_array4_g53` | input pad (`l2-input-pad`'s integration form, 53 um channel for `deg_r4_ab`), tail rings with two contact rows | 37.42 x 125.78 | 1 |
 | `pmos_unit_stack6` | 6 units, compact (no channel) | 50.30 x 68.58 | 1b |
 | `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
 | `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
@@ -101,6 +102,27 @@ lines, 46.5 um high, no p+ implant of these cells inside it); the integration ro
 
 Differences from the tables (layout decides): tails as 4 fingers of 5 um (tables: 2 of 10 um, which do not fit the
 column); no BP / PBN in the tail rows (they are in section 5, drawn identically).
+
+### `pmos_unit_array4_g53`: second contact row on the tail rings (2026-12-03)
+
+`l2-input-pad` generates `pmos_unit_array4_g53` with `unit_array(n_units=4, l_tail=4.0, r_gap=53.0, sub_ring=False)`
+(its `gen_prims.py`, pinned 616fa52a; 36.42 x 123.78 um). Its per-well latch-up check gave LU.7 2.9 % in the two tail
+wells (`lu_check.py --per-well`, `claude/l2-slot` eea9710f). Owner (migration 1e1e840c): "second contact row" where
+LU.7 < 3 %. `unit_array` has a `tail_ring_rows` option (default 1, every other cell XOR-identical); this build uses
+2 on the two tail-well rings only (COMP 0.86 um, two contact rows); the eight tub rings keep one row.
+
+| | before (616fa52a; reproduced here XOR-identical with one row) | now |
+| --- | --- | --- |
+| size | 36.42 x 123.78 um | **37.42 x 125.78 um** |
+| tail wells, LU.4 / LU.7 | 9.53 um / 2.9 % | 9.53 um / **6.0 %** |
+| tub wells (8), LU.4 / LU.7 | 1.84 um / 15.5 % | unchanged |
+| resistor channel | (2.42, 35.39) - (34.00, 88.39) | (2.92, 36.39) - (34.50, 89.39), same 31.58 x 53.00 um |
+
+Pin moves (origin at the outline's lower-left corner, as before): every pin +0.50 um in x; the bottom-edge g / d pins
+(8) keep their y, the top-edge g / d pins (8) move +2.00 um in y, the channel-edge `s` pins (8) and `vbp` (2) +1.00
+um; the `vdd` lines sit on the wider ring sides: x +0.25 (left) and +0.75 (right), y +1.00. Coordinates in
+`OUTLINES.md`. Checks: KLayout DRC 0, KLayout LVS match, negative test (`u1_x` / `u1_y`) fails, Magic DRC 0, netgen
+match.
 
 ## 1b. `pmos_unit_stack6` / `4` / `2`: the compact unit arrays (no channel)
 

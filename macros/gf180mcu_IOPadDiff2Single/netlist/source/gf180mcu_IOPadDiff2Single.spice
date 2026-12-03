@@ -1,35 +1,27 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.
-* Port of IHP sg13cmos5l_IOPadDiff2Single (branch claude/c4-replica-bias) into the gutted pad gf180_cm_io__asig_out
-* (layout/klayout/custom_pads/, scripts/pad_gut/README.md): pad - vref = (vinp - vinn) / 2.
-* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD supplies the level shifter's input inverters),
-*   pad, vinp vinn vref (from the slot), iref (5 uA sourced into the pin), en_3v3 / en_3v3_b (3.3 V logic).
-* Blocks:
-*   Xt   bias_tree_pd: bias lines from iref
-*   Xd   d2s_mpdda_pd: front end, folded cascode, class-AB control, RP2 / RN2, power-down switches
-*   Xpad the gutted pad as a device, gf180_cm_io__asig_out (macros/gf180_cm_io/netlist/schematic/, session
-*        g1-pad-devices): output block comp018green_out_paddrv_24T with the replica legs the layout chose (NMOS leg 1
-*        = ng2, ng3 -> nrep; PMOS leg 2 = pg3 -> prep, diode-connected), the 4 poly resistors pad -> ana and the
-*        diodes on ana. OP = 10 PMOS fingers (600 um, gates pg0 pg1 pg2 pg4 pg5 pg6 pg7 on a), ON = 6 NMOS fingers
-*        (222 um, ng0 ng1 ng4 ng5 ng6 ng7 on b); replicas RP1 = prep (120 um) on dabp, RN1 = nrep (74 um) on dabn.
-*   XCMA, XCMB  Miller capacitors, cap_nmos_06v0_b (NMOS in n-well, accumulation): CMA gate a, n-well on pa;
-*        CMB gate pb, n-well on b; pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad
-*        (resistor body on vss = DVSS, the p-substrate as laid out: back-annotation item 2)
-*   vfb (Kelvin tap) is the pad's protected node ana (no DC current flows there).
-*   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
-*        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
-*        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
-*        minimum lengths; no static current in either state. Polarity (coordinator, 2026-12-02): the shifter's inputs are
-*        swapped (XM8 gate ls_inn, XM1 gate ls_inp), so its output is en_b, and XIEP / XIEN (sized as the shifter's output
-*        stage, 8 / 4 um nf 4) make en_hv from it. The cross-coupled pair comes up with ls_s1n high when the ring rises
-*        with VDD off (l1-logic-macros, glue README section 3); in this polarity that state means DISABLED
-*        (verification/sim/results/POWERUP_LS.md)
-*   XED  en_delay: delayed release of the output-gate clamps SA / SB (en_hvd, en_bd), see the subcircuit
-*   XPDE1, XPDE2 weak pull-down on en_3v3 (two diode-connected NMOS 0.5 x 50 um in series, about 1 uA from the slot's 3.3 V logic while enabled): the pad is disabled when
-*        en_3v3 is low or floating, whatever en_3v3_b does (slot interface, session g2-slot, 2026-12-01: en_3v3_b is
-*        also near 0 V while the slot is unpowered). The pin en_3v3_b is kept and not connected inside.
-* Parameters: wab_p, wab_n, wrp2, wrn2 (class-AB control), wcm, lcm (Miller capacitors).
+* gf180mcu_IOPadDiff2Single: PAD PART of the split output pad (owner 2026-12-03, "for now, split the output pad";
+* option (c) = cut G+AB with the pass switch XPS, docs/migration/l2-output-pad/PARTITION_75UM.md, coordinator's go
+* 3 Dec). The cell the pad frame places, on the standard 75 x 350 um gutted pad gf180_cm_io__asig_out. Everything else
+* is in d2s_slot (d2s_slot.spice); d2s_sys (d2s_sys.spice) joins both with today's 11 deck pins. Before the split this
+* file held the whole amplifier: unsplit/gf180mcu_IOPadDiff2Single.spice (reverting = that file back here, and
+* d2s_slot's devices back into the pad; the five devices marked ADDED come out again).
+* Pad pins DVDD DVSS VDD VSS pad; core-edge pins (to the slot), in this order at pad x 26, 31, 36, 41, 46, 51, 56 um:
+*   en_hvd vfb vabp a vcn2 b vabn.
+* Content (today's devices, same names and sizes):
+*   Xpad the gutted pad as a device (output stage OP / ON, replicas RP1 = prep -> dabp, RN1 = nrep -> dabn, the CDM
+*        block: vfb = its protected node ana). The OP gates are the net ag, behind the pass switch XPS.
+*   XSPA XSPB (2 kOhm stages), XCMA XCMB (Miller capacitors), XSA XSB (output-gate clamps),
+*   the class-AB control XABP XNCA XABN, the replica halves XRP2 XRN2 and their clamps XSABP XSABN (from d2s_mpdda_pd).
+* ADDED for the split (fail-safe with the slot's 5 V gated off; owner may choose cut G7 instead, then these go):
+*   XPIP XPIN  inverter en_bdp = not en_hvd: SB and SABN clamp without the slot (today their gate en_bd came from en_delay)
+*   XPDH1 XPDH2  weak pull-down on en_hvd (as XPDE1 / XPDE2): an undriven en_hvd reads "disabled"
+*                L 30 um (not 50 as XPDE): the L 50 cell does not fit the 75 um pad part (l2-output-pad FLOORPLAN_SPLIT.md);
+*                enabled it draws 1.67 / 6.13 uA from the slot's en_hvd driver at 3.0 / 5.5 V (tt 27 C), 0.95 .. 10.4 uA over
+*                corners and -40 .. 125 C (verification/sim/results/pdh_l30.md, scripts/sim_pdh.py)
+*   XPS  PMOS pass switch a -> ag, gate en_bdp, n-well DVDD: opens with the clamps, so the slot's PMOS drain on a (XPCR,
+*        in the gated n-well) cannot pull the clamped OP gates down
+* Includes: units.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
 .subckt d2s_sp2k core vdd vss pad
 XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u
 D1 vss core diode_nd2ps_06v0 area=2e-12 pj=6e-6
@@ -51,29 +43,27 @@ XD3P en_hvd en_bd dvdd dvdd pfet_06v0 w=2u l=0.7u nf=1
 XD3N en_hvd en_bd dvss dvss nfet_06v0 w=1u l=0.7u nf=1
 .ends en_delay
 
-.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
-+ wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wcm=20u lcm=20u
-XI1 VDD DVSS en_3v3 ls_inn std_inv_2
-XI2 VDD DVSS ls_inn ls_inp std_inv_2
-XM8 ls_net1 ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
-XM1 ls_s1n ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
-XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
-XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
-XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
-XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
-XM2 en_b ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
-XM5 en_b ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
-XIEP en_hv en_b DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
-XIEN en_hv en_b DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
-XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1
-XPDE2 pde en_3v3 DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
-Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
-XED en_b vbp en_hvd en_bd DVDD DVSS en_delay
-Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd d2s_mpdda_pd
-+ wab_p={wab_p} wab_n={wab_n} wrp2={wrp2} wrn2={wrn2} lab={lab} lcn={lcn} lcp={lcp} wcn={wcn} wcp={wcp}
-Xpad pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out
+.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn
+Xpad pad vfb b b dabn b b b b ag ag ag dabp ag ag ag ag DVDD DVSS VDD VSS gf180_cm_io__asig_out
 XSPA pa DVDD DVSS pad d2s_sp2k
 XSPB pb DVDD DVSS pad d2s_sp2k
-XCMA a pa cap_nmos_06v0_b c_width={wcm} c_length={lcm}
-XCMB pb b cap_nmos_06v0_b c_width={wcm} c_length={lcm}
+XCMA ag pa cap_nmos_06v0_b c_width=20u c_length=20u
+XCMB pb b cap_nmos_06v0_b c_width=20u c_length=20u
+* output-gate clamps (SA on the OP gates ag, SB on the ON gates b)
+XSA ag en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XSB b en_bdp DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1
+* class-AB control between ag and b, replica halves (sources on dabp / dabn, the pad's replica legs), their clamps
+XABP b vabp ag ag pfet_06v0 w=8u l=1u nf=1
+XNCA ag vcn2 nda DVSS nfet_06v0 w=8u l=1u nf=1
+XABN nda vabn b DVSS nfet_06v0 w=4u l=1u nf=1
+XRP2 vabp vabp dabp dabp pfet_06v0 w=6.5u l=1u nf=1
+XRN2 vabn vabn dabn DVSS nfet_06v0 w=3.25u l=1u nf=1
+XSABP vabp en_hvd DVDD DVDD pfet_06v0 w=1u l=0.7u nf=1
+XSABN vabn en_bdp DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+* ADDED (5): local inverter, weak pull-down on en_hvd, pass switch
+XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=30u nf=1
+XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=30u nf=1
+XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1
 .ends gf180mcu_IOPadDiff2Single
