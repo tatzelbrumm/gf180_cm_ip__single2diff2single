@@ -12,6 +12,14 @@ reference vs `migration`'s schematic match; latch-up of the amplifier part withi
 (dd26b72b, 2026-12-03): fail-safe, typical, stress and I_Q give the 2026-12-02 values (section "three first criteria"
 and the PEX rows below hold for both builds; differences listed in the rebuild section).
 
+**Split proposal (2026-12-03, owner: "for now, split the output pad"):** `PARTITION_75UM.md`.
+- Proposed: pad part on the standard 75 um `gf180_cm_io__asig_out`, cut G+AB with a pass switch on the OP gates, 7
+  core-edge pins.
+- Slot part `d2s_slot`, about 14900 um2 of cells.
+- Cut G (6 pins) is shown for comparison; with the slot's 5 V gated off, its disabled pad drives.
+- Simulated by `scripts/l2_output_pad/sim_split_cut.py` → `results/split_cut_tt.txt`.
+- No layout yet: it waits for the coordinator's go.
+
 ## Rebuild 2026-12-03: single-ring NMOS primitives, level-shifter polarity
 
 Primitives pinned: **l1-nmos-arrays `20604d0c`** (accepted, merged on `migration` 6b5bf901; files in
