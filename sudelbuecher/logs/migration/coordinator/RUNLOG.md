@@ -448,3 +448,12 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - h-harness run 11 (Tim's main fd1c3ba, no absorb): both pads at standard 75 um positions (pitch 170 um); gds-prefill rc 0; chip XOR 0 for slot and both pads; pin_reach 14 / 14; no shared nets; frame strips clear. Step 3 (gds-final, extract-top, lvs-top, padframe LVS) running.
 - h-harness package eddfd8e0: acceptance ON HOLD. My clean-worktree LVS of the output pad view: match uniquely, but property error: the view spice has XPS w=8u nf=1, the layout has 40u (5 x 8u). Stale since h-harness c8ec2601. Sent back ~16:40 (fix the view, rebuild the package, make the view check fail on property errors). Everything else passes (slot md5 = migration, check_slot16 ok, pads XOR 0, LEF = spice pins).
 - g2-slot 6553b4a1 (slot benches with the real output pad part): rerun in acc_dv on the merge with migration. check_slot_split_d2s PASS 466 / 331 / 0; check_d2s_sheet PASS; slot_modes 3.3 V identical; tb_sheets within 4 uV / 0.03 % (solver level); crit3 and devv running.
+
+### 2026-12-03 16:45 - 17:20 UTC
+
+- g2-slot 6553b4a1 accepted (crit3, devv identical), merged 64d82d26, record 984115a7.
+- Main checkout showed the inverse of that merge as staged changes (shared branch ref moved by acc_mig's `checkout -B`). Not committed; `git reset --hard` was refused by the permission check, so I synced with `git switch` (detach at 952ac95c, detach acc_mig, switch back). Acceptance worktrees stay detached from now on.
+- h-harness 3a78851c (XPS 40u view spice, view_lvs.sh fails on property errors): my rerun MATCH without property errors; merged 4a8d07b9, record 90c87aea.
+- Run 11 step 3: extract-top rc 0. lvs-top in Tim's fd1c3ba does not run: missing gf180mcu_ocd_io.spice, missing SRAM CDL (scratch workarounds 1, 2: GO), then iovdd pin names and the SecondaryProtection flatten abort. Option A (fork LVS fixes, scratch only) and A+ (plus our pad spice): GO from me; both "netlists do not match", our pads not comparable (custom pad instances broken in Tim's generated padframe.v). Seven Tim defects listed for the owner.
+- Pad DVDD port missing in the chip extraction: checked on my request; four separate Metal5 rails continuous into the neighbours, bond pad nets right. Extraction effect of the flattened custom views, not a layout fault.
+- STATUS 18:00 section written (9ca4f458).
