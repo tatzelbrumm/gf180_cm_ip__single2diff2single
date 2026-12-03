@@ -48,7 +48,7 @@ subprocess.run = _run_long
 
 SRC0 = S.SRC
 CUTS = {
-    # pin order on the core edge, pad x = 20, 25, ... um (slot y = 162.165 - pad x)
+    # pin order on the core edge, pad x = 26, 31, ... 56 um (slot y = 162.355 - pad x); the order sets the neighbour coupling
     "G": ["en_hvd", "ana", "dabp", "a", "dabn", "b"],
     "GAB": ["en_hvd", "ana", "vabp", "a", "vcn2", "b", "vabn"],
     # GAB with a PMOS pass switch XPS in the pad between the crossing net a and the output gates ag (open when
@@ -289,7 +289,8 @@ def main():
     SEC = {int(s) for s in a.sec.split(",")}
     CUT = set(a.cut.split(",")) - {""}
     ROWS = a.rows
-    hdr("# Output pad split: cuts G, G+AB (GAB) and G+AB with the pass switch (GABS) on the source netlist (typical, 27 C)",
+    hdr("# Output pad split: cuts G7 (proposed, no added devices), G, G+AB (GAB) and G+AB with the pass switch (GABS) "
+        "on the source netlist (typical, 27 C)",
         "", "Made by `python3 scripts/l2_output_pad/sim_split_cut.py` (docs/migration/l2-output-pad/PARTITION_75UM.md).")
     variants = [("source", None)] + [(c, make(c)) for c in CUTS]
     variants = [v for v in variants if not CUT or v[0] in CUT]

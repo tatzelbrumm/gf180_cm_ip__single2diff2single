@@ -22,7 +22,8 @@ is merged.
     them after the partition is fixed, and the owner decides.
 - **Inputs:**
   - l2-slot's box for `d2s_slot`;
-  - Tim's Metal3 strip at the slot's west edge.
+  - Tim's Metal3 strip at the slot's west edge;
+  - 12:22: the pins shifted by 6 um to pad x 26 .. 56, to lie inside the box.
 
 Revision 1 (`21abc351`) proposed a cut with five added devices. It is kept here as option (c) of risk 4. This file
 replaces the stopped 2 Dec version (`4ebc5340`).
@@ -143,23 +144,30 @@ DC values are from an operating point of the source netlist at typical, 27 C, vd
 | `dabn` | dabn | pad: RN1 (`nrep`, diode-connected to DVSS) | 0.70 / 0.71 V | low (1 / gm of RN1); 10.1 / 10.7 uA, slot → pad | source of RN2 (slot): the class-AB stack RN2-RN1 | XRN2 | the `nrep` stubs (`ng2`, `ng3`, x 6.7-8.1) |
 | `b` | b | slot: XCY drain, with XABP drain, XABN source | 0.81 / 0.82 V; 0 .. about DVDD - 1 V [I] | **high**: ON gates (6 fingers) and CMB; none | the ON gates are the pad's own devices | XCY, XABP, XABN | ON gates (6 stubs), CMB, XSB |
 
-**Pin order on the core edge.** Pad-local x, y = 350, Metal2 labels 36/10 on Metal2 reaching y = 350, as the input
-pad. Slot y = 162.355 - pad x (l2-slot, measured on the accepted `slot_16`):
+**Pin positions on the core edge.** Pad-local x, y = 350, Metal2 labels 36/10 on Metal2 reaching y = 350, as the
+input pad. Slot y = 162.355 - pad x (l2-slot, measured on the accepted `slot_16`).
+
+Coordinator, 12:22: all seven pins are shifted by 6 um, to pad x 26 .. 56. The 155 x 135 box at slot (4.2, 2) ends at
+slot y 137, so pins at pad x 20 / 25 (slot y 142.355 / 137.355) would fall outside it:
 
 | `en_hvd` | `en_bd` | `vfb` | `dabp` | `a` | `dabn` | `b` |
 | --- | --- | --- | --- | --- | --- | --- |
-| x 20 / slot y 142.355 | 25 / 137.355 | 30 / 132.355 | 35 / 127.355 | 40 / 122.355 | 45 / 117.355 | 50 / 112.355 |
+| x 26 / slot y 136.355 | 31 / 131.355 | 36 / 126.355 | 41 / 121.355 | 46 / 116.355 | 51 / 111.355 | 56 / 106.355 |
 
-- All seven pins sit at 5 um pitch inside the PDK pad's core-edge strip x 15.34 .. 59.66, clear of the rail straps
-  from x 71.8.
+- All seven pins lie inside the box: top pin edge at slot y 136.545, below 137.
+- They also lie inside Tim's Metal3 strip range: lowest pin edge 106.165, above 102.695.
+- Nothing in the slot has to move.
+- In the pad, all seven sit at 5 um pitch inside the PDK pad's core-edge strip x 15.34 .. 59.66 (the last pin's edge
+  at 56.19), clear of the rail straps from x 71.8.
 - The two switching lines (`en_hvd`, `en_bd`; they switch only at enable / disable) sit at one end, separated from
   the high-impedance lines by `vfb` and `dabp`.
 - `a` sits between the two quiet replica lines `dabp | a | dabn`. `b` is at the other end, beside `dabn`; on its
   outer side run a `vss` shield in the slot.
-- Inside the pad, `vfb` lands above the `ana` stub (Metal2 free for x 19.25-45.25, y 312-350). `a`, `dabp`, `dabn`
-  and `b` run down the Metal2 side lanes (x 2.25-19.25 and 52.5-74.25) to D0 and the stubs.
-- The positions are proposed. They are fixed when the pad part is drawn and then sent to h-harness and the
-  coordinator; h-harness regenerates the views and the slot labels. Tim's harness is not changed.
+- Inside the pad, `vfb` (x 36) lands above the `ana` stub (x 19.7-38.0; Metal2 free for x 19.25-45.25, y 312-350).
+  `a`, `dabp`, `dabn` and `b` run through the band y 333.3-350, where Metal2 is free across the whole width, to the
+  Metal2 side lanes (x 2.25-19.25 and 52.5-74.25) and down them to D0 and the stubs.
+- The positions are agreed with l2-slot's box. They are final once the pad part is drawn, then go to h-harness and
+  the coordinator; h-harness regenerates the views and the slot labels. Tim's harness is not changed.
 
 **Not across the edge:**
 - `pa` and `pb` stay inside the pad.
@@ -174,15 +182,15 @@ pad. Slot y = 162.355 - pad x (l2-slot, measured on the accepted `slot_16`):
 - **Box I aim for:** `d2s_slot` at slot (4.2, about 2), directly behind the `s16_an[1]` pad, **155 x 135 um** (nothing
   moved; 73 % fill for G7). If the placement does not close at that density: **155 x 145 um**, with `l2s_pd` moved
   (l2-slot: possible without a floorplan change). A larger box would force a floorplan change (+1 h); not needed.
-- **Pins:** on the box's west edge at slot y = 162.355 - pad x (142.355 .. 112.355), each a 4.2 um Metal2 stub from
-  the pad pin, as for `s2d_slot`.
+- **Pins:** on the box's west edge at slot y = 162.355 - pad x: pad x 26 .. 56, slot y 136.355 .. 106.355. Each is a
+  4.2 um Metal2 stub from the pad pin, as for `s2d_slot`. The box ends at y 137, and the top pin edge is at 136.545.
 - **Tim's Metal3 strip** (coordinator, 11:41; STATUS 11:50). The frame's `slot16_wrapper.gds` carries a Metal3 strip
   for `s16_an[1]` at slot x 0.24 .. 4.24, y 102.695 .. 147.015, which shorts every slot Metal3 shape it touches.
   Therefore:
   - the stubs and everything of `d2s_slot` near that edge are Metal2 only within x 0 .. 4.24 plus the Metal3 spacing,
     at y about 102 .. 148;
   - there is no Metal3 and no Via2 there, which takes in `d2s_slot`'s west margin of about 1 um at those heights;
-  - all seven pins (y 112.355 .. 142.355) lie inside the strip's y range;
+  - all seven pins (edges y 106.165 .. 136.545) lie inside the strip's y range;
   - the pad part's own Metal2 stubs are not affected.
 - **Line length** [I]:
   - inside the pad, from the core edge to D0 and the stubs: about 90-140 um of Metal2;
@@ -195,7 +203,7 @@ pad. Slot y = 162.355 - pad x (l2-slot, measured on the accepted `slot_16`):
 
 - **Pad part:** G7's, plus the class-AB control XABP XNCA XABN, the replica halves XRP2 XRN2 and their clamps XSABP
   XSABN.
-- **Crossing nets:** `en_hvd vfb vabp a vcn2 b vabn`, at pad x 20 .. 50 in that order. `vabp` / `vabn` are the 10 uA
+- **Crossing nets:** `en_hvd vfb vabp a vcn2 b vabn`, at pad x 26 .. 56 in that order (same positions as G7). `vabp` / `vabn` are the 10 uA
   feeds from the tree (0.91 / 3.40 V and 1.93 / 1.94 V). `vcn2` is the cascode bias (2.99 / 3.74 V).
 - **Added devices, with their reasons:**
 
