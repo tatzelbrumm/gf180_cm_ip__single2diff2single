@@ -45,7 +45,7 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    282.355 (y). Box sent to l2-input-pad: 150 x 140 at (4.2, 225.4); its outn / outp / vbp / vcm / x / y on its west
    edge at those y (straight 4.2 um Metal2 stubs from the pad pins), the lane x 0 .. 4.2 for vref and for the
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
-   l2-input-pad confirmed the box and the pins (); en_3v3_b is a lone stub inside s2d_slot (fail-safe
+   l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe
    enable), routed to for LVS.
 2. s16_ctrl has no room for the level shifters' keepers (owner's open decision). With them, each s16_ls5 grows by
    about 2 x 52 um (a 0.5 / 50 um x 4 PMOS stack), about 900 um2 for the eight.
