@@ -35,6 +35,14 @@ NOTES = {
                   "vcm_rb: vcm short) mirrored (MX) below, ports facing up. The block's ports leave on the left edge. "
                   "Sub-blocks are the committed, checked GDS of each; the three copies of l2s_n_w1l1 (one per "
                   "sub-block) are merged into one cell after routing (identical geometry).",
+    "s16_ls5": "Input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat "
+               "s16_ctrl before. No keeper room (owner's open decision; compactness first). Moved to "
+               "macros/s16_ctrl/s16_ls5/ on 2026-12-03 (s16_mode and s16_ctrl have their own directories); "
+               "re-checked against fd5d2c48.",
+    "s16_mode": "The decoder's 22 standard cells in four abutted rows, alternately mirrored (MX) so that neighbouring "
+                "rows share a rail; cells abut within a row. One supply pin per rail is routed, the others are joined "
+                "by abutment. Bottom row the output gates (next to the ports), top row the input decoding; routing on "
+                "Metal2 / Metal3 over the cells. The cells' common tap subcell is merged into one.",
     "oa_core_pd": "Bottom row the NMOS pair (oa_npair_slot) with the start-up (l2s_su_oa) above it; upper row the "
                   "PMOS mirror, a column of PMOS single transistors (P8C, P2C, P0C, SVPG), two columns of NMOS ones "
                   "(MC10 / MS2; SKS / MS3) and the triode pair. Ports on the top edge.",
@@ -99,6 +107,11 @@ Rerun (repository root, IIC-OSIC-TOOLS, `source .designinit`):
 LU.3 / LU.4 (rules) and LU.7 (guideline, >= 3 % tap contact per gate area) hold in every well of every block. The
 large mirror wells reach LU.7 with a second contact row in their rings (owner: "Second contact row"; l1-pmos-arrays
 fddad169, l2s_p_w12l1nf2 797633ce). Wells without gates (the PNP wells of bg_core_pd) show "-" for LU.7.
+
+Width patch (2026-12-03, `s16_core.WIDTH_FIX`, set by `p3block.py`): a via pad overlapping a wire end at one
+corner leaves an S-step whose concave corners are closer than the Metal width rule (Euclidean, as the deck measures);
+the router now puts a square of the minimum width on each such pair. Found in s16_mode (M2.1 x 2); a no-op for the
+blocks built before (all nine rebuild with an empty flat XOR against their committed GDS).
 
 Orientation (fixed 2026-12-03): `s16_core.ORIENT` passed KLayout fixpoint codes as a rotation, so "MX" placed a cell
 R0 and "MY" placed it R180. Blocks built before the fix are labelled with the orientation they got (bias_dist_pd's

@@ -97,6 +97,8 @@ GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.8), 2: (1.8, 1.0)}    # (horizontal, vert
 # before then are labelled with the orientation they got).
 ORIENT = {"R0": (0, False), "R180": (2, False), "MX": (0, True), "MY": (2, True)}
 KEEPOUT = []      # (layer 0..2, x1, y1, x2, y2) in the box frame: grid nodes blocked for every net (room kept free)
+WIDTH_FIX = False    # per-net Euclidean width patch (PDK deck M1.1 / M2.1 / M3.1); phase 3 blocks set it
+MIN_W = {0: 0.23, 1: 0.28, 2: 0.28}
 M2_PIN_JOG = False   # glue mode: also offer a Metal2 pin an access on Metal2 (no Via2 / Metal3); phase 3 blocks set it
 
 
@@ -656,6 +658,24 @@ def build(out_gds, report, first=()):
         out = db.Region()
         for n, reg in g.shapes[Lr].items():
             c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            if WIDTH_FIX:
+                # a via pad overlapping a wire end at one corner leaves an S-step whose two concave corners are
+                # closer than the width rule (Euclidean, as the PDK deck measures; the closing above keeps concave
+                # corners): put a square of the minimum width, on the 5 nm grid, on the centre of each pair
+                cn = (c | reg).merged()
+                h = um(MIN_W[Lr]) // 2
+                for _ in range(3):
+                    ep = cn.width_check(um(MIN_W[Lr]), False, db.Region.Euclidian)
+                    if ep.is_empty():
+                        break
+                    patch = db.Region()
+                    for e in ep.each():
+                        ce = e.bbox().center()
+                        x, y = round(ce.x / 5) * 5, round(ce.y / 5) * 5
+                        patch.insert(db.Box(x - h, y - h, x + h, y + h))
+                    cn = (cn + patch).merged()
+                out += cn
+                continue
             out += c | reg
         top.shapes(L[nm]).insert(out.merged())
     if GLUE:

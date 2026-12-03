@@ -16,6 +16,11 @@ LU.3 / LU.4 (rules) and LU.7 (guideline, >= 3 % tap contact per gate area) hold 
 large mirror wells reach LU.7 with a second contact row in their rings (owner: "Second contact row"; l1-pmos-arrays
 fddad169, l2s_p_w12l1nf2 797633ce). Wells without gates (the PNP wells of bg_core_pd) show "-" for LU.7.
 
+Width patch (2026-12-03, `s16_core.WIDTH_FIX`, set by `p3block.py`): a via pad overlapping a wire end at one
+corner leaves an S-step whose concave corners are closer than the Metal width rule (Euclidean, as the deck measures);
+the router now puts a square of the minimum width on each such pair. Found in s16_mode (M2.1 x 2); a no-op for the
+blocks built before (all nine rebuild with an empty flat XOR against their committed GDS).
+
 Orientation (fixed 2026-12-03): `s16_core.ORIENT` passed KLayout fixpoint codes as a rotation, so "MX" placed a cell
 R0 and "MY" placed it R180. Blocks built before the fix are labelled with the orientation they got (bias_dist_pd's
 BG mirror R180, bypass_rb's capacitors R0) and rebuild bit for bit; pad_ref_rb is the first block with a true MX.
@@ -272,7 +277,7 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | routing metal | Metal1 0 um2, Metal2 39 um2, Metal3 12 um2 |
 | renders | `macros/s16_ctrl/s16_ls5/layout/render/s16_ls5.png` (whole, block ports labelled), `s16_ls5_detail.png` |
 
-
+Input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat s16_ctrl before. No keeper room (owner's open decision; compactness first). Moved to macros/s16_ctrl/s16_ls5/ on 2026-12-03 (s16_mode and s16_ctrl have their own directories); re-checked against fd5d2c48.
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
 in 3.54, out_b 2.43, in_b 2.08, vdd5 1.35, vss 1.22, out 0.46, vdd3 0.46.
@@ -287,5 +292,32 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | substrate | LU.3 | 3.12 (ok) | 22.6 % (ok) |
 
 ## s16_mode
+
+| item | value |
+| --- | --- |
+| cell | `macros/s16_ctrl/s16_mode/layout/s16_mode.gds`, 29.4 x 20.58 um (605 um2) |
+| LVS reference | `macros/s16_ctrl/s16_mode/netlist/lvs/s16_mode.spice` (sheet at fd5d2c48), KLayout dialect `s16_mode.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MXI3_x1__M0 W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `std_inv_2` (2475ada6), `std_nand2_2` (2475ada6), `std_nor2_2` (2475ada6) |
+| routing metal | Metal1 3 um2, Metal2 159 um2, Metal3 55 um2 |
+| renders | `macros/s16_ctrl/s16_mode/layout/render/s16_mode.png` (whole, block ports labelled), `s16_mode_detail.png` |
+
+The decoder's 22 standard cells in four abutted rows, alternately mirrored (MX) so that neighbouring rows share a rail; cells abut within a row. One supply pin per rail is routed, the others are joined by abutment. Bottom row the output gates (next to the ports), top row the input decoding; routing on Metal2 / Metal3 over the cells. The cells' common tap subcell is merged into one.
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+t1 4.33, t3 3.98, x_b 3.4, d2 3.01, s 2.91, m 2.86, t2 2.64, b_b 2.4, f_b 2.28, d6 2.26, d4 2.1, s_b 1.88, en_b 1.77, vdd3 1.74, d5 1.7, valid 1.45, bs 1.41, d1 1.38, d3 1.37, d3_b 1.12, m_b 1.02, bd 0.96, sb 0.94, vss 0.89, lx 0.88, enable 0.85, en 0.84, rc 0.84, x 0.72, d0 0.46, ld 0.39, oa 0.22.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (1.7, 5.3; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 10.9 % (ok) |
+| n-well 2 (1.7, 13.1; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 11.5 % (ok) |
+| substrate | LU.3 | 4.06 (ok) | 10.3 % (ok) |
+
+## s16_ctrl
 
 Not built yet.

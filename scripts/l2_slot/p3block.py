@@ -251,6 +251,44 @@ block("s16_mode", _CTRL, "s16_ctrl/s16_mode", round(_G + 25.2 + _G, 2), round(_M
        ("vdd3", "vss", "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "en", "ld", "lx", "sb", "bd", "rc", "oa",
         "bs")})
 
+
+# s16_ctrl (parent): two rows around one horizontal channel. Top row (ports facing down): the four switch-enable
+# shifters XLLD, XLLX, XLSB, XLBD and the decoder XM (east end, next to the digital inputs). Bottom row: the switch
+# cluster (west end, pad side), then XLRC, XLE, XLO, XLS mirrored (MX, ports facing up). Every sub-block sits on the
+# 0.70 um routing grid (x a multiple of 0.7; y such that its port stubs end on grid nodes), so that adjacent stubs
+# (s16_ls5: out, out_b, vdd5 0.3 um apart) are reached on grid. The cluster: ten xgates in three columns grouped by
+# shared nets, so one Metal3 vertical serves a whole column: T1..T4 (ld5 / lx5, outp / outn / vinp / vinn), T5..T8
+# (sb5 / bd5, bus0 / bus1), T9 / T10 (rc5, the rb and pad nets) with the en_3v3 drivers XH1 / XH2 below them. The
+# xgates' Metal2 bars stand 0.35 to 0.51 um outside their outline: 1.4 um between xgates in a column, 2.66 um between
+# columns. bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins). s16_ls5 is placed as built: no keeper room (owner's open
+# decision). Ports: switch / pad / analog nets on the west edge, the digital inputs and vdd3 on the east edge.
+_CCH = 14.0                      # channel height (20 tracks)
+_cyb = 0.5                       # bottom row (MX): stub ends at 0.5 + 23.3 - 0.35 = 23.45 = 0.35 + 0.7 * 33
+_cy0 = _cyb + 23.3               # channel bottom
+_cy1 = round(_cy0 + _CCH, 2)     # top row y = 37.8 = 0.7 * 54
+_CP = 29.4                       # shifter pitch (27.13 + 2.27, a multiple of 0.7)
+_cplace = []
+for _k, _n in enumerate(("XLLD", "XLLX", "XLSB", "XLBD")):
+    _cplace.append((_n, "s16_ls5", round(_G + _k * _CP, 2), _cy1, None, None))
+_cplace.append(("XM", "s16_mode", round(_G + 4 * _CP, 2), _cy1, None, None))
+_CW = round(_G + 4 * _CP + 29.4 + _G, 2)
+_cxc = (_G, 10.5, 18.9)          # cluster columns
+_cyt = round(_cy0 - 0.6 - 3.88, 2)   # top xgate of a column (its Metal2 bars 0.51 below the channel edge)
+for _col, _names in enumerate((("XT1", "XT2", "XT3", "XT4"), ("XT5", "XT6", "XT7", "XT8"), ("XT9", "XT10"))):
+    for _r, _n in enumerate(_names):
+        _cplace.append((_n, "xgate", _cxc[_col], round(_cyt - _r * (3.88 + 1.4), 2), None, None))
+_cplace += [("XH1", "hv_inv_1", 18.9, 1.0, None, None), ("XH2", "hv_inv_1", round(18.9 + 3.18 + 1.4, 2), 1.0, None, None)]
+for _k, _n in enumerate(("XLRC", "XLE", "XLO", "XLS")):
+    _cplace.append((_n, "s16_ls5", round(27.3 + _k * _CP, 2), _cyb, "MX", None))
+assert 27.3 + 3 * _CP + 27.13 <= _CW
+_CH_ = round(_cy1 + 23.3 + 1.0, 2)
+block("s16_ctrl", _CTRL, "s16_ctrl", _CW, _CH_, _cplace, dict(
+    {n: ("left", 2.0, round(_CH_ - 2.0, 2)) for n in
+     ("outp", "outn", "vinp", "vinn", "bus0", "bus1", "vcm_rb", "vref_rb", "vcm_pad", "vref_pad", "en_3v3",
+      "en_3v3_b", "en5", "en5_b", "oa5", "oa5_b", "bs5", "bs5_b", "vdd5", "vss")},
+    **{n: ("right", 2.0, round(_CH_ - 2.0, 2)) for n in ("enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "vdd3")}),
+    join={"bg5": "en5", "bg5_b": "en5_b"}, detail=(0.0, 0.0, 40.0, _cy1 + 6.0))
+
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def load_sheet(sheets, blk):
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
@@ -429,6 +467,7 @@ def build(blk, out_dir, subs=None):
     B.prim_gds = block_gds
     B.prims = P
     B.M2_PIN_JOG = True
+    B.WIDTH_FIX = True
     gds = os.path.join(out_dir, blk["name"] + ".gds")
     first = []
     for attempt in range(10):
