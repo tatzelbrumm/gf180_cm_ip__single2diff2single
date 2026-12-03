@@ -25,6 +25,24 @@ along every NCOMP edge (`max NCOMP to tap`):
 | `ncasc_s2d_pad` | 35.88 x 15.36, 551 | 34.96 x 14.44, 505 | 46 | 4.45 | OK |
 | `nab_d2s_pad` | 33.46 x 13.36, 447 | 32.54 x 12.44, 405 | 42 | 4.11 | OK |
 
+**Second check, with l2-slot's checker** (`scripts/l2_slot/lu_check.py` on `claude/l2-slot` bf1f9e2e, run unchanged
+on the nine GDS files). That script measures only the source / drain diffusion (COMP & Nplus without the gate),
+so its LU.3 distances are smaller than those above, which include the channel edges. LU.7 (guideline): the tap
+contact area over the gate area should be more than 3 %. LU.8 (butted source-substrate contact) is a guideline
+and is not used here.
+
+| cell | LU.3: NMOS diffusion to substrate tap, max (um; MV <= 15) | LU.4: PMOS diffusion to n-well tap, max (um; MV <= 15) | LU.7 NMOS: tap contacts / gate area (>= 3 %) | LU.7 PMOS |
+| --- | --- | --- | --- | --- |
+| `bg_npair_slot` | 2.88 (ok) | - | 3.5 % (ok) | - |
+| `oa_npair_slot` | 6.27 (ok) | - | 4.9 % (ok) | - |
+| `oa_triode_slot` | 2.88 (ok) | - | 6.4 % (ok) | - |
+| `nmirror_rb_slot` | 3.78 (ok) | - | 8.2 % (ok) | - |
+| `nmirror_bd_slot` | 2.88 (ok) | - | 7.2 % (ok) | - |
+| `nfold_rb_slot` | 1.97 (ok) | - | 12.6 % (ok) | - |
+| `ncasc_d2s_pad` | 5.45 (ok) | - | 5.1 % (ok) | - |
+| `ncasc_s2d_pad` | 4.45 (ok) | - | 7.7 % (ok) | - |
+| `nab_d2s_pad` | 4.11 (ok) | - | 18.1 % (ok) | - |
+
 Checks of all nine after the change: PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test
 pass (`verification/<cell>/`).
 
