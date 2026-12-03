@@ -478,3 +478,14 @@ commit: 0 for all 22; against the 89ed17e7 rebuild: 0 for the 18 other cells, so
 
 **ACCEPTED**. All 22 l1-nmos-arrays cells are now accepted at b38a9b66. Pins moved (port names unchanged); the pad
 sessions re-place the sink cells (pin coordinates in `macros/nmos_primitives/layout/<cell>.json`).
+
+## nmirror_tree_rb (l1-nmos-arrays 6a567e6a) and SF single transistor (l2-slot 75230c7b), 2026-12-03 02:30 UTC
+
+| Cell | Command | Result |
+| --- | --- | --- |
+| nmirror_tree_rb (bias_tree_rb: NI, NBP, MDTN6, MDTN7; 20.28 x 10.53 um) | `run_nmos.py nmirror_tree_rb --out <tmp>` | all PASS (KLayout DRC / LVS, Magic DRC, netgen, negative test); XOR 0 vs commit; LU.3 1.97 um, LU.7 7.4 % |
+| l2s_n_w2l6nf2 (SF, W 2 L 6 nf 2, source = bulk; 15.02 x 3.68 um) | `relayout_prims.py fetch; relayout_prims.py l2s_n_w2l6nf2 ...` | KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match; XOR 0 vs commit; LU.3 1.52 um, LU.7 10.9 % |
+| l2-slot's 14 accepted cells, rebuilt with the s=bulk code change | same, 14 cells | all pass; XOR 0 vs 75230c7b and vs the accepted state (411fee12 / b7ad4fa8) |
+
+**ACCEPTED**: nmirror_tree_rb, l2s_n_w2l6nf2. nmirror_rb_slot is retired (l1-nmos-arrays removes it from the generator).
+Back-annotation for g2-slot: MDTN6 and MDTN7 are drawn as nf 2 each (LVS merges them; sheet W unchanged).
