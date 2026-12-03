@@ -175,11 +175,10 @@ This session adds no devices. The numbers are those of the sessions that own the
 
 ## Open problems
 
-- **Frame strips short the slot's pad nets [V]** (quick test build, `outputs/testbuild_912d235b/RESULTS.md`): Tim's frame
-  has a 4 x 44.32 um Metal3 strip per analog pin inside the slot's west edge (slot x 0.24 to 4.24 um; `s16_an[0]` y
-  272.695 to 317.015, `s16_an[1]` y 102.695 to 147.015), in `chipalooza_frame` and `slot16_wrapper`. The rebuilt
-  `slot_16` has Metal3 on all 7 input-pad nets and all 6 output-pad nets inside those strips, so in the chip they are
-  shorted together. For l2-slot: keep Metal3 (and Via2 onto it) out of the strips.
+- **Frame strips shorted the slot's pad nets: fixed [V].** Tim's frame has a 4 x 44.32 um Metal3 strip per analog pin
+  inside the slot's west edge (slot x 0.24 to 4.24 um). With slot_16 of `912d235b` they shorted the 7 input-pad and 6
+  output-pad nets (`outputs/testbuild_912d235b/`); l2-slot `775ceee1` keeps Metal3 / Via2 off them, and the rerun with
+  `ec6bbe15` shows all 13 pins reaching slot metal, no shared nets, strips clear (`outputs/testbuild_ec6bbe15/RESULTS.md`).
 - **`docs/OPERATING_LIMITS.md`:** rewritten 2026-12-03 for `migration` `ffecbeec` (power sequencing as a hard limit,
   owner 11:35; layouts; input pad split; numbers marked [R] / [P] with their sources). Open there: the output pad split
   and a harness build with the current package.

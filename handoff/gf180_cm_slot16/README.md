@@ -62,11 +62,10 @@ written by `scripts/harness/make_readme_table.py`.
 | pad views | Magic round trip XOR 0; no 36/10 boxes; Magic/netgen LVS of each view against its spice: Circuits match uniquely (output pad with the PDK standard-cell netlist) |
 | pin names | all 7 input-pad pins and 6 output-pad pins have their `s16_an_<k>_<pin>` label in the slot; the 50 frame pins shared with Tim's 1 Dec wrapper have slot metal under the wrapper's label |
 
-Quick harness test build (2026-12-03, Tim's 1 Dec harness, up to `gds-prefill`; `outputs/testbuild_912d235b/` on
-`sudel_buecher`): pads placed without overlap, slot and pads XOR 0 in the chip, the input pad's 7 pins reach slot metal.
-**But the frame's Metal3 strips for the analog pins** (slot x 0.24 to 4.24 um, y 272.695 to 317.015 for `s16_an[0]` and
-102.695 to 147.015 for `s16_an[1]`) **touch the slot's Metal3 on every pad net and short them together** (7 and 6 nets);
-the slot must keep its Metal3 out of those strips. Extraction, LVS and DRC of the chip not run.
+Quick harness test build (2026-12-03, Tim's 1 Dec harness, up to `gds-prefill`; `outputs/testbuild_ec6bbe15/RESULTS.md`
+on `sudel_buecher`): pads placed without overlap; slot and pads XOR 0 in the chip; all 13 pad core pins reach slot metal;
+no two pins' nets share metal; the frame's analog-pin Metal3 strips touch no slot Metal3 (the short found with the
+previous slot, `testbuild_912d235b`, is gone). Extraction, LVS and DRC of the chip not run.
 
 ## What was verified with the earlier wide-pad package (harness run 7, 2026-12-02; logs on the fork's `chipalooza_logs`, folder `run-20261202T1054Z`)
 

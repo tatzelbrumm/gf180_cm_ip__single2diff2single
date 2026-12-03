@@ -115,6 +115,6 @@ extracted by h-harness.
 | Item | Status |
 | --- | --- |
 | Output pad split into a 75 um pad part + slot block, re-routed `slot_16`, new views and package | [O] owner decision 11:45, in progress elsewhere |
-| Harness build with the current package | quick build to `gds-prefill` [V]: placement and XOR ok; **the frame's analog-pin Metal3 strips short the slot's pad nets** (slot must keep Metal3 out of slot x 0.24 to 4.24 um at the two pin windows); extraction not run [O] |
+| Harness build with the current package | quick build to `gds-prefill` [V] (`outputs/testbuild_ec6bbe15/` on `sudel_buecher`): placement and XOR ok, all 13 pad pins reach slot metal, no shared nets, frame strips clear; gds-final, extraction, LVS, DRC not run [O] |
 | Owner decisions in `LIMIT_CHANGES.md` marked [P] above | [P] |
 | Order of the slot power bits at chip reset (harness document) | [O] |
