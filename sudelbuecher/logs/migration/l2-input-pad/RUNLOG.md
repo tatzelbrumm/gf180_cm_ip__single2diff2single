@@ -190,3 +190,33 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   are read with git show (lvs_equiv --rev).
 - Merged migration 6b5bf901 (l1-nmos-arrays 20604d0c merged channels, l1-pmos-arrays fddad169, g2-slot) as 260834b9.
 - Pushed 09789c70. Docs: PAD_PART.md. Open: tail-well LU.7 (unit_array has no ring_rows option; asked).
+
+## 2026-12-03 04:15-04:35 UTC: answers; s2d_slot reference; waiting for l2-slot's box
+
+- Coordinator: unit_array belongs to l1-pmos-arrays (rule 0); it adds the ring-rows option and rebuilds
+  pmos_unit_array4_g53 with a second tail-ring row; I place it when accepted (then the pad part is accepted).
+  g1-pad-devices renames the cdm_right cells itself (*_cdmr); my rename goes then. h-harness: _cdmr names fine;
+  Tim's frame does not strap custom pad pins (l2-slot owns the overlapping stubs).
+- s2d_slot: write_lvs_netlist.py --slot-part (sink form nsink_s2d_pad), lvs_equiv.py --top s2d_slot against
+  claude/g2-input-pad 98cbd21c: MATCH, 45 devices each side after reduction. Pushed cfa921fa.
+- Box for s2d_slot: proposed about 190 x 95 um in l2-slot's O5 (x 10..232, y 312..412, slot coordinates); pad pins
+  land at slot y 332.355 - pad x (outn 312.36 .. y 282.36). l2-slot answers with the box (size, origin, pin edge).
+  Pins in the order outn outp vbp vcm x y on one edge; vref's lane stays free; pad-side routes on Metal2.
+
+## 2026-12-03 04:24-04:35 UTC: pad part with the two-row array (l1-pmos-arrays af5c76d1)
+
+- Coordinator 04:46 (its clock): two-row pmos_unit_array4_g53 accepted (migration a96d742c). Merged (05a4b831).
+- build_pad75.py takes the array from macros/l1_pmos_primitives/layout/ (37.42 x 125.78), origin (2.0, 215.5): its
+  Metal1 ends at 38.41, so lanes / ana riser / vbp pin stay; north tracks 340.75 + 0.66 k. LVS reference with l1's
+  netlist. Rerun: DRC 0, LVS match, equiv MATCH, contacts PASS, edge ok, tails LU.7 6.0 %, extraction x 41.0 /
+  y 39.1 / outp 5.7 / outn 5.5 fF. Pushed 6cffbf50; reported. The coordinator accepts the pad part on that commit.
+
+## 2026-12-03 04:24-04:40 UTC: _cdmr pad file, own renames dropped; check_pdk_cells.py
+
+- Coordinator: g1-pad-devices renamed the cdm_right cells itself (31a2a1c5); my renames go. Its acceptance commit
+  8e6ad16d was docs only; 31a2a1c5 merged into migration after I pointed it out. Meanwhile: check_pdk_cells.py
+  committed (c1417b0c; 6cffbf50 gave SAME for 14 cells), the builder switch parked as a patch in the scratchpad.
+- My earlier "comp018green_esd_cdm / PMOS_GROUP differ" came from a shape-order-dependent hash: wrong; g1's
+  comparison is right. The new check XORs merged regions.
+- a3bb07f8: pad part on gf180_cm_io__asig_in_cdmr; flat XOR vs 6cffbf50 = 0; DRC 0, LVS match, equiv MATCH,
+  contacts PASS, PDK CELLS SAME (16), edge ok, tails LU.7 6.0 %, extraction unchanged. Reported.

@@ -1,0 +1,10 @@
+same     3LM_METAL_RAIL
+same     4LM_METAL_RAIL
+same     gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode
+same     5LM_METAL_RAIL
+same     Bondpad_5LM
+same     comp018green_esd_cdm
+same     5LM_METAL_RAIL_PAD_60
+renamed  gf180_cm_io__asig_out_base -> gf180_cm_io__asig_out_base_cdmr  (shapes 34/0 12, 35/0 174, 36/0 22, 38/0 60; instances)
+renamed  gf180_cm_io__asig_out -> gf180_cm_io__asig_out_cdmr  (shapes 36/10 2; instances)
+RENAMED 2: gf180_cm_io__asig_out_base, gf180_cm_io__asig_out; top gf180_cm_io__asig_out_cdmr; written layout/variants/cdm_right/gf180_cm_io__asig_out_cdmr.gds.gz
