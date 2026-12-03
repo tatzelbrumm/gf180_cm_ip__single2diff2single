@@ -53,7 +53,10 @@ def run(case, ring, corner, temp):
     d = slot_modes.deck(case, ring, corner, temp)
     tmp = tempfile.mkdtemp()
     raw = os.path.join(tmp, "o.raw")
-    d = d.replace(".control\n", f".control\nset filetype=ascii\n", 1).replace(".endc", f"linearize\nwrite {raw}\n.endc", 1)
+    # the raw is written right after the transient: the deck's meas results are named like nodes (outp, outn, bus0, bus1,
+    # vinp, vinn, ...) and replace those node vectors once measured (2026-12-03: they were missing from the raw before)
+    d = d.replace(".control\n", f".control\nset filetype=ascii\n", 1)
+    d = re.sub(r"^(tran [^\n]*\n)", lambda m: m.group(1) + f"linearize\nwrite {raw}\n", d, count=1, flags=re.M)
     p = os.path.join(tmp, "d.spice"); open(p, "w").write(d)
     subprocess.run(["ngspice", "-b", p], capture_output=True, text=True, cwd=tmp, timeout=int(os.environ.get("G2_TIMEOUT", "3000")))
     txt = open(raw).read()
@@ -92,10 +95,12 @@ if __name__ == "__main__":
                 q = dict(vgs=abs(g_ - s_), vgd=abs(g_ - d_), vds=abs(d_ - s_), vbs=abs(b_ - s_), vbd=abs(b_ - d_))
             else:
                 q = dict(v12=abs(g(nd[0]) - g(nd[1])))
-            worst.append((max(q.values()), inst, cell, q))
+            # a device with any terminal voltage missing counts as without node data (max() would skip a NaN silently)
+            worst.append((float("nan") if any(x != x for x in q.values()) else max(q.values()), inst, cell, q))
         worst.sort(key=lambda w: -w[0] if w[0] == w[0] else 0)
         nanc = sum(1 for w in worst if w[0] != w[0])
-        report.append(f"## {case}, ring {ring} V, {corner}, {temp} C: {len(devs)} devices ({nanc} without node data)")
+        report.append(f"## {case}, ring {ring} V, {corner}, {temp} C: {len(devs)} devices ({nanc} without node data"
+                      + (": " + " ".join(w[1] for w in worst if w[0] != w[0]) if nanc else "") + ")")
         for w in worst[:12]:
             report.append(f"  {w[0]:.3f} V  {w[1]}  {w[2]}  " + " ".join(f"{k}={x:.2f}" for k, x in w[3].items()))
     print("\n".join(report))
