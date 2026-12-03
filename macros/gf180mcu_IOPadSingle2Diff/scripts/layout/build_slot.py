@@ -3,8 +3,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """s2d_slot: the slot part of the split input pad (sheet s2d_slot of g2-input-pad, 98cbd21c), session l2-input-pad.
 
-Box 150 x 140 um, R0, lower left at slot_16 (4.2, 225.4) (l2-slot's message of 2026-12-03 05:04 and
-docs/migration/l2-slot/SLOT_PLAN.md); its west edge faces the input pad's core edge across l2-slot's 4.2 um lane.
+Box 112 x 133 um (variant compact, the default: coordinator 06:02 "compaction now", confirmed by l2-slot 06:55;
+the first box was 150 x 140, variant 150x140), R0, lower left at slot_16 (4.2, 225.4) (l2-slot's message of
+2026-12-03 05:04 and docs/migration/l2-slot/SLOT_PLAN.md); its west edge faces the input pad's core edge across
+l2-slot's 4.2 um lane.
 Block-local um; slot y = 225.4 + local y; the pad's core-edge pin at pad x lands at local y = 106.955 - pad x.
 
 Placement here, routing by l2-slot's glue-mode block router (scripts/l2_slot/s16_core.py + router.py, read at the
@@ -25,10 +27,11 @@ of the whole box for the router.
   - pins: small Metal2 pin cells at the box edges (l2-slot's spec). West: outn outp vbp vcm x y at exactly the y of
     the pad's pins, 0.38 um high, from x 0, labelled at the edge; Metal2 / Via1 / Via2 kept out of x 0..0.6 elsewhere
     on that edge (vref's pad pin at y 76.955 is l2-slot's). South: iref en_3v3 en_3v3_b on x = 0.35 + 0.7 k in
-    10..60; vdd vss 2 um wide at x >= 110. Metal3 is free over the whole box.
+    10..60; vdd vss 2 um wide (compact: x 74.55 / 81.55, west of the 2-unit array; 150x140: x 120.05 / 135.05).
+    Metal3 is free over the whole box except the strap of s2d_m12.
 After routing, the primitives are flattened into the top cell, their labels removed; the pin cells' labels stay.
 
-usage: build_slot.py [out.gds.gz] [--place-only] [--variant 150x140 | compact]
+usage: build_slot.py [out.gds.gz] [--place-only] [--variant compact (default, 112 x 133, confirmed by l2-slot 2026-12-03) | 150x140]
 """
 import importlib
 import json
@@ -266,7 +269,7 @@ def main():
     global BOX
     args = sys.argv[1:]
     place_only = "--place-only" in args
-    variant = "150x140"
+    variant = "compact"
     if "--variant" in args:
         k = args.index("--variant")
         variant = args[k + 1]
