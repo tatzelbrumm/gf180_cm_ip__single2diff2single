@@ -297,6 +297,37 @@ would make the layout's net names follow the sheet (optional).
 3. The old flat cell stays in git history and on the branch until the new block is accepted. If decision 1 is (a),
    `s16_bg` changes too (outside this task's scope while it is on hold).
 
+### 5.1 Owner, 2026-12-03 ~01:45 UTC: the rebuild ignores the art (migration f381e89e)
+
+"For the rebuild, do not take the art into account. Do not go above metal 3, but Aloisius can be removed entirely if
+necessary and so can WIR SIND PAPST. They completely got in the way for the first premature layout."
+(`docs/launch/l2_s16_core_REPARTITION_TASK.md`, last section) [V].
+
+- The floorplan is made for the circuit. The art box (455.25 x 37.35 um) and its frame no longer bound `s16_core`,
+  so sections 3.2 (placement in the box) and 8's "under the box" area figures no longer constrain anything.
+- The circuit uses Metal1 to Metal3 only: no Metal4 shield, no Via3 or above. The art (`aloisius_art`,
+  `papst_text`) is removed if it is in the way; otherwise it goes where the circuit leaves room, without a DRC
+  conflict.
+- The box check becomes: no circuit shape on Via3, Metal4, Via4 or Metal5; slot boundary and pins as before.
+
+**What uses Via3 and above today** (the current, pre-rebuild layout, shapes counted through the hierarchy) [V]:
+
+| cell | Via3 | Metal4 | Via4 | Metal5 | what |
+| --- | --- | --- | --- | --- | --- |
+| all `macros/l2_slot_primitives` cells (18) | - | - | - | - | Metal1 / Metal2 only |
+| `s16_bg`, `s16_ctrl` | - | - | - | - | Metal1 to Metal3 |
+| `s16_core` | 47 | 2 | - | - | the Metal4 shield and its Via3 stacks to the substrate rings |
+| `s16_analog` | 2 | 2 | 1 | - | channel wiring between the blocks |
+| `slot_16` (top) | 17 | 13 | 17 | 11 | supply straps from the wrapper's Metal5 pins, the control row's Metal4 `vss` strip |
+| `aloisius_art`, `papst_text` | - | 10 | - | 106 | the art |
+
+**Conflict, for the owner (via the coordinator):** the wrapper's four supply pins `vdd_3v3`, `vss_3v3`, `vdd_5v0`
+and `vss_5v0` are on **Metal5** at the east edge (labels 81/10 at x 1273.095). All the other slot pins are on
+Metal3 (42/10). The harness wrapper defines these pins; they were checked against it in SUMMARY row 17. With
+nothing of the circuit on Via3 to Metal5, the circuit cannot reach its supplies. Proposal: one via stack (Metal3 -
+Via3 - Metal4 - Via4 - Metal5) under each of the four supply pins, inside the pin area at the east edge and nowhere
+else, exempt from the rule. The box check would then allow Via3 to Metal5 only inside those four pin rectangles.
+
 ## 6. Primitive-to-schematic map (task item 5)
 
 `docs/migration/l2-slot/PRIM_SHEET_MAP.md`: per primitive cell the sheet instances it draws (sheet file, instance,
