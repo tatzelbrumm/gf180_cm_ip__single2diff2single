@@ -157,3 +157,16 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   20bc0f3). Block outlines 15692 um2 in all. Recommended: rtie_pair + 4-unit array (A1 A2 F1 F2) in the pad, which
   fits only the cdm_right variant (D0' 37.25 x 137); 7 core-side pins (x, y, vref, vcm, outp, outn, vbp). Fallback:
   only rtie_pair in the pad, ana leaves the pad (ESD review needed).
+
+## 2026-12-03 02:10-02:12 UTC: rebuild with the re-laid-out NMOS cells (coordinator 02:10): groundwork
+
+- Asked the coordinator which floorplan to rebuild (155 um wide / 75 um option B / option A / other); pad strategy
+  is still an open owner decision in STATUS.md. Waiting.
+- Merged migration @ cfa6a245 into claude/l2-input-pad (f9c856ae). The accepted cells are on claude/l1-nmos-arrays
+  b38a9b66 only (not yet on migration): outlines old -> new: nsink_s2d_el 34.78 x 93.53 -> 33.86 x 98.49 (tap
+  strips), ncasc_s2d_pad 23.24 x 22.83 -> 34.96 x 14.44 (gates abutted), nmirror_tree_s2d_pad 32.2 x 26.63 ->
+  31.28 x 25.71, nsw_s2d_pad 29.18 x 13.93 -> 28.26 x 13.01, nen_s2d_pad 32.18 x 16.53 -> 31.26 x 15.61; ports
+  unchanged.
+- lu_check (claude/l2-slot bf1f9e2e) baseline: the gutted pad itself (75 um and wr4_4) LU.3 21.02 / LU.4 22.66 um
+  (the PDK pad's own clamps); the 155 um amplifier without the pad cell: LU.3 15.00 (old sink), LU.4 9.64,
+  LU.7 8.8 % / 5.5 %.
