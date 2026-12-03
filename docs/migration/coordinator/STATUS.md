@@ -316,3 +316,19 @@ no added devices, strict 1:1 equivalence with the unsplit pad; only `d2s_psw3` i
 output stage (OP ON RP1 RN1), CMA/CMB with the 2 kOhm stages, SA, SB. New operating rule (LIMIT_CHANGES): slot 16's
 `vdd_5v0` is on whenever the pad ring is up. Option (c) (accepted 3a9bd7de, merged 7b459279) is superseded and stays in
 the history for a later switch.
+
+**2026-12-03 14:05 UTC. Consequence of the rule (g2-slot).** With `vdd_5v0` on whenever the ring is up, `vdd_3v3` must
+stay on too: `vdd_3v3` off with `vdd_5v0` on leaves the `level_shift_5v` latches floating (up to 4.1 mA at -40 C,
+l1-logic-macros). So "slot 16 off" = `enable` 0 with both slot supplies on. Uncovered: the window at chip power-up between
+`vdd_5v0` and `vdd_3v3`. Open [O], for h-harness to check against the harness files: 0x51 bit 2 on at reset no later than
+bit 1; `enable` 0 at reset; firmware never turns bit 2 off while bit 1 is on.
+
+**2026-12-03 ~14:10 UTC. Owner: back to option (c).** h-harness (claude/h-harness a8f33090), verified by the coordinator
+in the harness fork at ba94c12: `verilog/rtl/housekeeping.v` 375-396 reset `proj_sel`, `proj_5v0_ena`, `proj_3v3_ena`
+to 0 on porb; `verilog/rtl/user_project_control_base.v` 93 / 134-135 apply the 0x51 power bits only to the slot
+selected in 0x50. So slot 16's supplies are off after every power-on reset and whenever another slot is selected; the
+13:42 rule cannot be met and cut G7 is not fail-safe. Output pad split = option (c), cut G+AB + XPS (sheets accepted
+3a9bd7de, merged 7b459279), XPDH1 / XPDH2 at 0.5 / 30 um (g2-output-pad 3165a258). The vdd_5v0 rule and the 14:05
+consequence above are void. The sequencing rule stays; firmware requirements from the RTL [O]: power-up as two 0x51
+writes (bit 2, then bit 1); clear bit 1, then bit 2, before changing 0x50. g2-output-pad reverts its G7 commits
+26c2adcb / d4d46a8d with new commits.

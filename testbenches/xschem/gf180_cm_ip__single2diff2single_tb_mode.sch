@@ -211,10 +211,10 @@ value="
 .control
 tran 0.1u 110u 0 0.2u
 let out_minus_vcm = v(s16_an_1)-v(x1.s16_an_0_vcm)
-let d2s_in = v(x1.s16_an_1_vinp)-v(x1.s16_an_1_vinn)
+let d2s_in = v(x1.xs.d2s_vinp)-v(x1.xs.d2s_vinn)
 let vbus0 = v(analog_bus0)
 let vbus1 = v(analog_bus1)
-let en3 = v(x1.s16_an_1_en_3v3)
+let en3 = v(x1.xs.en_3v3)
 let i5_ua = -1e6*i(V5)
 meas tran w0q0 avg out_minus_vcm from=20u to=29u
 meas tran w0q1 avg d2s_in from=20u to=29u

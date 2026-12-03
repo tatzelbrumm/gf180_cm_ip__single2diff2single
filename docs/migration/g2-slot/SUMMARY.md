@@ -284,17 +284,25 @@ rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable 
 does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does.
 
 **Decided (owner, 2026-12-03 11:35 UTC): no keepers on `s16_ls5`. The operating rule is the protection.** The keeper item
-is closed.
-- **The rule is required, not optional:** l1-logic-macros (merged into `migration` at 0678f878) found that `level_shift_5v`
-  alone powers up **high in 30 / 30** runs with the slot's 3.3 V off.
+is closed. (A "vdd_5v0 on whenever the ring is up" rule, owner 13:42, was dropped again at about 14:10 UTC: h-harness found
+in the RTL that register 0x51's power bits reach only the slot selected in 0x50 and reset to off, so it cannot be met.)
 - **Switch on:** `enable` = 0; slot `vdd_3v3` on (register 0x51 bit 2) **before** slot `vdd_5v0` (bit 1); then `enable` = 1.
 - **Switch off:** `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
-- **Limits (not covered by the rule):** the order of bits 1 / 2 at chip reset (harness) and software faults that switch
-  `vdd_3v3` off while `vdd_5v0` stays on. In that state the latches are held only by leakage: **up to 4.1 mA from
-  `vdd_5v0` at -40 C** (`en_ctrl` case 4: 63 uA .. 4.1 mA over the corners at -40 C, 165 uA sf 125 C), and after a
-  `vdd_3v3` loss while enabled the slot stays on (34 uA, `vcm` / `vref` driven onto the pads' nets, in `mon` also
-  `analog_bus0` / `1` at about 1.1 V). The power-up order itself is not simulated as a sequence; with `vdd_3v3` up first
-  the latch inputs are driven when `vdd_5v0` rises (`v3_off_en1` / ramp_glitch cover the reverse order).
+- **Why it is required:** with `vdd_3v3` off and `vdd_5v0` on the `level_shift_5v` latches have no driven input. After a
+  `vdd_3v3` loss while enabled they hold 'on' (`v3_drop_def` / `v3_drop_mon`: slot stays on, 34 uA, `vcm` / `vref` driven
+  onto the pads' nets, in `mon` also `analog_bus0` / `1` at about 1.1 V); held by leakage only they drift to
+  cross-conduction, **up to 4.1 mA from `vdd_5v0` at -40 C** (`en_ctrl` case 4: 63 uA .. 4.1 mA over the corners at -40 C,
+  165 uA sf 125 C); and 2 of 20 in-slot `vdd_5v0` ramps came up wrong (`ramp_glitch_lsv`). The cell alone (l1-logic-macros,
+  `macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md`, merged at 0678f878) powers up **high
+  in 30 / 30** runs with the slot's 3.3 V off; in `s16_ls5` the shifter is wired inverted (latch `out` = NOT bit), so 'high'
+  is the **'bit off'** state: favourable, and not by itself the reason for the rule.
+- **Harness facts (h-harness, from the RTL):** the power bits of 0x51 act only on the slot selected in 0x50, and they reset to
+  off (so at chip power-up slot 16 is unpowered until firmware selects it and sets the bits).
+- **[O] firmware requirements** (they follow from the facts; to be confirmed with h-harness / the firmware):
+  1. write 0x51 in **two steps**: first bit 2 (`vdd_3v3`), then bit 1 (`vdd_5v0`); never both in one write;
+  2. switch off in the reverse order (`enable` = 0, then bit 1, then bit 2) **before changing the selection in 0x50**: a
+     change of selection drops both of slot 16's supplies at once, in no defined order.
+- **Not covered:** a reset or software fault that drops `vdd_3v3` while `vdd_5v0` stays on; then the states above apply.
 - The sheet notes on `s16_ls5` / `s16_ctrl` that call the keeper an open decision are left as they are (no sheet change,
   coordinator); this section is the decided state.
 Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's

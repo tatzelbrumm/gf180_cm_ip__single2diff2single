@@ -993,3 +993,39 @@ Clean worktree @ 3a9bd7de, in `macros/gf180mcu_IOPadDiff2Single`:
 pull-down about 1.7 / 6.2 uA instead of 1.0 / 3.7, inferred): g2-output-pad settles it in the pad part sheet.
 Downstream: g2-slot redraws the project top (XP1 is now the 12-pin pad part) and places XD2S; l2-output-pad repoints
 scripts/l2_output_pad to netlist/source/unsplit/; g1-test-decks writes design_top = d2s_sys.
+
+## g2-output-pad 3165a258 (option (c), XPDH1 / XPDH2 at L 30 um), 2026-12-03 14:20 UTC
+
+Context: the owner chose cut G7 at 13:42 and returned to option (c) at about 14:10 (STATUS 1b8f9b01, harness RTL).
+3165a258 is the last option (c) commit on claude/g2-output-pad; the later G7 commits 26c2adcb / d4d46a8d are not merged
+and are being reverted on the branch.
+Clean worktree @ 3165a258, in `macros/gf180mcu_IOPadDiff2Single`:
+- Change against the accepted 3a9bd7de: XPDH1 / XPDH2 `l=50u` -> `l=30u` (netlist, sheet, draw_sheets), new
+  `scripts/sim_pdh.py` and `verification/sim/results/pdh_l30.md`, split_gabs.md enabled I(DVDD) +0.7 / +2.4 uA.
+- `cd scripts; python3 check_sheets.py`: MISMATCHES 0; `--unsplit`: MISMATCHES 0.
+- `python3 -I scripts/check_split.py --sheet`: 101 mapped 1:1 + 5 ADDED (Xpad.XPDH1 XPDH2 XPIN XPIP XPS), 68 nets,
+  TOTAL MISMATCHES 0.
+- `python3 scripts/sim_split.py` and `python3 scripts/sim_pdh.py`: split_gabs.md and pdh_l30.md byte-identical to the
+  committed files. Dead slot: 0 pad current, 0 back-power in all 12 rows (en_hvd reads disabled).
+- Enabled pull-down at L 30: 1.67 / 6.13 uA at 3.0 / 5.5 V (tt 27 C); 0.95 .. 10.36 uA over tt/ff/ss/fs/sf x
+  -40/27/125 C; en_hvd at most 36.3 mV below DVDD; gain, PM, BW unchanged.
+**ACCEPTED**, merged 446c6090.
+
+## g2-slot eeca35f8 (XD2S = d2s_slot in slot_16, output pad split option (c)), 2026-12-03 14:45 UTC
+
+Clean worktree @ eeca35f8 and @ eeca35f8 merged with migration 578b493d (XPDH at L 30):
+- `python3 -I scripts/g2slot/check_slot_split_d2s.py <before top> <before slot_16>` (files in
+  `docs/migration/g2-slot/results/split_d2s/`): PASS 466 devices, 331 nets, 0 mismatches; declared ADDED XP1.{XPDH1,
+  XPDH2,XPIN,XPIP,XPS}, identifications xp1.ag = s16_an_1_a, xp1.en_bdp = xs.xd2s.en_bd, supply move on XS.XD2S. The
+  two "before" netlists are byte-identical to migration's at 7b459279 and 446c6090.
+- `python3 scripts/g2slot/check_d2s_sheet.py`: PASS (5 subcircuits in 3 contexts); `--negative`: XI1 / XI2 lose
+  their nets (std_inv_2 hazard caught).
+- `check_sheets.py` TOTAL MISMATCHES 0; `draw_frames.py` 74 frames, 0 errors, netlist identical, tree unchanged;
+  `drop_crossing_frames.py --check` 0 crossings; input-split `check_slot_split.py` (4 args) PASS 362 / 274 / 0.
+- `tb_sheets.py tran mode powerup`: on eeca35f8 tran identical (gain 0.997001, I_vdd_5v0 183.298 uA). Merged with
+  migration: all instances 0 mismatches, every voltage row identical, I(vdd_5v0) +0.82 uA in every enabled row
+  (183.298 -> 184.12 uA, after_v3_drop 123.978 -> 124.8 uA) = the XPDH L 50 -> 30 change (3165a258).
+  results/split_d2s/tb_sheets.txt still carries the L 50 currents; g2-slot refreshes it.
+- Noted for the owner: after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch holds the output pad enabled
+  (vout 1.103 V = vcm, I(vdd_5v0) 124 uA); the sequencing rule excludes this state.
+**ACCEPTED**, merged 0d3c2188.
