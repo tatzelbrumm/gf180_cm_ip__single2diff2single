@@ -373,3 +373,26 @@ commit 2b1982e1 changes only `macros/nmos_primitives/verification/RING.md` (latc
 **ACCEPTED** as layouts. nfold_rb_slot has no end dummies (DFLD removed by the owner); BNC is now a single transistor
 placed by l2-slot at the block stage. The 13 other l1-nmos cells keep the double ring (RING.md lists the saving);
 not in this task.
+
+## Primitive re-layout, l2-slot: four single-transistor cells, 2026-12-03 02:00 UTC
+
+`claude/l2-slot` @ 411fee12 (l2s_p_w2l1, l2s_n_w1l15, l2s_p_w8l1nf2; generic cells take nf) and @ b7ad4fa8
+(l2s_p_w12l1nf2; the script change is one table entry).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild, new cells plus the 10 accepted l2-slot cells built by the same code (nf change) | `python3 scripts/l2_slot/relayout_prims.py fetch; python3 scripts/l2_slot/relayout_prims.py l2s_p_w2l1 l2s_n_w1l15 l2s_p_w8l1nf2 l2s_su_oa nsw_rb_slot l2s_tgp l2s_tsn bg_nsmall_slot l2s_n_w10l1 l2s_n_w1l1 l2s_n_w0p5l2 l2s_p_w4l1 l2s_p_w1l1`; at b7ad4fa8 `... l2s_p_w12l1nf2` | rc 0; all 14: KLayout DRC 0, LVS match, negative test fails as expected, Magic DRC 0, netgen match |
+| XOR, rebuilt vs committed | KLayout per layer | 0 for all 14 (so the nf change leaves the 10 accepted cells unchanged) |
+| Latch-up | `lu_check.py` (bf1f9e2e) | see table |
+
+| Cell | Device | W x H um | LU.3 / LU.4 um | LU.7 |
+| --- | --- | --- | --- | --- |
+| l2s_p_w2l1 | P2C | 4.78 x 5.48 | 2.52 | 9.7 % |
+| l2s_n_w1l15 | BNC | 17.50 x 3.68 | 1.52 | 10.3 % |
+| l2s_p_w8l1nf2 | P8C | 6.30 x 7.48 | 4.52 | 4.2 % |
+| l2s_p_w12l1nf2 | PBCV | 6.30 x 9.48 | 6.52 | 2.8 % (< 3 %; block-level check decides, 7d7948c7 item 3) |
+
+**ACCEPTED** as layouts.
+
+Correction to the 01:30 entry: the back-annotation "P8C 2 x 4 um -> 5 x 1.6 um" is void. P8C is now the single
+transistor l2s_p_w8l1nf2 (W 8, L 1, nf 2, fingers 4 um), as on the sheet; the sheet does not change.
