@@ -28,7 +28,7 @@ of the whole box for the router.
     10..60; vdd vss 2 um wide at x >= 110. Metal3 is free over the whole box.
 After routing, the primitives are flattened into the top cell, their labels removed; the pin cells' labels stay.
 
-usage: build_slot.py [out.gds.gz] [--place-only]
+usage: build_slot.py [out.gds.gz] [--place-only] [--variant 150x140 | compact]
 """
 import importlib
 import json
@@ -217,6 +217,35 @@ PLACE = [
     ("TL", "pmos_s2d_bias_tails", 104.0, 58.0, None, dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd")),
 ]
 
+# compact variant (coordinator, 2026-12-03 06:02: compaction now): the 2-unit array upright at the east side, the
+# outputs' cells (cascodes, load capacitors, load cascodes, pd switches) at its mid-height next to the pad pins,
+# the sink below them, the enable / switch cells along the south edge, loads / tree / IP at the top.
+BOX_C = (112.0, 133.0)
+SOUTH_C = {"iref": (round(0.35 + 0.7 * 21, 3), 0.38), "en_3v3": (round(0.35 + 0.7 * 36, 3), 0.38),
+           "en_3v3_b": (round(0.35 + 0.7 * 72, 3), 0.38), "vdd": (round(0.35 + 0.7 * 106, 3), 2.0),
+           "vss": (round(0.35 + 0.7 * 116, 3), 2.0)}
+PLACE_C = [
+    ("SW", "nsw_s2d_pad", 3.0, 3.0, None, dict(iref="iref", ni="ni", voutp="outp", vcm="vcm", voutn="outn",
+                                               vbnc="vbnc", en_3v3="en_3v3", en_3v3_b="en_b", vss="vss")),
+    ("EN", "nen_s2d_pad", 34.0, 3.0, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
+    ("SNK", "nsink_s2d_pad", 4.0, 20.5, None, dict(x="x", y="y", xc="xc", yc="yc", vbn="vbn", vss="vss")),
+    ("CAS", "s2d_cas", 4.0, 59.5, None, dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn",
+                                              y="y", yc="yc", vdd="vdd", vss="vss", vbnc="vbnc")),
+    ("TL", "pmos_s2d_bias_tails", 47.0, 57.0, None, dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd")),
+    ("CL", "capl_pair", 4.0, 78.5, None, dict(voutp="outp", voutn="outn", vss="vss")),
+    ("LC", "pmos_s2d_load_cascodes", 33.0, 82.5, None, dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd",
+                                                              voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd")),
+    ("PD", "pmos_s2d_pd_switches", 52.0, 85.0, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
+                                                           vbpc="vbpc", vcm="vcm", vdd="vdd")),
+    ("LD", "s2d_ld", 4.0, 99.5, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
+    ("TR", "nmirror_tree_s2d_pad", 51.5, 100.5, None, dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="vss")),
+    ("IP", "pmos_s2d_ip", 4.0, 126.0, None, dict(vss="vss", en_b="en_b", vdd="vdd")),
+    ("M12", "s2d_m12", 85.5, 6.0, None, dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u1_gp="outn",
+                                              u1_gn="vcm", u1_x="xc", u1_y="yc", vdd="vdd", vbp="vbp", vss="vss")),
+]
+VARIANTS = {"150x140": (BOX, PLACE, SOUTH), "compact": (BOX_C, PLACE_C, SOUTH_C)}
+
+
 
 def load_router():
     """l2-slot's s16_core / router / prims at L2SLOT_REV, imported from .cache/l2slot_<rev>/ (not edited)."""
@@ -234,8 +263,15 @@ def load_router():
 
 
 def main():
+    global BOX
     args = sys.argv[1:]
     place_only = "--place-only" in args
+    variant = "150x140"
+    if "--variant" in args:
+        k = args.index("--variant")
+        variant = args[k + 1]
+        del args[k:k + 2]
+    BOX, place0, south = VARIANTS[variant]
     args = [a for a in args if not a.startswith("--")]
     out = args[0] if args else os.path.join(MAC, "layout/klayout/s2d_slot.gds.gz")
     os.makedirs(CACHE, exist_ok=True)
@@ -244,11 +280,11 @@ def main():
     gds["s2d_cas"] = cas_cell(os.path.join(CACHE, "s2d_cas.gds"))
     gds["s2d_ld"] = ext_cell(os.path.join(CACHE, "s2d_ld.gds"), os.path.join(P, "pmos_s2d_loads.gds"),
                              "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5)])
-    place = list(PLACE)
+    place = list(place0)
     for net, y in WEST.items():
         gds[f"s2dpin_{net}"] = pin_cell(os.path.join(CACHE, f"s2dpin_{net}.gds"), net, "W")
         place.append((f"PW_{net}", f"s2dpin_{net}", 0.0, y - PIN_W / 2, None, {net: net}))
-    for net, (x, w) in SOUTH.items():
+    for net, (x, w) in south.items():
         gds[f"s2dpin_{net}"] = pin_cell(os.path.join(CACHE, f"s2dpin_{net}.gds"), net, "S", w)
         place.append((f"PS_{net}", f"s2dpin_{net}", x - w / 2, 0.0, None,
                       {net: ("_" + net if net == "en_3v3_b" else net)}))
@@ -264,16 +300,16 @@ def main():
     B.PORT_EDGE = "bottom"
     B.M2_PIN_JOG = True
     B.prim_gds = lambda c: gds[c]
-    raw = os.path.join(CACHE, "s2d_slot_routed.gds")
+    raw = os.path.join(CACHE, f"s2d_slot_routed_{variant}.gds")
     first = []
     for attempt in range(10):
-        r = B.build(raw, os.path.join(CACHE, "s2d_slot_route.json"), first)
+        r = B.build(raw, os.path.join(CACHE, f"s2d_slot_route_{variant}.json"), first)
         print(f"attempt {attempt}: failed {r['failed']}", flush=True)
         bad = [f.split(":")[0] for f in r["failed"]]
         if not bad or place_only:
             break
         first = list(dict.fromkeys(bad + first))
-    finish(raw, out, r)
+    finish(raw, out, r, south)
     return 1 if r["failed"] else 0
 
 
@@ -297,7 +333,7 @@ def fill_notches(ly, top, layers=((34, 0), (36, 0), (42, 0)), half=0.135):
     return out
 
 
-def finish(raw, out, r):
+def finish(raw, out, r, south=None):
     """Flatten into the top cell: primitives' labels removed, pin cells' labels kept; one 0/0 box."""
     ly = kdb.Layout()
     ly.read(raw)
@@ -318,7 +354,7 @@ def finish(raw, out, r):
     ly.write(out)
     m3 = kdb.Region(top.shapes(ly.layer(42, 0))).merged()
     print(f"wrote {out}; failed {r['failed']}; notch fills {fills}; Metal3 shapes {m3.count()}; west pins {WEST}; vref clear at y {VREF_Y}; "
-          f"south pins {SOUTH}")
+          f"south pins {south or SOUTH}; box {BOX}")
 
 
 if __name__ == "__main__":
