@@ -44,8 +44,8 @@ def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detai
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
-# bias_dist_pd: the slot's reference legs (20 devices + 4 dummies). One row 25.1 um high: OA mirror, OA cascodes, BG
-# cascodes, BG mirror (mirrored so its cb pins face the cascodes), then the single transistors in two abutted columns;
+# bias_dist_pd: the slot's reference legs (20 devices + 4 dummies). One row 26.08 um high: OA mirror, OA cascodes, BG
+# cascodes, BG mirror (rotated by 180 degrees: its cb pins face the cascodes), then the single transistors in two abutted columns;
 # 2.1 um (3 tracks) between cells, 3.5 um margins (ports on the bottom edge).
 _Y, _G = 3.5, 2.1
 _xa = _G
@@ -61,7 +61,7 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
                                                    vpc_oa="vpc_oa", vdd="vdd")),
     ("D", "pmos_dist_bg_cascodes", _xd, _Y, None, dict(cb0="cb0", cb1="cb1", cb2="cb2", d0="d0", d1="d1", d2="d2",
                                                         vpcl="vpcl", vdd="vdd")),
-    ("Bm", "pmos_dist_bg_mirror", _xb, _Y, "MY", dict(vpg_bg="vpg_bg", cb0="cb0", cb1="cb1", cb2="cb2", cbv="cbv",
+    ("Bm", "pmos_dist_bg_mirror", _xb, _Y, "R180", dict(vpg_bg="vpg_bg", cb0="cb0", cb1="cb1", cb2="cb2", cbv="cbv",
                                                        vdd="vdd")),
     ("PBCV", "l2s_p_w12l1nf2", _x1, _Y, None, dict(d="ivcm", g="vpc_bg", s="cbv", vdd="vdd")),
     ("PS0", "l2s_p_w4l1", _x1, _Y + 9.98, None, dict(d="iout0", g="en0_b", s="d0", vdd="vdd")),
@@ -140,12 +140,12 @@ block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_r
 }, detail=(0.0, 0.0, 25.0, 18.92))
 
 
-# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, mirrored (MX) so that their top
-# plate pins face the ports on the bottom edge.
+# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, as drawn (R0: the MX asked for
+# at build time was a no-op, see s16_core.ORIENT; the router reaches the top plates around the cells).
 block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bypass_rb",
       round(_G + 42.44 + _G + 30.44 + _G, 2), round(_Y + 41.77 + 1.0, 2), [
-    ("CBR", "capb_vref", _G, _Y, "MX", dict(vref="vref", vss="vss")),
-    ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, "MX", dict(vcm="vcm", vss="vss")),
+    ("CBR", "capb_vref", _G, _Y, None, dict(vref="vref", vss="vss")),
+    ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, None, dict(vcm="vcm", vss="vss")),
 ], {"vref": ("bottom", 2, 45), "vss": ("bottom", 2, 77), "vcm": ("bottom", 45, 77)},
     detail=(30.0, 0.0, 60.0, 15.0))
 
@@ -193,17 +193,63 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
     "en_b": ("top", 2, 66), "vss": ("top", 40, 66)}, detail=(28.0, 28.0, 66.74, 59.96))
 
 
+# pad_ref_rb (parent of the four sub-blocks above): 2 x 2 around one horizontal channel. Top row (ports facing down):
+# bias_tree_rb, vcm_rb; bottom row mirrored (MX, ports facing up): vref_s2d_rb under bias_tree_rb (ni / vbnc short),
+# bypass_rb under vcm_rb (vcm short). The block's ports leave on the left edge of the channel (iref / en / en_b come
+# from the left column; the slot-level side is chosen at assembly). Nets from the sheet.
+_PCH = 5.6                       # channel height (8 tracks)
+_pyc0 = 1.0 + 46.27              # channel bottom = top of bypass_rb
+_pyc1 = _pyc0 + _PCH             # channel top = bottom of the upper row
+_pxr = _G + 49.16 + _G           # right column
+block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
+      round(_pxr + 80.98 + _G, 2), round(_pyc1 + 44.92 + 1.0, 2), [
+    ("Xt", "bias_tree_rb", _G, _pyc1, None, None),
+    ("Xc", "vcm_rb", _pxr, _pyc1, None, None),
+    ("Xr", "vref_s2d_rb", _G, round(_pyc0 - 18.92, 2), "MX", None),
+    ("Xb", "bypass_rb", _pxr, 1.0, "MX", None),
+], {n: ("left", 2.0, round(_pyc1 + 44.92 - 1.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+    detail=(0.0, _pyc0 - 12.0, 60.0, _pyc1 + 12.0))
+
+
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------
 _CTRL = "macros/s16_ctrl/netlist/source/s16_ctrl.spice"
 # s16_ls5: input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat
 # s16_ctrl before; no keeper room (open owner decision; compactness first). Nets from the sheet.
-block("s16_ls5", _CTRL, "s16_ctrl", 27.13, 23.3, [
+block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 27.13, 23.3, [
     ("XI", "std_inv_2", 2.1, 9.5, None, None),
     ("XL", "level_shift_5v", 9.1, 3.5, None, None),
     ("XO", "hv_inv_1", 21.85, 7.5, None, None),
 ], {"vdd3": ("bottom", 2, 12), "in": ("bottom", 2, 12), "vss": ("bottom", 2, 26), "vdd5": ("bottom", 8, 26),
     "out_b": ("bottom", 8, 26), "out": ("bottom", 15, 26)})
 
+
+
+# s16_mode: the mode decoder, 22 standard cells (PR 3.92 um) in four abutted rows, alternately mirrored (MX) so that
+# neighbouring rows share a rail: VSS at rows 0 / 1-2 / 3 top, VDD at rows 0-1 / 2-3. Cells abut within a row (rails
+# continuous). One supply pin per rail is routed (the row's first cell); the others are joined by abutment ("_" nets,
+# not routed). Bottom row the output gates (next to the ports), top row the input decoding. Routing on Metal2 /
+# Metal3 over the cells. Ports on the bottom edge.
+_MROWS = [["XOLD", "XOLX", "XOSB", "XOBD", "XOOA"],
+          ["XORC", "XIE", "XIE2", "XIB", "XT1", "XT2"],
+          ["XT3", "XIS", "XIM", "XIX", "XAX", "XAB"],
+          ["XI3", "XNV", "XAS", "XAM", "XAF"]]
+_MW = {"XI3": 3.36, "XIE": 3.36, "XIE2": 3.36, "XIS": 3.36, "XIM": 3.36, "XIX": 3.36, "XIB": 3.36}
+_MY0 = 3.5
+_mplace = []
+for _r, _row in enumerate(_MROWS):
+    _x = _G
+    for _k, _n in enumerate(_row):
+        _rep = {0: ("VSS", "VDD"), 1: ("VSS",), 2: ("VDD",), 3: ("VSS",)}[_r] if _k == 0 else ()
+        _ov = {"*": 1}
+        _ov.update({p: ("_" + _n + "_" + p) for p in ("VDD", "VSS") if p not in _rep})
+        _mplace.append((_n, {"XI": "std_inv_2", "XN": "std_nor2_2", "XA": "std_nand2_2", "XT": "std_nand2_2",
+                             "XO": "std_nor2_2"}[_n[:2]] if _n not in _MW else "std_inv_2",
+                        round(_x, 2), round(_MY0 + 3.92 * _r, 2), "MX" if _r % 2 else None, _ov))
+        _x += _MW.get(_n, 5.04)
+block("s16_mode", _CTRL, "s16_ctrl/s16_mode", round(_G + 25.2 + _G, 2), round(_MY0 + 4 * 3.92 + 1.4, 2), _mplace,
+      {n: ("bottom", 1.0, round(_G + 25.2 + _G - 1.0, 2)) for n in
+       ("vdd3", "vss", "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "en", "ld", "lx", "sb", "bd", "rc", "oa",
+        "bs")})
 
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def load_sheet(sheets, blk):
@@ -372,9 +418,10 @@ def cell_ports(c, subs):
 def build(blk, out_dir, subs=None):
     B.I.clear()
     for inst, cell, x, y, orient, nets in blk["place"]:
-        if nets is None:          # from the sheet: the instance's nodes on the cell's ports, in order
-            ins = subs[blk["name"]]["insts"][inst]
-            nets = {p: jn(blk, n) for p, n in zip(cell_ports(cell, subs), ins["nodes"])}
+        if nets is None or "*" in nets:   # from the sheet (the instance's nodes on the cell's ports, in order), with
+            ins = subs[blk["name"]]["insts"][inst]       # the overrides of a dict holding "*" (e.g. rails joined by abutment)
+            over = {k: v for k, v in (nets or {}).items() if k != "*"}
+            nets = {p: over.get(p, jn(blk, n)) for p, n in zip(cell_ports(cell, subs), ins["nodes"])}
         B.place(inst, cell, x, y, nets, orient)
     B.BOX_W, B.BOX_H, B.CELL = blk["W"], blk["H"], blk["name"]
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = blk["ports"], "vss", None, True
@@ -391,7 +438,44 @@ def build(blk, out_dir, subs=None):
         if not bad:
             break
         first = list(dict.fromkeys(bad + first))
+    r["deduped"] = dedupe(gds)
+    if r["deduped"]:
+        print(f"{blk['name']}: merged identical copies {r['deduped']}", flush=True)
     return gds, r
+
+
+def dedupe(gds):
+    """A parent block copies each sub-block's tree, so a primitive used in two sub-blocks arrives twice (KLayout names
+    the copy `cell$1`). Each copy whose geometry equals the original (XOR of every layer empty, same labels) is
+    replaced by the original, so every primitive appears once. Returns the merged names."""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(gds)
+    merged = []
+    for c in list(ly.each_cell()):
+        m = re.fullmatch(r"(.+)\$\d+", c.name)
+        if not m or not ly.has_cell(m.group(1)):
+            continue
+        a = ly.cell(m.group(1))
+        same = a.bbox() == c.bbox()
+        for li in ly.layer_indexes():
+            if not same:
+                break
+            ra, rc = db.Region(a.begin_shapes_rec(li)), db.Region(c.begin_shapes_rec(li))
+            ta = sorted((t.string, t.x, t.y) for t in db.Texts(a.begin_shapes_rec(li)).each())
+            tc = sorted((t.string, t.x, t.y) for t in db.Texts(c.begin_shapes_rec(li)).each())
+            same = (ra ^ rc).is_empty() and ta == tc
+        if not same:
+            continue
+        name = c.name
+        for pc in {pi.parent_cell_index() for pi in c.each_parent_inst()}:
+            for inst in ly.cell(pc).each_inst():
+                if inst.cell_index == c.cell_index():
+                    inst.cell_index = a.cell_index()
+        c.prune_cell()
+        merged.append(name)
+    ly.write(gds)
+    return merged
 
 
 def metal3_segments(gds, cell):

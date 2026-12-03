@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 04:04
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 04:21
 
 .SUBCKT s16_ls5 in out out_b vdd3 vdd5 vss
 M$1 out out_b vss vss nfet_05v0 L=0.6U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U

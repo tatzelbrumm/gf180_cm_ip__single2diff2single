@@ -92,7 +92,10 @@ SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0
 # right. Nets whose name starts with "_" are not routed (e.g. supply pins joined by abutted rails).
 GLUE = False
 GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.8), 2: (1.8, 1.0)}    # (horizontal, vertical) per layer: M2 x, M3 y preferred
-ORIENT = {"R0": 0, "R180": 2, "MX": 4, "MY": 6}   # KLayout fixpoint codes: M0 = mirror at the x axis, M90 = at y
+# (rotation in 90 degree steps, mirror at the x axis first): MX = M0 (y -> -y), MY = M90 (x -> -x). Until 2026-12-03
+# this table held fixpoint codes passed as the rotation argument, so "MX" gave R0 and "MY" gave R180 (blocks built
+# before then are labelled with the orientation they got).
+ORIENT = {"R0": (0, False), "R180": (2, False), "MX": (0, True), "MY": (2, True)}
 KEEPOUT = []      # (layer 0..2, x1, y1, x2, y2) in the box frame: grid nodes blocked for every net (room kept free)
 M2_PIN_JOG = False   # glue mode: also offer a Metal2 pin an access on Metal2 (no Via2 / Metal3); phase 3 blocks set it
 
@@ -120,7 +123,7 @@ def build(out_gds, report, first=()):
             cells[c] = nc
         tr = db.Trans(um(ins["x"]), um(ins["y"]))
         if GLUE:
-            tro = db.Trans(ORIENT[ins.get("orient") or "R0"], False, 0, 0)
+            tro = db.Trans(*ORIENT[ins.get("orient") or "R0"], 0, 0)
             bb = outline(cells[c]).transformed(tro)
             tr = db.Trans(db.Vector(um(ins["x"]) - bb.left, um(ins["y"]) - bb.bottom)) * tro
         top.insert(db.CellInstArray(cells[c].cell_index(), tr))

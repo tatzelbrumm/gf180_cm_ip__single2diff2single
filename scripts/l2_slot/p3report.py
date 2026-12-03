@@ -14,8 +14,8 @@ import p3block as PB  # noqa: E402
 
 ROOT = PB.ROOT
 NOTES = {
-    "bias_dist_pd": "One row of 25.1 um cells: OA mirror, OA cascodes, BG cascodes, BG mirror (mirrored so that its cb "
-                    "pins face the cascodes), then the single transistors in two abutted columns (PBCV, PS0, PS1 | PS2, "
+    "bias_dist_pd": "One row of 26 um cells: OA mirror, OA cascodes, BG cascodes, BG mirror (rotated by 180 degrees so "
+                    "that its cb pins face the cascodes), then the single transistors in two abutted columns (PBCV, PS0, PS1 | PS2, "
                     "TSP, SPU, TSN).",
     "bg_core_pd": "Bottom row bg_res (its vpg / eb pins on the bottom edge, the others facing up); second row pnp8, "
                   "bg_npair_slot, pmos_bg_mirror, pmos_bg_cascodes and a column MS2 / SKS / MS3 / SPG; l2s_su_bg in a "
@@ -24,10 +24,17 @@ NOTES = {
                     "TGN, TDN, TGP abutted in a row on top.",
     "vref_s2d_rb": "F (nfold_rb_slot, no end dummies: DFLD removed by the owner) in a row; SF (l2s_n_w2l6nf2) and "
                    "SPD (l2s_n_w1l1) above it. At slot level SF sits next to NI (decision 3).",
-    "bypass_rb": "CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored so that "
-                 "their top plates face the ports on the bottom edge.",
+    "bypass_rb": "CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, as drawn (R0). "
+                 "The MX asked for at build time was a no-op (orientation bug in s16_core.ORIENT, fixed on "
+                 "2026-12-03); the router reaches the top plates around the cells. The corrected script rebuilds "
+                 "the committed GDS bit for bit.",
     "vcm_rb": "Bottom row RVCM (l2s_rvcm with its four end stripes), BD / BM / MDM (nmirror_bd_slot), SPD; second "
               "row the tail (pmos_vcm_tail), the pair (pmos_rb_tubs, n-well on bt) and CB (capb_cb, 12 x 12).",
+    "pad_ref_rb": "Parent of the four sub-blocks, 2 x 2 around one 5.6 um channel: bias_tree_rb and vcm_rb on top "
+                  "(ports facing down), vref_s2d_rb (under bias_tree_rb: ni / vbnc short) and bypass_rb (under "
+                  "vcm_rb: vcm short) mirrored (MX) below, ports facing up. The block's ports leave on the left edge. "
+                  "Sub-blocks are the committed, checked GDS of each; the three copies of l2s_n_w1l1 (one per "
+                  "sub-block) are merged into one cell after routing (identical geometry).",
     "oa_core_pd": "Bottom row the NMOS pair (oa_npair_slot) with the start-up (l2s_su_oa) above it; upper row the "
                   "PMOS mirror, a column of PMOS single transistors (P8C, P2C, P0C, SVPG), two columns of NMOS ones "
                   "(MC10 / MS2; SKS / MS3) and the triode pair. Ports on the top edge.",
@@ -59,7 +66,7 @@ def section(name):
 | KLayout LVS | {'match' if r['lvs'] else 'MISMATCH'} |
 | negative LVS ({r['negative']['changed']} W doubled in the reference) | {'fails as expected' if r['negative']['fails'] else 'DID NOT FAIL'} |
 | Magic DRC / netgen | {r['magic_drc']} / {'match' if r['netgen'] else 'MISMATCH'} |
-| primitives | {', '.join(f"`{c}` ({prov[c]['commit']})" for c in cells)} |
+| {'sub-blocks / primitives' if any(c in PB.BLOCKS for c in cells) else 'primitives'} | {', '.join(f"`{c}` (block, own section)" if c in PB.BLOCKS else f"`{c}` ({prov[c]['commit']})" for c in cells)} |
 | routing metal | Metal1 {tot['M1']:.0f} um2, Metal2 {tot['M2']:.0f} um2, Metal3 {tot['M3']:.0f} um2 |
 | renders | `{rel}/layout/render/{name}.png` (whole, block ports labelled), `{name}_detail.png` |
 
@@ -89,9 +96,13 @@ Rerun (repository root, IIC-OSIC-TOOLS, `source .designinit`):
     python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot fd5d2c48> <block> all
     python3 scripts/l2_slot/p3report.py                       # this file
 
-LU.7 (guideline, not coded) below 3 % appears in the large mirror wells, which have their cells' single-row rings
-(owner: "double guard ring may be excessive"); reaching 3 % there needs a second contact row or tap strips inside the
-arrays, not added. LU.3 / LU.4 (rules) hold in every block.
+LU.3 / LU.4 (rules) and LU.7 (guideline, >= 3 % tap contact per gate area) hold in every well of every block. The
+large mirror wells reach LU.7 with a second contact row in their rings (owner: "Second contact row"; l1-pmos-arrays
+fddad169, l2s_p_w12l1nf2 797633ce). Wells without gates (the PNP wells of bg_core_pd) show "-" for LU.7.
+
+Orientation (fixed 2026-12-03): `s16_core.ORIENT` passed KLayout fixpoint codes as a rotation, so "MX" placed a cell
+R0 and "MY" placed it R180. Blocks built before the fix are labelled with the orientation they got (bias_dist_pd's
+BG mirror R180, bypass_rb's capacitors R0) and rebuild bit for bit; pad_ref_rb is the first block with a true MX.
 
 """
     out = head + "\n".join(section(n) for n in PB.BLOCKS)

@@ -1,20 +1,20 @@
 {
  "block": "s16_ls5",
- "sheets_commit": "11839d6e",
+ "sheets_commit": "fd5d2c48",
  "drc": 0,
  "drc_per": {},
- "drc_report": "macros/s16_ctrl/verification/layout/drc/s16_ls5.klayout.drc/s16_ls5.lyrdb",
+ "drc_report": "macros/s16_ctrl/s16_ls5/verification/layout/drc/s16_ls5.klayout.drc/s16_ls5.lyrdb",
  "lvs": true,
- "lvs_log": "macros/s16_ctrl/verification/layout/lvs/s16_ls5.lvs.log",
+ "lvs_log": "macros/s16_ctrl/s16_ls5/verification/layout/lvs/s16_ls5.lvs.log",
  "negative": {
   "changed": "MXI_x1__M0",
   "fails": true,
-  "log": "macros/s16_ctrl/verification/layout/lvs_negative/s16_ls5.lvs.log"
+  "log": "macros/s16_ctrl/s16_ls5/verification/layout/lvs_negative/s16_ls5.lvs.log"
  },
  "magic_drc": 0,
  "netgen": true,
- "magic_report": "macros/s16_ctrl/verification/layout/magic/s16_ls5.magic.drc/s16_ls5.magic.drc.rpt",
- "netgen_report": "macros/s16_ctrl/verification/layout/magic/s16_ls5.magic.lvs/s16_ls5.lvs.out",
+ "magic_report": "macros/s16_ctrl/s16_ls5/verification/layout/magic/s16_ls5.magic.drc/s16_ls5.magic.drc.rpt",
+ "netgen_report": "macros/s16_ctrl/s16_ls5/verification/layout/magic/s16_ls5.magic.lvs/s16_ls5.lvs.out",
  "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 1 (1.7, 11.3; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |\n| n-well 2 (21.9, 10.4; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |\n| n-well 3 (9.6, 11.6; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |\n| substrate | LU.3 | 3.12 (ok) | 22.6 % (ok) |",
  "size": [
   27.13,
@@ -138,12 +138,12 @@
  ],
  "primitives": {
   "pmos_oa_core_mirror": {
-   "commit": "f1a75251",
+   "commit": "fddad169",
    "gds": "macros/l1_pmos_primitives/layout/pmos_oa_core_mirror.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_oa_core_mirror.cdl"
   },
   "pmos_dist_oa_mirror": {
-   "commit": "f1a75251",
+   "commit": "fddad169",
    "gds": "macros/l1_pmos_primitives/layout/pmos_dist_oa_mirror.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_dist_oa_mirror.cdl"
   },
@@ -153,7 +153,7 @@
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_oa_cascodes.cdl"
   },
   "pmos_dist_bg_mirror": {
-   "commit": "f1a75251",
+   "commit": "fddad169",
    "gds": "macros/l1_pmos_primitives/layout/pmos_dist_bg_mirror.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_dist_bg_mirror.cdl"
   },
@@ -283,7 +283,7 @@
    "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w8l1nf2.cdl"
   },
   "l2s_p_w12l1nf2": {
-   "commit": "b7ad4fa8",
+   "commit": "797633ce",
    "gds": "macros/l2_slot_primitives/layout/l2s_p_w12l1nf2.gds",
    "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w12l1nf2.cdl"
   },
