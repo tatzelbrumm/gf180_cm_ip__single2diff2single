@@ -490,8 +490,9 @@ GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_
            "l2s_p_w4l1": ("p", 4.0, 1.0), "l2s_p_w1l1": ("p", 1.0, 1.0),
            "l2s_p_w2l1": ("p", 2.0, 1.0),   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays
            "l2s_n_w1l15": ("n", 1.0, 15.0),   # BNC (bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays
-           "l2s_p_w8l1nf2": ("p", 8.0, 1.0, 2)}   # P8C (oa_core_pd): out of pmos_oa_cascodes (decision 2, coordinator
-# 717ddc1a). Entries: (polarity, total W as on the sheet, L[, nf]); each finger is W / nf wide.
+           "l2s_p_w8l1nf2": ("p", 8.0, 1.0, 2),    # P8C (oa_core_pd), out of pmos_oa_cascodes (decision 2; 717ddc1a)
+           "l2s_p_w12l1nf2": ("p", 12.0, 1.0, 2)}  # PBCV (bias_dist_pd, gate vpc_bg; coordinator 2026-12-03 01:48)
+# Entries: (polarity, total W as on the sheet, L[, nf]); each finger is W / nf wide.
 # break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
 # pmos_slot_switches is broken up; its seven devices sit on three sheets, so they are grouped by destination
 # (bias_dist_pd output switches, bias_dist_pd select), and SVPG (oa_core_pd, beside l2s_su_oa) and SPG (bg_core_pd /

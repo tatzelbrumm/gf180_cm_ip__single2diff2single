@@ -48,6 +48,7 @@ are not regenerated.
 | `l2s_p_w2l1` | pfet_06v0 W 2 L 1 | P2C (`oa_core_pd`, out of `pmos_oa_cascodes`) | 4.78 x 5.48 | g / d |
 | `l2s_n_w1l15` | nfet_06v0 W 1 L 15 | BNC (`bias_tree_rb`, out of `nfold_rb_slot`) | 17.50 x 3.68 | g / d |
 | `l2s_p_w8l1nf2` | pfet_06v0 W 8 L 1 nf 2 | P8C (`oa_core_pd`, out of `pmos_oa_cascodes`, decision 2) | 6.30 x 7.48 | g / d |
+| `l2s_p_w12l1nf2` | pfet_06v0 W 12 L 1 nf 2 | PBCV (`bias_dist_pd`, gate `vpc_bg`; coordinator 01:48) | 6.30 x 9.48 | g / d |
 
 Ports are `d g s` plus the bulk (`vss` or `vdd`). Each cell passes all five checks. Group previews: the devices of
 each former cell sit side by side with their outlines abutting, bottom-aligned, and share one joined tap strip (the
@@ -117,6 +118,9 @@ change to `moscap.py`, the l1-passives generator, which the owner's remark did n
   - P0C and P2C, broken out of `pmos_oa_cascodes` by l1-pmos-arrays (5f96ffe0): placed as simple transistors in the
     same way (`l2s_p_w1l1`, `l2s_p_w2l1`); P8C as well after decision 2 (coordinator 717ddc1a): `l2s_p_w8l1nf2`
     (two fingers; source and drain Metal2 bars 0.8 um apart so that neither crosses the other's via).
+  - PBCV (W 12 L 1 nf 2, gate `vpc_bg`, `bias_dist_pd`): a single transistor `l2s_p_w12l1nf2` (6.30 x 9.48 um; all
+    checks pass; LU.4 6.52 um, LU.7 2.8 % alone, decided at block level by rule 8). l1-pmos-arrays builds no
+    `pmos_dist_bgv_cascode` (coordinator 01:48).
   - BNC (W 1 L 15, `bias_tree_rb`), taken out of `nfold_rb_slot` by l1-nmos-arrays (owner, migration 67245e31): a single
     transistor `l2s_n_w1l15` (17.50 x 3.68 um; KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen
     match).
