@@ -12,10 +12,8 @@
   `build_wide.py`, which writes the same file name;
 - `d2s_slot`, 155 x 135 um, for slot (4.2, 2): `macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz`.
 
-Results: section 3. **Hold (coordinator, about 15:30):** the pad part now carries XPS 40u / 0.7u nf 5, the sheet
-accepted on `migration` (a315b53d). For it, KLayout DRC, antenna, Magic DRC, structural LVS and LU are done (as in
-section 3, LU.4 3.68 um); LVS against the 40u sheet and `d2s_sys` are not rerun yet (the section 3 rows for them are
-from the 8 um build against the 8u sheet). Cut G7 is kept as a configuration only (`SPLIT_CUT=g7` in the scripts); its pad part is not
+Results: section 3. The pad part carries XPS 40u / 0.7u nf 5, the sheet accepted on `migration` (a315b53d); all
+checks of section 3 are rerun on it (16:10 UTC): unchanged except LU.4 of the pad part, 3.68 um (was 2.10 um at 8 um). Cut G7 is kept as a configuration only (`SPLIT_CUT=g7` in the scripts); its pad part is not
 built or pushed.
 
 | What | Command | Output |
@@ -155,7 +153,7 @@ Summary: `verification/split/check_split.txt`.
 | Magic + netgen LVS vs the structural reference (`lvs_ref_split.py`) | match | match |
 | netgen LVS vs g2-output-pad's netlists (`lvs_split.py`) | `gf180mcu_IOPadDiff2Single`: match uniquely | `d2s_slot`: match uniquely |
 | both parts joined vs `d2s_sys` (slot vdd = DVDD, vss = DVSS, vdd3 = VDD) | match uniquely | (same run) |
-| latch-up | `lu_block.py`: LU.3 7.16 um, LU.4 2.10 um, LU.7 ok | `lu_check.py`: LU.3 12.78 um, LU.4 9.53 um (MV <= 15), LU.7 7.1 % / 5.2 % |
+| latch-up | `lu_block.py`: LU.3 7.16 um, LU.4 3.68 um, LU.7 ok | `lu_check.py`: LU.3 12.78 um, LU.4 9.53 um (MV <= 15), LU.7 7.1 % / 5.2 % |
 | l2-slot's pre-check `p3d2s.py` (claude/l2-slot 28626503) | - | PASS: outline 155 x 135, seven west pins reaching x 0, strip clean, no cell-name clashes |
 
 - `lvs_split.py` now evaluates expressions in the design netlists' parameters (FNL `w={3*wab_n}`), which netgen

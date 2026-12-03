@@ -2412,7 +2412,7 @@ XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
 XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
 XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=30u nf=1
 XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=30u nf=1
-XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1
+XPS a en_bdp ag DVDD pfet_06v0 w=40u l=0.7u nf=5
 .ends gf180mcu_IOPadDiff2Single
 
 .subckt d2s_unit_r2 x y gp gn vdd vss vbp

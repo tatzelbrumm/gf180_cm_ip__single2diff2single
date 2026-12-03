@@ -106,7 +106,7 @@ Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VDD
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
 Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VDD
 Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
-Class gf180mcu_IOPadDiff2Single (0):  Merged 12 parallel devices.
+Class gf180mcu_IOPadDiff2Single (0):  Merged 15 parallel devices.
 Class gf180mcu_IOPadDiff2Single (1):  Merged 5 parallel devices.
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VDD
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
@@ -119,7 +119,7 @@ ppolyf_u (4->1)                            |ppolyf_u (4->1)
 diode_pd2nw_06v0 (4->3)                    |diode_pd2nw_06v0 (4->3)                    
 nfet_06v0 (15->9)                          |nfet_06v0 (9)                              
 pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
-pfet_06v0 (7->6)                           |pfet_06v0 (6)                              
+pfet_06v0 (10->6)                          |pfet_06v0 (6)                              
 nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
 cap_nmos_06v0_b (2)                        |cap_nmos_06v0_b (2)                        
 ppolyf_u_1k_6p0 (2)                        |ppolyf_u_1k_6p0 (2)                        
