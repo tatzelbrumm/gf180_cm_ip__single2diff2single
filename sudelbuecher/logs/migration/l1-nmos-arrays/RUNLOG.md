@@ -323,3 +323,37 @@ pass, all read from the logs. XOR against the previous commit:
 - `oa_npair_slot` differs from `oa_npair_slot_c` in the dummy nets only.
 
 Pushed as 1a0459ac. The coordinator has the commit and the rerun command, and will accept by rerun and XOR.
+
+## 2026-12-03, about 01:32 to 01:55: BNC out of nfold_rb_slot, guard ring of one contact row
+
+Owner remarks, relayed by the coordinator (migration 67245e31):
+1. `nfold_rb_slot`: "maybe the long narrow transistor on top should be taken out of the array structure". BNC
+   leaves the cell, and l2-slot places it as a single transistor. The cell is now F on one `vbnc` gate line. It has
+   no end dummies, since DFLD was removed; I told the coordinator, whose message assumed end dummies.
+2. "DOUBLE GUARD RING MAY BE EXCESSIVE". The nine gate-line cells now have a ring of one contact row: 0.38 um P+
+   COMP and Metal1, one 0.22 um contact with 0.08 um enclosure. The Via1 of a `vss` bus still fits, and the contact
+   column has a gap under it. Each side is 0.46 um smaller.
+
+Latch-up:
+- The KLayout deck has no `LU.*` rule.
+- Design manual 14.3.1 (read on gf180mcu-pdk.readthedocs.io, `drm_14_3_1`), LU.3, LV / MV outside DNWELL: Psub tap
+  to every point on the NCOMP boundary at most 15 um for MV. It limits distance only, not tap width.
+- Checked per cell by sampling every NCOMP edge every 0.1 um. Worst case 7.83 um (`bg_npair_slot`).
+
+Area in um2, before -> after:
+
+| Cell | Before | After |
+| --- | --- | --- |
+| `bg_npair_slot` | 679 | 628 |
+| `oa_npair_slot` | 1007 | 938 |
+| `oa_triode_slot` | 319 | 285 |
+| `nmirror_rb_slot` | 298 | 266 |
+| `nmirror_bd_slot` | 301 | 269 |
+| `nfold_rb_slot` (also without BNC) | 455 | 308 |
+| `ncasc_d2s_pad` | 734 | 678 |
+| `ncasc_s2d_pad` | 551 | 505 |
+| `nab_d2s_pad` | 447 | 405 |
+
+All nine pass the four checks and the negative test (6e33ad80). The other 13 cells keep the double ring; their
+estimated saving (19 to 162 um2) is listed in `macros/nmos_primitives/verification/RING.md`. The coordinator has the
+commit and the rerun command.
