@@ -134,3 +134,10 @@ owner chose: **layout follows sheets**.
 | Frames | New rectangle list after the sheet changes; supersedes l2-slot 56ed83e6 | l2-slot, then g2-slot |
 
 Block order: bias_dist_pd, bg_core_pd (no differences), then vcm_rb, oa_core_pd, bias_tree_rb, vref_s2d_rb.
+
+## Owner, 2026-12-03 ~02:15 UTC: art and shield out for now
+
+"ignore the art and its shield for now. I'll add them back in the end if there is space."
+The slot_16 rebuild places neither `papst_text` nor `aloisius_art` nor a Metal4 shield; no space is reserved for them.
+This replaces "papst_text keeps a place with a Metal4 shield under it" (answer 5) for the rebuild. The owner adds the
+art at the end if space allows. Supply routing above Metal3 at slot level stays allowed.
