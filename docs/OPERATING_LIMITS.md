@@ -45,6 +45,31 @@ otherwise [R] (same section 8; decks on the slot schematic):
 The rule does not cover the order of the register bits at chip reset (the harness's document) or a software fault [O].
 The power-up order itself was not simulated [R, same section].
 
+### 1.1 Slot 16's `vdd_5v0` on whenever the pad ring is up
+
+Owner 2026-12-03 ~13:50 UTC, "Rule, for now" (`docs/migration/coordinator/LIMIT_CHANGES.md` @ `23076f62`): **slot 16's
+`vdd_5v0` must be on whenever the pad ring (`vdd5v0`) is up**, together with the sequencing above. Reason [R]: with the
+output pad split, its disable signals come from the slot; with the slot's `vdd_5v0` off and the ring up the disabled pad
+sinks up to 5.43 mA through 1 kOhm at 5.5 V (2.9 mA at 3.0 V), sources 0.72 mA through 10 kOhm, and back-powers the slot
+with 74 to 202 uA (`docs/migration/l2-output-pad/results/split_cut_tt.txt`, typical 27 C, dead domain modelled as a
+resistor). The unsplit pad was fail-safe here.
+
+Whether the harness can meet it [O]; what its RTL says [V, read only; Tim's `main` `fd1c3ba` as in fork branch
+`absorb-fill10-example` `cd187f2`, `verilog/rtl/`]:
+
+- `housekeeping.v:79`: "Register 0x51: user project configuration (8 bits)"; lines 608 to 613 write bit 0 `proj_ena`,
+  bit 1 `proj_5v0_ena`, bit 2 `proj_3v3_ena`, bit 3 `proj_dig_ena`, bits 7:4 `analog_bus_ena`.
+- `housekeeping.v:377` to `395`, on `porb` low (chip power-on reset): `proj_sel <= 5'h00` ("Diagnostic project
+  selected"), `proj_ena <= 1'b0`, `proj_5v0_ena <= 1'b0` ("Project 5.0V power switch disabled"), `proj_3v3_ena <= 1'b0`.
+- `user_project_control_base.v:93`: `select = (proj_sel == proj_addr)`; line 134: `proj_5v0_ena = select &
+  power_5v0_ena`; line 135 the same for 3.3 V.
+
+So the 0x51 power bits reach **only the slot selected in register 0x50**. After power-on reset slot 16's `vdd_5v0` is
+off, and it is off again whenever any other project is selected, while the ring stays up [I, from the RTL]. As the
+harness stands, the rule cannot be met at chip power-up, nor while other slots are tested: the split output pad would
+then sit unprotected (the numbers above). Either the output pad's fail-safe must not depend on the slot's supply, or
+the harness would need a per-slot power enable (a harness change, which the owner ruled out on 2 Dec).
+
 ## 2. Supplies
 
 | Net (chip) | In the pad / slot | Range | Status |
