@@ -369,7 +369,13 @@ Harness test build, run 11 (h-harness; Tim's `main` fd1c3ba, scratch clone, noth
 - drc-final: Tim's script looks for top cell `gf180mcu_ocd_chipalooza_final` (defect 8, rc 0 again); rerun by hand with
   the top cell `gf180mcu_ocd_chipalooza` (scratch only), overnight, about 4.5 h.
 
-Tim's harness defects found in run 11 (for the owner to pass to Tim; file / line in `RUN11_RESULTS_LVS.md`):
+Observations from run 11 in Tim's fd1c3ba (file / line in `RUN11_RESULTS_LVS.md`). Wording corrected 19:20 UTC: Tim's
+full-chip and pad-ring LVS scripts are unchanged since his IHP translation b8d5ede (his own committed
+`validate/comp_gf180mcu_ocd_chipalooza.out` of 11 Oct also ends "Netlists do not match"); the LVS he maintains is
+`run_lvs_chipalooza_frame.sh` (PDK pad netlist, SRAM spice; frame LVS clean per 20cfe39). So most items are unfinished
+top-level LVS, not bugs in a finished flow; not a list to send Tim. Checked by the coordinator in fd1c3ba: 1, 2, 3, 4, 5,
+8. Item 6 is being verified by h-harness (generator step vs our config edit). Worth raising with Tim: only the
+`config.txt` lines below and how custom pads enter the top-level LVS (item 6, once verified).
 1. `netlist/schematic/gf180mcu_ocd_io.spice` read by the LVS scripts, never in the repository;
 2. SRAM read from `libs.ref/gf180mcu_ocd_ip_sram/cdl/`, which the PDK (open_pdks e7a6777) does not ship;
 3. padframe verilog with IHP pin names iovdd / iovss (448 errors);
