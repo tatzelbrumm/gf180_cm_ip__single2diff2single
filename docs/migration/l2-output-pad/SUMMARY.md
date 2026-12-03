@@ -12,11 +12,13 @@ reference vs `migration`'s schematic match; latch-up of the amplifier part withi
 (dd26b72b, 2026-12-03): fail-safe, typical, stress and I_Q give the 2026-12-02 values (section "three first criteria"
 and the PEX rows below hold for both builds; differences listed in the rebuild section).
 
-**Split proposal (2026-12-03, owner: "for now, split the output pad"):** `PARTITION_75UM.md`.
-- Proposed: pad part on the standard 75 um `gf180_cm_io__asig_out`, cut G+AB with a pass switch on the OP gates, 7
-  core-edge pins.
-- Slot part `d2s_slot`, about 14900 um2 of cells.
-- Cut G (6 pins) is shown for comparison; with the slot's 5 V gated off, its disabled pad drives.
+**Split proposal (2026-12-03, owner: "for now, split the output pad"):** `PARTITION_75UM.md`, revision 2.
+- Proposed per the coordinator's rulings: cut G7. The pad part is the output stage, the Miller capacitors with their
+  2 kOhm stages, and SA / SB, on the standard 75 um `gf180_cm_io__asig_out`. No added devices.
+- 7 crossing nets: `en_hvd en_bd vfb dabp a dabn b`.
+- `d2s_slot` (about 15260 um2 of cells) in a 155 x 135 um box at slot (4.2, 2).
+- Fail-safe with the slot's 5 V off holds only under the rule "slot 5 V on whenever the ring is up". Simulated without
+  it, the disabled pad passes up to 5.4 mA. Option (c), G+AB with 5 added devices, holds without the rule.
 - Simulated by `scripts/l2_output_pad/sim_split_cut.py` → `results/split_cut_tt.txt`.
 - No layout yet: it waits for the coordinator's go.
 

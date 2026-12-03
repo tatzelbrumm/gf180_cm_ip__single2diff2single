@@ -10,6 +10,8 @@
   GAB  as G plus the class-AB control ABP NCA ABN, the replica halves RP2 RN2 and their clamps SABP SABN;
        crossing: a b vabp vabn vcn2 vfb(ana) en_hvd (7)
   GABS as GAB plus a PMOS pass switch XPS (8 / 0.7 um, gate en_bdp) between the crossing net a and the OP gates ag
+  G7   cut G without added devices: en_bd crosses instead of the local inverter, no pull-down on en_hvd;
+       crossing: en_hvd en_bd vfb(ana) dabp a dabn b (7)
 
 The slot part runs on its own supply node vdd_s (the slot's vdd_5v0 = DVDD behind the slot's power gate, < 1 Ohm) and
 vdd3_s (the slot's vdd_3v3 for the level shifter's input inverters). Each crossing net is a pi line (series R, C/2 to
@@ -52,8 +54,10 @@ CUTS = {
     # GAB with a PMOS pass switch XPS in the pad between the crossing net a and the output gates ag (open when
     # disabled): the slot's PMOS drain on a (XPCR) can no longer pull the clamped gates down when the slot is unpowered
     "GABS": ["en_hvd", "ana", "vabp", "a", "vcn2", "b", "vabn"],
+    # cut G with en_bd crossing instead of the local inverter and pull-down: no added devices
+    "G7": ["en_hvd", "en_bd", "ana", "dabp", "a", "dabn", "b"],
 }
-PAD_EXTRA = {"G": [], "GABS": ["XABP", "XNCA", "XABN", "XRP2", "XRN2", "XSABP", "XSABN"], "GAB": ["XABP", "XNCA", "XABN", "XRP2", "XRN2", "XSABP", "XSABN"]}
+PAD_EXTRA = {"G": [], "G7": [], "GABS": ["XABP", "XNCA", "XABN", "XRP2", "XRN2", "XSABP", "XSABN"], "GAB": ["XABP", "XNCA", "XABN", "XRP2", "XRN2", "XSABP", "XSABN"]}
 
 
 def amp_body():
@@ -89,20 +93,25 @@ def make(cut, rl=0.0, cl=0.0, cc=0.0):
     sn = lambda n: slot_nodes.get(n, n)  # noqa: E731
     slot = [".subckt d2s_slot vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b " + " ".join(sn(n) for n in x)] + ls + [
         "Xt vdd vss iref vbp vbn vbpc vbnc %s %s %s en_hv en_b bias_tree_pd" % (sn("vabp"), sn("vabn"), sn("vcn2")),
-        "XED en_b vbp %s en_bd vdd vss en_delay" % sn("en_hvd"),
-        "Xd vdd vss vinp vinn vref %s %s %s %s %s vbp vbn vbpc vbnc %s %s %s en_hv en_b %s en_bd d2s_amp_slot" % (
-            sn("ana"), sn("a"), sn("b"), sn("dabp"), sn("dabn"), sn("vabp"), sn("vabn"), sn("vcn2"), sn("en_hvd")),
+        "XED en_b vbp %s %s vdd vss en_delay" % (sn("en_hvd"), sn("en_bd")),
+        "Xd vdd vss vinp vinn vref %s %s %s %s %s vbp vbn vbpc vbnc %s %s %s en_hv en_b %s %s d2s_amp_slot" % (
+            sn("ana"), sn("a"), sn("b"), sn("dabp"), sn("dabn"), sn("vabp"), sn("vabn"), sn("vcn2"), sn("en_hvd"),
+            sn("en_bd")),
         ".ends d2s_slot"]
     pad = [".subckt d2s_padpart DVDD DVSS VDD VSS pad " + " ".join(x),
            "Xpad pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out",
            "XSPA pa DVDD DVSS pad d2s_sp2k", "XSPB pb DVDD DVSS pad d2s_sp2k",
            "XCMA a pa cap_nmos_06v0_b c_width=20u c_length=20u", "XCMB pb b cap_nmos_06v0_b c_width=20u c_length=20u",
-           "XSA a en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1", "XSB b en_bdp DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1",
-           "* local inverter (en_bdp = not en_hvd) and weak pull-down on en_hvd (as XPDE1 / XPDE2): slot dead = clamped",
-           "XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1",
-           "XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1",
-           "XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=50u nf=1",
-           "XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1"]
+           "XSA a en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1"]
+    if cut == "G7":
+        pad += ["XSB b en_bd DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1"]
+    else:
+        pad += ["XSB b en_bdp DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1",
+                "* local inverter (en_bdp = not en_hvd) and weak pull-down on en_hvd (as XPDE1 / XPDE2): slot dead = clamped",
+                "XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1",
+                "XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1",
+                "XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=50u nf=1",
+                "XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1"]
     if gab:
         pad += ["XABP b vabp a a pfet_06v0 w=8u l=1u nf=1", "XNCA a vcn2 nda DVSS nfet_06v0 w=8u l=1u nf=1",
                 "XABN nda vabn b DVSS nfet_06v0 w=4u l=1u nf=1",
