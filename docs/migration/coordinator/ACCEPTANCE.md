@@ -346,3 +346,30 @@ Addendum 01:35 UTC: `claude/l2-slot` @ 826d5eb6 (renders redone, cropped, sizes 
 15 changed GDS files against 833c8481 (the accepted state): 0 each. Acceptance carries over; only renders and docs
 changed. Owner (in l2-slot's session): bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches (and P0C / P2C) are the
 starting point for the block (stretto) stage, not final.
+
+## Primitive re-layout, l1-nmos-arrays: nine gate-line cells, 2026-12-03 01:50 UTC
+
+Branch `claude/l1-nmos-arrays` @ 6e33ad80 (BNC out of nfold_rb_slot; one-row guard ring on all nine cells). The next
+commit 2b1982e1 changes only `macros/nmos_primitives/verification/RING.md` (latch-up table).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild | `export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py bg_npair_slot oa_npair_slot oa_triode_slot nmirror_rb_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad --out <tmp>` | rc 0; all nine: KLayout DRC, KLayout LVS, Magic DRC, netgen PASS; negative LVS test does not match (PASS) |
+| XOR | KLayout per-layer XOR, rebuilt vs `macros/nmos_primitives/layout/gds/<cell>.gds` | 0 for all nine |
+| Latch-up | `scripts/l2_slot/lu_check.py` (claude/l2-slot bf1f9e2e) on the rebuilt GDS | all ok; values below, identical to RING.md |
+
+| Cell | W x H um | Area um2 (before) | LU.3 um (<= 15) | LU.7 (>= 3 %) |
+| --- | --- | --- | --- | --- |
+| bg_npair_slot | 36.28 x 17.32 | 628 (679) | 2.88 | 3.5 % |
+| oa_npair_slot | 58.25 x 16.10 | 938 (1007) | 6.27 | 4.9 % |
+| oa_triode_slot | 12.28 x 23.24 | 285 (319) | 2.88 | 6.4 % |
+| nmirror_rb_slot | 21.08 x 12.64 | 266 (298) | 3.78 | 8.2 % |
+| nmirror_bd_slot | 22.88 x 11.74 | 269 (301) | 2.88 | 7.2 % |
+| nfold_rb_slot | 44.96 x 6.84 | 308 (455) | 1.97 | 12.6 % |
+| ncasc_d2s_pad | 44.84 x 15.12 | 678 (734) | 5.45 | 5.1 % |
+| ncasc_s2d_pad | 34.96 x 14.44 | 505 (551) | 4.45 | 7.7 % |
+| nab_d2s_pad | 32.54 x 12.44 | 405 (447) | 4.11 | 18.1 % |
+
+**ACCEPTED** as layouts. nfold_rb_slot has no end dummies (DFLD removed by the owner); BNC is now a single transistor
+placed by l2-slot at the block stage. The 13 other l1-nmos cells keep the double ring (RING.md lists the saving);
+not in this task.
