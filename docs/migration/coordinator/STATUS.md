@@ -364,7 +364,10 @@ Harness test build, run 11 (h-harness; Tim's `main` fd1c3ba, scratch clone, noth
 - lvs-top: Tim's scripts at fd1c3ba do not run (defect list below). With the fork's LVS fixes (scratch only): "netlists do
   not match"; our two pads not comparable (no reference instance, defect 6), slot_16 abstract by design, housekeeping
   match. Our pads' insides are covered by the view LVS and the l2 sessions' LVS, not by the chip LVS;
-- lvs-padframe: running; drc-final (KLayout, with fill): overnight.
+- lvs-padframe (fork LVS fixes, scratch only): "netlists do not match", 244 / 284 vs 187 / 250, the same picture as
+  lvs-top (our pads layout-only, Split200 reference-only, PDK pad pins from the PDK netlist instead of Tim's);
+- drc-final: Tim's script looks for top cell `gf180mcu_ocd_chipalooza_final` (defect 8, rc 0 again); rerun by hand with
+  the top cell `gf180mcu_ocd_chipalooza` (scratch only), overnight, about 4.5 h.
 
 Tim's harness defects found in run 11 (for the owner to pass to Tim; file / line in `RUN11_RESULTS_LVS.md`):
 1. `netlist/schematic/gf180mcu_ocd_io.spice` read by the LVS scripts, never in the repository;
@@ -375,6 +378,8 @@ Tim's harness defects found in run 11 (for the owner to pass to Tim; file / line
 6. custom pad instances in `verilog/gl/gf180mcu_padframe.v` 1024-1043: placeholders `PAD_16_*_SIGNALS` unexpanded,
    `.PAD()` shifted by one pad (reference only; the layout is right);
 7. `gf180mcu_ocd_Split200` x2 in the reference (IHP leftover).
+8. `validate/run_klayout_drc_final.sh`: top cell `${PROJECT}` = `gf180mcu_ocd_chipalooza_final` not in the filled GDS (named
+   `gf180mcu_ocd_chipalooza`): KLayout stops, rc 0.
 Also needed in Tim's `config.txt` lines 169 / 170: `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single` for
 `s16_an[0]` / `s16_an[1]` (today the placeholders `gf180_cm_io__asig_in` / `_out`).
 
