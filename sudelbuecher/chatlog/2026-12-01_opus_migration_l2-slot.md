@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `not record
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Model identifiers inside quoted commands are replaced by `<model id omitted>`.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 06:01; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 07:54; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -21670,7 +21670,7 @@ S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cb
 <details><summary>command</summary>
 
 ```sh
-S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -n "<model id omitted>" $S/chat_full.md | head -3 | cut -c1-200; grep -c "<model id omitted>" /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -n "Opus 5.5\|omitted" /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -3 | cut -c1-200
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -n "<model id omitted>" $S/chat_full.md | head -3 | cut -c1-200; grep -c "<model id omitted>" /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -n "<model id omitted>\|omitted" /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -3 | cut -c1-200
 ```
 
 </details>
@@ -22001,7 +22001,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 Now the notes branch: final running-log wording for `s16_ctrl`, and the chat-log re-export.
 
-*[Finalize RUNLOG and export the chat log (in the cloud container).]*
+*[Finalize RUNLOG and export the chat log (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -22019,6 +22019,1969 @@ s = s.replace("## 2026-12-03 01:40 to 04:50 phase 3", "## 2026-12-03 01:40 to 05
 open(p, "w").write(s)
 EOF
 J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $F "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 "not recorded here" | tail -1; grep -ciE "claude-(opus|sonnet|haiku|fable)-[0-9]" $F; head -11 $F | tail -2; git --no-optional-locks diff --stat
+```
+
+</details>
+
+The new export contains 21 explicit model IDs. Redacting them as in the earlier export, and restoring the header sentence that says so:
+
+*[Redact model identifiers in the chat log (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -oiE "claude-(opus|sonnet|haiku|fable)-[0-9][-0-9a-z.\[\]]*" $F | sort | uniq -c; sed -i -E 's/claude-(opus|sonnet|haiku|fable)-[0-9][-0-9a-z.]*(\[1m\])?/<model id omitted>/gI' $F; sed -i 's/^The internal reasoning trace is not included\.$/The internal reasoning trace is not included. Model identifiers inside quoted commands are replaced by `<model id omitted>`./' $F; grep -ciE "claude-(opus|sonnet|haiku|fable)-[0-9]" $F; sed -n 10,11p $F; git --no-optional-locks diff --stat
+```
+
+</details>
+
+*[Check for model names outside commit trailers (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -noiE "(fable|sonnet|haiku) ?5\.[0-9]|opus ?5\.[0-9]" $F | grep -v "Co-Authored" | awk -F: '{print $1}' | head -5; for n in $(grep -noiE "(fable|sonnet|haiku) ?5\.[0-9]|opus ?5\.[0-9]" $F | awk -F: '{print $1}' | sort -u); do sed -n "${n}p" $F | grep -v "Co-Authored-By" | cut -c1-160; done | head -5
+```
+
+</details>
+
+*[Commit and push notes to sudel_buecher (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; sed -i 's/grep -n "Opus 5\.5"/grep -n "<model id omitted>"/g; s/grep -c "Opus 5\.5"/grep -c "<model id omitted>"/g; s/grep -n "Opus 5\.5\\\\|omitted"/grep -n "<model id omitted>\\\\|omitted"/g' $F; grep -n "<model id omitted>" $F | grep -v "Co-Authored-By" | cut -c1-160 | head; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -F - <<'EOF'
+l2-slot: RUNLOG (phase 3 blocks, s16_ctrl, slot floorplan), chat log export
+
+Model identifiers in quoted commands omitted.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q origin sudel_buecher && break || sleep $((2**i)); done; git --no-optional-locks status -sb | head -2
+```
+
+</details>
+
+Other sessions pushed to the notes branch meanwhile; merging theirs (no rebase) and pushing again:
+
+*[Merge remote notes and push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge --no-edit FETCH_HEAD 2>&1 | tail -3 && for i in 1 2 3 4; do git push -q origin sudel_buecher && break || { sleep $((2**i)); git fetch -q origin sudel_buecher && git merge --no-edit FETCH_HEAD >/dev/null; }; done; git --no-optional-locks status -sb | head -1; git --no-optional-locks log --oneline -3
+```
+
+</details>
+
+Notes pushed (merged other sessions' commits: g2-slot, h-harness). Checking both worktrees are clean and whether any messages arrived:
+
+*[Confirm the design branch is clean and pushed (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -5; git log --oneline -6
+```
+
+</details>
+
+*[Fetch the new slot_16 sheet with s2d_slot (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot 2>&1 | tail -1; git log --oneline -3 FETCH_HEAD; git show FETCH_HEAD:macros/slot_16/netlist/source/slot_16.spice | grep -v "^\*" | sed -n 1,30p; git show FETCH_HEAD:macros/slot_16/netlist/source/slot_16.spice | grep -n "s2d_slot\|XS2D" | head
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Next: `bypass_rb` with the true MX, as the coordinator asked, then `pad_ref_rb` rebuilt on top of it.
+
+*[Rebuild bypass_rb with MX, then pad_ref_rb (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+R = [('("CBR", "capb_vref", _G, _Y, None,', '("CBR", "capb_vref", _G, _Y, "MX",'),
+     ('("CBM", "capb_vcm", _G + 42.44 + _G, _Y, None,', '("CBM", "capb_vcm", _G + 42.44 + _G, _Y, "MX",'),
+     ("""# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, as drawn (R0: the MX asked for
+# at build time was a no-op, see s16_core.ORIENT; the router reaches the top plates around the cells).""",
+      """# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, mirrored (MX) so that their top
+# plate pins face the ports on the bottom edge (rebuilt 2026-12-03 with the true MX; the first build had R0, see
+# s16_core.ORIENT).""")]
+for o, n in R:
+    assert s.count(o) == 1, o[:60]
+    s = s.replace(o, n)
+open(p, "w").write(s)
+p = "scripts/l2_slot/p3report.py"
+s = open(p).read()
+o = '''"CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, as drawn (R0). "
+                 "The MX asked for at build time was a no-op (orientation bug in s16_core.ORIENT, fixed on "
+                 "2026-12-03); the router reaches the top plates around the cells. The corrected script rebuilds "
+                 "the committed GDS bit for bit."'''
+n = '''"CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored (MX) so "
+                 "that their top plates face the ports on the bottom edge. Rebuilt on 2026-12-03 with the true MX "
+                 "(coordinator); the first build had the capacitors R0 (orientation bug in s16_core.ORIENT)."'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+s = s.replace("BG mirror R180, bypass_rb's capacitors R0) and rebuild bit for bit; pad_ref_rb is the first block with a true MX.",
+              "BG mirror R180, kept) and rebuild bit for bit; bypass_rb was rebuilt with the true MX (coordinator), "
+              "pad_ref_rb on it.")
+open(p, "w").write(s)
+EOF
+grep -n "kept) and rebuild" scripts/l2_slot/p3report.py | head -2; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cp macros/pad_ref_rb/bypass_rb/layout/bypass_rb_route.json $S/bypass_route_r0.json; source .designinit >/dev/null 2>&1; (timeout 2400 python3 -u scripts/l2_slot/p3block.py $S/g2e bypass_rb all > $S/byp_mx.log 2>&1 && timeout 3000 python3 -u scripts/l2_slot/p3block.py $S/g2e pad_ref_rb all > $S/prr_mx.log 2>&1; echo done)
+```
+
+</details>
+
+*[Find the orientation sentence in the report header (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "R0) and rebuild\|bypass_rb's capacitors\|first block with a true" scripts/l2_slot/p3report.py
+```
+
+</details>
+
+*[Show the orientation paragraph (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "Orientation (fixed" -A4 scripts/l2_slot/p3report.py
+```
+
+</details>
+
+*[Find cell-check functions in relayout_prims.py (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def \|^    def \|l1_checks\.\|negative" scripts/l2_slot/relayout_prims.py | head -50
+```
+
+</details>
+
+*[Read check_and_render and lvs_negative (in the cloud container; 82 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,25p scripts/l2_slot/relayout_prims.py; sed -n 132,162p scripts/l2_slot/relayout_prims.py; grep -n "def lvs_negative" -A25 scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives/l1_checks.py | head -40
+```
+
+</details>
+
+*[Read write_refs for reference generation (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n /dev/null; awk '/^def write_refs/,/^    return out/' scripts/l2_slot/p3block.py | head -80
+```
+
+</details>
+
+*[Confirm the three cells match the pinned commit (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in l2s_pd l2s_do l2s_rbus; do for e in gds cdl; do git diff --quiet b7ad4fa8 -- macros/s16_core/layout/klayout/prims/$c.$e && echo "$c.$e same as b7ad4fa8" || echo "$c.$e DIFFERS"; done; done; head -3 macros/s16_core/layout/klayout/prims/l2s_rbus.cdl | tail -1 | cut -c1-200; grep -v "^\*" macros/s16_core/layout/klayout/prims/l2s_rbus.cdl | head -8; ls macros/s16_core/layout/klayout/prims/ | grep -E "l2s_(pd|do|rbus)"
+```
+
+</details>
+
+*[Show l2s_pd and l2s_do reference netlists (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in l2s_pd l2s_do; do echo "== $c"; grep -v "^\*" macros/s16_core/layout/klayout/prims/$c.cdl; done; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; tail -3 $S/byp_mx.log 2>/dev/null
+```
+
+</details>
+
+`bypass_rb` with the true MX passes all checks; `pad_ref_rb` is rebuilding on it. Writing the slot-cell check script:
+
+*[Wrote p3slotcells.py (in the cloud container; 1 lines of output).]*
+
+*[Pin the three slot cells and fetch them (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3prims.py"
+s = open(p).read()
+o = '''    "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,'''
+n = '''    "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
+    # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
+    "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+python3 scripts/l2_slot/p3prims.py fetch l2s_pd l2s_do l2s_rbus 2>&1 | tail -1
+```
+
+</details>
+
+The partial `fetch` rewrote `provenance.json` with only three cells. Restoring the full fetch, then checking that `pad_ref_rb`'s results (finished just now) recorded the complete provenance:
+
+*[Restore provenance and check pad_ref_rb results (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_slot/p3prims.py fetch 2>&1 | tail -1; python3 -c "
+import json
+for b in ('pad_ref_rb','pad_ref_rb/bypass_rb'):
+    r=json.load(open(f'macros/{b}/verification/layout/RESULTS.json')); print(b, len(r['primitives']), r['drc'], r['lvs'], r['negative']['fails'], r['magic_drc'], r['netgen'])"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep "KLayout DRC\|attempt\|merged" $S/prr_mx.log | cut -c1-200
+```
+
+</details>
+
+*[Fix partial fetch and run slot cell checks (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3prims.py"
+s = open(p).read()
+o = """    with open(os.path.join(CACHE, "provenance.json"), "w") as f:
+        json.dump(prov, f, indent=1)"""
+n = """    pf = os.path.join(CACHE, "provenance.json")
+    if cells and os.path.exists(pf):         # a partial fetch updates the record, it does not replace it
+        prov = dict(json.load(open(pf)), **prov)
+    with open(pf, "w") as f:
+        json.dump(prov, f, indent=1)"""
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+python3 scripts/l2_slot/p3prims.py fetch l2s_pd 2>&1 | tail -1; python3 -c "import json; print(len(json.load(open('scripts/l2_slot/.cache/p3/provenance.json'))))"; source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 1700 python3 scripts/l2_slot/p3slotcells.py $S/g2e 2>&1 | tail -25
+```
+
+</details>
+
+*[Update floorplan for the agreed s2d box (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3slot.py"
+s = open(p).read()
+R = [
+ ("""# room for s2d_slot (l2-input-pad: about 11000 um2 of outlines, about 20000 um2 routed; ports vdd vss iref en_3v3
+# en_3v3_b vcm vbp x y outp outn): against the west edge, over the input pad's pins (y 251.2 .. 335.5)
+S2D = (0.0, 225.0, 150.0, 365.0)""",
+  """# s2d_slot (l2-input-pad builds it; ports vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn): the box sent to
+# l2-input-pad (2026-12-03): 150 x 140, its west edge 4.2 um from the slot's (a lane for vref, outp / outn / vcm), its
+# pad-side pins on the west edge at the pad pins' y (slot y = 332.355 - pad x: outn 312.355 .. y 282.355)
+S2D = (4.2, 225.4, 154.2, 365.4)"""),
+ ("""1. The s2d_slot room covers the input pad's pins (y 251.2 .. 335.5 on the west edge). With s2d_slot inside the slot,
+   the pad-to-slot interface changes: the pad feeds s2d_slot's x / y, and outp / outn come from s2d_slot instead of
+   the pad. slot_16's sheet (g2-slot fd5d2c48) still has the pad's outp / outn / iref / vcm / vref / en_3v3 pins and no
+   s2d_slot instance. The slot routing waits for the new pin list and the s2d_slot outline and port positions.""",
+  """1. s2d_slot: g2-slot's sheet with XS2D is accepted (claude/g2-slot 0c4561a9). The input pad's core-edge pins are
+   Metal2 at slot y 312.355 (outn), 307.355 (outp), 302.355 (vref), 295.385 (vbp), 292.555 (vcm), 287.355 (x),
+   282.355 (y). Box sent to l2-input-pad: 150 x 140 at (4.2, 225.4); its outn / outp / vbp / vcm / x / y on its west
+   edge at those y (straight 4.2 um Metal2 stubs from the pad pins), the lane x 0 .. 4.2 for vref and for the
+   branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
+   Waiting for l2-input-pad's confirmation."""),
+ ("""3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) are l2-slot's cells of the
+   earlier slot builds (b7ad4fa8), not yet accepted as phase 3 primitives.""",
+  """3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with
+   slot_16 on 2 Dec (coordinator); checked like the other cells by `scripts/l2_slot/p3slotcells.py` (all pass;
+   l2s_rbus has four dummy stripes RR0 / RR1 / RR6 / RR7 that the sheet does not list, added to its reference)."""),
+]
+for o, n in R:
+    assert s.count(o) == 1, o[:60]
+    s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; timeout 900 python3 scripts/l2_slot/p3slot.py plan 2>&1 | grep -E "XS2D|^Blocks|Free:|^\| 1 \|"
+```
+
+</details>
+
+The plan GDS still draws the input pad's old pins (old names and positions). Replacing them with the new core-edge pins as Metal2 stubs, so the floorplan shows the real interface:
+
+*[Draw new input-pad stubs in the plan (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3slot.py"
+s = open(p).read()
+o = """HALO = 5.0      # routing room counted around every block for the free area
+"""
+n = """HALO = 5.0      # routing room counted around every block for the free area
+# the input pad's core-edge pins (Metal2, 0.38 um, reaching the pad's core edge; l2-input-pad 09789c70), slot y =
+# 332.355 - pad x; slot_16 connects by overlapping them with its own Metal2 at the slot's west edge (h-harness run 8:
+# the frame does not strap custom pad pins)
+PAD0 = {"s16_an_0_outn": 312.355, "s16_an_0_outp": 307.355, "s16_an_0_vref": 302.355, "s16_an_0_vbp": 295.385,
+        "s16_an_0_vcm": 292.555, "s16_an_0_x": 287.355, "s16_an_0_y": 282.355}
+
+
+def pad_stubs(ly, top):
+    \"\"\"drop the wrapper's old s16_an_0 pins (dummy positions, old names); draw slot_16's Metal2 stubs over the input
+    pad's core-edge pins: x 0 .. 4.2 (to s2d_slot's west edge), vref 0 .. 2.8 (it turns into the lane)\"\"\"
+    m3, lab3 = ly.layer(42, 0), ly.layer(42, 10)
+    m2, lab2 = ly.layer(36, 0), ly.layer(36, 10)
+    for sh in list(top.shapes(lab3).each()):
+        if sh.text_string.startswith("s16_an_0_"):
+            y = sh.text.y
+            for b in list(top.shapes(m3).each()):
+                bb = b.bbox()
+                if bb.left == 0 and bb.bottom <= y <= bb.top:
+                    top.shapes(m3).erase(b)
+            top.shapes(lab3).erase(sh)
+    for n, y in PAD0.items():
+        x1 = 2.8 if n.endswith("vref") else S2D[0]
+        top.shapes(m2).insert(db.Box(0, int(round((y - 0.19) * 1000)), int(x1 * 1000), int(round((y + 0.19) * 1000))))
+        top.shapes(lab2).insert(db.Text(n, db.Trans(120, int(round(y * 1000)))))
+"""
+assert s.count(o) == 1
+s = s.replace(o, n)
+o = "    T.repin(ly, top)\n"
+assert s.count(o) == 1
+s = s.replace(o, "    pad_stubs(ly, top)\n")
+s = s.replace("of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um; its 63 wrapper pins kept, the input pad's pins moved\nto their real positions as in slot16_top.py; the art cells left out:",
+              "of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um; its wrapper pins kept except the input pad's old\nones, which become Metal2 stubs over the pad's core-edge pins; the art cells left out:")
+open(p, "w").write(s)
+EOF
+grep -n "wrapper pins kept" scripts/l2_slot/p3slot.py | head -2; sed -i 's/(`gf180_cm_slot16` @ 0033b25, wrapper pins kept, input pad pins at\ntheir real positions, art left out)/X/' scripts/l2_slot/p3slot.py; grep -n "input pad pins at" scripts/l2_slot/p3slot.py
+```
+
+</details>
+
+*[Show the doc header lines to fix (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 168,172p scripts/l2_slot/p3slot.py
+```
+
+</details>
+
+*[Edited p3slot.py (in the cloud container; 1 lines of output).]*
+
+*[Regenerate plan and verify pad stubs (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; timeout 900 python3 scripts/l2_slot/p3slot.py plan > /dev/null 2>&1; echo exit $?; python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read("macros/slot_16/layout/plan/slot_16_plan.gds"); t = ly.cell("slot_16")
+print(sorted((s.text_string, round(s.text.y / 1000, 3)) for s in t.shapes(ly.layer(36, 10)).each()))
+print([s.text_string for s in t.shapes(ly.layer(42, 10)).each() if s.text_string.startswith("s16_an")])
+EOF
+```
+
+</details>
+
+Committing the rebuilt `bypass_rb` / `pad_ref_rb`, the slot cell checks and the updated floorplan:
+
+*[Commit and push rebuilds, cell checks, floorplan (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_slot/p3report.py >/dev/null && git add -A scripts/l2_slot/p3block.py scripts/l2_slot/p3report.py scripts/l2_slot/p3prims.py scripts/l2_slot/p3slot.py scripts/l2_slot/p3slotcells.py docs/migration/l2-slot macros/pad_ref_rb macros/slot_16/cells macros/slot_16/layout/plan && git status --short | grep -v "^[AMRD] " | head; git status --short | wc -l; git commit -q -F - <<'EOF'
+l2-slot: bypass_rb with the true MX, pad_ref_rb on it; slot cells checked; s2d_slot box
+
+bypass_rb rebuilt with its capacitors mirrored (MX) as intended (coordinator), so
+their top plates face the ports; pad_ref_rb rebuilt on it. Against g2-slot
+fd5d2c48 both: KLayout DRC 0, LVS match, negative LVS fails, Magic DRC 0,
+netgen match, LU ok; sizes unchanged.
+
+Slot cells l2s_pd, l2s_do, l2s_rbus (b7ad4fa8, kept as accepted with slot_16):
+checked by scripts/l2_slot/p3slotcells.py against the slot_16 sheet's devices
+(XPDV / XPDR, XDO0..11, XRB0..3): all pass DRC, LVS, negative LVS, Magic DRC,
+netgen, LU. l2s_rbus has four dummy stripes (RR0 / RR1 / RR6 / RR7) that the
+sheet does not list; they are added to its reference.
+
+Floorplan: the s2d_slot box sent to l2-input-pad, 150 x 140 at (4.2, 225.4),
+with Metal2 stubs over the input pad's seven core-edge pins (slot y 282.355 ..
+312.355) and a lane along the west edge; SLOT_PLAN.md updated.
+
+p3prims.fetch with a cell list now updates provenance.json instead of
+replacing it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break || sleep $((2**i)); done; git status -sb | head -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Replying briefly to g2-slot, then preparing the keeper question for the owner. First, checking what g2-slot's power-up testbench says about the keepers (its commit mentions "no KLU"):
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Search g2-slot branch for keeper notes (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD --stat | head -5; git grep -n -i "keeper\|KLU" FETCH_HEAD -- docs macros/s16_ctrl 2>/dev/null | head -15 | cut -c1-260
+```
+
+</details>
+
+*[Read g2-slot's keeper analysis (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/g2-slot/SUMMARY.md | sed -n 245,280p | cut -c1-240; git show FETCH_HEAD:docs/migration/coordinator/STATUS.md | sed -n 228,246p | cut -c1-240
+```
+
+</details>
+
+Everything is committed and pushed. The `slot_16` routing waits for l2-input-pad to confirm the box. The one decision only you can make is the level-shifter keepers.
+
+*[Question card shown to the user:]*
+
+- Should the eight 5 V level shifters (level_shift_5v inside s16_ls5, in s16_ctrl) get keepers? g2-slot simulated them without one: if vdd_3v3 is off while vdd_5v0 is on, the latch can drift to mid-supply and draw up to 4.1 mA (−40 °C), and 2 of 20 fast power-ups ended 'on'. A keeper per bit fixes both, at a static cost while enabled. The slot is 84 % free, so area is not the constraint; the keeper needs a sheet change (g2-slot) and a rebuild of s16_ls5 / s16_ctrl (mine). Options: 4 × 0.5/50 in series (Recommended); 1 × 0.5/50 (g2-output-pad's); No keeper, sequencing rule
+
+*[Result: error.]*
+
+*[Request interrupted by user for tool use]*
+
+No response requested.
+
+## Turn 76 — 2026-12-03 06:21
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (45 lines of output).]*
+
+*[Check out g2-slot 6d458b1e and inspect RR dummies (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; git fetch -q origin claude/g2-slot && git log --oneline -2 FETCH_HEAD && git worktree add -q --detach $S/g2f 6d458b1e 2>&1 | tail -1; git -C $S/g2f log --oneline -1; grep -n "RR[0-9]\|XRB" $S/g2f/macros/slot_16/netlist/source/slot_16.spice | head -12
+```
+
+</details>
+
+Updating the frame list (l2s_rbus now frames RR0, RR1, RB0..3, RR6, RR7) and the slot-cell check (it takes the dummies from the sheet when present, so they aren't added twice):
+
+*[Update frame list and rbus check, rerun on 6d458b1e (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/frame_list.py"
+s = open(p).read()
+o = '("l2s_rbus", ["RB0", "RB1", "RB2", "RB3"], "", "existing, l2-slot (resistors)")'
+assert s.count(o) == 1
+s = s.replace(o, '("l2s_rbus", ["RR0", "RR1", "RB0", "RB1", "RB2", "RB3", "RR6", "RR7"], "RR0, RR1, RR6, RR7", '
+                 '"existing, l2-slot (resistors; dummies on the sheet since g2-slot 6d458b1e)")')
+open(p, "w").write(s)
+p = "scripts/l2_slot/p3slotcells.py"
+s = open(p).read()
+o = '''    "l2s_rbus": ([f"XRB{k}" for k in range(4)],'''
+assert s.count(o) == 1
+s = s.replace(o, '''    "l2s_rbus": ([f"XRB{k}" for k in range(4)] + ["XRR0", "XRR1", "XRR6", "XRR7"],    # XRR*: on the sheet since 6d458b1e''')
+o = '''    for iname in insts:
+        ins = subs["slot_16"]["insts"].get(iname)
+        if ins is None:
+            missing.append(iname)
+            continue'''
+n = '''    for iname in insts:
+        ins = subs["slot_16"]["insts"].get(iname)
+        if ins is None:
+            if not iname.startswith("XRR"):      # the dummies are optional (sheets before 6d458b1e lack them)
+                missing.append(iname)
+            continue'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+o = '''    dums = cell_dummies(cell)
+'''
+n = '''    on_sheet = {i[1:] for i in insts if i in subs["slot_16"]["insts"]}
+    dums = [t for t in cell_dummies(cell) if t[0] not in on_sheet]     # the cell's dummies the sheet does not list
+'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+s = s.replace("cell's layout-only dummies (devices with every terminal on one port, not on the sheet) are added and listed.",
+              "cell's layout-only dummies (devices with every terminal on one port) that the sheet does not list are added and listed.")
+open(p, "w").write(s)
+EOF
+grep -n "sub\": \"sub\"\|vss_5v0=\"sub\"" scripts/l2_slot/p3slotcells.py; source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 900 python3 scripts/l2_slot/p3slotcells.py $S/g2f l2s_rbus 2>&1 | head -2; head -3 macros/slot_16/cells/l2s_rbus/netlist/l2s_rbus.spice | cut -c1-250
+```
+
+</details>
+
+`l2s_rbus` now matches the 6d458b1e sheet with no added devices. Regenerating the frame list on 6d458b1e:
+
+*[Rerun frame list on g2-slot 6d458b1e (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 560 python3 scripts/l2_slot/frame_list.py $S/g2f docs/migration/l2-slot/render docs/migration/l2-slot/frames > $S/frames10.md 2> $S/frames10.err; echo exit $?; tail -2 $S/frames10.err; grep "slot_16" $S/frames10.md | cut -c1-200; grep -c "\*\*no\*\*\|not found\|not on the sheet" $S/frames10.md; python3 -c "import json;d=json.load(open('docs/migration/l2-slot/frames/frames.json'));print(d['sheets_commit'], len(d['frames']))"; git diff --stat -- docs/migration/l2-slot/frames | tail -3; git diff docs/migration/l2-slot/frames/slot_16.frames
+```
+
+</details>
+
+*[Commit frame list update and s2d pins (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - <<EOF
+p = "docs/migration/l2-slot/S16_CORE_PARTITION.md"
+L = open(p).read().split("\n")
+i = L.index("| sheet | frame (primitive cell) | instances | sheet dummies among them | rectangle x1 y1 x2 y2 | adjacent? | cell |")
+j = i
+while L[j].startswith("| "):
+    j += 1
+L[i:j] = [l.rstrip("\n") for l in open("$S/frames10.md") if l.startswith("| ")]
+s = "\n".join(L)
+o = "11839d6e, sent as 56ed83e6)."
+assert s.count(o) == 1
+s = s.replace(o, "11839d6e, sent as 56ed83e6). Rerun on g2-slot 6d458b1e (2026-12-03): the seven block sheets are unchanged; on\nslot_16 (redrawn for s2d_slot) l2s_do moves with its instances and l2s_rbus also holds its dummy stripes RR0 / RR1 /\nRR6 / RR7, which g2-slot added to the sheet.")
+open(p, "w").write(s)
+p = "scripts/l2_slot/p3slot.py"
+s = open(p).read()
+o = "S2D = (4.2, 225.4, 154.2, 365.4)\n"
+n = o + """# s2d_slot's pins as l2-input-pad confirmed them (2026-12-03 05:21), box frame: west edge Metal2 0.38 high, x 0 .. 1.2
+# (box y = 106.955 - pad x); south edge Metal2 stubs y 0 .. 1.2 (x centre, or x range for the supplies)
+S2D_PINS = {"outn": ("west", 86.955), "outp": ("west", 81.955), "vbp": ("west", 69.985), "vcm": ("west", 67.155),
+            "x": ("west", 61.955), "y": ("west", 56.955),
+            "iref": ("south", 15.05), "en_3v3": ("south", 25.55), "en_3v3_b": ("south", 50.75),
+            "vdd": ("south", (119.05, 121.05)), "vss": ("south", (134.05, 136.05))}
+"""
+assert s.count(o) == 1
+s = s.replace(o, n)
+s = s.replace("   Waiting for l2-input-pad's confirmation.", "   l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe\n   enable), routed to for LVS.")
+open(p, "w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; timeout 900 python3 scripts/l2_slot/p3slot.py plan > /dev/null 2>&1; echo plan $?; git add scripts/l2_slot/frame_list.py scripts/l2_slot/p3slotcells.py scripts/l2_slot/p3slot.py docs/migration/l2-slot macros/slot_16/cells macros/slot_16/layout/plan && git commit -q -F - <<'EOF'
+l2-slot: frame list on g2-slot 6d458b1e (l2s_rbus with its dummies); s2d_slot pins
+
+frame_list.py on g2-slot 6d458b1e: the seven block sheets unchanged; on slot_16
+l2s_rbus now frames RR0 / RR1 / RB0..3 / RR6 / RR7 (x 3117.5..3187.5, y
+-202.5..742.5, as g2-slot asked) and l2s_do moves with its instances. 74 frames,
+none encloses another instance.
+
+p3slotcells.py takes l2s_rbus's dummies from the sheet when it lists them:
+against 6d458b1e the reference is the sheet alone, and all checks pass.
+
+p3slot.py: s2d_slot's pin positions as l2-input-pad confirmed them (S2D_PINS).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break || sleep $((2**i)); done; git status -sb | head -2
+```
+
+</details>
+
+The unquoted heredoc swallowed a backtick span again (`p3slot.S2D_PINS` in the doc text). Checking and repairing that line:
+
+*[Locate the damaged text (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "confirmed the box and the pins" scripts/l2_slot/p3slot.py docs/migration/l2-slot/SLOT_PLAN.md; grep -n '`' docs/migration/l2-slot/S16_CORE_PARTITION.md | grep -n "6d458b1e" | head
+```
+
+</details>
+
+*[Repair the doc text and push (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/   l2-input-pad confirmed the box and the pins (); en_3v3_b/   l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b/' scripts/l2_slot/p3slot.py && grep -n "confirmed the box" scripts/l2_slot/p3slot.py && grep -c '`' docs/migration/l2-slot/S16_CORE_PARTITION.md && git show HEAD~1:docs/migration/l2-slot/S16_CORE_PARTITION.md | grep -c '`'; source .designinit >/dev/null 2>&1; timeout 900 python3 scripts/l2_slot/p3slot.py plan > /dev/null 2>&1; grep -n "confirmed the box" docs/migration/l2-slot/SLOT_PLAN.md; git add scripts/l2_slot/p3slot.py docs/migration/l2-slot/SLOT_PLAN.md macros/slot_16/layout/plan && git commit -q -m "l2-slot: SLOT_PLAN.md names p3slot.S2D_PINS (lost to shell quoting)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1; git status -sb | head -1
+```
+
+</details>
+
+Repaired; the partition doc kept all its backticks (377 before and after). Replying to g2-slot and l2-input-pad:
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both sessions answered. The keeper question was cut off by the worker restart and is still the one open decision, so asking again:
+
+*[Question card shown to the user:]*
+
+- Should the eight 5 V level shifters (level_shift_5v inside s16_ls5, in s16_ctrl) get keepers? g2-slot simulated them without one: if vdd_3v3 is off while vdd_5v0 is on, the latch can drift to mid-supply and draw up to 4.1 mA (−40 °C), and 2 of 20 fast power-ups ended 'on'. A keeper per bit fixes both, at a static cost while enabled. The slot is 84 % free, so area is not the constraint; the keeper needs a sheet change (g2-slot) and a rebuild of s16_ls5 / s16_ctrl (mine). Options: 4 × 0.5/50 in series (Recommended); 1 × 0.5/50 (g2-output-pad's); No keeper, sequencing rule
+
+*[Result: error.]*
+
+*[Request interrupted by user for tool use]*
+
+No response requested.
+
+## Turn 77 — 2026-12-03 07:01
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (31 lines of output).]*
+
+*[Read terminal access code in s16_core (in the cloud container; 103 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 318,420p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read terminal selection and net routing loop (in the cloud container; 201 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 420,620p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[List wrapper supply and edge pin rectangles (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read("/home/user/ext/gf180_cm_slot16/final/gds/slot_16.gds"); t = ly.top_cell()
+for L in ((81, 0), (46, 0), (41, 0), (42, 0)):
+    li = ly.find_layer(*L)
+    if li is None: continue
+    for s in t.shapes(li).each():
+        b = s.bbox().to_dtype(0.001)
+        if L != (42, 0) or b.left < 1 and b.bottom < 150 or (b.right > 1270 and (b.bottom < 150 or b.bottom > 190)):
+            print(L, b)
+for s in t.shapes(ly.layer(81, 10)).each():
+    print("label", s.text_string, s.text.x / 1000, s.text.y / 1000)
+EOF
+```
+
+</details>
+
+*[Inspect the slot_16 netlist structure (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cd $S/g2f && grep -n "^\.subckt\|^\.include\|^\.lib" macros/slot_16/netlist/source/slot_16.spice | head -30; ls macros/gf180mcu_IOPadSingle2Diff/netlist/source/ 2>/dev/null | head; python3 - <<'EOF'
+import sys; sys.path.insert(0, "scripts/g2slot"); import xs
+subs = xs.read_spice("macros/slot_16/netlist/source/slot_16.spice")
+print(sorted(subs)); print(subs["slot_16"]["ports"][:12]); print(list(subs["slot_16"]["insts"])[:40])
+EOF
+```
+
+</details>
+
+Sub-sheets live in their own files, and the sheet has `XS2D` plus the dummy stripes. Next I need each block's supply-port positions in slot coordinates to place the taps:
+
+*[Locate block supply ports in slot coordinates (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3slot as S, p3block as PB, klayout.db as db
+pl = json.load(open("macros/slot_16/layout/plan/slot_16_plan.json"))
+ly = db.Layout(); ly.read("macros/slot_16/layout/plan/slot_16_plan.gds"); top = ly.cell("slot_16")
+for inst in top.each_inst():
+    c = inst.cell
+    if c.name not in PB.BLOCKS: continue
+    out = []
+    for li in (ly.layer(42, 10),):
+        for sh in c.shapes(li).each():
+            if sh.is_text() and sh.text_string.startswith(("vdd", "vss")):
+                p = inst.trans * db.Point(sh.text.x, sh.text.y)
+                out.append((sh.text_string, round(p.x / 1000, 2), round(p.y / 1000, 2)))
+    print(c.name, out)
+EOF
+```
+
+</details>
+
+*[Read p3slot.py (in the cloud container; 120 lines of output).]*
+
+*[Add R270 orientation and locate s2d_slot files (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/s16_core.py"
+s = open(p).read()
+o = 'ORIENT = {"R0": (0, False), "R180": (2, False), "MX": (0, True), "MY": (2, True)}'
+assert s.count(o) == 1
+s = s.replace(o, 'ORIENT = {"R0": (0, False), "R90": (1, False), "R180": (2, False), "R270": (3, False), "MX": (0, True),\n          "MY": (2, True)}')
+open(p, "w").write(s)
+EOF
+git fetch -q origin claude/l2-input-pad && git cat-file -e d062c2ed:macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot.gds.gz && echo s2d ok; git show d062c2ed --stat | head -20; git ls-tree -r --name-only d062c2ed -- macros/gf180mcu_IOPadSingle2Diff | grep -i "s2d_slot" | head -20
+```
+
+</details>
+
+*[Pin s2d_slot in p3prims and inspect its pins (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3prims.py"
+s = open(p).read()
+o = "OLDMINE = ("
+n = ('# s2d_slot: l2-input-pad\'s slot part of the split input pad (claude/l2-input-pad d062c2ed, DRC 0, LVS match), placed\n'
+     '# by l2-slot in slot_16; its LVS reference is l2-input-pad\'s s2d_slot_lvs.spice (= g2\'s sheet by lvs_equiv)\n'
+     'S2D = ("d062c2ed", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",\n'
+     '       "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/{c}_lvs.spice")\n' + o)
+assert s.count(o) == 1
+s = s.replace(o, n, 1)
+o = '    "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,'
+assert s.count(o) == 1
+s = s.replace(o, o + '\n    "s2d_slot": S2D,')
+o = """            data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
+                                  check=True).stdout
+"""
+n = """            data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
+                                  check=True).stdout
+            if p.endswith(".gz"):
+                import gzip
+                data = gzip.decompress(data)
+"""
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+python3 scripts/l2_slot/p3prims.py fetch s2d_slot | tail -1; python3 scripts/l2_slot/p3prims.py pins s2d_slot | head -14
+```
+
+</details>
+
+`s2d_slot`'s pins are all labelled as agreed. Writing the routing driver:
+
+*[Wrote p3slotroute.py (in the cloud container; 1 lines of output).]*
+
+*[Check slot-cell pins and start slot routing (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_slot/p3prims.py pins l2s_pd l2s_do l2s_rbus 2>&1 | grep -E "^##|^   " | awk '{print $1, $2}' | tr '\n' ' ' | fold -w 250; echo; source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 7000 python3 -u scripts/l2_slot/p3slotroute.py $S/g2f route > $S/slot_route1.log 2>&1; echo exit $?; tail -c 2000 $S/slot_route1.log
+```
+
+</details>
+
+*[Check early slot routing output (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 60; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; head -c 1500 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bnhr21skp.output; echo; cat $S/slot_route1.log | head -c 2000; ps aux | grep p3slotroute | grep -v grep | awk '{print $10, $6}' | tail -1
+```
+
+</details>
+
+*[Show slot routing output (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; head -c 1500 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bnhr21skp.output; echo; tail -c 2500 $S/slot_route1.log
+```
+
+</details>
+
+A default argument evaluated eagerly (`SUPPLY_PORT[port]` for XDO's `g`). Fixing with a helper and restarting:
+
+*[Fix tap net helper and restart slot routing (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3slotroute.py"
+s = open(p).read()
+o = '''TAP_NET = {("XDO", "g"): "vdd_3v3", ("XDO", "vss"): "vss_3v3"}
+'''
+n = o + '''
+
+def tap_net(iname, port):
+    """the local net of a supply port: <supply>~<instance>"""
+    return f"{TAP_NET[(iname, port)] if (iname, port) in TAP_NET else SUPPLY_PORT[port]}~{iname}"
+'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+o = '''                nets[port] = f"{TAP_NET.get((iname, port), SUPPLY_PORT.get(port, nets.get(port)))}~{iname}"'''
+assert s.count(o) == 1
+s = s.replace(o, '''                nets[port] = tap_net(iname, port)''')
+o = '''        net = f"{TAP_NET.get((iname, port), SUPPLY_PORT[port])}~{iname}"
+        out.append'''
+assert s.count(o) == 1
+s = s.replace(o, '''        net = tap_net(iname, port)
+        out.append''')
+open(p, "w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 7000 python3 -u scripts/l2_slot/p3slotroute.py $S/g2f route > $S/slot_route1.log 2>&1; echo exit $?; tail -c 2500 $S/slot_route1.log
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).  
+Edited p3slotroute.py (in the cloud container; 1 lines of output).]*
+
+*[Check slot routing progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cut -c1-300 $S/slot_route1.log; ps aux | grep "p3slotroute" | grep -v grep | awk '{print $10, $6/1024 " MB"}' | tail -1
+```
+
+</details>
+
+*[Check routing progress and s2d reference format (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cut -c1-300 $S/slot_route1.log; ps aux | grep "p3slotroute" | grep -v grep | awk '{print $10, $6/1024 " MB"}' | tail -1; head -40 /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice 2>/dev/null | head -5; cd /home/user/gf180_cm_ip__single2diff2single && git show d062c2ed:macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice | grep -v "^\*" | head -20 | cut -c1-160
+```
+
+</details>
+
+*[Edited p3slotroute.py (in the cloud container; 1 lines of output).]*
+
+*[Build the slot reference and inspect it (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 scripts/l2_slot/p3slotroute.py $S/g2f refs 2>&1 | tail -3 | cut -c1-600; grep -n "^\.subckt slot_16" -A40 macros/slot_16/netlist/lvs/slot_16.cdl | head -45 | cut -c1-200
+```
+
+</details>
+
+The reference reads correctly: `XC` is called in the block's own port order (bg5/bg5_b already joined), the joined pad nets are renamed, and the dummy stripes are on vss_5v0. Checking the routing:
+
+*[Check slot routing progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cut -c1-600 $S/slot_route1.log; ps aux | grep "p3slotroute" | grep -v grep | awk '{print $10, $6/1024 " MB"}' | tail -1
+```
+
+</details>
+
+*[Wait for the first slot routing attempt (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until grep -q "attempt\|Traceback" $S/slot_route1.log || ! pgrep -f p3slotroute >/dev/null; do sleep 5; done; cut -c1-1500 $S/slot_route1.log
+```
+
+</details>
+
+*[Wait for the first slot routing attempt result (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until grep -q "attempt\|Traceback" $S/slot_route1.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 5; done; cut -c1-2500 $S/slot_route1.log; ps aux | grep "p3slotroute.py" | grep -v grep | awk '{print $10}' | tail -1
+```
+
+</details>
+
+*[Check router CPU time and profiler availability (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps aux | grep "p3slotroute.py" | grep -v grep | awk '{print $2, $10, $6/1024 " MB"}'; which py-spy 2>/dev/null || pip list 2>/dev/null | grep -i spy
+```
+
+</details>
+
+*[Install py-spy and dump the router's stack (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+pip install -q py-spy 2>&1 | tail -1; which py-spy && timeout 60 py-spy dump --pid 368 2>&1 | head -40
+```
+
+</details>
+
+*[Profile the slot router for four minutes (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 400 python3 - $S/g2f <<'EOF' 2>&1 | tail -35
+import cProfile, pstats, signal, sys, io, os
+sys.argv = ["p3slotroute.py", sys.argv[1], "route"]
+sys.path.insert(0, "scripts/l2_slot")
+import p3slotroute as SR
+SR.OUT = "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/prof_out"
+os.makedirs(SR.OUT, exist_ok=True)
+pr = cProfile.Profile()
+def stop(*a):
+    pr.disable()
+    s = io.StringIO(); pstats.Stats(pr, stream=s).sort_stats("cumulative").print_stats(25); print(s.getvalue()[:6000])
+    s = io.StringIO(); pstats.Stats(pr, stream=s).sort_stats("tottime").print_stats(12); print(s.getvalue()[:3000])
+    os._exit(0)
+signal.signal(signal.SIGALRM, stop)
+signal.alarm(240)
+pr.enable()
+SR.route(sys.argv[1])
+EOF
+```
+
+</details>
+
+*[Called TaskStop (1 lines of output).]*
+
+*[Stop the slow run and locate hot code (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "p3slotroute.py" ; sleep 1; pgrep -f p3slotroute.py || echo stopped; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "fixed_v2.sized\|fixed_v1.sized\|other3.sized\|other2.sized\|other3 = \|other2 = \|for i in range(nx) if l + 0.2\|for j in range(ny) if b + 0.2" scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Find definitions to cache (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "fixed_v1 = \|fixed_v2 = \|def glue_vias\|v = glue_vias\|def stack_ok" scripts/l2_slot/s16_core.py; sed -n 370,385p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Cache grown regions and narrow pin scans in the router (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/s16_core.py"
+s = open(p).read()
+R = [
+ # Via1 / Via2 obstacles grown once
+ ("    fixed_v1 = db.Region(top.begin_shapes_rec(L[\"V1\"]))\n",
+  "    fixed_v1 = db.Region(top.begin_shapes_rec(L[\"V1\"]))\n    fv1s = fixed_v1.sized(um(0.26))          # grown once (the checks below test small shapes against it)\n"),
+ ("        fixed_v2 = db.Region(top.begin_shapes_rec(L[\"V2\"]))\n",
+  "        fixed_v2 = db.Region(top.begin_shapes_rec(L[\"V2\"]))\n        fv2s = fixed_v2.sized(um(0.26))\n"),
+ # pin points: index ranges instead of a scan over every column / row (same points)
+ ("                pts += [(g.x(i), (b + t) / 2) for i in range(nx) if l + 0.2 <= g.x(i) <= r - 0.2]",
+  "                pts += [(g.x(i), (b + t) / 2) for i in span(l, r, g.x0, nx) if l + 0.2 <= g.x(i) <= r - 0.2]"),
+ ("                pts += [((l + r) / 2, g.y(j)) for j in range(ny) if b + 0.2 <= g.y(j) <= t - 0.2]",
+  "                pts += [((l + r) / 2, g.y(j)) for j in span(b, t, g.y0, ny) if b + 0.2 <= g.y(j) <= t - 0.2]"),
+ # the cells' metal near the pin, grown once per pin (the accesses reach at most 1.6 um beyond the pin)
+ ("""        other3 = fixed[2] - reg if lay == (42, 0) else fixed[2]
+        other2 = fixed[1] - reg if lay == (36, 0) else fixed[1]
+""",
+  """        win = db.Region(poly.bbox().enlarged(um(4.0), um(4.0)))
+        other3 = (fixed[2] & win) - reg if lay == (42, 0) else fixed[2] & win
+        other2 = (fixed[1] & win) - reg if lay == (36, 0) else fixed[1] & win
+        o3s, o2s = other3.sized(um(0.28)), other2.sized(um(0.28))
+"""),
+ ("            v = glue_vias(lay, x, y, no, other2)", "            v = glue_vias(lay, x, y, no, o2s)"),
+ ("                if not (other3.sized(um(0.28)) & m3).is_empty():", "                if not (o3s & m3).is_empty():"),
+ ("    def glue_vias(lay, x, y, no, other2):", "    def glue_vias(lay, x, y, no, o2s):"),
+]
+for o, n in R:
+    assert s.count(o) == 1, o[:70]
+    s = s.replace(o, n)
+c = s.count("if not (other2.sized(um(0.28)) & m2).is_empty():")
+assert c == 3, c
+s = s.replace("if not (other2.sized(um(0.28)) & m2).is_empty():", "if not (o2s & m2).is_empty():")
+c = s.count("if not (fixed_v1.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():")
+assert c == 3, c
+s = s.replace("if not (fixed_v1.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():",
+              "if not (fv1s & db.Region(sq(x, y, 0.13))).is_empty():")
+o = "if not (fixed_v2.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():"
+assert s.count(o) == 1
+s = s.replace(o, "if not (fv2s & db.Region(sq(x, y, 0.13))).is_empty():")
+o = "def outline(cell):"
+n = '''def span(lo, hi, org, n):
+    """grid indices whose coordinate may lie in [lo, hi] (a superset; callers test the exact condition)"""
+    a = max(0, int((lo - org) / R.P) - 1)
+    return range(a, min(n, int((hi - org) / R.P) + 2))
+
+
+def outline(cell):'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/l2_slot/s16_core.py').read())" && grep -n "other2\b" scripts/l2_slot/s16_core.py | head
+```
+
+</details>
+
+Verifying the speed-up changes nothing: rebuilding three committed blocks and comparing them by XOR.
+
+*[Confirm router speed-up keeps blocks identical (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; for b in vref_s2d_rb s16_mode oa_core_pd; do /usr/bin/time -f "%e s" timeout 1500 python3 $S/repro.py $S/g2e $b $S/repro 2>&1 | grep -E "XOR|^[0-9.]+ s"; done
+```
+
+</details>
+
+*[Run one repro to see the error (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 1500 python3 $S/repro.py $S/g2e vref_s2d_rb $S/repro 2>&1 | tail -5
+```
+
+</details>
+
+Identical (the earlier error was only `/usr/bin/time` missing). The other two:
+
+*[Repro three more blocks with timing (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; for b in s16_mode oa_core_pd pad_ref_rb; do s=$(date +%s); timeout 1500 python3 $S/repro.py $S/g2e $b $S/repro 2>&1 | tail -1; echo "  $(( $(date +%s) - s )) s"; done
+```
+
+</details>
+
+All identical, and the blocks now build much faster. Restarting the slot routing:
+
+*[Restart slot routing with the faster router (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; rm -f $S/slot_route2.log; timeout 7000 python3 -u scripts/l2_slot/p3slotroute.py $S/g2f route > $S/slot_route2.log 2>&1; echo exit $?; tail -c 2500 $S/slot_route2.log
+```
+
+</details>
+
+*[Wait for the first slot attempt (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until [ -f $S/slot_route2.log ] && grep -q "attempt\|Traceback" $S/slot_route2.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 5; done; cut -c1-3000 $S/slot_route2.log
+```
+
+</details>
+
+*[Wait for two more slot attempts (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until [ $(grep -c attempt $S/slot_route2.log) -ge 3 ] || grep -q "failed \[\]\|Traceback" $S/slot_route2.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 5; done; cut -c1-1200 $S/slot_route2.log
+```
+
+</details>
+
+*[Render the channel next to s16_ctrl's east ports (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cp macros/slot_16/layout/slot_16_routed.gds $S/slot_att.gds 2>/dev/null; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import relayout_prims as RP
+RP.draw('$S/slot_att.gds', '$S/slot_att_ch.png', [150.0, 140.0, 200.0, 215.0])
+RP.draw('$S/slot_att.gds', '$S/slot_att_all.png', top_labels_only=True)"; python3 - <<EOF
+import klayout.db as db
+ly = db.Layout(); ly.read("$S/slot_att.gds"); t = ly.cell("slot_16")
+for s in ly.cell("s16_ctrl").shapes(ly.layer(42,10)).each():
+    if s.text_string in ("enable","d0","d6","vdd3","vcm_rb"): print(s.text_string, s.text.x/1000, s.text.y/1000)
+EOF
+```
+
+</details>
+
+*[Read slot_att_ch.png (in the cloud container; image shown to the assistant).]*
+
+*[Check memory and routing status (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+free -g | head -2; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cut -c1-200 $S/slot_route2.log | tail -4; pgrep -f p3slotroute.py >/dev/null && echo running
+```
+
+</details>
+
+14 GB free, so a larger search fits. Stopping the run and raising the slot router's expansion limit to 4 million:
+
+*[Raise the A* limit and restart slot routing (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "p3slotroute.py"; sleep 1; cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "scripts/l2_slot/p3slotroute.py"
+s = open(p).read()
+o = """def route(sheets):
+    pins, m5 = wrapper()"""
+n = """MAX_EXP = 4000000      # A* expansions per path: the harness pins' nets detour through the bottom corridor (about
+#                        2000 grid steps, most of the west region explored); the block default (600000) is too few
+
+
+def route(sheets):
+    import functools
+    if not getattr(R.Grid.route, "slot_patched", False):
+        orig = R.Grid.route
+
+        @functools.wraps(orig)
+        def route_more(self, net, sources, targets, cost=None, max_exp=None):
+            return orig(self, net, sources, targets, cost=cost, max_exp=MAX_EXP)
+        route_more.slot_patched = True
+        R.Grid.route = route_more
+    pins, m5 = wrapper()"""
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; rm -f $S/slot_route3.log; (timeout 7000 python3 -u scripts/l2_slot/p3slotroute.py $S/g2f route > $S/slot_route3.log 2>&1; echo "exit $?" >> $S/slot_route3.log) &
+sleep 2; pgrep -f p3slotroute.py >/dev/null && echo started
+```
+
+</details>
+
+*[Confirm the new routing run is alive (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pgrep -af p3slotroute.py | cut -c1-120; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cat $S/slot_route3.log | cut -c1-200
+```
+
+</details>
+
+*[Wait for the first attempt with the higher limit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until grep -q "attempt\|Traceback\|exit" $S/slot_route3.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 5; done; cut -c1-1500 $S/slot_route3.log
+```
+
+</details>
+
+While that attempt runs, committing the verified router speed-up and the routing scripts (layout outputs follow once the slot routes):
+
+*[Show uncommitted changes (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -20
+```
+
+</details>
+
+*[Commit routing driver and router speed-up (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/p3prims.py scripts/l2_slot/s16_core.py scripts/l2_slot/p3slotroute.py macros/slot_16/layout/p3 macros/slot_16/netlist/lvs && git commit -q -F - <<'EOF'
+l2-slot: slot_16 routing driver and LVS reference (in progress); router speed-up
+
+scripts/l2_slot/p3slotroute.py: slot_16 from the phase 3 blocks, s2d_slot
+(l2-input-pad d062c2ed, pinned in p3prims.LOCK) and the slot cells, nets from
+g2-slot's slot_16 sheet (6d458b1e). Helper cells: Metal2 stubs over the input
+pad's pins, the output pad's pins, a staggered fan-in for the east harness pins
+(0.58 um pitch), supply taps (each supply port routed to its own tap; Metal4 drops
+from Metal5 trunks along the top and bottom edges join them after routing). A
+keep-out over the middle of the slot keeps the routing in a corridor along the
+bottom edge. LVS reference: the blocks' references, s2d_slot's, and the slot level
+from the sheet with its joins (macros/slot_16/netlist/lvs/slot_16.cdl / .spice,
+replacing the retired flat flow's files). Routing in progress, not committed.
+
+s16_core.py (router), results unchanged: the cells' metal near a pin is grown
+once per pin (clipped to a 4 um window, beyond any access's reach) instead of once
+per candidate, the Via1 / Via2 obstacles once per build, and pin points from index
+ranges instead of a scan of every column. Profile at slot scale: 149 of the first
+240 s were in Region.sized. Rebuilds of vref_s2d_rb, s16_mode, oa_core_pd and
+pad_ref_rb are identical to the committed GDS (flat XOR). R90 / R270 added to
+ORIENT.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Set task 18 to in_progress.]*
+
+*[Wait for the first attempt result (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until grep -q "attempt\|Traceback\|exit" $S/slot_route3.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 5; done; cut -c1-1500 $S/slot_route3.log; ps aux | grep "p3slotroute.py" | grep -v grep | awk '{print $10, $6/1024 " MB"}' | tail -1
+```
+
+</details>
+
+With the higher limit all the harness nets route. Only vcm_rb / vref_rb are left (pad_ref_rb's west ports to s16_ctrl), and the next attempt routes them first.
+
+*[Wait for the second slot attempt (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until [ $(grep -c attempt $S/slot_route3.log) -ge 2 ] || grep -q "Traceback\|exit" $S/slot_route3.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 5; done; cut -c1-1500 $S/slot_route3.log
+```
+
+</details>
+
+`slot_16` routed completely on the second attempt. Next, the supply trunks and drops, then the pad-stub overlap check:
+
+*[Add supply trunks and check pad stub overlap (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 900 python3 scripts/l2_slot/p3slotroute.py $S/g2f supplies 2>&1 | tail -5; python3 -c "
+import json; r=json.load(open('macros/slot_16/layout/slot_16_route.json')); print({k: v for k, v in r.items() if k in ('time_s','failed')}); m=r['metal_um2']; print('M1', round(sum(v.get('M1',0) for v in m.values())), 'M2', round(sum(v.get('M2',0) for v in m.values())), 'M3', round(sum(v.get('M3',0) for v in m.values())))"
+```
+
+</details>
+
+Supplies drawn (the Metal4 spacing assertions passed) and all seven pad stubs cover their pad pins. Routing used mostly Metal2 (6,591 µm²) with little Metal3 (209 µm²). A look at the result:
+
+*[Render the routed slot (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import relayout_prims as RP
+RP.draw('macros/slot_16/layout/slot_16.gds', '$S/slot_all.png', top_labels_only=True)
+RP.draw('macros/slot_16/layout/slot_16.gds', '$S/slot_west.png', [0.0, 0.0, 390.0, 412.71])"
+```
+
+</details>
+
+*[Read slot_all.png (in the cloud container; image shown to the assistant).]*
+
+*[Run all checks on the routed slot (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 7000 python3 -u scripts/l2_slot/p3slotroute.py $S/g2f check > $S/slot_check.log 2>&1; echo exit $?; tail -30 $S/slot_check.log
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+While the checks run, looking at the west part in detail:
+
+*[Read slot_west.png (in the cloud container; image shown to the assistant).]*
+
+*[Compute the free area of the routed slot (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys
+sys.path.insert(0, "scripts/l2_slot")
+import klayout.db as db, free_area as FA
+ly = db.Layout(); ly.read("macros/slot_16/layout/slot_16.gds"); t = ly.cell("slot_16")
+W, H = 1274.27, 412.71
+occ = db.Region()
+skip = {(0, 0)}
+for li in ly.layer_indexes():
+    inf = ly.get_info(li)
+    if (inf.layer, inf.datatype) in skip or inf.datatype == 10:
+        continue
+    occ += db.Region(t.begin_shapes_rec(li))
+occ = occ.merged()
+grown = occ.sized(1000).merged() & db.Region(db.Box(0, 0, int(W * 1000), int(H * 1000)))
+used = grown.area() * 1e-6
+free = ~FA.raster(grown, W, H)
+rs = FA.rects(free, int(2000 / FA.G ** 2))
+print(f"occupied (1 um halo): {used:.0f} um2; free {W*H-used:.0f} um2 ({100*(W*H-used)/(W*H):.1f} %)")
+for k, (x0, y0, x1, y1) in enumerate(rs[:8]):
+    print(k + 1, f"{x0:.1f},{y0:.1f} to {x1:.1f},{y1:.1f}", f"{x1-x0:.1f} x {y1-y0:.1f}", round((x1-x0)*(y1-y0)))
+# Metal4 / Metal5 free (the art needs Metal5 with a Metal4 shield under it)
+m45 = (db.Region(t.begin_shapes_rec(ly.layer(46, 0))) + db.Region(t.begin_shapes_rec(ly.layer(81, 0)))).merged().sized(1000)
+free45 = ~FA.raster(m45 & db.Region(db.Box(0, 0, int(W * 1000), int(H * 1000))), W, H)
+a, i0, j0, i1, j1 = FA.largest_rect(free & free45)
+print("largest rectangle free of everything:", i0 * FA.G, j0 * FA.G, i1 * FA.G, j1 * FA.G, a * FA.G ** 2)
+EOF
+```
+
+</details>
+
+*[Wait for slot DRC and LVS results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until grep -q "KLayout LVS\|Traceback" $S/slot_check.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 10; done; grep -E "slot_16:|Traceback|Error" $S/slot_check.log | cut -c1-300
+```
+
+</details>
+
+*[Report LVS mismatches from the lvsdb (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/slot_16/verification/layout/lvs/; python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic()
+l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+xref = l.xref()
+for cp in xref.each_circuit_pair():
+    st = cp.status()
+    a, b = cp.first(), cp.second()
+    name = (a.name if a else "-") + " / " + (b.name if b else "-")
+    if str(st) not in ("Match",):
+        print("CIRCUIT", name, st)
+        n = 0
+        for np in xref.each_net_pair(cp):
+            if str(np.status()) not in ("Match",):
+                print("   net", np.first().expanded_name() if np.first() else "-", "|", np.second().expanded_name() if np.second() else "-", np.status())
+                n += 1
+                if n > 25: break
+        n = 0
+        for dp in xref.each_device_pair(cp):
+            if str(dp.status()) not in ("Match",):
+                print("   dev", dp.first().expanded_name() if dp.first() else "-", "|", dp.second().expanded_name() if dp.second() else "-", dp.status())
+                n += 1
+                if n > 15: break
+        n = 0
+        for sp in xref.each_subcircuit_pair(cp):
+            if str(sp.status()) not in ("Match",):
+                print("   sub", sp.first().expanded_name() if sp.first() else "-", "|", sp.second().expanded_name() if sp.second() else "-", sp.status())
+                n += 1
+                if n > 15: break
+        n = 0
+        for pp in xref.each_pin_pair(cp):
+            if str(pp.status()) not in ("Match",):
+                print("   pin", pp.first().expanded_name() if pp.first() else "-", "|", pp.second().expanded_name() if pp.second() else "-", pp.status())
+                n += 1
+                if n > 15: break
+EOF
+```
+
+</details>
+
+*[Read the tail of the LVS log (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -40 macros/slot_16/verification/layout/lvs/slot_16.lvs.log | cut -c1-250
+```
+
+</details>
+
+*[List all circuit pairs and statuses (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic()
+l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+xref = l.xref()
+for cp in xref.each_circuit_pair():
+    a, b = cp.first(), cp.second()
+    print((a.name if a else "-"), "/", (b.name if b else "-"), cp.status())
+EOF
+```
+
+</details>
+
+Every circuit pair, `slot_16` included, has status Match, yet the deck reports "Netlists don't match". Checking pin pairs and how the check script decides:
+
+*[Check slot pin and net pairs and the pass criterion (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -E "slot_16:" $S/slot_check.log | cut -c1-300; python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic()
+l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+xref = l.xref()
+for cp in xref.each_circuit_pair():
+    if cp.first().name != "slot_16": continue
+    for pp in xref.each_pin_pair(cp):
+        if str(pp.status()) != "Match":
+            print("pin", pp.first().expanded_name() if pp.first() else None, "|", pp.second().expanded_name() if pp.second() else None, pp.status())
+    for np in xref.each_net_pair(cp):
+        if str(np.status()) != "Match":
+            print("net", np.first().expanded_name() if np.first() else None, "|", np.second().expanded_name() if np.second() else None, np.status())
+EOF
+grep -n "def lvs" -A30 scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives/l1_checks.py | grep -n "match\|ok\|return" | head
+```
+
+</details>
+
+*[Use wrapper pin names in the reference and recheck (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3slotroute.py"
+s = open(p).read()
+o = '''      "vref": "s16_an_0_vref", "bg5": "en5", "bg5_b": "en5_b", "vss_3v3": "vss_5v0"}
+'''
+n = '''      "vref": "s16_an_0_vref", "bg5": "en5", "bg5_b": "en5_b", "vss_3v3": "vss_5v0",
+      # the harness pins' names in the wrapper (dig_out[k], dig_in[k]); the sheet writes dig_outk, dig_ink
+      **{f"dig_out{k}": f"dig_out[{k}]" for k in range(12)}, **{f"dig_in{k}": f"dig_in[{k}]" for k in range(7)}}
+'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -o "dig_out\[1\] [^ ]* [^ ]*" macros/slot_16/netlist/lvs/slot_16.cdl | head -2; timeout 7000 python3 -u scripts/l2_slot/p3slotroute.py $S/g2f check > $S/slot_check2.log 2>&1; echo exit $?; grep -E "slot_16:" $S/slot_check2.log | cut -c1-300
+```
+
+</details>
+
+*[Inspect the earlier netgen report (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -E "Mismatch|mismatch|Cell pin|Final result|unique|match" macros/slot_16/verification/layout/magic/*/slot_16.lvs.out 2>/dev/null | head -20; ls macros/slot_16/verification/layout/magic/
+```
+
+</details>
+
+*[Read the netgen report's conclusion (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/slot_16/verification/layout/magic/slot_16.magic.lvs/slot_16.lvs.out; ls -la $f 2>/dev/null; grep -n "Circuit\|match\|Netlists\|Top level\|failed\|Mismatch\|unique" $f | tail -25 | cut -c1-200
+```
+
+</details>
+
+The re-check already cleared the old reports. Waiting for its LVS result:
+
+*[Wait for the re-check LVS result (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until grep -q "KLayout LVS\|Traceback" $S/slot_check2.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 10; done; grep -E "slot_16:|Traceback" $S/slot_check2.log | cut -c1-300
+```
+
+</details>
+
+*[List any non-matching items after the rename (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic()
+l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+xref = l.xref()
+for cp in xref.each_circuit_pair():
+    a, b = cp.first(), cp.second()
+    bad = []
+    for kind, it in (("pin", xref.each_pin_pair(cp)), ("net", xref.each_net_pair(cp)), ("dev", xref.each_device_pair(cp)), ("sub", xref.each_subcircuit_pair(cp))):
+        for pp in it:
+            if str(pp.status()) != "Match":
+                f, s = pp.first(), pp.second()
+                bad.append((kind, f.expanded_name() if f else None, s.expanded_name() if s else None, str(pp.status())))
+    print((a.name if a else "-"), cp.status(), len(bad), bad[:12])
+EOF
+grep -n "Warning\|warning" macros/slot_16/verification/layout/lvs/slot_16.lvs.log | head -10 | cut -c1-250
+```
+
+</details>
+
+Every circuit and every pin, net, device and sub-circuit pair now matches, yet the deck still prints its failure line. Looking for what else the deck objects to:
+
+*[Search the LVS log for the failure cause (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "error\|mismatch\|not match\|don't\|failed\|floating\|unmatched\|congrat" macros/slot_16/verification/layout/lvs/slot_16.lvs.log | head -20 | cut -c1-250; grep -c "" macros/slot_16/verification/layout/lvs/slot_16.lvs.log
+```
+
+</details>
+
+*[Read compare log entries from the lvsdb (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic()
+l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+xref = l.xref()
+try:
+    for e in xref.each_log_entry():
+        print("LOG", e.severity, e.message[:300])
+except Exception as ex:
+    print("no log api", ex)
+for cp in xref.each_circuit_pair():
+    try:
+        for e in xref.each_log_entry(cp):
+            print(cp.first().name, "LOG", e.severity, e.message[:300])
+    except Exception:
+        pass
+ref = l.reference
+print("ref circuits", ref.circuit_count(), "layout circuits", l.netlist().circuit_count())
+print(sorted(c.name for c in ref.each_circuit())[:60])
+EOF
+```
+
+</details>
+
+*[Compare circuit sets of both netlists (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -E "slot_16:" $S/slot_check2.log | cut -c1-300; python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic()
+l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+ref, lay = l.reference, l.netlist()
+print("ref top", ref.top_circuit_count(), [c.name for c in ref.each_circuit_top_down()][:3])
+print("lay top", lay.top_circuit_count(), [c.name for c in lay.each_circuit_top_down()][:3])
+print("ref circuits", sorted(c.name for c in ref.each_circuit()))
+print("lay circuits", sorted(c.name for c in lay.each_circuit()))
+EOF
+```
+
+</details>
+
+netgen now reports a match for the whole slot, and Magic DRC is 0. KLayout still prints its failure line although every pair in its database matches. Reading how the PDK LVS deck decides:
+
+*[Find the deck's match decision logic (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/lvs; grep -rn "don't match\|Congratulations" $D/*.lvs $D/rule_decks/*.lvs 2>/dev/null | head; grep -rn -B12 "Netlists don't match" $D/gf180mcu.lvs 2>/dev/null | head -40
+```
+
+</details>
+
+*[Read the deck's compare and port check code (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/lvs; sed -n 420,466p $D/gf180mcu.lvs; grep -n "def flag_missing_ports" -A40 $D/gf180mcu.lvs $D/rule_decks/*.lvs 2>/dev/null | head -50
+```
+
+</details>
+
+*[Read the missing-ports check (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/lvs; grep -rn "flag_missing_ports" $D | head -3; f=$(grep -rln "def flag_missing_ports" $D | head -1); grep -n "def flag_missing_ports" -A40 $f | head -50
+```
+
+</details>
+
+*[Locate the flag_missing_ports definition (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/lvs; grep -rn "flag_missing_ports\|missing_ports" $D --include=*.rb --include=*.lvs --include=*.lym -r 2>/dev/null | head; grep -rln "flag_missing_ports" $PDK_ROOT/gf180mcuD/libs.tech/klayout 2>/dev/null | head; grep -n "check_ports\|CHECK_PORTS" /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives/l1_checks.py | head
+```
+
+</details>
+
+The deck also runs `flag_missing_ports`: every top-level port of the reference must exist as a labelled pin of the same name in the layout. Comparing the two pin lists:
+
+*[Diff top-level pin names (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic()
+l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+ref, lay = l.reference, l.netlist()
+rt = ref.circuit_by_name("SLOT_16"); lt = lay.circuit_by_name("slot_16")
+rp = sorted(p.name() for p in rt.each_pin()); lp = sorted(p.name() for p in lt.each_pin())
+print(len(rp), len(lp))
+print("ref pins not in layout:", [p for p in rp if p.lower() not in {x.lower() for x in lp}])
+print("layout pins not in ref:", [p for p in lp if p.lower() not in {x.lower() for x in rp}])
+EOF
+```
+
+</details>
+
+*[Check how the old slot LVS treated joined pins (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n "check_ports\|Congratulations\|don't match\|joined\|JOIN" sudelbuecher/logs/migration/l2-slot/slot_16_lvs_2026-12-02.log | head -10 | cut -c1-200; grep -n "same_nets\|join\|vss_3v3" /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/lvs.sh 2>/dev/null | head
+```
+
+</details>
+
+*[Read the old LVS invocation (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && head -30 sudelbuecher/logs/migration/l2-slot/slot_16_lvs_2026-12-02.log | grep -i "check_ports\|run_mode\|variables\|\-rd\|schematic\|top" | head; cd /home/user/gf180_cm_ip__single2diff2single && cat scripts/l2_slot/lvs.sh | head -40
+```
+
+</details>
+
+*[Look at the old reference's port list (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show cb69451c~1:macros/slot_16/netlist/lvs/slot_16.cdl 2>/dev/null | grep -i "^\.subckt slot_16" | cut -c1-600; git log --oneline -3 -- macros/slot_16/netlist/source/slot_16.cdl | head -3; git show HEAD:macros/slot_16/netlist/source/slot_16.cdl 2>/dev/null | grep -i "^\.subckt slot_16" | cut -c1-700
+```
+
+</details>
+
+*[Run slot LVS without the deck's port-name check (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - <<EOF
+import sys; sys.path.insert(0, "scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import l1_checks
+ok, log = l1_checks.lvs("macros/slot_16/layout/slot_16.gds", "slot_16", "macros/slot_16/netlist/lvs/slot_16.cdl", "$S/lvs_noports", check_ports=False)
+print("compare only:", ok)
+EOF
+```
+
+</details>
+
+Confirmed: the compare passes. Making that the slot check's LVS step, with the port check and the joined pins recorded in the results, then re-running the full check:
+
+*[Add port check and rerun the slot checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3slotroute.py"
+s = open(p).read()
+o = '''    ok, log = l1_checks.lvs(gds, "slot_16", r["cdl"], os.path.join(vd, "lvs"))
+    print(f"slot_16: KLayout LVS {'match' if ok else 'MISMATCH'}", flush=True)
+    nok, nlog = l1_checks.lvs(gds, "slot_16", r["neg"], os.path.join(vd, "lvs_negative"))'''
+n = '''    # the deck's own port check (flag_missing_ports) compares names one to one; a layout net that carries two
+    # wrapper labels (the sheet's joins: s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0) is named "a,b" and fails
+    # it although the compare matches. So: the compare without it, then the ports checked here (each reference port
+    # is a layout pin name, or one of the names of a joined pin)
+    ok, log = l1_checks.lvs(gds, "slot_16", r["cdl"], os.path.join(vd, "lvs"), check_ports=False)
+    ports = port_check(os.path.join(vd, "lvs", "slot_16.lvsdb"))
+    print(f"slot_16: KLayout LVS {'match' if ok else 'MISMATCH'}; ports {ports['ok']} (joined: {ports['joined']})",
+          flush=True)
+    nok, nlog = l1_checks.lvs(gds, "slot_16", r["neg"], os.path.join(vd, "lvs_negative"), check_ports=False)'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+o = '''               netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds),'''
+n = '''               netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds),
+               ports=ports,'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+o = '''def check(sheets):'''
+n = '''def port_check(lvsdb):
+    """every top-level port of the reference is a layout pin (by name, case-insensitive); a layout pin may carry
+    several names joined by commas (two labels on one net)"""
+    l = db.LayoutVsSchematic()
+    l.read(lvsdb)
+    rt = l.reference.circuit_by_name("SLOT_16")
+    lt = l.netlist().circuit_by_name("slot_16")
+    lay = [p.name() for p in lt.each_pin()]
+    names = {n.lower() for p in lay for n in p.split(",")}
+    missing = [p.name() for p in rt.each_pin() if p.name().lower() not in names]
+    return dict(ok=not missing, missing=missing, reference=rt.pin_count(), layout=len(lay),
+                joined=[p for p in lay if "," in p])
+
+
+def check(sheets):'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 7000 python3 -u scripts/l2_slot/p3slotroute.py $S/g2f check > $S/slot_check3.log 2>&1; echo exit $?; grep -E "slot_16:" $S/slot_check3.log | cut -c1-400
+```
+
+</details>
+
+*[Edited p3slotroute.py (in the cloud container; 1 lines of output).]*
+
+*[Wait for the final slot check results (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; until grep -q "netgen\|Traceback" $S/slot_check3.log || ! pgrep -f "p3slotroute.py" >/dev/null; do sleep 10; done; grep -E "slot_16:|Traceback" $S/slot_check3.log | cut -c1-400
+```
+
+</details>
+
+*[Inspect the port check inputs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; r=json.load(open('macros/slot_16/verification/layout/RESULTS.json')); print(r['ports'])"; python3 - <<'EOF'
+import klayout.db as db
+l = db.LayoutVsSchematic(); l.read("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+lt = l.netlist().circuit_by_name("slot_16"); rt = l.reference.circuit_by_name("SLOT_16")
+print(lt.pin_count(), rt.pin_count())
+print(sorted(n.expanded_name() for n in lt.each_net() if "," in n.expanded_name())[:10])
+print([n.expanded_name() for n in lt.each_net() if "vcm" in n.expanded_name().lower() or "vss" in n.expanded_name().lower()][:10])
+EOF
+```
+
+</details>
+
+*[Check ports by labelled net names (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3slotroute.py"
+s = open(p).read()
+o = '''    """every top-level port of the reference is a layout pin (by name, case-insensitive); a layout pin may carry
+    several names joined by commas (two labels on one net)"""
+    l = db.LayoutVsSchematic()
+    l.read(lvsdb)
+    rt = l.reference.circuit_by_name("SLOT_16")
+    lt = l.netlist().circuit_by_name("slot_16")
+    lay = [p.name() for p in lt.each_pin()]'''
+n = '''    """every top-level port of the reference names a net of the layout's top cell (its labels; case-insensitive); a
+    net may carry several names joined by commas (two labels on one net). Without the deck's port check the layout's
+    top circuit has no pins, so the labelled nets are used"""
+    l = db.LayoutVsSchematic()
+    l.read(lvsdb)
+    rt = l.reference.circuit_by_name("SLOT_16")
+    lt = l.netlist().circuit_by_name("slot_16")
+    lay = [n.name for n in lt.each_net() if n.name]'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+o = '''    return dict(ok=not missing, missing=missing, reference=rt.pin_count(), layout=len(lay),
+                joined=[p for p in lay if "," in p])'''
+n = '''    return dict(ok=not missing, missing=missing, reference=rt.pin_count(), layout_named_nets=len(lay),
+                joined=[p for p in lay if "," in p])'''
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+python3 - <<'EOF'
+import json, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3slotroute as SR
+f = "macros/slot_16/verification/layout/RESULTS.json"
+r = json.load(open(f))
+r["ports"] = SR.port_check("macros/slot_16/verification/layout/lvs/slot_16.lvsdb")
+json.dump(r, open(f, "w"), indent=1)
+print(r["ports"])
+EOF
+```
+
+</details>
+
+All 39 reference ports are present; the two joined pins are exactly the expected pairs. Writing the report:
+
+*[Write SLOT_16.md and review LU rows (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 900 python3 scripts/l2_slot/p3slotroute.py $S/g2f report 2>&1 | tail -2; python3 -c "
+import json; r=json.load(open('macros/slot_16/verification/layout/RESULTS.json'))
+lu=r['lu_check'].splitlines(); bad=[l for l in lu if l.startswith('| ') and 'region' not in l and '---' not in l and l.count('(ok)')<2]
+print(len(lu)-2, 'LU rows;', len(bad), 'not ok both:'); print('\n'.join(bad[:12]))"; sed -n '/## Checks/,/## Free/p' docs/migration/l2-slot/SLOT_16.md | head -16 | cut -c1-250
+```
+
+</details>
+
+Latch-up is clean across the slot: the nine rows without an LU.7 figure are the PNP wells in bg_core_pd (no gates), and their LU.4 is fine. Committing the slot (not the intermediate pre-supply GDS):
+
+*[Review slot outputs before committing (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -la macros/slot_16/layout/*.gds macros/slot_16/layout/render 2>/dev/null | head; du -sh macros/slot_16/verification/layout; git status --short | head -20
+```
+
+</details>
+
+*[Check for other slot_16.gds files the harness might find (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/slot_16/layout/klayout/ 2>/dev/null | head; git ls-files | grep -E "(^|/)slot_16\.gds(\.gz)?$"
+```
+
+</details>
+
+*[Commit and push the routed slot (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/p3slotroute.py docs/migration/l2-slot/SLOT_16.md macros/slot_16/layout/slot_16.gds macros/slot_16/layout/slot_16_route.json macros/slot_16/layout/render macros/slot_16/verification/layout macros/slot_16/netlist/lvs && git commit -q -F - <<'EOF'
+l2-slot: slot_16 assembled, routed and checked (phase 3)
+
+macros/slot_16/layout/slot_16.gds (1274.27 x 412.71 um, top cell slot_16): the
+phase 3 blocks, s2d_slot (l2-input-pad d062c2ed) and the slot cells, against
+g2-slot's slot_16 sheet 6d458b1e. Routed with the block router over the whole
+slot (Metal1-Metal3; routing metal mostly Metal2), the harness pins' nets in one
+corridor along the bottom edge; supplies by taps, Metal4 drops and Metal5 trunks
+along the top and bottom edges. Checks: KLayout DRC 0 (743 rules), KLayout LVS
+match, ports ok (39), negative LVS fails, Magic DRC 0, netgen match, LU ok in
+every well, the seven Metal2 stubs cover the input pad's pins. Free after routing:
+417100 um2 (79 %), largest rectangle 809 x 360 um free on every layer.
+
+LVS: reference ports use the wrapper's names (dig_out[k], dig_in[k]); the deck's
+own port check is replaced by p3slotroute.port_check, because the two joined
+pins (s16_an_0_vcm = s16_an_1_vref, vss_3v3 = vss_5v0) carry both wrapper labels
+and the deck compares names one to one. Report: docs/migration/l2-slot/SLOT_16.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+The intermediate pre-supply GDS is regenerated by the `route` step, so I'll remove it rather than commit it. Then the report to the coordinator:
+
+*[Remove the intermediate routed GDS (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+rm macros/slot_16/layout/slot_16_routed.gds && git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 18 to completed.  
+Set task 15 to completed.]*
+
+*[Update RUNLOG and re-export the chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 - <<'EOF'
+p = "sudelbuecher/logs/migration/l2-slot/RUNLOG.md"
+s = open(p).read()
+s += """
+## 2026-12-03 05:30 to 07:20 s2d_slot box, slot cells, slot_16 routed and checked
+
+- Coordinator: the 8 earlier blocks and the frame list accepted by rerun (merged into migration d7c918d0). New
+  slot_16 sheet with XS2D (g2-slot 0c4561a9; RR dummies 6d458b1e); frame list rerun on 6d458b1e (0ac80fac).
+- s2d_slot box agreed with l2-input-pad: 150 x 140 at (4.2, 225.4), pad-side pins on its west edge at the pad pins' y
+  (straight 4.2 um Metal2 stubs), a lane for vref / outp / outn / vcm, south pins; GDS delivered (d062c2ed).
+- bypass_rb rebuilt with the true MX, pad_ref_rb on it (a6b25a33); slot cells l2s_pd / l2s_do / l2s_rbus checked
+  (p3slotcells.py, all pass).
+- slot_16 (p3slotroute.py, 5657c983): router at slot scale needed two fixes: Region growth cached per pin (profile:
+  149 of 240 s in Region.sized; blocks unchanged by repro XOR) and the A* limit raised for the corridor detour.
+  KLayout DRC 0, LVS match (ports by p3slotroute.port_check: the deck's flag_missing_ports rejects the two joined
+  pins), negative fails, Magic DRC 0, netgen match, LU ok, pad stubs cover the pad pins. Free 79 %, largest
+  rectangle 809 x 360 um free on every layer.
+- Open: keeper room (owner; my dialog was cut off twice by worker restarts), the retired klayout/slot_16.gds
+  alongside the new one, wrapper names of the input pad pins (h-harness).
+"""
+open(p, "w").write(s)
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $F "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 "not recorded here" | tail -1; sed -i -E 's/claude-(opus|sonnet|haiku|fable)-[0-9][-0-9a-z.]*(\[1m\])?/<model id omitted>/gI' $F; sed -i 's/^The internal reasoning trace is not included\.$/The internal reasoning trace is not included. Model identifiers inside quoted commands are replaced by `<model id omitted>`./' $F; sed -i 's/grep -n "Opus 5\.5"/grep -n "<model id omitted>"/g' $F; echo "ids left: $(grep -ciE 'claude-(opus|sonnet|haiku|fable)-[0-9]' $F)"; grep -n "<model id omitted>" $F | grep -v "Co-Authored-By" | wc -l
 ```
 
 </details>

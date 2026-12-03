@@ -220,3 +220,47 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   comparison is right. The new check XORs merged regions.
 - a3bb07f8: pad part on gf180_cm_io__asig_in_cdmr; flat XOR vs 6cffbf50 = 0; DRC 0, LVS match, equiv MATCH,
   contacts PASS, PDK CELLS SAME (16), edge ok, tails LU.7 6.0 %, extraction unchanged. Reported.
+
+## 2026-12-03 05:00-06:10 UTC: s2d_slot built and checked; bandwidth with both parts; pad part on the cleaned pad
+
+- Box from l2-slot (05:04): 150 x 140 at slot (4.2, 225.4); west pins at the pad pins' y (box y = 106.955 - pad x);
+  south iref / en_3v3 / en_3v3_b on l2-slot's grid, vdd / vss 2 um at x >= 110; vref is l2-slot's lane, outside.
+- build_slot.py: placement mine; routing by l2-slot's glue-mode router (s16_core.py / router.py / prims.py at
+  eea9710f, git show into a git-ignored cache, not edited), Metal1 / Metal2 only (Metal3 kept out). Prefabs:
+  s2d_m12 (arr2 + deg_r2_ab + jogs, resistor tie out on one Metal3 strap), s2d_cas (ncasc buses at 0.66 um pitch:
+  the router's 0.40 um jogs leave 0.27 < 0.28; every other bus extended 2 um), s2d_ld (loads' lp stub +1.5 um: 0.70
+  um pitch, 0.12 um off grid). Runs: ~170 s per attempt; all nets on attempt 2.
+- One M2.2a notch (0.13 um, router pad beside a pin stub of the same net): notch fill in finish() (closing below
+  0.27 um, a piece kept only if it touches one polygon). DRC 0, LVS match (51 devices). My first negative LVS
+  (outp/outn swapped on the CMFB units) matched: the two units are identical, the swap tests nothing; replaced by
+  u0's xc/yc swapped: MISMATCH. lu_check ok. Extraction: outp 71.8, outn 85.6, x 46.5, y 46.8 fF.
+- split_pex_model.py: deck model pexsplit (both parts extracted, joined as s2d_sys, 20 fF per output for l2-slot's
+  wiring): f3dB 2.008 MHz, PM 89.1 / 75.0 deg; 100 fF per output: 1.837 MHz. Pushed d062c2ed / ee02c918; reported to
+  the coordinator and l2-slot (pins, the Metal3 strap box).
+- Orphan 36/10 boxes: I first thought cdm_right still had them; my branch had not merged 60643a0c yet. Merged; pad
+  part rebuilt: XOR = the 3 boxes; all checks rerun, no floating node any more. Pushed 76aaa1ec.
+
+## 2026-12-03 06:00-07:20 UTC: s2d_slot compacted (112 x 133), confirmed by l2-slot, built and checked
+
+- Coordinator: both parts accepted on rerun (migration 65722061: pad part 76aaa1ec, s2d_slot ee02c918 as fallback);
+  compaction now, l2-slot to confirm the box first.
+- build_slot.py --variant compact: the 2-unit array upright at the east side, the outputs' cells at its mid-height by
+  the pad pins. Study (scratch): routed on attempt 3, DRC 0, LVS match, LU ok, f3dB 2.061 MHz. Proposed 112 x 133
+  (same lower-left, west pins fixed; vdd / vss moved to x 74.55 / 81.55); l2-slot confirmed (06:55); final build =
+  the study (XOR 0). Width and height are set by the top row and the west column; the outputs' floor is the 2-unit
+  array (outp / outn gate pins 121 um apart).
+- Before -> after: area 21000 -> 14896 um2; outp / outn routed about 352 / 426 -> 303 / 355 um; layout C 71.8 / 85.6 ->
+  64.3 / 72.9 fF; coupling 21.2 -> 9.5 fF; f3dB 2.008 -> 2.061 MHz (both parts extracted, 20 fF per output).
+- Pushed e28c3c62; reported to the coordinator and l2-slot.
+
+## 2026-12-03 07:15-09:20 UTC: deck on the split extracted model (coordinator 07:15)
+
+- Merged migration 51f1a34e (g1-test-decks f719affa: s2d_sys deck, sysbodytie model; my parts merged on migration).
+- pexsplit = extracted pad part 76aaa1ec + extracted compacted s2d_slot e28c3c62 + 20 fF per output.
+- Typical copy, 15 non-MC parameters: split 75 / 2 / 0, sysbodytie (same conditions) 70 / 2 / 5. MC (full yaml):
+  split 5 / 1 (offset min -20.54 mV), sysbodytie 6 / 0; per-iteration data: offset sd 6.54 vs 7.45 mV (same spread,
+  other draws). Full deck, g1's 17 parameters: split 76 / 7 / 0 vs sysbodytie 72 / 6 / 5; status differences: pd_3v3
+  rows 46-50 (Error only in the schematic), row 61 MC offset (Fail only in split, sampling). Bandwidth -12.6 %
+  (min 1.665 MHz), PSRR DVSS -5..-8 dB.
+- The full run's start was delayed until 09:04 (usage-limit pause); it took 10 min. Pushed 4e2b7315, reported.
+- compare_rows.py: row-by-row tables. SPLIT_DECK.md: the report.

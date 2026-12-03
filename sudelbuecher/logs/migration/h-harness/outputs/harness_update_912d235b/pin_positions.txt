@@ -1,0 +1,13 @@
+47 labels moved vs the reference slot (0033b25):
+   22 x  new layer 42/10 vs ref 42/10, dx 0.0, dy 0.02
+   15 x  new layer 42/10 vs ref 42/10, dx 0.0, dy 0.021
+    2 x  new layer 42/10 vs ref 42/10, dx 0.0, dy 0.001
+    2 x  new layer 42/10 vs ref 42/10, dx 0.0, dy 0.013
+    2 x  new layer 36/10 vs ref 42/10, dx -2.12, dy 5.19
+    1 x  new layer 36/10 vs ref 42/10, dx -2.12, dy -4.81
+    1 x  new layer 36/10 vs ref 42/10, dx -2.12, dy -9.61
+    1 x  new layer 81/10 vs ref 81/10, dx 0.0, dy -20.859
+    1 x  new layer 81/10 vs ref 81/10, dx -0.02, dy 0.0
+examples: [('analog_bus1', ('42/10', 1273.095, 201.408), ('42/10', 1273.095, 201.407)), ('clk', ('42/10', 1273.095, 173.435), ('42/10', 1273.095, 173.422)), ('dig_in[0]', ('42/10', 1273.095, 158.382), ('42/10', 1273.095, 158.362)), ('dig_in[10]', ('42/10', 1273.095, 164.16), ('42/10', 1273.095, 164.14))]
+labels also in the run 8 slot16_wrapper: 50 of 63; not in the wrapper: ['s16_an_0_outn', 's16_an_0_outp', 's16_an_0_vbp', 's16_an_0_vcm', 's16_an_0_vref', 's16_an_0_x', 's16_an_0_y', 's16_an_1_en_3v3', 's16_an_1_en_3v3_b', 's16_an_1_iref', 's16_an_1_vinn', 's16_an_1_vinp', 's16_an_1_vref']
+offset slot label - wrapper label (dx, dy): [((0.0, 0.02), 22), ((0.0, 0.021), 15), ((0.0, 0.0), 7), ((0.0, 0.001), 2), ((0.0, 0.013), 2), ((0.0, -20.859), 1)]

@@ -1,12 +1,10 @@
-| view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS |
-| --- | --- | --- | --- | --- |
-| block | 20.55 (**> 15**) | 28.09 (**> 15**) | 34.8 % (ok) | 18.3 % (ok) |
-| pad | 20.55 (**> 15**) | 28.09 (**> 15**) | 190.3 % (ok) | 63.1 % (ok) |
-| amplifier | 12.78 (ok) | 9.53 (ok) | 9.1 % (ok) | 5.9 % (ok) |
+Diffusion under Latchup_MK (137/5: the pad's output devices, ESD diodes) is left out of LU.3 / LU.4 / LU.7 (lu_check.py 1e76e21b: I/O latch-up rules IO.1-IO.4, not checked here); its COMP area is the last column.
 
-- block LU.3: diffusion farther than 15 um from a tap at 1 place(s): (25.6, 83.9)-(49.1, 100.0)
-- block LU.4: diffusion farther than 15 um from a tap at 1 place(s): (21.3, 143.7)-(53.7, 183.1)
-- pad LU.3: diffusion farther than 15 um from a tap at 1 place(s): (25.6, 83.9)-(49.1, 100.0)
-- pad LU.4: diffusion farther than 15 um from a tap at 1 place(s): (21.3, 143.7)-(53.7, 183.1)
+| view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS | COMP under Latchup_MK (um2) |
+| --- | --- | --- | --- | --- | --- |
+| block | 12.78 (ok) | 9.53 (ok) | 40.6 % (ok) | 23.3 % (ok) | 4851 |
+| pad | 0.84 (ok) | 0.84 (ok) | - | - | 4851 |
+| amplifier | 12.78 (ok) | 9.53 (ok) | 9.1 % (ok) | 5.9 % (ok) | 0 |
+
 
 (top-cell coordinates; the pad cell is placed at the origin)

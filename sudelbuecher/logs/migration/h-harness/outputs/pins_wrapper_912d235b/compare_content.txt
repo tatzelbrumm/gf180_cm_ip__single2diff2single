@@ -1,0 +1,20 @@
+== B (scripts/harness/make_harness_views_pins.py, default pin lists) vs A (migration's make_harness_views.py, default)
+gds/gf180_cm_io__asig_in.gds gf180_cm_io__asig_in: XOR 0, labels same
+gds/gf180_cm_io__asig_in_w4_4.gds gf180_cm_io__asig_in_w4_4: XOR 0, labels same
+gds/gf180_cm_io__asig_out.gds gf180_cm_io__asig_out: XOR 0, labels same
+gds/gf180_cm_io__asig_out_w4_4.gds gf180_cm_io__asig_out_w4_4: XOR 0, labels same
+DIFFERENCES 0
+== A (regenerated now) vs the committed macros/gf180_cm_io/harness/gf180_cm_io
+gds/gf180_cm_io__asig_in.gds gf180_cm_io__asig_in: XOR {(36, 10): 1.3053}, labels same
+gds/gf180_cm_io__asig_in_w4_4.gds gf180_cm_io__asig_in_w4_4: XOR {(36, 10): 1.3053}, labels same
+gds/gf180_cm_io__asig_out.gds gf180_cm_io__asig_out: XOR {(36, 10): 2.9336}, labels same
+gds/gf180_cm_io__asig_out_w4_4.gds gf180_cm_io__asig_out_w4_4: XOR {(36, 10): 2.9336}, labels same
+lef/gf180_cm_io__asig_in.lef: text differs (8 lines, first [302]:         RECT 0.000 348.100 19.700 348.390 ; |         RECT 0.000 348.100 19.700 349.850 ;)
+lef/gf180_cm_io__asig_in_w4_4.lef: text differs (8 lines, first [302]:         RECT 0.000 348.100 19.700 348.390 ; |         RECT 0.000 348.100 19.700 349.850 ;)
+lef/gf180_cm_io__asig_out.lef: text differs (7 lines, first [286]:         RECT 0.000 348.100 19.700 348.390 ; |         RECT 0.000 348.100 19.700 349.760 ;)
+lef/gf180_cm_io__asig_out_w4_4.lef: text differs (7 lines, first [286]:         RECT 0.000 348.100 19.700 348.390 ; |         RECT 0.000 348.100 19.700 349.760 ;)
+mag/gf180_cm_io__asig_in.mag: text differs (811 lines, first [7]: rect 4000 69680 4076 70000 | rect 1193 69741 1269 69970)
+mag/gf180_cm_io__asig_in_w4_4.mag: text differs (843 lines, first [7]: rect 4000 69680 4076 70000 | rect 1193 69741 1269 69970)
+mag/gf180_cm_io__asig_out.mag: text differs (769 lines, first [7]: rect 4000 69680 4076 70000 | rect 672 69759 748 69952)
+mag/gf180_cm_io__asig_out_w4_4.mag: text differs (787 lines, first [7]: rect 4000 69680 4076 70000 | rect 672 69759 748 69952)
+DIFFERENCES 12

@@ -177,3 +177,39 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   LU.4 9.53 um, LU.7 9.1 / 5.9 %; pad cell's own driver 20.55 / 28.09 um (unchanged PDK structure); ESD contacts pass;
   PDK cells same; edge check ok. Renders in macros/gf180mcu_IOPadDiff2Single/render/. PEX and the extracted decks
   not rerun.
+
+## 2026-12-03 05:30-06:05: lu_check from migration, PEX decks on the rebuild
+
+- Coordinator: merge blocker. `scripts/l2_slot/lu_check.py` here was l2-slot bf1f9e2e; migration has 1e76e21b
+  (Latchup_MK diffusion falls under IO.1-IO.4).
+  - Merged migration 59960f6f (b91ae85e) and took migration's copy, unedited.
+  - lu_block.py leaves Latchup_MK out in its "where" list too and reports the area under it.
+  - Block LU.3 12.78 / LU.4 9.53 um; 4851 um2 of COMP under Latchup_MK (ec2bfa47).
+  - The coordinator merged into migration (6bc0bb6a); the layout dd26b72b was accepted.
+- PEX of dd26b72b: 277 MOS devices, DVSS and VSS separate pins.
+- First fail-safe run: case C I(DVDD) 462.8 uA against 534.6 on 2 Dec.
+  - Cause: 8 FLOATING Metal2 nodes, from the pad cell's 36/10 pin boxes at the core edge, made the operating point
+    singular; dynamic gmin, true gmin and source stepping all failed, and KCL at DVDD was off by 71.8 uA.
+  - Ruled out: node voltages equal to the schematic within 6 mV; per-device currents identical to the 2 Dec
+    extraction; DVSS / VSS are both grounded in the bench, so the split cannot change I(DVDD).
+  - The 2 Dec extraction predated the ring-widened pad and the ISOSUB separation.
+  - Fix: wrap_pex ties FLOATING nodes to ground through 1 TOhm (d709fde2). Case C: 534.63 uA, schematic 534.04.
+  - g1-pad-devices has since removed the boxes (36276de7, migration 60643a0c): regenerate wr4_4 at the next build.
+- Reruns with the fix:
+  - fail-safe: A, B inactive, C active, values of 2 Dec (B en_3v3 0.478 V, was 0.377);
+  - typical: as 2 Dec (BW 1.78 MHz at 5.5 V, was 1.88);
+  - stress: identical;
+  - I_Q: identical.
+  Design branch 82d06f94.
+
+## 2026-12-03 06:10-06:25: pad cell regenerated from the cleaned _w4_4
+
+- Coordinator: 82d06f94 accepted (migration 529e2f98). Merged migration (fast-forward to f98ce6c5, includes
+  g1-pad-devices 36276de7: the 8 orphan 36/10 boxes deleted from `_w4_4`).
+- `make_pad_wr.py 4 4`: new `gf180_cm_io__asig_out_wr4_4`; XOR against the previous pad 36/10 only (8 boxes), texts
+  identical (b7266033).
+- `check_all.sh`:
+  - rebuilt block XOR against dd26b72b over 35 layers: 36/10 only (8), texts identical, routing reproduced;
+  - DRC coverage only, antenna 0, conn clean, Magic/netgen LVS match;
+  - lvs_equiv match (97 devices, 55 nets); lu_block 12.78 / 9.53 um; ESD contacts pass; PDK cells same; edge ok.
+- PEX: 0 FLOATING nodes. Fail-safe unchanged (534.63 uA in C), no ties used. Design branch cfefa3e2.
