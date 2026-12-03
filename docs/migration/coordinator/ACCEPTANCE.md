@@ -1042,3 +1042,13 @@ positive overshoot); disable t_settle <= 0.19 us, +3.2 / -2.9 mV. XPS charge sha
 edge, no step. Solver: retries with itl1 = itl2 = 500, and one run (split, ff 125 C 5.5 V, disable) with 1 fF per node
 (floating XPDH mid node pdh), marked in the table.
 **ACCEPTED**, merged 6325b3d8.
+
+## g1-test-decks 9a1f520c (output-pad deck on d2s_sys, option (c), vs unsplit), 2026-12-03 15:00 UTC
+
+Report `docs/migration/g1-test-decks/D2S_SYS_DECK.md`. 19 groups (not tran / thd / enable_*, run on linc by g2-output-pad):
+d2s_sys 97 pass / 2 fail / 0 error / 15 skip; unsplit reference 98 / 1 / 0 / 15. Clean worktree @ 9a1f520c,
+`run_deck.py ...IOPadDiff2Single.yaml --model design --tag cocheck -j 4 -p ac_params`: all 10 ac rows identical to the
+committed `results/design_d2ssys/summary.md`, including the **new Fail** Zout_1k 10.305 Ohm (limit 10; unsplit 9.313) at
+ff MOS / ss R / 125 C / 3.0 V. Other Fail: mm offset (known deviation, both models). Accepted as a correct run of the
+deck; the Zout_1k Fail is **open**: g2-output-pad proves the cause (XPS / XPDH) and sizes XPS; no limit change.
+**ACCEPTED (deck and results)**, merged df6c8650.
