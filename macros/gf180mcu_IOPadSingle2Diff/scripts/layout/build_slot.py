@@ -20,6 +20,8 @@ of the whole box for the router.
   - s2d_cas: ncasc_s2d_pad (buses at 0.66 um pitch, too dense for the router's 0.40 um access jogs) with every other
     bus extended 2.0 um out of the cell: the even ones (from the bottom) on the west side, the odd ones on the east
     side, so that the router meets pins at 1.32 um pitch.
+  - s2d_ld: pmos_s2d_loads with its lp stub 1.5 um longer at the north edge (its pins dd / lp / ln are 0.70 um apart,
+    0.12 um off the router's grid: the middle one had no access).
   - pins: small Metal2 pin cells at the box edges (l2-slot's spec). West: outn outp vbp vcm x y at exactly the y of
     the pad's pins, 0.38 um high, from x 0, labelled at the edge; Metal2 / Via1 / Via2 kept out of x 0..0.6 elsewhere
     on that edge (vref's pad pin at y 76.955 is l2-slot's). South: iref en_3v3 en_3v3_b on x = 0.35 + 0.7 k in
@@ -120,6 +122,50 @@ def pin_cell(path, net, side, w=PIN_W):
     return path
 
 
+def ext_cell(path, src, cname, name, exts):
+    """A primitive with some Metal2 pin stubs lengthened: exts = [(net, edge N/S/E/W, length)]; the pin's label moves to
+    the new end; the outline grows on that edge by the length (so the stub stays inside)."""
+    pins, (w, h), _ = read_pins(src)
+    b = L.Builder(name)
+    c = L.load_cell(b, src, cname, strip_labels=True)
+    grow = {"N": 0.0, "S": 0.0, "E": 0.0, "W": 0.0}
+    for net, edge, ln in exts:
+        grow[edge] = max(grow[edge], ln)
+    ox, oy = grow["W"], grow["S"]
+    L.place(b, c, ox, oy)
+    ly = kdb.Layout()
+    ly.read(src)
+    m2 = kdb.Region(ly.top_cells()[0].begin_shapes_rec(ly.layer(36, 0))).merged()
+    moved = set()
+    for net, edge, ln in exts:
+        for lay, px, py in pins[net]:
+            hit = [q for q in m2.each() if q.inside(kdb.Point(int(round(px / ly.dbu)), int(round(py / ly.dbu))))]
+            bb = hit[0].bbox().to_dtype(ly.dbu)
+            l, bo, r, t = bb.left + ox, bb.bottom + oy, bb.right + ox, bb.top + oy
+            if edge == "N":
+                L.m_box(b, "m2", l, t - 0.3, r, oy + h + ln)
+                L.label(b, "m2", (l + r) / 2, oy + h + ln - 0.3, net)
+            elif edge == "S":
+                L.m_box(b, "m2", l, oy - ln, r, bo + 0.3)
+                L.label(b, "m2", (l + r) / 2, oy - ln + 0.3, net)
+            moved.add((net, px, py))
+    for net, v in pins.items():
+        for lay, px, py in v:
+            if (net, px, py) not in moved:
+                L.label(b, "m2" if lay == 36 else "m1", px + ox, py + oy, net)
+    for inst in list(b.cell.each_inst()):
+        inst.flatten()
+    b.layout.cleanup()
+    for cc in list(b.layout.top_cells()):
+        if cc.cell_index() != b.cell.cell_index():
+            b.layout.prune_cell(cc.cell_index(), -1)
+    lb = b.layout.layer(0, 0)
+    b.cell.shapes(lb).clear()
+    b.cell.shapes(lb).insert(kdb.DBox(0, 0, w + grow["W"] + grow["E"], h + grow["S"] + grow["N"]))
+    b.write(path)
+    return path
+
+
 def cas_cell(path, ext=2.0):
     """ncasc_s2d_pad with every other bus extended `ext` um out of the cell (even buses west, odd buses east); labels
     on the extensions only; outline grown by `ext` on both sides."""
@@ -163,7 +209,7 @@ PLACE = [
     ("EN", "nen_s2d_pad", 40.0, 3.0, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
     ("M12", "s2d_m12", 74.0, 14.0, None, dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u1_gp="outn",
                                                u1_gn="vcm", u1_x="xc", u1_y="yc", vdd="vdd", vbp="vbp", vss="vss")),
-    ("LD", "pmos_s2d_loads", 102.0, 112.0, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
+    ("LD", "s2d_ld", 102.0, 112.0, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
     ("LC", "pmos_s2d_load_cascodes", 104.0, 90.0, None, dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd",
                                                                voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd")),
     ("PD", "pmos_s2d_pd_switches", 126.0, 92.0, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
@@ -196,6 +242,8 @@ def main():
     gds = dict(GDS)
     gds["s2d_m12"] = m12_cell(os.path.join(CACHE, "s2d_m12.gds"))
     gds["s2d_cas"] = cas_cell(os.path.join(CACHE, "s2d_cas.gds"))
+    gds["s2d_ld"] = ext_cell(os.path.join(CACHE, "s2d_ld.gds"), os.path.join(P, "pmos_s2d_loads.gds"),
+                             "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5)])
     place = list(PLACE)
     for net, y in WEST.items():
         gds[f"s2dpin_{net}"] = pin_cell(os.path.join(CACHE, f"s2dpin_{net}.gds"), net, "W")
