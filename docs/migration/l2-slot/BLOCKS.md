@@ -4,12 +4,12 @@ The owner (2026-12-03): every layout cell above the primitives has a sheet of th
 `macros/<block>/layout/`. Blocks are built only from accepted primitives plus routing, by
 `scripts/l2_slot/p3block.py` with the router of `s16_core.py` (Metal1 to Metal3, 0.70 um grid; Metal2 preferred
 over Metal3 by cost, Metal2 pins reached on Metal2 where the cells' Metal2 leaves room). Rules: `PRIMITIVE_RELAYOUT.md`
-section 5. LVS reference: the block's sheet netlist at claude/g2-slot 11839d6e (accepted, with the dummies).
+section 5. LVS reference: the block's sheet netlist at claude/g2-slot fd5d2c48 (accepted; the NMOS dummies as the accepted cells draw them).
 
 Rerun (repository root, IIC-OSIC-TOOLS, `source .designinit`):
 
-    python3 scripts/l2_slot/p3prims.py fetch                  # primitives at their accepted commits
-    python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot 11839d6e> <block> all
+    python3 scripts/l2_slot/p3prims.py fetch                  # primitives at their accepted commits + check library
+    python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot fd5d2c48> <block> all
     python3 scripts/l2_slot/p3report.py                       # this file
 
 LU.7 (guideline, not coded) below 3 % appears in the large mirror wells, which have their cells' single-row rings
@@ -20,35 +20,35 @@ arrays, not added. LU.3 / LU.4 (rules) hold in every block.
 
 | item | value |
 | --- | --- |
-| cell | `macros/bias_dist_pd/layout/bias_dist_pd.gds`, 180.24 x 32.1 um (5786 um2) |
-| LVS reference | `macros/bias_dist_pd/netlist/lvs/bias_dist_pd.spice` (sheet at 11839d6e), KLayout dialect `bias_dist_pd.cdl` (PDK converter) |
+| cell | `macros/bias_dist_pd/layout/bias_dist_pd.gds`, 182.24 x 33.08 um (6028 um2) |
+| LVS reference | `macros/bias_dist_pd/netlist/lvs/bias_dist_pd.spice` (sheet at fd5d2c48), KLayout dialect `bias_dist_pd.cdl` (PDK converter) |
 | KLayout DRC (PDK deck) | 0 |
 | KLayout LVS | match |
 | negative LVS (MPO0 W doubled in the reference) | fails as expected |
 | Magic DRC / netgen | 0 / match |
-| primitives | `l2s_p_w12l1nf2` (b7ad4fa8), `l2s_p_w1l1` (b7ad4fa8), `l2s_p_w4l1` (b7ad4fa8), `l2s_tsn` (b7ad4fa8), `pmos_dist_bg_cascodes` (f1a75251), `pmos_dist_bg_mirror` (f1a75251), `pmos_dist_oa_mirror` (f1a75251), `pmos_oa_cascodes` (f1a75251) |
-| routing metal | Metal1 29 um2, Metal2 227 um2, Metal3 53 um2 |
+| primitives | `l2s_p_w12l1nf2` (797633ce), `l2s_p_w1l1` (b7ad4fa8), `l2s_p_w4l1` (b7ad4fa8), `l2s_tsn` (b7ad4fa8), `pmos_dist_bg_cascodes` (f1a75251), `pmos_dist_bg_mirror` (fddad169), `pmos_dist_oa_mirror` (fddad169), `pmos_oa_cascodes` (f1a75251) |
+| routing metal | Metal1 29 um2, Metal2 245 um2, Metal3 50 um2 |
 | renders | `macros/bias_dist_pd/layout/render/bias_dist_pd.png` (whole, block ports labelled), `bias_dist_pd_detail.png` |
 
 One row of 25.1 um cells: OA mirror, OA cascodes, BG cascodes, BG mirror (mirrored so that its cb pins face the cascodes), then the single transistors in two abutted columns (PBCV, PS0, PS1 | PS2, TSP, SPU, TSN).
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
-vpcl 4.67, d1 3.93, d2 3.28, cbv 3.25, selbg 3.24, d0 3.04, cb1 2.96, vdd 2.85, cb2 2.76, vpc_bg 2.34, co1 2.24, ivcm 1.91, cb0 1.85, iout0 1.83, co2 1.65, en1_b 1.59, en2_b 1.59, selbg_b 1.38, co0 1.26, vpg_bg 1.15, en0_b 0.75, iout1 0.71, vpg_oa 0.71, vpc_oa 0.69, iout2 0.65, vss 0.41.
+vpcl 3.66, selbg 3.57, cbv 3.5, vpc_bg 3.21, cb1 2.93, cb2 2.93, co1 2.92, vdd 2.82, d2 2.43, en2_b 2.22, ivcm 2.2, co2 2.08, selbg_b 1.84, cb0 1.81, d1 1.77, co0 1.73, d0 1.36, en1_b 0.96, vpc_oa 0.94, iout2 0.86, vpg_bg 0.77, en0_b 0.75, iout0 0.72, iout1 0.63, vpg_oa 0.63, vss 0.41.
 
 Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 
 | region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
 | --- | --- | --- | --- |
-| n-well 1 (174.2, 4.4; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
-| n-well 2 (165.8, 4.4; 4.6 x 7.6 um) | LU.4 | 6.52 (ok) | 2.8 % (< 3 %) |
-| n-well 3 (174.2, 11.8; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
-| n-well 4 (174.2, 16.3; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
-| n-well 5 (165.8, 13.8; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
-| n-well 6 (99.5, 4.4; 9.8 x 17.4 um) | LU.4 | 3.88 (ok) | 8.2 % (ok) |
-| n-well 7 (165.8, 21.3; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
-| n-well 8 (3.0, 4.4; 92.8 x 22.8 um) | LU.4 | 9.80 (ok) | 2.2 % (< 3 %) |
-| n-well 9 (122.2, 4.4; 39.9 x 23.4 um) | LU.4 | 9.80 (ok) | 2.9 % (< 3 %) |
-| n-well 10 (113.1, 4.4; 5.2 x 23.4 um) | LU.4 | 2.01 (ok) | 14.5 % (ok) |
+| n-well 1 (176.2, 4.4; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
+| n-well 2 (167.8, 4.4; 4.6 x 8.1 um) | LU.4 | 6.52 (ok) | 5.6 % (ok) |
+| n-well 3 (176.2, 11.8; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 4 (176.2, 16.3; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 5 (167.8, 14.3; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
+| n-well 6 (100.5, 4.4; 9.8 x 17.4 um) | LU.4 | 3.88 (ok) | 8.2 % (ok) |
+| n-well 7 (167.8, 21.8; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
+| n-well 8 (114.1, 4.4; 5.2 x 23.4 um) | LU.4 | 2.01 (ok) | 14.5 % (ok) |
+| n-well 9 (3.0, 4.4; 93.8 x 23.8 um) | LU.4 | 9.80 (ok) | 4.5 % (ok) |
+| n-well 10 (123.2, 4.4; 40.9 x 24.4 um) | LU.4 | 9.80 (ok) | 5.8 % (ok) |
 | substrate | LU.3 | 1.52 (ok) | 19.4 % (ok) |
 
 ## bg_core_pd
@@ -56,7 +56,7 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | item | value |
 | --- | --- |
 | cell | `macros/bg_core_pd/layout/bg_core_pd.gds`, 116.2 x 59.7 um (6937 um2) |
-| LVS reference | `macros/bg_core_pd/netlist/lvs/bg_core_pd.spice` (sheet at 11839d6e), KLayout dialect `bg_core_pd.cdl` (PDK converter) |
+| LVS reference | `macros/bg_core_pd/netlist/lvs/bg_core_pd.spice` (sheet at fd5d2c48), KLayout dialect `bg_core_pd.cdl` (PDK converter) |
 | KLayout DRC (PDK deck) | 0 |
 | KLayout LVS | match |
 | negative LVS (MPB W doubled in the reference) | fails as expected |
@@ -94,7 +94,7 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | item | value |
 | --- | --- |
 | cell | `macros/pad_ref_rb/bias_tree_rb/layout/bias_tree_rb.gds`, 40.3 x 29.52 um (1190 um2) |
-| LVS reference | `macros/pad_ref_rb/bias_tree_rb/netlist/lvs/bias_tree_rb.spice` (sheet at 11839d6e), KLayout dialect `bias_tree_rb.cdl` (PDK converter) |
+| LVS reference | `macros/pad_ref_rb/bias_tree_rb/netlist/lvs/bias_tree_rb.spice` (sheet at fd5d2c48), KLayout dialect `bias_tree_rb.cdl` (PDK converter) |
 | KLayout DRC (PDK deck) | 0 |
 | KLayout LVS | match |
 | negative LVS (MTGN W doubled in the reference) | fails as expected |
@@ -121,7 +121,7 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | item | value |
 | --- | --- |
 | cell | `macros/pad_ref_rb/vref_s2d_rb/layout/vref_s2d_rb.gds`, 49.16 x 18.92 um (930 um2) |
-| LVS reference | `macros/pad_ref_rb/vref_s2d_rb/netlist/lvs/vref_s2d_rb.spice` (sheet at 11839d6e), KLayout dialect `vref_s2d_rb.cdl` (PDK converter) |
+| LVS reference | `macros/pad_ref_rb/vref_s2d_rb/netlist/lvs/vref_s2d_rb.spice` (sheet at fd5d2c48), KLayout dialect `vref_s2d_rb.cdl` (PDK converter) |
 | KLayout DRC (PDK deck) | 0 |
 | KLayout LVS | match |
 | negative LVS (MF W doubled in the reference) | fails as expected |
@@ -146,7 +146,7 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | item | value |
 | --- | --- |
 | cell | `macros/pad_ref_rb/bypass_rb/layout/bypass_rb.gds`, 79.18 x 46.27 um (3664 um2) |
-| LVS reference | `macros/pad_ref_rb/bypass_rb/netlist/lvs/bypass_rb.spice` (sheet at 11839d6e), KLayout dialect `bypass_rb.cdl` (PDK converter) |
+| LVS reference | `macros/pad_ref_rb/bypass_rb/netlist/lvs/bypass_rb.spice` (sheet at fd5d2c48), KLayout dialect `bypass_rb.cdl` (PDK converter) |
 | KLayout DRC (PDK deck) | 0 |
 | KLayout LVS | match |
 | negative LVS (CCBR W doubled in the reference) | fails as expected |
@@ -164,3 +164,90 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 
 | region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
 | --- | --- | --- | --- |
+
+## vcm_rb
+
+| item | value |
+| --- | --- |
+| cell | `macros/pad_ref_rb/vcm_rb/layout/vcm_rb.gds`, 80.98 x 44.92 um (3638 um2) |
+| LVS reference | `macros/pad_ref_rb/vcm_rb/netlist/lvs/vcm_rb.spice` (sheet at fd5d2c48), KLayout dialect `vcm_rb.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MBT W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `capb_cb` (a242703), `l2s_n_w1l1` (b7ad4fa8), `l2s_rvcm` (b7ad4fa8), `nmirror_bd_slot` (89ed17e7), `pmos_rb_tubs` (f1a75251), `pmos_vcm_tail` (f1a75251) |
+| routing metal | Metal1 1 um2, Metal2 94 um2, Metal3 13 um2 |
+| renders | `macros/pad_ref_rb/vcm_rb/layout/render/vcm_rb.png` (whole, block ports labelled), `vcm_rb_detail.png` |
+
+Bottom row RVCM (l2s_rvcm with its four end stripes), BD / BM / MDM (nmirror_bd_slot), SPD; second row the tail (pmos_vcm_tail), the pair (pmos_rb_tubs, n-well on bt) and CB (capb_cb, 12 x 12).
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vcm 2.32, vss 2.3, bd 2.06, bt 1.76, vdd 1.51, ivcm 1.25, en_b 1.14, vbp 0.71.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (21.8, 19.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 2 (28.7, 19.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 4 (3.0, 20.3; 15.0 x 20.3 um) | LU.4 | 6.99 (ok) | 4.1 % (ok) |
+| substrate | LU.3 | 2.88 (ok) | 27.1 % (ok) |
+
+## oa_core_pd
+
+| item | value |
+| --- | --- |
+| cell | `macros/oa_core_pd/layout/oa_core_pd.gds`, 66.74 x 59.96 um (4002 um2) |
+| LVS reference | `macros/oa_core_pd/netlist/lvs/oa_core_pd.spice` (sheet at fd5d2c48), KLayout dialect `oa_core_pd.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MP0 W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `l2s_n_w0p5l2` (b7ad4fa8), `l2s_n_w10l1` (b7ad4fa8), `l2s_n_w1l1` (b7ad4fa8), `l2s_p_w1l1` (b7ad4fa8), `l2s_p_w2l1` (b7ad4fa8), `l2s_p_w8l1nf2` (b7ad4fa8), `l2s_su_oa` (b7ad4fa8), `oa_npair_slot` (89ed17e7), `oa_triode_slot` (89ed17e7), `pmos_oa_core_mirror` (fddad169) |
+| routing metal | Metal1 6 um2, Metal2 163 um2, Metal3 34 um2 |
+| renders | `macros/oa_core_pd/layout/render/oa_core_pd.png` (whole, block ports labelled), `oa_core_pd_detail.png` |
+
+Bottom row the NMOS pair (oa_npair_slot) with the start-up (l2s_su_oa) above it; upper row the PMOS mirror, a column of PMOS single transistors (P8C, P2C, P0C, SVPG), two columns of NMOS ones (MC10 / MS2; SKS / MS3) and the triode pair. Ports on the top edge.
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vpc 6.27, ks 4.53, vss 3.84, vpg 3.34, vbr 3.02, c2 2.36, vdd 2.23, c8 1.85, vnc 1.6, en_b 1.46, d10 1.33, vres 1.04, en 0.65, ms1 0.19.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (3.0, 22.6; 52.7 x 5.5 um) | LU.4 | 0.84 (ok) | 21.9 % (ok) |
+| n-well 2 (32.6, 31.9; 4.6 x 5.6 um) | LU.4 | 4.52 (ok) | 4.2 % (ok) |
+| n-well 3 (32.6, 39.3; 3.1 x 3.6 um) | LU.4 | 2.52 (ok) | 9.7 % (ok) |
+| n-well 4 (32.6, 44.8; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 5 (32.6, 49.3; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 6 (3.0, 31.9; 25.9 x 23.8 um) | LU.4 | 9.80 (ok) | 8.1 % (ok) |
+| substrate | LU.3 | 10.52 (ok) | 5.2 % (ok) |
+
+## s16_ls5
+
+| item | value |
+| --- | --- |
+| cell | `macros/s16_ctrl/layout/s16_ls5.gds`, 27.13 x 23.3 um (632 um2) |
+| LVS reference | `macros/s16_ctrl/netlist/lvs/s16_ls5.spice` (sheet at 11839d6e), KLayout dialect `s16_ls5.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MXI_x1__M0 W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `hv_inv_1` (2475ada6), `level_shift_5v` (2475ada6), `std_inv_2` (2475ada6) |
+| routing metal | Metal1 0 um2, Metal2 39 um2, Metal3 12 um2 |
+| renders | `macros/s16_ctrl/layout/render/s16_ls5.png` (whole, block ports labelled), `s16_ls5_detail.png` |
+
+
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+in 3.54, out_b 2.43, in_b 2.08, vdd5 1.35, vss 1.22, out 0.46, vdd3 0.46.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (1.7, 11.3; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 2 (21.9, 10.4; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 3 (9.6, 11.6; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| substrate | LU.3 | 3.12 (ok) | 22.6 % (ok) |

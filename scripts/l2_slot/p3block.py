@@ -14,7 +14,7 @@ deck), KLayout LVS (combine, check_ports), negative LVS (one device's W changed 
 Magic extraction + netgen, latch-up (lu_check.py: LU.3 / LU.4 / LU.7 on the flattened block), renders.
 
     python3 scripts/l2_slot/p3prims.py fetch
-    python3 scripts/l2_slot/p3block.py <sheets checkout at 11839d6e> <block> [build|check|all]
+    python3 scripts/l2_slot/p3block.py <sheets checkout at fd5d2c48> <block> [build|check|all]
 """
 import json
 import os
@@ -29,7 +29,7 @@ import p3prims as P  # noqa: E402
 import s16_core as B  # noqa: E402
 
 ROOT = B.ROOT
-SHEETS_COMMIT = "11839d6e"
+SHEETS_COMMIT = "fd5d2c48"   # g2-slot sheets with the NMOS dummies (coordinator 02:50)
 CHECKS = os.path.join(HERE, ".cache", "src_pmos_abut", "scripts", "primitives")
 
 
@@ -49,13 +49,13 @@ def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detai
 # 2.1 um (3 tracks) between cells, 3.5 um margins (ports on the bottom edge).
 _Y, _G = 3.5, 2.1
 _xa = _G
-_xc = _xa + 94.46 + _G
+_xc = _xa + 95.46 + _G     # mirrors with the second contact row (fddad169): 95.46 x 25.46, 42.56 x 26.08
 _xd = _xc + 11.50 + _G
 _xb = _xd + 6.94 + _G
-_x1 = _xb + 41.56 + _G
+_x1 = _xb + 42.56 + _G
 _x2 = _x1 + 6.30 + _G
 block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "bias_dist_pd",
-      round(_x2 + 4.78 + _G, 2), round(_Y + 25.10 + 3.5, 2), [
+      round(_x2 + 4.78 + _G, 2), round(_Y + 26.08 + 3.5, 2), [
     ("A", "pmos_dist_oa_mirror", _xa, _Y, None, dict(vpg_oa="vpg_oa", co0="co0", co1="co1", co2="co2", vdd="vdd")),
     ("C", "pmos_oa_cascodes", _xc, _Y, None, dict(co0="co0", co1="co1", co2="co2", d0="d0", d1="d1", d2="d2",
                                                    vpc_oa="vpc_oa", vdd="vdd")),
@@ -64,8 +64,8 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
     ("Bm", "pmos_dist_bg_mirror", _xb, _Y, "MY", dict(vpg_bg="vpg_bg", cb0="cb0", cb1="cb1", cb2="cb2", cbv="cbv",
                                                        vdd="vdd")),
     ("PBCV", "l2s_p_w12l1nf2", _x1, _Y, None, dict(d="ivcm", g="vpc_bg", s="cbv", vdd="vdd")),
-    ("PS0", "l2s_p_w4l1", _x1, _Y + 9.48, None, dict(d="iout0", g="en0_b", s="d0", vdd="vdd")),
-    ("PS1", "l2s_p_w4l1", _x1, _Y + 9.48 + 7.48, None, dict(d="iout1", g="en1_b", s="d1", vdd="vdd")),
+    ("PS0", "l2s_p_w4l1", _x1, _Y + 9.98, None, dict(d="iout0", g="en0_b", s="d0", vdd="vdd")),
+    ("PS1", "l2s_p_w4l1", _x1, _Y + 9.98 + 7.48, None, dict(d="iout1", g="en1_b", s="d1", vdd="vdd")),
     ("PS2", "l2s_p_w4l1", _x2, _Y, None, dict(d="iout2", g="en2_b", s="d2", vdd="vdd")),
     ("TSP", "l2s_p_w1l1", _x2, _Y + 7.48, None, dict(d="vpc_bg", g="selbg_b", s="vpcl", vdd="vdd")),
     ("SPU", "l2s_p_w1l1", _x2, _Y + 7.48 + 4.48, None, dict(d="vpcl", g="selbg", s="vdd", vdd="vdd")),
@@ -76,7 +76,7 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
     "iout0": ("bottom", 160, 180), "iout1": ("bottom", 160, 180), "iout2": ("bottom", 160, 180),
     "en0_b": ("bottom", 160, 180), "en1_b": ("bottom", 160, 180), "en2_b": ("bottom", 160, 180),
     "selbg": ("bottom", 160, 180), "selbg_b": ("bottom", 160, 180), "vss": ("bottom", 160, 180),
-}, detail=(140.0, 0.0, 180.24, 32.1))
+}, detail=(140.0, 0.0, 182.24, 33.08))
 
 
 # bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the
@@ -148,6 +148,49 @@ block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref
     ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, "MX", dict(vcm="vcm", vss="vss")),
 ], {"vref": ("bottom", 2, 45), "vss": ("bottom", 2, 77), "vcm": ("bottom", 45, 77)},
     detail=(30.0, 0.0, 60.0, 15.0))
+
+
+# vcm_rb (pad_ref_rb sub-sheet): bottom row RVCM (l2s_rvcm, with the four end stripes), BD / BM / MDM
+# (nmirror_bd_slot), SPD; second row the tail (pmos_vcm_tail), the pair (pmos_rb_tubs, its own n-well on bt), CB
+# (capb_cb 12 x 12; the stretto stage may change its aspect ratio). Ports on the bottom edge.
+_vyb = _Y + 13.30 + _G
+_vxu = _G + 16.72 + _G
+block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vcm_rb",
+      round(_G + 46.2 + _G + 22.88 + _G + 3.5 + _G, 2), round(_vyb + 22.52 + 3.5, 2), [
+    ("RV", "l2s_rvcm", _G, _Y, None, dict(ivcm="ivcm", vssv="vss", sub="vss")),
+    ("BDM", "nmirror_bd_slot", _G + 46.2 + _G, _Y, None, dict(bd="bd", vcm="vcm", vss="vss")),
+    ("SPD", "l2s_n_w1l1", _G + 46.2 + _G + 22.88 + _G, _Y, None, dict(d="vcm", g="en_b", s="vss", vss="vss")),
+    ("BT", "pmos_vcm_tail", _G, _vyb, None, dict(bt="bt", vbp="vbp", vdd="vdd")),
+    ("BAB", "pmos_rb_tubs", _vxu, _vyb, None, dict(BA_g="ivcm", BA_d="bd", BA_s="bt", BB_d="vcm", BB_s="bt")),
+    ("CB", "capb_cb", _vxu + 13.88 + _G, _vyb, None, dict(vcm="vcm", vss="vss")),
+], {"ivcm": ("bottom", 2, 45), "vss": ("bottom", 2, 80), "vdd": ("bottom", 2, 45), "vbp": ("bottom", 2, 45),
+    "vcm": ("bottom", 45, 80), "en_b": ("bottom", 60, 80)}, detail=(0.0, 15.0, 40.0, 44.92))
+
+
+# oa_core_pd: the Oguey-Aebischer core. Bottom row: the NMOS pair (oa_npair_slot), the start-up (l2s_su_oa) above it;
+# upper row: the PMOS mirror (pmos_oa_core_mirror, fddad169), a column of PMOS single transistors (P8C, P2C, P0C, SVPG),
+# two columns of NMOS ones (MC10 / MS2; SKS / MS3), the triode pair (oa_triode_slot). Ports on the top edge.
+_oyb = _Y + 16.10 + _G + 7.20 + _G
+_oxp = _G + 27.56 + _G
+_oxn1 = _oxp + 6.30 + _G
+_oxn2 = _oxn1 + 3.50 + _G
+_oxt = _oxn2 + 4.50 + _G
+block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd",
+      round(_oxt + 12.28 + _G, 2), round(_oyb + 25.46 + 3.5, 2), [
+    ("NP", "oa_npair_slot", _G, _Y, None, dict(d10="d10", vnc="vnc", vres="vres", vss="vss")),
+    ("SU", "l2s_su_oa", _G, _Y + 16.10 + _G, None, dict(ks="ks", ms1="ms1", en_b="en_b", vdd="vdd")),
+    ("PM", "pmos_oa_core_mirror", _G, _oyb, None, dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd")),
+    ("P8C", "l2s_p_w8l1nf2", _oxp, _oyb, None, dict(d="vnc", g="vpc", s="c8", vdd="vdd")),
+    ("P2C", "l2s_p_w2l1", _oxp, _oyb + 7.48, None, dict(d="vbr", g="vpc", s="c2", vdd="vdd")),
+    ("P0C", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48, None, dict(d="vpc", g="vpc", s="vpg", vdd="vdd")),
+    ("SVPG", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48 + 4.48, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
+    ("MC10", "l2s_n_w10l1", _oxn1, _oyb, None, dict(d="vpc", g="vbr", s="d10", vss="vss")),
+    ("MS2", "l2s_n_w10l1", _oxn1, _oyb + 12.68, None, dict(d="ks", g="vbr", s="vss", vss="vss")),
+    ("SKS", "l2s_n_w1l1", _oxn2, _oyb, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
+    ("MS3", "l2s_n_w0p5l2", _oxn2, _oyb + 3.68, None, dict(d="vpc", g="ks", s="vss", vss="vss")),
+    ("TR", "oa_triode_slot", _oxt, _oyb, None, dict(vbr="vbr", vres="vres", vss="vss")),
+], {"vpg": ("top", 2, 30), "vdd": ("top", 2, 30), "vpc": ("top", 30, 66), "en": ("top", 30, 45),
+    "en_b": ("top", 2, 66), "vss": ("top", 40, 66)}, detail=(28.0, 28.0, 66.74, 59.96))
 
 
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------

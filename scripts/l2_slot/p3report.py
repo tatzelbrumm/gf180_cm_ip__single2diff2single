@@ -26,6 +26,11 @@ NOTES = {
                    "SPD (l2s_n_w1l1) above it. At slot level SF sits next to NI (decision 3).",
     "bypass_rb": "CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored so that "
                  "their top plates face the ports on the bottom edge.",
+    "vcm_rb": "Bottom row RVCM (l2s_rvcm with its four end stripes), BD / BM / MDM (nmirror_bd_slot), SPD; second "
+              "row the tail (pmos_vcm_tail), the pair (pmos_rb_tubs, n-well on bt) and CB (capb_cb, 12 x 12).",
+    "oa_core_pd": "Bottom row the NMOS pair (oa_npair_slot) with the start-up (l2s_su_oa) above it; upper row the "
+                  "PMOS mirror, a column of PMOS single transistors (P8C, P2C, P0C, SVPG), two columns of NMOS ones "
+                  "(MC10 / MS2; SKS / MS3) and the triode pair. Ports on the top edge.",
 }
 
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Phase 3 primitives (session l2-slot): the cells the per-sheet blocks are built from, pinned to the commits the
-coordinator accepted (migration ACCEPTANCE.md, 2026-12-03): l1-pmos-arrays f1a75251, l1-nmos-arrays 89ed17e7 (slot
+coordinator accepted (migration ACCEPTANCE.md, 2026-12-03): l1-pmos-arrays f1a75251 (three mirrors fddad169), l1-nmos-arrays 89ed17e7 (slot
 cells), passives a242703, l2-slot's own cells (b7ad4fa8; l2s_n_w2l6nf2 75230c7b). Read with `git show` into
 scripts/l2_slot/.cache/p3/ (git-ignored), separate from prims.py's cache (the retired s16_core / s16_bg builds).
 
@@ -21,6 +21,8 @@ NMOS = ("89ed17e7", "macros/nmos_primitives/layout/gds/{c}.gds",
 PASS = ("a242703", "macros/passives/layout/gds/{c}.gds", "macros/passives/netlist/source/{c}.spice")
 MINE = ("b7ad4fa8", "macros/l2_slot_primitives/layout/{c}.gds", "macros/l2_slot_primitives/netlist/{c}.cdl")
 MINE_SF = ("75230c7b", MINE[1], MINE[2])
+MINE_PBCV = ("797633ce", MINE[1], MINE[2])     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
 GLUE = ("2475ada6", "macros/glue/{c}/layout/{c}.gds", "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
@@ -29,7 +31,7 @@ OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s
 
 LOCK = {
     # PMOS (decisions 1-3)
-    "pmos_oa_core_mirror": PMOS, "pmos_dist_oa_mirror": PMOS, "pmos_oa_cascodes": PMOS, "pmos_dist_bg_mirror": PMOS,
+    "pmos_oa_core_mirror": PMOS2, "pmos_dist_oa_mirror": PMOS2, "pmos_oa_cascodes": PMOS, "pmos_dist_bg_mirror": PMOS2,
     "pmos_dist_bg_cascodes": PMOS, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS,
     "pmos_vcm_tail": PMOS, "pmos_rb_tubs": PMOS,
     # NMOS
@@ -39,7 +41,7 @@ LOCK = {
     "capb_cb": PASS, "capb_vcm": PASS, "capb_vref": PASS, "pnp8": PASS, "bg_res": PASS,
     # l2-slot: single transistors and own cells
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
-    "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE, "l2s_n_w2l6nf2": MINE_SF,
+    "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
@@ -71,7 +73,11 @@ def fetch(cells=None):
             prov[cell]["netgen"] = mp
     with open(os.path.join(CACHE, "provenance.json"), "w") as f:
         json.dump(prov, f, indent=1)
-    print(f"fetched {len(prov)} primitives into {CACHE}")
+    # the check library (l1_checks, render) the blocks' checks use: relayout_prims.py's pinned generator sources
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relayout_prims
+    relayout_prims.fetch()
+    print(f"fetched {len(prov)} primitives into {CACHE} (and the check library)")
 
 
 def pins(cell):

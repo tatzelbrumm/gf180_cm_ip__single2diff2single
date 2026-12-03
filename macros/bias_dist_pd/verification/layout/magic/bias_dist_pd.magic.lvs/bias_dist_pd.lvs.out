@@ -46,6 +46,9 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: bias_dist_pd                    |Circuit 2: bias_dist_pd                    
 -------------------------------------------|-------------------------------------------
+vpg_bg                                     |vpg_bg                                     
+vpc_oa                                     |vpc_oa                                     
+vpc_bg                                     |vpc_bg                                     
 iout0                                      |iout0                                      
 iout1                                      |iout1                                      
 iout2                                      |iout2                                      
@@ -55,12 +58,9 @@ en2_b                                      |en2_b
 vss                                        |vss                                        
 selbg_b                                    |selbg_b                                    
 ivcm                                       |ivcm                                       
-vpg_oa                                     |vpg_oa                                     
-vpg_bg                                     |vpg_bg                                     
 vdd                                        |vdd                                        
+vpg_oa                                     |vpg_oa                                     
 selbg                                      |selbg                                      
-vpc_oa                                     |vpc_oa                                     
-vpc_bg                                     |vpc_bg                                     
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes bias_dist_pd and bias_dist_pd are equivalent.

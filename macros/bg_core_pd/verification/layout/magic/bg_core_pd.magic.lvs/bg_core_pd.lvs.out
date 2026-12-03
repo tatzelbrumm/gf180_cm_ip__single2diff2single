@@ -59,13 +59,13 @@ Device classes pnp_05p00x05p00 and pnp_05p00x05p00 are equivalent.
 
 Class bg_core_pd (0):  Merged 28 parallel devices.
 Class bg_core_pd (0):  Merged 69 series devices.
-Class bg_core_pd (1):  Merged 5 parallel devices.
+Class bg_core_pd (1):  Merged 4 parallel devices.
 Class bg_core_pd (1):  Merged 69 series devices.
 Subcircuit summary:
 Circuit 1: bg_core_pd                      |Circuit 2: bg_core_pd                      
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (23->8)                          |pfet_06v0 (9->8)                           
-nfet_06v0 (9->6)                           |nfet_06v0 (7->6)                           
+nfet_06v0 (9->6)                           |nfet_06v0 (6)                              
 ppolyf_u_1k_6p0 (77->5)                    |ppolyf_u_1k_6p0 (77->5)                    
 pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
 Number of devices: 21                      |Number of devices: 21                      
