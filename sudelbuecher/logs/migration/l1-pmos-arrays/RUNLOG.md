@@ -57,3 +57,18 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   extracts each cell alone, while KLayout's deep extraction used the parent's Dualgate. Fixed by writing every
   primitive flat (`finalize()`); rebuilt the five, rerun: Magic DRC 0 and "Circuits match uniquely" on all 23.
   Pushed ff6264e. Session work complete; staying available for the l2 sessions.
+
+## 2026-12-03: owner's re-layout of the OA mirror and cascodes
+
+- 00:00 to 00:40 `PRIMITIVE_RELAYOUT_TASK.md` (migration 46ba5808). `pmos_oa_mirror` rotated (`rot_mirror`): 19 columns
+  of 4 horizontal fingers, each finger one poly bar through all columns, drain channels below and above. First LVS
+  failed to parse (device name `DE_-2.94`), then the gate line over the heads floated (not joined to the vpg track);
+  fixed, 125.06 x 28.50 um, all checks pass (bd259f6a).
+- 00:40 to 01:05 `pmos_oa_cascodes` (`rot_row`): POC0..2, P8C as 17 single-finger transistors on one horizontal gate
+  bar; P0C, P2C broken out. 79.12 x 5.42 um, all checks pass at the first run (5f96ffe0).
+- 01:10 Owner: mirror "source contacts on the outside, if connected to well tap, wiring in the middle". Two rows of
+  2 fingers per column, outer sources joined to the ring, one channel of 6 tracks between the rows. 125.06 x 26.32 um.
+- 01:15 Owner: cascodes "rotated back 90 degrees for better aspect ratio". Back to vertical gates: `gate_stack`, the
+  four devices as rows on 5 common gate fingers (P8C 5 x 1.6 um). 11.50 x 21.60 um.
+- 01:25 Both cells: KLayout DRC 0, LVS match, negative tests fail, Magic DRC 0, netgen match at the first run.
+  Pushed f88a5def, reported to the coordinator. s16_bg restack still on hold.
