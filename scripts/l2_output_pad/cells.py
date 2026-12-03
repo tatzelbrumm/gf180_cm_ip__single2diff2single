@@ -103,16 +103,25 @@ def wide_extras():
         [Segment(["s2n", "vdd", "s2n"], ["s1n", "s1n"], w=2.0, l=0.55),
          Segment(["out", "vdd", "out", "vdd", "out"], ["s2n"] * 4, w=2.0, l=0.55)]],
         w=2.0, l=0.55, polarity="p", ring_net="vdd"))
+    # g2-output-pad ae7d3e20: the shifter's output is en_b ("out"); XIEP (en_hv from en_b, 4 x 2 um, L 0.55, as XM2) is a
+    # third row of the PMOS cell: d2s_lsp2 (same n-well and ring)
+    nmos(ArraySpec(name="d2s_lsp2", rows=[
+        [Segment(["net1", "vdd", "net1"], ["s1n", "s1n"], w=1.0, l=0.55),
+         Segment(["s1n", "vdd", "s1n"], ["net1", "net1"], w=1.0, l=0.55)],
+        [Segment(["s2n", "vdd", "s2n"], ["s1n", "s1n"], w=2.0, l=0.55),
+         Segment(["out", "vdd", "out", "vdd", "out"], ["s2n"] * 4, w=2.0, l=0.55)],
+        [Segment(["hv", "vdd", "hv", "vdd", "hv"], ["out"] * 4, w=2.0, l=0.55)]],
+        w=2.0, l=0.55, polarity="p", ring_net="vdd"))
 
 
 def en_delay_cells():
     """g2-output-pad's back-annotation of 2026-12-02 (f3cb84d, 2533d14): the delayed release of the switches.
     d2s_edp / d2s_edn3 / d2s_edc: block en_delay (XED): XDLP 2/4 (xs, vbp), XDIP 1/0.7 (x, en_b, from xs), XD2P / XD2N 1/0.7
     (en_bd from x), XD3P 2/0.7 / XD3N 1/0.7 (en_hvd from en_bd), XDIN 1/0.7 (x to DVSS, en_b), XDC 10/10 (gate cap on
-    x, drain = source = bulk = DVSS). d2s_psw3: pmos_d2s_switches with SA and SABP on en_hvd (IEP is d2s_iep since
-    ae7d3e20). d2s_nmisc3: nmisc_d2s_pad with SABN on en_bd, XTDI (iref to DVSS, en_b) added, TDN / SABN at the
+    x, drain = source = bulk = DVSS). d2s_psw3: pmos_d2s_switches with SA and SABP on en_hvd (IEP is in d2s_lsp2
+    since ae7d3e20). d2s_nmisc3: nmisc_d2s_pad with SABN on en_bd, XTDI (iref to DVSS, en_b) added, TDN / SABN at the
     schematic's W 1 um (nmisc_d2s_pad draws them 2 um, BACKANNOTATION item 9), and IEN as 4 x 1 um (en_hv from en_b).
-    d2s_iep: XIEP 4 x 2 um, L 0.55 (en_hv from en_b, as the shifter's output stage XM2)."""
+    XIEP (4 x 2 um, L 0.55, en_hv from en_b) is the third row of the shifter's PMOS cell d2s_lsp2."""
     nmos(ArraySpec(name="d2s_edp", rows=[
         [Segment(["vdd", "xs"], ["vbp"], w=2.0, l=4.0), Segment(["xs", "x"], ["en_b"], w=1.0, l=0.7)],
         [Segment(["en_bd", "vdd"], ["x"], w=1.0, l=0.7), Segment(["vdd", "en_hvd"], ["en_bd"], w=2.0, l=0.7)]],
@@ -123,12 +132,11 @@ def en_delay_cells():
     nmos(ArraySpec(name="d2s_edc", rows=[[Segment(["vss", "vss"], ["x"], w=10.0, l=10.0)]],
                    w=10.0, l=10.0, polarity="n", ring_net="vss"))
     # g2-output-pad ae7d3e20 (level shifter polarity swapped, en_hv made from en_b by XIEP / XIEN 8 / 4 um nf 4):
-    # d2s_psw3 = d2s_psw2 without XIEP; XIEP is the cell d2s_iep, XIEN four fingers in d2s_nmisc3
+    # d2s_psw3 = d2s_psw2 without XIEP; XIEP is the third row of d2s_lsp2, XIEN four fingers in d2s_nmisc3
     pmos("switch", pmos_slot.switch_row, [("XSA", 2.0, 0.7, "vdd", "a", "en_hvd"),
                                           ("XSABP", 1.0, 0.7, "vdd", "vabp", "en_hvd"),
                                           ("XBPC", 1.0, 4.0, "vdd", "vbpc", "vbpc")], "d2s_psw3")
-    nmos(ArraySpec(name="d2s_iep", rows=[[Segment(["en_hv", "vdd", "en_hv", "vdd", "en_hv"], ["en_b"] * 4, w=2.0, l=0.55)]],
-                   w=2.0, l=0.55, polarity="p", ring_net="vdd"))
+
     r0 = [Segment(["iref", "ni"], ["en_hv"], w=2.0, l=0.7),                        # TGN
           Segment(["iref", "vss", "ni"], ["en_b", "en_b"], w=1.0, l=0.7),          # TDI, TDN
           Segment(["vss", "vabn"], ["en_bd"], w=1.0, l=0.7),                        # SABN

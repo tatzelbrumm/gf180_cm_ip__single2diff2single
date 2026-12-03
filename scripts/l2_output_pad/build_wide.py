@@ -39,7 +39,7 @@ B.CELLS.update({
     "std_inv_2": "macros/glue/std_inv_2/layout/std_inv_2.gds",
 })
 for c in ("d2s_ptails2", "d2s_nsb", "d2s_lsn", "d2s_lsp", "d2s_edp", "d2s_edn3", "d2s_edc", "d2s_psw3", "d2s_nmisc3",
-          "d2s_iep"):
+          "d2s_lsp2"):
     B.CELLS[c] = f"{CELLDIR}/{c}.gds"
 
 DV, DS = "DVDD", "DVSS"
@@ -131,23 +131,25 @@ B.PLACE = [
     # --- EH top: level shifter en_3v3 -> en_hv (glue level_shift_5v circuit, BACKANNOTATION.md) and its two input
     #     inverters (glue std_inv_2 on the pad's always-on VDD)
     # polarity of g2-output-pad ae7d3e20: inputs swapped (XM8 gate ls_inn, XM1 gate ls_inp), output en_b; en_hv from en_b
-    # by XIEP (d2s_iep, below) and XIEN (4 fingers in d2s_nmisc3)
+    # by XIEP (third row of d2s_lsp2) and XIEN (4 fingers in d2s_nmisc3)
     ("Xlsn", "d2s_lsn", 77.6, 329.0, 0, dict(net1="ls_net1", in_p="ls_inn", s1n="ls_s1n", in_n="ls_inp",
                                               s2n="ls_s2n", out="en_b", vss=DS)),
-    ("Xlsp", "d2s_lsp", 93.8, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_b", vdd=DV)),
-    ("Xiep", "d2s_iep", 106.2, 160.0, 90, dict(en_hv="en_hv", en_b="en_b", vdd=DV)),   # right of d2s_ptails2, off the bus ends
+    ("Xlsp", "d2s_lsp2", 93.8, 327.2, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_b", hv="en_hv",
+                                               vdd=DV)),          # third row: XIEP (en_hv from en_b)
     ("Xinv1", "std_inv_2", 109.8, 339.9, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
     ("Xinv2", "std_inv_2", 109.8, 334.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
 ]
 B.PIN_VIAS = {"Xinv1", "Xinv2"}          # cells whose small Metal1 signal pins get a Via1 + Metal2 pad (router access from above)
 # Metal3 crossings (COMMON_RULES "Metal3 crossings in wide pads"): bias lines and enables only; the EH tap sits in the
 # lane right of the EH cells, next to the cells that use the net. en_b (since ae7d3e20 the shifter's output, at the
-# top of EH) crosses at y 293.5 to en_delay (d2s_edn3 / d2s_edp); en_hv no longer crosses (all its loads are in EH). vbnc's crossing (gap y 325.5) is drawn by
+# top of EH) crosses at y 317.5 and enters en_delay from above (d2s_edp), clear of ed_x between d2s_edc, d2s_edn3 and
+# d2s_edp; en_hv no longer crosses (XIEP is in d2s_lsp2 at the top of EH, XIEN and TGN in d2s_nmisc3). vabn crosses at y 229.5 (the gap en_hv used) straight from
+# the nab escape stub (x 43.73), so it needs no routing in the pad part. vbnc's crossing (gap y 325.5) is drawn by
 # prewire_ncasc below.
 B.BRIDGES = [("vbp", 285.5, [-1.5, 111.0]), ("vbn", 197.5, [-1.5, 109.5]),
              ("iref", 333.5, [53.0, 111.9]), ("vabp", 245.5, [40.0, 108.2]),
-             ("en_b", 293.5, [69.5, 110.0]),
-             ("vabn", 253.5, [1.3, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
+             ("en_b", 317.5, [66.0, 110.0]),
+             ("vabn", 229.5, [43.73, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
 
 # --- hand-drawn escapes of the fold cascodes (d2s_ncasc2 at (NC_X0, NC_Y0), above). The cell's Metal2 buses run its full width
 # in two stacks of four (bottom row: b y l1 x, top row: y b x l1) plus vbnc/vss in the middle, reachable only at the
@@ -245,7 +247,9 @@ def prewire_nab(b):
         _v1(b, xv, y)
         _box(b, "m1", xv - w, y - w, xs + w, y + w)  # Metal1 under the PAD strap
         _v1(b, xs, y)
-        if d == "up":
+        if d == "up" and net == "vabn":      # on up to the Metal3 crossing's tap (BRIDGES, y 229.5): no routing
+            _box(b, "m2", xs - w, y - w, xs + w, 229.5 + w)
+        elif d == "up":
             _box(b, "m2", xs - w, y - w, xs + w, NAB_PAD_Y + w)
             b.add_term(net, "m2", _box(b, "m2", xs - w, NAB_PAD_Y - w, xs + w, NAB_PAD_Y + w))
     # a: Metal2 down onto the a bus (Metal1, y 209.65-210.15)
@@ -289,8 +293,9 @@ _bands = [(70, 85, DS), (86, 101, DS), (102, 117, DS), (118, 125, DV), (126, 133
           (294, 301, DV), (302, 309, DS), (310, 317, "VDD"), (318, 325, "VSS"), (326, 333, DS), (334, 341, DV),
           (342, 348.39, DS)]
 B.RAILS = [(n, float(a), float(b)) for a, b, n in _bands]
-# the nets on d2s_nmisc2's bus ends first (routed after the long bias lines they found their pin access taken)
-B.ROUTE_ORDER = ['b', 'x', 'y', 'en_b', 'en_bd', 'en_hv', 'iref', 'en_3v3', 'vcn2', 'vref', 'vfb', 'vbp', 'vbn', 'l1', 'vbnc', 'l2', 'a', 'vbpc', 'vabp', 'vabn', 'en_hvd', 'ed_x', 'ls_inn', 'ls_inp', 'ls_net1', 'ls_s1n', 'ls_s2n', 'dabn', 'dabp', 'rt_u2', 'rt_u0', 'rt_u1', 'rt_u3', 'rb_u2', 'rb_u0', 'rb_u1', 'rb_u3', 'pl', 'pr', 'vinp', 'vinn', 'ni', 'pa', 'pb', 'PAD']
+# the nets on d2s_nmisc3's bus ends first (routed after the long bias lines they found their pin access taken); ed_x
+# (local to en_delay) and vbpc / vabp (to the tree's bus ends) before en_b, which shares their access columns
+B.ROUTE_ORDER = ['ed_x', 'b', 'x', 'y', 'vbpc', 'vabp', 'en_b', 'en_bd', 'en_hv', 'iref', 'en_3v3', 'vcn2', 'vref', 'vfb', 'vbp', 'vbn', 'l1', 'vbnc', 'l2', 'a', 'vabn', 'en_hvd', 'ls_inn', 'ls_inp', 'ls_net1', 'ls_s1n', 'ls_s2n', 'dabn', 'dabp', 'rt_u2', 'rt_u0', 'rt_u1', 'rt_u3', 'rb_u2', 'rb_u0', 'rb_u1', 'rb_u3', 'pl', 'pr', 'vinp', 'vinn', 'ni', 'pa', 'pb', 'PAD']
 
 if __name__ == "__main__":
     B.main()
