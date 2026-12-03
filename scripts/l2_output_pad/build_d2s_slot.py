@@ -393,7 +393,7 @@ class SlotBuild(B.Build):
         top.shapes(self.ly.layer(23, 5)).clear()
         top.shapes(self.ly.layer(0, 0)).clear()
         top.shapes(self.ly.layer(0, 0)).insert(db.Box(0, 0, um(BOX[0]), um(BOX[1])))
-        self.ly.write(path)
+        B.write_gds(self.ly, path)
 
 
 def main():

@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import router as RT
+from gdsio import write_gds  # noqa: E402  (no timestamps: a rebuild gives the committed bytes)
 
 MAC = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single")
 PAD_GDS = os.path.join(R, "macros", "gf180_cm_io", "layout", "variants", "cdm_right", "gf180_cm_io__asig_out.gds.gz")
@@ -476,7 +477,7 @@ class Build:
         drop_close_vias(self.ly, self.top)
         fill_same_net_notches(self.ly, self.top)
         finalize_hierarchy(self.ly, self.top, self.pad)
-        self.ly.write(path)
+        write_gds(self.ly, path)
 
 
 def drop_close_vias(ly, top, cuts=(((35, 0), (34, 0), (36, 0), 0.26), ((38, 0), (36, 0), (42, 0), 0.26))):
