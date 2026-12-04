@@ -508,3 +508,35 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Owner approved the 2 uA vdd_3v3 limit (vdd_3v3 > vdd_5v0) "for now": migration 29bedaee, f5581c61; g2-slot sets the deck limit, d-docs the documents.
 - d-docs 82bf1c4b (OPERATING_LIMITS) accepted, merged 22ab7289. d-docs report 5 (89656e45): pad curves, 14 schematic sheets; PDFs sent to the owner. Schematics are 1800 px PNGs, unreadable: vector rebuild requested.
 - Row 5 done: l2-slot 1cb9d2af, slot_16 rcx / pex from the delivered GDS (1227 devices). Row 3 netlists: l2-output-pad f5b220c5 (pad part, d2s_slot, d2s_sys wrapper; cap_nmos_06v0_b stalls transients, fix in progress). Relayed to g2-slot, g1-test-decks, g1-pad-devices. Input pad netlist outstanding.
+
+## 4 Dec 16:10–18:50 UTC: task V, gap rows accepted; owner decisions
+
+- Owner 16:10: representative subsets (a few dozen cases), not the full grids; brief section 5991d67e.
+- Accepted by clean rerun, merged into migration with records in ACCEPTANCE.md:
+  - l2-slot rows 4/5 (08662fce), 799ce305 (613583fc);
+  - h-harness d1313a14 (6af971c4), row 9 in part 7da45f30 (a13223ef);
+  - l2-output-pad row 3 (afd6f360);
+  - g2-slot row 6 (9548946b);
+  - l2-input-pad rows 1–2 and the whole-slot follow-up (05818e2d);
+  - g1-pad-devices row 8 ESD (8ea78513);
+  - d-docs builds 47e92b16 / 4d21065b / a3556dca / bffc07e3 (merges 31516aae, 4dd28687, 2ceec162, 7dc80484).
+- Row 8 ESD, results:
+  - HBM ±2 kV at typical: within ratings.
+  - Worst clamp corner: oxide 6.0–6.7 V, a fail against the 6 V DC rating.
+  - CDM: input pair 11.8 V, a finding only (no snapback model). Output pad CDM not shown.
+  - The rerun reproduced every data and device file.
+- Row 9 (harness run 12), checked here:
+  - region LVS rerun PASS;
+  - bundle verified;
+  - slot_16 in the final chip GDS XOR 0 against the delivered file at (375.76, 1755.65).
+  - Fork branch chipalooza_artifacts_run12 @ 9a28a3f pushed (new branch).
+  - Chip-level LVS of slot 16's pads needs harness fixes (custom-pad config, wrapper exporting the 14 core-edge nets, pad spice).
+  - drc-final: 17 of 19 groups done, nothing in slot 16 or the pad boxes.
+- Owner decisions:
+  - 16:20: 300 pF peaking (4.041 dB vs 4 dB) is a known deviation for now.
+  - 18:20, input pad output CM error 41.5–89.0 mV vs ±30 mV on the extracted slot (vdd_5v0 IR drop): "accept for now, on the To-do list if design review passes". Recorded in LIMIT_CHANGES.md; new docs/migration/coordinator/TODO.md, item 1: widen both vdd_5v0 routes by ≥4×.
+  - The INL at ss MOS / ff R (2.12 / 2.23 mV) was already inside the 3 Dec input-window limit.
+- Preview branch chipalooza3-documentation in gf180_cm_slot16, updated with each accepted build. Now ff2f47a: data sheet 14 pages, data book 81, digests 2 / 3 / 4.
+- Open:
+  - row 7 round trip (g1-test-decks: schematic run finished 18:16, some 3.3 V DC / AC runs wrote no data; interim report requested by 18:45);
+  - drc-final via4 / density / FEOL (h-harness, ~19:00–19:30).
