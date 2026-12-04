@@ -325,3 +325,10 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   passes"; known deviation; widening both vdd_5v0 routes = item 1 of docs/migration/coordinator/TODO.md (a6e8cfc1).
   Not started. No pushes to claude/l2-input-pad until the coordinator has rerun and merged 696af646 / 84b31bf3 /
   d4c9313f (branch clean at d4c9313f). Standby.
+- 18:04 (coordinator): follow-ups 696af646 / 84b31bf3 / d4c9313f accepted by clean rerun, merged into migration
+  05818e2d (record f71ca325). Standby until after the review.
+- 21:58 (l1-pmos-arrays, on the owner's instruction): during the owner's bottom-up layout review the PMOS primitives I
+  use (macros/l1_pmos_primitives on claude/l1-pmos-arrays, e.g. pmos_unit_array4_g53, generator
+  pmos_arrays.unit_array) may change without detailed notice. Not acted on now. BEFORE ANY RE-LAYOUT (e.g. TODO item
+  1, the vdd widening): ask the l1 layout sessions (PMOS: l1-pmos-arrays; NMOS, passives likewise) for the current
+  state of their primitives first.
