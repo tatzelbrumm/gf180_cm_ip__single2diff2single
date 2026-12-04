@@ -14,3 +14,9 @@ Items the owner put on the list, to do if the design review (4 Dec 2026, ~19:00 
 | LU.7 guideline shortfall, n-wells 50 / 58 (2.94 % against > 3 %), no taps added | `STATUS.md`, `macros/slot_16/verification/lu7/README.md` |
 | 300 pF peaking 4.041 dB against 4 dB (output pad) | `LIMIT_CHANGES.md` |
 | Input and output pad offset under mismatch | `LIMIT_CHANGES.md` |
+
+## Held by the owner
+
+| Item | State | Owner's words |
+| --- | --- | --- |
+| `l2s_su_bg` (bandgap start-up switch, MS1A / MS1B, W 0.36 L 30) relaid like `l2s_su_oa`: one 30 um gate, 34.42 x 6.92 um (was 67.30 x 6.58); DRC / LVS / Magic / netgen clean, LU.7 32.7 % | ready on `claude/l1-pmos-arrays` @ 6a3a2a6d (`macros/l1_pmos_primitives/layout/l2s_su_bg.{gds,json}`); not taken over by l2-slot, slot and package unchanged | 4 Dec ~21:35 UTC (to l1-pmos-arrays): "Much better. Don't trigger a re-layout quite yet." |
