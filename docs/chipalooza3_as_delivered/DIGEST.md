@@ -467,7 +467,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | I3 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexlincap/summary.md` |
 | I4 | `docs/migration/l2-input-pad/SPLIT_DECK.md` §3 |
 | E1 | `docs/migration/g1-pad-devices/ESD_V8.md` (section 5.3; ratings section 3; model limits section 4); per case `macros/gf180mcu_IOPadSingle2Diff/verification/cace/results/gf180mcu_IOPadSingle2Diff_esd/summary.md`, `macros/gf180mcu_IOPadDiff2Single/verification/cace/results/gf180mcu_IOPadDiff2Single_esd/summary.md` |
-| I6 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md` section "Follow-up: the whole delivered slot extracted" and `results/rcx16_dc/`, on branch `claude/l2-input-pad` @ `84b31bf3` (not yet on `migration`) |
+| I6 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md` sections "Follow-up: the whole delivered slot extracted" and "What-if"; `results/rcx16_dc/`, `results/whatif_s2dvdd_dc/` |
 | I5 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md`, `results/subset_report.md` (every case on every view), cases and reasons `macros/gf180mcu_IOPadSingle2Diff/verification/cace/README.md` |
 | O1 | `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md`; report `docs/migration/g1-test-decks/D2S_SYS_DECK.md` |
 | O3 | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md` |
