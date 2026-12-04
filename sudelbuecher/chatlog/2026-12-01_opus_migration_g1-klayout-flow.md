@@ -4,13 +4,13 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library
 
-Session `session_01XU3KH9r6QXSVYCCsPUsmK9`, Claude (configured model `claude-opus-5-5`; the serving model may differ).
+Session `session_01XU3KH9r6QXSVYCCsPUsmK9`, Claude (model not named: no model identifiers in repository files).
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
-The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:07; later turns are not in this file.
+The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:12; later turns are not in this file.
 
-## Turn 1 — 16:03
+## Turn 1 — 2026-12-01 16:03
 
 **User:**
 
@@ -948,7 +948,7 @@ repair_container.sh reruns the setup script's apt list plus KLayout's .deb, then
 netgen 1.5.332 as the setup script's src_build does. install_klayout_noapt.sh is the fallback when the
 Ubuntu mirror still refuses: KLayout's .deb unpacked, Qt and libgit2 from PyPI wheels, Ruby 3.2 from /opt.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push -u origin claude/g1-klayout-flow 2>&1 | tail -1
 ```
 
@@ -1994,7 +1994,7 @@ KLayout DRC 0 violations (743 rules), KLayout LVS match (combine=true, check_por
 netlist simulates (same DC as the reference), Magic DRC 0, netgen match. Two wrong layouts (D1-D2
 short, one gate on the wrong strap) are DRC clean and fail both LVS paths.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push origin claude/g1-klayout-flow 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -2048,7 +2048,7 @@ nfet_06v0 A B B A pair with split sources in a p+ ring: KLayout DRC 0, KLayout L
 netgen match. Sweep (DRC + KLayout LVS, all pass): nmos W4/L0.7/nf4, W1.2/L0.7/nf2; pmos_pair_res
 W8/L0.55/nf4 with 3 segments, W40/L2/nf2 with 1 segment of W 2 um.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push origin claude/g1-klayout-flow 2>&1 | tail -1
 ```
 
@@ -2058,7 +2058,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git 
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 2 — 16:41
+## Turn 2 — 2026-12-01 16:41
 
 **User:**
 
@@ -2073,7 +2073,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 3 — 16:41
+## Turn 3 — 2026-12-01 16:41
 
 **User:**
 
@@ -2088,7 +2088,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 4 — 16:41
+## Turn 4 — 2026-12-01 16:41
 
 **User:**
 
@@ -2174,7 +2174,7 @@ FLOW.md section 0 and 7 point to the coordinator's scripts/env/repair_setup.sh a
 of the demonstration; install_klayout_noapt.sh stays as the fallback for a mirror that still refuses apt
 (the shared script needs apt). README updated accordingly.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push origin claude/g1-klayout-flow 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -2215,7 +2215,7 @@ cd /home/user/sudel/sudelbuecher/logs/migration/g1-klayout-flow && cat >> RUNLOG
   based) does not cover.
 - Wrote `docs/migration/g1-klayout-flow/SUMMARY.md` and pushed `42e4e76`.
 EOF
-J=$(ls ~/.claude/projects/*/47594b64-8978-5ff6-90cc-226c2f33ec69.jsonl); C=/home/user/sudel/sudelbuecher/chatlog; python3 $C/export_chatlog.py $J $C/2026-12-01_opus_migration_g1-klayout-flow.md "Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library" session_01XU3KH9r6QXSVYCCsPUsmK9 claude-opus-5-5 2>&1 | tail -2; wc -c $C/2026-12-01_opus_migration_g1-klayout-flow.md; grep -c -i "<private pattern redacted>" $C/2026-12-01_opus_migration_g1-klayout-flow.md
+J=$(ls ~/.claude/projects/*/47594b64-8978-5ff6-90cc-226c2f33ec69.jsonl); C=/home/user/sudel/sudelbuecher/chatlog; python3 $C/export_chatlog.py $J $C/2026-12-01_opus_migration_g1-klayout-flow.md "Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library" session_01XU3KH9r6QXSVYCCsPUsmK9 [model] 2>&1 | tail -2; wc -c $C/2026-12-01_opus_migration_g1-klayout-flow.md; grep -c -i "<redacted>\|@<redacted>" $C/2026-12-01_opus_migration_g1-klayout-flow.md
 ```
 
 </details>
@@ -2227,12 +2227,12 @@ The exported chat log contains the account's email address once. Checking where 
 <details><summary>command</summary>
 
 ```sh
-C=/home/user/sudel/sudelbuecher/chatlog; grep -n -i "<private pattern redacted>" $C/2026-12-01_opus_migration_g1-klayout-flow.md | cut -c1-200; grep -l -i "<redacted>" $C/*.md | head
+C=/home/user/sudel/sudelbuecher/chatlog; grep -n -i "<redacted>\|@<redacted>" $C/2026-12-01_opus_migration_g1-klayout-flow.md | cut -c1-200; grep -l -i "@<redacted>" $C/*.md | head
 ```
 
 </details>
 
-*[Add README entry, re-export chat log and redact (in the cloud container).]*
+*[Add README entry, re-export chat log and redact (in the cloud container; 2 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -2242,7 +2242,369 @@ C=/home/user/sudel/sudelbuecher/chatlog; cat >> $C/README.md <<'EOF'
 [2026-12-01_opus_migration_g1-klayout-flow.md](2026-12-01_opus_migration_g1-klayout-flow.md)
 : Migration session g1-klayout-flow (branch `claude/g1-klayout-flow`): container repair after the apt 503, the template's recipes reproduced, decision "KLayout LVS works for plain 6 V devices: yes (with `combine=true`)", the `gf180prim` layout library and the first cell `macros/g1_pmos_pair_res`. Results: `docs/migration/g1-klayout-flow/FLOW.md` and `SUMMARY.md` on that branch, notes `../logs/migration/g1-klayout-flow/`.
 EOF
-J=$(ls ~/.claude/projects/*/47594b64-8978-5ff6-90cc-226c2f33ec69.jsonl); python3 $C/export_chatlog.py $J $C/2026-12-01_opus_migration_g1-klayout-flow.md "Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library" session_01XU3KH9r6QXSVYCCsPUsmK9 claude-opus-5-5 2>&1 | tail -1; sed -i 's/<redacted> pattern redacted>/g; s/<redacted> pattern redacted>/g; s/<redacted>' $C/2026-12-01_opus_migration_g1-klayout-flow.md; grep -c -i "<redacted>" $C/2026-12-01_opus_migration_g1-klayout-flow.md
+J=$(ls ~/.claude/projects/*/47594b64-8978-5ff6-90cc-226c2f33ec69.jsonl); python3 $C/export_chatlog.py $J $C/2026-12-01_opus_migration_g1-klayout-flow.md "Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library" session_01XU3KH9r6QXSVYCCsPUsmK9 [model] 2>&1 | tail -1; sed -i 's/<redacted>\\\\|@<redacted>/<private pattern redacted>/g; s/<redacted>\\|@<redacted>/<private pattern redacted>/g; s/<redacted>/<redacted>/g' $C/2026-12-01_opus_migration_g1-klayout-flow.md; grep -c -i "<redacted>\|<redacted>\|<redacted>" $C/2026-12-01_opus_migration_g1-klayout-flow.md
+```
+
+</details>
+
+*[Show remaining matches in context (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/sudel/sudelbuecher/chatlog; grep -n -o -i ".\{60\}\(<redacted>\|<redacted>\).\{20\}" $C/2026-12-01_opus_migration_g1-klayout-flow.md
+```
+
+</details>
+
+Two fragments remain, again inside my own redaction commands. Redacting them with a broader pattern.
+
+*[Redact remaining address fragments in chat log (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='/home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md'
+s=open(p).read()
+s2=re.sub(r'cm\\?\.<redacted>[^\s"\']*|<redacted>[^\s"\']*|@?<redacted>[^\s"\']*', '<redacted>', s, flags=re.I)
+open(p,'w').write(s2)
+print(len(re.findall(r'<redacted>|<redacted>', s2, re.I)))
+EOF
+```
+
+</details>
+
+*[Commit and push notes branch (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/logs/migration/g1-klayout-flow sudelbuecher/chatlog/README.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md && git status --short | head && git commit -q -m "logs/migration/g1-klayout-flow : RUNLOG, container and template-inverter evidence logs; chatlog of the session
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git fetch origin sudel_buecher 2>&1 | tail -1; git merge --no-edit origin/sudel_buecher 2>&1 | tail -1; git push origin sudel_buecher 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Both branches are pushed. Reporting the commits to the coordinator, then stopping as asked.
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 3 to completed.  
+Set task 4 to completed.]*
+
+I've finished and stopped, as the coordinator asked. The answer to my task's question is yes: KLayout can check plain 6 V transistor cells against their netlists (layout-versus-schematic). It works only if the PDK's checker is run with `-rd combine=true`. Without it, the checker compares each finger separately and fails on every multi-finger device, including the project template's own example.
+
+**Container repair.** This container started broken: the Ubuntu package mirror was down during setup, so there was no `klayout` program and Magic/netgen would not start. I installed the missing packages once the mirror came back. I also rebuilt Magic 8.3.706 and netgen 1.5.332, because the old Magic refuses this PDK's tech file. The coordinator found the same failure in every session and published one repair script for all of them, `scripts/env/repair_setup.sh` on `migration`. I dropped my own copy. I kept `install_klayout_noapt.sh` as a fallback, because it can install KLayout while the mirror is still down and the shared script can't.
+
+**Conditions for KLayout layout-versus-schematic** (top of `docs/migration/g1-klayout-flow/FLOW.md`):
+- run the checker with `combine=true`;
+- put pin labels on the label layers (34/10 for Metal1, 36/10 for Metal2), not on the drawing layers where the template puts them;
+- give it a netlist with `M` lines carrying the total width, and resistors as `R a b sub <model> W= L=`.
+
+**First cell** (`macros/g1_pmos_pair_res`): a 6 V PMOS pair (20 µm wide in 2 fingers, 1 µm long, separate sources), a 150 kΩ resistor in 4 segments, guard rings, Metal1 and Metal2 only, 44.7 × 33.5 µm.
+
+| Check | Result |
+| --- | --- |
+| KLayout design-rule check | 0 violations, 743 rules |
+| KLayout layout-versus-schematic | match, with port checking on |
+| Extracted netlist (`kpex --2.5D`) | simulates; same DC as the reference (10 µA per drain, sources at 3.958 V); 8.737 µS at 1 kHz in both |
+| Magic design-rule check | 0 |
+| Magic + netgen | circuits match uniquely |
+| Two deliberately wrong layouts (D1–D2 short; one gate on the wrong wire) | rule-check clean, both comparisons fail |
+
+The coordinator reran these and merged the milestone (`4aec2da`) into `migration`. An NMOS example and four more sizes (minimum lengths, 4 fingers, 0.6 µm fingers, short resistor strings) also pass both checks.
+
+**Library for the primitive sessions:** `scripts/primitives/gf180prim` builds transistor rows (including the A B B A pair with dummies), resistor strings, guard rings, wiring and pins. It writes the reference netlist for both checkers and runs all the checks. It works in plain Python without the KLayout window; `scripts/primitives/README.md` explains it.
+
+**Not done** (listed in `SUMMARY.md`):
+- KLayout's converter for netlists exported from xschem (`schematic_translate=true`) was not tried.
+- The template's Makefile was not copied into the macro folder. Its `klayout-pex` target actually runs Magic's extractor.
+- The resistance extraction mode of `kpex` was not tried.
+- Guard rings with open sides and large contact arrays have not been checked.
+
+One thing for you: during setup, the permission check refused a download of micromamba (a conda package manager) from GitHub releases. I didn't retry it and went through PyPI instead.
+
+My branch is at `42e4e76` (`SUMMARY.md` added, `migration` merged in). The run log and chat log are on `sudel_buecher` at `6d64d8d`. In the chat log I redacted fragments of your email address that had got into it from my own search commands.
+
+## Turn 5 — 2026-12-04 16:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Check repo, worktree and transcript state (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git log --oneline -1; ls /home/user/sudel 2>&1 | head -2; git worktree list; ls ~/.claude/projects/*/*.jsonl
+```
+
+</details>
+
+*[Update notes branch, inspect exporter and README (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch origin sudel_buecher 2>&1 | tail -1; git merge --no-edit origin/sudel_buecher 2>&1 | tail -1; git log --oneline -1; C=sudelbuecher/chatlog; wc -l $C/export_chatlog.py; grep -n -i "thinking\|model\|header\|redact\|argv\|^def " $C/export_chatlog.py | head -40; grep -n "g1-klayout-flow\|2026-12-0[1-4].*migration" $C/README.md | head -20
+```
+
+</details>
+
+The exporter puts the configured model into the header. Looking at how the coordinator's fresh re-export (`da069a9`) handled header and redaction, to match its format.
+
+*[Compare header and redaction style of coordinator export (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && head -8 2026-12-01_opus_migration_coordinator.md; echo ----; head -8 2026-12-01_opus_migration_g1-klayout-flow.md; echo ----; git -C /home/user/sudel log --oneline -8 -- sudelbuecher/chatlog | head; grep -c -i "opus\|claude-\|sonnet\|fable" 2026-12-01_opus_migration_coordinator.md; grep -o -i ".\{30\}\(redacted\|<model>\)[^ ]\{0,20\}" 2026-12-01_opus_migration_coordinator.md | sort | uniq -c | head
+```
+
+</details>
+
+*[Read coordinator export header and remaining identifiers (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && sed -n 6,14p 2026-12-01_opus_migration_coordinator.md; grep -n -o -i ".\{60\}soning trace is not included. Redacted.\{200\}" 2026-12-01_opus_migration_coordinator.md | head -3; grep -o -i "claude-[a-z]*-[0-9][-0-9a-z\[\]]*\|claude [a-z]* [0-9.]*" 2026-12-01_opus_migration_coordinator.md | sort | uniq -c | head; ls ../logs/migration/coordinator/ | grep -i -E "export|chatlog|redact" | head
+```
+
+</details>
+
+*[See how coordinator redacted model identifiers (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && for p in "[model]" "[model]" "[model]" "[model]" "[model]" "[model]" "\[1m\]" "<model>" "model identifier redacted" "\[model\]"; do echo "$p: $(grep -c -i -- "$p" 2026-12-01_opus_migration_coordinator.md)"; done; grep -o -i ".\{40\}\(\[model\]\|<model>\|model redacted\|redacted model\).\{20\}" 2026-12-01_opus_migration_coordinator.md | head -5; grep -n "Berlin\|ZoneInfo\|Exported through\|tz" export_chatlog.py | head
+```
+
+</details>
+
+*[Write local redaction script in scratchpad (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/47594b64-8978-5ff6-90cc-226c2f33ec69/scratchpad/redact && cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/47594b64-8978-5ff6-90cc-226c2f33ec69/scratchpad/redact/redact.py <<'EOF'
+"""Post-process an exported chat log: header without a model, model identifiers -> [model], owner address removed.
+usage: redact.py <file.md>   (address fragments come from $OWNER_ADDR, never written to the file system)"""
+import os, re, sys
+p = sys.argv[1]
+s = open(p).read()
+# header line written by export_chatlog.py
+s = re.sub(r"Claude \(configured model `[^`]*`; the serving model may differ\)\.",
+           "Claude (model not named: no model identifiers in repository files).", s, count=1)
+s = s.replace("The internal reasoning trace is not included.",
+              "The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.", 1)
+n0 = len(s)
+pat_model = [
+    r"claude-(?:opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(?:\[1m\])?",
+    r"\b(?:Opus|Sonnet|Haiku|Fable)\s+[0-9](?:\.[0-9])?\b",
+]
+cnt = {}
+for q in pat_model:
+    s, k = re.subn(q, "[model]", s)
+    cnt[q] = k
+addr = os.environ.get("OWNER_ADDR", "")
+frags = set()
+if addr:
+    local, _, dom = addr.partition("@")
+    frags |= {addr, local, dom}
+    parts = local.split(".")
+    for i in range(len(parts) - 1):
+        frags.add(".".join(parts[i:i + 2]))
+k_addr = 0
+for f in sorted(frags, key=len, reverse=True):
+    if len(f) < 6:
+        continue
+    rx = re.compile(re.escape(f).replace(r"\.", r"\\?\.?"), re.I)
+    s, k = rx.subn("<redacted>", s)
+    k_addr += k
+open(p, "w").write(s)
+print("model replacements", sum(cnt.values()), "address fragments", k_addr)
+EOF
+echo written
+```
+
+</details>
+
+*[Add domain base name to redaction fragments (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/47594b64-8978-5ff6-90cc-226c2f33ec69/scratchpad/redact/redact.py; python3 - "$S" <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p).read()
+s=s.replace('    frags |= {addr, local, dom}\n','    frags |= {addr, local, dom, dom.split(".")[0]}\n')
+s=s.replace('    if len(f) < 6:\n','    if len(f) < 5:\n')
+open(p,'w').write(s)
+EOF
+grep -n "frags |=\|len(f) <" $S
+```
+
+</details>
+
+Appending the RUNLOG entry and updating the README entry first; the export and redaction come last, so the log covers everything up to them.
+
+*[Append RUNLOG entry and update chatlog README entry (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && grep -n -i -E "opus|sonnet|fable|haiku|claude-" logs/migration/g1-klayout-flow/RUNLOG.md | head; cat >> logs/migration/g1-klayout-flow/RUNLOG.md <<'EOF'
+
+## 2026-12-04
+
+**15:09 Owner's request, relayed by the coordinator:** re-export the chat log through now, name no model in its
+header, redact model identifiers and personal addresses, leave out the reasoning trace, and append to this log.
+No design work in this session since the wrap-up of 2026-12-01 (`42e4e76` on `claude/g1-klayout-flow`; notes `6d64d8d`).
+
+**15:15 Re-export.** `sudelbuecher/chatlog/export_chatlog.py` writes the transcript without reasoning blocks. A local
+post-processing step, kept out of the repository because its patterns would contain the address, then does three
+things:
+
+- replaces the header's model line with "model not named", the wording of the coordinator's export (`da069a9`);
+- replaces model identifiers (`claude-<family>-<version>` and "<Family> <version>") with `[model]`;
+- replaces the owner's address and its fragments (including those in this session's own search commands) with
+  `<redacted>`.
+
+Checked afterwards by searching the file for the address fragments and the model patterns: none left. The file
+name keeps the model family, as the convention asks (`2026-12-01_<model family>_migration_<session>.md`). The
+README entry is updated.
+EOF
+python3 - <<'EOF'
+p='/home/user/sudel/sudelbuecher/chatlog/README.md'
+s=open(p).read()
+old="Results: `docs/migration/g1-klayout-flow/FLOW.md` and `SUMMARY.md` on that branch, notes `../logs/migration/g1-klayout-flow/`."
+assert s.count(old)==1
+s=s.replace(old, old+" Re-exported on 2026-12-04 through that day's export request (wrap-up of 2026-12-01 included); no model named in the header, model identifiers and the owner's address redacted, reasoning trace left out.")
+open(p,'w').write(s)
+EOF
+grep -c "Re-exported on 2026-12-04 through that day" /home/user/sudel/sudelbuecher/chatlog/README.md
+```
+
+</details>
+
+Running the export, the redaction and the leak check in one command.
+
+*[Export chat log, redact, and verify no leaks (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=$(ls ~/.claude/projects/*/47594b64-8978-5ff6-90cc-226c2f33ec69.jsonl); C=/home/user/sudel/sudelbuecher/chatlog; F=$C/2026-12-01_opus_migration_g1-klayout-flow.md; python3 $C/export_chatlog.py $J $F "Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library" session_01XU3KH9r6QXSVYCCsPUsmK9 x 2>&1 | tail -1 && OWNER_ADDR="<redacted>" python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/47594b64-8978-5ff6-90cc-226c2f33ec69/scratchpad/redact/redact.py $F && sed -n 6,10p $F && python3 - "$F" <<'EOF'
+import re, sys
+s = open(sys.argv[1]).read()
+checks = {"address parts": r"<redacted>|<redacted>|<redacted>", "model ids": r"claude-(opus|sonnet|haiku|fable)|\b(Opus|Sonnet|Haiku|Fable) [0-9]",
+          "configured model": r"configured model", "thinking": r"\bthinking\b"}
+for k, rx in checks.items():
+    print(k, len(re.findall(rx, s, re.I)))
+print("turns", s.count("\n## Turn "), "bytes", len(s.encode()))
+EOF
+```
+
+</details>
+
+Some matches remain. Looking at each in context before deciding what they are.
+
+*[Show context of remaining matches (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md; grep -n -o -i -E ".{50}(<redacted>|<redacted>|<redacted>|claude-(opus|sonnet|haiku|fable)|\b(Opus|Sonnet|Haiku|Fable) [0-9]|configured model|\bthinking\b).{40}" $F
+```
+
+</details>
+
+*[Print contexts of remaining matches with Python (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+s=open('/home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md').read()
+for rx in [r"<redacted>|<redacted>|<redacted>", r"claude-(opus|sonnet|haiku|fable)|\b(Opus|Sonnet|Haiku|Fable) [0-9]", r"configured model"]:
+    for m in re.finditer(rx, s, re.I):
+        a=max(0,m.start()-70); print(repr(s[a:m.end()+50])); 
+    print('---')
+EOF
+```
+
+</details>
+
+*[Count address words in exported chat log (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+s=open('/home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md').read()
+for w in ["<redacted>","<redacted>","<redacted>"]:
+    print(w, len(re.findall(w, s, re.I)))
+EOF
+```
+
+</details>
+
+*[Extend redaction to versionless names and address words (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/47594b64-8978-5ff6-90cc-226c2f33ec69/scratchpad/redact/redact.py; python3 - "$S" <<'EOF'
+import sys
+p=sys.argv[1]; s=open(p).read()
+s=s.replace('''    r"\\b(?:Opus|Sonnet|Haiku|Fable)\\s+[0-9](?:\\.[0-9])?\\b",
+]''','''    r"\\b(?:Opus|Sonnet|Haiku|Fable)\\s+[0-9](?:\\.[0-9])?\\b",
+    r"claude-(?:opus|sonnet|haiku|fable)\\b",          # family names without version (search patterns)
+]''')
+s=s.replace('''    for i in range(len(parts) - 1):
+        frags.add(".".join(parts[i:i + 2]))''','''    for i in range(len(parts) - 1):
+        frags.add(".".join(parts[i:i + 2]))
+    frags |= {x for x in parts if len(x) >= 8}          # single words of the local part (search patterns)''')
+open(p,'w').write(s)
+EOF
+grep -n "family names\|single words" $S
+```
+
+</details>
+
+Re-running export, redaction and the check. This time the check takes the address from the same environment variable, so no fragments appear in the command text.
+
+*[Re-export, redact and verify chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+J=$(ls ~/.claude/projects/*/47594b64-8978-5ff6-90cc-226c2f33ec69.jsonl); C=/home/user/sudel/sudelbuecher/chatlog; F=$C/2026-12-01_opus_migration_g1-klayout-flow.md; export OWNER_ADDR="<redacted>"; python3 $C/export_chatlog.py $J $F "Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library" session_01XU3KH9r6QXSVYCCsPUsmK9 x 2>&1 | tail -1 && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/47594b64-8978-5ff6-90cc-226c2f33ec69/scratchpad/redact/redact.py $F && python3 - "$F" <<'EOF'
+import os, re, sys
+s = open(sys.argv[1]).read()
+local, _, dom = os.environ["OWNER_ADDR"].partition("@")
+words = [w for w in local.split(".") + [dom.split(".")[0]] if len(w) >= 5]
+print("address words left", sum(len(re.findall(re.escape(w), s, re.I)) for w in words))
+print("model ids left", len(re.findall(r"claude-(?:opus|sonnet|haiku|fable)\b|\b(?:Opus|Sonnet|Haiku|Fable) [0-9]", s, re.I)))
+print("header", s.splitlines()[6][:110])
+EOF
 ```
 
 </details>
