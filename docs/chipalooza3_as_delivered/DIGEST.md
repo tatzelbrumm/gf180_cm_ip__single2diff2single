@@ -257,7 +257,7 @@ The bandgap core runs whenever the slot is enabled, because vcm = I_BG × R [P1]
 | Rule followed (section "Recommended operating conditions") | every latch defined; disabled state 0.01 µA | S7 |
 | `vdd_3v3` off, `vdd_5v0` on, steady state | `vdd_5v0` draws up to **4.12 mA** (63 µA to 4.1 mA at −40 °C) | S8 |
 | `vdd_3v3` removed while enabled | latches hold "on": `vdd_5v0` 124.8 µA, output pad stays enabled at vcm (1.103 V) | S7 |
-| `vdd_5v0` ramped with `vdd_3v3` off, `enable` high | split circuit: ends ≤ 56 nA, peak ≤ 82.6 µA (1 µs ramps) | S10 |
+| `vdd_5v0` ramped with `vdd_3v3` off, `enable` high | after the input-pad split, before the output-pad split: all 20 cases end off, end current ≤ 145.6 nA, peak ≤ 87.11 µA (1 µs ramps); no run on the delivered circuit | S10 |
 | Slot unpowered, ring up, output pad driven through 1 kΩ | pad current 0.00 µA, no back-powering (typical, 27 °C) | O5 |
 | Ring unpowered, pad driven through 1 kΩ | pad clamps at ≤ 0.76 V, up to 4.7 mA | OL §3 |
 | Output pad disabled, 5.5 V ring, pad pulled past a rail through 1 kΩ | **6.07 / 6.15 V** across the pad library's output devices (above the 6.0 V gate-node rating) | OL §3 |
@@ -325,7 +325,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Harness `config.txt` lines 169 / 170 still name the placeholders `gf180_cm_io__asig_in` / `_out`; they should
   become `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single`.
 
-**Gaps found while writing this data sheet:**
+**Gaps found while writing this data sheet** (being closed by the owner's order of 4 Dec, `docs/launch/V_gaps_TASK.md`; each result enters this data sheet when the coordinator accepts it):
 
 - The extracted input-pad deck uses the old INL and input-range definitions (u = ±0.5 V, vcm 1.2 V); the current
   definitions (u = ±0.35 V, vcm 1.12 V) were run on the schematic only.
@@ -334,6 +334,12 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - The output pad's transient, THD and slew numbers are from the unsplit circuit with linear Miller capacitors.
 - The latch-up script lists LU.7 at 2.9 % (below 3 %) for two n-wells while the summaries report "LU ok".
 - Whole-slot current after both splits: typical 3.3 V only.
+- The slot benches behind the reference, vcm and vref numbers tie the resistor corner to the MOS corner (60 runs); the
+  full joint corners were run only on the replica-bias deck with an ideal 5 µA.
+- The extracted reference numbers come from an earlier layout of the reference cells (block `s16_core`), not from
+  the delivered `slot_16`.
+- Round trip input pad → slot → output pad on the delivered circuit: typical 3.3 V only (gain 0.997001); the
+  round-trip deck ran before both splits.
 - No ESD simulation of the delivered pads.
 
 ## Files

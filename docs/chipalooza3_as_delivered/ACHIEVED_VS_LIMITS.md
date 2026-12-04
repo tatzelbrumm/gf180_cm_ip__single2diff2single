@@ -68,7 +68,9 @@ replaces 25 / 38 µA). The vcm and vref windows are the coordinator's interface 
 
 ## Disagreements between sources
 
-Where sources disagree, this book uses the newer accepted result on `migration`. The disagreements found:
+Where sources disagree, this book uses the newer accepted result on `migration`. The disagreements found are listed
+here. The ones with `docs/OPERATING_LIMITS.md` are resolved in that file (brought up to date on 2026-12-04, its
+section 7 lists each change with its source); the table keeps the older statement for the record.
 
 | Item | Older statement | Used here |
 |---|---|---|
