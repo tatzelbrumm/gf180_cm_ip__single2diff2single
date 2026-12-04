@@ -226,3 +226,36 @@ python3 scripts/l2_output_pad/pdk_cells_check.py macros/gf180mcu_IOPadDiff2Singl
         $OLDPWD/macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz gf180mcu_IOPadDiff2Single)
 python3 -I macros/gf180_cm_io/scripts/rail_groups.py macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz gf180mcu_IOPadDiff2Single
 ```
+
+## Task V: verification gaps of the output pad as delivered (4 Dec)
+
+Brief: `docs/launch/V_gaps_TASK.md` on `migration` @ bbf79174, row 3. Layout = the delivered package
+`tatzelbrumm/gf180_cm_slot16` `main` @ `914eea3` (the same bytes as `handoff/gf180_cm_slot16/` on `migration`): pad
+part `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` (md5 `220df963…`), `d2s_slot` cut from
+`final/gds/slot_16.gds` (md5 `05e0f3ab…`). Deck: `macros/gf180mcu_IOPadDiff2Single/verification/cace/` (README).
+
+**Representative subset, owner 4 Dec** ("Hold off on the full deck, choose representative subsets (a few dozen, not
+6000+)"): 62 cases per view, the same on schematic and rcx, each with its reason in `verification/cace/SUBSET.md`.
+The full-grid deck (6600 cases per view) is defined but was not run; of it only 62 of 270 rcxq tran cases exist
+(`results/rcxq_tran_partial/`, PARTIAL, all within the limits).
+
+**The transient numbers (tran, thd, enable) rest on the views `schq` / `rcxq`**: the Miller caps CMA / CMB as
+`cap_nmos_06v0_bq`, the PDK's `cap_nmos_06v0_b` written as its charge (same C(V), constants, corner factor). ngspice 47
+stalls on the PDK's capacitance-expression form in transients. Evidence: `results/qcap_check/` (small-signal C
+identical at -3 .. +6 V, moscap typical / ss / ff; a driven ramp within 0.083 %). Model for other decks:
+`verification/cace/models/cap_nmos_06v0_bq.spice`.
+
+| row | gap | view | cases | result | worst case (conditions) | where |
+| --- | --- | --- | ---: | --- | --- | --- |
+| 3 | extracted netlist of the delivered pad part + `d2s_slot` | rcx | - | done: full RC (sak-pex.sh -m 3) and C-coupled; joined as `d2s_sys`; the delivered bytes LVS-match the sheets; op point matches the schematic (pad 1.7502 / 1.7500 V). DVSS and VSS are one net in the full-RC netlist (Magic's resistance mode ignores ISOSUB; no deck measure affected) | - | `netlist/rcx/` (MANIFEST, CHECKS); `scripts/l2_output_pad/rcx_delivered.py` |
+| 3 | load stability (ac_load 10 / 50 / 100 / 300 pF, ac_1nF 1 nF; 1 kOhm and open) | schematic | 30 | pass | 300 pF open: peaking 3.76 dB, PM 37.8 deg (ss / ff R / 125 C / 3.0 V); 1 nF open: PM 21.5 deg, peaking 8.54 dB (no SPEC limit) | `results/design_sub_ac/LOAD_TABLE.md` |
+| 3 | load stability | rcx | 30 | **1 FAIL (known deviation, owner 4 Dec)** | ac_load Peak_dB 4.041 dB > 4 dB at 300 pF open, ss / ff R / 125 C / 3.0 V (PM 36.6 deg); limit unchanged, `LIMIT_CHANGES.md` (migration 5e742513). 1 nF open: PM 20.8 deg, 8.84 dB | `results/rcx_sub_ac/LOAD_TABLE.md` |
+| 3 | ac_params (PM, PSRR, CMRR, Zout) | schematic / rcx | 4 / 4 | pass / pass | Zout_1k 9.51 / 9.71 Ohm (limit 10) at ff / ss R / 125 C / 5.5 V; PM_eq 70.4 / 70.3 deg at ss / ff R / 125 C / 3.0 V | `results/{design,rcx}_sub_ac/` |
+| 3 | transient: slew, overshoot, settling (real Miller caps) | schematic / rcx | 5 / 5 | pass / pass | SR 1.739 / 1.575 V/us (ss / 27->-40 C / 3.0 V, 10 pF); ts_rise 0.800 / 0.877 us (ss / 125 C / 3.0 V, 300 pF); overshoot 0.14 % | `results/{schq,rcxq}_sub_tr/` |
+| 3 | THD (1.5 V, 10 kHz, 1 kOhm and 100 pF) | schematic / rcx | 3 / 3 | pass / pass | -56.3 / -56.2 dB (ff / ss R / 125 C / 5.0 V; limit -35 dB) | same |
+| 3 | enable (real Miller caps) | schematic / rcx | 3 / 3 | pass / pass | t_on 1.35 / 1.66 us (ff / 125 C / 5.5 V); glitch_min -181 / -205 mV (ss / -40 C / 3.0 V, the case that stalled with the PDK caps) | same |
+| 3 | rest of the pad deck: dc, iref, noise, drive, pd, range | schematic / rcx | 17 / 17 | pass / pass | drive_5v0 Vout_min 1.350 / 1.353 V (limit 1.364) at ff / 125 C; IqP 135.7 .. 251.3 uA; pad leakage 19.5 nA (ff / 125 C / 5.5 V) | `results/{design,rcx}_sub_static/` |
+
+Not in the subset: `mm_params`, `fault_params`, `track_*` (schematic results on the acceptance deck). Every case,
+schematic vs rcx: `verification/cace/results/SUBSET_RESULTS.md` (492 measure values, 1 outside the limits).
+Rerun: `bash scripts/l2_output_pad/run_v_subset.sh` then `python3 scripts/l2_output_pad/v_subset_summary.py`.
