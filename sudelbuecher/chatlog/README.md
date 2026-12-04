@@ -75,7 +75,16 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 : Migration session `g1-pad-devices` (branch `claude/g1-pad-devices`): the gutted slot 16 pads as schematic devices (`macros/gf180_cm_io`), Magic/netgen LVS of both pads, replica legs in the output pad, room-and-layers map, harness views. The first message, shown as "User", is the session's seed prompt from the coordinating session; the coordinator's later messages arrived as notifications and are summarized in the replies. Later work, on the coordinator's requests: the moved resistor-and-diode variant (`cdm_right`, cells renamed `_cdmr`), rail straps, wide pads, the stock `asig_5p0` protection analysis, the latch-up rules of the pad devices, the removal of orphaned 36/10 pin boxes and the regenerated harness views. Exported through 4 Dec 2026; the header names no model, model identifiers and personal addresses are redacted, the reasoning trace is not included. Run log: `../logs/migration/g1-pad-devices/RUNLOG.md`.
 
 [2026-12-01_opus_migration_l1-nmos-arrays.md](2026-12-01_opus_migration_l1-nmos-arrays.md)
-: Migration session `l1-nmos-arrays` (branch `claude/l1-nmos-arrays`): NMOS matching primitives for the slot (Oguey-Aebischer pair and triode pair, small core NMOS, tree, replica rows, fold replicas, switches) and the output pad (tree, fold sinks and cascodes), generator `scripts/primitives/nmos/`, checked with the PDK KLayout DRC/LVS decks, Magic DRC and netgen after the container repair; Python ports of DRC/LVS from before the repair. The first message, shown as "User", is the session's seed prompt from the coordinating session. Results `docs/migration/l1-nmos-arrays/SUMMARY.md` on that branch, run log `../logs/migration/l1-nmos-arrays/RUNLOG.md`.
+: Migration session `l1-nmos-arrays` (branch `claude/l1-nmos-arrays`), 2026-12-01 to 2026-12-04.
+  - NMOS matching primitives for the slot and both pads: generator `scripts/primitives/nmos/`, checked with the PDK
+    KLayout DRC / LVS decks, Magic DRC and netgen; Python ports of DRC / LVS from before the container repair.
+  - Owner re-layout (2026-12-02 / 03): gates connected by abutment (one poly line through the islands), compact
+    forms with shared centre buses, BNC out of `nfold_rb_slot`, one-row guard rings with latch-up checks (LU.3 /
+    LU.7), P+ tap strips in the sink cells, merged S/D channels, new `nmirror_tree_rb`.
+  - The first message, shown as "User", is the session's seed prompt from the coordinating session.
+  - The header names no model; model identifiers are redacted.
+  - Results: `docs/migration/l1-nmos-arrays/SUMMARY.md` on that branch. Run log:
+    `../logs/migration/l1-nmos-arrays/RUNLOG.md`.
 
 [2026-12-01_opus_migration_g2-slot.md](2026-12-01_opus_migration_g2-slot.md)
 : Migration session `g2-slot` (branch `claude/g2-slot`): slot 16 circuits at schematic level: slot-pad interface, Oguey-Aebischer and bandgap references in 6 V devices, distribution with reference selection, replica bias (vcm, vref), control with harness stand-ins, slot_16 top with behavioural pads; corners, tracking, Monte Carlo, first criteria. The first message, shown as "User", is the session seed from the coordinating session. Results `docs/migration/g2-slot/SUMMARY.md` on that branch, run log `../logs/migration/g2-slot/RUNLOG.md`.
