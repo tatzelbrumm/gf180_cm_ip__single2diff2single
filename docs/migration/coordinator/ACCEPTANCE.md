@@ -1302,3 +1302,12 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   - HBM at typical: within every rating on both pads and both views. CDM: the RC-triggered clamp is too slow for
     1 ns; DVDD-DVSS reaches the models' junction breakdown (10-13 V).
 - Not shown: output pad CDM (no case completed), snapback, thermal failure, oxide breakdown (model limits, section 4).
+
+## d-docs 47e92b16 (text c4c13722): documentation set with task V results through row 8 (accepted 4 Dec 18:10 UTC)
+
+- `docs/chipalooza3_as_delivered/`: data sheet (13 pages), data book (80), digests 2 / 3 / 5-page (2 / 3 / 4 pages),
+  vector schematic renders, typical curves; ESD (row 8) added as source E1.
+- Rebuild from a clean detached worktree of 47e92b16: `python3 docs/chipalooza3_as_delivered/book/build_book.py`
+  (needs weasyprint): 0 problems, digests checked against DIGEST.md, page limits met; `pdftotext` of all five PDFs
+  identical to the committed ones except the embedded source commit reference.
+- Shows the open fails as fails: output CM error 41.5-89 mV (owner's decision pending), ESD worst corner and CDM.
