@@ -3,7 +3,7 @@
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
 `scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), the two pads' slot parts s2d_slot
 (l2-input-pad e28c3c62) and d2s_slot (l2-output-pad 16c69ca0, option (c), 155 x 135 at (4.2, 2)), and the slot cells
-(`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against the slot_16 sheet at 5a268019 (migration; g2-slot's
+(`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against the slot_16 sheet at f1699549 (migration; g2-slot's
 XS2D and XD2S, the l2s_rbus dummies). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`. Pre-checks of d2s_slot:
 `p3d2s.py` (cell) and `p3d2s.py --plan` (everything up to routing), both PASS.
 
@@ -28,7 +28,7 @@ y 14 keeps the routing in a corridor along the bottom edge. Pad pins: Metal2 stu
 seven core-edge pins (`p3_pad0`, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane) and over the output
 pad's seven (`p3_pad1`, abutting d2s_slot's west pins en_hvd vfb vabp a vcn2 b vabn, slot y 136.355 .. 106.355,
 named by the sheet nets s16_an_1_*); the east harness pins (0.58 um apart) through a staggered fan-in
-(`p3_fane`). Routing metal: Metal1 150 um2, Metal2 6690 um2, Metal3 199 um2.
+(`p3_fane`). Routing metal: Metal1 153 um2, Metal2 6683 um2, Metal3 201 um2.
 
 Supplies: every supply port of a block is routed (as its own net, e.g. `vdd_5v0~XR`) to a tap beside it (Metal3 pad,
 four Via3, Metal4 pad); Metal4 drops (1 um) join the taps to Metal5 trunks along the top edge (vss_5v0 y 391 .. 399,
@@ -57,6 +57,16 @@ Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification
 - chip-level probe, the strips inserted into a copy of slot_16: KLayout LVS match; the labels' metal nets
   unchanged; the strips' nets carry no slot label; input pad: 7 labels on 7 nets; output pad: 7 labels on 7 nets
 
+### The pads' Metal1 rails
+
+Both pads carry a Metal1 rail along their core edge (cell `3LM_METAL_RAIL`, pad x -0.16 .. 75.16) that ends at slot
+x 0.025 (input pad: slot y 257.195 .. 332.515; output pad: 87.195 .. 162.515). Harness run 11's full-chip DRC found a
+slot Metal1 jumper at x 0.15 (router column x 0.35) 0.125 um from the input pad's rail (M1.2a, 0.23 um). The router
+now treats both rails as fixed Metal1 (`RAILS` in `KEEPOUT`), so slot Metal1 stays at x >= 0.255 along them; `rail_check`
+(slot Metal1 AND the rails grown by 0.23 um, and the rails' separation check against the slot Metal1):
+clean; negative test (a Metal1 box at x 0.15 added to a copy)
+fails as expected.
+
 ## Checks
 
 | check | result |
@@ -66,6 +76,7 @@ Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification
 | ports (each reference port a layout pin) | ok (41 ports; joined pins vss_3v3,vss_5v0) |
 | negative LVS (MPDV W doubled in the reference) | fails as expected |
 | Magic DRC / netgen | 0 / match |
+| pads' Metal1 rails: slot Metal1 within 0.23 um; negative test | none; fails as expected |
 | harness strips: slot Metal3 / Via2 within 0.28 um; probe with the strips inserted | none; ok |
 | pad stubs over the pad pins (x 0 .. 0.24, whole height): input pad; output pad | outn ok, outp ok, vref ok, vbp ok, vcm ok, x ok, y ok; en_hvd ok, vfb ok, vabp ok, a ok, vcn2 ok, b ok, vabn ok |
 
@@ -207,7 +218,7 @@ Latch-up (`lu_check.py --per-well`, whole slot):
 
 ## Free area
 
-Every shape on every layer grown by 1 um: 129063 um2 used, 396841 um2 free
+Every shape on every layer grown by 1 um: 128979 um2 used, 396925 um2 free
 (75.5 %). Largest free rectangles (disjoint):
 
 | # | from, to (um) | size (um) | area (um2) |
@@ -229,7 +240,7 @@ The slot frame (wrapper pins) is read from tatzelbrumm/gf180_cm_slot16 @ 0033b25
     export SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds
     python3 scripts/l2_slot/p3prims.py fetch
     python3 scripts/l2_slot/p3d2s.py --plan <sheets> scripts/l2_slot/.cache/p3/d2s_slot.gds scripts/l2_slot/.cache/p3/d2s_slot.net
-    python3 scripts/l2_slot/p3slotroute.py <sheets: checkout of migration 5a268019> route
+    python3 scripts/l2_slot/p3slotroute.py <sheets: checkout of migration f1699549> route
     python3 scripts/l2_slot/p3slotroute.py <same> supplies
     python3 scripts/l2_slot/p3slotroute.py <same> check
     python3 scripts/l2_slot/p3slotroute.py <same> report

@@ -338,3 +338,87 @@ mandatory. Resolve the name discrepancy as you see fit."** Resolved in CLAUDE.md
 top cell `slot_16`) is the tapeout deliverable, authoritative in `tatzelbrumm/gf180_cm_slot16` `final/gds/` (the owner
 pushes there; agents do not); `gf180_cm_ip__single2diff2single` stays the repository name and the schematic / testbench
 top (Makefile `TOP`, submission.yaml), not a layout deliverable.
+
+## Decision point 3 Dec 18:00 UTC — exists / missing (branch `migration` @ 90c87aea, written 17:20)
+
+Deliverable (CLAUDE.md section 1): `slot_16.gds`, top cell `slot_16`, plus the two pad views, in
+`handoff/gf180_cm_slot16/` (h-harness 3a78851c, accepted). The owner pushes it to `tatzelbrumm/gf180_cm_slot16`.
+
+| Part | Schematic | Deck / benches | Layout | In the package |
+| --- | --- | --- | --- | --- |
+| Input pad part `gf180mcu_IOPadSingle2Diff` (75 x 350) | exists | extracted pad + s2d_slot 76 / 7 / 0 (known: INL, input range, offset MC) | exists: DRC 0 (fill / density only), LVS match | yes; view LVS match, no property errors |
+| `s2d_slot` (in the slot) | exists | in the decks above | exists: DRC 0, LVS match | inside slot_16 |
+| Output pad part `gf180mcu_IOPadDiff2Single` (75 x 350, option (c), XPS 40u nf 5) | exists | d2s_sys 98 / 1 / 0 (known: offset) | exists: DRC pad DCF.1a / PL.8 only, LVS match | yes; view LVS match, no property errors |
+| `d2s_slot` (155 x 135, in the slot) | exists | in d2s_sys | exists: DRC fill / density only, LVS match | inside slot_16 |
+| Slot `slot_16` (1274.27 x 412.71) | exists (g2-slot, sheets 0 mismatches, split proofs PASS) | slot_modes 14 / 14, crit3 76, devv 644 devices worst 5.50 V | exists: KLayout DRC 0, LVS match (41 ports), Magic DRC 0, LU ok; md5 e6867f65 | yes, byte copy |
+
+Harness test build, run 11 (h-harness; Tim's `main` fd1c3ba, scratch clone, nothing pushed; evidence `sudel_buecher`
+`sudelbuecher/logs/migration/h-harness/outputs/run11_fd1c3ba/`):
+- both pads at standard 75 um positions (pitch 170 um), no absorb; gds-prefill / gds-final rc 0;
+- slot_16 and both pads XOR 0 in the final chip GDS; 14 / 14 pad pins reach slot metal; no shared nets; frame strips clear;
+- extract-top rc 0 (scratch workaround: Magic `locking disable`);
+- pad rails: DVDD / DVSS / VDD / VSS of both pads are four separate Metal5 polygons continuous into the neighbours;
+  the extracted pad subcircuits lack a DVDD port: extraction effect of `setup_custom.sh`'s flattened views with LEF pins
+  as labels, GDS untouched;
+- bond pads: extracted nets `s16_an[0]` / `s16_an[1]` at the right pads;
+- lvs-top: Tim's scripts at fd1c3ba do not run (defect list below). With the fork's LVS fixes (scratch only): "netlists do
+  not match"; our two pads not comparable (no reference instance, defect 6), slot_16 abstract by design, housekeeping
+  match. Our pads' insides are covered by the view LVS and the l2 sessions' LVS, not by the chip LVS;
+- lvs-padframe (fork LVS fixes, scratch only): "netlists do not match", 244 / 284 vs 187 / 250, the same picture as
+  lvs-top (our pads layout-only, Split200 reference-only, PDK pad pins from the PDK netlist instead of Tim's);
+- drc-final: Tim's script looks for top cell `gf180mcu_ocd_chipalooza_final` (defect 8, rc 0 again); rerun by hand with
+  the top cell `gf180mcu_ocd_chipalooza` (scratch only), overnight, about 4.5 h.
+
+Observations from run 11 in Tim's fd1c3ba (file / line in `RUN11_RESULTS_LVS.md`). Wording corrected 19:20 UTC: Tim's
+full-chip and pad-ring LVS scripts are unchanged since his IHP translation b8d5ede (his own committed
+`validate/comp_gf180mcu_ocd_chipalooza.out` of 11 Oct also ends "Netlists do not match"); the LVS he maintains is
+`run_lvs_chipalooza_frame.sh` (PDK pad netlist, SRAM spice; frame LVS clean per 20cfe39). So most items are unfinished
+top-level LVS, not bugs in a finished flow; not a list to send Tim. Checked by the coordinator in fd1c3ba: 1, 2, 3, 4, 5,
+8, and 6 (19:20): `scripts/parse_config.py` (`make config`) handles only pad types `gf180mcu_ocd_io__in*`, `__asig_5p0`,
+`__bi_*` in the SIGNALS branch (else "Bad pad type", placeholder kept, lines 241-242), and writes `.PAD(signal_name)` at
+line 201 before `signal_name` is set for that pad (line 203), so a custom pad gets the previous pad's name. Reference
+verilog only; the GDS is unaffected. It applies to any custom pad, Tim's placeholders `gf180_cm_io__asig_in` / `_out` too. Worth raising with Tim: only the
+`config.txt` lines below and how custom pads enter the top-level LVS (item 6, once verified).
+1. `netlist/schematic/gf180mcu_ocd_io.spice` read by the LVS scripts, never in the repository;
+2. SRAM read from `libs.ref/gf180mcu_ocd_ip_sram/cdl/`, which the PDK (open_pdks e7a6777) does not ship;
+3. padframe verilog with IHP pin names iovdd / iovss (448 errors);
+4. flatten of the IHP cell `gf180mcu_SecondaryProtection`: netgen aborts;
+5. the LVS scripts end `exit 0` after netgen failures;
+6. custom pad instances in `verilog/gl/gf180mcu_padframe.v` 1024-1043: placeholders `PAD_16_*_SIGNALS` unexpanded,
+   `.PAD()` shifted by one pad (reference only; the layout is right);
+7. `gf180mcu_ocd_Split200` x2 in the reference (IHP leftover).
+8. `validate/run_klayout_drc_final.sh`: top cell `${PROJECT}` = `gf180mcu_ocd_chipalooza_final` not in the filled GDS (named
+   `gf180mcu_ocd_chipalooza`): KLayout stops, rc 0.
+Also needed in Tim's `config.txt` lines 169 / 170: `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single` for
+`s16_an[0]` / `s16_an[1]` (today the placeholders `gf180_cm_io__asig_in` / `_out`).
+
+Critical path to the review (~4 Dec 18:20 UTC): the package is complete. Remaining: owner push to gf180_cm_slot16;
+lvs-padframe and drc-final results (overnight). The fallback cut-off (4 Dec 08:00, old 155 um snapshot) is no longer
+needed.
+
+Known deviations (owner-accepted): input and output offset MC beyond +-20 mV; input INL up to 4.31 mV (3.0 V, -40 C) and
+the input range; power sequencing rule (enable 0, vdd_3v3 before vdd_5v0 on, reverse off).
+
+Open for the owner:
+- [O] firmware: 0x51 written in two steps (bit 2, then bit 1); off in reverse before changing 0x50 (OPERATING_LIMITS 1.1);
+- after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch keeps the output pad enabled (I5 124.8 uA, pad at vcm);
+  excluded by the sequencing rule;
+- [P] vdd_3v3 disabled current, 5 V control current, disabled-pad overvoltage;
+- Magic CO.4 (PDK diode PCell) / CO.1 (pmos_d2s_loads), pre-existing, KLayout DRC clean;
+- after the review: merge l2-output-pad 7d37b47f (deterministic GDS, XOR 0); s2d_en keeper XKP1 / XKP2 junction areas
+  (simulation only); custom pad LEF rail pins (extraction in Tim's flow only).
+
+**2026-12-03 ~19:50 UTC. `tatzelbrumm/gf180_cm_slot16` `main` updated** (owner: push, fast-forward): `0033b25..3c0aabb`, content =
+`handoff/gf180_cm_slot16/` of `migration` @ 4a8d07b9 (slot_16.gds md5 e6867f65, pads `gf180mcu_IOPadSingle2Diff` /
+`gf180mcu_IOPadDiff2Single` 75 x 350 um, placeholder pads removed, LICENSE unchanged). Harness run artifacts on the fork:
+`chipalooza_artifacts_run10` e7c44a4, `chipalooza_artifacts_run11` 782e564; runs 7 / 8 supplements, run 9 and the early
+test builds follow. Run 11 drc-final was killed by a container restart (19:35) and is rerunning.
+
+**2026-12-04 03:05 UTC. Run 11 drc-final done** (h-harness; scratch only, top-cell name corrected, 19 deck groups after four
+container restarts, all groups rc 0; fork `chipalooza_artifacts_run11` 8b3aabb, `RUN11_RESULTS_DRC.md`): 7690 items in 29 rules,
+7297 design-rule items, almost all in other slots' cells (AH_*, ES_*), 228 in Tim's padframe; fill / density 393 (DPF.1,
+DCF.4, DPF.4), none in slot 16 or our pads; density checks clean. **Inside slot 16 and our pads: one real finding, M1.2a**
+(Metal1 space 0.125 um, min 0.23): slot_16 Metal1 at slot x 0.15..0.55, y 280.85..288.25 against the input pad's core-edge
+Metal1 rail (`3LM_METAL_RAIL`, ends at slot x 0.025). Confirmed by the coordinator in slot_16.gds e6867f65 and the pad GDS;
+the output pad's span is clean. Visible only in the assembled chip. Fix in the slot (l2-slot, due 10:00): Metal1 keepout
+x < 0.255 along both pad spans, plus a check. Then package rebuild, interface DRC, push to gf180_cm_slot16.

@@ -1,6 +1,6 @@
 {
  "block": "slot_16",
- "sheets_commit": "5a268019",
+ "sheets_commit": "f1699549",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/slot_16/verification/layout/drc/slot_16.klayout.drc/slot_16.lyrdb",
@@ -85,6 +85,38 @@
     }
    },
    "ok": true
+  }
+ },
+ "pad_rails": {
+  "rails": {
+   "s16_an[0]": [
+    -1.0,
+    257.195,
+    0.025,
+    332.515
+   ],
+   "s16_an[1]": [
+    -1.0,
+    87.195,
+    0.025,
+    162.515
+   ]
+  },
+  "m1_space": 0.23,
+  "check": {
+   "within": [],
+   "m1_2a": [],
+   "ok": true
+  },
+  "negative_fails": true,
+  "negative": {
+   "within": [
+    "(0.15,300;0.255,301)"
+   ],
+   "m1_2a": [
+    "(0.025,301.193;0.025,299.807)/(0.15,300;0.15,301)"
+   ],
+   "ok": false
   }
  },
  "primitives": {
