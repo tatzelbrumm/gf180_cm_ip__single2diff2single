@@ -1413,3 +1413,9 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   against 0.64), no peaking.
 - Revised finding: every subset case has a working operating point under one of the two solver settings; the
   zero-current state is a DC solution the solver can land on, so start-up still needs a power-up transient (open).
+
+## d-docs 1d80ccf6 (text d99e4e83): round trip rcx, all nine gap rows closed (accepted 4 Dec 20:30 UTC)
+
+- Round trip on both views of the 24-case subset; the gap lists say the nine rows of 4 Dec are closed and state
+  what remains of each; a stray "no" in the digests' not-done line fixed. Rebuild from a clean detached worktree:
+  0 problems, 81 / 15 / 2 / 3 / 5 pages; `pdftotext` identical except the commit reference and one blank line.

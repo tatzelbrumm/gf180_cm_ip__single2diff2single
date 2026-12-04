@@ -526,3 +526,9 @@ Whole slot, disabled, same corner: 66 nA (g2-slot e37ccae3).
 41.5..89.0 mV against +-30 mV on the extracted slot; vdd_5v0 IR drop). Known deviation in `LIMIT_CHANGES.md`; the
 route widening is item 1 of `TODO.md`. The INL at ss MOS / ff R / -40 C / 3.0 V (2.12 / 2.23 mV) was already inside the
 owner's 3 Dec 12:15 known input-window limit (addendum 12:35), so no new decision was needed for it.
+
+**4 Dec 20:30 UTC: task V closed.** All nine gap rows are accepted and merged; the documentation set (d-docs 1d80ccf6)
+states the results and what remains. Open for the owner: the round-trip input window (SPEC's fixed 0..1.0 V / proposed
+0..1.515 V against the slot's vref 0.47..0.78 V; every round-trip fail is this window) and a power-up transient for the
+slot reference's zero-current state. Proposal pending: remove the UTF-8 BOM from `schematic/xschem/xschemrc` and
+`testbenches/xschem/xschemrc` (xschem stops on it). After the review: `TODO.md`.
