@@ -20,3 +20,8 @@ Items the owner put on the list, to do if the design review (4 Dec 2026, ~19:00 
 | Item | State | Owner's words |
 | --- | --- | --- |
 | `l2s_su_bg` (bandgap start-up switch, MS1A / MS1B, W 0.36 L 30) relaid like `l2s_su_oa`: one 30 um gate, 34.42 x 6.92 um (was 67.30 x 6.58); DRC / LVS / Magic / netgen clean, LU.7 32.7 % | ready on `claude/l1-pmos-arrays` @ 6a3a2a6d (`macros/l1_pmos_primitives/layout/l2s_su_bg.{gds,json}`); not taken over by l2-slot, slot and package unchanged | 4 Dec ~21:35 UTC (to l1-pmos-arrays): "Much better. Don't trigger a re-layout quite yet." |
+
+**Owner's bottom-up layout review (4 Dec evening, via l1-pmos-arrays):** the owner reviews the layout from the l1
+primitives up; the l1 sessions change their primitives on the owner's word, on their own branches, without detailed
+reports, and the l2 sessions do not act on them now. Before any later re-layout of a block that uses l1 primitives, ask
+the l1 layout sessions (PMOS: l1-pmos-arrays; NMOS: l1-nmos-arrays; passives: l1-passives) for the current state first.
