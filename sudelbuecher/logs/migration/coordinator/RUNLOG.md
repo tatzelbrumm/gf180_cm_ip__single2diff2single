@@ -490,3 +490,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Owner: "merge it now, and have h-harness fix the provenance".
 - 14:48 clean rebuild of 7d37b47f byte-identical (git status empty). Merged 14768991, record c6f787c3. l2-output-pad told.
 - h-harness asked to regenerate the pad views from committed sources, record repo @ commit + path + command for every package file, write a reproduce command, recheck (slot md5 05e0f3ab, view LVS, interface DRC) and report. Then: accept and push to gf180_cm_slot16 main.
+
+## 4 Dec 15:25 UTC: d-docs report 3
+
+- claude/d-docs 911a6d05, PDFs built from 2d38234e: typical curves (reference currents, vcm / vref vs temperature) from `pix/make_plots.py`; data sheet 10 pp, data book 58 pp. Both sent to the owner.
+- d-docs correction: the g2-slot benches (`docs/migration/g2-slot/results/dist_corners_*.txt`, `rb_corners_oa.txt`) tie the resistor corner to the MOS corner (60 cases), not full MOS x resistor joint corners. Text now says "slot corners". Only the CACE pad_ref_rb deck (ideal 5 uA) is a full joint-corner run of the replica. Added to the owner's gap list.
+- Not done: pad typical curves, schematic renders. d-docs idle.
