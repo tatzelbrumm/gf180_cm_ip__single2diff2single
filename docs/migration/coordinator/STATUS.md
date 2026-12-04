@@ -479,3 +479,10 @@ Open for the owner (unchanged):
 
 After the review: merge l2-output-pad 7d37b47f; act on the owner's review findings. The coordinator's two-hourly check-in
 is disabled at its first firing after 12:00 if nothing is open by then.
+
+## 4 Dec 15:40 UTC — gap closure started
+
+Owner, 4 Dec: bring `docs/OPERATING_LIMITS.md` up to date; make the pad curves and schematic renders; "close the
+verification gaps. All of them. With CACE testbench schematics." Brief: `docs/launch/V_gaps_TASK.md` (nine rows,
+sessions l2-input-pad, l2-output-pad, l2-slot, g2-slot, g1-test-decks, g1-pad-devices, h-harness; d-docs for the
+documents). Still open for the owner: the enable-control limit (1.16 uA against 240 nA, 2 uA proposed).
