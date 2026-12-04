@@ -1334,3 +1334,23 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Supersedes 4d21065b: same content, the output CM error now cites `migration` (05818e2d); no reference to the session
   branch remains. Rebuild: 0 problems, 80 / 13 / 2 / 3 / 4 pages; `pdftotext` identical except the commit reference and
   the extraction order of three lines of one figure caption in the data book (same text).
+
+## h-harness 7da45f30: task V row 9, harness run 12 and top-level LVS (accepted in part, 4 Dec 18:30 UTC)
+
+- Records `docs/migration/h-harness/run12/`, `region_lvs/`, `view_lvs_recheck_914eea3/`. Run 12: Tim's main 76eea2f with
+  the delivered package (gf180_cm_slot16 914eea3), workarounds as run 11 (scratch only). Artifacts: fork branch
+  `chipalooza_artifacts_run12` @ 9a28a3f (pushed by the coordinator from the bundle on sudel_buecher 5f6c9632, part
+  checksums and `git bundle verify` OK).
+- Checked by the coordinator (the full harness run was not rerun; it takes hours):
+  - region LVS rerun on the delivered files (`scripts/harness/region_lvs.sh`, 1 min 51 s): PASS, circuits match uniquely,
+    d_sab/s_sab exchange exact, orientation check 40 / 40.
+  - `slot_16` in the run's final chip GDS (`gds/gf180mcu_ocd_chipalooza_final.gds.gz` of the artifact branch), placed
+    at r0 (375.76, 1755.65): XOR 0 on every layer against the delivered `slot_16.gds` (md5 05e0f3ab...).
+- Reported, not rerun: gds-final / extract-top / extract-padframe rc 0; projects rc 2 from Tim's config (s8 URL typo,
+  slots 5 / 13 without GDS); pads XOR 0 at r270 (26, 2088) / (26, 1918); drc-final 17 of 19 deck groups, nothing in slot
+  16's or the pads' boxes, M1.2a now 0 (2486 items elsewhere in 10 rules).
+- Top-level LVS: Tim's flow stops (missing gf180mcu_ocd_io.spice; IHP leftover class gf180mcu_SecondaryProtection; SRAM
+  cdl). With the fork fixes the chip does not match (720 / 1892 vs 663 / 1987, as run 11; harness blocks). Slot 16's
+  pads cannot be compared at chip level without fixes in Tim's flow: parse_config.py custom-pad signals and power
+  names, a slot wrapper / abstract that exports the 14 core-edge nets, LVS reading the custom pads' spice.
+- Open: drc-final via4 and the density / FEOL decks (expected 19:00-19:30 UTC).
