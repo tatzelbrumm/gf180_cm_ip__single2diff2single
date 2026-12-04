@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`.
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 18:24; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 18:50; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -11136,12 +11136,169 @@ cd /home/user/sudel/sudelbuecher/chatlog && grep -n "Exported through\|CHATLOG_U
 
 Writing the run log entry and re-exporting the chat log on `sudel_buecher`.
 
-*[Export the chat log again and compare the earlier part (in the cloud container).]*
+*[Export the chat log again and compare the earlier part (in the cloud container; 16 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 cd /home/user/sudel/sudelbuecher/chatlog && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/chat && J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl && T=$(sed -n 's/^# //p' 2026-12-01_opus_migration_g1-pad-devices.md | head -1) && echo "title: $T" && python3 -I export_chatlog.py "$J" "$S/raw2.md" "$T" session_01XU3KH5fDwG165z1ik4FxNH [model] && python3 -I "$S/redact.py" "$S/raw2.md" "$S/red2.md" && n=$(grep -n "^## Turn 27 " "$S/red2.md" | cut -d: -f1) && echo "turn27 at $n" && diff <(sed -n "13,$((n-1))p" "$S/red2.md") <(sed -n "13,$((n-1))p" 2026-12-01_opus_migration_g1-pad-devices.md) | head -20; diff <(sed -n 1,12p "$S/red2.md") <(sed -n 1,12p 2026-12-01_opus_migration_g1-pad-devices.md); grep -n "^## Turn" "$S/red2.md" | tail -4; wc -l "$S/red2.md" 2026-12-01_opus_migration_g1-pad-devices.md
+```
+
+</details>
+
+*[Look at the head of each new turn in the export (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/chat; awk '/^## Turn (2[7-9]|3[0-9]|4[01]) /{p=1;c=0} p&&c<5{print;c++} /^## Turn/{if($3+0<27)p=0}' "$S/red2.md" | cut -c1-220; grep -n "@\|[model" "$S/red2.md" | sed -n '1,0p'; grep -c "\[model" "$S/red2.md"
+```
+
+</details>
+
+*[Check the export for leftover model names and look at turn 30 (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/chat; grep -n -i -E "[model]|[model]|[model]|[model]|claude-[a-z]+-[0-9]" "$S/red2.md" | grep -v "2026-12-01_[a-z]*_migration_" | head -5; echo "---"; sed -n '/^## Turn 30 /,/^## Turn 31 /p' "$S/red2.md" | head -30 | cut -c1-200
+```
+
+</details>
+
+Export clean. Now the RUNLOG entry, the README entry, and the push.
+
+*[Write the run log entry, update the chat log, commit and push the notes (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad && O=logs/migration/g1-pad-devices/outputs/esd_v8 && mkdir -p "$O" && cp "$S/esd/run1/summary.txt" "$O/run_summary.txt" && cp "$S/esd/run1/watchdog.txt" "$O/watchdog.txt" && for p in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do cp /home/user/gf180_cm_ip__single2diff2single/macros/$p/verification/cace/results/${p}_esd/summary.md "$O/${p}_esd_summary.md"; done && cp "$S/chat/red2.md" chatlog/2026-12-01_opus_migration_g1-pad-devices.md && python3 -I - <<'EOF'
+p = "logs/migration/g1-pad-devices/RUNLOG.md"; s = open(p).read()
+s = s.rstrip("\n") + """
+- 4 Dec 16:43 Coordinator: task V row 8 (`docs/launch/V_gaps_TASK.md`, migration `bbf79174`), ESD of the two delivered
+  pads, HBM and CDM transient as CACE decks with xschem testbench schematics, schematic and extracted views; peak gate
+  voltages against the PDK ratings with document and section; state what the models cannot show. Ratings from the
+  foundry DRM (14.1.2, 14.1.4.2, 14.4, 14.5.5-14.5.8) and the OCD library targets. Deck infrastructure
+  (`scripts/esd/`: probes, PDK dvss clamp with folded `m`, linear MOS-cap stand-ins, pexc preparation, collector;
+  `templates_esd/` sheets; `<pad>_esd.yaml` for both pads) pushed `b846ceee`. Extracted views: the C-only netlists of
+  l2-input-pad `7eb2bd88` and l2-output-pad `f77f6191` (the full-RC extraction joins DVSS and VSS).
+- 4 Dec 17:06 Coordinator, owner: hold the full deck, a representative subset (a few dozen cases), case list first, then
+  run in the background and report once. Case list sent: per pad HBM +-2 kV pad to DVSS / DVDD / VSS and CDM +-500 V;
+  typical on schematic and pexc, ss / res_ff / 125 C on schematic; 24 cases per pad.
+- 4 Dec 17:52-18:19 Both decks run parameter by parameter with a 300 s ngspice limit (`outputs/esd_v8/run_summary.txt`,
+  `watchdog.txt`: six transients stopped by the limit). Input pad 24 cases, 18 complete (`c64949e0`); output pad 24
+  cases, 15 complete. Against the ratings (6 V DC oxide rating as the limit, none exists for ns pulses): input 12 pass,
+  6 fail, 6 stopped; output 12 pass, 3 fail, 9 stopped (`outputs/esd_v8/*_esd_summary.md`). Worst: input pad CDM -500 V
+  at ss / res_ff / 125 C, input pair oxide 11.78 V; output pad HBM +2 kV pad-VSS at that corner, 6.05 V circuit oxide,
+  6.68 V output fingers; no output pad CDM case completed.
+- 4 Dec 18:24 The run script with the limit committed (`scripts/esd/run_esd_deck.sh`); the collector keeps the latest
+  run per parameter. Check: a rerun of `hbm_dvss` on the input pad reproduced its data lines and device tables
+  identically (only `simpath` in `conditions.yaml` changed). Output pad results, report `ESD_V8.md` and the SUMMARY row
+  pushed `a92a9cc5`; reported to the coordinator once (commit, rerun command, table, open items, "representative
+  subset, owner 4 Dec"). Chat log re-exported through now (model redaction only).
+"""
+open(p, "w").write(s)
+r = "chatlog/README.md"; t = open(r).read()
+old = "the removal of orphaned 36/10 pin boxes and the regenerated harness views. Exported through 4 Dec 2026;"
+assert old in t
+t = t.replace(old, "the removal of orphaned 36/10 pin boxes and the regenerated harness views, and task V row 8 (ESD decks of the delivered pads, HBM and CDM, representative subset). Exported through 4 Dec 2026, 18:24;")
+open(r, "w").write(t)
+print("ok")
+EOF
+cd /home/user/sudel && git add sudelbuecher/logs/migration/g1-pad-devices sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md sudelbuecher/chatlog/README.md && git status --short && git commit -q -F - <<'EOF'
+g1-pad-devices: RUNLOG for task V row 8 (ESD), outputs, chat log re-exported through 4 Dec 18:24
+
+Model identifiers redacted; e-mail addresses left as they are (owner).
+
+Co-Authored-By: [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH
+EOF
+for i in 1 2 3 4; do if git push origin sudel_buecher; then break; fi; git fetch origin sudel_buecher && git merge --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -2
+```
+
+</details>
+
+*[Confirm the merged README and both trees are clean (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -c "task V row 8 (ESD decks" sudelbuecher/chatlog/README.md && git status --short | head -3; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3; git log --oneline -1 origin/claude/g1-pad-devices
+```
+
+</details>
+
+I've finished the ESD check of the two delivered pads (task V row 8) as the owner's representative subset of 4 Dec, and reported once to the coordinator ahead of the 19:00 review. Of 48 cases, 24 pass, 9 fail and 15 did not finish. No pad fails at the typical corner. CDM on the output pad is not shown: none of its 6 cases finished.
+
+**Commit:** `a92a9cc5` on `claude/g1-pad-devices`.
+
+**What ran:** each pad got 24 cases.
+- **Stress:** HBM ±2 kV with the pad against DVSS, DVDD and VSS, and CDM ±500 V.
+- **Corners:** typical on both the schematic and the extracted (C-only) pad netlists. The worst corner for the clamps (slow transistors, fast resistors, 125 °C) on the schematic only.
+
+**Pass/fail:** a case passes if the simulation finished and every voltage and current stayed within its PDK rating. The PDK has no gate-oxide rating for nanosecond pulses, so I used the 6 V DC rating as the limit.
+
+| Pad | pass | fail | did not finish | worst finished case |
+| --- | ---: | ---: | ---: | --- |
+| input `gf180mcu_IOPadSingle2Diff` | 12 | 6 | 6 | CDM −500 V, worst corner: input-pair gate oxide 11.78 V, pad 14.96 V |
+| output `gf180mcu_IOPadDiff2Single` | 12 | 3 | 9 | HBM +2 kV pad to VSS, worst corner: 6.05 V in the circuit, 6.68 V on the output transistors |
+
+- **HBM at typical:** all 24 cases pass on both pads and both netlists. The highest gate oxide in the circuit is 5.47 V.
+- **HBM at the worst corner:** gate oxide reaches 6.04–6.68 V, just over the 6 V rating. These count as failures.
+- **CDM:** the supply clamp reacts too slowly for a 1 ns event, so DVDD rises to the models' junction breakdown, 10–13 V.
+  - On the input pad this overstresses the pad's own transistors. At −500 V it also reaches 11.8 V on the input pair. That figure is pessimistic: there is no snapback model, only one clamp and only 35 pF of supply decoupling. Treat it as a finding to look at, not a verdict.
+  - On the output pad, the partial data already show 10–14 V on some gates.
+- **Limits of the models:** they cannot show snapback, thermal failure, oxide breakdown or diode behaviour at ESD currents. Section 4 of `docs/migration/g1-pad-devices/ESD_V8.md` explains this; the full report is there too.
+
+**Did not finish:** ngspice failed at diode internal nodes, or hit the 300 s time limit I set per simulation. Closing CDM would need a clamp and snapback model that ngspice can handle, or another simulator.
+
+**Rerun:** `scripts/esd/run_esd_deck.sh gf180mcu_IOPadSingle2Diff`, and the same with `gf180mcu_IOPadDiff2Single`. I added this script in this step because the time limit had only been in my scratch space; it takes about 40 minutes per pad. Rerunning one case group with it gave identical numbers.
+
+No design, layout or hand-off file was changed. The summary file has the new row, and the run log and chat log on `sudel_buecher` are updated and pushed. The model identifiers are redacted, and the owner's e-mail address is left in.
+
+## Turn 42 — 2026-12-04 18:25
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator has my ESD report (commit `a92a9cc5`). It is rerunning both decks with `scripts/esd/run_esd_deck.sh` in a clean copy of the branch at that commit, and will merge if the rerun matches. It asked me not to push to `claude/g1-pad-devices` until it confirms, so I'm holding all pushes, including routine log updates.
+
+The rerun should reproduce the committed tables. Six cases were stopped by the 300 s time limit; all six are recorded with no values, so they come out the same however long the run takes. Cases that stopped early with partial values were stopped by ngspice itself and are repeatable. The longest completed case took about 60 s, well under the limit.
+
+## Turn 43 — 2026-12-04 18:50
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted row 8: its rerun reproduced every file byte for byte, and it merged into migration as `8ea78513`. Now updating the chat log export and the run log.
+
+*[Sync the notes branch and export the chat log through now (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -2; cd sudelbuecher/chatlog && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/chat && J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl && F=2026-12-01_opus_migration_g1-pad-devices.md && T=$(sed -n 's/^# //p' $F | head -1) && python3 -I export_chatlog.py "$J" "$S/raw3.md" "$T" session_01XU3KH5fDwG165z1ik4FxNH [model] && python3 -I "$S/redact.py" "$S/raw3.md" "$S/red3.md" && n=$(wc -l < $F) && diff <(sed -n "1,$((n-1))p" "$S/red3.md") <(sed -n "1,$((n-1))p" $F) | head; grep -n "^## Turn" "$S/red3.md" | tail -3; grep -i -E "[model]|[model]|[model]|[model]|claude-[a-z]+-[0-9]" "$S/red3.md" | grep -v "2026-12-01_[a-z]*_migration_" | head -3; echo checked
 ```
 
 </details>

@@ -217,3 +217,8 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   identically (only `simpath` in `conditions.yaml` changed). Output pad results, report `ESD_V8.md` and the SUMMARY row
   pushed `a92a9cc5`; reported to the coordinator once (commit, rerun command, table, open items, "representative
   subset, owner 4 Dec"). Chat log re-exported through now (model redaction only).
+- 4 Dec 18:24 Coordinator: rerunning both decks with `run_esd_deck.sh` in a clean worktree at `a92a9cc5`; asked me not
+  to push to the branch until it confirms. Nothing pushed to `claude/g1-pad-devices` since.
+- 4 Dec 18:50 Coordinator: row 8 accepted; its clean rerun reproduced every `.data`, `_devices.csv` and `summary.md`
+  byte for byte; merged into migration `8ea78513` (record `607a3a24`). CDM closure (a snapback-capable clamp model) stays
+  an open proposal, not to be started unless asked. Chat log re-exported through now (model redaction only).
