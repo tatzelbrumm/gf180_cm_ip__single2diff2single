@@ -1328,3 +1328,9 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   ss MOS / ff R under the 3 Dec input-window known limit; "Open fails" holds only the ESD items.
 - Rebuild from a clean detached worktree: 0 problems, 80 / 13 / 2 / 3 / 4 pages, `pdftotext` identical except the
   embedded source commit reference.
+
+## d-docs a3556dca (text 8afd25fc): source I6 on migration (accepted 4 Dec 18:55 UTC)
+
+- Supersedes 4d21065b: same content, the output CM error now cites `migration` (05818e2d); no reference to the session
+  branch remains. Rebuild: 0 problems, 80 / 13 / 2 / 3 / 4 pages; `pdftotext` identical except the commit reference and
+  the extraction order of three lines of one figure caption in the data book (same text).
