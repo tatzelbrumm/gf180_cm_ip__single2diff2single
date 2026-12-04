@@ -1285,3 +1285,20 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
     Owner's decision pending; a rerun with the extracted slot_16 (real vdd path and wiring) is requested.
 - Closes, as subsets: extracted input pad with the current INL / range definitions; settling and enable time of the
   delivered input pad.
+
+## g1-pad-devices a92a9cc5: task V row 8, ESD of the delivered pads (accepted 4 Dec 18:05 UTC)
+
+- Decks `macros/<pad>/verification/cace/<pad>_esd.yaml` with xschem sheets `templates_esd/<pad>_tb_esd_{hbm,cdm}.sch`;
+  report `docs/migration/g1-pad-devices/ESD_V8.md`. Representative subset (owner, 4 Dec): 24 cases per pad, HBM +-2 kV
+  pad to DVSS / DVDD / VSS, field-induced CDM +-500 V; typical on schematic and the C-only pexc view, the rail clamp's
+  worst corner (ss / res_ff / 125 C) on schematic. PDK dvss pad clamp, 35 pF ring decoupling.
+- Rerun from a clean detached worktree of a92a9cc5: `scripts/esd/run_esd_deck.sh <pad>` for both pads in parallel
+  (watchdog 300 s): every `.data`, `_devices.csv` and `summary.md` identical; only path lines in `conditions.yaml`
+  and the netlist headers differ.
+- Result (limit: the 6 V DC gate-oxide rating, DRM 14.1.4.2; the PDK has none for ns pulses):
+  - input pad 12 pass / 6 fail / 6 stopped; worst CDM -500 V, ss / res_ff / 125 C: input pair oxide 11.78 V.
+  - output pad 12 pass / 3 fail / 9 stopped; worst HBM +2 kV pad-VSS, same corner: 6.05 V oxide, 6.07 V Miller C,
+    6.68 V output fingers.
+  - HBM at typical: within every rating on both pads and both views. CDM: the RC-triggered clamp is too slow for
+    1 ns; DVDD-DVSS reaches the models' junction breakdown (10-13 V).
+- Not shown: output pad CDM (no case completed), snapback, thermal failure, oxide breakdown (model limits, section 4).
