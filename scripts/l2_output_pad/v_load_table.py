@@ -36,6 +36,8 @@ def main():
     ds = yaml.safe_load(open(os.path.join(V.D, "gf180mcu_IOPadDiff2Single.yaml")))
     dflt = {k: v.get("typical") for k, v in ds["default_conditions"].items()}
     part = os.environ.get("PART", "acload")      # results/<model>_<part>/ (sub_ac for the representative subset)
+    sf = os.path.join(V.D, "gf180mcu_IOPadDiff2Single_subset.yaml")
+    sub = yaml.safe_load(open(sf))["parameters"] if os.path.isfile(sf) else {}
     for model in sys.argv[1:]:
         res = os.path.join(V.RES, f"{model}_{part}")
         rows = collections.defaultdict(list)
@@ -46,9 +48,13 @@ def main():
             if g not in GROUPS:
                 continue
             f = os.path.join(pdir, fn)
+            # a condition with one value is no column of CACE's table: take it from the deck entry, else the default
+            pc = sub.get(fn[:-3], ds["parameters"].get(fn[:-3], {})).get("conditions", {})
+            one = {k: (v["enumerate"][0] if len(v.get("enumerate", [])) == 1 else v["typical"]) for k, v in pc.items()
+                   if len(v.get("enumerate", [])) == 1 or ("enumerate" not in v and "typical" in v)}
             for r in V.table(f):
-                cl = r.get("cload", dflt.get("cload"))
-                rl = r.get("rload", dflt.get("rload"))
+                cl = r.get("cload", one.get("cload", dflt.get("cload")))
+                rl = r.get("rload", one.get("rload", dflt.get("rload")))
                 rows[(float(cl), float(rl))].append((fn[:-3], r))
         out = [f"# Stability against the load, model `{model}`, part `{part}` (task V row 3)", "",
                "Made by `python3 scripts/l2_output_pad/v_load_table.py " + model + "` from the per-case tables of "
