@@ -11,10 +11,15 @@ SPDX-License-Identifier: Apache-2.0
 
 ## References
 
+"Slot corners" (all corner rows of this sheet unless stated): 60 runs, 5 MOS corners with the resistor and
+MOS-capacitor corner tied to them (ff / ss to resistor ff / ss; typical, sf, fs to resistor typical) × −40 / 27 /
+125 °C × 3.0 / 3.3 / 5.0 / 5.5 V (`scripts/g2slot/simlib.py`). This is fewer than the decks' joint corners, which
+combine every resistor corner with every MOS corner.
+
 | Quantity | Conditions | Oguey-Aebischer | Bandgap | Source |
 |---|---|---|---|---|
 | Current, typical | tt, 27 °C, 3.3 V | 4.879 µA | 5.120 µA | `docs/migration/g2-slot/results/dist_corners_oa.txt`, `dist_corners_bg.txt` |
-| Current, range | 5 MOS × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V | 4.099 to 6.035 µA | 3.893 to 7.167 µA | same |
+| Current, range | slot corners (below) | 4.099 to 6.035 µA | 3.893 to 7.167 µA | same |
 | Change 3.0 → 5.5 V | per corner | +0.30 to +1.09 % | +3.59 to +3.78 % | same |
 | Current, extracted (earlier `s16_core` layout) | 5 MOS × 3 temperatures, 3.0 / 5.5 V | 4.099 to 6.037 µA | 3.893 to 7.167 µA | `macros/slot_16/verification/sim/corners_extracted.txt` |
 | Mismatch, 60 runs | tt, 27 °C, 3.3 V | mean 5.003 µA, σ 9.87 % | mean 5.113 µA, σ 1.67 % | `results/mc_oa.txt`, `mc_bg.txt` |
@@ -22,7 +27,7 @@ SPDX-License-Identifier: Apache-2.0
 | Supply sensitivity at 1 kHz / 100 kHz / 1 MHz | tt, 27 °C, 3.3 V | 0.270 / 9.105 / 10.133 %/V | 1.545 / 1.893 / 9.061 %/V | `results/startup_psrr.txt` |
 | Start-up, t90 after a 1 µs supply ramp | 5 MOS × 3 temperatures × 3.0 / 5.5 V | −0.41 to +0.35 µs | −0.58 to +0.44 µs | same |
 
-**Tracking (the design principle).** I × R_unit against its nominal 0.75 V over the joint corners: bandgap
+**Tracking (the design principle).** I × R_unit against its nominal 0.75 V over the slot corners: bandgap
 0.7538 to 0.8021 V (+0.5 to +6.9 %), Oguey-Aebischer 0.6434 to 0.8400 V (−14.2 to +12.0 %), ideal 5 µA 0.5596 to
 0.9681 V (−25.4 to +29.1 %) (`results/tracking.txt`). Both references follow the resistor better than a constant
 current; the pads' bias currents set by I × R therefore vary less. The pads' deck rows `track_*` compare the two
@@ -37,7 +42,7 @@ directly (see the pad data sheets).
 | 5.0 V | 1.1202 to 1.1399 | 0.4863 to 0.7974 | same |
 | 5.5 V | 1.1288 to 1.1494 | 0.4917 to 0.8056 | same |
 
-Joint corners (5 MOS × 3 resistor × 3 temperatures). Mismatch, 60 runs, tt 27 °C 3.3 V: vcm σ 19.37 mV, vref σ
+Slot corners. Mismatch, 60 runs, tt 27 °C 3.3 V: vcm σ 19.37 mV, vref σ
 29.41 mV; with an ideal 5 µA feed σ 4.7 / 5.2 mV: the reference's own mismatch dominates (`results/mc_rb.txt`,
 `mc_rb_idealfed.txt`).
 

@@ -37,12 +37,12 @@ hand-off file was changed, and no simulation was rerun.
 | Data book and data sheet from one script, one commit; README names the files | `build_book.py` | both PDFs name `c1ca11a`; the book contains the data sheet as Part 0 | pass |
 | Deck tables equal the committed CACE summaries | `datasheets/tools/cace_tables.py --check` (run by the builder) | `book/build_report.txt`: 0 problems | pass |
 | Links resolve | builder | `book/build_report.txt`: 0 problems | pass |
-| Typical curves (plots) as in slot 7 | — | — | **not done** |
+| Typical curves (plots) as in slot 7 | `pix/make_plots.py` | `pix/plots/*.png` | partly: references and replica bias; pad curves not made |
 | Schematic renders as in slot 7 | — | — | **not done** |
 
 ## Open problems
 
-- Typical curves and schematic figures are not made (task product 3, partly: block diagram and layout renders exist).
+- Pad typical curves and schematic renders are not made (task product 3 in part: block diagram, layout renders, reference and replica plots exist).
 - Gaps in the evidence, stated in the documents: no extracted run of the input pad with the current INL / window
   definitions; no transient / enable result on the split input pad; no extracted simulation of the delivered output
   pad or slot; whole-slot current at typical 3.3 V only; LU.7 2.9 % in two n-wells versus "LU ok".
@@ -52,6 +52,7 @@ hand-off file was changed, and no simulation was rerun.
 ```
 pip install --break-system-packages weasyprint          # 70.0; pandoc 3.1.3 from the image
 python3 docs/chipalooza3_as_delivered/pix/make_block_diagram.py
+python3 docs/chipalooza3_as_delivered/pix/make_plots.py
 PDK_ROOT=/foss/pdks python3 docs/chipalooza3_as_delivered/pix/make_layout_png.py
 python3 docs/chipalooza3_as_delivered/datasheets/tools/cace_tables.py
 python3 docs/chipalooza3_as_delivered/book/build_book.py

@@ -21,8 +21,8 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 | Output pad gain | 0.4951 to 0.5000 | joint corners, schematic |
 | Output pad bandwidth, 1 kΩ ∥ 100 pF | 1.49 to 2.52 MHz, phase margin ≥ 70.4° | joint corners, schematic |
 | Output pad offset, mismatch | −24.2 / +21.2 mV in 30 draws (limit ±20 mV, known deviation) | schematic |
-| References | Oguey-Aebischer 4.10 to 6.04 µA, bandgap 3.89 to 7.17 µA | joint corners, schematic |
-| vcm / vref | 1.088 to 1.149 V / 0.469 to 0.806 V | joint corners, 3.0 to 5.5 V, schematic |
+| References | Oguey-Aebischer 4.10 to 6.04 µA, bandgap 3.89 to 7.17 µA | 5 MOS corners (resistor corner tied), 3 temperatures, 3.0 to 5.5 V, schematic |
+| vcm / vref | 1.088 to 1.149 V / 0.469 to 0.806 V | same corners, schematic |
 | Slot current, enabled | 184.1 µA (`vdd_5v0`), 1.26 µA (`vdd_3v3`) | typical, 27 °C, 3.3 V only |
 | Pad ring current, output pad | 287 to 363 µA | joint corners, 3.0 to 5.5 V, schematic |
 | Layout checks of `slot_16` | KLayout DRC 0, LVS match (41 ports), Magic DRC 0, netgen match | delivered GDS |
@@ -46,6 +46,7 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 ```
 python3 docs/chipalooza3_as_delivered/pix/make_block_diagram.py   # figures (layout renders also need KLayout and the PDK:
 python3 docs/chipalooza3_as_delivered/pix/make_layout_png.py      #  PDK_ROOT=/foss/pdks)
+python3 docs/chipalooza3_as_delivered/pix/make_plots.py           # typical curves (matplotlib)
 python3 docs/chipalooza3_as_delivered/book/build_book.py          # both PDFs from HEAD
 ```
 

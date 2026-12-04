@@ -187,17 +187,21 @@ circuit, linear Miller capacitors, bench outside the deck.
 
 ### References, replica bias and slot
 
+"Slot corners": the slot benches' 60 runs, 5 MOS corners with the resistor and MOS-capacitor corner tied to them (ff
+and ss to resistor ff and ss, typical / sf / fs to resistor typical) × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V
+(`scripts/g2slot/simlib.py`, `RES_FOR`, `joint_corners`). The replica-bias deck (S5) uses the full joint corners.
+
 | Parameter | Conditions | Min | Typ | Max | Unit | View | Src |
 |---|---|---:|---:|---:|---|---|---|
-| Oguey-Aebischer reference current | 5 MOS × 3 temperatures × 3.0 / 3.3 / 5.0 / 5.5 V | 4.099 | 4.879 | 6.035 | µA | sch | S1 |
+| Oguey-Aebischer reference current | slot corners | 4.099 | 4.879 | 6.035 | µA | sch | S1 |
 | same, change from 3.0 to 5.5 V | per corner | +0.30 | | +1.09 | % | sch | S1 |
-| Bandgap reference current | same | 3.893 | 5.120 | 7.167 | µA | sch | S1 |
+| Bandgap reference current | slot corners | 3.893 | 5.120 | 7.167 | µA | sch | S1 |
 | Reference current, Oguey-Aebischer / bandgap | 5 MOS × 3 temperatures, 3.0 and 5.5 V | 4.099 / 3.893 | | 6.037 / 7.167 | µA | ext⁴ | S2 |
 | Oguey-Aebischer current, mismatch (60 runs) | typical, 27 °C, 3.3 V | 3.734 | mean 5.003, σ 9.87 % | 5.892 | µA | sch | S4 |
 | Bandgap current, mismatch (60 runs) | same | 4.903 | mean 5.113, σ 1.67 % | 5.239 | µA | sch | S4 |
-| vcm | joint corners, 3.0 V | 1.0882 | | 1.1071 | V | sch | S3 |
-| vcm | joint corners, 3.3 / 5.0 / 5.5 V | 1.0936 | 1.104 | 1.1494 | V | sch | S3 |
-| vref | joint corners, 3.0 to 5.5 V | 0.4689 | 0.5915 | 0.8056 | V | sch | S3 |
+| vcm | slot corners, 3.0 V | 1.0882 | | 1.1071 | V | sch | S3 |
+| vcm | slot corners, 3.3 / 5.0 / 5.5 V | 1.0936 | 1.104 | 1.1494 | V | sch | S3 |
+| vref | slot corners, 3.0 to 5.5 V | 0.4689 | 0.5915 | 0.8056 | V | sch | S3 |
 | vref at −40 / 27 / 125 °C | typical, 3.3 V | | 0.477 / 0.592 / 0.767 | | V | sch | S3 |
 | vcm / vref, mismatch (60 runs) | typical, 27 °C, 3.3 V | 1.0885 / — | mean 1.133 / 0.602, σ 19.4 / 29.4 mV | 1.1825 / — | V | sch | S4 |
 | Replica bias supply current, without the reference | joint corners, 3.0 to 5.5 V | 22.77 | 26.46 | 33.80 | µA | sch | S5 |
@@ -217,8 +221,17 @@ corner, 27 °C, 3.3 V. Without the two amplifier blocks, the slot drew 38.3 µA 
 
 ## Typical curves
 
-Not made for this data sheet. The deck results behind the tables (CACE parameter files with every corner) are in
-the source files. Curves are planned for the data book.
+Drawn by `pix/make_plots.py` from the committed slot-bench results [S1], [S3] (schematic, slot corners at 3.0 and
+5.5 V). Curves of the pads' deck results are not made; their corner values are in the data book's per-block tables.
+
+![Reference current over temperature](pix/plots/reference_current_vs_temp.png)
+
+*Reference current per distribution leg over temperature: Oguey-Aebischer (left) and bandgap (right).*
+
+![vcm and vref over temperature](pix/plots/vcm_vref_vs_temp.png)
+
+*Replica bias outputs over temperature with the Oguey-Aebischer reference. Shaded: the vcm window at 3.0 V. vref
+rises with temperature by design: it replicates the input pad's folding node.*
 
 ## Modes
 

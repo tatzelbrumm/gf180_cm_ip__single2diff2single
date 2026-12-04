@@ -11,4 +11,8 @@ SPDX-License-Identifier: Apache-2.0
 | `layout/gf180mcu_IOPadSingle2Diff.png` | the delivered input pad part | same, from `handoff/gf180_cm_slot16/pads/` |
 | `layout/gf180mcu_IOPadDiff2Single.png` | the delivered output pad part | same |
 
-Layers shown: Nwell, COMP, Poly2, Metal1 to Metal5. Typical curves (plots of the deck results) are not made yet.
+| `plots/reference_current_vs_temp.png` | reference currents over temperature, slot corners | `make_plots.py` from `docs/migration/g2-slot/results/dist_corners_oa.json`, `dist_corners_bg.json` |
+| `plots/vcm_vref_vs_temp.png` | vcm and vref over temperature, slot corners | `make_plots.py` from `docs/migration/g2-slot/results/rb_corners_oa.json` |
+
+Layers shown in the renders: Nwell, COMP, Poly2, Metal1 to Metal5. Plots of the pads' deck results and schematic
+renders are not made.
