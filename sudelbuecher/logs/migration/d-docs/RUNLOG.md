@@ -40,3 +40,10 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
   Schematic appendix redone as vector SVG, one sheet per landscape page.
 - Build 47e92b16 accepted, merged into migration as 31516aae; preview copied to gf180_cm_slot16
   chipalooza3-documentation. Waiting for rows 7 and 9 and the owner's decision on the output CM error.
+
+## 2026-12-04, report 21: final DRC of run 12
+
+- Merged migration 0bd31f1d. DIGEST.md and the three digests: harness run 12 row now says final DRC complete, 19 of 19 groups,
+  7599 items in 28 rules elsewhere in the chip, none in slot 16 or the pads, M1.2a 0, density clean (source H2,
+  run12/README.md "drc-final (19 deck groups): complete").
+- Text 18b9d8c2, PDFs abcb6a24 (0 problems; 14 / 2 / 3 / 4 pages). Reported to the coordinator.
