@@ -1157,3 +1157,18 @@ Coordinator's own checks (klayout, flat):
 - XOR against e6867f65: only Metal1 25.71, Via1 2.03, Metal2 184.71, Via2 0.27, Metal3 4.17 um2.
   Changed area x 0.15..12.45, y 159.05..321.15 (the west lane); all other layers identical.
 **ACCEPTED**, merged d3be946f. Next: h-harness rebuilds the package (slot_16.gds 05e0f3ab) and runs the interface DRC.
+
+## h-harness e300d2f2 (hand-off package with slot_16 05e0f3ab; interface DRC tool 023fd5c7), 2026-12-04 03:55 UTC
+
+Clean detached worktree @ e300d2f2 (on migration 8d6ae8eb):
+- handoff/gf180_cm_slot16/final/gds/slot_16.gds md5 05e0f3ab = macros/slot_16/layout/slot_16.gds. Package
+  check_slot16: top, pins (64 = source), source XOR 0 PASS; art and shield absent, not checked.
+- All seven pad files (gds.gz, lef, spice of both pads; pads.txt) byte-identical (cmp) to gf180_cm_slot16 main 3c0aabb.
+- view_lvs.sh: both pads PASS, "Circuits match uniquely", no property errors (S2D 26 / 26, D2S 24 / 24 devices).
+- Interface DRC (`scripts/harness/interface_drc.sh`, PDK KLayout deck, all decks, deep, thr 16, 5LM / 11K / MIM B).
+  Slot at chip (375.76, 1755.65); pads r270 at (26, 2088) and (26, 1918), as in run 11.
+  - Slot 05e0f3ab: 0 design-rule items. Fill / density: 30 items in 9 rules (unfilled cut-out by construction).
+  - Slot e6867f65 (negative): M1.2a 6 items (the run 11 finding), plus the same 30 fill / density items.
+  - 52 s per run.
+PROVENANCE.json records the build commit 596f93af (h-harness's merge of 8d6ae8eb); same slot blob 97fbf6a1.
+**ACCEPTED**, merged 75fb1ed7. Next: push the package to tatzelbrumm/gf180_cm_slot16 main (fast-forward).
