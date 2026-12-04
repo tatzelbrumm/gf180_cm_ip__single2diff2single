@@ -4,6 +4,10 @@
 16 Dec 2026. Tim Edwards wants to freeze the design around 13 Dec 2026. The items below are now due; the owner's rework
 list from the review is to be added.
 
+**Owner, 4 Dec, evening:** Tim Edwards's instruction is not to widen but to **lengthen** the pads. The owner prepares
+this bottom-up by hand, talking to the lower-level sessions directly, and works up the design hierarchy. The
+coordinator does not start layout work on its own; before any re-layout, ask the l1 sessions for the current state.
+
 Items the owner put on the list, to do if the design review (4 Dec 2026, ~19:00 UTC) passes.
 
 | # | Item | Owner's words | Work | Changes |
