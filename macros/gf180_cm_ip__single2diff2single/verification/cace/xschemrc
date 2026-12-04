@@ -1,0 +1,14 @@
+# xschemrc of the round-trip deck (row 7, task V; g1-test-decks): netlists the delivered top
+# schematic/xschem/gf180_cm_ip__single2diff2single.sch (slot_16 + both pad parts).
+# The project rc schematic/xschem/xschemrc starts with a UTF-8 byte-order mark, which xschem reads as a Tcl command
+# ("invalid command name ..."), so it cannot be used as is; this rc chains the rcs of the cells instead.
+# slot_16 and everything below it (PDK symbols, slot macros, glue, the pads' slot parts)
+source [file normalize [file dirname [info script]]/../../../slot_16/schematic/xschem/xschemrc]
+set _r [file normalize [file dirname [info script]]/../../..]
+# the pad parts and their sub-cells (as macros/gf180mcu_IOPadDiff2Single/schematic/xschem/xschemrc)
+append XSCHEM_LIBRARY_PATH :$_r/gf180_cm_io/schematic/xschem
+append XSCHEM_LIBRARY_PATH :$_r/ClassABDriver/schematic/xschem
+append XSCHEM_LIBRARY_PATH :$_r/ClassABBias/schematic/xschem
+append XSCHEM_LIBRARY_PATH :$_r/PadEnable/schematic/xschem
+# the top symbol and sheet
+append XSCHEM_LIBRARY_PATH :[file normalize $_r/../schematic/xschem]
