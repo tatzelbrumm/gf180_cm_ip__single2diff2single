@@ -1,0 +1,5 @@
+VIEW_LVS PASS gf180mcu_IOPadSingle2Diff: Number of devices: 26 |Number of devices: 26 ; Circuits match uniquely; no property errors
+VIEW_LVS PASS gf180mcu_IOPadDiff2Single: Number of devices: 24 |Number of devices: 24 ; Circuits match uniquely; no property errors
+total violations: 30 items (as KLayout counts them, per cell) in 9 rules; 30 placements in the chip
+
+## design rules: 0 items in 0 rules
