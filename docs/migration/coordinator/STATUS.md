@@ -499,3 +499,8 @@ for now. Delivered package unchanged. Owner also asked for 2-, 3- and 5-page dig
 
 **4 Dec ~16:20 UTC, owner:** "accept the 300 pF peaking as a known deviation for now" (output pad, 300 pF open load,
 4.041 dB against 4 dB at ss MOS / ff R / 125 C / 3.0 V on the delivered extraction; `LIMIT_CHANGES.md`).
+
+**4 Dec ~16:30 UTC, owner:** "create a documentation branch in the gf180_cm_slot16 repo, and put in what's already
+there, to give Tim and Belal a sneak preview". Done: `tatzelbrumm/gf180_cm_slot16` branch `chipalooza3-documentation`
+@ 9a691b4 = `main` 25f1f51 + `docs/` (d-docs 93d73472, PDFs from 6a325556, preview README). The coordinator updates it
+with each accepted documentation build; `main` stays the package only.

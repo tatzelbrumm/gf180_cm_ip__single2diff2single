@@ -1,0 +1,7 @@
+_work/
+_run_*.yaml
+_quick.yaml
+results/*_quick/
+netlist/
+runs/
+_docs/

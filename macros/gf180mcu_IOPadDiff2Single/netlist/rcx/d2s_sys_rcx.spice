@@ -1,0 +1,8 @@
+* d2s_sys of the delivered pad part and d2s_slot, both extracted with full RC (rcx_delivered.py).
+* Pins as the acceptance deck: slot vdd = DVDD, vss = DVSS, vdd3 = VDD; the crossing nets by name.
+.include gf180mcu_IOPadDiff2Single.pex.spice
+.include d2s_slot.pex.spice
+.subckt d2s_sys DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
+Xpad pad en_hvd vfb vabp a vcn2 b vabn DVDD DVSS VDD VSS gf180mcu_IOPadDiff2Single
+Xslot DVDD DVSS en_hvd vfb vabp a vcn2 b vabn vinp vinn vref en_3v3 en_3v3_b iref VDD d2s_slot
+.ends d2s_sys

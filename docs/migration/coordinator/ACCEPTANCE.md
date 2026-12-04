@@ -1245,3 +1245,14 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Pushed the README to `tatzelbrumm/gf180_cm_slot16` `main`: 914eea3 -> 25f1f51 (README md5 ac13984e).
 - Region LVS (slot + both pads as placed against the schematic top) PASS, negative test FAILS: reported by h-harness;
   part of the row 9 report, accepted with it.
+
+## l2-output-pad 3c8f6457: task V row 3, output pad as delivered (accepted 4 Dec 16:45 UTC)
+
+- Scope: representative subset (owner, 4 Dec), 62 cases per view, same cases on schematic and rcx of the delivered pad
+  part + d2s_slot (extracted from gf180_cm_slot16 914eea3 bytes); list and reasons `verification/cace/SUBSET.md`.
+  Transients with the real Miller capacitors via the charge-form `cap_nmos_06v0_bq` (equivalence `results/qcap_check/`).
+- Rerun from a clean detached worktree: `bash scripts/l2_output_pad/run_v_subset.sh; python3 scripts/l2_output_pad/v_subset_summary.py`
+  (7 min 24 s): `results/SUBSET_RESULTS.md` identical to the committed one; only the six COMMAND.txt files differ (worktree path).
+- Result: 492 values, 1 outside its limit: ac_load Peak_dB 4.041 dB > 4 dB, rcx, 300 pF open, ss / ff R / 125 C / 3.0 V:
+  known deviation, owner 4 Dec ~16:20 (LIMIT_CHANGES.md). Closest passes: Zout_1k 9.71 of 10 Ohm, drive_5v0 Vout_min
+  1.353 of 1.364 V. Not in the subset: mm, fault, track (schematic results exist). Full grid defined, not run.
