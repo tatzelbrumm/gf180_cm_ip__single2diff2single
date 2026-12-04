@@ -139,3 +139,10 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - Coordinator: input window with g2-slot's vcm law (range_vcmlaw/): 3.0 V +-0.39..0.43 (floor), 3.3 V -0.48..+0.50 (meets), 5 V +-0.758 needs vref ~1.0 V (pad >= 0.05 V; at vref 0.758 -0.71..+0.73).
 - g2-slot: vref band at the vcm law (range_vcmlaw/vrefscan_law.txt): 0.48..0.66 inside at 3.0/3.3 V all temps (worst 0.96 mV); 5 V INL fine, but pad 0 V not reachable (0.05 V) and 1.515 V needs vref >= ~0.78 V.
 - Owner, ~12:15 UTC: keep today's design (vcm ~1.12 V fixed, vref = fold-node replica); limit INL <= 2 mV over +-0.35 V at every supply (LIMIT_CHANGES, migration e9823d06). The vcm-law scans in range_vcmlaw/ stay as reference only.
+
+## 2026-12-04
+
+- Owner (via coordinator): running log and chat log exported through 2026-12-04 16:10 (Europe/Berlin). Chat log
+  header names no model; model identifiers and the email fragment redacted; no reasoning trace. State: split
+  (98cbd21c) accepted, merge into migration waits for the deck's DUT switch to s2d_sys; owner kept today's design
+  for the input range (limit INL <= 2 mV over +-0.35 V). Nothing open.
