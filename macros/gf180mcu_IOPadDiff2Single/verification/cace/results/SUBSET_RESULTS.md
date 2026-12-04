@@ -2,7 +2,7 @@
 
 Owner, 4 Dec: representative subset instead of the full grid (`../SUBSET.md`: the cases and why). Made by `python3 scripts/l2_output_pad/v_subset_summary.py` from `results/<model>_<part>/parameters/`. Schematic = `design` / `schq`, rcx = `rcx` / `rcxq` (the delivered extraction); tran, thd and enable with the Miller caps in charge form (`../README.md`). Values in the deck's units. FAIL = outside the SPEC limit; '-' = no value (the simulation or the measure gave none).
 
-**295 measure values (both views), 1 outside the limits, 0 without a value.**
+**338 measure values (both views), 1 outside the limits, 0 without a value.**
 
 - FAIL: ac_load_params__WM (cload 3e-10, rload 1000000000.0) Peak_dB = 4.041 dB on rcx (limit <= 4)
 
@@ -134,49 +134,49 @@ Owner, 4 Dec: representative subset instead of the full grid (`../SUBSET.md`: th
 | `ac_params__FS` | - | CMRR_1k | dB | >= 70 | 115.1 | 107.1 | pass |
 | `ac_params__FS` | - | Zout_1k | Ω | <= 10 | 0.189 | 0.222 | pass |
 | `ac_params__FS` | - | Zout_1M | Ω | <= 300 | 142.5 | 165.9 | pass |
-| `tran_params__T` | - | SR_rise | V/us | >= 1 | 2.255 | not run | pass |
-| `tran_params__T` | - | SR_fall | V/us | >= 1 | 2.256 | not run | pass |
-| `tran_params__T` | - | Overshoot | % | <= 15 | -4e-07 | not run | pass |
-| `tran_params__T` | - | ts_rise | us | <= 1 | 0.3669 | not run | pass |
-| `tran_params__T` | - | ts_fall | us | <= 1 | 0.3733 | not run | pass |
-| `tran_params__W` | - | SR_rise | V/us | >= 1 | 2.514 | not run | pass |
-| `tran_params__W` | - | SR_fall | V/us | >= 1 | 2.89 | not run | pass |
-| `tran_params__W` | - | Overshoot | % | <= 15 | 0.103 | not run | pass |
-| `tran_params__W` | - | ts_rise | us | <= 1 | 0.8001 | not run | pass |
-| `tran_params__W` | - | ts_fall | us | <= 1 | 0.4651 | not run | pass |
-| `tran_params__C` | - | SR_rise | V/us | >= 1 | 1.739 | not run | pass |
-| `tran_params__C` | - | SR_fall | V/us | >= 1 | 1.792 | not run | pass |
-| `tran_params__C` | - | Overshoot | % | <= 15 | -1e-07 | not run | pass |
-| `tran_params__C` | - | ts_rise | us | <= 1 | 0.4835 | not run | pass |
-| `tran_params__C` | - | ts_fall | us | <= 1 | 0.4615 | not run | pass |
-| `tran_params__WM` | - | SR_rise | V/us | >= 1 | 2.981 | not run | pass |
-| `tran_params__WM` | - | SR_fall | V/us | >= 1 | 3.487 | not run | pass |
-| `tran_params__WM` | - | Overshoot | % | <= 15 | 0.136 | not run | pass |
-| `tran_params__WM` | - | ts_rise | us | <= 1 | 0.7636 | not run | pass |
-| `tran_params__WM` | - | ts_fall | us | <= 1 | 0.5914 | not run | pass |
-| `tran_params__FM` | - | SR_rise | V/us | >= 1 | 1.543 | not run | pass |
-| `tran_params__FM` | - | SR_fall | V/us | >= 1 | 1.58 | not run | pass |
-| `tran_params__FM` | - | Overshoot | % | <= 15 | -5e-07 | not run | pass |
-| `tran_params__FM` | - | ts_rise | us | <= 1 | 0.5403 | not run | pass |
-| `tran_params__FM` | - | ts_fall | us | <= 1 | 0.5178 | not run | pass |
-| `thd_params__T` | - | THD | dB | <= -35 | -66.5 | not run | pass |
-| `thd_params__T` | - | Vout_amp | V | none | 0.75 | not run | pass |
-| `thd_params__W` | - | THD | dB | <= -35 | -65.33 | not run | pass |
-| `thd_params__W` | - | Vout_amp | V | none | 0.75 | not run | pass |
-| `thd_params__FM` | - | THD | dB | <= -35 | -56.3 | not run | pass |
-| `thd_params__FM` | - | Vout_amp | V | none | 0.745 | not run | pass |
-| `enable_3v3_params__T` | - | t_on | us | <= 5 | 1.066 | not run | pass |
-| `enable_3v3_params__T` | - | Glitch_max | mV | <= 400 | 1.094 | not run | pass |
-| `enable_3v3_params__T` | - | Glitch_min | mV | >= -400 | -114.4 | not run | pass |
-| `enable_3v3_params__T` | - | Iio_end | uA | >= 200 <= 400 | 304.3 | not run | pass |
-| `enable_3v3_params__C` | - | t_on | us | <= 5 | 1.081 | not run | pass |
-| `enable_3v3_params__C` | - | Glitch_max | mV | <= 400 | 0.8075 | not run | pass |
-| `enable_3v3_params__C` | - | Glitch_min | mV | >= -400 | -181.4 | not run | pass |
-| `enable_3v3_params__C` | - | Iio_end | uA | >= 200 <= 400 | 286.8 | not run | pass |
-| `enable_5v0_params__F` | - | t_on | us | <= 5 | 1.35 | not run | pass |
-| `enable_5v0_params__F` | - | Glitch_max | mV | <= 400 | 1.595 | not run | pass |
-| `enable_5v0_params__F` | - | Glitch_min | mV | >= -400 | -28.92 | not run | pass |
-| `enable_5v0_params__F` | - | Iio_end | uA | >= 200 <= 606 | 338.5 | not run | pass |
+| `tran_params__T` | - | SR_rise | V/us | >= 1 | 2.255 | 2.046 | pass |
+| `tran_params__T` | - | SR_fall | V/us | >= 1 | 2.256 | 2.047 | pass |
+| `tran_params__T` | - | Overshoot | % | <= 15 | -4e-07 | -5e-07 | pass |
+| `tran_params__T` | - | ts_rise | us | <= 1 | 0.3669 | 0.405 | pass |
+| `tran_params__T` | - | ts_fall | us | <= 1 | 0.3733 | 0.4123 | pass |
+| `tran_params__W` | - | SR_rise | V/us | >= 1 | 2.514 | 2.27 | pass |
+| `tran_params__W` | - | SR_fall | V/us | >= 1 | 2.89 | 2.566 | pass |
+| `tran_params__W` | - | Overshoot | % | <= 15 | 0.103 | 0.105 | pass |
+| `tran_params__W` | - | ts_rise | us | <= 1 | 0.8001 | 0.877 | pass |
+| `tran_params__W` | - | ts_fall | us | <= 1 | 0.4651 | 0.5251 | pass |
+| `tran_params__C` | - | SR_rise | V/us | >= 1 | 1.739 | 1.575 | pass |
+| `tran_params__C` | - | SR_fall | V/us | >= 1 | 1.792 | 1.617 | pass |
+| `tran_params__C` | - | Overshoot | % | <= 15 | -1e-07 | -1e-07 | pass |
+| `tran_params__C` | - | ts_rise | us | <= 1 | 0.4835 | 0.5335 | pass |
+| `tran_params__C` | - | ts_fall | us | <= 1 | 0.4615 | 0.5129 | pass |
+| `tran_params__WM` | - | SR_rise | V/us | >= 1 | 2.981 | 2.694 | pass |
+| `tran_params__WM` | - | SR_fall | V/us | >= 1 | 3.487 | 3.085 | pass |
+| `tran_params__WM` | - | Overshoot | % | <= 15 | 0.136 | 0.141 | pass |
+| `tran_params__WM` | - | ts_rise | us | <= 1 | 0.7636 | 0.8386 | pass |
+| `tran_params__WM` | - | ts_fall | us | <= 1 | 0.5914 | 0.6864 | pass |
+| `tran_params__FM` | - | SR_rise | V/us | >= 1 | 1.543 | 1.395 | pass |
+| `tran_params__FM` | - | SR_fall | V/us | >= 1 | 1.58 | 1.425 | pass |
+| `tran_params__FM` | - | Overshoot | % | <= 15 | -5e-07 | 0 | pass |
+| `tran_params__FM` | - | ts_rise | us | <= 1 | 0.5403 | 0.5976 | pass |
+| `tran_params__FM` | - | ts_fall | us | <= 1 | 0.5178 | 0.5757 | pass |
+| `thd_params__T` | - | THD | dB | <= -35 | -66.5 | -66.49 | pass |
+| `thd_params__T` | - | Vout_amp | V | none | 0.75 | 0.75 | pass |
+| `thd_params__W` | - | THD | dB | <= -35 | -65.33 | -65.26 | pass |
+| `thd_params__W` | - | Vout_amp | V | none | 0.75 | 0.75 | pass |
+| `thd_params__FM` | - | THD | dB | <= -35 | -56.3 | -56.2 | pass |
+| `thd_params__FM` | - | Vout_amp | V | none | 0.745 | 0.745 | pass |
+| `enable_3v3_params__T` | - | t_on | us | <= 5 | 1.066 | 1.334 | pass |
+| `enable_3v3_params__T` | - | Glitch_max | mV | <= 400 | 1.094 | 1.041 | pass |
+| `enable_3v3_params__T` | - | Glitch_min | mV | >= -400 | -114.4 | -127.3 | pass |
+| `enable_3v3_params__T` | - | Iio_end | uA | >= 200 <= 400 | 304.3 | 306.3 | pass |
+| `enable_3v3_params__C` | - | t_on | us | <= 5 | 1.081 | 1.309 | pass |
+| `enable_3v3_params__C` | - | Glitch_max | mV | <= 400 | 0.8075 | 0.8352 | pass |
+| `enable_3v3_params__C` | - | Glitch_min | mV | >= -400 | -181.4 | -205.3 | pass |
+| `enable_3v3_params__C` | - | Iio_end | uA | >= 200 <= 400 | 286.8 | 289.5 | pass |
+| `enable_5v0_params__F` | - | t_on | us | <= 5 | 1.35 | 1.656 | pass |
+| `enable_5v0_params__F` | - | Glitch_max | mV | <= 400 | 1.595 | 1.78 | pass |
+| `enable_5v0_params__F` | - | Glitch_min | mV | >= -400 | -28.92 | -41.5 | pass |
+| `enable_5v0_params__F` | - | Iio_end | uA | >= 200 <= 606 | 338.5 | 340.1 | pass |
 | `dc_3v3_params__T` | - | Gain |  | >= 0.49 <= 0.51 | not run | not run | pass |
 | `dc_3v3_params__T` | - | Vos_out | mV | >= -5 <= 5 | not run | not run | pass |
 | `dc_3v3_params__T` | - | INL | mV | <= 10 | not run | not run | pass |
