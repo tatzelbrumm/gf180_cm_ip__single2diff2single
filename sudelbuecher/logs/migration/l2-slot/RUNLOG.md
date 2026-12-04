@@ -388,3 +388,15 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   (0759671b): accepted and merged as cefd497e (the coordinator's rebuild XOR 0, checks identical).
 - Open: the LOCK md5 of d2s_slot.gds.gz changes with l2-output-pad's 7d37b47f (deterministic timestamps, XOR 0)
   after the owner's review (update without reroute, on the coordinator's word); fixes from h-harness's harness run.
+
+## 2026-12-04 04:05 to 04:40 (Europe/Berlin) M1.2a at the pads' core-edge rails
+
+- Harness run 11 full-chip DRC (h-harness, run11_fd1c3ba): M1.2a 0.125 um between a slot Metal1 jumper at slot
+  x 0.15..0.55, y 280.85..288.25 (router column x 0.35, under the p3_pad0 stubs) and the input pad's core-edge Metal1
+  rail (3LM_METAL_RAIL, ending at slot x 0.025). Invisible to the slot's and the pad's own DRC.
+- Fix in the slot (b9d36ede): both pads' rails in the router's KEEPOUT as fixed Metal1 (p3slotroute.RAILS); check()
+  gets rail_check (Metal1 AND rails + 0.23, separation check) with a negative test; it reproduces the run 11 shape on
+  e6867f65. GDS now written without timestamps (rerun gives the same bytes). Reroute attempt 2; md5 05e0f3ab; XOR
+  against e6867f65 only in the west lane; label nets unchanged; all checks pass.
+- Accepted by the coordinator's clean rebuild (md5 05e0f3ab, XOR 0), merged into migration as d3be946f. No further
+  slot changes planned before the design review.
