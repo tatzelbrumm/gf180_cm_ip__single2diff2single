@@ -33,7 +33,7 @@ power gate).
 | Full deck, joint corners, **old** definitions (INL over u = ±0.5 V and ±0.758 V, vcm 1.2 V; windows 0.1 / 1.0 V and 0.152 / 1.515 V) | extracted pad part + extracted `s2d_slot`, estimated wiring (20 fF per output, 1 fF elsewhere) | 76 pass, 7 fail (INL, input range, mismatch offset), 9 skipped (transient and enable groups not run) | `results/pexsplit/summary.md` |
 | Mismatch, 30 draws | same extracted model | offset mean −0.81, σ 6.54 mV, −20.54 / +8.77 mV | `docs/migration/l2-input-pad/SPLIT_DECK.md` §3 |
 | Settling, overshoot, enable time | **earlier 155 µm (unsplit) extracted pad**, linear load capacitors | all pass | `results/pexlincap/summary.md` |
-| DRC, LVS of the pad part and `s2d_slot` | layout | KLayout DRC 0 (fill / density only), LVS match; view LVS of the packaged pad: match, no property errors | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00, `handoff/gf180_cm_slot16/README.md` |
+| DRC, LVS of the pad part and `s2d_slot` | layout | KLayout DRC 0 (fill / density only), LVS match; view LVS of the packaged pad: match, no property errors (`handoff/gf180_cm_slot16/README.md`) | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00, `handoff/gf180_cm_slot16/README.md` |
 
 The seven failures of the extracted run against the old definitions are the known limits of this tape-out: the
 owner kept the constant vcm of 1.12 V ("keep today's design", 2026-12-03 ~12:15 UTC), which limits the input
@@ -46,6 +46,24 @@ model for the schematic (`models/gf180mcu_IOPadSingle2Diff_pexsplit.spice`); the
 
 The extracted run's "Ring current" is the pad part and `s2d_slot` together on one supply (the model ties
 `s2d_slot` to DVDD); in the slot `s2d_slot` draws from `vdd_5v0`.
+
+## Delivered pad, representative subset (owner 4 Dec)
+
+Deck `macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml`, 41 cases, the same on the
+schematic and on the extracted delivered pad part + `s2d_slot` (rcx); current INL / window definitions; transients with
+the charge-form load capacitors. Schematic 233 pass / 2 fail, rcx 228 pass / 7 fail. The full grid (5665 cases per
+view) was not run. Worst cases and causes: `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md`; every
+case: `results/subset_report.md`. Summary in the data sheet (Part 0), section "Input pad".
+
+- INL 4.31 / 4.38 mV (schematic / rcx) at ss / ss / −40 °C / 3.0 V: the owner-accepted deviation.
+- INL 2.12 / 2.23 mV at ss / ff / −40 °C / 3.0 V: a fail beyond the accepted case; owner asked.
+- Output common-mode error with the whole delivered `slot_16` extracted: 41.5 to 89.0 mV in all 10 DC cases (limit
+  ±30 mV; worst ff / typical / −40 °C / 5.5 V; typical 3.3 V 53.3 mV): open fail. Cause: the `vdd` routing in
+  `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD). Source: `claude/l2-input-pad`
+  @ `84b31bf3`, `SUMMARY.md` follow-up section.
+- With the slot's own reference current, INL at ss / −40 °C / 3.0 V is 1.90 mV (ss resistor) and 0.98 mV (ff resistor).
+- Settling 438 ns, enable 1.27 µs, bandwidth ≥ 1.67 MHz, phase margin ≥ 87.5° (rcx): pass.
+- PSRR DVSS at 1 kHz 107.2 dB, valid on the extraction that keeps the pad part's DVSS and VSS apart.
 
 ## Deck table, extracted split (old INL / window definitions)
 

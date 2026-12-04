@@ -23,7 +23,7 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 | Output pad offset, mismatch | −24.2 / +21.2 mV in 30 draws (limit ±20 mV, known deviation) | schematic |
 | References | Oguey-Aebischer 4.10 to 6.04 µA, bandgap 3.89 to 7.17 µA | 5 MOS corners (resistor corner tied), 3 temperatures, 3.0 to 5.5 V, schematic |
 | vcm / vref | 1.088 to 1.149 V / 0.469 to 0.806 V | same corners, schematic |
-| Slot current, enabled | 184.1 µA (`vdd_5v0`), 1.26 µA (`vdd_3v3`) | typical, 27 °C, 3.3 V only |
+| Slot current `vdd_5v0`, enabled | 145.2 to 269.7 µA | representative subset, extracted |
 | Pad ring current, output pad | 287 to 363 µA | joint corners, 3.0 to 5.5 V, schematic |
 | Layout checks of `slot_16` | KLayout DRC 0, LVS match (41 ports), Magic DRC 0, netgen match | delivered GDS |
 
@@ -32,6 +32,7 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 | File | What |
 |---|---|
 | `DIGEST.md` | the data sheet: conventional form, every row with its source |
+| `DIGEST_2page.md`, `DIGEST_3page.md`, `DIGEST_5page.md` | short digests of the data sheet (2, 3, 5 pages); every number taken from `DIGEST.md` |
 | `README.md` | this file: key numbers, what is delivered, what was not done |
 | `HOW_IT_WORKS.md` | the circuits and the control |
 | `datasheets/` | one data sheet per block, with the full deck tables (`datasheets/tools/cace_tables.py`) |
@@ -47,13 +48,23 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 python3 docs/chipalooza3_as_delivered/pix/make_block_diagram.py   # figures (layout renders also need KLayout and the PDK:
 python3 docs/chipalooza3_as_delivered/pix/make_layout_png.py      #  PDK_ROOT=/foss/pdks)
 python3 docs/chipalooza3_as_delivered/pix/make_plots.py           # typical curves (matplotlib)
+sh docs/chipalooza3_as_delivered/pix/make_schematics.sh           # schematic renders (xschem, xvfb-run, cairosvg)
 python3 docs/chipalooza3_as_delivered/book/build_book.py          # both PDFs from HEAD
 ```
 
-`build_book.py` makes exactly two files: `pdf/slot16_datasheet.pdf` (from `DIGEST.md`) and
-`pdf/slot16_databook.pdf` (the data sheet as Part 0, then every file of this folder, then the appendices). Both name
-the source commit on every page; both come from the same commit and the same Markdown, so they cannot disagree.
-It also writes `book/build_report.txt` (link and table checks) and the intermediate `book/_build/` (not committed).
+`build_book.py` makes exactly five files, all from the same commit:
+
+| PDF | From | Pages |
+|---|---|---|
+| `pdf/slot16_datasheet.pdf` | `DIGEST.md` | no page limit |
+| `pdf/slot16_digest_2page.pdf` | `DIGEST_2page.md` | at most 2 |
+| `pdf/slot16_digest_3page.pdf` | `DIGEST_3page.md` | at most 3 |
+| `pdf/slot16_digest_5page.pdf` | `DIGEST_5page.md` | at most 5 |
+| `pdf/slot16_databook.pdf` | the data sheet as Part 0, then every file of this folder, then the appendices | |
+
+Each names its source commit on every page. The build fails if a short digest exceeds its page limit or contains a
+number that does not appear in `DIGEST.md`, so the digests cannot drift from the data sheet. It also writes
+`book/build_report.txt` (link, table, page and number checks) and the intermediate `book/_build/` (not committed).
 No other copies or older versions of the PDFs are kept.
 
 ## 1. What is delivered
@@ -66,7 +77,8 @@ No other copies or older versions of the PDFs are kept.
 | `pads/pads.txt`, `README.md`, `PROVENANCE.json`, `LICENSE` | pad list, package description, sha256 and source of every file | `scripts/harness/build_handoff.py` |
 
 The package is prepared in this repository as `handoff/gf180_cm_slot16/`; its README is Appendix B. It was
-accepted with delivery repository commit `21c15da` (coordinator's status, 4 Dec 12:00).
+delivered as `tatzelbrumm/gf180_cm_slot16` `main` @ `25f1f51`; its files are byte-identical to `914eea3`, only the README
+changed (a correction of the output pad's view-LVS statement, `docs/migration/coordinator/ACCEPTANCE.md`, h-harness d1313a14).
 
 ## 2. What was not done
 
@@ -75,8 +87,11 @@ accepted with delivery repository commit `21c15da` (coordinator's status, 4 Dec 
   delivered slot differs from it only in the west lane (x 0.15 to 12.45, y 159 to 321 µm), where it fixes the one
   design-rule item run 11 found (M1.2a).
 - No full-chip LVS in the harness flow: its top-level LVS does not run as committed.
-- No extracted-layout simulation of the delivered output pad, nor of the delivered slot as a whole.
-- No ESD simulation of the delivered pads; the pad library's protection structures were removed.
+- The delivered output pad (62 cases) and the delivered slot (39 cases, DC only) were simulated on their extracted
+  layout for representative subsets (owner 4 Dec), not over the full corner grid. Slot start-up and enable transients
+  were not simulated on the delivered slot.
+- ESD of the delivered pads: representative subset only (48 cases); the models cannot show snapback, thermal failure
+  or oxide breakdown; output pad CDM not shown.
 - Firmware for the power sequencing is the harness's; this project specifies it (`docs/OPERATING_LIMITS.md` §1.1)
   but did not write or test it.
 

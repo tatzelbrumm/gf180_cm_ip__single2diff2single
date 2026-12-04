@@ -6,8 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 
 > **Scope.** `slot_16` as delivered (md5 `05e0f3ab`, 1274.27 × 412.71 µm): Oguey-Aebischer reference, bandgap core,
 > bias distribution, replica bias, the amplifier blocks `s2d_slot` and `d2s_slot`, switch matrix, control.
-> Results are slot benches on the **schematic** unless marked; there is no CACE deck for the whole slot. The
-> delivered layout was checked (DRC, LVS, latch-up rules) but **not extracted and simulated as a whole**. No silicon.
+> Results are slot benches on the **schematic** unless marked. The delivered layout was checked (DRC, LVS,
+> latch-up rules) and extracted; a representative subset of 39 DC cases ran on the schematic and the extraction
+> (section "Delivered slot, representative subset"). No silicon.
 
 ## References
 
@@ -32,6 +33,23 @@ combine every resistor corner with every MOS corner.
 0.9681 V (−25.4 to +29.1 %) (`results/tracking.txt`). Both references follow the resistor better than a constant
 current; the pads' bias currents set by I × R therefore vary less. The pads' deck rows `track_*` compare the two
 directly (see the pad data sheets).
+
+## Delivered slot, representative subset (owner 4 Dec)
+
+Deck `macros/slot_16/verification/cace/slot_16.yaml`, 39 cases at mixed MOS × resistor corners, −40 / 27 / 125 °C, all
+modes, DC operating point, on the schematic and on the extracted delivered `slot_16.gds` (rcx). 39 of 39 pass on both
+views; the largest schematic / rcx differences are 3.4 mV (vcm), 2.5 mV (vref), 3.8 µA (`vdd_5v0`). Values and
+conditions: `macros/slot_16/verification/cace/results/README.md`, per case `results/{schematic,rcx}/cases.md`. The full
+corner grid was not run; start-up and the enable-control transients are not covered (DC only); the reference currents
+are internal and not observed.
+
+| Quantity | Schematic | rcx | SPEC |
+|---|---|---|---|
+| vcm | 1.0882 to 1.1495 V | 1.087 to 1.151 V | 1.03 to 1.25 V (1.15 V at 3.0 V) |
+| vref at −40 / 27 / 125 °C | 0.4198–0.5972 / 0.5214–0.7084 / 0.6593–0.9577 V | 0.4207–0.5985 / 0.5224–0.7094 / 0.6602–0.9588 V | 0.10–1.15 / 0.13–1.20 / 0.37–1.28 V |
+| `vdd_5v0` current, enabled / disabled | 146.9 to 273.4 µA / ≤ 0.091 µA | 145.2 to 269.7 µA / ≤ 0.105 µA | reported |
+| `vdd_3v3` current, enabled | 572.6 to 2647 nA | 571.2 to 2638 nA | reported (no limit) |
+| `vdd_3v3` current, disabled, ff / ff 125 °C, 3.6 V | 65.8 nA | 66.5 nA | 240 nA |
 
 ## Replica bias outputs with the slot's reference
 
@@ -74,7 +92,7 @@ correct, and the top bench `results/split_d2s/tb_sheets.txt` (round-trip gain 0.
 | LVS | KLayout | match, 41 ports; only joined pins `vss_3v3`, `vss_5v0`; negative test fails as it should | `macros/slot_16/verification/layout/lvs/slot_16.lvsdb`, `lvs_negative/` |
 | DRC | Magic 8.3.706 | count 0 | `macros/slot_16/verification/layout/magic/slot_16.magic.drc/slot_16.magic.drc.rpt` |
 | LVS | netgen 1.5.332 | circuits match uniquely | `macros/slot_16/verification/layout/magic/slot_16.magic.lvs/slot_16.lvs.out` |
-| Latch-up rules (script, per n-well) | `lu_check.py` | 106 n-wells, tap distance ≤ 9.80 µm (limit 15); **n-wells 50 and 58: LU.7 2.9 %, below 3 %** | `docs/migration/l2-slot/SLOT_16.md` |
+| Latch-up rules and guidelines (script, per n-well) | `lu_check.py --per-well` | 106 n-wells: LU.3 / LU.4 met (≤ 9.80 µm, limit 15); **LU.7\* guideline (Design Manual 14.3.1): n-wells 50 and 58 in `d2s_slot` at 2.94 % against > 3 %**, owner-accepted for now (4 Dec). The earlier summaries' "LU ok" was wrong for LU.7: they counted only the rule marks | `macros/slot_16/verification/lu7/README.md`, `lu_check_delivered.md` |
 | Slot Metal1 against the pads' core-edge rails | script | no Metal1 within 0.23 µm; negative test fails as it should | `docs/migration/l2-slot/SLOT_16.md` |
 | Interface DRC: slot and both pads as placed in harness run 11 | KLayout, PDK deck | 0 design-rule items, 30 fill / density items | `docs/migration/h-harness/interface_drc/README.md` |
 | Reproduction of the GDS in a clean worktree | — | md5 `05e0f3ab` reproduced, XOR 0 | `docs/migration/coordinator/ACCEPTANCE.md`, "l2-slot b9d36ede" |

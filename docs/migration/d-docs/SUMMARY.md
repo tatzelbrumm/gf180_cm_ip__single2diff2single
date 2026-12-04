@@ -37,12 +37,22 @@ hand-off file was changed, and no simulation was rerun.
 | Data book and data sheet from one script, one commit; README names the files | `build_book.py` | both PDFs name `c1ca11a`; the book contains the data sheet as Part 0 | pass |
 | Deck tables equal the committed CACE summaries | `datasheets/tools/cace_tables.py --check` (run by the builder) | `book/build_report.txt`: 0 problems | pass |
 | Links resolve | builder | `book/build_report.txt`: 0 problems | pass |
-| Typical curves (plots) as in slot 7 | `pix/make_plots.py` | `pix/plots/*.png` | partly: references and replica bias; pad curves not made |
-| Schematic renders as in slot 7 | — | — | **not done** |
+| Typical curves (plots) as in slot 7 | `pix/make_plots.py` | `pix/plots/*.png` | pass: references, replica bias, both pads (deck values over corners; no waveforms: the decks keep none) |
+| Schematic renders as in slot 7 | `sh pix/make_schematics.sh` | `pix/schematics/*.svg` (14 sheets, vector, one per landscape page) | pass |
+
+## Second round (owner, 4 Dec, via the coordinator)
+
+| Item | Commit |
+|---|---|
+| `docs/OPERATING_LIMITS.md` brought up to the accepted state of `migration` @ `bbf79174`; its section 7 lists each change with its source | `82bf1c4b` |
+| Data sheet ramp row corrected (`ramp_glitch_split.txt`: end <= 145.6 nA, peak <= 87.11 uA); gaps of `docs/launch/V_gaps_TASK.md` added | `2e50e4c2` |
+| Pad typical curves; schematic renders | see the git log of `docs/chipalooza3_as_delivered/pix/` |
+
+| LU.7 guideline owner-accepted for now; short digests 2 / 3 / 5 pages with page-limit and number checks | see the git log |
 
 ## Open problems
 
-- Pad typical curves and schematic renders are not made (task product 3 in part: block diagram, layout renders, reference and replica plots exist).
+- Transient waveforms are not plotted (the decks store measured values only).
 - Gaps in the evidence, stated in the documents: no extracted run of the input pad with the current INL / window
   definitions; no transient / enable result on the split input pad; no extracted simulation of the delivered output
   pad or slot; whole-slot current at typical 3.3 V only; LU.7 2.9 % in two n-wells versus "LU ok".
