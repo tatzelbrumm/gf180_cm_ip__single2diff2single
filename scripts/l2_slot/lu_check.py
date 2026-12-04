@@ -19,6 +19,9 @@ its own (area per region; IO.1-IO.4 are not checked here). --with-latchup-mk kee
 
     python3 scripts/l2_slot/lu_check.py [--with-latchup-mk] <gds> [...] > table.md
     python3 scripts/l2_slot/lu_check.py [--with-latchup-mk] --per-well <gds>     # per n-well and the substrate
+A closing **Verdict** line counts separately: LU.3 / LU.4 distances over the MV limit and regions without a tap
+(rules), and LU.7 ratios below 3 % (a guideline: "This is a guideline only"); a "(< 3 %)" in the table is a
+guideline shortfall, not "ok" (task V row 4, 4 Dec).
 """
 import math
 import os
@@ -145,6 +148,18 @@ def fmt_r(r, dflt="-"):
     return dflt if r is None else f"{r:.1f} % ({'ok' if r >= 3.0 else '< 3 %'})"
 
 
+def verdict(items):
+    """closing line: rule distances over the MV limit, regions without a tap, and LU.7 guideline shortfalls, counted
+    separately (a "(< 3 %)" in the table is a guideline shortfall, not "ok"). items: (name, [(rule, distance)], [ratio])"""
+    over = [f"{n} {r} {d:.2f} um" for n, ds, _ in items for r, d in ds if isinstance(d, float) and d > LIMIT_MV]
+    notap = [f"{n} {r}" for n, ds, _ in items for r, d in ds if d is None]
+    low = [f"{n} {x:.2f} %" for n, _, rs in items for x in rs if x is not None and x < 3.0]
+    lst = lambda v: ": " + "; ".join(v) if v else ""  # noqa: E731
+    return (f"**Verdict:** LU.3 / LU.4 (rules, MV <= {LIMIT_MV:g} um): {len(over)} over the limit{lst(over)}; "
+            f"{len(notap)} without a tap in the region{lst(notap)}. LU.7* (guideline, Design Manual 14.3.1, > 3 %): "
+            f"{len(low)} below 3 %{lst(low)}.")
+
+
 def main():
     global WITH_MK
     if "--with-latchup-mk" in sys.argv:
@@ -153,17 +168,26 @@ def main():
     if sys.argv[1] == "--per-well":
         print("| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |")
         print("| --- | --- | --- | --- |")
+        items = []
         for name, rule, d, r7 in per_well(sys.argv[2]):
             if d == "n/a" and r7 is None:
                 continue
             print(f"| {name} | {rule} | {fmt_d(d)} | {fmt_r(r7)} |", flush=True)
+            if rule != "IO.1-IO.4":
+                items.append((name.split(" (")[0], [(rule, d)], [r7]))
+        print()
+        print(verdict(items))
         return
     print("| cell | LU.3: NMOS diffusion to substrate tap, max (um; MV <= 15) | LU.4: PMOS diffusion to n-well tap, max "
           "(um; MV <= 15) | LU.7 NMOS: tap contacts / gate area (>= 3 %) | LU.7 PMOS |")
     print("| --- | --- | --- | --- | --- |")
+    items = []
     for gds in sys.argv[1:]:
         name, lu3, lu4, r7n, r7p = check(gds)
         print(f"| `{name}` | {fmt_d(lu3)} | {fmt_d(lu4)} | {fmt_r(r7n)} | {fmt_r(r7p)} |", flush=True)
+        items.append((name, [("LU.3", lu3), ("LU.4", lu4)], [r7n, r7p]))
+    print()
+    print(verdict(items))
 
 
 if __name__ == "__main__":
