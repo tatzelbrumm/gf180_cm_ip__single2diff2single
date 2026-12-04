@@ -114,3 +114,7 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   export redacted model identifiers only. The address is not in the displayed conversation of this session; in the
   raw transcript it occurs only in two automatic session-context records (2026-12-01, 2026-12-03), which
   `export_chatlog.py` does not export for any session. No re-export needed; the exported file stands as pushed.
+- Evening (Berlin), owner directly: `l2s_su_bg` relaid like `l2s_su_oa` (6a3a2a6d), "Much better. Don't trigger a
+  re-layout quite yet." Owner's procedure: bottom-up layout review, l1 primitives first; the l1 sessions make and
+  record the changes, but do not tell the l2 sessions to act on them before the owner has finished the primitives
+  review. My hand-over request for `l2s_su_bg` to the coordinator was withdrawn.
