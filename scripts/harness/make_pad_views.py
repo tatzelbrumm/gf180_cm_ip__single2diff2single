@@ -120,7 +120,9 @@ def main():
             elif ly.get_info(li).layer == 36 and sh.dtext.y > 349:
                 pins.append((sh.dtext.x, sh.text_string))
     pins = [(p, DIRS[p]) for _, p in sorted(pins)]           # order along the core edge
-    ly.write(os.path.join(out, "gds", cell + ".gds"))
+    opt = kdb.SaveLayoutOptions(); opt.format = "GDS2"
+    opt.gds2_write_timestamps = False                         # no write time in the file: the same input gives the same bytes
+    ly.write(os.path.join(out, "gds", cell + ".gds"), opt)
     mhv.CELLS.clear(); mhv.CELLS[cell] = pins
     # abutment box of a wide pad: (-10 n, 0, 75 + 10 n, 350), what the fork's checks and parse_config expect; the
     # pad's own extent (+-0.16 um of rail overhang) is not it

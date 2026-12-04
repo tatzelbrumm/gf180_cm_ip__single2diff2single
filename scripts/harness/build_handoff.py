@@ -5,7 +5,7 @@ Usage (from the repository root, PDK environment not needed):
 
     python3 -I scripts/harness/build_handoff.py \
         --slot-src <hand-off repo>/final/gds/slot_16.gds \
-        --pads-src macros/gf180_cm_io/harness/gf180_cm_io \
+        --pads-src <views folder> [--pads-src <views folder> ...] [--pad-views handoff/pad_views.json] \
         [--blocks handoff/slot_blocks.json] [--wrapper <slot16_wrapper.gds>] \
         [--pad <cell>:<config.txt pad>[:<absorb>] --pad ...] \
         --out handoff/gf180_cm_slot16
@@ -13,7 +13,9 @@ Usage (from the repository root, PDK environment not needed):
 Pin-list variant: --wrapper is the slot16_wrapper.gds the harness made (make config padframe wrappers gds-slots) with
 the variant's pad views; the slot's pins are then replaced by the wrapper's (rule of the fork's make_slot16_dummy.py:
 the wrapper's pin shape, 2 um further into the slot, same label). The pads' core-side pins come from the views given
-by --pads-src (their verilog), so a variant passes its own views folder.
+by --pads-src (their verilog), so a variant passes its own views folder. The current package's full command is
+scripts/harness/make_package.sh. Provenance names, per source file, the commit that last changed it (not the build's
+HEAD), so the same tree gives the same PROVENANCE.json; --pad-views adds the command that made each pad view.
 
 Writes, mirroring tatzelbrumm/gf180_cm_slot16:
 
@@ -68,15 +70,18 @@ def sha256(path):
 
 
 def git_info(path):
-    """(repository top, origin url, HEAD commit, path in repo, dirty?) of the git tree that holds path."""
+    """origin url, the commit that last changed path, path in the repository, its blob at HEAD, uncommitted changes?"""
     d = os.path.dirname(os.path.abspath(path))
     try:
         top = subprocess.check_output(["git", "-C", d, "rev-parse", "--show-toplevel"], text=True,
                                       stderr=subprocess.DEVNULL).strip()
-        head = subprocess.check_output(["git", "-C", d, "rev-parse", "HEAD"], text=True,
-                                       stderr=subprocess.DEVNULL).strip()
+        rel0 = os.path.relpath(os.path.abspath(path), top)
+        # the commit that last changed the file (not the build's HEAD): the same tree gives the same provenance
+        head = subprocess.check_output(["git", "-C", top, "log", "-1", "--format=%H", "--", rel0], text=True,
+                                       stderr=subprocess.DEVNULL).strip() or None
         url = subprocess.run(["git", "-C", d, "remote", "get-url", "origin"], text=True,
                              capture_output=True).stdout.strip()
+        url = re.sub(r"^https?://[^/]*@127\.0\.0\.1:\d+/git/", "https://github.com/", url)   # session proxy form
         rel = os.path.relpath(os.path.abspath(path), top)
         dirty = subprocess.run(["git", "-C", top, "status", "--porcelain", "--", rel], text=True,
                                capture_output=True).stdout.strip() != ""
@@ -238,7 +243,9 @@ def lef_core_pins(src):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot-src", required=True)
-    ap.add_argument("--pads-src", required=True)
+    ap.add_argument("--pads-src", required=True, action="append",
+                    help="views folder (gds/ lef/ spice/ verilog/); repeat for pads in different folders")
+    ap.add_argument("--pad-views", help="recipe the views were made from (handoff/pad_views.json): recorded per pad")
     ap.add_argument("--blocks")
     ap.add_argument("--wrapper")
     ap.add_argument("--repin-additive", action="store_true",
@@ -249,7 +256,12 @@ def main():
 
     out = a.out
     os.makedirs(os.path.join(out, "final", "gds"), exist_ok=True)
-    prov = {"files": {}, "inputs": {}}
+    prov = {"files": {}, "inputs": {},
+            "build_command": "python3 -I scripts/harness/build_handoff.py " + " ".join(sys.argv[1:])}
+    recipe = {}
+    if a.pad_views:
+        recipe = {e["cell"]: e for e in json.load(open(a.pad_views))["pads"]}
+        prov["inputs"]["pad_views_recipe"] = {"file": a.pad_views, "sha256": sha256(a.pad_views), **git_info(a.pad_views)}
 
     blocks = []
     if a.blocks:
@@ -280,21 +292,27 @@ def main():
     padtxt = ["# cell  config.txt-pad  " + ("absorb=<n> (config.txt field; pad width 75 + 20 n um)  " if wide else "") +
               "core-side pins in the port order of the .spice file (the order along the core edge, where different, in brackets)"]
     import glob
-    spice_files = sorted(glob.glob(os.path.join(a.pads_src, "spice", "*.spice")))
-    vlog_files = sorted(glob.glob(os.path.join(a.pads_src, "verilog", "*.v")))
+    spice_files = sorted(f for d in a.pads_src for f in glob.glob(os.path.join(d, "spice", "*.spice")))
+    vlog_files = sorted(f for d in a.pads_src for f in glob.glob(os.path.join(d, "verilog", "*.v")))
+
+    def in_views(sub, name):
+        hits = [os.path.join(d, sub, name) for d in a.pads_src if os.path.exists(os.path.join(d, sub, name))]
+        if len(hits) != 1:
+            sys.exit(f"{sub}/{name}: found in {len(hits)} of the --pads-src folders {a.pads_src}")
+        return hits[0]
     problems = []
     for pe in pads:
         pad, pos = pe[0], pe[1]
         absorb = int(pe[2]) if len(pe) > 2 else 0
         d = os.path.join(out, "pads", pad)
         os.makedirs(d, exist_ok=True)
-        gsrc = os.path.join(a.pads_src, "gds", pad + ".gds")
+        gsrc = in_views("gds", pad + ".gds")
         gdst = os.path.join(d, pad + ".gds.gz")
         with open(gsrc, "rb") as fi, open(gdst, "wb") as fo:
             # mtime 0 and no file name: the same input gives the same bytes
             with gzip.GzipFile(filename="", mode="wb", fileobj=fo, compresslevel=9, mtime=0) as gz:
                 shutil.copyfileobj(fi, gz)
-        lsrc = os.path.join(a.pads_src, "lef", pad + ".lef")
+        lsrc = in_views("lef", pad + ".lef")
         shutil.copyfile(lsrc, os.path.join(d, pad + ".lef"))
         spice_src = find_file(spice_files, rf"^\.subckt\s+{re.escape(pad)}\s")
         vlog_src = find_file(vlog_files, rf"module\s+{re.escape(pad)}\s*\(")
@@ -321,6 +339,14 @@ def main():
                                   "how": {"gds.gz": "gzip -9, mtime 0, no name",
                                           "lef": "byte copy",
                                           "spice": f"header comment lines + .subckt {pad} block"}[v]}
+            if pad in recipe:
+                e = recipe[pad]
+                prov["files"][rel]["view_made_by"] = {
+                    "command": ("python3 -I scripts/harness/build_pad_views.py " + a.pad_views + " <rtdir>, i.e. "
+                                "python3 -I scripts/harness/make_pad_views.py " +
+                                " ".join([e["gds"], pad, e["spice"], e["out"], "<rtdir>/" + pad] + e.get("rename", []) +
+                                         [f"--exclude={x}" for x in e.get("exclude", [])])),
+                    "inputs": {k: {**git_info(e[k]), "sha256": sha256(e[k])} for k in ("gds", "spice")}}
     with open(os.path.join(out, "pads", "pads.txt"), "w") as f:
         f.write("\n".join(padtxt) + "\n")
     prov["files"]["pads/pads.txt"] = {"sha256": sha256(os.path.join(out, "pads", "pads.txt")),

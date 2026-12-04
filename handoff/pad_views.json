@@ -1,0 +1,17 @@
+{
+ "comment": "Recipe of the custom pads' harness views (session h-harness): scripts/harness/build_pad_views.py runs scripts/harness/make_pad_views.py once per entry, from the repository root, writing into out (a folder tracked in git); build_handoff.py --pad-views records the command and the inputs (path, git blob at the build commit) in PROVENANCE.json. Inputs: the pad layout of the l2 pad session and the LVS netlist the view's spice is cut from. rename: inner subcircuit <old>=<new> (the layout cell's name; the harness keeps all custom pads' spice in one file, so names must not clash). exclude: subcircuit name prefixes left out of the spice view (the PDK standard cells, which the harness LVS reads from the PDK).",
+ "pads": [
+  {"cell": "gf180mcu_IOPadSingle2Diff",
+   "gds": "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz",
+   "spice": "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice",
+   "out": "macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io",
+   "rename": ["gf180_cm_io__asig_in=gf180_cm_io__asig_in_cdmr"],
+   "exclude": []},
+  {"cell": "gf180mcu_IOPadDiff2Single",
+   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz",
+   "spice": "macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single_sch_lvs.spice",
+   "out": "macros/gf180mcu_IOPadDiff2Single/harness/gf180_cm_io",
+   "rename": ["gf180_cm_io__asig_out=gf180_cm_io__asig_out_gutted"],
+   "exclude": ["gf180mcu_as_sc_mcu7t3v3__"]}
+ ]
+}
