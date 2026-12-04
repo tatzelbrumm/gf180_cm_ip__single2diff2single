@@ -1378,3 +1378,18 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 
 - Row 9 complete in the data sheet (14 pages), book (81) and digests (2 / 3 / 4). Rebuild from a clean detached
   worktree: 0 problems; `pdftotext` identical except the commit reference.
+
+## g1-test-decks 70fafef4 / 4d722198: task V row 7, round trip, schematic view (accepted 4 Dec 19:40 UTC)
+
+- Deck `macros/gf180_cm_ip__single2diff2single/verification/cace/gf180_cm_ip__single2diff2single.yaml`, templates
+  `tb_dc.sch` / `tb_ac.sch` around the top schematic (slot_16 + both pad parts; the slot makes vcm / vref itself).
+  Report `docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md`. Schematic: the full joint grid, 360 runs (15 min).
+- Rerun from a clean detached worktree of 70fafef4 (`run_deck.py`, then `worst_cases.py`): `results/design` identical,
+  only COMMAND.txt differs. 4d722198 corrects a comment and the report (the PDK's MOS corners do vary the 6 V FETs
+  through the 06v0 corner parameters; the runs always used them).
+- Result on the working operating point: gain 0.996..0.999 (0.975..1.025), offset <= 3.2 mV (+-6), f3dB >= 1.37 MHz
+  (0.64), no peaking, INL over +-0.35 V <= 0.71 mV (no limit). Fails: error max 35..44 mV at 125 C / 3.3 V and all 90
+  at 5 V, from the SPEC input window (IHP's 0..1.0 V; 5 V proposed 0..1.515 V) against the slot's vref 0.47..0.78 V
+  (owner's decision asked). Slot reference zero-current state in 7 DC + 11 AC runs at cold / slow-NMOS / low-supply
+  corners, 2 runs without an operating point; start-up needs a power-up transient (row 6 does not cover it).
+- Open: rcx view on the representative subset (`subset.yaml`, 24 cases, same on both views), running.
