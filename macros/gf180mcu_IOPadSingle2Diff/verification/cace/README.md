@@ -42,10 +42,16 @@ name). The two instances are renamed. Nothing else changes.
 Used in the six transient cases only, on both views (`--model schq`, `--model rcxq`), so the views still compare case
 for case. All other cases use the unmodified netlists.
 
-Evidence [V]: S30 (rcx, typical, 3.0 V), run by ngspice directly from the run directory, did not finish in 16 min
-with the PDK form (four such cases in the stopped probe, and a fifth standalone run). With the charge form it finished
-in 17 s: enable time 0.976 us, differential output at the end 0.500 V. `run_subset.sh` step 6 runs S27 and S30 on
-the schematic with the PDK form, at most 30 min, to compare them with `schq` (`SUMMARY.md`).
+Evidence [V]:
+- The enable case typical / typical R / -40 C / 3.0 V on rcx (the stopped probe's first enable case), run by ngspice
+  directly, did not finish in 16 min with the PDK form; four such cases in the probe did not either. With the
+  charge form it finished in 17 s: enable time 0.976 us, differential output at the end 0.500 V.
+- `run_subset.sh` step 6, S30 on the schematic with the PDK form: "Timestep too small" at t = 0.30 ns ("trouble with
+  node vcm#branch"), transient aborted, no result (`results/design_tran/`). S27 there: `SUMMARY.md`.
+- `results/qcap_check.txt` (`scripts/sim_l2/qcap_check.py`): small-signal C of a 10 x 10 um capacitor, PDK form vs
+  charge form, at -1 .. 5 V in 0.25 V steps, moscap typical / ss / ff: identical at all 75 points (largest relative
+  difference 0). Charge through a 0 -> 3.3 V ramp: 0.575062 / 0.575063 pC (typical), the same to 6 digits at ss and ff.
+  A single capacitor runs with the PDK form; the stall needs the whole circuit.
 
 ## The cases and why
 
