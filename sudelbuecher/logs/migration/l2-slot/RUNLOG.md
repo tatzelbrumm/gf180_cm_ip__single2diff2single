@@ -400,3 +400,11 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   against e6867f65 only in the west lane; label nets unchanged; all checks pass.
 - Accepted by the coordinator's clean rebuild (md5 05e0f3ab, XOR 0), merged into migration as d3be946f. No further
   slot changes planned before the design review.
+
+## 2026-12-04 04:40 to 16:10 (Europe/Berlin) standby; chat log export
+
+- Standby after the M1.2a fix (accepted, migration d3be946f); claude/l2-slot unchanged at b9d36ede.
+- Owner's request (via the coordinator, 4 Dec): running log and chat log exported through now. The chat log was
+  re-exported in full from the session transcript with export_chatlog.py (105 turns, through 4 Dec 16:09 Berlin);
+  header names no model; model identifiers ("Claude [model]", "[model id]") and fragments of the owner's address
+  ("[address]") redacted; the internal reasoning trace is not included. README entry updated.
