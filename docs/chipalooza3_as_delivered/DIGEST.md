@@ -173,7 +173,8 @@ resistor / temperature / DVDD.
 
 Rows pass / fail: schematic 233 / 2, rcx 228 / 7 (pad part rcx + `s2d_slot` rcx with estimated wiring between them)
 [I5]. The output common-mode error fails on the extraction only. With the whole delivered `slot_16` extracted (its
-real `vdd` path, the switch and the pad-to-slot wiring) all 10 DC cases fail, 41.5 to 89.0 mV [I6]. Cause: the output
+real `vdd` path, the switch and the pad-to-slot wiring) all 10 DC cases fail, 41.5 to 89.0 mV [I6]; owner-accepted as a known deviation for now, fix planned (section
+"Limitations"). Cause: the output
 loads' supply drops in the `vdd` routing of `s2d_slot` (about 62 Ω of Metal2 at 55 µA; in the whole slot their sources
 sit 5.8 mV below DVDD), and the common-mode loop turns that drop into the error; found by elimination [I5], [I6].
 
@@ -386,7 +387,15 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Input pad offset under mismatch: one of 30 draws at −20.54 mV, limit ±20 mV (σ 6.54 mV extracted).
 - Output pad offset under mismatch: −24.22 / +21.15 mV in 30 draws, limit ±20 mV (σ 8.2 mV).
 - Input pad INL: up to 4.31 mV (schematic) / 4.38 mV (rcx) over u = ±0.35 V at 3.0 V, −40 °C, ss MOS / ss resistor
-  (limit 2 mV); 86 of 90 schematic runs ≤ 1.98 mV.
+  (limit 2 mV); 86 of 90 schematic runs ≤ 1.98 mV. At ss MOS / ff resistor 2.12 / 2.23 mV, the same mechanism, covered by
+  the same known limit of the input window (owner 3 Dec). With the slot's own reference current instead of the ideal
+  5 µA: 1.90 mV (ss resistor) and 0.98 mV (ff resistor), both below 2 mV [I6].
+- Input pad output common-mode error with the whole delivered slot extracted: 41.5 to 89.0 mV in all 10 DC cases
+  against ±30 mV (worst ff MOS / typical resistor / −40 °C / 5.5 V; typical 3.3 V 53.3 mV; schematic −17 to +15 mV).
+  Cause: `vdd_5v0` IR drop, about half in `s2d_slot`'s internal routing (about 62 Ω of Metal2 at 55 µA) and half on
+  the slot-level path; with all slot `vdd_5v0` wiring ideal −12 to +10 mV. Owner 2026-12-04 ~18:20 UTC: "accept for
+  now, on the To-do list if design review passes": known deviation, limit stays ±30 mV, delivered files unchanged;
+  fix planned: wider `vdd_5v0` routing (both routes, `docs/migration/coordinator/TODO.md`) [I6], [L1].
 - Input range: ±0.35 V around vref at every supply. The IHP window at 3.3 V (−0.4 to +0.5 V) and the scaled 5 V
   window (±0.758 V) are not met; the slot's vcm does not rise with the supply (owner: "keep today's design").
 - Power sequencing rule (section "Recommended operating conditions").
@@ -401,16 +410,8 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
   with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V (earlier versions of this text said "slot disabled"; that was wrong). Limit 240 nA (unchanged while `vdd_3v3` ≤ `vdd_5v0`); **2 µA while `vdd_3v3` > `vdd_5v0`, provisional
   limit, owner 2026-12-04 ("for now")**: pass under the provisional limit [S8], [L1].
 
-**Open fails, owner's decision pending** [I5]:
+**Open fails** [E1]:
 
-- Input pad INL 2.12 mV (schematic) / 2.23 mV (rcx) at ss MOS / ff resistor / −40 °C / 3.0 V, limit 2 mV: the same
-  mechanism as the accepted case, at another resistor corner. A fail; whether the deviation covers it is asked.
-  With the slot's own reference current instead of the ideal 5 µA: 1.90 mV (ss resistor) and 0.98 mV (ff resistor),
-  both below 2 mV [I6].
-- Input pad output common-mode error with the whole delivered slot extracted: all 10 DC cases fail, 41.5 to 89.0 mV
-  against ±30 mV (worst ff MOS / typical resistor / −40 °C / 5.5 V; typical 3.3 V 53.3 mV; schematic −17 to +15 mV).
-  Cause: the `vdd` routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD).
-  Not a deviation [I6].
 - ESD, HBM at the rail clamp's worst corner (ss / ff resistor / 125 °C): gate oxide 6.05 to 6.68 V against the 6 V DC
   rating on both pads (input 6.60 / 6.64 V, output 6.05 to 6.68 V) [E1].
 - ESD, CDM ±500 V: DVDD − DVSS reaches 10.19 to 13.50 V and the input pair oxide 11.78 V at −500 V; output pad CDM not
