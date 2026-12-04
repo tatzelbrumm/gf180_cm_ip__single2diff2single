@@ -422,3 +422,14 @@ DCF.4, DPF.4), none in slot 16 or our pads; density checks clean. **Inside slot 
 Metal1 rail (`3LM_METAL_RAIL`, ends at slot x 0.025). Confirmed by the coordinator in slot_16.gds e6867f65 and the pad GDS;
 the output pad's span is clean. Visible only in the assembled chip. Fix in the slot (l2-slot, due 10:00): Metal1 keepout
 x < 0.255 along both pad spans, plus a check. Then package rebuild, interface DRC, push to gf180_cm_slot16.
+
+**2026-12-04 04:00 UTC. M1.2a fixed; `tatzelbrumm/gf180_cm_slot16` `main` updated to `21c15da`** (fast-forward from `3c0aabb`).
+- l2-slot b9d36ede: the pads' core-edge rails are fixed Metal1 keepout in the router; new rail check; GDS written without
+  timestamps. Accepted (clean rebuild reproduces md5 05e0f3ab, all checks pass), merged d3be946f, record 8d6ae8eb.
+- h-harness e300d2f2: package with slot 05e0f3ab, pad files byte-identical, view LVS pass. Interface DRC (slot and both
+  pads as placed in run 11, PDK deck, all decks): **0 design-rule items** (old slot: the 6 M1.2a items). Accepted,
+  merged 75fb1ed7, record faee9111.
+- gf180_cm_slot16 main 21c15da: `final/gds/slot_16.gds` md5 05e0f3ab, README, PROVENANCE.json; pads and LICENSE unchanged.
+- No new full harness run: the slot change is local to the west lane (x 0.15..12.45, y 159..321 um), and the interface
+  DRC covers the slot / pad edge that run 11 flagged.
+- Ready for the owner's review (about 4 Dec 18:20 UTC). Open items as in the 3 Dec 18:00 section.
