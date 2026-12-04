@@ -64,6 +64,17 @@ replaces 25 / 38 µA). The vcm and vref windows are the coordinator's interface 
 | Static current `vdd_5v0` | 364 nA (PROPOSED) | 4.12 mA with `vdd_3v3` off, `vdd_5v0` on | known deviation: excluded by the power-sequencing rule (owner 2026-12-03 11:35 UTC) |
 | Disable delay | 410 ns | 1.337 to 3.291 ns | pass (an earlier 1.39 µs fail belonged to the superseded `ls_up_fs` shifter) |
 
+## ESD (no SPEC limit; ratings from the PDK documents)
+
+| Stress | Rating used | Result | Status |
+|---|---|---|---|
+| HBM ±2 kV, typical corner, both views, all pin pairs | 6 V DC gate-oxide rating (DM 14.1.4.2; no ns rating exists) | input ≤ 5.47 V, output ≤ 4.80 V | pass, representative subset |
+| HBM ±2 kV, rail clamp's worst corner (ss / ff resistor / 125 °C) | same | input 6.60 / 6.64 V, output 6.05 to 6.68 V | **fail**, open |
+| CDM ±500 V | same | input pair oxide 11.78 V at −500 V; DVDD − DVSS 10.19 to 13.50 V; output pad no complete case | **fail** (input) / **not shown** (output); pessimistic bench without snapback: a finding, not a verdict |
+
+Source: `docs/migration/g1-pad-devices/ESD_V8.md` section 5.3. Counts pass / fail / stopped: input 12 / 6 / 6, output
+12 / 3 / 9.
+
 ## Limits not in SPEC.md, decided or pending
 
 | Item | State | Source |

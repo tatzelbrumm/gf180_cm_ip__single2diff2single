@@ -90,7 +90,8 @@ changed (a correction of the output pad's view-LVS statement, `docs/migration/co
 - The delivered output pad (62 cases) and the delivered slot (39 cases, DC only) were simulated on their extracted
   layout for representative subsets (owner 4 Dec), not over the full corner grid. Slot start-up and enable transients
   were not simulated on the delivered slot.
-- No ESD simulation of the delivered pads; the pad library's protection structures were removed.
+- ESD of the delivered pads: representative subset only (48 cases); the models cannot show snapback, thermal failure
+  or oxide breakdown; output pad CDM not shown.
 - Firmware for the power sequencing is the harness's; this project specifies it (`docs/OPERATING_LIMITS.md` §1.1)
   but did not write or test it.
 

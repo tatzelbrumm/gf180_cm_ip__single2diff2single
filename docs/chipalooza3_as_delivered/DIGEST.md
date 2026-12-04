@@ -85,8 +85,8 @@ Design Manual ("DM", `physical_verification/design_manual/`) and the Electrical 
 
 The ngspice models contain junction breakdown only (11 V); a simulation does not flag oxide over-voltage. Every
 device voltage was therefore checked separately (section "Verification", first criteria) [S6]. No ESD or latch-up
-rating of the pads is stated: the protection structures of the pad library were removed and no ESD simulation of the
-delivered pads was run.
+rating of the pads is stated. The pads keep the pad library's CDM block and output devices; an ESD simulation of the
+delivered pads (representative subset, models without snapback) is in section "Verification" [E1].
 
 ## Recommended operating conditions
 
@@ -345,6 +345,23 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | 2. Device voltages at 5.5 V | 644 devices of the slot with both amplifier blocks, ff, −40 °C, default mode: worst \|V_GS\|, \|V_GD\|, \|V_DS\| = 5.50 V (the ring), on 6 V devices; 3.3 V cells ≤ 3.30 V. Only this case was run after the output-pad split; the earlier 555-device runs covered ff −40 °C and ss 125 °C in three cases | S6 |
 | 3. Pad nets outside the rails, ring or slot unpowered | 76 cases, ring 5.0 V, each pad-interface net forced through 1 kΩ: with the slot unpowered and a net at 5.5 V, up to 4.58 mA into the dead `vdd_5v0` (outp / outn); any net at −0.5 V ≤ 5.5 µA. Pad pins: the table above | S11 |
 
+### ESD of the delivered pads (representative subset, owner 4 Dec)
+
+HBM ±2 kV (pad against DVSS, DVDD and VSS) and field-induced CDM ±500 V, the pad library's targets, with the pad
+library's RC-triggered rail clamp on the ring; 24 cases per pad: typical corner on the schematic and on the C-only
+extraction of the delivered pad, and the clamp's worst corner (ss MOS / ff resistor / 125 °C) on the schematic [E1].
+**Limits of the method:** the PDK gives no oxide rating for ns pulses, so the 6 V DC gate-oxide rating (DM 14.1.4.2)
+is used as the limit. The models cannot show snapback (no parasitic bipolar), thermal failure or oxide breakdown;
+ngspice stopped some cases early. The full corner set was not run.
+
+| Pad | HBM ±2 kV, typical, both views | HBM, clamp's worst corner | CDM ±500 V | Pass / fail / stopped |
+|---|---|---|---|---|
+| input | within every rating; circuit oxide ≤ 5.47 V | **fail**: circuit oxide 6.60 V, pad fingers 6.64 V (> 6 V DC rating) | +500 V: DVDD − DVSS 10.19 to 11.28 V (the RC clamp does not turn on within 1 ns); −500 V: input pair oxide **11.78 V**, pad 14.96 V | 12 / 6 / 6 |
+| output | within every rating; circuit oxide ≤ 4.80 V | **fail**: circuit oxide 6.05 V, Miller capacitor 6.07 V, output fingers 6.68 V | not shown: no case completed; partial data rails to about 10 V | 12 / 3 / 9 |
+
+The CDM results come from a pessimistic bench (no snapback, one clamp, 35 pF ring decoupling, assumed body
+capacitances): they are a finding, not a verdict [E1].
+
 ### Physical verification of the delivered layouts
 
 | Check | `slot_16` (md5 `05e0f3ab`) | Input pad part | Output pad part | Src |
@@ -394,6 +411,10 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
   against ±30 mV (worst ff MOS / typical resistor / −40 °C / 5.5 V; typical 3.3 V 53.3 mV; schematic −17 to +15 mV).
   Cause: the `vdd` routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD).
   Not a deviation [I6].
+- ESD, HBM at the rail clamp's worst corner (ss / ff resistor / 125 °C): gate oxide 6.05 to 6.68 V against the 6 V DC
+  rating on both pads (input 6.60 / 6.64 V, output 6.05 to 6.68 V) [E1].
+- ESD, CDM ±500 V: DVDD − DVSS reaches 10.19 to 13.50 V and the input pair oxide 11.78 V at −500 V; output pad CDM not
+  shown (no case completed). A finding from a pessimistic bench without snapback, not a verdict [E1].
 
 **Open for the owner** [ST]:
 
@@ -418,7 +439,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
   currents are internal and not observed.
 - Round trip input pad → slot → output pad on the delivered circuit: typical 3.3 V only (gain 0.997001); the
   round-trip deck ran before both splits.
-- No ESD simulation of the delivered pads.
+- ESD: representative subset (48 cases), models without snapback, no ns oxide rating; output pad CDM not shown.
 
 ## Files
 
@@ -444,6 +465,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | I2 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md` |
 | I3 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexlincap/summary.md` |
 | I4 | `docs/migration/l2-input-pad/SPLIT_DECK.md` §3 |
+| E1 | `docs/migration/g1-pad-devices/ESD_V8.md` (section 5.3; ratings section 3; model limits section 4); per case `macros/gf180mcu_IOPadSingle2Diff/verification/cace/results/gf180mcu_IOPadSingle2Diff_esd/summary.md`, `macros/gf180mcu_IOPadDiff2Single/verification/cace/results/gf180mcu_IOPadDiff2Single_esd/summary.md` |
 | I6 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md` section "Follow-up: the whole delivered slot extracted" and `results/rcx16_dc/`, on branch `claude/l2-input-pad` @ `84b31bf3` (not yet on `migration`) |
 | I5 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md`, `results/subset_report.md` (every case on every view), cases and reasons `macros/gf180mcu_IOPadSingle2Diff/verification/cace/README.md` |
 | O1 | `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md`; report `docs/migration/g1-test-decks/D2S_SYS_DECK.md` |

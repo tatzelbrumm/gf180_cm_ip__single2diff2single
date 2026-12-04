@@ -87,6 +87,7 @@ Parameters Specification (EPS, revision 10).
 | Input pad deck | schematic: 82 pass / 1 fail [I2]; representative subset (owner 4 Dec), 41 cases: schematic 233 pass / 2 fail, rcx 228 pass / 7 fail [I5] |
 | Output pad deck | schematic: 98 pass / 1 fail [O1]; representative subset (owner 4 Dec), schematic + rcx, 62 cases: 1 of 492 values outside (300 pF peaking, accepted) [O6] |
 | Device voltages at 5.5 V | 644 devices, worst 5.50 V (ff, −40 °C, default mode) [S6] |
+| ESD, HBM ±2 kV at typical, both views, all pin pairs | within every rating, both pads; pass / fail / stopped: input 12 / 6 / 6, output 12 / 3 / 9 [E1] |
 
 **Owner-accepted deviations** [ST], [L1]: input pad offset under mismatch (−20.54 mV, limit ±20 mV) · output pad offset
 under mismatch (−24.22 / +21.15 mV) · input pad INL 4.31 mV (rcx 4.38 mV) at 3.0 V, −40 °C, ss (limit 2 mV) · input window
@@ -96,7 +97,9 @@ LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking
 
 **Open fails, owner's decision pending** [I5], [I6]: input pad INL 2.23 mV (rcx, ideal 5 µA) at ss MOS / ff resistor /
 −40 °C / 3.0 V (limit 2 mV; 0.98 mV with the slot's own reference) · input pad output common-mode error 41.5 to
-89.0 mV, all 10 DC cases, with the whole delivered slot extracted (limit ±30 mV; `s2d_slot` `vdd` routing).
+89.0 mV, all 10 DC cases, with the whole delivered slot extracted (limit ±30 mV; `s2d_slot` `vdd` routing) · ESD, HBM at the rail clamp's worst
+corner: oxide 6.05 to 6.68 V against the 6 V DC rating [E1] · ESD, CDM ±500 V: DVDD − DVSS 10.19 to 13.50 V, input pair
+oxide 11.78 V (pessimistic bench without snapback: a finding, not a verdict); output pad CDM not shown [E1].
 
 **Open** [ST]: firmware must write register 0x51 in two steps · after a `vdd_3v3` drop the output pad stays enabled
 (124.8 µA) · pending limits: enabled 5 V control current; disabled output pad pulled past a rail at 5.5 V (6.07 /
@@ -104,4 +107,5 @@ LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking
 pins · harness `config.txt` placeholder pad names.
 
 **Not done** (gap closure under way): no silicon · no full harness run of the delivered slot · no full-chip LVS · no
-both pads and the slot on extracted layout: representative subsets only (owner 4 Dec), full grid not run; slot start-up and enable transients not simulated · round trip typical 3.3 V only · no ESD simulation.
+both pads and the slot on extracted layout: representative subsets only (owner 4 Dec), full grid not run; slot start-up and enable transients not simulated · round trip typical 3.3 V only · ESD: subset only; the 6 V DC oxide rating used as the limit (no ns rating in the PDK); the models cannot show
+snapback, thermal failure or oxide breakdown.
