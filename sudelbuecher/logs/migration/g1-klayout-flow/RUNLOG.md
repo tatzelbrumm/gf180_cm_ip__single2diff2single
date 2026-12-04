@@ -125,3 +125,22 @@ Pushed `b498bd3`.
 - Kept `install_klayout_noapt.sh` as the fallback for a mirror that still refuses, which the shared script (apt
   based) does not cover.
 - Wrote `docs/migration/g1-klayout-flow/SUMMARY.md` and pushed `42e4e76`.
+
+## 2026-12-04
+
+**15:09 Owner's request, relayed by the coordinator:** re-export the chat log through now, name no model in its
+header, redact model identifiers and personal addresses, leave out the reasoning trace, and append to this log.
+No design work in this session since the wrap-up of 2026-12-01 (`42e4e76` on `claude/g1-klayout-flow`; notes `6d64d8d`).
+
+**15:15 Re-export.** `sudelbuecher/chatlog/export_chatlog.py` writes the transcript without reasoning blocks. A local
+post-processing step, kept out of the repository because its patterns would contain the address, then does three
+things:
+
+- replaces the header's model line with "model not named", the wording of the coordinator's export (`da069a9`);
+- replaces model identifiers (`claude-<family>-<version>` and "<Family> <version>") with `[model]`;
+- replaces the owner's address and its fragments (including those in this session's own search commands) with
+  `<redacted>`.
+
+Checked afterwards by searching the file for the address fragments and the model patterns: none left. The file
+name keeps the model family, as the convention asks (`2026-12-01_<model family>_migration_<session>.md`). The
+README entry is updated.
