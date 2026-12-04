@@ -486,3 +486,8 @@ Owner, 4 Dec: bring `docs/OPERATING_LIMITS.md` up to date; make the pad curves a
 verification gaps. All of them. With CACE testbench schematics." Brief: `docs/launch/V_gaps_TASK.md` (nine rows,
 sessions l2-input-pad, l2-output-pad, l2-slot, g2-slot, g1-test-decks, g1-pad-devices, h-harness; d-docs for the
 documents). Still open for the owner: the enable-control limit (1.16 uA against 240 nA, 2 uA proposed).
+
+**4 Dec ~15:58 UTC, owner: "approve the 2 uA limit for the enable control ... for now".** `vdd_3v3` static current
+with the slot disabled: 240 nA while vdd_3v3 <= vdd_5v0, 2 uA while vdd_3v3 > vdd_5v0 (measured 1.16 uA, ff 125 C).
+Provisional. Recorded in `docs/SPEC.md`, `LIMIT_CHANGES.md`, `docs/OPERATING_LIMITS.md`; g2-slot sets the deck limit
+with row 6, d-docs changes the data sheet row from fail to pass under the provisional limit.
