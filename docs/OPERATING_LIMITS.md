@@ -172,7 +172,7 @@ pad's `vref` input moved into `d2s_slot` with the split [R] (`slot_16.spice`).
 | --- | --- |
 | Full harness run with the delivered package; top-level LVS | [O] gap row 9 of `docs/launch/V_gaps_TASK.md` |
 | Extracted simulation of the delivered output pad and slot; slot corners not resistor-tied; whole-slot currents over corners | [O] gap rows 3, 5, 6 |
-| Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, `vdd_3v3` static current, disabled-pad overvoltage) | [P] |
+| Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, disabled-pad overvoltage, 5 V control current when enabled); `vdd_3v3` static current set 2026-12-04 | [P] |
 | Firmware requirements 1 / 2 of section 1.1 | [O] |
 | Harness `config.txt` lines 169 / 170 still name the placeholders `gf180_cm_io__asig_in` / `_out`; they should become `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single` | [O] STATUS 4 Dec 12:00 |
 
