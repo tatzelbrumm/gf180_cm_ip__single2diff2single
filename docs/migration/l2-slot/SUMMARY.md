@@ -231,3 +231,13 @@ bash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration'
 git show c35f07d:handoff/gf180_cm_slot16/final/gds/slot_16.gds > /tmp/hh_slot_16.gds   # (git fetch origin claude/h-harness)
 python3 scripts/l2_slot/check_pad_pins.py macros/slot_16/layout/klayout/slot_16.gds /tmp/hh_slot_16.gds
 ```
+
+## 7. Task V: verification gaps of slot 16 as delivered (4 Dec)
+
+Brief: `docs/launch/V_gaps_TASK.md` on `migration` @ bbf79174. Layout = the delivered `slot_16.gds`
+(`tatzelbrumm/gf180_cm_slot16` `main` @ `914eea3`, md5 `05e0f3ab…`, the same bytes as `handoff/gf180_cm_slot16/final/gds/`).
+
+| row | gap | view | result | where |
+| --- | --- | --- | --- | --- |
+| 5 | extracted netlist of the delivered slot_16, for rows 6-8 | rcx, pex | done: rcx full RC (1227 devices, 4809 R, 4491 C), pex C with coupling (1227 devices, 2395 C); wrapper with the sheet's pins; ngspice operating point converges in both (I(vdd_5v0) 29.05 / 29.06 uA disabled) | `macros/slot_16/netlist/rcx/` (README), `netlist/pex/`; `scripts/l2_slot/rcx_slot16.py` |
+| 4 | LU.7: 2.9 % in n-wells 50 and 58 against "LU ok" | layout | DM 14.3.1 LU.7* is a guideline ("This is a guideline only"), not a rule, so not a rule violation. Per well, n-wells 50 / 58 (inside d2s_slot) show 2.94 % (5 contacts short of 3 %); d2s_slot 5.2 %, slot 7.1 %. It falls short of the project's own practice (second contact rows where LU.7 < 3 %, owner 3 Dec). Earlier "LU ok" summaries were wrong for LU.7. Fix only as a proposal | `macros/slot_16/verification/lu7/` (README, per-well table) |

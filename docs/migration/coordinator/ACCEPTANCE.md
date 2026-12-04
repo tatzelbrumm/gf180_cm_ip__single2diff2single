@@ -1220,3 +1220,13 @@ Against gf180_cm_slot16 main 21c15da:
 - Owner, 4 Dec: "bring docs/OPERATING_LIMITS.md up to date". One commit, only that file; section 1.1 unchanged.
 - Check: diff read in full; spot-checked against the committed results on migration: 124.79 uA (`split_d2s/slot_modes_3v3_d2s.txt`), 145.6 nA / 87.11 uA (`slot_modes_split/ramp_glitch_split.txt`), vcm 1.0882 to 1.1071 V (`rb_corners_oa.txt`): all present. New section 7 lists each change with its source.
 - Merged with the d-docs document set (`docs/chipalooza3_as_delivered/`) up to that commit.
+
+## l2-slot 5116ec1a: task V row 5 (extracted delivered slot_16) and row 4 (LU.7 report) (accepted 4 Dec 16:10 UTC)
+
+- Row 5 rerun from a clean detached worktree of 5116ec1a: `python3 scripts/l2_slot/rcx_slot16.py` (md5 check of the delivered GDS 05e0f3ab… passes): rcx 1227 X / 4809 R / 4491 C, pex 1227 X / 2395 C, files identical to the committed ones except the PEX timestamp line.
+- Row 4: report `macros/slot_16/verification/lu7/README.md`. LU.7* is a guideline (Design Manual 14.3.1), not coded in the deck; n-wells 50 / 58 in d2s_slot at 2.94 %, all others >= 3.18 %. Earlier "LU ok" summaries were wrong for LU.7 (corrected in the report). Fix or acceptance: owner's decision, asked 4 Dec 16:10.
+
+## l2-slot 799ce305: lu_check.py verdict line (accepted 4 Dec 16:20 UTC)
+
+- Rerun in a clean worktree: `python3 scripts/l2_slot/lu_check.py --per-well handoff/gf180_cm_slot16/final/gds/slot_16.gds` ends with the committed verdict (LU.3 / LU.4 0 over the limit, 0 without a tap; LU.7* 2 below 3 %: n-wells 50, 58 at 2.94 %). Nit: `-h` is taken as a GDS path and crashes; not blocking.
+- The tap fix (item 1) waits for the owner.
