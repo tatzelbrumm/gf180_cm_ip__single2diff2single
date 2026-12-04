@@ -35,6 +35,9 @@ def _have(f):
 
 
 BOOK = [(t, [x for x in items if _have(x[0])]) for t, items in [
+    ('Part 0 — Data sheet', [
+        (f'{DOCS}/DIGEST.md', None, True),
+    ]),
     ('Part I — Description', [
         (f'{DOCS}/README.md#body', None, True),
         (f'{DOCS}/HOW_IT_WORKS.md', None, True),
@@ -334,7 +337,15 @@ figure.gal figcaption { font-size: 7.4pt; text-align: left; margin-top: 2pt; }
 '''
 
 
+def check_tables():
+    tool = os.path.join(ROOT, DOCS, 'datasheets', 'tools', 'cace_tables.py')
+    r = subprocess.run([sys.executable, tool, '--check'], capture_output=True, text=True, cwd=ROOT)
+    if r.returncode:
+        problem('deck tables out of date (run datasheets/tools/cace_tables.py): ' + r.stdout.strip())
+
+
 def build_book(sha, check_only):
+    check_tables()
     book = Book(sha)
     short = sha[:7]
     chapters_html, toc = [], []
@@ -407,6 +418,8 @@ def build_book(sha, check_only):
 
 
 PART_INTRO = {
+    'Part 0 — Data sheet':
+        '<p>The data sheet of slot 16, the same text as <code>pdf/slot16_datasheet.pdf</code> built from the same commit.</p>',
     'Part I — Description':
         '<p>What slot 16 is, what is delivered, how the circuits work and how they are controlled.</p>',
     'Part II — Data sheets':

@@ -1,0 +1,82 @@
+<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->
+# Achieved against the limits
+
+Limits: `docs/SPEC.md` (written from the acceptance decks; Appendix A). For each deck: which result stands for the
+delivered design, and every row that is not a plain pass. Status words: **pass**; **known deviation** (fails its
+limit, accepted by the owner, with the date); **fail** (fails, not accepted as a deviation); **not checked** (no
+result on the delivered circuit). Row-by-row values are in the data sheets of Part II.
+
+## Summary
+
+| Deck (SPEC section) | Result used | View | Pass | Known deviation | Fail | Not checked on the delivered circuit |
+|---|---|---|---:|---:|---:|---|
+| Input pad | `pexsplit` (old INL / window definitions) and `design` (current definitions) | extracted / schematic | 76 / 82 | 7 / 1 | 0 | settling, overshoot, CM deviation during the step, enable time, enable glitches (9 rows; results exist only for the earlier 155 µm pad) |
+| Output pad | `design_d2ssys` | schematic | 98 | 1 | 0 | slew, overshoot, settling, THD, enable time and glitches (15 rows; unsplit circuit or a bench outside the deck); every row on extracted layout |
+| Replica bias `pad_ref_rb` | `g2slot` | schematic, ideal 5 µA | 49 | 0 | 0 | extracted layout |
+| Enable control `en_ctrl` | `g2slot` | schematic | 13 | 1 | 1 (pending) | extracted layout |
+| Round trip | `designsrc` (2026-12-02) | schematic, **before both splits** | 23 | 0 | 0 | **all rows** on the delivered circuit; the delivered slot's bench gives round-trip gain 0.997001, offset −0.353 mV at typical 3.3 V only (`docs/migration/g2-slot/results/split_d2s/tb_sheets.txt`) |
+
+## Input pad
+
+| SPEC row | Limit | Result | Status |
+|---|---|---|---|
+| INL over u = ±0.35 V, 3.0 / 3.3 V | ≤ 2 mV | 4.313 mV (3.0 V, −40 °C, ss MOS / ss resistor), schematic; 86 of 90 runs ≤ 1.98 mV | known deviation (owner 2026-12-03 ~12:15 UTC, "keep today's design"; addendum 12:35) |
+| INL over u = ±0.35 V, 5.0 / 5.5 V | ≤ 2 mV | 0.749 mV, schematic | pass (schematic); **not checked** on extracted layout |
+| INL, old window ±0.5 V (3 V) / ±0.758 V (5 V) | ≤ 2 mV | 43.333 / 17.643 mV, extracted | superseded definition; known limit of the tape-out (owner 12:15) |
+| Input range, old windows (0.1 / 1.0 V; 0.152 / 1.515 V) | | low end up to 0.191 / 0.293 V, high end down to 0.835 / 1.258 V, extracted | superseded definition; known limit |
+| Input range at vref ± 0.35 V (current) | low ≤ 0.15 / 0.408 V, high ≥ 0.85 / 1.108 V | low ≤ 0.122 / 0.383 V, high ≥ 0.922 / 1.156 V, schematic | pass (schematic) |
+| Input offset, mismatch | ±20 mV | −20.539 mV in 30 draws, extracted | known deviation (owner 2026-12-03 ~11:40 UTC) |
+| All other rows (gain, offset, CM error, ring current, AC, noise, power-down, mismatch gain and CM) | | | pass, extracted |
+
+## Output pad
+
+| SPEC row | Limit | Result | Status |
+|---|---|---|---|
+| Output offset, mismatch | ±20 mV | −24.222 / +21.148 mV in 30 draws | known deviation (owner 2026-12-03 ~11:45 UTC) |
+| Slew rate, settling, overshoot | ≥ 1 V/µs; ≤ 1 µs; ≤ 15 % | 1.73 V/µs, 0.775 µs, 9.9 % | pass on the **unsplit** circuit; not checked on the delivered split circuit |
+| THD at 10 kHz | ≤ −35 dB | −69.4 dB | pass on the unsplit circuit |
+| Enable time, pad − vref after enable | ≤ 5 µs; ±400 mV | 1.02 to 1.35 µs; −203.5 / +1.6 mV | pass, split circuit, bench outside the deck |
+| All other rows | | | pass, schematic |
+
+The vref (= vcm) window per supply proposed by `g2-output-pad` (3.0 V: 0.6 to 1.1 V; 5.5 V: 0.7 to 3.5 V) is pending
+with the owner (`docs/migration/coordinator/LIMIT_CHANGES.md`, 2026-12-01 23:05); the slot's vcm (1.088 to 1.107 V at
+3.0 V) lies inside it.
+
+## Replica bias
+
+All 49 rows pass under the limits set on 2026-12-03 (supply current ≤ 35 µA typical, ≤ 46 µA over joint corners;
+replaces 25 / 38 µA). The vcm and vref windows are the coordinator's interface values (owner may override).
+
+## Enable control
+
+| SPEC row | Limit | Result | Status |
+|---|---|---|---|
+| Static current `vdd_3v3` | 240 nA | 1158.57 nA at ff, 125 °C with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V | **fail**; proposal 2 µA for that case pending with the owner |
+| Static current `vdd_5v0` | 364 nA (PROPOSED) | 4.12 mA with `vdd_3v3` off, `vdd_5v0` on | known deviation: excluded by the power-sequencing rule (owner 2026-12-03 11:35 UTC) |
+| Disable delay | 410 ns | 1.337 to 3.291 ns | pass (an earlier 1.39 µs fail belonged to the superseded `ls_up_fs` shifter) |
+
+## Limits not in SPEC.md, decided or pending
+
+| Item | State | Source |
+|---|---|---|
+| Power sequencing rule | decided, hard rule | `docs/OPERATING_LIMITS.md` §1 |
+| Output pad disabled, pulled past a rail at a 5.5 V ring: 6.07 / 6.15 V on the pad library's devices | pending with the owner | `docs/migration/coordinator/LIMIT_CHANGES.md` 2026-12-02 06:04 |
+| Enabled control current on `vdd_5v0`, 2.32 µA (proposal 3 µA) | pending | same, 2026-12-02 05:46 |
+
+## Disagreements between sources
+
+Where sources disagree, this book uses the newer accepted result on `migration`. The disagreements found:
+
+| Item | Older statement | Used here |
+|---|---|---|
+| Output pad geometry, slot pins, slot LVS ports | `docs/OPERATING_LIMITS.md` (3 Dec): output pad 155 µm unsplit, 39 ports, output-pad pins `vinp vinn vref iref en_3v3 en_3v3_b` | coordinator's status 4 Dec 12:00: both pads 75 µm and split, 41 ports, 7 core-edge nets |
+| Whole-slot `vdd_5v0` current | `docs/OPERATING_LIMITS.md` §2: 43.48 to 46.04 µA | 184.09 µA after both amplifier blocks moved into the slot (`results/split_d2s/slot_modes_3v3_d2s.txt`) |
+| vcm at 3.0 V | 1.082 to 1.102 V (`OPERATING_LIMITS.md`, `LIMIT_CHANGES.md`) | 1.0882 to 1.1071 V (`results/rb_corners_oa.txt`) |
+| "Every device is a 6 V device" | `OPERATING_LIMITS.md` §2 | the slot's glue cells (harness level shifters, standard cells) contain `*_05v0` and `*_03v3` devices; the device-voltage check covers them |
+| Oguey-Aebischer current range | `docs/migration/g2-slot/SUMMARY.md`: 4.334 to 5.907 µA | `results/dist_corners_oa.txt`: 4.099 to 6.035 µA |
+| Latch-up | summaries: "LU ok" | `docs/migration/l2-slot/SLOT_16.md` table: LU.7 2.9 % (< 3 %) in n-wells 50 and 58 |
+| Input-pad mismatch offset σ | 7.3 mV (`LIMIT_CHANGES.md`), 7.5 mV (`g2-input-pad/SUMMARY.md`) | 6.54 mV, extracted split (`l2-input-pad/SPLIT_DECK.md`) |
+| Slot pin y positions | `docs/migration/g2-slot/INTERFACE.md` | labels in the delivered GDS |

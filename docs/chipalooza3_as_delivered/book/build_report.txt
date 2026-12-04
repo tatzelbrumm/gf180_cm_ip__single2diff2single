@@ -1,0 +1,12 @@
+# build_book.py report, source commit 71dc942bebb93cfddfb52b1762bd12b31694c1a5
+note: link to docs/chipalooza3_as_delivered/README.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/HOW_IT_WORKS.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/datasheets/README.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/datasheets/gf180mcu_IOPadSingle2Diff.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/datasheets/gf180mcu_IOPadDiff2Single.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/datasheets/pad_ref_rb.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/datasheets/enable_control.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/datasheets/slot_16_system.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/ACHIEVED_VS_LIMITS.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/TEST_PLAN.md: not in 71dc942, linked to branch claude/d-docs
+note: link to docs/chipalooza3_as_delivered/pix/README.md: not in 71dc942, linked to branch claude/d-docs
