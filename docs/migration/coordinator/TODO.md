@@ -1,5 +1,9 @@
 # To-do after the design review
 
+**Owner, 4 Dec, after the review:** passed; "quite a lot of rework" before the wafer.space submission deadline,
+16 Dec 2026. Tim Edwards wants to freeze the design around 13 Dec 2026. The items below are now due; the owner's rework
+list from the review is to be added.
+
 Items the owner put on the list, to do if the design review (4 Dec 2026, ~19:00 UTC) passes.
 
 | # | Item | Owner's words | Work | Changes |

@@ -532,3 +532,7 @@ states the results and what remains. Open for the owner: the round-trip input wi
 0..1.515 V against the slot's vref 0.47..0.78 V; every round-trip fail is this window) and a power-up transient for the
 slot reference's zero-current state. Proposal pending: remove the UTF-8 BOM from `schematic/xschem/xschemrc` and
 `testbenches/xschem/xschemrc` (xschem stops on it). After the review: `TODO.md`.
+
+**4 Dec, evening, owner:** design review passed; "quite a lot of rework" until the wafer.space submission deadline
+16 Dec 2026; Tim Edwards wants to freeze the design around 13 Dec. `TODO.md` items are now due; the review's rework
+list is pending from the owner.
