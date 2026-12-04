@@ -35,21 +35,25 @@ def fmt_r(r):
 def main():
     ds = yaml.safe_load(open(os.path.join(V.D, "gf180mcu_IOPadDiff2Single.yaml")))
     dflt = {k: v.get("typical") for k, v in ds["default_conditions"].items()}
+    part = os.environ.get("PART", "acload")      # results/<model>_<part>/ (sub_ac for the representative subset)
     for model in sys.argv[1:]:
-        res = os.path.join(V.RES, f"{model}_acload")
+        res = os.path.join(V.RES, f"{model}_{part}")
         rows = collections.defaultdict(list)
-        for g in GROUPS:
-            f = os.path.join(res, "parameters", f"{g}.md")
-            if not os.path.isfile(f):
+        pdir = os.path.join(res, "parameters")
+        files = sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []
+        for fn in files:
+            g = fn[:-3].split("__")[0]
+            if g not in GROUPS:
                 continue
+            f = os.path.join(pdir, fn)
             for r in V.table(f):
                 cl = r.get("cload", dflt.get("cload"))
                 rl = r.get("rload", dflt.get("rload"))
-                rows[(float(cl), float(rl))].append((g, r))
-        out = [f"# Stability against the load, model `{model}` (task V row 3)", "",
+                rows[(float(cl), float(rl))].append((fn[:-3], r))
+        out = [f"# Stability against the load, model `{model}`, part `{part}` (task V row 3)", "",
                "Made by `python3 scripts/l2_output_pad/v_load_table.py " + model + "` from the per-case tables of "
-               f"`results/{model}_acload/parameters/` (ac_load_params, ac_1nF_params, ac_params). Each load over "
-               "corner_mos typical ff ss sf fs x corner_r typical ff ss x -40 / 27 / 125 C and the groups' supplies. "
+               f"`results/{model}_{part}/parameters/` (ac_load_params, ac_1nF_params, ac_params). Each load over the "
+               "corners of that part (the subset: SUBSET.md) and the groups' supplies. "
                "Limits (SPEC.md): PM_eq >= 60 deg (ac_params, 1 kOhm and 100 pF); peaking <= 4 dB (ac_load) / <= 1 dB "
                "(ac_params); f3dB >= 1 MHz. 'no value' = the measure gave none.", "",
                "| cload | rload | cases | PM_eq min (deg) | PM_eq max | Peak max (dB) | f3dB min (MHz) | f3dB max | "
