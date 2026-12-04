@@ -1,2 +1,2 @@
-# build_book.py report, source commit a72f938a3403454208630dd98402ab7061f912da
+# build_book.py report, source commit 686eb4e7c6effcf934e83a04a45f7e9494eba5b6
 # digests: ok
