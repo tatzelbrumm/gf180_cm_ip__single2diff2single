@@ -138,3 +138,4 @@
 - 2026-12-04: chat log re-exported through 4 Dec 16:11 Berlin with `export_chatlog.py`; header names no model; model
   identifiers replaced by `[model id]` / `[model]`, any personal e-mail address by `[owner's address]` (none found);
   reasoning trace not included (the script never reads it). README entry updated.
+- 2026-12-04 (correction from the owner): re-exported with no e-mail address redaction (there was none in this transcript); header and README now say only model identifiers are redacted.
