@@ -295,3 +295,22 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   Committed 69c410c5, note sent to the coordinator.
 - Deck: verification/cace/gen_cace_deck.py writes gf180mcu_IOPadSingle2Diff.yaml from the acceptance deck with full
   joint corners (5665 cases per view, was 1327); the October proof-of-concept deck renamed to *_input_poc.yaml.
+- 15:55: coordinator relayed l2-output-pad's finding (Magic's R extraction joins DVSS / VSS): the same in my pad rcx
+  (65 resistors VSS.n<k> - DVSS, 0.014 .. 0.16 Ohm). C-only pad variant pexc_pad (7eb2bd88), passed to g1-pad-devices.
+  Only the PSRR-DVSS rows drive DVSS alone; rcxpadc model for them.
+- 16:06: owner via coordinator: "Hold off on the full deck, choose representative subsets (a few dozen, not 6000+)".
+  Full-grid probe stopped (0 of 270 rcx transients finished in 16 min). Subset: 41 cases per view, one CACE block per
+  case, worst corners from g1's schematic run (results/design, eec84be4), mixed ss/ff and ff/ss, sf / fs once,
+  settling / enable by expectation. Sent to the coordinator, who agreed.
+- The rcx stall is cap_nmos_06v0 (PDK capacitance form): the charge form cap_nmos_06v0_q (as l2-output-pad's _bq)
+  runs an rcx enable case in 17 s (PDK form: no end in 40 min; schematic S30 aborts at 0.30 ns, S27 no end in 30 min).
+  qcap_check: small-signal C identical at 75 points, ramp charge identical. Used in the 6 transient cases, both views.
+- Results (run_subset.sh, all steps 16:17-16:21 except the evidence step): schematic 41 cases 233 / 2 fail (INL
+  4.31 mV ss/ss/-40/3.0, 2.12 mV ss/ff/-40/3.0, as g1's run); rcx 41 cases 228 / 7 fail (the same INL rows; output CM
+  error 5 of 10 DC rows, worst 57.5 mV sf/ss/-40/5.5). rcxpadc AC: PSRR DVSS within 0.3 dB of rcx, min 107.2 dB.
+  Settling <= 438 ns, enable <= 1.27 us (rcx).
+- rcx CM error cause [V]: s2d_slot's vdd routing (55 uA through about 62 Ohm of router-width Metal2, 3.42 mV less
+  drive on the output loads, about +29 mV CM). Slot C-only: -2.46 mV; only the slot's vdd resistors shorted: -2.22 mV
+  (short_nets.py). Reported as a failure; no change made (a wider vdd route would be a proposal).
+- Commits on claude/l2-input-pad: 69c410c5 (netlists), ed765ec5, 7eb2bd88, c777f455, cab57c64, 8ccf3ff0, ea797ae4,
+  4df0fa67, c9186524, 4e119472, eec6e79d.
