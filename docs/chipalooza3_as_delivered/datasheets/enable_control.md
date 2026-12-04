@@ -22,11 +22,11 @@ in one SPI write on the same clock edge, so the order is the firmware's: two sep
 
 ## The two failing rows
 
-Both are outside the sequencing rule or in a case the limit did not foresee:
+Both are outside the sequencing rule or in a case the old limit did not foresee (`docs/SPEC.md` and `docs/migration/coordinator/LIMIT_CHANGES.md` on `migration` @ `f5581c61`):
 
 | Row | Value | Case | Status |
 |---|---|---|---|
-| Static current `vdd_3v3` | 1158.57 nA (limit 240 nA) | ff, 125 °C, `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V | proposal 2 µA for that case, pending with the owner |
+| Static current `vdd_3v3` | 1158.57 nA (old limit 240 nA) | ff, 125 °C, `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V | pass (provisional limit 2 µA while `vdd_3v3` > `vdd_5v0`, owner 4 Dec, "for now"); the deck table below was run with the old 240 nA and shows Fail |
 | Static current `vdd_5v0` | 4.12 mA (limit 364 nA) | `vdd_3v3` off, `vdd_5v0` on (violates the sequencing rule) | excluded by the rule |
 
 ## Deck table (schematic)

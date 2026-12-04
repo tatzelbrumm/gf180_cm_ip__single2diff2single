@@ -16,7 +16,7 @@ result on the delivered circuit). Row-by-row values are in the data sheets of Pa
 | Input pad | `pexsplit` (old INL / window definitions) and `design` (current definitions) | extracted / schematic | 76 / 82 | 7 / 1 | 0 | settling, overshoot, CM deviation during the step, enable time, enable glitches (9 rows; results exist only for the earlier 155 µm pad) |
 | Output pad | `design_d2ssys` | schematic | 98 | 1 | 0 | slew, overshoot, settling, THD, enable time and glitches (15 rows; unsplit circuit or a bench outside the deck); every row on extracted layout |
 | Replica bias `pad_ref_rb` | `g2slot` | schematic, ideal 5 µA | 49 | 0 | 0 | extracted layout |
-| Enable control `en_ctrl` | `g2slot` | schematic | 13 | 1 | 1 (pending) | extracted layout |
+| Enable control `en_ctrl` | `g2slot` | schematic | 13 + 1 under the provisional limit | 1 | 0 | extracted layout |
 | Round trip | `designsrc` (2026-12-02) | schematic, **before both splits** | 23 | 0 | 0 | **all rows** on the delivered circuit; the delivered slot's bench gives round-trip gain 0.997001, offset −0.353 mV at typical 3.3 V only (`docs/migration/g2-slot/results/split_d2s/tb_sheets.txt`) |
 
 ## Input pad
@@ -54,7 +54,7 @@ replaces 25 / 38 µA). The vcm and vref windows are the coordinator's interface 
 
 | SPEC row | Limit | Result | Status |
 |---|---|---|---|
-| Static current `vdd_3v3` | 240 nA | 1158.57 nA at ff, 125 °C with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V | **fail**; proposal 2 µA for that case pending with the owner |
+| Static current `vdd_3v3` | 240 nA (old, still for `vdd_3v3` ≤ `vdd_5v0`); 2 µA while `vdd_3v3` > `vdd_5v0` | 1158.57 nA at ff, 125 °C with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V | pass (provisional limit, owner 4 Dec, "for now"); fails the old 240 nA |
 | Static current `vdd_5v0` | 364 nA (PROPOSED) | 4.12 mA with `vdd_3v3` off, `vdd_5v0` on | known deviation: excluded by the power-sequencing rule (owner 2026-12-03 11:35 UTC) |
 | Disable delay | 410 ns | 1.337 to 3.291 ns | pass (an earlier 1.39 µs fail belonged to the superseded `ls_up_fs` shifter) |
 

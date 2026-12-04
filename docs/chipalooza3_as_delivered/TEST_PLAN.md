@@ -14,7 +14,7 @@ meter on `analog_bus2` / `analog_bus3`, the harness's SPI for registers 0x50 / 0
 |---:|---|---|---|
 | 1 | All bench sources at 0 V. Chip powered, 0x50 = slot 16, 0x51 = 0 | pads disabled: pad leakage ≤ 20 nA | pad current > 1 µA |
 | 2 | Route `dig_in[0..6]` to 0, `enable` = 0 | | |
-| 3 | 0x51: bit 2 alone (`vdd_3v3` on) | `vdd_3v3` static ≤ 240 nA | > 2 µA |
+| 3 | 0x51: bit 2 alone (`vdd_3v3` on) | `vdd_3v3` static ≤ 240 nA (`vdd_3v3` ≤ `vdd_5v0`; 2 µA provisional while `vdd_3v3` > `vdd_5v0`) | > 2 µA |
 | 4 | 0x51: bits 2 and 1 (`vdd_5v0` on), still `enable` = 0 | slot `vdd_5v0` 0.01 µA (typical) | > 10 µA: the shifter latches are not off; switch off in reverse order |
 | 5 | `enable` = 1 (bit 0), default mode | slot `vdd_5v0` rises to about 184 µA (typical 3.3 V only), ring current rises by the output pad's 287 to 363 µA and the input pad part | > 1 mA |
 | 6 | Close bus switches 2 and 3; read `analog_bus2`, `analog_bus3` | vcm 1.088 to 1.149 V, vref 0.469 to 0.806 V (through 50 kΩ; meter ≥ 1 GΩ) | outside by > 50 mV |
