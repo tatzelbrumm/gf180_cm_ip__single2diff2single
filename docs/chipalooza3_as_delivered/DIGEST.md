@@ -12,7 +12,7 @@ SPDX-License-Identifier: Apache-2.0
 > not run are listed in "Limitations" and are not softened anywhere else.
 >
 > **Not done:** no silicon; no full harness run of the delivered slot (md5 `05e0f3ab`); no full-chip LVS in the
-> harness flow. The delivered output pad and the delivered slot were simulated on their extracted layout for a
+> harness flow. Both delivered pads and the delivered slot were simulated on their extracted layout for a
 > representative subset of cases only (owner 4 Dec); the full corner grid was not run.
 
 ## Features
@@ -145,7 +145,37 @@ the other nets); vref 1.2 V, vcm 1.2 V, iref ideal 5 µA, 0.5 pF per output, unl
 | Gain, mismatch (30 draws) | same | 1.99755 | 1.99936 | 2.00129 | | ext | I1 |
 | Output CM error, mismatch (30 draws) | same | −26.63 | σ 12.40 | 22.00 | mV | ext | I1, I4 |
 
-¹ Pre-split layout (155 µm pad, linear load capacitors). The delivered split pad has no settling or enable result.
+¹ Pre-split layout (155 µm pad, linear load capacitors); superseded by the subset below.
+
+**Delivered input pad, representative subset (owner 4 Dec)** [I5]: 41 cases, the same on the schematic and on the
+extracted delivered pad part + `s2d_slot` (rcx, R + C), current definitions (INL over u = ±0.35 V, vcm 1.12 V). The
+transients use the charge form of the `cap_nmos_06v0` load capacitors (identical small-signal C; with the PDK form no
+transient finishes). The full corner grid (5665 cases per view) was not run. Worst case per figure; conditions MOS /
+resistor / temperature / DVDD.
+
+| Parameter | Worst case | Schematic | rcx | Limit | Src |
+|---|---|---:|---:|---|---|
+| INL over u = ±0.35 V, 3.0 / 3.3 V | ss / ss / −40 °C / 3.0 V | **4.31** | **4.38** | ≤ 2 mV | I5 |
+| same | ss / ff / −40 °C / 3.0 V | **2.12** | **2.23** | ≤ 2 mV | I5 |
+| INL over u = ±0.35 V, 5.0 / 5.5 V | ss / ss / 125 °C / 5.5 V | 0.75 | 0.35 | ≤ 2 mV | I5 |
+| Output common-mode error, 3.0 / 3.3 V | rcx: ss / ss / −40 °C / 3.0 V | −17.1 | **36.1** | ±30 mV | I5 |
+| Output common-mode error, 5.0 / 5.5 V | rcx: sf / ss / −40 °C / 5.5 V | 15.5 | **57.5** | ±30 mV | I5 |
+| Output common-mode error vs iref (7 µA) | ss / typical / 27 °C / 3.3 V | −14.6 | **37.7** | ±30 mV | I5 |
+| Input range, 3.0 / 3.3 V: low / high end (vref 0.5 V) | ss / typical / 125 °C / 3.0 V | 0.122 / 0.922 | 0.096 / 0.953 | ≤ 0.15 / ≥ 0.85 V | I5 |
+| Input range, 5.0 / 5.5 V: low / high end (vref 0.758 V) | ss / typical / 125 °C / 5.5 V | 0.383 / 1.156 | 0.343 / 1.200 | ≤ 0.408 / ≥ 1.108 V | I5 |
+| −3 dB bandwidth (minimum) | ss / ss / −40 °C / 3.3 V | 1.91 | 1.67 | ≥ 1 MHz | I5 |
+| Phase margin, differential / common mode (minimum) | | 88.3 / 70.9 | 87.5 / 69.4 | ≥ 60 / 55 ° | I5 |
+| PSRR DVSS at 1 kHz (rcx with the pad part's grounds kept apart) | ff / ss / −40 °C / 5.5 V | 123.4 | 107.2 | ≥ 60 dB | I5 |
+| Input noise density, 1 kHz / 100 kHz | ss / typical / −40 °C | 630 / 138 | 629 / 139 | ≤ 1000 / 250 nV/√Hz | I5 |
+| Settling to 1 % | ss / ss / −40 °C / 3.0 V | 384 | 438 | ≤ 1000 ns | I5 |
+| Overshoot / output CM deviation in the step | | 0 / 32.5 | 0 / 38.0 | ≤ 5 % / 50 mV | I5 |
+| Enable time | ff / ff / 125 °C / 5.5 V | 1.16 | 1.27 | ≤ 3 µs | I5 |
+| Pad leakage, disabled | ff / typical / 125 °C / 5.5 V | 10.2 | 10.2 | ±100 nA | I5 |
+
+Rows pass / fail: schematic 233 / 2, rcx 228 / 7. The output common-mode error fails on rcx only (5 of 10 DC cases
+beyond ±30 mV): about 62 Ω of `s2d_slot`'s `vdd` routing (Metal2) carries 55 µA to the output loads, and the
+common-mode loop turns that drop into about +29 mV; found by elimination (short-circuiting only those resistors
+removes it) [I5]. The wiring between pad part and `s2d_slot` is still estimated in this model.
 
 ### Output pad `gf180mcu_IOPadDiff2Single` (pad part + `d2s_slot`)
 
@@ -327,7 +357,7 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | Slot / pad interface DRC (as placed in harness run 11) | 0 design-rule items; 30 fill / density items | | | H1 |
 | Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |
 | Full-chip LVS in the harness flow | **not run**: the harness top-level LVS does not run as committed | | | ST |
-| Post-layout simulation | input pad: yes (above); output pad: representative subset, 62 cases on schematic and rcx, 1 of 492 values outside its limit (300 pF peaking, owner-accepted); slot: representative subset, 39 cases on schematic and rcx, DC, 39 of 39 pass | | | I1, O6 |
+| Post-layout simulation | input pad: representative subset, 41 cases on schematic and rcx (rcx 228 pass / 7 fail); output pad: representative subset, 62 cases on schematic and rcx, 1 of 492 values outside its limit (300 pF peaking, owner-accepted); slot: representative subset, 39 cases on schematic and rcx, DC, 39 of 39 pass | | | I1, O6 |
 | Acceptance decks (CACE) | | extracted: 76 pass / 7 fail (old INL and window definitions); schematic: 82 pass / 1 fail | schematic: 98 pass / 1 fail | I1, I2, O1 |
 
 Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; PDK open_pdks `e7a6777`.
@@ -338,8 +368,8 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 
 - Input pad offset under mismatch: one of 30 draws at −20.54 mV, limit ±20 mV (σ 6.54 mV extracted).
 - Output pad offset under mismatch: −24.22 / +21.15 mV in 30 draws, limit ±20 mV (σ 8.2 mV).
-- Input pad INL: up to 4.31 mV over u = ±0.35 V at 3.0 V, −40 °C, ss MOS / ss resistor (limit 2 mV); 86 of 90 runs
-  ≤ 1.98 mV.
+- Input pad INL: up to 4.31 mV (schematic) / 4.38 mV (rcx) over u = ±0.35 V at 3.0 V, −40 °C, ss MOS / ss resistor
+  (limit 2 mV); 86 of 90 schematic runs ≤ 1.98 mV.
 - Input range: ±0.35 V around vref at every supply. The IHP window at 3.3 V (−0.4 to +0.5 V) and the scaled 5 V
   window (±0.758 V) are not met; the slot's vcm does not rise with the supply (owner: "keep today's design").
 - Power sequencing rule (section "Recommended operating conditions").
@@ -353,6 +383,14 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Enable control, `vdd_3v3` static current, slot enabled, bandgap selected (en_ctrl case 2: `enable` = 1, refsel = 1): 1158.57 nA at ff, 125 °C
   with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V (earlier versions of this text said "slot disabled"; that was wrong). Limit 240 nA (unchanged while `vdd_3v3` ≤ `vdd_5v0`); **2 µA while `vdd_3v3` > `vdd_5v0`, provisional
   limit, owner 2026-12-04 ("for now")**: pass under the provisional limit [S8], [L1].
+
+**Open fails, owner's decision pending** [I5]:
+
+- Input pad INL 2.12 mV (schematic) / 2.23 mV (rcx) at ss MOS / ff resistor / −40 °C / 3.0 V, limit 2 mV: the same
+  mechanism as the accepted case, at another resistor corner. A fail; whether the deviation covers it is asked.
+- Input pad output common-mode error on the extracted layout: up to 57.5 mV (sf / ss / −40 °C / 5.5 V) against ±30 mV;
+  5 of 10 DC cases exceed. Cause: the `vdd` routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA). Not a deviation;
+  a rerun with the extracted `slot_16` (the real `vdd` path) is running.
 
 **Open for the owner** [ST]:
 
@@ -369,10 +407,8 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 
 **Gaps found while writing this data sheet** (being closed by the owner's order of 4 Dec, `docs/launch/V_gaps_TASK.md`; each result enters this data sheet when the coordinator accepts it):
 
-- The extracted input-pad deck uses the old INL and input-range definitions (u = ±0.5 V, vcm 1.2 V); the current
-  definitions (u = ±0.35 V, vcm 1.12 V) were run on the schematic only.
-- No settling or enable-time result for the delivered (split) input pad; the numbers above are from the earlier 155 µm
-  layout.
+- Input pad on extracted layout: representative subset only (41 cases, owner 4 Dec); the full corner grid was not
+  run; the wiring between pad part and `s2d_slot` is estimated in that model.
 - Output pad on extracted layout: representative subset only (owner 4 Dec); the full corner grid was not run.
 - Delivered slot: representative subset only (39 cases, owner 4 Dec), schematic and rcx, DC operating point; the full
   corner grid, start-up and the enable-control transients were not simulated on the delivered slot; the reference
@@ -405,6 +441,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | I2 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md` |
 | I3 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexlincap/summary.md` |
 | I4 | `docs/migration/l2-input-pad/SPLIT_DECK.md` §3 |
+| I5 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md`, `results/subset_report.md` (every case on every view), cases and reasons `macros/gf180mcu_IOPadSingle2Diff/verification/cace/README.md` |
 | O1 | `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md`; report `docs/migration/g1-test-decks/D2S_SYS_DECK.md` |
 | O3 | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md` |
 | O6 | `macros/gf180mcu_IOPadDiff2Single/verification/cace/results/SUBSET_RESULTS.md`; the cases and reasons in `macros/gf180mcu_IOPadDiff2Single/verification/cace/SUBSET.md`; load table `results/rcx_sub_ac/LOAD_TABLE.md`; Miller capacitors in transients: `macros/gf180mcu_IOPadDiff2Single/verification/cace/README.md` |

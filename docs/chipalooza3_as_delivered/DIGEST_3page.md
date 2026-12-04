@@ -84,15 +84,18 @@ Parameters Specification (EPS, revision 10).
 | Pad parts | DRC (pad-cell / fill items only), LVS match. Packaged views, LVS match: input pad no property errors; output pad 5 `d_sab` / `s_sab` exchanges (netgen artifact, orientation check 20 of 20 correct) [P3] |
 | Region LVS: slot + both pads as placed, against the schematic top | match [ST] |
 | Slot + pads as placed in harness run 11 | interface DRC 0 design-rule items [H1] |
-| Input pad deck | extracted: 76 pass / 7 fail (old INL definition); schematic: 82 pass / 1 fail [I1], [I2] |
+| Input pad deck | schematic: 82 pass / 1 fail [I2]; representative subset (owner 4 Dec), 41 cases: schematic 233 pass / 2 fail, rcx 228 pass / 7 fail [I5] |
 | Output pad deck | schematic: 98 pass / 1 fail [O1]; representative subset (owner 4 Dec), schematic + rcx, 62 cases: 1 of 492 values outside (300 pF peaking, accepted) [O6] |
 | Device voltages at 5.5 V | 644 devices, worst 5.50 V (ff, −40 °C, default mode) [S6] |
 
 **Owner-accepted deviations** [ST], [L1]: input pad offset under mismatch (−20.54 mV, limit ±20 mV) · output pad offset
-under mismatch (−24.22 / +21.15 mV) · input pad INL 4.313 mV at 3.0 V, −40 °C, ss (limit 2 mV) · input window
+under mismatch (−24.22 / +21.15 mV) · input pad INL 4.31 mV (rcx 4.38 mV) at 3.0 V, −40 °C, ss (limit 2 mV) · input window
 ±0.35 V around vref at every supply (IHP windows not met) · power sequencing rule (`vdd_3v3` before `vdd_5v0`) ·
 enable control `vdd_3v3` static current 1158.57 nA, slot enabled with the bandgap selected, when `vdd_3v3` > `vdd_5v0`, under a provisional 2 µA limit ·
 LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking 4.041 dB at 300 pF without resistive load (limit 4 dB; extracted, ss / 125 °C / 3.0 V).
+
+**Open fails, owner's decision pending** [I5]: input pad INL 2.23 mV (rcx) at ss MOS / ff resistor / −40 °C / 3.0 V
+(limit 2 mV) · input pad output common-mode error 57.5 mV on rcx (limit ±30 mV; `s2d_slot` `vdd` routing).
 
 **Open** [ST]: firmware must write register 0x51 in two steps · after a `vdd_3v3` drop the output pad stays enabled
 (124.8 µA) · pending limits: enabled 5 V control current; disabled output pad pulled past a rail at 5.5 V (6.07 /
@@ -100,5 +103,4 @@ LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking
 pins · harness `config.txt` placeholder pad names.
 
 **Not done** (gap closure under way): no silicon · no full harness run of the delivered slot · no full-chip LVS · no
-output pad and slot on extracted layout: representative subsets only (owner 4 Dec), full grid not run; slot start-up and enable transients not simulated · input pad: no extracted run with the current INL
-definition, no settling / enable result on the split pad · round trip typical 3.3 V only · no ESD simulation.
+both pads and the slot on extracted layout: representative subsets only (owner 4 Dec), full grid not run; slot start-up and enable transients not simulated · round trip typical 3.3 V only · no ESD simulation.

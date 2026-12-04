@@ -13,7 +13,7 @@ result on the delivered circuit). Row-by-row values are in the data sheets of Pa
 
 | Deck (SPEC section) | Result used | View | Pass | Known deviation | Fail | Not checked on the delivered circuit |
 |---|---|---|---:|---:|---:|---|
-| Input pad | `pexsplit` (old INL / window definitions) and `design` (current definitions) | extracted / schematic | 76 / 82 | 7 / 1 | 0 | settling, overshoot, CM deviation during the step, enable time, enable glitches (9 rows; results exist only for the earlier 155 µm pad) |
+| Input pad | representative subset (owner 4 Dec), current definitions; earlier `pexsplit` / `design` | subset schematic + rcx (41 cases) | rcx 228 rows | 1 case (INL ss / ss) + mismatch offset | rcx: INL ss / ff; output CM error (5 of 10 DC cases); pending | full corner grid on rcx; wiring pad part ↔ `s2d_slot` estimated |
 | Output pad | `design_d2ssys`; representative subset (owner 4 Dec) | schematic; subset schematic + rcx | 98; subset 491 of 492 values | 1; subset 1 (300 pF peaking) | 0 | full corner grid on rcx (the subset covers 62 cases per view, `macros/gf180mcu_IOPadDiff2Single/verification/cace/SUBSET.md`) |
 | Replica bias `pad_ref_rb` | `g2slot` | schematic, ideal 5 µA | 49 | 0 | 0 | extracted layout |
 | Enable control `en_ctrl` | `g2slot` | schematic | 13 + 1 under the provisional limit | 1 | 0 | extracted layout |
@@ -24,13 +24,16 @@ result on the delivered circuit). Row-by-row values are in the data sheets of Pa
 
 | SPEC row | Limit | Result | Status |
 |---|---|---|---|
-| INL over u = ±0.35 V, 3.0 / 3.3 V | ≤ 2 mV | 4.313 mV (3.0 V, −40 °C, ss MOS / ss resistor), schematic; 86 of 90 runs ≤ 1.98 mV | known deviation (owner 2026-12-03 ~12:15 UTC, "keep today's design"; addendum 12:35) |
-| INL over u = ±0.35 V, 5.0 / 5.5 V | ≤ 2 mV | 0.749 mV, schematic | pass (schematic); **not checked** on extracted layout |
+| INL over u = ±0.35 V, 3.0 / 3.3 V | ≤ 2 mV | ss MOS / ss resistor / −40 °C / 3.0 V: 4.31 mV schematic, 4.38 mV rcx | known deviation (owner 2026-12-03 ~12:15 UTC, addendum 12:35) |
+| same | ≤ 2 mV | ss MOS / ff resistor / −40 °C / 3.0 V: 2.12 mV schematic, 2.23 mV rcx | **fail**, beyond the accepted case; owner asked whether the deviation covers it |
+| INL over u = ±0.35 V, 5.0 / 5.5 V | ≤ 2 mV | 0.75 mV schematic, 0.35 mV rcx | pass, representative subset |
+| Output common-mode error | ±30 mV | rcx: up to 57.5 mV (sf / ss / −40 °C / 5.5 V), 5 of 10 DC cases beyond; schematic −17.1 / 15.5 mV | **fail on rcx**, open, owner's decision pending; cause `s2d_slot` `vdd` routing (about 62 Ω at 55 µA) |
+| Settling, overshoot, CM deviation in the step, enable time | ≤ 1000 ns; ≤ 5 %; ≤ 50 mV; ≤ 3 µs | rcx: 438 ns, 0 %, 38.0 mV, 1.27 µs | pass, representative subset (charge-form load capacitors) |
 | INL, old window ±0.5 V (3 V) / ±0.758 V (5 V) | ≤ 2 mV | 43.333 / 17.643 mV, extracted | superseded definition; known limit of the tape-out (owner 12:15) |
 | Input range, old windows (0.1 / 1.0 V; 0.152 / 1.515 V) | | low end up to 0.191 / 0.293 V, high end down to 0.835 / 1.258 V, extracted | superseded definition; known limit |
-| Input range at vref ± 0.35 V (current) | low ≤ 0.15 / 0.408 V, high ≥ 0.85 / 1.108 V | low ≤ 0.122 / 0.383 V, high ≥ 0.922 / 1.156 V, schematic | pass (schematic) |
+| Input range at vref ± 0.35 V (current) | low ≤ 0.15 / 0.408 V, high ≥ 0.85 / 1.108 V | schematic low ≤ 0.122 / 0.383 V, high ≥ 0.922 / 1.156 V; rcx 0.096 / 0.343 V and 0.953 / 1.200 V | pass (schematic) |
 | Input offset, mismatch | ±20 mV | −20.539 mV in 30 draws, extracted | known deviation (owner 2026-12-03 ~11:40 UTC) |
-| All other rows (gain, offset, CM error, ring current, AC, noise, power-down, mismatch gain and CM) | | | pass, extracted |
+| All other rows (gain, offset, ring current, AC, noise, power-down, mismatch gain and CM) | | | pass, representative subset on rcx and earlier extracted runs |
 
 ## Output pad
 

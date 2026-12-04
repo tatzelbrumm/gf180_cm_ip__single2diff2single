@@ -47,6 +47,22 @@ model for the schematic (`models/gf180mcu_IOPadSingle2Diff_pexsplit.spice`); the
 The extracted run's "Ring current" is the pad part and `s2d_slot` together on one supply (the model ties
 `s2d_slot` to DVDD); in the slot `s2d_slot` draws from `vdd_5v0`.
 
+## Delivered pad, representative subset (owner 4 Dec)
+
+Deck `macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml`, 41 cases, the same on the
+schematic and on the extracted delivered pad part + `s2d_slot` (rcx); current INL / window definitions; transients with
+the charge-form load capacitors. Schematic 233 pass / 2 fail, rcx 228 pass / 7 fail. The full grid (5665 cases per
+view) was not run. Worst cases and causes: `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md`; every
+case: `results/subset_report.md`. Summary in the data sheet (Part 0), section "Input pad".
+
+- INL 4.31 / 4.38 mV (schematic / rcx) at ss / ss / −40 °C / 3.0 V: the owner-accepted deviation.
+- INL 2.12 / 2.23 mV at ss / ff / −40 °C / 3.0 V: a fail beyond the accepted case; owner asked.
+- Output common-mode error on rcx up to 57.5 mV (limit ±30 mV), 5 of 10 DC cases: open fail; cause the `vdd`
+  routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA), found by elimination; a rerun with the extracted `slot_16`
+  is running.
+- Settling 438 ns, enable 1.27 µs, bandwidth ≥ 1.67 MHz, phase margin ≥ 87.5° (rcx): pass.
+- PSRR DVSS at 1 kHz 107.2 dB, valid on the extraction that keeps the pad part's DVSS and VSS apart.
+
 ## Deck table, extracted split (old INL / window definitions)
 
 <!-- CACE TABLE macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexsplit/summary.md -->
