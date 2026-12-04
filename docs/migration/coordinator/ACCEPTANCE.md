@@ -1214,3 +1214,9 @@ Against gf180_cm_slot16 main 21c15da:
 - PROVENANCE.json has no scratch path.
 
 **ACCEPTED**, merged d6f2dcdd. Pushed to tatzelbrumm/gf180_cm_slot16 main.
+
+## d-docs 82bf1c4b: docs/OPERATING_LIMITS.md brought up to date (accepted 4 Dec 15:55 UTC)
+
+- Owner, 4 Dec: "bring docs/OPERATING_LIMITS.md up to date". One commit, only that file; section 1.1 unchanged.
+- Check: diff read in full; spot-checked against the committed results on migration: 124.79 uA (`split_d2s/slot_modes_3v3_d2s.txt`), 145.6 nA / 87.11 uA (`slot_modes_split/ramp_glitch_split.txt`), vcm 1.0882 to 1.1071 V (`rb_corners_oa.txt`): all present. New section 7 lists each change with its source.
+- Merged with the d-docs document set (`docs/chipalooza3_as_delivered/`) up to that commit.

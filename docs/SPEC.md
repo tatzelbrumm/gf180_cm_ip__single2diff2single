@@ -198,7 +198,7 @@ Deck `macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml`; IHP source: 
 | pvt_params | en_3v3 error | V |  |  | 0.1 | case 0,1,2,3,4,5,6,7; vdd 3.0,5.5; vdd3 3.0,3.6; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | pvt_params | en_3v3_b error (cases 0-3) | V |  |  | 0.1 | case 0,1,2,3,4,5,6,7; vdd 3.0,5.5; vdd3 3.0,3.6; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | pvt_params | sel_bg error (cases 0-3) | V |  |  | 0.1 | case 0,1,2,3,4,5,6,7; vdd 3.0,5.5; vdd3 3.0,3.6; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
-| pvt_params | Static current, vdd_3v3 | nA |  |  | 240 | case 0,1,2,3,4,5,6,7; vdd 3.0,5.5; vdd3 3.0,3.6; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
+| pvt_params | Static current, vdd_3v3 (240 nA while vdd_3v3 <= vdd_5v0; **2000 nA while vdd_3v3 > vdd_5v0**, owner 2026-12-04, "for now") | nA |  |  | 240 / 2000 | case 0,1,2,3,4,5,6,7; vdd 3.0,5.5; vdd3 3.0,3.6; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | pvt_params | Static current, vdd_5v0 (PROPOSED 240 nA x 5.0/3.3) | nA |  |  | 364 | case 0,1,2,3,4,5,6,7; vdd 3.0,5.5; vdd3 3.0,3.6; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | pvt_params | Current into the enable input | nA |  |  | 0.3 | case 0,1,2,3,4,5,6,7; vdd 3.0,5.5; vdd3 3.0,3.6; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | tran_en_params | Delay, enable rise to en_3v3 rise (50 %) | ns |  |  | 40 | scenario 0; vdd 3.0,5.5; corner_mos typical,ff,ss,sf,fs; temp -40,125 |

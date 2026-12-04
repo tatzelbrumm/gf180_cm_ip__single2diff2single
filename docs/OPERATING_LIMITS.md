@@ -103,7 +103,7 @@ Supply currents:
 | whole slot, disabled | `vdd_5v0` 0.01 uA, `vdd_3v3` 0.00 uA (same conditions) | [R] same |
 | replica bias Ib | **<= 35 uA typical** (27 C, typical MOS / R, 3.0 to 5.5 V) and **<= 46 uA over all joint corners** (owner, 2026-12-03, replacing 25 / 38 uA); deck: 22.77 to 33.80 uA | [R] `macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md` |
 | output pad ring current (pad part + `d2s_slot`, schematic) | 286.8 to 363.5 uA over joint corners, 3.0 to 5.5 V | [R] `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md` |
-| `vdd_3v3` static, slot disabled | 240 nA, except 1.16 uA at ff 125 C when `vdd_3v3` is above `vdd_5v0` | [P] proposal 2 uA for that case |
+| `vdd_3v3` static, slot disabled | limit 240 nA; 2 uA when `vdd_3v3` is above `vdd_5v0` (measured 1.16 uA at ff 125 C) | [R] limit set by the owner 2026-12-04, "for now" (`LIMIT_CHANGES.md`) |
 
 The 3 Dec text gave 43.48 / 43.74 / 45.38 / 46.04 uA at 3.0 / 3.3 / 5.0 / 5.5 V for the whole slot: that was the slot
 before `s2d_slot` (+54.4 uA) and `d2s_slot` (+85.9 uA) moved in (`docs/migration/g2-slot/SUMMARY.md` sections 12, 14).
@@ -172,7 +172,7 @@ pad's `vref` input moved into `d2s_slot` with the split [R] (`slot_16.spice`).
 | --- | --- |
 | Full harness run with the delivered package; top-level LVS | [O] gap row 9 of `docs/launch/V_gaps_TASK.md` |
 | Extracted simulation of the delivered output pad and slot; slot corners not resistor-tied; whole-slot currents over corners | [O] gap rows 3, 5, 6 |
-| Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, `vdd_3v3` static current, disabled-pad overvoltage) | [P] |
+| Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, disabled-pad overvoltage, 5 V control current when enabled); `vdd_3v3` static current set 2026-12-04 | [P] |
 | Firmware requirements 1 / 2 of section 1.1 | [O] |
 | Harness `config.txt` lines 169 / 170 still name the placeholders `gf180_cm_io__asig_in` / `_out`; they should become `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single` | [O] STATUS 4 Dec 12:00 |
 
