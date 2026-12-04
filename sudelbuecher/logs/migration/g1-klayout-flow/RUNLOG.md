@@ -144,3 +144,8 @@ things:
 Checked afterwards by searching the file for the address fragments and the model patterns: none left. The file
 name keeps the model family, as the convention asks (`2026-12-01_<model family>_migration_<session>.md`). The
 README entry is updated.
+
+**15:14 Correction from the owner, relayed by the coordinator:** leave the owner's e-mail address in the chat log;
+model identifiers stay redacted. Re-exported the same way, but without the address step. The header now reads
+"Redacted: model identifiers." The earlier export (`25641a9`) with the address removed is replaced. The README entry
+is corrected.
