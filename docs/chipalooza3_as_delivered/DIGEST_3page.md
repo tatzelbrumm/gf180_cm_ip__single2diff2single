@@ -4,7 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # Slot 16 in three pages
 
-**GlobalFoundries GF180MCU (gf180mcuD) · Chipalooza #3, slot 16 · delivered 2026-12-04 · source commit @SOURCE_COMMIT@**
+**GlobalFoundries GF180MCU (gf180mcuD) · Chipalooza #3, slot 16 · delivered 2026-12-04 · source commit in the page footer**
 
 > **No silicon; simulation and checks only.** Every number is a simulation (ngspice-47, gf180mcuD models) or a layout
 > check, identical to the 11-page data sheet `pdf/slot16_datasheet.pdf`, which gives each number's conditions and

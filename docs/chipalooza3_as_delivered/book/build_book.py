@@ -537,7 +537,7 @@ def build_digest(sha, src=DIGEST_SRC, out='slot16_datasheet.pdf', title='Slot 16
     if src != DIGEST_SRC:
         check_digest_numbers(src)
     h, _ = book.convert(src)
-    h = h.replace('@SOURCE_COMMIT@', f'<code>{sha[:7]}</code>')
+    h = h.replace('source commit in the page footer', f'source commit <code>{sha[:7]}</code>')
     # tables that hold images are figure grids (no borders, equal columns); all others are data tables
     h = re.sub(r'<table>(?=(?:(?!</table>).)*?<img)', '<table class="figs">', h, flags=re.S)
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
