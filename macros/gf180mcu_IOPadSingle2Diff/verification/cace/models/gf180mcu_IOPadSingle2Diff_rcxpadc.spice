@@ -446,7 +446,7 @@ C300 w_1774_65574# VSS 9.98625f
 .ends
 
 
-* ---- slot part (rcx_magic.sh, pin order vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn)
+* ---- slot part (s2d_slot_rcx.spice, pin order vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn)
 * s2d_slot: Magic extraction with parasitic R and C (rcx_magic.sh), wrapped to the pin order vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn
 * 05e0f3abe5aaf78d2e55e12c875e044e  handoff/gf180_cm_slot16/final/gds/slot_16.gds
 * 05e0f3abe5aaf78d2e55e12c875e044e  (uncompressed)

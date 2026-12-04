@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml --model rcxpadc --tag ac -p ac_params__S16 ac_params__S17 ac_params__S18 ac_params__S19 ac_params__S20 ac_params__S21 ac_params__S22 ac_params__S23
+started 2026-12-04T16:20:30+00:00, CACE exit code 0

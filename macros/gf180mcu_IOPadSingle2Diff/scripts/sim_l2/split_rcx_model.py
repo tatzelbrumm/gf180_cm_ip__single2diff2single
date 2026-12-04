@@ -17,7 +17,11 @@ run can change them; task V row 5 delivers the extracted slot).
 verification/delivered/pexc_pad/gf180mcu_IOPadSingle2Diff_pex.spice (pex_magic.sh: coupling C, no wire R), which keeps
 DVSS and VSS apart; Magic's resistance extraction joins them in rcx_pad (README there).
 
-usage: split_rcx_model.py [--pad <pad netlist>] [--out <model.spice>] [cw_out_fF] [cw_stub_fF]   (default 20 1)
+--slot <netlist>: another s2d_slot netlist with the same pins, e.g. the C-only extraction
+verification/delivered/pexc_s2d_slot/s2d_slot_pex.spice (diagnosis of the rcx output common-mode shift).
+
+usage: split_rcx_model.py [--pad <pad netlist>] [--slot <slot netlist>] [--out <model.spice>] [cw_out_fF] [cw_stub_fF]
+       (default 20 1)
 """
 import os
 import re
@@ -39,17 +43,19 @@ def renamed(path, old, new):
 
 
 def main():
-    global OUT, PAD
+    global OUT, PAD, SLOT
     args = sys.argv[1:]
-    for opt in ("--out", "--pad"):
+    for opt in ("--out", "--pad", "--slot"):
         if opt in args:
             k = args.index(opt)
             v = os.path.abspath(args[k + 1])
             del args[k:k + 2]
             if opt == "--out":
                 OUT = v
-            else:
+            elif opt == "--pad":
                 PAD = v
+            else:
+                SLOT = v
     cw_out = float(args[0]) if len(args) > 0 else 20.0
     cw_stub = float(args[1]) if len(args) > 1 else 1.0
     pad = renamed(PAD, "gf180mcu_IOPadSingle2Diff", "s2d_padpart")
@@ -57,8 +63,8 @@ def main():
     rel = lambda p: os.path.relpath(p, REPO)  # noqa: E731
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
-        padkind = "R and C" if PAD.endswith("_rcx.spice") else "C only, no wire R"
-        f.write(f"* gf180mcu_IOPadSingle2Diff, DELIVERED SPLIT, pad part extracted with {padkind}, slot part with R and C\n"
+        kind = lambda p: "R and C" if p.endswith("_rcx.spice") else "C only, no wire R"  # noqa: E731
+        f.write(f"* gf180mcu_IOPadSingle2Diff, DELIVERED SPLIT, pad part extracted with {kind(PAD)}, slot part with {kind(SLOT)}\n"
                 "* (session l2-input-pad,\n"
                 "* scripts/sim_l2/split_rcx_model.py). Joined as the migration schematic s2d_sys. Inputs:\n"
                 f"* {rel(PAD)}\n* {rel(SLOT)}\n"
@@ -73,7 +79,7 @@ def main():
                 ".ends gf180mcu_IOPadSingle2Diff\n\n")
         f.write(f"* ---- pad part ({os.path.basename(PAD)}, pin order DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y)\n")
         f.write(pad + "\n")
-        f.write("* ---- slot part (rcx_magic.sh, pin order vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn)\n")
+        f.write(f"* ---- slot part ({os.path.basename(SLOT)}, pin order vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn)\n")
         f.write(slot + "\n")
     print("wrote", rel(OUT))
 

@@ -35,7 +35,8 @@ def load_view(deck, dirs):
                 st[var] = srows[k]["st"] if k < len(srows) else "?"
                 k += 1
             if rows:
-                conds = {h: rows[0][h] for h in head if h in p.get("conditions", {})}
+                # single-valued conditions are not columns of CACE's table: take them from the deck
+                conds = {c: (v.get("enumerate") or [v.get("typical")])[0] for c, v in p.get("conditions", {}).items()}
                 out[block] = {"status": st, "row": rows[0], "conds": conds, "src": d}
         assert k == len(srows), (d, k, len(srows))
     return out
@@ -95,7 +96,7 @@ def main():
                  + (f" (+ status {other})" if other else "") + " |")
     # 2. per figure
     L += ["", "## 2. Worst case per figure", "",
-          "| Group | Row | Unit | Min | Max | " + " | ".join(f"{lab}: worst (case: conditions), pass / fail" for lab, _ in views) + " |",
+          "| Group | Row | Unit | Min | Max | " + " | ".join(f"{lab}: worst (case: MOS/R/T/DVDD), pass / fail" for lab, _ in views) + " |",
           "| --- | --- | --- | ---: | ---: | " + " | ".join("---" for _ in views) + " |"]
     groups = {}
     for b in blocks:
@@ -118,7 +119,7 @@ def main():
                 elif w is None:
                     cells.append(f"no value ({len(items)} cases)")
                 else:
-                    cs = ", ".join(f"{k} {x}" for k, x in w[2].items() if k in ("corner_mos", "corner_r", "temp", "vdd"))
+                    cs = "/".join(str(w[2].get(k, "-")) for k in ("corner_mos", "corner_r", "temp", "vdd"))
                     cells.append(f"{fmt(w[0])} ({w[1]}: {cs}), {npass} / {nfail}")
             disp = spec.get("display", var).split(" ", 1)[-1] if spec.get("display", "").startswith("S") else spec.get("display", var)
             L.append(f"| {g} | {disp} | {spec.get('unit', '')} | {fmt(lim(spec, 'minimum'))} | {fmt(lim(spec, 'maximum'))} | "
