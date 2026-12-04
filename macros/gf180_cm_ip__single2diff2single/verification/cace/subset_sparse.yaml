@@ -1,0 +1,242 @@
+# subset.yaml with the rcx view's solver settings (Sparse, transient-op fallback on), to run the schematic view
+# the same way as the rcx view; generated from subset.yaml
+- id: c01
+  group: dc_3v3_params
+  why: typical, nominal 3.3 V
+  conditions:
+    vdd: 3.3
+    corner_mos: typical
+    corner_r: typical
+    temp: 27
+    solver: sparse
+    optran: 1
+- id: c02
+  group: dc_3v3_params
+  why: typical, low supply 3.0 V
+  conditions:
+    vdd: 3.0
+    corner_mos: typical
+    corner_r: typical
+    temp: 27
+    solver: sparse
+    optran: 1
+- id: c03
+  group: dc_3v3_params
+  why: worst error max 3.3 V group (43.8 mV); mixed ff MOS / ss R
+  conditions:
+    vdd: 3.3
+    corner_mos: ff
+    corner_r: ss
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c04
+  group: dc_3v3_params
+  why: lowest gain 0.996; error max 6.7 mV, the one cold fail
+  conditions:
+    vdd: 3.0
+    corner_mos: fs
+    corner_r: ss
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c05
+  group: dc_3v3_params
+  why: largest INL 0.71 mV
+  conditions:
+    vdd: 3.3
+    corner_mos: ss
+    corner_r: ss
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c06
+  group: dc_3v3_params
+  why: largest ring current 320 uA
+  conditions:
+    vdd: 3.3
+    corner_mos: ff
+    corner_r: typical
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c07
+  group: dc_3v3_params
+  why: mixed ss MOS / ff R; lowest offset and ring current
+  conditions:
+    vdd: 3.3
+    corner_mos: ss
+    corner_r: ff
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c08
+  group: dc_3v3_params
+  why: 'input pad INL corner (3.0 V, -40 C, ss, R ss); schematic: no op'
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    corner_r: ss
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c09
+  group: dc_3v3_params
+  why: 'sf; schematic: zero-current state at the op'
+  conditions:
+    vdd: 3.0
+    corner_mos: sf
+    corner_r: typical
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c10
+  group: dc_3v3_params
+  why: 'sf at 27 C 3.0 V; schematic: sweep leaves the working state'
+  conditions:
+    vdd: 3.0
+    corner_mos: sf
+    corner_r: ff
+    temp: 27
+    solver: sparse
+    optran: 1
+- id: c11
+  group: dc_5v0_params
+  why: typical, nominal 5.0 V
+  conditions:
+    vdd: 5.0
+    corner_mos: typical
+    corner_r: typical
+    temp: 27
+    solver: sparse
+    optran: 1
+- id: c12
+  group: dc_5v0_params
+  why: worst error max 5 V group (189 mV); sf
+  conditions:
+    vdd: 5.0
+    corner_mos: sf
+    corner_r: ff
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c13
+  group: dc_5v0_params
+  why: largest offset 3.2 mV, lowest gain; mixed ff MOS / ss R
+  conditions:
+    vdd: 5.5
+    corner_mos: ff
+    corner_r: ss
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c14
+  group: dc_5v0_params
+  why: largest ring current 359 uA
+  conditions:
+    vdd: 5.5
+    corner_mos: ff
+    corner_r: ff
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c15
+  group: dc_5v0_params
+  why: ff at -40 C 5.5 V (coordinator's example)
+  conditions:
+    vdd: 5.5
+    corner_mos: ff
+    corner_r: typical
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c16
+  group: dc_5v0_params
+  why: smallest error max 34 mV; fs
+  conditions:
+    vdd: 5.0
+    corner_mos: fs
+    corner_r: ff
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c17
+  group: ac_params
+  why: typical 3.3 V
+  conditions:
+    vdd: 3.3
+    corner_mos: typical
+    corner_r: typical
+    temp: 27
+    solver: sparse
+    optran: 1
+- id: c18
+  group: ac_params
+  why: typical 5.0 V
+  conditions:
+    vdd: 5.0
+    corner_mos: typical
+    corner_r: typical
+    temp: 27
+    solver: sparse
+    optran: 1
+- id: c19
+  group: ac_params
+  why: lowest bandwidth 1.37 MHz
+  conditions:
+    vdd: 3.3
+    corner_mos: ss
+    corner_r: ss
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c20
+  group: ac_params
+  why: highest bandwidth 2.38 MHz
+  conditions:
+    vdd: 5.5
+    corner_mos: ff
+    corner_r: ff
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c21
+  group: ac_params
+  why: largest peaking; fs
+  conditions:
+    vdd: 5.0
+    corner_mos: fs
+    corner_r: ss
+    temp: -40
+    solver: sparse
+    optran: 1
+- id: c22
+  group: ac_params
+  why: ss at 125 C 3.0 V (coordinator's example)
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    corner_r: typical
+    temp: 125
+    solver: sparse
+    optran: 1
+- id: c23
+  group: ac_params
+  why: 'mixed ss MOS / ff R at 3.0 V 27 C; schematic: zero-current state'
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    corner_r: ff
+    temp: 27
+    solver: sparse
+    optran: 1
+- id: c24
+  group: ac_params
+  why: mixed ff MOS / ss R
+  conditions:
+    vdd: 3.3
+    corner_mos: ff
+    corner_r: ss
+    temp: 27
+    solver: sparse
+    optran: 1
