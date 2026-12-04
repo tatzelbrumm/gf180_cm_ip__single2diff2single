@@ -11,7 +11,7 @@ rows = ["| file here | sha256 (of the file here) | made from (repository @ commi
 
 
 def src(m):
-    repo = (m.get("repo") or "").replace("https://github.com/", "").replace(".git", "") or "(no git)"
+    repo = (m.get("repo") or "").replace("https://github.com/", "").removesuffix(".git") or "(no git)"
     for pfx in ("http://local_proxy@127.0.0.1:", ):
         if pfx in repo:
             repo = repo.split("/git/", 1)[-1]
@@ -29,7 +29,12 @@ for f in sorted(prov["files"]):
             s += "; blocks " + ", ".join(f"`{b}`" for b in mf["blocks"])
     else:
         s = src(mf)
-    rows.append(f"| `{f}` | `{e['sha256']}` | {s} | {e['how']} |")
+    how = e["how"]
+    if e.get("view_made_by"):
+        vm = e["view_made_by"]
+        how += ("; view made by `" + vm["command"].split(", i.e. ")[0] + "` from " +
+                " and ".join(src(vm["inputs"][k]) for k in ("gds", "spice")))
+    rows.append(f"| `{f}` | `{e['sha256']}` | {s} | {how} |")
 for name, b in sorted(prov["inputs"].get("block_gds", {}).items()):
     rows.append(f"| (block `{name}`, cell `{b['cell']}` at {b['at']}, role {b['role']}) | `{b['sha256']}` | {src(b)} | "
                 f"instance in `slot_16` |")

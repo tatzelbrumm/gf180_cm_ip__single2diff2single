@@ -4,7 +4,7 @@ Built in `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness
 by `scripts/harness/build_handoff.py` (session `h-harness` of the gf180mcuD migration). It has the layout of the
 delivery repository `tatzelbrumm/gf180_cm_slot16` and replaces its content there (the owner pushes).
 
-**State (2026-12-04, `migration` @ `8d6ae8eb`):** slot 16 and two standard 75 x 350 um custom pads.
+**State (2026-12-04, `migration` @ `c6f787c3`):** slot 16 and two standard 75 x 350 um custom pads.
 `final/gds/slot_16.gds` is `macros/slot_16/layout/slot_16.gds` of the design repository, byte for byte (md5 `05e0f3ab`,
 git blob `97fbf6a1`). It comes from l2-slot `b9d36ede`, merged into `migration` as `d3be946f` and accepted in `8d6ae8eb`.
 That slot fixes the M1.2a found at the slot / input-pad edge by run 11's `drc-final`: it keeps slot Metal1 out of
@@ -12,12 +12,43 @@ x < 0.255 um along both pad spans. The previous slot, md5 `e6867f65` (l2-slot, `
 re-routed for both split pads, Metal3 / Via2 kept off the frame's analog-pin strips, hierarchy after the sheets; no
 `papst_text` / `aloisius_art` art and no Metal4 shield (owner 2026-12-03). Compared with `e6867f65`, the slot changes
 only at slot x 0.15..12.45, y 159..321 um (Metal1 to Metal3 and Via1 / Via2), and its 64 labels are identical.
-The pad files are byte-identical to package `3a78851c`. Pads, both the pad part of a split (amplifier blocks inside
-the slot), both `absorb=0`:
+The pad views are made from committed inputs by `scripts/harness/build_pad_views.py` (recipe `handoff/pad_views.json`,
+2026-12-04). Against the accepted package (`gf180_cm_slot16` `21c15da`), the `.lef`, `.spice` and `pads.txt` files are
+byte-identical. The two `.gds.gz` differ only in the GDS date fields (BGNLIB / BGNSTR), because the views are now
+written without timestamps: XOR 0 on every layer, identical label and cell lists. Pads, both the pad part of a split
+(amplifier blocks inside the slot), both `absorb=0`:
 `gf180mcu_IOPadSingle2Diff` (input, `s16_an[0]`, l2-input-pad `76aaa1ec`), core-edge pins `outn outp vref vbp vcm x y`;
 `gf180mcu_IOPadDiff2Single` (output, `s16_an[1]`, option (c), l2-output-pad `16c69ca0`), core-edge pins
 `en_hvd vfb vabp a vcn2 b vabn`. The slot labels all 14 on Metal2 at slot x 0.12 um, inside the 0.24 um overlap with the
 pads (Tim's pad frame does not strap custom pad pins).
+
+## Rebuild from a clean checkout
+
+```
+git clone https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single && cd gf180_cm_ip__single2diff2single
+git checkout <commit of this package>                 # branch claude/h-harness, or migration after the merge
+PDK_ROOT=/foss/pdks PDK=gf180mcuD scripts/harness/make_package.sh <workdir>
+```
+
+`make_package.sh` (Magic, netgen, KLayout and the gf180mcuD PDK, e.g. in the IIC-OSIC-TOOLS container) runs these steps:
+
+1. **Pad views:** regenerates both pad views from the recipe `handoff/pad_views.json` with `build_pad_views.py`, i.e.
+   `make_pad_views.py <pad gds> <cell> <LVS spice> <views folder> ...`. It stops if the result differs from the
+   committed views.
+2. **Package:** runs `build_handoff.py`, which also runs `check_slot16.py`, then `make_readme_table.py`.
+3. **Checks:** runs `view_lvs.sh` on both packaged pads and `interface_drc.sh` on the slot and pads as placed in
+   harness run 11.
+
+It ends with `MAKE_PACKAGE ok` and the md5 of every package file. The rebuilt package then shows no git difference.
+`PROVENANCE.json` gives, for every file:
+
+- its sha256;
+- the source's repository, the commit that last changed it, its path and git blob;
+- how the file was made;
+- for the pad files, the `make_pad_views.py` command and its inputs: the pad GDS and the LVS spice, each with path,
+  commit, blob and sha256.
+
+It also gives the full `build_handoff.py` command.
 
 ## What the harness reads
 
@@ -45,26 +76,26 @@ written by `scripts/harness/make_readme_table.py`.
 <!-- PROVENANCE BEGIN -->
 | file here | sha256 (of the file here) | made from (repository @ commit, path) | how |
 |---|---|---|---|
-| `final/gds/slot_16.gds` | `3e56a63f70dab5c88f0a30ec62831bc1757ffdfa01e0354267f239638c03c989` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `596f93a`, `macros/slot_16/layout/slot_16.gds` | byte copy |
-| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` | `d040f75565ad8b68ec1c714ed76dca566010848d8fb4b9a928fb4ea944cce3ec` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/gds/gf180mcu_IOPadDiff2Single.gds` | gzip -9, mtime 0, no name |
-| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef` | `fab2c2470c00a730b5a7417a22106bb77f0dc5a4c2a6cca01cf690fe0ea784ed` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/lef/gf180mcu_IOPadDiff2Single.lef` | byte copy |
-| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice` | `e6c019cbc3dfccde45feadf1b63b3e5cb5ab234651e9fd623d3cb6d127c77410` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/spice/gf180mcu_IOPadDiff2Single.spice` | header comment lines + .subckt gf180mcu_IOPadDiff2Single block |
-| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.gds.gz` | `d5907ca7982be2d7811159132b622cf79f48b4fa243c0df2b5b8736f036db6a4` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/gds/gf180mcu_IOPadSingle2Diff.gds` | gzip -9, mtime 0, no name |
-| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.lef` | `325b7f5dcf2f3c2ea5c727848fd8402dd59b780a2a62b385dc67ca6cc5c9a8f5` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/lef/gf180mcu_IOPadSingle2Diff.lef` | byte copy |
-| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.spice` | `50e179c7596fad9e0db6fbbe13dd939961ffbd0533b3dc5a7a3a4b497c010ff4` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/spice/gf180mcu_IOPadSingle2Diff.spice` | header comment lines + .subckt gf180mcu_IOPadSingle2Diff block |
-| `pads/pads.txt` | `2e6bb6d0f98fd0db5d91626816ba1a8303cc6e2e797a1bec7799e318deb47631` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/verilog/gf180mcu_IOPadDiff2Single.v` | port order of the verilog modules, checked against .spice and .lef |
+| `final/gds/slot_16.gds` | `3e56a63f70dab5c88f0a30ec62831bc1757ffdfa01e0354267f239638c03c989` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `b9d36ed`, `macros/slot_16/layout/slot_16.gds` | byte copy |
+| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` | `c6e48c91bafda5207e64e7244d90849c72fe384e621c09902ff19da0256d9b21` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `97e6004`, `macros/gf180mcu_IOPadDiff2Single/harness/gf180_cm_io/gds/gf180mcu_IOPadDiff2Single.gds` | gzip -9, mtime 0, no name; view made by `python3 -I scripts/harness/build_pad_views.py handoff/pad_views.json <rtdir>` from `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `7d37b47`, `macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` and `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `087b23c`, `macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single_sch_lvs.spice` |
+| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef` | `fab2c2470c00a730b5a7417a22106bb77f0dc5a4c2a6cca01cf690fe0ea784ed` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `eddfd8e`, `macros/gf180mcu_IOPadDiff2Single/harness/gf180_cm_io/lef/gf180mcu_IOPadDiff2Single.lef` | byte copy; view made by `python3 -I scripts/harness/build_pad_views.py handoff/pad_views.json <rtdir>` from `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `7d37b47`, `macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` and `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `087b23c`, `macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single_sch_lvs.spice` |
+| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice` | `e6c019cbc3dfccde45feadf1b63b3e5cb5ab234651e9fd623d3cb6d127c77410` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `3a78851`, `macros/gf180mcu_IOPadDiff2Single/harness/gf180_cm_io/spice/gf180mcu_IOPadDiff2Single.spice` | header comment lines + .subckt gf180mcu_IOPadDiff2Single block; view made by `python3 -I scripts/harness/build_pad_views.py handoff/pad_views.json <rtdir>` from `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `7d37b47`, `macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` and `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `087b23c`, `macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single_sch_lvs.spice` |
+| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.gds.gz` | `9dffe51beb90a69951a1b92e354cd4feff23f3dcee343379abe4054e14c1138e` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `97e6004`, `macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/gds/gf180mcu_IOPadSingle2Diff.gds` | gzip -9, mtime 0, no name; view made by `python3 -I scripts/harness/build_pad_views.py handoff/pad_views.json <rtdir>` from `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `76aaa1e`, `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz` and `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `6cffbf5`, `macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice` |
+| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.lef` | `325b7f5dcf2f3c2ea5c727848fd8402dd59b780a2a62b385dc67ca6cc5c9a8f5` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `d20c6d6`, `macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/lef/gf180mcu_IOPadSingle2Diff.lef` | byte copy; view made by `python3 -I scripts/harness/build_pad_views.py handoff/pad_views.json <rtdir>` from `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `76aaa1e`, `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz` and `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `6cffbf5`, `macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice` |
+| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.spice` | `50e179c7596fad9e0db6fbbe13dd939961ffbd0533b3dc5a7a3a4b497c010ff4` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `d20c6d6`, `macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/spice/gf180mcu_IOPadSingle2Diff.spice` | header comment lines + .subckt gf180mcu_IOPadSingle2Diff block; view made by `python3 -I scripts/harness/build_pad_views.py handoff/pad_views.json <rtdir>` from `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `76aaa1e`, `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz` and `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `6cffbf5`, `macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice` |
+| `pads/pads.txt` | `2e6bb6d0f98fd0db5d91626816ba1a8303cc6e2e797a1bec7799e318deb47631` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `c8ec260`, `macros/gf180mcu_IOPadDiff2Single/harness/gf180_cm_io/verilog/gf180mcu_IOPadDiff2Single.v` | port order of the verilog modules, checked against .spice and .lef |
 <!-- PROVENANCE END -->
 
 `LICENSE` is not made here; the delivery repository keeps its own (identical to `LICENSE` of the design repository,
 `cmp`, 2026-12-01).
 
-## What is verified for this package (2026-12-04)
+## What is verified for this package (2026-12-04, `make_package.sh`)
 
 | Check | Result |
 | --- | --- |
 | slot (`check_slot16.py`, run by `build_handoff.py`) | top cell `slot_16`, 1274.27 x 412.71 um; 64 labels = source; XOR 0 against the source slot; art and shield "absent, not checked" |
-| pad views | byte-identical to package `3a78851c` (so XOR 0); Magic/netgen LVS of each view against its spice (`scripts/harness/view_lvs.sh`, with the PDK standard-cell netlist): Circuits match uniquely and no property errors, both pads (26 and 24 devices) |
-| slot / pad interface DRC (`scripts/harness/interface_drc.sh`: slot and both pads as placed in harness run 11, PDK KLayout deck, all deck groups, deep, thr 16; 55 s) | **0 design-rule items**; 30 fill / density items in 9 rules, which an unfilled cut-out gives by construction (the same 30 with the old slot). Negative test with the old slot `e6867f65`: M1.2a, 6 items at slot x 0.15, y 280.85..288.25 against the input pad's core-edge Metal1 rail, as in run 11's full-chip `drc-final`. Outputs: `docs/migration/h-harness/interface_drc/` of the design repository |
+| pad views | made from committed inputs by `build_pad_views.py`; a second regeneration gives the same bytes; Magic/netgen LVS of each packaged pad against its spice (`scripts/harness/view_lvs.sh`, with the PDK standard-cell netlist): Circuits match uniquely and no property errors, both pads (26 and 24 devices) |
+| slot / pad interface DRC (`scripts/harness/interface_drc.sh`: slot and both pads as placed in harness run 11, PDK KLayout deck, all deck groups, deep, thr 16) | **0 design-rule items**; 30 fill / density items in 9 rules, which an unfilled cut-out gives by construction. Negative test with the old slot `e6867f65`: M1.2a, 6 items at slot x 0.15, y 280.85..288.25 against the input pad's core-edge Metal1 rail, as in run 11's full-chip `drc-final`. Outputs: `docs/migration/h-harness/interface_drc/` of the design repository |
 | pin names | all 7 input-pad pins and 6 output-pad pins have their `s16_an_<k>_<pin>` label in the slot |
 
 Quick harness test build (2026-12-03, with an earlier slot, not `05e0f3ab`; Tim's 1 Dec harness, up to `gds-prefill`; `outputs/testbuild_ec6bbe15/RESULTS.md`
