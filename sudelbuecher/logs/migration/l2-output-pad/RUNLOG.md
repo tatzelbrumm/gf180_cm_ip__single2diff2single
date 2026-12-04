@@ -334,3 +334,16 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   the gzip header differed; XOR + labels identical. gdsio.write_gds (no GDS timestamps, gzip mtime 0, no name) in
   build_pad / build_d2s_slot / cells; layouts and ten split cells rewritten once (geometry identical); a second clean
   rebuild reproduces every file byte for byte. 7d37b47f.
+
+## 2026-12-03 16:15 - 2026-12-04 15:10: acceptance, stand-by, log export
+
+- Coordinator: 087b23cf accepted and merged into migration (4d4a3708, record 5a268019); its clean check_split.sh
+  run reproduced every line. Asked for the deterministic writer as a separate commit with per-file proof: sent the
+  table for 7d37b47f against 087b23cf (12 GDS files: XOR 0 per layer, labels same, only the BGNLIB / BGNSTR date
+  records and the gzip header differ).
+- 4 Dec: 7d37b47f accepted and merged into migration (14768991, record c6f787c3); the coordinator's clean rebuild in
+  a detached worktree left git status empty (all 12 files byte-identical). Nothing open; stand-by.
+- 4 Dec 15:09, owner's request via the coordinator: chat log re-exported through now with export_chatlog.py (header
+  names no model; model identifiers in the text redacted: 84 commit attribution lines, one export command, two
+  search commands; no personal address in it; the reasoning trace is excluded by the exporter), README entry
+  updated, this log appended.

@@ -207,4 +207,11 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   bench (sim_zout_split.py); XPS as 1 Ohm 9.314, XPDH no effect. XPS 40u nf 5 x 8u (l2-output-pad's d2s_pps): all 180
   conditions within unsplit + 0.180 Ohm, max 9.514, CMRR min 87.6 dB; dead rows identical; enable +1.6 / -203.5 mV.
   1ec72d79, d47d3fab. Reported.
+- Delta-T rerun on XPS 40u nf 5 (87f2970d): only the XPS loop shift (T0 +0.1 .. +1.1 dB, fc -0.012 MHz, PM -0.1 deg,
+  offset -2 .. -11 uV); pad vs slot relative to isothermal unchanged. Accepted, migration 94c63917 (coordinator's clean
+  reruns of sim_split, enable, delta-T and the run_131 Zout rows byte-identical).
+- 3 Dec ~15:00 UTC: hold from the owner (Chipalooza office hours); lifted 16:08 UTC, nothing new. g1-test-decks reruns
+  the deck on d2s_sys.
+- 4 Dec: owner's request via the coordinator: running log and chat log exported to sudel_buecher (chat log header and
+  body without model identifiers, personal address redacted, reasoning trace not included).
 
