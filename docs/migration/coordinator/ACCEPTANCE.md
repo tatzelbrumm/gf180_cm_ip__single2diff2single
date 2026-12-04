@@ -1311,3 +1311,13 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   (needs weasyprint): 0 problems, digests checked against DIGEST.md, page limits met; `pdftotext` of all five PDFs
   identical to the committed ones except the embedded source commit reference.
 - Shows the open fails as fails: output CM error 41.5-89 mV (owner's decision pending), ESD worst corner and CDM.
+
+## l2-input-pad 696af646 / 84b31bf3 / d4c9313f: rows 1-2 follow-up, whole delivered slot (accepted 4 Dec 18:35 UTC)
+
+- `rcx16`: the 10 DC cases with l2-slot's extracted delivered slot_16 (1cb9d2af, R + C) and the delivered pad part;
+  model from `scripts/sim_l2/slot16_rcx_model.py`. What-if models from `scripts/sim_l2/whatif_vdd.py` (git-ignored,
+  generated): s2d_slot vdd shorted; all slot_16 vdd_5v0 shorted; plus vss_5v0.
+- Rerun from a clean detached worktree of d4c9313f: `scripts/acceptance/run_deck.py ... --model <m> --tag dc -p S01..S10`
+  for the four models: every `summary.md` and parameter table identical; only the COMMAND.txt start times differ.
+- Result: output CM error 41.5..89.0 mV in all 10 cases against +-30 mV; with all slot vdd_5v0 wiring ideal -12.0..+10.0
+  mV; each part alone not enough. **Owner 4 Dec ~18:20 UTC: accepted for now, known deviation; widening in TODO.md.**
