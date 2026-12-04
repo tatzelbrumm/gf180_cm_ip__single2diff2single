@@ -475,3 +475,5 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - 03:31-03:38 acceptance in a clean detached worktree (frame 0033b25, sheets f1699549): md5 reproduces, XOR 0, all checks pass. My rail check: 0 (positive control on e6867f65: the run 11 shape). XOR against e6867f65: west lane only.
   Merged d3be946f, record 8d6ae8eb.
 - h-harness asked to rebuild the package (slot 05e0f3ab) and run check_slot16, view_lvs and the interface DRC (expected 0). After that: accept, then push to gf180_cm_slot16 main (fast-forward, as the owner chose on 3 Dec).
+- 03:42 h-harness e300d2f2: package with slot 05e0f3ab. My rerun in a clean worktree: md5 ok, pads cmp-identical to slot16 main 3c0aabb, view LVS PASS ×2, interface DRC 0 design-rule items (negative on e6867f65: M1.2a 6), pads placed as in run 11. Merged 75fb1ed7, record faee9111.
+- 03:58 gf180_cm_slot16 main 3c0aabb..21c15da (fast-forward; README, PROVENANCE.json, final/gds/slot_16.gds 05e0f3ab). STATUS updated.
