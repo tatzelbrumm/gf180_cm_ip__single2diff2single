@@ -496,3 +496,6 @@ with row 6, d-docs changes the data sheet row from fail to pass under the provis
 > 3 % guideline; report `macros/slot_16/verification/lu7/README.md`). Recorded as an owner-accepted guideline shortfall,
 for now. Delivered package unchanged. Owner also asked for 2-, 3- and 5-page digests beside the 11-page data sheet
 (d-docs, same build, numbers checked against DIGEST.md).
+
+**4 Dec ~16:20 UTC, owner:** "accept the 300 pF peaking as a known deviation for now" (output pad, 300 pF open load,
+4.041 dB against 4 dB at ss MOS / ff R / 125 C / 3.0 V on the delivered extraction; `LIMIT_CHANGES.md`).
