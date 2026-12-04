@@ -4,11 +4,11 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # Migration session g2-output-pad: the output pad in 6 V devices
 
-Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude (configured model `Opus`; the serving model may differ).
+Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude.
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 15:49; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:10; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -1745,7 +1745,7 @@ own output block (5 PMOS + 3 NMOS legs, one diode-connected replica leg each). C
 tt, 27 C, vref 1.0 V: gain 0.5000, INL <= 0.31 mV over +-1 V, I_Q 203..241 uA, PM 77 deg at 100 pF,
 closed-loop BW 2.0 MHz, at DVDD 3.0 / 3.3 / 5.0 / 5.5 V (scripts/m1.py).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -u origin claude/g2-output-pad 2>&1 | tail -2
 ```
 
@@ -1794,7 +1794,7 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
 EOF
 git add sudelbuecher/logs/migration/g2-output-pad && git commit -q -m "logs/migration/g2-output-pad: RUNLOG, first milestone
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push origin HEAD:sudel_buecher 2>&1 | tail -1
 ```
 
@@ -3024,7 +3024,7 @@ The top symbol has the new pins (DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v
 CACE templates in verification/cace/templates place the old symbol and are superseded.
 Diode lines of the pad's resistor-and-diode block in the PDK form (area 20p, pj 42u, m 2).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -3546,7 +3546,7 @@ git status --short && git add -A macros/gf180mcu_IOPadDiff2Single && git commit 
 
 corners.csv (180 runs) and loads.csv (60 runs) in verification/sim/results; cmiller.json; PSRR group added.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1 | tail -1; git status --short | head
 ```
 
@@ -3676,7 +3676,7 @@ The environment repair is past apt and building Magic/netgen. I'll wait for the 
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git status --short && git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "gf180mcu_IOPadDiff2Single: vref window group in accept.py / summarize.py
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" ; git push -q origin claude/g2-output-pad 2>&1 | tail -1; git status --short | head -3; git log --oneline -3
 ```
 
@@ -3929,7 +3929,7 @@ Ideal level shifter threshold fixed at 1.2 V above VSS. Verified: en_3v3 = en_3v
 b = 0, ring 0.3 nA at 5.5 V); enabled numbers unchanged (m1.py). Sheets regenerated, check_sheets MISMATCHES 0;
 DEVICES.md regenerated. accept.py: coarser swing sweep, tracking at 3.0 / 3.3 V.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -3988,7 +3988,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 git add sudelbuecher/logs/migration/g2-output-pad && git commit -q -m "logs/migration/g2-output-pad: RUNLOG, acceptance runs, enable change
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -4089,7 +4089,7 @@ git status --short | head
 ```sh
 git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/off.csv && git commit -q -m "gf180mcu_IOPadDiff2Single: off-state results (off.csv, 60 runs)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1 | tail -1; git status --short | head -3
 ```
 
@@ -4493,7 +4493,7 @@ cd /home/user/work/tbnet && ngspice -b tb_dc.spice 2>&1 | grep -E '^(iq_p|k|-i|v
 - DEVICES.md: area about 12900 um2 against 7960 um2 free (does not fit; proposals listed).
 - Sheets regenerated (pad cell as a primitive symbol), check_sheets MISMATCHES 0.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -4551,7 +4551,7 @@ Both chains are running. Committing the script change, then reading the device s
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "gf180mcu_IOPadDiff2Single: stale acceptance CSVs removed (sizes changed), vref / drive groups on tt / ss / ff, MC 60 runs
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; awk '/^## 4/,/^## 6/' docs/migration/g1-devices/SUMMARY.md | head -60
 ```
 
@@ -4622,7 +4622,7 @@ open(p,'w').write(s)
 EOF
 grep -c '7 %' docs/migration/g2-output-pad/AREA_OPTIONS.md; git add docs/migration/g2-output-pad/AREA_OPTIONS.md && git commit -q -m "docs/migration/g2-output-pad/AREA_OPTIONS.md: what must stay in the output pad, what could move to the slot (areas, extra nets, effects)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -4717,7 +4717,7 @@ gen_deck.py (g1-test-decks deck): probe_ip = @m.xdut.xpad.xmp0.m0[id] (1 of 10 O
 @m.xdut.xpad.xmn0.m0[id] (1 of 6 ON fingers): the deck's probe must be a single vector, the output stage is
 per finger. IqP / IqN / Imin of the deck are therefore per finger (x 10 / x 6 for the totals).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; cat /home/user/work/chainA.log /home/user/work/chainB.log
 ```
 
@@ -4774,7 +4774,7 @@ for g in vref mc; do echo "== $g $(date +%T)"; python3 accept.py $g -j 2 2>&1 | 
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "accept.py: vref window on 5 corner / temperature combinations, coarser grid at 5.x V
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short | head -3
 ```
 
@@ -4865,7 +4865,7 @@ git status --short | head; cat /home/user/work/chainA.log
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 summarize.py 2>/dev/null | sed -n 1,12p; cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/ && git commit -q -m "gf180mcu_IOPadDiff2Single: corners.csv on the present sizes (tails L 4, pad cell replicas), 180 runs
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short|head -2
 ```
 
@@ -4934,7 +4934,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDi
 vref 1.1 V: INL <= 4.3 mV everywhere; vref 1.2 V: INL > 10 mV at ss/tt -40 C (16.3), ss/ss -40 C (23.3),
 fs/ss -40 C (11.7); gain 0.4962..0.5015 at both (verification/sim/results/vcm_3v0.csv).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -5045,7 +5045,7 @@ python3 -c "import accept as A; print({k:(round(v,3) if isinstance(v,float) else
 ```sh
 timeout 580 python3 accept.py float -j 2 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "gf180mcu_IOPadDiff2Single: stress, device voltages at 5.5 V, PSRR, floating-ring back-powering (results + accept.py group float)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; cat /home/user/work/chainB.log /home/user/work/chainC.log
 ```
 
@@ -5105,7 +5105,7 @@ until grep -q 'vref.csv' /home/user/work/chainB.log; do sleep 15; done; cd /home
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "summarize.py: floating-ring table
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short | head -2
 ```
 
@@ -5129,7 +5129,7 @@ Still running: the vref sweep (nearly done), then Monte Carlo, drive and trackin
 ```sh
 git status --short | head; git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "gf180mcu_IOPadDiff2Single: acceptance results written since the last commit
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short | head -2
 ```
 
@@ -5162,7 +5162,7 @@ ps -eo pid,etime,args | grep 'accept.py' | grep -v grep; pgrep -c ngspice
 ```sh
 kill 1392 4398 4403 4404 2>/dev/null; sleep 2; ps -eo pid,args | grep 'accept.py' | grep -v grep | awk '{print $1,$3,$4}'; cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/mc.csv && git commit -q -m "gf180mcu_IOPadDiff2Single: mismatch Monte Carlo (60 runs each at 3.3 and 3.0 V, tt 27 C): offset sigma 8.2 / 8.0 mV, gain sigma 0.0003, I_Q sigma 15 uA
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short | head -2
 ```
 
@@ -5175,7 +5175,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git 
 ```sh
 git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "results/summary.md regenerated
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short|head -1
 ```
 
@@ -5217,7 +5217,7 @@ Exporting the chat log and updating the run log on `sudel_buecher` now.
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; J=$(ls ~/.claude/projects/*/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl); OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ "Opus" && wc -l $OUT && head -8 $OUT; tail -3 sudelbuecher/chatlog/README.md
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; J=$(ls ~/.claude/projects/*/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl); OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ "[model]" && wc -l $OUT && head -8 $OUT; tail -3 sudelbuecher/chatlog/README.md
 ```
 
 </details>
@@ -5257,7 +5257,7 @@ cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
 EOF
 git add sudelbuecher && git commit -q -m "chatlog: migration session g2-output-pad (export, README line); logs/migration/g2-output-pad/RUNLOG: evening
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -5411,7 +5411,7 @@ vref window, INL <= 10 mV and gain 0.49..0.51 at tt 27 C, ss / ff at -40 / 125 C
 1.15 V INL 10.64 mV at ss / res ss (vcm_3v0_1v15.csv).
 Tracking: I_Q 139..302 uA with iref following the unit resistor vs 191..212 uA with an ideal 5 uA.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -5448,7 +5448,7 @@ Setting the deck's default vref / vicm / vterm to 1.12 V (the coordinator's vcm)
 ```sh
 sed -i 's/"v_ref": cond("Output reference", "Vref", 1.65, "V")/"v_ref": cond("Output reference", "Vref", 1.12, "V")/; s/"vicm": cond("Input common mode", "Vicm", 1.65, "V")/"vicm": cond("Input common mode", "Vicm", 1.12, "V")/; s/"vterm": cond("Load termination voltage", "Vterm", 1.65, "V")/"vterm": cond("Load termination voltage", "Vterm", 1.12, "V")/' gen_deck.py && sed -i '40s/^.*$/# Default load 1 kOhm to vterm = vref = 1.12 V (g2-output-pad, 2026-12-01: the slot'"'"'s vcm 1.12 V; was 1.65 V of IHP), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =/' gen_deck.py && grep -n '1\.12' gen_deck.py | head -5 && python3 gen_deck.py | tail -1 && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/verification/acceptance && git commit -q -m "acceptance deck of gf180mcu_IOPadDiff2Single: default vref = vicm = vterm = 1.12 V (the slot's vcm, coordinator 2026-12-01), inside the pad's window at every supply; was 1.65 V (IHP)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -5546,7 +5546,7 @@ print('wrote', p)
 EOF
 python3 build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g2-output-pad macros/gf180mcu_IOPadDiff2Single/scripts macros/gf180mcu_IOPadDiff2Single/verification/sim && git commit -q -m "docs/migration/g2-output-pad/SUMMARY.md: assumptions, first criteria, acceptance table, open problems, rerun commands (deck still running)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; git status --short | head -3
 ```
 
@@ -5672,7 +5672,7 @@ open(p,'w').write(s)
 EOF
 python3 build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g2-output-pad macros/gf180mcu_IOPadDiff2Single/scripts && git commit -q -m "SUMMARY.md: the two ways out for I_Q under the tracking reference (widen the limits / ratio-set stack current), ring current up to 434 uA with tracking, l2-output-pad note
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -5805,7 +5805,7 @@ Pad-only ring current is now 299 µA at typical, consistent with the earlier run
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/scripts && git commit -q -m "d2s_sim / accept: iref mode 'oa' (g2-slot's Oguey-Aebischer core + bias_dist_pd leg iout2, own supply copy so the ring current stays the pad's), group trackoa
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -5895,7 +5895,7 @@ python3 -c "import ast;ast.parse(open('summarize.py').read())" && echo ok
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/scripts && git commit -q -m "summarize.py: tracking table with the slot's OA reference, the stand-in and ideal 5 uA
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -6269,7 +6269,7 @@ cd scripts; python3 summarize.py 2>&1 | tail -2; awk '/three references/{f=1} f{
 ```sh
 cd ..; python3 scripts/build_summary.py 2>&1 | tail -1; git add verification/sim/results/track_oa.csv verification/sim/results/summary.md ../../docs/migration/g2-output-pad/SUMMARY.md; git commit -q -m "g2-output-pad: tracking with the slot's OA reference over the joint corners (track_oa.csv), summary table
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q -u origin claude/g2-output-pad 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -6364,7 +6364,7 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
 EOF
 git add -A && git commit -q -m "g2-output-pad RUNLOG: OA tracking result, deck stop, enable convergence findings
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher 2>&1 || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)) 2>&1 | tail -2; git log --oneline -1
 ```
 
@@ -6622,7 +6622,7 @@ The disabled-state transient stalls with the PDK's cap_nmos_06v0_b (expression c
 currents ~1e9 A per volt, nA rounding noise against abstol 1e-12); the enable tests run on a generated
 model with the Miller caps as linear capacitors (make_model_linc.py explains the evidence).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q -u origin claude/g2-output-pad 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -6710,7 +6710,7 @@ cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/v
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/linc && git commit -q -m "g2-output-pad deck: enable tests on the linear-cap model (results/linc): t_on and ring pass, dip after enable -331 .. -450 mV fails -400 mV in ss
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -6820,7 +6820,7 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
 EOF
 git add -A && git commit -q -m "g2-output-pad RUNLOG: MOS-cap convergence bisection, enable glitch mechanism
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher 2>/dev/null || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)); git status -sb | head -1
 ```
 
@@ -6950,7 +6950,7 @@ python3 gen_deck.py | tail -1; cd /home/user/gf180_cm_ip__single2diff2single; gi
 Part 1 measured IqP / IqN / Imin on one finger each (20 / 34 uA); the multipliers give the totals.
 The DC groups are rerun with them.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -7314,7 +7314,7 @@ BACKANNOTATION.md lists the added devices for the layout.
 design_p1b (netlist with XTDI, before en_delay; enabled-state results unaffected): all DC rows pass,
 I_Q 191..251 uA, class-AB floor >= 75 uA, mismatch offset -14.8 .. 13.8 mV.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; git status --short | head
 ```
 
@@ -7353,7 +7353,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDi
 
 t_on 1.04 .. 1.40 us, Glitch_min -255 .. -2 mV, Glitch_max <= 150 mV, ring 285 .. 353 uA over 3 MOS x 3 T x 4 supplies.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; ls macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2/runs/*/parameters/ ; for d in macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2/runs/*/parameters/*; do echo "$(basename $d) $(find $d -name '*.data' | wc -l)/$(find $d -name '*.spice' | wc -l)"; done
 ```
 
@@ -7410,7 +7410,7 @@ cd /home/user/sudel; head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-o
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus 2>&1 | tail -2; python3 - <<'EOF'
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model]>&1 | tail -2; python3 - <<'EOF'
 p='sudelbuecher/chatlog/README.md'; s=open(p).read()
 a='the area decision basis AREA_OPTIONS.md, the vcm window)'
 b='the area decision basis AREA_OPTIONS.md, the vcm window, tracking with the slot\'s OA reference, the acceptance deck in parts, the cap_nmos_06v0_b simulator limit, the iref pull-down and the delayed clamp release for the enable glitch)'
@@ -7429,7 +7429,7 @@ cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
 EOF
 git add -A && git commit -q -m "g2-output-pad: RUNLOG (deck parts, enable sequencing), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher 2>/dev/null || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)); git status -sb | head -1; git log --oneline -1
 ```
 
@@ -7877,7 +7877,7 @@ the solver, not a latch). One fault-3 run (ring floating, tt 27 C 3.3 V) had no 
 rshunt 1e14; 1e12 gives 2.82 uA, in line with its neighbours. The probe multipliers were in the
 generated templates only; now in src/.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8091,7 +8091,7 @@ tran / thd stall on the MOS caps like the enable tests: all transient parameters
 Drive at vd = +-vdbig in one step found spurious saturated states (pad 0.06 V at +3 V); pd with rshunt
 1e14 had no operating point in about half the runs (1e12: ring 0.5 nA, tt 27 C 3.0 V state 0).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8158,7 +8158,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDi
 
 SR >= 1.73 V/us, overshoot <= 9.9 %, settling <= 0.78 us, THD <= -69.4 dB.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8315,7 +8315,7 @@ Tracking, ideal 5 uA / slot stand-in: gain 0.4953 / 0.4947 min, BW 1.51 / 1.43 M
 I_Q 192..214 / 139..302 uA. Fault: 47 of 48 (fault 3, typ 125 C 3.3 V without operating point at abstol
 1e-15; 2.97 uA at 1e-12), rerun follows. pd states had no operating point at abstol 1e-15 even with rshunt 1e12.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8378,7 +8378,7 @@ open(p,'w').write(s)
 EOF
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results && git commit -q -m "g2-output-pad deck results README: p2c and p3b rows (p2b not kept)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short | wc -l; git log --oneline -1
 ```
 
@@ -8405,7 +8405,7 @@ Report-only rows. Pad driven 0.5 V outside the rails, ring on: -138 .. +120 mA t
 diodes (ideal source). Ring held at 0 V through 1 mOhm: 1.6 .. 3.9 kA (deck artefact: ideal source into
 a forward diode and a 1 mOhm ring). Ring floating (1 MOhm): 2.8 .. 5.2 uA, DVDD back-powered to 2.75 .. 5.19 V.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; git status --short | wc -l
 ```
 
@@ -8465,7 +8465,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDi
 Ideal 5 uA / slot stand-in: gain >= 0.4952 / 0.4947, BW >= 1.51 / 1.44 MHz, PM >= 71.3 / 72.5 deg,
 I_Q 216..250 / 169..343 uA, ring 317..353 / 247..479 uA (5.0 group limit 606 uA, PROPOSED).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8626,7 +8626,7 @@ open(p,'w').write(s)
 EOF
 grep -n "p2c\|p2d" combine_summary.py results/README.md | cut -c1-120; cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/README.md && git commit -q -m "g2-output-pad deck: combine_summary.py (results/design/summary.md from the valid part per parameter group)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8683,7 +8683,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDi
 
 Ring off <= 2.9 nA (3.3 group) / 3.9 nA (5.x), VDD 3 pA (the rshunt on the 3.3 V net), pad leakage -1.3 .. 19.5 nA.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8812,7 +8812,7 @@ ps -o pid,etime,args -C ngspice; cd /home/user/gf180_cm_ip__single2diff2single/m
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 build_summary.py | tail -1 && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/scripts docs/migration/g2-output-pad && git commit -q -m "g2-output-pad SUMMARY: en_delay and XTDI, tracking with the OA reference, simulator limit, deck template changes, deck rerun commands
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
 ```
 
@@ -8976,7 +8976,7 @@ echo ok
 ```sh
 cd /home/user/sudel && git add sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && git commit -qm "g2-output-pad RUNLOG: deck template fixes, parts on the present netlist, drive run at the time limit
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1
 ```
 
@@ -9141,7 +9141,7 @@ git diff --stat
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros && git commit -qm "Acceptance deck tb_drive: itl1 / itl2 500 (sink sweep at -40 C ran in gmin stepping, > 25 min per run)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -9309,7 +9309,7 @@ assert old in s; s=s.replace(old,new); open(p,'w').write(s)
 EOF
 python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | head && git commit -qm "g2-output-pad deck: drive part p2c on the fixed template (20 / 20 pass), combined summary 114 rows 0 Fail, SUMMARY deck section
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -9360,7 +9360,7 @@ open(p,'w').write(s)
 EOF
 grep -c '1.76 / 3.94 kA' verification/acceptance/results/README.md; python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git commit -qm "g2-output-pad SUMMARY deck section: fault numbers per fault from fault_params.md
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -9425,7 +9425,7 @@ open(p,'w').write(s)
 EOF
 python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git commit -qm "g2-output-pad SUMMARY: deck PSRR vs psrr.csv differ by the 6.02 dB signal gain
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
 ```
 
@@ -9452,7 +9452,7 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
 EOF
 [line redacted: it named the user's e-mail address]
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
@@ -9487,7 +9487,7 @@ The full address is not in my log. The matches are my own search commands, which
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 - "$f" <<'EOF'
+cd /home/user/sudel && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 - "$f" <<'EOF'
 import re,sys
 p=sys.argv[1]; s=open(p).read()
 [line redacted: it named the user's e-mail address]
@@ -9495,7 +9495,7 @@ open(p,'w').write(s2); print(len(re.findall('redacted',s2)))
 EOF
 [line redacted: it named the user's e-mail address]
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
@@ -9522,7 +9522,7 @@ The redaction script's own regex still spells out pieces of the address. I'm mov
 ```sh
 [line redacted: it named the user's e-mail address]
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
@@ -9587,9 +9587,9 @@ The coordinator has merged the branch. Logging that and exporting the chat log o
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && echo "- Coordinator: accepted by its own rerun (m1.py, enable set identical, DC / range / mismatch on the head netlist) and merged claude/g2-output-pad into migration; tb_pd / tb_drive / tb_fault taken over as these versions. Standing by." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: merged into migration; RUNLOG, chat log export
+cd /home/user/sudel && echo "- Coordinator: accepted by its own rerun (m1.py, enable set identical, DC / range / mismatch on the head netlist) and merged claude/g2-output-pad into migration; tb_pd / tb_drive / tb_fault taken over as these versions. Standing by." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: merged into migration; RUNLOG, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short
 ```
 
@@ -10045,7 +10045,7 @@ cd ../.. && grep -n -o '.\{60\}\(14\.8\|13\.8\|kA\|0\.014\).\{60\}' scripts/SUMM
 ```sh
 python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | wc -l && git commit -qm "g2-output-pad deck rerun on the merged migration templates: 114 rows, 0 Fail, 0 Error; 14 rows changed (README); old tracking swing maxima were failed measures
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -10060,7 +10060,7 @@ The deck rerun is done (114 rows, 0 Fail); I'm committing it now.
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | wc -l && git commit -qm "g2-output-pad deck rerun on the merged migration templates: 114 rows, 0 Fail, 0 Error; 14 rows changed (README); old tracking swing maxima were failed measures
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -10081,9 +10081,9 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   template's fallback dlo = -vdbig gave the largest swing (track_ideal_5v0 run_00: 2.596 -> 2.202 V; old abstol / gmin
   also give 2.202). drive_3v3 low end 0.65 .. 0.78 V at 1.65 V (input pairs, inferred). Reported to the coordinator.
 EOF
-f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (deck rerun after the migration merge), chat log export
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (deck rerun after the migration merge), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
@@ -10259,7 +10259,7 @@ s=s.replace(a, add+a,1); open(p,'w').write(s)
 EOF
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros && git status --short | wc -l && git commit -qm "g2-output-pad deck: track / ac / tran / enable rerun on the fallback-fixed templates (460b72b): 114 rows, 0 Fail, 0 Error, no row changed
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -10272,9 +10272,9 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git 
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && echo "- Coordinator: fallback fix on migration (a failed measure never reads as the best case). Merged (460b72b), reran track / ac / tran+thd / enable (12 min): 114 rows, 0 Fail, 0 Error, no row changed vs 345b772 (da22b59). Reported." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (rerun on the fallback fix), chat log export
+cd /home/user/sudel && echo "- Coordinator: fallback fix on migration (a failed measure never reads as the best case). Merged (460b72b), reran track / ac / tran+thd / enable (12 min): 114 rows, 0 Fail, 0 Error, no row changed vs 345b772 (da22b59). Reported." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (rerun on the fallback fix), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
@@ -10962,7 +10962,7 @@ assert a in s; s=s.replace(a, add+a,1); open(p,'w').write(s)
 EOF
 python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | grep -v results/ ; git commit -qm "g2-output-pad: layout back-annotation items 1 / 2 (real level shifter for ls_ideal, 2 kOhm resistor bodies on DVSS); m1.py unchanged, sheets MISMATCHES 0; deck DC / pd / enable rerun: mm Vos_out fails (21.3 mV, statistical)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -10984,9 +10984,9 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   enable: 1 Fail, mm Vos_out 21.3 mV (30 samples, sigma 8.6 mV; mc.csv sigma 8.2 mV over 120 runs): statistical, limit
   untouched, options sent to the coordinator. Commit 3e524f8.
 EOF
-f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (layout back-annotation 1 / 2), chat log export
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (layout back-annotation 1 / 2), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
@@ -11282,7 +11282,7 @@ is held by the cross-coupled PMOS XM9, which a weak pull-down cannot overcome (`
 EOF
 cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/scripts/powerup_ls.py macros/gf180mcu_IOPadDiff2Single/verification/sim/results/powerup_ls*.csv macros/gf180mcu_IOPadDiff2Single/verification/sim/results/POWERUP_LS.md && git status --short && git commit -qm "g2-output-pad: enable level shifter power sequencing (powerup_ls.py): pad comes up enabled on a ring ramp with VDD off and latches on VDD loss; trial variants, no circuit change
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
 ```
 
@@ -11302,9 +11302,9 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   weak pull-up on ls_s1n (pfet 0.5 / 50) fixes both (keeper 0.3 .. 1.4 uA only while enabled); a pull-down keeper in
   the original polarity fails. Recommended swapkeep; no circuit change until the coordinator answers (b23ba54).
 EOF
-f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (level shifter power sequencing), chat log export
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (level shifter power sequencing), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short
 ```
 
@@ -11681,7 +11681,7 @@ s=s.replace(a, add+a,1); open(p,'w').write(s)
 EOF
 python3 scripts/build_summary.py | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | grep -v '/results/linc_dly/' && git commit -qm "g2-output-pad: enable level shifter polarity swap (powers up disabled with VDD off); en_hv driven by XIEP / XIEN 8 / 4 um; m1.py identical, sheets 0, enable set pass, power-up over corners
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
 ```
 
@@ -11700,9 +11700,9 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   off 20 / 20, VDD loss still latches on 10 / 10. Margin: 2 fF on ls_s1n keeps it off, 5 fF flips it on (needs the
   layout's PEX to confirm the sign). Commit ae7d3e2; reported.
 EOF
-f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (level shifter polarity swap), chat log export
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (level shifter polarity swap), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
@@ -12274,7 +12274,7 @@ open(p,'w').write(s)
 EOF
 cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single && git status --short && git commit -qm "g2-output-pad POWERUP_LS: VDD-return cases (follows the command), extracted layout: swap alone comes up enabled in 6 / 20 (ss / ff 125 C) or leaves ls_s1n at mid-supply; keeper on the PEX 20 / 20 disabled
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
 ```
 
@@ -12294,9 +12294,9 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   cross-conduction elsewhere. Keeper on the PEX: 20 / 20 disabled. Reported (bf931ca). Two of my bugs on the way: the
   include filter dropped the OA reference; the keeper was not inserted (bare .ends): both fixed before the numbers.
 EOF
-f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (VDD return, extracted layout power-up), chat log export
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (VDD return, extracted layout power-up), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short
 ```
 
@@ -13737,7 +13737,7 @@ python3 scripts/build_summary.py | tail -1; cd /home/user/gf180_cm_ip__single2di
 ```sh
 git commit -qm "g2-output-pad: analog-style xschem sheets after the IHP output pad (drawn wires), 0 mismatches device by device and pin by pin; PNGs in schematic/png; label drafts moved to schematic/xschem_draft
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short | head -3
 ```
 
@@ -13759,9 +13759,9 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   the XPDE gates off en_3v3 (wire end beside the drain wire), caught by the check. Negative test caught; testbenches
   netlist; CACE dc_3v3 on the new sheets identical to design_p1b. PNGs in schematic/png. Drafts to xschem_draft. 52d296a.
 EOF
-f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (analog-style sheets), chat log export
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (analog-style sheets), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
 ```
 
@@ -14165,7 +14165,7 @@ assert a in s; s=s.replace(a, add+a,1); open(p,'w').write(s)
 EOF
 python3 macros/gf180mcu_IOPadDiff2Single/scripts/build_summary.py | tail -1; git add -A macros/gf180mcu_IOPadDiff2Single docs && git status --short | head -30 && git commit -qm "g2-output-pad: unit_r2 -> d2s_unit_r2 (clash with the input pad's unit_r2 in the project top); pad cell from macros/gf180_cm_io (owner symbol, local copy removed); sheets 0 mismatches, m1.py unchanged
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
 ```
 
@@ -14188,9 +14188,9 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   g2-slot's rc: no duplicate subckts, all D2S subckts complete; before the fix only the input pad's unit_r2 was in the
   netlist. Pre-existing there (not ours): tap_2 / nand2_2 / nor2_2 missing in glue std_nand2_2 / std_nor2_2. 09d3670.
 EOF
-f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (name clashes in the project top), chat log export
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (name clashes in the project top), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
 ```
 
@@ -14273,9 +14273,9 @@ sed -n 1,30p macros/gf180mcu_IOPadSingle2Diff/scripts/check_split.py; cat macros
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && echo "- 3 Dec: owner decision to split the output pad (pad part on the 75 um gutted asig_out, d2s_slot, d2s_sys). Merged migration ffecbeec; read 98cbd21c (s2d split) and PARTITION_75UM.md (2 Dec, stopped). Sent the coordinator five points for the new proposal (equivalence with added pad devices, SA back-powering, class-AB loop halves co-located, level shifter on gated vdd_3v3, pin mapping). Waiting for the go." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (output pad split announced), chat log export
+cd /home/user/sudel && echo "- 3 Dec: owner decision to split the output pad (pad part on the 75 um gutted asig_out, d2s_slot, d2s_sys). Merged migration ffecbeec; read 98cbd21c (s2d split) and PARTITION_75UM.md (2 Dec, stopped). Sent the coordinator five points for the new proposal (equivalence with added pad devices, SA back-powering, class-AB loop halves co-located, level shifter on gated vdd_3v3, pin mapping). Waiting for the go." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (output pad split announced), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
 ```
 
@@ -14335,10 +14335,10 @@ assert a in s; s=s.replace(a,b,1); open(p,'w').write(s)
 EOF
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros && git commit -qm "POWERUP_LS: owner decision no keeper, power sequencing rule as the operating limit
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1; cd /home/user/sudel && echo "- Coordinator: 6-pin limit gone (up to 7 nets; prefer a cut with no added devices, strict 1:1). Owner 11:35: no keepers; sequencing rule (enable 0: vdd_3v3 before vdd_5v0 on, vdd_5v0 off before vdd_3v3) is the operating limit; noted in POWERUP_LS.md. Back-powering (a)/(b) and delta-T to simulate after the partition. Waiting for the go after 13:30." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (coordinator answers on the split)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1
 ```
 
@@ -14413,7 +14413,7 @@ open(p,'w').write(s)
 EOF
 python3 scripts/build_summary.py | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && grep -c 'known deviation, owner 3 Dec' docs/migration/g2-output-pad/SUMMARY.md && git add -A macros docs && git commit -qm "g2-output-pad SUMMARY: offset (open problem 2) a known deviation, owner 3 Dec (LIMIT_CHANGES f34e774f)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short | head -2
 ```
 
@@ -14962,7 +14962,7 @@ SA SB ABP NCA ABN RP2 RN2 SABP SABN, plus XPIP XPIN XPDH1 XPDH2 XPS). The unspli
 d2s_sim, powerup_ls, gen_devices_md, gen_tb and make_model_linc read the unsplit file, the deck DUT until it switches
 to d2s_sys. The linc model changed in comments only.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && for i in 1 2 3; do git push -q -u origin claude/g2-output-pad && break || sleep 5; done; git log --oneline -1
 ```
 
@@ -16010,7 +16010,7 @@ git commit -q -m "g2-output-pad: split sheets (option (c)): pad part, d2s_amp_sl
 Checks: check_sheets 0 mismatches (9 cells), check_sheets --unsplit 0, check_split --sheet 0 (source and sheet:
 101 mapped 1:1 + 5 ADDED).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && for i in 1 2 3; do git push -q -u origin claude/g2-output-pad && break || sleep 5; done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -16121,9 +16121,9 @@ t += """
 """
 open(f, 'w').write(t)
 EOF
-J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl; OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; head -5 $OUT | tail -1 >/dev/null; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $OUT && grep -c -i "[redacted]" $OUT; git add -A sudelbuecher/logs/migration/g2-output-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && git commit -q -m "g2-output-pad: RUNLOG (split option (c): netlists a6f4e7ad, sheets 3a9bd7de), chat log export
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl; OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; head -5 $OUT | tail -1 >/dev/null; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $OUT && grep -c -i "[redacted]" $OUT; git add -A sudelbuecher/logs/migration/g2-output-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && git commit -q -m "g2-output-pad: RUNLOG (split option (c): netlists a6f4e7ad, sheets 3a9bd7de), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)); git log --oneline -1; git status --short | head -3
 ```
 
@@ -16146,7 +16146,7 @@ cd /home/user/sudel && grep -n -i "[redacted]" sudelbuecher/chatlog/2026-12-01_o
 ```sh
 cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && sed -i '16124s/[Gg][Mm][Aa][Ii][Ll]/[redacted]/g' $F && grep -c -i "gm""ail" $F; git commit -q -am "g2-output-pad: chat log, one more line redacted
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin sudel_buecher; git status -sb | head -1
 ```
 
@@ -16362,7 +16362,7 @@ Enabled pull-down current (scripts/sim_pdh.py, verification/sim/results/pdh_l30.
 (fs -40 C; en_delay's 2u / 0.7u output PMOS), pad within 1.8 mV of vref. check_sheets 0, check_split --sheet 0.
 Dead-domain rerun (sim_split) follows in the next commit.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
 ```
 
@@ -16470,7 +16470,7 @@ Enabled rows: gain, offset, I_Q, T0, fc, PM, BW identical; I(DVDD) 294.3 -> 295.
 the pull-down's extra current. Dead-slot rows (10k / 1k, 3.0 / 5.5 V, source 0 / 1 / DVDD): all 12 identical, en_hvd
 0.000 V (disabled), ag = DVDD, b 0, I into pad 0, back-power 0. check_split --sheet: TOTAL MISMATCHES 0 (5 ADDED).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -2; git status --short
 ```
 
@@ -17342,7 +17342,7 @@ by check_sheets). sim_split now builds the wrapper as sim_split_cut does (1 mOhm
 each core-edge net); its G7 rerun follows. Option (c) files removed (sim_pdh.py, pdh_l30.md); sim_enable_split.py
 added for the next task.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1
 ```
 
@@ -17392,7 +17392,7 @@ operating point jumps from a = b = 4.765 V, I(DVDD) 78 uA to a = b = 3.886 V, I(
 OP / ON). en_hvd / en_bd are undriven with the slot dead in G7 (set by leakage only), so 1 mOhm picks the solution:
 the dead state is not unique. Under the owner's rule (slot vdd_5v0 on whenever DVDD is up) it does not arise.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
 ```
 
@@ -17911,7 +17911,7 @@ glitch moved by up to 53 mV (5.5 V tt -40 C: -75.3 vs -128.7 mV, unchanged at tm
 initial op failed; one net reproduces the unsplit glitch (-128.6 mV). The script retries a run without result with
 itl1 = itl2 = 500 (none needed now). G7 has no XPS, so there is no charge sharing to measure.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
 ```
 
@@ -17944,7 +17944,7 @@ The harness RTL turns slot 16's supplies off after every power-on reset and when
 G7 rule (slot vdd_5v0 on whenever DVDD is up) cannot be met (coordinator). Back to option (c), G+AB + XPS, as accepted
 in 3165a258 (XPDH at L 30). git diff 3165a258 -- macros/gf180mcu_IOPadDiff2Single is empty after this commit.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git diff 3165a258 --stat -- macros/gf180mcu_IOPadDiff2Single; echo "diff lines: $(git diff 3165a258 -- macros/gf180mcu_IOPadDiff2Single | wc -l)"; git fetch -q origin migration && git merge --no-edit -q FETCH_HEAD && git log --oneline -3 && git diff 3165a258 --stat -- macros/gf180mcu_IOPadDiff2Single | tail -3; git push -q origin claude/g2-output-pad; git status -sb | head -1
 ```
 
@@ -18390,7 +18390,7 @@ en_hvd falls); method=trap, rshunt 1e13 / 1e15, abstol 1e-12 or cshunt 10 aF did
 (marked in the table). The split is built with one net per core-edge signal (sim_split_cut's 1 mOhm links moved the
 G7 enable glitch by up to 53 mV, RUNLOG).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
 ```
 
@@ -18432,7 +18432,7 @@ part's temperature offset is modelled per MOS as a fitted delvto / mulu0 (agains
 device's own bias; off / switch devices at a standard bias), R / D / C with their exact dtemp; validated on a uniform dT
 against the true .temp run. Results follow in verification/sim/results/deltat_split.md.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short; git log --oneline -1
 ```
 
@@ -18564,7 +18564,7 @@ committed). Now separate processes. sim_enable_split sets S.SRC and builds the d
 its committed results are unaffected (each run set's decks: 37 split, 36 + 1 retry; the coordinator's rerun was
 byte-identical).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short; git log --oneline -1
 ```
 
@@ -18774,7 +18774,7 @@ Validation, uniform dT -20 .. +40 K, method against the true .temp run: gain ide
 Pad part vs slot, -20 .. +40 K: gain unchanged (5 digits), offset within 0.02 mV of isothermal, PM -0.4 .. +0.2 deg,
 BW 2.00 MHz; I_Q -0.9 .. +2.8 uA (3.0 V) and +0.1 .. +1.1 uA (5.5 V), within the method's I_Q uncertainty.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.log
 ```
 
@@ -18791,7 +18791,7 @@ run_131's corner (ff / ss R / 125 C / 3.0 V) reproduced: d2s_sys 10.305 Ohm, uns
 9a1f520c). Variants: XPS as 1 Ohm 9.314 (CMRR 88.9 dB again), XPDH removed 10.305 (no effect), XPS width 16 / 24 / 32 /
 36 / 40 / 48 / 64 um: 9.778 / 9.617 / 9.539 / 9.513 / 9.493 / 9.462 / 9.425 Ohm. Full-condition sweep follows.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short
 ```
 
@@ -19019,7 +19019,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDi
 At run_131's corner XPS 40u with nf 1 / 4 / 5 gives the same 9.493 Ohm, CMRR 87.6 dB (the instance carries no ad / as,
 so nf enters only through BSIM4's own finger handling).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/w40_checks.log
 ```
 
@@ -19206,7 +19206,7 @@ Netlist, pad-part sheet and README. check_sheets 0 (9 cells); check_split --shee
 the same 5 ADDED, TOTAL MISMATCHES 0. The 180-condition table for nf 5, sim_split and the enable transient on this
 netlist follow in the next commit.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
 ```
 
@@ -19350,7 +19350,7 @@ split_gabs.md (sim_split): dead-slot rows identical to XPS 8u; enabled: gain, of
 enable_split.md (72 runs, all with a result): enable t_settle <= 1.35 us, pad - vref +1.6 / -203.5 mV (limit +-400);
 disable <= 0.13 us, +1.9 / -3.4 mV (2 runs with the cshunt 1 fF retry).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -2; git status --short
 ```
 
@@ -19362,7 +19362,7 @@ Updating the RUNLOG and exporting the chat log to the notes branch.
 
 *[Set task 11 to completed.]*
 
-*[Update the RUNLOG and export the redacted chat log (in the cloud container).]*
+*[Update the RUNLOG and export the redacted chat log (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -19394,7 +19394,286 @@ t += """
 """
 open(f, 'w').write(t + '\n')
 EOF
-J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl; OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $OUT && grep -n -i "gm""ail" $OUT | cut -c1-80
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl; OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ [model] && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $OUT && grep -n -i "gm""ail" $OUT | cut -c1-80
+```
+
+</details>
+
+*[Redact, commit and push the notes branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && sed -i 's/[Gg][Mm][Aa][Ii][Ll]/[redacted]/g' $F && echo "left: $(grep -c -i 'gm''ail' $F)" && git add sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md $F && git commit -q -m "g2-output-pad: RUNLOG (L 30, G7 and back to (c), enable transient, delta-T, XPS 40u for Zout_1k), chat log export
+
+Co-Authored-By: [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)); git status -sb | head -1; cd /home/user/gf180_cm_ip__single2diff2single && git status -sb | head -1
+```
+
+</details>
+
+XPS is now 40 µm / 0.7 µm, laid out as 5 fingers of 8 µm, and that clears the output-impedance fail g1-test-decks found. It is pushed to `claude/g2-output-pad` in two commits: `1ec72d79` (netlist, pad-part sheet, README) and `d47d3fab` (results). The coordinator has the tables. g1-test-decks reruns the deck once the coordinator accepts.
+
+**What the old 8 µm switch did.** At ff MOS, ss R, 125 °C, 3.0 V the closed-loop output impedance at 1 kHz was 10.305 Ω against a 10 Ω limit; unsplit it is 9.313 Ω. I reproduced both numbers exactly with the deck's own AC bench. Replacing XPS by a 1 Ω resistor brings it back to 9.314 Ω; removing the XPDH pull-down changes nothing. So XPS's on-resistance was the cause.
+
+**Over all 180 conditions of the deck's AC test:**
+
+| | Worst Zout at 1 kHz | Worst rise over unsplit at the same corner | CMRR at 1 kHz, minimum | Zout at 1 MHz, maximum |
+|---|---|---|---|---|
+| Unsplit | 9.419 Ω | — | 88.9 dB | 201.8 Ω |
+| XPS 8 µm | 10.305 Ω | +0.991 Ω | 83.1 dB | 203.8 Ω |
+| XPS 40 µm (5 × 8 µm, now in the netlist) | 9.514 Ω | +0.180 Ω | 87.6 dB | 209.3 Ω |
+
+The coordinator's target was unsplit + 0.2 Ω at every corner. 40 µm is the smallest tested width that meets it; 36 µm lands exactly on +0.200 Ω. The cost is the 1 MHz output impedance rising to 209.3 Ω, against a 300 Ω limit. The finger count makes no measurable difference (within 0.0005 Ω).
+
+**Checks on the 40 µm netlist:**
+- Sheets match their netlists: 0 mismatches.
+- The split still equals the unsplit pad plus exactly the 5 added devices.
+- The 12 unpowered-slot cases are identical to 8 µm.
+- In normal operation gain, offset and currents are unchanged; loop gain moves at most 0.3 dB and phase margin at most 0.2°.
+- The enable transient settles within 1.35 µs, with a worst glitch of +1.6 / −203.5 mV (limit ±400 mV).
+- Two of the 72 enable runs only finished with the 1 fF-per-node solver aid; all 72 gave a result.
+
+**Earlier in this stretch, all reported to the coordinator:**
+- **Owner decisions:** the owner chose cut G7, then switched back to option (c). The slot's supplies can switch off while the ring is up, so G7 cannot be made fail-safe. The G7 work is reverted and stays in history.
+- **Enable transient on option (c):** within the deck limits. XPS removes the 150 mV positive overshoot of the unsplit pad.
+- **Pad-vs-slot temperature difference:** no effect beyond the method's own uncertainty on quiescent current.
+
+The RUNLOG and the chat-log export (e-mail redacted) are pushed to `sudel_buecher`. As before, an earlier export with the provider's name (not the address) is still in that branch's history.
+
+## Turn 63 — 2026-12-03 15:50
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+Rerunning delta-T on the current netlist (XPS 40 µm, 5 fingers), detached.
+
+*[Start the delta-T rerun on the XPS 40u netlist (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad && cp verification/sim/results/deltat_split.md $SP/deltat_8u.md && (setsid nohup sh -c "cd scripts && python3 sim_deltat.py -j 8 > $SP/deltat_40u.log 2>&1" < /dev/null > /dev/null 2>&1 &); sleep 3; pgrep -f sim_deltat.py | head -2
+```
+
+</details>
+
+*[Wait for delta-T and diff against the 8u results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+while pgrep -f sim_deltat.py >/dev/null; do sleep 30; done; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad; tail -2 $SP/deltat_40u.log; diff $SP/deltat_8u.md /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/sim/results/deltat_split.md
+```
+
+</details>
+
+The coordinator flagged a gap: the delta-T results in `d628e643` were computed with the old 8 µm XPS, and the netlist now has 40 µm in 5 fingers. I've started the rerun of `sim_deltat.py` on the current netlist. When it finishes I'll diff it against the 8 µm table, push it, and send the coordinator the changed rows. If nothing moves beyond the method's uncertainty, that will be one line. The coordinator merges to `migration` after that.
+
+## Turn 64 — 2026-12-03 15:54
+
+**User:**
+
+<task-notification>
+<task-id>bitjoz5b2</task-id>
+<tool-use-id>toolu_01ASp9nGWWKJg6rJq3jcGyKa</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bitjoz5b2.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for delta-T and diff against the 8u results" completed (exit code 1: Files differ)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the delta-T diff 8u vs 40u (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bitjoz5b2.output
+```
+
+</details>
+
+*[Commit and push the delta-T rerun (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/deltat_split.md && git commit -q -m "g2-output-pad: delta-T rerun on the current netlist (XPS 40u nf 5)
+
+Against the XPS 8u run (d628e643): gain, I_Q, I(DVDD) and the fit table unchanged; offset -2 .. -11 uV, T0 +0.1 ..
++1.1 dB, fc -0.012 MHz, PM -0.1 deg in every row (the XPS change, as in sim_split). Pad part vs slot relative to
+isothermal unchanged: -20 .. +40 K moves gain 0, offset <= 0.02 mV, PM -0.4 .. +0.2 deg, BW 2.00 MHz, I_Q -0.9 .. +2.8 uA
+(3.0 V) / +0.1 .. +1.1 uA (5.5 V), within the method's I_Q uncertainty (+3.1 uA at +40 K uniform).
+
+Co-Authored-By: [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The widened switch (XPS 40 µm, 5 fingers) changes the delta-T results only slightly. A pad running hotter or cooler than the slot still does nothing beyond what the method can resolve. The rerun on the current netlist is pushed as `87f2970d` and the coordinator has the one-line answer.
+
+- **Changed:** every row moves by the same small amount the wider switch causes on its own:
+
+  | Quantity | Shift |
+  |---|---|
+  | Offset | −2 to −11 µV |
+  | Loop gain | +0.1 to +1.1 dB |
+  | Crossover | −0.012 MHz |
+  | Phase margin | −0.1° |
+
+- **Unchanged:** gain, output-stage quiescent current, supply current, and the per-transistor fit quality.
+- **Pad vs slot:** the shifts from a pad 20 K cooler to 40 K hotter than the slot are the same as before. The worst case, 3.0 V with the pad 40 K hotter, compared with both at 27 °C:
+
+  | Quantity | Pad 40 K hotter | Isothermal |
+  |---|---|---|
+  | Offset | −0.095 mV | −0.114 mV |
+  | Phase margin | 75.68° | 76.04° |
+  | Quiescent current | 201.2 µA | 198.4 µA |
+
+  The 2.8 µA current shift is within the method's own uncertainty of about 3.1 µA.
+
+All my open tasks are done. The coordinator now merges this to `migration`, and g1-test-decks reruns the deck on the split pad.
+
+## Turn 65 — 2026-12-03 16:00
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted `87f2970d` and merged it into `migration` (`94c63917`). Their independent reruns of `sim_split`, the enable transient, delta-T and the run_131 impedance rows came out identical to mine.
+
+Nothing is open for me now. g1-test-decks is rerunning the deck on the split pad. I'm standing by for anything that rerun turns up, and for l2-output-pad's LVS questions on the 40 µm switch netlist.
+
+*[Confirm nothing is running and the tree is clean (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pgrep -fa "sim_|ngspice" | head -5; cd /home/user/gf180_cm_ip__single2diff2single && git status -sb | head -1
+```
+
+</details>
+
+I'm on hold, on the owner's instruction relayed by the coordinator: no new work, and no answers to l2-output-pad, until the coordinator says go. No simulations are running, and the branch is clean and pushed.
+
+## Turn 66 — 2026-12-03 17:08
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator lifted the hold. I have no new work. I'll answer l2-output-pad's netlist questions if they come. The branch is clean and pushed.
+
+## Turn 67 — 2026-12-04 16:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+Exporting the logs per the owner's request. First, how the exporter writes its header, and the chat-log README.
+
+*[Read the exporter header code and the chat-log README (in the cloud container; 136 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git pull -q --no-rebase origin sudel_buecher 2>&1 | tail -1; sed -n 1,60p sudelbuecher/chatlog/export_chatlog.py; ls sudelbuecher/chatlog/ | head -30; grep -n "g2-output-pad" sudelbuecher/chatlog/README.md
+```
+
+</details>
+
+*[Find model mentions in the exporter header and the chat log (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n "model" sudelbuecher/chatlog/export_chatlog.py | sed -n 1,20p; head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; grep -o -i "claude-[a-z]*-[0-9][-0-9a-z\[\]]*\|opus[ -]*[0-9][.0-9]*\|sonnet[ -]*[0-9][.0-9]*\|fable[ -]*[0-9][.0-9]*\|haiku[ -]*[0-9][.0-9]*" $F | sort | uniq -c | head
+```
+
+</details>
+
+*[Inspect the remaining model-name contexts (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; grep -n -i "opus 2" $F | cut -c1-200 | head -3; grep -n -i "\bsonnet\b\|\bhaiku\b\|\bfable\b" $F | cut -c1-160 | head -5; grep -c -i "\bopus\b" $F
+```
+
+</details>
+
+*[List other contexts where the model family name appears (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; grep -o -i ".\{40\}\bopus\b.\{30\}" $F | grep -v "[model]" | sort | uniq -c | sort -rn | head -15
+```
+
+</details>
+
+*[Export the chat log with model and e-mail redaction (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad && cat > $SP/redact_model.py <<'EOF'
+import re, sys
+p = sys.argv[1]
+t = open(p).read()
+n0 = len(t)
+t = re.sub(r"^Session `([^`]+)`, Claude \(configured model `[^`]*`; the serving model may differ\)\.", r"Session `\1`, Claude.", t, flags=re.M)
+cnt = {}
+for pat, rep in ((r"\bclaude-(opus|sonnet|haiku|fable)-[0-9][-0-9a-z\[\]]*", "[model]"),
+                 (r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) [0-9]+(\.[0-9]+)?\b", "[model]"),
+                 (r'(session_01XU3KH5Q76xzib2yN8ogsoQ "?)(Opus)("?)', r"\1[model]\3")):
+    t, k = re.subn(pat, rep, t)
+    cnt[pat[:30]] = k
+open(p, "w").write(t)
+print(cnt)
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl; F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $F "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ "[model]" && python3 $SP/redact.py $F && sed -i 's/[Gg][Mm][Aa][Ii][Ll]/[redacted]/g' $F && python3 $SP/redact_model.py $F && sed -n 5,11p $F; echo "--- remaining:"; grep -c -i "opus [0-9]\|sonnet [0-9]\|haiku [0-9]\|fable [0-9]\|claude-opus\|claude-sonnet\|claude-fable\|claude-haiku\|configured model" $F; grep -c -i "gm""ail" $F; grep -o -i ".\{30\}\bopus\b.\{20\}" $F | grep -v "_opus_" | head -5
 ```
 
 </details>
