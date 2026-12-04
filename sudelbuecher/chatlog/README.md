@@ -121,3 +121,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_l2-slot.md](2026-12-01_opus_migration_l2-slot.md)
 : Migration session l2-slot (`docs/launch/L2_integration_TASK.md` on `migration`), 1–4 Dec 2026, 105 turns, exported through 4 Dec 16:09 Berlin: integration layout of the slot circuits (stretto stage and Metal4 shield, then phase 3 per-sheet blocks built from pinned primitives with LVS at every level), slot_16 assembled and routed (`scripts/l2_slot/p3slotroute.py`), the harness Metal3 strip fix, s2d_slot and d2s_slot placed, the M1.2a fix at the pads' core-edge rails. Design on branch `claude/l2-slot`, notes `../logs/migration/l2-slot/`.
+
+[2026-12-04_opus_migration_d-docs.md](2026-12-04_opus_migration_d-docs.md)
+: Migration session d-docs (`docs/launch/D_docs_TASK.md` on `migration`), 4 Dec 2026: documentation of slot 16 as delivered: data sheet (`DIGEST.md`, `pdf/slot16_datasheet.pdf`) first, then the data book (README, HOW_IT_WORKS, per-block data sheets with deck tables generated from the CACE summaries, ACHIEVED_VS_LIMITS, TEST_PLAN, `pdf/slot16_databook.pdf`), block diagram and layout renders; ratings cited from the GF180MCU design manual. Design on branch `claude/d-docs`, notes `../logs/migration/d-docs/`. The header does not name the model; model identifiers in the text are redacted.
