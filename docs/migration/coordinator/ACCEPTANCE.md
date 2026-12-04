@@ -1134,3 +1134,26 @@ positions (pitch 170 um), gds-prefill and gds-final rc 0, slot and both pads XOR
 no shared nets, frame strips clear. The harness LVS (lvs-top, lvs-padframe) reads no custom pad spice: the pads are black
 boxes on the reference side, so the XPS error did not affect run 11. extract-top / lvs-top results pending.
 **ACCEPTED**, merged (this commit's parent). The owner pushes the package to tatzelbrumm/gf180_cm_slot16.
+
+## l2-slot b9d36ede (M1.2a of harness run 11: slot Metal1 vs the pads' core-edge rails; deterministic GDS), 2026-12-04 03:40 UTC
+
+Finding (run 11 drc-final, the only one in our boxes): slot Metal1 at slot x 0.15..0.55, y 280.85..288.25 (a Via1 jumper)
+0.125 um from the input pad's 3LM_METAL_RAIL Metal1 (ends at slot x 0.025); M1.2a needs 0.23 um.
+Fix: `p3slotroute.RAILS` puts both pads' core-edge rails (slot x up to 0.025, y 257.195..332.515 and 87.195..162.515)
+into the router's KEEPOUT as fixed Metal1; new `rail_check` in `check`. GDS written without timestamps.
+Clean detached worktree @ b9d36ede, frame = tatzelbrumm/gf180_cm_slot16 @ 0033b25 (md5 eefbf8e7), sheets = migration
+f1699549, `p3prims.py fetch`, `p3d2s.py` precheck PASS, `p3slotroute.py <sheets> all` then `check`, RC 0:
+- slot_16.gds md5 05e0f3ab = committed file; XOR 0. RESULTS.json equal as data (key order only).
+  Extraction files differ in timestamp and internal net numbering only.
+- Reroute closed at attempt 2 (no failed nets). Pad stubs 14 / 14.
+- KLayout DRC 0; LVS match, ports ok (joined vss_3v3,vss_5v0); negative LVS fails as expected.
+- Pad rails: no slot Metal1 within 0.23 um; negative test fails as expected.
+- Harness strips: no Metal3 / Via2 within 0.28 um; strip probe LVS match, label nets unchanged, 7 / 7 nets per pad.
+- Magic DRC 0; netgen match; LU: 106 n-wells and the substrate ok.
+Coordinator's own checks (klayout, flat):
+- Slot Metal1 at x < 0.255 along y 256.8..332.9 and 86.8..162.9: none.
+  Separation < 0.23 um to the rail strips: none.
+  The same check on e6867f65 reports the run 11 shape and 3 edge pairs (positive control).
+- XOR against e6867f65: only Metal1 25.71, Via1 2.03, Metal2 184.71, Via2 0.27, Metal3 4.17 um2.
+  Changed area x 0.15..12.45, y 159.05..321.15 (the west lane); all other layers identical.
+**ACCEPTED**, merged d3be946f. Next: h-harness rebuilds the package (slot_16.gds 05e0f3ab) and runs the interface DRC.
