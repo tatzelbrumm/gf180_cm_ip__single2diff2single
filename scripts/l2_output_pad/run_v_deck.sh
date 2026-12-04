@@ -16,12 +16,14 @@ declare -A P=(
   [thd]="thd_params"
   [enable]="enable_3v3_params enable_5v0_params"
   [dc]="dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params"
-  [ac]="ac_params ac_load_params ac_1nF_params noise_params"
+  [acload]="ac_params ac_load_params ac_1nF_params"
+  [noise]="noise_params"
   [drive]="drive_3v3_params drive_5v0_params fault_params"
   [pd]="pd_3v3_params pd_5v0_params"
   [track]="track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params"
 )
-PARTS=${*:-"rcxq:tran rcxq:thd schq:tran schq:thd rcxq:enable schq:enable rcx:dc rcx:ac rcx:drive rcx:track rcx:pd design:dc design:ac design:drive design:track design:pd"}
+# order: the load-stability groups on rcx right after the first transient part (coordinator, 4 Dec: design review)
+PARTS=${*:-"rcxq:tran rcx:acload rcxq:thd schq:tran schq:thd rcxq:enable schq:enable rcx:dc rcx:noise rcx:drive rcx:track rcx:pd design:acload design:dc design:noise design:drive design:track design:pd"}
 mkdir -p $D/_work
 LOG=$D/_work/run_v_deck.log
 for part in $PARTS; do

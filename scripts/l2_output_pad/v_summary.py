@@ -25,7 +25,8 @@ D = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "verification", "cace
 RES = os.path.join(D, "results")
 TRANSIENT = {"tran_params": "tran", "thd_params": "thd", "enable_3v3_params": "enable", "enable_5v0_params": "enable"}
 TAG = {"dc_3v3_params": "dc", "dc_3v0_params": "dc", "dc_5v0_params": "dc", "dc_iref_params": "dc", "range_params": "dc",
-       "mm_params": "dc", "ac_params": "ac", "ac_load_params": "ac", "ac_1nF_params": "ac", "noise_params": "ac",
+       "mm_params": "dc", "ac_params": "acload", "ac_load_params": "acload", "ac_1nF_params": "acload",
+       "noise_params": "noise",
        "drive_3v3_params": "drive", "drive_5v0_params": "drive", "fault_params": "drive", "pd_3v3_params": "pd",
        "pd_5v0_params": "pd", "track_ideal_3v3_params": "track", "track_ref_3v3_params": "track",
        "track_ideal_5v0_params": "track", "track_ref_5v0_params": "track"} | TRANSIENT

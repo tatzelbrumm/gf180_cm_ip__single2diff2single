@@ -53,6 +53,8 @@ CORNERS = {"corner_mos": ["typical", "ff", "ss", "sf", "fs"], "corner_r": ["typi
            "temp": [-40, 27, 125]}
 NO_CORNERS = {"mm_params"}                 # Monte Carlo at typical (the deck's definition)
 NOISE_VDD = [3.0, 5.0, 5.5]                # V rule: no SPEC supply for noise -> the vdd_5v0 set
+EXTRA_CLOAD = 5e-11                        # ac_load also at 50 pF (coordinator, 4 Dec: a design-review question on
+                                           # 10 / 50 pF and 1 nF; SPEC lists 10 / 100 / 300 pF, limits unchanged)
 QCAP = """
 * cap_nmos_06v0_b as its charge (make_v_deck.py): same C(V), constants and corner factor as sm141064.ngspice
 .subckt cap_nmos_06v0_bq 1 2 c_length=l c_width=w dtemp=0
@@ -96,6 +98,8 @@ def deck():
                                                                     "step", "stepsize")} | {"enumerate": list(vals)}
         if pname == "noise_params" and "vdd" not in conds:
             conds["vdd"] = {"enumerate": list(NOISE_VDD)}
+        if pname == "ac_load_params" and "cload" in conds and EXTRA_CLOAD not in conds["cload"]["enumerate"]:
+            conds["cload"]["enumerate"] = sorted(conds["cload"]["enumerate"] + [EXTRA_CLOAD])
     return ds
 
 

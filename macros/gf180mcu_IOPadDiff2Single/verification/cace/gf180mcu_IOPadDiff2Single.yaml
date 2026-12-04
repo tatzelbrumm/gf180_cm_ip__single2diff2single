@@ -830,6 +830,7 @@ parameters:
       cload:
         enumerate:
         - 1.0e-11
+        - 5.0e-11
         - 1.0e-10
         - 3.0e-10
       rload:
