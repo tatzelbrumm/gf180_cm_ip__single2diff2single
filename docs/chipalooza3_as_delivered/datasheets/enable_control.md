@@ -26,7 +26,7 @@ Both are outside the sequencing rule or in a case the old limit did not foresee 
 
 | Row | Value | Case | Status |
 |---|---|---|---|
-| Static current `vdd_3v3` | 1158.57 nA (old limit 240 nA) | ff, 125 °C, `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V | pass (provisional limit 2 µA while `vdd_3v3` > `vdd_5v0`, owner 4 Dec, "for now"); the deck table below was run with the old 240 nA and shows Fail |
+| Static current `vdd_3v3` | 1158.57 nA (old limit 240 nA) | ff, 125 °C, `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V; slot enabled, bandgap selected (en_ctrl case 2: `enable` = 1, refsel = 1), run 211 of `results/g2slot/parameters/pvt_params.md` | pass (provisional limit 2 µA while `vdd_3v3` > `vdd_5v0`, owner 4 Dec, "for now"); the deck table below was run with the old 240 nA and shows Fail |
 | Static current `vdd_5v0` | 4.12 mA (limit 364 nA) | `vdd_3v3` off, `vdd_5v0` on (violates the sequencing rule) | excluded by the rule |
 
 ## Deck table (schematic)

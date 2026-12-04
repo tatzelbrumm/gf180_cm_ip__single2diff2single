@@ -14,7 +14,7 @@ meter on `analog_bus2` / `analog_bus3`, the harness's SPI for registers 0x50 / 0
 |---:|---|---|---|
 | 1 | All bench sources at 0 V. Chip powered, 0x50 = slot 16, 0x51 = 0 | pads disabled: pad leakage ≤ 20 nA | pad current > 1 µA |
 | 2 | Route `dig_in[0..6]` to 0, `enable` = 0 | | |
-| 3 | 0x51: bit 2 alone (`vdd_3v3` on) | `vdd_3v3` static ≤ 240 nA (`vdd_3v3` ≤ `vdd_5v0`; 2 µA provisional while `vdd_3v3` > `vdd_5v0`) | > 2 µA |
+| 3 | 0x51: bit 2 alone (`vdd_3v3` on) | `vdd_3v3` static ≤ 240 nA (slot disabled) | > 2 µA |
 | 4 | 0x51: bits 2 and 1 (`vdd_5v0` on), still `enable` = 0 | slot `vdd_5v0` 0.01 µA (typical) | > 10 µA: the shifter latches are not off; switch off in reverse order |
 | 5 | `enable` = 1 (bit 0), default mode | slot `vdd_5v0` rises to about 184 µA (typical 3.3 V only), ring current rises by the output pad's 287 to 363 µA and the input pad part | > 1 mA |
 | 6 | Close bus switches 2 and 3; read `analog_bus2`, `analog_bus3` | vcm 1.088 to 1.149 V, vref 0.469 to 0.806 V (through 50 kΩ; meter ≥ 1 GΩ) | outside by > 50 mV |
@@ -30,7 +30,7 @@ Never write 0x51 bits 1 and 2 in one write; never change 0x50 while slot 16 is e
 | 9 | Mode feed: drive `analog_bus0`, `analog_bus1`, read `s16_an[1]` (1 kΩ ∥ 100 pF) | gain 0.4951 to 0.5000; INL over ±1 V ≤ 2.6 mV at 3.3 V |
 | 10 | Mode swap | out = vcm − (in − vref) |
 | 11 | Mode ext: drive vcm, vref through `analog_bus2`, `analog_bus3` | the pads follow the driven values |
-| 12 | `dig_in[6]` = 1 (bandgap): repeat steps 6 and 7 | slot current +5 µA (189 µA typical); vcm unchanged (bandgap sets it in both modes) |
+| 12 | `dig_in[6]` = 1 (bandgap): repeat steps 6 and 7; with the ring below `vdd_3v3` the control may draw up to 1.16 µA on `vdd_3v3` (provisional limit 2 µA) | slot current +5 µA (189 µA typical); vcm unchanged (bandgap sets it in both modes) |
 | 13 | Small-signal response of the loop, step response | input pad 1.67 to 2.60 MHz, output pad 1.49 to 2.52 MHz (separate pads); loop: no simulated corner data on the delivered circuit |
 | 14 | Steps 6 to 13 at ring 3.0, 3.3, 5.0, 5.5 V and at −40, 27, 125 °C | input window stays ±0.35 V around vref at every supply |
 | 15 | Offset statistics over the available dies | σ about 6.5 mV (input) and 8.2 mV (output); single dies beyond ±20 mV are expected |

@@ -215,7 +215,7 @@ and ss to resistor ff and ss, typical / sf / fs to resistor typical) × −40 / 
 | Round-trip gain / offset (input pad → output pad) | same, default mode | | 0.997001 / −0.353 mV | | | sch | S7 |
 | Enable delay, `enable` rise / fall to `en_3v3` | 5 MOS × −40 / 125 °C × 3.0 / 5.5 V | 0.885 / 1.337 | 1.527 / 2.038 | 2.780 / 3.291 | ns | sch | S8 |
 | Enable control static current, `vdd_3v3` / `vdd_5v0` | `vdd_3v3` ≤ `vdd_5v0`, all cases | | 0.33 / 0.37 | 3.63 / 0.99 | nA | sch | S8 |
-| Enable control static current, `vdd_3v3`, slot disabled | `vdd_3v3` 3.6 V > `vdd_5v0` 3.0 V, 5 MOS × −40 / 125 °C | | 0.34 | 1158.57 | nA | sch | S8 |
+| Enable control static current, `vdd_3v3`, slot enabled with the bandgap selected | `vdd_3v3` 3.6 V > `vdd_5v0` 3.0 V, 5 MOS × −40 / 125 °C | | 0.34 | 1158.57 | nA | sch | S8 |
 
 ⁴ Earlier layout of the same reference cells (block `s16_core`); the delivered slot places the cells individually and
 was not extracted as a whole.
@@ -335,8 +335,8 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Latch-up guideline LU.7\* (Design Manual 14.3.1, a guideline, not coded in the PDK deck): n-wells 50 and 58 in
   `d2s_slot` have tap-contact area / PMOS gate area 2.94 % against > 3 % (5 contacts per well short); owner 2026-12-04:
   "don't add the taps for now". LU.3 / LU.4 rules are met. The earlier check summaries' "LU ok" was wrong for LU.7 [V2].
-- Enable control, `vdd_3v3` static current with the slot disabled: 1158.57 nA at ff, 125 °C with `vdd_3v3` 3.6 V above
-  `vdd_5v0` 3.0 V. Limit 240 nA (unchanged while `vdd_3v3` ≤ `vdd_5v0`); **2 µA while `vdd_3v3` > `vdd_5v0`, provisional
+- Enable control, `vdd_3v3` static current, slot enabled, bandgap selected (en_ctrl case 2: `enable` = 1, refsel = 1): 1158.57 nA at ff, 125 °C
+  with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V (earlier versions of this text said "slot disabled"; that was wrong). Limit 240 nA (unchanged while `vdd_3v3` ≤ `vdd_5v0`); **2 µA while `vdd_3v3` > `vdd_5v0`, provisional
   limit, owner 2026-12-04 ("for now")**: pass under the provisional limit [S8], [L1].
 
 **Open for the owner** [ST]:

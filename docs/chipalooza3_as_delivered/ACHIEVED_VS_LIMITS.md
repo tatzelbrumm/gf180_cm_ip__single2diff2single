@@ -56,7 +56,7 @@ replaces 25 / 38 µA). The vcm and vref windows are the coordinator's interface 
 
 | SPEC row | Limit | Result | Status |
 |---|---|---|---|
-| Static current `vdd_3v3` | 240 nA (old, still for `vdd_3v3` ≤ `vdd_5v0`); 2 µA while `vdd_3v3` > `vdd_5v0` | 1158.57 nA at ff, 125 °C with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V | pass (provisional limit, owner 4 Dec, "for now"); fails the old 240 nA |
+| Static current `vdd_3v3` | 240 nA (old, still for `vdd_3v3` ≤ `vdd_5v0`); 2 µA while `vdd_3v3` > `vdd_5v0` | 1158.57 nA at ff, 125 °C with `vdd_3v3` 3.6 V above `vdd_5v0` 3.0 V, slot enabled, bandgap selected (en_ctrl case 2: `enable` = 1, refsel = 1) | pass (provisional limit, owner 4 Dec, "for now"); fails the old 240 nA |
 | Static current `vdd_5v0` | 364 nA (PROPOSED) | 4.12 mA with `vdd_3v3` off, `vdd_5v0` on | known deviation: excluded by the power-sequencing rule (owner 2026-12-03 11:35 UTC) |
 | Disable delay | 410 ns | 1.337 to 3.291 ns | pass (an earlier 1.39 µs fail belonged to the superseded `ls_up_fs` shifter) |
 
