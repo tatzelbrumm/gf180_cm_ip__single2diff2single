@@ -24,7 +24,7 @@ off and XPS opens. This is the fail-safe of option (c): with the slot unpowered 
 nor sources current (`macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md`).
 
 In the default mode the switch matrix connects outp / outn of the input pad to vinp / vinn of the output pad: the
-output pad then repeats the input pad, shifted by vcm − vref (round-trip gain 0.997 at 3.3 V typical).
+output pad then repeats the input pad, shifted by vcm − vref (round-trip gain 0.998 at 3.3 V typical, 0.996 to 0.999 over the corners, schematic of the delivered circuit).
 
 ## 2. Bias
 

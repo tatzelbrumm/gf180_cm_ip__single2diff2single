@@ -244,12 +244,17 @@ and ss to resistor ff and ss, typical / sf / fs to resistor typical) × −40 / 
 | Slot `vdd_5v0` current, enabled, default mode / bandgap mode | typical, 27 °C, 3.3 V | | 184.09 / 189.15 | | µA | sch | S7 |
 | Slot `vdd_3v3` current, enabled | same | | 1.26 | | µA | sch | S7 |
 | Slot `vdd_5v0` / `vdd_3v3` current, disabled | same | | 0.01 / 0.00 | | µA | sch | S7 |
-| Round-trip gain / offset (input pad → output pad) | same, default mode | | 0.997001 / −0.353 mV | | | sch | S7 |
+| Round-trip gain, delivered circuit (input pad → slot → output pad), default mode | joint corners, 3.0 to 5.5 V, working operating point⁵ | 0.996 | 0.998 | 0.999 | | sch | R1 |
+| Round-trip offset at pad input = vref | same | | 0.034 | 3.21 | mV | sch | R1 |
+| Round-trip INL, u = ±0.35 V around vref | same | | 0.071 | 0.71 | mV | sch | R1 |
+| Round-trip bandwidth, 1 kΩ to vcm ∥ 100 pF / peaking | same | 1.37 / — | 1.79 / none | — / 2.3e-6 dB | MHz | sch | R1 |
 | Enable delay, `enable` rise / fall to `en_3v3` | 5 MOS × −40 / 125 °C × 3.0 / 5.5 V | 0.885 / 1.337 | 1.527 / 2.038 | 2.780 / 3.291 | ns | sch | S8 |
 | Enable control static current, `vdd_3v3` / `vdd_5v0` | `vdd_3v3` ≤ `vdd_5v0`, all cases | | 0.33 / 0.37 | 3.63 / 0.99 | nA | sch | S8 |
 | Enable control static current, `vdd_3v3`, slot enabled with the bandgap selected | `vdd_3v3` 3.6 V > `vdd_5v0` 3.0 V, 5 MOS × −40 / 125 °C | | 0.34 | 1158.57 | nA | sch | S8 |
 
 ⁴ Earlier layout of the same reference cells (block `s16_core`).
+
+⁵ Round trip [R1]: the whole delivered circuit, schematic view (extracted view running): `slot_16` with the pad parts of both pads, the slot's own vcm and vref, no ideal bias source. 5 MOS × 3 resistor corners × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V, 360 runs; typical = typical / typical / 27 °C / 3.3 V. Ranges over the runs on the working operating point; for the runs where DC analysis lands on the slot reference's zero-current state see "Limitations". The slot bench before the deck gave gain 0.997001, offset −0.353 mV at typical 3.3 V [S7].
 
 **Delivered slot, representative subset (owner 4 Dec)** [S12]: 39 cases at mixed MOS × resistor corners, −40 / 27 /
 125 °C, `vdd_3v3` 3.0 to 3.6 V, `vdd_5v0` 3.0 to 5.5 V, all modes, the same cases on the schematic and on the extracted
@@ -346,6 +351,23 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | 2. Device voltages at 5.5 V | 644 devices of the slot with both amplifier blocks, ff, −40 °C, default mode: worst \|V_GS\|, \|V_GD\|, \|V_DS\| = 5.50 V (the ring), on 6 V devices; 3.3 V cells ≤ 3.30 V. Only this case was run after the output-pad split; the earlier 555-device runs covered ff −40 °C and ss 125 °C in three cases | S6 |
 | 3. Pad nets outside the rails, ring or slot unpowered | 76 cases, ring 5.0 V, each pad-interface net forced through 1 kΩ: with the slot unpowered and a net at 5.5 V, up to 4.58 mA into the dead `vdd_5v0` (outp / outn); any net at −0.5 V ≤ 5.5 µA. Pad pins: the table above | S11 |
 
+### Round trip on the delivered circuit (schematic; extracted view running)
+
+Input pad → `slot_16` (default mode) → output pad, the slot making vcm and vref itself; 360 runs (DC 3.0 / 3.3 V 90, DC 5.0 / 5.5 V 90, AC 180), limits from `docs/SPEC.md`, "Round trip" [R1].
+
+| Quantity | Limit | Working runs | Fail | Worst case |
+|---|---|---:|---:|---|
+| Gain | 0.975 to 1.025 | 81 + 90 | 0 | 0.996 (3.0 V, fs, resistor ss, −40 °C) |
+| Offset at pad input = vref | ±6 mV | 81 + 90 | 0 | 3.21 mV (5.5 V, ff, resistor ss, 125 °C) |
+| Error max over the SPEC input window, 3.0 / 3.3 V (pad input 0 to 1.0 V) | 6.5 mV | 81 | **31** | **43.8 mV** (3.3 V, ff, resistor ss, 125 °C) |
+| Error max over the SPEC input window, 5.0 / 5.5 V (0 to 1.515 V, proposed) | 6.5 mV | 90 | **90** | **189 mV** (5.0 V, sf, resistor ff, −40 °C); best 34 mV |
+| INL, u = ±0.35 V around vref | none | 81 + 90 | – | 0.71 mV (3.3 V, ss, resistor ss, 125 °C) |
+| Ring current | 535 µA (811 µA proposed at 5 V) | 81 + 90 | 0 | 359 µA (5.5 V, ff, resistor ff, 125 °C) |
+| Bandwidth, 1 kΩ to vcm ∥ 100 pF | ≥ 0.64 MHz | 169 | 0 | 1.37 MHz (3.3 V, ss, resistor ss, −40 °C) |
+| Peaking | ≤ 1 dB | 169 | 0 | none (2.3e-6 dB) |
+
+The error-max fails are a window question, not a gain or offset one: the SPEC window is IHP's, centred on vref = 0.5 V (at 5 V the proposed window assumes vref = 0.758 V), while the slot's vref moves from 0.47 V at −40 °C to 0.78 V at 125 °C. Hot at 3.3 V, pad input 0 V means u = −0.78 V, past the input pad's range: 35 to 44 mV. Gain and offset pass in the same runs. Not counted as working: DC 3.0 / 3.3 V 7 runs in the zero-current state and 2 with no operating point; AC 11 runs (see "Limitations"). `summary.md` of the deck lists min / max over all runs, including the placeholder values of those runs; `WORST_CASES.md` splits them.
+
 ### ESD of the delivered pads (representative subset, owner 4 Dec)
 
 HBM ±2 kV (pad against DVSS, DVDD and VSS) and field-induced CDM ±500 V, the pad library's targets, with the pad
@@ -416,6 +438,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
   rating on both pads (input 6.60 / 6.64 V, output 6.05 to 6.68 V) [E1].
 - ESD, CDM ±500 V: DVDD − DVSS reaches 10.19 to 13.50 V and the input pair oxide 11.78 V at −500 V; output pad CDM not
   shown (no case completed). A finding from a pessimistic bench without snapback, not a verdict [E1].
+- Round trip, error max over the SPEC input window: 31 of 81 working runs at 3.0 / 3.3 V (35 to 44 mV at 125 °C, 3.3 V; limit 6.5 mV) and all 90 at 5.0 / 5.5 V (34 to 189 mV). Cause: the window (IHP's 0 to 1.0 V; at 5 V the proposed 0 to 1.515 V) against the slot's vref of 0.47 to 0.78 V; gain and offset pass. The window is the owner's decision (open) [R1].
 
 **Open for the owner** [ST]:
 
@@ -427,6 +450,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Magic DRC CO.4 (PDK diode PCell) and CO.1 (`pmos_d2s_loads`) in the pad blocks; KLayout DRC is clean.
 - `s2d_en` keeper XKP1 / XKP2 junction areas: simulation only.
 - Custom pad LEF rail pins: extraction in the harness flow only.
+- Round-trip input window: keep the SPEC window (IHP 0 to 1.0 V; proposed 0 to 1.515 V at 5 V) or define it around the slot's vref [R1].
 - Harness `config.txt` lines 169 / 170 still name the placeholders `gf180_cm_io__asig_in` / `_out`; they should
   become `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single`.
 
@@ -438,8 +462,8 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Delivered slot: representative subset only (39 cases, owner 4 Dec), schematic and rcx, DC operating point; the full
   corner grid, start-up and the enable-control transients were not simulated on the delivered slot; the reference
   currents are internal and not observed.
-- Round trip input pad → slot → output pad on the delivered circuit: typical 3.3 V only (gain 0.997001); the
-  round-trip deck ran before both splits.
+- Round trip input pad → slot → output pad on the delivered circuit: schematic view done (360 runs, section "Verification"); extracted view running [R1].
+- Slot reference start-up: DC analysis of the round trip lands on the reference's zero-current state at cold, slow-NMOS, low-supply corners (7 DC and 11 AC runs; 2 with no operating point at ss / resistor ss / −40 °C, 3.0 and 3.3 V). A DC deck cannot tell whether the circuit starts there; start-up is not verified (no power-up transient) [R1].
 - ESD: representative subset (48 cases), models without snapback, no ns oxide rating; output pad CDM not shown.
 
 ## Files
@@ -488,6 +512,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | V1 | `macros/slot_16/verification/layout/RESULTS.json` and the reports it names; `docs/migration/l2-slot/SLOT_16.md` |
 | V2 | `macros/slot_16/verification/lu7/README.md`, `lu_check_delivered.md` (delivered GDS) |
 | H2 | `docs/migration/h-harness/run12/README.md` (and `RUN12_CHANGES.md`, `logs/`), `scripts/harness/region_lvs.sh` results, `docs/migration/coordinator/ACCEPTANCE.md` (h-harness, run 12) |
+| R1 | `docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md`; deck `macros/gf180_cm_ip__single2diff2single/verification/cace/gf180_cm_ip__single2diff2single.yaml`, results `results/design/` (`WORST_CASES.md`, `summary.md`, `parameters/`) |
 | H1 | `docs/migration/h-harness/interface_drc/README.md`, `docs/migration/h-harness/package_provenance/` |
 | L1 | `docs/migration/coordinator/LIMIT_CHANGES.md` |
 | OL | `docs/OPERATING_LIMITS.md` |
