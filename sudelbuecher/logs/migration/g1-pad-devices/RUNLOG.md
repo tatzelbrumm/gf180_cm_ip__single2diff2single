@@ -186,3 +186,39 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   hand edit `e218eb73` had dropped labels l83 l86 l89 l92). Fast-forwarded locally to migration `d6938eca`, located the
   resistors (2600, -540..-360, rot 3 flip 1) and the symbol's body pin B (-20, 0). Then the coordinator CANCELLED the task
   (the owner fixes the sheet himself). Nothing edited, committed or pushed; remote branch stays `aaab30c9`. Standing by.
+- 4 Dec 16:09 Coordinator, owner's request: export the running log and the chat log through now. Chat log
+  `sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md` exported with `export_chatlog.py` (reasoning trace
+  excluded by the script), then redacted with a scratch filter: the header no longer names a model; model names and
+  identifiers in the body (commit attribution lines and the export command quoted in shell blocks) replaced by `[model]` /
+  `[model id]`; e-mail addresses other than the generic noreply address replaced by `[address]`; the log's own file
+  name, which follows the agreed naming, kept. README entry updated. This entry closes the running log through now.
+- 4 Dec 16:12 Coordinator, owner's correction: leave the owner's e-mail address in the chat log; model identifiers stay
+  redacted. The address filter had matched only two fragments inside one of my own quoted check commands (no full
+  address was in the export). Address rules dropped from the filter; chat log re-exported through now with model
+  redaction only; README entry corrected.
+- 4 Dec 16:43 Coordinator: task V row 8 (`docs/launch/V_gaps_TASK.md`, migration `bbf79174`), ESD of the two delivered
+  pads, HBM and CDM transient as CACE decks with xschem testbench schematics, schematic and extracted views; peak gate
+  voltages against the PDK ratings with document and section; state what the models cannot show. Ratings from the
+  foundry DRM (14.1.2, 14.1.4.2, 14.4, 14.5.5-14.5.8) and the OCD library targets. Deck infrastructure
+  (`scripts/esd/`: probes, PDK dvss clamp with folded `m`, linear MOS-cap stand-ins, pexc preparation, collector;
+  `templates_esd/` sheets; `<pad>_esd.yaml` for both pads) pushed `b846ceee`. Extracted views: the C-only netlists of
+  l2-input-pad `7eb2bd88` and l2-output-pad `f77f6191` (the full-RC extraction joins DVSS and VSS).
+- 4 Dec 17:06 Coordinator, owner: hold the full deck, a representative subset (a few dozen cases), case list first, then
+  run in the background and report once. Case list sent: per pad HBM +-2 kV pad to DVSS / DVDD / VSS and CDM +-500 V;
+  typical on schematic and pexc, ss / res_ff / 125 C on schematic; 24 cases per pad.
+- 4 Dec 17:52-18:19 Both decks run parameter by parameter with a 300 s ngspice limit (`outputs/esd_v8/run_summary.txt`,
+  `watchdog.txt`: six transients stopped by the limit). Input pad 24 cases, 18 complete (`c64949e0`); output pad 24
+  cases, 15 complete. Against the ratings (6 V DC oxide rating as the limit, none exists for ns pulses): input 12 pass,
+  6 fail, 6 stopped; output 12 pass, 3 fail, 9 stopped (`outputs/esd_v8/*_esd_summary.md`). Worst: input pad CDM -500 V
+  at ss / res_ff / 125 C, input pair oxide 11.78 V; output pad HBM +2 kV pad-VSS at that corner, 6.05 V circuit oxide,
+  6.68 V output fingers; no output pad CDM case completed.
+- 4 Dec 18:24 The run script with the limit committed (`scripts/esd/run_esd_deck.sh`); the collector keeps the latest
+  run per parameter. Check: a rerun of `hbm_dvss` on the input pad reproduced its data lines and device tables
+  identically (only `simpath` in `conditions.yaml` changed). Output pad results, report `ESD_V8.md` and the SUMMARY row
+  pushed `a92a9cc5`; reported to the coordinator once (commit, rerun command, table, open items, "representative
+  subset, owner 4 Dec"). Chat log re-exported through now (model redaction only).
+- 4 Dec 18:24 Coordinator: rerunning both decks with `run_esd_deck.sh` in a clean worktree at `a92a9cc5`; asked me not
+  to push to the branch until it confirms. Nothing pushed to `claude/g1-pad-devices` since.
+- 4 Dec 18:50 Coordinator: row 8 accepted; its clean rerun reproduced every `.data`, `_devices.csv` and `summary.md`
+  byte for byte; merged into migration `8ea78513` (record `607a3a24`). CDM closure (a snapback-capable clamp model) stays
+  an open proposal, not to be started unless asked. Chat log re-exported through now (model redaction only).

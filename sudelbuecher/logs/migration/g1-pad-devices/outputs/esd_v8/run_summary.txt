@@ -1,0 +1,18 @@
+gf180mcu_IOPadDiff2Single hbm_dvss: exit 0 after 4 s
+gf180mcu_IOPadSingle2Diff hbm_dvss: exit 0 after 5 s
+gf180mcu_IOPadDiff2Single hbm_dvss_wc: exit 1 after 308 s
+gf180mcu_IOPadSingle2Diff hbm_dvss_wc: exit 1 after 307 s
+gf180mcu_IOPadDiff2Single hbm_dvdd: exit 0 after 3 s
+gf180mcu_IOPadSingle2Diff hbm_dvdd: exit 0 after 4 s
+gf180mcu_IOPadSingle2Diff hbm_dvdd_wc: exit 1 after 3 s
+gf180mcu_IOPadSingle2Diff hbm_vss: exit 0 after 5 s
+gf180mcu_IOPadSingle2Diff hbm_vss_wc: exit 1 after 3 s
+gf180mcu_IOPadSingle2Diff cdm: exit 1 after 57 s
+gf180mcu_IOPadSingle2Diff cdm_wc: exit 0 after 3 s
+gf180mcu_IOPadSingle2Diff done
+gf180mcu_IOPadDiff2Single hbm_dvdd_wc: exit 1 after 307 s
+gf180mcu_IOPadDiff2Single hbm_vss: exit 0 after 5 s
+gf180mcu_IOPadDiff2Single hbm_vss_wc: exit 1 after 305 s
+gf180mcu_IOPadDiff2Single cdm: exit 1 after 311 s
+gf180mcu_IOPadDiff2Single cdm_wc: exit 1 after 310 s
+gf180mcu_IOPadDiff2Single done

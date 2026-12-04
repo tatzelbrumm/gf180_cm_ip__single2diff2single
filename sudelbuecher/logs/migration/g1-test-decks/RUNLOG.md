@@ -113,3 +113,11 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   0dd8feb3); unsplit reference model (82865bfc, 98/1/0). d2s_sys XPS 8u: 97/2/0, new Zout_1k fail 10.305 Ohm
   (9a1f520c); XPS 40u nf 5: 98/1/0 (d5973f80). Accepted. Lessons: never write into another session's results folder
   (use --tag); kill patterns must not match waiting jobs (two unsplit runs collided once).
+
+## 2026-12-04
+
+- 15:09 UTC (owner via coordinator): running log and chat log exported through now. Chat log re-exported with
+  export_chatlog.py (all turns from 2026-12-01; reasoning trace excluded by the script), then post-processed: header
+  names no model; model identifiers redacted (8 model ids, 53 model names, mostly commit trailers); no personal address
+  found (only noreply@anthropic.com in commit trailers). No deck work since a8d24dcc (3 Dec): the last accepted result
+  is d5973f80 (output pad on d2s_sys with XPS 40u nf 5, 98 / 1 / 0, same counts as unsplit).

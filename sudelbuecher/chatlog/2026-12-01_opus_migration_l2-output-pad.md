@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 17:14; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 17:20; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -494,7 +494,7 @@ Zones of \`macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md\`. To be filled in as the 
 EOF
 git add scripts/l2_output_pad/area_budget.py docs/migration/l2-output-pad/FLOORPLAN.md && git commit -q -m "docs/migration/l2-output-pad/FLOORPLAN.md: output pad needs 13910 um2 of primitives against 7960 um2 free; assumption A1: split at the fold nodes (pad keeps fold cascodes, mirror, class-AB, Miller, enable)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -u origin claude/l2-output-pad 2>&1 | tail -2
 ```
 
@@ -884,7 +884,7 @@ The split netlist reproduces the unsplit design exactly (gain 0.5000, PM 76–77
 ```sh
 export PDK_ROOT=/foss/pdks PDK=gf180mcuD && mkdir -p docs/migration/l2-output-pad/results && timeout 900 python3 scripts/l2_output_pad/sim_split.py --ref > docs/migration/l2-output-pad/results/sim_split_vs_source_tt.txt 2>&1; cat docs/migration/l2-output-pad/results/sim_split_vs_source_tt.txt; git add -A macros/gf180mcu_IOPadDiff2Single/netlist/split scripts/l2_output_pad docs/migration/l2-output-pad && git commit -q -m "gf180mcu_IOPadDiff2Single: split netlists (d2s_pad_c in the pad, d2s_frontend on the slot side) reproduce the source netlist at typical, 3.0-5.5 V
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1 | tail -1
 ```
 
@@ -1614,7 +1614,7 @@ Work survived. Committing the router/builder WIP, then merging `migration` to re
 ```sh
 git add scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/layout/cells && git commit -q -m "l2-output-pad: cell generator (extra pad cells from the l1 generators), two-layer grid router, placement/routing builder (WIP on the narrow cdm_right pad)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -3 && git log --oneline -1 && git push -q origin claude/l2-output-pad 2>&1 | tail -1
 ```
 
@@ -1868,7 +1868,7 @@ pad's `VDD` / `VSS`) makes the complement of `en_3v3`, and a cross-coupled latch
 EOF
 git add docs/migration/l2-output-pad/FLOORPLAN.md && git commit -q -m "docs/migration/l2-output-pad/FLOORPLAN.md: wide pad (155 x 350): whole amplifier fits, about 15100 um2 of cells in EL / D / EH; split A1 dropped
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -1893,7 +1893,7 @@ git fetch -q origin sudel_buecher && (git worktree add ../sudel origin/sudel_bue
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && tail -5 sudelbuecher/chatlog/README.md; ls sudelbuecher/chatlog | grep migration | head -3; mkdir -p sudelbuecher/logs/migration/l2-output-pad && J=$(ls ~/.claude/projects/*/*.jsonl | head -1) && python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 claude-opus-5-5 && wc -l sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
+cd /home/user/sudel && tail -5 sudelbuecher/chatlog/README.md; ls sudelbuecher/chatlog | grep migration | head -3; mkdir -p sudelbuecher/logs/migration/l2-output-pad && J=$(ls ~/.claude/projects/*/*.jsonl | head -1) && python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 [model redacted] && wc -l sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
 ```
 
 </details>
@@ -1933,7 +1933,7 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 EOF
 git add -A sudelbuecher && git commit -q -m "l2-output-pad: RUNLOG, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -2658,7 +2658,7 @@ All 39 nets routed after rip-up-and-reroute. Checking supply taps, committing, t
 ```sh
 git add -A scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/layout && git commit -q -m "l2-output-pad: wide-pad build (build_wide.py): whole amplifier placed in EL / D / EH and routed (39 nets, rip-up and reroute); cells for PABN/PCN2, SB, level-shift latch, units with 54 um channel
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1|tail -1; mkdir -p /var/tmp/drc && cd /var/tmp/drc && K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech && time klayout -b -r $K/drc/gf180mcu.drc -rd input=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/gds/gf180mcu_IOPadDiff2Single.gds -rd topcell=gf180mcu_IOPadDiff2Single -rd report=/var/tmp/drc/pad.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=4 -rd decks=all,-antenna > /var/tmp/drc/pad.drc.log 2>&1; tail -3 /var/tmp/drc/pad.drc.log; python3 -c "
 import klayout.rdb as r; d=r.ReportDatabase(''); d.load('/var/tmp/drc/pad.lyrdb'); print({c.name(): c.num_items() for c in d.each_category() if c.num_items()})"
 ```
@@ -3505,7 +3505,7 @@ python3 -c "import ast;ast.parse(open('/home/user/gf180_cm_ip__single2diff2singl
 ```sh
 git add -A scripts/l2_output_pad docs/migration/l2-output-pad macros/gf180mcu_IOPadDiff2Single/layout/cells macros/gf180mcu_IOPadDiff2Single/netlist && git commit -q -m "l2-output-pad: level shifter as the glue level_shift_5v circuit (6 V re-lay) + 2 std_inv_2 on VDD; cells flattened per instance (Dualgate rule); LVS reference (structural) and equivalence script; PEX, extracted-deck and fail-safe scripts; BACKANNOTATION.md
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -3581,7 +3581,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 git add -A sudelbuecher && git commit -q -m "l2-output-pad: RUNLOG night entries
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -3911,7 +3911,7 @@ git status --short | head -30
 ```sh
 du -sh macros/gf180mcu_IOPadDiff2Single/verification/drc macros/gf180mcu_IOPadDiff2Single/verification/lvs && git add -A scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/layout macros/gf180mcu_IOPadDiff2Single/netlist macros/gf180mcu_IOPadDiff2Single/verification/drc macros/gf180mcu_IOPadDiff2Single/verification/lvs && git commit -q -m "l2-output-pad: WIP, not clean: router gap closing / bounded search, top-level rail labels, ESD contact check script; layout GDS and DRC/LVS reports of the last run (10 nets open, off-grid fills: intermediate state, not for acceptance)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1 | tail -1; git log --oneline -1; git status --short | head
 ```
 
@@ -5333,7 +5333,7 @@ cd /home/user/gf180_cm_ip__single2diff2single; git add scripts/l2_output_pad/bui
 - sim_stress.py: first criteria (2) and (3) on the extracted netlist (not yet run)
 - layout not updated in this commit (rebuild running)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q -u origin claude/l2-output-pad 2>&1 | tail -2; git log --oneline -1
 ```
 
@@ -6010,7 +6010,7 @@ check_all.sh (build_wide.py -> KLayout PDK DRC -> conn_check.py -> Magic + netge
 - net labels on the drawing layers (plain labels in Magic); BACKANNOTATION: level shifter position, Metal3
   crossings (item 8, capacitance per Magic coefficients; PEX column to follow), item 9
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1 | tail -2; git log --oneline -1
 ```
 
@@ -6745,7 +6745,7 @@ cd /home/user/sudel; head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_l2-o
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -3; F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; head -8 $F | tail -2; grep -c "^## " $F; wc -c $F; grep -n "claude-opus\|Opus 5" $F | head -3
+cd /home/user/sudel; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -3; F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; head -8 $F | tail -2; grep -c "^## " $F; wc -c $F; grep -n "[model redacted]\|[model redacted]" $F | head -3
 ```
 
 </details>
@@ -6805,7 +6805,7 @@ cd /home/user/gf180_cm_ip__single2diff2single; git commit -q -m "l2-output-pad: 
 - pex_netcap.py: wiring C per net, filled into BACKANNOTATION item 8 (Metal3 crossings)
 - SUMMARY.md: assumptions, first criteria, acceptance table, finding, open problems, rerun commands
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1 | tail -2; git log --oneline -1
 ```
 
@@ -6826,7 +6826,7 @@ open(p,"w").write(t.replace(old,new))
 EOF
 git add sudelbuecher/logs/migration/l2-output-pad sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md sudelbuecher/chatlog/README.md && git commit -q -m "l2-output-pad: RUNLOG 2026-12-02 (routing closed, DRC, LVS match, PEX, decks), cited outputs, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git log --oneline -2
 ```
 
@@ -8836,7 +8836,7 @@ cd /home/user/gf180_cm_ip__single2diff2single; git commit -q -m "l2-output-pad: 
   inactive, C active (operating point); first criteria unchanged
 - BACKANNOTATION rewritten with the xschem sheet per item; SUMMARY updated
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad 2>&1 | tail -2; git ls-remote origin claude/l2-output-pad | cut -c1-12; git rev-parse --short=12 HEAD
 ```
 
@@ -8858,7 +8858,7 @@ open(p,"w").write(t)
 EOF
 git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md sudelbuecher/chatlog/README.md && git commit -q -m "l2-output-pad: RUNLOG (new schematic, BN, finalized pad cell), cited outputs, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git ls-remote origin sudel_buecher | cut -c1-12; git rev-parse --short=12 HEAD
 ```
 
@@ -9000,7 +9000,7 @@ open(p,"w").write(t)
 EOF
 grep -c "taken" docs/migration/l2-output-pad/BACKANNOTATION.md; rm -rf scripts/l2_output_pad/__pycache__; git add -A docs/migration/l2-output-pad scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv macros/gf180mcu_IOPadDiff2Single/netlist/layout; git commit -q -m "l2-output-pad: lvs_equiv against migration's source (level shifter and 2 kOhm bodies taken by g2): no overlay applied, match uniquely
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -9021,7 +9021,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: lvs_equiv against migration's source (match, no overlay), RUNLOG, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -9218,7 +9218,7 @@ rm -rf scripts/l2_output_pad/__pycache__; git add -A scripts/l2_output_pad docs/
 - rebuild: geometry XOR vs the previous GDS empty on every drawn layer (only 36/10 label texts differ); DRC coverage
   rules only, connectivity clean, Magic/netgen LVS match, lvs_equiv match, ESD contacts pass, edge check ok
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -9244,7 +9244,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: PDK cell label fix (RUNLOG, check outputs), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -9547,7 +9547,7 @@ grep -c "LVS_RESULT" docs/migration/l2-output-pad/SUMMARY.md; rm -rf scripts/l2_
   ESD contacts pass; edge check ok; PDK cells SAME
 - SUMMARY assumption 5, BACKANNOTATION item 14
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -9573,7 +9573,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: DVSS / VSS separate (RUNLOG, outputs), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -9750,7 +9750,7 @@ Flattened XOR against migration (8609e34) empty on all 35 layers, texts identica
 connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells
 SAME, edge check ok.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -9774,7 +9774,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: ISOSUB in a sub-cell (RUNLOG, outputs), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
@@ -10369,7 +10369,7 @@ The line-parasitics simulation is still running. I'll finish the write-up and re
 ```sh
 git add docs/migration/l2-output-pad/PARTITION_75UM.md scripts/l2_output_pad/sim_partition_lines.py && git commit -q -m "l2-output-pad: partition proposal for the standard 75 um pad (cut at the output gates, 6 harness pins); line-parasitics sim script
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -u origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git status --short | head
 ```
 
@@ -10425,7 +10425,7 @@ grep -n "Status: stopped\|Not finished\|Not simulated" docs/migration/l2-output-
 ```sh
 git add -A docs/migration/l2-output-pad/PARTITION_75UM.md && git commit -q -m "l2-output-pad: 75 um partition proposal stopped as is (plan changed by the owner); line sim not finished
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -u origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -2; git status --short | head -3
 ```
 
@@ -10459,7 +10459,7 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.m
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); echo $J; python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -2; git add sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (75 um partition proposal, stopped), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -11064,10 +11064,10 @@ git status --short | awk '{print $2}' | sed 's|/[^/]*$||' | sort | uniq -c | sor
 ```sh
 git add macros/nmos_primitives scripts/primitives/nmos scripts/l2_slot/lu_check.py && git commit -q -m "l2-output-pad: take the accepted NMOS primitives and generator from claude/l1-nmos-arrays b38a9b66 (single contact-row rings, tap strip in nsink_d2s_pad) and lu_check.py from claude/l2-slot bf1f9e2e, unchanged
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git add macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims scripts/l2_output_pad/build_wide.py scripts/l2_output_pad/lu_block.py && git commit -q -m "l2-output-pad: WIP rebuild with single-ring cells: derived cells regenerated, d2s_ncasc2 geometry from its JSON, block latch-up check script (layout GDS not yet rebuilt)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -u origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git status --short | head -5
 ```
 
@@ -11371,7 +11371,7 @@ source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss
 ```sh
 git add scripts/l2_output_pad/build_wide.py && git commit -q -m "l2-output-pad: WIP hand escapes of the single-ring nab_d2s_pad (east end, under the PAD strap); Xtubs, Xpsw, Xnsb moved right for the channel
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -11423,7 +11423,7 @@ git diff --name-only --diff-filter=U; git merge-base --is-ancestor b38a9b66 orig
 ```sh
 git diff --name-only --diff-filter=U | head; git diff --stat origin/migration -- macros/nmos_primitives scripts/primitives/nmos | tail -1; git commit -q --no-edit -m "Merge origin/migration (6b5bf901 and later: accepted l1-nmos-arrays 20604d0c) into claude/l2-output-pad; NMOS primitives and generator taken as on migration
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git log --oneline -1; git merge-base --is-ancestor origin/migration HEAD && echo "migration merged"; cat macros/nmos_primitives/verification/MERGED_PINS.txt 2>/dev/null | head -5
 ```
 
@@ -11502,7 +11502,7 @@ source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss
 ```sh
 P=macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims; git status --short $P | awk '{print $2}' | grep -v "d2s_nmisc2" | xargs -r git checkout -- ; git status --short | head; git add $P && git commit -q -m "l2-output-pad: d2s_nmisc2 regenerated with the accepted generator (l1-nmos-arrays 20604d0c via migration): 58.60 x 25.21 um; the other derived cells are XOR 0
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -11577,7 +11577,7 @@ git status --short | head -20
 ```sh
 grep -E "^pass|failed|wrote" macros/gf180mcu_IOPadDiff2Single/verification/build.log | tail -3; git add macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.terms.json macros/gf180mcu_IOPadDiff2Single/netlist/layout/gf180mcu_IOPadDiff2Single_struct.spice && git commit -q -m "l2-output-pad: WIP output pad rebuilt with the accepted single-ring NMOS cells, all nets routed; DRC / LVS not yet run on it
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -11782,7 +11782,7 @@ source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss
 ```sh
 git add scripts/l2_output_pad/build_pad.py scripts/l2_output_pad/build_wide.py && git commit -q -m "l2-output-pad: escapes and moved cells on the router grid; redundant same-net vias closer than the cut spacing removed after routing
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; head -5 macros/gf180mcu_IOPadDiff2Single/verification/pad_edge_check.txt; grep -n "edge\|pdk_cells\|esd_contacts\|lvs_equiv" docs/migration/l2-output-pad/SUMMARY.md | head -20
 ```
 
@@ -12141,7 +12141,7 @@ P=macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims; git status --short | he
 ```sh
 git diff macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_lsn.json | head -12; P=macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims; git add scripts/l2_output_pad/cells.py scripts/l2_output_pad/build_wide.py scripts/l2_output_pad/build_pad.py $P/d2s_psw3.* $P/d2s_iep.* $P/d2s_nmisc3.* && git commit -q -m "l2-output-pad: level shifter in the polarity of g2-output-pad ae7d3e20 (inputs swapped, output en_b, en_hv from XIEP d2s_iep 4 x 2 um and XIEN 4 x 1 um in d2s_nmisc3; d2s_psw3 without IEP; en_hv no longer crosses to the pad part); supply-drop landing pads at wire width
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -12156,7 +12156,7 @@ Committed the level-shifter change and new cells (`47a490f6`). The full run is r
 ```sh
 grep -E "^pass|failed|wrote" macros/gf180mcu_IOPadDiff2Single/verification/build.log | tail -3; P=macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims; git add $P && git commit -q -m "l2-output-pad: derived cells as the merged generator writes them (geometry XOR 0; JSON gains merged_channels)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git status --short | head
 ```
 
@@ -12169,7 +12169,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git st
 ```sh
 git add -A macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.terms.json macros/gf180mcu_IOPadDiff2Single/verification && git commit -q -m "l2-output-pad: WIP layout and check outputs of the intermediate run (accepted single-ring cells, router-grid fixes; level shifter still in the previous polarity): DRC coverage + 2 x M2.2a, connectivity clean, Magic/netgen LVS match; superseded by the run in progress
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -2; git status --short | head -3
 ```
 
@@ -12339,7 +12339,7 @@ echo started
 ```sh
 git add scripts/l2_output_pad/build_wide.py && git commit -q -m "l2-output-pad: en_b crosses at y 293.5 (Metal3 gap) to en_delay; d2s_iep at x 87.81
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -12474,7 +12474,7 @@ sed -n '30,50p' scripts/pad_gut/gut_pad.py
 pkill -f build_wide; pkill -f check_all.sh; sleep 1; cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; nohup bash -c "timeout 5400 bash scripts/l2_output_pad/check_all.sh > $SC/check_all_run7.txt 2>&1; echo rc \$? >> $SC/check_all_run7.txt" > /dev/null 2>&1 & 
 git add scripts/l2_output_pad/build_pad.py && git commit -q -m "l2-output-pad: a Metal3 crossing's taps are one router terminal (no redundant same-net Metal1/Metal2 path through the crossing windows)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -12612,7 +12612,7 @@ Variant C (`d2s_iep` right of `d2s_ptails2`) is routing in parallel with run 7.
 ```sh
 git status --short | head; git add scripts/l2_output_pad/build_wide.py && git commit -q -m "l2-output-pad: d2s_iep right of d2s_ptails2 (rot 90), off the bus ends of d2s_nmisc3 and the mirror tree
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -12911,7 +12911,7 @@ Pass 0 still leaves `vbp`, `vbn`, `l2`, `a` and `rt_u2` open, but rip-up has clo
 pkill -f build_wide; pkill -f check_all.sh; sleep 1; cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; nohup bash -c "timeout 5400 bash scripts/l2_output_pad/check_all.sh > $SC/check_all_run8.txt 2>&1; echo rc \$? >> $SC/check_all_run8.txt" > /dev/null 2>&1 &
 P=macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims; git rm -q --cached $P/d2s_iep.* 2>/dev/null; rm -f $P/d2s_iep.*; git add scripts/l2_output_pad/cells.py scripts/l2_output_pad/build_wide.py $P/d2s_lsp2.* && git commit -q -m "l2-output-pad: XIEP as the third row of the shifter's PMOS cell (d2s_lsp2 at the top of EH); d2s_iep and the en_hv crossing dropped; vabn crosses at y 229.5 from its nab stub; en_b crosses at y 317.5 into en_delay from above; ed_x, vbpc, vabp routed before en_b
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -13054,7 +13054,7 @@ EOF
 grep -n '("Xtree"\|("Xnmisc"\|# --- EH' scripts/l2_output_pad/build_wide.py; source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; nohup bash -c "timeout 5400 bash scripts/l2_output_pad/check_all.sh > $SC/check_all_run9.txt 2>&1; echo rc \$? >> $SC/check_all_run9.txt" > /dev/null 2>&1 & 
 git add scripts/l2_output_pad/build_wide.py && git commit -q -m "l2-output-pad: EH order swapped: d2s_nmisc3 above the mirror tree (under the shifter), the tree next to the PMOS legs; routes all nets
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -13303,7 +13303,7 @@ sed -i 's|             ("en_b", 317.5, \[66.0, 110.0\]),|             ("en_b", 3
 source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; nohup bash -c "timeout 5400 bash scripts/l2_output_pad/check_all.sh > $SC/check_all_run10.txt 2>&1; echo rc \$? >> $SC/check_all_run10.txt" > /dev/null 2>&1 &
 git add scripts/l2_output_pad/build_pad.py scripts/l2_output_pad/build_wide.py && git commit -q -m "l2-output-pad: en_b crosses at y 309.5 (the 317.5 gap is narrowed by a base-cell Metal3 piece: M3.2a); same-net spacing gaps on Metal1 / Metal2 filled after routing
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -13342,7 +13342,7 @@ git status --short | head; grep -E "^pass|failed|wrote|fill_same" macros/gf180mc
 ```sh
 git add macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.terms.json macros/gf180mcu_IOPadDiff2Single/netlist/layout/gf180mcu_IOPadDiff2Single_struct.spice macros/gf180mcu_IOPadDiff2Single/verification && git commit -q -m "l2-output-pad: WIP layout and outputs of run 9 (new level-shifter polarity, EH order swapped): routed, connectivity clean, Magic/netgen LVS match, lvs_equiv match (97 devices, 55 nets), ESD contacts pass, PDK cells same; DRC coverage + M2.2a 2 + M3.2a 1 (fixed in the run in progress)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -13381,7 +13381,7 @@ git status --short | head
 ```sh
 grep -E "^pass|failed|wrote|fill_same|drop_close" macros/gf180mcu_IOPadDiff2Single/verification/build.log | tail -4; git add macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.terms.json && git commit -q -m "l2-output-pad: WIP layout of run 10 (en_b crossing at y 309.5, same-net gap fill), routed; checks running
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -13583,7 +13583,7 @@ Locally clean now: no spacing or width violation in the window, all on the 5 nm 
 source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; nohup bash -c "timeout 5400 bash scripts/l2_output_pad/check_all.sh > $SC/check_all_run11.txt 2>&1; echo rc \$? >> $SC/check_all_run11.txt" > /dev/null 2>&1 &
 git add scripts/l2_output_pad/build_pad.py && git commit -q -m "l2-output-pad: same-net gap fill as a pocket fill on the 5 nm grid (the edge-pair box was off-grid and left slivers)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -13667,7 +13667,7 @@ open(p, "w").write(t)
 EOF
 tail -5 docs/migration/l2-output-pad/BACKANNOTATION.md; git add docs/migration/l2-output-pad/BACKANNOTATION.md && git commit -q -m "l2-output-pad: BACKANNOTATION for the rebuild (level-shifter polarity ae7d3e20, single-ring NMOS cells, crossings, EH order)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ~~~~
 
@@ -13692,7 +13692,7 @@ git status --short | head; grep -E "^pass|failed|wrote|fill_same" macros/gf180mc
 ```sh
 git add macros/gf180mcu_IOPadDiff2Single/verification/drc/gf180mcu_IOPadDiff2Single.klayout.lyrdb && git commit -q -m "l2-output-pad: DRC report of run 10 (layout 20b76d3f): coverage + off-grid / M2.1 / M2.2a at one spot from the first same-net fill (replaced since)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -2
 ```
 
@@ -13879,7 +13879,7 @@ open(p, "w").write(t)
 EOF
 git add docs/migration/l2-output-pad/SUMMARY.md macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.terms.json macros/gf180mcu_IOPadDiff2Single/netlist macros/gf180mcu_IOPadDiff2Single/verification macros/gf180mcu_IOPadDiff2Single/render docs/migration/l2-output-pad/results && git commit -q -m "l2-output-pad: output pad rebuilt with the accepted single-ring NMOS primitives (l1-nmos-arrays 20604d0c via migration) and the level-shifter polarity of g2-output-pad ae7d3e20: DRC coverage only, antenna 0, connectivity clean, Magic/netgen LVS match, lvs_equiv match (97 devices, 55 nets), amplifier LU.3 12.78 / LU.4 9.53 um, ESD contacts pass, PDK cells same, edge check ok; renders
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -13933,7 +13933,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $D sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG and outputs of the rebuild (single-ring NMOS primitives, level-shifter polarity), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -14056,7 +14056,7 @@ git status --short | head; git check-ignore -v macros/gf180mcu_IOPadDiff2Single/
 ```sh
 cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/pexchain.out; git add macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice macros/gf180mcu_IOPadDiff2Single/verification/pex/pex_wrapped.spice docs/migration/l2-output-pad/results/pex_netcap.txt && git commit -q -m "l2-output-pad: PEX (Magic, C only) and wiring C per net of the rebuilt pad dd26b72b
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -14091,7 +14091,7 @@ for c in 365d0c4 4ebc534; do git show $c:macros/gf180mcu_IOPadDiff2Single/verifi
 ```sh
 cat docs/migration/l2-output-pad/results/sim_failsafe_tt.txt; git add docs/migration/l2-output-pad/results/sim_failsafe_tt.txt && git commit -q -m "l2-output-pad: fail-safe deck on the extracted rebuilt pad (new level-shifter polarity): A, B inactive, C active
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -14167,7 +14167,7 @@ MB=$(git merge-base HEAD origin/migration); git diff --stat $MB origin/migration
 ```sh
 git merge --no-edit origin/migration 2>&1 | tail -3; git checkout origin/migration -- scripts/l2_slot/lu_check.py && git add scripts/l2_slot/lu_check.py && git diff --name-only --diff-filter=U; git commit -q --no-edit -m "Merge origin/migration (59960f6f) into claude/l2-output-pad; scripts/l2_slot/lu_check.py taken as on migration (l2-slot 1e76e21b, Latchup_MK exclusion)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git log --oneline -1; git diff origin/migration -- scripts/l2_slot/lu_check.py | wc -l; git status --short | head -4
 ```
 
@@ -14258,7 +14258,7 @@ open(p, "w").write(t)
 EOF
 grep -n "Latchup_MK 137/5" docs/migration/l2-output-pad/SUMMARY.md | cut -c1-80; git add scripts/l2_output_pad/lu_block.py macros/gf180mcu_IOPadDiff2Single/verification/lu_block.txt docs/migration/l2-output-pad/SUMMARY.md && git commit -q -m "l2-output-pad: block latch-up check with migration's lu_check.py (1e76e21b, Latchup_MK diffusion under IO.1-IO.4): block LU.3 12.78 / LU.4 9.53 um
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -2; git fetch -q origin migration; git merge-tree --write-tree origin/migration HEAD 2>&1 | grep -ic conflict
 ```
 
@@ -14292,7 +14292,7 @@ git status --short | head; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2
 ```sh
 git add docs/migration/l2-output-pad/results/sim_extracted_tt.txt && git commit -q -m "l2-output-pad: WIP typical deck on the extracted rebuilt pad, partial (source rows only; extracted rows still running)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -2
 ```
 
@@ -14965,7 +14965,7 @@ SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51
 ```sh
 git checkout -- docs/migration/l2-output-pad/results/sim_extracted_tt.txt 2>/dev/null; git add scripts/l2_output_pad/sim_extracted.py && git commit -q -m "l2-output-pad: PEX wrapper ties nodes Magic marks FLOATING (the pad cell's 36/10 pin boxes at the core edge) to ground through 1 TOhm; without it the operating point of the extracted pad was singular (gmin and source stepping failed)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; sed -i -e '/pex_magic.sh/d' -e '/pex_netcap.py/d' $SC/pexchain.sh; cat $SC/pexchain.sh | grep timeout; nohup bash $SC/pexchain.sh > $SC/pexchain2.out 2>&1 & echo started
 ```
 
@@ -15014,7 +15014,7 @@ git status --short | head; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2
 ```sh
 git add macros/gf180mcu_IOPadDiff2Single/verification/pex/pex_wrapped.spice docs/migration/l2-output-pad/results/sim_failsafe_tt.txt && git commit -q -m "l2-output-pad: WIP wrapped PEX with the floating-node ties; fail-safe rerun in progress (results file has its header only)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -2
 ```
 
@@ -15058,7 +15058,7 @@ Acknowledged. The coordinator marks the old fail-safe file as superseded, will r
 ```sh
 cat docs/migration/l2-output-pad/results/sim_failsafe_tt.txt; echo "--- 2 Dec:"; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/before/sim_failsafe_tt.txt; git add docs/migration/l2-output-pad/results/sim_failsafe_tt.txt && git commit -q -m "l2-output-pad: fail-safe deck on the extracted rebuilt pad dd26b72b with the floating-node ties (replaces bd14eb6c)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -15091,7 +15091,7 @@ git status --short | head; cat docs/migration/l2-output-pad/results/sim_extracte
 ```sh
 git add docs/migration/l2-output-pad/results/sim_extracted_tt.txt && git commit -q -m "l2-output-pad: WIP typical deck on the extracted rebuilt pad in progress (results file has its header only)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -15137,7 +15137,7 @@ git status --short | head; cat docs/migration/l2-output-pad/results/sim_extracte
 ```sh
 git add docs/migration/l2-output-pad/results/sim_extracted_tt.txt && git commit -q -m "l2-output-pad: WIP typical deck, schematic rows done; extracted rows running
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -15164,7 +15164,7 @@ Committed and pushed as WIP (`a39b2d28`). The typical deck's schematic rows are 
 ```sh
 cat docs/migration/l2-output-pad/results/sim_extracted_tt.txt; echo "--- 2 Dec:"; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/before/sim_extracted_tt.txt | grep extracted; git add docs/migration/l2-output-pad/results/sim_extracted_tt.txt && git commit -q -m "l2-output-pad: typical deck on the extracted rebuilt pad dd26b72b (floating-node ties)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -15197,7 +15197,7 @@ git status --short | head; head -c 1200 docs/migration/l2-output-pad/results/sim
 ```sh
 git add docs/migration/l2-output-pad/results/sim_stress_tt.txt && git commit -q -m "l2-output-pad: WIP stress deck on the extracted rebuilt pad in progress (partial results file)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -15271,7 +15271,7 @@ open(p, "w").write(t)
 EOF
 git add docs/migration/l2-output-pad/SUMMARY.md docs/migration/l2-output-pad/results/ macros/gf180mcu_IOPadDiff2Single/verification/pex/ && git commit -q -m "l2-output-pad: PEX decks rerun on the rebuilt pad dd26b72b (fail-safe, typical, stress, I_Q): values of 2 Dec; SUMMARY updated
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
@@ -15312,7 +15312,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $D sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG and outputs (lu_check from migration, PEX decks on the rebuild, floating-node finding), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; H=$(git rev-parse --short HEAD); git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $H"
 ```
 
@@ -15427,7 +15427,7 @@ source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDKPATH=/foss
 ```sh
 git add macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180_cm_io__asig_out_wr4_4.gds.gz && git commit -q -m "l2-output-pad: gf180_cm_io__asig_out_wr4_4 regenerated with make_pad_wr.py from the cleaned _w4_4 (g1-pad-devices 36276de7): XOR against the previous pad 36/10 only, the 8 orphan boxes; texts identical
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -15486,7 +15486,7 @@ print("cells:", sorted(c.name for c in b.each_cell()), "top:", [c.name for c in 
 EOF
 git add macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz && git commit -q -m "l2-output-pad: WIP output pad rebuilt on the regenerated pad cell (routed); checks running
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
@@ -15560,7 +15560,7 @@ open(p, "w").write(t)
 EOF
 git add docs/migration/l2-output-pad/ macros/gf180mcu_IOPadDiff2Single/verification macros/gf180mcu_IOPadDiff2Single/layout macros/gf180mcu_IOPadDiff2Single/netlist && git commit -q -m "l2-output-pad: output pad rebuilt on the regenerated pad cell (cleaned _w4_4): XOR vs dd26b72b 36/10 only (8 boxes); DRC coverage only, antenna 0, conn clean, LVS match, lvs_equiv match, lu_block, ESD, PDK cells, edge ok; PEX without floating nodes, fail-safe unchanged
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3; git fetch -q origin migration; git merge-tree --write-tree origin/migration HEAD 2>&1 | grep -ic conflict
 ```
 
@@ -15587,7 +15587,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $D sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (pad cell regenerated from the cleaned _w4_4), outputs, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
 ```
 
@@ -17097,7 +17097,7 @@ vabn). Cut G (6 pins, as asked) shown for comparison: with the slot's 5 V gated 
 back-powers nothing. Equivalence, line stability, I_Q vs line R, dead-slot, short-circuit and headroom simulated
 on the source netlist by scripts/l2_output_pad/sim_split_cut.py (results/split_cut_tt.txt). No layout.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration"; date -u +%H:%M:%S
 ```
 
@@ -17134,7 +17134,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (output pad split proposal), split_cut results, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
 ```
 
@@ -17409,7 +17409,7 @@ normal case; with the slot's 5 V off the disabled pad passes up to 5.4 mA (b flo
 a sags through XPCR's junction), so G7 needs option (a) (rule) ; options (b) and (c) (revision 1's G+AB + XPS,
 5 added devices, 0 in all dead-slot cases) listed for the owner.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"; date -u +%H:%M:%S
 ```
 
@@ -17444,7 +17444,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (split proposal revision 2, cut G7), results, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
 ```
 
@@ -17631,7 +17631,7 @@ Coordinator 12:22: the 155 x 135 box at slot (4.2, 2) ends at y 137; all seven p
 lowest 106.165 > 102.695, inside Tim's Metal3 strip range); nothing in the slot moves. Same positions for option (c).
 Inside the pad the lines reach the side lanes through the Metal2-free band y 333.3-350. No simulation result changes.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"
 ```
 
@@ -17657,7 +17657,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (revision 2 reproduced, pins shifted to pad x 26..56), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
 ```
 
@@ -18140,7 +18140,7 @@ d2s_slot in 155 x 135 at slot (4.2, 2): columns W (drivers of the crossing nets 
 deg in their channel), E (cascodes, sinks, tree, nmisc4, shifter); outlines 64.4 %; no Metal3 / Via2 in the frame
 strip keep-out. Plan cells re-made with the l1 generators (plan_split_cells.py); FLOORPLAN_SPLIT.md, renders.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"
 ```
 
@@ -18171,7 +18171,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (option (c) floorplans, plan only), plan output, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
 ```
 
@@ -18514,7 +18514,7 @@ Metal2 only. Its three cell-name clashes (std_inv_2 and its two std cells) are a
 identical to slot_16's; LayoutDiff also reports layers present only in one file's layer table. Also: plan cells are
 loaded once (no stray top cells); the d2s_slot plan carries no annotation layer.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"
 ```
 
@@ -18546,7 +18546,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 EOF
 J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (d2s_slot ports, p3d2s pre-check), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
 ```
 
@@ -20044,7 +20044,7 @@ Option (c) is the working assumption again (owner ~14:10; coordinator). G7 kept 
 - lvs_ref_split.py, lvs_split.py, check_split.sh: structural references, LVS vs design netlists and d2s_sys, all checks.
 No layout GDS replaced yet.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | wc -l
 ```
 
@@ -22029,7 +22029,7 @@ l2-output-pad: split option (c) layouts: pad part on the 75 um asig_out and d2s_
 - lvs_split.py evaluates parameter expressions (FNL w={3*wab_n}) and takes absolute paths; check_split.sh writes
   its summary. FLOORPLAN_SPLIT.md rewritten for the layout; SUMMARY.md status.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
 EOF
 git log --oneline -1; for i in 1 2 3 4; do git push -u origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -2
@@ -22097,7 +22097,7 @@ ls ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/*.jsonl | head;
 cd /home/user/sudel && python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -2; git add sudelbuecher/logs/migration/l2-output-pad sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git status --short | head; git commit -q -F - <<'EOF'
 l2-output-pad: RUNLOG (option (c) layouts, XPS room, d2s_slot closes, checks; design 61ae4656), outputs, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
 EOF
 git log --oneline -1; for i in 1 2 3 4; do git push origin sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -2
@@ -22292,7 +22292,7 @@ l2-output-pad: pad part with XPS 40u / 0.7u nf 5 (the sheet, migration a315b53d 
 - Not yet rerun (coordinator HOLD): LVS against the 40u sheet and d2s_sys; noted in check_split.txt and the docs.
   d2s_slot unchanged.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
 EOF
 git log --oneline -3; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
@@ -22510,7 +22510,7 @@ d2s_slot ports (box; slot = box + (4.2, 2)): north vinp x 122, vinn 127, vref 13
 vdd x 136.5..142.5, vss x 145.5..151.5; east iref y 132.5, vdd3 y 8; west en_hvd vfb vabp a vcn2 b vabn at
 y 134.355 .. 104.355.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
 EOF
 git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
@@ -22688,7 +22688,7 @@ l2-output-pad: deterministic GDS writing: clean rebuilds give the committed byte
 - A second clean rebuild (split_cells.py, build_split_pad.py, build_d2s_slot.py) reproduces every file byte for byte.
   Before this, rebuilds differed only in the BGNLIB / BGNSTR dates and the gzip header.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
 EOF
 git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
@@ -22700,7 +22700,7 @@ git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad 
 
 Last step: the notes branch (RUNLOG for the hold, the 40 µm build, the checks and the byte identity) and the chat log export.
 
-*[Update RUNLOG and chat log on sudel_buecher, push (in the cloud container).]*
+*[Update RUNLOG and chat log on sudel_buecher, push (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -22725,10 +22725,2784 @@ EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -F - <<'EOF'
 l2-output-pad: RUNLOG (XPS 40u, hold, checks on the 40u sheet, byte-identical rebuilds; design 7d37b47f), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
 EOF
 git log --oneline -1; for i in 1 2 3 4; do git push origin sudel_buecher && break || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); }; done 2>&1 | tail -1
+```
+
+</details>
+
+After the coordinator's GO, all four of its requests are done. The last push is `claude/l2-output-pad` 7d37b47f, and the coordinator has the commit and the check commands.
+
+1. **Checks on the 40 µm XPS sheet:** I ran `check_split.sh --no-build` on 16c69ca0 and everything passes. The results are in 087b23cf.
+
+   | Check | Pad part | `d2s_slot` |
+   |---|---|---|
+   | KLayout DRC | only DCF.1a and PL.8 (die coverage) | only fill and metal-density rules |
+   | Antenna | 0 | 0 |
+   | Magic DRC | only CO.4, inside the PDK diode cell (same as the 155 µm layout) | only CO.1, at the corners of `pmos_d2s_loads` (same as the 155 µm layout) |
+   | LVS vs structural reference | match | match |
+   | LVS vs g2-output-pad's netlist (XPS 40u) | match | match |
+   | Latch-up | OK (LU.4 rose from 2.10 to 3.68 µm with the wider XPS) | OK |
+   | l2-slot's `p3d2s` check | – | PASS |
+
+   `d2s_sys`, built from both extracted parts, also matches.
+2. **Summary and commit:** pushed and sent to the coordinator. The `d2s_slot` north and east port positions are in the 087b23cf commit message.
+3. **Ports to l2-slot:** sent as a table in both coordinate systems (box and slot). It lists which ports moved compared with the earlier plan GDS.
+4. **Byte-identical rebuilds:** before the fix, a rebuild differed from the committed files only in timestamps. These were the write date in the GDS library and cell headers, plus the gzip header. Geometry and labels were identical when compared layer by layer.
+   - I added `scripts/l2_output_pad/gdsio.py`, which writes GDS without timestamps and gzips with a fixed header. The three build scripts now use it.
+   - I rewrote the two layouts and the ten split cells once with it; their geometry is unchanged.
+   - A second clean rebuild reproduced every file byte for byte (7d37b47f).
+
+I did not rerun the checks on 7d37b47f, because its geometry is identical to 087b23cf. The coordinator's acceptance run rebuilds and checks it anyway.
+
+The notes branch has the RUNLOG for the hold, the 40 µm build, the checks and the byte identity, plus the chat log export (b50346c5). Nothing is running now.
+
+## Turn 73 — 2026-12-03 17:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Per-file XOR and record compare, 087b23cf vs 7d37b47f (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -3 && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes/cmp && mkdir -p $S && git diff --name-only 087b23cf 7d37b47f -- '*.gds' '*.gds.gz' > $S/files.txt && cat > $S/cmp.py <<'EOF'
+import sys, os, gzip, struct, subprocess, hashlib, klayout.db as db
+S = sys.argv[1]
+NAMES = {0x01: 'BGNLIB', 0x05: 'BGNSTR'}
+def blob(rev, path):
+    return subprocess.run(['git', 'show', f'{rev}:{path}'], capture_output=True, check=True).stdout
+def raw(b, path):
+    return gzip.decompress(b) if path.endswith('.gz') else b
+def recs(d):
+    i, out = 0, []
+    while i < len(d):
+        n, = struct.unpack('>H', d[i:i + 2])
+        if n == 0: break
+        out.append((d[i + 2], d[i:i + n])); i += n
+    return out
+def geo(b, path, tag):
+    f = os.path.join(S, tag + ('.gds.gz' if path.endswith('.gz') else '.gds')); open(f, 'wb').write(b)
+    ly = db.Layout(); ly.read(f); return ly
+print('| file | XOR vs 087b23cf (layers differing) | labels | GDS records (old / new) | records differing | of which BGNLIB / BGNSTR | other bytes differing |')
+print('|---|---|---|---|---|---|---|')
+for path in open(os.path.join(S, 'files.txt')).read().split():
+    a, b = blob('087b23cf', path), blob('7d37b47f', path)
+    la, lb = geo(a, path, 'a'), geo(b, path, 'b')
+    ta, tb = la.top_cell(), lb.top_cell()
+    infos = {la.get_info(i).to_s() for i in la.layer_indexes()} | {lb.get_info(i).to_s() for i in lb.layer_indexes()}
+    nx, nt = 0, 0
+    for s in infos:
+        inf = db.LayerInfo.from_string(s); ia, ib = la.find_layer(inf), lb.find_layer(inf)
+        ra = db.Region(ta.begin_shapes_rec(ia)) if ia is not None else db.Region()
+        rb = db.Region(tb.begin_shapes_rec(ib)) if ib is not None else db.Region()
+        nx += not (ra ^ rb).is_empty()
+        tx = lambda c, l: sorted((t.string, t.x, t.y) for t in db.Texts(c.begin_shapes_rec(l)).each()) if l is not None else []
+        nt += tx(ta, ia) != tx(tb, ib)
+    ra_, rb_ = recs(raw(a, path)), recs(raw(b, path))
+    diff = [(x[0]) for x, y in zip(ra_, rb_) if x[1] != y[1]]
+    ts = sum(1 for t in diff if t in NAMES)
+    other = len(diff) - ts + abs(len(ra_) - len(rb_))
+    print(f'| {path.split("klayout/")[-1]} | {nx} | {"same" if nt == 0 else "DIFFER"} | {len(ra_)} / {len(rb_)} | {len(diff)} | {ts} | {other} |')
+EOF
+python3 $S/cmp.py $S
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I've sent the coordinator the per-file check it asked for on the timestamp-free GDS writer commit. Nothing is running now.
+
+The coordinator has already accepted 087b23cf (the split layouts with XPS at 40 µm and all checks) and merged it into `migration` (4d4a3708). Its clean rerun of `check_split.sh` reproduced every result line.
+
+It asked for the timestamp-free writer change as a separate commit, with geometry proven unchanged file by file. That commit is 7d37b47f, directly on top of 087b23cf. Comparing the two commits' git objects for all 12 GDS files it rewrote:
+
+- **Geometry:** 0 layers differ when the shapes are XOR'd, for every file.
+- **Labels:** identical in every file.
+- **Bytes:** the only differences are the date records in the GDS headers (2 per file; 12 in the pad part, which has 11 cells). For the `.gz` files, the gzip header differs as well. Nothing else changed.
+
+Because the geometry is unchanged, l2-slot and h-harness can keep building on 16c69ca0 / 087b23cf. A second clean rebuild from 7d37b47f reproduced every file byte for byte.
+
+The script that made this comparison is not committed; I've offered to add it if the coordinator wants to rerun it.
+
+## Turn 74 — 2026-12-04 15:48
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Confirm the tree is clean while standing by (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git log --oneline -1; git diff --stat HEAD -- scripts/l2_output_pad/build_d2s_slot.py | tail -1
+```
+
+</details>
+
+The coordinator has accepted 7d37b47f, the commit that makes rebuilds byte-identical, and merged it into `migration` (merge 14768991). Its own clean rebuild in a separate worktree reproduced all 12 layout and cell files byte for byte.
+
+Nothing is open for me and I'm standing by. My tree is clean at 7d37b47f, and nothing is running.
+
+## Turn 75 — 2026-12-04 16:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Sync notes branch, read exporter and README entry (in the cloud container; 88 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git log --oneline -1; sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py; grep -n "l2-output-pad" sudelbuecher/chatlog/README.md
+```
+
+</details>
+
+*[Export chat log to scratch and scan for identifiers (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog && mkdir -p $S && python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl $S/out.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; head -12 $S/out.md; echo ---; grep -n -o -i -E ".{0,40}([model names redacted]|claude-[a-z0-9-]+|anthropic\.com|@gmail|@[a-z0-9.-]+\.(com|org|de|net)|thinking).{0,30}" $S/out.md | head -40; grep -c -i -E "[model names redacted]" $S/out.md
+```
+
+</details>
+
+*[List remaining model mentions and addresses (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog; grep -n -o -i -E ".{0,50}([model names redacted]).{0,40}" $S/out.md | grep -v "Co-Authored-By: Claude [model redacted]" | grep -v -E "_[model name redacted]_(migration|classab|reference)" | head -30; grep -n -i -E "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" $S/out.md | grep -v "noreply@anthropic.com" | head
+```
+
+</details>
+
+*[Redact model identifiers; check README conventions (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog && python3 - $S/out.md <<'EOF'
+import re, sys
+p = sys.argv[1]
+t = open(p).read()
+n0 = len(t)
+subs = [(r"Claude [model redacted]\.5", "Claude [model redacted]"), (r"[model redacted]", "[model redacted]"),
+        (r"[model redacted]", "[model redacted]"), (r"[model redacted]", "[model redacted]"),
+        (r"[model name redacted]\|[model name redacted]\|[model name redacted]\|[model name redacted]", "[model names redacted]")]
+for a, b in subs:
+    t, k = re.subn(a, b, t); print(f"{a!r}: {k}")
+open(p, "w").write(t)
+left = [m.group(0) for m in re.finditer(r".{0,30}(?i:[model names redacted]).{0,30}", t) if not re.search(r"_[model name redacted]_(migration|classab|reference)", m.group(0))]
+print("left:", left)
+EOF
+grep -n -B1 -A3 "2026-12-01_opus_migration_l2-output-pad" sudelbuecher/chatlog/README.md | head; grep -n -A2 "re-exported\|redact" sudelbuecher/chatlog/README.md | head -12
+```
+
+</details>
+
+*[Write chat log, README entry, RUNLOG; commit and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && cp $S/out.md $F && grep -c "^## " $F && python3 - <<'EOF'
+p='sudelbuecher/chatlog/README.md'
+t=open(p).read()
+old='''the pad cell finalized (ring widened, layout/klayout, one top cell, fork edge check ok). Design on branch `claude/l2-output-pad`, notes `../logs/migration/l2-output-pad/`.'''
+new='''the pad cell finalized (ring widened, layout/klayout, one top cell, fork edge check ok). Design on branch `claude/l2-output-pad`, notes `../logs/migration/l2-output-pad/`. Re-exported on 2026-12-04 (through 16:10 Berlin): the rebuild on the single-ring NMOS primitives, the output pad split (proposal, option (c) floorplans, then the layouts: pad part on the 75 um `gf180_cm_io__asig_out` and `d2s_slot` 155 x 135 with access lanes in the router, XPS as its own cell with room up to 64 um, then 40u nf 5), the full split checks (DRC, Magic, LVS against the structural references and g2-output-pad's netlists, `d2s_sys`, LU, l2-slot's `p3d2s`), the hold and go, and byte-identical rebuilds (`gdsio.py`); accepted as `087b23cf` / `7d37b47f`. The header no longer names the model; model identifiers in the text (commit attribution lines, one export command) are redacted; no personal address appears.'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 16:15 - 2026-12-04 15:10: acceptance, stand-by, log export
+
+- Coordinator: 087b23cf accepted and merged into migration (4d4a3708, record 5a268019); its clean check_split.sh
+  run reproduced every line. Asked for the deterministic writer as a separate commit with per-file proof: sent the
+  table for 7d37b47f against 087b23cf (12 GDS files: XOR 0 per layer, labels same, only the BGNLIB / BGNSTR date
+  records and the gzip header differ).
+- 4 Dec: 7d37b47f accepted and merged into migration (14768991, record c6f787c3); the coordinator's clean rebuild in
+  a detached worktree left git status empty (all 12 files byte-identical). Nothing open; stand-by.
+- 4 Dec 15:09, owner's request via the coordinator: chat log re-exported through now with export_chatlog.py (header
+  names no model; model identifiers in the text redacted: 84 commit attribution lines, one export command, two
+  search commands; no personal address in it; the reasoning trace is excluded by the exporter), README entry
+  updated, this log appended.
+EOF
+git add $F sudelbuecher/chatlog/README.md sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md && git commit -q -F - <<'EOF'
+l2-output-pad: chat log re-exported through 4 Dec 16:10 Berlin (model identifiers redacted), README entry, RUNLOG
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin sudel_buecher && break || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); }; done 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Confirm the notes push landed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git status -sb | head -1; git log --oneline -1 origin/sudel_buecher; grep -c "[model redacted]\|[model redacted]" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
+```
+
+</details>
+
+The push didn't land: the remote moved again while I was merging. Merging and pushing again:
+
+*[Merge remote again and push, verify (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && { echo pushed; break; } || sleep $((2**i)); done 2>&1 | tail -3; git fetch -q origin sudel_buecher; git status -sb | head -1; git log --oneline -1; git branch -r --contains 307972fe | head -2
+```
+
+</details>
+
+*[Check the merge kept my entries intact (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -c "Re-exported on 2026-12-04 (through 16:10" sudelbuecher/chatlog/README.md; grep -c "2026-12-04 15:10: acceptance" sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md; git diff --stat 307972fe HEAD -- sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+My chat log and running log are exported to sudel_buecher, as the coordinator asked on the owner's behalf. The work is in commit 307972fe; the remote had moved meanwhile, so it landed through merge 817c58be, which is now `origin/sudel_buecher`.
+
+- **Chat log** (`sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md`): exported through 4 Dec 16:10 Berlin time.
+  - The header names no model.
+  - I removed every model identifier from the text: 84 commit attribution lines, one earlier export command and three search commands. A final search finds none.
+  - The file name still contains the model family, because the coordinator's naming scheme asks for it.
+  - There is no personal address in the log; the only e-mail address is the generic noreply one in the commit attribution lines.
+  - The internal reasoning is not included.
+- **README entry:** updated with the re-export date, a summary of what the session covered through the accepted split, and a note on what was redacted.
+- **Running log:** a new section covers 3 Dec 16:15 to 4 Dec 15:10. It records the two acceptances, the per-file proof that the geometry did not change, the stand-by and this export.
+
+The design branch is unchanged at 7d37b47f. Nothing is running, and I'm standing by.
+
+## Turn 76 — 2026-12-04 16:11
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check the exported log for an address and redactions (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; grep -c -i "gmail\|hardware.software" $F; grep -c -i "redacted" $F; grep -o -i "\[model[^]]*redacted\]" $F | sort | uniq -c
+```
+
+</details>
+
+*[Locate the match in the exported log (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -o -i ".\{0,60\}\(gmail\|hardware.software\).\{0,30\}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator's correction asks to keep the owner's e-mail address in the chat log. Nothing needs to change, so I did not re-export.
+
+- **Nothing was redacted besides model identifiers:** the earlier export removed only those; no address was taken out.
+- **No address to keep:** the exported l2-output-pad log contains none. A search finds only the generic noreply address in the commit attribution lines and the text "@gmail" inside one of my own search commands.
+
+The exported file (commit 307972fe, landed via merge 817c58be) already matches the corrected request, and I've told the coordinator so. I'm standing by.
+
+## Turn 77 — 2026-12-04 16:43
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+A new task from the coordinator: close the verification gaps for the output pad. First, merge `migration` and read the brief.
+
+*[Merge migration and locate the V_gaps brief (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git log --oneline -1 FETCH_HEAD && git merge --no-edit FETCH_HEAD 2>&1 | tail -2 && git log --oneline -1 && ls docs/launch/ && wc -l docs/launch/V_gaps_TASK.md
+```
+
+</details>
+
+*[Read V_gaps_TASK.md (in the cloud container; 54 lines of output).]*
+
+*[Survey the hand-off package and the pad's CACE folder (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls handoff/gf180_cm_slot16/ 2>/dev/null; ls handoff/gf180_cm_slot16/pads/ handoff/gf180_cm_slot16/pads/gf180mcu_IOPadDiff2Single/ 2>/dev/null; find handoff/gf180_cm_slot16 -name "*.gds*" | xargs md5sum 2>/dev/null; echo; ls macros/gf180mcu_IOPadDiff2Single/verification/cace/ macros/gf180mcu_IOPadDiff2Single/verification/cace/* 2>/dev/null | head -40
+```
+
+</details>
+
+*[Created task "V row 3: extract delivered output pad + d2s_slot (rcx), commit, notify".  
+Created task "V row 3: CACE deck (tran, THD, slew, rest of pad deck), schematic + rcx, full joint corners".]*
+
+*[Compare package pad md5 and read provenance (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+md5sum macros/gf180mcu_IOPadDiff2Single/layout/klayout/*.gds.gz; cat handoff/gf180_cm_slot16/pads/pads.txt; cat handoff/gf180_cm_slot16/PROVENANCE.json | head -60
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__add_repo.]*
+
+*[Find d2s_slot inside the delivered slot_16.gds (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import klayout.db as db
+ly=db.Layout(); ly.read('handoff/gf180_cm_slot16/final/gds/slot_16.gds')
+print('tops', [c.name for c in ly.top_cells()])
+for c in ly.each_cell():
+    if 'd2s' in c.name.lower() or 'diff2' in c.name.lower(): print(c.name, c.dbbox(), 'children', c.child_cells())
+" 2>&1 | head -20
+```
+
+</details>
+
+*[Clone the package repo and compare md5s with the migration copy (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user && ls -d /home/user/tatzelbrumm/gf180_cm_slot16 2>/dev/null; mkdir -p /home/user/tatzelbrumm && cd /home/user/tatzelbrumm && find . -maxdepth 1 -name '*:*'; GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://github.com/tatzelbrumm/gf180_cm_slot16 /home/user/tatzelbrumm/gf180_cm_slot16 2>&1 | tail -2; cd /home/user/tatzelbrumm/gf180_cm_slot16 && git log --oneline -1 && git config --get remote.origin.url && md5sum final/gds/slot_16.gds pads/gf180mcu_IOPadDiff2Single/* && md5sum /home/user/gf180_cm_ip__single2diff2single/handoff/gf180_cm_slot16/pads/gf180mcu_IOPadDiff2Single/*
+```
+
+</details>
+
+*[List delivered pad cells and find the PEX flow (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=/home/user/tatzelbrumm/gf180_cm_slot16 && python3 -c "
+import klayout.db as db
+ly=db.Layout(); ly.read('$P/pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz')
+print('pad tops', [c.name for c in ly.top_cells()], 'cells', sorted(c.name for c in ly.each_cell()))
+"; ls macros/gf180mcu_IOPadDiff2Single/verification/pex/ | head; ls scripts/l2_output_pad/ | grep -i -E "pex|ext|rcx"; grep -rln "ext2spice\|extract do resistance\|ext2sim\|extresist" scripts/l2_output_pad/ macros/gf180_cm_io/scripts/ 2>/dev/null | head
+```
+
+</details>
+
+*[Read the existing Magic PEX script (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/l2_output_pad/pex_magic.sh; head -30 macros/gf180mcu_IOPadDiff2Single/verification/pex/pex.tcl
+```
+
+</details>
+
+*[Look for an existing RC extraction convention (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "extresist" --include=*.sh --include=*.py --include=*.tcl . 2>/dev/null | grep -v "^./handoff" | head; grep -rn "rcx" docs/SPEC.md | head -5; ls macros/*/verification/cace/*.yaml | head -20
+```
+
+</details>
+
+*[Read the existing output pad CACE deck (in the cloud container; 152 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadDiff2Single/verification/cace/gf180mcu_IOPadDiff2Single.yaml | head -150; wc -l macros/gf180mcu_IOPadDiff2Single/verification/cace/gf180mcu_IOPadDiff2Single.yaml; git log --oneline -3 -- macros/gf180mcu_IOPadDiff2Single/verification/cace/
+```
+
+</details>
+
+The existing CACE deck is an October proof of concept for the earlier cell, not the delivered circuit. Finding the current pad deck and where today's transient, THD and slew numbers come from:
+
+*[Find files mentioning THD (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln -i "thd" --include=*.yaml --include=*.md --include=*.py --include=*.sch . 2>/dev/null | grep -v -E "^./handoff|_sudel" | head -30
+```
+
+</details>
+
+There is an acceptance deck (`verification/acceptance/`) with many result variants. Reading its README, the deck and the latest split-circuit results:
+
+*[Survey the acceptance deck (in the cloud container; 97 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance && ls $A $A/templates; sed -n 1,80p $A/results/README.md; git log --oneline -5 -- $A | cat
+```
+
+</details>
+
+*[Read the PDK cap_nmos_06v0_b model (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -i "cap_nmos_06v0_b" /foss/pdks/gf180mcuD/libs.tech/ngspice/*.ngspice 2>/dev/null | head -5; F=$(grep -rl -i "subckt cap_nmos_06v0_b" /foss/pdks/gf180mcuD/libs.tech/ngspice/ | head -1); echo $F; awk 'BEGIN{IGNORECASE=1} /subckt cap_nmos_06v0_b/{p=1} p{print} p&&/\.ends/{exit}' $F | head -60
+```
+
+</details>
+
+*[Read the acceptance deck runner (in the cloud container; 69 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls scripts/acceptance/; sed -n 1,60p scripts/acceptance/run_deck.py
+```
+
+</details>
+
+*[Read the rest of the runner (in the cloud container; 141 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 60,200p scripts/acceptance/run_deck.py
+```
+
+</details>
+
+*[Locate CACE's rcx extraction code (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "import cace, os; print(os.path.dirname(cace.__file__))" 2>/dev/null; D=$(python3 -c "import cace, os; print(os.path.dirname(cace.__file__))" 2>/dev/null); grep -rln "extresist" $D 2>/dev/null | head;
+```
+
+</details>
+
+*[Find CACE install and the repo's rcx recipe (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+which cace; pip show cace 2>/dev/null | head -3; python3 -c "import cace; print(cace.__file__)"; cd /home/user/gf180_cm_ip__single2diff2single && grep -n -B2 -A25 "extresist" macros/glue/common.mk | head -60
+```
+
+</details>
+
+*[Read sak-pex.sh full-RC recipe (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=$(which sak-pex.sh); echo $S; sed -n 1,200p $S | grep -n -i -E "ext|mode|threshold|minres|mindelay|cthresh|flatten|gds|resist" | head -60
+```
+
+</details>
+
+*[Read the magic script that sak-pex.sh generates (in the cloud container; 130 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=$(which sak-pex.sh); sed -n 200,330p $S
+```
+
+</details>
+
+*[Read the extraction commands of sak-pex.sh (in the cloud container; 111 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=$(which sak-pex.sh); sed -n 330,440p $S
+```
+
+</details>
+
+*[Cut d2s_slot from slot_16.gds; md5s; XOR vs my layouts (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadDiff2Single/netlist/; P=/home/user/tatzelbrumm/gf180_cm_slot16; W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx && mkdir -p $W && python3 - $P/final/gds/slot_16.gds $W/d2s_slot.gds <<'EOF'
+import sys, klayout.db as db
+src, dst = sys.argv[1:3]
+ly = db.Layout(); ly.read(src)
+c = ly.cell("d2s_slot")
+out = db.Layout(); out.dbu = ly.dbu
+nc = out.create_cell("d2s_slot"); nc.copy_tree(c)
+o = db.SaveLayoutOptions(); o.gds2_write_timestamps = False
+out.write(dst, o)
+print("d2s_slot cut from slot_16.gds: cells", out.cells(), "bbox", nc.dbbox())
+EOF
+md5sum $P/final/gds/slot_16.gds $W/d2s_slot.gds; gunzip -c $P/pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz > $W/gf180mcu_IOPadDiff2Single.gds; md5sum $W/gf180mcu_IOPadDiff2Single.gds; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes/xor.py $W/d2s_slot.gds macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz $W/gf180mcu_IOPadDiff2Single.gds macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz
+```
+
+</details>
+
+*[Full-RC Magic extraction of the delivered pad and d2s_slot (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx; cd $W && export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; (time sak-pex.sh -m 3 -w $W/slot d2s_slot.gds) > $W/slot.out 2>&1 & (time sak-pex.sh -m 3 -w $W/pad gf180mcu_IOPadDiff2Single.gds) > $W/pad.out 2>&1 & wait; tail -4 $W/slot.out $W/pad.out; ls -la $W/slot $W/pad
+```
+
+</details>
+
+While the extractions run: the acceptance deck's parameter groups, and the SPEC limits.
+
+*[List acceptance deck parameters, templates, corners (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance && python3 - <<'EOF'
+import yaml
+d=yaml.safe_load(open('macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml'))
+print('paths', d.get('paths')); print('pins', list(d['pins']))
+for p,v in d['parameters'].items():
+    tool=v.get('tool',{}); t=list(tool.values())[0] if tool else {}
+    conds=v.get('conditions',{})
+    cs={k:(c.get('enumerate') or c.get('minimum'),c.get('maximum')) if isinstance(c,dict) else c for k,c in conds.items()}
+    print(p, t.get('template'), {k:x for k,x in cs.items() if k in ('corner_mos','corner_r','corner_res','temperature','temp','vdd','dvdd','vdd_5v0','vddo','DVDD')}, list(v.get('spec',{}).keys())[:8])
+EOF
+cat $A/design_top.txt $A/design_top.conditions.yaml | head -30
+```
+
+</details>
+
+*[Outline of docs/SPEC.md (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^#" docs/SPEC.md | head -40; wc -l docs/SPEC.md
+```
+
+</details>
+
+*[Inspect the extracted RC netlists (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bqvbo9ebq.output; W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx; for f in $W/slot/d2s_slot.pex.spice $W/pad/gf180mcu_IOPadDiff2Single.pex.spice; do echo "== $f"; head -3 $f; grep -c "^R" $f; grep -c "^C" $f; grep -c "^X" $f; grep -m2 "^\.subckt" $f | cut -c1-300; done
+```
+
+</details>
+
+Both extractions finished in under a minute. The slot's subcircuit header looks short of ports, so checking the full port lists:
+
+*[Compare port lists of rcx and LVS extractions (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx; for f in $W/slot/d2s_slot.pex.spice $W/pad/gf180mcu_IOPadDiff2Single.pex.spice macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_struct/d2s_slot.ext.spc macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_struct/gf180mcu_IOPadDiff2Single.ext.spc; do echo "== $(basename $f)"; awk '/^\.subckt/{p=1} p{print} p&&!/^\.subckt/&&!/^\+/{exit}' $f | head -4; done; grep -c -w "iref\|vdd3" $W/slot/d2s_slot.pex.spice; grep -n -w "iref" $W/slot/d2s_slot.pex.spice | head -3
+```
+
+</details>
+
+*[Device types in the extracted netlists (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx; grep -n "cap_nmos\|cap_mim" $W/pad/gf180mcu_IOPadDiff2Single.pex.spice | head; awk '{print $NF}' $W/pad/gf180mcu_IOPadDiff2Single.pex.spice | grep -v "=" | sort | uniq -c | sort -rn | head -5; grep "^X" $W/pad/gf180mcu_IOPadDiff2Single.pex.spice | grep -o -E "(nfet|pfet|cap|ppolyf|diode|npolyf|pplus|nplus)[a-z0-9_]*" | sort | uniq -c; grep "^X" $W/slot/d2s_slot.pex.spice | grep -o -E "(nfet|pfet|cap|ppolyf|diode|npolyf)[a-z0-9_]*" | sort | uniq -c
+```
+
+</details>
+
+*[LVS of the delivered bytes against the sheets (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx; grep -c "^D" $W/pad/gf180mcu_IOPadDiff2Single.pex.spice $W/slot/d2s_slot.pex.spice; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; mkdir -p $W/lvs; bash macros/gf180_cm_io/scripts/lvs_magic.sh $W/gf180mcu_IOPadDiff2Single.gds gf180mcu_IOPadDiff2Single macros/gf180mcu_IOPadDiff2Single/netlist/layout/gf180mcu_IOPadDiff2Single_struct.spice gf180mcu_IOPadDiff2Single $W/lvs/pad 2>&1 | tail -1; bash macros/gf180_cm_io/scripts/lvs_magic.sh $W/d2s_slot.gds d2s_slot macros/gf180mcu_IOPadDiff2Single/netlist/layout/d2s_slot_struct.spice d2s_slot $W/lvs/slot 2>&1 | tail -1; PE=$W/lvs/pad/gf180mcu_IOPadDiff2Single.ext.spc; SE=$W/lvs/slot/d2s_slot.ext.spc; for p in pad slot; do python3 scripts/l2_output_pad/lvs_split.py $p $PE $SE $W/lvs/src_$p; done; python3 scripts/l2_output_pad/lvs_split.py sys $PE $SE $W/lvs/sys
+```
+
+</details>
+
+*[Wrote rcx_delivered.py (in the cloud container; 1 lines of output).]*
+
+*[Run the delivered-rcx script twice and compare (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/rcx_delivered.py /home/user/tatzelbrumm/gf180_cm_slot16 && md5sum macros/gf180mcu_IOPadDiff2Single/netlist/rcx/*.spice > /tmp/_a && python3 scripts/l2_output_pad/rcx_delivered.py handoff/gf180_cm_slot16 > /dev/null && md5sum macros/gf180mcu_IOPadDiff2Single/netlist/rcx/*.spice | diff - /tmp/_a && echo "reproducible, and identical from the migration copy"; rm -f /tmp/_a; cat macros/gf180mcu_IOPadDiff2Single/netlist/rcx/d2s_sys_rcx.spice
+```
+
+</details>
+
+*[Fix the device counter; run twice and compare (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/rcx_delivered.py'
+t=open(p).read()
+old='''    c = collections.Counter()
+    for line in text.splitlines():
+        if line[:1] in "XxDd":
+            dev = [w for w in line.split() if "=" not in w][-1]
+            c[dev] += 1'''
+new='''    c = collections.Counter()
+    for line in text.replace("\\n+", " ").splitlines():
+        if line[:1] in "XxDd":
+            words = [w for w in line.split() if "=" not in w]
+            if len(words) > 2:
+                c[words[-1]] += 1'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/rcx_delivered.py /home/user/tatzelbrumm/gf180_cm_slot16 && md5sum macros/gf180mcu_IOPadDiff2Single/netlist/rcx/* > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx/m1 && python3 scripts/l2_output_pad/rcx_delivered.py handoff/gf180_cm_slot16 > /dev/null && md5sum macros/gf180mcu_IOPadDiff2Single/netlist/rcx/* | diff - /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx/m1 && echo "REPRODUCIBLE, identical from the migration copy"
+```
+
+</details>
+
+*[See how the deck's benches include the PDK (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -o 'value="[^"]*' $A/templates/tb_dc.sch | head -5 | cut -c1-900; grep -n "lib\|include" $A/templates/tb_dc.sch | head -10
+```
+
+</details>
+
+*[Operating point of schematic vs rcx d2s_sys (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx/op && mkdir -p $W && cd $W && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && R=/home/user/gf180_cm_ip__single2diff2single && (cd $R/macros/gf180mcu_IOPadDiff2Single/schematic/xschem && xschem -n -s -r -x -q --tcl "set top_is_subckt 1" -o $W -N d2s_sys_sch.spice d2s_sys.sch > $W/xschem.log 2>&1); grep -m1 "^\.subckt d2s_sys" $W/d2s_sys_sch.spice; for v in sch rcx; do if [ $v = sch ]; then DUT=$W/d2s_sys_sch.spice; else DUT=$R/macros/gf180mcu_IOPadDiff2Single/netlist/rcx/d2s_sys_rcx.spice; fi; cat > op_$v.spice <<EOF
+* op check $v
+.include $PDK_ROOT/$PDK/libs.tech/ngspice/design.ngspice
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice typical
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice diode_typical
+.include $DUT
+.temp 27
+VDVDD DVDD 0 3.3
+VVDD VDD 0 3.3
+VDVSS DVSS 0 0
+VVSS VSS 0 0
+Vp vinp 0 1.75
+Vn vinn 0 1.55
+Vr vref 0 1.65
+Ven en_3v3 0 3.3
+Venb en_3v3_b 0 0
+Iref DVDD iref 5u
+RL pad vref 1k
+XDUT DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b d2s_sys
+.control
+op
+print v(pad) i(VDVDD) i(VVDD)
+.endc
+.end
+EOF
+timeout 600 ngspice -b op_$v.spice 2>&1 | grep -E "^v\(pad\)|^i\(v|rror|singular" | sed "s/^/$v: /"; done
+```
+
+</details>
+
+*[Commit and push the delivered rcx netlists (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx && L=macros/gf180mcu_IOPadDiff2Single/netlist/rcx/lvs && mkdir -p $L && cp $W/lvs/src_pad/gf180mcu_IOPadDiff2Single.lvs.out $L/pad_vs_sheet.lvs.out && cp $W/lvs/src_slot/d2s_slot.lvs.out $L/d2s_slot_vs_sheet.lvs.out && cp $W/lvs/sys/d2s_sys.lvs.out $L/d2s_sys_vs_sheet.lvs.out && cat >> macros/gf180mcu_IOPadDiff2Single/netlist/rcx/MANIFEST.md <<'EOF'
+
+## Checks of the delivered bytes (4 Dec)
+
+- Geometry: the cut `d2s_slot` is XOR-identical to `layout/klayout/d2s_slot.gds.gz` (7d37b47f); the delivered pad view
+  is XOR-identical in every shape to `layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz`, only labels on 36/0, 36/10
+  and 81/10 differ (the harness pad view relabels the pins: `PAD` -> `pad`).
+- LVS of the delivered bytes (Magic extraction without parasitics, `lvs_split.py`) against g2-output-pad's sheets on
+  `migration` (XPS 40u nf 5): pad part, `d2s_slot` and both joined as `d2s_sys`: "Circuits match uniquely"
+  (`lvs/*_vs_sheet.lvs.out`).
+- Operating point, tt, 27 C, DVDD = VDD = 3.3 V, vinp / vinn 1.75 / 1.55 V, vref 1.65 V, 1 kOhm to vref, iref 5 uA:
+  pad 1.75021 V (rcx) vs 1.74998 V (schematic d2s_sys); DVDD current 372.4 uA vs 370.4 uA.
+EOF
+git add scripts/l2_output_pad/rcx_delivered.py macros/gf180mcu_IOPadDiff2Single/netlist/rcx && git status --short | head; git commit -q -F - <<'EOF'
+V row 3: extracted (full RC) netlists of the delivered output pad: pad part + d2s_slot + d2s_sys
+
+From the package tatzelbrumm/gf180_cm_slot16 @ 914eea3 (bytes identical to handoff/gf180_cm_slot16 on migration):
+- pad part: pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz, md5 220df963cc2a4f4bbe109421f22c3f6a
+  (gunzipped 68652fc23698b1c4d97e57b8bf59307a)
+- d2s_slot: cell d2s_slot cut from final/gds/slot_16.gds, md5 05e0f3abe5aaf78d2e55e12c875e044e (cut cell
+  1e902447e0e8d9956b53829728b49002)
+Extraction: sak-pex.sh -m 3 (Magic, flat, full RC; extresist threshold 10 Ohm, minres 1 Ohm, mindelay 1 ps).
+Outputs: macros/gf180mcu_IOPadDiff2Single/netlist/rcx/{gf180mcu_IOPadDiff2Single.pex.spice, d2s_slot.pex.spice,
+d2s_sys_rcx.spice (joined, the deck's pins), MANIFEST.md}; rerun: python3 scripts/l2_output_pad/rcx_delivered.py
+<package> (reproducible byte for byte). The delivered bytes LVS-match the sheets (pad, d2s_slot, d2s_sys); op point of
+d2s_sys_rcx vs schematic: pad 1.75021 / 1.74998 V, DVDD 372.4 / 370.4 uA (tt, 27 C, 3.3 V).
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 21 to completed.  
+Set task 22 to in_progress.]*
+
+*[Test charge-based capacitor forms in ngspice (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ngspice -v 2>&1 | head -2; W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/mcap && mkdir -p $W && cd $W && cat > t1.spice <<'EOF'
+* charge-based C forms: B-source with ddt, and C with Q=
+.param k=1 L=20u W=20u cv1=0.001293 cv2=0.000863 cv3=1.052632 cv4=0.736842
+V1 a 0 PWL(0 -2 1u 4)
+* (A) B source ddt of the charge
+B1 a 0 I = ddt(k*L*W*(cv1*V(a) + cv2/cv3*ln(cosh(cv3*V(a)+cv4))))
+* (B) C with c expression, PDK form (reference)
+V2 b 0 PWL(0 -2 1u 4)
+C2 b 0 c='k*L*W*(cv1+cv2*tanh(cv3*v(b)+cv4))'
+.control
+tran 1n 1u
+let ia = -i(V1)
+let ib = -i(V2)
+let c_a = ia/6e6
+let c_b = ib/6e6
+meas tran ca_m1 find c_a at=0.166u
+meas tran cb_m1 find c_b at=0.166u
+meas tran ca_p1 find c_a at=0.5u
+meas tran cb_p1 find c_b at=0.5u
+meas tran ca_p3 find c_a at=0.833u
+meas tran cb_p3 find c_b at=0.833u
+.endc
+.end
+EOF
+timeout 120 ngspice -b t1.spice 2>&1 | grep -E "c[ab]_|rror|unknown|ddt" | head -12
+```
+
+</details>
+
+*[Test a C element with a charge expression (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/mcap && cd $W && cat > t2.spice <<'EOF'
+* C element with a charge expression Q=
+.param k=1 L=20u W=20u cv1=0.001293 cv2=0.000863 cv3=1.052632 cv4=0.736842
+V3 c 0 PWL(0 -2 1u 4)
+C3 c 0 Q='k*L*W*(cv1*v(c) + cv2/cv3*ln(cosh(cv3*v(c)+cv4)))'
+V2 b 0 PWL(0 -2 1u 4)
+C2 b 0 c='k*L*W*(cv1+cv2*tanh(cv3*v(b)+cv4))'
+.control
+tran 1n 1u
+let cc = -i(V3)/6e6
+let cb = -i(V2)/6e6
+meas tran cc_m1 find cc at=0.166u
+meas tran cb_m1 find cb at=0.166u
+meas tran cc_p1 find cc at=0.5u
+meas tran cb_p1 find cb at=0.5u
+.endc
+.end
+EOF
+timeout 120 ngspice -b t2.spice 2>&1 | grep -E "c[bc]_|rror|nknown|arning" | head
+```
+
+</details>
+
+*[Test overriding the PDK cap subckt (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/mcap && cd $W && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && cat > t3.spice <<EOF
+* does a later .subckt cap_nmos_06v0_b override the PDK one?
+.include $PDK_ROOT/$PDK/libs.tech/ngspice/design.ngspice
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice typical
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.subckt cap_nmos_06v0_b 1 2 c_length=l c_width=w dtemp=0
+C1 1 2 1p
+.ends cap_nmos_06v0_b
+V1 a 0 PWL(0 0 1u 1)
+X1 a 0 cap_nmos_06v0_b c_width=20u c_length=20u
+.control
+tran 10n 1u
+meas tran c find par('-i(V1)/1e6') at=0.5u
+.endc
+.end
+EOF
+timeout 120 ngspice -b t3.spice 2>&1 | grep -E "^c |rror|uplicate|redefin" | head
+```
+
+</details>
+
+*[Read SPEC general rules and the output pad section (in the cloud container; 104 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,25p docs/SPEC.md; sed -n 82,161p docs/SPEC.md
+```
+
+</details>
+
+*[See how the templates use the device probes (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -l "probe_ip" $A/templates/*.sch; grep -o "[^ ]*probe_i[pn][^ ]*" $A/templates/tb_dc.sch | sort | uniq -c | head; grep -n -o ".\{0,80\}CACE\\\\{probe_ip.\{0,80\}" $A/templates/tb_dc.sch | head -5; grep -n "probe_ip\|probe_kp" $A/gf180mcu_IOPadDiff2Single.yaml | head -5
+```
+
+</details>
+
+*[Look at the extracted output-device lines (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -E "_dss" macros/gf180mcu_IOPadDiff2Single/netlist/rcx/gf180mcu_IOPadDiff2Single.pex.spice | cut -c1-200; grep -n -i "xmp0\|xmn0\|^\.subckt gf180_cm_io__asig_out" -A0 macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice | head; grep -i "XMP0\|XMN0" macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice | head -4
+```
+
+</details>
+
+*[Find nets joined through the extracted R network (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - macros/gf180mcu_IOPadDiff2Single/netlist/rcx/gf180mcu_IOPadDiff2Single.pex.spice <<'EOF'
+import sys, re, collections
+t = open(sys.argv[1]).read().replace("\n+", " ")
+par = {}
+def find(a):
+    while par.setdefault(a, a) != a:
+        par[a] = par[par[a]]; a = par[a]
+    return a
+def union(a, b): par[find(a)] = find(b)
+base = lambda n: n.split(".t")[0] if re.match(r".*\.t\d+$", n) else n
+for line in t.splitlines():
+    w = line.split()
+    if line[:1] in "Rr" and len(w) >= 3:
+        union(w[1], w[2])
+groups = collections.defaultdict(set)
+for n in list(par):
+    groups[find(n)].add(base(n))
+for g, names in groups.items():
+    if len(names) > 1:
+        print("R-connected names:", sorted(names))
+EOF
+```
+
+</details>
+
+*[Locate the DVSS-VSS joins in the RC netlist (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=macros/gf180mcu_IOPadDiff2Single/netlist/rcx/gf180mcu_IOPadDiff2Single.pex.spice; grep -n -E "^R[^ ]* (DVSS|[^ ]+ DVSS)( |$)" $F | head; grep -n -w "DVSS" $F | head -20; grep -c "isosub\|ISOSUB" $F
+```
+
+</details>
+
+*[Flat C-only extraction: are DVSS and VSS separate? (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx && cd $W && export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && sak-pex.sh -m 2 -w $W/pad_m2 gf180mcu_IOPadDiff2Single.gds > /dev/null 2>&1; F=$W/pad_m2/gf180mcu_IOPadDiff2Single.pex.spice; awk '/^\.subckt/{p=1} p{print} p&&!/^\.subckt/&&!/^\+/{exit}' $F; grep "_dss" $F | awk '{print $1, $2, $3, $4, $5}' | head -20; echo; grep -c -w DVSS $F; grep -c -w VSS $F
+```
+
+</details>
+
+In flat C-only mode the grounds stay separate: the ON fingers sit on DVSS with body DVSS. So the merge comes from the full-RC step, not from flattening. The Magic log of that run:
+
+*[Read the full-RC Magic log of the pad (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx; cat $W/pad/gf180mcu_IOPadDiff2Single.pex.log | grep -v "^$" | head -60
+```
+
+</details>
+
+The resistance pass lists "Extracting DVDD", "Extracting VSS" and no DVSS: the merge happens inside the RC flow. Bisecting which Magic option does it:
+
+*[Bisect which Magic option merges DVSS and VSS (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx/bis && mkdir -p $W && cd $W && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && G=$W/../gf180mcu_IOPadDiff2Single.gds; T=gf180mcu_IOPadDiff2Single; for v in uniq res resx; do mkdir -p $v; case $v in uniq) X="extract do unique" ;; res) X="extract do resistance" ;; resx) X="extresist threshold 10000
+extresist mindelay 1
+extresist minres 1000
+extract do resistance
+extract do unique" ;; esac; cat > $v/x.tcl <<EOF
+crashbackups stop
+drc off
+gds read $G
+load $T
+select top cell
+flatten ${T}_flat
+load ${T}_flat
+cellname delete $T
+cellname rename ${T}_flat $T
+select top cell
+extract path $W/$v
+ext2spice lvs
+$X
+extract all
+ext2spice cthresh 0.01
+ext2spice -p $W/$v -o $W/$v/out.spice
+quit -noprompt
+EOF
+(cd $v && timeout 900 magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc x.tcl > log 2>&1); echo "$v: ON-finger lines: $(grep '_dss' $v/out.spice | grep -c ' b[ .]') ; sources on DVSS: $(grep '_dss' $v/out.spice | grep -c 'DVSS')"; done
+```
+
+</details>
+
+*[How each bench drives DVSS and VSS (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates; for f in $A/*.sch; do echo "== $(basename $f): $(grep -o -E 'V(DVSS|VSS)[^"}]{0,60}' $f | sort -u | tr '\n' '|' | cut -c1-300)"; done; grep -o -E "(i\(V(DVSS|VSS)\)|DVSS|vss_f)[^ ]{0,30}" $A/tb_fault.sch | sort -u | head
+```
+
+</details>
+
+*[Check VSS drive and the fault cases (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates; grep -o -E "(VSS|vss)[a-zA-Z_]* [a-z0-9_]+ [a-z0-9_]+[^\\\\]{0,40}" $A/tb_dc.sch | sort -u | head; grep -o -E "[A-Za-z0-9_]+ [a-z0-9_]+ [a-z0-9_]+ dc [^ ]+" $A/tb_fault.sch | head -20; grep -o "fault[^ ]*==[^)]*)" $A/tb_fault.sch | head
+```
+
+</details>
+
+*[Check whether any measure uses the DVSS current (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -l -i "i(vdvss)\|i(VDVSS)" macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/*.sch; echo "(none above = no measure uses the DVSS current)"; grep -c "VDVSS" macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/*.sch | head -3
+```
+
+</details>
+
+*[Read the extract helper to extend it (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 70,100p scripts/l2_output_pad/rcx_delivered.py
+```
+
+</details>
+
+*[Add the C-coupled variant and the DVSS/VSS note (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/rcx_delivered.py'
+t=open(p).read()
+def sub(old,new,cnt=1):
+    global t
+    assert t.count(old)>=1, old
+    t=t.replace(old,new,cnt)
+sub('''PEX = ["sak-pex.sh", "-m", "3", "-t", "10000", "-r", "1000", "-y", "1"]''',
+'''PEX = ["sak-pex.sh", "-m", "3", "-t", "10000", "-r", "1000", "-y", "1"]
+PEXC = ["sak-pex.sh", "-m", "2"]          # C-coupled, no wire resistance: keeps DVSS and VSS apart (see MANIFEST)''')
+sub('''def extract(gds, cell, work, header):
+    subprocess.run(PEX + ["-w", work, gds], cwd=os.path.dirname(gds), check=True, stdout=subprocess.DEVNULL)''',
+'''def extract(gds, cell, work, header, cmd=PEX):
+    subprocess.run(cmd + ["-w", work, gds], cwd=os.path.dirname(gds), check=True, stdout=subprocess.DEVNULL)''')
+sub('''        cut_md5, pad_raw_md5 = md5(slot), md5(pad)''',
+'''        hdrc = lambda what: (f"* {what} -- extracted (C-coupled, no wire resistance) by "  # noqa: E731
+                             f"scripts/l2_output_pad/rcx_delivered.py with '{' '.join(PEXC)}' (Magic, flat)\\n")
+        padc_txt = extract(pad, "gf180mcu_IOPadDiff2Single", os.path.join(w, "padc"),
+                           hdrc(f"pad part from {PAD_GDS[0]} (md5 {PAD_GDS[1]}) of gf180_cm_slot16 @ {PKG_COMMIT}"),
+                           PEXC)
+        slotc_txt = extract(slot, "d2s_slot", os.path.join(w, "slotc"),
+                            hdrc(f"d2s_slot cut from {SLOT_GDS[0]} (md5 {SLOT_GDS[1]}) of gf180_cm_slot16 @ "
+                                 f"{PKG_COMMIT}"), PEXC)
+        cut_md5, pad_raw_md5 = md5(slot), md5(pad)''')
+sub('''    open(os.path.join(OUT, "d2s_slot.pex.spice"), "w").write(slot_txt)''',
+'''    open(os.path.join(OUT, "d2s_slot.pex.spice"), "w").write(slot_txt)
+    open(os.path.join(OUT, "gf180mcu_IOPadDiff2Single.pexc.spice"), "w").write(padc_txt)
+    open(os.path.join(OUT, "d2s_slot.pexc.spice"), "w").write(slotc_txt)''')
+sub('''    open(os.path.join(OUT, "d2s_sys_rcx.spice"), "w").write(sysd)''',
+'''    open(os.path.join(OUT, "d2s_sys_rcx.spice"), "w").write(sysd)
+    open(os.path.join(OUT, "d2s_sys_pexc.spice"), "w").write(
+        sysd.replace("full RC", "C-coupled, no wire resistance").replace(".pex.spice", ".pexc.spice"))''')
+sub('''           f"Extraction: `{' '.join(PEX)}` (Magic full RC, flat).", "",''',
+'''           f"Extraction: `{' '.join(PEX)}` (Magic full RC, flat): `*.pex.spice`, `d2s_sys_rcx.spice`. Also "
+           f"`{' '.join(PEXC)}` (C-coupled, no wire resistance, flat): `*.pexc.spice`, `d2s_sys_pexc.spice`.", "",
+           "**DVSS and VSS of the pad part are one net in the full-RC netlist.** Magic's `extract do resistance` "
+           "ignores the ISOSUB marker (23/5) that keeps the substrate under the pad part's DVSS devices apart from the "
+           "VSS substrate (bisected: `extract do unique` alone keeps the ON sources on DVSS, `extract do resistance` "
+           "with or without extresist puts them on VSS). Silicon has one p-substrate under both; the marker is an LVS "
+           "device. Effect on the acceptance deck: none. Every bench holds DVSS at 0 V (VDVSS) and VSS on node 0, and "
+           "no measure reads the DVSS current. Use the C-coupled `*.pexc.spice` (DVSS and VSS apart, all devices as in "
+           "LVS, coupling C but no wire R) where the two grounds must be distinct (e.g. ESD between DVSS and VSS).", "",''')
+open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/rcx_delivered.py /home/user/tatzelbrumm/gf180_cm_slot16 > /dev/null && ls macros/gf180mcu_IOPadDiff2Single/netlist/rcx/ && grep "_dss" macros/gf180mcu_IOPadDiff2Single/netlist/rcx/gf180mcu_IOPadDiff2Single.pexc.spice | grep -c DVSS; git diff --stat -- macros/gf180mcu_IOPadDiff2Single/netlist/rcx/ | tail -2
+```
+
+</details>
+
+The regenerated MANIFEST dropped my hand-added checks section. I'm moving that section to its own `CHECKS.md` so the generated file stays generated:
+
+*[Commit the DVSS note and C-coupled variant (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/gf180mcu_IOPadDiff2Single/netlist/rcx && git show HEAD:$D/MANIFEST.md | sed -n '/^## Checks of the delivered bytes/,$p' | sed '1s/.*/# Checks of the delivered bytes (4 Dec)/' > $D/CHECKS.md && cat >> $D/CHECKS.md <<'EOF'
+- DVSS / VSS: in the full-RC netlist they are one net (MANIFEST.md, Magic's resistance mode ignores ISOSUB); no deck
+  measure is affected (all benches tie both to 0 V, none reads the DVSS current). The C-coupled `*.pexc.spice` keeps
+  them apart (the 8 ON / RN1 devices on DVSS, as in LVS).
+EOF
+cat $D/CHECKS.md; grep -n "DVSS and VSS" $D/MANIFEST.md | head -2; git add $D scripts/l2_output_pad/rcx_delivered.py && git commit -q -F - <<'EOF'
+V row 3: delivered rcx netlists: DVSS / VSS note, C-coupled variant (*.pexc.spice), CHECKS.md
+
+- Magic's resistance mode (extract do resistance) ignores the ISOSUB marker: in the full-RC netlist the pad part's
+  DVSS and VSS are one net (bisected; the plain and C-coupled extractions keep them apart). No acceptance-deck measure
+  is affected: every bench ties DVSS (0 V source) and VSS (node 0) to ground and none reads the DVSS current.
+- Added the C-coupled, no-R extraction (sak-pex.sh -m 2) of both parts and its d2s_sys wrapper for uses where the two
+  grounds must stay distinct (ESD). The full-RC files are unchanged in content.
+- The checks of the delivered bytes moved from MANIFEST.md (generated) to CHECKS.md.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; git diff HEAD~1 --stat | tail -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the deck itself. To run the delivered circuit as a `run_deck` model, I need to know how the runner handles a model's probe conditions and its subcircuit naming:
+
+*[Read run_deck's model and conditions handling (in the cloud container; 92 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 200,330p scripts/acceptance/run_deck.py
+```
+
+</details>
+
+*[Per-finger output currents in the rcx netlist (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx/op && cd $W && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && R=/home/user/gf180_cm_ip__single2diff2single && OPF="x2 x8 x10 x15 x22 x23 x27 x30 x39 x43"; ONF="x11 x16 x20 x26 x36 x40"; sed -e '/^\.control/,$d' op_rcx.spice > opf.spice; { echo ".control"; echo "op"; for x in $OPF; do echo "print @m.xdut.xpad.$x.m0[id]"; done; for x in $ONF; do echo "print @m.xdut.xpad.$x.m0[id]"; done; echo ".endc"; echo ".end"; } >> opf.spice; timeout 600 ngspice -b opf.spice 2>&1 | grep "^@m" | awk '{print $3}' > ids.txt; python3 - <<'EOF'
+v=[abs(float(x)) for x in open('ids.txt').read().split()]
+op, on = v[:10], v[10:]
+for name, f, k in (("OP", op, 10), ("ON", on, 6)):
+    tot=sum(f); mean=tot/k
+    print(f"{name}: total {tot*1e6:.2f} uA, fingers {min(f)*1e6:.3f}..{max(f)*1e6:.3f} uA, spread {(max(f)-min(f))/mean*100:.2f} % of the mean; finger nearest mean:", min(range(k), key=lambda i: abs(f[i]-mean)))
+EOF
+```
+
+</details>
+
+*[Inspect template sources and transient group conditions (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls $A/templates/src $A/models; python3 - <<'EOF'
+import yaml
+d=yaml.safe_load(open('macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml'))
+for p in ('tran_params','thd_params','enable_3v3_params','noise_params','mm_params','fault_params'):
+    v=d['parameters'][p]
+    print(p, {k:(c if not isinstance(c,dict) else {kk:vv for kk,vv in c.items() if kk!='description'}) for k,c in v.get('conditions',{}).items()})
+print('default vdd', d['default_conditions']['vdd'])
+EOF
+```
+
+</details>
+
+*[Cap instances in the schematic netlist; old CACE folder (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "cap_nmos" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/rcx/op/d2s_sys_sch.spice | head; cd /home/user/gf180_cm_ip__single2diff2single && ls macros/gf180mcu_IOPadDiff2Single/verification/cace/results/gf180mcu_IOPadDiff2Single | head; git log --oneline -2 -- macros/gf180mcu_IOPadDiff2Single/verification/cace | cat
+```
+
+</details>
+
+*[Wrote make_v_deck.py (in the cloud container; 1 lines of output).]*
+
+*[Generate the V deck, models and case counts (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && C=macros/gf180mcu_IOPadDiff2Single/verification/cace && git mv $C/gf180mcu_IOPadDiff2Single.yaml $C/gf180mcu_IOPadDiff2Single_poc2026-10.yaml && python3 scripts/l2_output_pad/make_v_deck.py && ls $C $C/models && grep -c "cap_nmos_06v0_bq" $C/models/*.spice && head -3 $C/models/gf180mcu_IOPadDiff2Single_schq.spice
+```
+
+</details>
+
+*[One-corner transient test with the charge-form caps (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace && sed -i "s|$PWD/||g" $C/models/gf180mcu_IOPadDiff2Single_schq.spice && python3 - <<'EOF'
+import yaml
+C='macros/gf180mcu_IOPadDiff2Single/verification/cace'
+d=yaml.safe_load(open(f'{C}/gf180mcu_IOPadDiff2Single.yaml'))
+one={'corner_mos':['typical'],'corner_r':['typical'],'temp':[-40]}
+for p in ('tran_params','enable_3v3_params','thd_params'):
+    c=d['parameters'][p]['conditions']
+    for k,v in one.items(): c[k]['enumerate']=v
+    if 'vdd' in c: c['vdd']['enumerate']=c['vdd']['enumerate'][:1]
+    if 'cload' in c: c['cload']['enumerate']=[1e-10]
+    if 'vdamp' in c: c['vdamp']['enumerate']=[1]
+d['parameters']={k:v for k,v in d['parameters'].items() if k in ('tran_params','enable_3v3_params','thd_params')}
+yaml.safe_dump(d, open(f'{C}/_quick.yaml','w'), sort_keys=False)
+print('quick deck written')
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; for m in schq rcxq; do ( time timeout 3000 python3 scripts/acceptance/run_deck.py $C/_quick.yaml --model $m --tag quick -j 3 > $C/_work/quick_$m.log 2>&1 ) 2> $C/_work/quick_$m.time & done; wait; for m in schq rcxq; do echo "== $m $(grep real $C/_work/quick_$m.time)"; grep -E "^\|" $C/results/${m}_quick/summary.md | head -20; done
+```
+
+</details>
+
+*[Wrote qcap_check.py (in the cloud container; 1 lines of output).]*
+
+*[Run the device-level cap equivalence check (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && timeout 1200 python3 scripts/l2_output_pad/qcap_check.py 2>&1 | head -30
+```
+
+</details>
+
+*[Read the failing check's ngspice log (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^$" macros/gf180mcu_IOPadDiff2Single/verification/cace/results/qcap_check/ngspice_typical.log | grep -i -E "error|ACROW|TRROW|warning|fatal" | head -15
+```
+
+</details>
+
+*[Fix the AC readout and rerun the check (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/qcap_check.py'
+t=open(p).read()
+old='''        lines += [f"alter V1 dc = {v}", f"alter V2 dc = {v}", "ac lin 1 1meg 1meg",
+                  f"echo ACROW {v} $&(imag(i(V1))) $&(imag(i(V2)))"]'''
+new='''        lines += [f"alter V1 dc = {v}", f"alter V2 dc = {v}", "ac lin 1 1meg 1meg",
+                  "let ca = abs(imag(i(V1)))", "let cb = abs(imag(i(V2)))", f"echo ACROW {v} $&ca $&cb"]'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+rm -f macros/gf180mcu_IOPadDiff2Single/verification/cace/results/qcap_check/ngspice_typical.log; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && timeout 1200 python3 scripts/l2_output_pad/qcap_check.py 2>&1 | sed -n 1,30p
+```
+
+</details>
+
+Small-signal C is identical to every printed digit at all 14 biases. Over the driven ramp the two forms differ by at most 0.083 % (3.5 nA of 4.25 µA mean). Checking on the transient test:
+
+*[Progress of the one-corner transient test (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bz3np683y.output 2>/dev/null | tail -30; ls $C/_work/; for m in schq rcxq; do find $C/_work/${m}_quick -name "*.data" 2>/dev/null | wc -l; done; ps -eo etime,args | grep -c "[n]gspice"
+```
+
+</details>
+
+*[Read the quick test logs (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; cat $C/_work/quick_schq.time; tail -25 $C/_work/quick_schq.log; echo ======; cat $C/_work/quick_rcxq.time; tail -8 $C/_work/quick_rcxq.log; ps -eo etime,args | grep -E "[r]un_deck|[c]ace " | head
+```
+
+</details>
+
+*[rcxq tran results and the schq error (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; grep -E "^\|" $C/results/rcxq_quick/summary.md | head -9; L=$(find $C/_work/schq_quick -name "*.log" | head -3); echo "$L"; for f in $(find $C/_work/schq_quick -name "*.log" | head -1); do grep -i -E "error|not found|unknown|fatal" $f | head -8; done; ls $C/_work/schq_quick/runs/RUN*/parameters/tran_params/run_0/ 2>/dev/null | head
+```
+
+</details>
+
+*[Make schq includes portable and regenerate (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/make_v_deck.py'
+t=open(p).read()
+old='''    n0 = len(re.findall(r"\\bcap_nmos_06v0_b\\b", txt))'''
+new='''    # portable: an absolute .include of a repository file becomes run_deck's '*@include <repo-relative path>' (expanded
+    # into the run); other absolute paths (xschem's sch_path comments) become repository-relative
+    txt = re.sub(r"^\\.include\\s+['\\"]?" + re.escape(R) + r"/([^'\\"\\s]+)['\\"]?\\s*$", r"*@include \\1", txt, flags=re.M)
+    txt = txt.replace(R + "/", "")
+    n0 = len(re.findall(r"\\bcap_nmos_06v0_b\\b", txt))'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 scripts/l2_output_pad/make_v_deck.py > /dev/null && grep -n "include" macros/gf180mcu_IOPadDiff2Single/verification/cace/models/gf180mcu_IOPadDiff2Single_schq.spice | head -5; grep -c "/home/user" macros/gf180mcu_IOPadDiff2Single/verification/cace/models/*.spice
+```
+
+</details>
+
+*[Rerun the one-corner transient test on schq (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && ( time timeout 3000 python3 scripts/acceptance/run_deck.py $C/_quick.yaml --model schq --tag quick -j 3 > $C/_work/quick_schq.log 2>&1 ) 2>&1 | grep real; grep -E "^\|" $C/results/schq_quick/summary.md | sed -n 3,13p
+```
+
+</details>
+
+*[Set ignores for the deck's scratch outputs (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadDiff2Single/verification/acceptance/.gitignore 2>/dev/null; git check-ignore -v macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/x 2>/dev/null; C=macros/gf180mcu_IOPadDiff2Single/verification/cace; printf '_work/\n_run_*.yaml\n_quick.yaml\nresults/*_quick/\nnetlist/\nruns/\n_docs/\n' > $C/.gitignore; git status --short $C | head -20
+```
+
+</details>
+
+Committing the deck now. In parallel, timing a real group (dc_3v3, 45 cases on rcx) to size the runs:
+
+*[Time dc_3v3 (45 cases) on the rcx model (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && ( time timeout 3500 python3 scripts/acceptance/run_deck.py $C/gf180mcu_IOPadDiff2Single.yaml --model rcx --tag timing -p dc_3v3_params -j 4 > $C/_work/timing.log 2>&1 ) 2>&1 | grep real; grep -E "^\|" $C/results/rcx_timing/summary.md | sed -n 3,12p
+```
+
+</details>
+
+*[Commit the V deck, models and cap check (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace && git add $C/.gitignore $C/design_top.conditions.yaml $C/design_top.txt $C/gf180mcu_IOPadDiff2Single.yaml $C/models $C/results/qcap_check $C/templates scripts/l2_output_pad/make_v_deck.py scripts/l2_output_pad/qcap_check.py && git status --short | grep -v "^??" | head -30; git commit -q -F - <<'EOF'
+V row 3: CACE deck of the delivered output pad at the full joint corners; rcx / schq / rcxq models; Miller-cap check
+
+- verification/cace/gf180mcu_IOPadDiff2Single.yaml: generated by scripts/l2_output_pad/make_v_deck.py from the
+  acceptance deck of g1-test-decks: every group at corner_mos typical ff ss sf fs x corner_r typical ff ss x -40 / 27 /
+  125 C (mm_params: Monte Carlo at typical), supplies and limits as in SPEC.md, noise at DVDD 3.0 / 5.0 / 5.5 V;
+  6420 cases per view. Templates copied unchanged. The October proof-of-concept deck is kept as
+  gf180mcu_IOPadDiff2Single_poc2026-10.yaml (obsolete pins).
+- DUT models (run_deck.py --model): design = schematic d2s_sys (design_top.txt), rcx = the delivered extraction
+  (netlist/rcx/), schq / rcxq = the same with the Miller capacitors as cap_nmos_06v0_bq, the PDK's cap_nmos_06v0_b
+  written as its charge (C element, Q=...): ngspice 47 stalls on the PDK's capacitance-expression form in transients.
+  rcx probes: one output finger x the finger count (finger currents within 0.1 %).
+- results/qcap_check (scripts/l2_output_pad/qcap_check.py): small-signal C identical at -3..6 V, moscap typical / ss /
+  ff; driven 0 -> 5 V ramp within 0.083 %.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Check the dc_3v3 timing run (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 60; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b5wl0o2vu.output; C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; find $C/_work/rcx_timing -name "*.data" 2>/dev/null | wc -l
+```
+
+</details>
+
+*[Check the dc_3v3 timing run progress (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b5wl0o2vu.output; C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; find $C/_work/rcx_timing -name "*.data" 2>/dev/null | wc -l; ls -la --time-style=+%T $C/_work/rcx_timing/runs/*/ 2>/dev/null | head -3; date +%T
+```
+
+</details>
+
+*[Wrote run_v_deck.sh (in the cloud container; 1 lines of output).]*
+
+*[Check whether the timing run has finished (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b5wl0o2vu.output; ps -eo args | grep -c "[r]un_deck.py"
+```
+
+</details>
+
+dc_3v3 on rcx: 45 cases in 44 s, all pass (IqP 200.7–214.3 µA, offset within 1.6 mV). Starting the full queue detached, with a monitor on its log:
+
+*[Start the full V deck queue detached (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -rf macros/gf180mcu_IOPadDiff2Single/verification/cace/results/rcx_timing && : > macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_deck.log && nohup bash scripts/l2_output_pad/run_v_deck.sh > /dev/null 2>&1 & sleep 3; cat /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_deck.log
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+*[Inspect per-parameter result tables and combiner (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results; ls $A/design_p1b/parameters/ | head; head -12 $A/design_p1b/parameters/dc_3v3_params.md | cut -c1-400; sed -n 1,40p macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py
+```
+
+</details>
+
+*[Progress of the first part (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; n=$(find $C/_work/rcxq_tran -name "*.data" 2>/dev/null | wc -l); echo "rcxq:tran data files: $n of ~270 at $(date -u +%T) (start 15:59:45)"; uptime
+```
+
+</details>
+
+The first part has just started. Writing the summarizer now; I'll check its unit scaling against CACE's own summary once real results exist:
+
+*[Wrote v_summary.py (in the cloud container; 1 lines of output).]*
+
+*[Look for a shared V summary file on migration (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -5 FETCH_HEAD | cat; git ls-tree -r --name-only FETCH_HEAD | grep -i -E "V_gaps|gaps|verification_gaps|SUMMARY.md" | grep -v "^macros/.*/acceptance" | head -20
+```
+
+</details>
+
+*[See how l2-slot wrote its V rows (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/l2-slot/SUMMARY.md | grep -n -i -A25 "task V\|## V" | head -50
+```
+
+</details>
+
+*[Progress of the rcxq tran part (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; n=$(find $C/_work/rcxq_tran -name "*.data" 2>/dev/null | wc -l); echo "rcxq:tran data files: $n of 270 at $(date -u +%T) (start 15:59:45)"
+```
+
+</details>
+
+The full deck is running: about 6 hours across 16 parts, delivered-circuit transients first. The first part (rcxq tran, 270 cases) is on track for about 35 minutes. I'll write the summary and report as the parts finish.
+
+*[Commit the runner and summarizer scripts (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git add scripts/l2_output_pad/run_v_deck.sh scripts/l2_output_pad/v_summary.py && git commit -q -F - <<'EOF'
+V row 3: run_v_deck.sh (the deck in parts, per view) and v_summary.py (per-view summary with worst cases)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; git status --short | head -3
+```
+
+</details>
+
+The stop hook flagged two untracked files: the deck runner and the summarizer. Both are now committed and pushed (69de3bcd), and the tree is clean.
+
+The full deck for the delivered output pad is still running in the background, roughly 6 hours across 16 parts. Delivered-circuit transients (slew, settling, THD) go first, on the extracted netlist, then on the schematic. When the parts finish I'll write the per-view summary and report the results to the coordinator.
+
+## Turn 78 — 2026-12-04 17:01
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (41 lines of output).]*
+
+*[Trace the generator of d2s_units4 (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "d2s_units4" scripts/l2_output_pad/*.py | head -8; python3 - <<'EOF'
+import json
+j=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.json'))
+print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__) for k,v in j.items()} if isinstance(j,dict) else type(j))
+EOF
+head -20 macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.spice
+```
+
+</details>
+
+*[Find the generator call and the units layout detail (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "units4\|def units\|d2s_units" scripts/l2_output_pad/cells.py scripts/primitives/pmos_arrays.py 2>/dev/null | head -10; python3 - <<'EOF'
+import json
+j=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.json'))
+print('params', j['params']); print('order', j['order']); print('names', j['names']); print('size', j['size'], 'bbox', j['bbox'])
+for d in j['detail'][:6]: print(d)
+EOF
+```
+
+</details>
+
+*[Find which script and commit created d2s_units4 (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "d2s_units4" scripts/ macros/*/scripts 2>/dev/null | head; grep -rn "def .*unit" scripts/primitives/pmos*/*.py scripts/primitives/*.py 2>/dev/null | head -5; git log --oneline --diff-filter=A -- macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.gds | tail -2 | cat
+```
+
+</details>
+
+*[Read the unit_stack generator docstring (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 309,330p scripts/primitives/pmos_arrays.py; grep -n "unit_stack" scripts/l2_output_pad/*.py scripts/primitives/*.py | head; git show dd58b91b --stat | grep -i "units4\|pmos_arrays\|cells.py" | head
+```
+
+</details>
+
+*[Find the call that made d2s_units4 (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -S "d2s_units4" -- scripts/l2_output_pad/cells.py | cat; c=$(git log --format=%h -S "d2s_units4" -- scripts/l2_output_pad/cells.py | tail -1); git show $c:scripts/l2_output_pad/cells.py | grep -n -B3 -A6 "d2s_units4" | head -30; git log --oneline -3 -- scripts/primitives/pmos_arrays.py | cat
+```
+
+</details>
+
+*[Search history for the d2s_units4 generator call (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -S 'd2s_units4' -- scripts | cat | tail -5; grep -rn "unit_stack\|units4" scripts/l2_output_pad/cells.py | head
+```
+
+</details>
+
+*[Read the original d2s_units4 generator call (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show fb1317d5 -- scripts/l2_output_pad/cells.py | grep -n -B2 -A8 "units4" | head -30
+```
+
+</details>
+
+Answering the owner's question for the coordinator. Confirming where the call that produced `d2s_units4` lives:
+
+*[Locate the unit_array call in the commit that added it (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n "units4\|unit_array(" fb1317d5 -- scripts | grep -v "build_wide\|plan_split" | head -8
+```
+
+</details>
+
+*[Read the pmos_arrays CLI that wrote d2s_units4 (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show fb1317d5:scripts/primitives/pmos_arrays.py | sed -n 455,480p; git show fb1317d5 --stat | grep -i "units4\|RUNLOG\|README" | head -5; git show fb1317d5 | grep -n "pmos_arrays.py.*units\|--units 4\|r-gap\|r_gap 54\|--cell d2s_units4" | head
+```
+
+</details>
+
+*[Inspect the device list of d2s_units4 (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, collections
+j=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.json'))
+print(j['devices'][:3]); print(len(j['devices']))
+print(j['detail'][:2] if isinstance(j['detail'],list) else '')
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Write the standalone charge-form cap model file (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/make_v_deck.py'
+t=open(p).read()
+old='''    m = os.path.join(OUT, "models", NAME)
+    open(m + "_rcx.spice", "w").write(rcx_model(False))'''
+new='''    m = os.path.join(OUT, "models", NAME)
+    open(os.path.join(OUT, "models", "cap_nmos_06v0_bq.spice"), "w").write(QCAP_FILE)
+    open(m + "_rcx.spice", "w").write(rcx_model(False))'''
+assert old in t; t=t.replace(old,new)
+old='''PROBES_RCX = {'''
+new='''QCAP_FILE = ("* SPDX-FileCopyrightText: 2026 Christoph Maier\\n* SPDX-License-Identifier: Apache-2.0\\n"
+             "* cap_nmos_06v0_bq: the GF180MCU PDK's cap_nmos_06v0_b (sm141064.ngspice) written as its charge, for\\n"
+             "* ngspice transients, which stall on the PDK's capacitance-expression form (ngspice 47).\\n"
+             "* Same C(V), constants and corner factor: d/dV of the Q below is the PDK's\\n"
+             "*   c = cap_nmos_06v0_b_corner * L * W * (cvar1 + cvar2 * tanh(cvar3 * V + cvar4)).\\n"
+             "* Use: include this file after the PDK libraries (the moscap_typical / _ss / _ff section defines\\n"
+             "* cap_nmos_06v0_b_corner) and call cap_nmos_06v0_bq where the netlist calls cap_nmos_06v0_b (same pins\\n"
+             "* and parameters). ngspice keeps the first .subckt of a name, so the PDK model cannot be overridden\\n"
+             "* under its own name. Evidence: verification/cace/results/qcap_check/ (small-signal C identical at\\n"
+             "* -3..6 V for moscap typical / ss / ff; a driven 0 -> 5 V ramp within 0.083 %).\\n"
+             "* Written by scripts/l2_output_pad/make_v_deck.py (QCAP)." + QCAP)
+PROBES_RCX = {'''
+assert old in t; t=t.replace(old,new,1)
+open(p,'w').write(t)
+import importlib.util, sys
+sys.path.insert(0,'scripts/l2_output_pad'); sys.path.insert(0,'scripts/acceptance')
+spec=importlib.util.spec_from_file_location('mvd', p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+open('macros/gf180mcu_IOPadDiff2Single/verification/cace/models/cap_nmos_06v0_bq.spice','w').write(m.QCAP_FILE)
+print(m.QCAP_FILE)
+EOF
+```
+
+</details>
+
+Quick check that the standalone file works on its own, included after the PDK libraries:
+
+*[Test the standalone cap model include (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/mcap && cd $W && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && cat > t5.spice <<EOF
+* standalone cap_nmos_06v0_bq include test
+.include $PDK_ROOT/$PDK/libs.tech/ngspice/design.ngspice
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice typical
+.lib $PDK_ROOT/$PDK/libs.tech/ngspice/sm141064.ngspice moscap_ss
+.include /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/models/cap_nmos_06v0_bq.spice
+V1 a 0 dc 1 ac 1
+X1 a 0 cap_nmos_06v0_bq c_width=20u c_length=20u
+V2 b 0 dc 1 ac 1
+X2 b 0 cap_nmos_06v0_b c_width=20u c_length=20u
+.control
+ac lin 1 1meg 1meg
+let ca = abs(imag(i(V1)))/6.2832e6
+let cb = abs(imag(i(V2)))/6.2832e6
+echo QFILE $&ca PDK $&cb
+.endc
+.end
+EOF
+timeout 120 ngspice -b t5.spice 2>&1 | grep -E "QFILE|rror"
+```
+
+</details>
+
+Identical to the PDK model (0.928 pF at 1 V, moscap_ss). Now the deck README with the substitution, its evidence, the models and the commands:
+
+*[Wrote README.md (in the cloud container; 1 lines of output).]*
+
+*[Commit README and standalone model; check run progress (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace && git add $C/README.md $C/models/cap_nmos_06v0_bq.spice scripts/l2_output_pad/make_v_deck.py && git commit -q -F - <<'EOF'
+V row 3: deck README (the cap_nmos_06v0_bq substitution, evidence, views, run); standalone models/cap_nmos_06v0_bq.spice
+
+The transient groups (tran, thd, enable) run on schq / rcxq with the Miller caps as cap_nmos_06v0_bq, the PDK's
+cap_nmos_06v0_b written as its charge (same C(V), constants, corner factor; ngspice 47 stalls on the PDK's
+capacitance-expression form). Evidence: results/qcap_check. The model as a self-contained include for other decks:
+macros/gf180mcu_IOPadDiff2Single/verification/cace/models/cap_nmos_06v0_bq.spice (written by make_v_deck.py).
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; tail -3 $C/_work/run_v_deck.log; find $C/_work/rcxq_tran -name "*.data" | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both coordinator requirements are done (f9467aae):
+- **Substitution documented:** the deck README states that the transient results rest on the charge-form Miller cap model, with `results/qcap_check/` as the evidence.
+- **Shared model file:** `macros/gf180mcu_IOPadDiff2Single/verification/cace/models/cap_nmos_06v0_bq.spice`. Included on its own after the PDK libraries, it gives the same capacitance as the PDK model.
+
+The owner's provenance question is answered: n-wells 50 and 58 are our own amplifier tail-current wells in `d2s_units4`, drawn by l1-pmos-arrays' `unit_array()` generator together with their tap rings. Nothing is copied from ESD or pad structures.
+
+The full deck runs in the background. The first part (extracted transients, 270 cases) is at about 16 s per case, so it takes about 72 minutes. Both views together project to 8–10 hours, with the transient groups done in about 4. I'll report per part as they finish.
+
+## Turn 79 — 2026-12-04 17:03
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (22 lines of output).]*
+
+*[Add 50 pF to ac_load, regroup queue tags, regenerate (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/make_v_deck.py'
+t=open(p).read()
+old='''        if pname == "noise_params" and "vdd" not in conds:
+            conds["vdd"] = {"enumerate": list(NOISE_VDD)}'''
+new='''        if pname == "noise_params" and "vdd" not in conds:
+            conds["vdd"] = {"enumerate": list(NOISE_VDD)}
+        if pname == "ac_load_params" and "cload" in conds and EXTRA_CLOAD not in conds["cload"]["enumerate"]:
+            conds["cload"]["enumerate"] = sorted(conds["cload"]["enumerate"] + [EXTRA_CLOAD])'''
+assert old in t; t=t.replace(old,new)
+old='''NOISE_VDD = [3.0, 5.0, 5.5]                # V rule: no SPEC supply for noise -> the vdd_5v0 set'''
+new='''NOISE_VDD = [3.0, 5.0, 5.5]                # V rule: no SPEC supply for noise -> the vdd_5v0 set
+EXTRA_CLOAD = 5e-11                        # ac_load also at 50 pF (coordinator, 4 Dec: a design-review question on
+                                           # 10 / 50 pF and 1 nF; SPEC lists 10 / 100 / 300 pF, limits unchanged)'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+p='scripts/l2_output_pad/run_v_deck.sh'
+t=open(p).read()
+old='''  [ac]="ac_params ac_load_params ac_1nF_params noise_params"'''
+new='''  [acload]="ac_params ac_load_params ac_1nF_params"
+  [noise]="noise_params"'''
+assert old in t; t=t.replace(old,new)
+old='''PARTS=${*:-"rcxq:tran rcxq:thd schq:tran schq:thd rcxq:enable schq:enable rcx:dc rcx:ac rcx:drive rcx:track rcx:pd design:dc design:ac design:drive design:track design:pd"}'''
+new='''# order: the load-stability groups on rcx right after the first transient part (coordinator, 4 Dec: design review)
+PARTS=${*:-"rcxq:tran rcx:acload rcxq:thd schq:tran schq:thd rcxq:enable schq:enable rcx:dc rcx:noise rcx:drive rcx:track rcx:pd design:acload design:dc design:noise design:drive design:track design:pd"}'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+p='scripts/l2_output_pad/v_summary.py'
+t=open(p).read()
+old='''"mm_params": "dc", "ac_params": "ac", "ac_load_params": "ac", "ac_1nF_params": "ac", "noise_params": "ac",'''
+new='''"mm_params": "dc", "ac_params": "acload", "ac_load_params": "acload", "ac_1nF_params": "acload",
+       "noise_params": "noise",'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 scripts/l2_output_pad/make_v_deck.py | grep -E "per view|ac_load|ac_1nF|ac_params"; git status --short; git diff --stat macros/ | tail -3; git diff macros/gf180mcu_IOPadDiff2Single/verification/cace/gf180mcu_IOPadDiff2Single.yaml | head -20
+```
+
+</details>
+
+Only the 50 pF line changed in the deck; the models came out byte-identical. Now swap the queue runner without touching the running part:
+
+*[Find the queue runner and running part (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -eo pid,ppid,etime,args | grep -E "[r]un_v_deck.sh|[r]un_deck.py" | cut -c1-200
+```
+
+</details>
+
+*[Replace the queue runner with the reordered one (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+kill 3011 3007; sleep 1; ps -eo pid,ppid,args | grep -E "[r]un_v_deck.sh|[r]un_deck.py" | cut -c1-160; cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/requeue.sh <<'EOF'
+#!/bin/bash
+# wait for the running rcxq:tran part (pid 3016), log its end, then run the rest of the queue in the new order
+cd /home/user/gf180_cm_ip__single2diff2single
+D=macros/gf180mcu_IOPadDiff2Single/verification/cace; LOG=$D/_work/run_v_deck.log
+while kill -0 3016 2>/dev/null; do sleep 15; done
+S=$D/results/rcxq_tran/summary.md
+echo "$(date -u +%FT%TZ) END rcxq:tran (queue runner restarted at 16:05 for the new order; part itself unchanged), rows $(grep -c 'Pass\|Fail\|Error' $S 2>/dev/null): $(grep -c Pass $S 2>/dev/null) pass, $(grep -c Fail $S 2>/dev/null) fail, $(grep -c Error $S 2>/dev/null) error" >> $LOG
+exec bash scripts/l2_output_pad/run_v_deck.sh rcx:acload rcxq:thd schq:tran schq:thd rcxq:enable schq:enable rcx:dc rcx:noise rcx:drive rcx:track rcx:pd design:acload design:dc design:noise design:drive design:track design:pd
+EOF
+nohup bash /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/requeue.sh > /dev/null 2>&1 &
+sleep 1; ps -eo pid,ppid,args | grep -E "[r]equeue|[r]un_deck.py" | cut -c1-120; echo "$(date -u +%FT%TZ) NOTE queue reordered (coordinator 16:04): rcx:acload next after rcxq:tran; ac_load also at 50 pF" >> macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_deck.log
+```
+
+</details>
+
+*[Commit the reorder and 50 pF change; check progress (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/make_v_deck.py scripts/l2_output_pad/run_v_deck.sh scripts/l2_output_pad/v_summary.py macros/gf180mcu_IOPadDiff2Single/verification/cace/gf180mcu_IOPadDiff2Single.yaml && git commit -q -F - <<'EOF'
+V row 3: ac_load also at 50 pF; queue order: rcx ac / ac_load / ac_1nF right after rcxq tran (design review)
+
+Coordinator 4 Dec 16:04 (owner's design review, a question on stability at 10 / 50 pF and 1 nF): make_v_deck.py adds
+cload 5e-11 to ac_load_params (SPEC conditions 10 / 100 / 300 pF, limits unchanged; 6600 cases per view now);
+run_v_deck.sh parts acload (ac, ac_load, ac_1nF) and noise instead of ac, and the order puts rcx:acload second.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; find macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/rcxq_tran -name "*.data" | wc -l; date -u +%T
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called TaskStop.  
+Called Monitor (1 lines of output).]*
+
+While waiting, I'll prepare the load-stability table the coordinator wants: PM, peaking and f3dB per cload and rload, with worst case and spread over the corners.
+
+*[Wrote v_load_table.py (in the cloud container; 1 lines of output).]*
+
+*[Commit the load-table script; check progress (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/v_load_table.py && git commit -q -m "V row 3: v_load_table.py (PM / peaking / f3dB per cload and rload over the corners, for the design-review question)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; find macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/rcxq_tran -name "*.data" | wc -l; date -u +%T
+```
+
+</details>
+
+The queue is reordered, and nothing is cut from the full grid.
+- **Now running:** the transient part on the extracted netlist, 48 of 270 cases done. It should end around 16:30 UTC.
+- **Next:** the load-stability groups (ac, ac_load now including 50 pF, ac_1nF) on the extracted netlist, about 1080 cases. They should end around 17:30, before the 19:00 design review.
+- **Report:** `v_load_table.py` is committed (f77f6191). It will give PM, peaking and f3dB per cload and rload as soon as that part finishes, and I'll send that to the coordinator first.
+
+## Turn 80 — 2026-12-04 17:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (33 lines of output).]*
+
+The owner says to stop the full grid and run a representative subset instead, with load stability first, for the 19:00 review. Stopping all runs now:
+
+*[Stop the full-grid runs and inspect partial data (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+kill 6673 6667 2>/dev/null; pkill -f "scripts/acceptance/run_deck.py" ; pkill -f "cace .*_run_rcxq_tran.yaml"; sleep 2; pkill -f "ngspice"; sleep 1; ps -eo pid,args | grep -E "[r]un_deck|[c]ace |[n]gspice|[r]equeue|[r]un_v_deck" | cut -c1-120; C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; echo "$(date -u +%FT%TZ) STOPPED by the owner's instruction (16:10): full grid replaced by a representative subset; rcxq:tran was running (partial)" >> $C/_work/run_v_deck.log; find $C/_work/rcxq_tran -name "*.data" | wc -l; ls $C/_work/rcxq_tran/runs/*/parameters/tran_params/ | head -5; ls $C/_work/rcxq_tran/runs/*/parameters/tran_params/run_0 2>/dev/null | head
+```
+
+</details>
+
+*[See what a finished partial run holds (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; P=$(ls -d $C/_work/rcxq_tran/runs/*/parameters/tran_params); ls $P | wc -l; ls $P/run_000; cat $P/run_000/*.data 2>/dev/null | head -5; find $P -name "*.data" | head -3; find $P/run_000 -maxdepth 1 -type f | head
+```
+
+</details>
+
+*[Read deck details the subset depends on (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import yaml
+d=yaml.safe_load(open('macros/gf180mcu_IOPadDiff2Single/verification/cace/gf180mcu_IOPadDiff2Single.yaml'))
+P=d['parameters']
+print('tran vars', P['tran_params']['tool']['ngspice'].get('variables'))
+for p in ('ac_1nF_params','ac_load_params','pd_3v3_params','drive_3v3_params','range_params','dc_iref_params'):
+    c=P[p]['conditions']
+    print(p, {k:(v.get('enumerate') or v.get('typical') or v.get('minimum'), v.get('description','')[:70]) for k,v in c.items() if k not in ('corner_mos','corner_r','temp')})
+    print('   spec', {k:({kk:(vv.get('value') if isinstance(vv,dict) else vv) for kk,vv in s.items() if kk in ('minimum','maximum')}) for k,s in P[p]['spec'].items()})
+print('defaults', {k: d['default_conditions'][k].get('typical') for k in ('vdd','cload','rload','v_ref','vicm','vterm','i_ref') if k in d['default_conditions']})
+EOF
+```
+
+</details>
+
+The subset is supposed to use the worst corners the schematic results already show. I'll scan the existing d2s_sys acceptance results for each figure's worst case and its conditions:
+
+*[List the existing acceptance result sets (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results; ls $A; for d in $A/*/; do n=$(ls $d/parameters 2>/dev/null | wc -l); [ $n -gt 0 ] && echo "$(basename $d): $(ls $d/parameters | tr '\n' ' ')"; done 2>/dev/null | head -30; head -3 $A/design_d2ssys/COMMAND.txt 2>/dev/null
+```
+
+</details>
+
+*[Worst corners per figure in existing schematic results (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, os, yaml
+sys.path.insert(0,'scripts/l2_output_pad'); import v_summary as V
+A='macros/gf180mcu_IOPadDiff2Single/verification/acceptance'
+ds=yaml.safe_load(open(f'{A}/gf180mcu_IOPadDiff2Single.yaml'))
+src={g:'design_d2ssys' for g in ds['parameters']}
+src.update({'tran_params':'linc_p2l','thd_params':'linc_p2l','enable_3v3_params':'linc_dly','enable_5v0_params':'linc_dly'})
+KEYS=('corner_mos','corner_r','temp','vdd','cload','rload','vdamp','pdstate','vpad_rel','i_ref','v_ref','fault')
+for g,p in ds['parameters'].items():
+    if g in ('mm_params','fault_params') or g.startswith('track'): continue
+    f=f'{A}/results/{src[g]}/parameters/{g}.md'
+    if not os.path.isfile(f): print(g,'missing'); continue
+    rows=V.table(f)
+    for m,s in p['spec'].items():
+        k=V.SCALE.get(s.get('unit',''),1.0); lo,hi=V.limit(s,'minimum'),V.limit(s,'maximum')
+        have=[(V.num(r.get(m))*k,r) for r in rows if V.num(r.get(m)) is not None]
+        if not have: continue
+        if lo is None and hi is None: continue
+        mg=lambda x: min([x[0]-lo] if lo is not None else [] , default=1e99) if hi is None else min(([x[0]-lo] if lo is not None else [])+[hi-x[0]])
+        w=min(have,key=mg)
+        c=' '.join(f"{kk}={w[1][kk]}" for kk in KEYS if kk in w[1])
+        print(f"{g[:-7]:14s} {m:10s} worst {w[0]:.4g} (lim {lo},{hi}) @ {c}")
+EOF
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 7:40pm (UTC) · out of usage credits
+
+## Turn 81 — 2026-12-04 17:09
+
+**User:**
+
+Try again
+
+**Assistant:**
+
+The worst-case scan worked; picking up where I stopped. Next: write the representative subset into the generator, send the case list to the coordinator, then run load stability first on both views.
+
+*[Locate main() in the deck generator (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def main\|^if __name__" scripts/l2_output_pad/make_v_deck.py; date -u +%T
+```
+
+</details>
+
+*[Edited make_v_deck.py (in the cloud container; 1 lines of output).]*
+
+*[Read main() of the deck generator (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^def main/,$p' scripts/l2_output_pad/make_v_deck.py
+```
+
+</details>
+
+*[Generate the subset deck and its case list (in the cloud container; 54 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/make_v_deck.py'
+t=open(p).read()
+old='''    n = cases(ds)
+    print("cases per view:", sum(n.values()))
+    for k, v in n.items():
+        print(f"  {k}: {v}")
+'''
+new='''    n = cases(ds)
+    print("full grid, cases per view:", sum(n.values()))
+    sub = subset_deck(ds)
+    with open(os.path.join(OUT, NAME + "_subset.yaml"), "w") as f:
+        f.write("# SPDX-FileCopyrightText: 2026 Christoph Maier\\n# SPDX-License-Identifier: Apache-2.0\\n"
+                "# GENERATED by scripts/l2_output_pad/make_v_deck.py: REPRESENTATIVE SUBSET (owner, 4 Dec) of "
+                + NAME + ".yaml. Edit the generator (SUBSET), not this file.\\n")
+        yaml.safe_dump(sub, f, sort_keys=False, allow_unicode=True, width=120)
+    ns = cases(sub)
+    rows = ["| entry | MOS | R | T (C) | conditions | cases | reason |", "| --- | --- | --- | ---: | --- | ---: | --- |"]
+    for (g, cs, conds, why), (k, v) in zip(SUBSET, ns.items()):
+        mos, r, tt = CS[cs]
+        cc = ", ".join(f"{a} {'/'.join(f'{x:g}' if isinstance(x, float) else str(x) for x in b)}" for a, b in conds.items())
+        rows.append(f"| `{k}` | {mos} | {r} | {tt} | {cc} | {v} | {why} |")
+    rows += ["", f"**{sum(ns.values())} cases per view** (the same on schematic and rcx). Not in the subset:"]
+    rows += [f"- `{g}`: {why}" for g, why in NOT_IN_SUBSET.items()]
+    open(os.path.join(OUT, "SUBSET.md"), "w").write(
+        "# Representative subset of the output pad deck (owner, 4 Dec)\\n\\nGenerated by "
+        "`scripts/l2_output_pad/make_v_deck.py` (SUBSET, CS); deck `" + NAME + "_subset.yaml`.\\n\\n"
+        + "\\n".join(rows) + "\\n")
+    print("subset, cases per view:", sum(ns.values()))
+'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 scripts/l2_output_pad/make_v_deck.py && git status --short && cat macros/gf180mcu_IOPadDiff2Single/verification/cace/SUBSET.md | head -50
+```
+
+</details>
+
+62 cases per view, the same on both views, each with its reason. Sending the list to the coordinator as asked, then starting load stability right away:
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Write the subset runner and start it (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > scripts/l2_output_pad/run_v_subset.sh <<'EOF'
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+# Task V row 3, REPRESENTATIVE SUBSET (owner, 4 Dec): run gf180mcu_IOPadDiff2Single_subset.yaml (make_v_deck.py SUBSET)
+# on both views in parts; results in verification/cace/results/<model>_<part>/.
+#   schematic: design (ac, static) + schq (transients);  rcx: rcx (ac, static) + rcxq (transients)
+#     bash scripts/l2_output_pad/run_v_subset.sh [part ...]   parts: sub_ac sub_tr sub_static (default: all, in that order)
+set -u
+export PDK_ROOT=${PDK_ROOT:-/foss/pdks} PDK=${PDK:-gf180mcuD}
+D=macros/gf180mcu_IOPadDiff2Single/verification/cace; DECK=$D/gf180mcu_IOPadDiff2Single_subset.yaml
+LOG=$D/_work/run_v_subset.log; mkdir -p $D/_work
+names() { python3 -c "import yaml,sys; d=yaml.safe_load(open('$DECK')); print(' '.join(k for k in d['parameters'] if k.split('__')[0] in sys.argv[1:]))" "$@"; }
+AC=$(names ac_load_params ac_1nF_params ac_params)
+TR=$(names tran_params thd_params enable_3v3_params enable_5v0_params)
+ST=$(names dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params noise_params drive_3v3_params drive_5v0_params pd_3v3_params pd_5v0_params range_params)
+run() {  # model tag params...
+  local m=$1 t=$2; shift 2
+  echo "$(date -u +%FT%TZ) START $m:$t" >> $LOG
+  python3 scripts/acceptance/run_deck.py $DECK --model $m --tag $t -j 2 -p "$@" > $D/_work/run_${m}_${t}.log 2>&1
+  local S=$D/results/${m}_${t}/summary.md
+  echo "$(date -u +%FT%TZ) END $m:$t rc=$? rows $(grep -c 'Pass\|Fail\|Error' $S 2>/dev/null): $(grep -c Pass $S 2>/dev/null) pass, $(grep -c Fail $S 2>/dev/null) fail, $(grep -c Error $S 2>/dev/null) error" >> $LOG
+}
+for part in ${*:-sub_ac sub_tr sub_static}; do
+  case $part in
+    sub_ac) run rcx sub_ac $AC & run design sub_ac $AC & wait ;;
+    sub_tr) run rcxq sub_tr $TR & run schq sub_tr $TR & wait ;;
+    sub_static) run rcx sub_static $ST & run design sub_static $ST & wait ;;
+  esac
+done
+echo "$(date -u +%FT%TZ) ALL DONE" >> $LOG
+EOF
+nohup bash scripts/l2_output_pad/run_v_subset.sh > /dev/null 2>&1 &
+sleep 4; cat macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log
+```
+
+</details>
+
+*[Called TaskStop (1 lines of output).  
+Called Monitor (1 lines of output).]*
+
+While stability runs: the 62 finished full-grid rcxq tran cases, collected into a table labelled partial:
+
+*[Collect the partial rcxq tran results (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import glob, os, yaml
+C='macros/gf180mcu_IOPadDiff2Single/verification/cace'
+P=glob.glob(f'{C}/_work/rcxq_tran/runs/*/parameters/tran_params')[0]
+V=['SR_rise','SR_fall','Overshoot','ts_rise','ts_fall']; K={'SR_rise':1e-6,'SR_fall':1e-6,'Overshoot':1,'ts_rise':1e6,'ts_fall':1e6}
+U={'SR_rise':'V/us','SR_fall':'V/us','Overshoot':'%','ts_rise':'us','ts_fall':'us'}
+rows=[]
+for d in sorted(glob.glob(f'{P}/run_*')):
+    dat=glob.glob(f'{d}/*.data')
+    if not dat: continue
+    vals=open(dat[0]).read().split()
+    c=yaml.safe_load(open(f'{d}/conditions.yaml'))
+    cc={k:(c[k] if not isinstance(c[k],dict) else c[k].get('value', c[k])) for k in ('corner_mos','corner_r','temp','vdd','cload') if k in c}
+    rows.append((os.path.basename(d), cc, [float(x)*K[v] for x,v in zip(vals,V)]))
+out=['# PARTIAL: tran_params on rcxq (the delivered extraction, Miller caps as cap_nmos_06v0_bq), full grid stopped',
+     '', f'The full-grid run (270 cases) was stopped on the owner\'s instruction (4 Dec ~16:10, representative subset instead); '
+     f'these {len(rows)} cases had finished. Collected from the CACE run directories (conditions.yaml + .data); not a CACE summary. '
+     'Limits (SPEC.md): SR >= 1 V/us, overshoot <= 15 %, settling to 1 % <= 1 us.', '',
+     '| run | corner_mos | corner_r | temp | vdd | cload | ' + ' | '.join(f'{v} ({U[v]})' for v in V) + ' |',
+     '| --- | --- | --- | ---: | ---: | ---: |' + ' ---: |'*len(V)]
+for r,cc,v in rows:
+    out.append(f"| {r} | {cc.get('corner_mos')} | {cc.get('corner_r')} | {cc.get('temp')} | {cc.get('vdd')} | {cc.get('cload')} | " + ' | '.join(f'{x:.4g}' for x in v)+' |')
+lim={'SR_rise':('min',1),'SR_fall':('min',1),'Overshoot':('max',15),'ts_rise':('max',1),'ts_fall':('max',1)}
+out+=['','| measure | min | max | outside the limit |','| --- | ---: | ---: | ---: |']
+for i,v in enumerate(V):
+    xs=[r[2][i] for r in rows]; s,l=lim[v]
+    bad=sum(1 for x in xs if (x<l if s=='min' else x>l))
+    out.append(f'| {v} ({U[v]}) | {min(xs):.4g} | {max(xs):.4g} | {bad} |')
+os.makedirs(f'{C}/results/rcxq_tran_partial',exist_ok=True)
+open(f'{C}/results/rcxq_tran_partial/partial.md','w').write('\n'.join(out)+'\n')
+print('\n'.join(out[-7:])); print(len(rows),'cases;', sorted({(r[1]['corner_mos'],r[1]['corner_r']) for r in rows})[:12])
+EOF
+```
+
+</details>
+
+Partial set: 62 cases, all within limits (SR ≥ 1.34 V/µs, settling ≤ 0.63 µs, overshoot ≤ 0.06 %). Now adapting the load table to read the subset's split entries:
+
+*[Make the load table read subset entries (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/v_load_table.py'
+t=open(p).read()
+old='''    for model in sys.argv[1:]:
+        res = os.path.join(V.RES, f"{model}_acload")
+        rows = collections.defaultdict(list)
+        for g in GROUPS:
+            f = os.path.join(res, "parameters", f"{g}.md")
+            if not os.path.isfile(f):
+                continue
+            for r in V.table(f):'''
+new='''    part = os.environ.get("PART", "acload")      # results/<model>_<part>/ (sub_ac for the representative subset)
+    for model in sys.argv[1:]:
+        res = os.path.join(V.RES, f"{model}_{part}")
+        rows = collections.defaultdict(list)
+        pdir = os.path.join(res, "parameters")
+        files = sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []
+        for fn in files:
+            g = fn[:-3].split("__")[0]
+            if g not in GROUPS:
+                continue
+            f = os.path.join(pdir, fn)
+            for r in V.table(f):'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('''        out = [f"# Stability against the load, model `{model}` (task V row 3)", "",''','''        out = [f"# Stability against the load, model `{model}`, part `{part}` (task V row 3)", "",''')
+t=t.replace('''f"`results/{model}_acload/parameters/` (ac_load_params, ac_1nF_params, ac_params). Each load over "
+               "corner_mos typical ff ss sf fs x corner_r typical ff ss x -40 / 27 / 125 C and the groups' supplies. "''','''f"`results/{model}_{part}/parameters/` (ac_load_params, ac_1nF_params, ac_params). Each load over the "
+               "corners of that part (the subset: SUBSET.md) and the groups' supplies. "''')
+t=t.replace('''            wc = (f"{w[1].replace('_params', '')}: " + ", ".join(''','''            wc = (f"{w[1].replace('_params', '')}: " + ", ".join(''')
+open(p,'w').write(t)
+EOF
+grep -n "w\[1\]\|for g, r in rr\|rows\[(float" scripts/l2_output_pad/v_load_table.py | head
+```
+
+</details>
+
+*[Tag rows with their subset entry; check progress (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/                rows\[(float(cl), float(rl))\].append((g, r))/                rows[(float(cl), float(rl))].append((fn[:-3], r))/' scripts/l2_output_pad/v_load_table.py && grep -n "append((fn" scripts/l2_output_pad/v_load_table.py; cat macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log; for m in rcx design; do find macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/${m}_sub_ac -name "*.data" 2>/dev/null | wc -l; done; date -u +%T
+```
+
+</details>
+
+Fast so far: the schematic has 19 of 34 cases, rcx 4, after 36 s. Committing the subset definition, runner and partial results meanwhile:
+
+*[Commit the subset and partial results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace && git add scripts/l2_output_pad/make_v_deck.py scripts/l2_output_pad/run_v_subset.sh scripts/l2_output_pad/v_load_table.py $C/SUBSET.md $C/gf180mcu_IOPadDiff2Single_subset.yaml $C/results/rcxq_tran_partial && git commit -q -F - <<'EOF'
+V row 3: representative subset (owner 4 Dec): 62 cases per view, the same on schematic and rcx; partial full-grid tran
+
+- Owner, 4 Dec ~16:10: "Hold off on the full deck, choose representative subsets (a few dozen, not 6000+)". The
+  full-grid runs were stopped; of rcxq tran (270 cases) 62 had finished: results/rcxq_tran_partial/partial.md
+  (labelled PARTIAL; all within the limits).
+- make_v_deck.py SUBSET / CS: gf180mcu_IOPadDiff2Single_subset.yaml and SUBSET.md (every case with its reason; the
+  worst corners from the existing schematic results; mixed MOS x R corners ss/ffR and ff/ssR; sf and fs once).
+  Stability first: ac_load 10 / 50 / 100 / 300 pF and 1 nF x (1 kOhm, open) at typical, ss / 125 C / 3.0 V and
+  ss / ff R / 125 C / 3.0 V. Not in the subset: mm, fault, track (schematic results exist).
+- run_v_subset.sh: parts sub_ac, sub_tr, sub_static on both views; v_load_table.py reads the subset entries.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+The subset is running. I'll report the load-stability results to the coordinator as soon as both views finish.
+
+## Turn 82 — 2026-12-04 17:11
+
+**User:**
+
+<task-notification>
+<task-id>b59y1jkm4</task-id>
+<summary>Monitor event: "V subset runs: part start/end lines"</summary>
+<event>2026-12-04T16:11:42Z END design:sub_ac rc=0 rows 54: 54 pass, 0 fail, 0 error</event>
+</task-notification>
+
+**Assistant:**
+
+*[Load table for the schematic subset (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+PART=sub_ac python3 scripts/l2_output_pad/v_load_table.py design | tail -12; ls macros/gf180mcu_IOPadDiff2Single/verification/cace/results/design_sub_ac/parameters/ | head; head -4 macros/gf180mcu_IOPadDiff2Single/verification/cace/results/design_sub_ac/parameters/ac_load_params__W.md | cut -c1-300
+```
+
+</details>
+
+*[Fix the 1 nF binning; rerun the schematic table (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/v_load_table.py'
+t=open(p).read()
+old='''            f = os.path.join(pdir, fn)
+            for r in V.table(f):
+                cl = r.get("cload", dflt.get("cload"))
+                rl = r.get("rload", dflt.get("rload"))'''
+new='''            f = os.path.join(pdir, fn)
+            # a condition with one value is no column of CACE's table: take it from the deck entry, else the default
+            pc = sub.get(fn[:-3], ds["parameters"].get(fn[:-3], {})).get("conditions", {})
+            one = {k: v["enumerate"][0] for k, v in pc.items() if len(v.get("enumerate", [])) == 1}
+            for r in V.table(f):
+                cl = r.get("cload", one.get("cload", dflt.get("cload")))
+                rl = r.get("rload", one.get("rload", dflt.get("rload")))'''
+assert old in t; t=t.replace(old,new)
+old='''    part = os.environ.get("PART", "acload")      # results/<model>_<part>/ (sub_ac for the representative subset)'''
+new='''    part = os.environ.get("PART", "acload")      # results/<model>_<part>/ (sub_ac for the representative subset)
+    sf = os.path.join(V.D, "gf180mcu_IOPadDiff2Single_subset.yaml")
+    sub = yaml.safe_load(open(sf))["parameters"] if os.path.isfile(sf) else {}'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+PART=sub_ac python3 scripts/l2_output_pad/v_load_table.py design | tail -11; cat macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log | tail -2; find macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/rcx_sub_ac -name "*.data" | wc -l
+```
+
+</details>
+
+Still binned wrong: in the ac_1nF entries cload is a `typical` value, not a one-item list. Handling both:
+
+*[Take typical-valued conditions too; rerun (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/v_load_table.py'
+t=open(p).read()
+old='''            one = {k: v["enumerate"][0] for k, v in pc.items() if len(v.get("enumerate", [])) == 1}'''
+new='''            one = {k: (v["enumerate"][0] if len(v.get("enumerate", [])) == 1 else v["typical"]) for k, v in pc.items()
+                   if len(v.get("enumerate", [])) == 1 or ("enumerate" not in v and "typical" in v)}'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+PART=sub_ac python3 scripts/l2_output_pad/v_load_table.py design | tail -11
+```
+
+</details>
+
+*[Progress of the rcx stability part (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace; find $C/_work/rcx_sub_ac -name "*.data" | wc -l; tail -1 $C/_work/run_v_subset.log; date -u +%T
+```
+
+</details>
+
+rcx is at 12 of 34 cases, about 3 more minutes. I'll send the stability report when it ends.
+
+*[Commit the table fix and schematic stability results (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git add scripts/l2_output_pad/v_load_table.py macros/gf180mcu_IOPadDiff2Single/verification/cace/results/design_sub_ac 2>/dev/null; git commit -q -m "V row 3: v_load_table.py takes single-valued conditions from the deck entry (1 nF was binned as 100 pF); schematic sub_ac results
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; git status --short | head -3
+```
+
+</details>
+
+The load-stability part is done on the schematic and still running on the extracted netlist (rcx). Committed and pushed as 82e78b95: the schematic stability results and a fix to the summary table, which had counted the 1 nF cases as 100 pF.
+
+On the schematic, all 34 cases pass their limits (54 measure rows). The worst phase margin at every load is the mixed corner (ss MOS, ff resistors, 125 °C, 3.0 V):
+
+| load | 1 kΩ: worst PM / max peaking | open: worst PM / max peaking |
+|---|---|---|
+| 10 pF | 84° / 0 dB | 80° / 0 dB |
+| 50 pF | 78° / 0 dB | 69° / 0 dB |
+| 100 pF | 70° / 0 dB | 58° / 0.4 dB |
+| 300 pF | 51° / 1.3 dB | 38° / 3.8 dB |
+| 1 nF | 31° / 5.5 dB | 21.5° / 8.5 dB |
+
+- **Up to 300 pF:** within SPEC. The 4 dB peaking limit holds, the worst being 3.76 dB at 300 pF open.
+- **1 nF:** SPEC sets no limits there. The amplifier stays stable but is marginal at the worst corner.
+- **f3dB:** at least 1.25 MHz everywhere.
+
+The extracted-netlist half should finish in about 3 minutes. I'll then send the coordinator both views side by side, ahead of the 19:00 review.
+
+## Turn 83 — 2026-12-04 17:14
+
+**User:**
+
+<task-notification>
+<task-id>b59y1jkm4</task-id>
+<summary>Monitor event: "V subset runs: part start/end lines"</summary>
+<event>2026-12-04T16:14:56Z END rcx:sub_ac rc=0 rows 54: 53 pass, 1 fail, 0 error
+2026-12-04T16:14:56Z START schq:sub_tr
+2026-12-04T16:14:56Z START rcxq:sub_tr</event>
+</task-notification>
+
+**Assistant:**
+
+*[Find the rcx failure and build the rcx load table (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace; grep "Fail" $C/results/rcx_sub_ac/summary.md | cut -c1-300; PART=sub_ac python3 scripts/l2_output_pad/v_load_table.py rcx | tail -11; for e in ac_params__T ac_params__WM ac_params__FM ac_params__FS; do for m in design rcx; do echo "$m $e: $(sed -n 5p $C/results/${m}_sub_ac/parameters/$e.md | cut -c1-200)"; done; done; sed -n 3p $C/results/rcx_sub_ac/parameters/ac_params__T.md
+```
+
+</details>
+
+The rcx stability part has one SPEC failure: peaking 4.04 dB against the 4 dB limit, at 300 pF with an open load. Finding its exact corner, side by side with the schematic:
+
+*[Peaking at 300 pF open per corner, both views (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadDiff2Single/verification/cace; for m in design rcx; do for cs in T W WM; do f=$C/results/${m}_sub_ac/parameters/ac_load_params__$cs.md; python3 - "$f" "$m" "$cs" <<'EOF'
+import sys
+sys.path.insert(0,'scripts/l2_output_pad'); import v_summary as V
+f,m,cs=sys.argv[1:4]
+for r in V.table(f):
+    if float(r['cload'])==3e-10 and float(r['rload'])>1e8:
+        print(f"{m:6s} {cs:3s} 300pF open: Peak {float(r['Peak_dB']):.3f} dB, PM {float(r['PM_eq']):.1f} deg, f3dB {float(r['f3dB'])/1e6:.2f} MHz")
+EOF
+done; done
+```
+
+</details>
+
+*[Commit both views' stability results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+PART=sub_ac python3 scripts/l2_output_pad/v_load_table.py design rcx > /dev/null && git add macros/gf180mcu_IOPadDiff2Single/verification/cace/results/rcx_sub_ac macros/gf180mcu_IOPadDiff2Single/verification/cace/results/design_sub_ac && git commit -q -F - <<'EOF'
+V row 3: subset stability results (sub_ac) on schematic and rcx: one FAIL on rcx (ac_load peaking 4.04 dB)
+
+Representative subset (owner 4 Dec), ac_load 10 / 50 / 100 / 300 pF and ac_1nF 1 nF x (1 kOhm, open) at T (tt / 27 /
+3.3 V), W (ss / 125 / 3.0 V), WM (ss / ff R / 125 / 3.0 V), and ac_params at T, WM, FM, FS.
+- schematic (design): 54 rows pass. Worst PM per load at WM; 300 pF open: peaking 3.76 dB, PM 37.8 deg.
+- rcx (the delivered extraction): 53 pass, 1 FAIL: ac_load Peak_dB 4.041 dB > 4 dB at WM, 300 pF, open load (PM
+  36.6 deg); the schematic gives 3.763 dB for the same case. 1 nF (no SPEC limit): PM 20.8 deg, peaking 8.84 dB
+  (rcx, WM, open). Tables: results/<model>_sub_ac/LOAD_TABLE.md.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Wrote v_subset_summary.py (in the cloud container; 1 lines of output).]*
+
+*[Test the subset summary on the parts done so far (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_output_pad/v_subset_summary.py 2>&1 | tail -5; tail -3 macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log
+```
+
+</details>
+
+*[README subset statement; commit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/gf180mcu_IOPadDiff2Single/verification/cace/README.md'
+t=open(p).read()
+old='''## DUT per view'''
+new='''## What was run: a REPRESENTATIVE SUBSET (owner, 4 Dec)
+
+Owner, 4 Dec ~16:10 UTC: "Hold off on the full deck, choose representative subsets (a few dozen, not 6000+)". The deck
+above defines the full grid (6600 cases per view); it was NOT run in full. What ran:
+
+- **`gf180mcu_IOPadDiff2Single_subset.yaml`: 62 cases per view, the same cases on schematic and rcx**, one entry per
+  `<group>__<corner set>`; every case with its reason in `SUBSET.md` (generated by `make_v_deck.py`, SUBSET / CS).
+  Selection: typical at the nominal supply; for each figure the worst corners the existing schematic results show
+  (acceptance results `design_d2ssys`, `linc_p2l`, `linc_dly`); mixed MOS x R corners ss / ff R and ff / ss R (the point
+  of the joint-corner gap); sf and fs once. Load stability (the design-review question) first: ac_load 10 / 50 / 100 /
+  300 pF and 1 nF, 1 kOhm and open, at typical, ss / 125 C / 3.0 V and ss / ff R / 125 C / 3.0 V.
+- Not in the subset: `mm_params` (Monte Carlo), `fault_params` (report only), `track_*` (comparison, report only);
+  schematic results of these exist on the acceptance deck.
+- Full-grid results that exist: `results/rcxq_tran_partial/partial.md`, 62 of the 270 tran cases on rcxq, finished
+  before the stop (labelled PARTIAL, all within the limits). Nothing else of the full grid ran.
+- Results: `results/SUBSET_RESULTS.md` (every case, schematic vs rcx, verdict), `results/<model>_<part>/` (CACE summary,
+  per-case tables, command; parts `sub_ac`, `sub_tr`, `sub_static`), load tables `results/{design,rcx}_sub_ac/LOAD_TABLE.md`.
+- Run: `bash scripts/l2_output_pad/run_v_subset.sh`, then `python3 scripts/l2_output_pad/v_subset_summary.py`.
+
+## DUT per view'''
+assert old in t; t=t.replace(old,new,1); open(p,'w').write(t)
+EOF
+git add scripts/l2_output_pad/v_subset_summary.py macros/gf180mcu_IOPadDiff2Single/verification/cace/README.md macros/gf180mcu_IOPadDiff2Single/verification/cace/results/schq_sub_tr 2>/dev/null; git commit -q -m "V row 3: README states the representative subset (owner 4 Dec) and the partial full-grid results; v_subset_summary.py
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+The README now records that only the representative subset ran (owner, 4 Dec), with every case and its reason, and which full-grid results exist (06b1b6d7). The transient part on the extracted netlist and then the static part are still running; I'll send one combined report when both finish.
+
+*[See what is untracked (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; tail -3 macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log
+```
+
+</details>
+
+*[Commit the interim subset results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_output_pad/v_subset_summary.py > /dev/null && git add macros/gf180mcu_IOPadDiff2Single/verification/cace/results/SUBSET_RESULTS.md && git commit -q -m "V row 3: SUBSET_RESULTS.md, interim (sub_ac both views, sub_tr schematic; rcxq sub_tr and sub_static running)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; git status --short | head -2
+```
+
+</details>
+
+I committed and pushed the untracked results file (f78b1c97), and the tree is clean now. That file is an interim snapshot of the subset results so far.
+
+- **Load stability, both views:** done. There is one fail, on the extracted netlist: peaking is 4.04 dB against the 4 dB limit at 300 pF with an open load. It happens at the worst corner, ss MOS with ff resistors, 125 °C, 3.0 V. The schematic gives 3.76 dB for the same case.
+- **Transients on the schematic:** done, and all pass.
+- **Still running:** transients on the extracted netlist, then the static checks on both views.
+
+When the static checks finish I'll regenerate that file and send the coordinator one final report.
+
+## Turn 84 — 2026-12-04 17:17
+
+**User:**
+
+<task-notification>
+<task-id>b59y1jkm4</task-id>
+<summary>Monitor event: "V subset runs: part start/end lines"</summary>
+<event>2026-12-04T16:17:57Z END rcxq:sub_tr rc=0 rows 43: 43 pass, 0 fail, 0 error
+2026-12-04T16:17:57Z START design:sub_static
+2026-12-04T16:17:57Z START rcx:sub_static</event>
+</task-notification>
+
+**Assistant:**
+
+The transient subset on the extracted netlist (rcxq) passed all 43 rows. Static parts are running, about 3 minutes.
+
+*[Commit the rcxq transient results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; python3 scripts/l2_output_pad/v_subset_summary.py > /dev/null; git add macros/gf180mcu_IOPadDiff2Single/verification/cace/results && git commit -q -m "V row 3: rcxq sub_tr results (43 rows pass); SUBSET_RESULTS.md interim (sub_static running)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; git status --short | head -2
+```
+
+</details>
+
+I committed and pushed the untracked transient results from the extracted netlist (908feea2), so the tree is clean again. All 43 of those rows pass.
+
+The static checks are still running on both views and should finish in about 3 minutes. I'll then regenerate the results summary and send the coordinator the final report.
+
+## Turn 85 — 2026-12-04 17:19
+
+**User:**
+
+<task-notification>
+<task-id>b59y1jkm4</task-id>
+<summary>Monitor event: "V subset runs: part start/end lines"</summary>
+<event>2026-12-04T16:19:00Z END design:sub_static rc=0 rows 68: 68 pass, 0 fail, 0 error</event>
+</task-notification>
+
+**Assistant:**
+
+The schematic static part passed all 68 rows. The rcx static part is still running.
+
+*[Commit the schematic static results (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -4; git add macros/gf180mcu_IOPadDiff2Single/verification/cace/results && git commit -q -m "V row 3: design sub_static results (68 rows pass)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; tail -1 macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log
+```
+
+</details>
+
+Committed and pushed the schematic static results (da9994e8): all 68 rows pass, and the tree is clean.
+
+The extracted-netlist (rcx) static part is still running. When it finishes I'll regenerate the per-case summary and send the coordinator the final report.
+
+## Turn 86 — 2026-12-04 17:19
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Mark the owner-accepted deviation in the summary (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/v_subset_summary.py'
+t=open(p).read()
+old='''SWEPT = ("cload", "rload", "pdstate", "vpad_rel")'''
+new='''SWEPT = ("cload", "rload", "pdstate", "vpad_rel")
+# known deviations accepted by the owner (the limit stays): (entry, measure) -> note
+KNOWN = {("ac_load_params__WM", "Peak_dB"): "known deviation, owner 4 Dec (LIMIT_CHANGES.md, migration 5e742513)"}'''
+assert old in t; t=t.replace(old,new)
+old='''                        verdict.append(f"{view} FAIL")
+                        fails.append(f"{e} ({case}) {meas} = {x:.4g} {s.get('unit', '')} on {view} (limit {lim})")'''
+new='''                        kn = KNOWN.get((e, meas))
+                        verdict.append(f"{view} FAIL" + (f" ({kn})" if kn else ""))
+                        fails.append(f"{e} ({case}) {meas} = {x:.4g} {s.get('unit', '')} on {view} (limit {lim})"
+                                     + (f": FAIL, {kn}" if kn else ""))'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+tail -1 macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log
+```
+
+</details>
+
+The summary now tags the 300 pF peaking row as a FAIL plus "known deviation, owner 4 Dec"; the 4 dB limit is unchanged. The extracted-netlist static part is the last one still running. When it finishes I'll regenerate the per-case results, write the SUMMARY section and send the coordinator the final report.
+
+*[Commit the known-deviation marking (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -4; git add -A scripts/l2_output_pad/v_subset_summary.py macros/gf180mcu_IOPadDiff2Single/verification/cace/results && git commit -q -m "V row 3: v_subset_summary marks the 300 pF peaking FAIL as a known deviation (owner 4 Dec, limit unchanged)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; git status --short | head -2; tail -1 macros/gf180mcu_IOPadDiff2Single/verification/cace/_work/run_v_subset.log
+```
+
+</details>
+
+I committed and pushed the change that marks the 300 pF peaking result as FAIL (known deviation, accepted by the owner on 4 Dec) in the subset summary (2690c5c8); the tree is clean.
+
+Only the static part on the extracted netlist (rcx) is still running. When it finishes I'll regenerate the per-case results, write the SUMMARY section and send the coordinator the final report.
+
+## Turn 87 — 2026-12-04 17:19
+
+**User:**
+
+<task-notification>
+<task-id>b59y1jkm4</task-id>
+<summary>Monitor event: "V subset runs: part start/end lines"</summary>
+<event>2026-12-04T16:19:43Z END rcx:sub_static rc=0 rows 68: 68 pass, 0 fail, 0 error
+2026-12-04T16:19:43Z ALL DONE</event>
+</task-notification>
+
+**Assistant:**
+
+All parts are done. The static part on rcx passed all 68 rows. Generating the final per-case results and pulling the key numbers for the report:
+
+*[Final subset summary and key numbers (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_output_pad/v_subset_summary.py; R=macros/gf180mcu_IOPadDiff2Single/verification/cace/results/SUBSET_RESULTS.md; grep -E "tran_params|thd_params|enable_" $R | grep -E "SR_|Overshoot|ts_|THD|t_on|Glitch" | awk -F'|' '{printf "%-24s %-11s sch %-10s rcx %-10s %s\n", $2, $4, $7, $8, $9}' | sed 's/`//g'; grep -E "drive_5v0_params__F.*Vout_min|ac_params__FM.*Zout_1k|dc_5v0_params__SF.*IqP|dc_3v0_params__C.*IqP|dc_3v3_params__FM.*(Vos_out|INL|Gain)|noise_params__C.*En_1k|pd_5v0.*Ipad|drive_3v3_params__C.*Vout_min|dc_iref.*IqP" $R | awk -F'|' '{printf "%-24s %-30s %-10s sch %-10s rcx %-10s %s\n", $2, $3, $4, $7, $8, $9}' | sed 's/`//g'
+```
+
+</details>
+
+*[Write the SUMMARY section and commit the final results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l2-output-pad/SUMMARY.md <<'EOF'
+
+## Task V: verification gaps of the output pad as delivered (4 Dec)
+
+Brief: `docs/launch/V_gaps_TASK.md` on `migration` @ bbf79174, row 3. Layout = the delivered package
+`tatzelbrumm/gf180_cm_slot16` `main` @ `914eea3` (the same bytes as `handoff/gf180_cm_slot16/` on `migration`): pad
+part `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` (md5 `220df963…`), `d2s_slot` cut from
+`final/gds/slot_16.gds` (md5 `05e0f3ab…`). Deck: `macros/gf180mcu_IOPadDiff2Single/verification/cace/` (README).
+
+**Representative subset, owner 4 Dec** ("Hold off on the full deck, choose representative subsets (a few dozen, not
+6000+)"): 62 cases per view, the same on schematic and rcx, each with its reason in `verification/cace/SUBSET.md`.
+The full-grid deck (6600 cases per view) is defined but was not run; of it only 62 of 270 rcxq tran cases exist
+(`results/rcxq_tran_partial/`, PARTIAL, all within the limits).
+
+**The transient numbers (tran, thd, enable) rest on the views `schq` / `rcxq`**: the Miller caps CMA / CMB as
+`cap_nmos_06v0_bq`, the PDK's `cap_nmos_06v0_b` written as its charge (same C(V), constants, corner factor). ngspice 47
+stalls on the PDK's capacitance-expression form in transients. Evidence: `results/qcap_check/` (small-signal C
+identical at -3 .. +6 V, moscap typical / ss / ff; a driven ramp within 0.083 %). Model for other decks:
+`verification/cace/models/cap_nmos_06v0_bq.spice`.
+
+| row | gap | view | cases | result | worst case (conditions) | where |
+| --- | --- | --- | ---: | --- | --- | --- |
+| 3 | extracted netlist of the delivered pad part + `d2s_slot` | rcx | - | done: full RC (sak-pex.sh -m 3) and C-coupled; joined as `d2s_sys`; the delivered bytes LVS-match the sheets; op point matches the schematic (pad 1.7502 / 1.7500 V). DVSS and VSS are one net in the full-RC netlist (Magic's resistance mode ignores ISOSUB; no deck measure affected) | - | `netlist/rcx/` (MANIFEST, CHECKS); `scripts/l2_output_pad/rcx_delivered.py` |
+| 3 | load stability (ac_load 10 / 50 / 100 / 300 pF, ac_1nF 1 nF; 1 kOhm and open) | schematic | 30 | pass | 300 pF open: peaking 3.76 dB, PM 37.8 deg (ss / ff R / 125 C / 3.0 V); 1 nF open: PM 21.5 deg, peaking 8.54 dB (no SPEC limit) | `results/design_sub_ac/LOAD_TABLE.md` |
+| 3 | load stability | rcx | 30 | **1 FAIL (known deviation, owner 4 Dec)** | ac_load Peak_dB 4.041 dB > 4 dB at 300 pF open, ss / ff R / 125 C / 3.0 V (PM 36.6 deg); limit unchanged, `LIMIT_CHANGES.md` (migration 5e742513). 1 nF open: PM 20.8 deg, 8.84 dB | `results/rcx_sub_ac/LOAD_TABLE.md` |
+| 3 | ac_params (PM, PSRR, CMRR, Zout) | schematic / rcx | 4 / 4 | pass / pass | Zout_1k 9.51 / 9.71 Ohm (limit 10) at ff / ss R / 125 C / 5.5 V; PM_eq 70.4 / 70.3 deg at ss / ff R / 125 C / 3.0 V | `results/{design,rcx}_sub_ac/` |
+| 3 | transient: slew, overshoot, settling (real Miller caps) | schematic / rcx | 5 / 5 | pass / pass | SR 1.739 / 1.575 V/us (ss / 27->-40 C / 3.0 V, 10 pF); ts_rise 0.800 / 0.877 us (ss / 125 C / 3.0 V, 300 pF); overshoot 0.14 % | `results/{schq,rcxq}_sub_tr/` |
+| 3 | THD (1.5 V, 10 kHz, 1 kOhm and 100 pF) | schematic / rcx | 3 / 3 | pass / pass | -56.3 / -56.2 dB (ff / ss R / 125 C / 5.0 V; limit -35 dB) | same |
+| 3 | enable (real Miller caps) | schematic / rcx | 3 / 3 | pass / pass | t_on 1.35 / 1.66 us (ff / 125 C / 5.5 V); glitch_min -181 / -205 mV (ss / -40 C / 3.0 V, the case that stalled with the PDK caps) | same |
+| 3 | rest of the pad deck: dc, iref, noise, drive, pd, range | schematic / rcx | 17 / 17 | pass / pass | drive_5v0 Vout_min 1.350 / 1.353 V (limit 1.364) at ff / 125 C; IqP 135.7 .. 251.3 uA; pad leakage 19.5 nA (ff / 125 C / 5.5 V) | `results/{design,rcx}_sub_static/` |
+
+Not in the subset: `mm_params`, `fault_params`, `track_*` (schematic results on the acceptance deck). Every case,
+schematic vs rcx: `verification/cace/results/SUBSET_RESULTS.md` (492 measure values, 1 outside the limits).
+Rerun: `bash scripts/l2_output_pad/run_v_subset.sh` then `python3 scripts/l2_output_pad/v_subset_summary.py`.
+EOF
+git add -A docs/migration/l2-output-pad/SUMMARY.md macros/gf180mcu_IOPadDiff2Single/verification/cace/results && git commit -q -F - <<'EOF'
+V row 3: representative subset complete on both views; SUMMARY section (task V)
+
+62 cases per view (owner 4 Dec), the same on schematic and rcx: 492 measure values, 1 outside the limits: ac_load
+Peak_dB 4.041 dB > 4 dB on rcx at 300 pF open, ss / ff R / 125 C / 3.0 V (schematic 3.763 dB): FAIL, known deviation
+(owner 4 Dec, LIMIT_CHANGES.md on migration 5e742513). Transients (real Miller caps, charge form): all pass on both
+views. Results: verification/cace/results/SUBSET_RESULTS.md, <model>_sub_{ac,tr,static}/, LOAD_TABLE.md.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; git status --short | head -3
+```
+
+</details>
+
+One sloppy cell in that table: the slew row says "27->-40 C". Corner C is ss / tt R / −40 °C / 3.0 V. Fixing it:
+
+*[Fix the slew corner text and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's|SR 1.739 / 1.575 V/us (ss / 27->-40 C / 3.0 V, 10 pF)|SR 1.739 / 1.575 V/us (ss / tt R / -40 C / 3.0 V, 10 pF)|' docs/migration/l2-output-pad/SUMMARY.md && grep -c "ss / tt R / -40 C / 3.0 V, 10 pF" docs/migration/l2-output-pad/SUMMARY.md && git commit -q -am "V row 3: SUMMARY: corner of the slew worst case written out (ss / tt R / -40 C / 3.0 V)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 22 to completed.]*
+
+Last step: the running log and the chat log on sudel_buecher, with model identifiers redacted as before:
+
+*[Update RUNLOG and export the redacted chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/results; cp $R/SUBSET_RESULTS.md $L/v_row3_subset_results.md; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-04 15:45-16:30: task V row 3 (output pad as delivered)
+
+- Brief `docs/launch/V_gaps_TASK.md` (migration bbf79174). Merged migration (fast-forward).
+- Extraction from the delivered package (gf180_cm_slot16 @ 914eea3, md5s checked; identical to handoff/ on
+  migration): pad part and d2s_slot cut from slot_16.gds; sak-pex.sh -m 3 (full RC) and -m 2. The delivered bytes
+  LVS-match the sheets (pad, d2s_slot, d2s_sys); geometry XOR-identical to 7d37b47f (pad view: pin labels differ).
+  Committed f5b220c5, note to the coordinator (g1-test-decks, g1-pad-devices).
+- Found: Magic's resistance mode merges DVSS and VSS (ignores ISOSUB; bisected); no deck measure affected; C-coupled
+  variant added (30ef956f).
+- Miller caps in transients: ngspice 47 stalls on the PDK's capacitance-expression cap_nmos_06v0_b; written as its
+  charge (C element, Q=...) as cap_nmos_06v0_bq (a second .subckt of the same name is ignored by ngspice). Equivalence
+  qcap_check: small-signal C identical, ramp within 0.083 %. Accepted by the coordinator; standalone model file.
+- Full-grid deck (make_v_deck.py, 6600 cases per view) started, then stopped on the owner's instruction (16:10): a
+  representative subset instead. 62 of 270 rcxq tran cases had finished (PARTIAL, committed). Subset: 62 cases per view,
+  the same on both views (SUBSET.md); load stability first for the 19:00 design review.
+- Results: 492 values, 1 outside: ac_load peaking 4.041 dB > 4 dB on rcx (300 pF open, ss / ff R / 125 C / 3.0 V;
+  schematic 3.763 dB); the owner accepted it as a known deviation (limit unchanged, LIMIT_CHANGES.md migration
+  5e742513). Transients all pass on both views. Owner's provenance question on LU.7 wells 50 / 58: our own tail wells of
+  d2s_units4 (pmos_arrays.unit_array), no ESD copy. Final commit 3c8f6457, reported.
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl $S/out.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; python3 - $S/out.md <<'EOF'
+import re, sys
+p = sys.argv[1]; t = open(p).read()
+for a, b in [(r"Claude [model redacted]\.5", "Claude [model redacted]"), (r"[model redacted]", "[model redacted]"), (r"[model redacted]", "[model redacted]"),
+             (r"[model redacted]", "[model redacted]"), (r"[model name redacted]\|[model name redacted]\|[model name redacted]\|[model name redacted]", "[model names redacted]"), (r"[model redacted]\.5", "[model redacted]")]:
+    t = re.sub(a, b, t)
+open(p, "w").write(t)
+left = [m.group(0) for m in re.finditer(r".{0,30}(?i:[model names redacted]).{0,30}", t) if not re.search(r"_[model name redacted]_(migration|classab|reference)", m.group(0))]
+print("model identifiers left:", left[:5])
+EOF
+cp $S/out.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (task V row 3: delivered extraction, charge-form Miller caps, representative subset, results), chat log export (model identifiers redacted)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4 5; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); }; done 2>&1 | tail -1; git log --oneline -1
 ```
 
 </details>

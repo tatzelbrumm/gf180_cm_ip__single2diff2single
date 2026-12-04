@@ -334,3 +334,36 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   the gzip header differed; XOR + labels identical. gdsio.write_gds (no GDS timestamps, gzip mtime 0, no name) in
   build_pad / build_d2s_slot / cells; layouts and ten split cells rewritten once (geometry identical); a second clean
   rebuild reproduces every file byte for byte. 7d37b47f.
+
+## 2026-12-03 16:15 - 2026-12-04 15:10: acceptance, stand-by, log export
+
+- Coordinator: 087b23cf accepted and merged into migration (4d4a3708, record 5a268019); its clean check_split.sh
+  run reproduced every line. Asked for the deterministic writer as a separate commit with per-file proof: sent the
+  table for 7d37b47f against 087b23cf (12 GDS files: XOR 0 per layer, labels same, only the BGNLIB / BGNSTR date
+  records and the gzip header differ).
+- 4 Dec: 7d37b47f accepted and merged into migration (14768991, record c6f787c3); the coordinator's clean rebuild in
+  a detached worktree left git status empty (all 12 files byte-identical). Nothing open; stand-by.
+- 4 Dec 15:09, owner's request via the coordinator: chat log re-exported through now with export_chatlog.py (header
+  names no model; model identifiers in the text redacted: 84 commit attribution lines, one export command, two
+  search commands; no personal address in it; the reasoning trace is excluded by the exporter), README entry
+  updated, this log appended.
+
+## 2026-12-04 15:45-16:30: task V row 3 (output pad as delivered)
+
+- Brief `docs/launch/V_gaps_TASK.md` (migration bbf79174). Merged migration (fast-forward).
+- Extraction from the delivered package (gf180_cm_slot16 @ 914eea3, md5s checked; identical to handoff/ on
+  migration): pad part and d2s_slot cut from slot_16.gds; sak-pex.sh -m 3 (full RC) and -m 2. The delivered bytes
+  LVS-match the sheets (pad, d2s_slot, d2s_sys); geometry XOR-identical to 7d37b47f (pad view: pin labels differ).
+  Committed f5b220c5, note to the coordinator (g1-test-decks, g1-pad-devices).
+- Found: Magic's resistance mode merges DVSS and VSS (ignores ISOSUB; bisected); no deck measure affected; C-coupled
+  variant added (30ef956f).
+- Miller caps in transients: ngspice 47 stalls on the PDK's capacitance-expression cap_nmos_06v0_b; written as its
+  charge (C element, Q=...) as cap_nmos_06v0_bq (a second .subckt of the same name is ignored by ngspice). Equivalence
+  qcap_check: small-signal C identical, ramp within 0.083 %. Accepted by the coordinator; standalone model file.
+- Full-grid deck (make_v_deck.py, 6600 cases per view) started, then stopped on the owner's instruction (16:10): a
+  representative subset instead. 62 of 270 rcxq tran cases had finished (PARTIAL, committed). Subset: 62 cases per view,
+  the same on both views (SUBSET.md); load stability first for the 19:00 design review.
+- Results: 492 values, 1 outside: ac_load peaking 4.041 dB > 4 dB on rcx (300 pF open, ss / ff R / 125 C / 3.0 V;
+  schematic 3.763 dB); the owner accepted it as a known deviation (limit unchanged, LIMIT_CHANGES.md migration
+  5e742513). Transients all pass on both views. Owner's provenance question on LU.7 wells 50 / 58: our own tail wells of
+  d2s_units4 (pmos_arrays.unit_array), no ESD copy. Final commit 3c8f6457, reported.

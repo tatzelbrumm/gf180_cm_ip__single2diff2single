@@ -290,3 +290,27 @@ Lesson: a checker that reports a count must also say what it could not read; max
 claude/g2-slot 6553b4a1.
 Lessons: a chained background job outlives a hold unless the chain itself checks; a solver option (KLU) can turn a
 2-hour bench into a lost run, so time one deck at a few stop times before launching all of them.
+
+### 2026-12-03 ~17:30 to 2026-12-04 — accepted, merged, export
+- claude/g2-slot 6553b4a1 accepted and merged into migration (64d82d26): the coordinator's reruns reproduced
+  check_slot_split_d2s, check_d2s_sheet, slot_modes, crit3 and devv, and tb_sheets within 4 uV / 0.03 %.
+- migration merged back into claude/g2-slot (fast forward, 984115a7). No further work assigned since.
+- The kpm junction-area note for g2-input-pad is held by the coordinator for later.
+- 2026-12-04 (owner's request through the coordinator): chat log re-exported through now (87 turns), header without a
+  model name, the owner's e-mail address and model identifiers redacted, including the split string pieces that earlier
+  redaction commands had used to build the address; README entry updated.
+
+## 2026-12-04 (afternoon) — task V row 6: CACE deck slot_16
+
+- Brief `docs/launch/V_gaps_TASK.md` (migration bbf79174). First design: full grid (about 3200 transient cases). Smoke
+  test of 5 cases: the transient stalls at 20-25 us ("timestep too small", bpad#branch / vd3#branch; cap_nmos_06v0_b).
+  Generator bug found on the way: pin offsets of the input pad part typed already mirrored (vbp on the pad net);
+  fixed by reading the offsets from the .sym files; pin-by-pin connection check added.
+- Switched to a DC operating point: equals the slot_modes transient at typical within 0.1 mV / 0.07 uA, 2 s per case.
+- Owner (16:10 UTC, via coordinator): representative subset, a few dozen cases. Sent the subset (39 cases) before running.
+  Owner limit split for en_ctrl (240 nA / 2 uA by vdd_3v3 vs vdd_5v0) applied in mode 6.
+- Render of the sheet showed the bus drives sitting on their resistors after a pitch change; the connection check
+  only covered x1/XP0/XP1. Extended it to all 26 sources / resistors (negative test FAILs on the old layout); fixed.
+- CACE unit scaling: data must be SI (CACE scales to the display unit); first run had doubled scaling (false fails).
+- Results: schematic 39/39 pass (51 s), rcx (l2-slot 1cb9d2af) 39/39 pass (2 min 29 s); clean-worktree rerun of e37ccae3
+  reproduces both exactly. Commit e37ccae3 on claude/g2-slot.

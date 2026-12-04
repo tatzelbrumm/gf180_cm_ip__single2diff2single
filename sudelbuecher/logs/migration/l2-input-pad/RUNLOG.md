@@ -272,3 +272,56 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - results/sysbodytie_mc/COMMAND.txt, results/sysbodytie_typ17/COMMAND.txt: rerun command now --model design, with a
   one-line note; SPLIT_DECK.md: Reference paragraph, sections 2 and 3. split_deck_*_vs_sysbodytie.md name no command:
   unchanged. Result files and folder names kept. Pushed af1b6e48, reported. Standing by.
+
+## 2026-12-03 11:19 UTC - 2026-12-04 15:20 UTC: merges, offset note, standby, export
+
+- 11:19: coordinator merged af1b6e48 (rerun commands to --model design) into migration as ab80396f.
+- 11:39: owner decided "tolerate the offset for now"; the MC input-offset row (-20.539 mV vs +-20 mV, results/pexsplit/,
+  results/pexsplit_mc/) is a known deviation. One line under SPLIT_DECK.md's MC table pointing to
+  docs/migration/coordinator/LIMIT_CHANGES.md (aa4f2061, checked on origin/migration); limit and deck unchanged.
+  Pushed 42fefc66; coordinator merged it as 0eb59b52 (doc only, no rerun). Standby, nothing open.
+- 4 Dec 15:09: owner's request (via the coordinator): export running log and chat log through now. Chat log re-exported
+  with export_chatlog.py (whole session, 53 turns); header names no model, model identifiers replaced by [model]
+  (18 command arguments, 67 commit trailers), no personal address found; README entry updated.
+
+## 2026-12-04 15:44 UTC -: task V rows 1 and 2 (coordinator 15:43; brief docs/launch/V_gaps_TASK.md @ bbf79174)
+
+- Merged migration bbf79174. Package gf180_cm_slot16 914eea3 cloned read-only; its pad and slot files are byte-identical
+  to handoff/gf180_cm_slot16 on migration (pad gds.gz md5 b9f5a964, uncompressed fb252b74; slot_16.gds 05e0f3ab).
+- rcx_magic.sh (CACE 2.11's rcx steps in Magic + extract unique notopports): pad part 2256 R / 781 C; s2d_slot cut out
+  of slot_16.gds (cut_cell.py; Magic cannot rename a cell that has a parent) 717 R / 546 C. LVS of both delivered
+  layouts vs the migration schematic: match uniquely (pad 48 devices, also NOTOPPORTS=0; s2d_slot 51; XOR 0 vs e28c3c62).
+  Joined model split_rcx_model.py (wiring estimated 20 / 1 fF). Smoke run at typical: BW 2.066 MHz, PM 89.0 / 74.9 deg.
+  Committed 69c410c5, note sent to the coordinator.
+- Deck: verification/cace/gen_cace_deck.py writes gf180mcu_IOPadSingle2Diff.yaml from the acceptance deck with full
+  joint corners (5665 cases per view, was 1327); the October proof-of-concept deck renamed to *_input_poc.yaml.
+- 15:55: coordinator relayed l2-output-pad's finding (Magic's R extraction joins DVSS / VSS): the same in my pad rcx
+  (65 resistors VSS.n<k> - DVSS, 0.014 .. 0.16 Ohm). C-only pad variant pexc_pad (7eb2bd88), passed to g1-pad-devices.
+  Only the PSRR-DVSS rows drive DVSS alone; rcxpadc model for them.
+- 16:06: owner via coordinator: "Hold off on the full deck, choose representative subsets (a few dozen, not 6000+)".
+  Full-grid probe stopped (0 of 270 rcx transients finished in 16 min). Subset: 41 cases per view, one CACE block per
+  case, worst corners from g1's schematic run (results/design, eec84be4), mixed ss/ff and ff/ss, sf / fs once,
+  settling / enable by expectation. Sent to the coordinator, who agreed.
+- The rcx stall is cap_nmos_06v0 (PDK capacitance form): the charge form cap_nmos_06v0_q (as l2-output-pad's _bq)
+  runs an rcx enable case in 17 s (PDK form: no end in 40 min; schematic S30 aborts at 0.30 ns, S27 no end in 30 min).
+  qcap_check: small-signal C identical at 75 points, ramp charge identical. Used in the 6 transient cases, both views.
+- Results (run_subset.sh, all steps 16:17-16:21 except the evidence step): schematic 41 cases 233 / 2 fail (INL
+  4.31 mV ss/ss/-40/3.0, 2.12 mV ss/ff/-40/3.0, as g1's run); rcx 41 cases 228 / 7 fail (the same INL rows; output CM
+  error 5 of 10 DC rows, worst 57.5 mV sf/ss/-40/5.5). rcxpadc AC: PSRR DVSS within 0.3 dB of rcx, min 107.2 dB.
+  Settling <= 438 ns, enable <= 1.27 us (rcx).
+- rcx CM error cause [V]: s2d_slot's vdd routing (55 uA through about 62 Ohm of router-width Metal2, 3.42 mV less
+  drive on the output loads, about +29 mV CM). Slot C-only: -2.46 mV; only the slot's vdd resistors shorted: -2.22 mV
+  (short_nets.py). Reported as a failure; no change made (a wider vdd route would be a proposal).
+- Commits on claude/l2-input-pad: 69c410c5 (netlists), ed765ec5, 7eb2bd88, c777f455, cab57c64, 8ccf3ff0, ea797ae4,
+  4df0fa67, c9186524, 4e119472, eec6e79d.
+- 16:53 follow-up (coordinator): the 10 DC cases with l2-slot's whole delivered slot_16 rcx (1cb9d2af) + my pad-part
+  rcx (model rcx16, slot16_rcx_model.py): output CM error 41.5 .. 89.0 mV, all 10 fail (s2d_slot rcx alone 17.3 ..
+  57.5 mV). Loads' sources 5.8 mV below DVDD at S01 (3.4 mV before). Commits 696af646, 84b31bf3; reported.
+- 16:57 estimate (coordinator): what-ifs with vdd wiring at 1 mOhm (whatif_vdd.py, 10 DC cases): s2d_slot vdd share
+  27 .. 48 mV, slot-level vdd_5v0 share 3 .. 45 mV per case; both ideal (simulated): -12.0 .. +10.0 mV; vss no part;
+  no switch in the path. Neither part alone suffices. Options and hours sent (d4c9313f; a correction of the share
+  ranges sent right after).
+- 18:01 (coordinator): owner, about 18:20 UTC: output CM error "accept for now, on the To-do list if design review
+  passes"; known deviation; widening both vdd_5v0 routes = item 1 of docs/migration/coordinator/TODO.md (a6e8cfc1).
+  Not started. No pushes to claude/l2-input-pad until the coordinator has rerun and merged 696af646 / 84b31bf3 /
+  d4c9313f (branch clean at d4c9313f). Standby.

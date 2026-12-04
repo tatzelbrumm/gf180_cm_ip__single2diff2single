@@ -102,3 +102,23 @@ Tool logs of every cell: `tool_logs/<cell>/` (Magic DRC, extraction, netgen, KLa
   Count search over R1A, R1B, R0, RVCM (RC excluded from the fit): 5.86 um unit 0.36 % worst but 134 stripes; chose
   7.90 um: 32 / 29 / 3 / 9 / 27 stripes, 100 in all, worst 0.81 % (RVCM), RC -3.4 %. `bg_res` 112.00 x 18.08 um,
   `rvcm` 47.60 x 14.49 um (outside the box), both pass. Pushed `a242703`, coordinator told.
+
+**2026-12-01, 19:30.** l1-pmos-arrays confirmed that `deg_r6_ab` / `deg_r4_ab` fit the channel of their unit arrays
+and `deg_r3` / `deg_r2` go above and below their compact stacks; their cells' origin moved to the lower left
+(`macros/l1_pmos_primitives/layout/OUTLINES.md` on their branch). No change on my side.
+
+## 2026-12-04
+
+**16:09 (Berlin), export on the owner's request** (coordinator's message): running log appended, chat log re-exported
+through now with `export_chatlog.py`, then post-processed by `tools/redact_chatlog.py`: header names no model ("model
+not named"), a line saying what is redacted, versioned model identifiers -> `[model]`, the owner's e-mail address and
+every piece of it -> `[address]`. The script recognises the address parts by truncated SHA-256 hashes, so it does not
+contain the address. A first draft of that script spelled the address pattern out; it was rewritten before any commit.
+**Earlier exports of this chat log on this branch (commits `61004be`, `d984ad4`, 1 December) contain pieces of the
+address in the text of my own check commands** (a grep for fragments of it); the history keeps them. No work on the
+primitives since 1 December 19:25; design branch unchanged at `a242703`.
+
+**16:14, correction from the owner** (coordinator's message): leave the owner's e-mail address in the chat log, keep
+model identifiers redacted. `tools/redact_chatlog.py` got `--keep-address` (model identifiers only, header line
+"Redacted: model identifiers."); chat log re-exported with it; README entry says so. The note above about the address
+pieces in `61004be` / `d984ad4` is moot under this correction.
