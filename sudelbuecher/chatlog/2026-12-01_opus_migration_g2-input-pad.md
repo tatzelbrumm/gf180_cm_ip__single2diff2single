@@ -3439,7 +3439,7 @@ While the deck runs: exporting the chat log (common-rules deliverable 3) as a mi
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel/sudelbuecher/chatlog && J=$(ls ~/.claude/projects/*/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl) && python3 -I export_chatlog.py "$J" 2026-12-01_opus_migration_g2-input-pad.md "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> 2>&1 | tail -2; wc -l 2026-12-01_opus_migration_g2-input-pad.md; grep -c "<email-local-part>\|@gmail" 2026-12-01_opus_migration_g2-input-pad.md; tail -2 README.md | head -1 | cut -c1-120
+cd /home/user/sudel/sudelbuecher/chatlog && J=$(ls ~/.claude/projects/*/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl) && python3 -I export_chatlog.py "$J" 2026-12-01_opus_migration_g2-input-pad.md "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> 2>&1 | tail -2; wc -l 2026-12-01_opus_migration_g2-input-pad.md; grep -c "<email-local-part>\|@<mail-domain>" 2026-12-01_opus_migration_g2-input-pad.md; tail -2 README.md | head -1 | cut -c1-120
 ```
 
 </details>
@@ -3451,7 +3451,7 @@ The export contains the user's email once; checking where before publishing it.
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel/sudelbuecher/chatlog && grep -n "<email-local-part>\|@gmail" 2026-12-01_opus_migration_g2-input-pad.md | cut -c1-200; grep -l "<email-local-part>" *.md | head
+cd /home/user/sudel/sudelbuecher/chatlog && grep -n "<email-local-part>\|@<mail-domain>" 2026-12-01_opus_migration_g2-input-pad.md | cut -c1-200; grep -l "<email-local-part>" *.md | head
 ```
 
 </details>
@@ -5742,7 +5742,7 @@ cd /home/user/sudel/sudelbuecher/chatlog; T=/var/tmp/claude-0/-home-user-gf180-c
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel; T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; grep -c "gmail" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; sed -i 's|vcm / vref windows for the slot. Results:|vcm / vref windows for the slot, layout back-annotation, acceptance deck (design / lincap / pexlincap). Results:|' sudelbuecher/chatlog/README.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md sudelbuecher/chatlog/README.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun (design / lincap / pexlincap), RUNLOG; chatlog export
+cd /home/user/sudel; T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; grep -c "<mail-domain>" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; sed -i 's|vcm / vref windows for the slot. Results:|vcm / vref windows for the slot, layout back-annotation, acceptance deck (design / lincap / pexlincap). Results:|' sudelbuecher/chatlog/README.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md sudelbuecher/chatlog/README.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun (design / lincap / pexlincap), RUNLOG; chatlog export
 
 Co-Authored-By: <model> <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -2 | cat
@@ -5750,14 +5750,14 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fe
 
 </details>
 
-Before going on: the exported chat log contains "gmail" twice, so I'm checking what those lines are.
+Before going on: the exported chat log contains "<mail-domain>" twice, so I'm checking what those lines are.
 
 *[Locate email occurrences and repo visibility (in the cloud container; 6 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel; grep -n "gmail" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | cut -c1-300; git log --oneline origin/sudel_buecher -S"gmail" -- sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | cat; gh api repos/tatzelbrumm/gf180_cm_ip__single2diff2single --jq .private
+cd /home/user/sudel; grep -n "<mail-domain>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | cut -c1-300; git log --oneline origin/sudel_buecher -S"<mail-domain>" -- sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | cat; gh api repos/tatzelbrumm/gf180_cm_ip__single2diff2single --jq .private
 ```
 
 </details>
@@ -5767,7 +5767,7 @@ cd /home/user/sudel; grep -n "gmail" sudelbuecher/chatlog/2026-12-01_opus_migrat
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel; sed -n 3442p sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | grep -o ".\{80\}gmail.\{40\}"; grep -c "cm\.hardware" sudelbuecher/chatlog/*.md | grep -v ":0"
+cd /home/user/sudel; sed -n 3442p sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | grep -o ".\{80\}<mail-domain>.\{40\}"; grep -c "<email-local-part>" sudelbuecher/chatlog/*.md | grep -v ":0"
 ```
 
 </details>
@@ -5777,7 +5777,7 @@ cd /home/user/sudel; sed -n 3442p sudelbuecher/chatlog/2026-12-01_opus_migration
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel; F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; sed -i 's/cm\.hardware/<email-local-part>/g' $F; grep -c "cm\.hardware" $F; git add $F; git commit -q -m "chatlog g2-input-pad: redact the email fragment in quoted grep commands
+cd /home/user/sudel; F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; sed -i 's/<email-local-part>/<email-local-part>/g' $F; grep -c "<email-local-part>" $F; git add $F; git commit -q -m "chatlog g2-input-pad: redact the email fragment in quoted grep commands
 
 Co-Authored-By: <model> <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
@@ -6200,7 +6200,7 @@ cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <
   18/18 abort in the first ns (Timestep too small, vcm#branch), tran 0/36 finished: cap_nmos_06v0 limit stands
   (deck_v5/clampcheck.txt). Committed a3435f9. Round trip 8/8 and dc.py 3.3 typical reproduce after the merge.
 E
-T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the iref clamp, clamp check on the design; chatlog export
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/<email-local-part>/<email-local-part>/g' $T; grep -c "<email-local-part>|@<mail-domain>\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the iref clamp, clamp check on the design; chatlog export
 
 Co-Authored-By: <model> <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
@@ -6461,7 +6461,7 @@ cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <
   Vin_min 0.000 -> 0.758 V: template artifact, err crosses 1 mV inside the first sweep step (1.145 mV at u = -0.758,
   0.964 mV at -0.748), meas "out of interval", fallback sets the centre. deck_v5/fallback/. Committed b3fa81d.
 E
-T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the fallback fix; chatlog export
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/<email-local-part>/<email-local-part>/g' $T; grep -c "<email-local-part>|@<mail-domain>\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the fallback fix; chatlog export
 
 Co-Authored-By: <model> <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
@@ -6683,7 +6683,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git 
 cd /home/user/sudel; echo "- Coordinator: vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (replica-bias limit proposal). vrefscan_inl.py
   (bbcf390), 669 s, vref_inl/. Ranges: lower edge < 0.10 V at -40 C, 0.12 .. 0.13 V at 27 C, 0.35 .. 0.37 V at 125 C;
   upper 1.15 / 1.20 / 1.28 V at 3.0 V, 1.43 .. 1.58 V at 3.3 V, > 1.60 V at 5 V. Slot bands: worst INL 0.87 mV." >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md
-T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: vref range for INL <= 2 mV (vref_inl/); chatlog export
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/<email-local-part>/<email-local-part>/g' $T; grep -c "<email-local-part>|@<mail-domain>\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: vref range for INL <= 2 mV (vref_inl/); chatlog export
 
 Co-Authored-By: <model> <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
@@ -7909,7 +7909,7 @@ cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <
   Not touched: testbenches/xschem/*_tb_dc.sch and verification/cace/templates/*_tb_input.sch (stale October files,
   already listed in SUMMARY open problem 6) place the top symbol, whose pins changed.
 E
-T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: drawn xschem sheets (PNGs, round-trip log), RUNLOG; chatlog export
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/<email-local-part>/<email-local-part>/g' $T; grep -c "<email-local-part>|@<mail-domain>\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: drawn xschem sheets (PNGs, round-trip log), RUNLOG; chatlog export
 
 Co-Authored-By: <model> <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
@@ -8864,7 +8864,7 @@ cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <
   dc.py with s2d_sys as DUT = unsplit (gain 1.99653, INL 0.5444 mV). Sim scripts now include the unsplit netlist.
   Deck --model design needs the DUT switch to s2d_sys (g1-test-decks). Committed 98cbd21c.
 E
-T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: split into pad part / s2d_slot / s2d_sys (checks, renders), RUNLOG; chatlog export
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg <model> | tail -1; sed -i 's/<email-local-part>/<email-local-part>/g' $T; grep -c "<email-local-part>|@<mail-domain>\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: split into pad part / s2d_slot / s2d_sys (checks, renders), RUNLOG; chatlog export
 
 Co-Authored-By: <model> <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
@@ -9351,8 +9351,8 @@ pats = [r'claude-(?:opus|sonnet|haiku|fable)-[0-9][\w.\-]*(?:\[1m\])?', r'\b(?:C
 cnt = {}
 for pat in pats:
     s, k = re.subn(pat, '<model>', s); cnt[pat] = k
-s, k = re.subn(r'cm\.hardware[\w.\-]*', '<email-local-part>', s); cnt['email'] = k
-s, k = re.subn(r'[\w.\-+<>]+@gmail\.com', '<email>', s); cnt['gmail'] = k
+s, k = re.subn(r'<email-local-part>[\w.\-]*', '<email-local-part>', s); cnt['email'] = k
+s, k = re.subn(r'[\w.\-+<>]+@<mail-domain>\.com', '<email>', s); cnt['<mail-domain>'] = k
 open(p, 'w').write(s)
 print(cnt)
 print('<model> left:', s.count('<model>'))
