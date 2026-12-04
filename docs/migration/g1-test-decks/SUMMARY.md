@@ -93,7 +93,11 @@ sheets `templates/tb_dc.sch`, `tb_ac.sch`), results `results/design/` (+ `WORST_
 | round trip, dc_3v3 | schematic | 90 | 50 | 31 (error max) | 2 | 7 | error max 43.8 mV (3.3 V, ff, R ss, 125 C) against 6.5 mV; gain 0.996 ... 0.999, offset <= 2.5 mV pass |
 | round trip, dc_5v0 | schematic | 90 | 0 | 90 (error max, PROPOSED window) | 0 | 0 | error max 189 mV (5.0 V, sf, R ff, -40 C); gain, offset, ring current pass |
 | round trip, ac | schematic | 180 | 169 | 0 | 0 | 11 | bandwidth 1.37 MHz (3.3 V, ss, R ss, -40 C) against 0.64 MHz; no peaking |
-| round trip | rcx | - | - | - | all | - | not run: needs the slot (row 5) and input-pad (row 1) extractions |
+| round trip, subset (owner 4 Dec) | schematic | 24 | 11 | 10 (error max) | 1 | 2 | error max 189 mV (c12, 5.0 V sf R ff -40 C); f3dB min 1.37 MHz |
+| round trip, subset (owner 4 Dec) | rcx | 24 | 14 | 10 (error max) | 0 | 0 | error max 244 mV (c12); 3.3 V group 32.7 mV (c03); f3dB min 1.14 MHz (c19) |
+
+Representative subset: `subset.yaml` in the deck folder (24 cases with reasons, the same on both views); the 360-case
+full grid above ran before the owner's subset instruction. rcx = slot_16 rcx (l2-slot) + both pad-part extractions.
 
 Pass / fail counts are per run over the working operating point, all quantities of the run together. The failures
 are of the SPEC window, not of gain or offset: the slot's vref (0.47 ... 0.81 V over the corners) is not centred in

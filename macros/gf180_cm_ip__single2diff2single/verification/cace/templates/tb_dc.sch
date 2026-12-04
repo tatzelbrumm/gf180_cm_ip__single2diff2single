@@ -98,8 +98,9 @@ value="* gf180mcuD models: MOS, resistor, MOS-cap, diode and bipolar corners, mi
 C {devices/code_shown.sym} 500 400 0 0 {name=NGSPICE simulator=ngspice only_toplevel=false
 value=".include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=3e-4 klu rshunt=1e12
-* op aids (the slot reference has a zero-current state that the solver can land on): KLU, 1 TOhm from every node to
+.options savecurrents method=gear reltol=3e-4 CACE\{solver=klu\} rshunt=1e12
+* op aids (the slot reference has a zero-current state that the solver can land on): solver (klu for the schematic,
+* sparse for the extracted view: models/*_rcx.conditions.yaml), 1 TOhm from every node to
 * ground (as g2-slot's slot benches), and a nodeset of the loop's top-level nets near their typical values
 .nodeset v(x1.s16_an_0_vcm)=1.1 v(x1.s16_an_0_vref)=0.59 v(x1.s16_an_0_outp)=1.02 v(x1.s16_an_0_outn)=1.2 v(x1.s16_an_1_vfb)=1.01
 .option warn=1
@@ -110,7 +111,10 @@ save v(pad_in) v(pad_out) v(x1.s16_an_0_vcm) v(x1.s16_an_0_vref) i(VDVDD) i(VDDD
 * the supplies for minutes and ends on no point at all; without it a hard case returns in seconds. The slot reference has
 * a zero-current state as well as the working one: opok = 1 working (vref > 0.2 V), -1 zero-current state, 0 no op;
 * -2 (set below): the first op works, but the analysis itself ran in the zero-current state.
-optran 0 1 1 100p 2n 0
+* CACE\{optran=0\} = 1 keeps ngspice's own transient-op fallback (the extracted view needs it)
+if CACE\{optran=0\} = 0
+  optran 0 1 1 100p 2n 0
+end
 op
 set opok = 0
 if length(v(x1.s16_an_0_vref)) > 0

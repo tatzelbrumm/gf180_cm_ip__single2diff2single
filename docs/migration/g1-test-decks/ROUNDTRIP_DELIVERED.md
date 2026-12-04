@@ -115,12 +115,51 @@ netlists with 34 subckts and nothing missing. `run_deck.py` takes it from `desig
 (`gf180_cm_ip__single2diff2single rcfile=xschemrc`). Removing the BOM from the project rc is a one-line fix in a file
 that is not mine, so it is proposed rather than done.
 
-## Extracted view (open)
+## Extracted view and representative subset (owner, 4 Dec)
 
-The same deck runs the rcx view with `--model rcx`. It needs `models/gf180_cm_ip__single2diff2single_rcx.spice`: the
-top subckt with the delivered slot and pad extractions (`*@include` lines), pins in the deck's order. Status of the
-inputs:
-- Output-pad extractions are on `migration` (`macros/gf180mcu_IOPadDiff2Single/netlist/rcx/`).
-- Input pad (row 1) and slot_16 (row 5): to be sent by l2-input-pad and l2-slot.
+The owner asked for representative subsets rather than full grids ("a few dozen cases, not 6000+"). The full-grid
+schematic run above (360 cases) had already finished and stays as it is. Both views then ran the same **24-case
+representative subset** (`subset.yaml` in the deck folder, with the reason for each case):
+- typical at the nominal supplies;
+- the worst corner of each figure in the full grid;
+- ss MOS / ff R and ff MOS / ss R;
+- sf and fs;
+- the input pad's INL corner (3.0 V, −40 °C, ss, R ss);
+- the corners where the schematic met the zero-current state.
 
-The nodeset nets are top-level nets of the top cell, so they survive extraction.
+**rcx model** (`models/gf180_cm_ip__single2diff2single_rcx.spice`, the coordinator's choice): the top cell with
+- the delivered slot_16 rcx of l2-slot (md5 5761e5a0…), which holds s2d_slot, d2s_slot and the real top-level
+  wiring;
+- the input pad part rcx of l2-input-pad (d710758b…);
+- the output pad part full-RC pex of l2-output-pad (804dd0f7…).
+
+s2d_slot and d2s_slot are not added a second time, and no wiring is estimated. The output pad pex joins DVSS and VSS
+(Magic ignores ISOSUB); that is harmless here because the bench ties both to 0 V.
+
+**Solver settings:** with the schematic's settings (KLU, transient-op fallback off) the extracted top mostly finds no
+operating point. With Sparse and the fallback on, all 24 rcx cases converge on the working point. The deck therefore
+has two conditions, `solver` and `optran`, and the rcx model's conditions file sets them. The schematic subset gives
+byte-identical tables before and after this change.
+
+| Group | View | Cases | Pass | Fail | No op | Zero-current | Gain | Offset max | Error max worst | INL max | f3dB min |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| dc 3.0/3.3 | schematic | 10 | 4 | 4 | 1 (c08) | 1 (c10) | 0.996 … 0.999 | 2.52 mV | 43.8 mV (c03) | 0.71 mV | |
+| dc 3.0/3.3 | rcx | 10 | 6 | 4 | 0 | 0 | 0.996 … 0.999 | 2.56 mV | 32.7 mV (c03) | 0.65 mV | |
+| dc 5.0/5.5 | schematic | 6 | 0 | 6 | 0 | 0 | 0.997 … 0.998 | 3.21 mV | 189 mV (c12) | 0.45 mV | |
+| dc 5.0/5.5 | rcx | 6 | 0 | 6 | 0 | 0 | 0.997 … 0.998 | 3.32 mV | 244 mV (c12) | 0.28 mV | |
+| ac | schematic | 8 | 7 | 0 | 0 | 1 (c23) | | | | | 1.37 MHz (c19) |
+| ac | rcx | 8 | 8 | 0 | 0 | 0 | | | | | 1.14 MHz (c19) |
+
+Fails are all error max over the SPEC window (findings 1 and 2), on both views. The rcx dc fails are c03, c04
+(7.5 mV) and c05/c06 at 125 °C. Case by case (`results/COMPARE_design_subset_vs_rcx_subset.md`):
+- Extraction lowers the bandwidth by about 16 % (typical 1.79 → 1.50 MHz; worst 1.14 MHz, still above 0.64 MHz).
+- Offset rises by about 0.04 mV; gain is unchanged to 0.001.
+- The hot error max is 8 … 15 mV lower; c12 (sf, −40 °C, 5 V) is 55 mV higher.
+
+**Solver dependence of the zero-current state (revises finding 3).** The schematic subset was also run with the rcx
+settings (`results/design_subset_sparse`). There c08, c10 and c23, which were no op or zero-current under KLU, have a
+working op with normal results (c08 error max 5.3 mV). Two cases, c07 and c09, hit the 300 s limit with those
+settings; both are on the working point under KLU. So every case of the subset has a working operating point on
+both views under at least one solver setting. The zero-current results of the full grid are where the DC solver
+lands, not a proof that the circuit is stuck there. The zero-current state still exists as a DC solution, so
+start-up needs a power-up transient (row 6).

@@ -13,7 +13,7 @@
 # Limits: docs/SPEC.md, "Round trip". Not in SPEC, reported without limits: INL, vddd / slot currents, vcm, vref,
 # 1 kHz gain. SPEC's v_ref 0.758 V condition of the 5 V group does not apply: vref is made by the slot.
 # Supplies: vdd (pad ring vdd5v0 = slot vdd_5v0) as SPEC per group; vddio (vddd = vdd_3v3 = enable) 3.3 V.
-# Operating point: KLU, rshunt 1e12, a nodeset of the loop's top-level nets, ngspice's transient-op fallback off
+# Operating point: KLU (rcx view: Sparse, with the transient-op fallback on; models/*_rcx.conditions.yaml), rshunt 1e12, a nodeset of the loop's top-level nets, ngspice's transient-op fallback off
 # (optran 0 1 1). Each run writes OPok: 1 working op, -1 the slot reference's zero-current state, -2 the analysis
 # itself (sweep or the ac's own op) ran in that state, 0 no op (results 9.99e9, bandwidth 0); a failed measure also gives 9.99e9 (bandwidth 0).
 # DC sweeps run outward from the op at vref (continuation). worst_cases.py splits the results by OPok.
@@ -246,6 +246,14 @@ default_conditions:
   mismatch:
     description: Local mismatch on
     display: Mismatch
+    typical: 0
+  solver:
+    description: 'ngspice matrix solver: klu (schematic) or sparse (rcx view)'
+    display: Solver
+    typical: klu
+  optran:
+    description: 1 keeps ngspice's transient-op fallback (rcx view), 0 turns it off (schematic)
+    display: Optran
     typical: 0
 parameters:
   dc_3v3_params:

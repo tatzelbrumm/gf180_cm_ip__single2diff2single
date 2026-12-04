@@ -47,11 +47,19 @@ def main():
            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |"]
     dead = []
     for pname, p in ds["parameters"].items():
-        f = os.path.join(HERE, "results", run, "parameters", pname + ".md")
-        if not os.path.isfile(f):
+        # full grid: <group>.md; subset (run_deck --cases): one table per case, <group>__<id>.md
+        fs = sorted(glob.glob(os.path.join(HERE, "results", run, "parameters", pname + ".md")) +
+                    glob.glob(os.path.join(HERE, "results", run, "parameters", pname + "__*.md")))
+        if not fs:
             out.append(f"| {pname} | (no table) | | | | | | | | |")
             continue
-        head, rows = table(f)
+        head, rows = table(fs[0])
+        head = head + ["case"]
+        rows = [r + [os.path.basename(fs[0])[:-3].partition("__")[2]] for r in rows]
+        for f in fs[1:]:
+            h2, r2 = table(f)
+            rows += [[dict(zip(h2, r)).get(h, "") for h in head[:-1]] + [os.path.basename(f)[:-3].partition("__")[2]]
+                     for r in r2]
         conds = [h for h in head[1:] if h in p.get("conditions", {}) or h in ds["default_conditions"]]
         for q, s in p["spec"].items():
             if q not in head:
@@ -66,6 +74,8 @@ def main():
                 v = num(r[i])
                 ok = num(r[head.index("OPok")]) if "OPok" in head else 1
                 c = ", ".join(f"{h} {r[head.index(h)]}" for h in conds)
+                if r[-1]:
+                    c = (f"case {r[-1]}, " + c).rstrip(", ")
                 if v is None or ok == 0:
                     nrun += 1
                     continue

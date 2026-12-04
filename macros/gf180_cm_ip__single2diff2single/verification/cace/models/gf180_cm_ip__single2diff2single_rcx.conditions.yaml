@@ -1,0 +1,4 @@
+# rcx view (run_deck --model rcx): the extracted top converges with the Sparse solver and ngspice's transient-op
+# fallback; with KLU and the fallback off (the schematic settings) it mostly finds no op (4 Dec, g1-test-decks)
+solver: sparse
+optran: 1
