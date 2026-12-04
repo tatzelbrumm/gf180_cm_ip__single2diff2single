@@ -1373,3 +1373,8 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Row 9 closed: harness run with the delivered package, region LVS PASS, chip DRC clean for slot 16 and pads. Chip-level
   LVS of slot 16's pads needs fixes in Tim's flow (parse_config custom pads, wrapper ports for the 14 core-edge nets,
   LVS reading the pads' spice).
+
+## d-docs abcb6a24 (text 18b9d8c2): final DRC of run 12 (accepted 4 Dec 19:20 UTC)
+
+- Row 9 complete in the data sheet (14 pages), book (81) and digests (2 / 3 / 4). Rebuild from a clean detached
+  worktree: 0 problems; `pdftotext` identical except the commit reference.
