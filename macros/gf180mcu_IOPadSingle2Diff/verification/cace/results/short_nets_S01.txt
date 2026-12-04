@@ -1,0 +1,20 @@
+model macros/gf180mcu_IOPadSingle2Diff/verification/cace/models/gf180mcu_IOPadSingle2Diff_rcx.spice, case S01
+as extracted:            CM error   26.710 mV, outp - outn  -0.1100 mV
+largest supply drop of a slot device: 3.421 mV (X79) below the DVDD port
+all slot resistors 1 mOhm: CM error   -2.461 mV, outp - outn   0.0040 mV
+only vdd            (251 R) 1 mOhm: CM error   -2.224 mV, outp - outn  -0.0990 mV
+only vss            (239 R) 1 mOhm: CM error   26.336 mV, outp - outn   0.0160 mV
+only vbp            ( 93 R) 1 mOhm: CM error   26.885 mV, outp - outn  -0.1100 mV
+only a_1172_2000    ( 33 R) 1 mOhm: CM error   26.710 mV, outp - outn  -0.1100 mV
+only a_2402_20762   ( 21 R) 1 mOhm: CM error   26.710 mV, outp - outn  -0.1100 mV
+only vcm            ( 14 R) 1 mOhm: CM error   26.710 mV, outp - outn  -0.1100 mV
+only outn           (  9 R) 1 mOhm: CM error   26.666 mV, outp - outn  -0.1090 mV
+only a_3692_7168    (  9 R) 1 mOhm: CM error   26.710 mV, outp - outn  -0.1090 mV
+only a_2660_14238   (  9 R) 1 mOhm: CM error   26.737 mV, outp - outn  -0.1100 mV
+only a_1436_1956    (  9 R) 1 mOhm: CM error   26.710 mV, outp - outn  -0.1100 mV
+only y              (  7 R) 1 mOhm: CM error   26.692 mV, outp - outn  -0.0740 mV
+only x              (  6 R) 1 mOhm: CM error   26.676 mV, outp - outn  -0.1780 mV
+only outp           (  6 R) 1 mOhm: CM error   26.769 mV, outp - outn  -0.1090 mV
+only en_3v3         (  5 R) 1 mOhm: CM error   26.710 mV, outp - outn  -0.1100 mV
+only a_5010_20902   (  3 R) 1 mOhm: CM error   26.703 mV, outp - outn  -0.1090 mV
+only a_3202_20902   (  3 R) 1 mOhm: CM error   26.714 mV, outp - outn  -0.1010 mV

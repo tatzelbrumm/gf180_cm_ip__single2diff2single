@@ -1269,3 +1269,19 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   (mixed MOS x R corners widen vref from 0.461..0.852 V). Whole slot disabled, ff/ff 125 C, vdd_3v3 3.6 V: 66 nA.
 - Not covered: start-up and en_ctrl transients (DC operating point only; cap_nmos_06v0_b stall), cases outside the subset.
 - Found with it: the 1.16 uA vdd_3v3 case is enabled with bandgap selected (en_ctrl case 2); labels corrected (e022fe14).
+
+## l2-input-pad eec6e79d: task V rows 1-2, input pad as delivered (accepted 4 Dec 17:00 UTC)
+
+- Deck `macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml`, representative subset
+  (owner, 4 Dec), 41 cases on schematic and rcx (delivered pad part + delivered s2d_slot, R+C), 8 AC cases on the C-only
+  pad (DVSS / VSS separate). Transients with the charge-form `cap_nmos_06v0_q` (qcap_check in results/).
+- Rerun from a clean detached worktree: `gen_cace_deck.py; run_subset.sh "1 2 3 4 5" 3` (3 min 17 s): all result
+  tables identical; only the five COMMAND.txt files differ.
+- Result: schematic 233 / 2 fail, rcx 228 / 7 fail, rcxpadc 80 / 0.
+  - INL at ss MOS / -40 C / 3.0 V: 4.31 / 4.38 mV (ss R, known deviation) and 2.12 / 2.23 mV (ff R, new: beyond the
+    accepted case's resistor corner) against 2 mV.
+  - **New, rcx only: output CM error up to 57.5 mV against +-30 mV** (S08 sf / ss R / -40 C / 5.5 V; S09 47.4, S10 37.7,
+    S02 36.1, S06 32.2 mV). Cause: s2d_slot vdd routing, about 62 Ohm Metal2 at 55 uA (diagnosis runs in results/).
+    Owner's decision pending; a rerun with the extracted slot_16 (real vdd path and wiring) is requested.
+- Closes, as subsets: extracted input pad with the current INL / range definitions; settling and enable time of the
+  delivered input pad.

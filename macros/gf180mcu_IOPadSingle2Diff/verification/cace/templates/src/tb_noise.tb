@@ -1,0 +1,21 @@
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+* ---- noise referred to u (includes rsrc), differential output
+noise v(outp,outn) Vu dec 20 10 10meg
+setplot noise2
+let Vn_out = onoise_total
+set s_vn = $&Vn_out
+noise v(outp,outn) Vu lin 1 1k 1k
+let En_1k = inoise_spectrum[0]
+set s_e1 = $&En_1k
+noise v(outp,outn) Vu lin 1 100k 100k
+let En_100k = inoise_spectrum[0]
+let En_1k = $s_e1
+let Vn_out = $s_vn
+echo $&En_1k $&En_100k $&Vn_out > CACE{filename}_CACE{N}.data
+.endc
