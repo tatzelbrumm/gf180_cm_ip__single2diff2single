@@ -1,0 +1,57 @@
+# Results of the `slot_16` deck (task V row 6, g2-slot), 4 Dec 2026
+
+**Representative subset, owner 4 Dec**: 39 cases, the same on both views (list and the reason for each case:
+`../README.md`). **No full-grid results exist.** The full grid (5 MOS x 3 R x 3 T x supplies x 7 modes, about 3200
+cases) was designed but never run: its transient stalled in a 5-case smoke test, and then the owner asked for a subset.
+
+| View | DUT netlist | Cases | Pass | Fail | Runtime (4 jobs) | Tables |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| schematic | `slot_16.sch` netlisted by CACE (xschem) | 39 | 39 | 0 | 51 s | `schematic/cases.md`, `cases.csv`, `cace_summary.md` |
+| rcx | `../netlist/rcx/slot_16.spice` = claude/l2-slot 1cb9d2af `macros/slot_16/netlist/rcx/slot_16.spice` (md5 `5761e5a0…`), extracted by l2-slot from the delivered `slot_16.gds` md5 `05e0f3abe5aaf78d2e55e12c875e044e` (= `handoff/gf180_cm_slot16/final/gds/slot_16.gds` here) | 39 | 39 | 0 | 2 min 29 s | `rcx/cases.md`, `cases.csv`, `cace_summary.md` |
+
+Case-by-case difference: `compare_schematic_rcx.md` (largest: vcm 3.4 mV, vref 2.5 mV, I(vdd_5v0) 3.8 uA,
+I(vdd_3v3) 10 nA).
+
+## Ranges (schematic / rcx), modes 0 OA and 1 bandgap unless stated
+
+| Quantity | schematic min .. max (worst case) | rcx min .. max | SPEC limit |
+| --- | --- | --- | --- |
+| vcm, all supplies | 1.0882 (ss/ss 125 C, 3.0/3.0 V, bandgap) .. 1.1495 (ff/ff 125 C, 3.6/5.5 V, OA) | 1.087 .. 1.151 | 1.03 .. 1.25 (1.15 at vdd_5v0 3.0 V) |
+| vcm at vdd_5v0 3.0 V | 1.0882 .. 1.0998 (ff/ss 27 C) | 1.087 .. 1.099 | 1.03 .. 1.15 |
+| vref at -40 C | 0.4198 (ff/ss, 3.0 V, bandgap) .. 0.5972 (ss/ff, 5.5 V, bandgap) | 0.4207 .. 0.5985 | 0.10 .. 1.15 |
+| vref at 27 C | 0.5214 (ff/ss, 3.0 V, bandgap) .. 0.7084 (ss/ff, 3.0 V, bandgap) | 0.5224 .. 0.7094 | 0.13 .. 1.20 |
+| vref at 125 C | 0.6593 (ff/ss, 3.0 V, bandgap) .. 0.9577 (ss/ff, 5.5 V, bandgap) | 0.6602 .. 0.9588 | 0.37 .. 1.28 |
+| I(vdd_5v0), on (modes 0-5) | 146.9 uA (ff/ss -40 C, 3.0 V, bandgap) .. 273.4 uA (ss/ff 125 C, 5.5 V, bandgap) | 145.2 .. 269.7 uA | none (reported) |
+| I(vdd_3v3), on (modes 0-5) | 572.6 nA (ss/ss 125 C, 3.0/3.0 V) .. 2647 nA (ff/ff -40 C, 3.6/5.5 V) | 571.2 .. 2638 nA | none (reported) |
+| I(vdd_5v0), disabled | 0.007 .. 0.091 uA (ff/ff 125 C, 3.6/5.5 V) | 0.017 .. 0.105 uA | none (reported) |
+| I(vdd_3v3), disabled, vdd_3v3 <= vdd_5v0 | 0.39 nA (typ, 3.3/5.0 V); 65.8 nA (ff/ff 125 C, 3.6/5.5 V) | 1.04; 66.5 nA | 240 nA (en_ctrl, owner 4 Dec) |
+| I(vdd_3v3), disabled, vdd_3v3 > vdd_5v0 | 65.8 nA (ff/ff 125 C, 3.6/3.0 V and 3.6/3.3 V) | 66.5 nA | 2 uA (en_ctrl, owner 4 Dec) |
+
+The mixed MOS x R corners (group B) widen vref against the resistor-tied corners of
+`docs/migration/g2-slot/results/dist_corners_*` / `macros/slot_16/verification/sim/corners_reference.txt`
+(vref_rb 0.461 .. 0.852 V there; 0.420 .. 0.958 V here). vcm stays where it was (1.088 .. 1.150 V there). All cases
+are inside the SPEC bands.
+
+## What this deck does not show
+
+- **Start-up.** DC operating point, not a power-up transient: the transient stalls at about 20 us ("timestep too
+  small", the expression capacitor `cap_nmos_06v0_b`). At typical / 27 C / 5.0 V the operating point equals the
+  `scripts/g2slot/slot_modes.py` transient within 0.1 mV and 0.07 uA. No case landed in a zero-current state (every
+  enabled case has vcm > 1.08 V and en_hvd high).
+- **The en_ctrl transients** (enable delays, supply-drop behaviour): same reason, no transient in this deck. For a
+  later start-up / transient run, l2-output-pad's charge-form model removes the stall: claude/l2-output-pad f9467aae,
+  `macros/gf180mcu_IOPadDiff2Single/verification/cace/models/cap_nmos_06v0_bq.spice` (coordinator, 4 Dec; not used here).
+- **The reference currents themselves.** They are internal to `slot_16` (no port, no ammeter).
+- **Cases outside the subset.**
+
+## Observations, not fixes
+
+- CACE netlists the slot sheet with xschem's ERC on. The ERC reports pin-direction mismatches between symbols and sheets
+  (`slot_16.sym` analog_bus0..3 `in` vs `iopin` on the sheet; `s16_ctrl.sym`, `s2d_bias_tree.sym`, `bypass_rb.sym`), "shorted output node" (outp/outn,
+  vcm_rb/vref_rb, x/y) and "open net" (en_3v3_b, en_bd, VDD, VSS in sub-sheets); see `*/cace_console.txt`. They
+  are labels, not connections: the netlists are the ones the identity proofs of
+  `docs/migration/g2-slot/SUMMARY.md` sections 12 and 14 cover. Left as they are.
+- For `-s rcx` CACE also extracts a Magic "layout" netlist (`netlist/layout/`, ignored, not used by the simulations:
+  every rcx run's DUT_path is `netlist/rcx/slot_16.spice`).
+- `../netlist/rcx/slot_16.spice` is committed with `git add -f` (the repository ignores `verification/cace/netlist`;
+  this one file is a deck input, the copy of l2-slot's extracted netlist, unchanged).

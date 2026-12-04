@@ -1214,3 +1214,58 @@ Against gf180_cm_slot16 main 21c15da:
 - PROVENANCE.json has no scratch path.
 
 **ACCEPTED**, merged d6f2dcdd. Pushed to tatzelbrumm/gf180_cm_slot16 main.
+
+## d-docs 82bf1c4b: docs/OPERATING_LIMITS.md brought up to date (accepted 4 Dec 15:55 UTC)
+
+- Owner, 4 Dec: "bring docs/OPERATING_LIMITS.md up to date". One commit, only that file; section 1.1 unchanged.
+- Check: diff read in full; spot-checked against the committed results on migration: 124.79 uA (`split_d2s/slot_modes_3v3_d2s.txt`), 145.6 nA / 87.11 uA (`slot_modes_split/ramp_glitch_split.txt`), vcm 1.0882 to 1.1071 V (`rb_corners_oa.txt`): all present. New section 7 lists each change with its source.
+- Merged with the d-docs document set (`docs/chipalooza3_as_delivered/`) up to that commit.
+
+## l2-slot 5116ec1a: task V row 5 (extracted delivered slot_16) and row 4 (LU.7 report) (accepted 4 Dec 16:10 UTC)
+
+- Row 5 rerun from a clean detached worktree of 5116ec1a: `python3 scripts/l2_slot/rcx_slot16.py` (md5 check of the delivered GDS 05e0f3ab… passes): rcx 1227 X / 4809 R / 4491 C, pex 1227 X / 2395 C, files identical to the committed ones except the PEX timestamp line.
+- Row 4: report `macros/slot_16/verification/lu7/README.md`. LU.7* is a guideline (Design Manual 14.3.1), not coded in the deck; n-wells 50 / 58 in d2s_slot at 2.94 %, all others >= 3.18 %. Earlier "LU ok" summaries were wrong for LU.7 (corrected in the report). Fix or acceptance: owner's decision, asked 4 Dec 16:10.
+
+## l2-slot 799ce305: lu_check.py verdict line (accepted 4 Dec 16:20 UTC)
+
+- Rerun in a clean worktree: `python3 scripts/l2_slot/lu_check.py --per-well handoff/gf180_cm_slot16/final/gds/slot_16.gds` ends with the committed verdict (LU.3 / LU.4 0 over the limit, 0 without a tap; LU.7* 2 below 3 %: n-wells 50, 58 at 2.94 %). Nit: `-h` is taken as a GDS path and crashes; not blocking.
+- The tap fix (item 1) waits for the owner.
+
+## h-harness d1313a14: LVS verdict fix, package README correction (accepted 4 Dec 16:35 UTC)
+
+**Correction of earlier records.** The records for h-harness e300d2f2 (faee9111) and bb5b2cdf (ae4ace7f) repeated
+"view LVS match, no property errors" for both pads. That was wrong for `gf180mcu_IOPadDiff2Single`: `view_lvs.sh` missed
+netgen's wording "match ... with property errors". The output pad's view LVS reports 5 `d_sab` / `s_sab` exchanges on
+`_dss` devices, a netgen pairing artifact; the layout is unchanged and correct (orientation check, below).
+
+- Rerun from a clean detached worktree of d1313a14: `PDK_ROOT=/foss/pdks PDK=gf180mcuD scripts/harness/make_package.sh`
+  (2 min 26 s): MAKE_PACKAGE ok; VIEW_LVS PASS input pad (26 devices, no property errors); VIEW_LVS PASS output pad
+  (24 devices, 5 exact d_sab / s_sab exchanges, orientation 20 / 20 PASS). All slot and pad files byte-identical to
+  914eea3; only README.md differs.
+- Pushed the README to `tatzelbrumm/gf180_cm_slot16` `main`: 914eea3 -> 25f1f51 (README md5 ac13984e).
+- Region LVS (slot + both pads as placed against the schematic top) PASS, negative test FAILS: reported by h-harness;
+  part of the row 9 report, accepted with it.
+
+## l2-output-pad 3c8f6457: task V row 3, output pad as delivered (accepted 4 Dec 16:45 UTC)
+
+- Scope: representative subset (owner, 4 Dec), 62 cases per view, same cases on schematic and rcx of the delivered pad
+  part + d2s_slot (extracted from gf180_cm_slot16 914eea3 bytes); list and reasons `verification/cace/SUBSET.md`.
+  Transients with the real Miller capacitors via the charge-form `cap_nmos_06v0_bq` (equivalence `results/qcap_check/`).
+- Rerun from a clean detached worktree: `bash scripts/l2_output_pad/run_v_subset.sh; python3 scripts/l2_output_pad/v_subset_summary.py`
+  (7 min 24 s): `results/SUBSET_RESULTS.md` identical to the committed one; only the six COMMAND.txt files differ (worktree path).
+- Result: 492 values, 1 outside its limit: ac_load Peak_dB 4.041 dB > 4 dB, rcx, 300 pF open, ss / ff R / 125 C / 3.0 V:
+  known deviation, owner 4 Dec ~16:20 (LIMIT_CHANGES.md). Closest passes: Zout_1k 9.71 of 10 Ohm, drive_5v0 Vout_min
+  1.353 of 1.364 V. Not in the subset: mm, fault, track (schematic results exist). Full grid defined, not run.
+
+## g2-slot 30d66df9 (results e37ccae3): task V row 6, slot_16 references, vcm / vref, currents (accepted 4 Dec 16:55 UTC)
+
+- Deck `macros/slot_16/verification/cace/slot_16.yaml`, testbench `templates/slot_16_tb_modes.sch` (slot_16 + both pad
+  parts as loads); representative subset (owner, 4 Dec), 39 cases, same on schematic and rcx (l2-slot 1cb9d2af, delivered
+  GDS md5 05e0f3ab…); cases and reasons in the deck's README.
+- Rerun from a clean detached worktree of e37ccae3: `cace slot_16.yaml -s schematic -j 4 --no-plot`, then rcx, then
+  `cace_slot16_table.py`: both `results/*/cases.md` identical except the CACE run name. (CACE prints a KLayout layer-
+  properties error for an sg13g2 .lyp; no effect on the results.)
+- Result: 39 / 39 pass on both views; rcx - schematic <= 3.4 mV vcm, 2.5 mV vref. vcm 1.087..1.151 V, vref 0.420..0.959 V
+  (mixed MOS x R corners widen vref from 0.461..0.852 V). Whole slot disabled, ff/ff 125 C, vdd_3v3 3.6 V: 66 nA.
+- Not covered: start-up and en_ctrl transients (DC operating point only; cap_nmos_06v0_b stall), cases outside the subset.
+- Found with it: the 1.16 uA vdd_3v3 case is enabled with bandgap selected (en_ctrl case 2); labels corrected (e022fe14).

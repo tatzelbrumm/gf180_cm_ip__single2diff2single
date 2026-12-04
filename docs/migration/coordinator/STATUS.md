@@ -486,3 +486,26 @@ Owner, 4 Dec: bring `docs/OPERATING_LIMITS.md` up to date; make the pad curves a
 verification gaps. All of them. With CACE testbench schematics." Brief: `docs/launch/V_gaps_TASK.md` (nine rows,
 sessions l2-input-pad, l2-output-pad, l2-slot, g2-slot, g1-test-decks, g1-pad-devices, h-harness; d-docs for the
 documents). Still open for the owner: the enable-control limit (1.16 uA against 240 nA, 2 uA proposed).
+
+**4 Dec ~15:58 UTC, owner: "approve the 2 uA limit for the enable control ... for now".** `vdd_3v3` static current
+with the slot disabled: 240 nA while vdd_3v3 <= vdd_5v0, 2 uA while vdd_3v3 > vdd_5v0 (measured 1.16 uA, ff 125 C).
+Provisional. Recorded in `docs/SPEC.md`, `LIMIT_CHANGES.md`, `docs/OPERATING_LIMITS.md`; g2-slot sets the deck limit
+with row 6, d-docs changes the data sheet row from fail to pass under the provisional limit.
+
+**4 Dec ~16:25 UTC, owner:** "don't add the taps for now" (LU.7*, n-wells 50 / 58 in d2s_slot at 2.94 % against the
+> 3 % guideline; report `macros/slot_16/verification/lu7/README.md`). Recorded as an owner-accepted guideline shortfall,
+for now. Delivered package unchanged. Owner also asked for 2-, 3- and 5-page digests beside the 11-page data sheet
+(d-docs, same build, numbers checked against DIGEST.md).
+
+**4 Dec ~16:20 UTC, owner:** "accept the 300 pF peaking as a known deviation for now" (output pad, 300 pF open load,
+4.041 dB against 4 dB at ss MOS / ff R / 125 C / 3.0 V on the delivered extraction; `LIMIT_CHANGES.md`).
+
+**4 Dec ~16:30 UTC, owner:** "create a documentation branch in the gf180_cm_slot16 repo, and put in what's already
+there, to give Tim and Belal a sneak preview". Done: `tatzelbrumm/gf180_cm_slot16` branch `chipalooza3-documentation`
+@ 9a691b4 = `main` 25f1f51 + `docs/` (d-docs 93d73472, PDFs from 6a325556, preview README). The coordinator updates it
+with each accepted documentation build; `main` stays the package only.
+
+**Correction, 4 Dec 16:50 UTC:** the 1.16 uA `vdd_3v3` current behind the owner's provisional 2 uA limit is en_ctrl case 2
+(slot enabled, bandgap selected, ff 125 C, vdd_3v3 3.6 V > vdd_5v0 3.0 V), not the disabled slot as the 2 Dec row and
+later texts said (found by g2-slot, row 6; checked in `en_ctrl/templates/src/tb_dc.tb`). The limit itself is unchanged.
+Whole slot, disabled, same corner: 66 nA (g2-slot e37ccae3).

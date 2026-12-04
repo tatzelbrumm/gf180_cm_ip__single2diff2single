@@ -16,6 +16,13 @@ extracted references taken from an earlier `s16_core`.
   extracted.
 - The schematic view is the `migration` schematic that LVS-matches these files.
 
+## Owner, 4 Dec ~16:10 UTC: representative subsets
+
+"Hold off on the full deck, choose representative subsets (a few dozen, not 6000+)." Each deck runs a representative
+subset of a few dozen cases per view, the same subset on schematic and rcx: typical, the worst corners the schematic
+results show, the mixed MOS x resistor corners (ss / ff R, ff / ss R), sf / fs once where sensitive. The deck README and
+the report list the cases with the reason for each. This replaces the "Corners" rule below.
+
 ## Rules for every check
 
 | Rule | Detail |

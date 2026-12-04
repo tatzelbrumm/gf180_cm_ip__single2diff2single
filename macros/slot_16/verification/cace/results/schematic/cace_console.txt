@@ -1,0 +1,1479 @@
+[16:20:18] INFO     Maximum number of jobs is 4.        parameter_manager.py:105
+[16:20:18] INFO     Working directory set to '../..'    parameter_manager.py:153
+                    ('/home/user/gf180_cm_ip__single2di                         
+                    ff2single').                                                
+[16:20:18] INFO     Starting a new run with tag         parameter_manager.py:624
+                    'RUN_2026-12-04_16-20-18'.                                  
+[16:20:18] INFO     PDK root is '/foss/pdks'.           parameter_manager.py:637
+[16:20:18] INFO     Running parameters:                          cace_cli.py:327
+                    A_typical_typical_27C_3v3_5v0_mode01,                       
+                    A_typical_typical_27C_3v3_5v0_mode2345,                     
+                    A_typical_typical_27C_3v3_5v0_mode6,                        
+                    A_typical_typical_27C_3v3_3v3_mode01,                       
+                    B_ss_ff_m40C_3v3_3v0_mode01,                                
+                    B_ss_ff_27C_3v3_3v0_mode01,                                 
+                    B_ss_ff_125C_3v3_3v0_mode01,                                
+                    B_ff_ss_m40C_3v3_3v0_mode01,                                
+                    B_ff_ss_27C_3v3_3v0_mode01,                                 
+                    B_ff_ss_125C_3v3_3v0_mode01,                                
+                    B_ss_ff_m40C_3v3_5v5_mode01,                                
+                    B_ss_ff_125C_3v3_5v5_mode01,                                
+                    B_ff_ss_m40C_3v3_5v5_mode01,                                
+                    B_ff_ss_125C_3v3_5v5_mode01,                                
+                    C_ss_ss_125C_3v0_3v0_mode01,                                
+                    C_ff_ff_m40C_3v6_5v5_mode01,                                
+                    C_ff_ff_125C_3v6_5v5_mode0,                                 
+                    D_sf_typical_27C_3v3_5v0_mode0,                             
+                    D_fs_typical_27C_3v3_5v0_mode0,                             
+                    E_ff_ff_125C_3v6_3v0_mode6,                                 
+                    E_ff_ff_125C_3v6_5v5_mode6,                                 
+                    E_ff_ff_125C_3v6_3v3_mode6                                  
+[16:20:18] INFO     Generating simulation netlist from    cace_regenerate.py:562
+                    schematic…                                                  
+[16:20:18] ERROR    Using run time directory              cace_regenerate.py:644
+                    XSCHEM_SHAREDIR =                                           
+                    /foss/tools/xschem/share/xschem                             
+[16:20:18] ERROR    Sourcing                              cace_regenerate.py:644
+                    /foss/tools/xschem/share/xschem/xsche                       
+                    mrc init file                                               
+[16:20:18] ERROR    Sourcing                              cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /xschemrc init file                                         
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: analog_bus0                        
+[16:20:18] ERROR        iopin <--> in                     cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: analog_bus1                        
+[16:20:18] ERROR        iopin <--> in                     cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: analog_bus2                        
+[16:20:18] ERROR        iopin <--> in                     cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: analog_bus3                        
+[16:20:18] ERROR        iopin <--> in                     cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction:                                    
+                    s16_an_0_outp                                               
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction:                                    
+                    s16_an_0_outn                                               
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: s16_an_0_vcm                       
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction:                                    
+                    s16_an_0_vref                                               
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: s16_an_0_vbp                       
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: s16_an_0_x                         
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: s16_an_0_y                         
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: s16_an_1_vfb                       
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction:                                    
+                    s16_an_1_vabp                                               
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: s16_an_1_a                         
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction:                                    
+                    s16_an_1_vcn2                                               
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction: s16_an_1_b                         
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol                         cace_regenerate.py:644
+                    /home/user/gf180_cm_ip__single2diff2s                       
+                    ingle/macros/slot_16/schematic/xschem                       
+                    /slot_16.sym: Unmatched subcircuit                          
+                    schematic pin direction:                                    
+                    s16_an_1_vabn                                               
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/slot_16/schem                       
+                    atic/xschem/slot_16.sch                                     
+[16:20:18] ERROR    Warning: shorted output node:         cace_regenerate.py:644
+                    s16_an_0_outn                                               
+[16:20:18] ERROR    Warning: shorted output node:         cace_regenerate.py:644
+                    s16_an_0_outp                                               
+[16:20:18] ERROR    Warning: shorted output node: vref_rb cace_regenerate.py:644
+[16:20:18] ERROR    Warning: shorted output node: vcm_rb  cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/s16_ctrl/sche                       
+                    matic/xschem/s16_ctrl.sch                                   
+[16:20:18] ERROR    Error: Net shorted: en - bd           cace_regenerate.py:644
+[16:20:18] ERROR    Error: Net shorted: ld - oa           cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/oa_core_pd/sc                       
+                    hematic/xschem/oa_core_pd.sch                               
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/bg_core_pd/sc                       
+                    hematic/xschem/bg_core_pd.sch                               
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/bias_dist_pd/                       
+                    schematic/xschem/bias_dist_pd.sch                           
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/pad_ref_rb/sc                       
+                    hematic/xschem/pad_ref_rb.sch                               
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dSingle2Diff/schematic/xschem/s2d_slo                       
+                    t.sch                                                       
+[16:20:18] ERROR    Warning: open net: en_3v3_b           cace_regenerate.py:644
+[16:20:18] ERROR    Warning: shorted output node: xc      cace_regenerate.py:644
+[16:20:18] ERROR    Warning: shorted output node: yc      cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dDiff2Single/schematic/xschem/d2s_slo                       
+                    t.sch                                                       
+[16:20:18] ERROR    Warning: open net: en_bd              cace_regenerate.py:644
+[16:20:18] ERROR    Warning: open net: en_3v3_b           cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/s16_ctrl/sche                       
+                    matic/xschem/s16_mode.sch                                   
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/s16_ctrl/sche                       
+                    matic/xschem/s16_ls5.sch                                    
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/glue/hv_inv_1                       
+                    /schematic/xschem/hv_inv_1.sch                              
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/glue/xgate/sc                       
+                    hematic/xschem/xgate.sch                                    
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/pad_ref_rb/sc                       
+                    hematic/xschem/bias_tree_rb.sch                             
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/pad_ref_rb/sc                       
+                    hematic/xschem/vcm_rb.sch                                   
+[16:20:18] ERROR    Error: Net shorted: gh - rvcm_18      cace_regenerate.py:644
+[16:20:18] ERROR    Error: undriven node: rvcm_18         cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/pad_ref_rb/sc                       
+                    hematic/xschem/vref_s2d_rb.sch                              
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/pad_ref_rb/sc                       
+                    hematic/xschem/bypass_rb.sch                                
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dSingle2Diff/schematic/xschem/unit_r2                       
+                    .sch                                                        
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dSingle2Diff/schematic/xschem/s2d_bia                       
+                    s_tree.sch                                                  
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dSingle2Diff/schematic/xschem/s2d_en.                       
+                    sch                                                         
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dDiff2Single/schematic/xschem/en_dela                       
+                    y.sch                                                       
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dDiff2Single/schematic/xschem/d2s_amp                       
+                    _slot.sch                                                   
+[16:20:18] ERROR    Warning: shorted output node: x       cace_regenerate.py:644
+[16:20:18] ERROR    Warning: shorted output node: y       cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dDiff2Single/schematic/xschem/bias_tr                       
+                    ee_pd.sch                                                   
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/glue/std_nor2                       
+                    _2/schematic/xschem/std_nor2_2.sch                          
+[16:20:18] ERROR    Warning: open net: VDD                cace_regenerate.py:644
+[16:20:18] ERROR    Warning: open net: VSS                cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/glue/std_nand                       
+                    2_2/schematic/xschem/std_nand2_2.sch                        
+[16:20:18] ERROR    Warning: open net: VDD                cace_regenerate.py:644
+[16:20:18] ERROR    Warning: open net: VSS                cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/glue/level_sh                       
+                    ift_5v/schematic/xschem/level_shift_5                       
+                    v.sch                                                       
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dSingle2Diff/schematic/xschem/s2d_bia                       
+                    s_diodes.sch                                                
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/gf180mcu_IOPa                       
+                    dDiff2Single/schematic/xschem/d2s_uni                       
+                    t_r2.sch                                                    
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    outp                                                        
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    outn                                                        
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    vinp                                                        
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    vinn                                                        
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    bus0                                                        
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    bus1                                                        
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    vcm_rb                                                      
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    vref_rb                                                     
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    vcm_pad                                                     
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s16_ctrl.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    vref_pad                                                    
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s2d_slot.sym: Unmatched cace_regenerate.py:644
+                    subcircuit schematic pin direction:                         
+                    vbp                                                         
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol bypass_rb.sym:          cace_regenerate.py:644
+                    Unmatched subcircuit schematic pin                          
+                    direction: vcm                                              
+[16:20:18] ERROR        iopin <--> in                     cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol bypass_rb.sym:          cace_regenerate.py:644
+                    Unmatched subcircuit schematic pin                          
+                    direction: vref                                             
+[16:20:18] ERROR        iopin <--> in                     cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s2d_bias_tree.sym:      cace_regenerate.py:644
+                    Unmatched subcircuit schematic pin                          
+                    direction: vbp                                              
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s2d_bias_tree.sym:      cace_regenerate.py:644
+                    Unmatched subcircuit schematic pin                          
+                    direction: vbn                                              
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s2d_bias_tree.sym:      cace_regenerate.py:644
+                    Unmatched subcircuit schematic pin                          
+                    direction: vbpc                                             
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    Error: Symbol s2d_bias_tree.sym:      cace_regenerate.py:644
+                    Unmatched subcircuit schematic pin                          
+                    direction: vbnc                                             
+[16:20:18] ERROR        iopin <--> out                    cace_regenerate.py:644
+[16:20:18] ERROR    -----------/home/user/gf180_cm_ip__si cace_regenerate.py:644
+                    ngle2diff2single/macros/slot_16/schem                       
+                    atic/xschem/slot_16.sch                                     
+[16:20:18] ERROR                                          cace_regenerate.py:644
+[16:20:18] ERROR    Xschem process returned error code 10 cace_regenerate.py:646
+                                                                                
+───────────────── Started A_typical_typical_27C_3v3_5v0_mode01 ─────────────────
+──────────────── Started A_typical_typical_27C_3v3_5v0_mode2345 ────────────────
+───────────────── Started A_typical_typical_27C_3v3_5v0_mode6 ──────────────────
+───────────────── Started A_typical_typical_27C_3v3_3v3_mode01 ─────────────────
+[16:20:18] INFO     Parameter                           parameter_ngspice.py:211
+                    A_typical_typical_27C_3v3_5v0_mode0                         
+                    1: Generating simulation files…                             
+[16:20:18] INFO     Parameter                           parameter_ngspice.py:211
+                    A_typical_typical_27C_3v3_5v0_mode2                         
+                    345: Generating simulation files…                           
+[16:20:18] INFO     Parameter                           parameter_ngspice.py:211
+                    A_typical_typical_27C_3v3_3v3_mode0                         
+                    1: Generating simulation files…                             
+[16:20:18] INFO     Parameter                           parameter_ngspice.py:211
+                    A_typical_typical_27C_3v3_5v0_mode6                         
+                    : Generating simulation files…                              
+[16:20:18] INFO     Parameter                           parameter_ngspice.py:564
+                    A_typical_typical_27C_3v3_5v0_mode6                         
+                    : Running simulations…                                      
+[16:20:18] INFO     Parameter                           parameter_ngspice.py:564
+                    A_typical_typical_27C_3v3_5v0_mode0                         
+                    1: Running simulations…                                     
+[16:20:18] INFO     Parameter                           parameter_ngspice.py:564
+                    A_typical_typical_27C_3v3_3v3_mode0                         
+                    1: Running simulations…                                     
+[16:20:19] INFO     Parameter                           parameter_ngspice.py:564
+                    A_typical_typical_27C_3v3_5v0_mode2                         
+                    345: Running simulations…                                   
+[16:20:19] INFO     Parameter                           parameter_ngspice.py:663
+                    A_typical_typical_27C_3v3_5v0_mode6                         
+                    : Collecting results…                                       
+[16:20:19] INFO     Parameter                           parameter_ngspice.py:846
+                    A_typical_typical_27C_3v3_5v0_mode6                         
+                    : Saving simulation summary as                              
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/A_typic                         
+                    al_typical_27C_3v3_5v0_mode6/simula                         
+                    tion_summary.md'…                                           
+           Simulation Summary for A_typical_typical_27C_3v3_5v0_mode6           
+
+                                                                                
+ run        Vcm     Vref  Ven_hvd    Ivdd5    Ivdd3    Iring    Ivddd   Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0  8.968e…  1.830e…  1.158e…  6.962e…  3.855e…  7.750e…  3.300e…  1.910e-… 
+                                                                                
+──────────── Completed A_typical_typical_27C_3v3_5v0_mode6: Pass ✅ ────────────
+───────────────────── Started B_ss_ff_m40C_3v3_3v0_mode01 ──────────────────────
+[16:20:19] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ss_ff_m40C_3v3_3v0_mode01:                                
+                    Generating simulation files…                                
+[16:20:20] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ss_ff_m40C_3v3_3v0_mode01:                                
+                    Running simulations…                                        
+[16:20:20] INFO     Parameter                           parameter_ngspice.py:663
+                    A_typical_typical_27C_3v3_5v0_mode0                         
+                    1: Collecting results…                                      
+[16:20:20] INFO     Parameter                           parameter_ngspice.py:846
+                    A_typical_typical_27C_3v3_5v0_mode0                         
+                    1: Saving simulation summary as                             
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/A_typic                         
+                    al_typical_27C_3v3_5v0_mode01/simul                         
+                    ation_summary.md'…                                          
+          Simulation Summary for A_typical_typical_27C_3v3_5v0_mode01           
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.131  0.607    4.977  1.969e…  1.255e…  1.343e…  3.300…    1.231 
+ run_1     1  1.131  0.628    4.977  2.056e…  1.255e…  1.354e…  3.300…    1.231 
+                                                                                
+─────────── Completed A_typical_typical_27C_3v3_5v0_mode01: Pass ✅ ────────────
+────────────────────── Started B_ss_ff_27C_3v3_3v0_mode01 ──────────────────────
+[16:20:20] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ss_ff_27C_3v3_3v0_mode01:                                 
+                    Generating simulation files…                                
+[16:20:21] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ss_ff_27C_3v3_3v0_mode01: Running                         
+                    simulations…                                                
+[16:20:25] INFO     Parameter                           parameter_ngspice.py:663
+                    A_typical_typical_27C_3v3_3v3_mode0                         
+                    1: Collecting results…                                      
+[16:20:25] INFO     Parameter                           parameter_ngspice.py:846
+                    A_typical_typical_27C_3v3_3v3_mode0                         
+                    1: Saving simulation summary as                             
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/A_typic                         
+                    al_typical_27C_3v3_3v3_mode01/simul                         
+                    ation_summary.md'…                                          
+          Simulation Summary for A_typical_typical_27C_3v3_3v3_mode01           
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.104  0.592    3.286  1.841e…  1.255e…  1.307e…  3.300…    1.204 
+ run_1     1  1.104  0.605    3.286  1.892e…  1.255e…  1.314e…  3.300…    1.204 
+                                                                                
+─────────── Completed A_typical_typical_27C_3v3_3v3_mode01: Pass ✅ ────────────
+───────────────────── Started B_ss_ff_125C_3v3_3v0_mode01 ──────────────────────
+[16:20:25] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ss_ff_125C_3v3_3v0_mode01:                                
+                    Generating simulation files…                                
+[16:20:25] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ss_ff_125C_3v3_3v0_mode01:                                
+                    Running simulations…                                        
+[16:20:29] INFO     Parameter                           parameter_ngspice.py:663
+                    A_typical_typical_27C_3v3_5v0_mode2                         
+                    345: Collecting results…                                    
+[16:20:29] INFO     Parameter                           parameter_ngspice.py:846
+                    A_typical_typical_27C_3v3_5v0_mode2                         
+                    345: Saving simulation summary as                           
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/A_typic                         
+                    al_typical_27C_3v3_5v0_mode2345/sim                         
+                    ulation_summary.md'…                                        
+         Simulation Summary for A_typical_typical_27C_3v3_5v0_mode2345          
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     2  1.131  0.607    4.977  1.969e…  1.255e…  1.146e…  3.300…    1.031 
+ run_1     3  1.131  0.607    4.977  1.970e…  1.255e…  1.343e…  3.300…    1.230 
+ run_2     4  1.131  0.607    4.977  1.969e…  1.255e…  1.443e…  3.300…    1.331 
+ run_3     5  1.250  0.550    4.977  1.969e…  1.255e…  1.462e…  3.300…    1.350 
+                                                                                
+────────── Completed A_typical_typical_27C_3v3_5v0_mode2345: Pass ✅ ───────────
+───────────────────── Started B_ff_ss_m40C_3v3_3v0_mode01 ──────────────────────
+[16:20:29] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ff_ss_m40C_3v3_3v0_mode01:                                
+                    Generating simulation files…                                
+[16:20:29] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ff_ss_m40C_3v3_3v0_mode01:                                
+                    Running simulations…                                        
+[16:20:31] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ss_ff_125C_3v3_3v0_mode01:                                
+                    Collecting results…                                         
+[16:20:31] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ss_ff_125C_3v3_3v0_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ss_ff                         
+                    _125C_3v3_3v0_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ss_ff_125C_3v3_3v0_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.096  0.776    2.989  1.899e…  7.155e…  1.295e…  3.300…    1.196 
+ run_1     1  1.097  0.909    2.989  2.470e…  7.156e…  1.345e…  3.300…    1.196 
+                                                                                
+──────────────── Completed B_ss_ff_125C_3v3_3v0_mode01: Pass ✅ ────────────────
+────────────────────── Started B_ff_ss_27C_3v3_3v0_mode01 ──────────────────────
+[16:20:31] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ff_ss_27C_3v3_3v0_mode01:                                 
+                    Generating simulation files…                                
+[16:20:31] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ff_ss_27C_3v3_3v0_mode01: Running                         
+                    simulations…                                                
+[16:20:33] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ss_ff_m40C_3v3_3v0_mode01:                                
+                    Collecting results…                                         
+[16:20:33] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ss_ff_m40C_3v3_3v0_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ss_ff                         
+                    _m40C_3v3_3v0_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ss_ff_m40C_3v3_3v0_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.092  0.478    2.988  1.564e…  1.317e…  1.267e…  3.300…    1.192 
+ run_1     1  1.093  0.563    2.988  2.085e…  1.319e…  1.308e…  3.300…    1.192 
+                                                                                
+──────────────── Completed B_ss_ff_m40C_3v3_3v0_mode01: Pass ✅ ────────────────
+───────────────────── Started B_ff_ss_125C_3v3_3v0_mode01 ──────────────────────
+[16:20:33] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ff_ss_125C_3v3_3v0_mode01:                                
+                    Generating simulation files…                                
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ff_ss_125C_3v3_3v0_mode01:                                
+                    Running simulations…                                        
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ff_ss_27C_3v3_3v0_mode01:                                 
+                    Collecting results…                                         
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ff_ss_27C_3v3_3v0_mode01: Saving                          
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ff_ss                         
+                    _27C_3v3_3v0_mode01/simulation_summ                         
+                    ary.md'…                                                    
+               Simulation Summary for B_ff_ss_27C_3v3_3v0_mode01                
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.100  0.581    2.987  1.984e…  1.602e…  1.319e…  3.300…    1.199 
+ run_1     1  1.100  0.521    2.987  1.592e…  1.602e…  1.291e…  3.300…    1.200 
+                                                                                
+──────────────── Completed B_ff_ss_27C_3v3_3v0_mode01: Pass ✅ ─────────────────
+───────────────────── Started B_ss_ff_m40C_3v3_5v5_mode01 ──────────────────────
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ss_ff_m40C_3v3_5v5_mode01:                                
+                    Generating simulation files…                                
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ss_ff_m40C_3v3_5v5_mode01:                                
+                    Running simulations…                                        
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ff_ss_m40C_3v3_3v0_mode01:                                
+                    Collecting results…                                         
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ff_ss_m40C_3v3_3v0_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ff_ss                         
+                    _m40C_3v3_3v0_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ff_ss_m40C_3v3_3v0_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.099  0.470    2.987  1.855e…  2.178e…  1.308e…  3.300…    1.198 
+ run_1     1  1.099  0.420    2.987  1.469e…  2.178e…  1.282e…  3.300…    1.198 
+                                                                                
+──────────────── Completed B_ff_ss_m40C_3v3_3v0_mode01: Pass ✅ ────────────────
+───────────────────── Started B_ss_ff_125C_3v3_5v5_mode01 ──────────────────────
+[16:20:34] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ss_ff_125C_3v3_5v5_mode01:                                
+                    Generating simulation files…                                
+[16:20:35] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ss_ff_125C_3v3_5v5_mode01:                                
+                    Running simulations…                                        
+[16:20:36] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ff_ss_125C_3v3_3v0_mode01:                                
+                    Collecting results…                                         
+[16:20:36] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ff_ss_125C_3v3_3v0_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ff_ss                         
+                    _125C_3v3_3v0_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ff_ss_125C_3v3_3v0_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.097  0.752    2.988  2.214e…  1.215e…  1.328e…  3.300…    1.189 
+ run_1     1  1.097  0.659    2.988  1.712e…  1.224e…  1.291e…  3.300…    1.192 
+                                                                                
+──────────────── Completed B_ff_ss_125C_3v3_3v0_mode01: Pass ✅ ────────────────
+───────────────────── Started B_ff_ss_m40C_3v3_5v5_mode01 ──────────────────────
+[16:20:36] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ff_ss_m40C_3v3_5v5_mode01:                                
+                    Generating simulation files…                                
+[16:20:36] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ff_ss_m40C_3v3_5v5_mode01:                                
+                    Running simulations…                                        
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ss_ff_27C_3v3_3v0_mode01:                                 
+                    Collecting results…                                         
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ss_ff_27C_3v3_3v0_mode01: Saving                          
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ss_ff                         
+                    _27C_3v3_3v0_mode01/simulation_summ                         
+                    ary.md'…                                                    
+               Simulation Summary for B_ss_ff_27C_3v3_3v0_mode01                
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.096  0.599    2.988  1.702e…  9.781e…  1.281e…  3.300…    1.196 
+ run_1     1  1.096  0.708    2.988  2.281e…  9.821e…  1.328e…  3.300…    1.196 
+                                                                                
+──────────────── Completed B_ss_ff_27C_3v3_3v0_mode01: Pass ✅ ─────────────────
+───────────────────── Started B_ff_ss_125C_3v3_5v5_mode01 ──────────────────────
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:211
+                    B_ff_ss_125C_3v3_5v5_mode01:                                
+                    Generating simulation files…                                
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:564
+                    B_ff_ss_125C_3v3_5v5_mode01:                                
+                    Running simulations…                                        
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ss_ff_m40C_3v3_5v5_mode01:                                
+                    Collecting results…                                         
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ss_ff_m40C_3v3_5v5_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ss_ff                         
+                    _m40C_3v3_5v5_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ss_ff_m40C_3v3_5v5_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.136  0.502    5.472  1.776e…  1.319e…  1.328e…  3.300…    1.236 
+ run_1     1  1.136  0.597    5.472  2.382e…  1.319e…  1.385e…  3.300…    1.236 
+                                                                                
+──────────────── Completed B_ss_ff_m40C_3v3_5v5_mode01: Pass ✅ ────────────────
+───────────────────── Started C_ss_ss_125C_3v0_3v0_mode01 ──────────────────────
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:211
+                    C_ss_ss_125C_3v0_3v0_mode01:                                
+                    Generating simulation files…                                
+[16:20:37] INFO     Parameter                           parameter_ngspice.py:564
+                    C_ss_ss_125C_3v0_3v0_mode01:                                
+                    Running simulations…                                        
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ss_ff_125C_3v3_5v5_mode01:                                
+                    Collecting results…                                         
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ss_ff_125C_3v3_5v5_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ss_ff                         
+                    _125C_3v3_5v5_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ss_ff_125C_3v3_5v5_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.142  0.804    5.477  2.053e…  7.154e…  1.354e…  3.300…    1.241 
+ run_1     1  1.142  0.958    5.477  2.734e…  7.156e…  1.426e…  3.300…    1.241 
+                                                                                
+──────────────── Completed B_ss_ff_125C_3v3_5v5_mode01: Pass ✅ ────────────────
+───────────────────── Started C_ff_ff_m40C_3v6_5v5_mode01 ──────────────────────
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:211
+                    C_ff_ff_m40C_3v6_5v5_mode01:                                
+                    Generating simulation files…                                
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ff_ss_m40C_3v3_5v5_mode01:                                
+                    Collecting results…                                         
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ff_ss_m40C_3v3_5v5_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ff_ss                         
+                    _m40C_3v3_5v5_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ff_ss_m40C_3v3_5v5_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.138  0.494    5.470  2.122e…  2.178e…  1.364e…  3.300…    1.238 
+ run_1     1  1.138  0.448    5.470  1.744e…  2.178e…  1.335e…  3.300…    1.238 
+                                                                                
+──────────────── Completed B_ff_ss_m40C_3v3_5v5_mode01: Pass ✅ ────────────────
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:564
+                    C_ff_ff_m40C_3v6_5v5_mode01:                                
+                    Running simulations…                                        
+────────────────────── Started C_ff_ff_125C_3v6_5v5_mode0 ──────────────────────
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:211
+                    C_ff_ff_125C_3v6_5v5_mode0:                                 
+                    Generating simulation files…                                
+[16:20:39] INFO     Parameter                           parameter_ngspice.py:564
+                    C_ff_ff_125C_3v6_5v5_mode0: Running                         
+                    simulations…                                                
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:663
+                    C_ss_ss_125C_3v0_3v0_mode01:                                
+                    Collecting results…                                         
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:846
+                    C_ss_ss_125C_3v0_3v0_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/C_ss_ss                         
+                    _125C_3v0_3v0_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for C_ss_ss_125C_3v0_3v0_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.088  0.776    2.989  1.830e…  5.726e…  1.287e…  3.000…    1.188 
+ run_1     1  1.088  0.741    2.989  1.654e…  5.728e…  1.277e…  3.000…    1.188 
+                                                                                
+──────────────── Completed C_ss_ss_125C_3v0_3v0_mode01: Pass ✅ ────────────────
+──────────────────── Started D_sf_typical_27C_3v3_5v0_mode0 ────────────────────
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:211
+                    D_sf_typical_27C_3v3_5v0_mode0:                             
+                    Generating simulation files…                                
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:564
+                    D_sf_typical_27C_3v3_5v0_mode0:                             
+                    Running simulations…                                        
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:663
+                    B_ff_ss_125C_3v3_5v5_mode01:                                
+                    Collecting results…                                         
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:846
+                    B_ff_ss_125C_3v3_5v5_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/B_ff_ss                         
+                    _125C_3v3_5v5_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for B_ff_ss_125C_3v3_5v5_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.138  0.783    5.476  2.405e…  1.210e…  1.385e…  3.300…    1.230 
+ run_1     1  1.137  0.698    5.476  1.924e…  1.219e…  1.345e…  3.300…    1.232 
+                                                                                
+──────────────── Completed B_ff_ss_125C_3v3_5v5_mode01: Pass ✅ ────────────────
+──────────────────── Started D_fs_typical_27C_3v3_5v0_mode0 ────────────────────
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:211
+                    D_fs_typical_27C_3v3_5v0_mode0:                             
+                    Generating simulation files…                                
+[16:20:41] INFO     Parameter                           parameter_ngspice.py:564
+                    D_fs_typical_27C_3v3_5v0_mode0:                             
+                    Running simulations…                                        
+[16:20:42] INFO     Parameter                           parameter_ngspice.py:663
+                    C_ff_ff_125C_3v6_5v5_mode0:                                 
+                    Collecting results…                                         
+[16:20:42] INFO     Parameter                           parameter_ngspice.py:846
+                    C_ff_ff_125C_3v6_5v5_mode0: Saving                          
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/C_ff_ff                         
+                    _125C_3v6_5v5_mode0/simulation_summ                         
+                    ary.md'…                                                    
+               Simulation Summary for C_ff_ff_125C_3v6_5v5_mode0                
+
+                                                                                
+ run      Vcm   Vref  Ven_hvd     Ivdd5     Ivdd3      Iring     Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0  1.149  0.783    5.476  2.477e-…  1.447e-…  1.398e-03  3.600e-…    1.244 
+                                                                                
+──────────────── Completed C_ff_ff_125C_3v6_5v5_mode0: Pass ✅ ─────────────────
+────────────────────── Started E_ff_ff_125C_3v6_3v0_mode6 ──────────────────────
+[16:20:42] INFO     Parameter                           parameter_ngspice.py:211
+                    E_ff_ff_125C_3v6_3v0_mode6:                                 
+                    Generating simulation files…                                
+[16:20:42] INFO     Parameter                           parameter_ngspice.py:564
+                    E_ff_ff_125C_3v6_3v0_mode6: Running                         
+                    simulations…                                                
+[16:20:43] INFO     Parameter                           parameter_ngspice.py:663
+                    C_ff_ff_m40C_3v6_5v5_mode01:                                
+                    Collecting results…                                         
+[16:20:43] INFO     Parameter                           parameter_ngspice.py:846
+                    C_ff_ff_m40C_3v6_5v5_mode01: Saving                         
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/C_ff_ff                         
+                    _m40C_3v6_5v5_mode01/simulation_sum                         
+                    mary.md'…                                                   
+               Simulation Summary for C_ff_ff_m40C_3v6_5v5_mode01               
+
+                                                                                
+ run    mode    Vcm   Vref  Ven_hvd    Ivdd5    Ivdd3    Iring   Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0     0  1.144  0.494    5.470  2.181e…  2.647e…  1.370e…  3.600…    1.244 
+ run_1     1  1.144  0.537    5.470  2.493e…  2.647e…  1.405e…  3.600…    1.244 
+                                                                                
+──────────────── Completed C_ff_ff_m40C_3v6_5v5_mode01: Pass ✅ ────────────────
+────────────────────── Started E_ff_ff_125C_3v6_5v5_mode6 ──────────────────────
+[16:20:43] INFO     Parameter                           parameter_ngspice.py:211
+                    E_ff_ff_125C_3v6_5v5_mode6:                                 
+                    Generating simulation files…                                
+[16:20:43] INFO     Parameter                           parameter_ngspice.py:564
+                    E_ff_ff_125C_3v6_5v5_mode6: Running                         
+                    simulations…                                                
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:663
+                    D_sf_typical_27C_3v3_5v0_mode0:                             
+                    Collecting results…                                         
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:846
+                    D_sf_typical_27C_3v3_5v0_mode0:                             
+                    Saving simulation summary as                                
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/D_sf_ty                         
+                    pical_27C_3v3_5v0_mode0/simulation_                         
+                    summary.md'…                                                
+             Simulation Summary for D_sf_typical_27C_3v3_5v0_mode0              
+
+                                                                                
+ run      Vcm   Vref  Ven_hvd     Ivdd5     Ivdd3      Iring     Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0  1.131  0.616    4.982  1.859e-…  1.055e-…  1.335e-03  3.300e-…    1.231 
+                                                                                
+────────────── Completed D_sf_typical_27C_3v3_5v0_mode0: Pass ✅ ───────────────
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:663
+                    D_fs_typical_27C_3v3_5v0_mode0:                             
+                    Collecting results…                                         
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:846
+                    D_fs_typical_27C_3v3_5v0_mode0:                             
+                    Saving simulation summary as                                
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/D_fs_ty                         
+                    pical_27C_3v3_5v0_mode0/simulation_                         
+                    summary.md'…                                                
+             Simulation Summary for D_fs_typical_27C_3v3_5v0_mode0              
+
+                                                                                
+ run      Vcm   Vref  Ven_hvd     Ivdd5     Ivdd3      Iring     Ivddd  Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0  1.131  0.600    4.970  2.093e-…  1.495e-…  1.353e-03  3.300e-…    1.230 
+                                                                                
+────────────────────── Started E_ff_ff_125C_3v6_3v3_mode6 ──────────────────────
+────────────── Completed D_fs_typical_27C_3v3_5v0_mode0: Pass ✅ ───────────────
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:211
+                    E_ff_ff_125C_3v6_3v3_mode6:                                 
+                    Generating simulation files…                                
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:564
+                    E_ff_ff_125C_3v6_3v3_mode6: Running                         
+                    simulations…                                                
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:663
+                    E_ff_ff_125C_3v6_3v0_mode6:                                 
+                    Collecting results…                                         
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:846
+                    E_ff_ff_125C_3v6_3v0_mode6: Saving                          
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/E_ff_ff                         
+                    _125C_3v6_3v0_mode6/simulation_summ                         
+                    ary.md'…                                                    
+               Simulation Summary for E_ff_ff_125C_3v6_3v0_mode6                
+
+                                                                                
+ run        Vcm     Vref  Ven_hvd    Ivdd5    Ivdd3    Iring    Ivddd   Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0  3.861e…  2.139e…  2.298e…  4.640e…  6.582e…  2.919e…  3.600e…  1.044e-… 
+                                                                                
+──────────────── Completed E_ff_ff_125C_3v6_3v0_mode6: Pass ✅ ─────────────────
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:663
+                    E_ff_ff_125C_3v6_5v5_mode6:                                 
+                    Collecting results…                                         
+[16:20:44] INFO     Parameter                           parameter_ngspice.py:846
+                    E_ff_ff_125C_3v6_5v5_mode6: Saving                          
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/E_ff_ff                         
+                    _125C_3v6_5v5_mode6/simulation_summ                         
+                    ary.md'…                                                    
+               Simulation Summary for E_ff_ff_125C_3v6_5v5_mode6                
+
+                                                                                
+ run        Vcm     Vref  Ven_hvd    Ivdd5    Ivdd3    Iring    Ivddd   Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0  3.885e…  2.487e…  2.479e…  9.109e…  6.582e…  3.958e…  3.600e…  1.333e-… 
+                                                                                
+──────────────── Completed E_ff_ff_125C_3v6_5v5_mode6: Pass ✅ ─────────────────
+[16:20:45] INFO     Parameter                           parameter_ngspice.py:663
+                    E_ff_ff_125C_3v6_3v3_mode6:                                 
+                    Collecting results…                                         
+[16:20:46] INFO     Parameter                           parameter_ngspice.py:846
+                    E_ff_ff_125C_3v6_3v3_mode6: Saving                          
+                    simulation summary as                                       
+                    '../../../../../var/tmp/claude-0/-h                         
+                    ome-user-gf180-cm-ip--single2diff2s                         
+                    ingle/5b8350c0-be6e-5826-a871-8a9ba                         
+                    721c9c8/scratchpad/runs_sch/RUN_202                         
+                    6-12-04_16-20-18/parameters/E_ff_ff                         
+                    _125C_3v6_3v3_mode6/simulation_summ                         
+                    ary.md'…                                                    
+               Simulation Summary for E_ff_ff_125C_3v6_3v3_mode6                
+
+                                                                                
+ run        Vcm     Vref  Ven_hvd    Ivdd5    Ivdd3    Iring    Ivddd   Vpadout 
+ ────────────────────────────────────────────────────────────────────────────── 
+ run_0  3.725e…  2.144e…  2.270e…  5.040e…  6.582e…  3.024e…  3.600e…  1.075e-… 
+                                                                                
+──────────────── Completed E_ff_ff_125C_3v6_3v3_mode6: Pass ✅ ─────────────────
+[16:20:46] INFO     Done with CACE simulations and evaluations   cace_cli.py:371
+                    in 0:00:27.                                                 
+                            CACE Summary for slot_16                            
+
+netlist source: schematic                                                       
+
+                                                                                
+                            Min     Min     Typ     Typ     Max     Max         
+ Param…  Tool    Result   Limit   Value  Target   Value   Limit   Value  Status 
+ ────────────────────────────────────────────────────────────────────────────── 
+ Vcm     ngspi…  Vcm     1.03 V   1.131     any   1.131  1.25 V   1.131   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.13 V   0.607     any   0.618   1.2 V   0.628   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   4.977     any   4.977     any   4.977   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  196.9…     any  201.2…     any  205.6…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1255.…     any  1255.…     any  1255.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1343.…     any  1348.…     any  1354.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.231     any   1.231     any   1.231   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm        any   1.131     any   1.131     any   1.250   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref       any   0.550     any   0.607     any   0.607   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   4.977     any   4.977     any   4.977   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  196.9…     any  196.9…     any  196.9…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1255.…     any  1255.…     any  1255.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1145.…     any  1393.…     any  1462.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.031     any   1.281     any   1.350   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm        any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref       any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any   0.007     any   0.007     any   0.007   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any   0.385     any   0.385  240 nA   0.385   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any   0.001     any   0.001     any   0.001   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.104     any   1.104  1.25 V   1.104   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.13 V   0.592     any   0.598   1.2 V   0.605   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   3.286     any   3.286     any   3.286   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  184.1…     any  186.6…     any  189.1…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1255.…     any  1255.…     any  1255.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1307.…     any  1310.…     any  1313.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.204     any   1.204     any   1.204   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.092     any   1.092  1.15 V   1.093   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref     0.1 V   0.478     any   0.520  1.15 V   0.563   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   2.988     any   2.988     any   2.988   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  156.4…     any  182.4…     any  208.5…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1317.…     any  1318.…     any  1319.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1267.…     any  1287.…     any  1307.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.192     any   1.192     any   1.192   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.096     any   1.096  1.15 V   1.096   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.13 V   0.599     any   0.654   1.2 V   0.708   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   2.988     any   2.988     any   2.988   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  170.2…     any  199.1…     any  228.1…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  978.0…     any  980.1…     any  982.1…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1281.…     any  1304.…     any  1327.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.196     any   1.196     any   1.196   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.096     any   1.096  1.15 V   1.097   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.37 V   0.776     any   0.842  1.28 V   0.909   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   2.989     any   2.989     any   2.989   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  189.8…     any  218.4…     any  247.0…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  715.4…     any  715.5…     any  715.6…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1295.…     any  1320.…     any  1345.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.196     any   1.196     any   1.196   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.099     any   1.099  1.15 V   1.099   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref     0.1 V   0.420     any   0.445  1.15 V   0.470   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   2.987     any   2.987     any   2.987   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  146.9…     any  166.1…     any  185.4…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  2178.…     any  2178.…     any  2178.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1281.…     any  1294.…     any  1308.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.198     any   1.198     any   1.198   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.100     any   1.100  1.15 V   1.100   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.13 V   0.521     any   0.551   1.2 V   0.581   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   2.987     any   2.987     any   2.987   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  159.2…     any  178.8…     any  198.4…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1601.…     any  1602.…     any  1602.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1290.…     any  1304.…     any  1319.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.199     any   1.199     any   1.200   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.097     any   1.097  1.15 V   1.097   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.37 V   0.659     any   0.706  1.28 V   0.752   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   2.988     any   2.988     any   2.988   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  171.2…     any  196.3…     any  221.4…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1214.…     any  1219.…     any  1224.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1291.…     any  1309.…     any  1328.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.189     any   1.191     any   1.192   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.136     any   1.136  1.25 V   1.136   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref     0.1 V   0.502     any   0.550  1.15 V   0.597   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   5.472     any   5.472     any   5.472   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  177.6…     any  207.8…     any  238.1…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1319.…     any  1319.…     any  1319.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1328.…     any  1356.…     any  1384.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.236     any   1.236     any   1.236   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.142     any   1.142  1.25 V   1.142   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.37 V   0.804     any   0.881  1.28 V   0.958   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   5.477     any   5.477     any   5.477   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  205.2…     any  239.3…     any  273.4…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  715.4…     any  715.5…     any  715.5…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1353.…     any  1389.…     any  1425.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.241     any   1.241     any   1.241   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.138     any   1.138  1.25 V   1.138   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref     0.1 V   0.448     any   0.471  1.15 V   0.494   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   5.470     any   5.470     any   5.470   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  174.3…     any  193.2…     any  212.1…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  2178.…     any  2178.…     any  2178.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1335.…     any  1349.…     any  1364.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.238     any   1.238     any   1.238   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.137     any   1.138  1.25 V   1.138   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.37 V   0.698     any   0.741  1.28 V   0.783   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   5.476     any   5.476     any   5.476   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  192.3…     any  216.4…     any  240.4…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1209.…     any  1214.…     any  1219.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1345.…     any  1364.…     any  1384.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.230     any   1.231     any   1.232   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.088     any   1.088  1.15 V   1.088   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.37 V   0.741     any   0.758  1.28 V   0.776   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   2.989     any   2.989     any   2.989   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  165.3…     any  174.1…     any  183.0…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  572.6…     any  572.7…     any  572.7…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1276.…     any  1282.…     any  1287.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.188     any   1.188     any   1.188   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.144     any   1.144  1.25 V   1.144   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref     0.1 V   0.494     any   0.516  1.15 V   0.537   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   5.470     any   5.470     any   5.470   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  218.1…     any  233.6…     any  249.2…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  2647.…     any  2647.…     any  2647.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1370.…     any  1387.…     any  1405.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.244     any   1.244     any   1.244   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.149     any   1.149  1.25 V   1.149   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.37 V   0.783     any   0.783  1.28 V   0.783   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   5.476     any   5.476     any   5.476   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  247.7…     any  247.7…     any  247.7…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1447.…     any  1447.…     any  1447.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1398.…     any  1398.…     any  1398.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.244     any   1.244     any   1.244   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.131     any   1.131  1.25 V   1.131   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.13 V   0.616     any   0.616   1.2 V   0.616   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   4.982     any   4.982     any   4.982   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  185.9…     any  185.9…     any  185.9…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1055.…     any  1055.…     any  1055.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1335.…     any  1335.…     any  1335.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.231     any   1.231     any   1.231   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm     1.03 V   1.131     any   1.131  1.25 V   1.131   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref    0.13 V   0.600     any   0.600   1.2 V   0.600   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   4.970     any   4.970     any   4.970   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any  209.3…     any  209.3…     any  209.3…   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  1495.…     any  1495.…     any  1495.…   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any  1352.…     any  1352.…     any  1352.…   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   1.230     any   1.230     any   1.230   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm        any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref       any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any   0.046     any   0.046     any   0.046   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  65.818     any  65.818    2000  65.818   Pass  
+ vdd_3…                              nA              nA      nA      nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any   0.003     any   0.003     any   0.003   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm        any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref       any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any   0.091     any   0.091     any   0.091   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  65.817     any  65.817  240 nA  65.817   Pass  
+ vdd_3…                              nA              nA              nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any   0.004     any   0.004     any   0.004   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+ Vcm     ngspi…  Vcm        any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Vref    ngspi…  Vref       any   0.000     any   0.000     any   0.000   Pass  
+                                      V               V               V    ✅   
+ Output  ngspi…  Ven_h…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ enable                                                                         
+ Slot    ngspi…  Ivdd5      any   0.050     any   0.050     any   0.050   Pass  
+ vdd_5…                              uA              uA              uA    ✅   
+ curre…                                                                         
+ Slot    ngspi…  Ivdd3      any  65.817     any  65.817    2000  65.817   Pass  
+ vdd_3…                              nA              nA      nA      nA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Iring      any   0.003     any   0.003     any   0.003   Pass  
+ ring                                uA              uA              uA    ✅   
+ curre…                                                                         
+ Pad     ngspi…  Ivddd      any   0.000     any   0.000     any   0.000   Pass  
+ VDD                                 uA              uA              uA    ✅   
+ curre…                                                                         
+ Output  ngspi…  Vpado…     any   0.000     any   0.000     any   0.000   Pass  
+ pad                                  V               V               V    ✅   
+ volta…                                                                         
+                                                                                
+[16:20:50] INFO     Generating documentation in         parameter_manager.py:255
+                    'verification/cace/_docs'                                   
+[16:21:04] ERROR    Subprocess exited with error code 1            common.py:689
+[16:21:04] ERROR    Error output generated by subprocess:          common.py:693
+[16:21:04] ERROR    ERROR: RuntimeError: Unable to open file:      common.py:695
+                    /foss/pdks/ciel/gf180mcu/versions/e7a6777d157a              
+                    9d94c7ac757457b9e4309e9e9000/gf180mcuD/libs.te              
+                    ch/klayout/tech//sg13g2.lyp (errno=2) in                    
+                    LayoutViewBase.load_layer_props                             
+[16:21:04] ERROR      klayout_script.py:34                         common.py:695
+
+real	0m50.765s
+user	1m47.381s
+sys	0m5.240s
