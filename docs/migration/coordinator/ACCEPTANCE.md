@@ -1399,3 +1399,17 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Round trip in the data sheet (15 pages), book (81) and digests (2 / 3 / 5): characteristics on the working operating
   point, the window fails as open fails pending the owner, slot reference start-up as a gap. Rebuild from a clean
   detached worktree: 0 problems; `pdftotext` identical except the commit reference.
+
+## g1-test-decks 460b9cea: task V row 7 closed, round trip schematic + rcx on the subset (accepted 4 Dec 20:20 UTC)
+
+- Representative subset `subset.yaml` (24 cases, reasons per case), the same on both views. rcx model = delivered
+  slot_16 rcx (l2-slot) + input pad part rcx + output pad part full-RC pex; no block doubled, no wiring estimated.
+  Solver per view (stated in the deck): schematic KLU, transient-op fallback off; rcx Sparse, fallback on.
+- Rerun from a clean detached worktree: `run_deck.py ... --model design|rcx --cases subset.yaml --tag subset`
+  (89 s / 397 s): result tables identical, only COMMAND.txt differs.
+- Result (pass / fail / no op / zero-current): schematic DC 3 V 4/4/1/1, DC 5 V 0/6/0/0, AC 7/0/0/1; rcx 6/4/0/0,
+  0/6/0/0, 8/0/0/0. Every fail is error max over the SPEC window (owner's decision pending); gain 0.996..0.999 both
+  views, offset <= 3.32 mV, INL <= 0.65 mV (rcx), f3dB rcx about 16 % below schematic (typical 1.50 MHz, worst 1.14 MHz
+  against 0.64), no peaking.
+- Revised finding: every subset case has a working operating point under one of the two solver settings; the
+  zero-current state is a DC solution the solver can land on, so start-up still needs a power-up transient (open).
