@@ -1,0 +1,7 @@
+16:57:50 stopped pid 6332 after 307 s: ngspice --batch gf180mcu_IOPadDiff2Single_tb_esd_hbm.spice (cwd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/_runs_esd/RUN_2026-12-04_16-52-43/parameters/hbm_dvss_wc/run_1)
+16:57:50 stopped pid 6402 after 305 s: ngspice --batch gf180mcu_IOPadSingle2Diff_tb_esd_hbm.spice (cwd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/cace/_runs_esd/RUN_2026-12-04_16-52-45/parameters/hbm_dvss_wc/run_1)
+17:03:01 stopped pid 7503 after 306 s: ngspice --batch gf180mcu_IOPadDiff2Single_tb_esd_hbm.spice (cwd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/_runs_esd/RUN_2026-12-04_16-57-55/parameters/hbm_dvdd_wc/run_0)
+17:08:11 stopped pid 9056 after 304 s: ngspice --batch gf180mcu_IOPadDiff2Single_tb_esd_hbm.spice (cwd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/_runs_esd/RUN_2026-12-04_17-03-06/parameters/hbm_vss_wc/run_1)
+17:13:21 stopped pid 9718 after 309 s: ngspice --batch gf180mcu_IOPadDiff2Single_tb_esd_cdm.spice (cwd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/_runs_esd/RUN_2026-12-04_17-08-12/parameters/cdm/run_1)
+17:18:32 stopped pid 10346 after 309 s: ngspice --batch gf180mcu_IOPadDiff2Single_tb_esd_cdm.spice (cwd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/_runs_esd/RUN_2026-12-04_17-13-22/parameters/cdm_wc/run_1)
+watchdog end

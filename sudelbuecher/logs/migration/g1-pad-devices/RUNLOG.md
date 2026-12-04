@@ -196,3 +196,24 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   redacted. The address filter had matched only two fragments inside one of my own quoted check commands (no full
   address was in the export). Address rules dropped from the filter; chat log re-exported through now with model
   redaction only; README entry corrected.
+- 4 Dec 16:43 Coordinator: task V row 8 (`docs/launch/V_gaps_TASK.md`, migration `bbf79174`), ESD of the two delivered
+  pads, HBM and CDM transient as CACE decks with xschem testbench schematics, schematic and extracted views; peak gate
+  voltages against the PDK ratings with document and section; state what the models cannot show. Ratings from the
+  foundry DRM (14.1.2, 14.1.4.2, 14.4, 14.5.5-14.5.8) and the OCD library targets. Deck infrastructure
+  (`scripts/esd/`: probes, PDK dvss clamp with folded `m`, linear MOS-cap stand-ins, pexc preparation, collector;
+  `templates_esd/` sheets; `<pad>_esd.yaml` for both pads) pushed `b846ceee`. Extracted views: the C-only netlists of
+  l2-input-pad `7eb2bd88` and l2-output-pad `f77f6191` (the full-RC extraction joins DVSS and VSS).
+- 4 Dec 17:06 Coordinator, owner: hold the full deck, a representative subset (a few dozen cases), case list first, then
+  run in the background and report once. Case list sent: per pad HBM +-2 kV pad to DVSS / DVDD / VSS and CDM +-500 V;
+  typical on schematic and pexc, ss / res_ff / 125 C on schematic; 24 cases per pad.
+- 4 Dec 17:52-18:19 Both decks run parameter by parameter with a 300 s ngspice limit (`outputs/esd_v8/run_summary.txt`,
+  `watchdog.txt`: six transients stopped by the limit). Input pad 24 cases, 18 complete (`c64949e0`); output pad 24
+  cases, 15 complete. Against the ratings (6 V DC oxide rating as the limit, none exists for ns pulses): input 12 pass,
+  6 fail, 6 stopped; output 12 pass, 3 fail, 9 stopped (`outputs/esd_v8/*_esd_summary.md`). Worst: input pad CDM -500 V
+  at ss / res_ff / 125 C, input pair oxide 11.78 V; output pad HBM +2 kV pad-VSS at that corner, 6.05 V circuit oxide,
+  6.68 V output fingers; no output pad CDM case completed.
+- 4 Dec 18:24 The run script with the limit committed (`scripts/esd/run_esd_deck.sh`); the collector keeps the latest
+  run per parameter. Check: a rerun of `hbm_dvss` on the input pad reproduced its data lines and device tables
+  identically (only `simpath` in `conditions.yaml` changed). Output pad results, report `ESD_V8.md` and the SUMMARY row
+  pushed `a92a9cc5`; reported to the coordinator once (commit, rerun command, table, open items, "representative
+  subset, owner 4 Dec"). Chat log re-exported through now (model redaction only).
