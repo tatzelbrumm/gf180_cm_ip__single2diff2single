@@ -67,7 +67,32 @@ and its values cover only that time. Ratings for comparison (section 3): gate ox
 
 ### 5.1 Input pad gf180mcu_IOPadSingle2Diff: 24 cases, 18 complete
 
-INPUT_TABLE
+| stress | pol. | view | corner | tend (ns) | complete | Vpad (V) | Ipk (A) | Vrail (V) | Vox core (V) | Vox ESD (V) | Vox cap (V) | Vds ESD (V) | J ESD (mA/um) | J dio (mA/um) |
+| --- | ---: | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| hbm_dvss | 2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 5.86 | 1.22 | 4.62 | 5.37 | 5.48 | 0.00 | 5.86 | 2.53 | 0.10 |
+| hbm_dvss | -2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.35 | 1.22 | 0.22 | 0.86 | 1.56 | 0.00 | 1.56 | 4.00 | 0.10 |
+| hbm_dvss | 2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 5.85 | 1.22 | 4.61 | 5.32 | 5.47 | 0.00 | 5.85 | 2.53 | 0.10 |
+| hbm_dvss | -2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.35 | 1.22 | 0.20 | 0.87 | 1.54 | 0.00 | 1.54 | 4.00 | 0.10 |
+| hbm_dvss_wc | 2000 | schematic | ss/res_ff/125 C | 300.000 | yes | 7.27 | 1.22 | 6.00 | 6.60 | 6.55 | 0.00 | 7.27 | 2.52 | 0.17 |
+| hbm_dvss_wc | -2000 | schematic | ss/res_ff/125 C | - | **no** | - | - | - | - | - | - | - | - | - |
+| hbm_dvdd | 2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.49 | 1.22 | 0.14 | 1.01 | 1.49 | 0.00 | 1.49 | 2.53 | 0.10 |
+| hbm_dvdd | -2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.35 | 1.22 | 4.68 | 5.01 | 5.58 | 0.00 | 5.84 | 3.99 | 0.10 |
+| hbm_dvdd | 2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.47 | 1.22 | 0.12 | 0.98 | 1.47 | 0.00 | 1.47 | 2.53 | 0.10 |
+| hbm_dvdd | -2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.35 | 1.22 | 4.64 | 4.93 | 5.56 | 0.00 | 5.81 | 3.99 | 0.10 |
+| hbm_dvdd_wc | 2000 | schematic | ss/res_ff/125 C | 11.510 | **no** | 1.52 | 1.17 | 0.12 | 0.89 | 1.52 | 0.00 | 1.52 | 2.42 | 0.17 |
+| hbm_dvdd_wc | -2000 | schematic | ss/res_ff/125 C | 300.000 | yes | 1.40 | 1.22 | 6.01 | 5.86 | 6.64 | 0.00 | 7.20 | 3.98 | 0.17 |
+| hbm_vss | 2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 5.96 | 1.22 | 4.72 | 5.47 | 5.80 | 0.00 | 5.96 | 2.53 | 0.10 |
+| hbm_vss | -2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.35 | 1.22 | 0.08 | 0.86 | 1.27 | 0.00 | 1.35 | 4.00 | 0.10 |
+| hbm_vss | 2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 5.89 | 1.22 | 4.67 | 5.38 | 5.78 | 0.00 | 5.89 | 2.53 | 0.10 |
+| hbm_vss | -2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.35 | 1.22 | 0.07 | 0.91 | 1.28 | 0.00 | 1.35 | 4.00 | 0.10 |
+| hbm_vss_wc | 2000 | schematic | ss/res_ff/125 C | 0.103 | **no** | 0.24 | 0.03 | 0.03 | 0.19 | 0.19 | 0.00 | 0.24 | 0.04 | 0.01 |
+| hbm_vss_wc | -2000 | schematic | ss/res_ff/125 C | 9.609 | **no** | 1.39 | 1.12 | 0.09 | 0.76 | 1.30 | 0.00 | 1.39 | 3.65 | 0.17 |
+| cdm | 500 | schematic | typical/res_typical/27 C | 3.000 | yes | 1.40 | 6.06 | 10.37 | 5.30 | 10.21 | 0.00 | 11.77 | 19.71 | 0.12 |
+| cdm | -500 | schematic | typical/res_typical/27 C | 0.288 | **no** | 13.91 | 6.01 | 12.52 | 11.76 | 12.27 | 0.00 | 13.91 | 12.17 | 0.45 |
+| cdm | 500 | pexc | typical/res_typical/27 C | 3.000 | yes | 1.40 | 6.07 | 10.19 | 4.44 | 9.11 | 0.00 | 11.58 | 19.67 | 0.14 |
+| cdm | -500 | pexc | typical/res_typical/27 C | 0.279 | **no** | 13.60 | 6.02 | 12.20 | 11.70 | 10.53 | 0.00 | 13.60 | 11.71 | 0.37 |
+| cdm_wc | 500 | schematic | ss/res_ff/125 C | 3.000 | yes | 1.47 | 6.06 | 11.28 | 5.89 | 11.09 | 0.00 | 12.74 | 19.70 | 0.37 |
+| cdm_wc | -500 | schematic | ss/res_ff/125 C | 3.000 | yes | 14.96 | 6.01 | 13.50 | 11.78 | 13.17 | 0.00 | 14.96 | 12.14 | 0.83 |
 
 Reading [I]:
 - **HBM, typical corner, both views, all three pin pairs, both polarities: within every rating.** Positive pad: the
@@ -91,15 +116,79 @@ Reading [I]:
   it pessimistic, and none of them is measured. It is a finding, not a verdict: the CDM robustness of the input pair
   behind `ana` is not shown by these models.
 
-### 5.2 Output pad gf180mcu_IOPadDiff2Single
+### 5.2 Output pad gf180mcu_IOPadDiff2Single: 24 cases, 15 complete
 
-OUTPUT_TABLE
+| stress | pol. | view | corner | tend (ns) | complete | Vpad (V) | Ipk (A) | Vrail (V) | Vox core (V) | Vox ESD (V) | Vox cap (V) | Vds ESD (V) | J ESD (mA/um) | J dio (mA/um) |
+| --- | ---: | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| hbm_dvss | 2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 5.75 | 1.22 | 4.59 | 4.71 | 5.41 | 4.95 | 5.75 | 2.02 | 0.44 |
+| hbm_dvss | -2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.36 | 1.22 | 0.19 | 0.61 | 0.84 | 0.47 | 1.55 | 5.47 | 0.11 |
+| hbm_dvss | 2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 5.75 | 1.22 | 4.58 | 4.49 | 5.39 | 4.93 | 5.75 | 2.02 | 0.30 |
+| hbm_dvss | -2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.36 | 1.22 | 0.17 | 0.58 | 0.85 | 0.50 | 1.53 | 5.47 | 0.11 |
+| hbm_dvss_wc | 2000 | schematic | ss/res_ff/125 C | 300.000 | yes | 7.09 | 1.22 | 5.92 | 5.97 | 6.36 | 5.76 | 7.09 | 2.02 | 0.89 |
+| hbm_dvss_wc | -2000 | schematic | ss/res_ff/125 C | - | **no** | - | - | - | - | - | - | - | - | - |
+| hbm_dvdd | 2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.46 | 1.22 | 0.12 | 0.68 | 1.02 | 0.55 | 1.46 | 2.03 | 0.11 |
+| hbm_dvdd | -2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.36 | 1.22 | 4.58 | 4.55 | 5.24 | 4.77 | 5.80 | 5.45 | 0.47 |
+| hbm_dvdd | 2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.45 | 1.22 | 0.11 | 0.65 | 1.04 | 0.57 | 1.45 | 2.03 | 0.11 |
+| hbm_dvdd | -2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.36 | 1.22 | 4.56 | 4.44 | 5.14 | 4.67 | 5.78 | 5.44 | 0.32 |
+| hbm_dvdd_wc | 2000 | schematic | ss/res_ff/125 C | - | **no** | - | - | - | - | - | - | - | - | - |
+| hbm_dvdd_wc | -2000 | schematic | ss/res_ff/125 C | 300.000 | yes | 1.41 | 1.22 | 5.88 | 5.84 | 6.04 | 5.41 | 7.17 | 5.42 | 0.84 |
+| hbm_vss | 2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 5.85 | 1.22 | 4.69 | 4.80 | 5.73 | 5.26 | 5.85 | 2.02 | 0.41 |
+| hbm_vss | -2000 | schematic | typical/res_typical/27 C | 300.000 | yes | 1.36 | 1.22 | 0.10 | 0.63 | 0.83 | 0.47 | 1.36 | 5.47 | 0.11 |
+| hbm_vss | 2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 5.84 | 1.22 | 4.68 | 4.56 | 5.71 | 5.24 | 5.84 | 2.02 | 0.22 |
+| hbm_vss | -2000 | pexc | typical/res_typical/27 C | 300.000 | yes | 1.36 | 1.22 | 0.10 | 0.61 | 0.84 | 0.51 | 1.36 | 5.47 | 0.11 |
+| hbm_vss_wc | 2000 | schematic | ss/res_ff/125 C | 300.000 | yes | 7.18 | 1.22 | 6.01 | 6.05 | 6.68 | 6.07 | 7.18 | 2.01 | 0.87 |
+| hbm_vss_wc | -2000 | schematic | ss/res_ff/125 C | - | **no** | - | - | - | - | - | - | - | - | - |
+| cdm | 500 | schematic | typical/res_typical/27 C | 0.470 | **no** | 1.41 | 6.06 | 10.21 | 10.14 | 8.81 | 1.46 | 11.62 | 26.85 | 0.12 |
+| cdm | -500 | schematic | typical/res_typical/27 C | - | **no** | - | - | - | - | - | - | - | - | - |
+| cdm | 500 | pexc | typical/res_typical/27 C | 2.098 | **no** | 1.41 | 6.07 | 10.08 | 13.81 | 8.37 | 1.79 | 11.49 | 26.81 | 1.04 |
+| cdm | -500 | pexc | typical/res_typical/27 C | 1.142 | **no** | 13.87 | 6.02 | 12.48 | 12.26 | 12.32 | 1.86 | 13.87 | 9.70 | 0.86 |
+| cdm_wc | 500 | schematic | ss/res_ff/125 C | 0.012 | **no** | 1.08 | 0.98 | 0.02 | 0.14 | 0.67 | 0.00 | 1.09 | 2.40 | 0.07 |
+| cdm_wc | -500 | schematic | ss/res_ff/125 C | - | **no** | - | - | - | - | - | - | - | - | - |
+
+Reading [I]:
+- **HBM, typical corner, both views, all pin pairs, both polarities: within every rating.** Pad 5.75-5.85 V
+  (positive) / -1.36 V (negative); largest circuit oxide 4.80 V, Miller capacitors 5.26 V, the pad's output fingers
+  (the class-AB output stage itself) 5.73 V. Schematic and extracted view agree within 0.25 V.
+- **HBM, the clamp's worst corner: at the 6 V rating.** Positive pad against DVSS / VSS: circuit oxide 5.97 / 6.05 V
+  (`xnca`, class-AB control NMOS), Miller capacitor 5.76 / 6.07 V, output fingers 6.36 / 6.68 V. Three of the six
+  worst-corner cases did not finish (section 6).
+- **CDM: no case completed.** Three stopped after the main discharge (0.47-2.1 ns) with the same pattern as the input
+  pad: +500 V lifts DVDD-DVSS to about 10 V (devices whose gate is held by a slot-side pin then see 10-14 V, e.g.
+  `xsabp`, gate `en_hvd`); the NMOS drain junctions carry 26.8 mA/um forward, close to the diode It2 (~30 mA/um);
+  -500 V lifts the pad to 13.9 V. One stopped at 12 ps, before the stress had developed; two did not run.
+  **The CDM robustness of the output pad is not shown by this deck.**
+
+## 5.3 Summary
+
+| Pad | HBM +-2 kV, typical (both views, 3 pin pairs) | HBM, worst clamp corner | CDM +-500 V |
+| --- | --- | --- | --- |
+| input `gf180mcu_IOPadSingle2Diff` | 12 / 12 complete, within all ratings; max circuit oxide 5.47 V | 3 / 6 complete; circuit oxide up to **6.60 V** (> 6 V DC, = +10 %) | 4 / 6 complete; +500 V: rails to junction breakdown (10-11 V), circuit oxide <= 5.9 V; -500 V: input pair oxide **11.8 V** (pessimistic bench, no snapback) |
+| output `gf180mcu_IOPadDiff2Single` | 12 / 12 complete, within all ratings; max circuit oxide 4.80 V, Miller C 5.26 V | 3 / 6 complete; circuit oxide up to **6.05 V**, Miller C **6.07 V**, output fingers 6.68 V | 0 / 6 complete; partial: rails to ~10 V, gates held by slot-side pins see 10-14 V |
+
+Against the ratings of section 3 (pass = the transient completed and every value is within its rating; the 6 V DC
+oxide rating is used as the limit because the PDK gives none for ns pulses; fail = completed with a value over a
+rating; stopped = did not complete) [V] from the two `summary.md` files:
+
+| Pad | pass | fail | stopped | worst completed case |
+| --- | ---: | ---: | ---: | --- |
+| input | 12 | 6 | 6 | `cdm_wc`, -500 V, schematic, ss / res_ff / 125 C: input pair `xa1.xma` oxide 11.78 V, pad 14.96 V |
+| output | 12 | 3 | 9 | `hbm_vss_wc`, +2 kV pad to VSS, schematic, ss / res_ff / 125 C: `xnca` oxide 6.05 V, Miller C 6.07 V, output fingers 6.68 V |
+
+The 12 passes per pad are the 12 typical-corner HBM cases. The input pad's six failures: both completed HBM
+worst-corner cases (6.60 / 6.64 V) and all four completed CDM cases (pad-device oxide 9.1-13.2 V, |Vds| of the pad
+fingers 11.6-15.0 V, above the ggNMOS / ggPMOS trigger, where the models cannot show snapback). The output pad's three:
+the completed HBM worst-corner cases (6.04-6.68 V). The stopped CDM cases of the output pad exceed the ratings already
+in their partial data (circuit oxide 10.1-13.8 V).
+
+Open: CDM on the output pad (no complete case); the cases that stopped early; a clamp / snapback model that ngspice
+can integrate (or another simulator) would be needed to close CDM. Not done (subset): the other corners, supplies
+(the chip is unpowered in ESD, so the supply conditions of the V rules do not apply), pin-to-pin combinations.
 
 ## 6. Numerical notes
 
 - ngspice-47 stops some cases early ("timestep too small"), always at the internal node of a level-3 diode (the pad's
   CDM diodes, the clamp's DVSS-DVDD diode, the output pad's 2 um2 diodes) or crawls at sub-fs steps; a watchdog in the
-  run script (`run_deck.sh`, not part of the deck) stopped a transient after 300 s, which the table shows as not
+  run script (`scripts/esd/run_esd_deck.sh`, which only runs the deck) stopped a transient after 300 s, which the table shows as not
   complete with no values. Tried without success: trapezoidal integration, looser tolerances, gmin 1e-9, KLU, pivot
   tolerances, smaller maximum steps; starting from a DC operating point (supply-charged C_hbm / plate and switches)
   instead of `uic` made the MOS capacitors fail at t = 0. What helped: the linear MOS-capacitor stand-ins (section 4),

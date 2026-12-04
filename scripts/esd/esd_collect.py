@@ -78,8 +78,13 @@ def main():
         shutil.rmtree(os.path.join(out, "cases"))
     os.makedirs(os.path.join(out, "cases"), exist_ok=True)
     cases = []
+    # one CACE run per parameter: the latest RUN_* folder that holds it (RUN_<date>_<time> sorts by time)
+    latest = {}
     for pdir in sorted(glob.glob(os.path.join(cace, "_runs_esd", "RUN_*", "parameters", "*"))):
-        param = os.path.basename(pdir)
+        latest[os.path.basename(pdir)] = pdir
+    order = ["hbm_dvss", "hbm_dvss_wc", "hbm_dvdd", "hbm_dvdd_wc", "hbm_vss", "hbm_vss_wc", "cdm", "cdm_wc"]
+    for param in sorted(latest, key=lambda k: (order.index(k) if k in order else len(order), k)):
+        pdir = latest[param]
         for rdir in sorted(glob.glob(os.path.join(pdir, "run_*"))):
             c = conds(os.path.join(rdir, "conditions.yaml"))
             kind = "cdm" if param.startswith("cdm") else "hbm"
