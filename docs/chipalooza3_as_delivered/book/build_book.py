@@ -465,6 +465,7 @@ th { background: #e9eef4; text-align: left; }
 img { max-width: 100%; }
 p > img:only-child { display: block; margin: 3pt auto; max-height: 60mm; }
 p > img[src$=".svg"]:only-child { width: 100%; max-height: 120mm; }
+p > img[src$="slot_16.png"]:only-child { width: 100%; height: auto; max-height: none; }
 p > em:only-child { font-size: 7.6pt; }
 tr { break-inside: avoid; }
 h2 + table, h2 + p { break-before: avoid; }
