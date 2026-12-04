@@ -1393,3 +1393,9 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   (owner's decision asked). Slot reference zero-current state in 7 DC + 11 AC runs at cold / slow-NMOS / low-supply
   corners, 2 runs without an operating point; start-up needs a power-up transient (row 6 does not cover it).
 - Open: rcx view on the representative subset (`subset.yaml`, 24 cases, same on both views), running.
+
+## d-docs ad57f75d (text 849e3707): round trip, row 7 schematic (accepted 4 Dec 19:45 UTC)
+
+- Round trip in the data sheet (15 pages), book (81) and digests (2 / 3 / 5): characteristics on the working operating
+  point, the window fails as open fails pending the owner, slot reference start-up as a gap. Rebuild from a clean
+  detached worktree: 0 problems; `pdftotext` identical except the commit reference.
