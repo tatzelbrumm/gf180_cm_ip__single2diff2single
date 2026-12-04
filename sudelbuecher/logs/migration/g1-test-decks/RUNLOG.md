@@ -135,3 +135,13 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   dc_5v0 0/90; ac 169/0/11. All failures are error max over the SPEC window: vref 0.47...0.81 V vs the window
   0...1.0 V (IHP) and 0...1.515 V (PROPOSED). Gain, offset, ring current, bandwidth and peaking pass. Reported to
   the coordinator with the BOM proposal and the rcx inputs needed (rows 1, 5).
+- 19:17 UTC: the coordinator's messages from 15:51–19:10 reached me only then: the subset instruction (owner: "a few
+  dozen cases"), the interim requests, the extracted netlists and the finding-3 correction (06v0 corner parameters do
+  vary; fixed in 4d722198). The 360-case full grid had already finished; it stays committed.
+- Representative subset, 24 cases (`subset.yaml`), the same on both views. `run_deck.py --cases` turns each case into
+  its own CACE parameter. rcx model: slot_16 rcx (l2-slot) + both pad-part extractions. With KLU and the fallback off
+  the extracted top finds no op; with Sparse and the fallback on, all 24 converge. The deck conditions `solver` and
+  `optran` set this; the schematic subset tables are byte-identical after the change. The schematic with the rcx
+  settings also finds working ops at c08, c10 and c23, so the zero-current results are solver-path dependent.
+  Result 460b9cea: rcx 14 pass / 10 fail (all error max, window) / 0 no op; rcx bandwidth about 16 % lower (worst
+  1.14 MHz).
