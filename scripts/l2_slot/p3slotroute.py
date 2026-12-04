@@ -65,6 +65,10 @@ STRIPS = {"s16_an[0]": (0.24, 272.695, 4.24, 317.015), "s16_an[1]": (0.24, 102.6
 STRIP_NETS = {"s16_an[0]": "s16_an_0_", "s16_an[1]": "s16_an_1_"}     # the slot labels each strip lies over
 M3_SPACE = 0.28        # PDK deck metal.rb, Metal3 min_space (M3.2b, 0.3, is for metal wider and longer than 10 um)
 STRIP_MARGIN = 0.02    # router obstacle = strip from x 0, grown by this: the router keeps M3_SPACE + STRIP_MARGIN
+# the pads' core-edge Metal1 rails (cell 3LM_METAL_RAIL, pad x -0.16 .. 75.16, ending at pad y 349.785 = slot x 0.025;
+# harness run 11 full-chip DRC, M1.2a 0.125 um against slot Metal1 at x 0.15; coordinator 4 Dec 03:05 UTC): slot frame
+RAILS = {"s16_an[0]": (-1.0, 257.195, 0.025, 332.515), "s16_an[1]": (-1.0, 87.195, 0.025, 162.515)}
+M1_SPACE = 0.23        # PDK deck metal.rb, Metal1 min_space (M1.2a): slot Metal1 at x >= 0.255 along the rails
 EAST_USED = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(7)] + ["enable"]
 SUPPLY_PORT = {"vdd": "vdd_5v0", "vss": "vss_5v0", "vdd5": "vdd_5v0", "vdd3": "vdd_3v3", "sub": "vss_5v0"}
 # supply taps (lower left, slot frame; 1.4 x 1.4): instance port -> position; on the 0.7 grid + 0.35 - 0.7 (centre on
@@ -131,9 +135,16 @@ def new_cell(name):
     return ly, ly.create_cell(name)
 
 
+def write_gds(ly, path):
+    """GDS without timestamps (deterministic bytes for the same layout)"""
+    opt = db.SaveLayoutOptions()
+    opt.gds2_write_timestamps = False
+    ly.write(path, opt)
+
+
 def save(ly, name):
     os.makedirs(HELP, exist_ok=True)
-    ly.write(os.path.join(HELP, name + ".gds"))
+    write_gds(ly, os.path.join(HELP, name + ".gds"))
 
 
 def helper_cells(pins, pad1=None):
@@ -353,7 +364,8 @@ def route(sheets):
     B.BOX_W, B.BOX_H, B.CELL = W, H, "slot_16"
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = {}, "vss_5v0", None, True
     B.GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}
-    B.KEEPOUT, B.PORT_EDGE = list(KEEPOUT), "bottom"
+    # the pads' Metal1 rails as fixed Metal1 (KEEPOUT blocks like metal: nodes and wires keep the Metal1 space)
+    B.KEEPOUT, B.PORT_EDGE = list(KEEPOUT) + [(0, *r) for r in RAILS.values()], "bottom"
     B.FIXED_M3 = [(0.0, y0 - STRIP_MARGIN, x1 + STRIP_MARGIN, y1 + STRIP_MARGIN) for _, y0, x1, y1 in STRIPS.values()]
     B.prim_gds = prim_gds
     B.prims = P
@@ -428,7 +440,7 @@ def supplies(routed, final, pad1=None):
                                                                  um((bb.bottom + bb.top) / 2))))
     for n, y in list(SL.PAD0.items()) + list((pad1 or {}).items()):
         top.shapes(ly.layer(36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
-    ly.write(final)
+    write_gds(ly, final)
     return {n: round(r.merged().area() * 1e-6, 1) for n, r in trunks.items()}
 
 
@@ -466,6 +478,34 @@ def strip_check(final):
             res[f"{lname}_within_{g:.2f}"] = [str(p.bbox().to_dtype(0.001)) for p in hit.each()]
     res["ok"] = not any(v for v in res.values())
     return res
+
+
+def rail_zone(grow=M1_SPACE):
+    """where slot Metal1 must not be: the rails grown by the Metal1 space (x < 0.255 along both pad spans, and the
+    corners at the span ends)"""
+    z = db.Region()
+    for x0, y0, x1, y1 in RAILS.values():
+        z.insert(db.Box(um(x0), um(y0), um(x1), um(y1)))
+    return z.sized(um(grow))
+
+
+def rail_check(final, extra=None):
+    """slot Metal1 (flat) against the pads' Metal1 rails: AND with the rails grown by 0.23 um must be empty, and the
+    rails' separation check against the slot's Metal1 (the chip's M1.2a) must report nothing. `extra`: a Metal1 box
+    added to a copy first (the negative test)"""
+    ly = db.Layout()
+    ly.read(final)
+    t = ly.cell("slot_16")
+    m1 = db.Region(t.begin_shapes_rec(ly.layer(34, 0))).merged()
+    if extra:
+        m1 = (m1 + db.Region(db.Box(*[um(v) for v in extra]))).merged()
+    rails = db.Region()
+    for x0, y0, x1, y1 in RAILS.values():
+        rails.insert(db.Box(um(x0), um(y0), um(x1), um(y1)))
+    hit = m1 & rail_zone()
+    sep = rails.separation_check(m1, um(M1_SPACE))
+    return dict(within=[str(p.bbox().to_dtype(0.001)) for p in hit.each()],
+                m1_2a=[str(e.to_dtype(0.001)) for e in sep.each()][:10], ok=hit.is_empty() and sep.is_empty())
 
 
 def label_nets(gds, strips=False):
@@ -714,6 +754,11 @@ def check(sheets):
     print(f"slot_16: KLayout LVS {'match' if ok else 'MISMATCH'}; ports {ports['ok']} (joined: {ports['joined']})",
           flush=True)
     nok, nlog = l1_checks.lvs(gds, "slot_16", r["neg"], os.path.join(vd, "lvs_negative"), check_ports=False)
+    rc = rail_check(gds)
+    neg = rail_check(gds, extra=(0.15, 300.0, 0.55, 301.0))          # negative test: a Metal1 jumper at x 0.15
+    rail = dict(rails=RAILS, m1_space=M1_SPACE, check=rc, negative_fails=not neg["ok"], negative=neg)
+    print(f"slot_16: pad rails: slot Metal1 within {M1_SPACE} um: {'none' if rc['ok'] else rc}; negative test "
+          f"{'fails as expected' if not neg['ok'] else 'DID NOT FAIL'}", flush=True)
     sc = strip_check(gds)
     print(f"slot_16: harness strips: Metal3 / Via2 within {M3_SPACE} um: {'none' if sc['ok'] else sc}", flush=True)
     sp = strip_probe(gds, r["cdl"], os.path.join(vd, "strip_probe"))
@@ -730,7 +775,7 @@ def check(sheets):
     res = dict(block="slot_16", sheets_commit=r["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok,
                lvs_log=rel(log), negative=dict(changed=r["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn,
                netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds, d2s_pad1(sheets)),
-               ports=ports, harness_strips=dict(strips=STRIPS, m3_space=M3_SPACE, check=sc, probe=sp),
+               ports=ports, harness_strips=dict(strips=STRIPS, m3_space=M3_SPACE, check=sc, probe=sp), pad_rails=rail,
                primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)
@@ -829,6 +874,16 @@ Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification
 - chip-level probe, the strips inserted into a copy of slot_16: KLayout LVS {hs_lvs}; the labels' metal nets
   {hs_same}; the strips' nets carry {hs_lab}; input pad: {hs_p0}; output pad: {hs_p1}
 
+### The pads' Metal1 rails
+
+Both pads carry a Metal1 rail along their core edge (cell `3LM_METAL_RAIL`, pad x -0.16 .. 75.16) that ends at slot
+x 0.025 (input pad: slot y 257.195 .. 332.515; output pad: 87.195 .. 162.515). Harness run 11's full-chip DRC found a
+slot Metal1 jumper at x 0.15 (router column x 0.35) 0.125 um from the input pad's rail (M1.2a, 0.23 um). The router
+now treats both rails as fixed Metal1 (`RAILS` in `KEEPOUT`), so slot Metal1 stays at x >= {RAILS['s16_an[0]'][2] + M1_SPACE:.3f} along them; `rail_check`
+(slot Metal1 AND the rails grown by {M1_SPACE} um, and the rails' separation check against the slot Metal1):
+{'clean' if r['pad_rails']['check']['ok'] else r['pad_rails']['check']}; negative test (a Metal1 box at x 0.15 added to a copy)
+{'fails as expected' if r['pad_rails']['negative_fails'] else 'DID NOT FAIL'}.
+
 ## Checks
 
 | check | result |
@@ -838,6 +893,7 @@ Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification
 | ports (each reference port a layout pin) | {'ok' if r['ports']['ok'] else 'MISSING ' + str(r['ports']['missing'])} ({r['ports']['reference']} ports; joined pins {', '.join(r['ports']['joined'])}) |
 | negative LVS ({r['negative']['changed']} W doubled in the reference) | {'fails as expected' if r['negative']['fails'] else 'DID NOT FAIL'} |
 | Magic DRC / netgen | {r['magic_drc']} / {'match' if r['netgen'] else 'MISMATCH'} |
+| pads' Metal1 rails: slot Metal1 within {M1_SPACE} um; negative test | {'none' if r['pad_rails']['check']['ok'] else 'PRESENT'}; {'fails as expected' if r['pad_rails']['negative_fails'] else 'DID NOT FAIL'} |
 | harness strips: slot Metal3 / Via2 within {M3_SPACE} um; probe with the strips inserted | {'none' if hs['check']['ok'] else 'PRESENT'}; {'ok' if hs['probe']['ok'] else 'FAILS'} |
 | pad stubs over the pad pins (x 0 .. 0.24, whole height): input pad; output pad | {', '.join(k.replace('s16_an_0_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items() if k.startswith('s16_an_0_'))}; {', '.join(k.replace('s16_an_1_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items() if k.startswith('s16_an_1_'))} |
 
