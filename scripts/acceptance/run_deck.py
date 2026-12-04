@@ -165,6 +165,9 @@ def main():
     ap.add_argument("--sim-timeout", type=int, default=None, help="seconds: every ngspice run CACE starts is killed "
                     "after this (a wrapper put first on PATH); a killed run writes no data and counts as not run. "
                     "Default: none, or the number in sim_timeout.txt next to the deck")
+    ap.add_argument("--cases", default=None, help="YAML list of single cases [{id, group, why, conditions: {..}}] "
+                    "(path relative to the deck folder): each becomes its own parameter <group>__<id> with those "
+                    "conditions fixed (a representative subset instead of the full grid)")
     ap.add_argument("--plot", action="store_true", help="let CACE plot (its plotting crashes in CACE 2.11 on some decks)")
     a = ap.parse_args()
 
@@ -208,7 +211,9 @@ def main():
         os.makedirs(sdir)
         root = os.path.normpath(os.path.join(deckdir, ds["paths"].get("root", ".")))
         realsym = os.path.join(root, ds["paths"]["schematic"], name + ".sym")
-        if top == name and os.path.isfile(realsym):
+        tdir = os.path.join(root, ds["paths"]["templates"])
+        drawn = any(f"C {{{name}.sym}}" in open(f).read() for f in glob.glob(os.path.join(tdir, "*.sch")))
+        if (top == name or drawn) and os.path.isfile(realsym):
             # the DUT is the deck's own cell: its real symbol, so that sheets drawn with it keep their connections
             shutil.copy(realsym, sdir)
         else:
@@ -248,6 +253,19 @@ def main():
         if os.path.isfile(mc1):
             for c, v in (yaml.safe_load(open(mc1)) or {}).items():
                 ds["default_conditions"].setdefault(c, {})["typical"] = v
+    if a.cases:
+        import copy
+        cases = yaml.safe_load(open(os.path.join(deckdir, a.cases)))
+        params = {}
+        for c in cases:
+            pp = copy.deepcopy(ds["parameters"][c["group"]])
+            conds = pp.get("conditions", {})
+            for k, v in c["conditions"].items():
+                conds[k] = {"enumerate": [v]}
+            pp["conditions"] = conds
+            params[f"{c['group']}__{c['id']}"] = pp
+        ds["parameters"] = params
+    if a.model != "design" or top or a.cases:
         # the temporary deck sits next to the original, so root and templates stay valid as written
         run_yaml = os.path.join(deckdir, f"_run_{tag}.yaml")
         with open(run_yaml, "w") as f:
@@ -305,6 +323,7 @@ def main():
                 + (f" --design-top {a.design_top}" if a.design_top else "")
                 + (f" --tag {a.tag}" if a.tag else "")
                 + (f" --sim-timeout {a.sim_timeout}" if a.sim_timeout else "")
+                + (f" --cases {a.cases}" if a.cases else "")
                 + (" -p " + " ".join(a.parameter) if a.parameter else "") + "\n")
         f.write(f"started {t0.isoformat(timespec='seconds')}, CACE exit code {p.returncode}\n")
         if st:
