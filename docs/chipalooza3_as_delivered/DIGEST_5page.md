@@ -143,14 +143,12 @@ With the key (`dig_in[3]` = 1, `dig_in[4]` = 0); 14 of 14 bench cases correct [S
 | ESD, HBM ±2 kV at typical, both views, all pin pairs | within every rating, both pads; pass / fail / stopped: input 12 / 6 / 6, output 12 / 3 / 9 [E1] |
 
 **Owner-accepted deviations** [ST], [L1]: input pad offset under mismatch (−20.54 mV, limit ±20 mV) · output pad offset
-under mismatch (−24.22 / +21.15 mV) · input pad INL 4.31 mV (rcx 4.38 mV) at 3.0 V, −40 °C, ss (limit 2 mV) · input window
+under mismatch (−24.22 / +21.15 mV) · input pad INL 4.31 mV (rcx 4.38 mV) at 3.0 V, −40 °C, ss (limit 2 mV; 2.23 mV at ss MOS / ff resistor, same known limit) · input window
 ±0.35 V around vref at every supply (IHP windows not met) · power sequencing rule (`vdd_3v3` before `vdd_5v0`) ·
 enable control `vdd_3v3` static current 1158.57 nA, slot enabled with the bandgap selected, when `vdd_3v3` > `vdd_5v0`, under a provisional 2 µA limit ·
-LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking 4.041 dB at 300 pF without resistive load (limit 4 dB; extracted, ss / 125 °C / 3.0 V).
+LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking 4.041 dB at 300 pF without resistive load (limit 4 dB; extracted, ss / 125 °C / 3.0 V) · input pad output common-mode error 41.5 to 89.0 mV on the extracted slot (limit ±30 mV; `vdd_5v0` IR drop), fix planned: wider `vdd_5v0` routing [I6], [L1].
 
-**Open fails, owner's decision pending** [I5], [I6]: input pad INL 2.23 mV (rcx, ideal 5 µA) at ss MOS / ff resistor /
-−40 °C / 3.0 V (limit 2 mV; 0.98 mV with the slot's own reference) · input pad output common-mode error 41.5 to
-89.0 mV, all 10 DC cases, with the whole delivered slot extracted (limit ±30 mV; `s2d_slot` `vdd` routing) · ESD, HBM at the rail clamp's worst
+**Open fails** [E1]: ESD, HBM at the rail clamp's worst
 corner: oxide 6.05 to 6.68 V against the 6 V DC rating [E1] · ESD, CDM ±500 V: DVDD − DVSS 10.19 to 13.50 V, input pair
 oxide 11.78 V (pessimistic bench without snapback: a finding, not a verdict); output pad CDM not shown [E1].
 

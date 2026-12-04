@@ -56,10 +56,11 @@ view) was not run. Worst cases and causes: `macros/gf180mcu_IOPadSingle2Diff/ver
 case: `results/subset_report.md`. Summary in the data sheet (Part 0), section "Input pad".
 
 - INL 4.31 / 4.38 mV (schematic / rcx) at ss / ss / −40 °C / 3.0 V: the owner-accepted deviation.
-- INL 2.12 / 2.23 mV at ss / ff / −40 °C / 3.0 V: a fail beyond the accepted case; owner asked.
+- INL 2.12 / 2.23 mV at ss / ff / −40 °C / 3.0 V: covered by the same known limit of the input window (owner 3 Dec).
 - Output common-mode error with the whole delivered `slot_16` extracted: 41.5 to 89.0 mV in all 10 DC cases (limit
-  ±30 mV; worst ff / typical / −40 °C / 5.5 V; typical 3.3 V 53.3 mV): open fail. Cause: the `vdd` routing in
-  `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD). Source: `claude/l2-input-pad`
+  ±30 mV; worst ff / typical / −40 °C / 5.5 V; typical 3.3 V 53.3 mV): known deviation (owner 4 Dec ~18:20 UTC, "accept for now"); fix planned:
+  wider `vdd_5v0` routing. Cause: `vdd_5v0` IR drop, about half in `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads'
+  sources 5.8 mV below DVDD) and half on the slot-level path. Source: `claude/l2-input-pad`
   @ `84b31bf3`, `SUMMARY.md` follow-up section.
 - With the slot's own reference current, INL at ss / −40 °C / 3.0 V is 1.90 mV (ss resistor) and 0.98 mV (ff resistor).
 - Settling 438 ns, enable 1.27 µs, bandwidth ≥ 1.67 MHz, phase margin ≥ 87.5° (rcx): pass.
