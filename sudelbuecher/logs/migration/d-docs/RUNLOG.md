@@ -32,3 +32,11 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
 - Pad curves from the CACE per-run tables (`make_plots.py`); first output pad plot was empty for 3.0 / 3.3 V because
   those tables have no `vdd` column (fixed supply per group): `runs()` now takes the group's supply.
 - Schematic renders, 14 sheets (`make_schematics.sh`, 17 s). PDFs from `c4daa8af` (`89656e45`).
+- Short digests 2 / 3 / 5 pages with build checks: page limits, and every number of a digest must appear in DIGEST.md
+  (caught two deck counts missing from DIGEST.md; added there). LU.7 owner-accepted; view-LVS correction per pad;
+  enable-control case 2 label fixed ("slot enabled, bandgap selected", checked in tb_dc.tb).
+- Gap results folded in as each was accepted: output pad subset (row 3), slot subset (row 6, mixed MOS x R), input pad
+  subset (rows 1 / 2) and the whole-slot rerun of its output CM error (41.5..89.0 mV, open fail), ESD (row 8).
+  Schematic appendix redone as vector SVG, one sheet per landscape page.
+- Build 47e92b16 accepted, merged into migration as 31516aae; preview copied to gf180_cm_slot16
+  chipalooza3-documentation. Waiting for rows 7 and 9 and the owner's decision on the output CM error.
