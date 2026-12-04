@@ -11,8 +11,8 @@ SPDX-License-Identifier: Apache-2.0
 > the column "Src", resolved in the section "Sources"). Deviations from the specification and checks that were
 > not run are listed in "Limitations" and are not softened anywhere else.
 >
-> **Not done:** no silicon; no full harness run of the delivered slot (md5 `05e0f3ab`); no full-chip LVS in the
-> harness flow. Both delivered pads and the delivered slot were simulated on their extracted layout for a
+> **Not done:** no silicon; no chip-level LVS of slot 16's pads in the harness flow (harness run 12 with the delivered
+> package ran to the final GDS and extraction; its top-level LVS cannot compare custom pads). Both delivered pads and the delivered slot were simulated on their extracted layout for a
 > representative subset of cases only (owner 4 Dec); the full corner grid was not run.
 
 ## Features
@@ -373,8 +373,8 @@ capacitances): they are a finding, not a verdict [E1].
 | Region LVS: slot and both pads as placed, against the schematic top | match (PASS); negative test fails as it should | | | ST |
 | Latch-up rules and guidelines (script, per n-well) | 106 n-wells: LU.3 / LU.4 tap distance ≤ 9.80 µm (limit 15), 0 over the limit, 0 without a tap; **LU.7 guideline (Design Manual 14.3.1, "LU.7\*", a guideline, not coded in the deck): n-wells 50 and 58 in `d2s_slot` at 2.94 % against > 3 %**; owner-accepted for now | | | V2 |
 | Slot / pad interface DRC (as placed in harness run 11) | 0 design-rule items; 30 fill / density items | | | H1 |
-| Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |
-| Full-chip LVS in the harness flow | **not run**: the harness top-level LVS does not run as committed | | | ST |
+| Harness run 12 (Tim's harness `main` `76eea2f`, scratch clone, the delivered package) | final chip GDS and extraction ran (rc 0); in the final chip GDS `slot_16` and both pads are identical to the delivered files (XOR 0); final DRC, 17 of 19 deck groups: nothing inside slot 16 or the pad boxes (via4, density and FEOL groups still running at the time of this build) | | | H2 |
+| Chip-level LVS in the harness flow | **does not cover slot 16's pads**: the harness's top-level LVS cannot compare custom pads at chip level; a fix needs harness changes (custom-pad signal and power names in `parse_config.py`, a slot wrapper or abstract that exports the 14 core-edge nets, LVS reading the custom pads' spice). The chip-level LVS does not match for harness blocks either (as in run 11). Region LVS above covers slot and pads as placed | | | H2 |
 | Post-layout simulation | input pad: representative subset, 41 cases on schematic and rcx (rcx 228 pass / 7 fail); output pad: representative subset, 62 cases on schematic and rcx, 1 of 492 values outside its limit (300 pF peaking, owner-accepted); slot: representative subset, 39 cases on schematic and rcx, DC, 39 of 39 pass | | | I1, O6 |
 | Acceptance decks (CACE) | | extracted: 76 pass / 7 fail (old INL and window definitions); schematic: 82 pass / 1 fail | schematic: 98 pass / 1 fail | I1, I2, O1 |
 
@@ -487,6 +487,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | S11 | `docs/migration/g2-slot/results/split_d2s/crit3_d2s.txt` |
 | V1 | `macros/slot_16/verification/layout/RESULTS.json` and the reports it names; `docs/migration/l2-slot/SLOT_16.md` |
 | V2 | `macros/slot_16/verification/lu7/README.md`, `lu_check_delivered.md` (delivered GDS) |
+| H2 | `docs/migration/h-harness/run12/README.md` (and `RUN12_CHANGES.md`, `logs/`), `scripts/harness/region_lvs.sh` results, `docs/migration/coordinator/ACCEPTANCE.md` (h-harness, run 12) |
 | H1 | `docs/migration/h-harness/interface_drc/README.md`, `docs/migration/h-harness/package_provenance/` |
 | L1 | `docs/migration/coordinator/LIMIT_CHANGES.md` |
 | OL | `docs/OPERATING_LIMITS.md` |
