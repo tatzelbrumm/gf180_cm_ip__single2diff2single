@@ -17,6 +17,7 @@ result on the delivered circuit). Row-by-row values are in the data sheets of Pa
 | Output pad | `design_d2ssys`; representative subset (owner 4 Dec) | schematic; subset schematic + rcx | 98; subset 491 of 492 values | 1; subset 1 (300 pF peaking) | 0 | full corner grid on rcx (the subset covers 62 cases per view, `macros/gf180mcu_IOPadDiff2Single/verification/cace/SUBSET.md`) |
 | Replica bias `pad_ref_rb` | `g2slot` | schematic, ideal 5 µA | 49 | 0 | 0 | extracted layout |
 | Enable control `en_ctrl` | `g2slot` | schematic | 13 + 1 under the provisional limit | 1 | 0 | extracted layout |
+| Slot `slot_16` (deck `macros/slot_16/verification/cace/slot_16.yaml`) | representative subset (owner 4 Dec) | schematic + rcx, DC | 39 cases each | 0 | 0 | full corner grid; start-up and enable transients; reference currents (internal) |
 | Round trip | `designsrc` (2026-12-02) | schematic, **before both splits** | 23 | 0 | 0 | **all rows** on the delivered circuit; the delivered slot's bench gives round-trip gain 0.997001, offset −0.353 mV at typical 3.3 V only (`docs/migration/g2-slot/results/split_d2s/tb_sheets.txt`) |
 
 ## Input pad
@@ -77,7 +78,7 @@ section 7 lists each change with its source); the table keeps the older statemen
 | Item | Older statement | Used here |
 |---|---|---|
 | Output pad geometry, slot pins, slot LVS ports | `docs/OPERATING_LIMITS.md` (3 Dec): output pad 155 µm unsplit, 39 ports, output-pad pins `vinp vinn vref iref en_3v3 en_3v3_b` | coordinator's status 4 Dec 12:00: both pads 75 µm and split, 41 ports, 7 core-edge nets |
-| Whole-slot `vdd_5v0` current | `docs/OPERATING_LIMITS.md` §2: 43.48 to 46.04 µA | 184.09 µA after both amplifier blocks moved into the slot (`results/split_d2s/slot_modes_3v3_d2s.txt`) |
+| Whole-slot `vdd_5v0` current | `docs/OPERATING_LIMITS.md` §2: 43.48 to 46.04 µA | 184.09 µA at typical 3.3 V after both amplifier blocks moved into the slot (`results/split_d2s/slot_modes_3v3_d2s.txt`); 145.2 to 269.7 µA over the representative subset on the extracted slot (`macros/slot_16/verification/cace/results/README.md`) |
 | vcm at 3.0 V | 1.082 to 1.102 V (`OPERATING_LIMITS.md`, `LIMIT_CHANGES.md`) | 1.0882 to 1.1071 V (`results/rb_corners_oa.txt`) |
 | "Every device is a 6 V device" | `OPERATING_LIMITS.md` §2 | the slot's glue cells (harness level shifters, standard cells) contain `*_05v0` and `*_03v3` devices; the device-voltage check covers them |
 | Oguey-Aebischer current range | `docs/migration/g2-slot/SUMMARY.md`: 4.334 to 5.907 µA | `results/dist_corners_oa.txt`: 4.099 to 6.035 µA |

@@ -23,7 +23,7 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 | Output pad offset, mismatch | −24.2 / +21.2 mV in 30 draws (limit ±20 mV, known deviation) | schematic |
 | References | Oguey-Aebischer 4.10 to 6.04 µA, bandgap 3.89 to 7.17 µA | 5 MOS corners (resistor corner tied), 3 temperatures, 3.0 to 5.5 V, schematic |
 | vcm / vref | 1.088 to 1.149 V / 0.469 to 0.806 V | same corners, schematic |
-| Slot current, enabled | 184.1 µA (`vdd_5v0`), 1.26 µA (`vdd_3v3`) | typical, 27 °C, 3.3 V only |
+| Slot current `vdd_5v0`, enabled | 145.2 to 269.7 µA | representative subset, extracted |
 | Pad ring current, output pad | 287 to 363 µA | joint corners, 3.0 to 5.5 V, schematic |
 | Layout checks of `slot_16` | KLayout DRC 0, LVS match (41 ports), Magic DRC 0, netgen match | delivered GDS |
 
@@ -87,8 +87,9 @@ changed (a correction of the output pad's view-LVS statement, `docs/migration/co
   delivered slot differs from it only in the west lane (x 0.15 to 12.45, y 159 to 321 µm), where it fixes the one
   design-rule item run 11 found (M1.2a).
 - No full-chip LVS in the harness flow: its top-level LVS does not run as committed.
-- No extracted-layout simulation of the delivered slot as a whole. The delivered output pad was simulated on its
-  extracted layout for a representative subset of 62 cases (owner 4 Dec), not over the full corner grid.
+- The delivered output pad (62 cases) and the delivered slot (39 cases, DC only) were simulated on their extracted
+  layout for representative subsets (owner 4 Dec), not over the full corner grid. Slot start-up and enable transients
+  were not simulated on the delivered slot.
 - No ESD simulation of the delivered pads; the pad library's protection structures were removed.
 - Firmware for the power sequencing is the harness's; this project specifies it (`docs/OPERATING_LIMITS.md` §1.1)
   but did not write or test it.

@@ -12,7 +12,8 @@ SPDX-License-Identifier: Apache-2.0
 > not run are listed in "Limitations" and are not softened anywhere else.
 >
 > **Not done:** no silicon; no full harness run of the delivered slot (md5 `05e0f3ab`); no full-chip LVS in the
-> harness flow; no extracted-layout simulation of the delivered output pad or of the delivered slot as a whole.
+> harness flow. The delivered output pad and the delivered slot were simulated on their extracted layout for a
+> representative subset of cases only (owner 4 Dec); the full corner grid was not run.
 
 ## Features
 
@@ -217,12 +218,26 @@ and ss to resistor ff and ss, typical / sf / fs to resistor typical) × −40 / 
 | Enable control static current, `vdd_3v3` / `vdd_5v0` | `vdd_3v3` ≤ `vdd_5v0`, all cases | | 0.33 / 0.37 | 3.63 / 0.99 | nA | sch | S8 |
 | Enable control static current, `vdd_3v3`, slot enabled with the bandgap selected | `vdd_3v3` 3.6 V > `vdd_5v0` 3.0 V, 5 MOS × −40 / 125 °C | | 0.34 | 1158.57 | nA | sch | S8 |
 
-⁴ Earlier layout of the same reference cells (block `s16_core`); the delivered slot places the cells individually and
-was not extracted as a whole.
+⁴ Earlier layout of the same reference cells (block `s16_core`).
 
-The whole-slot current of the delivered circuit (both amplifier blocks in the slot) exists only at the typical
-corner, 27 °C, 3.3 V. Without the two amplifier blocks, the slot drew 38.3 µA (ss, 3.0 V) to 53.4 µA (ff, 5.5 V)
-[S9].
+**Delivered slot, representative subset (owner 4 Dec)** [S12]: 39 cases at mixed MOS × resistor corners, −40 / 27 /
+125 °C, `vdd_3v3` 3.0 to 3.6 V, `vdd_5v0` 3.0 to 5.5 V, all modes, the same cases on the schematic and on the extracted
+layout of the delivered `slot_16.gds` (rcx). DC operating point; the full corner grid was not run. 39 of 39 cases pass on
+both views.
+
+| Parameter | Conditions | Schematic min | Schematic max | rcx min | rcx max | Unit | Src |
+|---|---|---:|---:|---:|---:|---|---|
+| vcm | all supplies | 1.0882 | 1.1495 | 1.087 | 1.151 | V | S12 |
+| vref, −40 / 27 / 125 °C | | 0.4198 / 0.5214 / 0.6593 | 0.5972 / 0.7084 / 0.9577 | 0.4207 / 0.5224 / 0.6602 | 0.5985 / 0.7094 / 0.9588 | V | S12 |
+| Slot `vdd_5v0` current, enabled (modes 0 to 5) | | 146.9 | 273.4 | 145.2 | 269.7 | µA | S12 |
+| Slot `vdd_3v3` current, enabled (no SPEC limit) | | 572.6 | 2647 | 571.2 | 2638 | nA | S12 |
+| Slot `vdd_5v0` current, disabled | | 0.007 | 0.091 | 0.017 | 0.105 | µA | S12 |
+| Slot `vdd_3v3` current, disabled, ff / ff 125 °C, `vdd_3v3` 3.6 V (limit 240 nA) | | | 65.8 | | 66.5 | nA | S12 |
+
+The mixed MOS × resistor corners widen vref against the resistor-tied slot corners (0.461 to 0.852 V there, 0.4198 to
+0.9588 V here); vcm stays where it was. All cases are inside the SPEC bands. Not covered by this deck: start-up and the
+enable-control transients (DC operating point only; the transient stalls on the `cap_nmos_06v0_b` model), the
+reference currents themselves (internal, no port), and cases outside the subset [S12].
 
 ## Typical curves
 
@@ -312,7 +327,7 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | Slot / pad interface DRC (as placed in harness run 11) | 0 design-rule items; 30 fill / density items | | | H1 |
 | Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |
 | Full-chip LVS in the harness flow | **not run**: the harness top-level LVS does not run as committed | | | ST |
-| Post-layout simulation | input pad: yes (above); output pad: representative subset, 62 cases on schematic and rcx, 1 of 492 values outside its limit (300 pF peaking, owner-accepted); slot as a whole: **no** | | | I1, O6 |
+| Post-layout simulation | input pad: yes (above); output pad: representative subset, 62 cases on schematic and rcx, 1 of 492 values outside its limit (300 pF peaking, owner-accepted); slot: representative subset, 39 cases on schematic and rcx, DC, 39 of 39 pass | | | I1, O6 |
 | Acceptance decks (CACE) | | extracted: 76 pass / 7 fail (old INL and window definitions); schematic: 82 pass / 1 fail | schematic: 98 pass / 1 fail | I1, I2, O1 |
 
 Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; PDK open_pdks `e7a6777`.
@@ -359,11 +374,9 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - No settling or enable-time result for the delivered (split) input pad; the numbers above are from the earlier 155 µm
   layout.
 - Output pad on extracted layout: representative subset only (owner 4 Dec); the full corner grid was not run.
-- Whole-slot current after both splits: typical 3.3 V only.
-- The slot benches behind the reference, vcm and vref numbers tie the resistor corner to the MOS corner (60 runs); the
-  full joint corners were run only on the replica-bias deck with an ideal 5 µA.
-- The extracted reference numbers come from an earlier layout of the reference cells (block `s16_core`), not from
-  the delivered `slot_16`.
+- Delivered slot: representative subset only (39 cases, owner 4 Dec), schematic and rcx, DC operating point; the full
+  corner grid, start-up and the enable-control transients were not simulated on the delivered slot; the reference
+  currents are internal and not observed.
 - Round trip input pad → slot → output pad on the delivered circuit: typical 3.3 V only (gain 0.997001); the
   round-trip deck ran before both splits.
 - No ESD simulation of the delivered pads.
@@ -413,6 +426,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | H1 | `docs/migration/h-harness/interface_drc/README.md`, `docs/migration/h-harness/package_provenance/` |
 | L1 | `docs/migration/coordinator/LIMIT_CHANGES.md` |
 | OL | `docs/OPERATING_LIMITS.md` |
+| S12 | `macros/slot_16/verification/cace/results/README.md`; per case `results/schematic/cases.md`, `results/rcx/cases.md`; comparison `results/compare_schematic_rcx.md`; cases and reasons `macros/slot_16/verification/cace/README.md` |
 | ST | `docs/migration/coordinator/STATUS.md`, section "Decision point 4 Dec 12:00"; `docs/migration/coordinator/ACCEPTANCE.md` (h-harness d1313a14: view LVS correction, region LVS) |
 
 ## Repository and license
