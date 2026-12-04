@@ -7,7 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 **GlobalFoundries GF180MCU (gf180mcuD) · Chipalooza #3, slot 16 · delivered 2026-12-04 · source commit in the page footer**
 
 > **No silicon; simulation and checks only.** Every number is a simulation (ngspice-47, gf180mcuD models) or a layout
-> check, identical to the 11-page data sheet `pdf/slot16_datasheet.pdf`, which gives each number's conditions and
+> check, identical to the full data sheet `pdf/slot16_datasheet.pdf`, which gives each number's conditions and
 > source file (keys in brackets). Full documentation: `pdf/slot16_databook.pdf`. Both on branch `claude/d-docs` of
 > `tatzelbrumm/gf180_cm_ip__single2diff2single`, built from the same commit as this page. Deliverable: `tatzelbrumm/gf180_cm_slot16` `main` @ `25f1f51`.
 

@@ -56,7 +56,7 @@ python3 docs/chipalooza3_as_delivered/book/build_book.py          # both PDFs fr
 
 | PDF | From | Pages |
 |---|---|---|
-| `pdf/slot16_datasheet.pdf` | `DIGEST.md` | about 11 |
+| `pdf/slot16_datasheet.pdf` | `DIGEST.md` | no page limit |
 | `pdf/slot16_digest_2page.pdf` | `DIGEST_2page.md` | at most 2 |
 | `pdf/slot16_digest_3page.pdf` | `DIGEST_3page.md` | at most 3 |
 | `pdf/slot16_digest_5page.pdf` | `DIGEST_5page.md` | at most 5 |
