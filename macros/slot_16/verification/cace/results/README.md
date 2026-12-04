@@ -38,6 +38,9 @@ are inside the SPEC bands.
   small", the expression capacitor `cap_nmos_06v0_b`). At typical / 27 C / 5.0 V the operating point equals the
   `scripts/g2slot/slot_modes.py` transient within 0.1 mV and 0.07 uA. No case landed in a zero-current state (every
   enabled case has vcm > 1.08 V and en_hvd high).
+- **The en_ctrl transients** (enable delays, supply-drop behaviour): same reason, no transient in this deck. For a
+  later start-up / transient run, l2-output-pad's charge-form model removes the stall: claude/l2-output-pad f9467aae,
+  `macros/gf180mcu_IOPadDiff2Single/verification/cace/models/cap_nmos_06v0_bq.spice` (coordinator, 4 Dec; not used here).
 - **The reference currents themselves.** They are internal to `slot_16` (no port, no ammeter).
 - **Cases outside the subset.**
 

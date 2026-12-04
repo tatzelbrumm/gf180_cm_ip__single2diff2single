@@ -501,7 +501,8 @@ each sheet, nothing else changed. Log: `results/frames.txt`.
 - **Analysis:** DC operating point.
   - The power-up transient stalls at about 20 µs (`cap_nmos_06v0_b`).
   - At typical / 27 °C / 5.0 V the operating point equals the slot_modes transient within 0.1 mV / 0.07 µA.
-  - Start-up is not covered.
+  - Start-up and the en_ctrl transients are not covered (the cap_nmos_06v0_b stall). For a later run: l2-output-pad's
+    charge-form model `cap_nmos_06v0_bq.spice` (claude/l2-output-pad f9467aae).
 - **Limits:** from SPEC only.
   - pad_ref_rb vcm / vref bands in modes 0 / 1.
   - en_ctrl static current on vdd_3v3, slot disabled: 240 nA while vdd_3v3 ≤ vdd_5v0, 2 µA while vdd_3v3 > vdd_5v0
