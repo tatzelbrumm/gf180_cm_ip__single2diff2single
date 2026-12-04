@@ -317,3 +317,7 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - 16:53 follow-up (coordinator): the 10 DC cases with l2-slot's whole delivered slot_16 rcx (1cb9d2af) + my pad-part
   rcx (model rcx16, slot16_rcx_model.py): output CM error 41.5 .. 89.0 mV, all 10 fail (s2d_slot rcx alone 17.3 ..
   57.5 mV). Loads' sources 5.8 mV below DVDD at S01 (3.4 mV before). Commits 696af646, 84b31bf3; reported.
+- 16:57 estimate (coordinator): what-ifs with vdd wiring at 1 mOhm (whatif_vdd.py, 10 DC cases): s2d_slot vdd share
+  27 .. 48 mV, slot-level vdd_5v0 share 3 .. 45 mV per case; both ideal (simulated): -12.0 .. +10.0 mV; vss no part;
+  no switch in the path. Neither part alone suffices. Options and hours sent (d4c9313f; a correction of the share
+  ranges sent right after).
