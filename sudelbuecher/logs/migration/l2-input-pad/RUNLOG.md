@@ -272,3 +272,14 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - results/sysbodytie_mc/COMMAND.txt, results/sysbodytie_typ17/COMMAND.txt: rerun command now --model design, with a
   one-line note; SPLIT_DECK.md: Reference paragraph, sections 2 and 3. split_deck_*_vs_sysbodytie.md name no command:
   unchanged. Result files and folder names kept. Pushed af1b6e48, reported. Standing by.
+
+## 2026-12-03 11:19 UTC - 2026-12-04 15:20 UTC: merges, offset note, standby, export
+
+- 11:19: coordinator merged af1b6e48 (rerun commands to --model design) into migration as ab80396f.
+- 11:39: owner decided "tolerate the offset for now"; the MC input-offset row (-20.539 mV vs +-20 mV, results/pexsplit/,
+  results/pexsplit_mc/) is a known deviation. One line under SPLIT_DECK.md's MC table pointing to
+  docs/migration/coordinator/LIMIT_CHANGES.md (aa4f2061, checked on origin/migration); limit and deck unchanged.
+  Pushed 42fefc66; coordinator merged it as 0eb59b52 (doc only, no rerun). Standby, nothing open.
+- 4 Dec 15:09: owner's request (via the coordinator): export running log and chat log through now. Chat log re-exported
+  with export_chatlog.py (whole session, 53 turns); header names no model, model identifiers replaced by [model]
+  (18 command arguments, 67 commit trailers), no personal address found; README entry updated.
