@@ -81,9 +81,11 @@ Also reported, without limits (from `WORST_CASES.md`): vcm 1.088 … 1.149 V, vr
    - At sf/R typ/−40 °C/3.0 V the two ngspice solvers give different working points (vref 0.479 V with KLU, 0.491 V
      with Sparse).
    - At ss/−40 °C, adding 1 TΩ from every node to ground moves vref by 4 mV.
-4. **PDK note:** the gf180mcuD MOS corners (`sm141064.ngspice` sections ff/ss/sf/fs) vary only the 3.3 V FETs. All
-   corners load `nfet_06v0_t` / `pfet_06v0_t`, so the 5/6 V devices (pad output stages, level shifters) stay typical
-   at every corner_mos.
+4. **PDK note (corrected):** the 5/6 V devices do vary with corner_mos. Each corner section of `sm141064.ngspice`
+   loads the `nfet_06v0_t` / `pfet_06v0_t` model sections but sets their corner parameters first (ff:
+   `nfet_06v0_vth0` −0.1298, `vsat` 1.0846, `tox` −1e-9; ss: `vth0` +0.1193, `vsat` 0.899; likewise for pfet_06v0).
+   The deck passes corner_mos to `.lib sm141064.ngspice <corner>`, so its runs include those variations. An earlier
+   version of this note said the opposite; that was wrong.
 
 ## How the bench gets its operating point (stated so that nothing is hidden)
 

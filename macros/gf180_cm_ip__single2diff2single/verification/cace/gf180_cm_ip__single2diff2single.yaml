@@ -17,8 +17,8 @@
 # (optran 0 1 1). Each run writes OPok: 1 working op, -1 the slot reference's zero-current state, -2 the analysis
 # itself (sweep or the ac's own op) ran in that state, 0 no op (results 9.99e9, bandwidth 0); a failed measure also gives 9.99e9 (bandwidth 0).
 # DC sweeps run outward from the op at vref (continuation). worst_cases.py splits the results by OPok.
-# Corners: corner_mos x corner_r x temp, joint. corner_cap, corner_dio, corner_bjt typical. The PDK's MOS corners
-# (sm141064.ngspice) vary only the 3.3 V FETs: its ff / ss / sf / fs sections load nfet_06v0_t / pfet_06v0_t.
+# Corners: corner_mos x corner_r x temp, joint. corner_cap, corner_dio, corner_bjt typical. corner_mos goes to
+# .lib sm141064.ngspice <corner>, which varies the 3.3 V FETs and (through its 06v0 corner parameters) the 6 V FETs.
 
 name: gf180_cm_ip__single2diff2single
 description: 'Round trip on the delivered circuit: s16_an_0 -> input pad -> slot_16 -> output pad -> s16_an_1'
