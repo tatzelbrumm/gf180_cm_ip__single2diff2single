@@ -186,3 +186,9 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   hand edit `e218eb73` had dropped labels l83 l86 l89 l92). Fast-forwarded locally to migration `d6938eca`, located the
   resistors (2600, -540..-360, rot 3 flip 1) and the symbol's body pin B (-20, 0). Then the coordinator CANCELLED the task
   (the owner fixes the sheet himself). Nothing edited, committed or pushed; remote branch stays `aaab30c9`. Standing by.
+- 4 Dec 16:09 Coordinator, owner's request: export the running log and the chat log through now. Chat log
+  `sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md` exported with `export_chatlog.py` (reasoning trace
+  excluded by the script), then redacted with a scratch filter: the header no longer names a model; model names and
+  identifiers in the body (commit attribution lines and the export command quoted in shell blocks) replaced by `[model]` /
+  `[model id]`; e-mail addresses other than the generic noreply address replaced by `[address]`; the log's own file
+  name, which follows the agreed naming, kept. README entry updated. This entry closes the running log through now.
