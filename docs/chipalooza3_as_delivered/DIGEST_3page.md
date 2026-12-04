@@ -91,7 +91,7 @@ Parameters Specification (EPS, revision 10).
 under mismatch (−24.22 / +21.15 mV) · input pad INL 4.313 mV at 3.0 V, −40 °C, ss (limit 2 mV) · input window
 ±0.35 V around vref at every supply (IHP windows not met) · power sequencing rule (`vdd_3v3` before `vdd_5v0`) ·
 enable control `vdd_3v3` static current 1158.57 nA when `vdd_3v3` > `vdd_5v0`, under a provisional 2 µA limit ·
-LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58.
+LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking 4.041 dB at 300 pF without resistive load (limit 4 dB; extracted, ss / 125 °C / 3.0 V).
 
 **Open** [ST]: firmware must write register 0x51 in two steps · after a `vdd_3v3` drop the output pad stays enabled
 (124.8 µA) · pending limits: enabled 5 V control current; disabled output pad pulled past a rail at 5.5 V (6.07 /

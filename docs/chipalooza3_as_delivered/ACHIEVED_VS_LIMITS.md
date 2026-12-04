@@ -36,6 +36,7 @@ result on the delivered circuit). Row-by-row values are in the data sheets of Pa
 | SPEC row | Limit | Result | Status |
 |---|---|---|---|
 | Output offset, mismatch | ±20 mV | −24.222 / +21.148 mV in 30 draws | known deviation (owner 2026-12-03 ~11:45 UTC) |
+| Peaking, 10 to 300 pF | ≤ 4 dB | schematic: 3.039 dB (pass); extracted delivered pad (representative subset): 4.041 dB at 300 pF, no resistive load, ss MOS / ff resistor / 125 °C / 3.0 V; 1.24 dB with 1 kΩ | known deviation (owner 2026-12-04 ~16:20 UTC, "for now"; limit stays 4 dB) |
 | Slew rate, settling, overshoot | ≥ 1 V/µs; ≤ 1 µs; ≤ 15 % | 1.73 V/µs, 0.775 µs, 9.9 % | pass on the **unsplit** circuit; not checked on the delivered split circuit |
 | THD at 10 kHz | ≤ −35 dB | −69.4 dB | pass on the unsplit circuit |
 | Enable time, pad − vref after enable | ≤ 5 µs; ±400 mV | 1.02 to 1.35 µs; −203.5 / +1.6 mV | pass, split circuit, bench outside the deck |

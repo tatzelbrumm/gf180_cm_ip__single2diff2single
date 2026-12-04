@@ -45,6 +45,8 @@ Source: `docs/migration/g2-slot/INTERFACE.md` §2, `docs/migration/g2-slot/resul
 | Disabled, pad pulled past a rail through 1 kΩ, 5.5 V ring | extracted **earlier 155 µm** pad, typical | 6.07 / 6.15 V across the pad library's output devices (above the 6.0 V gate-node rating) | `docs/migration/l2-output-pad/SUMMARY.md`, `results/sim_stress_tt.txt` |
 | DRC, LVS of pad part and `d2s_slot` | layout | pad part: DRC only DCF.1a / PL.8 of the pad cell, LVS match; `d2s_slot`: DRC fill / density only, LVS match; view LVS of the packaged pad: match; netgen reports `d_sab` / `s_sab` exchanged on 5 `_dss` transistors, a netgen pairing artifact (orientation check: all 20 `_dss` devices correct; layout unchanged). Earlier records said "no property errors"; corrected 4 Dec (`handoff/gf180_cm_slot16/README.md`) | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00 |
 
+First extracted result of the delivered pad (gap closure, representative subset; `docs/migration/coordinator/LIMIT_CHANGES.md`, 2026-12-04 16:15): peaking at 300 pF with no resistive load 4.041 dB against 4 dB at ss MOS / ff resistor / 125 °C / 3.0 V (phase margin 36.6°); schematic 3.763 dB; with 1 kΩ 1.24 dB. Owner: known deviation for now. The full extracted deck follows with gap row 3.
+
 The mismatch offset failure is a known deviation (owner 2026-12-03 ~11:45 UTC: "tolerate the offset" covers the
 output pad; `docs/migration/coordinator/LIMIT_CHANGES.md`). The vref (= vcm) window over which INL ≤ 10 mV holds
 is 0.6 to 1.1 V at 3.0 V and 0.7 to 3.5 V at 5.5 V (unsplit schematic, `.../sim/results/vref.csv`; proposal pending).

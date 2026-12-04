@@ -324,6 +324,9 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Input range: ±0.35 V around vref at every supply. The IHP window at 3.3 V (−0.4 to +0.5 V) and the scaled 5 V
   window (±0.758 V) are not met; the slot's vcm does not rise with the supply (owner: "keep today's design").
 - Power sequencing rule (section "Recommended operating conditions").
+- Output pad peaking at 300 pF with no resistive load, extracted (rcx) delivered pad: 4.041 dB against the 4 dB limit
+  at ss MOS / ff resistor / 125 °C / 3.0 V (phase margin 36.6°); schematic 3.763 dB; with 1 kΩ 1.24 dB. Owner
+  2026-12-04 ~16:20 UTC: accepted as a known deviation for now; the limit stays 4 dB [L1].
 - Latch-up guideline LU.7\* (Design Manual 14.3.1, a guideline, not coded in the PDK deck): n-wells 50 and 58 in
   `d2s_slot` have tap-contact area / PMOS gate area 2.94 % against > 3 % (5 contacts per well short); owner 2026-12-04:
   "don't add the taps for now". LU.3 / LU.4 rules are met. The earlier check summaries' "LU ok" was wrong for LU.7 [V2].
