@@ -321,3 +321,7 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   27 .. 48 mV, slot-level vdd_5v0 share 3 .. 45 mV per case; both ideal (simulated): -12.0 .. +10.0 mV; vss no part;
   no switch in the path. Neither part alone suffices. Options and hours sent (d4c9313f; a correction of the share
   ranges sent right after).
+- 18:01 (coordinator): owner, about 18:20 UTC: output CM error "accept for now, on the To-do list if design review
+  passes"; known deviation; widening both vdd_5v0 routes = item 1 of docs/migration/coordinator/TODO.md (a6e8cfc1).
+  Not started. No pushes to claude/l2-input-pad until the coordinator has rerun and merged 696af646 / 84b31bf3 /
+  d4c9313f (branch clean at d4c9313f). Standby.
