@@ -464,3 +464,14 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - 19:35 h-harness container restarted: run 11 drc-final killed after 2 h. /var/tmp survived. Rerun started 19:43, restart-safe log, due ~00:15.
 - Owner: "I want to see the output of all the runs. It's a mishap if some data got lost already." Inventory: nothing lost. h-harness bundles on sudel_buecher (fork_bundles/, run11_bundles/), checked sha256, pushed by me to the fork as new orphan branches: chipalooza_artifacts_run10 e7c44a4, _run11 782e564, _run7_supplement 54fc6e1, _run8_supplement 00d47d6, _run9 9c20a0b, _testbuilds 191bfc0, _testbuilds_2 52a14d1.
 - Owner: gf180_cm_slot16 write access. add_repo with push; owner chose "main, fast-forward": 0033b25..3c0aabb (handoff package of migration 4a8d07b9, slot_16 md5 e6867f65, two 75 um pads). STATUS 890515d2.
+
+### 2026-12-03 19:50 - 2026-12-04 03:45 UTC
+
+- Run 11 drc-final: the container restarted again at 19:54, ~00:03 and ~01:00. h-harness split the deck into 19 restart-safe groups. Memory was not the cause (peak 6.9 of 13.7 GB). Result: 7690 items in 29 rules (7297 design-rule items, mostly in other slots; 393 fill). Bundle pushed to the fork: chipalooza_artifacts_run11 fast-forward to 8b3aabb. STATUS f1699549.
+- The only finding in our boxes is M1.2a: a slot Via1 jumper in Metal1 at slot x 0.15..0.55, y 280.85..288.25, 0.125 um from the input pad's core-edge Metal1 rail (0.23 required). Assigned to l2-slot.
+- h-harness built the interface DRC tool (023fd5c7): `scripts/harness/interface_drc.sh`. Negative test on e6867f65: the 6 M1.2a items, in 56 s.
+- ~03:00 l2-slot and h-harness hit the weekly usage limit. The owner said quota is available again; tasks resent with priority now.
+- 03:30 l2-slot b9d36ede: the pad rails become fixed Metal1 keepout in the router, plus a rail check; GDS written without timestamps. New slot md5 05e0f3ab.
+- 03:31-03:38 acceptance in a clean detached worktree (frame 0033b25, sheets f1699549): md5 reproduces, XOR 0, all checks pass. My rail check: 0 (positive control on e6867f65: the run 11 shape). XOR against e6867f65: west lane only.
+  Merged d3be946f, record 8d6ae8eb.
+- h-harness asked to rebuild the package (slot 05e0f3ab) and run check_slot16, view_lvs and the interface DRC (expected 0). After that: accept, then push to gf180_cm_slot16 main (fast-forward, as the owner chose on 3 Dec).
