@@ -80,6 +80,11 @@ These are properties of the circuits; a layout primitive does not change them ex
   in this review: `l2s_su_bg` (6a3a2a6d). On the owner's instruction, the coordinator, `l2-slot`, `l2-input-pad` and
   `l2-output-pad` were told (4 Dec, evening) that changes are being made but not reported in detail, and that a
   session prompted to re-layout should assume the primitives may have changed and ask the l1 layout sessions first.
+  Dependents reported back (l2-output-pad, 4 Dec, as of the delivered package gf180_cm_slot16 @ 914eea3):
+  `pmos_d2s_loads`, `pmos_d2s_load_cascodes` (in `d2s_slot`); `d2s_units4` (`pmos_arrays.unit_array`, 4 units, r_gap
+  54, no substrate ring); `d2s_pab_pad`, `d2s_pab_slot`, `d2s_psw_pad`, `d2s_pbpc`, `d2s_ptails2` (`pmos_slot.tub_row`,
+  `switch_row`, `tail_row`); `d2s_pps` (l1-nmos-arrays' `mos_array` in PMOS, not a generator of this session).
+  Generator changes here can therefore reach cells that are not in `macros/l1_pmos_primitives/`.
 
 - **Done (was unfinished 2026-12-02, on hold):** the abutted-gate s16_bg cells. With the repartition the s16_bg
   cells are `pmos_bg_mirror` (PA / PB, `rot_mirror`) and `pmos_bg_cascodes` (PBC / PAC, `gate_stack`), built and
