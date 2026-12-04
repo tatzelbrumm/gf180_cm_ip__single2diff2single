@@ -102,6 +102,7 @@ Parameters Specification (EPS, revision 10).
 | Enable delay, rise / fall | 5 MOS × 2 temperatures × 2 supplies | 0.885 / 1.337 | 1.527 / 2.038 | 2.780 / 3.291 | ns | sch |
 | Round-trip gain (input pad → slot → output pad) | joint corners, 3.0 to 5.5 V | 0.996 | 0.998 | 0.999 | | sch |
 | Round-trip bandwidth, 1 kΩ ∥ 100 pF | same | 1.37 | 1.79 | | MHz | sch |
+| Round-trip bandwidth, extracted | 24-case subset | 1.14 | 1.50 | | MHz | rcx |
 
 ## Modes
 
@@ -141,7 +142,7 @@ With the key (`dig_in[3]` = 1, `dig_in[4]` = 0); 14 of 14 bench cases correct [S
 | Harness run 12, delivered package | final chip GDS and extraction ran; slot and both pads XOR 0 against the delivered files; final DRC complete (19 of 19 deck groups): 7599 items elsewhere in the chip, none in slot 16 or the pads; density clean [H2] |
 | Input pad deck | schematic: 82 pass / 1 fail [I2]; representative subset (owner 4 Dec), 41 cases: schematic 233 pass / 2 fail, rcx 228 pass / 7 fail [I5] |
 | Output pad deck | schematic: 98 pass / 1 fail [O1]; representative subset (owner 4 Dec), schematic + rcx, 62 cases: 1 of 492 values outside (300 pF peaking, accepted) [O6] |
-| Round trip, delivered circuit (schematic; extracted view running) | 360 runs: gain 0.996 to 0.999, offset ≤ 3.21 mV, bandwidth ≥ 1.37 MHz, no peaking, INL ≤ 0.71 mV over u = ±0.35 V; error max over the SPEC input window fails (31 of 81 runs at 3.0 / 3.3 V, all 90 at 5.0 / 5.5 V: window against vref, open) [R1] |
+| Round trip, delivered circuit | schematic, 360 runs: gain 0.996 to 0.999, offset ≤ 3.21 mV, bandwidth ≥ 1.37 MHz, no peaking, INL ≤ 0.71 mV over u = ±0.35 V; extracted, 24-case subset: gain 0.996 to 0.999, offset ≤ 3.32 mV, INL ≤ 0.65 mV, bandwidth 1.50 MHz typical, ≥ 1.14 MHz, no peaking; every fail is error max over the SPEC input window (schematic 31 of 81 runs at 3.0 / 3.3 V, all 90 at 5.0 / 5.5 V; rcx 32.7 / 244 mV): window against vref, open [R1] |
 | Device voltages at 5.5 V | 644 devices, worst 5.50 V (ff, −40 °C, default mode) [S6] |
 | ESD, HBM ±2 kV at typical, both views, all pin pairs | within every rating, both pads; pass / fail / stopped: input 12 / 6 / 6, output 12 / 3 / 9 [E1] |
 
@@ -160,6 +161,6 @@ oxide 11.78 V (pessimistic bench without snapback: a finding, not a verdict); ou
 6.15 V on the pad library's devices) · Magic CO.4 / CO.1 items (KLayout clean) · keeper junction areas · pad LEF rail
 pins · harness `config.txt` placeholder pad names · round-trip input window: SPEC window (IHP 0 to 1.0 V; 0 to 1.515 V proposed at 5 V) against the slot's vref of 0.47 to 0.78 V; error max 35 to 44 mV at 125 °C / 3.3 V and in all 90 runs at 5 V, gain and offset pass [R1].
 
-**Not done** (gap closure under way): no silicon · no chip-level LVS of slot 16's pads (the harness's top-level LVS cannot compare custom pads; region LVS passes) · no
-both pads and the slot on extracted layout: representative subsets only (owner 4 Dec), full grid not run; slot start-up and enable transients not simulated · round trip on extracted layout running; slot reference start-up not verified (DC lands in its zero-current state at cold / ss / low-supply corners, 7 DC + 11 AC runs) · ESD: subset only; the 6 V DC oxide rating used as the limit (no ns rating in the PDK); the models cannot show
+**Not done** (the nine gap rows of 4 Dec are closed; what remains): no silicon · no chip-level LVS of slot 16's pads (the harness's top-level LVS cannot compare custom pads; region LVS passes) ·
+both pads, the slot and the round trip on extracted layout: representative subsets only (owner 4 Dec), full grid not run; slot start-up and enable transients not simulated · slot reference start-up not verified (its zero-current state is a DC solution; every subset case reaches the working point under one of two solver settings) · ESD: subset only; the 6 V DC oxide rating used as the limit (no ns rating in the PDK); the models cannot show
 snapback, thermal failure or oxide breakdown.
