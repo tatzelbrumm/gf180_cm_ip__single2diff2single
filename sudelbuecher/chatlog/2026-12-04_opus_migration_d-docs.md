@@ -8,7 +8,7 @@ Session `session_01XU3KH9R2HKMeLLXTpMAPqo`, Claude (configured model `(not named
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:21; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:23; later turns are not in this file.
 
 ## Turn 1 — 16:06
 
@@ -1729,7 +1729,7 @@ cd /home/user/sudel && ls sudelbuecher/chatlog | grep migration | head -5; ls su
 
 </details>
 
-*[Write RUNLOG and export chatlog (in the cloud container).]*
+*[Write RUNLOG and export chatlog (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -1760,6 +1760,267 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
 - Not done: typical-curve plots, schematic renders.
 EOF
 mkdir -p /var/tmp/claude-0/s/276464741172/scratchpad/cl && python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" 2>&1 | tail -2; F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g' $F; grep -c -i "[model pattern]" $F; grep -n -i "[pattern]" $F | head -2; wc -l $F
+```
+
+</details>
+
+*[Find remaining model mention (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; grep -n -i "[pattern]" $F | cut -c1-200
+```
+
+</details>
+
+*[Commit and push notes to sudel_buecher (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i 's/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i "opus 5\|claude-opus" $F; cat >> sudelbuecher/chatlog/README.md <<'EOF'
+
+[2026-12-04_opus_migration_d-docs.md](2026-12-04_opus_migration_d-docs.md)
+: Migration session d-docs (`docs/launch/D_docs_TASK.md` on `migration`), 4 Dec 2026: documentation of slot 16 as delivered: data sheet (`DIGEST.md`, `pdf/slot16_datasheet.pdf`) first, then the data book (README, HOW_IT_WORKS, per-block data sheets with deck tables generated from the CACE summaries, ACHIEVED_VS_LIMITS, TEST_PLAN, `pdf/slot16_databook.pdf`), block diagram and layout renders; ratings cited from the GF180MCU design manual. Design on branch `claude/d-docs`, notes `../logs/migration/d-docs/`. The header does not name the model; model identifiers in the text are redacted.
+EOF
+git add sudelbuecher && git commit -qm "d-docs: RUNLOG and chat log
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher && break; sleep 3; done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both products are delivered and reported. Adding typical curves from the committed result data (references and replica outputs over corners).
+
+*[Inspect result JSON structure (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results && python3 -c "
+import json
+for f in ['dist_corners_oa.json','rb_corners_oa.json']:
+    d=json.load(open(f)); print(f, type(d), (list(d.keys())[:5] if isinstance(d,dict) else d[:2]))
+"
+```
+
+</details>
+
+*[Wrote make_plots.py (in the cloud container; 1 lines of output).]*
+
+*[Check JSON corners and make plots (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 -c "
+import json; d=json.load(open('docs/migration/g2-slot/results/rb_corners_oa.json')); print(len(d), sorted(set(r['corner'] for r in d)), d[0].keys())" && python3 docs/chipalooza3_as_delivered/pix/make_plots.py
+```
+
+</details>
+
+*[Check corner definition of rb results (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -12 docs/migration/g2-slot/results/rb_corners_oa.txt; head -6 docs/migration/g2-slot/results/dist_corners_oa.txt; python3 -c "import json; print(len(json.load(open('docs/migration/g2-slot/results/dist_corners_oa.json'))))"
+```
+
+</details>
+
+*[Find resistor corner handling in slot corner runs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "res_\|resistor corner\|corner_r\|res typical\|rcorner" docs/migration/g2-slot/SUMMARY.md | head -12; grep -rn -i "res\b\|resistor" scripts/g2_slot/*corners* 2>/dev/null | head -5; ls scripts | grep -i slot
+```
+
+</details>
+
+*[Find script for corner runs (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls scripts/g2slot | head -30; grep -ln "dist_corners\|rb_corners" scripts/g2slot/* | head;
+```
+
+</details>
+
+*[Check corner libs in rb_sweep (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "lib\|res_\|corner" scripts/g2slot/rb_sweep.py | head -15
+```
+
+</details>
+
+*[Read simlib corner definitions (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=$(ls scripts/g2slot/simlib.py scripts/*/simlib.py 2>/dev/null | head -1); echo $f; grep -n -A12 "def header\|def joint_corners" $f | head -40
+```
+
+</details>
+
+*[Read resistor corner mapping (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "RES_FOR\|CAP_FOR" scripts/g2slot/simlib.py | head -4; sed -n "$(grep -n 'RES_FOR =' scripts/g2slot/simlib.py | cut -d: -f1),+3p" scripts/g2slot/simlib.py
+```
+
+</details>
+
+Found an imprecision: the slot's corner runs tie the resistor corner to the MOS corner (60 runs), not the full joint set. Correcting the wording everywhere.
+
+*[Locate rows to correct (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && grep -n "joint corners" DIGEST.md datasheets/slot_16_system.md README.md | grep -i "vcm\|vref\|Reference\|slot\|Joint corners (5"
+```
+
+</details>
+
+*[Correct corner wording and plot titles (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+D='DIGEST.md'; s=open(D).read()
+s=s.replace("| vcm | joint corners, 3.0 V |","| vcm | slot corners, 3.0 V |")
+s=s.replace("| vcm | joint corners, 3.3 / 5.0 / 5.5 V |","| vcm | slot corners, 3.3 / 5.0 / 5.5 V |")
+s=s.replace("| vref | joint corners, 3.0 to 5.5 V |","| vref | slot corners, 3.0 to 5.5 V |")
+s=s.replace("| Oguey-Aebischer reference current | 5 MOS × 3 temperatures × 3.0 / 3.3 / 5.0 / 5.5 V |","| Oguey-Aebischer reference current | slot corners |")
+s=s.replace("| Bandgap reference current | same |","| Bandgap reference current | slot corners |")
+s=s.replace("""### References, replica bias and slot
+""","""### References, replica bias and slot
+
+"Slot corners": the slot benches' 60 runs, 5 MOS corners with the resistor and MOS-capacitor corner tied to them (ff
+and ss to resistor ff and ss, typical / sf / fs to resistor typical) × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V
+(`scripts/g2slot/simlib.py`, `RES_FOR`, `joint_corners`). The replica-bias deck (S5) uses the full joint corners.
+""")
+open(D,'w').write(s)
+S='datasheets/slot_16_system.md'; s=open(S).read()
+s=s.replace("| Current, range | 5 MOS × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V |","| Current, range | slot corners (below) |")
+s=s.replace("over the joint corners: bandgap","over the slot corners: bandgap")
+s=s.replace("Joint corners (5 MOS × 3 resistor × 3 temperatures). Mismatch","Slot corners. Mismatch")
+s=s.replace("""## References
+""","""## References
+
+"Slot corners" (all corner rows of this sheet unless stated): 60 runs, 5 MOS corners with the resistor and
+MOS-capacitor corner tied to them (ff / ss to resistor ff / ss; typical, sf, fs to resistor typical) × −40 / 27 /
+125 °C × 3.0 / 3.3 / 5.0 / 5.5 V (`scripts/g2slot/simlib.py`). This is fewer than the decks' joint corners, which
+combine every resistor corner with every MOS corner.
+""")
+open(S,'w').write(s)
+R='README.md'; s=open(R).read()
+s=s.replace("| References | Oguey-Aebischer 4.10 to 6.04 µA, bandgap 3.89 to 7.17 µA | joint corners, schematic |","| References | Oguey-Aebischer 4.10 to 6.04 µA, bandgap 3.89 to 7.17 µA | 5 MOS corners (resistor corner tied), 3 temperatures, 3.0 to 5.5 V, schematic |")
+s=s.replace("| vcm / vref | 1.088 to 1.149 V / 0.469 to 0.806 V | joint corners, 3.0 to 5.5 V, schematic |","| vcm / vref | 1.088 to 1.149 V / 0.469 to 0.806 V | same corners, schematic |")
+open(R,'w').write(s)
+P='pix/make_plots.py'; s=open(P).read()
+s=s.replace("'Replica bias outputs with the Oguey-Aebischer reference, typical resistor, 3.0 and 5.5 V '\n                 '(schematic)'","'Replica bias outputs with the Oguey-Aebischer reference, 5 MOS corners (resistor corner tied), '\n                 '3.0 and 5.5 V (schematic)'")
+s=s.replace("'Reference current per distribution leg, 5 MOS corners, 3.0 and 5.5 V (schematic)'","'Reference current per distribution leg, 5 MOS corners (resistor corner tied), 3.0 and 5.5 V (schematic)'")
+open(P,'w').write(s)
+EOF
+grep -c "slot corners" DIGEST.md datasheets/slot_16_system.md; grep -n "tied" pix/make_plots.py | head; cd /home/user/gf180_cm_ip__single2diff2single && python3 docs/chipalooza3_as_delivered/pix/make_plots.py
+```
+
+</details>
+
+*[Read vcm_vref_vs_temp.png (in the cloud container; image shown to the assistant).]*
+
+Plots look right. Adding them to the data sheet's "Typical curves" section and rebuilding.
+
+*[Add plots to DIGEST and READMEs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && python3 - <<'EOF'
+D='DIGEST.md'; s=open(D).read()
+old=s[s.index("## Typical curves"):s.index("## Modes")]
+s=s.replace(old,"""## Typical curves
+
+Drawn by `pix/make_plots.py` from the committed slot-bench results [S1], [S3] (schematic, slot corners at 3.0 and
+5.5 V). Curves of the pads' deck results are not made; their corner values are in the data book's per-block tables.
+
+![Reference current over temperature](pix/plots/reference_current_vs_temp.png)
+
+*Reference current per distribution leg over temperature: Oguey-Aebischer (left) and bandgap (right).*
+
+![vcm and vref over temperature](pix/plots/vcm_vref_vs_temp.png)
+
+*Replica bias outputs over temperature with the Oguey-Aebischer reference. Shaded: the vcm window at 3.0 V. vref
+rises with temperature by design: it replicates the input pad's folding node.*
+
+""")
+open(D,'w').write(s)
+P='pix/README.md'; s=open(P).read()
+s=s.replace("Layers shown: Nwell, COMP, Poly2, Metal1 to Metal5. Typical curves (plots of the deck results) are not made yet.","""| `plots/reference_current_vs_temp.png` | reference currents over temperature, slot corners | `make_plots.py` from `docs/migration/g2-slot/results/dist_corners_oa.json`, `dist_corners_bg.json` |
+| `plots/vcm_vref_vs_temp.png` | vcm and vref over temperature, slot corners | `make_plots.py` from `docs/migration/g2-slot/results/rb_corners_oa.json` |
+
+Layers shown in the renders: Nwell, COMP, Poly2, Metal1 to Metal5. Plots of the pads' deck results and schematic
+renders are not made.""")
+open(P,'w').write(s)
+EOF
+grep -n "make_plots" README.md || sed -i 's|^python3 docs/chipalooza3_as_delivered/pix/make_layout_png.py      #  PDK_ROOT=/foss/pdks)|python3 docs/chipalooza3_as_delivered/pix/make_layout_png.py      #  PDK_ROOT=/foss/pdks)\npython3 docs/chipalooza3_as_delivered/pix/make_plots.py           # typical curves (matplotlib)|' README.md; grep -n "make_plots" README.md; sed -i 's/| Typical curves (plots) as in slot 7 | — | — | \*\*not done\*\* |/| Typical curves (plots) as in slot 7 | `pix\/make_plots.py` | `pix\/plots\/*.png` | partly: references and replica bias; pad curves not made |/' ../migration/d-docs/SUMMARY.md; grep -n "Typical curves" ../migration/d-docs/SUMMARY.md
+```
+
+</details>
+
+*[Commit, rebuild PDFs, push (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/^- Typical curves and schematic figures are not made (task product 3, partly: block diagram and layout renders exist)./- Pad typical curves and schematic renders are not made (task product 3 in part: block diagram, layout renders, reference and replica plots exist)./' docs/migration/d-docs/SUMMARY.md && sed -i 's#^python3 docs/chipalooza3_as_delivered/pix/make_block_diagram.py$#python3 docs/chipalooza3_as_delivered/pix/make_block_diagram.py\npython3 docs/chipalooza3_as_delivered/pix/make_plots.py#' docs/migration/d-docs/SUMMARY.md && git add -A docs/chipalooza3_as_delivered docs/migration/d-docs && git commit -qm "d-docs: typical curves (references, vcm / vref); slot-bench corners described as resistor-tied
+
+The slot benches (scripts/g2slot/simlib.py) tie the resistor corner to the MOS corner (60 runs);
+the data sheet and the slot sheet called them joint corners. Corrected.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -3 && SRC=$(git rev-parse --short HEAD) && git add docs/chipalooza3_as_delivered/pdf docs/chipalooza3_as_delivered/book/build_report.txt && git commit -qm "d-docs: both PDFs built from $SRC
+
+python3 docs/chipalooza3_as_delivered/book/build_book.py
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -2; pdfinfo docs/chipalooza3_as_delivered/pdf/slot16_datasheet.pdf | grep Pages
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update RUNLOG and chatlog, push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/d-docs/RUNLOG.md <<'EOF'
+- Plots `pix/make_plots.py` (references, vcm / vref vs temperature). Found while plotting: the slot benches tie the
+  resistor corner to the MOS corner (`scripts/g2slot/simlib.py` `RES_FOR`, 60 runs); the documents called these
+  joint corners. Corrected to "slot corners" (`2d38234e`), PDFs rebuilt (`911a6d05`), coordinator told (report 3).
+EOF
+F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl $F "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" >/dev/null 2>&1; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g; s/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i -E "opus 5|claude-opus|gmail\.com" $F; git add sudelbuecher && git commit -qm "d-docs: RUNLOG, chat log re-exported
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher && break; sleep 3; done; git log --oneline -1
 ```
 
 </details>

@@ -21,3 +21,6 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
 - Data book sources (`47ff3e5`), cover fix (`c1ca11a`), both PDFs (`40c2d20`), `docs/migration/d-docs/SUMMARY.md`
   (`cc2f21a`). Builder report: 0 problems.
 - Not done: typical-curve plots, schematic renders.
+- Plots `pix/make_plots.py` (references, vcm / vref vs temperature). Found while plotting: the slot benches tie the
+  resistor corner to the MOS corner (`scripts/g2slot/simlib.py` `RES_FOR`, 60 runs); the documents called these
+  joint corners. Corrected to "slot corners" (`2d38234e`), PDFs rebuilt (`911a6d05`), coordinator told (report 3).
