@@ -4,11 +4,16 @@ Built in `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness
 by `scripts/harness/build_handoff.py` (session `h-harness` of the gf180mcuD migration). It has the layout of the
 delivery repository `tatzelbrumm/gf180_cm_slot16` and replaces its content there (the owner pushes).
 
-**State (2026-12-03, `migration` @ `cefd497e`):** slot 16 and two standard 75 x 350 um custom pads.
-`final/gds/slot_16.gds` is `macros/slot_16/layout/slot_16.gds` of the design repository (l2-slot, merged `cefd497e`:
+**State (2026-12-04, `migration` @ `8d6ae8eb`):** slot 16 and two standard 75 x 350 um custom pads.
+`final/gds/slot_16.gds` is `macros/slot_16/layout/slot_16.gds` of the design repository, byte for byte (md5 `05e0f3ab`,
+git blob `97fbf6a1`). It comes from l2-slot `b9d36ede`, merged into `migration` as `d3be946f` and accepted in `8d6ae8eb`.
+That slot fixes the M1.2a found at the slot / input-pad edge by run 11's `drc-final`: it keeps slot Metal1 out of
+x < 0.255 um along both pad spans. The previous slot, md5 `e6867f65` (l2-slot, `cefd497e`), is otherwise the same:
 re-routed for both split pads, Metal3 / Via2 kept off the frame's analog-pin strips, hierarchy after the sheets; no
-`papst_text` / `aloisius_art` art and no Metal4 shield, owner 2026-12-03), byte for byte (md5 `e6867f65`). Pads, both
-the pad part of a split (amplifier blocks inside the slot), both `absorb=0`:
+`papst_text` / `aloisius_art` art and no Metal4 shield (owner 2026-12-03). Compared with `e6867f65`, the slot changes
+only at slot x 0.15..12.45, y 159..321 um (Metal1 to Metal3 and Via1 / Via2), and its 64 labels are identical.
+The pad files are byte-identical to package `3a78851c`. Pads, both the pad part of a split (amplifier blocks inside
+the slot), both `absorb=0`:
 `gf180mcu_IOPadSingle2Diff` (input, `s16_an[0]`, l2-input-pad `76aaa1ec`), core-edge pins `outn outp vref vbp vcm x y`;
 `gf180mcu_IOPadDiff2Single` (output, `s16_an[1]`, option (c), l2-output-pad `16c69ca0`), core-edge pins
 `en_hvd vfb vabp a vcn2 b vabn`. The slot labels all 14 on Metal2 at slot x 0.12 um, inside the 0.24 um overlap with the
@@ -40,7 +45,7 @@ written by `scripts/harness/make_readme_table.py`.
 <!-- PROVENANCE BEGIN -->
 | file here | sha256 (of the file here) | made from (repository @ commit, path) | how |
 |---|---|---|---|
-| `final/gds/slot_16.gds` | `40326466bd1322ea26efde5cd017d54da91fafa7101625726f39560f1170a4b9` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `1e0d46b`, `macros/slot_16/layout/slot_16.gds` | byte copy |
+| `final/gds/slot_16.gds` | `3e56a63f70dab5c88f0a30ec62831bc1757ffdfa01e0354267f239638c03c989` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `596f93a`, `macros/slot_16/layout/slot_16.gds` | byte copy |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` | `d040f75565ad8b68ec1c714ed76dca566010848d8fb4b9a928fb4ea944cce3ec` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/gds/gf180mcu_IOPadDiff2Single.gds` | gzip -9, mtime 0, no name |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef` | `fab2c2470c00a730b5a7417a22106bb77f0dc5a4c2a6cca01cf690fe0ea784ed` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/lef/gf180mcu_IOPadDiff2Single.lef` | byte copy |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice` | `e6c019cbc3dfccde45feadf1b63b3e5cb5ab234651e9fd623d3cb6d127c77410` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/vlvs/views_both/spice/gf180mcu_IOPadDiff2Single.spice` | header comment lines + .subckt gf180mcu_IOPadDiff2Single block |
@@ -53,15 +58,16 @@ written by `scripts/harness/make_readme_table.py`.
 `LICENSE` is not made here; the delivery repository keeps its own (identical to `LICENSE` of the design repository,
 `cmp`, 2026-12-01).
 
-## What is verified for this package (2026-12-03, no harness run yet)
+## What is verified for this package (2026-12-04)
 
 | Check | Result |
 | --- | --- |
-| slot (`check_slot16.py`, run by `build_handoff.py`) | top cell `slot_16`, 1274.27 x 412.71 um; 63 labels = source; XOR 0 against the source slot; art and shield "absent, not checked" |
-| pad views | Magic round trip XOR 0; no 36/10 boxes; Magic/netgen LVS of each view against its spice (`scripts/harness/view_lvs.sh`, with the PDK standard-cell netlist): Circuits match uniquely and no property errors, both pads |
-| pin names | all 7 input-pad pins and 6 output-pad pins have their `s16_an_<k>_<pin>` label in the slot; the 50 frame pins shared with Tim's 1 Dec wrapper have slot metal under the wrapper's label |
+| slot (`check_slot16.py`, run by `build_handoff.py`) | top cell `slot_16`, 1274.27 x 412.71 um; 64 labels = source; XOR 0 against the source slot; art and shield "absent, not checked" |
+| pad views | byte-identical to package `3a78851c` (so XOR 0); Magic/netgen LVS of each view against its spice (`scripts/harness/view_lvs.sh`, with the PDK standard-cell netlist): Circuits match uniquely and no property errors, both pads (26 and 24 devices) |
+| slot / pad interface DRC (`scripts/harness/interface_drc.sh`: slot and both pads as placed in harness run 11, PDK KLayout deck, all deck groups, deep, thr 16; 55 s) | **0 design-rule items**; 30 fill / density items in 9 rules, which an unfilled cut-out gives by construction (the same 30 with the old slot). Negative test with the old slot `e6867f65`: M1.2a, 6 items at slot x 0.15, y 280.85..288.25 against the input pad's core-edge Metal1 rail, as in run 11's full-chip `drc-final`. Outputs: `docs/migration/h-harness/interface_drc/` of the design repository |
+| pin names | all 7 input-pad pins and 6 output-pad pins have their `s16_an_<k>_<pin>` label in the slot |
 
-Quick harness test build (2026-12-03, Tim's 1 Dec harness, up to `gds-prefill`; `outputs/testbuild_ec6bbe15/RESULTS.md`
+Quick harness test build (2026-12-03, with an earlier slot, not `05e0f3ab`; Tim's 1 Dec harness, up to `gds-prefill`; `outputs/testbuild_ec6bbe15/RESULTS.md`
 on `sudel_buecher`): pads placed without overlap; slot and pads XOR 0 in the chip; all 13 pad core pins reach slot metal;
 no two pins' nets share metal; the frame's analog-pin Metal3 strips touch no slot Metal3 (the short found with the
 previous slot, `testbuild_912d235b`, is gone). Extraction, LVS and DRC of the chip not run.
