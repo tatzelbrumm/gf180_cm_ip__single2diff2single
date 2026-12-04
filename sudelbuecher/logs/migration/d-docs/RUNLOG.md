@@ -24,3 +24,11 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
 - Plots `pix/make_plots.py` (references, vcm / vref vs temperature). Found while plotting: the slot benches tie the
   resistor corner to the MOS corner (`scripts/g2slot/simlib.py` `RES_FOR`, 60 runs); the documents called these
   joint corners. Corrected to "slot corners" (`2d38234e`), PDFs rebuilt (`911a6d05`), coordinator told (report 3).
+- Owner's answer (via the coordinator): update OPERATING_LIMITS, pad curves, schematic renders; gaps closed by the V
+  task. Merged `migration` @ `bbf79174` (`5427d561`).
+- `docs/OPERATING_LIMITS.md` brought up to date (`82bf1c4b`), section 7 with every change and source. Found: the data
+  sheet's ramp row came from a sub-agent digest and was wrong (said <= 56 nA / 82.6 uA; file: <= 145.6 nA / 87.11 uA);
+  fixed (`2e50e4c2`). Lesson: spot-check every digest number used, not a sample.
+- Pad curves from the CACE per-run tables (`make_plots.py`); first output pad plot was empty for 3.0 / 3.3 V because
+  those tables have no `vdd` column (fixed supply per group): `runs()` now takes the group's supply.
+- Schematic renders, 14 sheets (`make_schematics.sh`, 17 s). PDFs from `c4daa8af` (`89656e45`).

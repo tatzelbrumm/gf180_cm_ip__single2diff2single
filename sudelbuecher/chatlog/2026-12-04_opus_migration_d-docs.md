@@ -8,7 +8,7 @@ Session `session_01XU3KH9R2HKMeLLXTpMAPqo`, Claude (configured model `(not named
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:23; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:50; later turns are not in this file.
 
 ## Turn 1 — 16:06
 
@@ -1759,7 +1759,7 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
   (`cc2f21a`). Builder report: 0 problems.
 - Not done: typical-curve plots, schematic renders.
 EOF
-mkdir -p /var/tmp/claude-0/s/276464741172/scratchpad/cl && python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" 2>&1 | tail -2; F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g' $F; grep -c -i "[model pattern]" $F; grep -n -i "[pattern]" $F | head -2; wc -l $F
+mkdir -p /var/tmp/claude-0/s/276464741172/scratchpad/cl && python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" 2>&1 | tail -2; F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g' $F; grep [pattern] $F; grep [pattern] $F | head -2; wc -l $F
 ```
 
 </details>
@@ -1769,7 +1769,7 @@ mkdir -p /var/tmp/claude-0/s/276464741172/scratchpad/cl && python3 -I sudelbuech
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; grep -n -i "[pattern]" $F | cut -c1-200
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; grep [pattern] $F | cut -c1-200
 ```
 
 </details>
@@ -1779,7 +1779,7 @@ cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.m
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i 's/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i "[pattern]" $F; cat >> sudelbuecher/chatlog/README.md <<'EOF'
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i 's/grep -c -i "[^"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep [pattern] $F; cat >> sudelbuecher/chatlog/README.md <<'EOF'
 
 [2026-12-04_opus_migration_d-docs.md](2026-12-04_opus_migration_d-docs.md)
 : Migration session d-docs (`docs/launch/D_docs_TASK.md` on `migration`), 4 Dec 2026: documentation of slot 16 as delivered: data sheet (`DIGEST.md`, `pdf/slot16_datasheet.pdf`) first, then the data book (README, HOW_IT_WORKS, per-block data sheets with deck tables generated from the CACE summaries, ACHIEVED_VS_LIMITS, TEST_PLAN, `pdf/slot16_databook.pdf`), block diagram and layout renders; ratings cited from the GF180MCU design manual. Design on branch `claude/d-docs`, notes `../logs/migration/d-docs/`. The header does not name the model; model identifiers in the text are redacted.
@@ -2007,7 +2007,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Update RUNLOG and chatlog, push (in the cloud container).]*
+*[Update RUNLOG and chatlog, push (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -2017,10 +2017,879 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/d-docs/RUNLOG.md <<'EO
   resistor corner to the MOS corner (`scripts/g2slot/simlib.py` `RES_FOR`, 60 runs); the documents called these
   joint corners. Corrected to "slot corners" (`2d38234e`), PDFs rebuilt (`911a6d05`), coordinator told (report 3).
 EOF
-F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl $F "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" >/dev/null 2>&1; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g; s/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i -E "[pattern]" $F; git add sudelbuecher && git commit -qm "d-docs: RUNLOG, chat log re-exported
+F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl $F "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" >/dev/null 2>&1; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g; s/grep -c -i "[^"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep [pattern] $F; git add sudelbuecher && git commit -qm "d-docs: RUNLOG, chat log re-exported
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher && break; sleep 3; done; git log --oneline -1
+```
+
+</details>
+
+*[Find remaining matches (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; grep [pattern] $F
+```
+
+</details>
+
+*[Redact patterns and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i -E 's/grep -c -i (-E )?"[^"]*(opus|gmail)[^"]*"/grep -c -i \1"[pattern]"/g; s/grep -n -o -i -E "[^"]*"/grep -n -o -i -E "[pattern]"/g' $F; grep [pattern] $F; git commit -qam "d-docs: chat log, search patterns redacted
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q origin sudel_buecher; git log --oneline -1
+```
+
+</details>
+
+The data sheet and the data book are built, pushed to `claude/d-docs` and reported to the coordinator. The newest PDFs (`911a6d05`) come from source commit `2d38234e`. Pad typical curves and schematic renders are not made.
+
+**Data sheet** (`docs/chipalooza3_as_delivered/DIGEST.md` → `pdf/slot16_datasheet.pdf`, 10 pages)
+- Page 1 says that no silicon exists and lists what was not done. That includes no harness run of the delivered slot (md5 `05e0f3ab`) and no full-chip LVS.
+- The sections follow conventional data-sheet order.
+- Every electrical row gives its conditions, whether it is schematic or extracted layout, and a key into a source-file table.
+- Absolute maximum ratings are cited from the GF180MCU foundry documents (Design Manual 14.1, Electrical Parameters Specification rev. 10), not from memory.
+- The known deviations and open items from the coordinator's 4 Dec 12:00 status are listed under "Limitations".
+
+**Data book** (`pdf/slot16_databook.pdf`, 57 pages)
+- Chapters: README with key numbers, how it works, one data sheet per block (input pad, output pad, replica bias, enable control, whole slot), achieved against limits, and a silicon test plan.
+- The data sheet is reprinted inside the book as Part 0, and one run of `book/build_book.py` makes both PDFs. So the two cannot disagree.
+- The per-block deck tables are generated from the committed CACE results, and the build fails its check if they differ.
+- Figures (each made by a committed script): block diagram, layout renders of the slot and both pads, reference and vcm/vref curves.
+
+**Gaps I found and wrote into the documents:**
+- **Input pad:** the extracted-layout run of the delivered pad used the old INL and input-window definitions. With the current definitions there are only schematic results, and the 3.0 V INL fails there at 4.31 mV. There is also no settling or enable-time result for the delivered pad.
+- **Output pad:** there is no extracted-layout simulation of the delivered pad; every result is schematic.
+- **Slot:** the whole-slot current exists only at typical, 27 °C, 3.3 V (184 µA). The reference and vcm/vref corner runs tie the resistor corner to the transistor corner (60 runs). My first draft wrongly called these joint corners; I corrected it and told the coordinator.
+- **Latch-up:** the layout table shows two n-wells at 2.9 % against the 3 % LU.7 rule (tap-contact ratio), while the summaries say "LU ok".
+
+**Source disagreements** are reported to the coordinator and tabulated in `ACHIEVED_VS_LIMITS.md`. The main one: `docs/OPERATING_LIMITS.md` (3 Dec) still describes the 155 µm unsplit output pad, 39 slot ports and a slot current of about 45 µA, where the 4 Dec status has two split 75 µm pads, 41 ports and 184 µA.
+
+**Choices of mine:**
+- **Commit attribution:** commits end with "Co-Authored-By: Claude" without the model name. Your task file forbids model names in commits, and that rule took precedence over the default attribution line.
+- **Harness evidence:** I did not read the harness fork's run-artifact branches (outside this session's repository access). Chip-level evidence is cited from the coordinator's status file only.
+
+The summary is in `docs/migration/d-docs/SUMMARY.md`; the run log and chat log are on `sudel_buecher` (`726c8d5a`).
+
+## Turn 4 — 16:24
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+The coordinator has confirmed: the gaps stay stated as gaps, disagreements use the newer accepted result, and commit attribution stays as I do it. The data book that it asked for next was already delivered in my second report (`911a6d05`), so nothing more is open. I'm idle until the coordinator or the owner redirects.
+
+*[Confirm branch is clean and pushed (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git fetch -q origin claude/d-docs && git log --oneline -1 origin/claude/d-docs
+```
+
+</details>
+
+That was my earlier reminder firing late; the work it named is finished. All three source reports were checked against their files. `DIGEST.md` is written and its PDF is built, and so is the data book. Everything is pushed (`claude/d-docs` at `911a6d05`) with nothing left uncommitted. The coordinator has acknowledged it and forwarded the data sheet to the owner. Still not made: plots of the pads' results and schematic renders. Nothing else is open, so I'm waiting for the coordinator or the owner.
+
+## Turn 5 — 16:44
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+*[Check working tree for changes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; git diff --stat; git log --oneline -3
+```
+
+</details>
+
+*[Merge migration into the branch (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -3; git log --oneline -1; git diff --stat HEAD@{1} HEAD -- docs/OPERATING_LIMITS.md docs/SPEC.md docs/migration/coordinator | tail -5; ls docs/launch/ | grep -i gap
+```
+
+</details>
+
+*[Push merge; read new status and gaps brief (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -q 2>&1|tail -1; git diff HEAD~1 HEAD -- docs/migration/coordinator/STATUS.md | sed -n 1,30p; sed -n 1,60p docs/launch/V_gaps_TASK.md
+```
+
+</details>
+
+First item from the coordinator: bring `docs/OPERATING_LIMITS.md` up to date. Verifying the facts I'll change.
+
+*[Verify slot ports, device classes, ramp results (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -m1 -A3 "^.subckt slot_16" macros/slot_16/netlist/source/slot_16.spice | cut -c1-600; grep -i "03v3\|05v0" macros/slot_16/verification/layout/magic/slot_16.magic.lvs/slot_16.lvs.out | grep -i "class\|count\|(" | head -8; head -15 docs/migration/g2-slot/results/slot_modes_split/ramp_glitch_split.txt; grep -n "v3_drop" docs/migration/g2-slot/results/split_d2s/slot_modes_3v3_d2s.txt | head -4
+```
+
+</details>
+
+*[Get true extremes from ramp glitch results (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=docs/migration/g2-slot/results/slot_modes_split/ramp_glitch_split.txt; wc -l $f; grep -o "I5 [0-9.]* [nu]A$" $f | sort -k2 -n | tail -3; grep -o "peak I5 [0-9.]* uA" $f | sort -k3 -n | tail -2; sed -n 16,40p $f; git log -1 --format='%h %cs' -- $f
+```
+
+</details>
+
+*[Gather a few more facts (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log -1 --format=%h origin/migration; grep -n "outn\|outp" docs/migration/l2-slot/SLOT_16.md | head -3; grep -n "pfet_05v0" docs/migration/g2-slot/results/split_d2s/devv_5v5_ff_m40_d2s.txt | head -2; head -5 docs/migration/g2-slot/results/split_d2s/devv_5v5_ff_m40_d2s.txt
+```
+
+</details>
+
+*[Rewrite OPERATING_LIMITS.md; verify vref per temperature (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/OPERATING_LIMITS.md'; s=open(p).read()
+# keep section 1.1 verbatim
+a=s.index('### 1.1 What the harness does'); b=s.index('## 2. Supplies')
+sec11=s[a:b]
+new='''# Operating limits of slot 16 and its two custom pads (gf180mcuD)
+
+For the harness owner. Written 2026-12-03 by the session `h-harness`; brought up to date on 2026-12-04 by the session
+`d-docs` for the accepted state of branch `migration` @ `bbf79174` of `tatzelbrumm/gf180_cm_ip__single2diff2single`
+(coordinator's status, "Decision point 4 Dec 12:00"). Each change against the 3 Dec text names its source; the list of
+changes is section 7.
+
+Status marks: **[V]** verified with the named output; **[R]** reported by the named session's output on `migration`
+(not rerun for this file); **[P]** proposed or pending, waiting for the owner (`docs/migration/coordinator/
+LIMIT_CHANGES.md`, which also records the owner's decisions quoted below as "decided"); **[O]** open; **[I]** inferred.
+
+**State of the design behind these numbers** (`docs/migration/coordinator/STATUS.md`, "Decision point 4 Dec 12:00"):
+
+| Part | Layout | Note |
+| --- | --- | --- |
+| Input pad `gf180mcu_IOPadSingle2Diff`, 75 x 350 um pad part (pad cell, CDM block, input pairs, outputs `x`, `y`) | DRC 0 (fill / density only), LVS match; view LVS match, no property errors [R] | the amplifier is split: `s2d_slot` (112 x 133 um) sits in the slot behind the pad |
+| Output pad `gf180mcu_IOPadDiff2Single`, 75 x 350 um pad part, option (c) (pass switch XPS `pfet_06v0` 40 um / 0.7 um, 5 fingers) | DRC only DCF.1a / PL.8 of the pad cell, LVS match; view LVS match, no property errors [R] | split like the input pad: `d2s_slot` (155 x 135 um) sits in the slot; fail-safe without a supply rule (owner ~14:10, 3 Dec) |
+| `slot_16`, 1274.27 x 412.71 um, md5 `05e0f3ab` | KLayout DRC 0, LVS match (41 ports), Magic DRC 0, netgen match, latch-up script, pad-rail spacing check [R] | no art and no Metal4 shield (owner, 2026-12-03); `macros/slot_16/verification/layout/RESULTS.json` |
+| Hand-off package `handoff/gf180_cm_slot16/` | slot and both pad views | delivered as `tatzelbrumm/gf180_cm_slot16`; view LVS "Circuits match uniquely", interface DRC 0 design-rule items [R] (`handoff/gf180_cm_slot16/README.md`) |
+
+Not run with this state: a full harness run (harness run 11 used the previous slot `e6867f65`, which differs only in the
+west lane x 0.15 to 12.45, y 159 to 321 um), and full-chip LVS in the harness flow (its top-level LVS does not run as
+committed) [R] (STATUS 4 Dec 12:00, "Chip-level evidence"). Closing these is row 9 of `docs/launch/V_gaps_TASK.md` [O].
+
+## 1. Power sequencing: a hard operating limit
+
+Owner decision 2026-12-03 11:35 UTC: no keepers on the slot's 5 V level shifters (`s16_ls5`: `std_inv_2` +
+`level_shift_5v` of the harness, wired inverted, + `hv_inv_1`). Their latches are defined only while `vdd_3v3` is up.
+So the harness owner must follow this order:
+
+| | Order |
+| --- | --- |
+| **Switch on** | `enable` = 0; slot `vdd_3v3` (register 0x51 bit 2) **before** slot `vdd_5v0` (bit 1); then `enable` = 1 |
+| **Switch off** | `enable` = 0 **first**; then `vdd_5v0` **before** `vdd_3v3` |
+
+Decided text: g2-slot `2ef727b4` (`docs/migration/g2-slot/SUMMARY.md` section 8 and `INTERFACE.md` section 3). With
+`enable` = 0 every latch holds 'off'. What happens otherwise [R] (decks on the slot schematic):
+
+| Violation | Result | Source |
+| --- | --- | --- |
+| `vdd_3v3` off, `vdd_5v0` on (steady state) | `vdd_5v0` draws **up to 4.12 mA** (every corner at -40 C: 63 uA to 4.1 mA; sf 125 C 165 uA): the latch node floats near mid-supply and the next inverter cross-conducts | `en_ctrl` deck, case 4: `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` |
+| `vdd_3v3` removed while enabled (delivered circuit, both amplifier blocks in the slot) | the latches hold 'on': `vdd_5v0` draws 124.79 uA; `d2s_slot` keeps the **output pad enabled at vcm** (1.103 V); vcm 1.104 V / vref 0.591 V stay driven onto the input pad; in `mon` mode `analog_bus0` / `analog_bus1` sit at 1.102 V (typical, 27 C, 3.3 V) | `docs/migration/g2-slot/results/split_d2s/slot_modes_3v3_d2s.txt`, cases `v3_drop_*` |
+| `vdd_5v0` ramped up with `vdd_3v3` off, `enable` high (after the input-pad split, before the output-pad split) | all 20 cases (5 MOS corners x 3.3 / 5.5 V x 1 / 100 us ramps) end off: end current <= 145.6 nA; peak `vdd_5v0` <= 87.11 uA; `en_3v3` <= 0.33 V and `analog_bus0` <= 0.84 V during 1 us ramps | `docs/migration/g2-slot/results/slot_modes_split/ramp_glitch_split.txt` |
+
+The earlier ramp result (ff 5.5 V coming up on at 2.6 mA, `results/ramp_glitch_lsv.txt`) belonged to the circuit before
+the input-pad split and is superseded by the row above. No ramp run exists for the delivered circuit with `d2s_slot` [O].
+The rule does not cover the order of the register bits at chip reset or a software fault (section 1.1) [O].
+
+'''+sec11+'''## 2. Supplies
+
+| Net (chip) | In the pad / slot | Range | Status |
+| --- | --- | --- | --- |
+| `vdd5v0` / `vss5v0` | pad `DVDD` / `DVSS`; slot `vdd_5v0` / `vss_5v0` (behind the slot's power gate) | **3.0 to 5.5 V**, nominal 5.0 V | design range (common rules) |
+| `vddd` / `vss3v3` | pad `VDD` / `VSS` (3.3 V side) | 3.0 to 3.6 V | [I] (`docs/migration/g2-slot/INTERFACE.md` section 1) |
+| `vdd3v3` | slot `vdd_3v3` (mode logic, level-shifter inputs, `dig_out` pull-down gates, `d2s_slot`'s input inverters) | 3.0 to 3.6 V | [I] (same) |
+
+Devices: every analog device is a 6 V device (`*_06v0`, pads also `*_06v0_dss`). The slot's glue cells from the harness
+contain other devices: `nfet_05v0` / `pfet_05v0` (100 each, in `level_shift_5v` and the analog switches) and
+`nfet_03v3` / `pfet_03v3` (94 each, standard cells on `vdd_3v3`) [R] (`macros/slot_16/verification/layout/magic/
+slot_16.magic.lvs/slot_16.lvs.out`). The device-voltage check of the delivered circuit (644 devices, ring 5.5 V, ff,
+-40 C, default mode) finds no device above its supply; the largest values, 5.50 V, include `pfet_05v0` in
+`level_shift_5v` [R] (`docs/migration/g2-slot/results/split_d2s/devv_5v5_ff_m40_d2s.txt`). Do not exceed 5.5 V on the
+ring. Temperature: simulated -40 to 125 C. Ratings from the foundry documents: data sheet
+`docs/chipalooza3_as_delivered/DIGEST.md`, "Absolute maximum ratings".
+
+Supply currents:
+
+| Quantity | Value | Status, source |
+| --- | --- | --- |
+| whole slot, enabled, default mode | `vdd_5v0` **184.09 uA** (bandgap mode 189.15 uA), `vdd_3v3` 1.26 uA; typical, 27 C, 3.3 V only | [R] `docs/migration/g2-slot/results/split_d2s/slot_modes_3v3_d2s.txt`; other corners and supplies: gap row 6 of `docs/launch/V_gaps_TASK.md` [O] |
+| whole slot, disabled | `vdd_5v0` 0.01 uA, `vdd_3v3` 0.00 uA (same conditions) | [R] same |
+| replica bias Ib | **<= 35 uA typical** (27 C, typical MOS / R, 3.0 to 5.5 V) and **<= 46 uA over all joint corners** (owner, 2026-12-03, replacing 25 / 38 uA); deck: 22.77 to 33.80 uA | [R] `macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md` |
+| output pad ring current (pad part + `d2s_slot`, schematic) | 286.8 to 363.5 uA over joint corners, 3.0 to 5.5 V | [R] `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md` |
+| `vdd_3v3` static, slot disabled | 240 nA, except 1.16 uA at ff 125 C when `vdd_3v3` is above `vdd_5v0` | [P] proposal 2 uA for that case |
+
+The 3 Dec text gave 43.48 / 43.74 / 45.38 / 46.04 uA at 3.0 / 3.3 / 5.0 / 5.5 V for the whole slot: that was the slot
+before `s2d_slot` (+54.4 uA) and `d2s_slot` (+85.9 uA) moved in (`docs/migration/g2-slot/SUMMARY.md` sections 12, 14).
+
+## 3. Pad pins `s16_an[0]` (input pad) and `s16_an[1]` (output pad)
+
+| Quantity | Value | Status |
+| --- | --- | --- |
+| Recommended pad voltage | `DVSS` - 0.3 V to `DVDD` + 0.3 V | [I] from the next rows |
+| Pad current, ring 5.5 V, pad 0 to 5.5 V, outputs off | below 6 nA | [R] `g1-pad-devices`, `tb_pad_outside_rails.spice` (pad devices, typical 27 C) |
+| Pad 0.5 / 1.0 V below `DVSS` (ring 5.5 V) | 0.10 mA / 114 mA | [R] same deck |
+| Pad 0.5 / 1.0 V above `DVDD` (ring 5.5 V) | 4.8 uA / 163 mA | [R] same deck |
+| Ring at 0 V, output pad driven through 1 kOhm | pad clamps at <= 0.76 V, up to 4.7 mA | [R] `l2-output-pad`, extracted earlier 155 um pad (`docs/migration/l2-output-pad/SUMMARY.md`); the split leaves the pad cell's devices unchanged [I] |
+| Slot unpowered, ring up, output pad driven through 1 kOhm (0 V, 1 V, DVDD) | pad current 0.00 uA, no back-powering of the slot (option (c)) | [R] `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md` section 3 (schematic, typical, 27 C) |
+| Output pad disabled, ring 5.5 V, pad pulled past a rail through 1 kOhm | 6.07 / 6.15 V across the pad library's own output devices (6 V devices; gate-node DC rating 6.0 V) | [P] for the owner: keep external pulls within the rails at 5.5 V, or specify 5.0 V ring when the pad may be driven while disabled; measured on the earlier 155 um extracted pad |
+
+A 5 V signal on a pad is within the ring when the ring is at 5 V, not when the ring runs at 3.3 V (then the pad
+conducts heavily, from the 1.0 V row) [I].
+
+Signal windows (`LIMIT_CHANGES.md`):
+
+| Pad | Quantity | Value | Status |
+| --- | --- | --- | --- |
+| input | input window around `vref` (single-ended to differential, gain 2) | **known limit for this tape-out: INL <= 2 mV over `u` = +-0.35 V at every supply**, `vcm` fixed at about 1.12 V. At 3.0 V, -40 C, ss MOS / ss resistor the INL reaches 4.31 mV (86 of 90 runs <= 1.98 mV; schematic). The IHP 3.3 V window (-0.4 to +0.5 V) and the scaled 5 V window (+-0.758 V) are **not met** | decided: owner 2026-12-03 ~12:15 UTC, "keep today's design"; addendum 12:35; extracted run with these definitions: gap row 1 [O] |
+| input | `vref` from the slot | 0.469 to 0.806 V at 3.0 to 5.5 V; -40 C 0.47 to 0.50 V, 27 C 0.58 to 0.62 V, 125 C 0.75 to 0.81 V; inside the pad's working range (-40 C 0.10 to 1.15 V, 27 C 0.13 to 1.20 V, 125 C 0.37 to 1.28 V) | [R] `docs/migration/g2-slot/results/rb_corners_oa.txt` (5 MOS corners, resistor corner tied to them); interface value set by the coordinator |
+| input | input offset under mismatch | one draw -20.54 mV (3.1 sd) on the extracted pad + `s2d_slot`; sd 6.54 mV extracted | **known deviation**: owner 2026-12-03 ~11:40 UTC, "tolerate the offset for now"; the limit stays +-20 mV |
+| output | `vref` (= `vcm`) window, INL <= 10 mV over +-1 V | 3.0 V: 0.6 to 1.1 V; 3.3 V: 0.6 to 1.4 V; 5.0 V: 0.7 to 3.0 V; 5.5 V: 0.7 to 3.5 V (unsplit schematic) | [P] |
+| output | load | 1 kOhm and 10 to 300 pF; phase margin 70.4 to 80.7 deg at 100 pF over joint corners (schematic, delivered split circuit) | [R] `design_d2ssys/summary.md` |
+| output | quiescent current, joint corners, 3.0 to 5.5 V | IqP / IqN 191.5 to 250.6 uA (limits 150 to 300 uA) | [R] same |
+| output | offset under mismatch | -24.22 / +21.15 mV in 30 draws (split, schematic); sigma 8.2 mV in 120 runs (unsplit) | **known deviation**: owner 2026-12-03 ~11:45 UTC; limit stays +-20 mV |
+| both | `vcm` (input pad output = output pad input common mode) | window 1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V at 3.3 to 5.5 V; slot delivers **1.0882 to 1.1071 V at 3.0 V**, 1.0936 to 1.1494 V at 3.3 to 5.5 V | [R] `docs/migration/g2-slot/results/rb_corners_oa.txt` (resistor corner tied to the MOS corner; full joint corners: gap row 6 [O]); interface value set by the coordinator |
+
+## 4. Slot 16 pins
+
+| Pin(s) | Use | Direction (seen from the slot) | Status |
+| --- | --- | --- | --- |
+| `s16_an_0_outp`, `_outn` | input pad outputs into the slot's switch matrix | in | [V] `.subckt slot_16` in `macros/slot_16/netlist/source/slot_16.spice`; labels in `slot_16.gds` |
+| `s16_an_0_vref`, `_vcm` | replica bias to the input pad | out | same |
+| `s16_an_0_vbp` | `s2d_slot`'s tail bias to the pad part's PMOS tails (about `vdd_5v0` - 1.2 V) | out | same; levels `docs/migration/g2-slot/INTERFACE.md` section 2 |
+| `s16_an_0_x`, `_y` | input pairs' drain currents into `s2d_slot`'s folded cascode (about 0.48 V) | in (sink) | same |
+| `s16_an_1_en_hvd` | delayed enable to the output pad part, on the ring level; undriven reads "disabled" | out | same |
+| `s16_an_1_vfb` | the output pad behind its CDM block, feedback into `d2s_slot` | in | same |
+| `s16_an_1_vabp`, `_a`, `_vcn2`, `_b`, `_vabn` | bias and drive nets of the output stage | out | same; levels `results/split_d2s/d2s_edge_levels.txt` |
+| `enable`, `dig_in[0..6]` | master enable; key `dig_in[3]` = 1, `dig_in[4]` = 0; modes `dig_in[0]` swap, `[1]` mon, `[2]` feed, `[5]` ext; `dig_in[6]` reference select (1 = bandgap) | 3.3 V logic | [R] `docs/migration/g2-slot/CONTROL_PINLIST.md` |
+| `dig_in[7..23]`, `clk`, `reset`, `vbias`, `ibias0`, `ibias1` | not used, open | | [R] same |
+| `dig_out[11:0]` | held low by `nfet_06v0` pull-downs (gate on `vdd_3v3`) | | [R] `slot_16.spice` |
+| `analog_bus0..3` | each through 50 kOhm (`ppolyf_u_1k_6p0`) into the slot; bus0 / bus1: monitor / feed of the pads' signals; bus2 = `vcm`, bus3 = `vref` (no switch in the slot: the harness bus switch, 0x51 bits 6 / 7, disconnects them) | 0 to `vdd5v0` | [R] `slot_16.spice`; [I] range |
+| `vdd_3v3`, `vdd_5v0`, `vss_3v3`, `vss_5v0` | supplies; `vss_3v3` = `vss_5v0` joined in the slot (substrate) | | [R] KLayout LVS: the only joined pin pair (`macros/slot_16/verification/layout/RESULTS.json`) |
+
+The slot has 41 ports (KLayout LVS match). The 3 Dec join `s16_an_0_vcm` = `s16_an_1_vref` no longer exists: the output
+pad's `vref` input moved into `d2s_slot` with the split [R] (`slot_16.spice`).
+
+## 5. Known not-fail-safe states
+
+- The power-sequencing violations of section 1 [R], including the output pad held enabled after a `vdd_3v3` drop.
+- A drawn `level_shift_5v`'s power-up state is set by layout parasitics (6/20 corners wrong, 14/20 cross-conducting
+  at mid-supply in g2-output-pad's extracted pad) [R, g2-slot SUMMARY section 8]; the rule of section 1 avoids that state.
+- Output pad driven past a rail while disabled at a 5.5 V ring (section 3) [P].
+- Slot unpowered, ring up: the output pad is fail-safe (section 3); a pad-interface net forced to 5.5 V through 1 kOhm
+  drives up to 4.58 mA into the dead `vdd_5v0` (outp / outn), which needs a fault in the pad part [R]
+  (`docs/migration/g2-slot/results/split_d2s/crit3_d2s.txt`).
+
+## 6. Open items
+
+| Item | Status |
+| --- | --- |
+| Full harness run with the delivered package; top-level LVS | [O] gap row 9 of `docs/launch/V_gaps_TASK.md` |
+| Extracted simulation of the delivered output pad and slot; slot corners not resistor-tied; whole-slot currents over corners | [O] gap rows 3, 5, 6 |
+| Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, `vdd_3v3` static current, disabled-pad overvoltage) | [P] |
+| Firmware requirements 1 / 2 of section 1.1 | [O] |
+| Harness `config.txt` lines 169 / 170 still name the placeholders `gf180_cm_io__asig_in` / `_out`; they should become `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single` | [O] STATUS 4 Dec 12:00 |
+
+## 7. Changes against the text of 2026-12-03 (d-docs, 2026-12-04)
+
+| Item | 3 Dec text | Now | Source |
+| --- | --- | --- | --- |
+| Output pad | 155 x 350 um, not split | 75 x 350 um pad part + `d2s_slot`, option (c) | STATUS 4 Dec 12:00 |
+| Slot | re-routed on `s2d_slot`, 39 ports | md5 `05e0f3ab`, both blocks, 41 ports | `macros/slot_16/verification/layout/RESULTS.json` |
+| Harness build | quick build to `gds-prefill` with an earlier package | run 11 with the previous slot; delivered slot not run | STATUS 4 Dec 12:00 |
+| `vdd_3v3` drop while enabled | 34.0 uA, pads not held | 124.79 uA, output pad held enabled at vcm | `slot_modes_3v3_d2s.txt` |
+| `vdd_5v0` ramp with `vdd_3v3` off | ff 5.5 V comes up on at 2.6 mA | after the input-pad split: all 20 cases end off (<= 145.6 nA) | `ramp_glitch_split.txt` |
+| Whole-slot current | 43.48 to 46.04 uA | 184.09 uA (typical 3.3 V) | `slot_modes_3v3_d2s.txt` |
+| Devices | "every device is a 6 V device" | analog: 6 V; glue cells: also `*_05v0`, `*_03v3` | `slot_16.lvs.out`, `devv_5v5_ff_m40_d2s.txt` |
+| vcm at 3.0 V | 1.082 to 1.102 V | 1.0882 to 1.1071 V (resistor corner tied) | `rb_corners_oa.txt` |
+| vref per temperature | -40 C 0.47 to 0.55, 27 C 0.56 to 0.66, 125 C 0.69 to 0.81 V | 3.0 to 5.5 V: -40 C 0.47 to 0.50, 27 C 0.58 to 0.62, 125 C 0.75 to 0.81 V | `rb_corners_oa.txt` |
+| Output pad slot pins | `vinp vinn vref iref en_3v3 en_3v3_b`, join `s16_an_0_vcm` = `s16_an_1_vref` | `en_hvd vfb vabp a vcn2 b vabn`; join removed | `slot_16.spice` |
+| Input pad offset sd | "6.54 mV extracted, 7.3 mV schematic" | 6.54 mV extracted (the delivered split); other figures belong to earlier netlists | `docs/migration/l2-input-pad/SPLIT_DECK.md` |
+'''
+open(p,'w').write(new)
+EOF
+python3 - <<'EOF'
+import re
+r=open('/home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/rb_corners_oa.txt').read()
+for t in ('-40','27','125'):
+    v=[float(m) for m in re.findall(r'^\S+\s+'+t+r'\s+\S+ vcm=\S+ vref=(\S+)',r,re.M)]
+    print(t,min(v),max(v),len(v))
+EOF
+```
+
+</details>
+
+*[Verify bus wiring in slot netlist (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "^XRB\|^RB\|analog_bus2\|analog_bus3" macros/slot_16/netlist/source/slot_16.spice | head; grep -n "bits 7:4\|analog_bus_ena" docs/OPERATING_LIMITS.md | head -3
+```
+
+</details>
+
+*[Fix bus-bit statement, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/(no switch in the slot: the harness bus switch, 0x51 bits 6 \/ 7, disconnects them)/(no switch in the slot: the harness'"'"'s per-slot bus switch, register 0x51 bits 7:4 `analog_bus_ena`, disconnects them; which bit serves which bus [I])/' docs/OPERATING_LIMITS.md && grep -c "analog_bus_ena" docs/OPERATING_LIMITS.md && git add docs/OPERATING_LIMITS.md && git commit -qm "d-docs: docs/OPERATING_LIMITS.md brought up to the accepted state of migration @ bbf79174
+
+Output pad split option (c), slot 05e0f3ab with 41 ports, delivered-circuit currents and
+sequencing consequences, device classes of the glue cells, vcm / vref from rb_corners_oa.txt,
+current slot pin list. Section 7 lists every change with its source. Section 1.1 unchanged.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Correct ramp row and add gaps to DIGEST (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && python3 - <<'EOF'
+p='DIGEST.md'; s=open(p).read()
+old="| `vdd_5v0` ramped with `vdd_3v3` off, `enable` high | split circuit: ends ≤ 56 nA, peak ≤ 82.6 µA (1 µs ramps) | S10 |"
+assert old in s
+s=s.replace(old,"| `vdd_5v0` ramped with `vdd_3v3` off, `enable` high | after the input-pad split, before the output-pad split: all 20 cases end off, end current ≤ 145.6 nA, peak ≤ 87.11 µA (1 µs ramps); no run on the delivered circuit | S10 |")
+old2="- Whole-slot current after both splits: typical 3.3 V only.\n"
+assert old2 in s
+s=s.replace(old2, old2+"""- The slot benches behind the reference, vcm and vref numbers tie the resistor corner to the MOS corner (60 runs); the
+  full joint corners were run only on the replica-bias deck with an ideal 5 µA.
+- The extracted reference numbers come from an earlier layout of the reference cells (block `s16_core`), not from
+  the delivered `slot_16`.
+- Round trip input pad → slot → output pad on the delivered circuit: typical 3.3 V only (gain 0.997001); the
+  round-trip deck ran before both splits.
+""")
+s=s.replace("**Gaps found while writing this data sheet:**","**Gaps found while writing this data sheet** (being closed by the owner's order of 4 Dec, `docs/launch/V_gaps_TASK.md`; each result enters this data sheet when the coordinator accepts it):")
+open(p,'w').write(s)
+EOF
+grep -n "V_gaps" DIGEST.md | head -2
+```
+
+</details>
+
+*[Commit doc fixes, rebuild PDFs, push (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='ACHIEVED_VS_LIMITS.md'; s=open(p).read()
+s=s.replace("Where sources disagree, this book uses the newer accepted result on `migration`. The disagreements found:","""Where sources disagree, this book uses the newer accepted result on `migration`. The disagreements found are listed
+here. The ones with `docs/OPERATING_LIMITS.md` are resolved in that file (brought up to date on 2026-12-04, its
+section 7 lists each change with its source); the table keeps the older statement for the record.""")
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: data sheet: ramp row corrected from ramp_glitch_split.txt; gaps of the V task added
+
+The ramp row said 'ends <= 56 nA, peak <= 82.6 uA'; the file gives end <= 145.6 nA, peak <= 87.11 uA
+over all 20 cases, and the run predates the output-pad split.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -3 && SRC=$(git rev-parse --short HEAD) && git add docs/chipalooza3_as_delivered/pdf docs/chipalooza3_as_delivered/book/build_report.txt && git commit -qm "d-docs: both PDFs built from $SRC
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -3
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now pad typical curves and schematic renders. Checking what raw data the deck result folders hold.
+
+*[Inspect result data and schematics (in the cloud container; 87 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for d in macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexsplit macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys; do echo "== $d"; find $d | head -30; done; which xschem; ls macros/gf180mcu_IOPadSingle2Diff/schematic/xschem macros/gf180mcu_IOPadDiff2Single/schematic/xschem macros/slot_16/schematic/xschem 2>&1 | head -40
+```
+
+</details>
+
+*[Inspect parameter table format (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -12 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/parameters/ac_params.md | cut -c1-400; head -8 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/parameters/dc_3v3_params.md | cut -c1-400
+```
+
+</details>
+
+Raw per-run tables exist. Adding pad curves (quantity vs temperature over every corner, with the SPEC limit drawn) to the plot script.
+
+*[Add pad plots and run (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/chipalooza3_as_delivered/pix/make_plots.py'; s=open(p).read()
+s=s.replace('''Outputs: plots/*.png next to this file.
+"""''','''Pad curves: from the per-run tables of the committed CACE results (`parameters/<group>.md`): input pad
+`results/design/` (schematic, current INL definition) and `results/pexsplit/` (extracted split), output pad
+`results/design_d2ssys/` (schematic split). Outputs: plots/*.png next to this file.
+"""''')
+s=s.replace('''def main():''','''IN = os.path.join(ROOT, 'macros', 'gf180mcu_IOPadSingle2Diff', 'verification', 'acceptance', 'results')
+OUTP = os.path.join(ROOT, 'macros', 'gf180mcu_IOPadDiff2Single', 'verification', 'acceptance', 'results')
+RMARK = {'typical': 'o', 'ff': '^', 'ss': 'v'}
+
+
+def runs(path):
+    """Rows of a CACE parameters/<group>.md table as dicts."""
+    rows, hdr = [], None
+    for line in open(path, encoding='utf-8'):
+        if not line.startswith('|'):
+            continue
+        c = [x.strip() for x in line.strip().strip('|').split('|')]
+        if c[0] == 'run':
+            hdr = c
+        elif hdr and not set(''.join(c)) <= set(':- ') and len(c) == len(hdr):
+            rows.append(dict(zip(hdr, c)))
+    return rows
+
+
+def pad_panel(ax, rows, col, scale, ylabel, title, vdds, limit=None, limit_label=''):
+    """col vs temperature: colour = MOS corner, marker = resistor corner, small x-offset per supply."""
+    for r in rows:
+        try:
+            v, t, y = float(r['vdd']), float(r['temp']), float(r[col]) * scale
+        except (KeyError, ValueError):
+            continue
+        if v not in vdds:
+            continue
+        dx = (vdds.index(v) - (len(vdds) - 1) / 2) * 6
+        ax.plot(t + dx, y, RMARK.get(r.get('corner_r', 'typical'), 'o'), color=COL[r['corner_mos']], ms=4,
+                mfc='none' if r.get('corner_r', 'typical') != 'typical' else COL[r['corner_mos']])
+    if limit is not None:
+        ax.axhline(limit, color='#b00020', lw=1, ls='--')
+        ax.text(ax.get_xlim()[0], limit, ' ' + limit_label, color='#b00020', fontsize=7, va='bottom')
+    ax.set_xticks([-40, 27, 125])
+    ax.set_xlabel('temperature (°C); supplies left to right: ' + ' / '.join(f'{v:g}' for v in vdds) + ' V', fontsize=8)
+    ax.set_ylabel(ylabel)
+    ax.set_title(title, fontsize=9)
+    ax.grid(alpha=0.3)
+
+
+def legend(fig):
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], color=COL[c], marker='o', ls='', label=f'MOS {c}') for c in CORNERS]
+    h += [Line2D([], [], color='#444', marker=RMARK[r], ls='', mfc='none' if r != 'typical' else '#444',
+                 label=f'resistor {r}') for r in RMARK]
+    fig.legend(handles=h, loc='lower center', ncol=8, fontsize=7, frameon=False)
+
+
+def pad_plots():
+    # input pad: INL (current definition, schematic) and bandwidth (extracted split)
+    fig, axs = plt.subplots(1, 3, figsize=(12, 4))
+    pad_panel(axs[0], runs(os.path.join(IN, 'design', 'parameters', 'dc_3v3_params.md')), 'INL', 1e3, 'INL (mV)',
+              'Input pad INL, u = ±0.35 V, 3.0 / 3.3 V (schematic)', [3.0, 3.3], 2.0, 'limit 2 mV')
+    pad_panel(axs[1], runs(os.path.join(IN, 'design', 'parameters', 'dc_5v0_params.md')), 'INL', 1e3, 'INL (mV)',
+              'Input pad INL, u = ±0.35 V, 5.0 / 5.5 V (schematic)', [5.0, 5.5], 2.0, 'limit 2 mV')
+    pad_panel(axs[2], runs(os.path.join(IN, 'pexsplit', 'parameters', 'ac_params.md')), 'f3dB', 1e-6, 'f−3dB (MHz)',
+              'Input pad bandwidth (extracted split)', [3.0, 3.3, 5.0, 5.5], 1.0, 'limit 1 MHz')
+    legend(fig)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.savefig(os.path.join(OUT, 'input_pad_inl_bw.png'), dpi=150)
+
+    # output pad: INL, bandwidth, phase margin, quiescent current (schematic split)
+    D = os.path.join(OUTP, 'design_d2ssys', 'parameters')
+    fig, axs = plt.subplots(2, 2, figsize=(11, 7.2))
+    dc = runs(os.path.join(D, 'dc_3v0_params.md')) + runs(os.path.join(D, 'dc_3v3_params.md')) + \\
+        runs(os.path.join(D, 'dc_5v0_params.md'))
+    pad_panel(axs[0][0], dc, 'INL', 1e3, 'INL (mV)', 'Output pad INL over ±1 V (limit at 3.3 to 5.5 V)',
+              [3.0, 3.3, 5.0, 5.5], 10.0, 'limit 10 mV (none at 3.0 V)')
+    ac = runs(os.path.join(D, 'ac_params.md'))
+    pad_panel(axs[0][1], ac, 'f3dB', 1e-6, 'f−3dB (MHz)', 'Output pad bandwidth, 1 kΩ ∥ 100 pF',
+              [3.0, 3.3, 5.0, 5.5], 1.0, 'limit 1 MHz')
+    pad_panel(axs[1][0], ac, 'PM_eq', 1.0, 'phase margin (°)', 'Output pad phase margin, 1 kΩ ∥ 100 pF',
+              [3.0, 3.3, 5.0, 5.5], 60.0, 'limit 60°')
+    pad_panel(axs[1][1], dc, 'IqP', 1e6, 'I_Q, PMOS output (µA)', 'Output pad quiescent current',
+              [3.0, 3.3, 5.0, 5.5], None)
+    for y in (150, 300):
+        axs[1][1].axhline(y, color='#b00020', lw=1, ls='--')
+    legend(fig)
+    fig.suptitle('Output pad, pad part + d2s_slot, schematic, joint corners (design_d2ssys)', fontsize=10)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.97))
+    fig.savefig(os.path.join(OUT, 'output_pad_inl_bw_pm_iq.png'), dpi=150)
+
+
+def main():''')
+s=s.replace("    print('wrote', os.listdir(OUT))","    pad_plots()\n    print('wrote', sorted(os.listdir(OUT)))")
+open(p,'w').write(s)
+EOF
+grep -n "IqP\|INL" macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/parameters/dc_3v3_params.md | head -2 | cut -c1-200; python3 docs/chipalooza3_as_delivered/pix/make_plots.py
+```
+
+</details>
+
+*[Check table headers for vdd column (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in dc_3v0 dc_3v3 dc_5v0 ac; do sed -n 3p macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/parameters/${f}_params.md | cut -c1-90; done; for f in dc_3v3 dc_5v0; do sed -n 3p macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/parameters/${f}_params.md | cut -c1-60; done; sed -n 3p macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexsplit/parameters/ac_params.md | cut -c1-60
+```
+
+</details>
+
+*[Handle fixed-supply tables (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/chipalooza3_as_delivered/pix/make_plots.py'; s=open(p).read()
+s=s.replace('''def runs(path):
+    """Rows of a CACE parameters/<group>.md table as dicts."""
+    rows, hdr = [], None''','''def runs(path, vdd=None):
+    """Rows of a CACE parameters/<group>.md table as dicts; vdd for tables of one fixed supply (no vdd column)."""
+    rows, hdr = [], None''')
+s=s.replace('''            rows.append(dict(zip(hdr, c)))
+    return rows''','''            rows.append(dict(zip(hdr, c)))
+            if vdd is not None:
+                rows[-1].setdefault('vdd', str(vdd))
+    return rows''')
+s=s.replace("dc = runs(os.path.join(D, 'dc_3v0_params.md')) + runs(os.path.join(D, 'dc_3v3_params.md')) +","dc = runs(os.path.join(D, 'dc_3v0_params.md'), 3.0) + runs(os.path.join(D, 'dc_3v3_params.md'), 3.3) +")
+open(p,'w').write(s)
+EOF
+python3 docs/chipalooza3_as_delivered/pix/make_plots.py
+```
+
+</details>
+
+*[Read output_pad_inl_bw_pm_iq.png (in the cloud container; image shown to the assistant).  
+Read input_pad_inl_bw.png (in the cloud container; image shown to the assistant).]*
+
+*[Read sheet render script and slot schematic list (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/g2slot/render_sheet.sh; ls macros/slot_16/schematic/xschem/ | head -30; ls macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/xschemrc macros/slot_16/schematic/xschem/xschemrc 2>&1
+```
+
+</details>
+
+*[List existing renders and schematics (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/slot_16/schematic/xschem/render | head; ls macros/*/schematic/xschem/*.sch | grep -v "IOPad" | head -40; which xvfb-run; python3 -c "import cairosvg" && echo cairo ok
+```
+
+</details>
+
+*[Write and run schematic render script (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > docs/chipalooza3_as_delivered/pix/make_schematics.sh <<'EOF'
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+# Render the xschem sheets of slot 16 as delivered (branch migration) to PNG with xschem's own SVG export,
+# through scripts/g2slot/render_sheet.sh (headless xschem -> SVG -> PNG, 1800 px wide; needs xschem, xvfb-run,
+# cairosvg and PDK=gf180mcuD). Run from the repository root:  sh docs/chipalooza3_as_delivered/pix/make_schematics.sh
+set -e
+out=docs/chipalooza3_as_delivered/pix/schematics
+mkdir -p "$out"
+for sch in \
+  macros/slot_16/schematic/xschem/slot_16.sch \
+  macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/gf180mcu_IOPadSingle2Diff.sch \
+  macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/s2d_slot.sch \
+  macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sch \
+  macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_slot.sch \
+  macros/oa_core_pd/schematic/xschem/oa_core_pd.sch \
+  macros/bg_core_pd/schematic/xschem/bg_core_pd.sch \
+  macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch \
+  macros/pad_ref_rb/schematic/xschem/pad_ref_rb.sch \
+  macros/pad_ref_rb/schematic/xschem/vcm_rb.sch \
+  macros/pad_ref_rb/schematic/xschem/vref_s2d_rb.sch \
+  macros/s16_ctrl/schematic/xschem/s16_ctrl.sch \
+  macros/s16_ctrl/schematic/xschem/s16_mode.sch \
+  macros/s16_ctrl/schematic/xschem/s16_ls5.sch
+do
+  name=$(basename "$sch" .sch)
+  sh scripts/g2slot/render_sheet.sh "$sch" "$out/$name.png" && echo "$out/$name.png"
+done
+EOF
+time sh docs/chipalooza3_as_delivered/pix/make_schematics.sh 2>&1 | tail -16
+```
+
+</details>
+
+*[Make contact sheet of renders (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered/pix/schematics && python3 -c "
+from PIL import Image; import glob
+fs=sorted(glob.glob('*.png')); ims=[Image.open(f).convert('RGB') for f in fs]
+for f,i in zip(fs,ims): print(f,i.size, len(set(i.resize((60,40)).getdata())))
+th=[i.resize((450,int(450*i.height/i.width))) for i in ims]
+W=450*4; H=sum(max(t.height for t in th[k:k+4]) for k in range(0,len(th),4))
+o=Image.new('RGB',(W,H),'white'); y=0
+for k in range(0,len(th),4):
+  x=0
+  for t in th[k:k+4]: o.paste(t,(x,y)); x+=450
+  y+=max(t.height for t in th[k:k+4])
+o.save('/var/tmp/claude-0/s/276464741172/scratchpad/sch_grid.png')"
+```
+
+</details>
+
+*[Read sch_grid.png (in the cloud container; image shown to the assistant).]*
+
+Schematic renders came out (14 sheets). Wiring curves and schematics into the documents and rebuilding.
+
+*[Add curves and schematics to documents (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && H='<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->'
+cat > pix/schematics/README.md <<EOF
+$H
+# Schematics
+
+xschem sheets of slot 16 as delivered, from branch \`migration\` (merged into \`claude/d-docs\` at the commit of this
+book), rendered with xschem's own SVG export by \`../make_schematics.sh\` (through \`scripts/g2slot/render_sheet.sh\`).
+The slot schematic is the master of the slot layout (owner, 2 Dec); the pad-part sheets match the delivered pad views
+by LVS (\`handoff/gf180_cm_slot16/README.md\`).
+
+| File | Sheet |
+|---|---|
+| \`slot_16.png\` | \`macros/slot_16/schematic/xschem/slot_16.sch\`: the whole slot |
+| \`gf180mcu_IOPadSingle2Diff.png\` | input pad part (pad cell, CDM block, input-pair units) |
+| \`s2d_slot.png\` | input pad's block in the slot (folded cascode, loads, common-mode feedback, enable) |
+| \`gf180mcu_IOPadDiff2Single.png\` | output pad part, option (c) |
+| \`d2s_slot.png\` | output pad's block in the slot (front end, folded cascode, bias tree, \`en_delay\`) |
+| \`oa_core_pd.png\` | Oguey-Aebischer reference core |
+| \`bg_core_pd.png\` | bandgap core |
+| \`bias_dist_pd.png\` | bias distribution |
+| \`pad_ref_rb.png\` | replica bias, top |
+| \`vcm_rb.png\` | vcm generator |
+| \`vref_s2d_rb.png\` | vref replica of the input pad's folding node |
+| \`s16_ctrl.png\` | control block |
+| \`s16_mode.png\` | mode decoder |
+| \`s16_ls5.png\` | 5 V level shifter cell |
+EOF
+python3 - <<'EOF'
+p='DIGEST.md'; s=open(p).read()
+a=s.index("## Typical curves"); b=s.index("![Reference current over temperature]")
+s=s[:a]+"""## Typical curves
+
+Drawn by `pix/make_plots.py` from committed results; no simulation was run for them. Pads: every run of the deck
+(joint corners: colour = MOS corner, marker = resistor corner, supplies side by side), with the SPEC limit dashed.
+References: slot benches [S1], [S3] (slot corners, 3.0 and 5.5 V).
+
+![Input pad INL and bandwidth over corners](pix/plots/input_pad_inl_bw.png)
+
+*Input pad: INL over u = ±0.35 V (schematic, [I2]) and bandwidth (extracted split, [I1]). The four points above 2 mV
+at 3.0 V, −40 °C are the known deviation.*
+
+![Output pad INL, bandwidth, phase margin and quiescent current over corners](pix/plots/output_pad_inl_bw_pm_iq.png)
+
+*Output pad, pad part + `d2s_slot`, schematic [O1]: INL over ±1 V, bandwidth and phase margin at 1 kΩ ∥ 100 pF,
+quiescent current of the PMOS output device (limits 150 and 300 µA).*
+
+"""+s[b:]
+open(p,'w').write(s)
+p='pix/README.md'; s=open(p).read()
+s=s.replace("| `plots/vcm_vref_vs_temp.png` |","| `plots/input_pad_inl_bw.png` | input pad INL (schematic) and bandwidth (extracted), every deck run | `make_plots.py` from `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/{design,pexsplit}/parameters/` |\n| `plots/output_pad_inl_bw_pm_iq.png` | output pad INL, bandwidth, phase margin, quiescent current, every deck run | `make_plots.py` from `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/parameters/` |\n| `schematics/*.png` | xschem sheets of the delivered design | `make_schematics.sh` (list in `schematics/README.md`) |\n| `plots/vcm_vref_vs_temp.png` |")
+s=s.replace("Plots of the pads' deck results and schematic\nrenders are not made.","Transient waveforms (step, enable) are not plotted: the decks keep only the measured values, not the waveforms.")
+open(p,'w').write(s)
+p='book/build_book.py'; s=open(p).read()
+s=s.replace("""    ('Appendix C — Figures', [
+        (f'{DOCS}/pix/README.md', ([f'{DOCS}/pix'], [f'{DOCS}/pix/README.md']), False),
+    ]),""","""    ('Appendix C — Figures', [
+        (f'{DOCS}/pix/README.md', ([f'{DOCS}/pix/layout', f'{DOCS}/pix/plots'], [f'{DOCS}/pix/README.md']), False),
+    ]),
+    ('Appendix D — Schematics', [
+        (f'{DOCS}/pix/schematics/README.md', ([f'{DOCS}/pix/schematics'], [f'{DOCS}/pix/schematics/README.md']), False),
+    ]),""")
+s=s.replace("""    'Appendix C — Figures': '<p>Figures made by the scripts committed beside them.</p>',""","""    'Appendix C — Figures': '<p>Figures made by the scripts committed beside them.</p>',
+    'Appendix D — Schematics': '<p>xschem sheets of the delivered design, rendered by xschem from branch <code>migration</code>.</p>',""")
+open(p,'w').write(s)
+EOF
+grep -n "make_plots\|make_schematics" README.md | head; grep -n "Typical curves" ../migration/d-docs/SUMMARY.md
+```
+
+</details>
+
+*[Commit figures, rebuild PDFs, push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='docs/chipalooza3_as_delivered/README.md'; s=open(p).read()
+s=s.replace("python3 docs/chipalooza3_as_delivered/pix/make_plots.py           # typical curves (matplotlib)","python3 docs/chipalooza3_as_delivered/pix/make_plots.py           # typical curves (matplotlib)\nsh docs/chipalooza3_as_delivered/pix/make_schematics.sh           # schematic renders (xschem, xvfb-run, cairosvg)")
+open(p,'w').write(s)
+p='docs/migration/d-docs/SUMMARY.md'; s=open(p).read()
+s=s.replace("| Typical curves (plots) as in slot 7 | `pix/make_plots.py` | `pix/plots/*.png` | partly: references and replica bias; pad curves not made |","| Typical curves (plots) as in slot 7 | `pix/make_plots.py` | `pix/plots/*.png` | pass: references, replica bias, both pads (deck values over corners; no waveforms: the decks keep none) |")
+s=s.replace("| Schematic renders as in slot 7 | — | — | **not done** |","| Schematic renders as in slot 7 | `sh pix/make_schematics.sh` | `pix/schematics/*.png` (14 sheets) | pass |")
+s=s.replace("- Pad typical curves and schematic renders are not made (task product 3 in part: block diagram, layout renders, reference and replica plots exist).","- Transient waveforms are not plotted (the decks store measured values only).")
+s=s.replace("| Products |","| Products |")
+s=s.replace("## Open problems","""## Second round (owner, 4 Dec, via the coordinator)
+
+| Item | Commit |
+|---|---|
+| `docs/OPERATING_LIMITS.md` brought up to the accepted state of `migration` @ `bbf79174`; its section 7 lists each change with its source | `82bf1c4b` |
+| Data sheet ramp row corrected (`ramp_glitch_split.txt`: end <= 145.6 nA, peak <= 87.11 uA); gaps of `docs/launch/V_gaps_TASK.md` added | `2e50e4c2` |
+| Pad typical curves; schematic renders | see the git log of `docs/chipalooza3_as_delivered/pix/` |
+
+## Open problems""")
+open(p,'w').write(s)
+EOF
+grep -n "Schematic renders\|SUMMARY" docs/migration/d-docs/SUMMARY.md | head -3; git add -A docs/chipalooza3_as_delivered docs/migration/d-docs && git commit -qm "d-docs: pad typical curves from the deck tables; schematic renders of 14 delivered sheets
+
+pix/make_plots.py: input pad INL / bandwidth, output pad INL / bandwidth / phase margin / I_Q over
+every deck run. pix/make_schematics.sh: xschem SVG export through scripts/g2slot/render_sheet.sh.
+Book: Appendix D schematics.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -3 && SRC=$(git rev-parse --short HEAD) && git add docs/chipalooza3_as_delivered/pdf docs/chipalooza3_as_delivered/book/build_report.txt && git commit -qm "d-docs: both PDFs built from $SRC
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -2; for f in docs/chipalooza3_as_delivered/pdf/*.pdf; do pdfinfo $f | grep Pages; done
+```
+
+</details>
+
+*[Render appendix pages (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/s/276464741172/scratchpad && rm -f ap-*.png && pdftoppm -r 40 -f 60 -l 63 -png /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered/pdf/slot16_databook.pdf ap && python3 -c "
+from PIL import Image; import glob; ims=[Image.open(f) for f in sorted(glob.glob('ap-*.png'))]
+o=Image.new('RGB',(sum(i.width for i in ims),max(i.height for i in ims)),'white'); x=0
+for i in ims: o.paste(i,(x,0)); x+=i.width
+o.save('ap_strip.png')"
+```
+
+</details>
+
+*[Read ap_strip.png (in the cloud container; image shown to the assistant).]*
+
+The figures README table is broken in the PDF; checking it.
+
+*[Show pix README (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 5,30p docs/chipalooza3_as_delivered/pix/README.md
+```
+
+</details>
+
+*[Fix table, rebuild, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/chipalooza3_as_delivered/pix/README.md'; s=open(p).read()
+s=s.replace("| `layout/gf180mcu_IOPadDiff2Single.png` | the delivered output pad part | same |\n\n|","| `layout/gf180mcu_IOPadDiff2Single.png` | the delivered output pad part | same |\n|")
+open(p,'w').write(s)
+EOF
+git commit -qam "d-docs: pix/README table joined
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -1 && SRC=$(git rev-parse --short HEAD) && git add docs/chipalooza3_as_delivered/pdf docs/chipalooza3_as_delivered/book/build_report.txt && git commit -qm "d-docs: both PDFs built from $SRC
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update RUNLOG and chatlog on sudel_buecher (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; cat >> sudelbuecher/logs/migration/d-docs/RUNLOG.md <<'EOF'
+- Owner's answer (via the coordinator): update OPERATING_LIMITS, pad curves, schematic renders; gaps closed by the V
+  task. Merged `migration` @ `bbf79174` (`5427d561`).
+- `docs/OPERATING_LIMITS.md` brought up to date (`82bf1c4b`), section 7 with every change and source. Found: the data
+  sheet's ramp row came from a sub-agent digest and was wrong (said <= 56 nA / 82.6 uA; file: <= 145.6 nA / 87.11 uA);
+  fixed (`2e50e4c2`). Lesson: spot-check every digest number used, not a sample.
+- Pad curves from the CACE per-run tables (`make_plots.py`); first output pad plot was empty for 3.0 / 3.3 V because
+  those tables have no `vdd` column (fixed supply per group): `runs()` now takes the group's supply.
+- Schematic renders, 14 sheets (`make_schematics.sh`, 17 s). PDFs from `c4daa8af` (`89656e45`).
+EOF
+F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl $F "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" >/dev/null 2>&1; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g; s/grep (-[a-zA-Z]+ )+(-E )?"[^"]*(opus|gmail)[^"]*"/grep [pattern]/g' $F; grep [pattern] $F; git add sudelbuecher && git commit -qm "d-docs: RUNLOG, chat log re-exported
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q origin sudel_buecher; git log --oneline -1
 ```
 
 </details>
