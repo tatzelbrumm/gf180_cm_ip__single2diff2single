@@ -536,3 +536,7 @@ slot reference's zero-current state. Proposal pending: remove the UTF-8 BOM from
 **4 Dec, evening, owner:** design review passed; "quite a lot of rework" until the wafer.space submission deadline
 16 Dec 2026; Tim Edwards wants to freeze the design around 13 Dec. `TODO.md` items are now due; the review's rework
 list is pending from the owner.
+
+**4 Dec, evening, owner:** "At this time, further simulations don't make sense, as the design changes." The round-trip
+window question and the slot-reference start-up transient are deferred until the reworked design exists; no new
+simulation runs are started. Byte order mark removed from both xschemrc files (owner's go).
