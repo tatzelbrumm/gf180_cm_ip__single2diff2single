@@ -9,9 +9,13 @@ interface_drc_assemble.py, top cell slot16_interface, no ports), from the schema
   map to one slot port (vss_3v3 and vss_5v0 -> vss_5v0), the reference joins them and says so.
 - Pads: the package's spice (handoff/gf180_cm_slot16/pads/<pad>/<pad>.spice: cut from the pads' LVS netlists, harness
   port order). In this region the pads are not on the pad ring, so each pad's DVDD DVSS VDD VSS are its own nets
-  (p0_* for XP0, p1_* for XP1); the ring connection is checked by the harness's pad-frame LVS, not here.
+  (p0_* for XP0, p1_* for XP1); the ring connection is checked by the harness's pad-frame LVS, not here. Exception:
+  each pad's VSS sits on the p-substrate (its taps), as does the slot's ground (vss_5v0, with vss_3v3 joined); the
+  extraction sees one substrate net, so the reference joins p0_VSS and p1_VSS to the slot ground and says so.
+Negative test: REGION_LVS_SWAP=<net a>,<net b> swaps two nets on the pad instances only (e.g. the input pad's x and y),
+which the LVS must then reject.
 """
-import ast, re, sys
+import ast, os, re, sys
 
 TOP = "netlist/source/gf180_cm_ip__single2diff2single.spice"
 SLOT_SRC = "macros/slot_16/netlist/source/slot_16.spice"
@@ -61,6 +65,7 @@ def main():
             missing.append(p)
     lines = ["* region LVS reference written by scripts/harness/region_lvs_ref.py (session h-harness)",
              f"* top {TOP}; slot {SLOT_LVS} (joins: {len(join)}); pads: package spice"]
+    notes = notes + ["pads' VSS (p0_VSS, p1_VSS) joined to the slot ground: one p-substrate net in the extraction"]
     lines += [f"* NOTE {n}" for n in notes] + [f"* NOTE slot port {p} has no top net (left open)" for p in missing]
     lines += [lvs_text.rstrip(), ""]
     for x, cell in PADS.items():
@@ -70,7 +75,13 @@ def main():
     for x, cell in PADS.items():
         nets = inst[x][:-1]
         k = x[-1]
-        nets = [f"p{k}_{s}" for s in ("DVDD", "DVSS", "VDD", "VSS")] + [find(n) for n in nets[4:]]
+        gnd = find(by_port["vss_5v0"])               # the slot's ground = the substrate in the extraction
+        nets = [f"p{k}_{s}" for s in ("DVDD", "DVSS", "VDD")] + [gnd] + [find(n) for n in nets[4:]]
+        sw = os.environ.get("REGION_LVS_SWAP")
+        if sw:
+            a, b = sw.split(",")
+            nets = [b if n == a else a if n == b else n for n in nets]
+            lines.insert(2, f"* NEGATIVE TEST: nets {a} and {b} swapped on the pad instances")
         lines.append(f"{x} " + " ".join(nets) + f" {cell}")
     lines += [".ends slot16_interface", ""]
     open(out, "w").write("\n".join(lines))

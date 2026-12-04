@@ -1,0 +1,1 @@
+LVS_VERDICT PASS | no property errors
