@@ -117,7 +117,8 @@ These are properties of the circuits; a layout primitive does not change them ex
   tail wells 2.9 % -> 6.0 %, 37.42 x 125.78 um (was 36.42 x 123.78, `l2-input-pad`'s 616fa52a); PRIMITIVES.md
   section 1. Every other cell regenerates XOR-identical.
 - `l2s_su_bg` relaid like `l2s_su_oa` (owner, 2026-12-04): MS1A / MS1B under one 30 um gate, 34.42 x 6.92 um (was
-  67.30 x 6.58); all checks pass; for `l2-slot` to take over (its cell). PRIMITIVES.md section 9.
+  67.30 x 6.58); all checks pass. Owner: "Much better. Don't trigger a re-layout quite yet": `l2-slot` does not take
+  it over (no block re-layout) until the owner says so. PRIMITIVES.md section 9.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.
