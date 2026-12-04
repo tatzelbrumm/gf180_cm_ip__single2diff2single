@@ -36,14 +36,21 @@ def read_devices(path):
     them are, by class: MOSFET (core, esd) vox vds id jd; MOS capacitor (cap) vox; diode (dio) vr id jd."""
     rows = []
     for ln in list(open(path))[1:]:
-        t = ln.split()
+        t = ln.replace(",", " ").split()
         if len(t) < 4:
             continue
-        size = [x for x in t[4:] if "=" in x]
-        nums = [x for x in t[4:] if "=" not in x]
         cols = {"core": ["vox_V", "vds_or_vr_V", "id_A", "jd_mA_per_um"], "esd": ["vox_V", "vds_or_vr_V", "id_A", "jd_mA_per_um"],
-                "cap": ["vox_V"], "dio": ["vds_or_vr_V", "id_A", "jd_mA_per_um"]}[t[1]]
-        r = {"idx": t[0], "class": t[1], "device": t[2], "model": t[3], "size": " ".join(size)}
+                "cap": ["vox_V"], "dio": ["vds_or_vr_V", "id_A", "jd_mA_per_um"]}.get(t[1])
+        if cols is None:
+            continue
+        # the values are the last len(cols) tokens; the size before them may contain blanks ('area=20u * 1u')
+        n = len(cols)
+        nums, size = t[-n:], " ".join(t[4:-n]).rstrip(" ,")
+        try:
+            [float(x) for x in nums]
+        except ValueError:
+            continue
+        r = {"idx": t[0], "class": t[1], "device": t[2], "model": t[3], "size": size}
         r.update(dict(zip(cols, nums)))
         rows.append(r)
     return rows

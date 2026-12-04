@@ -59,8 +59,54 @@ limit in the deck (`docs/SPEC.md` has no ESD limits). The comparison is in secti
 
 ## 5. Results
 
-(filled in from `results/<pad>_esd/summary.md` when the runs are done)
+Full tables, with the worst device of every class per case: `macros/<pad>/verification/cace/results/<pad>_esd/summary.md`;
+per case the conditions, the CACE data line and the table of every device: `.../cases/<case>/`. "complete" means the
+transient reached its stop time (300 ns HBM, 3 ns CDM); a case that stopped early is listed with the time it reached,
+and its values cover only that time. Ratings for comparison (section 3): gate oxide 6 V DC (+10 %: 6.6 V); ggNMOS Vt1
+~10.7 V, ggPMOS ~9.7 V; It2 ~7 / ~5.3 mA/um (ggNMOS / ggPMOS, snapback) and ~30 / ~31 mA/um (diodes).
+
+### 5.1 Input pad gf180mcu_IOPadSingle2Diff: 24 cases, 18 complete
+
+INPUT_TABLE
+
+Reading [I]:
+- **HBM, typical corner, both views, all three pin pairs, both polarities: within every rating.** Positive pad: the
+  current goes through the pad's PMOS drain junctions (12 fingers, 0.10 A each, which add up to the 1.22 A of the
+  zap) into DVDD and through the rail clamp; pad 5.9 V, DVDD-DVSS 4.6 V; largest circuit oxide 5.37 V at
+  `xa1.xma` (input pair, gate on `ana`). Negative pad: the NMOS drain junctions conduct; pad -1.35 V; oxide below 1.6 V.
+  Schematic and extracted view agree within 0.1 V.
+- **HBM, the clamp's worst corner (ss, res_ff, 125 C): the circuit oxide reaches 6.60 V** (pad against DVSS, +2 kV,
+  `xa1.xma`): above the 6 V DC rating, at the 10 % overshoot tolerance; the pad's own fingers 6.55-6.64 V. Pad 7.3 V,
+  below the ggNMOS trigger. Three of the six worst-corner cases stopped early (section 6).
+- **CDM +500 V: the pad stays at 1.4 V, but DVDD-DVSS rises to 10.2-11.3 V**: the chip's DVDD charge has no fast way
+  out; the RC-triggered rail clamp does not turn on within the 1 ns event. The 2 pF body capacitance of DVDD holds
+  1 nC at 500 V, which on the bench's 35 pF of ring decoupling alone would be 28 V; the rail ends at the junction
+  breakdown of the models (11 V). With the full ring's decoupling (hundreds of pF) the rise would be smaller [I]. The NMOS drain junctions carry 19.7 mA/um forward: below the diode It2 (~30 mA/um), above the ggNMOS It2
+  (~7 mA/um, a snapback rating). Circuit oxide 4.4-5.9 V.
+- **CDM -500 V: the pad rises to 14-15 V, DVDD-DVSS to 12.5-13.5 V, and the input pair `xa1.xma` sees 11.7-11.8 V
+  across its oxide, about twice the 6 V rating.** Both typical-corner cases stopped at 0.28 ns with these values
+  already reached; the worst-corner case completed with 11.78 V. This is the one result outside the ratings by a
+  wide margin. It comes from a bench without snapback (a real grounded-gate NMOS would trigger near 10.7 V and hold
+  near 6.2 V), with one clamp and 35 pF on the ring, and with an assumed body capacitance split; each of these makes
+  it pessimistic, and none of them is measured. It is a finding, not a verdict: the CDM robustness of the input pair
+  behind `ana` is not shown by these models.
+
+### 5.2 Output pad gf180mcu_IOPadDiff2Single
+
+OUTPUT_TABLE
 
 ## 6. Numerical notes
 
-(filled in when the runs are done)
+- ngspice-47 stops some cases early ("timestep too small"), always at the internal node of a level-3 diode (the pad's
+  CDM diodes, the clamp's DVSS-DVDD diode, the output pad's 2 um2 diodes) or crawls at sub-fs steps; a watchdog in the
+  run script (`run_deck.sh`, not part of the deck) stopped a transient after 300 s, which the table shows as not
+  complete with no values. Tried without success: trapezoidal integration, looser tolerances, gmin 1e-9, KLU, pivot
+  tolerances, smaller maximum steps; starting from a DC operating point (supply-charged C_hbm / plate and switches)
+  instead of `uic` made the MOS capacitors fail at t = 0. What helped: the linear MOS-capacitor stand-ins (section 4),
+  the ring decoupling (keeps the rails below the diodes' breakdown in most HBM cases), and a CDM discharge with a
+  realistic 0.1 ns rise instead of 0.025 ns.
+- These stops are a limitation of the simulator with these models at ESD currents, not a statement about the
+  silicon. A case that stopped early is not used for any conclusion beyond the values it had reached.
+- First version checks: the 12 PMOS fingers' terminal currents add up to the zap current (1.213 A vs 1.218 A), so the
+  per-device current evaluation has the right sign and covers the main path; schematic and extracted views agree
+  where both completed.
