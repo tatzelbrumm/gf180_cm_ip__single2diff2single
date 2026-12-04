@@ -117,3 +117,8 @@ contain the address. A first draft of that script spelled the address pattern ou
 **Earlier exports of this chat log on this branch (commits `61004be`, `d984ad4`, 1 December) contain pieces of the
 address in the text of my own check commands** (a grep for fragments of it); the history keeps them. No work on the
 primitives since 1 December 19:25; design branch unchanged at `a242703`.
+
+**16:14, correction from the owner** (coordinator's message): leave the owner's e-mail address in the chat log, keep
+model identifiers redacted. `tools/redact_chatlog.py` got `--keep-address` (model identifiers only, header line
+"Redacted: model identifiers."); chat log re-exported with it; README entry says so. The note above about the address
+pieces in `61004be` / `d984ad4` is moot under this correction.
