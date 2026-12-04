@@ -167,3 +167,7 @@ Times UTC, 2026-12-01.
   re-exported with `export_chatlog.py` (22 turns, through 4 Dec 16:10 Berlin); header names no model; model
   identifiers and e-mail fragments redacted by a post-processing step (37 model identifiers replaced by `[model]`).
   README entry updated. No design change since e67fee0; design branch `claude/l1-logic-macros` at e67fee0, clean.
+- 4 Dec 15:10 UTC, owner's correction via the coordinator: leave the owner's e-mail address in, redact model
+  identifiers only. Re-exported (23 turns, through 16:11 Berlin) with the model redaction alone (41 identifiers); the
+  full address never appears in the displayed conversation, only fragments in this session's own commands, which
+  now stay as written.
