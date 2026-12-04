@@ -1779,7 +1779,7 @@ cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.m
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i 's/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i "opus 5\|claude-opus" $F; cat >> sudelbuecher/chatlog/README.md <<'EOF'
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; sed -i 's/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i "[pattern]" $F; cat >> sudelbuecher/chatlog/README.md <<'EOF'
 
 [2026-12-04_opus_migration_d-docs.md](2026-12-04_opus_migration_d-docs.md)
 : Migration session d-docs (`docs/launch/D_docs_TASK.md` on `migration`), 4 Dec 2026: documentation of slot 16 as delivered: data sheet (`DIGEST.md`, `pdf/slot16_datasheet.pdf`) first, then the data book (README, HOW_IT_WORKS, per-block data sheets with deck tables generated from the CACE summaries, ACHIEVED_VS_LIMITS, TEST_PLAN, `pdf/slot16_databook.pdf`), block diagram and layout renders; ratings cited from the GF180MCU design manual. Design on branch `claude/d-docs`, notes `../logs/migration/d-docs/`. The header does not name the model; model identifiers in the text are redacted.
@@ -2017,7 +2017,7 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/d-docs/RUNLOG.md <<'EO
   resistor corner to the MOS corner (`scripts/g2slot/simlib.py` `RES_FOR`, 60 runs); the documents called these
   joint corners. Corrected to "slot corners" (`2d38234e`), PDFs rebuilt (`911a6d05`), coordinator told (report 3).
 EOF
-F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl $F "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" >/dev/null 2>&1; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g; s/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i -E "opus 5|claude-opus|gmail\.com" $F; git add sudelbuecher && git commit -qm "d-docs: RUNLOG, chat log re-exported
+F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/*/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl $F "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)" >/dev/null 2>&1; sed -i -E 's/Claude (Opus|Sonnet|Haiku|Fable) [0-9.]+/Claude/g; s/claude-(opus|sonnet|haiku|fable)-[0-9a-z.-]+/[model redacted]/g; s/grep -c -i "[model pattern]"]*"/grep -c -i "[model pattern]"/; s/grep -n -i "[^"]*" \$F/grep -n -i "[pattern]" $F/g' $F; grep -c -i -E "[pattern]" $F; git add sudelbuecher && git commit -qm "d-docs: RUNLOG, chat log re-exported
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher && break; sleep 3; done; git log --oneline -1
