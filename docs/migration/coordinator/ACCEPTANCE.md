@@ -1256,3 +1256,16 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Result: 492 values, 1 outside its limit: ac_load Peak_dB 4.041 dB > 4 dB, rcx, 300 pF open, ss / ff R / 125 C / 3.0 V:
   known deviation, owner 4 Dec ~16:20 (LIMIT_CHANGES.md). Closest passes: Zout_1k 9.71 of 10 Ohm, drive_5v0 Vout_min
   1.353 of 1.364 V. Not in the subset: mm, fault, track (schematic results exist). Full grid defined, not run.
+
+## g2-slot 30d66df9 (results e37ccae3): task V row 6, slot_16 references, vcm / vref, currents (accepted 4 Dec 16:55 UTC)
+
+- Deck `macros/slot_16/verification/cace/slot_16.yaml`, testbench `templates/slot_16_tb_modes.sch` (slot_16 + both pad
+  parts as loads); representative subset (owner, 4 Dec), 39 cases, same on schematic and rcx (l2-slot 1cb9d2af, delivered
+  GDS md5 05e0f3ab…); cases and reasons in the deck's README.
+- Rerun from a clean detached worktree of e37ccae3: `cace slot_16.yaml -s schematic -j 4 --no-plot`, then rcx, then
+  `cace_slot16_table.py`: both `results/*/cases.md` identical except the CACE run name. (CACE prints a KLayout layer-
+  properties error for an sg13g2 .lyp; no effect on the results.)
+- Result: 39 / 39 pass on both views; rcx - schematic <= 3.4 mV vcm, 2.5 mV vref. vcm 1.087..1.151 V, vref 0.420..0.959 V
+  (mixed MOS x R corners widen vref from 0.461..0.852 V). Whole slot disabled, ff/ff 125 C, vdd_3v3 3.6 V: 66 nA.
+- Not covered: start-up and en_ctrl transients (DC operating point only; cap_nmos_06v0_b stall), cases outside the subset.
+- Found with it: the 1.16 uA vdd_3v3 case is enabled with bandgap selected (en_ctrl case 2); labels corrected (e022fe14).
