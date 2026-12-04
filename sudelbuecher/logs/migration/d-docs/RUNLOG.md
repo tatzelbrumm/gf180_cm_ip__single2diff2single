@@ -47,3 +47,10 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
   7599 items in 28 rules elsewhere in the chip, none in slot 16 or the pads, M1.2a 0, density clean (source H2,
   run12/README.md "drc-final (19 deck groups): complete").
 - Text 18b9d8c2, PDFs abcb6a24 (0 problems; 14 / 2 / 3 / 4 pages). Reported to the coordinator.
+
+## 2026-12-04, report 22: row 7 round trip (schematic)
+
+- Merged migration b2e84943. New source R1 (docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md). DIGEST.md: four
+  round-trip rows + footnote 5, verification subsection, open fail (error max vs SPEC window, owner's decision), gap
+  items (rcx running; reference start-up). Digests, ACHIEVED_VS_LIMITS, HOW_IT_WORKS updated.
+- Text 849e3707, PDFs ad57f75d (0 problems; 15 / 2 / 3 / 5 pages). Reported to the coordinator.
