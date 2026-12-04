@@ -157,3 +157,17 @@ Times UTC, 2026-12-01.
 - tb_levelshift.failsafe() extended (vddh 3.0 / 5.5 V, 1 us / 100 us power-up, peaks); level_shift_5v rerun (458 s):
   powers up HIGH with the 3.3 V off (30/30), latches high (30/30) (20a4367).
 - README section 3 comparison table, SUMMARY 2b (e67fee0); coordinator and g2-slot informed.
+
+## 2026-12-03 / 04
+
+- 3 Dec 11:32 UTC, coordinator: e67fee0 (lvlshift_up import and characterization, level_shift_5v fail-safe rerun)
+  accepted by rerun and merged into `migration` (0678f878). Owner (3 Dec 11:35): no keepers on the slot's
+  level_shift_5v shifters; a power sequencing rule protects instead. Nothing to do.
+- 4 Dec 15:09 UTC, owner's request via the coordinator: chat log and running log exported through now. Chat log
+  re-exported with `export_chatlog.py` (22 turns, through 4 Dec 16:10 Berlin); header names no model; model
+  identifiers and e-mail fragments redacted by a post-processing step (37 model identifiers replaced by `[model]`).
+  README entry updated. No design change since e67fee0; design branch `claude/l1-logic-macros` at e67fee0, clean.
+- 4 Dec 15:10 UTC, owner's correction via the coordinator: leave the owner's e-mail address in, redact model
+  identifiers only. Re-exported (23 turns, through 16:11 Berlin) with the model redaction alone (41 identifiers); the
+  full address never appears in the displayed conversation, only fragments in this session's own commands, which
+  now stay as written.
