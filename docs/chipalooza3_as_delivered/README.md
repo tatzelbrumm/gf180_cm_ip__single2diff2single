@@ -83,10 +83,10 @@ changed (a correction of the output pad's view-LVS statement, `docs/migration/co
 ## 2. What was not done
 
 - No silicon.
-- No full harness run of the delivered slot `05e0f3ab`. Harness run 11 used the previous slot `e6867f65`; the
-  delivered slot differs from it only in the west lane (x 0.15 to 12.45, y 159 to 321 µm), where it fixes the one
-  design-rule item run 11 found (M1.2a).
-- No full-chip LVS in the harness flow: its top-level LVS does not run as committed.
+- Harness run 12 with the delivered package ran to the final chip GDS and extraction; slot and pads are identical to
+  the delivered files there. Its top-level LVS cannot compare slot 16's custom pads at chip level (it needs harness
+  changes); the region LVS (slot and both pads as placed, against the schematic top) passes
+  (`docs/migration/h-harness/run12/README.md`).
 - The delivered output pad (62 cases) and the delivered slot (39 cases, DC only) were simulated on their extracted
   layout for representative subsets (owner 4 Dec), not over the full corner grid. Slot start-up and enable transients
   were not simulated on the delivered slot.

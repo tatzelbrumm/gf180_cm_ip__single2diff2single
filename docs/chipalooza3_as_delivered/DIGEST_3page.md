@@ -84,6 +84,7 @@ Parameters Specification (EPS, revision 10).
 | Pad parts | DRC (pad-cell / fill items only), LVS match. Packaged views, LVS match: input pad no property errors; output pad 5 `d_sab` / `s_sab` exchanges (netgen artifact, orientation check 20 of 20 correct) [P3] |
 | Region LVS: slot + both pads as placed, against the schematic top | match [ST] |
 | Slot + pads as placed in harness run 11 | interface DRC 0 design-rule items [H1] |
+| Harness run 12, delivered package | final chip GDS and extraction ran; slot and both pads XOR 0 against the delivered files; final DRC (17 of 19 deck groups): nothing inside slot 16 or the pad boxes [H2] |
 | Input pad deck | schematic: 82 pass / 1 fail [I2]; representative subset (owner 4 Dec), 41 cases: schematic 233 pass / 2 fail, rcx 228 pass / 7 fail [I5] |
 | Output pad deck | schematic: 98 pass / 1 fail [O1]; representative subset (owner 4 Dec), schematic + rcx, 62 cases: 1 of 492 values outside (300 pF peaking, accepted) [O6] |
 | Device voltages at 5.5 V | 644 devices, worst 5.50 V (ff, −40 °C, default mode) [S6] |
@@ -104,6 +105,6 @@ oxide 11.78 V (pessimistic bench without snapback: a finding, not a verdict); ou
 6.15 V on the pad library's devices) · Magic CO.4 / CO.1 items (KLayout clean) · keeper junction areas · pad LEF rail
 pins · harness `config.txt` placeholder pad names.
 
-**Not done** (gap closure under way): no silicon · no full harness run of the delivered slot · no full-chip LVS · no
+**Not done** (gap closure under way): no silicon · no chip-level LVS of slot 16's pads (the harness's top-level LVS cannot compare custom pads; region LVS passes) · no
 both pads and the slot on extracted layout: representative subsets only (owner 4 Dec), full grid not run; slot start-up and enable transients not simulated · round trip typical 3.3 V only · ESD: subset only; the 6 V DC oxide rating used as the limit (no ns rating in the PDK); the models cannot show
 snapback, thermal failure or oxide breakdown.
