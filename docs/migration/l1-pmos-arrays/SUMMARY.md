@@ -77,7 +77,9 @@ These are properties of the circuits; a layout primitive does not change them ex
   the l1 primitives first. This session makes the changes the owner asks for in that review and records them
   (generators, cells, checks, PRIMITIVES.md, this file, the running log), but does **not** tell the l2 sessions to
   act on them (no takeover, no block re-layout) before the owner has finished the primitives review. Changes so far
-  in this review: `l2s_su_bg` (6a3a2a6d).
+  in this review: `l2s_su_bg` (6a3a2a6d). On the owner's instruction, the coordinator, `l2-slot`, `l2-input-pad` and
+  `l2-output-pad` were told (4 Dec, evening) that changes are being made but not reported in detail, and that a
+  session prompted to re-layout should assume the primitives may have changed and ask the l1 layout sessions first.
 
 - **Done (was unfinished 2026-12-02, on hold):** the abutted-gate s16_bg cells. With the repartition the s16_bg
   cells are `pmos_bg_mirror` (PA / PB, `rot_mirror`) and `pmos_bg_cascodes` (PBC / PAC, `gate_stack`), built and
