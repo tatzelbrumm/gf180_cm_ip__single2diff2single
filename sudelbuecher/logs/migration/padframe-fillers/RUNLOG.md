@@ -130,3 +130,12 @@
 ## 2026-12-02 (about 03:20 to 03:45 UTC): both pad forms
 
 - absorb= accepts a 75 um pad (frame rails) or a 75+10(lo+hi) um pad with own rails (fillers only left out). Byte tests identical; committed 4,4 unchanged; mixed test (155 um test cell + 75 um pad) placed as expected, labels unchanged. Patches twoform_on_*; report 6.5c.
+
+## 2026-12-02 03:45 UTC to 2026-12-04 15:15 UTC
+
+- No work between the both-pad-forms delivery (report `2880b32` on `claude/padframe-fillers`) and the owner's request of
+  4 Dec to export the logs.
+- 2026-12-04: chat log re-exported through 4 Dec 16:11 Berlin with `export_chatlog.py`; header names no model; model
+  identifiers replaced by `[model id]` / `[model]`, any personal e-mail address by `[owner's address]` (none found);
+  reasoning trace not included (the script never reads it). README entry updated.
+- 2026-12-04 (correction from the owner): re-exported with no e-mail address redaction (there was none in this transcript); header and README now say only model identifiers are redacted.
