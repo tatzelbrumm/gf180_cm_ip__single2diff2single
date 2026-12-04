@@ -413,3 +413,12 @@ Open for the owner:
 `gf180mcu_IOPadDiff2Single` 75 x 350 um, placeholder pads removed, LICENSE unchanged). Harness run artifacts on the fork:
 `chipalooza_artifacts_run10` e7c44a4, `chipalooza_artifacts_run11` 782e564; runs 7 / 8 supplements, run 9 and the early
 test builds follow. Run 11 drc-final was killed by a container restart (19:35) and is rerunning.
+
+**2026-12-04 03:05 UTC. Run 11 drc-final done** (h-harness; scratch only, top-cell name corrected, 19 deck groups after four
+container restarts, all groups rc 0; fork `chipalooza_artifacts_run11` 8b3aabb, `RUN11_RESULTS_DRC.md`): 7690 items in 29 rules,
+7297 design-rule items, almost all in other slots' cells (AH_*, ES_*), 228 in Tim's padframe; fill / density 393 (DPF.1,
+DCF.4, DPF.4), none in slot 16 or our pads; density checks clean. **Inside slot 16 and our pads: one real finding, M1.2a**
+(Metal1 space 0.125 um, min 0.23): slot_16 Metal1 at slot x 0.15..0.55, y 280.85..288.25 against the input pad's core-edge
+Metal1 rail (`3LM_METAL_RAIL`, ends at slot x 0.025). Confirmed by the coordinator in slot_16.gds e6867f65 and the pad GDS;
+the output pad's span is clean. Visible only in the assembled chip. Fix in the slot (l2-slot, due 10:00): Metal1 keepout
+x < 0.255 along both pad spans, plus a check. Then package rebuild, interface DRC, push to gf180_cm_slot16.
