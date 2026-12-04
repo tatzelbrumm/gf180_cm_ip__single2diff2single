@@ -22,10 +22,30 @@ stopped at the owner's instruction after 16 min, with 0 cases finished. The grid
 | `design_top.txt` | `s2d_sys`: the schematic view's DUT, netlisted by `run_deck.py` |
 | `models/gf180mcu_IOPadSingle2Diff_rcx.spice` | rcx view: delivered pad part + delivered `s2d_slot`, both R + C (`../delivered/README.md`) |
 | `models/gf180mcu_IOPadSingle2Diff_rcxpadc.spice` | the same with the C-only pad part (DVSS and VSS kept apart), for the PSRR-DVSS rows |
+| `models/cap_nmos_06v0_q.spice`, `models/gf180mcu_IOPadSingle2Diff_schq.spice`, `models/gf180mcu_IOPadSingle2Diff_rcxq.spice` | the transient views: the two output load capacitors `cap_nmos_06v0` in their charge form (next section), schematic and rcx; `scripts/sim_l2/make_qcap_models.py` |
 | `run_subset.sh` | the runs, in order (below) |
-| `results/<view>/` | `summary.md` (CACE), `parameters/*.md` (every run with its conditions), `COMMAND.txt`, `worst_case.md` |
+| `results/<model>[_<tag>]/` | `summary.md` (CACE), `parameters/*.md` (every run with its conditions), `COMMAND.txt` |
 | `SUMMARY.md` | the result rows: deck, view, cases, pass / fail / not run, worst case with conditions |
 | `gf180mcu_IOPadSingle2Diff_input_poc.yaml` | the October 2026 proof-of-concept deck (input front end only), renamed to free the deck name; content unchanged |
+
+## The load capacitors in the transients (settling S27-S29, enable S30-S32)
+
+ngspice (47) stalls in transients on the PDK's capacitance form of `cap_nmos_06v0`, the two 100 um2 output load
+capacitors of `s2d_slot` (`sm141064.ngspice`: `c = cap_nmos_06v0_corner * L * W * (cvar1 + cvar2 * tanh(cvar3 * V +
+cvar4))`). The issue was first seen in `docs/migration/l2-input-pad/ENABLE_DIAG.md` ("MOS-capacitor stall").
+l2-output-pad found the same for `cap_nmos_06v0_b` and wrote its charge form (`claude/l2-output-pad` `f9467aae`,
+`cap_nmos_06v0_bq.spice`, README "The Miller capacitors in transients"). Here the same rewrite, with the constants of
+`cap_nmos_06v0`: `Q(V) = corner * L * W * (cvar1 * V + cvar2 / cvar3 * ln(cosh(cvar3 * V + cvar4)))`, whose dQ/dV is
+the PDK's C(V), with the same corner factor. It is called `cap_nmos_06v0_q` (ngspice keeps the first subcircuit of a
+name). The two instances are renamed. Nothing else changes.
+
+Used in the six transient cases only, on both views (`--model schq`, `--model rcxq`), so the views still compare case
+for case. All other cases use the unmodified netlists.
+
+Evidence [V]: S30 (rcx, typical, 3.0 V), run by ngspice directly from the run directory, did not finish in 16 min
+with the PDK form (four such cases in the stopped probe, and a fifth standalone run). With the charge form it finished
+in 17 s: enable time 0.976 us, differential output at the end 0.500 V. `run_subset.sh` step 6 runs S27 and S30 on
+the schematic with the PDK form, at most 30 min, to compare them with `schq` (`SUMMARY.md`).
 
 ## The cases and why
 
@@ -95,7 +115,11 @@ bash macros/gf180mcu_IOPadSingle2Diff/verification/cace/run_subset.sh "1 2 3 4" 
 ```
 
 The steps of `run_subset.sh`:
-1. schematic, all 41 cases -> `results/design/`;
-2. rcx, the 35 cases without a transient -> `results/rcx/`;
-3. `rcxpadc`, the AC cases S16-S23 -> `results/rcxpadc_ac/`;
-4. rcx, the transients S27-S32 -> `results/rcx_tran/`.
+1. schematic, the 35 cases without a transient -> `results/design/`;
+2. schematic, charge-form load capacitors, the 6 transients -> `results/schq_tran/`;
+3. rcx, the 35 cases without a transient -> `results/rcx/`;
+4. rcx, charge-form load capacitors, the 6 transients -> `results/rcxq_tran/`;
+5. `rcxpadc` (C-only pad part), the AC cases S16-S23 -> `results/rcxpadc_ac/`;
+6. evidence: schematic with the PDK capacitor form, S27 and S30, at most 30 min -> `results/design_tran/`.
+
+`python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/make_qcap_models.py` rewrites the `schq` / `rcxq` models.
