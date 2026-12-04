@@ -5,36 +5,62 @@
 # (session l2-input-pad); edit the generator, not this file.
 #--------------------------------------------------------------
 # Source: the acceptance deck of g1-test-decks, macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml (last commit 427359e4, blob d57ca657897f).
-# Changed: every non-Monte-Carlo parameter runs at corner_mos typical ff ss sf fs x corner_r typical ff ss x
-# temp -40 27 125 (docs/launch/V_gaps_TASK.md, rule 'Corners'); paths point to verification/cace. Supplies,
-# limits, conditions and testbenches unchanged (templates/: byte copies of ../acceptance/templates/).
+# Limits, supplies per parameter and testbenches unchanged (templates/: byte copies of ../acceptance/templates/).
 # Views: run_deck.py <this yaml> --model design (schematic s2d_sys) | --model rcx (delivered layouts, R + C).
-# Cases per view (before -> after):
-#   dc_3v3_params               90 ->    90
-#   dc_5v0_params               90 ->    90
-#   dc_iref_params              30 ->   450
-#   range_params               192 ->  1440
-#   window_3v3_params           18 ->    90
-#   window_5v0_params           18 ->    90
-#   ac_params                  180 ->   180
-#   ac_mm_params                10 ->    10
-#   tran_params                 36 ->   180
-#   noise_params                15 ->    45
-#   pd_3v3_params               96 ->  1080
-#   pd_5v0_params               96 ->  1080
-#   enable_params               18 ->    90
-#   mm_params                   30 ->    30
-#   fault_params                48 ->   360
-#   track_ideal_3v3_params      90 ->    90
-#   track_ref_3v3_params        90 ->    90
-#   track_ideal_5v0_params      90 ->    90
-#   track_ref_5v0_params        90 ->    90
-#   total                     1327 ->  5665
+# REPRESENTATIVE SUBSET, owner 4 Dec ("Hold off on the full deck, choose representative subsets (a few
+# dozen, not 6000+)"): one parameter block per case, every condition single-valued. Worst corners from the
+# latest schematic run of the acceptance deck (../acceptance/results/design/, eec84be4, worst_case.py).
+# 41 cases per view:
+#   S01 dc_3v3_params          corner_mos typical, corner_r typical, temp 27, vdd 3.3: nominal, 3.3 V group
+#   S02 dc_3v3_params          corner_mos ss, corner_r ss, temp -40, vdd 3.0: INL and gain worst on the schematic (INL 4.31 mV, Fail; design run_12); named by the owner
+#   S03 dc_3v3_params          corner_mos fs, corner_r ss, temp 125, vdd 3.0: output CM error worst, 3.3 V group (-17.1 mV, design run_74); the fs case
+#   S04 dc_3v3_params          corner_mos ss, corner_r ff, temp -40, vdd 3.0: mixed MOS x R: ss MOS / ff R at the supply and temperature of the INL worst case
+#   S05 dc_3v3_params          corner_mos ff, corner_r ss, temp 125, vdd 3.3: mixed MOS x R: ff MOS / ss R
+#   S06 dc_5v0_params          corner_mos typical, corner_r typical, temp 27, vdd 5.0: nominal, 5 V group
+#   S07 dc_5v0_params          corner_mos ss, corner_r ss, temp 125, vdd 5.5: INL worst, 5 V group (0.75 mV, design run_87)
+#   S08 dc_5v0_params          corner_mos sf, corner_r ss, temp -40, vdd 5.5: output CM error worst, 5 V group (15.5 mV, design run_28); the sf case of the DC rows
+#   S09 dc_5v0_params          corner_mos ff, corner_r typical, temp -40, vdd 5.5: ring current highest (106.7 uA, design run_16)
+#   S10 dc_iref_params         corner_mos ss, corner_r typical, temp 27, vdd 3.3, i_ref 7e-06: output CM error and INL worst vs iref (design run_24)
+#   S11 range_params           corner_mos ss, corner_r typical, temp -40, vdd 3.0, v_ref 1.65, v_cm 1.0: gain and CM error extremes of the vref / vcm report (design run_018)
+#   S12 window_3v3_params      corner_mos typical, corner_r typical, temp 27, vdd 3.3: nominal, 3.3 V group
+#   S13 window_3v3_params      corner_mos ss, corner_r typical, temp 125, vdd 3.0: input range worst, 3.3 V group (0.122 / 0.922 V, design run_12)
+#   S14 window_5v0_params      corner_mos typical, corner_r typical, temp 27, vdd 5.0: nominal, 5 V group
+#   S15 window_5v0_params      corner_mos ss, corner_r typical, temp 125, vdd 5.5: input range worst, 5 V group (0.383 / 1.156 V, design run_15)
+#   S16 ac_params              corner_mos typical, corner_r typical, temp 27, vdd 3.3: nominal, 3.3 V
+#   S17 ac_params              corner_mos typical, corner_r typical, temp 27, vdd 5.0: nominal, 5.0 V
+#   S18 ac_params              corner_mos ss, corner_r ss, temp -40, vdd 3.3: bandwidth lowest (1.91 MHz, design run_027)
+#   S19 ac_params              corner_mos ss, corner_r ff, temp 125, vdd 5.0: differential phase margin lowest (88.3 deg, design run_157); mixed ss MOS / ff R
+#   S20 ac_params              corner_mos sf, corner_r ff, temp 125, vdd 3.0: common-mode phase margin lowest (70.9 deg, design run_128); the sf case of the AC rows
+#   S21 ac_params              corner_mos ss, corner_r ss, temp 125, vdd 3.0: PSRR DVDD / DVSS and CMRR at 1 kHz lowest (design run_132)
+#   S22 ac_params              corner_mos ss, corner_r ss, temp -40, vdd 3.0: output CM response to DVDD worst (-37.8 dB, design run_012)
+#   S23 ac_params              corner_mos ff, corner_r ss, temp -40, vdd 5.5: mixed ff MOS / ss R at the supply and temperature of the 100 kHz PSRR minimum (ff / ff, design run_051)
+#   S24 noise_params           corner_mos typical, corner_r typical, temp 27: nominal
+#   S25 noise_params           corner_mos ss, corner_r typical, temp -40: input noise at 1 kHz highest (630 nV/rtHz, design run_02)
+#   S26 noise_params           corner_mos ff, corner_r typical, temp 125: output noise 10 Hz - 10 MHz highest (474 uV, design run_11)
+#   S27 tran_params            corner_mos typical, corner_r typical, temp 27, vdd 3.0, cload 0.5: settling, nominal (SPEC supplies 3.0 / 5.5 V only); no schematic settling result existed
+#   S28 tran_params            corner_mos ss, corner_r ss, temp -40, vdd 3.0, cload 0.5: settling, expected slowest (lowest bandwidth corner, largest load)
+#   S29 tran_params            corner_mos ff, corner_r ff, temp 125, vdd 5.5, cload 0.001: settling, expected largest overshoot (fastest corner, smallest load)
+#   S30 enable_params          corner_mos typical, corner_r typical, temp 27, vdd 3.0: enable time, nominal (SPEC supplies 3.0 / 5.5 V only); no schematic enable result existed
+#   S31 enable_params          corner_mos ss, corner_r ss, temp -40, vdd 3.0: enable time, expected slowest
+#   S32 enable_params          corner_mos ff, corner_r ff, temp 125, vdd 5.5: enable, expected fastest / largest CM glitch
+#   S33 pd_3v3_params          corner_mos typical, corner_r typical, temp 27, vdd 3.3, pdstate 0, vpad_rel 0.5: off, nominal
+#   S34 pd_3v3_params          corner_mos ff, corner_r typical, temp 125, vdd 3.3, pdstate 0, vpad_rel 1: off: pad leakage worst, 3.3 V group (7.7 nA, design run_89)
+#   S35 pd_5v0_params          corner_mos ff, corner_r typical, temp 125, vdd 5.5, pdstate 0, vpad_rel 1: off: pad leakage worst, 5 V group (10.2 nA, design run_89)
+#   S36 pd_5v0_params          corner_mos ff, corner_r typical, temp 125, vdd 5.5, pdstate 2, vpad_rel 0: off: output CM - vcm worst (design run_61)
+#   S37 fault_params           corner_mos ff, corner_r typical, temp 125, vdd 5.5, fault 2: fault: pad / ring current highest (4.9 mA, design run_44)
+#   S38 fault_params           corner_mos ss, corner_r typical, temp 27, vdd 5.5, fault 0: fault: output extremes (design run_12)
+#   S39 track_ref_3v3_params   corner_mos typical, corner_r typical, temp 27, vdd 3.3: slot reference, nominal 3.3 V
+#   S40 track_ref_5v0_params   corner_mos typical, corner_r typical, temp 27, vdd 5.0: slot reference, nominal 5.0 V
+#   S41 track_ref_3v3_params   corner_mos ff, corner_r ff, temp 125, vdd 3.3: slot reference: ring and reference current highest (design run_81)
+# Left out:
+#   mm_params, ac_mm_params: Monte Carlo at the typical corner (30 / 10 draws); results exist for the schematic netlist (../acceptance/results/sysbodytie_mc/, the same netlist as design) and the C-only split (../acceptance/results/pexsplit_mc/); the offset row is a known deviation (LIMIT_CHANGES aa4f2061)
+#   track_ideal_3v3_params, track_ideal_5v0_params: the same quantities with the ideal 5 uA as dc_* / ac_params
+# The full joint-corner grid (5665 cases per view): gen_cace_deck.py --full, not run.
 #--------------------------------------------------------------
 name: gf180mcu_IOPadSingle2Diff
 description: 'Input pad: single-ended in, differential out (gain 2, output common
-  mode vcm), task V deck: the acceptance deck at full joint corners, views schematic
-  and rcx'
+  mode vcm), task V deck: representative subset (owner, 4 Dec), views schematic and
+  rcx'
 PDK: gf180mcuD
 cace_format: 5.2
 authorship:
@@ -202,10 +228,10 @@ default_conditions:
     unit: V
     typical: 0
 parameters:
-  dc_3v3_params:
+  dc_3v3_params__S01:
     spec:
       Gain:
-        display: Gain
+        display: S01 Gain
         description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
         minimum:
           value: 1.99
@@ -214,7 +240,7 @@ parameters:
         maximum:
           value: 2.01
       Vos_in:
-        display: Input offset (systematic)
+        display: S01 Input offset (systematic)
         description: vd(u = 0) / Gain
         unit: mV
         minimum:
@@ -224,7 +250,7 @@ parameters:
         maximum:
           value: 1
       INL:
-        display: Integral nonlinearity over u = +-0.35 V
+        display: S01 Integral nonlinearity over u = +-0.35 V
         description: Max deviation from the small-signal line over u = +-umax, input-referred
           (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
         unit: mV
@@ -235,7 +261,7 @@ parameters:
         maximum:
           value: 2
       Vcm_err:
-        display: Output common-mode error
+        display: S01 Output common-mode error
         description: (outp + outn)/2 - vcm at u = 0
         unit: mV
         minimum:
@@ -245,7 +271,7 @@ parameters:
         maximum:
           value: 30
       Iio:
-        display: Ring current
+        display: S01 Ring current
         description: From DVDD at u = 0
         unit: uA
         minimum:
@@ -255,7 +281,7 @@ parameters:
         maximum:
           value: 135
       Icore:
-        display: Pad 3.3 V supply current
+        display: S01 Pad 3.3 V supply current
         description: From VDD at u = 0 (report)
         unit: uA
         minimum:
@@ -269,7 +295,7 @@ parameters:
         template: tb_dc.sch
         format: ascii
         suffix: .data
-        variables: &id001
+        variables:
         - Gain
         - Vos_in
         - INL
@@ -277,33 +303,25 @@ parameters:
         - Iio
         - Icore
     conditions:
-      vdd: &id002
+      vdd:
         enumerate:
-        - 3.0
         - 3.3
       v_cm:
         typical: 1.12
       corner_mos:
         enumerate:
         - typical
-        - ff
-        - ss
-        - sf
-        - fs
       corner_r:
         enumerate:
         - typical
-        - ff
-        - ss
       temp:
         enumerate:
-        - -40
         - 27
-        - 125
-  dc_5v0_params:
+    description: 'S01: nominal, 3.3 V group'
+  dc_3v3_params__S02:
     spec:
       Gain:
-        display: Gain
+        display: S02 Gain
         description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
         minimum:
           value: 1.99
@@ -312,7 +330,7 @@ parameters:
         maximum:
           value: 2.01
       Vos_in:
-        display: Input offset (systematic)
+        display: S02 Input offset (systematic)
         description: vd(u = 0) / Gain
         unit: mV
         minimum:
@@ -322,7 +340,7 @@ parameters:
         maximum:
           value: 1
       INL:
-        display: Integral nonlinearity over u = +-0.35 V
+        display: S02 Integral nonlinearity over u = +-0.35 V
         description: Max deviation from the small-signal line over u = +-umax, input-referred
           (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
         unit: mV
@@ -333,7 +351,7 @@ parameters:
         maximum:
           value: 2
       Vcm_err:
-        display: Output common-mode error
+        display: S02 Output common-mode error
         description: (outp + outn)/2 - vcm at u = 0
         unit: mV
         minimum:
@@ -343,7 +361,7 @@ parameters:
         maximum:
           value: 30
       Iio:
-        display: Ring current (PROPOSED 135 uA x 5.0/3.3)
+        display: S02 Ring current
         description: From DVDD at u = 0
         unit: uA
         minimum:
@@ -351,9 +369,9 @@ parameters:
         typical:
           value: any
         maximum:
-          value: 205
+          value: 135
       Icore:
-        display: Pad 3.3 V supply current
+        display: S02 Pad 3.3 V supply current
         description: From VDD at u = 0 (report)
         unit: uA
         minimum:
@@ -367,35 +385,35 @@ parameters:
         template: tb_dc.sch
         format: ascii
         suffix: .data
-        variables: *id001
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
     conditions:
-      vdd: &id003
+      vdd:
         enumerate:
-        - 5.0
-        - 5.5
+        - 3.0
       v_cm:
         typical: 1.12
       corner_mos:
         enumerate:
-        - typical
-        - ff
         - ss
-        - sf
-        - fs
       corner_r:
         enumerate:
-        - typical
-        - ff
         - ss
       temp:
         enumerate:
         - -40
-        - 27
-        - 125
-  dc_iref_params:
+    description: 'S02: INL and gain worst on the schematic (INL 4.31 mV, Fail; design
+      run_12); named by the owner'
+  dc_3v3_params__S03:
     spec:
       Gain:
-        display: Gain vs iref
+        display: S03 Gain
+        description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
         minimum:
           value: 1.99
         typical:
@@ -403,7 +421,8 @@ parameters:
         maximum:
           value: 2.01
       Vos_in:
-        display: Input offset vs iref
+        display: S03 Input offset (systematic)
+        description: vd(u = 0) / Gain
         unit: mV
         minimum:
           value: -1
@@ -412,16 +431,19 @@ parameters:
         maximum:
           value: 1
       INL:
-        display: INL vs iref
+        display: S03 Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred
+          (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
         unit: mV
         minimum:
           value: any
         typical:
           value: any
         maximum:
-          value: any
+          value: 2
       Vcm_err:
-        display: Output CM error vs iref
+        display: S03 Output common-mode error
+        description: (outp + outn)/2 - vcm at u = 0
         unit: mV
         minimum:
           value: -30
@@ -430,16 +452,18 @@ parameters:
         maximum:
           value: 30
       Iio:
-        display: Ring current vs iref
+        display: S03 Ring current
+        description: From DVDD at u = 0
         unit: uA
         minimum:
           value: any
         typical:
           value: any
         maximum:
-          value: any
+          value: 135
       Icore:
-        display: VDD current vs iref
+        display: S03 Pad 3.3 V supply current
+        description: From VDD at u = 0 (report)
         unit: uA
         minimum:
           value: any
@@ -452,50 +476,593 @@ parameters:
         template: tb_dc.sch
         format: ascii
         suffix: .data
-        variables: *id001
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
     conditions:
-      i_ref:
+      vdd:
         enumerate:
-        - 3.0e-06
-        - 4.0e-06
-        - 5.0e-06
-        - 6.0e-06
-        - 7.0e-06
+        - 3.0
+      v_cm:
+        typical: 1.12
+      corner_mos:
+        enumerate:
+        - fs
+      corner_r:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - 125
+    description: 'S03: output CM error worst, 3.3 V group (-17.1 mV, design run_74);
+      the fs case'
+  dc_3v3_params__S04:
+    spec:
+      Gain:
+        display: S04 Gain
+        description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      Vos_in:
+        display: S04 Input offset (systematic)
+        description: vd(u = 0) / Gain
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: 0
+        maximum:
+          value: 1
+      INL:
+        display: S04 Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred
+          (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2
+      Vcm_err:
+        display: S04 Output common-mode error
+        description: (outp + outn)/2 - vcm at u = 0
+        unit: mV
+        minimum:
+          value: -30
+        typical:
+          value: any
+        maximum:
+          value: 30
+      Iio:
+        display: S04 Ring current
+        description: From DVDD at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 135
+      Icore:
+        display: S04 Pad 3.3 V supply current
+        description: From VDD at u = 0 (report)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
+    conditions:
+      vdd:
+        enumerate:
+        - 3.0
+      v_cm:
+        typical: 1.12
+      corner_mos:
+        enumerate:
+        - ss
+      corner_r:
+        enumerate:
+        - ff
+      temp:
+        enumerate:
+        - -40
+    description: 'S04: mixed MOS x R: ss MOS / ff R at the supply and temperature
+      of the INL worst case'
+  dc_3v3_params__S05:
+    spec:
+      Gain:
+        display: S05 Gain
+        description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      Vos_in:
+        display: S05 Input offset (systematic)
+        description: vd(u = 0) / Gain
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: 0
+        maximum:
+          value: 1
+      INL:
+        display: S05 Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred
+          (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2
+      Vcm_err:
+        display: S05 Output common-mode error
+        description: (outp + outn)/2 - vcm at u = 0
+        unit: mV
+        minimum:
+          value: -30
+        typical:
+          value: any
+        maximum:
+          value: 30
+      Iio:
+        display: S05 Ring current
+        description: From DVDD at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 135
+      Icore:
+        display: S05 Pad 3.3 V supply current
+        description: From VDD at u = 0 (report)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
+    conditions:
       vdd:
         enumerate:
         - 3.3
+      v_cm:
+        typical: 1.12
+      corner_mos:
+        enumerate:
+        - ff
+      corner_r:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - 125
+    description: 'S05: mixed MOS x R: ff MOS / ss R'
+  dc_5v0_params__S06:
+    spec:
+      Gain:
+        display: S06 Gain
+        description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      Vos_in:
+        display: S06 Input offset (systematic)
+        description: vd(u = 0) / Gain
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: 0
+        maximum:
+          value: 1
+      INL:
+        display: S06 Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred
+          (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2
+      Vcm_err:
+        display: S06 Output common-mode error
+        description: (outp + outn)/2 - vcm at u = 0
+        unit: mV
+        minimum:
+          value: -30
+        typical:
+          value: any
+        maximum:
+          value: 30
+      Iio:
+        display: S06 Ring current (PROPOSED 135 uA x 5.0/3.3)
+        description: From DVDD at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 205
+      Icore:
+        display: S06 Pad 3.3 V supply current
+        description: From VDD at u = 0 (report)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
+    conditions:
+      vdd:
+        enumerate:
         - 5.0
       v_cm:
         typical: 1.12
       corner_mos:
         enumerate:
         - typical
-        - ff
-        - ss
-        - sf
-        - fs
       corner_r:
         enumerate:
         - typical
-        - ff
+      temp:
+        enumerate:
+        - 27
+    description: 'S06: nominal, 5 V group'
+  dc_5v0_params__S07:
+    spec:
+      Gain:
+        display: S07 Gain
+        description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      Vos_in:
+        display: S07 Input offset (systematic)
+        description: vd(u = 0) / Gain
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: 0
+        maximum:
+          value: 1
+      INL:
+        display: S07 Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred
+          (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2
+      Vcm_err:
+        display: S07 Output common-mode error
+        description: (outp + outn)/2 - vcm at u = 0
+        unit: mV
+        minimum:
+          value: -30
+        typical:
+          value: any
+        maximum:
+          value: 30
+      Iio:
+        display: S07 Ring current (PROPOSED 135 uA x 5.0/3.3)
+        description: From DVDD at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 205
+      Icore:
+        display: S07 Pad 3.3 V supply current
+        description: From VDD at u = 0 (report)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
+    conditions:
+      vdd:
+        enumerate:
+        - 5.5
+      v_cm:
+        typical: 1.12
+      corner_mos:
+        enumerate:
+        - ss
+      corner_r:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - 125
+    description: 'S07: INL worst, 5 V group (0.75 mV, design run_87)'
+  dc_5v0_params__S08:
+    spec:
+      Gain:
+        display: S08 Gain
+        description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      Vos_in:
+        display: S08 Input offset (systematic)
+        description: vd(u = 0) / Gain
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: 0
+        maximum:
+          value: 1
+      INL:
+        display: S08 Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred
+          (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2
+      Vcm_err:
+        display: S08 Output common-mode error
+        description: (outp + outn)/2 - vcm at u = 0
+        unit: mV
+        minimum:
+          value: -30
+        typical:
+          value: any
+        maximum:
+          value: 30
+      Iio:
+        display: S08 Ring current (PROPOSED 135 uA x 5.0/3.3)
+        description: From DVDD at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 205
+      Icore:
+        display: S08 Pad 3.3 V supply current
+        description: From VDD at u = 0 (report)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
+    conditions:
+      vdd:
+        enumerate:
+        - 5.5
+      v_cm:
+        typical: 1.12
+      corner_mos:
+        enumerate:
+        - sf
+      corner_r:
+        enumerate:
         - ss
       temp:
         enumerate:
         - -40
-        - 27
-        - 125
-  range_params:
+    description: 'S08: output CM error worst, 5 V group (15.5 mV, design run_28);
+      the sf case of the DC rows'
+  dc_5v0_params__S09:
     spec:
       Gain:
-        display: Gain vs vref and vcm
+        display: S09 Gain
+        description: d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)
         minimum:
-          value: any
+          value: 1.99
         typical:
           value: 2
         maximum:
-          value: any
+          value: 2.01
+      Vos_in:
+        display: S09 Input offset (systematic)
+        description: vd(u = 0) / Gain
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: 0
+        maximum:
+          value: 1
       INL:
-        display: INL vs vref and vcm (report)
+        display: S09 Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred
+          (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2
+      Vcm_err:
+        display: S09 Output common-mode error
+        description: (outp + outn)/2 - vcm at u = 0
+        unit: mV
+        minimum:
+          value: -30
+        typical:
+          value: any
+        maximum:
+          value: 30
+      Iio:
+        display: S09 Ring current (PROPOSED 135 uA x 5.0/3.3)
+        description: From DVDD at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 205
+      Icore:
+        display: S09 Pad 3.3 V supply current
+        description: From VDD at u = 0 (report)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
+    conditions:
+      vdd:
+        enumerate:
+        - 5.5
+      v_cm:
+        typical: 1.12
+      corner_mos:
+        enumerate:
+        - ff
+      corner_r:
+        enumerate:
+        - typical
+      temp:
+        enumerate:
+        - -40
+    description: 'S09: ring current highest (106.7 uA, design run_16)'
+  dc_iref_params__S10:
+    spec:
+      Gain:
+        display: S10 Gain vs iref
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      Vos_in:
+        display: S10 Input offset vs iref
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: 0
+        maximum:
+          value: 1
+      INL:
+        display: S10 INL vs iref
         unit: mV
         minimum:
           value: any
@@ -504,7 +1071,84 @@ parameters:
         maximum:
           value: any
       Vcm_err:
-        display: Output CM error vs vref and vcm (report)
+        display: S10 Output CM error vs iref
+        unit: mV
+        minimum:
+          value: -30
+        typical:
+          value: any
+        maximum:
+          value: 30
+      Iio:
+        display: S10 Ring current vs iref
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Icore:
+        display: S10 VDD current vs iref
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Gain
+        - Vos_in
+        - INL
+        - Vcm_err
+        - Iio
+        - Icore
+    conditions:
+      i_ref:
+        enumerate:
+        - 7.0e-06
+      vdd:
+        enumerate:
+        - 3.3
+      v_cm:
+        typical: 1.12
+      corner_mos:
+        enumerate:
+        - ss
+      corner_r:
+        enumerate:
+        - typical
+      temp:
+        enumerate:
+        - 27
+    description: 'S10: output CM error and INL worst vs iref (design run_24)'
+  range_params__S11:
+    spec:
+      Gain:
+        display: S11 Gain vs vref and vcm
+        minimum:
+          value: any
+        typical:
+          value: 2
+        maximum:
+          value: any
+      INL:
+        display: S11 INL vs vref and vcm (report)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm_err:
+        display: S11 Output CM error vs vref and vcm (report)
         unit: mV
         minimum:
           value: any
@@ -528,40 +1172,27 @@ parameters:
       vdd:
         enumerate:
         - 3.0
-        - 5.0
       v_ref:
         enumerate:
-        - 0.5
-        - 0.8
-        - 1.2
         - 1.65
       v_cm:
         enumerate:
         - 1.0
-        - 1.2
-        - 1.4
-        - 1.65
       corner_mos:
         enumerate:
-        - typical
-        - ff
         - ss
-        - sf
-        - fs
       temp:
         enumerate:
         - -40
-        - 27
-        - 125
       corner_r:
         enumerate:
         - typical
-        - ff
-        - ss
-  window_3v3_params:
+    description: 'S11: gain and CM error extremes of the vref / vcm report (design
+      run_018)'
+  window_3v3_params__S12:
     spec:
       Vin_min:
-        display: Input range, low end (vref - 0.35 V)
+        display: S12 Input range, low end (vref - 0.35 V)
         description: Low end of the range around pad = vref linear to 1 mV input-referred
           (0 = sweep start); known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
@@ -572,7 +1203,7 @@ parameters:
         maximum:
           value: 0.15
       Vin_max:
-        display: Input range, high end (vref + 0.35 V)
+        display: S12 Input range, high end (vref + 0.35 V)
         description: High end of that range; known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
         minimum:
@@ -594,28 +1225,72 @@ parameters:
         typical: 0.5
       v_cm:
         typical: 1.12
-      vdd: *id002
+      vdd:
+        enumerate:
+        - 3.3
       corner_mos:
         enumerate:
         - typical
-        - ff
-        - ss
-        - sf
-        - fs
       temp:
         enumerate:
-        - -40
         - 27
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S12: nominal, 3.3 V group'
+  window_3v3_params__S13:
+    spec:
+      Vin_min:
+        display: S13 Input range, low end (vref - 0.35 V)
+        description: Low end of the range around pad = vref linear to 1 mV input-referred
+          (0 = sweep start); known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 0.15
+      Vin_max:
+        display: S13 Input range, high end (vref + 0.35 V)
+        description: High end of that range; known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
+        unit: V
+        minimum:
+          value: 0.85
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_range.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Vin_min
+        - Vin_max
+    conditions:
+      v_ref:
+        typical: 0.5
+      v_cm:
+        typical: 1.12
+      vdd:
+        enumerate:
+        - 3.0
+      corner_mos:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
         - 125
       corner_r:
         enumerate:
         - typical
-        - ff
-        - ss
-  window_5v0_params:
+    description: 'S13: input range worst, 3.3 V group (0.122 / 0.922 V, design run_12)'
+  window_5v0_params__S14:
     spec:
       Vin_min:
-        display: Input range, low end (vref - 0.35 V)
+        display: S14 Input range, low end (vref - 0.35 V)
         description: known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
         minimum:
@@ -625,7 +1300,7 @@ parameters:
         maximum:
           value: 0.408
       Vin_max:
-        display: Input range, high end (vref + 0.35 V)
+        display: S14 Input range, high end (vref + 0.35 V)
         description: known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
         minimum:
@@ -647,28 +1322,71 @@ parameters:
         typical: 0.758
       v_cm:
         typical: 1.12
-      vdd: *id003
+      vdd:
+        enumerate:
+        - 5.0
       corner_mos:
         enumerate:
         - typical
-        - ff
-        - ss
-        - sf
-        - fs
       temp:
         enumerate:
-        - -40
         - 27
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S14: nominal, 5 V group'
+  window_5v0_params__S15:
+    spec:
+      Vin_min:
+        display: S15 Input range, low end (vref - 0.35 V)
+        description: known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 0.408
+      Vin_max:
+        display: S15 Input range, high end (vref + 0.35 V)
+        description: known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
+        unit: V
+        minimum:
+          value: 1.108
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_range.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Vin_min
+        - Vin_max
+    conditions:
+      v_ref:
+        typical: 0.758
+      v_cm:
+        typical: 1.12
+      vdd:
+        enumerate:
+        - 5.5
+      corner_mos:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
         - 125
       corner_r:
         enumerate:
         - typical
-        - ff
-        - ss
-  ac_params:
+    description: 'S15: input range worst, 5 V group (0.383 / 1.156 V, design run_15)'
+  ac_params__S16:
     spec:
       Acl_dB:
-        display: Closed-loop gain at 1 kHz
+        display: S16 Closed-loop gain at 1 kHz
         description: 20 log |(outp - outn)/u|
         unit: dB
         minimum:
@@ -678,7 +1396,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Closed-loop -3 dB bandwidth
+        display: S16 Closed-loop -3 dB bandwidth
         description: with cload per output
         unit: MHz
         minimum:
@@ -688,7 +1406,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin, differential (equivalent)
+        display: S16 Phase margin, differential (equivalent)
         unit: °
         minimum:
           value: 60
@@ -697,7 +1415,7 @@ parameters:
         maximum:
           value: any
       PMcm_eq:
-        display: Phase margin, common mode (equivalent)
+        display: S16 Phase margin, common mode (equivalent)
         unit: °
         minimum:
           value: 55
@@ -706,7 +1424,7 @@ parameters:
         maximum:
           value: any
       PSRRp_1k:
-        display: PSRR DVDD at 1 kHz, input-referred
+        display: S16 PSRR DVDD at 1 kHz, input-referred
         unit: dB
         minimum:
           value: 60
@@ -715,7 +1433,7 @@ parameters:
         maximum:
           value: any
       PSRRp_100k:
-        display: PSRR DVDD at 100 kHz, input-referred
+        display: S16 PSRR DVDD at 100 kHz, input-referred
         unit: dB
         minimum:
           value: any
@@ -724,7 +1442,7 @@ parameters:
         maximum:
           value: any
       PSRRn_1k:
-        display: PSRR DVSS at 1 kHz, input-referred
+        display: S16 PSRR DVSS at 1 kHz, input-referred
         unit: dB
         minimum:
           value: 60
@@ -733,7 +1451,7 @@ parameters:
         maximum:
           value: any
       PSRRn_100k:
-        display: PSRR DVSS at 100 kHz, input-referred
+        display: S16 PSRR DVSS at 100 kHz, input-referred
         unit: dB
         minimum:
           value: any
@@ -742,7 +1460,7 @@ parameters:
         maximum:
           value: any
       CMRR_1k:
-        display: CMRR at 1 kHz (pad and vref together)
+        display: S16 CMRR at 1 kHz (pad and vref together)
         unit: dB
         minimum:
           value: 70
@@ -751,7 +1469,7 @@ parameters:
         maximum:
           value: any
       CMvdd_1k:
-        display: Output CM response to DVDD at 1 kHz
+        display: S16 Output CM response to DVDD at 1 kHz
         unit: dB
         minimum:
           value: any
@@ -764,7 +1482,504 @@ parameters:
         template: tb_ac.sch
         format: ascii
         suffix: .data
-        variables: &id004
+        variables:
+        - Acl_dB
+        - f3dB
+        - PM_eq
+        - PMcm_eq
+        - PSRRp_1k
+        - PSRRp_100k
+        - PSRRn_1k
+        - PSRRn_100k
+        - CMRR_1k
+        - CMvdd_1k
+    conditions:
+      vdd:
+        enumerate:
+        - 3.3
+      corner_mos:
+        enumerate:
+        - typical
+      corner_r:
+        enumerate:
+        - typical
+      temp:
+        enumerate:
+        - 27
+    description: 'S16: nominal, 3.3 V'
+  ac_params__S17:
+    spec:
+      Acl_dB:
+        display: S17 Closed-loop gain at 1 kHz
+        description: 20 log |(outp - outn)/u|
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 6.02
+        maximum:
+          value: any
+      f3dB:
+        display: S17 Closed-loop -3 dB bandwidth
+        description: with cload per output
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_eq:
+        display: S17 Phase margin, differential (equivalent)
+        unit: °
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PMcm_eq:
+        display: S17 Phase margin, common mode (equivalent)
+        unit: °
+        minimum:
+          value: 55
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_1k:
+        display: S17 PSRR DVDD at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_100k:
+        display: S17 PSRR DVDD at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_1k:
+        display: S17 PSRR DVSS at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_100k:
+        display: S17 PSRR DVSS at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMRR_1k:
+        display: S17 CMRR at 1 kHz (pad and vref together)
+        unit: dB
+        minimum:
+          value: 70
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMvdd_1k:
+        display: S17 Output CM response to DVDD at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: -30
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Acl_dB
+        - f3dB
+        - PM_eq
+        - PMcm_eq
+        - PSRRp_1k
+        - PSRRp_100k
+        - PSRRn_1k
+        - PSRRn_100k
+        - CMRR_1k
+        - CMvdd_1k
+    conditions:
+      vdd:
+        enumerate:
+        - 5.0
+      corner_mos:
+        enumerate:
+        - typical
+      corner_r:
+        enumerate:
+        - typical
+      temp:
+        enumerate:
+        - 27
+    description: 'S17: nominal, 5.0 V'
+  ac_params__S18:
+    spec:
+      Acl_dB:
+        display: S18 Closed-loop gain at 1 kHz
+        description: 20 log |(outp - outn)/u|
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 6.02
+        maximum:
+          value: any
+      f3dB:
+        display: S18 Closed-loop -3 dB bandwidth
+        description: with cload per output
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_eq:
+        display: S18 Phase margin, differential (equivalent)
+        unit: °
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PMcm_eq:
+        display: S18 Phase margin, common mode (equivalent)
+        unit: °
+        minimum:
+          value: 55
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_1k:
+        display: S18 PSRR DVDD at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_100k:
+        display: S18 PSRR DVDD at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_1k:
+        display: S18 PSRR DVSS at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_100k:
+        display: S18 PSRR DVSS at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMRR_1k:
+        display: S18 CMRR at 1 kHz (pad and vref together)
+        unit: dB
+        minimum:
+          value: 70
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMvdd_1k:
+        display: S18 Output CM response to DVDD at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: -30
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Acl_dB
+        - f3dB
+        - PM_eq
+        - PMcm_eq
+        - PSRRp_1k
+        - PSRRp_100k
+        - PSRRn_1k
+        - PSRRn_100k
+        - CMRR_1k
+        - CMvdd_1k
+    conditions:
+      vdd:
+        enumerate:
+        - 3.3
+      corner_mos:
+        enumerate:
+        - ss
+      corner_r:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - -40
+    description: 'S18: bandwidth lowest (1.91 MHz, design run_027)'
+  ac_params__S19:
+    spec:
+      Acl_dB:
+        display: S19 Closed-loop gain at 1 kHz
+        description: 20 log |(outp - outn)/u|
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 6.02
+        maximum:
+          value: any
+      f3dB:
+        display: S19 Closed-loop -3 dB bandwidth
+        description: with cload per output
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_eq:
+        display: S19 Phase margin, differential (equivalent)
+        unit: °
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PMcm_eq:
+        display: S19 Phase margin, common mode (equivalent)
+        unit: °
+        minimum:
+          value: 55
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_1k:
+        display: S19 PSRR DVDD at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_100k:
+        display: S19 PSRR DVDD at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_1k:
+        display: S19 PSRR DVSS at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_100k:
+        display: S19 PSRR DVSS at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMRR_1k:
+        display: S19 CMRR at 1 kHz (pad and vref together)
+        unit: dB
+        minimum:
+          value: 70
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMvdd_1k:
+        display: S19 Output CM response to DVDD at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: -30
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Acl_dB
+        - f3dB
+        - PM_eq
+        - PMcm_eq
+        - PSRRp_1k
+        - PSRRp_100k
+        - PSRRn_1k
+        - PSRRn_100k
+        - CMRR_1k
+        - CMvdd_1k
+    conditions:
+      vdd:
+        enumerate:
+        - 5.0
+      corner_mos:
+        enumerate:
+        - ss
+      corner_r:
+        enumerate:
+        - ff
+      temp:
+        enumerate:
+        - 125
+    description: 'S19: differential phase margin lowest (88.3 deg, design run_157);
+      mixed ss MOS / ff R'
+  ac_params__S20:
+    spec:
+      Acl_dB:
+        display: S20 Closed-loop gain at 1 kHz
+        description: 20 log |(outp - outn)/u|
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 6.02
+        maximum:
+          value: any
+      f3dB:
+        display: S20 Closed-loop -3 dB bandwidth
+        description: with cload per output
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_eq:
+        display: S20 Phase margin, differential (equivalent)
+        unit: °
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PMcm_eq:
+        display: S20 Phase margin, common mode (equivalent)
+        unit: °
+        minimum:
+          value: 55
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_1k:
+        display: S20 PSRR DVDD at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_100k:
+        display: S20 PSRR DVDD at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_1k:
+        display: S20 PSRR DVSS at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_100k:
+        display: S20 PSRR DVSS at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMRR_1k:
+        display: S20 CMRR at 1 kHz (pad and vref together)
+        unit: dB
+        minimum:
+          value: 70
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMvdd_1k:
+        display: S20 Output CM response to DVDD at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: -30
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
         - Acl_dB
         - f3dB
         - PM_eq
@@ -779,39 +1994,77 @@ parameters:
       vdd:
         enumerate:
         - 3.0
-        - 3.3
-        - 5.0
-        - 5.5
       corner_mos:
         enumerate:
-        - typical
-        - ff
-        - ss
         - sf
-        - fs
       corner_r:
         enumerate:
-        - typical
         - ff
-        - ss
       temp:
         enumerate:
-        - -40
-        - 27
         - 125
-  ac_mm_params:
+    description: 'S20: common-mode phase margin lowest (70.9 deg, design run_128);
+      the sf case of the AC rows'
+  ac_params__S21:
     spec:
+      Acl_dB:
+        display: S21 Closed-loop gain at 1 kHz
+        description: 20 log |(outp - outn)/u|
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 6.02
+        maximum:
+          value: any
+      f3dB:
+        display: S21 Closed-loop -3 dB bandwidth
+        description: with cload per output
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_eq:
+        display: S21 Phase margin, differential (equivalent)
+        unit: °
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PMcm_eq:
+        display: S21 Phase margin, common mode (equivalent)
+        unit: °
+        minimum:
+          value: 55
+        typical:
+          value: any
+        maximum:
+          value: any
       PSRRp_1k:
-        display: PSRR DVDD at 1 kHz, mismatch
+        display: S21 PSRR DVDD at 1 kHz, input-referred
         unit: dB
         minimum:
           value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_100k:
+        display: S21 PSRR DVDD at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
         typical:
           value: any
         maximum:
           value: any
       PSRRn_1k:
-        display: PSRR DVSS at 1 kHz, mismatch
+        display: S21 PSRR DVSS at 1 kHz, input-referred
         unit: dB
         minimum:
           value: 60
@@ -819,8 +2072,17 @@ parameters:
           value: any
         maximum:
           value: any
+      PSRRn_100k:
+        display: S21 PSRR DVSS at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
       CMRR_1k:
-        display: CMRR at 1 kHz, mismatch
+        display: S21 CMRR at 1 kHz (pad and vref together)
         unit: dB
         minimum:
           value: 70
@@ -828,29 +2090,445 @@ parameters:
           value: any
         maximum:
           value: any
+      CMvdd_1k:
+        display: S21 Output CM response to DVDD at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: -30
     tool:
       ngspice:
         template: tb_ac.sch
         format: ascii
         suffix: .data
-        variables: *id004
-        collate: iterations
+        variables:
+        - Acl_dB
+        - f3dB
+        - PM_eq
+        - PMcm_eq
+        - PSRRp_1k
+        - PSRRp_100k
+        - PSRRn_1k
+        - PSRRn_100k
+        - CMRR_1k
+        - CMvdd_1k
     conditions:
-      iterations:
-        description: Iterations to run
-        display: Iterations
-        minimum: 1
-        maximum: 10
-        step: linear
-        stepsize: 1
-      mismatch:
-        typical: 1
       vdd:
-        typical: 3.3
-  tran_params:
+        enumerate:
+        - 3.0
+      corner_mos:
+        enumerate:
+        - ss
+      corner_r:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - 125
+    description: 'S21: PSRR DVDD / DVSS and CMRR at 1 kHz lowest (design run_132)'
+  ac_params__S22:
+    spec:
+      Acl_dB:
+        display: S22 Closed-loop gain at 1 kHz
+        description: 20 log |(outp - outn)/u|
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 6.02
+        maximum:
+          value: any
+      f3dB:
+        display: S22 Closed-loop -3 dB bandwidth
+        description: with cload per output
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_eq:
+        display: S22 Phase margin, differential (equivalent)
+        unit: °
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PMcm_eq:
+        display: S22 Phase margin, common mode (equivalent)
+        unit: °
+        minimum:
+          value: 55
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_1k:
+        display: S22 PSRR DVDD at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_100k:
+        display: S22 PSRR DVDD at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_1k:
+        display: S22 PSRR DVSS at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_100k:
+        display: S22 PSRR DVSS at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMRR_1k:
+        display: S22 CMRR at 1 kHz (pad and vref together)
+        unit: dB
+        minimum:
+          value: 70
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMvdd_1k:
+        display: S22 Output CM response to DVDD at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: -30
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Acl_dB
+        - f3dB
+        - PM_eq
+        - PMcm_eq
+        - PSRRp_1k
+        - PSRRp_100k
+        - PSRRn_1k
+        - PSRRn_100k
+        - CMRR_1k
+        - CMvdd_1k
+    conditions:
+      vdd:
+        enumerate:
+        - 3.0
+      corner_mos:
+        enumerate:
+        - ss
+      corner_r:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - -40
+    description: 'S22: output CM response to DVDD worst (-37.8 dB, design run_012)'
+  ac_params__S23:
+    spec:
+      Acl_dB:
+        display: S23 Closed-loop gain at 1 kHz
+        description: 20 log |(outp - outn)/u|
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 6.02
+        maximum:
+          value: any
+      f3dB:
+        display: S23 Closed-loop -3 dB bandwidth
+        description: with cload per output
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_eq:
+        display: S23 Phase margin, differential (equivalent)
+        unit: °
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PMcm_eq:
+        display: S23 Phase margin, common mode (equivalent)
+        unit: °
+        minimum:
+          value: 55
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_1k:
+        display: S23 PSRR DVDD at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRp_100k:
+        display: S23 PSRR DVDD at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_1k:
+        display: S23 PSRR DVSS at 1 kHz, input-referred
+        unit: dB
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      PSRRn_100k:
+        display: S23 PSRR DVSS at 100 kHz, input-referred
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMRR_1k:
+        display: S23 CMRR at 1 kHz (pad and vref together)
+        unit: dB
+        minimum:
+          value: 70
+        typical:
+          value: any
+        maximum:
+          value: any
+      CMvdd_1k:
+        display: S23 Output CM response to DVDD at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: -30
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Acl_dB
+        - f3dB
+        - PM_eq
+        - PMcm_eq
+        - PSRRp_1k
+        - PSRRp_100k
+        - PSRRn_1k
+        - PSRRn_100k
+        - CMRR_1k
+        - CMvdd_1k
+    conditions:
+      vdd:
+        enumerate:
+        - 5.5
+      corner_mos:
+        enumerate:
+        - ff
+      corner_r:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - -40
+    description: 'S23: mixed ff MOS / ss R at the supply and temperature of the 100
+      kHz PSRR minimum (ff / ff, design run_051)'
+  noise_params__S24:
+    spec:
+      En_1k:
+        display: S24 Input noise density at 1 kHz
+        unit: nV/rtHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+      En_100k:
+        display: S24 Input noise density at 100 kHz
+        unit: nV/rtHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 250
+      Vn_out:
+        display: S24 Differential output noise, 10 Hz - 10 MHz
+        unit: uV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+    tool:
+      ngspice:
+        template: tb_noise.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - En_1k
+        - En_100k
+        - Vn_out
+    conditions:
+      corner_mos:
+        enumerate:
+        - typical
+      temp:
+        enumerate:
+        - 27
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S24: nominal'
+  noise_params__S25:
+    spec:
+      En_1k:
+        display: S25 Input noise density at 1 kHz
+        unit: nV/rtHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+      En_100k:
+        display: S25 Input noise density at 100 kHz
+        unit: nV/rtHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 250
+      Vn_out:
+        display: S25 Differential output noise, 10 Hz - 10 MHz
+        unit: uV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+    tool:
+      ngspice:
+        template: tb_noise.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - En_1k
+        - En_100k
+        - Vn_out
+    conditions:
+      corner_mos:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - -40
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S25: input noise at 1 kHz highest (630 nV/rtHz, design run_02)'
+  noise_params__S26:
+    spec:
+      En_1k:
+        display: S26 Input noise density at 1 kHz
+        unit: nV/rtHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+      En_100k:
+        display: S26 Input noise density at 100 kHz
+        unit: nV/rtHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 250
+      Vn_out:
+        display: S26 Differential output noise, 10 Hz - 10 MHz
+        unit: uV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+    tool:
+      ngspice:
+        template: tb_noise.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - En_1k
+        - En_100k
+        - Vn_out
+    conditions:
+      corner_mos:
+        enumerate:
+        - ff
+      temp:
+        enumerate:
+        - 125
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S26: output noise 10 Hz - 10 MHz highest (474 uV, design run_11)'
+  tran_params__S27:
     spec:
       t_rise:
-        display: Rise time 10-90 %
+        display: S27 Rise time 10-90 %
         unit: ns
         minimum:
           value: any
@@ -859,7 +2537,7 @@ parameters:
         maximum:
           value: any
       t_settle:
-        display: Settling time to 1 %
+        display: S27 Settling time to 1 %
         unit: ns
         minimum:
           value: any
@@ -868,7 +2546,7 @@ parameters:
         maximum:
           value: 1000
       Overshoot:
-        display: Overshoot
+        display: S27 Overshoot
         unit: '%'
         minimum:
           value: any
@@ -877,7 +2555,143 @@ parameters:
         maximum:
           value: 5
       Vcm_dev:
-        display: Largest output CM deviation during the step
+        display: S27 Largest output CM deviation during the step
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 50
+    tool:
+      ngspice:
+        template: tb_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t_rise
+        - t_settle
+        - Overshoot
+        - Vcm_dev
+    conditions:
+      vstep:
+        typical: 0.5
+      cload:
+        enumerate:
+        - 0.5
+      vdd:
+        enumerate:
+        - 3.0
+      corner_mos:
+        enumerate:
+        - typical
+      temp:
+        enumerate:
+        - 27
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S27: settling, nominal (SPEC supplies 3.0 / 5.5 V only); no schematic
+      settling result existed'
+  tran_params__S28:
+    spec:
+      t_rise:
+        display: S28 Rise time 10-90 %
+        unit: ns
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      t_settle:
+        display: S28 Settling time to 1 %
+        unit: ns
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+      Overshoot:
+        display: S28 Overshoot
+        unit: '%'
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 5
+      Vcm_dev:
+        display: S28 Largest output CM deviation during the step
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 50
+    tool:
+      ngspice:
+        template: tb_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t_rise
+        - t_settle
+        - Overshoot
+        - Vcm_dev
+    conditions:
+      vstep:
+        typical: 0.5
+      cload:
+        enumerate:
+        - 0.5
+      vdd:
+        enumerate:
+        - 3.0
+      corner_mos:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - -40
+      corner_r:
+        enumerate:
+        - ss
+    description: 'S28: settling, expected slowest (lowest bandwidth corner, largest
+      load)'
+  tran_params__S29:
+    spec:
+      t_rise:
+        display: S29 Rise time 10-90 %
+        unit: ns
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      t_settle:
+        display: S29 Settling time to 1 %
+        unit: ns
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+      Overshoot:
+        display: S29 Overshoot
+        unit: '%'
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 5
+      Vcm_dev:
+        display: S29 Largest output CM deviation during the step
         unit: mV
         minimum:
           value: any
@@ -901,261 +2715,24 @@ parameters:
       cload:
         enumerate:
         - 0.001
-        - 0.5
       vdd:
         enumerate:
-        - 3.0
         - 5.5
       corner_mos:
         enumerate:
-        - typical
         - ff
-        - ss
-        - sf
-        - fs
       temp:
         enumerate:
-        - -40
-        - 27
         - 125
       corner_r:
         enumerate:
-        - typical
         - ff
-        - ss
-  noise_params:
-    spec:
-      En_1k:
-        display: Input noise density at 1 kHz
-        unit: nV/rtHz
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: 1000
-      En_100k:
-        display: Input noise density at 100 kHz
-        unit: nV/rtHz
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: 250
-      Vn_out:
-        display: Differential output noise, 10 Hz - 10 MHz
-        unit: uV
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: 1000
-    tool:
-      ngspice:
-        template: tb_noise.sch
-        format: ascii
-        suffix: .data
-        variables:
-        - En_1k
-        - En_100k
-        - Vn_out
-    conditions:
-      corner_mos:
-        enumerate:
-        - typical
-        - ff
-        - ss
-        - sf
-        - fs
-      temp:
-        enumerate:
-        - -40
-        - 27
-        - 125
-      corner_r:
-        enumerate:
-        - typical
-        - ff
-        - ss
-  pd_3v3_params:
-    spec:
-      Iio_pd:
-        display: Ring current, off
-        unit: nA
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: 1000
-      Icore_pd:
-        display: VDD current, off
-        unit: nA
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: 100
-      Ipad_pd:
-        display: Pad leakage, off
-        description: Into the pad from the source holding it
-        unit: nA
-        minimum:
-          value: -100
-        typical:
-          value: any
-        maximum:
-          value: 100
-      Vod_pd:
-        display: Differential output, off
-        unit: mV
-        minimum:
-          value: -1
-        typical:
-          value: any
-        maximum:
-          value: 1
-      Voc_pd:
-        display: Output common mode - vcm, off
-        unit: mV
-        minimum:
-          value: -1
-        typical:
-          value: any
-        maximum:
-          value: 1
-    tool:
-      ngspice:
-        template: tb_pd.sch
-        format: ascii
-        suffix: .data
-        variables:
-        - Iio_pd
-        - Icore_pd
-        - Ipad_pd
-        - Vod_pd
-        - Voc_pd
-    conditions:
-      pdstate: &id005
-        description: 0 en low, 1 slot 3.3 V off, 2 slot 5 V off, 3 both off
-        display: PD state
-        enumerate:
-        - 0
-        - 1
-        - 2
-        - 3
-      vpad_rel: &id006
-        description: Pad held at vpad_rel x vdd
-        display: Vpad / vdd
-        enumerate:
-        - 0
-        - 0.5
-        - 1
-      corner_mos:
-        enumerate:
-        - typical
-        - ff
-        - ss
-        - sf
-        - fs
-      temp:
-        enumerate:
-        - -40
-        - 27
-        - 125
-      vdd: *id002
-      corner_r:
-        enumerate:
-        - typical
-        - ff
-        - ss
-  pd_5v0_params:
-    spec:
-      Iio_pd:
-        display: Ring current, off (PROPOSED 1 uA x 5.0/3.3)
-        unit: nA
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: 1515
-      Icore_pd:
-        display: VDD current, off
-        unit: nA
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: 100
-      Ipad_pd:
-        display: Pad leakage, off
-        description: Into the pad from the source holding it
-        unit: nA
-        minimum:
-          value: -100
-        typical:
-          value: any
-        maximum:
-          value: 100
-      Vod_pd:
-        display: Differential output, off
-        unit: mV
-        minimum:
-          value: -1
-        typical:
-          value: any
-        maximum:
-          value: 1
-      Voc_pd:
-        display: Output common mode - vcm, off
-        unit: mV
-        minimum:
-          value: -1
-        typical:
-          value: any
-        maximum:
-          value: 1
-    tool:
-      ngspice:
-        template: tb_pd.sch
-        format: ascii
-        suffix: .data
-        variables:
-        - Iio_pd
-        - Icore_pd
-        - Ipad_pd
-        - Vod_pd
-        - Voc_pd
-    conditions:
-      pdstate: *id005
-      vpad_rel: *id006
-      corner_mos:
-        enumerate:
-        - typical
-        - ff
-        - ss
-        - sf
-        - fs
-      temp:
-        enumerate:
-        - -40
-        - 27
-        - 125
-      vdd: *id003
-      corner_r:
-        enumerate:
-        - typical
-        - ff
-        - ss
-  enable_params:
+    description: 'S29: settling, expected largest overshoot (fastest corner, smallest
+      load)'
+  enable_params__S30:
     spec:
       t_on:
-        display: Enable time
+        display: S30 Enable time
         description: en_3v3 edge to vd within 1 mV of its end value
         unit: us
         minimum:
@@ -1165,7 +2742,7 @@ parameters:
         maximum:
           value: 3
       Vc_max:
-        display: Output CM glitch, high
+        display: S30 Output CM glitch, high
         unit: V
         minimum:
           value: any
@@ -1174,7 +2751,7 @@ parameters:
         maximum:
           value: any
       Vc_min:
-        display: Output CM glitch, low
+        display: S30 Output CM glitch, low
         unit: V
         minimum:
           value: any
@@ -1183,7 +2760,7 @@ parameters:
         maximum:
           value: any
       Vd_end:
-        display: Differential output at the end (ideal 0.5 V)
+        display: S30 Differential output at the end (ideal 0.5 V)
         unit: V
         minimum:
           value: any
@@ -1192,7 +2769,7 @@ parameters:
         maximum:
           value: any
       Iio_on:
-        display: Ring current, enabled
+        display: S30 Ring current, enabled
         unit: uA
         minimum:
           value: any
@@ -1225,75 +2802,503 @@ parameters:
       vdd:
         enumerate:
         - 3.0
-        - 5.5
       corner_mos:
         enumerate:
         - typical
-        - ff
-        - ss
-        - sf
-        - fs
       temp:
         enumerate:
-        - -40
         - 27
-        - 125
       corner_r:
         enumerate:
         - typical
-        - ff
-        - ss
-  mm_params:
+    description: 'S30: enable time, nominal (SPEC supplies 3.0 / 5.5 V only); no schematic
+      enable result existed'
+  enable_params__S31:
     spec:
-      Vos_in:
-        display: Input offset, mismatch
-        unit: mV
+      t_on:
+        display: S31 Enable time
+        description: en_3v3 edge to vd within 1 mV of its end value
+        unit: us
         minimum:
-          value: -20
+          value: any
         typical:
           value: any
         maximum:
-          value: 20
-      Gain:
-        display: Gain, mismatch
+          value: 3
+      Vc_max:
+        display: S31 Output CM glitch, high
+        unit: V
         minimum:
-          value: 1.93
+          value: any
         typical:
           value: any
         maximum:
-          value: 2.07
-      Vcm_err:
-        display: Output CM error, mismatch
-        unit: mV
+          value: any
+      Vc_min:
+        display: S31 Output CM glitch, low
+        unit: V
         minimum:
-          value: -60
+          value: any
         typical:
           value: any
         maximum:
-          value: 60
+          value: any
+      Vd_end:
+        display: S31 Differential output at the end (ideal 0.5 V)
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: 0.5
+        maximum:
+          value: any
+      Iio_on:
+        display: S31 Ring current, enabled
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
     tool:
       ngspice:
-        template: tb_dc.sch
+        template: tb_enable.sch
         format: ascii
         suffix: .data
-        variables: *id001
-        collate: iterations
+        variables:
+        - t_on
+        - Vc_max
+        - Vc_min
+        - Vd_end
+        - Iio_on
     conditions:
-      iterations:
-        description: Iterations to run
-        display: Iterations
-        minimum: 1
-        maximum: 30
-        step: linear
-        stepsize: 1
-      mismatch:
-        typical: 1
-      vdd:
+      u0:
+        typical: 0.25
+      ven0:
+        typical: 0
+      ven:
         typical: 3.3
-  fault_params:
+      venb0:
+        typical: 3.3
+      venb:
+        typical: 0
+      vdd:
+        enumerate:
+        - 3.0
+      corner_mos:
+        enumerate:
+        - ss
+      temp:
+        enumerate:
+        - -40
+      corner_r:
+        enumerate:
+        - ss
+    description: 'S31: enable time, expected slowest'
+  enable_params__S32:
+    spec:
+      t_on:
+        display: S32 Enable time
+        description: en_3v3 edge to vd within 1 mV of its end value
+        unit: us
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 3
+      Vc_max:
+        display: S32 Output CM glitch, high
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vc_min:
+        display: S32 Output CM glitch, low
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vd_end:
+        display: S32 Differential output at the end (ideal 0.5 V)
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: 0.5
+        maximum:
+          value: any
+      Iio_on:
+        display: S32 Ring current, enabled
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_enable.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t_on
+        - Vc_max
+        - Vc_min
+        - Vd_end
+        - Iio_on
+    conditions:
+      u0:
+        typical: 0.25
+      ven0:
+        typical: 0
+      ven:
+        typical: 3.3
+      venb0:
+        typical: 3.3
+      venb:
+        typical: 0
+      vdd:
+        enumerate:
+        - 5.5
+      corner_mos:
+        enumerate:
+        - ff
+      temp:
+        enumerate:
+        - 125
+      corner_r:
+        enumerate:
+        - ff
+    description: 'S32: enable, expected fastest / largest CM glitch'
+  pd_3v3_params__S33:
+    spec:
+      Iio_pd:
+        display: S33 Ring current, off
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+      Icore_pd:
+        display: S33 VDD current, off
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Ipad_pd:
+        display: S33 Pad leakage, off
+        description: Into the pad from the source holding it
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Vod_pd:
+        display: S33 Differential output, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+      Voc_pd:
+        display: S33 Output common mode - vcm, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+    tool:
+      ngspice:
+        template: tb_pd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Iio_pd
+        - Icore_pd
+        - Ipad_pd
+        - Vod_pd
+        - Voc_pd
+    conditions:
+      pdstate:
+        enumerate:
+        - 0
+      vpad_rel:
+        enumerate:
+        - 0.5
+      corner_mos:
+        enumerate:
+        - typical
+      temp:
+        enumerate:
+        - 27
+      vdd:
+        enumerate:
+        - 3.3
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S33: off, nominal'
+  pd_3v3_params__S34:
+    spec:
+      Iio_pd:
+        display: S34 Ring current, off
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1000
+      Icore_pd:
+        display: S34 VDD current, off
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Ipad_pd:
+        display: S34 Pad leakage, off
+        description: Into the pad from the source holding it
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Vod_pd:
+        display: S34 Differential output, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+      Voc_pd:
+        display: S34 Output common mode - vcm, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+    tool:
+      ngspice:
+        template: tb_pd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Iio_pd
+        - Icore_pd
+        - Ipad_pd
+        - Vod_pd
+        - Voc_pd
+    conditions:
+      pdstate:
+        enumerate:
+        - 0
+      vpad_rel:
+        enumerate:
+        - 1
+      corner_mos:
+        enumerate:
+        - ff
+      temp:
+        enumerate:
+        - 125
+      vdd:
+        enumerate:
+        - 3.3
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S34: off: pad leakage worst, 3.3 V group (7.7 nA, design run_89)'
+  pd_5v0_params__S35:
+    spec:
+      Iio_pd:
+        display: S35 Ring current, off (PROPOSED 1 uA x 5.0/3.3)
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1515
+      Icore_pd:
+        display: S35 VDD current, off
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Ipad_pd:
+        display: S35 Pad leakage, off
+        description: Into the pad from the source holding it
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Vod_pd:
+        display: S35 Differential output, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+      Voc_pd:
+        display: S35 Output common mode - vcm, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+    tool:
+      ngspice:
+        template: tb_pd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Iio_pd
+        - Icore_pd
+        - Ipad_pd
+        - Vod_pd
+        - Voc_pd
+    conditions:
+      pdstate:
+        enumerate:
+        - 0
+      vpad_rel:
+        enumerate:
+        - 1
+      corner_mos:
+        enumerate:
+        - ff
+      temp:
+        enumerate:
+        - 125
+      vdd:
+        enumerate:
+        - 5.5
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S35: off: pad leakage worst, 5 V group (10.2 nA, design run_89)'
+  pd_5v0_params__S36:
+    spec:
+      Iio_pd:
+        display: S36 Ring current, off (PROPOSED 1 uA x 5.0/3.3)
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1515
+      Icore_pd:
+        display: S36 VDD current, off
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Ipad_pd:
+        display: S36 Pad leakage, off
+        description: Into the pad from the source holding it
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Vod_pd:
+        display: S36 Differential output, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+      Voc_pd:
+        display: S36 Output common mode - vcm, off
+        unit: mV
+        minimum:
+          value: -1
+        typical:
+          value: any
+        maximum:
+          value: 1
+    tool:
+      ngspice:
+        template: tb_pd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Iio_pd
+        - Icore_pd
+        - Ipad_pd
+        - Vod_pd
+        - Voc_pd
+    conditions:
+      pdstate:
+        enumerate:
+        - 2
+      vpad_rel:
+        enumerate:
+        - 0
+      corner_mos:
+        enumerate:
+        - ff
+      temp:
+        enumerate:
+        - 125
+      vdd:
+        enumerate:
+        - 5.5
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S36: off: output CM - vcm worst (design run_61)'
+  fault_params__S37:
     spec:
       Ipad_f:
-        display: 'Pad current under fault (report: first criterion 3)'
+        display: 'S37 Pad current under fault (report: first criterion 3)'
         unit: mA
         minimum:
           value: any
@@ -1302,7 +3307,7 @@ parameters:
         maximum:
           value: any
       Iring_f:
-        display: Ring current under fault
+        display: S37 Ring current under fault
         description: From the DVDD source; negative = pad feeds the ring
         unit: mA
         minimum:
@@ -1312,7 +3317,7 @@ parameters:
         maximum:
           value: any
       Vdvdd_f:
-        display: DVDD under fault
+        display: S37 DVDD under fault
         description: 'Fault 3: how far the pad back-powers a floating ring'
         unit: V
         minimum:
@@ -1322,7 +3327,7 @@ parameters:
         maximum:
           value: any
       Vout_max:
-        display: Higher output under fault
+        display: S37 Higher output under fault
         unit: V
         minimum:
           value: any
@@ -1331,7 +3336,7 @@ parameters:
         maximum:
           value: any
       Vout_min:
-        display: Lower output under fault
+        display: S37 Lower output under fault
         unit: V
         minimum:
           value: any
@@ -1352,38 +3357,102 @@ parameters:
         - Vout_min
     conditions:
       fault:
-        description: 0 pad -0.5 V, 1 pad vdd + 0.5 V, 2 ring off, 3 ring floating
-        display: Fault
         enumerate:
-        - 0
-        - 1
         - 2
-        - 3
       vdd:
         enumerate:
-        - 3.3
         - 5.5
       corner_mos:
         enumerate:
-        - typical
         - ff
-        - ss
-        - sf
-        - fs
       temp:
         enumerate:
-        - -40
-        - 27
         - 125
       corner_r:
         enumerate:
         - typical
-        - ff
+    description: 'S37: fault: pad / ring current highest (4.9 mA, design run_44)'
+  fault_params__S38:
+    spec:
+      Ipad_f:
+        display: 'S38 Pad current under fault (report: first criterion 3)'
+        unit: mA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iring_f:
+        display: S38 Ring current under fault
+        description: From the DVDD source; negative = pad feeds the ring
+        unit: mA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vdvdd_f:
+        display: S38 DVDD under fault
+        description: 'Fault 3: how far the pad back-powers a floating ring'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vout_max:
+        display: S38 Higher output under fault
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vout_min:
+        display: S38 Lower output under fault
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_fault.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Ipad_f
+        - Iring_f
+        - Vdvdd_f
+        - Vout_max
+        - Vout_min
+    conditions:
+      fault:
+        enumerate:
+        - 0
+      vdd:
+        enumerate:
+        - 5.5
+      corner_mos:
+        enumerate:
         - ss
-  track_ideal_3v3_params:
+      temp:
+        enumerate:
+        - 27
+      corner_r:
+        enumerate:
+        - typical
+    description: 'S38: fault: output extremes (design run_12)'
+  track_ref_3v3_params__S39:
     spec:
       Gain:
-        display: Gain, ideal 5 uA, 3.0 / 3.3 V
+        display: S39 Gain, slot reference, 3.0 / 3.3 V
         minimum:
           value: any
         typical:
@@ -1391,7 +3460,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Bandwidth, ideal 5 uA, 3.0 / 3.3 V
+        display: S39 Bandwidth, slot reference, 3.0 / 3.3 V
         unit: MHz
         minimum:
           value: any
@@ -1400,7 +3469,8 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (linear to 1 mV), ideal 5 uA, 3.0 / 3.3 V
+        display: S39 Usable input swing (linear to 1 mV), slot reference, 3.0 / 3.3
+          V
         unit: V
         minimum:
           value: any
@@ -1409,7 +3479,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin (equivalent), ideal 5 uA, 3.0 / 3.3 V
+        display: S39 Phase margin (equivalent), slot reference, 3.0 / 3.3 V
         unit: °
         minimum:
           value: any
@@ -1418,7 +3488,7 @@ parameters:
         maximum:
           value: any
       Iq:
-        display: Ring current, ideal 5 uA, 3.0 / 3.3 V
+        display: S39 Ring current, slot reference, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -1427,8 +3497,8 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, ideal 5 uA, 3.0 / 3.3 V (reported, never
-          limited)
+        display: S39 Reference current itself, slot reference, 3.0 / 3.3 V (reported,
+          never limited)
         unit: uA
         minimum:
           value: any
@@ -1441,7 +3511,7 @@ parameters:
         template: tb_track.sch
         format: ascii
         suffix: .data
-        variables: &id007
+        variables:
         - Gain
         - f3dB
         - Swing
@@ -1450,29 +3520,24 @@ parameters:
         - Iref
     conditions:
       iref_sel:
-        typical: 0
-      vdd: *id002
+        typical: 1
+      vdd:
+        enumerate:
+        - 3.3
       corner_mos:
         enumerate:
         - typical
-        - ff
-        - ss
-        - sf
-        - fs
       corner_r:
         enumerate:
         - typical
-        - ff
-        - ss
       temp:
         enumerate:
-        - -40
         - 27
-        - 125
-  track_ref_3v3_params:
+    description: 'S39: slot reference, nominal 3.3 V'
+  track_ref_5v0_params__S40:
     spec:
       Gain:
-        display: Gain, slot reference, 3.0 / 3.3 V
+        display: S40 Gain, slot reference, 5.0 / 5.5 V
         minimum:
           value: any
         typical:
@@ -1480,7 +3545,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Bandwidth, slot reference, 3.0 / 3.3 V
+        display: S40 Bandwidth, slot reference, 5.0 / 5.5 V
         unit: MHz
         minimum:
           value: any
@@ -1489,7 +3554,8 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (linear to 1 mV), slot reference, 3.0 / 3.3 V
+        display: S40 Usable input swing (linear to 1 mV), slot reference, 5.0 / 5.5
+          V
         unit: V
         minimum:
           value: any
@@ -1498,7 +3564,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin (equivalent), slot reference, 3.0 / 3.3 V
+        display: S40 Phase margin (equivalent), slot reference, 5.0 / 5.5 V
         unit: °
         minimum:
           value: any
@@ -1507,7 +3573,7 @@ parameters:
         maximum:
           value: any
       Iq:
-        display: Ring current, slot reference, 3.0 / 3.3 V
+        display: S40 Ring current, slot reference, 5.0 / 5.5 V
         unit: uA
         minimum:
           value: any
@@ -1516,7 +3582,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, slot reference, 3.0 / 3.3 V (reported,
+        display: S40 Reference current itself, slot reference, 5.0 / 5.5 V (reported,
           never limited)
         unit: uA
         minimum:
@@ -1530,32 +3596,33 @@ parameters:
         template: tb_track.sch
         format: ascii
         suffix: .data
-        variables: *id007
+        variables:
+        - Gain
+        - f3dB
+        - Swing
+        - PM_eq
+        - Iq
+        - Iref
     conditions:
       iref_sel:
         typical: 1
-      vdd: *id002
+      vdd:
+        enumerate:
+        - 5.0
       corner_mos:
         enumerate:
         - typical
-        - ff
-        - ss
-        - sf
-        - fs
       corner_r:
         enumerate:
         - typical
-        - ff
-        - ss
       temp:
         enumerate:
-        - -40
         - 27
-        - 125
-  track_ideal_5v0_params:
+    description: 'S40: slot reference, nominal 5.0 V'
+  track_ref_3v3_params__S41:
     spec:
       Gain:
-        display: Gain, ideal 5 uA, 5.0 / 5.5 V
+        display: S41 Gain, slot reference, 3.0 / 3.3 V
         minimum:
           value: any
         typical:
@@ -1563,7 +3630,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Bandwidth, ideal 5 uA, 5.0 / 5.5 V
+        display: S41 Bandwidth, slot reference, 3.0 / 3.3 V
         unit: MHz
         minimum:
           value: any
@@ -1572,7 +3639,8 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (linear to 1 mV), ideal 5 uA, 5.0 / 5.5 V
+        display: S41 Usable input swing (linear to 1 mV), slot reference, 3.0 / 3.3
+          V
         unit: V
         minimum:
           value: any
@@ -1581,7 +3649,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin (equivalent), ideal 5 uA, 5.0 / 5.5 V
+        display: S41 Phase margin (equivalent), slot reference, 3.0 / 3.3 V
         unit: °
         minimum:
           value: any
@@ -1590,7 +3658,7 @@ parameters:
         maximum:
           value: any
       Iq:
-        display: Ring current, ideal 5 uA, 5.0 / 5.5 V
+        display: S41 Ring current, slot reference, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -1599,90 +3667,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, ideal 5 uA, 5.0 / 5.5 V (reported, never
-          limited)
-        unit: uA
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: any
-    tool:
-      ngspice:
-        template: tb_track.sch
-        format: ascii
-        suffix: .data
-        variables: *id007
-    conditions:
-      iref_sel:
-        typical: 0
-      vdd: *id003
-      corner_mos:
-        enumerate:
-        - typical
-        - ff
-        - ss
-        - sf
-        - fs
-      corner_r:
-        enumerate:
-        - typical
-        - ff
-        - ss
-      temp:
-        enumerate:
-        - -40
-        - 27
-        - 125
-  track_ref_5v0_params:
-    spec:
-      Gain:
-        display: Gain, slot reference, 5.0 / 5.5 V
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: any
-      f3dB:
-        display: Bandwidth, slot reference, 5.0 / 5.5 V
-        unit: MHz
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: any
-      Swing:
-        display: Usable input swing (linear to 1 mV), slot reference, 5.0 / 5.5 V
-        unit: V
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: any
-      PM_eq:
-        display: Phase margin (equivalent), slot reference, 5.0 / 5.5 V
-        unit: °
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: any
-      Iq:
-        display: Ring current, slot reference, 5.0 / 5.5 V
-        unit: uA
-        minimum:
-          value: any
-        typical:
-          value: any
-        maximum:
-          value: any
-      Iref:
-        display: Reference current itself, slot reference, 5.0 / 5.5 V (reported,
+        display: S41 Reference current itself, slot reference, 3.0 / 3.3 V (reported,
           never limited)
         unit: uA
         minimum:
@@ -1696,25 +3681,27 @@ parameters:
         template: tb_track.sch
         format: ascii
         suffix: .data
-        variables: *id007
+        variables:
+        - Gain
+        - f3dB
+        - Swing
+        - PM_eq
+        - Iq
+        - Iref
     conditions:
       iref_sel:
         typical: 1
-      vdd: *id003
+      vdd:
+        enumerate:
+        - 3.3
       corner_mos:
         enumerate:
-        - typical
         - ff
-        - ss
-        - sf
-        - fs
       corner_r:
         enumerate:
-        - typical
         - ff
-        - ss
       temp:
         enumerate:
-        - -40
-        - 27
         - 125
+    description: 'S41: slot reference: ring and reference current highest (design
+      run_81)'
