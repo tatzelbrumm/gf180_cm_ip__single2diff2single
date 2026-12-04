@@ -1321,3 +1321,10 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   for the four models: every `summary.md` and parameter table identical; only the COMMAND.txt start times differ.
 - Result: output CM error 41.5..89.0 mV in all 10 cases against +-30 mV; with all slot vdd_5v0 wiring ideal -12.0..+10.0
   mV; each part alone not enough. **Owner 4 Dec ~18:20 UTC: accepted for now, known deviation; widening in TODO.md.**
+
+## d-docs 4d21065b (text c6b92554): owner decision on the output CM error folded in (accepted 4 Dec 18:45 UTC)
+
+- Output CM error shown as a known deviation (owner 4 Dec ~18:20 UTC) with the fix planned (TODO.md item 1); INL at
+  ss MOS / ff R under the 3 Dec input-window known limit; "Open fails" holds only the ESD items.
+- Rebuild from a clean detached worktree: 0 problems, 80 / 13 / 2 / 3 / 4 pages, `pdftotext` identical except the
+  embedded source commit reference.
