@@ -4,13 +4,13 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # Migration session g1-devices: what the 6 V devices can do between 3.0 and 5.5 V
 
-Session `ce9eecd5-a402-5496-9aa5-1d4daadcc9f6`, Claude (configured model `claude-sonnet-5-5`; the serving model may differ).
+Session `ce9eecd5-a402-5496-9aa5-1d4daadcc9f6`, Claude (model not named).
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 16:39; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:10; later turns are not in this file.
 
-## Turn 1 — 16:04
+## Turn 1 — 2026-12-01 16:04
 
 **User:**
 
@@ -451,7 +451,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add testbenches/devices doc
 run_mos.py (testbenches/devices/) runs tb_mos_dc.cir.in: 2-D DC sweep, W 10 um, L 0.7/1/2/4 um,
 corners typical/ff/ss/sf/fs, -40/27/125 C; writes docs/migration/g1-devices/data/{nfet,pfet}_06v0_{vgs_sweep,density_table}.csv
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9ZW1p2Q8NXuC4sYjQ" && git push -u origin claude/g1-devices 2>&1 | tail -2
 ```
 
@@ -946,7 +946,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add testbenches/devices doc
 run_dss.py with tb_dss_dc.cir.in and tb_dss_cap.cir.in: Id-Vds, on-resistance over corners and temperature,
 saturation check, drain-node capacitance; four blocks (output / input pad NMOS and PMOS).
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9ZW1p2Q8NXuC4sYjQ" && git push -q origin claude/g1-devices 2>&1 | tail -1
 sed -n 39037,39080p /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; grep -n "cap_nmos_06v0_corner\|cap_pmos_06v0_corner\|cap_nmos_06v0_b_corner\|moscap_corner" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -20
 ```
@@ -1836,7 +1836,7 @@ python3 run_mismatch.py       # item 6
 EOF
 chmod +x run_all.sh; cd /home/user/gf180_cm_ip__single2diff2single && git add testbenches/devices docs/migration/g1-devices && git commit -q -m "g1-devices: items 2, 4, 5, 6 data: model against the manual's spec table, MOS capacitors, ppolyf_u_1k, mismatch recipe
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9ZW1p2Q8NXuC4sYjQ" && git push -q origin claude/g1-devices 2>&1 | tail -1; git log --oneline | head -3
 ```
 
@@ -2047,7 +2047,7 @@ open('SUMMARY.md','w').write(p)
 EOF
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g1-devices testbenches/devices && git commit -q -m "g1-devices: SUMMARY.md, moscap window table, deterministic mismatch seed, run_all.sh
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9ZW1p2Q8NXuC4sYjQ" && git push -q origin claude/g1-devices 2>&1 | tail -1; git status --short | head
 ```
 
@@ -2133,12 +2133,129 @@ grep -n "de3240d" docs/migration/g1-devices/SUMMARY.md | head -3
 
 </details>
 
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ce9eecd5-a402-5496-9aa5-1d4daadcc9f6.jsonl sudelbuecher/chatlog/2026-12-01_sonnet_migration_g1-devices.md "Migration session g1-devices: what the 6 V devices can do between 3.0 and 5.5 V" ce9eecd5-a402-5496-9aa5-1d4daadcc9f6 <model id> 2>&1 | tail -3; ls -la sudelbuecher/chatlog/2026-12-01*; grep -n "2026-11-28_custom_pads" sudelbuecher/chatlog/README.md | head -3
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 44,52p sudelbuecher/chatlog/README.md | cut -c1-200; head -20 sudelbuecher/chatlog/2026-12-01_sonnet_migration_g1-devices.md | cut -c1-200
+```
+
+</details>
+
+Status: chat log exported. I'm adding its README line, then pushing the notes branch and the design branch.
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && printf '\n[2026-12-01_sonnet_migration_g1-devices.md](2026-12-01_sonnet_migration_g1-devices.md)\n: Migration session g1-devices (branch `claude/g1-devices`): what the 6 V devices can do between 3.0 and 5.5 V; model sweeps, foundry limits, `_dss` against plain devices, MOS capacitors, `ppolyf_u_1k`, mismatch recipe. Results: `docs/migration/g1-devices/SUMMARY.md` on that branch, notes `../logs/migration/g1-devices/`.\n' >> sudelbuecher/chatlog/README.md && git add -A sudelbuecher && git commit -q -m "logs/migration/g1-devices : RUNLOG, probes, chat log
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9ZW1p2Q8NXuC4sYjQ" && git fetch -q origin sudel_buecher && git merge --no-edit origin/sudel_buecher 2>&1 | tail -1 && git push -q origin sudel_buecher 2>&1 | tail -2; cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g1-devices && git commit -q -m "g1-devices: SUMMARY.md, manual commit recorded
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9ZW1p2Q8NXuC4sYjQ" && git push -q origin claude/g1-devices 2>&1 | tail -2; git log --oneline -3; git status --short | head -3
+```
+
+</details>
+
+All six items are done and pushed to `claude/g1-devices`. Notes and chat log are on `sudel_buecher`.
+
+I reran all six drivers after the final fixes. Every CSV came out unchanged except the mismatch table (before I fixed the seed) and the capacitor table (my own edit). A second mismatch run then gave identical numbers. The model-versus-manual cross-check only compared at the 10/0.7 and 10/0.55 spec sizes.
+
+Files are in `docs/migration/g1-devices/` (`SUMMARY.md` plus `data/*.csv`) and `testbenches/devices/`. `testbenches/devices/run_all.sh` regenerates every table in about 5 minutes. The summary also lists the open problems.
+
+**Answers to the questions of items 1, 3 and 4**
+- **Item 1 – headroom at 3.0 V (worst case over corners and -40/27/125 °C, L = 1 µm, 1 µA per µm of W).**
+  - NMOS: Vgs 0.61–1.03 V, Vdsat 0.08–0.15 V.
+  - PMOS: |Vgs| 0.91–1.34 V, Vdsat 0.19–0.31 V.
+  - L = 0.7 µm is a poor gain device (NMOS gm/gds 47–71, against 145–182 at L = 1 µm).
+- **Item 1 – circuit consequences.**
+  - A folded cascode with a PMOS input pair works down to 0 V input, but its upper input limit is about 1.35 V in the worst corner.
+  - A cascoded mirror load needs wide-swing biasing. Self-biased leaves only 0.17 V of swing.
+  - A class-AB gate-to-gate stack of one NMOS and one PMOS Vgs is up to 2.4 V at 1 µA/µm. Keep the replica current density at about 1 µA/µm or below.
+- **Item 3 – simulate with the `_dss` models.** Id rises monotonically with Vds in all 900 cases and there is no snapback. The bare device's on-resistance is 3–12 % lower than `_dss`. Its drain capacitance is about 8 times too small unless you set the junction geometry (AD/PD/AS/PS) by hand. A plain device with series resistors and that geometry matches `_dss` to ±4 % in Ron. The 230 Ω·µm figure holds for the NMOS only; the PMOS drain block is 514 Ω·µm. Never use `m` on a `_dss` instance, because the model does not scale its series resistors with `m`.
+- **Item 4 – the ±3 % Miller pair is not reproduced.** A symmetric back-to-back pair swung ±2 V about 0 V varies ±15 % at best (`cap_nmos_06v0_b` and `cap_pmos_06v0_b` pairs) and ±93 % for the plain inversion-mode pairs. ±3 % needs a one-sided DC bias. `cap_nmos_06v0_b` is flat to ±1.8 % once Vgb stays at or above 0.75 V over the swing, which does not fit a ±2 V swing under 3.0 V. A ±1 V swing centred at +1.75 V does fit.
+
+**Other findings**
+- **Mismatch recipe:** put `.param sw_stat_mismatch=1` after the include of `design.ngspice`, because before it the setting is overridden and nothing varies. Call `reset` before each run to redraw, and use `setseed N` for reproducible runs. `m` alone does not reduce mismatch; `m=N par=N` does.
+- **Manual limits:**
+  - Gate oxide is 6.0 V DC (6 V option), with a 10 % supply overshoot allowance.
+  - BVDSS is at least 8.5 V.
+  - 5.5 V is inside the manual's limits; the owner's no-minimum-length rule is stricter.
+  - The models have no oxide breakdown, hot-carrier or aging model, so they never flag an over-voltage.
+- **Resistor limits:** `ppolyf_u_1k` has no voltage coefficient (the foundry spec says -200 ppm/V) and no mismatch term, so Monte Carlo sees identical resistors. A mismatch sigma has to be assumed or obtained from the foundry.
+- **150 kΩ resistor:** four segments of 37.5 kΩ at W = 2 µm need 73.9 µm of body length each. The total ranges from 112 to 193 kΩ over corners and temperature.
+- **Bulk terminals without deep n-well (inferred from the LVS deck):** `cap_nmos_06v0` and `cap_pmos_06v0_b` can only be gate-to-VSS capacitors.
+
+I did not assess reverse conduction of the `_dss` blocks, the area fit of the 150 kΩ unit cell in a pad, or hot-carrier lifetime at 5.5 V.
+
+## Turn 2 — 2026-12-01 16:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+I haven't acted on a message from the coordinator session, and my task is complete without it. The message said the container setup failed (apt 503). It asked me to merge `migration` at d20e6fe and run `bash scripts/env/repair_setup.sh`.
+
+My work used only ngspice, which works, so none of the six items needed KLayout, xschem, Magic or CACE. Running a repair script that changes the container is outside what you asked me to do. If you want it run, tell me and I'll merge `migration` and run it. I haven't replied to the coordinator.
+
+## Turn 3 — 2026-12-04 16:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -3; git fetch -q origin sudel_buecher && git merge --no-edit origin/sudel_buecher 2>&1 | tail -1; grep -n "model" sudelbuecher/chatlog/export_chatlog.py | sed -n 1,20p
+```
+
+</details>
+
 *[Ran a command (in the cloud container).]*
 
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ce9eecd5-a402-5496-9aa5-1d4daadcc9f6.jsonl sudelbuecher/chatlog/2026-12-01_sonnet_migration_g1-devices.md "Migration session g1-devices: what the 6 V devices can do between 3.0 and 5.5 V" ce9eecd5-a402-5496-9aa5-1d4daadcc9f6 claude-sonnet-5-5 2>&1 | tail -3; ls -la sudelbuecher/chatlog/2026-12-01*; grep -n "2026-11-28_custom_pads" sudelbuecher/chatlog/README.md | head -3
+cd /home/user/sudel && out=sudelbuecher/chatlog/2026-12-01_sonnet_migration_g1-devices.md && python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ce9eecd5-a402-5496-9aa5-1d4daadcc9f6.jsonl $out "Migration session g1-devices: what the 6 V devices can do between 3.0 and 5.5 V" ce9eecd5-a402-5496-9aa5-1d4daadcc9f6 "not named" 2>&1 | tail -2
+sed -i 's/Claude (configured model `not named`; the serving model may differ)\./Claude (model not named)./' $out
+sed -i -E 's/Co-Authored-By: Claude [A-Za-z]+ [0-9.]+ <noreply@anthropic.com>/Co-Authored-By: Claude <noreply@anthropic.com>/g; s/claude-(sonnet|opus|fable|haiku)-[0-9a-z.-]+(\[1m\])?/<model id>/g; s/(Sonnet|Opus|Fable|Haiku) ?[0-9]+(\.[0-9]+)?/<model>/g' $out
+sed -i -E 's/[A-Za-z0-9._%+-]+@gmail\.com/<address>/g' $out
+grep -n -i "sonnet\|opus\|fable\|haiku\|gmail\|@.*\.com\|model id\|configured model" $out | cut -c1-160 | head -20; sed -n 8,12p $out | cut -c1-200
 ```
 
 </details>
