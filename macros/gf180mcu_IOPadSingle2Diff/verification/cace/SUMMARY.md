@@ -15,7 +15,7 @@ view) was not run. A probe of its rcx transients was stopped at the owner's inst
 | subset | schematic: `s2d_sys` of `migration`; transients with the charge-form load capacitors (`schq`) | 41 | 233 / **2** / 0 | **Fail:** INL 4.31 mV (limit 2) at S02 ss/ss/-40/3.0; INL 2.12 mV at S04 ss/ff/-40/3.0 |
 | subset | rcx: delivered pad part + delivered `s2d_slot`, R + C; transients with charge-form load capacitors (`rcxq`) | 41 | 228 / **7** / 0 | **Fail:** output CM error 57.5 mV (limit +-30) at S08 sf/ss/-40/5.5, also S09 47.4, S10 37.7, S02 36.1, S06 32.2 mV; INL 4.38 mV at S02, 2.23 mV at S04 |
 | subset, AC only | rcxpadc: C-only pad part (DVSS and VSS apart), R + C `s2d_slot` | 8 | 80 / 0 / 155 | PSRR DVSS at 1 kHz 107.2 dB (limit 60) at S23 ff/ss/-40/5.5 |
-| subset, S27 + S30 | schematic with the PDK capacitor form (evidence for the substitution, `design_tran`) | 2 | not run: S30 aborted, "Timestep too small" at 0.30 ns; S27 see below | - |
+| subset, S27 + S30 | schematic with the PDK capacitor form (evidence for the substitution) | 2 | no result: S30 aborted ("Timestep too small" at 0.30 ns), S27 no end in 30 min (`results/pdk_cap_transients.md`) | - |
 | full grid | - | 0 of 5665 | none | not run (owner, 4 Dec) |
 
 ## The figures, worst case per view
@@ -68,7 +68,7 @@ tracking report: all within limits or reported without one; every number is in `
 The six transient cases use `cap_nmos_06v0` in its charge form (`README.md`, "The load capacitors in the
 transients"); `results/qcap_check.txt`: identical small-signal C at 75 bias / corner points, identical ramp charge.
 With the PDK form, no transient result exists on either view: on rcx it does not finish (16 min), on the schematic
-S30 aborts at 0.30 ns ("Timestep too small", `results/design_tran/`).
+S30 aborts at 0.30 ns ("Timestep too small") and S27 does not end in 30 min (`results/pdk_cap_transients.md`).
 
 ## Open
 

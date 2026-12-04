@@ -47,7 +47,7 @@ Evidence [V]:
   directly, did not finish in 16 min with the PDK form; four such cases in the probe did not either. With the
   charge form it finished in 17 s: enable time 0.976 us, differential output at the end 0.500 V.
 - `run_subset.sh` step 6, S30 on the schematic with the PDK form: "Timestep too small" at t = 0.30 ns ("trouble with
-  node vcm#branch"), transient aborted, no result (`results/design_tran/`). S27 there: `SUMMARY.md`.
+  node vcm#branch"), transient aborted, no result; S27 there: no end within the 30 min limit (`results/pdk_cap_transients.md`).
 - `results/qcap_check.txt` (`scripts/sim_l2/qcap_check.py`): small-signal C of a 10 x 10 um capacitor, PDK form vs
   charge form, at -1 .. 5 V in 0.25 V steps, moscap typical / ss / ff: identical at all 75 points (largest relative
   difference 0). Charge through a 0 -> 3.3 V ramp: 0.575062 / 0.575063 pC (typical), the same to 6 digits at ss and ff.
@@ -126,6 +126,7 @@ The steps of `run_subset.sh`:
 3. rcx, the 35 cases without a transient -> `results/rcx/`;
 4. rcx, charge-form load capacitors, the 6 transients -> `results/rcxq_tran/`;
 5. `rcxpadc` (C-only pad part), the AC cases S16-S23 -> `results/rcxpadc_ac/`;
-6. evidence: schematic with the PDK capacitor form, S27 and S30, at most 30 min -> `results/design_tran/`.
+6. evidence: schematic with the PDK capacitor form, S27 and S30, at most 30 min -> `results/design_tran/` (on 4 Dec it
+   wrote none: S30 aborted, S27 hit the limit; `results/pdk_cap_transients.md`).
 
 `python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/make_qcap_models.py` rewrites the `schq` / `rcxq` models.

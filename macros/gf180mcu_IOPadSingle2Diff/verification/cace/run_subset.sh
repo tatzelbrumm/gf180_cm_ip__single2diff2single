@@ -34,5 +34,6 @@ for s in ${1:-1 2 3 4 5 6}; do
         5) python3 $RD "$D" --model rcxpadc --tag ac -p "${AC[@]}" -j "$J" > /dev/null ;;
         6) timeout 1800 python3 $RD "$D" --model design --tag tran -p tran_params__S27 enable_params__S30 -j "$J" > /dev/null ;;
     esac
-    echo "step $s finished $(date -u +%FT%T), exit $?"
+    rc=$?
+    echo "step $s finished $(date -u +%FT%T), exit $rc"
 done
