@@ -457,3 +457,10 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Run 11 step 3: extract-top rc 0. lvs-top in Tim's fd1c3ba does not run: missing gf180mcu_ocd_io.spice, missing SRAM CDL (scratch workarounds 1, 2: GO), then iovdd pin names and the SecondaryProtection flatten abort. Option A (fork LVS fixes, scratch only) and A+ (plus our pad spice): GO from me; both "netlists do not match", our pads not comparable (custom pad instances broken in Tim's generated padframe.v). Seven Tim defects listed for the owner.
 - Pad DVDD port missing in the chip extraction: checked on my request; four separate Metal5 rails continuous into the neighbours, bond pad nets right. Extraction effect of the flattened custom views, not a layout fault.
 - STATUS 18:00 section written (9ca4f458).
+
+### 2026-12-03 17:20 - 19:50 UTC
+
+- Owner asked what the harness defects are: I checked the run 11 items in Tim's fd1c3ba myself; most are unfinished top-level LVS (scripts unchanged since b8d5ede), not bugs. STATUS reworded (7f5a3c7b). Item 6 verified in parse_config.py:201-242 (custom pad types unhandled, .PAD takes the previous pad's name) (ecfd9fc3).
+- 19:35 h-harness container restarted: run 11 drc-final killed after 2 h. /var/tmp survived. Rerun started 19:43, restart-safe log, due ~00:15.
+- Owner: "I want to see the output of all the runs. It's a mishap if some data got lost already." Inventory: nothing lost. h-harness bundles on sudel_buecher (fork_bundles/, run11_bundles/), checked sha256, pushed by me to the fork as new orphan branches: chipalooza_artifacts_run10 e7c44a4, _run11 782e564, _run7_supplement 54fc6e1, _run8_supplement 00d47d6, _run9 9c20a0b, _testbuilds 191bfc0, _testbuilds_2 52a14d1.
+- Owner: gf180_cm_slot16 write access. add_repo with push; owner chose "main, fast-forward": 0033b25..3c0aabb (handoff package of migration 4a8d07b9, slot_16 md5 e6867f65, two 75 um pads). STATUS 890515d2.
