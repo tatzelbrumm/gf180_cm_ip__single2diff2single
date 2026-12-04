@@ -451,7 +451,7 @@ COVER = '''<section class="cover">
 </table>
 <p class="note"><b>No silicon exists.</b> Every number in this book is a simulation (ngspice, gf180mcuD models
 <code>sm141064.ngspice</code>) or a layout check, on the schematic or the extracted layout as stated per row. The design
-was made with AI assistance (Part I, section 8). Known deviations from the specification and the checks that were not
+was made with AI assistance (Part I, "Slot 16 as delivered", section 3). Known deviations from the specification and the checks that were not
 run are listed in the summary and in Part III; they are not repeated in softer words elsewhere.</p>
 <p style="margin-top:14pt;font-size:8.5pt">The contents list and every cross-reference are clickable. Links into files
 that are not reprinted here (scripts, CSV files, netlists) open the file on GitHub at the commit above.</p>
