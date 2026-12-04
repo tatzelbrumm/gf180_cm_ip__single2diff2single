@@ -1,0 +1,615 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck: round trip on the delivered circuit (task V, row 7; g1-test-decks)
+#--------------------------------------------------------------
+# DUT: the top schematic schematic/xschem/gf180_cm_ip__single2diff2single.sch (slot_16 + the pad parts of
+# gf180mcu_IOPadSingle2Diff and gf180mcu_IOPadDiff2Single), netlisted with the deck's own xschemrc (design_top.txt;
+# the project rc has a UTF-8 byte-order mark that xschem cannot read). Extracted view: models/<name>_rcx.spice.
+# Run: python3 scripts/acceptance/run_deck.py macros/gf180_cm_ip__single2diff2single/verification/cace/gf180_cm_ip__single2diff2single.yaml
+# Testbenches: templates/tb_dc.sch, tb_ac.sch (drawn by gen_templates.py).
+# Default mode: dig_in0..6 = 0, enable = vddio; the slot makes vcm and vref itself (no ideal sources). The source dc
+# is put at the slot's vref and the load returns to the slot's vcm (control block, after an op).
+# Limits: docs/SPEC.md, "Round trip". Not in SPEC, reported without limits: INL, vddd / slot currents, vcm, vref,
+# 1 kHz gain. SPEC's v_ref 0.758 V condition of the 5 V group does not apply: vref is made by the slot.
+# Supplies: vdd (pad ring vdd5v0 = slot vdd_5v0) as SPEC per group; vddio (vddd = vdd_3v3 = enable) 3.3 V.
+# Operating point: KLU, rshunt 1e12, a nodeset of the loop's top-level nets, ngspice's transient-op fallback off
+# (optran 0 1 1). Each run writes OPok: 1 working op, -1 the slot reference's zero-current state, -2 the analysis
+# itself (sweep or the ac's own op) ran in that state, 0 no op (results 9.99e9, bandwidth 0); a failed measure also gives 9.99e9 (bandwidth 0).
+# DC sweeps run outward from the op at vref (continuation). worst_cases.py splits the results by OPok.
+# Corners: corner_mos x corner_r x temp, joint. corner_cap, corner_dio, corner_bjt typical. The PDK's MOS corners
+# (sm141064.ngspice) vary only the 3.3 V FETs: its ff / ss / sf / fs sections load nfet_06v0_t / pfet_06v0_t.
+
+name: gf180_cm_ip__single2diff2single
+description: 'Round trip on the delivered circuit: s16_an_0 -> input pad -> slot_16 -> output pad -> s16_an_1'
+PDK: gf180mcuD
+cace_format: 5.2
+authorship:
+  designer: Christoph Maier
+  creation_date: December 4, 2026
+  license: Apache-2.0
+paths:
+  root: ../../../..
+  schematic: schematic/xschem
+  netlist: netlist
+  templates: macros/gf180_cm_ip__single2diff2single/verification/cace/templates
+  documentation: macros/gf180_cm_ip__single2diff2single/verification/cace/_docs
+  runs: macros/gf180_cm_ip__single2diff2single/verification/cace/runs
+pins:
+  vdd5v0:
+    description: Pad ring 5 V supply (DVDD of both pads)
+    type: power
+    direction: inout
+  vss5v0:
+    description: vss5v0
+    type: ground
+    direction: inout
+  vddd:
+    description: Pads' 3.3 V supply (VDD of both pads)
+    type: power
+    direction: inout
+  vss3v3:
+    description: vss3v3
+    type: ground
+    direction: inout
+  vdd_3v3:
+    description: Slot 3.3 V supply
+    type: power
+    direction: inout
+  vss_3v3:
+    description: vss_3v3
+    type: ground
+    direction: inout
+  vdd_5v0:
+    description: Slot 5 V supply
+    type: power
+    direction: inout
+  vss_5v0:
+    description: vss_5v0
+    type: ground
+    direction: inout
+  enable:
+    description: Slot enable
+    type: digital
+    direction: input
+  dig_in0:
+    description: dig_in0
+    type: digital
+    direction: input
+  dig_in1:
+    description: dig_in1
+    type: digital
+    direction: input
+  dig_in2:
+    description: dig_in2
+    type: digital
+    direction: input
+  dig_in3:
+    description: dig_in3
+    type: digital
+    direction: input
+  dig_in4:
+    description: dig_in4
+    type: digital
+    direction: input
+  dig_in5:
+    description: dig_in5
+    type: digital
+    direction: input
+  dig_in6:
+    description: dig_in6
+    type: digital
+    direction: input
+  analog_bus0:
+    description: analog_bus0
+    type: signal
+    direction: input
+  analog_bus1:
+    description: analog_bus1
+    type: signal
+    direction: input
+  analog_bus2:
+    description: analog_bus2
+    type: signal
+    direction: input
+  analog_bus3:
+    description: analog_bus3
+    type: signal
+    direction: input
+  s16_an_0:
+    description: 'Analog pin 0: input pad (single-ended in)'
+    type: signal
+    direction: input
+  s16_an_1:
+    description: 'Analog pin 1: output pad (single-ended out)'
+    type: signal
+    direction: output
+  dig_out0:
+    description: dig_out0
+    type: digital
+    direction: output
+  dig_out1:
+    description: dig_out1
+    type: digital
+    direction: output
+  dig_out2:
+    description: dig_out2
+    type: digital
+    direction: output
+  dig_out3:
+    description: dig_out3
+    type: digital
+    direction: output
+  dig_out4:
+    description: dig_out4
+    type: digital
+    direction: output
+  dig_out5:
+    description: dig_out5
+    type: digital
+    direction: output
+  dig_out6:
+    description: dig_out6
+    type: digital
+    direction: output
+  dig_out7:
+    description: dig_out7
+    type: digital
+    direction: output
+  dig_out8:
+    description: dig_out8
+    type: digital
+    direction: output
+  dig_out9:
+    description: dig_out9
+    type: digital
+    direction: output
+  dig_out10:
+    description: dig_out10
+    type: digital
+    direction: output
+  dig_out11:
+    description: dig_out11
+    type: digital
+    direction: output
+default_conditions:
+  vdd:
+    description: Pad ring vdd5v0 and slot vdd_5v0
+    display: vdd
+    unit: V
+    typical: 3.3
+  vddio:
+    description: Pads' vddd and slot vdd_3v3
+    display: vddio
+    unit: V
+    typical: 3.3
+  ven:
+    description: enable level
+    display: en
+    unit: V
+    typical: 3.3
+  win_hi:
+    description: Top of the pad_in sweep (window 0 ... win_hi)
+    display: Win hi
+    unit: V
+    typical: 1.0
+  umax:
+    description: 'INL range: u = pad_in - vref within +-umax'
+    display: umax
+    unit: V
+    typical: 0.35
+  vin0:
+    description: pad_in dc before the op (moved to the slot's vref)
+    display: Vin
+    unit: V
+    typical: 0.5
+  rsrc:
+    description: Source resistance
+    display: Rsrc
+    unit: Ω
+    typical: 50
+  rload:
+    description: Load at pad_out to vcm
+    display: Rload
+    unit: Ω
+    typical: 1000000000.0
+  cload:
+    description: Load capacitance at pad_out
+    display: Cload
+    unit: F
+    typical: 1.0e-12
+  corner_mos:
+    description: MOS corner
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner
+    display: Corner R
+    typical: typical
+  corner_cap:
+    description: MOS capacitor corner
+    display: Corner C
+    typical: typical
+  corner_dio:
+    description: Diode corner
+    display: Corner D
+    typical: typical
+  corner_bjt:
+    description: Bipolar corner
+    display: Corner BJT
+    typical: typical
+  temp:
+    description: Temperature
+    display: Temperature
+    unit: °C
+    typical: 27
+  mismatch:
+    description: Local mismatch on
+    display: Mismatch
+    typical: 0
+parameters:
+  dc_3v3_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain
+        description: d(pad_out)/d(pad_in) at u = +-0.1 V, u = pad_in - vref (SPEC)
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      Offset:
+        display: Round-trip offset at pad_in = vref
+        description: err at u = 0, err = pad_out - (vcm + u) (SPEC)
+        unit: mV
+        minimum:
+          value: -6
+        typical:
+          value: any
+        maximum:
+          value: 6
+      Err_max:
+        display: Round-trip error max over the window
+        description: max |err| over pad_in 0 ... win_hi (SPEC)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      INL:
+        display: Round-trip INL over u = +-0.35 V (no SPEC limit)
+        description: max |pad_out - p0 - Gain u| / Gain over |u| <= umax, referred to the input; the input pad's definition
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iring:
+        display: Ring current vdd5v0, both pads
+        description: at u = 0 (SPEC)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 535
+      Ivddd:
+        display: Pads' 3.3 V current vddd (no SPEC limit)
+        description: at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Islot5:
+        display: Slot 5 V current vdd_5v0 (no SPEC limit)
+        description: at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Islot3:
+        display: Slot 3.3 V current vdd_3v3 (no SPEC limit)
+        description: at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: vcm made by the slot (no limit here)
+        description: s16_an_0_vcm at u = 0
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: vref made by the slot (no limit here)
+        description: s16_an_0_vref at u = 0
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      OPok:
+        display: Operating point (1 working, -1 zero-current state, -2 working op but the analysis left it, 0 none; no limit)
+        description: 'from the first op: vref > 0.2 V working, else the reference''s zero-current state; 0 = ngspice found
+          no op (all results -1)'
+        minimum: &id001
+          value: any
+        typical: &id002
+          value: any
+        maximum: &id003
+          value: any
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables: &id004
+        - Gain_rt
+        - Offset
+        - Err_max
+        - INL
+        - Iring
+        - Ivddd
+        - Islot5
+        - Islot3
+        - Vcm
+        - Vref
+        - OPok
+    conditions:
+      corner_mos:
+        enumerate:
+        - typical
+        - ff
+        - ss
+        - sf
+        - fs
+      corner_r:
+        enumerate:
+        - typical
+        - ff
+        - ss
+      temp:
+        enumerate:
+        - -40
+        - 27
+        - 125
+      vdd:
+        enumerate:
+        - 3.0
+        - 3.3
+  dc_5v0_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain
+        description: d(pad_out)/d(pad_in) at u = +-0.1 V, u = pad_in - vref (SPEC)
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      Offset:
+        display: Round-trip offset at pad_in = vref
+        description: err at u = 0, err = pad_out - (vcm + u) (SPEC)
+        unit: mV
+        minimum:
+          value: -6
+        typical:
+          value: any
+        maximum:
+          value: 6
+      Err_max:
+        display: Round-trip error max over the window (window PROPOSED x 5.0/3.3)
+        description: max |err| over pad_in 0 ... win_hi (SPEC)
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      INL:
+        display: Round-trip INL over u = +-0.35 V (no SPEC limit)
+        description: max |pad_out - p0 - Gain u| / Gain over |u| <= umax, referred to the input; the input pad's definition
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iring:
+        display: Ring current vdd5v0, both pads (PROPOSED x 5.0/3.3)
+        description: at u = 0 (SPEC)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 811
+      Ivddd:
+        display: Pads' 3.3 V current vddd (no SPEC limit)
+        description: at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Islot5:
+        display: Slot 5 V current vdd_5v0 (no SPEC limit)
+        description: at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Islot3:
+        display: Slot 3.3 V current vdd_3v3 (no SPEC limit)
+        description: at u = 0
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: vcm made by the slot (no limit here)
+        description: s16_an_0_vcm at u = 0
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: vref made by the slot (no limit here)
+        description: s16_an_0_vref at u = 0
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      OPok:
+        display: Operating point (1 working, -1 zero-current state, -2 working op but the analysis left it, 0 none; no limit)
+        description: 'from the first op: vref > 0.2 V working, else the reference''s zero-current state; 0 = ngspice found
+          no op (all results -1)'
+        minimum: *id001
+        typical: *id002
+        maximum: *id003
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables: *id004
+    conditions:
+      corner_mos:
+        enumerate:
+        - typical
+        - ff
+        - ss
+        - sf
+        - fs
+      corner_r:
+        enumerate:
+        - typical
+        - ff
+        - ss
+      temp:
+        enumerate:
+        - -40
+        - 27
+        - 125
+      vdd:
+        enumerate:
+        - 5.0
+        - 5.5
+      win_hi:
+        typical: 1.515
+  ac_params:
+    spec:
+      Acl_dB:
+        display: Round-trip gain at 1 kHz (no limit)
+        description: ''
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 0
+        maximum:
+          value: any
+      f3dB:
+        display: Round-trip bandwidth
+        description: 'derived: two first-order 1 MHz stages (SPEC)'
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Peak_dB:
+        display: Round-trip peaking
+        description: output pad limit (SPEC)
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1
+      OPok:
+        display: Operating point (1 working, -1 zero-current state, -2 working op but the analysis left it, 0 none; no limit)
+        description: 'from the first op: vref > 0.2 V working, else the reference''s zero-current state; 0 = ngspice found
+          no op (all results -1)'
+        minimum: *id001
+        typical: *id002
+        maximum: *id003
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Acl_dB
+        - f3dB
+        - Peak_dB
+        - OPok
+    conditions:
+      corner_mos:
+        enumerate:
+        - typical
+        - ff
+        - ss
+        - sf
+        - fs
+      corner_r:
+        enumerate:
+        - typical
+        - ff
+        - ss
+      temp:
+        enumerate:
+        - -40
+        - 27
+        - 125
+      vdd:
+        enumerate:
+        - 3.0
+        - 3.3
+        - 5.0
+        - 5.5
+      rload:
+        typical: 1000
+      cload:
+        typical: 1.0e-10

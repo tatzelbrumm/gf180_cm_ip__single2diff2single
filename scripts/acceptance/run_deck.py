@@ -55,15 +55,18 @@ def expand(path):
     return "".join(out)
 
 
-def design_netlist(ds, deckdir, work, top, name):
-    """Netlist <schematic>/<top>.sch as CACE does and rename its subckt to the deck name. Returns the file."""
+def design_netlist(ds, deckdir, work, top, name, rcfile=None):
+    """Netlist <schematic>/<top>.sch as CACE does and rename its subckt to the deck name. Returns the file.
+    rcfile: an xschemrc to use instead of <schematic>/xschemrc (design_top.txt token rcfile=<path next to the deck>)."""
     root = os.path.normpath(os.path.join(deckdir, ds["paths"].get("root", ".")))
     sdir = os.path.join(root, ds["paths"]["schematic"])
     out = os.path.join(work, "design_top")
     os.makedirs(out)
     cmd = ["xschem", "-n", "-s", "-r", "-x", "-q", "--tcl", "set top_is_subckt 1", "-o", out, "-N", top + ".spice",
            top + ".sch"]
-    if not os.path.isfile(os.path.join(sdir, "xschemrc")):
+    if rcfile:
+        cmd[1:1] = ["--rcfile", rcfile]
+    elif not os.path.isfile(os.path.join(sdir, "xschemrc")):
         sys.exit(f"no xschemrc in {sdir}")
     p = subprocess.run(cmd, cwd=sdir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     src = os.path.join(out, top + ".spice")
@@ -75,12 +78,14 @@ def design_netlist(ds, deckdir, work, top, name):
     if "IS MISSING" in txt:
         sys.exit(f"{top}.sch: a symbol IS MISSING in the netlist {src}")
     # rename on netlist lines only (the '** sch_path:' comments hold the macro folder of the same name)
-    txt = "".join(l if l.startswith("*") else re.sub(rf"\b{re.escape(name)}\b", name + "__part", l)
-                  for l in txt.splitlines(keepends=True))
-    txt = re.sub(rf"^\.subckt {re.escape(top)} ", f".subckt {name} ", txt, flags=re.M)
-    m = re.search(rf"^\.subckt {re.escape(name)} (.*)$", txt, flags=re.M)
-    if not m or m.group(1).split() != list(ds["pins"]):
-        sys.exit(f"{top}: pins {m.group(1).split() if m else None} differ from the deck's {list(ds['pins'])}")
+    if top != name:
+      txt = "".join(l if l.startswith("*") else re.sub(rf"\b{re.escape(name)}\b", name + "__part", l)
+                    for l in txt.splitlines(keepends=True))
+      txt = re.sub(rf"^\.subckt {re.escape(top)} ", f".subckt {name} ", txt, flags=re.M)
+    m = re.search(rf"^\.subckt {re.escape(name)} (.*(?:\n\+.*)*)", txt, flags=re.M)
+    pins = m.group(1).replace("\n+", " ").split() if m else None
+    if pins != list(ds["pins"]):
+        sys.exit(f"{top}: pins {pins} differ from the deck's {list(ds['pins'])}")
     dst = os.path.join(out, name + ".spice")
     open(dst, "w").write(f"* DUT = schematic {top}.sch, subckt renamed to {name} by run_deck.py\n" + txt)
     return dst
@@ -157,6 +162,9 @@ def main():
     ap.add_argument("--tag", default=None, help="suffix for the results folder")
     ap.add_argument("--design-top", default=None, help="with --model design: netlist this cell's schematic as the DUT "
                     "(default: the name in design_top.txt next to the deck, else the deck name)")
+    ap.add_argument("--sim-timeout", type=int, default=None, help="seconds: every ngspice run CACE starts is killed "
+                    "after this (a wrapper put first on PATH); a killed run writes no data and counts as not run. "
+                    "Default: none, or the number in sim_timeout.txt next to the deck")
     ap.add_argument("--plot", action="store_true", help="let CACE plot (its plotting crashes in CACE 2.11 on some decks)")
     a = ap.parse_args()
 
@@ -172,16 +180,22 @@ def main():
 
     run_yaml = deck
     top = None
+    rcfile = None
     if a.model == "design":
         top = a.design_top
         dt = os.path.join(deckdir, "design_top.txt")
         if top is None and os.path.isfile(dt):
-            top = open(dt).read().split()[0]
-        if top == name:
+            # design_top.txt: <cell> [rcfile=<xschemrc, relative to the deck folder>]
+            tok = open(dt).read().split()
+            top = tok[0]
+            for t in tok[1:]:
+                if t.startswith("rcfile="):
+                    rcfile = os.path.join(deckdir, t.split("=", 1)[1])
+        if top == name and not rcfile:
             top = None
     if a.model != "design" or top:
         if top:
-            model = design_netlist(ds, deckdir, work, top, name)
+            model = design_netlist(ds, deckdir, work, top, name, rcfile)
         else:
             model = os.path.join(deckdir, "models", f"{name}_{a.model}.spice")
         if not os.path.isfile(model):
@@ -192,7 +206,13 @@ def main():
         # from the deck's pin list (no .sch there, so CACE falls back to the netlist below)
         sdir = os.path.join(work, "no_schematic")
         os.makedirs(sdir)
-        with open(os.path.join(sdir, name + ".sym"), "w") as f:
+        root = os.path.normpath(os.path.join(deckdir, ds["paths"].get("root", ".")))
+        realsym = os.path.join(root, ds["paths"]["schematic"], name + ".sym")
+        if top == name and os.path.isfile(realsym):
+            # the DUT is the deck's own cell: its real symbol, so that sheets drawn with it keep their connections
+            shutil.copy(realsym, sdir)
+        else:
+          with open(os.path.join(sdir, name + ".sym"), "w") as f:
             f.write("v {xschem version=3.4.5 file_version=1.2}\n")
             f.write('K {type=subcircuit format="@name @pinlist @symname" template="name=x1"}\n')
             f.write("L 4 -40 -20 40 -20 {}\nL 4 40 -20 40 20 {}\nL 4 40 20 -40 20 {}\nL 4 -40 20 -40 -20 {}\n")
@@ -249,6 +269,23 @@ def main():
             os.remove(rf)
         os.symlink("/dev/null", rf)
     env = dict(os.environ)
+    st = a.sim_timeout
+    stf = os.path.join(deckdir, "sim_timeout.txt")
+    if st is None and os.path.isfile(stf):
+        st = int(open(stf).read().split()[0])
+    if st:
+        real = shutil.which("ngspice")
+        wb = os.path.join(work, "bin")
+        os.makedirs(wb, exist_ok=True)
+        with open(os.path.join(wb, "ngspice"), "w") as f:
+            # CACE 2.11 marks a whole parameter "Error" when any ngspice run exits non-zero, even if that run wrote its
+            # data line; ngspice exits 1 after any failed command (one failed meas). A deck that writes a placeholder
+            # for every failed measure therefore runs with the exit code of a finished ngspice set to 0; a killed run
+            # keeps 124 and writes no data.
+            f.write(f"#!/bin/sh\n# run_deck.py --sim-timeout: a run that has not finished after {st} s is killed\n"
+                    f"timeout {st} {real} \"$@\"\nrc=$?\n[ $rc -eq 124 ] && exit 124\nexit 0\n")
+        os.chmod(os.path.join(wb, "ngspice"), 0o755)
+        env["PATH"] = wb + os.pathsep + env["PATH"]
     env["PYTHONPATH"] = os.path.join(HERE, "tkstub") + os.pathsep + env.get("PYTHONPATH", "")
     env.setdefault("USER", "root")
     print("+", " ".join(cmd), flush=True)
@@ -267,8 +304,12 @@ def main():
         f.write(f"python3 scripts/acceptance/run_deck.py {rel_deck} --model {a.model}"
                 + (f" --design-top {a.design_top}" if a.design_top else "")
                 + (f" --tag {a.tag}" if a.tag else "")
+                + (f" --sim-timeout {a.sim_timeout}" if a.sim_timeout else "")
                 + (" -p " + " ".join(a.parameter) if a.parameter else "") + "\n")
         f.write(f"started {t0.isoformat(timespec='seconds')}, CACE exit code {p.returncode}\n")
+        if st:
+            f.write(f"every ngspice run limited to {st} s (killed runs write no data: not run); the exit code of a "
+                    "finished ngspice run is passed to CACE as 0 (each run is judged by its data line)\n")
         if top:
             f.write(f"DUT: schematic {top}.sch (netlist renamed to {name}), see run_deck.py --design-top\n")
     if not summaries:
