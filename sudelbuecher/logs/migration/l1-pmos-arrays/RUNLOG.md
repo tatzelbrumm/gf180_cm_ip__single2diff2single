@@ -110,3 +110,7 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   ended 2026-12-01 19:08. Header names no model; model identifiers in the text redacted (commit trailers, the
   earlier export commands); no personal address in it (checked); internal reasoning not exported. README entry
   updated.
+- 16:12 Coordinator, owner's correction: leave the owner's e-mail address in, do not redact it. Nothing to undo: the
+  export redacted model identifiers only. The address is not in the displayed conversation of this session; in the
+  raw transcript it occurs only in two automatic session-context records (2026-12-01, 2026-12-03), which
+  `export_chatlog.py` does not export for any session. No re-export needed; the exported file stands as pushed.
