@@ -60,8 +60,8 @@ case: `results/subset_report.md`. Summary in the data sheet (Part 0), section "I
 - Output common-mode error with the whole delivered `slot_16` extracted: 41.5 to 89.0 mV in all 10 DC cases (limit
   ±30 mV; worst ff / typical / −40 °C / 5.5 V; typical 3.3 V 53.3 mV): known deviation (owner 4 Dec ~18:20 UTC, "accept for now"); fix planned:
   wider `vdd_5v0` routing. Cause: `vdd_5v0` IR drop, about half in `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads'
-  sources 5.8 mV below DVDD) and half on the slot-level path. Source: `claude/l2-input-pad`
-  @ `84b31bf3`, `SUMMARY.md` follow-up section.
+  sources 5.8 mV below DVDD) and half on the slot-level path. Source: `SUMMARY.md` sections
+  "Follow-up" and "What-if", `results/rcx16_dc/`.
 - With the slot's own reference current, INL at ss / −40 °C / 3.0 V is 1.90 mV (ss resistor) and 0.98 mV (ff resistor).
 - Settling 438 ns, enable 1.27 µs, bandwidth ≥ 1.67 MHz, phase margin ≥ 87.5° (rcx): pass.
 - PSRR DVSS at 1 kHz 107.2 dB, valid on the extraction that keeps the pad part's DVSS and VSS apart.
