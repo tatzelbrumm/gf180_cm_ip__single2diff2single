@@ -73,6 +73,12 @@ These are properties of the circuits; a layout primitive does not change them ex
 
 ## Open problems
 
+- **Owner's bottom-up layout review (2026-12-04), procedure:** the owner reviews the layout elements bottom-up,
+  the l1 primitives first. This session makes the changes the owner asks for in that review and records them
+  (generators, cells, checks, PRIMITIVES.md, this file, the running log), but does **not** tell the l2 sessions to
+  act on them (no takeover, no block re-layout) before the owner has finished the primitives review. Changes so far
+  in this review: `l2s_su_bg` (6a3a2a6d).
+
 - **Done (was unfinished 2026-12-02, on hold):** the abutted-gate s16_bg cells. With the repartition the s16_bg
   cells are `pmos_bg_mirror` (PA / PB, `rot_mirror`) and `pmos_bg_cascodes` (PBC / PAC, `gate_stack`), built and
   checked; `mirror_array(..., abut=True)` stays in `pmos_slot.py` unused.
