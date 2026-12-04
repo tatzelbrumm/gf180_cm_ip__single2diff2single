@@ -18,6 +18,7 @@ P = os.path.join(R, "scripts", "primitives")
 sys.path.insert(0, P); sys.path.insert(0, os.path.join(P, "nmos"))
 OUT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "layout", "klayout", "prims")
 import pmos_slot
+from gdsio import write_gds  # deterministic GDS (no timestamps): a rebuild gives the committed bytes
 from pmos_arrays import write_netlists
 from mos_array import ArraySpec, Segment, MosArray
 from passives import moscap, rpair
@@ -26,7 +27,7 @@ from passives import moscap, rpair
 def pmos(kind, fn, args, name):
     ly, top, info, ports = fn(args, cell_name=name) if kind != "switch" else fn(args, bulk="vdd", cell_name=name)
     base = os.path.join(OUT, name)
-    ly.write(base + ".gds"); write_netlists(info, ports, base)
+    write_gds(ly, base + ".gds"); write_netlists(info, ports, base)
     json.dump(info, open(base + ".json", "w"), indent=1)
     print(f"{name}: {info['size'][0]} x {info['size'][1]} um")
 
@@ -34,7 +35,7 @@ def pmos(kind, fn, args, name):
 def nmos(spec):
     arr = MosArray(spec)
     base = os.path.join(OUT, spec.name)
-    arr.ly.write(base + ".gds")
+    write_gds(arr.ly, base + ".gds")
     open(base + ".spice", "w").write(f"* {spec.name}: reference netlist (PDK subcircuit calls, Magic/netgen)\n" + arr.spice("X"))
     json.dump(arr.info, open(base + ".json", "w"), indent=1, default=str)
     print(f"{spec.name}: {arr.info['width']:.2f} x {arr.info['height']:.2f} um")
@@ -83,7 +84,7 @@ def wide_extras():
     ly, top, info, ports = pmos_slot.tail_row([("PABN", 10.0, "vabn"), ("PCN2", 2.0, "vcn2")], l=4.0, nf=4,
                                               gate="vbp", src="vdd", cell_name="d2s_ptails2")
     base = os.path.join(OUT, "d2s_ptails2")
-    ly.write(base + ".gds"); write_netlists(info, ports, base); json.dump(info, open(base + ".json", "w"), indent=1)
+    write_gds(ly, base + ".gds"); write_netlists(info, ports, base); json.dump(info, open(base + ".json", "w"), indent=1)
     print(f"d2s_ptails2: {info['size'][0]} x {info['size'][1]} um")
     nmos(ArraySpec(name="d2s_nsb", rows=[[Segment(["vss", "b"], ["en_b"], w=2.0, l=0.7)]],
                    w=2.0, l=0.7, polarity="n", ring_net="vss"))

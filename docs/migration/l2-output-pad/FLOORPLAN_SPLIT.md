@@ -13,7 +13,9 @@
 - `d2s_slot`, 155 x 135 um, for slot (4.2, 2): `macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz`.
 
 Results: section 3. The pad part carries XPS 40u / 0.7u nf 5, the sheet accepted on `migration` (a315b53d); all
-checks of section 3 are rerun on it (16:10 UTC): unchanged except LU.4 of the pad part, 3.68 um (was 2.10 um at 8 um). Cut G7 is kept as a configuration only (`SPLIT_CUT=g7` in the scripts); its pad part is not
+checks of section 3 are rerun on it (16:10 UTC): unchanged except LU.4 of the pad part, 3.68 um (was 2.10 um at 8 um).
+
+Cut G7 is kept as a configuration only (`SPLIT_CUT=g7` in the scripts); its pad part is not
 built or pushed.
 
 | What | Command | Output |
@@ -24,8 +26,10 @@ built or pushed.
 | all checks, both parts | `L2SLOT=<checkout of claude/l2-slot> bash scripts/l2_output_pad/check_split.sh [--no-build]` | `verification/split/{pad,slot,sys}/` |
 
 All commands run from the repository root and need `export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD`.
-`check_split.sh` without `--no-build` rebuilds the cells and both parts first. Both builds are deterministic (rebuilt
-and compared by XOR: no difference).
+`check_split.sh` without `--no-build` rebuilds the cells and both parts first. **The rebuilds are byte-identical** to the
+committed files (since 3 Dec about 16:30): GDS is written by `scripts/l2_output_pad/gdsio.py` without the write date in
+BGNLIB / BGNSTR and gzipped with mtime 0 and no file name. Before that, a rebuild differed only in those timestamps;
+the geometry was the same (XOR and labels: no difference, layouts and the ten split cells).
 
 ## 1. Pad part on the standard 75 um `gf180_cm_io__asig_out`
 
