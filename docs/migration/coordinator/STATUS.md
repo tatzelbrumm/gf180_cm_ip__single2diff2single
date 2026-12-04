@@ -509,3 +509,15 @@ with each accepted documentation build; `main` stays the package only.
 (slot enabled, bandgap selected, ff 125 C, vdd_3v3 3.6 V > vdd_5v0 3.0 V), not the disabled slot as the 2 Dec row and
 later texts said (found by g2-slot, row 6; checked in `en_ctrl/templates/src/tb_dc.tb`). The limit itself is unchanged.
 Whole slot, disabled, same corner: 66 nA (g2-slot e37ccae3).
+
+**4 Dec 18:05 UTC, task V rows:**
+
+| Row | Gap | State |
+| --- | --- | --- |
+| 1-2 | input pad extracted, settling / enable | accepted (eec6e79d); output CM error on the whole-slot extraction 41.5-89 mV against +-30 mV, owner's decision pending; follow-ups 696af646 / 84b31bf3 / d4c9313f not yet merged |
+| 3 | output pad delivered circuit | accepted (3c8f6457) |
+| 4-5 | LU.7, extracted slot_16 | accepted (5116ec1a, 799ce305) |
+| 6 | slot references and currents | accepted (30d66df9) |
+| 7 | round trip | running (g1-test-decks) |
+| 8 | ESD of the delivered pads | accepted (a92a9cc5, merge 8ea78513): HBM typical within ratings; worst clamp corner 6.0-6.7 V oxide (fail against 6 V DC); CDM finding 11.8 V on the input pair, output pad CDM not shown |
+| 9 | harness run, top-level LVS | region LVS PASS; run 12 report pending (h-harness) |
