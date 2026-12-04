@@ -249,6 +249,18 @@ The bandgap core runs whenever the slot is enabled, because vcm = I_BG × R [P1]
 | Ring unpowered, pad driven through 1 kΩ | pad clamps at ≤ 0.76 V, up to 4.7 mA | OL §3 |
 | Output pad disabled, 5.5 V ring, pad pulled past a rail through 1 kΩ | **6.07 / 6.15 V** across the pad library's output devices (above the 6.0 V gate-node rating) | OL §3 |
 
+## Layout
+
+![slot_16 layout, 1274.27 × 412.71 µm, from the delivered GDS](pix/layout/slot_16.png)
+
+*`slot_16` from `handoff/gf180_cm_slot16/final/gds/slot_16.gds` (Nwell, COMP, Poly2, Metal1 to Metal5 shown; rendered
+by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two pads; the east part is empty.*
+
+| | |
+|---|---|
+| ![input pad part layout](pix/layout/gf180mcu_IOPadSingle2Diff.png) | ![output pad part layout](pix/layout/gf180mcu_IOPadDiff2Single.png) |
+| Input pad part, 75 × 350 µm (bounding box 75.32 µm wide). | Output pad part, 75 × 350 µm (bounding box 75.32 µm wide). |
+
 ## Verification
 
 ### The three first criteria
