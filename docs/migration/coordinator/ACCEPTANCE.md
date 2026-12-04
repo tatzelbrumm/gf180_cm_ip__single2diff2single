@@ -1354,3 +1354,9 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   pads cannot be compared at chip level without fixes in Tim's flow: parse_config.py custom-pad signals and power
   names, a slot wrapper / abstract that exports the 14 core-edge nets, LVS reading the custom pads' spice.
 - Open: drc-final via4 and the density / FEOL decks (expected 19:00-19:30 UTC).
+
+## d-docs bffc07e3 (text 3321de21): harness run 12, row 9 in part (accepted 4 Dec 18:25 UTC)
+
+- Harness run 12 and the chip-level LVS limits in the data sheet (14 pages), data book (81) and digests (2 / 3 / 4).
+- Rebuild from a clean detached worktree: 0 problems; `pdftotext` identical except the commit reference and one blank
+  line in the data book.
