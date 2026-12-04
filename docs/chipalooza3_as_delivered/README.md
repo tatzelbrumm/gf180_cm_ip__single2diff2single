@@ -1,0 +1,90 @@
+<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->
+# Slot 16 of Chipalooza #3 as delivered: documentation
+
+Slot 16 of Chipalooza #3 (GlobalFoundries GF180MCU, PDK variant gf180mcuD): an input pad that turns a single-ended
+pad voltage into a differential pair (gain 2), an output pad that turns a differential pair back into a pad voltage
+(gain ½), and in the slot the references, replica bias, amplifier blocks and control that serve them. Delivered on
+2026-12-04 as `final/gds/slot_16.gds` (top cell `slot_16`) and `pads/` in `tatzelbrumm/gf180_cm_slot16`.
+
+**No silicon exists.** Every number is a simulation or a layout check, with its source file.
+
+## Key numbers
+
+| Quantity | Value | Conditions, view |
+|---|---|---|
+| Input pad gain | 1.9977 to 1.9995 | joint corners, 3.0 to 5.5 V, extracted |
+| Input pad window (INL ≤ 2 mV) | vref ± 0.35 V; INL up to 4.31 mV at 3.0 V, −40 °C, ss (known deviation) | schematic |
+| Input pad bandwidth | 1.67 to 2.60 MHz | joint corners, extracted |
+| Output pad gain | 0.4951 to 0.5000 | joint corners, schematic |
+| Output pad bandwidth, 1 kΩ ∥ 100 pF | 1.49 to 2.52 MHz, phase margin ≥ 70.4° | joint corners, schematic |
+| Output pad offset, mismatch | −24.2 / +21.2 mV in 30 draws (limit ±20 mV, known deviation) | schematic |
+| References | Oguey-Aebischer 4.10 to 6.04 µA, bandgap 3.89 to 7.17 µA | 5 MOS corners (resistor corner tied), 3 temperatures, 3.0 to 5.5 V, schematic |
+| vcm / vref | 1.088 to 1.149 V / 0.469 to 0.806 V | same corners, schematic |
+| Slot current, enabled | 184.1 µA (`vdd_5v0`), 1.26 µA (`vdd_3v3`) | typical, 27 °C, 3.3 V only |
+| Pad ring current, output pad | 287 to 363 µA | joint corners, 3.0 to 5.5 V, schematic |
+| Layout checks of `slot_16` | KLayout DRC 0, LVS match (41 ports), Magic DRC 0, netgen match | delivered GDS |
+
+## Files of this document set
+
+| File | What |
+|---|---|
+| `DIGEST.md` | the data sheet: conventional form, every row with its source |
+| `README.md` | this file: key numbers, what is delivered, what was not done |
+| `HOW_IT_WORKS.md` | the circuits and the control |
+| `datasheets/` | one data sheet per block, with the full deck tables (`datasheets/tools/cace_tables.py`) |
+| `ACHIEVED_VS_LIMITS.md` | every limit of `docs/SPEC.md` against the result |
+| `TEST_PLAN.md` | bring-up and measurement on silicon |
+| `pix/` | figures and the scripts that make them |
+| `book/build_book.py` | the build script |
+| `pdf/` | the two PDFs (below) |
+
+**Build.** From the repository root, with pandoc 3.1.3 and WeasyPrint (`pip install weasyprint`; tested with 70.0):
+
+```
+python3 docs/chipalooza3_as_delivered/pix/make_block_diagram.py   # figures (layout renders also need KLayout and the PDK:
+python3 docs/chipalooza3_as_delivered/pix/make_layout_png.py      #  PDK_ROOT=/foss/pdks)
+python3 docs/chipalooza3_as_delivered/pix/make_plots.py           # typical curves (matplotlib)
+python3 docs/chipalooza3_as_delivered/book/build_book.py          # both PDFs from HEAD
+```
+
+`build_book.py` makes exactly two files: `pdf/slot16_datasheet.pdf` (from `DIGEST.md`) and
+`pdf/slot16_databook.pdf` (the data sheet as Part 0, then every file of this folder, then the appendices). Both name
+the source commit on every page; both come from the same commit and the same Markdown, so they cannot disagree.
+It also writes `book/build_report.txt` (link and table checks) and the intermediate `book/_build/` (not committed).
+No other copies or older versions of the PDFs are kept.
+
+## 1. What is delivered
+
+| File (in `tatzelbrumm/gf180_cm_slot16`) | Content | Made from |
+|---|---|---|
+| `final/gds/slot_16.gds` | slot layout, top cell `slot_16`, 1274.27 × 412.71 µm, md5 `05e0f3ab` | byte copy of `macros/slot_16/layout/slot_16.gds` |
+| `pads/gf180mcu_IOPadSingle2Diff/` | input pad part: GDS (gz), LEF, SPICE | `scripts/harness/build_pad_views.py` |
+| `pads/gf180mcu_IOPadDiff2Single/` | output pad part: GDS (gz), LEF, SPICE | same |
+| `pads/pads.txt`, `README.md`, `PROVENANCE.json`, `LICENSE` | pad list, package description, sha256 and source of every file | `scripts/harness/build_handoff.py` |
+
+The package is prepared in this repository as `handoff/gf180_cm_slot16/`; its README is Appendix B. It was
+accepted with delivery repository commit `21c15da` (coordinator's status, 4 Dec 12:00).
+
+## 2. What was not done
+
+- No silicon.
+- No full harness run of the delivered slot `05e0f3ab`. Harness run 11 used the previous slot `e6867f65`; the
+  delivered slot differs from it only in the west lane (x 0.15 to 12.45, y 159 to 321 µm), where it fixes the one
+  design-rule item run 11 found (M1.2a).
+- No full-chip LVS in the harness flow: its top-level LVS does not run as committed.
+- No extracted-layout simulation of the delivered output pad, nor of the delivered slot as a whole.
+- No ESD simulation of the delivered pads; the pad library's protection structures were removed.
+- Firmware for the power sequencing is the harness's; this project specifies it (`docs/OPERATING_LIMITS.md` §1.1)
+  but did not write or test it.
+
+## 3. How the design was made
+
+The design is a port of the IHP SG13CMOS5L slot 7 of Chipalooza #2 (`tatzelbrumm/sg13cmos5l_cm_slot7`), made with AI
+assistance: coding-agent sessions, each with a task file in `docs/launch/`, wrote schematics, decks, layout
+generators and checks; a coordinating session accepted their results (`docs/migration/coordinator/ACCEPTANCE.md`);
+the designer (owner) decided the specification changes and deviations (`docs/migration/coordinator/LIMIT_CHANGES.md`).
+The same applies to this document set, which was written by such a session from the committed results; it re-ran
+no simulation. Each statement is traceable to a file at the commit printed on every page.
