@@ -1,0 +1,3 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/cace/gf180mcu_IOPadDiff2Single_subset.yaml --model design --tag sub_static -p dc_3v3_params__T dc_3v3_params__FM dc_3v0_params__C dc_5v0_params__SF dc_iref_params__W noise_params__T noise_params__C drive_3v3_params__W drive_3v3_params__C drive_5v0_params__F drive_5v0_params__W pd_5v0_params__F pd_3v3_params__F range_params__W
+started 2026-12-04T16:17:57+00:00, CACE exit code 0
+DUT: schematic d2s_sys.sch (netlist renamed to gf180mcu_IOPadDiff2Single), see run_deck.py --design-top
