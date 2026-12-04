@@ -248,13 +248,16 @@ and ss to resistor ff and ss, typical / sf / fs to resistor typical) × −40 / 
 | Round-trip offset at pad input = vref | same | | 0.034 | 3.21 | mV | sch | R1 |
 | Round-trip INL, u = ±0.35 V around vref | same | | 0.071 | 0.71 | mV | sch | R1 |
 | Round-trip bandwidth, 1 kΩ to vcm ∥ 100 pF / peaking | same | 1.37 / — | 1.79 / none | — / 2.3e-6 dB | MHz | sch | R1 |
+| Round-trip gain, extracted | 24-case subset, 3.0 to 5.5 V⁵ | 0.996 | | 0.999 | | rcx | R1 |
+| Round-trip offset / INL, extracted | same | | | 3.32 / 0.65 | mV | rcx | R1 |
+| Round-trip bandwidth, extracted, 1 kΩ to vcm ∥ 100 pF | same | 1.14 | 1.50 | | MHz | rcx | R1 |
 | Enable delay, `enable` rise / fall to `en_3v3` | 5 MOS × −40 / 125 °C × 3.0 / 5.5 V | 0.885 / 1.337 | 1.527 / 2.038 | 2.780 / 3.291 | ns | sch | S8 |
 | Enable control static current, `vdd_3v3` / `vdd_5v0` | `vdd_3v3` ≤ `vdd_5v0`, all cases | | 0.33 / 0.37 | 3.63 / 0.99 | nA | sch | S8 |
 | Enable control static current, `vdd_3v3`, slot enabled with the bandgap selected | `vdd_3v3` 3.6 V > `vdd_5v0` 3.0 V, 5 MOS × −40 / 125 °C | | 0.34 | 1158.57 | nA | sch | S8 |
 
 ⁴ Earlier layout of the same reference cells (block `s16_core`).
 
-⁵ Round trip [R1]: the whole delivered circuit, schematic view (extracted view running): `slot_16` with the pad parts of both pads, the slot's own vcm and vref, no ideal bias source. 5 MOS × 3 resistor corners × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V, 360 runs; typical = typical / typical / 27 °C / 3.3 V. Ranges over the runs on the working operating point; for the runs where DC analysis lands on the slot reference's zero-current state see "Limitations". The slot bench before the deck gave gain 0.997001, offset −0.353 mV at typical 3.3 V [S7].
+⁵ Round trip [R1]: the whole delivered circuit, schematic view: `slot_16` with the pad parts of both pads, the slot's own vcm and vref, no ideal bias source. 5 MOS × 3 resistor corners × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V, 360 runs; typical = typical / typical / 27 °C / 3.3 V. Ranges over the runs on the working operating point; for the runs where DC analysis lands on the slot reference's zero-current state see "Limitations". The slot bench before the deck gave gain 0.997001, offset −0.353 mV at typical 3.3 V [S7]. Extracted (rcx): the delivered `slot_16` extraction (with `s2d_slot`, `d2s_slot` and the top-level wiring), the input pad part rcx and the output pad part full-RC extraction, nothing estimated; the 24-case representative subset (owner 4 Dec: typical, the worst corner of each figure, ss / ff resistor and the reverse, sf, fs, the input pad's INL corner, the corners where the schematic met the zero-current state), the same cases on both views; typical of the rcx row is typical / 27 °C / 3.3 V.
 
 **Delivered slot, representative subset (owner 4 Dec)** [S12]: 39 cases at mixed MOS × resistor corners, −40 / 27 /
 125 °C, `vdd_3v3` 3.0 to 3.6 V, `vdd_5v0` 3.0 to 5.5 V, all modes, the same cases on the schematic and on the extracted
@@ -351,7 +354,7 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | 2. Device voltages at 5.5 V | 644 devices of the slot with both amplifier blocks, ff, −40 °C, default mode: worst \|V_GS\|, \|V_GD\|, \|V_DS\| = 5.50 V (the ring), on 6 V devices; 3.3 V cells ≤ 3.30 V. Only this case was run after the output-pad split; the earlier 555-device runs covered ff −40 °C and ss 125 °C in three cases | S6 |
 | 3. Pad nets outside the rails, ring or slot unpowered | 76 cases, ring 5.0 V, each pad-interface net forced through 1 kΩ: with the slot unpowered and a net at 5.5 V, up to 4.58 mA into the dead `vdd_5v0` (outp / outn); any net at −0.5 V ≤ 5.5 µA. Pad pins: the table above | S11 |
 
-### Round trip on the delivered circuit (schematic; extracted view running)
+### Round trip on the delivered circuit (schematic full grid; schematic and extracted subset)
 
 Input pad → `slot_16` (default mode) → output pad, the slot making vcm and vref itself; 360 runs (DC 3.0 / 3.3 V 90, DC 5.0 / 5.5 V 90, AC 180), limits from `docs/SPEC.md`, "Round trip" [R1].
 
@@ -367,6 +370,19 @@ Input pad → `slot_16` (default mode) → output pad, the slot making vcm and v
 | Peaking | ≤ 1 dB | 169 | 0 | none (2.3e-6 dB) |
 
 The error-max fails are a window question, not a gain or offset one: the SPEC window is IHP's, centred on vref = 0.5 V (at 5 V the proposed window assumes vref = 0.758 V), while the slot's vref moves from 0.47 V at −40 °C to 0.78 V at 125 °C. Hot at 3.3 V, pad input 0 V means u = −0.78 V, past the input pad's range: 35 to 44 mV. Gain and offset pass in the same runs. Not counted as working: DC 3.0 / 3.3 V 7 runs in the zero-current state and 2 with no operating point; AC 11 runs (see "Limitations"). `summary.md` of the deck lists min / max over all runs, including the placeholder values of those runs; `WORST_CASES.md` splits them.
+
+Representative subset, 24 cases, the same on both views (`results/design_subset`, `results/rcx_subset`, `results/COMPARE_design_subset_vs_rcx_subset.md`) [R1]:
+
+| Group | View | Cases | Pass | Fail | Gain | Offset max | Error max worst | INL max | f−3dB min |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|
+| DC 3.0 / 3.3 V | schematic | 10 | 4 | 4; 1 no op, 1 zero-current | 0.996 to 0.999 | 2.52 mV | 43.8 mV | 0.71 mV | |
+| DC 3.0 / 3.3 V | rcx | 10 | 6 | 4 | 0.996 to 0.999 | 2.56 mV | 32.7 mV | 0.65 mV | |
+| DC 5.0 / 5.5 V | schematic | 6 | 0 | 6 | 0.997 to 0.998 | 3.21 mV | 189 mV | 0.45 mV | |
+| DC 5.0 / 5.5 V | rcx | 6 | 0 | 6 | 0.997 to 0.998 | 3.32 mV | 244 mV | 0.28 mV | |
+| AC | schematic | 8 | 7 | 0; 1 zero-current | | | | | 1.37 MHz |
+| AC | rcx | 8 | 8 | 0 | | | | | 1.14 MHz |
+
+Every fail on both views is error max over the SPEC window. Extraction lowers the bandwidth by about 16 % (typical 1.79 → 1.50 MHz, worst 1.14 MHz against ≥ 0.64 MHz), raises the offset by about 0.04 mV and leaves the gain unchanged to 0.001; no peaking. The extracted top converges only with the Sparse solver and ngspice's transient-op fallback on; with those settings all 24 rcx cases are on the working point, and the schematic cases that were no op or zero-current under the schematic settings (KLU, fallback off) find the working point too. So every subset case has a working operating point on both views under one of the two solver settings. The zero-current state is still a DC solution of the circuit: start-up is not verified (no power-up transient).
 
 ### ESD of the delivered pads (representative subset, owner 4 Dec)
 
@@ -438,7 +454,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
   rating on both pads (input 6.60 / 6.64 V, output 6.05 to 6.68 V) [E1].
 - ESD, CDM ±500 V: DVDD − DVSS reaches 10.19 to 13.50 V and the input pair oxide 11.78 V at −500 V; output pad CDM not
   shown (no case completed). A finding from a pessimistic bench without snapback, not a verdict [E1].
-- Round trip, error max over the SPEC input window: 31 of 81 working runs at 3.0 / 3.3 V (35 to 44 mV at 125 °C, 3.3 V; limit 6.5 mV) and all 90 at 5.0 / 5.5 V (34 to 189 mV). Cause: the window (IHP's 0 to 1.0 V; at 5 V the proposed 0 to 1.515 V) against the slot's vref of 0.47 to 0.78 V; gain and offset pass. The window is the owner's decision (open) [R1].
+- Round trip, error max over the SPEC input window: 31 of 81 working runs at 3.0 / 3.3 V (35 to 44 mV at 125 °C, 3.3 V; limit 6.5 mV) and all 90 at 5.0 / 5.5 V (34 to 189 mV); extracted subset 32.7 mV at 3.3 V and 244 mV at 5 V. Cause: the window (IHP's 0 to 1.0 V; at 5 V the proposed 0 to 1.515 V) against the slot's vref of 0.47 to 0.78 V; gain and offset pass. The window is the owner's decision (open) [R1].
 
 **Open for the owner** [ST]:
 
@@ -454,7 +470,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Harness `config.txt` lines 169 / 170 still name the placeholders `gf180_cm_io__asig_in` / `_out`; they should
   become `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single`.
 
-**Gaps found while writing this data sheet** (being closed by the owner's order of 4 Dec, `docs/launch/V_gaps_TASK.md`; each result enters this data sheet when the coordinator accepts it):
+**Gaps found while writing this data sheet** (all nine rows of the owner's order of 4 Dec, `docs/launch/V_gaps_TASK.md`, are closed; what remains of each is stated here):
 
 - Input pad on extracted layout: representative subset only (41 cases, owner 4 Dec); the full corner grid was not
   run; the wiring between pad part and `s2d_slot` is estimated in that model.
@@ -462,8 +478,8 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Delivered slot: representative subset only (39 cases, owner 4 Dec), schematic and rcx, DC operating point; the full
   corner grid, start-up and the enable-control transients were not simulated on the delivered slot; the reference
   currents are internal and not observed.
-- Round trip input pad → slot → output pad on the delivered circuit: schematic view done (360 runs, section "Verification"); extracted view running [R1].
-- Slot reference start-up: DC analysis of the round trip lands on the reference's zero-current state at cold, slow-NMOS, low-supply corners (7 DC and 11 AC runs; 2 with no operating point at ss / resistor ss / −40 °C, 3.0 and 3.3 V). A DC deck cannot tell whether the circuit starts there; start-up is not verified (no power-up transient) [R1].
+- Round trip input pad → slot → output pad on the delivered circuit: schematic full grid (360 runs) and a 24-case representative subset on schematic and extracted layout (owner 4 Dec); the full grid was not run extracted [R1].
+- Slot reference start-up: the reference has a zero-current state as a DC solution. In the schematic full grid, DC analysis lands there at cold, slow-NMOS, low-supply corners (7 DC and 11 AC runs; 2 with no operating point at ss / resistor ss / −40 °C, 3.0 and 3.3 V); in the subset every case reaches the working point on both views under one of the two solver settings. Start-up is not verified (no power-up transient) [R1].
 - ESD: representative subset (48 cases), models without snapback, no ns oxide rating; output pad CDM not shown.
 
 ## Files

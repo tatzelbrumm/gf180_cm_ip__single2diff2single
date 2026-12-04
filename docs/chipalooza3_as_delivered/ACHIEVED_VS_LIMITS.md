@@ -18,7 +18,7 @@ result on the delivered circuit). Row-by-row values are in the data sheets of Pa
 | Replica bias `pad_ref_rb` | `g2slot` | schematic, ideal 5 µA | 49 | 0 | 0 | extracted layout |
 | Enable control `en_ctrl` | `g2slot` | schematic | 13 + 1 under the provisional limit | 1 | 0 | extracted layout |
 | Slot `slot_16` (deck `macros/slot_16/verification/cace/slot_16.yaml`) | representative subset (owner 4 Dec) | schematic + rcx, DC | 39 cases each | 0 | 0 | full corner grid; start-up and enable transients; reference currents (internal) |
-| Round trip | `design` (4 Dec), the delivered circuit, slot's own vcm / vref (`docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md`) | schematic, 360 runs | gain, offset, ring current, bandwidth, peaking in every working run | — | error max over the SPEC input window: 31 of 81 (3.0 / 3.3 V), 90 of 90 (5.0 / 5.5 V); window against vref, owner's decision | extracted view (running); start-up (DC 7 + AC 11 runs in the reference's zero-current state, 2 with no operating point) |
+| Round trip | `design` (4 Dec), the delivered circuit, slot's own vcm / vref (`docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md`) | schematic, 360 runs; schematic + rcx, 24-case subset | gain, offset, ring current, bandwidth, peaking in every working run, both views | — | error max over the SPEC input window: 31 of 81 (3.0 / 3.3 V), 90 of 90 (5.0 / 5.5 V); rcx subset 10 of 16 DC cases (32.7 / 244 mV); window against vref, owner's decision | full grid on rcx; start-up (the reference's zero-current state is a DC solution; no power-up transient) |
 
 ## Input pad
 
