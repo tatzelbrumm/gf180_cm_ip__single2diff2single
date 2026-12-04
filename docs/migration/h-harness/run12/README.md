@@ -89,6 +89,34 @@ Also seen, as in run 11:
 `docs/migration/h-harness/region_lvs/`: **PASS** on the delivered files, and the negative test (input pad `x` / `y`
 swapped) **FAILS** as it should. This is the check the chip flow cannot make (items 1 to 4).
 
-## drc-final (19 deck groups)
+## drc-final (19 deck groups): PARTIAL at 18:15 UTC, 17 of 19 groups (via4 and rest still running)
 
-(see the section added when the pieces finish)
+`drc/drc_summary.txt`, `drc/drc_pieces.md`, `drc/gf180mcu_ocd_chipalooza_final.lyrdb.xz`: the merge of the 17 finished
+groups. Every item is mapped to chip coordinates through its cell placements.
+
+**Nothing inside slot 16's box or either pad box.**
+
+Run 11 had 6 x M1.2a at the slot / input-pad edge. The `metal1` group now finds 0, which confirms l2-slot's fix
+(`05e0f3ab`) in the full chip, as the interface DRC already did.
+
+Design rules found so far: 2486 items in 10 rules, all in other slots or the frame. Run 11's counts are given for
+comparison:
+
+| Rule | Run 12 | Run 11 |
+| --- | ---: | ---: |
+| V1.2a | 1190 | 1190 |
+| V3.2b | 940 | 940 |
+| V2.2a | 174 | 174 |
+| V2.1 | 80 | 80 |
+| M3.2a | 33 | 138 |
+| ANT.16_i_ANT.2 | 31 | 31 |
+| ANT.16_i_ANT.4 | 18 | 18 |
+| V1.3c | 10 | 10 |
+| V2.4a | 9 | 9 |
+| MSLOT5.1 | 1 | 0 |
+
+Fill / density rules so far: 0 items. The density deck runs in the `rest` group, which is still running.
+
+Why it is partial: `via4` has spent more than 100 minutes on rule V4.1, against 47 minutes in run 11, at 100 % CPU. This
+chip has 11.4 M via4 polygons, against 10.2 M in run 11. The final merge follows as a second commit on
+`chipalooza_artifacts_run12`.
