@@ -145,3 +145,6 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   settings also finds working ops at c08, c10 and c23, so the zero-current results are solver-path dependent.
   Result 460b9cea: rcx 14 pass / 10 fail (all error max, window) / 0 no op; rcx bandwidth about 16 % lower (worst
   1.14 MHz).
+- 20:15 UTC: row 7 accepted by the coordinator (clean rerun identical apart from COMMAND.txt; merged into migration).
+  Chat log re-exported through 21:15 Berlin (67 turns): model ids redacted (8 ids, 53 names), no personal address
+  found, reasoning trace excluded by the script.
