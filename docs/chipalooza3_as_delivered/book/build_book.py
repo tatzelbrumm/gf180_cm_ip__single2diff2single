@@ -5,9 +5,11 @@
 
     python3 docs/chipalooza3_as_delivered/book/build_book.py [--sha <commit>] [--check-only] [--digest-only]
 
-Writes exactly two files: docs/chipalooza3_as_delivered/pdf/slot16_databook.pdf (data book) and
-docs/chipalooza3_as_delivered/pdf/slot16_datasheet.pdf (data sheet, from DIGEST.md), plus the report
-book/build_report.txt and the intermediate HTML in book/_build/ (not committed).
+Writes exactly five files in docs/chipalooza3_as_delivered/pdf/: slot16_databook.pdf (data book),
+slot16_datasheet.pdf (data sheet, from DIGEST.md) and slot16_digest_2page.pdf / _3page / _5page (from
+DIGEST_2page.md / _3page / _5page), plus the report book/build_report.txt and the intermediate HTML in book/_build/
+(not committed). The report fails (exit 1) if a short digest exceeds its page limit or holds a number that is not in
+DIGEST.md.
 
 Needs pandoc (3.x) and WeasyPrint (tested with 70.0). Steps:
   1. each Markdown file of BOOK is converted by pandoc (gfm reader, GitHub heading identifiers) to a JSON AST;
@@ -502,20 +504,66 @@ table.figs td img[alt$="pad layout"] { max-height: 52mm; }
 '''
 
 
-def build_digest(sha):
+DIGESTS = [
+    # (source, output PDF, title, page limit or None)
+    (DIGEST_SRC, 'slot16_datasheet.pdf', 'Slot 16 data sheet', None),
+    (f'{DOCS}/DIGEST_2page.md', 'slot16_digest_2page.pdf', 'Slot 16 in two pages', 2),
+    (f'{DOCS}/DIGEST_3page.md', 'slot16_digest_3page.pdf', 'Slot 16 in three pages', 3),
+    (f'{DOCS}/DIGEST_5page.md', 'slot16_digest_5page.pdf', 'Slot 16 in five pages', 5),
+]
+NUM = re.compile(r'(?<![\w.])[−-]?\d+(?:\.\d+)?')
+
+
+def numbers(md):
+    """Numbers of a Markdown text, without code spans, link targets, comments and image paths."""
+    md = re.sub(r'<!--.*?-->', ' ', md, flags=re.S)
+    md = re.sub(r'`[^`]*`', ' ', md)
+    md = re.sub(r'\]\([^)]*\)', '] ', md)
+    md = md.replace('@SOURCE_COMMIT@', ' ')
+    return {n.replace('−', '-').lstrip('-') for n in NUM.findall(md)}
+
+
+def check_digest_numbers(src):
+    """Every number of a short digest must also appear in DIGEST.md (they are excerpts, never new numbers)."""
+    full = numbers(open(os.path.join(ROOT, DIGEST_SRC), encoding='utf-8').read())
+    short = numbers(open(os.path.join(ROOT, src), encoding='utf-8').read())
+    for n in sorted(short - full):
+        problem(f'{src}: number {n} does not appear in {DIGEST_SRC}')
+
+
+def build_digest(sha, src=DIGEST_SRC, out='slot16_datasheet.pdf', title='Slot 16 data sheet', max_pages=None):
     book = Book(sha)
-    book.files = {}                                   # the digest stands alone: every link goes to GitHub
-    h, _ = book.convert(DIGEST_SRC)
+    book.files = {}                                   # a digest stands alone: every link goes to GitHub
+    if src != DIGEST_SRC:
+        check_digest_numbers(src)
+    h, _ = book.convert(src)
+    h = h.replace('@SOURCE_COMMIT@', f'<code>{sha[:7]}</code>')
     # tables that hold images are figure grids (no borders, equal columns); all others are data tables
     h = re.sub(r'<table>(?=(?:(?!</table>).)*?<img)', '<table class="figs">', h, flags=re.S)
-    doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slot 16 data sheet</title>'
+    doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>'
            f'<meta name="author" content="Christoph Maier"><style>{DIGEST_CSS.replace("SHORTSHA", sha[:7])}</style></head>'
            f'<body>{h}</body></html>')
     import weasyprint
-    pdf = os.path.join(OUT_DIR, 'slot16_datasheet.pdf')
+    pdf = os.path.join(OUT_DIR, out)
     os.makedirs(OUT_DIR, exist_ok=True)
-    weasyprint.HTML(string=doc, base_url=ROOT).write_pdf(pdf)
-    print(f'wrote {os.path.relpath(pdf, ROOT)}')
+    rendered = weasyprint.HTML(string=doc, base_url=ROOT).render()
+    n = len(rendered.pages)
+    if max_pages and n > max_pages:
+        problem(f'{src}: {n} pages, limit {max_pages}')
+    rendered.write_pdf(pdf)
+    print(f'wrote {os.path.relpath(pdf, ROOT)} ({n} pages' + (f', limit {max_pages})' if max_pages else ')'))
+    return n
+
+
+def build_digests(sha):
+    for src, out, title, lim in DIGESTS:
+        build_digest(sha, src, out, title, lim)
+    report = os.path.join(HERE, 'build_report.txt')
+    extra = [p for p in problems if 'DIGEST_' in p]
+    with open(report, 'a') as fh:
+        fh.write('# digests: ' + ('ok' if not extra else f'{len(extra)} problem(s)') + '\n' + ''.join(p + '\n' for p in extra))
+    for p in extra:
+        print('  ' + p)
 
 
 def main():
@@ -530,11 +578,12 @@ def main():
         print('warning: uncommitted documentation changes; the pinned links point to ' + sha[:7] + ':\n' + dirty)
     if not a.digest_only:
         build_book(sha, a.check_only)
+    if a.digest_only:
+        open(os.path.join(HERE, 'build_report.txt'), 'w').write(f'# build_book.py report (digests only), source commit {sha}\n')
     if not a.check_only:
-        build_digest(sha)
-        if a.digest_only:
-            for p in problems:
-                print('  ' + p)
+        build_digests(sha)
+    if problems:
+        sys.exit(f'{len(problems)} problem(s); see {os.path.relpath(os.path.join(HERE, "build_report.txt"), ROOT)}')
 
 
 if __name__ == '__main__':

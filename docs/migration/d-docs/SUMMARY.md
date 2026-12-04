@@ -48,6 +48,8 @@ hand-off file was changed, and no simulation was rerun.
 | Data sheet ramp row corrected (`ramp_glitch_split.txt`: end <= 145.6 nA, peak <= 87.11 uA); gaps of `docs/launch/V_gaps_TASK.md` added | `2e50e4c2` |
 | Pad typical curves; schematic renders | see the git log of `docs/chipalooza3_as_delivered/pix/` |
 
+| LU.7 guideline owner-accepted for now; short digests 2 / 3 / 5 pages with page-limit and number checks | see the git log |
+
 ## Open problems
 
 - Transient waveforms are not plotted (the decks store measured values only).

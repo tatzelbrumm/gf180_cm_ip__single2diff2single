@@ -308,6 +308,7 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |
 | Full-chip LVS in the harness flow | **not run**: the harness top-level LVS does not run as committed | | | ST |
 | Post-layout simulation | input pad: yes (above); output pad: **no**; slot as a whole: **no** | | | I1, O1 |
+| Acceptance decks (CACE) | | extracted: 76 pass / 7 fail (old INL and window definitions); schematic: 82 pass / 1 fail | schematic: 98 pass / 1 fail | I1, I2, O1 |
 
 Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; PDK open_pdks `e7a6777`.
 

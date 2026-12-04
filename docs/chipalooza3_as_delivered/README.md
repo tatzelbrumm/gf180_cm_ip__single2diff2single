@@ -32,6 +32,7 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 | File | What |
 |---|---|
 | `DIGEST.md` | the data sheet: conventional form, every row with its source |
+| `DIGEST_2page.md`, `DIGEST_3page.md`, `DIGEST_5page.md` | short digests of the data sheet (2, 3, 5 pages); every number taken from `DIGEST.md` |
 | `README.md` | this file: key numbers, what is delivered, what was not done |
 | `HOW_IT_WORKS.md` | the circuits and the control |
 | `datasheets/` | one data sheet per block, with the full deck tables (`datasheets/tools/cace_tables.py`) |
@@ -51,10 +52,19 @@ sh docs/chipalooza3_as_delivered/pix/make_schematics.sh           # schematic re
 python3 docs/chipalooza3_as_delivered/book/build_book.py          # both PDFs from HEAD
 ```
 
-`build_book.py` makes exactly two files: `pdf/slot16_datasheet.pdf` (from `DIGEST.md`) and
-`pdf/slot16_databook.pdf` (the data sheet as Part 0, then every file of this folder, then the appendices). Both name
-the source commit on every page; both come from the same commit and the same Markdown, so they cannot disagree.
-It also writes `book/build_report.txt` (link and table checks) and the intermediate `book/_build/` (not committed).
+`build_book.py` makes exactly five files, all from the same commit:
+
+| PDF | From | Pages |
+|---|---|---|
+| `pdf/slot16_datasheet.pdf` | `DIGEST.md` | about 11 |
+| `pdf/slot16_digest_2page.pdf` | `DIGEST_2page.md` | at most 2 |
+| `pdf/slot16_digest_3page.pdf` | `DIGEST_3page.md` | at most 3 |
+| `pdf/slot16_digest_5page.pdf` | `DIGEST_5page.md` | at most 5 |
+| `pdf/slot16_databook.pdf` | the data sheet as Part 0, then every file of this folder, then the appendices | |
+
+Each names its source commit on every page. The build fails if a short digest exceeds its page limit or contains a
+number that does not appear in `DIGEST.md`, so the digests cannot drift from the data sheet. It also writes
+`book/build_report.txt` (link, table, page and number checks) and the intermediate `book/_build/` (not committed).
 No other copies or older versions of the PDFs are kept.
 
 ## 1. What is delivered
