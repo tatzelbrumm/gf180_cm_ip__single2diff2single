@@ -81,4 +81,5 @@ section 7 lists each change with its source); the table keeps the older statemen
 | Oguey-Aebischer current range | `docs/migration/g2-slot/SUMMARY.md`: 4.334 to 5.907 µA | `results/dist_corners_oa.txt`: 4.099 to 6.035 µA |
 | Latch-up | l2-slot check summaries: "LU ok" (wrong for LU.7: they counted only the rules) | `macros/slot_16/verification/lu7/README.md`: LU.7\* guideline 2.94 % in n-wells 50 and 58 (> 3 % asked); owner 4 Dec: accepted for now |
 | Input-pad mismatch offset σ | 7.3 mV (`LIMIT_CHANGES.md`), 7.5 mV (`g2-input-pad/SUMMARY.md`) | 6.54 mV, extracted split (`l2-input-pad/SPLIT_DECK.md`) |
+| Output pad view LVS | records of 3 and 4 Dec: "no property errors" for both pads | `handoff/gf180_cm_slot16/README.md` (corrected 4 Dec): output pad 5 `d_sab` / `s_sab` exchanges, a netgen pairing artifact; orientation check all 20 `_dss` devices correct |
 | Slot pin y positions | `docs/migration/g2-slot/INTERFACE.md` | labels in the delivered GDS |

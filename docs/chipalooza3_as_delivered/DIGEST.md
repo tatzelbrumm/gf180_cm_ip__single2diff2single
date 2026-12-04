@@ -302,7 +302,8 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 |---|---|---|---|---|
 | KLayout DRC, PDK deck | 0 items (743 rules) | 0 design-rule items (fill / density only) | DCF.1a / PL.8 of the pad cell only | V1, ST |
 | KLayout LVS | match, 41 ports | match | match | V1, ST |
-| Magic DRC / netgen LVS | 0 / match uniquely | view LVS: match uniquely, no property errors (26 devices) | view LVS: match uniquely, no property errors (24 devices) | V1, H1 |
+| Magic DRC / netgen LVS | 0 / match uniquely | view LVS: match uniquely, no property errors (26 devices) | view LVS: match uniquely (24 devices); netgen reports `d_sab` / `s_sab` exchanged on 5 `_dss` transistors, a netgen pairing artifact: the orientation check finds all 20 `_dss` devices correct, layout unchanged | V1, H1, P3 |
+| Region LVS: slot and both pads as placed, against the schematic top | match (PASS); negative test fails as it should | | | ST |
 | Latch-up rules and guidelines (script, per n-well) | 106 n-wells: LU.3 / LU.4 tap distance ≤ 9.80 µm (limit 15), 0 over the limit, 0 without a tap; **LU.7 guideline (Design Manual 14.3.1, "LU.7\*", a guideline, not coded in the deck): n-wells 50 and 58 in `d2s_slot` at 2.94 % against > 3 %**; owner-accepted for now | | | V2 |
 | Slot / pad interface DRC (as placed in harness run 11) | 0 design-rule items; 30 fill / density items | | | H1 |
 | Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |
@@ -363,7 +364,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 
 | What | Where |
 |---|---|
-| Delivered slot layout (top cell `slot_16`) | `tatzelbrumm/gf180_cm_slot16`, `final/gds/slot_16.gds`; same bytes as `handoff/gf180_cm_slot16/final/gds/slot_16.gds` and `macros/slot_16/layout/slot_16.gds` here |
+| Delivered slot layout (top cell `slot_16`) | `tatzelbrumm/gf180_cm_slot16` `main` @ `25f1f51` (files byte-identical to `914eea3`; only the README changed), `final/gds/slot_16.gds`; same bytes as `handoff/gf180_cm_slot16/final/gds/slot_16.gds` and `macros/slot_16/layout/slot_16.gds` here |
 | Custom pad views (GDS, LEF, SPICE), pad list | `pads/` of the same package; provenance of every file in `handoff/gf180_cm_slot16/PROVENANCE.json` |
 | Slot netlist | `macros/slot_16/netlist/source/slot_16.spice` |
 | Specification, operating limits, limit changes | `docs/SPEC.md`, `docs/OPERATING_LIMITS.md`, `docs/migration/coordinator/LIMIT_CHANGES.md` |
@@ -404,7 +405,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | H1 | `docs/migration/h-harness/interface_drc/README.md`, `docs/migration/h-harness/package_provenance/` |
 | L1 | `docs/migration/coordinator/LIMIT_CHANGES.md` |
 | OL | `docs/OPERATING_LIMITS.md` |
-| ST | `docs/migration/coordinator/STATUS.md`, section "Decision point 4 Dec 12:00" |
+| ST | `docs/migration/coordinator/STATUS.md`, section "Decision point 4 Dec 12:00"; `docs/migration/coordinator/ACCEPTANCE.md` (h-harness d1313a14: view LVS correction, region LVS) |
 
 ## Repository and license
 

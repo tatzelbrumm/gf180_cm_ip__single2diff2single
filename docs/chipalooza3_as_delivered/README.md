@@ -77,7 +77,8 @@ No other copies or older versions of the PDFs are kept.
 | `pads/pads.txt`, `README.md`, `PROVENANCE.json`, `LICENSE` | pad list, package description, sha256 and source of every file | `scripts/harness/build_handoff.py` |
 
 The package is prepared in this repository as `handoff/gf180_cm_slot16/`; its README is Appendix B. It was
-accepted with delivery repository commit `21c15da` (coordinator's status, 4 Dec 12:00).
+delivered as `tatzelbrumm/gf180_cm_slot16` `main` @ `25f1f51`; its files are byte-identical to `914eea3`, only the README
+changed (a correction of the output pad's view-LVS statement, `docs/migration/coordinator/ACCEPTANCE.md`, h-harness d1313a14).
 
 ## 2. What was not done
 

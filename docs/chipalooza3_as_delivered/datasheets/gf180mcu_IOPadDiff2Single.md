@@ -43,7 +43,7 @@ Source: `docs/migration/g2-slot/INTERFACE.md` §2, `docs/migration/g2-slot/resul
 | Slot unpowered, ring up, pad driven | schematic, typical, 27 °C | 0.00 µA pad current, no back-powering | `.../sim/results/split_gabs.md` §3 |
 | Mismatch, 120 runs (unsplit) | schematic | σ 8.2 mV, −21.1 / +24.2 mV | `.../sim/results/mc.csv`, `docs/migration/g2-output-pad/SUMMARY.md` |
 | Disabled, pad pulled past a rail through 1 kΩ, 5.5 V ring | extracted **earlier 155 µm** pad, typical | 6.07 / 6.15 V across the pad library's output devices (above the 6.0 V gate-node rating) | `docs/migration/l2-output-pad/SUMMARY.md`, `results/sim_stress_tt.txt` |
-| DRC, LVS of pad part and `d2s_slot` | layout | pad part: DRC only DCF.1a / PL.8 of the pad cell, LVS match; `d2s_slot`: DRC fill / density only, LVS match; view LVS of the packaged pad: match | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00 |
+| DRC, LVS of pad part and `d2s_slot` | layout | pad part: DRC only DCF.1a / PL.8 of the pad cell, LVS match; `d2s_slot`: DRC fill / density only, LVS match; view LVS of the packaged pad: match; netgen reports `d_sab` / `s_sab` exchanged on 5 `_dss` transistors, a netgen pairing artifact (orientation check: all 20 `_dss` devices correct; layout unchanged). Earlier records said "no property errors"; corrected 4 Dec (`handoff/gf180_cm_slot16/README.md`) | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00 |
 
 The mismatch offset failure is a known deviation (owner 2026-12-03 ~11:45 UTC: "tolerate the offset" covers the
 output pad; `docs/migration/coordinator/LIMIT_CHANGES.md`). The vref (= vcm) window over which INL ≤ 10 mV holds

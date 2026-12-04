@@ -33,7 +33,7 @@ power gate).
 | Full deck, joint corners, **old** definitions (INL over u = ±0.5 V and ±0.758 V, vcm 1.2 V; windows 0.1 / 1.0 V and 0.152 / 1.515 V) | extracted pad part + extracted `s2d_slot`, estimated wiring (20 fF per output, 1 fF elsewhere) | 76 pass, 7 fail (INL, input range, mismatch offset), 9 skipped (transient and enable groups not run) | `results/pexsplit/summary.md` |
 | Mismatch, 30 draws | same extracted model | offset mean −0.81, σ 6.54 mV, −20.54 / +8.77 mV | `docs/migration/l2-input-pad/SPLIT_DECK.md` §3 |
 | Settling, overshoot, enable time | **earlier 155 µm (unsplit) extracted pad**, linear load capacitors | all pass | `results/pexlincap/summary.md` |
-| DRC, LVS of the pad part and `s2d_slot` | layout | KLayout DRC 0 (fill / density only), LVS match; view LVS of the packaged pad: match, no property errors | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00, `handoff/gf180_cm_slot16/README.md` |
+| DRC, LVS of the pad part and `s2d_slot` | layout | KLayout DRC 0 (fill / density only), LVS match; view LVS of the packaged pad: match, no property errors (`handoff/gf180_cm_slot16/README.md`) | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00, `handoff/gf180_cm_slot16/README.md` |
 
 The seven failures of the extracted run against the old definitions are the known limits of this tape-out: the
 owner kept the constant vcm of 1.12 V ("keep today's design", 2026-12-03 ~12:15 UTC), which limits the input

@@ -9,7 +9,7 @@ SPDX-License-Identifier: Apache-2.0
 > **No silicon; simulation and checks only.** Every number is a simulation (ngspice-47, gf180mcuD models) or a layout
 > check, identical to the 11-page data sheet `pdf/slot16_datasheet.pdf`, which gives each number's conditions and
 > source file (keys in brackets). Full documentation: `pdf/slot16_databook.pdf`. Both on branch `claude/d-docs` of
-> `tatzelbrumm/gf180_cm_ip__single2diff2single`, built from the same commit as this page.
+> `tatzelbrumm/gf180_cm_ip__single2diff2single`, built from the same commit as this page. Deliverable: `tatzelbrumm/gf180_cm_slot16` `main` @ `25f1f51`.
 
 **What it is.** Two custom 75 × 350 µm analog pads and slot 16 behind them. Input pad `s16_an[0]`: outp − outn =
 2 (pad − vref). Output pad `s16_an[1]`: pad = vcm + (vinp − vinn) / 2. The amplifier blocks of both pads
@@ -53,7 +53,8 @@ Joint corners (5 MOS × 3 resistor corners × −40 / 27 / 125 °C) unless state
 | Checked | Result |
 |---|---|
 | `slot_16` layout (md5 `05e0f3ab`) | KLayout DRC 0, LVS match (41 ports), Magic DRC 0, netgen match; LU.3 / LU.4 met [V1], [V2] |
-| Pad parts | DRC (pad-cell / fill items only), LVS match; packaged views: LVS match, no property errors [ST], [H1] |
+| Pad parts | DRC (pad-cell / fill items only), LVS match. Packaged views, LVS match: input pad no property errors; output pad 5 `d_sab` / `s_sab` exchanges (netgen artifact, orientation check 20 of 20 correct) [P3] |
+| Region LVS: slot + both pads as placed, against the schematic top | match [ST] |
 | Slot + pads as placed in harness run 11 | interface DRC 0 design-rule items [H1] |
 | Input pad deck | extracted: 76 pass / 7 fail (old INL definition); schematic: 82 pass / 1 fail [I1], [I2] |
 | Output pad deck | schematic: 98 pass / 1 fail [O1] |
