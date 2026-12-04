@@ -43,6 +43,7 @@ PKG_COMMIT = "914eea3"
 SLOT_GDS = ("final/gds/slot_16.gds", "05e0f3abe5aaf78d2e55e12c875e044e")
 PAD_GDS = ("pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz", "220df963cc2a4f4bbe109421f22c3f6a")
 PEX = ["sak-pex.sh", "-m", "3", "-t", "10000", "-r", "1000", "-y", "1"]
+PEXC = ["sak-pex.sh", "-m", "2"]          # C-coupled, no wire resistance: keeps DVSS and VSS apart (see MANIFEST)
 SYS_PINS = "DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b"
 SLOT_MAP = {"vdd": "DVDD", "vss": "DVSS", "vdd3": "VDD"}
 
@@ -71,8 +72,8 @@ def counts(text):
     return c
 
 
-def extract(gds, cell, work, header):
-    subprocess.run(PEX + ["-w", work, gds], cwd=os.path.dirname(gds), check=True, stdout=subprocess.DEVNULL)
+def extract(gds, cell, work, header, cmd=PEX):
+    subprocess.run(cmd + ["-w", work, gds], cwd=os.path.dirname(gds), check=True, stdout=subprocess.DEVNULL)
     txt = open(os.path.join(work, cell + ".pex.spice")).read()
     lines = txt.splitlines(keepends=True)
     assert lines[0].startswith("* PEX produced on"), lines[0]
@@ -109,9 +110,19 @@ def main():
         slot_txt = extract(slot, "d2s_slot", os.path.join(w, "slot"),
                            hdr(f"d2s_slot cut from {SLOT_GDS[0]} (md5 {SLOT_GDS[1]}) of gf180_cm_slot16 @ "
                                f"{PKG_COMMIT}; the cut cell's md5 {md5(slot)}"))
+        hdrc = lambda what: (f"* {what} -- extracted (C-coupled, no wire resistance) by "  # noqa: E731
+                             f"scripts/l2_output_pad/rcx_delivered.py with '{' '.join(PEXC)}' (Magic, flat)\n")
+        padc_txt = extract(pad, "gf180mcu_IOPadDiff2Single", os.path.join(w, "padc"),
+                           hdrc(f"pad part from {PAD_GDS[0]} (md5 {PAD_GDS[1]}) of gf180_cm_slot16 @ {PKG_COMMIT}"),
+                           PEXC)
+        slotc_txt = extract(slot, "d2s_slot", os.path.join(w, "slotc"),
+                            hdrc(f"d2s_slot cut from {SLOT_GDS[0]} (md5 {SLOT_GDS[1]}) of gf180_cm_slot16 @ "
+                                 f"{PKG_COMMIT}"), PEXC)
         cut_md5, pad_raw_md5 = md5(slot), md5(pad)
     open(os.path.join(OUT, "gf180mcu_IOPadDiff2Single.pex.spice"), "w").write(pad_txt)
     open(os.path.join(OUT, "d2s_slot.pex.spice"), "w").write(slot_txt)
+    open(os.path.join(OUT, "gf180mcu_IOPadDiff2Single.pexc.spice"), "w").write(padc_txt)
+    open(os.path.join(OUT, "d2s_slot.pexc.spice"), "w").write(slotc_txt)
     pp, sp = ports(pad_txt, "gf180mcu_IOPadDiff2Single"), ports(slot_txt, "d2s_slot")
     sysd = ("* d2s_sys of the delivered pad part and d2s_slot, both extracted with full RC (rcx_delivered.py).\n"
             "* Pins as the acceptance deck: slot vdd = DVDD, vss = DVSS, vdd3 = VDD; the crossing nets by name.\n"
@@ -120,6 +131,8 @@ def main():
             f"Xpad {' '.join(pp)} gf180mcu_IOPadDiff2Single\n"
             f"Xslot {' '.join(SLOT_MAP.get(p, p) for p in sp)} d2s_slot\n.ends d2s_sys\n")
     open(os.path.join(OUT, "d2s_sys_rcx.spice"), "w").write(sysd)
+    open(os.path.join(OUT, "d2s_sys_pexc.spice"), "w").write(
+        sysd.replace("full RC", "C-coupled, no wire resistance").replace(".pex.spice", ".pexc.spice"))
     cp, cs = counts(pad_txt), counts(slot_txt)
     man = ["# Extracted netlists of the delivered output pad (task V, row 3)", "",
            "Made by `python3 scripts/l2_output_pad/rcx_delivered.py <package>`; see its header.", "",
@@ -127,7 +140,15 @@ def main():
            f"| slot | `{SLOT_GDS[0]}` | `{SLOT_GDS[1]}` |",
            f"| d2s_slot (cut from it, no timestamps) | cell `d2s_slot` | `{cut_md5}` |",
            f"| pad part | `{PAD_GDS[0]}` | `{PAD_GDS[1]}` (gunzipped `{pad_raw_md5}`) |", "",
-           f"Extraction: `{' '.join(PEX)}` (Magic full RC, flat).", "",
+           f"Extraction: `{' '.join(PEX)}` (Magic full RC, flat): `*.pex.spice`, `d2s_sys_rcx.spice`. Also "
+           f"`{' '.join(PEXC)}` (C-coupled, no wire resistance, flat): `*.pexc.spice`, `d2s_sys_pexc.spice`.", "",
+           "**DVSS and VSS of the pad part are one net in the full-RC netlist.** Magic's `extract do resistance` "
+           "ignores the ISOSUB marker (23/5) that keeps the substrate under the pad part's DVSS devices apart from the "
+           "VSS substrate (bisected: `extract do unique` alone keeps the ON sources on DVSS, `extract do resistance` "
+           "with or without extresist puts them on VSS). Silicon has one p-substrate under both; the marker is an LVS "
+           "device. Effect on the acceptance deck: none. Every bench holds DVSS at 0 V (VDVSS) and VSS on node 0, and "
+           "no measure reads the DVSS current. Use the C-coupled `*.pexc.spice` (DVSS and VSS apart, all devices as in "
+           "LVS, coupling C but no wire R) where the two grounds must be distinct (e.g. ESD between DVSS and VSS).", "",
            f"Ports: `gf180mcu_IOPadDiff2Single {' '.join(pp)}`; `d2s_slot {' '.join(sp)}`; "
            f"`d2s_sys {SYS_PINS}`.", "", "| element | pad part | d2s_slot |", "| --- | --- | --- |"]
     for k in sorted(set(cp) | set(cs)):
