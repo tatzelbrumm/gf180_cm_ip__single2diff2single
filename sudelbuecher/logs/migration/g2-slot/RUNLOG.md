@@ -290,3 +290,12 @@ Lesson: a checker that reports a count must also say what it could not read; max
 claude/g2-slot 6553b4a1.
 Lessons: a chained background job outlives a hold unless the chain itself checks; a solver option (KLU) can turn a
 2-hour bench into a lost run, so time one deck at a few stop times before launching all of them.
+
+### 2026-12-03 ~17:30 to 2026-12-04 — accepted, merged, export
+- claude/g2-slot 6553b4a1 accepted and merged into migration (64d82d26): the coordinator's reruns reproduced
+  check_slot_split_d2s, check_d2s_sheet, slot_modes, crit3 and devv, and tb_sheets within 4 uV / 0.03 %.
+- migration merged back into claude/g2-slot (fast forward, 984115a7). No further work assigned since.
+- The kpm junction-area note for g2-input-pad is held by the coordinator for later.
+- 2026-12-04 (owner's request through the coordinator): chat log re-exported through now (87 turns), header without a
+  model name, the owner's e-mail address and model identifiers redacted, including the split string pieces that earlier
+  redaction commands had used to build the address; README entry updated.
