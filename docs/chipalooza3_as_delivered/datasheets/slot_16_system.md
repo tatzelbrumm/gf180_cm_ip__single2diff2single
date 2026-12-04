@@ -74,7 +74,7 @@ correct, and the top bench `results/split_d2s/tb_sheets.txt` (round-trip gain 0.
 | LVS | KLayout | match, 41 ports; only joined pins `vss_3v3`, `vss_5v0`; negative test fails as it should | `macros/slot_16/verification/layout/lvs/slot_16.lvsdb`, `lvs_negative/` |
 | DRC | Magic 8.3.706 | count 0 | `macros/slot_16/verification/layout/magic/slot_16.magic.drc/slot_16.magic.drc.rpt` |
 | LVS | netgen 1.5.332 | circuits match uniquely | `macros/slot_16/verification/layout/magic/slot_16.magic.lvs/slot_16.lvs.out` |
-| Latch-up rules (script, per n-well) | `lu_check.py` | 106 n-wells, tap distance ≤ 9.80 µm (limit 15); **n-wells 50 and 58: LU.7 2.9 %, below 3 %** | `docs/migration/l2-slot/SLOT_16.md` |
+| Latch-up rules and guidelines (script, per n-well) | `lu_check.py --per-well` | 106 n-wells: LU.3 / LU.4 met (≤ 9.80 µm, limit 15); **LU.7\* guideline (Design Manual 14.3.1): n-wells 50 and 58 in `d2s_slot` at 2.94 % against > 3 %**, owner-accepted for now (4 Dec). The earlier summaries' "LU ok" was wrong for LU.7: they counted only the rule marks | `macros/slot_16/verification/lu7/README.md`, `lu_check_delivered.md` |
 | Slot Metal1 against the pads' core-edge rails | script | no Metal1 within 0.23 µm; negative test fails as it should | `docs/migration/l2-slot/SLOT_16.md` |
 | Interface DRC: slot and both pads as placed in harness run 11 | KLayout, PDK deck | 0 design-rule items, 30 fill / density items | `docs/migration/h-harness/interface_drc/README.md` |
 | Reproduction of the GDS in a clean worktree | — | md5 `05e0f3ab` reproduced, XOR 0 | `docs/migration/coordinator/ACCEPTANCE.md`, "l2-slot b9d36ede" |

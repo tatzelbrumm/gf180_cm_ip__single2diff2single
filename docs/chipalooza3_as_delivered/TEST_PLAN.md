@@ -43,5 +43,5 @@ to 0 V.
 ## 4. What the measurements decide
 
 - Whether the references track the pads (step 14 with both references): the design principle.
-- Whether the latch-up margin in the two n-wells with LU.7 2.9 % matters (latch-up test at the pads, if available).
+- Whether the two n-wells with LU.7\* at 2.94 % (guideline > 3 %, owner-accepted) matter (latch-up test at the pads, if available).
 - The real disabled-state and unpowered behaviour of the pads (step 1 repeated with the ring at 3.0 and 5.5 V).

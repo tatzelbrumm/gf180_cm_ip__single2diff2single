@@ -303,7 +303,7 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | KLayout DRC, PDK deck | 0 items (743 rules) | 0 design-rule items (fill / density only) | DCF.1a / PL.8 of the pad cell only | V1, ST |
 | KLayout LVS | match, 41 ports | match | match | V1, ST |
 | Magic DRC / netgen LVS | 0 / match uniquely | view LVS: match uniquely, no property errors (26 devices) | view LVS: match uniquely, no property errors (24 devices) | V1, H1 |
-| Latch-up rules (script, per n-well) | 106 n-wells: tap distance ≤ 9.80 µm (limit 15); **n-wells 50 and 58: LU.7 tap ratio 2.9 % (< 3 %)** | | | V2 |
+| Latch-up rules and guidelines (script, per n-well) | 106 n-wells: LU.3 / LU.4 tap distance ≤ 9.80 µm (limit 15), 0 over the limit, 0 without a tap; **LU.7 guideline (Design Manual 14.3.1, "LU.7\*", a guideline, not coded in the deck): n-wells 50 and 58 in `d2s_slot` at 2.94 % against > 3 %**; owner-accepted for now | | | V2 |
 | Slot / pad interface DRC (as placed in harness run 11) | 0 design-rule items; 30 fill / density items | | | H1 |
 | Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |
 | Full-chip LVS in the harness flow | **not run**: the harness top-level LVS does not run as committed | | | ST |
@@ -322,6 +322,9 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Input range: ±0.35 V around vref at every supply. The IHP window at 3.3 V (−0.4 to +0.5 V) and the scaled 5 V
   window (±0.758 V) are not met; the slot's vcm does not rise with the supply (owner: "keep today's design").
 - Power sequencing rule (section "Recommended operating conditions").
+- Latch-up guideline LU.7\* (Design Manual 14.3.1, a guideline, not coded in the PDK deck): n-wells 50 and 58 in
+  `d2s_slot` have tap-contact area / PMOS gate area 2.94 % against > 3 % (5 contacts per well short); owner 2026-12-04:
+  "don't add the taps for now". LU.3 / LU.4 rules are met. The earlier check summaries' "LU ok" was wrong for LU.7 [V2].
 - Enable control, `vdd_3v3` static current with the slot disabled: 1158.57 nA at ff, 125 °C with `vdd_3v3` 3.6 V above
   `vdd_5v0` 3.0 V. Limit 240 nA (unchanged while `vdd_3v3` ≤ `vdd_5v0`); **2 µA while `vdd_3v3` > `vdd_5v0`, provisional
   limit, owner 2026-12-04 ("for now")**: pass under the provisional limit [S8], [L1].
@@ -346,7 +349,6 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - No settling or enable-time result for the delivered (split) input pad; the numbers above are from the earlier 155 µm
   layout.
 - The output pad's transient, THD and slew numbers are from the unsplit circuit with linear Miller capacitors.
-- The latch-up script lists LU.7 at 2.9 % (below 3 %) for two n-wells while the summaries report "LU ok".
 - Whole-slot current after both splits: typical 3.3 V only.
 - The slot benches behind the reference, vcm and vref numbers tie the resistor corner to the MOS corner (60 runs); the
   full joint corners were run only on the replica-bias deck with an ideal 5 µA.
@@ -397,7 +399,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | S10 | `docs/migration/g2-slot/results/slot_modes_split/ramp_glitch_split.txt` |
 | S11 | `docs/migration/g2-slot/results/split_d2s/crit3_d2s.txt` |
 | V1 | `macros/slot_16/verification/layout/RESULTS.json` and the reports it names; `docs/migration/l2-slot/SLOT_16.md` |
-| V2 | `docs/migration/l2-slot/SLOT_16.md` (latch-up table) |
+| V2 | `macros/slot_16/verification/lu7/README.md`, `lu_check_delivered.md` (delivered GDS) |
 | H1 | `docs/migration/h-harness/interface_drc/README.md`, `docs/migration/h-harness/package_provenance/` |
 | L1 | `docs/migration/coordinator/LIMIT_CHANGES.md` |
 | OL | `docs/OPERATING_LIMITS.md` |

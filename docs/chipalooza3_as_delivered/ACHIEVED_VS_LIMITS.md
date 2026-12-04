@@ -79,6 +79,6 @@ section 7 lists each change with its source); the table keeps the older statemen
 | vcm at 3.0 V | 1.082 to 1.102 V (`OPERATING_LIMITS.md`, `LIMIT_CHANGES.md`) | 1.0882 to 1.1071 V (`results/rb_corners_oa.txt`) |
 | "Every device is a 6 V device" | `OPERATING_LIMITS.md` §2 | the slot's glue cells (harness level shifters, standard cells) contain `*_05v0` and `*_03v3` devices; the device-voltage check covers them |
 | Oguey-Aebischer current range | `docs/migration/g2-slot/SUMMARY.md`: 4.334 to 5.907 µA | `results/dist_corners_oa.txt`: 4.099 to 6.035 µA |
-| Latch-up | summaries: "LU ok" | `docs/migration/l2-slot/SLOT_16.md` table: LU.7 2.9 % (< 3 %) in n-wells 50 and 58 |
+| Latch-up | l2-slot check summaries: "LU ok" (wrong for LU.7: they counted only the rules) | `macros/slot_16/verification/lu7/README.md`: LU.7\* guideline 2.94 % in n-wells 50 and 58 (> 3 % asked); owner 4 Dec: accepted for now |
 | Input-pad mismatch offset σ | 7.3 mV (`LIMIT_CHANGES.md`), 7.5 mV (`g2-input-pad/SUMMARY.md`) | 6.54 mV, extracted split (`l2-input-pad/SPLIT_DECK.md`) |
 | Slot pin y positions | `docs/migration/g2-slot/INTERFACE.md` | labels in the delivered GDS |
