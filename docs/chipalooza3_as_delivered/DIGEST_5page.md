@@ -137,7 +137,7 @@ With the key (`dig_in[3]` = 1, `dig_in[4]` = 0); 14 of 14 bench cases correct [S
 | Pad parts | DRC (pad-cell / fill items only), LVS match. Packaged views, LVS match: input pad no property errors; output pad 5 `d_sab` / `s_sab` exchanges (netgen artifact, orientation check 20 of 20 correct) [P3] |
 | Region LVS: slot + both pads as placed, against the schematic top | match [ST] |
 | Slot + pads as placed in harness run 11 | interface DRC 0 design-rule items [H1] |
-| Harness run 12, delivered package | final chip GDS and extraction ran; slot and both pads XOR 0 against the delivered files; final DRC (17 of 19 deck groups): nothing inside slot 16 or the pad boxes [H2] |
+| Harness run 12, delivered package | final chip GDS and extraction ran; slot and both pads XOR 0 against the delivered files; final DRC complete (19 of 19 deck groups): 7599 items elsewhere in the chip, none in slot 16 or the pads; density clean [H2] |
 | Input pad deck | schematic: 82 pass / 1 fail [I2]; representative subset (owner 4 Dec), 41 cases: schematic 233 pass / 2 fail, rcx 228 pass / 7 fail [I5] |
 | Output pad deck | schematic: 98 pass / 1 fail [O1]; representative subset (owner 4 Dec), schematic + rcx, 62 cases: 1 of 492 values outside (300 pF peaking, accepted) [O6] |
 | Device voltages at 5.5 V | 644 devices, worst 5.50 V (ff, −40 °C, default mode) [S6] |
