@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
-"""Build the slot 7 data book and the two-page digest as PDF from the Markdown documentation.
+"""Build the slot 16 data book and the data sheet (digest) as PDF from the Markdown documentation of one commit.
 
-    python3 docs/chipalooza2_as_taped_out/book/build_book.py [--sha <commit>] [--check-only]
+    python3 docs/chipalooza3_as_delivered/book/build_book.py [--sha <commit>] [--check-only] [--digest-only]
+
+Writes exactly two files: docs/chipalooza3_as_delivered/pdf/slot16_databook.pdf (data book) and
+docs/chipalooza3_as_delivered/pdf/slot16_datasheet.pdf (data sheet, from DIGEST.md), plus the report
+book/build_report.txt and the intermediate HTML in book/_build/ (not committed).
 
 Needs pandoc (3.x) and WeasyPrint (tested with 70.0). Steps:
   1. each Markdown file of BOOK is converted by pandoc (gfm reader, GitHub heading identifiers) to a JSON AST;
@@ -19,80 +23,52 @@ import argparse, datetime, html, json, os, re, subprocess, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-DOCS = 'docs/chipalooza2_as_taped_out'
-REPO_URL = 'https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7'
+DOCS = 'docs/chipalooza3_as_delivered'
+REPO_URL = 'https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single'
 OUT_DIR = os.path.join(ROOT, DOCS, 'pdf')
 VG = 'verification/c2_gaps'
 
 # (part title, [(file, gallery spec or None, include h2 in TOC)])
 # gallery spec: (image glob roots relative to ROOT, caption source files)
-GAP_FOLDERS = ['d2s_pex', 'replica_bias', 'slot_modes_bg', 'dc_curves', 'ac_tran', 'd2s_schematic_rerun',
-               's2d_mismatch', 'klayout_pad_diodes', 'pad_esd_latchup', 'slot_pex', 'voltage_stress']
-BOOK = [
+def _have(f):
+    return os.path.exists(os.path.join(ROOT, f.split('#')[0]))
+
+
+BOOK = [(t, [x for x in items if _have(x[0])]) for t, items in [
     ('Part I — Description', [
         (f'{DOCS}/README.md#body', None, True),
         (f'{DOCS}/HOW_IT_WORKS.md', None, True),
-        (f'{DOCS}/glue_logic.md', None, True),
     ]),
     ('Part II — Data sheets', [
         (f'{DOCS}/datasheets/README.md', None, False),
-        (f'{DOCS}/datasheets/sg13cmos5l_IOPadSingle2Diff.md', None, True),
-        (f'{DOCS}/datasheets/sg13cmos5l_IOPadDiff2Single.md', None, True),
+        (f'{DOCS}/datasheets/gf180mcu_IOPadSingle2Diff.md', None, True),
+        (f'{DOCS}/datasheets/gf180mcu_IOPadDiff2Single.md', None, True),
         (f'{DOCS}/datasheets/pad_ref_rb.md', None, True),
-        (f'{DOCS}/datasheets/en_ctrl_3v3_level_shifter.md', None, True),
-        (f'{DOCS}/datasheets/slot_7_system.md', None, True),
+        (f'{DOCS}/datasheets/enable_control.md', None, True),
+        (f'{DOCS}/datasheets/slot_16_system.md', None, True),
     ]),
-    ('Part III — Working limits and test plan', [
+    ('Part III — Achieved against the limits, and test plan', [
         (f'{DOCS}/ACHIEVED_VS_LIMITS.md', None, True),
         (f'{DOCS}/TEST_PLAN.md', None, True),
-        (f'{DOCS}/test_platforms.md', None, True),
     ]),
-    ('Appendix A — Gap simulations after the tapeout', [
-        x for g in GAP_FOLDERS for x in (
-            [(f'{VG}/{g}/README.md', None, False),
-             (f'{VG}/{g}/results.md', ([f'{VG}/{g}'], [f'{VG}/{g}/README.md', f'{VG}/{g}/results.md']), False)]
-            if os.path.exists(os.path.join(ROOT, VG, g, 'results.md')) else
-            [(f'{VG}/{g}/README.md', ([f'{VG}/{g}'], [f'{VG}/{g}/README.md']), False)])
+    ('Appendix A — Specification and operating limits (sources)', [
+        ('docs/SPEC.md', None, False),
+        ('docs/OPERATING_LIMITS.md', None, False),
+        ('docs/migration/coordinator/LIMIT_CHANGES.md', None, False),
     ]),
-    ('Appendix B — Sign-off', [
-        ('signoff/README.md', None, False),
-        ('signoff/taped_out_158afc5/README.md', None, False),
+    ('Appendix B — Delivery package', [
+        ('handoff/gf180_cm_slot16/README.md', None, False),
     ]),
-    ('Appendix C — Schematics', [
-        (f'{DOCS}/pix/schematics/README.md', ([f'{DOCS}/pix/schematics'], [f'{DOCS}/pix/schematics/README.md']), False),
-        (f'{DOCS}/pix/schematics/testbenches/README.md',
-         ([f'{DOCS}/pix/schematics/testbenches'], [f'{DOCS}/pix/schematics/testbenches/README.md']), False),
+    ('Appendix C — Figures', [
+        (f'{DOCS}/pix/README.md', ([f'{DOCS}/pix'], [f'{DOCS}/pix/README.md']), False),
     ]),
-    ('Appendix D — Layout', [
-        (f'{DOCS}/pix/layout/README.md', ([f'{DOCS}/pix/layout'], [f'{DOCS}/pix/layout/README.md']), False),
-    ]),
-    ('Appendix E — Design-rationale plots', [
-        (f'{DOCS}/pix/plots/README.md', ([f'{DOCS}/pix/plots'], [f'{DOCS}/pix/plots/README.md']), False),
-    ]),
-    ('Appendix F — Harness integration', [
-        ('README.md', None, False),
-        ('docs/FOR_TIM.md', None, False),
-        ('docs/slot_7.md', None, False),
-        ('docs/PROGRESS.md', None, False),
-    ]),
-    ('Appendix G — Chipalooza #2 rules', [
-        ('docs/RULES_COMPLIANCE_chipalooza2.md', None, False),
-    ]),
-    ('Appendix H — How this documentation was made', [
-        ('docs/AI_ASSISTANCE.md', None, False),
-        (f'{DOCS}/log.md', None, False),
-        (f'{DOCS}/characterization_candidates.md', None, False),
-    ]),
-    ('Appendix I — Chipalooza #2 proposal', [
-        (f'{DOCS}/PROPOSAL_chipalooza2.md', None, False),
-    ]),
-]
+]]
 SUMMARY_SRC = f'{DOCS}/README.md#summary'
-SPLIT_HEADING = '1. Which version was taped out'   # README: everything before this heading is the summary
+SPLIT_HEADING = '1. What is delivered'   # README: everything before this heading is the summary
 
 problems = []
 problems_info = []   # not errors; listed in the report
-BRANCH = 'chipalooza2-documentation'
+BRANCH = 'claude/d-docs'
 
 
 def problem(msg):
@@ -291,8 +267,8 @@ def gallery(book, roots, caption_files, gid):
 CSS = r'''
 @page { size: A4; margin: 17mm 13mm 15mm 13mm;
   @top-left { content: string(chapter); font-size: 7pt; color: #555; }
-  @top-right { content: "Slot 7 data book"; font-size: 7pt; color: #555; }
-  @bottom-left { content: "Chipalooza #2 (IHP SG13CMOS5L), slot 7 — documentation @ SHORTSHA"; font-size: 7pt; color: #555; }
+  @top-right { content: "Slot 16 data book"; font-size: 7pt; color: #555; }
+  @bottom-left { content: "Chipalooza #3 (GF180MCU gf180mcuD), slot 16 — documentation @ SHORTSHA — no silicon; simulation and checks only"; font-size: 7pt; color: #555; }
   @bottom-right { content: counter(page) " / " counter(pages); font-size: 7pt; color: #555; } }
 @page cover { @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
 @page :first { @top-left { content: none } @top-right { content: none } }
@@ -306,10 +282,6 @@ h3 { font-size: 9.8pt; margin: 9pt 0 3pt; bookmark-level: 4; }
 h4, h5, h6 { font-size: 9pt; margin: 7pt 0 2pt; bookmark-level: none; }
 .chapter { break-before: page; }
 .chapter .src { font-size: 7pt; color: #555; margin: 0 0 8pt 0; }
-/* manual page breaks (heading ids, after the file prefix) */
-.chapter h2[id$="--7-aside-the-tughra"], .chapter h2[id$="--8-about-this-document-set"],
-.chapter h3[id$="--62-fail-safe-enables-ls_up_fs"],
-.chapter h2[id$="glue-logic--7-what-was-verified-and-what-was-not"] { break-before: page; }
 .part { break-before: page; padding-top: 70mm; }
 .part h1.part-title { font-size: 22pt; bookmark-level: 1; string-set: chapter content(); border: none; }
 .part p { font-size: 9.5pt; max-width: 140mm; }
@@ -382,7 +354,7 @@ def build_book(sha, check_only):
             cid = s if sel != 'body' else f'{s}--body'
             book.ids.add(cid)
             if sel == 'body':
-                title = 'Slot 7 as taped out: description (§1 – §8)'
+                title = 'Slot 16 as delivered: description'
                 h = f'<h1>{title}</h1>' + h
             else:
                 title = heads[0][2] if heads and heads[0][0] == 1 else os.path.basename(path)
@@ -420,75 +392,63 @@ def build_book(sha, check_only):
     cover = COVER.format(sha=sha, short=short, date=date, repo=REPO_URL)
     summary = (f'<section class="summary" id="{book.files[f"{DOCS}/README.md"]}">'
                + summary_html.replace('<h2 ', '<h2 ', 1) + '</section>')
-    summary = re.sub(r'<h1[^>]*>.*?</h1>', '<h1 id="summary">Summary: slot 7 at a glance</h1>', summary, count=1, flags=re.S)
-    doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slot 7 data book</title>'
+    summary = re.sub(r'<h1[^>]*>.*?</h1>', '<h1 id="summary">Summary: slot 16 at a glance</h1>', summary, count=1, flags=re.S)
+    doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slot 16 data book</title>'
            f'<meta name="author" content="Christoph Maier"><style>{CSS.replace("SHORTSHA", short)}</style></head><body>'
            + cover + summary + ''.join(toc_html) + ''.join(chapters_html) + '</body></html>')
     os.makedirs(OUT_DIR, exist_ok=True)
-    html_path = os.path.join(HERE, '_build', 'slot7_databook.html')
+    html_path = os.path.join(HERE, '_build', 'slot16_databook.html')
     os.makedirs(os.path.dirname(html_path), exist_ok=True)
     open(html_path, 'w', encoding='utf-8').write(doc)
     import weasyprint
-    pdf = os.path.join(OUT_DIR, 'slot7_databook.pdf')
+    pdf = os.path.join(OUT_DIR, 'slot16_databook.pdf')
     weasyprint.HTML(html_path, base_url=ROOT).write_pdf(pdf)
     print(f'wrote {os.path.relpath(pdf, ROOT)}')
 
 
 PART_INTRO = {
     'Part I — Description':
-        '<p>What slot 7 is, how it works and how it is controlled: the taped-out version, signal and current flow, the blocks, '
-        'supplies and modes; the design rationale with equations and sizing tables; the 3.3 V glue logic.</p>',
+        '<p>What slot 16 is, what is delivered, how the circuits work and how they are controlled.</p>',
     'Part II — Data sheets':
-        '<p>One data sheet per pad, for the replica bias, the enable level shifter and the whole slot. All values are '
-        'simulations; the limits are the working limits of an ad hoc specification written during the AI-assisted design, which the design does not quite meet.</p>',
-    'Part III — Working limits and test plan':
-        '<p>What was achieved against the working limits, how to measure the chip, and the earlier test platforms that were '
-        'not taped out.</p>',
-    'Appendix A — Gap simulations after the tapeout':
-        '<p>Simulations made after the tapeout (2026-11-23 … 2026-11-25) to close gaps of the characterization. Each '
-        'folder: README (question, method, how to reproduce) and results; the figures follow each results chapter. The '
-        'CSV files behind the figures stay in the repository and are not reprinted here.</p>',
-    'Appendix B — Sign-off':
-        '<p>DRC and LVS of the blocks as committed by the designer, and the re-run of the sign-off on the taped-out GDS.</p>',
-    'Appendix C — Schematics':
-        '<p>xschem sheets of the taped-out blocks and the test benches, rendered to SVG from the design repository at the '
-        'taped-out commits.</p>',
-    'Appendix D — Layout': '<p>KLayout renders of the taped-out GDS.</p>',
-    'Appendix E — Design-rationale plots': '<p>Plots made from committed data for the design-rationale chapter.</p>',
-    'Appendix F — Harness integration':
-        '<p>The repository README (files the harness reads, provenance, pin table) and the notes written for the harness '
-        'owner at hand-over.</p>',
-    'Appendix G — Chipalooza #2 rules': '<p>Slot 7 against each item of the Chipalooza #2 rules.</p>',
-    'Appendix I — Chipalooza #2 proposal':
-        '<p>The proposal for slot 7 as submitted (10 August 2026), unchanged.</p>',
-    'Appendix H — How this documentation was made':
-        '<p>AI assistance, the running log of the documentation session of 2026-11-22 and the inventory of '
-        'characterization data it started from.</p>',
+        '<p>One data sheet per pad, for the replica bias, the enable control and the whole slot. Every value is a '
+        'simulation or a check; no silicon exists. Each row names its source file.</p>',
+    'Part III — Achieved against the limits, and test plan':
+        '<p>Each limit of <code>docs/SPEC.md</code> against the result: pass, known deviation or not checked. Then the '
+        'bring-up and measurement plan for silicon.</p>',
+    'Appendix A — Specification and operating limits (sources)':
+        '<p>The specification, the operating limits for the harness owner and the record of limit changes, reprinted '
+        'from the design repository at the commit of this book. Where they disagree with Parts I to III, the '
+        'disagreement is listed in Part III.</p>',
+    'Appendix B — Delivery package':
+        '<p>The README of the package that is delivered to <code>tatzelbrumm/gf180_cm_slot16</code>: files, provenance, '
+        'checks.</p>',
+    'Appendix C — Figures': '<p>Figures made by the scripts committed beside them.</p>',
 }
 
 COVER = '''<section class="cover">
-<h1>Slot 7: custom S2D / D2S pad pair with a bandgap-referenced replica bias</h1>
-<p class="sub">Data book — Chipalooza Challenge #2 (IHP SG13CMOS5L), slot 7, as taped out on 2026-11-09</p>
+<h1>Slot 16: single-ended to differential and differential to single-ended analog pads with a replica bias</h1>
+<p class="sub">Data book — Chipalooza #3 (GlobalFoundries GF180MCU, PDK variant gf180mcuD), slot 16, as delivered on 2026-12-04</p>
 <table>
 <tr><td>Designer</td><td>Christoph Maier</td></tr>
-<tr><td>Taped-out design</td><td>commit <code>158afc5</code> of <a href="{repo}">{repo}</a></td></tr>
-<tr><td>This documentation</td><td>branch <code>chipalooza2-documentation</code>, commit <a href="{repo}/tree/{sha}"><code>{short}</code></a></td></tr>
-<tr><td>Built</td><td>{date}, from the Markdown files of that commit (<code>docs/chipalooza2_as_taped_out/book/build_book.py</code>)</td></tr>
-<tr><td>License</td><td>repository <code>LICENSE</code>: Solderpad Hardware License 2.1; the documentation files carry <code>SPDX-License-Identifier: Apache-2.0</code> (Appendix G, item 14)</td></tr>
+<tr><td>Delivered design</td><td><code>tatzelbrumm/gf180_cm_slot16</code>: <code>final/gds/slot_16.gds</code> (top cell <code>slot_16</code>) and <code>pads/</code></td></tr>
+<tr><td>Design repository</td><td><a href="{repo}">{repo}</a></td></tr>
+<tr><td>This documentation</td><td>branch <code>claude/d-docs</code>, commit <a href="{repo}/tree/{sha}"><code>{short}</code></a></td></tr>
+<tr><td>Built</td><td>{date}, from the Markdown files of that commit (<code>docs/chipalooza3_as_delivered/book/build_book.py</code>)</td></tr>
+<tr><td>License</td><td>repository <code>LICENSE</code>: Solderpad Hardware License 2.1</td></tr>
 </table>
-<p class="note">No silicon results exist yet. Every number in this book is a simulation (IHP SG13CMOS5L, ngspice, schematic or
-extracted layout as stated). The specification is an ad hoc one, the working limits written during the AI-assisted
-design; the taped-out design does not quite meet it (Part III).</p>
-<p style="margin-top:14pt;font-size:8.5pt">How to read it: the summary (next pages) gives the slot with its main figures and numbers; the
-contents list is clickable, and so is every cross-reference. Links into files that are not reprinted here (scripts, CSV
-files, netlists) open the file on GitHub at the commit above.</p>
+<p class="note"><b>No silicon exists.</b> Every number in this book is a simulation (ngspice, gf180mcuD models
+<code>sm141064.ngspice</code>) or a layout check, on the schematic or the extracted layout as stated per row. The design
+was made with AI assistance (Part I, section 8). Known deviations from the specification and the checks that were not
+run are listed in the summary and in Part III; they are not repeated in softer words elsewhere.</p>
+<p style="margin-top:14pt;font-size:8.5pt">The contents list and every cross-reference are clickable. Links into files
+that are not reprinted here (scripts, CSV files, netlists) open the file on GitHub at the commit above.</p>
 </section>'''
 
 
 DIGEST_SRC = f'{DOCS}/DIGEST.md'
 DIGEST_CSS = r'''
 @page { size: A4; margin: 13mm 14mm 13mm 14mm;
-  @bottom-left { content: "Chipalooza #2 (IHP SG13CMOS5L), slot 7 — documentation @ SHORTSHA"; font-size: 7pt; color: #666; }
+  @bottom-left { content: "Chipalooza #3 (GF180MCU gf180mcuD), slot 16 — documentation @ SHORTSHA — no silicon; simulation and checks only"; font-size: 7pt; color: #666; }
   @bottom-right { content: counter(page) " / " counter(pages); font-size: 7pt; color: #666; } }
 html { font-family: "DejaVu Sans", sans-serif; font-size: 8.9pt; line-height: 1.34; color: #111; }
 body { margin: 0; }
@@ -521,18 +481,14 @@ table.figs td img[alt$="pad layout"] { max-height: 52mm; }
 def build_digest(sha):
     book = Book(sha)
     book.files = {}                                   # the digest stands alone: every link goes to GitHub
-    # the digest is a data sheet of the circuit: no die art, no history of the art
-    md = open(os.path.join(ROOT, DIGEST_SRC), encoding='utf-8').read()
-    if re.search(r'tughra|art/|calligraph|latent', md, re.I):
-        sys.exit(f'{DIGEST_SRC} mentions the die art; the digest covers the circuit only')
     h, _ = book.convert(DIGEST_SRC)
     # tables that hold images are figure grids (no borders, equal columns); all others are data tables
     h = re.sub(r'<table>(?=(?:(?!</table>).)*?<img)', '<table class="figs">', h, flags=re.S)
-    doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slot 7 in two pages</title>'
+    doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slot 16 data sheet</title>'
            f'<meta name="author" content="Christoph Maier"><style>{DIGEST_CSS.replace("SHORTSHA", sha[:7])}</style></head>'
            f'<body>{h}</body></html>')
     import weasyprint
-    pdf = os.path.join(OUT_DIR, 'slot7_digest.pdf')
+    pdf = os.path.join(OUT_DIR, 'slot16_datasheet.pdf')
     os.makedirs(OUT_DIR, exist_ok=True)
     weasyprint.HTML(string=doc, base_url=ROOT).write_pdf(pdf)
     print(f'wrote {os.path.relpath(pdf, ROOT)}')
@@ -545,7 +501,7 @@ def main():
     ap.add_argument('--digest-only', action='store_true')
     a = ap.parse_args()
     sha = a.sha or sh('git', 'rev-parse', 'HEAD').strip()
-    dirty = sh('git', 'status', '--porcelain', '--', 'docs', 'verification', 'signoff', 'README.md')
+    dirty = sh('git', 'status', '--porcelain', '--', 'docs', 'handoff', 'macros')
     if dirty.strip():
         print('warning: uncommitted documentation changes; the pinned links point to ' + sha[:7] + ':\n' + dirty)
     if not a.digest_only:
