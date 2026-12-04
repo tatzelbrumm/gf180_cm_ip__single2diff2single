@@ -1172,3 +1172,20 @@ Clean detached worktree @ e300d2f2 (on migration 8d6ae8eb):
   - 52 s per run.
 PROVENANCE.json records the build commit 596f93af (h-harness's merge of 8d6ae8eb); same slot blob 97fbf6a1.
 **ACCEPTED**, merged 75fb1ed7. Next: push the package to tatzelbrumm/gf180_cm_slot16 main (fast-forward).
+
+## l2-output-pad 7d37b47f (deterministic GDS writing), 2026-12-04 14:50 UTC
+
+Held since 3 Dec 16:15 as a freeze of the deliverable's inputs before the review; merged at the owner's request (4 Dec).
+The commit has `scripts/l2_output_pad/gdsio.py` (KLayout gds2_write_timestamps off; gzip mtime 0, no file name),
+used by build_pad.py, build_d2s_slot.py and cells.py, and the 12 output pad GDS files rewritten once with it.
+Clean detached worktree @ 7d37b47f:
+- Ran `split_cells.py`, `build_split_pad.py` and `build_d2s_slot.py` (rc 0, 36 s); both routers closed.
+  Afterwards `git status` is empty: all 12 files byte-identical to the commit.
+- XOR (every layer) against migration (087b23cf bytes):
+  - pad part: no difference;
+  - d2s_slot: no difference.
+- Deliverable unaffected:
+  - slot_16 reads d2s_slot pinned to 16c69ca0 (scripts/l2_slot/p3prims.py:40);
+  - the package's pad files are fixed copies.
+- merge-tree clean.
+**ACCEPTED**, merged 14768991.
