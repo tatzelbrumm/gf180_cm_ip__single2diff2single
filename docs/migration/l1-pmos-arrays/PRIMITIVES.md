@@ -62,6 +62,7 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_rb_tubs` | slot replica OTA pair: BA, BB (v3) | 13.88 x 14.26 | 6 |
 | `pmos_bg_mirror` | `s16_bg` (`bg_core_pd`): PA, PB (rotated, abutted gates) | 24.96 x 23.84 | 7, 9 |
 | `pmos_bg_cascodes` | `s16_bg` (`bg_core_pd`): PBC, PAC (gate `vpc_bg`, common gate fingers) | 6.94 x 18.20 | 7, 9 |
+| `l2s_su_bg` | `bg_core_pd`: start-up MS1A, MS1B (W 0.36 L 30 each) under one 30 um gate; `l2-slot`'s cell, relaid here | 34.42 x 6.92 | 9 |
 | `pmos_bg_leg_cascodes` | **retired** by the repartition (-> `pmos_dist_bg_cascodes`); files of `ff6264e` kept | 16.94 x 11.62 | 7 |
 | `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC | 17.38 x 8.60 | 8 |
 | `pmos_d2s_switches` | output pad: XIEP, XSA, XSABP, XBPC | 17.56 x 8.22 | 8 |
@@ -366,6 +367,14 @@ point-symmetric set of 2-finger slots about the array centre.
   `pmos_dist_bg_cascodes`), `pmos_rb_tails` (-> `pmos_tree_mirror` + `pmos_vcm_tail`), `pmos_dist_bgv_cascode`; their
   files stay until `l2-slot`'s blocks are accepted. `pmos_bg_startup` (unfinished,
   never built) is dropped from the build.
+
+- **`l2s_su_bg` (owner, 2026-12-04: "l2s_su_bg needs to be relaid out like l2s_su_oa"):** the bandgap start-up of
+  `bg_core_pd`, MS1A (`vdd` - `ms1m`) and MS1B (`ms1m` - `ks`), W 0.36 L 30 each, gate `en_b`, drawn like `l2-slot`'s
+  relaid `l2s_su_oa` (1e83197d): `gate_stack`, the two devices as rows under one 30 um gate (gates connected by
+  abutment, poly strap with the `en_b` pin on the N edge), `ks` on the W edge, `ms1m` on the E edge (both drains joined
+  outside the ring), source `vdd` on the ring. 34.42 x 6.92 um, was 67.30 x 6.58 (`switch_row`, two 30 um gates end
+  to end). Cell name and ports (`en_b`, `ms1m`, `ks`, `vdd`) as `l2-slot`'s block expects; the cell belongs to
+  `l2-slot`, which takes it over from `macros/l1_pmos_primitives/`. LU.4 0.84 um, LU.7 32.7 %.
 
 Checks, every cell: KLayout DRC 0, KLayout LVS match, negative test fails (equal-device arrays swap a drain label
 with the gate label, because two equal drains swapped give an equivalent circuit), Magic DRC 0, netgen "Circuits
