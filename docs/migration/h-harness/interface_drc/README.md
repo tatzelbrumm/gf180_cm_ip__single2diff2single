@@ -35,3 +35,9 @@ scripts/harness/interface_drc.sh <slot_16.gds> handoff/gf180_cm_slot16/pads <out
 The gap is 0.125 µm against the 0.23 µm minimum. The output pad has nothing.
 
 A run with only the BEOL deck groups (`metal1..5,via1..4,metaltop,mslot,geom`) took 23 s and gave the same 6 items.
+
+## Slot `05e0f3ab` (l2-slot `b9d36ede`, `migration` `8d6ae8eb`), folder `05e0f3ab/`
+
+55 s, rc 0. **Design rules: 0 items.** Fill / density: the same 30 items in 9 rules as with the old slot; an unfilled
+cut-out gives these by construction. The negative test was repeated in the same session with the old slot `e6867f65`
+(`e6867f65_recheck/`): M1.2a, 6 items, unchanged.
