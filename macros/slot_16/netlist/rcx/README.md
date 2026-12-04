@@ -46,4 +46,4 @@ the 29 uA returns through the 1 MOhm ties.
 
     python3 scripts/l2_slot/rcx_slot16.py [<slot_16.gds>]    # default handoff/gf180_cm_slot16/final/gds/slot_16.gds
 
-`slot_16.extract.log` in each directory is Magic's log of the run.
+The script also writes Magic's log of each run, `slot_16.extract.log`, next to each netlist. Git ignores it (`*.log`).
