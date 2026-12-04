@@ -23,6 +23,8 @@ PART = {"ac_load_params": "sub_ac", "ac_1nF_params": "sub_ac", "ac_params": "sub
         "thd_params": "sub_tr", "enable_3v3_params": "sub_tr", "enable_5v0_params": "sub_tr"}
 VIEW = {"schematic": ("schq", "design"), "rcx": ("rcxq", "rcx")}
 SWEPT = ("cload", "rload", "pdstate", "vpad_rel")
+# known deviations accepted by the owner (the limit stays): (entry, measure) -> note
+KNOWN = {("ac_load_params__WM", "Peak_dB"): "known deviation, owner 4 Dec (LIMIT_CHANGES.md, migration 5e742513)"}
 
 
 def model(view, g):
@@ -75,8 +77,10 @@ def main():
                     cells.append(f"{x:.4g}")
                     if (lo is not None and x < lo) or (hi is not None and x > hi):
                         n["fail"] += 1
-                        verdict.append(f"{view} FAIL")
-                        fails.append(f"{e} ({case}) {meas} = {x:.4g} {s.get('unit', '')} on {view} (limit {lim})")
+                        kn = KNOWN.get((e, meas))
+                        verdict.append(f"{view} FAIL" + (f" ({kn})" if kn else ""))
+                        fails.append(f"{e} ({case}) {meas} = {x:.4g} {s.get('unit', '')} on {view} (limit {lim})"
+                                     + (f": FAIL, {kn}" if kn else ""))
                 out.append(f"| `{e}` | {case} | {meas} | {s.get('unit', '')} | {lim} | {cells[0]} | {cells[1]} | "
                            f"{'; '.join(verdict) or 'pass'} |")
     head = [f"**{n['values']} measure values (both views), {n['fail']} outside the limits, {n['nov']} without a "
