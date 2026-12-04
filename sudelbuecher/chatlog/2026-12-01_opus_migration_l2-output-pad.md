@@ -22908,7 +22908,7 @@ cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2s
 <details><summary>command</summary>
 
 ```sh
-S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog; grep -n -o -i -E ".{0,50}([model names redacted]).{0,40}" $S/out.md | grep -v "Co-Authored-By: Claude [model redacted]" | grep -v -E "_opus_(migration|classab|reference)" | head -30; grep -n -i -E "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" $S/out.md | grep -v "noreply@anthropic.com" | head
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog; grep -n -o -i -E ".{0,50}([model names redacted]).{0,40}" $S/out.md | grep -v "Co-Authored-By: Claude [model redacted]" | grep -v -E "_[model name redacted]_(migration|classab|reference)" | head -30; grep -n -i -E "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" $S/out.md | grep -v "noreply@anthropic.com" | head
 ```
 
 </details>
@@ -22925,11 +22925,11 @@ t = open(p).read()
 n0 = len(t)
 subs = [(r"Claude [model redacted]\.5", "Claude [model redacted]"), (r"[model redacted]", "[model redacted]"),
         (r"[model redacted]", "[model redacted]"), (r"[model redacted]", "[model redacted]"),
-        (r"opus\|sonnet\|haiku\|fable", "[model names redacted]")]
+        (r"[model name redacted]\|[model name redacted]\|[model name redacted]\|[model name redacted]", "[model names redacted]")]
 for a, b in subs:
     t, k = re.subn(a, b, t); print(f"{a!r}: {k}")
 open(p, "w").write(t)
-left = [m.group(0) for m in re.finditer(r".{0,30}(?i:[model names redacted]).{0,30}", t) if not re.search(r"_opus_(migration|classab|reference)", m.group(0))]
+left = [m.group(0) for m in re.finditer(r".{0,30}(?i:[model names redacted]).{0,30}", t) if not re.search(r"_[model name redacted]_(migration|classab|reference)", m.group(0))]
 print("left:", left)
 EOF
 grep -n -B1 -A3 "2026-12-01_opus_migration_l2-output-pad" sudelbuecher/chatlog/README.md | head; grep -n -A2 "re-exported\|redact" sudelbuecher/chatlog/README.md | head -12
@@ -25493,10 +25493,10 @@ S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a
 import re, sys
 p = sys.argv[1]; t = open(p).read()
 for a, b in [(r"Claude [model redacted]\.5", "Claude [model redacted]"), (r"[model redacted]", "[model redacted]"), (r"[model redacted]", "[model redacted]"),
-             (r"[model redacted]", "[model redacted]"), (r"opus\|sonnet\|haiku\|fable", "[model names redacted]"), (r"[model redacted]\.5", "[model redacted]")]:
+             (r"[model redacted]", "[model redacted]"), (r"[model name redacted]\|[model name redacted]\|[model name redacted]\|[model name redacted]", "[model names redacted]"), (r"[model redacted]\.5", "[model redacted]")]:
     t = re.sub(a, b, t)
 open(p, "w").write(t)
-left = [m.group(0) for m in re.finditer(r".{0,30}(?i:[model names redacted]).{0,30}", t) if not re.search(r"_opus_(migration|classab|reference)", m.group(0))]
+left = [m.group(0) for m in re.finditer(r".{0,30}(?i:[model names redacted]).{0,30}", t) if not re.search(r"_[model name redacted]_(migration|classab|reference)", m.group(0))]
 print("model identifiers left:", left[:5])
 EOF
 cp $S/out.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (task V row 3: delivered extraction, charge-form Miller caps, representative subset, results), chat log export (model identifiers redacted)
