@@ -63,6 +63,17 @@ QCAP = """
 C_moscap 1 2 Q='cap_nmos_06v0_b_corner*c_length*c_width*(cvar1*v(1,2)+cvar2/cvar3*ln(cosh(cvar3*v(1,2)+cvar4)))'
 .ends cap_nmos_06v0_bq
 """
+QCAP_FILE = ("* SPDX-FileCopyrightText: 2026 Christoph Maier\n* SPDX-License-Identifier: Apache-2.0\n"
+             "* cap_nmos_06v0_bq: the GF180MCU PDK's cap_nmos_06v0_b (sm141064.ngspice) written as its charge, for\n"
+             "* ngspice transients, which stall on the PDK's capacitance-expression form (ngspice 47).\n"
+             "* Same C(V), constants and corner factor: d/dV of the Q below is the PDK's\n"
+             "*   c = cap_nmos_06v0_b_corner * L * W * (cvar1 + cvar2 * tanh(cvar3 * V + cvar4)).\n"
+             "* Use: include this file after the PDK libraries (the moscap_typical / _ss / _ff section defines\n"
+             "* cap_nmos_06v0_b_corner) and call cap_nmos_06v0_bq where the netlist calls cap_nmos_06v0_b (same pins\n"
+             "* and parameters). ngspice keeps the first .subckt of a name, so the PDK model cannot be overridden\n"
+             "* under its own name. Evidence: verification/cace/results/qcap_check/ (small-signal C identical at\n"
+             "* -3..6 V for moscap typical / ss / ff; a driven 0 -> 5 V ramp within 0.083 %).\n"
+             "* Written by scripts/l2_output_pad/make_v_deck.py (QCAP)." + QCAP)
 PROBES_RCX = {"probe_ip": "@m.xdut.xpad.x2.m0[id]", "probe_kp": 10, "probe_in": "@m.xdut.xpad.x20.m0[id]",
               "probe_kn": 6}
 
@@ -157,6 +168,7 @@ def main():
                 "(task V row 3, full joint corners). Edit the generator, not this file.\n")
         yaml.safe_dump(ds, f, sort_keys=False, allow_unicode=True, width=120)
     m = os.path.join(OUT, "models", NAME)
+    open(os.path.join(OUT, "models", "cap_nmos_06v0_bq.spice"), "w").write(QCAP_FILE)
     open(m + "_rcx.spice", "w").write(rcx_model(False))
     open(m + "_rcxq.spice", "w").write(rcx_model(True))
     open(m + "_schq.spice", "w").write(sch_model(ds))
