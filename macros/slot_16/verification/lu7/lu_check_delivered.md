@@ -106,3 +106,5 @@ lu_check.py --per-well on the delivered slot_16.gds (gf180_cm_slot16 914eea3, md
 | n-well 105 (355.4, 105.9; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
 | n-well 106 (275.0, 30.0; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
 | substrate | LU.3 | 12.78 (ok) | 10.6 % (ok) |
+
+**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 2 below 3 %: n-well 50 2.94 %; n-well 58 2.94 %.

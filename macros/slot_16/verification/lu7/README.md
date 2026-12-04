@@ -64,5 +64,7 @@ Five more tap contacts per well would give 3.00 %. The shortfall is 0.06 percent
    l1-pmos-arrays fix chose. If the cell's outline and pins stay as they are, l2-slot re-places it with no reroute
    and reruns the full check: about 30 min.
 2. **Or accept it as it is,** recorded as a guideline shortfall of 0.06 points in two wells, with LU.4 met.
-3. **Either way:** `lu_check.py` should print a closing verdict that counts the guideline shortfalls separately, so a
-   "(< 3 %)" cannot be read as "ok" again (l2-slot, 10 min).
+3. **Done (coordinator, 4 Dec):** `lu_check.py` prints a closing **Verdict** line that counts rule findings (LU.3 /
+   LU.4 over 15 um, regions without a tap) and LU.7 guideline shortfalls separately. On the delivered GDS: "0 over
+   the limit; 0 without a tap. LU.7*: 2 below 3 %: n-well 50 2.94 %; n-well 58 2.94 %" (`lu_check_delivered.md`).
+   Item 1 waits for the owner's decision.
