@@ -1,0 +1,78 @@
+# Input pad, task V rows 1 and 2: results (representative subset, owner 4 Dec)
+
+Session l2-input-pad, 4 Dec 2026. Deck `gf180mcu_IOPadSingle2Diff.yaml`: 41 cases, the same on every view. The cases
+and why are in `README.md`. Numbers [V], from `results/*/summary.md` and `results/*/parameters/*.md`. Tables by
+`scripts/sim_l2/subset_report.py` (`results/subset_report.md`: worst case per figure, then every case on every view).
+Conditions are written MOS / R / temperature / DVDD.
+
+**Full-grid results: none.** The full joint-corner grid (`gf180mcu_IOPadSingle2Diff_fullgrid.yaml`, 5665 cases per
+view) was not run. A probe of its rcx transients was stopped at the owner's instruction with 0 cases finished.
+
+## Result rows
+
+| Deck | View | Cases | Rows pass / fail / not run | Worst case, with its conditions |
+| --- | --- | ---: | --- | --- |
+| subset | schematic: `s2d_sys` of `migration`; transients with the charge-form load capacitors (`schq`) | 41 | 233 / **2** / 0 | **Fail:** INL 4.31 mV (limit 2) at S02 ss/ss/-40/3.0; INL 2.12 mV at S04 ss/ff/-40/3.0 |
+| subset | rcx: delivered pad part + delivered `s2d_slot`, R + C; transients with charge-form load capacitors (`rcxq`) | 41 | 228 / **7** / 0 | **Fail:** output CM error 57.5 mV (limit +-30) at S08 sf/ss/-40/5.5, also S09 47.4, S10 37.7, S02 36.1, S06 32.2 mV; INL 4.38 mV at S02, 2.23 mV at S04 |
+| subset, AC only | rcxpadc: C-only pad part (DVSS and VSS apart), R + C `s2d_slot` | 8 | 80 / 0 / 155 | PSRR DVSS at 1 kHz 107.2 dB (limit 60) at S23 ff/ss/-40/5.5 |
+| subset, S27 + S30 | schematic with the PDK capacitor form (evidence for the substitution) | 2 | no result: S30 aborted ("Timestep too small" at 0.30 ns), S27 no end in 30 min (`results/pdk_cap_transients.md`) | - |
+| full grid | - | 0 of 5665 | none | not run (owner, 4 Dec) |
+
+## The figures, worst case per view
+
+| Figure | Limit | Schematic | rcx |
+| --- | --- | --- | --- |
+| INL over u = +-0.35 V, 3.3 V group | <= 2 mV | **4.31 mV Fail** (S02 ss/ss/-40/3.0); 2.12 mV Fail (S04 ss/ff/-40/3.0) | **4.38 mV Fail** (S02); 2.23 mV Fail (S04) |
+| INL, 5 V group | <= 2 mV | 0.75 mV (S07 ss/ss/125/5.5) | 0.35 mV (S07) |
+| Output CM error, 3.3 V group | +-30 mV | -17.1 mV (S03 fs/ss/125/3.0) | **36.1 mV Fail** (S02 ss/ss/-40/3.0) |
+| Output CM error, 5 V group | +-30 mV | 15.5 mV (S08 sf/ss/-40/5.5) | **57.5 mV Fail** (S08); 47.4 (S09 ff/tt/-40/5.5), 32.2 (S06 nominal 5.0 V) |
+| Output CM error vs iref | +-30 mV | -14.6 mV (S10 ss/tt/27/3.3, 7 uA) | **37.7 mV Fail** (S10) |
+| Input range, 3.3 V group (low / high end) | <= 0.15 / >= 0.85 V | 0.122 / 0.922 V (S13 ss/tt/125/3.0) | 0.096 / 0.953 V (S13) |
+| Input range, 5 V group | <= 0.408 / >= 1.108 V | 0.383 / 1.156 V (S15 ss/tt/125/5.5) | 0.343 / 1.200 V (S15) |
+| Closed-loop bandwidth | >= 1 MHz | 1.91 MHz (S18 ss/ss/-40/3.3) | 1.67 MHz (S18) |
+| Phase margin, differential / CM | >= 60 / 55 deg | 88.3 (S19 ss/ff/125/5.0) / 70.9 deg (S20 sf/ff/125/3.0) | 87.5 / 69.4 deg (same cases) |
+| PSRR DVSS at 1 kHz | >= 60 dB | 123.4 dB (S21) | 106.9 dB (S23 ff/ss/-40/5.5), DVSS / VSS joined; **valid: rcxpadc 107.2 dB** |
+| Input noise at 1 kHz / 100 kHz | <= 1000 / 250 nV/rtHz | 630 / 138 (S25 ss/tt/-40) | 629 / 139 (S25) |
+| Settling time to 1 % | <= 1000 ns | 384 ns (S28 ss/ss/-40/3.0) | 438 ns (S28) |
+| Overshoot / output CM deviation in the step | <= 5 % / 50 mV | 0 % / 32.5 mV (S29 ff/ff/125/5.5) | 0 % / 38.0 mV (S28) |
+| Enable time | <= 3 us | 1.16 us (S32 ff/ff/125/5.5) | 1.27 us (S32) |
+| Pad leakage, off | +-100 nA | 10.2 nA (S35 ff/tt/125/5.5) | 10.2 nA (S35) |
+
+Gain (1.998 .. 2.002), systematic offset (rcx -0.05 .. -0.09 mV), ring currents, off currents, fault rows and the
+tracking report: all within limits or reported without one; every number is in `results/subset_report.md`.
+
+## Failures and their causes
+
+1. **INL, 3.3 V group, at -40 C / 3.0 V with ss MOS** (S02 with ss R, S04 with ff R): schematic and rcx alike, so
+   the layout does not cause it. The schematic already failed here in g1-test-decks' run of the acceptance deck
+   (`../acceptance/results/design/`, 4.31 mV). A design limit; not a layout defect.
+2. **Output common-mode error, rcx only** (+28 .. +52 mV shift against the schematic in all 10 DC cases; 5 of them
+   beyond +-30 mV). Cause, found by elimination [V]:
+   - delivered `s2d_slot` C-only, pad part R + C: S01 -2.46 mV, S06 +0.55 mV (`results/rcxslotc_diag/`);
+   - pad part C-only, `s2d_slot` R + C: unchanged, +27.7 / +33.2 mV (`results/rcxpadc_diag/`);
+   - `scripts/sim_l2/short_nets.py` (`results/short_nets_S01.txt`): with only the slot part's 251 `vdd` resistors set to
+     1 mOhm the error is -2.22 mV; with all slot resistors, -2.46 mV; every other net leaves it at +26.7 mV.
+   - The output loads (`pfet_06v0` 6 / 4 um, gates on the CM feedback node) have their sources 3.42 mV below the
+     DVDD port: 55 uA flow through about 62 Ohm of `s2d_slot`'s `vdd` routing (the router's 0.30 um Metal2 from
+     the south pin up to the loads). The CM feedback turns that loss of load drive into about +29 mV of output CM.
+   So it is the delivered layout of `s2d_slot` (my routing of `vdd`) together with the CM loop's sensitivity, and it
+   is a real effect: the schematic and C-only extraction cannot show it. In the chip, the slot's `vdd` also comes
+   through l2-slot's routing and the enable switch, so the drop there can only be larger [I]. A fix would be a
+   wider `vdd` route in `s2d_slot` (a separate proposal; nothing was changed).
+3. DVSS / VSS: Magic's R extraction joins the pad part's two grounds (`../delivered/README.md`). It changes only
+   the PSRR-DVSS rows (all benches tie DVSS and VSS to 0 V): rcx vs rcxpadc within 0.3 dB in all 8 AC cases. The
+   valid numbers are rcxpadc's.
+
+## Transients: the load capacitors
+
+The six transient cases use `cap_nmos_06v0` in its charge form (`README.md`, "The load capacitors in the
+transients"); `results/qcap_check.txt`: identical small-signal C at 75 bias / corner points, identical ramp charge.
+With the PDK form, no transient result exists on either view: on rcx it does not finish (16 min), on the schematic
+S30 aborts at 0.30 ns ("Timestep too small") and S27 does not end in 30 min (`results/pdk_cap_transients.md`).
+
+## Open
+
+- The wiring between the pad part and `s2d_slot` (slot_16 top level) is still an estimate in the rcx model (20 fF per
+  output, 1 fF on x y vbp vcm). l2-slot's extracted `slot_16` (task V row 5) replaces it; g1-test-decks' round trip
+  (row 7) uses that.
+- Monte Carlo not rerun (results exist; the offset row is a known deviation, owner 3 Dec).
