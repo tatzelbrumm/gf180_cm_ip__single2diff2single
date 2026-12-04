@@ -1230,3 +1230,18 @@ Against gf180_cm_slot16 main 21c15da:
 
 - Rerun in a clean worktree: `python3 scripts/l2_slot/lu_check.py --per-well handoff/gf180_cm_slot16/final/gds/slot_16.gds` ends with the committed verdict (LU.3 / LU.4 0 over the limit, 0 without a tap; LU.7* 2 below 3 %: n-wells 50, 58 at 2.94 %). Nit: `-h` is taken as a GDS path and crashes; not blocking.
 - The tap fix (item 1) waits for the owner.
+
+## h-harness d1313a14: LVS verdict fix, package README correction (accepted 4 Dec 16:35 UTC)
+
+**Correction of earlier records.** The records for h-harness e300d2f2 (faee9111) and bb5b2cdf (ae4ace7f) repeated
+"view LVS match, no property errors" for both pads. That was wrong for `gf180mcu_IOPadDiff2Single`: `view_lvs.sh` missed
+netgen's wording "match ... with property errors". The output pad's view LVS reports 5 `d_sab` / `s_sab` exchanges on
+`_dss` devices, a netgen pairing artifact; the layout is unchanged and correct (orientation check, below).
+
+- Rerun from a clean detached worktree of d1313a14: `PDK_ROOT=/foss/pdks PDK=gf180mcuD scripts/harness/make_package.sh`
+  (2 min 26 s): MAKE_PACKAGE ok; VIEW_LVS PASS input pad (26 devices, no property errors); VIEW_LVS PASS output pad
+  (24 devices, 5 exact d_sab / s_sab exchanges, orientation 20 / 20 PASS). All slot and pad files byte-identical to
+  914eea3; only README.md differs.
+- Pushed the README to `tatzelbrumm/gf180_cm_slot16` `main`: 914eea3 -> 25f1f51 (README md5 ac13984e).
+- Region LVS (slot + both pads as placed against the schematic top) PASS, negative test FAILS: reported by h-harness;
+  part of the row 9 report, accepted with it.

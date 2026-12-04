@@ -7,7 +7,9 @@
 #      (must reproduce the committed views; a difference stops the script: commit the views first, then rebuild)
 #   2. package: scripts/harness/build_handoff.py (slot = macros/slot_16/layout/slot_16.gds, byte copy; both pads absorb 0;
 #      runs check_slot16), then make_readme_table.py
-#   3. checks: view_lvs.sh on both packaged pads; interface_drc.sh on slot + pads as placed in harness run 11
+#   3. checks: view_lvs.sh on both packaged pads (verdict: lvs_verdict.py, which since 4 Dec also catches netgen's
+#      "match ... with property errors" and accepts only exact d_sab/s_sab exchanges with the orientation check passing);
+#      interface_drc.sh on slot + pads as placed in harness run 11
 # Exit 0 only if every step passes; the package must then show no git difference (git status handoff/).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"

@@ -1,0 +1,2 @@
+seconds=115
+REGION_LVS FAIL: Number of devices: 3 |Number of devices: 3 ; Number of nets: 49 **Mismatch** |Number of nets: 51 **Mismatch** ; Final result: Netlists do not match.; property-error reports: 0
