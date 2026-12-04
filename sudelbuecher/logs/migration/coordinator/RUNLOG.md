@@ -540,3 +540,29 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Open:
   - row 7 round trip (g1-test-decks: schematic run finished 18:16, some 3.3 V DC / AC runs wrote no data; interim report requested by 18:45);
   - drc-final via4 / density / FEOL (h-harness, ~19:00–19:30).
+
+## 4 Dec 18:50–20:30 UTC: task V closed
+
+- Owner asked where Luis Henrique Rodovalho's checks are:
+  - Monte Carlo (mismatch only) is in the DIGEST mismatch rows;
+  - load stability per cload is in `results/{design,rcx}_sub_ac/LOAD_TABLE.md` on migration (not yet in the preview's sheets);
+  - topology: two stages, Miller-compensated.
+- Markdown data sheets in gf180_cm_slot16 exist only on `chipalooza3-documentation`.
+- Row 9 closed:
+  - h-harness ddef7bbd (merge 0bd31f1d): drc-final complete, 7599 items in 28 rules. The coordinator checked the merged lyrdb: 0 items in the 106 cells of the delivered slot and pads.
+  - Fork `chipalooza_artifacts_run12` fast-forwarded to fd5e104.
+- Row 7 closed (g1-test-decks):
+  - schematic full grid 4d722198 (merge 45e320d2), 360 runs, rerun identical;
+  - subset schematic + rcx 460b9cea (merge bdd7f81c), rerun identical.
+  - Results on both views: gain 0.996–0.999, offset ≤ 3.32 mV, INL ≤ 0.65 mV (rcx), f3dB rcx typ 1.50 / worst 1.14 MHz.
+  - Every fail is error max over the SPEC input window against the slot's vref 0.47–0.78 V.
+  - Corrected: the PDK corners do vary the 6 V FETs (06v0 corner parameters).
+- d-docs builds accepted by clean rebuild:
+  - abcb6a24 (c3f57d59);
+  - ad57f75d (b64cc4bd);
+  - 1d80ccf6 (5ada7fa5): all nine gap rows closed.
+  Preview cbfd804.
+- Open for the owner:
+  - round-trip input window around the slot's vref;
+  - power-up transient for the slot reference's zero-current state.
+- Proposal: remove the xschemrc UTF-8 BOM.
