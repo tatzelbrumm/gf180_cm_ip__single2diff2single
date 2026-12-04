@@ -38,7 +38,7 @@ hand-off file was changed, and no simulation was rerun.
 | Deck tables equal the committed CACE summaries | `datasheets/tools/cace_tables.py --check` (run by the builder) | `book/build_report.txt`: 0 problems | pass |
 | Links resolve | builder | `book/build_report.txt`: 0 problems | pass |
 | Typical curves (plots) as in slot 7 | `pix/make_plots.py` | `pix/plots/*.png` | pass: references, replica bias, both pads (deck values over corners; no waveforms: the decks keep none) |
-| Schematic renders as in slot 7 | `sh pix/make_schematics.sh` | `pix/schematics/*.png` (14 sheets) | pass |
+| Schematic renders as in slot 7 | `sh pix/make_schematics.sh` | `pix/schematics/*.svg` (14 sheets, vector, one per landscape page) | pass |
 
 ## Second round (owner, 4 Dec, via the coordinator)
 

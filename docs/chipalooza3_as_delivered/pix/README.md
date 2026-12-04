@@ -13,7 +13,7 @@ SPDX-License-Identifier: Apache-2.0
 | `plots/reference_current_vs_temp.png` | reference currents over temperature, slot corners | `make_plots.py` from `docs/migration/g2-slot/results/dist_corners_oa.json`, `dist_corners_bg.json` |
 | `plots/input_pad_inl_bw.png` | input pad INL (schematic) and bandwidth (extracted), every deck run | `make_plots.py` from `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/{design,pexsplit}/parameters/` |
 | `plots/output_pad_inl_bw_pm_iq.png` | output pad INL, bandwidth, phase margin, quiescent current, every deck run | `make_plots.py` from `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/parameters/` |
-| `schematics/*.png` | xschem sheets of the delivered design | `make_schematics.sh` (list in `schematics/README.md`) |
+| `schematics/*.svg` | xschem sheets of the delivered design, vector | `make_schematics.sh` (captions in `schematics/README.md`) |
 | `plots/vcm_vref_vs_temp.png` | vcm and vref over temperature, slot corners | `make_plots.py` from `docs/migration/g2-slot/results/rb_corners_oa.json` |
 
 Layers shown in the renders: Nwell, COMP, Poly2, Metal1 to Metal5. Transient waveforms (step, enable) are not plotted: the decks keep only the measured values, not the waveforms.

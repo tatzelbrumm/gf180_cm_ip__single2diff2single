@@ -63,10 +63,10 @@ BOOK = [(t, [x for x in items if _have(x[0])]) for t, items in [
         ('handoff/gf180_cm_slot16/README.md', None, False),
     ]),
     ('Appendix C — Figures', [
-        (f'{DOCS}/pix/README.md', ([f'{DOCS}/pix/layout', f'{DOCS}/pix/plots'], [f'{DOCS}/pix/README.md']), False),
+        (f'{DOCS}/pix/README.md', None, False),
     ]),
     ('Appendix D — Schematics', [
-        (f'{DOCS}/pix/schematics/README.md', ([f'{DOCS}/pix/schematics'], [f'{DOCS}/pix/schematics/README.md']), False),
+        (f'{DOCS}/pix/schematics/README.md', None, True),
     ]),
 ]]
 SUMMARY_SRC = f'{DOCS}/README.md#summary'
@@ -289,6 +289,12 @@ h4, h5, h6 { font-size: 9pt; margin: 7pt 0 2pt; bookmark-level: none; }
 .chapter { break-before: page; }
 .chapter .src { font-size: 7pt; color: #555; margin: 0 0 8pt 0; }
 .part { break-before: page; padding-top: 70mm; }
+/* schematic appendix: landscape pages, one sheet per page, vector SVG fitted to the page */
+@page landscape { size: A4 landscape; }
+section[id$="pix-schematics-readme"] { page: landscape; }
+section[id$="pix-schematics-readme"] h2 { break-before: page; border: none; margin-top: 0; }
+section[id$="pix-schematics-readme"] p:has(> img) { text-align: center; margin: 0; }
+section[id$="pix-schematics-readme"] img { width: 100%; max-height: 150mm; }
 .part h1.part-title { font-size: 22pt; bookmark-level: 1; string-set: chapter content(); border: none; }
 .part p { font-size: 9.5pt; max-width: 140mm; }
 p { margin: 3pt 0; orphans: 2; widows: 2; }
