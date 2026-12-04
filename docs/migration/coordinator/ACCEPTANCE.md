@@ -1360,3 +1360,16 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Harness run 12 and the chip-level LVS limits in the data sheet (14 pages), data book (81) and digests (2 / 3 / 4).
 - Rebuild from a clean detached worktree: 0 problems; `pdftotext` identical except the commit reference and one blank
   line in the data book.
+
+## h-harness ddef7bbd: run 12 drc-final complete, task V row 9 closed (accepted 4 Dec 19:20 UTC)
+
+- drc-final, 19 of 19 deck groups rc 0 (scratch only, top-cell name corrected). 7599 items in 28 rules (run 11: 7690 in
+  29); M1.2a 0 (run 11: 6, the slot 16 / input-pad edge, fixed in 05e0f3ab); density checks clean.
+- Checked by the coordinator in the merged `run12/drc/gf180mcu_ocd_chipalooza_final.lyrdb.xz`: 7599 items, 28
+  categories; 0 items in any of the 106 cells of the delivered `slot_16.gds` and both pad GDS; the 20 items in the top
+  cell lie outside slot 16's box (375.76, 1755.65)-(1650.03, 2168.36) and the pad region.
+- Fork branch `chipalooza_artifacts_run12` fast-forwarded to fd5e104 from the incremental bundle (sudel_buecher
+  135ffe08; checksum and `git bundle verify` OK).
+- Row 9 closed: harness run with the delivered package, region LVS PASS, chip DRC clean for slot 16 and pads. Chip-level
+  LVS of slot 16's pads needs fixes in Tim's flow (parse_config custom pads, wrapper ports for the 14 core-edge nets,
+  LVS reading the pads' spice).
