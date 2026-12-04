@@ -192,3 +192,7 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   identifiers in the body (commit attribution lines and the export command quoted in shell blocks) replaced by `[model]` /
   `[model id]`; e-mail addresses other than the generic noreply address replaced by `[address]`; the log's own file
   name, which follows the agreed naming, kept. README entry updated. This entry closes the running log through now.
+- 4 Dec 16:12 Coordinator, owner's correction: leave the owner's e-mail address in the chat log; model identifiers stay
+  redacted. The address filter had matched only two fragments inside one of my own quoted check commands (no full
+  address was in the export). Address rules dropped from the filter; chat log re-exported through now with model
+  redaction only; README entry corrected.
