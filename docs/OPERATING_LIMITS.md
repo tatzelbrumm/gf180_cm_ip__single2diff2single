@@ -103,7 +103,7 @@ Supply currents:
 | whole slot, disabled | `vdd_5v0` 0.01 uA, `vdd_3v3` 0.00 uA (same conditions) | [R] same |
 | replica bias Ib | **<= 35 uA typical** (27 C, typical MOS / R, 3.0 to 5.5 V) and **<= 46 uA over all joint corners** (owner, 2026-12-03, replacing 25 / 38 uA); deck: 22.77 to 33.80 uA | [R] `macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md` |
 | output pad ring current (pad part + `d2s_slot`, schematic) | 286.8 to 363.5 uA over joint corners, 3.0 to 5.5 V | [R] `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md` |
-| `vdd_3v3` static, slot disabled | limit 240 nA; 2 uA when `vdd_3v3` is above `vdd_5v0` (measured 1.16 uA at ff 125 C) | [R] limit set by the owner 2026-12-04, "for now" (`LIMIT_CHANGES.md`) |
+| `vdd_3v3` static current of the enable control block (`en_ctrl` deck, every static case) | limit 240 nA; 2 uA when `vdd_3v3` is above `vdd_5v0` (measured 1.16 uA at ff 125 C, vdd_3v3 3.6 V, vdd_5v0 3.0 V, **enabled with the bandgap selected**, en_ctrl case 2; whole slot disabled at the same corner: 66 nA, g2-slot e37ccae3) | [R] limit set by the owner 2026-12-04, "for now" (`LIMIT_CHANGES.md`) |
 
 The 3 Dec text gave 43.48 / 43.74 / 45.38 / 46.04 uA at 3.0 / 3.3 / 5.0 / 5.5 V for the whole slot: that was the slot
 before `s2d_slot` (+54.4 uA) and `d2s_slot` (+85.9 uA) moved in (`docs/migration/g2-slot/SUMMARY.md` sections 12, 14).

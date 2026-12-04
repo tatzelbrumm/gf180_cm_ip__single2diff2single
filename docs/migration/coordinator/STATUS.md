@@ -504,3 +504,8 @@ for now. Delivered package unchanged. Owner also asked for 2-, 3- and 5-page dig
 there, to give Tim and Belal a sneak preview". Done: `tatzelbrumm/gf180_cm_slot16` branch `chipalooza3-documentation`
 @ 9a691b4 = `main` 25f1f51 + `docs/` (d-docs 93d73472, PDFs from 6a325556, preview README). The coordinator updates it
 with each accepted documentation build; `main` stays the package only.
+
+**Correction, 4 Dec 16:50 UTC:** the 1.16 uA `vdd_3v3` current behind the owner's provisional 2 uA limit is en_ctrl case 2
+(slot enabled, bandgap selected, ff 125 C, vdd_3v3 3.6 V > vdd_5v0 3.0 V), not the disabled slot as the 2 Dec row and
+later texts said (found by g2-slot, row 6; checked in `en_ctrl/templates/src/tb_dc.tb`). The limit itself is unchanged.
+Whole slot, disabled, same corner: 66 nA (g2-slot e37ccae3).
