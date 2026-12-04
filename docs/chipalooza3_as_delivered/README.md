@@ -87,7 +87,8 @@ changed (a correction of the output pad's view-LVS statement, `docs/migration/co
   delivered slot differs from it only in the west lane (x 0.15 to 12.45, y 159 to 321 µm), where it fixes the one
   design-rule item run 11 found (M1.2a).
 - No full-chip LVS in the harness flow: its top-level LVS does not run as committed.
-- No extracted-layout simulation of the delivered output pad, nor of the delivered slot as a whole.
+- No extracted-layout simulation of the delivered slot as a whole. The delivered output pad was simulated on its
+  extracted layout for a representative subset of 62 cases (owner 4 Dec), not over the full corner grid.
 - No ESD simulation of the delivered pads; the pad library's protection structures were removed.
 - Firmware for the power sequencing is the harness's; this project specifies it (`docs/OPERATING_LIMITS.md` §1.1)
   but did not write or test it.

@@ -149,8 +149,9 @@ the other nets); vref 1.2 V, vcm 1.2 V, iref ideal 5 µA, 0.5 pF per output, unl
 ### Output pad `gf180mcu_IOPadDiff2Single` (pad part + `d2s_slot`)
 
 Bench: deck on the schematic of pad part + `d2s_slot` (`d2s_sys`), pass switch XPS 40 µm / 0.7 µm, 5 fingers;
-vref = input common mode = load termination 1.12 V; 1 kΩ ∥ 100 pF; iref ideal 5 µA [O1]. **No extracted-layout
-simulation of the delivered output pad exists.**
+vref = input common mode = load termination 1.12 V; 1 kΩ ∥ 100 pF; iref ideal 5 µA [O1]. Rows marked [O6]: **representative subset (owner 4 Dec)** of the deck on the delivered split circuit with its real
+Miller capacitors, schematic and extracted (rcx) on the same 62 cases; the full corner grid was not run on the extracted
+layout [O6].
 
 | Parameter | Conditions | Min | Typ | Max | Unit | View | Src |
 |---|---|---:|---:|---:|---|---|---|
@@ -169,21 +170,24 @@ simulation of the delivered output pad exists.**
 | Output impedance at 1 kHz (closed loop) / 1 MHz | joint corners | | 0.18 / 138 | 9.51 / 211 | Ω | sch | O1 |
 | Output high / low, 1 kΩ to 1.65 V | 3.3 V, 5 MOS corners, −40 / 125 °C | 3.234 / — | | — / 0.783 | V | sch | O1 |
 | Short-circuit current, source / sink | 3.3 V, same | 24.96 / 27.70 | 38.4 / 41.7 | 58.6 / 60.7 | mA | sch | O1 |
-| Slew rate, rising / falling | 10 to 300 pF, ss / tt / ff, 3 temperatures, 3.0 / 5.5 V | 1.73 / 1.75 | 2.28 / 2.26 | | V/µs | sch² | O2 |
-| Settling to 1 %, rising / falling, 1 V step | same | | 0.458 / 0.406 | 0.775 / 0.476 | µs | sch² | O2 |
-| THD, harmonics 2–7, 10 kHz | 0.5 / 1 / 1.5 V amplitude, 3.3 / 5.0 V | | −73.0 | −69.4 | dB | sch² | O2 |
+| Slew rate, rising / falling | subset: 5 cases, 10 / 100 / 300 pF, 3.0 to 5.5 V | 1.395 / 1.425 | 2.046 / 2.047 | | V/µs | rcx | O6 |
+| same | same | 1.543 / 1.58 | 2.255 / 2.256 | | V/µs | sch | O6 |
+| Settling to 1 %, rising / falling, 1 V step | same | | 0.405 / 0.4123 | 0.877 / 0.6864 | µs | rcx | O6 |
+| Overshoot | same | | | 0.141 | % | rcx | O6 |
+| THD, harmonics 2–7, 10 kHz, 1.5 V amplitude | subset: 3 cases, 3.3 / 5.0 V | | −66.49 | −56.2 | dB | rcx | O6 |
+| Bandwidth / phase margin, 1 kΩ ∥ 100 pF | subset: typical 3.3 V; ss MOS / ff resistor / 125 °C / 3.0 V | 1.73 / 70.3 | 1.73 / 75.89 | | MHz / ° | rcx | O6 |
+| Output impedance at 1 kHz (closest pass) | subset: ff MOS / ss resistor / 125 °C / 5.5 V | | | 9.705 | Ω | rcx | O6 |
+| Output low at 5.0 V, 1 kΩ to 2.5 V (closest pass) | subset: ff, 125 °C | | | 1.353 | V | rcx | O6 |
 | Output noise density, 1 kHz / 100 kHz | 5 MOS corners × 3 temperatures | 513 / 145 | 591 / 146 | 672 / 150 | nV/√Hz | sch | O1 |
 | Output noise, 10 Hz – 10 MHz | same | 227 | 230 | 234 | µV | sch | O1 |
-| Enable time | tt / ff / ss, 3 temperatures, 3.0 / 5.5 V | 1.02 | | 1.35 | µs | sch³ | O3 |
-| Pad − vref excursion at enable | same | −203.5 | | +1.6 | mV | sch³ | O3 |
+| Enable time | subset: 3 cases, 3.0 to 5.5 V | | 1.334 | 1.656 | µs | rcx | O6 |
+| Pad − vref excursion at enable | same | −205.3 | | 1.78 | mV | rcx | O6 |
 | Ring / VDD current, disabled | tt / ff, 27 / 125 °C, 3.0 to 5.5 V | | 0.70 / 0.23 | 6.70 / 4.00 | nA | sch | O1 |
 | Pad leakage, disabled | same | −1.33 | | 19.47 | nA | sch | O1 |
 | Output offset, mismatch (30 draws) | typical, 27 °C, 3.3 V | **−24.22** | 3.25 | **21.15** | mV | sch | O1 |
 | Output offset, mismatch (60 runs, unsplit circuit) | same | −21.1 | mean −1.70, σ 8.19 | 15.9 | mV | sch | O4 |
 | Gain, mismatch (30 draws) | same | 0.49927 | 0.49998 | 0.50031 | | sch | O1 |
 
-² Unsplit pad, Miller capacitors as linear capacitors (ngspice stalls on `cap_nmos_06v0_b` in transient). ³ Split
-circuit, linear Miller capacitors, bench outside the deck.
 
 ### References, replica bias and slot
 
@@ -308,7 +312,7 @@ by `pix/make_layout_png.py`). The circuits sit in the west part, next to the two
 | Slot / pad interface DRC (as placed in harness run 11) | 0 design-rule items; 30 fill / density items | | | H1 |
 | Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |
 | Full-chip LVS in the harness flow | **not run**: the harness top-level LVS does not run as committed | | | ST |
-| Post-layout simulation | input pad: yes (above); output pad: **no**; slot as a whole: **no** | | | I1, O1 |
+| Post-layout simulation | input pad: yes (above); output pad: representative subset, 62 cases on schematic and rcx, 1 of 492 values outside its limit (300 pF peaking, owner-accepted); slot as a whole: **no** | | | I1, O6 |
 | Acceptance decks (CACE) | | extracted: 76 pass / 7 fail (old INL and window definitions); schematic: 82 pass / 1 fail | schematic: 98 pass / 1 fail | I1, I2, O1 |
 
 Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; PDK open_pdks `e7a6777`.
@@ -326,7 +330,8 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 - Power sequencing rule (section "Recommended operating conditions").
 - Output pad peaking at 300 pF with no resistive load, extracted (rcx) delivered pad: 4.041 dB against the 4 dB limit
   at ss MOS / ff resistor / 125 °C / 3.0 V (phase margin 36.6°); schematic 3.763 dB; with 1 kΩ 1.24 dB. Owner
-  2026-12-04 ~16:20 UTC: accepted as a known deviation for now; the limit stays 4 dB [L1].
+  2026-12-04 ~16:20 UTC: accepted as a known deviation for now; the limit stays 4 dB [L1], [O6]
+  (`macros/gf180mcu_IOPadDiff2Single/verification/cace/results/rcx_sub_ac/LOAD_TABLE.md`).
 - Latch-up guideline LU.7\* (Design Manual 14.3.1, a guideline, not coded in the PDK deck): n-wells 50 and 58 in
   `d2s_slot` have tap-contact area / PMOS gate area 2.94 % against > 3 % (5 contacts per well short); owner 2026-12-04:
   "don't add the taps for now". LU.3 / LU.4 rules are met. The earlier check summaries' "LU ok" was wrong for LU.7 [V2].
@@ -353,7 +358,7 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
   definitions (u = ±0.35 V, vcm 1.12 V) were run on the schematic only.
 - No settling or enable-time result for the delivered (split) input pad; the numbers above are from the earlier 155 µm
   layout.
-- The output pad's transient, THD and slew numbers are from the unsplit circuit with linear Miller capacitors.
+- Output pad on extracted layout: representative subset only (owner 4 Dec); the full corner grid was not run.
 - Whole-slot current after both splits: typical 3.3 V only.
 - The slot benches behind the reference, vcm and vref numbers tie the resistor corner to the MOS corner (60 runs); the
   full joint corners were run only on the replica-bias deck with an ideal 5 µA.
@@ -388,8 +393,8 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | I3 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexlincap/summary.md` |
 | I4 | `docs/migration/l2-input-pad/SPLIT_DECK.md` §3 |
 | O1 | `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md`; report `docs/migration/g1-test-decks/D2S_SYS_DECK.md` |
-| O2 | `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/linc_p2l/summary.md` |
 | O3 | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md` |
+| O6 | `macros/gf180mcu_IOPadDiff2Single/verification/cace/results/SUBSET_RESULTS.md`; the cases and reasons in `macros/gf180mcu_IOPadDiff2Single/verification/cace/SUBSET.md`; load table `results/rcx_sub_ac/LOAD_TABLE.md`; Miller capacitors in transients: `macros/gf180mcu_IOPadDiff2Single/verification/cace/README.md` |
 | O4 | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/mc.csv`; `docs/migration/g2-output-pad/SUMMARY.md` |
 | O5 | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md` §3 |
 | S1 | `docs/migration/g2-slot/results/dist_corners_oa.txt`, `dist_corners_bg.txt` |

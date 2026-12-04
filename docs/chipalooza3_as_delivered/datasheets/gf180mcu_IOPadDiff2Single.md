@@ -9,8 +9,8 @@ SPDX-License-Identifier: Apache-2.0
 > capacitors, class-AB stage, clamps, pass switch XPS `pfet_06v0` 40 µm / 0.7 µm, 5 fingers) and **`d2s_slot`**
 > (155 × 135 µm, inside `slot_16`: matched-pair front end, folded cascode, bias tree, `en_delay`). Seven nets at the
 > core edge: `en_hvd vfb vabp a vcn2 b vabn` (`docs/migration/l2-output-pad/PARTITION_75UM.md`,
-> `FLOORPLAN_SPLIT.md`). No silicon exists. **No extracted-layout simulation of the delivered output pad exists;**
-> every result below is on the schematic.
+> `FLOORPLAN_SPLIT.md`). No silicon exists. The full deck ran on the schematic; a **representative subset (owner 4 Dec)** of 62 cases ran on the
+> schematic and on the extracted layout (rcx), with the real Miller capacitors; the full grid was not run on rcx.
 
 ## Function
 
@@ -38,14 +38,15 @@ Source: `docs/migration/g2-slot/INTERFACE.md` §2, `docs/migration/g2-slot/resul
 | Item | View | Result | Source |
 |---|---|---|---|
 | Full deck on `d2s_sys` (pad part + `d2s_slot`), joint corners | schematic | 98 pass, 1 fail (mismatch offset), 15 skipped | `results/design_d2ssys/summary.md`, `docs/migration/g1-test-decks/D2S_SYS_DECK.md` |
-| Slew rate, settling, overshoot, THD | schematic, **unsplit** pad, linear Miller capacitors (ngspice stalls on `cap_nmos_06v0_b` in transient) | pass | `results/linc_p2l/summary.md` |
+| Representative subset: AC, load stability 10 pF to 1 nF, transient, THD, enable, DC, noise, drive, power-down (62 cases, `cace/SUBSET.md`) | delivered split circuit, real Miller capacitors, schematic and rcx | 491 of 492 values within limits; the exception is the 300 pF peaking (4.041 dB, owner-accepted). Rcx: slew ≥ 1.395 V/µs, settling ≤ 0.877 µs, THD ≤ −56.2 dB, enable ≤ 1.656 µs; closest passes Zout 1 kHz 9.705 Ω (limit 10), output low at 5 V 1.353 V (limit 1.364) | `macros/gf180mcu_IOPadDiff2Single/verification/cace/results/SUBSET_RESULTS.md` |
+| Slew rate, settling, overshoot, THD (earlier) | schematic, unsplit pad, linear Miller capacitors | pass | `results/linc_p2l/summary.md` |
 | Enable / disable transients of the split circuit | schematic, linear Miller capacitors, bench outside the deck | enable 1.02 to 1.35 µs, pad − vref −203.5 / +1.6 mV | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md` |
 | Slot unpowered, ring up, pad driven | schematic, typical, 27 °C | 0.00 µA pad current, no back-powering | `.../sim/results/split_gabs.md` §3 |
 | Mismatch, 120 runs (unsplit) | schematic | σ 8.2 mV, −21.1 / +24.2 mV | `.../sim/results/mc.csv`, `docs/migration/g2-output-pad/SUMMARY.md` |
 | Disabled, pad pulled past a rail through 1 kΩ, 5.5 V ring | extracted **earlier 155 µm** pad, typical | 6.07 / 6.15 V across the pad library's output devices (above the 6.0 V gate-node rating) | `docs/migration/l2-output-pad/SUMMARY.md`, `results/sim_stress_tt.txt` |
 | DRC, LVS of pad part and `d2s_slot` | layout | pad part: DRC only DCF.1a / PL.8 of the pad cell, LVS match; `d2s_slot`: DRC fill / density only, LVS match; view LVS of the packaged pad: match; netgen reports `d_sab` / `s_sab` exchanged on 5 `_dss` transistors, a netgen pairing artifact (orientation check: all 20 `_dss` devices correct; layout unchanged). Earlier records said "no property errors"; corrected 4 Dec (`handoff/gf180_cm_slot16/README.md`) | `docs/migration/coordinator/STATUS.md` 4 Dec 12:00 |
 
-First extracted result of the delivered pad (gap closure, representative subset; `docs/migration/coordinator/LIMIT_CHANGES.md`, 2026-12-04 16:15): peaking at 300 pF with no resistive load 4.041 dB against 4 dB at ss MOS / ff resistor / 125 °C / 3.0 V (phase margin 36.6°); schematic 3.763 dB; with 1 kΩ 1.24 dB. Owner: known deviation for now. The full extracted deck follows with gap row 3.
+First extracted result of the delivered pad (gap closure, representative subset; `docs/migration/coordinator/LIMIT_CHANGES.md`, 2026-12-04 16:15): peaking at 300 pF with no resistive load 4.041 dB against 4 dB at ss MOS / ff resistor / 125 °C / 3.0 V (phase margin 36.6°); schematic 3.763 dB; with 1 kΩ 1.24 dB. Owner: known deviation for now. Source: `macros/gf180mcu_IOPadDiff2Single/verification/cace/results/rcx_sub_ac/LOAD_TABLE.md`.
 
 The mismatch offset failure is a known deviation (owner 2026-12-03 ~11:45 UTC: "tolerate the offset" covers the
 output pad; `docs/migration/coordinator/LIMIT_CHANGES.md`). The vref (= vcm) window over which INL ≤ 10 mV holds

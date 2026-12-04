@@ -57,7 +57,7 @@ Joint corners (5 MOS × 3 resistor corners × −40 / 27 / 125 °C) unless state
 | Region LVS: slot + both pads as placed, against the schematic top | match [ST] |
 | Slot + pads as placed in harness run 11 | interface DRC 0 design-rule items [H1] |
 | Input pad deck | extracted: 76 pass / 7 fail (old INL definition); schematic: 82 pass / 1 fail [I1], [I2] |
-| Output pad deck | schematic: 98 pass / 1 fail [O1] |
+| Output pad deck | schematic: 98 pass / 1 fail [O1]; representative subset (owner 4 Dec), schematic + rcx, 62 cases: 1 of 492 values outside (300 pF peaking, accepted) [O6] |
 | Device voltages at 5.5 V | 644 devices, worst 5.50 V (ff, −40 °C, default mode) [S6] |
 
 **Owner-accepted deviations** [ST], [L1]: input pad offset under mismatch (−20.54 mV, limit ±20 mV) · output pad offset
@@ -72,6 +72,6 @@ LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking
 pins · harness `config.txt` placeholder pad names.
 
 **Not done** (gap closure under way): no silicon · no full harness run of the delivered slot · no full-chip LVS · no
-extracted simulation of the output pad or the whole slot · input pad: no extracted run with the current INL
+extracted simulation of the whole slot · output pad on extracted layout: representative subset only (owner 4 Dec), full grid not run · input pad: no extracted run with the current INL
 definition, no settling / enable result on the split pad · slot corners resistor-tied; extracted references from an
 earlier layout · round trip typical 3.3 V only · whole-slot current typical 3.3 V only · no ESD simulation.
