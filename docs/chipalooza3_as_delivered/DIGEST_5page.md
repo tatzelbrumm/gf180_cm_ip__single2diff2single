@@ -147,8 +147,9 @@ under mismatch (−24.22 / +21.15 mV) · input pad INL 4.31 mV (rcx 4.38 mV) at 
 enable control `vdd_3v3` static current 1158.57 nA, slot enabled with the bandgap selected, when `vdd_3v3` > `vdd_5v0`, under a provisional 2 µA limit ·
 LU.7\* guideline 2.94 % (> 3 % asked) in n-wells 50 and 58 · output pad peaking 4.041 dB at 300 pF without resistive load (limit 4 dB; extracted, ss / 125 °C / 3.0 V).
 
-**Open fails, owner's decision pending** [I5]: input pad INL 2.23 mV (rcx) at ss MOS / ff resistor / −40 °C / 3.0 V
-(limit 2 mV) · input pad output common-mode error 57.5 mV on rcx (limit ±30 mV; `s2d_slot` `vdd` routing).
+**Open fails, owner's decision pending** [I5], [I6]: input pad INL 2.23 mV (rcx, ideal 5 µA) at ss MOS / ff resistor /
+−40 °C / 3.0 V (limit 2 mV; 0.98 mV with the slot's own reference) · input pad output common-mode error 41.5 to
+89.0 mV, all 10 DC cases, with the whole delivered slot extracted (limit ±30 mV; `s2d_slot` `vdd` routing).
 
 **Open** [ST]: firmware must write register 0x51 in two steps · after a `vdd_3v3` drop the output pad stays enabled
 (124.8 µA) · pending limits: enabled 5 V control current; disabled output pad pulled past a rail at 5.5 V (6.07 /

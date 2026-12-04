@@ -157,10 +157,9 @@ resistor / temperature / DVDD.
 |---|---|---:|---:|---|---|
 | INL over u = ±0.35 V, 3.0 / 3.3 V | ss / ss / −40 °C / 3.0 V | **4.31** | **4.38** | ≤ 2 mV | I5 |
 | same | ss / ff / −40 °C / 3.0 V | **2.12** | **2.23** | ≤ 2 mV | I5 |
+| same, with the slot's own reference current (whole slot extracted) instead of the ideal 5 µA | ss / ss and ss / ff / −40 °C / 3.0 V | | 1.90 / 0.98 | ≤ 2 mV | I6 |
 | INL over u = ±0.35 V, 5.0 / 5.5 V | ss / ss / 125 °C / 5.5 V | 0.75 | 0.35 | ≤ 2 mV | I5 |
-| Output common-mode error, 3.0 / 3.3 V | rcx: ss / ss / −40 °C / 3.0 V | −17.1 | **36.1** | ±30 mV | I5 |
-| Output common-mode error, 5.0 / 5.5 V | rcx: sf / ss / −40 °C / 5.5 V | 15.5 | **57.5** | ±30 mV | I5 |
-| Output common-mode error vs iref (7 µA) | ss / typical / 27 °C / 3.3 V | −14.6 | **37.7** | ±30 mV | I5 |
+| Output common-mode error, 10 DC cases, pad part rcx + whole delivered `slot_16` rcx | worst ff / typical / −40 °C / 5.5 V; typical 3.3 V 53.3 | −17 to +15 | **41.5 to 89.0** | ±30 mV | I6 |
 | Input range, 3.0 / 3.3 V: low / high end (vref 0.5 V) | ss / typical / 125 °C / 3.0 V | 0.122 / 0.922 | 0.096 / 0.953 | ≤ 0.15 / ≥ 0.85 V | I5 |
 | Input range, 5.0 / 5.5 V: low / high end (vref 0.758 V) | ss / typical / 125 °C / 5.5 V | 0.383 / 1.156 | 0.343 / 1.200 | ≤ 0.408 / ≥ 1.108 V | I5 |
 | −3 dB bandwidth (minimum) | ss / ss / −40 °C / 3.3 V | 1.91 | 1.67 | ≥ 1 MHz | I5 |
@@ -172,10 +171,11 @@ resistor / temperature / DVDD.
 | Enable time | ff / ff / 125 °C / 5.5 V | 1.16 | 1.27 | ≤ 3 µs | I5 |
 | Pad leakage, disabled | ff / typical / 125 °C / 5.5 V | 10.2 | 10.2 | ±100 nA | I5 |
 
-Rows pass / fail: schematic 233 / 2, rcx 228 / 7. The output common-mode error fails on rcx only (5 of 10 DC cases
-beyond ±30 mV): about 62 Ω of `s2d_slot`'s `vdd` routing (Metal2) carries 55 µA to the output loads, and the
-common-mode loop turns that drop into about +29 mV; found by elimination (short-circuiting only those resistors
-removes it) [I5]. The wiring between pad part and `s2d_slot` is still estimated in this model.
+Rows pass / fail: schematic 233 / 2, rcx 228 / 7 (pad part rcx + `s2d_slot` rcx with estimated wiring between them)
+[I5]. The output common-mode error fails on the extraction only. With the whole delivered `slot_16` extracted (its
+real `vdd` path, the switch and the pad-to-slot wiring) all 10 DC cases fail, 41.5 to 89.0 mV [I6]. Cause: the output
+loads' supply drops in the `vdd` routing of `s2d_slot` (about 62 Ω of Metal2 at 55 µA; in the whole slot their sources
+sit 5.8 mV below DVDD), and the common-mode loop turns that drop into the error; found by elimination [I5], [I6].
 
 ### Output pad `gf180mcu_IOPadDiff2Single` (pad part + `d2s_slot`)
 
@@ -388,9 +388,12 @@ Tools: KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0, ngspice-47; 
 
 - Input pad INL 2.12 mV (schematic) / 2.23 mV (rcx) at ss MOS / ff resistor / −40 °C / 3.0 V, limit 2 mV: the same
   mechanism as the accepted case, at another resistor corner. A fail; whether the deviation covers it is asked.
-- Input pad output common-mode error on the extracted layout: up to 57.5 mV (sf / ss / −40 °C / 5.5 V) against ±30 mV;
-  5 of 10 DC cases exceed. Cause: the `vdd` routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA). Not a deviation;
-  a rerun with the extracted `slot_16` (the real `vdd` path) is running.
+  With the slot's own reference current instead of the ideal 5 µA: 1.90 mV (ss resistor) and 0.98 mV (ff resistor),
+  both below 2 mV [I6].
+- Input pad output common-mode error with the whole delivered slot extracted: all 10 DC cases fail, 41.5 to 89.0 mV
+  against ±30 mV (worst ff MOS / typical resistor / −40 °C / 5.5 V; typical 3.3 V 53.3 mV; schematic −17 to +15 mV).
+  Cause: the `vdd` routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD).
+  Not a deviation [I6].
 
 **Open for the owner** [ST]:
 
@@ -441,6 +444,7 @@ All paths in `tatzelbrumm/gf180_cm_ip__single2diff2single` at the commit printed
 | I2 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md` |
 | I3 | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexlincap/summary.md` |
 | I4 | `docs/migration/l2-input-pad/SPLIT_DECK.md` §3 |
+| I6 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md` section "Follow-up: the whole delivered slot extracted" and `results/rcx16_dc/`, on branch `claude/l2-input-pad` @ `84b31bf3` (not yet on `migration`) |
 | I5 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md`, `results/subset_report.md` (every case on every view), cases and reasons `macros/gf180mcu_IOPadSingle2Diff/verification/cace/README.md` |
 | O1 | `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/summary.md`; report `docs/migration/g1-test-decks/D2S_SYS_DECK.md` |
 | O3 | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md` |

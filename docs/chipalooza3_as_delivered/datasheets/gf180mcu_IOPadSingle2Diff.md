@@ -57,9 +57,11 @@ case: `results/subset_report.md`. Summary in the data sheet (Part 0), section "I
 
 - INL 4.31 / 4.38 mV (schematic / rcx) at ss / ss / −40 °C / 3.0 V: the owner-accepted deviation.
 - INL 2.12 / 2.23 mV at ss / ff / −40 °C / 3.0 V: a fail beyond the accepted case; owner asked.
-- Output common-mode error on rcx up to 57.5 mV (limit ±30 mV), 5 of 10 DC cases: open fail; cause the `vdd`
-  routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA), found by elimination; a rerun with the extracted `slot_16`
-  is running.
+- Output common-mode error with the whole delivered `slot_16` extracted: 41.5 to 89.0 mV in all 10 DC cases (limit
+  ±30 mV; worst ff / typical / −40 °C / 5.5 V; typical 3.3 V 53.3 mV): open fail. Cause: the `vdd` routing in
+  `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD). Source: `claude/l2-input-pad`
+  @ `84b31bf3`, `SUMMARY.md` follow-up section.
+- With the slot's own reference current, INL at ss / −40 °C / 3.0 V is 1.90 mV (ss resistor) and 0.98 mV (ff resistor).
 - Settling 438 ns, enable 1.27 µs, bandwidth ≥ 1.67 MHz, phase margin ≥ 87.5° (rcx): pass.
 - PSRR DVSS at 1 kHz 107.2 dB, valid on the extraction that keeps the pad part's DVSS and VSS apart.
 
