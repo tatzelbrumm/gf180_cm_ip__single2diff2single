@@ -1189,3 +1189,28 @@ Clean detached worktree @ 7d37b47f:
   - the package's pad files are fixed copies.
 - merge-tree clean.
 **ACCEPTED**, merged 14768991.
+
+## h-harness bb5b2cdf (pad view provenance; reproducible package), 2026-12-04 15:10 UTC
+
+Requested by the owner (4 Dec). Before: PROVENANCE.json named the pad views "(no git)" in a lost scratchpad.
+Now:
+- `handoff/pad_views.json` is the recipe. `build_pad_views.py` writes the views into the tracked folders
+  `macros/<pad>/harness/gf180_cm_io/`; the views are committed at 97e60046.
+- `make_pad_views.py` writes GDS without dates.
+- `build_handoff.py` records the commit, path, blob and sha256 of every input, and the build command.
+- `scripts/harness/make_package.sh` rebuilds and checks everything from a clean checkout.
+
+Clean detached worktree @ bb5b2cdf, `make_package.sh`: rc 0, 152 s, MAKE_PACKAGE ok.
+- `git status --porcelain` empty afterwards: every package file, PROVENANCE.json and README included, reproduced.
+- check_slot16: top, pins (64 = source), source XOR 0 PASS.
+- view LVS: both pads match uniquely, no property errors (26 / 26, 24 / 24).
+- Interface DRC: 0 design-rule items.
+
+Against gf180_cm_slot16 main 21c15da:
+- slot_16.gds 05e0f3ab, both LEFs, both spice and pads.txt are byte-identical.
+- Both pad gds.gz differ in bytes.
+- Coordinator's check: XOR per layer empty, same cell lists (19 / 11), same labels with layer and position (142 / 201).
+- h-harness's record-by-record compare: only BGNLIB / BGNSTR dates differ.
+- PROVENANCE.json has no scratch path.
+
+**ACCEPTED**, merged d6f2dcdd. Pushed to tatzelbrumm/gf180_cm_slot16 main.
