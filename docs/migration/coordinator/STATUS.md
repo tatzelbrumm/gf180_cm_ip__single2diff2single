@@ -491,3 +491,8 @@ documents). Still open for the owner: the enable-control limit (1.16 uA against 
 with the slot disabled: 240 nA while vdd_3v3 <= vdd_5v0, 2 uA while vdd_3v3 > vdd_5v0 (measured 1.16 uA, ff 125 C).
 Provisional. Recorded in `docs/SPEC.md`, `LIMIT_CHANGES.md`, `docs/OPERATING_LIMITS.md`; g2-slot sets the deck limit
 with row 6, d-docs changes the data sheet row from fail to pass under the provisional limit.
+
+**4 Dec ~16:25 UTC, owner:** "don't add the taps for now" (LU.7*, n-wells 50 / 58 in d2s_slot at 2.94 % against the
+> 3 % guideline; report `macros/slot_16/verification/lu7/README.md`). Recorded as an owner-accepted guideline shortfall,
+for now. Delivered package unchanged. Owner also asked for 2-, 3- and 5-page digests beside the 11-page data sheet
+(d-docs, same build, numbers checked against DIGEST.md).
