@@ -483,3 +483,15 @@ kept, with a note in `macros/nmos_primitives/RETIRED.md`. Pushed 20604d0c.
 
 The hook asked twice to commit while `run_nmos.py all` was rewriting the files. I waited for the run to finish (a
 Monitor on its result file) and committed after all checks.
+
+## 2026-12-03 02:45 to 2026-12-04 15:09: idle; 2026-12-04, about 15:09: logs exported
+
+No work between the last report (merged S/D channels, 20604d0c) and the coordinator's message of 2026-12-04 15:09.
+That message relayed the owner's request: export the running log and the chat log through now, with a header that
+names no model, model identifiers and personal addresses redacted, and no internal reasoning trace. Done:
+- chat log `sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md` exported again with
+  `export_chatlog.py` and redacted: the header names no model; "Claude <model>" in the commit attribution lines
+  becomes "Claude", model ids in the exporter commands become `[model]`. No personal address was in it (the only
+  address is the attribution's noreply address);
+- its README entry updated;
+- this entry appended.

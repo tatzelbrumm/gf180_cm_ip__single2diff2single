@@ -99,3 +99,18 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   1): with 1 it reproduces their GDS XOR-identical; all 29 cells of `pmos_build` regenerate XOR-identical (every layer
   and label). Built `pmos_unit_array4_g53` with 2 rows on the tail rings: 37.42 x 125.78 um, tail wells 6.0 %, all
   checks pass at the first run. af5c76d1, reported.
+- 2026-12-03 05:46 (Berlin) Coordinator: af5c76d1 accepted by rerun (all 30 cells, XOR 0 for all 31 GDS), merged
+  into migration a96d742c. Stand by.
+
+## 2026-12-04
+
+- 16:09 (Berlin) Coordinator, owner's request: export the running log and the chat log. Chat log exported with
+  `export_chatlog.py` from the session's raw transcript, through 2026-12-04 16:10 Berlin: 23 turns from the seed
+  prompt on (the export follows the records across both context compactions), replacing the earlier export that
+  ended 2026-12-01 19:08. Header names no model; model identifiers in the text redacted (commit trailers, the
+  earlier export commands); no personal address in it (checked); internal reasoning not exported. README entry
+  updated.
+- 16:12 Coordinator, owner's correction: leave the owner's e-mail address in, do not redact it. Nothing to undo: the
+  export redacted model identifiers only. The address is not in the displayed conversation of this session; in the
+  raw transcript it occurs only in two automatic session-context records (2026-12-01, 2026-12-03), which
+  `export_chatlog.py` does not export for any session. No re-export needed; the exported file stands as pushed.

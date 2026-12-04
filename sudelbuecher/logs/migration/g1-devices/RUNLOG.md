@@ -28,3 +28,11 @@ Session `g1-devices`, branch `claude/g1-devices`. Cited outputs: `probes/` (spec
   forever and was killed (the netlist is not kept).
 - Summary written: `docs/migration/g1-devices/SUMMARY.md` on the branch. A full `run_all.sh` rerun (`probes/runall.log`) changed no CSV except the mismatch table (seed, then fixed) and the moscap
   table (my own edit); after the fixes a second mismatch run gave identical values.
+
+## 2026-12-04
+
+- Coordinator relayed the owner's request: export the running log and chat log through now. Chat log re-exported with `export_chatlog.py` (header names no model; model identifiers
+  in the verbatim shell commands, such as the commit attribution lines, were replaced by `Claude` / `<model>`; no personal address occurs in it; no reasoning trace). The file name keeps the
+  model family as the request prescribes; its README entry from 2026-12-01 stays valid.
+- Nothing changed in the design branch `claude/g1-devices` since `770d714`.
+- Not done, on purpose: the coordinator's earlier message (2026-12-01) asked to run `scripts/env/repair_setup.sh`; this session needs only ngspice, so the script was not run.
