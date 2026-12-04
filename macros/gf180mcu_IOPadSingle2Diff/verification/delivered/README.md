@@ -24,6 +24,23 @@ CACE cannot run them itself here: the deck's DUT is the split circuit, two layou
 the only top cell. The md5 lines are in each netlist's header and in `*.rcx.md5`. Magic reports 22 extraction
 warnings for the pad part, the same as in its LVS extraction, which matches.
 
+## DVSS and VSS are joined in the R+C pad netlist; use the C-only variant where they must stay apart [V]
+
+Found by l2-output-pad for its pad (`claude/l2-output-pad` `30ef956f`, `netlist/rcx/CHECKS.md`): Magic's resistance
+extraction does not keep the pad part's two grounds apart. In `rcx_pad/` the ports DVSS and VSS are one
+resistor-connected net: 65 resistors join `VSS.n<k>` nodes to `DVSS`, 0.014 .. 0.16 Ohm (e.g. `VSS.n3`-`DVSS` 0.0140
+Ohm). The device terminals keep their LVS nets by name (DVSS 47, VSS 8, DVDD 143 in all three extractions). The LVS
+extraction and the C-only extraction have no such path. `rcx_s2d_slot/` has one ground (`vss`) and no join.
+
+| Netlist | Command | Result |
+| --- | --- | --- |
+| `pexc_pad/gf180mcu_IOPadSingle2Diff_pex.spice`, subckt `gf180mcu_IOPadSingle2Diff`, same pins: devices on their LVS nets, coupling C, no wire R | `bash macros/gf180mcu_IOPadSingle2Diff/scripts/layout/pex_magic.sh handoff/gf180_cm_slot16/pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff macros/gf180mcu_IOPadSingle2Diff/verification/delivered/pexc_pad "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"` | 301 C, no R; DVSS and VSS separate |
+| `../cace/models/gf180mcu_IOPadSingle2Diff_rcxpadc.spice`: deck DUT with this pad part and the R+C `s2d_slot` | `python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/split_rcx_model.py --pad macros/gf180mcu_IOPadSingle2Diff/verification/delivered/pexc_pad/gf180mcu_IOPadSingle2Diff_pex.spice --out macros/gf180mcu_IOPadSingle2Diff/verification/cace/models/gf180mcu_IOPadSingle2Diff_rcxpadc.spice` | for the deck rows that drive DVSS alone |
+
+Use `pexc_pad/` for ESD and anything else that drives DVSS and VSS apart. In the deck, every bench ties DVSS (a 0 V
+source) and VSS (node 0) to ground, and none reads the DVSS current. Only `ac_params` puts an AC signal on DVSS alone
+("PSRR DVSS" rows). Those rows of the rcx view are compared with `rcxpadc` (`../cace/SUMMARY.md`).
+
 ## These files are the migration schematic (LVS) [V]
 
 | Layout | Schematic (LVS reference) | Command | Result |

@@ -1,4 +1,5 @@
-* gf180mcu_IOPadSingle2Diff, DELIVERED SPLIT, both parts extracted with R and C (session l2-input-pad,
+* gf180mcu_IOPadSingle2Diff, DELIVERED SPLIT, pad part extracted with R and C, slot part with R and C
+* (session l2-input-pad,
 * scripts/sim_l2/split_rcx_model.py). Joined as the migration schematic s2d_sys. Inputs:
 * macros/gf180mcu_IOPadSingle2Diff/verification/delivered/rcx_pad/gf180mcu_IOPadSingle2Diff_rcx.spice
 * macros/gf180mcu_IOPadSingle2Diff/verification/delivered/rcx_s2d_slot/s2d_slot_rcx.spice
@@ -15,7 +16,7 @@ Cwvbp vbp DVSS {cw_stub}
 Cwvcm vcm DVSS {cw_stub}
 .ends gf180mcu_IOPadSingle2Diff
 
-* ---- pad part (rcx_magic.sh, pin order DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y)
+* ---- pad part (gf180mcu_IOPadSingle2Diff_rcx.spice, pin order DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y)
 * gf180mcu_IOPadSingle2Diff: Magic extraction with parasitic R and C (rcx_magic.sh), wrapped to the pin order DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
 * b9f5a964e84519038fed16c5bd52a5a2  handoff/gf180_cm_slot16/pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.gds.gz
 * fb252b74e87792bf1dbeb4dd9e2d64f9  (uncompressed)
