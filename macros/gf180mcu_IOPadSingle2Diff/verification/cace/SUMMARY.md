@@ -70,9 +70,31 @@ transients"); `results/qcap_check.txt`: identical small-signal C at 75 bias / co
 With the PDK form, no transient result exists on either view: on rcx it does not finish (16 min), on the schematic
 S30 aborts at 0.30 ns ("Timestep too small") and S27 does not end in 30 min (`results/pdk_cap_transients.md`).
 
-## Open
+## Follow-up: the whole delivered slot extracted (coordinator 16:53) [V]
 
-- The wiring between the pad part and `s2d_slot` (slot_16 top level) is still an estimate in the rcx model (20 fF per
-  output, 1 fF on x y vbp vcm). l2-slot's extracted `slot_16` (task V row 5) replaces it; g1-test-decks' round trip
-  (row 7) uses that.
+The 10 DC cases S01-S10 with l2-slot's extracted delivered `slot_16` (`macros/slot_16/netlist/rcx/slot_16.spice`,
+`claude/l2-slot` `1cb9d2af`, R + C; it contains `s2d_slot`, its real `vdd` path and the routing from the slot edge)
+in place of the `s2d_slot` rcx and the 20 fF estimate, with the delivered pad part rcx: model `rcx16`
+(`scripts/sim_l2/slot16_rcx_model.py`, pin mapping in its docstring), `results/rcx16_dc/`.
+
+| Case (MOS/R/T/DVDD) | Output CM error, rcx (`s2d_slot` + 20 fF) | Output CM error, whole slot |
+| --- | ---: | ---: |
+| S01 tt/tt/27/3.3 | 26.7 mV | **53.3 mV Fail** |
+| S02 ss/ss/-40/3.0 | 36.1 mV Fail | **57.3 mV Fail** |
+| S03 fs/ss/125/3.0 | 17.3 mV | **53.1 mV Fail** |
+| S04 ss/ff/-40/3.0 | 25.8 mV | **41.5 mV Fail** |
+| S05 ff/ss/125/3.3 | 23.3 mV | **65.9 mV Fail** |
+| S06 tt/tt/27/5.0 | 32.2 mV Fail | **61.1 mV Fail** |
+| S07 ss/ss/125/5.5 | 27.6 mV | **56.1 mV Fail** |
+| S08 sf/ss/-40/5.5 | 57.5 mV Fail | **86.5 mV Fail** |
+| S09 ff/tt/-40/5.5 | 47.4 mV Fail | **89.0 mV Fail** |
+| S10 ss/tt/27/3.3 | 37.7 mV Fail | **45.6 mV Fail** |
+
+The chip figure is larger: all 10 fail, worst 89.0 mV. The mechanism is the same with a larger drop: at S01 the output
+loads' sources sit 5.8 mV below DVDD in the whole slot (3.4 mV in `s2d_slot` alone). Differences of this DUT: the
+slot makes its own iref (default mode, Oguey-Aebischer reference), so INL and offset move (S02 INL 1.90 mV, S04 0.98 mV;
+S10's i_ref condition does not apply); the ring-current rows include the whole slot's DVDD current (not comparable);
+the deck still forces vcm and vref at the pad edge, so the CM error keeps its definition.
+
+## Open
 - Monte Carlo not rerun (results exist; the offset row is a known deviation, owner 3 Dec).
