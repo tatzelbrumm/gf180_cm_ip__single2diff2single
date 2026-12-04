@@ -36,8 +36,8 @@ PDK_ROOT=/foss/pdks PDK=gf180mcuD scripts/harness/make_package.sh <workdir>
    `make_pad_views.py <pad gds> <cell> <LVS spice> <views folder> ...`. It stops if the result differs from the
    committed views.
 2. **Package:** runs `build_handoff.py`, which also runs `check_slot16.py`, then `make_readme_table.py`.
-3. **Checks:** runs `view_lvs.sh` on both packaged pads and `interface_drc.sh` on the slot and pads as placed in
-   harness run 11.
+3. **Checks:** runs `view_lvs.sh` on both packaged pads (verdict by `lvs_verdict.py`) and `interface_drc.sh` on the
+   slot and pads as placed in harness run 11.
 
 It ends with `MAKE_PACKAGE ok` and the md5 of every package file. The rebuilt package then shows no git difference.
 `PROVENANCE.json` gives, for every file:
@@ -94,7 +94,7 @@ written by `scripts/harness/make_readme_table.py`.
 | Check | Result |
 | --- | --- |
 | slot (`check_slot16.py`, run by `build_handoff.py`) | top cell `slot_16`, 1274.27 x 412.71 um; 64 labels = source; XOR 0 against the source slot; art and shield "absent, not checked" |
-| pad views | made from committed inputs by `build_pad_views.py`; a second regeneration gives the same bytes; Magic/netgen LVS of each packaged pad against its spice (`scripts/harness/view_lvs.sh`, with the PDK standard-cell netlist): Circuits match uniquely and no property errors, both pads (26 and 24 devices) |
+| pad views | made from committed inputs by `build_pad_views.py`; a second regeneration gives the same bytes; Magic/netgen LVS of each packaged pad against its spice (`scripts/harness/view_lvs.sh`, with the PDK standard-cell netlist; verdict `scripts/harness/lvs_verdict.py`): Circuits match uniquely, both pads (26 and 24 devices). Input pad: no property errors. Output pad: netgen reports `d_sab` / `s_sab` exchanged on 5 salicide-block (`_dss`) transistors, a netgen pairing artifact (it loses the PDK setup's tie of `d_sab` / `s_sab` to drain / source after merging parallel devices that Magic lists with opposite terminal order); the orientation check finds all 20 `_dss` devices with the long salicide block on the drain-side net, as in the reference. **Correction (2026-12-04):** earlier versions of this README said "no property errors" for both pads; `view_lvs.sh` then missed netgen's wording "match ... with property errors" |
 | slot / pad interface DRC (`scripts/harness/interface_drc.sh`: slot and both pads as placed in harness run 11, PDK KLayout deck, all deck groups, deep, thr 16) | **0 design-rule items**; 30 fill / density items in 9 rules, which an unfilled cut-out gives by construction. Negative test with the old slot `e6867f65`: M1.2a, 6 items at slot x 0.15, y 280.85..288.25 against the input pad's core-edge Metal1 rail, as in run 11's full-chip `drc-final`. Outputs: `docs/migration/h-harness/interface_drc/` of the design repository |
 | pin names | all 7 input-pad pins and 6 output-pad pins have their `s16_an_<k>_<pin>` label in the slot |
 
