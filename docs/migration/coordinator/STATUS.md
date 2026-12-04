@@ -433,3 +433,49 @@ x < 0.255 along both pad spans, plus a check. Then package rebuild, interface DR
 - No new full harness run: the slot change is local to the west lane (x 0.15..12.45, y 159..321 um), and the interface
   DRC covers the slot / pad edge that run 11 flagged.
 - Ready for the owner's review (about 4 Dec 18:20 UTC). Open items as in the 3 Dec 18:00 section.
+
+## Decision point 4 Dec 12:00 UTC — exists / missing (branch `migration` @ c6708f0d, written 11:20)
+
+Deliverable (CLAUDE.md section 1): **`tatzelbrumm/gf180_cm_slot16` `main` @ 21c15da**, with these files:
+- `final/gds/slot_16.gds`: top cell `slot_16`, md5 05e0f3ab;
+- `pads/gf180mcu_IOPadSingle2Diff/` and `pads/gf180mcu_IOPadDiff2Single/`: gds.gz, lef, spice;
+- `pads/pads.txt`, `README.md`, `PROVENANCE.json`, `LICENSE`.
+
+Same content as `handoff/gf180_cm_slot16/` on `migration` (h-harness e300d2f2, accepted, record faee9111).
+
+| Part | Schematic | Deck / benches | Layout | In the deliverable |
+| --- | --- | --- | --- | --- |
+| Input pad part `gf180mcu_IOPadSingle2Diff` (75 x 350) | exists | extracted pad + s2d_slot 76 / 7 / 0 (known: INL, input range, offset MC) | exists: DRC 0 (fill / density only), LVS match | yes; view LVS match, no property errors |
+| `s2d_slot` (in the slot) | exists | in the decks above | exists: DRC 0, LVS match | inside slot_16 |
+| Output pad part `gf180mcu_IOPadDiff2Single` (75 x 350, option (c), XPS 40u nf 5) | exists | d2s_sys 98 / 1 / 0 (known: offset) | exists: DRC pad DCF.1a / PL.8 only, LVS match | yes; view LVS match, no property errors |
+| `d2s_slot` (155 x 135, in the slot) | exists | in d2s_sys | exists: DRC fill / density only, LVS match | inside slot_16 |
+| Slot `slot_16` (1274.27 x 412.71) | exists (g2-slot, sheets 0 mismatches, split proofs PASS) | slot_modes 14 / 14, crit3 76, devv 644 devices worst 5.50 V | exists: KLayout DRC 0, LVS match (41 ports), Magic DRC 0, LU ok, pad-rail spacing check; md5 05e0f3ab | yes, byte copy |
+
+Chip-level evidence:
+- Harness run 11 (Tim's `main` fd1c3ba, scratch clone, with the previous slot e6867f65): both pads placed at standard positions; slot and pads XOR 0 in the chip; 14 / 14 pad pins reach slot metal; no shared nets.
+- Run 11 drc-final found one real item in our area (M1.2a, slot Metal1 against the input pad's rail). It is fixed in 05e0f3ab.
+- Interface DRC (slot + both pads as placed in run 11, PDK deck, all decks): 0 design-rule items. The old slot gives the 6 M1.2a items (negative test).
+- The 05e0f3ab slot was not put through a full harness run. It changes only the west lane (x 0.15..12.45, y 159..321 um).
+- Top-level LVS in Tim's flow does not run as committed (observations in the 3 Dec 18:00 section). Our pads' insides are covered by the view LVS and the l2 sessions' LVS.
+
+Run artifacts: all runs (testbuilds, runs 7-11) on the fork `tatzelbrumm/gf180mcu_ocd_chipalooza`, branches `chipalooza_artifacts_*`.
+
+Critical path to the review (~4 Dec 18:20 UTC): nothing open. All 16 sessions are idle; no unmerged milestone except
+l2-output-pad 7d37b47f (deterministic GDS, held until after the review) and padframe-fillers (side quest, not for migration).
+
+Known deviations (owner-accepted): input and output offset MC beyond +-20 mV; input INL up to 4.31 mV (3.0 V, -40 C) and
+the input range; power sequencing rule (enable 0, vdd_3v3 before vdd_5v0 on, reverse off).
+
+Open for the owner (unchanged):
+- [O] firmware: 0x51 written in two steps (bit 2, then bit 1); off in reverse before changing 0x50 (OPERATING_LIMITS 1.1);
+- after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch keeps the output pad enabled (I5 124.8 uA, pad at vcm);
+  excluded by the sequencing rule;
+- [P] vdd_3v3 disabled current, 5 V control current, disabled-pad overvoltage;
+- Magic CO.4 (PDK diode PCell) / CO.1 (pmos_d2s_loads), pre-existing, KLayout DRC clean;
+- s2d_en keeper XKP1 / XKP2 junction areas (simulation only);
+- custom pad LEF rail pins (extraction in Tim's flow only);
+- Tim's `config.txt` lines 169 / 170: the placeholders `gf180_cm_io__asig_in` / `_out` should become
+  `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single`.
+
+After the review: merge l2-output-pad 7d37b47f; act on the owner's review findings. The coordinator's two-hourly check-in
+is disabled at its first firing after 12:00 if nothing is open by then.
