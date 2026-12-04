@@ -96,5 +96,30 @@ slot makes its own iref (default mode, Oguey-Aebischer reference), so INL and of
 S10's i_ref condition does not apply); the ring-current rows include the whole slot's DVDD current (not comparable);
 the deck still forces vcm and vref at the pad edge, so the CM error keeps its definition.
 
+## What-if: what brings the output CM error inside +-30 mV (coordinator 16:57; estimate, nothing changed)
+
+`scripts/sim_l2/whatif_vdd.py`: the extracted resistors of a supply net set to 1 mOhm (an upper bound for a wider route),
+the 10 DC cases on each (`results/whatif_*_dc/`). "s2d_slot vdd ideal" = the whole-slot value minus the share of
+`s2d_slot`'s own vdd wiring (rcx minus `whatif_s2dvdd`); "slot level vdd ideal" = `whatif_16vdd` plus that share
+[I: additive estimate; S10 less sure, since its iref differs between the two models]. "Both ideal" is simulated
+(`whatif_16vdd`: all 1569 `vdd_5v0` resistors of slot_16 shorted; with `vss_5v0` too, `whatif_16vddvss`, the same to
+0.02 mV, so vss plays no part). Output CM error in mV, limit +-30:
+
+| Case | whole slot now | s2d_slot vdd ideal (est.) | slot level vdd ideal (est.) | both ideal (sim.) |
+| --- | ---: | ---: | ---: | ---: |
+| S01 | 53.3 | 24.3 | 26.9 | -2.0 |
+| S02 | 57.3 | 19.4 | 38.5 | 0.6 |
+| S03 | 53.1 | 26.3 | 14.8 | -12.0 |
+| S04 | 41.5 | 14.4 | 27.5 | 0.4 |
+| S05 | 65.9 | 36.4 | 21.2 | -8.3 |
+| S06 | 61.0 | 29.7 | 32.3 | 0.9 |
+| S07 | 56.1 | 27.1 | 27.6 | -1.5 |
+| S08 | 86.5 | 38.5 | 58.0 | 10.0 |
+| S09 | 89.0 | 46.4 | 47.4 | 4.8 |
+| S10 | 45.6 | 2.2 | 42.3 | -1.0 |
+
+The slot has no switch in this path: the loads' sources are on `vdd_5v0` itself (the power gate is the harness's).
+Neither part alone is enough; both together leave -12 .. +10 mV.
+
 ## Open
 - Monte Carlo not rerun (results exist; the offset row is a known deviation, owner 3 Dec).
