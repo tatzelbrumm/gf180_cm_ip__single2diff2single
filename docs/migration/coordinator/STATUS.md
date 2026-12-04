@@ -521,3 +521,8 @@ Whole slot, disabled, same corner: 66 nA (g2-slot e37ccae3).
 | 7 | round trip | running (g1-test-decks) |
 | 8 | ESD of the delivered pads | accepted (a92a9cc5, merge 8ea78513): HBM typical within ratings; worst clamp corner 6.0-6.7 V oxide (fail against 6 V DC); CDM finding 11.8 V on the input pair, output pad CDM not shown |
 | 9 | harness run, top-level LVS | region LVS PASS; run 12 report pending (h-harness) |
+
+**4 Dec ~18:20 UTC, owner:** "accept for now, on the To-do list if design review passes" (input pad output CM error,
+41.5..89.0 mV against +-30 mV on the extracted slot; vdd_5v0 IR drop). Known deviation in `LIMIT_CHANGES.md`; the
+route widening is item 1 of `TODO.md`. The INL at ss MOS / ff R / -40 C / 3.0 V (2.12 / 2.23 mV) was already inside the
+owner's 3 Dec 12:15 known input-window limit (addendum 12:35), so no new decision was needed for it.
