@@ -283,3 +283,15 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - 4 Dec 15:09: owner's request (via the coordinator): export running log and chat log through now. Chat log re-exported
   with export_chatlog.py (whole session, 53 turns); header names no model, model identifiers replaced by [model]
   (18 command arguments, 67 commit trailers), no personal address found; README entry updated.
+
+## 2026-12-04 15:44 UTC -: task V rows 1 and 2 (coordinator 15:43; brief docs/launch/V_gaps_TASK.md @ bbf79174)
+
+- Merged migration bbf79174. Package gf180_cm_slot16 914eea3 cloned read-only; its pad and slot files are byte-identical
+  to handoff/gf180_cm_slot16 on migration (pad gds.gz md5 b9f5a964, uncompressed fb252b74; slot_16.gds 05e0f3ab).
+- rcx_magic.sh (CACE 2.11's rcx steps in Magic + extract unique notopports): pad part 2256 R / 781 C; s2d_slot cut out
+  of slot_16.gds (cut_cell.py; Magic cannot rename a cell that has a parent) 717 R / 546 C. LVS of both delivered
+  layouts vs the migration schematic: match uniquely (pad 48 devices, also NOTOPPORTS=0; s2d_slot 51; XOR 0 vs e28c3c62).
+  Joined model split_rcx_model.py (wiring estimated 20 / 1 fF). Smoke run at typical: BW 2.066 MHz, PM 89.0 / 74.9 deg.
+  Committed 69c410c5, note sent to the coordinator.
+- Deck: verification/cace/gen_cace_deck.py writes gf180mcu_IOPadSingle2Diff.yaml from the acceptance deck with full
+  joint corners (5665 cases per view, was 1327); the October proof-of-concept deck renamed to *_input_poc.yaml.
