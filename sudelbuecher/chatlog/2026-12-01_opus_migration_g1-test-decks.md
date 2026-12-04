@@ -4,11 +4,11 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # Migration g1-test-decks: acceptance decks
 
-Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude (configured model `claude-opus-5-5`; the serving model may differ).
+Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude. Model identifiers and personal addresses are redacted.
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 17:08; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:10; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -1315,7 +1315,7 @@ rm -rf scripts/acceptance/__pycache__ && printf '__pycache__/\n' > scripts/accep
 
 Ideal model passes every limit, wrong model (gain 1.96) fails Gain in dc_3v3, dc_5v0, dc_iref.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -u origin claude/g1-test-decks 2>&1 | tail -1
 ```
 
@@ -2123,7 +2123,7 @@ git add scripts/acceptance macros/gf180mcu_IOPadDiff2Single/verification/accepta
 
 Ideal model: 114 checks pass. Wrong model (gain 0.4875): Gain fails in dc_3v3, dc_3v0, dc_5v0, dc_iref, mm; Acl_dB fails in ac.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push origin claude/g1-test-decks 2>&1 | tail -1
 ```
 
@@ -2168,7 +2168,7 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
 E
 git add sudelbuecher/logs/migration/g1-test-decks && git commit -q -m "logs/migration/g1-test-decks : RUNLOG started (pad decks pushed)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push origin sudel_buecher 2>&1 | tail -1
 ```
 
@@ -2467,7 +2467,7 @@ Replica-bias deck: ideal passes 45/45, wrong fails 3. Committing, then the enabl
 ```sh
 git add scripts/acceptance macros/slot_16/verification/acceptance/pad_ref_rb && git commit -q -m "macros/slot_16/verification/acceptance/pad_ref_rb : acceptance deck of the replica bias (IHP bands, joint corners, tracking), ideal and wrong (5 % low) models with CACE summaries; run_deck.py takes any model name and expands *@include
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; cd macros/slot_16/verification/acceptance/en_ctrl && cat > models/en_ctrl_ideal.spice <<'E'
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
@@ -2757,7 +2757,7 @@ Enable-control deck works (ideal 15/15; wrong fails the three fail-safe checks).
 ```sh
 git add macros/slot_16/verification/acceptance/en_ctrl && git commit -q -m "macros/slot_16/verification/acceptance/en_ctrl : acceptance deck of the slot enable control (fail-safe rule of g2-slot INTERFACE.md, IHP limits), ideal and wrong (fail-safe broken) models with CACE summaries
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; cd macros/slot_16/verification/acceptance/roundtrip && for m in ideal wrong; do cat > models/roundtrip_s2d_d2s_$m.spice <<E
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
@@ -3121,7 +3121,7 @@ All five decks now meet the acceptance rule. Committing, then a rerun-all script
 ```sh
 git add macros/slot_16/verification/acceptance/roundtrip && git commit -q -m "macros/slot_16/verification/acceptance/roundtrip : slot-level round trip (input pad into output pad, IHP tier-1 error criterion), ideal / wrong / netlists wrappers, CACE summaries
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; cat > scripts/acceptance/run_all_models.sh <<'E'
 #!/bin/bash
 # SPDX-FileCopyrightText: 2026 Christoph Maier
@@ -3258,7 +3258,7 @@ Rerun-all results are in. Merging done; the coordinator added item 5 (matched-va
 ```sh
 git add -A scripts/acceptance macros docs/migration/g1-test-decks && git commit -q -m "acceptance decks: rerun of all five decks on ideal and wrong models (run_all_models.sh), tracking displays name the supply group, tracking table docs/migration/g1-test-decks/TRACKING_ideal.md
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; git status --short | head -3; sed -n 1,30p docs/migration/g1-test-decks/TRACKING_ideal.md | cut -c1-200
 ```
 
@@ -3881,7 +3881,7 @@ Conclusions (inferred from the table):
 E
 git add -A scripts/acceptance macros/slot_16/verification/acceptance/matched docs/migration/g1-test-decks && git commit -q -m "macros/slot_16/verification/acceptance/matched : matched-variation exploration (task item 5), detached reference mode in iref_source.spice, k-dependent behavioural pads, report script and conclusion
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -3988,7 +3988,7 @@ python3 scripts/acceptance/spec_table.py && wc -l docs/SPEC.md && grep -c PROPOS
 ```sh
 git add docs/SPEC.md scripts/acceptance/spec_table.py && git commit -q -m "docs/SPEC.md : one table per block with every limit of the acceptance decks (IHP, 3.3 V group, PROPOSED 5.0 V group, derived), written by scripts/acceptance/spec_table.py
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; grep "^| 3.0 / 3.3 V\|^###" docs/migration/g1-test-decks/TRACKING_ideal.md | grep -v "Reference\|Phase\|Gain\b" | cut -c1-170 | head -30
 ```
 
@@ -4012,7 +4012,7 @@ open(p,'w').write(s)
 E
 git add docs/migration/g1-test-decks/SUMMARY.md && git commit -q -m "docs/migration/g1-test-decks/SUMMARY.md : assumptions, acceptance table, first criteria, tracking, item 5, open problems, rerun commands
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; ls ../sudel/sudelbuecher/chatlog/ | tail -3; head -30 ../sudel/sudelbuecher/chatlog/export_chatlog.py | grep -i "usage\|argv\|arg" ; ls ~/.claude/projects/*/*.jsonl | tail -2
 ```
 
@@ -4040,7 +4040,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 - Full rerun `bash scripts/acceptance/run_all_models.sh`: 8 min 25 s, counts as in SUMMARY.md (unchanged).
 - docs/SPEC.md generated from the decks (`scripts/acceptance/spec_table.py`), SUMMARY.md written.
 E
-mkdir -p sudelbuecher/logs/migration/g1-test-decks/outputs && cp /var/tmp/claude-0/sp/runall.log sudelbuecher/logs/migration/g1-test-decks/outputs/run_all_models.log && F=2026-12-01_opus_migration_g1-test-decks.md && python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/$F "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 2>&1 | tail -1; tail -3 sudelbuecher/chatlog/README.md
+mkdir -p sudelbuecher/logs/migration/g1-test-decks/outputs && cp /var/tmp/claude-0/sp/runall.log sudelbuecher/logs/migration/g1-test-decks/outputs/run_all_models.log && F=2026-12-01_opus_migration_g1-test-decks.md && python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/$F "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] 2>&1 | tail -1; tail -3 sudelbuecher/chatlog/README.md
 ```
 
 </details>
@@ -4057,7 +4057,7 @@ cd /home/user/sudel && cat >> sudelbuecher/chatlog/README.md <<'E'
 E
 git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG (slot decks, item 5, rerun), run_all output, chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -4263,7 +4263,7 @@ python3 scripts/acceptance/matched_report.py >/dev/null && python3 scripts/accep
 
 Reported by g2-input-pad.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -4292,7 +4292,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 E
 git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG 2026-12-02 (load scaling, solver options, model probes)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher 2>&1|tail -1
 ```
 
@@ -4416,7 +4416,7 @@ While the output pad's design fault check runs, committing the fixes.
 ```sh
 git add scripts/acceptance/iref_source.spice macros/gf180mcu_IOPad*/verification/acceptance/templates macros/gf180mcu_IOPad*/verification/acceptance/results/ideal macros/gf180mcu_IOPad*/verification/acceptance/results/wrong macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design_g1check && git commit -q -m "acceptance decks: compliance clamp on the iref source (diode to its supply; the ideal source drove a disabled pad's iref pin to kV, l2-input-pad ENABLE_DIAG.md); fault states 2 and 3 drive the pad through 1 kOhm (kA into a dead ring was meaningless); pad decks rerun on ideal / wrong (counts unchanged), input pad fault group checked on the design (max 4.9 mA)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1 | cut -c1-8
 ```
 
@@ -4588,7 +4588,7 @@ D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance; rm -rf $D/results/de
 ```sh
 git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/{gen_deck.py,gf180mcu_IOPadDiff2Single.yaml,models,templates,results/ideal,results/wrong} macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates && git commit -q -m "output-pad deck: g2-output-pad's generic template changes taken into the shared set (probe multipliers probe_kp / probe_kn, drive sweeps outward from 0 with itl1/itl2 500, tracking with AC first and outward half sweeps, rshunt 1e12 in pd and fault for both pads); model runs set the multipliers to 1; ideal / wrong rerun (114 / 108+6, unchanged)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1 | cut -c1-8
 ```
 
@@ -4712,7 +4712,7 @@ open(p,'w').write(s)
 E
 python3 $D/gen_deck.py >/dev/null && for m in ideal wrong; do python3 scripts/acceptance/run_deck.py $D/gf180mcu_IOPadDiff2Single.yaml --model $m >/dev/null 2>&1; R=$D/results/$m/summary.md; echo "$m pass $(grep -c 'Pass ✅' $R) fail $(grep -c Fail $R) err $(grep -c 'Error\|Skip' $R)"; done; python3 scripts/acceptance/spec_table.py >/dev/null; python3 scripts/acceptance/tracking_table.py >/dev/null; git add -A $D/gen_deck.py $D/gf180mcu_IOPadDiff2Single.yaml $D/results/ideal $D/results/wrong $D/results/design_g1check docs/SPEC.md docs/migration/g1-test-decks/TRACKING_ideal.md && git commit -q -m "output-pad deck: operating point vref = vicm = vterm = 1.12 V (the slot's vcm, g2-output-pad) kept after the merge; the drive group keeps IHP's mid-supply 1.65 V (its 3.0 V limit assumes it); ideal 114 / wrong 108+6; design check of the fault group (results/design_g1check)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1 | cut -c1-8
 ```
 
@@ -4738,9 +4738,9 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   (pad forced beyond the rails with the output stage enabled), DVDD back-powering as reported. The design drive
   group did not finish here (run interrupted by a worker restart). Pushed a535e18.
 E
-python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG 2026-12-02 (iref clamp, fault resistance, g2-output-pad template changes), chat log export
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG 2026-12-02 (iref clamp, fault resistance, g2-output-pad template changes), chat log export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher 2>&1 | tail -1
 ```
 
@@ -4914,7 +4914,7 @@ The rerun of all decks is in progress; I'll commit and report when it finishes.
 ```sh
 git add macros/*/verification/acceptance/templates macros/slot_16/verification/acceptance/*/templates && git commit -q -m "acceptance templates: a failed measure no longer reads as the best case (g2-output-pad finding: swing maxima were the sweep-end fallback). Window / swing edges fall back to the sweep end only when the sweep reached it within the error threshold, else to the centre; bandwidth / crossover fallbacks 0 and phase -180 (fail); enable t_on 0 only when the output never left the band, else 1 s; settling and enable-control delays 1 s on failure
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8; git status --short | grep -v "_work\|results" | head -3
 ```
 
@@ -4953,7 +4953,7 @@ cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5
 ```sh
 grep "runs, overall" docs/migration/g1-test-decks/MATCHED_VARIATION_behav.md; grep "swing" macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/ideal/summary.md | awk -F'|' '{print substr($2,1,60),$6,$10}'; git add -A macros docs scripts && git commit -q -m "acceptance decks: all models rerun after the fallback fix (counts unchanged: 92/0, 89/3, 114/0, 108/6, 45/0, 42/3, 15/0, 12/3, 39/0, 37/2)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8
 ```
 
@@ -5325,7 +5325,7 @@ Replica deck: ideal 45/0, wrong 43/2, g2-slot design 39/6 (vcm now passes; the r
 ```sh
 git add scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/{gen_deck.py,pad_ref_rb.yaml,models,results} macros/slot_16/verification/acceptance/roundtrip/{gen_deck.py,roundtrip_s2d_d2s.yaml,models,templates} && git commit -q -m "pad_ref_rb deck: vcm window = coordinator interface value (1.03-1.15 V at 3.0 V, 1.03-1.25 V at 3.3-5.5 V incl. 3 sigma; owner may override), ideal model vcm 1.12 V; ideal 45/0, wrong 43/2, g2slot 39/6 (vref rows and Ib). Round trip: design models from the pads' netlists and s16_analog (design, designlinc), slot_bias condition hands vcm/vref/iref to the DUT, error read against node voltages; run_deck reads models/<name>_<model>.conditions.yaml
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8; cat /var/tmp/claude-0/sp/rtrun.log; ls macros/slot_16/verification/acceptance/roundtrip/results/
 ```
 
@@ -5392,7 +5392,7 @@ Committing the rename and the tran result now, then waiting for the AC/tracking 
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/slot_16/verification/acceptance/roundtrip/models macros/slot_16/verification/acceptance/roundtrip/results/designlinc && git commit -q -m "roundtrip: design model renamed designsrc ('design' is the schematic run); tran on the linear-capacitor design model: settling 0.34-0.44 us, overshoot <= 0.04 % (pass)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1 | cut -c1-8
 ```
 
@@ -5506,7 +5506,7 @@ for d in macros/gf180mcu_IOPadSingle2Diff/verification/acceptance macros/gf180mc
 ```sh
 git add macros/gf180mcu_IOPad*/verification/acceptance/{templates,results/ideal,results/wrong} macros/slot_16/verification/acceptance/matched/templates macros/slot_16/verification/acceptance/roundtrip/templates/src && git commit -q -m "acceptance templates: a window / swing edge inside the first or last sweep interval is interpolated (meas cannot see a crossing there; g2-input-pad window_5v0 ff 5.5 V -40 C fell back to the centre). Input / output pad models rerun: 92/0, 89/3, 114/0, 108/6
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8; ls macros/slot_16/verification/acceptance/roundtrip/_work/designsrc/runs/*/parameters/*/ 2>/dev/null | grep -c run_
 ```
 
@@ -5607,7 +5607,7 @@ R=macros/slot_16/verification/acceptance/roundtrip && python3 scripts/acceptance
 ```sh
 git add -A macros/slot_16/verification/acceptance/roundtrip/{templates,results/ideal,results/wrong,results/designsrc} && git commit -q -m "roundtrip: design run (designsrc: pads' source netlists + s16_analog) ac 3/3 pass, tracking groups recorded; tb_track centres on the actual vref and searches each edge on its own side (the old search gave a negative swing on the design); models 39/0, 37/2
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8
 ```
 
@@ -5646,7 +5646,7 @@ cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5
 ```sh
 git add -A macros/slot_16/verification/acceptance/roundtrip/results/designsrc_track && git commit -q -m "roundtrip: design tracking rerun with the fixed template (swing 0.82-1.27 V at 3.0/3.3 V, 0.87-1.27 V at 5.0/5.5 V), 10/10 pass
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8; cd ../sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'E'
 - 08:35-10:00 (coordinator): fallback fix (4e2bdc1: a failed measure never reads as the best case; models unchanged,
   a40da65); edge in the first / last sweep interval interpolated (59dc855). pad_ref_rb vcm window = coordinator
@@ -5658,9 +5658,9 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git 
   swing 0.82-1.27 V at 3.0/3.3 V, ring 333-521 uA). tb_track of the round trip now centres on the actual vref
   (the first design run gave swing -1.368 V: the edge search was not anchored). Commits 4f39862 ... latest.
 E
-python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 2>&1|tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG (fallbacks, pad_ref_rb vcm window, round trip on the designs), chat log
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] 2>&1|tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG (fallbacks, pad_ref_rb vcm window, round trip on the designs), chat log
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher 2>&1|tail -1
 ```
 
@@ -5834,10 +5834,10 @@ cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5
 ```sh
 cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/slot_16/verification/acceptance/roundtrip/results/designsrc && git commit -q -m "roundtrip: designsrc ac + tracking rerun with the fixed tb_track (summary and parameter files together): 23/0, swing 0.82-1.27 V (3.0/3.3 V), 0.87-1.27 V (5.0/5.5 V)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8; cd ../sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; echo "- 10:00-11:10: designsrc ac + tracking rerun (the committed summary still had the first run's swing -1.368 V; a first attempt at the rerun never started: wrong working directory). Now 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V (5.0/5.5 V)." >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md; python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 2>&1|tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG (designsrc rerun), chat log
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8; cd ../sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; echo "- 10:00-11:10: designsrc ac + tracking rerun (the committed summary still had the first run's swing -1.368 V; a first attempt at the rerun never started: wrong working directory). Now 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V (5.0/5.5 V)." >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md; python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] 2>&1|tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG (designsrc rerun), chat log
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher 2>&1|tail -1
 ```
 
@@ -5906,10 +5906,10 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.m
 E
 git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG correction (the designsrc rerun had not run)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher 2>&1|tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git add macros/slot_16/verification/acceptance/roundtrip/models && git commit -q -m "roundtrip design models: include s16_analog from macros/slot_16/netlist/lvs/ (moved there by l2-slot)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1 | cut -c1-8
 ```
 
@@ -5985,7 +5985,7 @@ Still running. Committing the replica-bias change now.
 ```sh
 D=macros/slot_16/verification/acceptance/pad_ref_rb && python3 scripts/acceptance/spec_table.py >/dev/null && git add $D/gen_deck.py $D/pad_ref_rb.yaml $D/models $D/results docs/SPEC.md && git commit -q -m "pad_ref_rb deck: vref bands = coordinator interface value (LIMIT_CHANGES 2026-12-02 10:15, from g2-input-pad's INL scan): -40 C 0.10-1.15, 27 C 0.13-1.20, 125 C 0.37-1.28 V, mismatch row on the 27 C band; wrong model now 10 % low (5 % fell inside the new windows); ideal 45/0, wrong 41/4 (vcm 1.008 V), g2slot 43/2 (Ib only)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8
 ```
 
@@ -6014,15 +6014,15 @@ The replica-bias change is pushed (b453941). The round-trip rerun is still in pr
 ```sh
 git add -A macros/slot_16/verification/acceptance/roundtrip/results/designsrc && git commit -q -m "roundtrip: designsrc ac + tracking rerun with the fixed tb_track, summary and parameter files together (started 09:32): 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V (5.0/5.5 V)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; git log --oneline -1|cut -c1-8; cd ../sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'E'
 - 09:32-10:05: designsrc rerun done (COMMAND.txt: started 09:32): 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V
   (5.0/5.5 V). pad_ref_rb vref bands = coordinator interface value (-40 C 0.10-1.15, 27 C 0.13-1.20, 125 C 0.37-1.28 V,
   mismatch on the 27 C band); wrong model 10 % low; ideal 45/0, wrong 41/4, g2slot 43/2 (Ib only).
 E
-python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 2>&1|tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG (designsrc rerun, pad_ref_rb vref bands), chat log
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] 2>&1|tail -1; git add sudelbuecher && git commit -q -m "logs/migration/g1-test-decks : RUNLOG (designsrc rerun, pad_ref_rb vref bands), chat log
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher 2>&1|tail -1
 ```
 
@@ -6424,7 +6424,7 @@ run_deck.py --design-top CELL (default from design_top.txt next to the deck): ne
 does, rename its subckt to the deck name (an inner subckt of that name becomes <name>__part), check the pin order.
 Limits unchanged.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q -u origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -7048,7 +7048,7 @@ docs/migration/g1-test-decks/slot_modes_split/: g2slot_s2d_split.patch (git diff
 (lsv_3.3 at 0c4561a9) and after (slot_modes 3.3 typical on 0c4561a9 + patch). Before: 14/14 cases fail; after 14/14 run,
 signal numbers unchanged (mon 1-2 mV), I5 +54.4 uA (S2D core on the slot 5 V), I3 -0.33 uA.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -7287,7 +7287,7 @@ cat macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/COMM
 Workaround, not a design: since the hand edit e218eb73 those bodies float (net1..net4) and the op is singular, so
 --model design hangs. Used only to compare the split with the pre-split result; delete when the sheet is fixed.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -7367,7 +7367,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSi
 Reference for attributing differences between sysbodytie and the pre-split 77/6 result (split vs d2d92dce / e218eb73).
 Workaround, not a design.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -7530,7 +7530,7 @@ cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head; git 
 ```sh
 git add macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie && git commit -q -m "acceptance (input pad): results sysbodytie (s2d_sys + R1..R4 body tie): 72 pass / 6 fail / 5 error (pd_3v3: 2 of 96 ops fail)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -7682,7 +7682,7 @@ mismatch Monte Carlo rows (instance paths); every deterministic row is identical
 line order only (d2d92dce / e218eb73; netlists identical when sorted): INL last digit, window_5v0 run_05 fallback
 0.758 -> true edge 0.008 V, 2 of 96 pd_3v3 ops no longer converge.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -7715,9 +7715,9 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   `docs/migration/g1-test-decks/slot_modes_split/` (3802dea2). Before 14/14 cases fail at 0c4561a9; after 14/14 run, signal
   numbers unchanged, I5 +54.4 uA, I3 -0.33 uA. ~10 min per case (real loop now).
 EOF
-python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (s2d_sys switch, floating R1..R4 bodies, slot_modes patch), chatlog export
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (s2d_sys switch, floating R1..R4 bodies, slot_modes patch), chatlog export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher && git log --oneline -1
 ```
 
@@ -7888,7 +7888,7 @@ The pd reruns with the aid are running on both workaround models. I'll compare t
 ```sh
 git status --short && git add macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates && git commit -q -m "acceptance (input pad): tb_pd op aid .options itl1=1000 (coordinator 2026-12-03); circuit and limits unchanged
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -8184,7 +8184,7 @@ Unconditional itl1 (60aa58e0) moved 58 of 94 converged points; the retry leaves 
 (94/94 + 96/96 sysbodytie, 92/92 + 96/96 presplitbodytie) and the failing points converge (2 / 4). pd_3v3 rows 45-49:
 Error -> Pass. Both tie models: 77 pass / 6 fail / 0 error. S2D_SYS_DECK.md updated.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -8480,7 +8480,7 @@ tables are byte-identical to sysbodytie (pd: sysbodytie_opaid); the only summary
 the run without the op aid. Removed the workaround models sysbodytie / presplitbodytie and their four results folders
 (last at dba1ba5d). S2D_SYS_DECK.md: final section.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1 && git grep -l "bodytie" | head
 ```
 
@@ -8501,9 +8501,9 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   parameter tables byte-identical. Removed the *bodytie models and my four results folders (0fd0d8cb). l2-input-pad's
   sysbodytie_mc / _typ17 still cite `--model sysbodytie`: reported to the coordinator, not edited.
 EOF
-python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (op aid, final design run on the fixed sheet), chatlog export
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (op aid, final design run on the fixed sheet), chatlog export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher && git log --oneline -1
 ```
 
@@ -8886,7 +8886,7 @@ The probe check follows X instances (and .include files) from the deck subckt do
 throwaway d2s_sys wrapper: the deck's default output-stage probes are rejected, the wrapper paths resolve.
 design_top.txt for the output pad is not written yet (d2s_sys.sch does not exist). D2S_SYS_PREP.md: what to do.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -9169,7 +9169,7 @@ override 0.758 removed); window_3v3: Vin_min <= 0.15 V, Vin_max >= 0.85 V (were 
 Vin_min <= 0.408 V, Vin_max >= 1.108 V (were 0.152 / 1.515, scaled). Test conditions and the window's 1 mV criterion
 unchanged. docs/SPEC.md regenerated.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1; git status --short | head -3
 ```
 
@@ -9251,7 +9251,7 @@ Fail, all at ss / 3.0 V / -40 C: INL 3.3 V group (2 of 90 runs: 3.27 mV res ss, 
 v_ref = v_cm = 1.2 V), window_3v3 low end 0.186 V (> 0.15) and high end 0.840 V (< 0.85) (1 mV criterion at v_ref
 0.5 V). ideal (all 19 parameters) 92/0, wrong 89/3: unchanged.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -9341,7 +9341,7 @@ cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/v
 dc_3v3, dc_5v0, dc_iref, window_3v3, window_5v0: v_cm 1.2 -> 1.12 V at every supply (interface value, LIMIT_CHANGES
 2026-12-01 17:25). v_ref, limits and criteria unchanged. docs/SPEC.md regenerated.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -9425,7 +9425,7 @@ Remaining Fail: INL over u = +-0.35 V, 3.3 V group, 4 of 90 runs, all at 3.0 V /
 typical 3.20 mV, fs/res ss 2.23 mV, ss/res ff 2.12 mV. window_3v3 rows now pass (0.122 / 0.922 V). ideal 92/0, wrong
 89/3 unchanged.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -9728,7 +9728,7 @@ both resolve in the d2s_sys netlist (run_deck pre-run check). models/gf180mcu_IO
 reference set of check_split.py (netlist/source/unsplit + units, bias_tree_pd, d2s_mpdda_pd) plus the pad cell and
 std_inv_2; its conditions file restores the design probes (model runs otherwise get the ideal model's).
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -10036,7 +10036,7 @@ enable: run on linc by g2-output-pad). Against the combined results/design: 41 r
 tracking rows 0.1 .. 0.9 %, ring current off typ 0.67 -> 0.43 nA; no status changes. compare_rows.py aligns a
 deck-order summary with the combined one (or another deck-order summary) row by row.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ```
 
@@ -10298,7 +10298,7 @@ New Fail: Zout_1k max 10.305 Ohm (limit 10) at ff / ss R / 125 C / 3.0 V (unspli
 mismatch fails in both (known deviation). Ring current +1..3 % (XPDH), offset max 1.31 -> 1.68 mV, CMRR min 88.9 ->
 83.1 dB; others within 0.1..0.8 %. D2S_SYS_DECK.md with the full row comparison.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ~~~~
 
@@ -10506,7 +10506,7 @@ Zout_1k max 9.514 Ohm (Pass; XPS 8u 10.305, unsplit 9.419). Only Fail: offset mi
 vs unsplit: Zout_1MHz max 201.8 -> 210.7 Ohm, peaking 2.885 -> 3.039 dB, BW -0.7..-2 %, PSRR 100 kHz min 29.35 ->
 28.69 dB, ring current +0.9..+2.9 % (XPDH). D2S_SYS_DECK.md section 'Rerun with XPS 40u'.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
 ~~~~
 
@@ -10554,7 +10554,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 The hold is lifted, and the coordinator is accepting d5973f80. Nothing new is assigned, so I'll bring the RUNLOG and chat log on `sudel_buecher` up to date.
 
-*[Ran a command (in the cloud container).]*
+*[Ran a command (in the cloud container; 2 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10567,10 +10567,79 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   (9a1f520c); XPS 40u nf 5: 98/1/0 (d5973f80). Accepted. Lessons: never write into another session's results folder
   (use --tag); kill patterns must not match waiting jobs (two unsplit runs collided once).
 EOF
-python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (input range limits, d2s_sys runs), chatlog export
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 [model id] >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (input range limits, d2s_sys runs), chatlog export
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher && git log --oneline -1
+```
+
+</details>
+
+The owner's hold is lifted. The coordinator is accepting my last result (d5973f80, the split output pad with the wider pass switch) by rerunning the `ac` group itself. Nothing new is assigned; I'm on standby in case a deck run is needed on the final package.
+
+I brought the RUNLOG and chat log on `sudel_buecher` up to date (a8d24dcc). The RUNLOG now covers:
+- the input-range limit change and the v_cm 1.12 V reruns;
+- the output-pad `d2s_sys` runs, before and after the pass-switch fix;
+- two process lessons: never write into another session's results folder, and make sure kill patterns can't match queued jobs.
+
+## Turn 61 — 2026-12-04 16:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Ran a command (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sed -n 1,60p sudelbuecher/chatlog/export_chatlog.py; grep -n "g1-test-decks\|opus_migration" sudelbuecher/chatlog/README.md | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md; head -12 $F; grep -c "^## " $F; grep -n "^## " $F | head -3; grep -n "^## " $F | tail -2; grep -n "model" sudelbuecher/chatlog/export_chatlog.py | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl $F "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 REDACTED >/dev/null && python3 - "$F" <<'EOF'
+import re, sys
+p = sys.argv[1]
+s = open(p).read()
+s = s.replace("Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude. Model identifiers and personal addresses are redacted.",
+              "Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude. Model identifiers and personal addresses are redacted.")
+n = {}
+def sub(pat, rep, flags=0):
+    global s
+    s, k = re.subn(pat, rep, s, flags=flags); n[pat] = k
+sub(r"claude-(?:opus|sonnet|haiku|fable)-\d+(?:-\d+)*(?:\[1m\])?", "[model id]")
+sub(r"Claude (?:Opus|Sonnet|Haiku|Fable) \d+(?:\.\d+)?", "Claude")
+sub(r"\b(?:Opus|Sonnet|Haiku|Fable) \d+\.\d+\b", "[model]")
+sub(r"[A-Za-z0-9._%+-]+@(?!anthropic\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[address]")
+open(p, "w").write(s)
+print(n)
+EOF
+grep -n -i "opus\|sonnet\|haiku\|fable" $F | grep -v "_opus_migration_\|opus_classab\|opus_migration" | head -8; grep -n -o "[A-Za-z0-9._%+-]*@[A-Za-z0-9.-]*\.[a-z]*" $F | sort -u | head; grep -c "^## Turn" $F; grep -n "^## Turn" $F | tail -1; grep -c -i "thinking" $F
 ```
 
 </details>
