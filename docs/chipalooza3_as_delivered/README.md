@@ -47,6 +47,7 @@ pad voltage into a differential pair (gain 2), an output pad that turns a differ
 python3 docs/chipalooza3_as_delivered/pix/make_block_diagram.py   # figures (layout renders also need KLayout and the PDK:
 python3 docs/chipalooza3_as_delivered/pix/make_layout_png.py      #  PDK_ROOT=/foss/pdks)
 python3 docs/chipalooza3_as_delivered/pix/make_plots.py           # typical curves (matplotlib)
+sh docs/chipalooza3_as_delivered/pix/make_schematics.sh           # schematic renders (xschem, xvfb-run, cairosvg)
 python3 docs/chipalooza3_as_delivered/book/build_book.py          # both PDFs from HEAD
 ```
 

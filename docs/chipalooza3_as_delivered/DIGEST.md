@@ -221,8 +221,19 @@ corner, 27 °C, 3.3 V. Without the two amplifier blocks, the slot drew 38.3 µA 
 
 ## Typical curves
 
-Drawn by `pix/make_plots.py` from the committed slot-bench results [S1], [S3] (schematic, slot corners at 3.0 and
-5.5 V). Curves of the pads' deck results are not made; their corner values are in the data book's per-block tables.
+Drawn by `pix/make_plots.py` from committed results; no simulation was run for them. Pads: every run of the deck
+(joint corners: colour = MOS corner, marker = resistor corner, supplies side by side), with the SPEC limit dashed.
+References: slot benches [S1], [S3] (slot corners, 3.0 and 5.5 V).
+
+![Input pad INL and bandwidth over corners](pix/plots/input_pad_inl_bw.png)
+
+*Input pad: INL over u = ±0.35 V (schematic, [I2]) and bandwidth (extracted split, [I1]). The four points above 2 mV
+at 3.0 V, −40 °C are the known deviation.*
+
+![Output pad INL, bandwidth, phase margin and quiescent current over corners](pix/plots/output_pad_inl_bw_pm_iq.png)
+
+*Output pad, pad part + `d2s_slot`, schematic [O1]: INL over ±1 V, bandwidth and phase margin at 1 kΩ ∥ 100 pF,
+quiescent current of the PMOS output device (limits 150 and 300 µA).*
 
 ![Reference current over temperature](pix/plots/reference_current_vs_temp.png)
 

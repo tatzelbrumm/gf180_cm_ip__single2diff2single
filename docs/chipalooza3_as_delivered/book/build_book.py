@@ -63,7 +63,10 @@ BOOK = [(t, [x for x in items if _have(x[0])]) for t, items in [
         ('handoff/gf180_cm_slot16/README.md', None, False),
     ]),
     ('Appendix C — Figures', [
-        (f'{DOCS}/pix/README.md', ([f'{DOCS}/pix'], [f'{DOCS}/pix/README.md']), False),
+        (f'{DOCS}/pix/README.md', ([f'{DOCS}/pix/layout', f'{DOCS}/pix/plots'], [f'{DOCS}/pix/README.md']), False),
+    ]),
+    ('Appendix D — Schematics', [
+        (f'{DOCS}/pix/schematics/README.md', ([f'{DOCS}/pix/schematics'], [f'{DOCS}/pix/schematics/README.md']), False),
     ]),
 ]]
 SUMMARY_SRC = f'{DOCS}/README.md#summary'
@@ -436,6 +439,7 @@ PART_INTRO = {
         '<p>The README of the package that is delivered to <code>tatzelbrumm/gf180_cm_slot16</code>: files, provenance, '
         'checks.</p>',
     'Appendix C — Figures': '<p>Figures made by the scripts committed beside them.</p>',
+    'Appendix D — Schematics': '<p>xschem sheets of the delivered design, rendered by xschem from branch <code>migration</code>.</p>',
 }
 
 COVER = '''<section class="cover">
