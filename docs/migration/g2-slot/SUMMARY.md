@@ -484,3 +484,43 @@ each sheet, nothing else changed. Log: `results/frames.txt`.
   - `devv` default, 5.5 V ff -40 C (`results/split_d2s/devv_5v5_ff_m40_d2s.txt`): 644 devices, 0 without node data, worst
     5.50 V (the ring). devv now uses `rshunt` 1e9: `s2d_en`'s keeper midpoint `kpm` (two series 25 um NMOS without junction
     areas) is held by gmin only and drifted to 139 V without KLU; reported to g2-input-pad's owner via the coordinator.
+
+## 15. Task V row 6: slot references and supply currents, CACE deck (owner 4 Dec, `docs/launch/V_gaps_TASK.md`)
+
+**Representative subset, owner 4 Dec** ("Hold off on the full deck, choose representative subsets (a few dozen, not
+6000+)"): 39 cases, the same on schematic and rcx. The list and the reason for each case are in
+`macros/slot_16/verification/cace/README.md`. No full-grid results exist.
+
+- **Deck:** `macros/slot_16/verification/cace/slot_16.yaml`, one drawn testbench sheet `templates/slot_16_tb_modes.sch`.
+  - The sheet has slot_16, the input and output pad parts as loads on the core-edge pins, supplies, enable / dig_in,
+    and the bus loads and drives. Sources sit in one row on one GND bus.
+  - The generator is `scripts/g2slot/cace_slot16.py`. Its `--check` mode regenerates the files and compares them. It also
+    netlists the sheet as CACE does and checks all 66 pins of x1 / XP0 / XP1 and the 26 sources / resistors by name.
+    Negative test: the first draft's overlap (bus drives on their resistors) FAILs.
+  - The table and the view comparison come from `scripts/g2slot/cace_slot16_table.py`.
+- **Analysis:** DC operating point.
+  - The power-up transient stalls at about 20 µs (`cap_nmos_06v0_b`).
+  - At typical / 27 °C / 5.0 V the operating point equals the slot_modes transient within 0.1 mV / 0.07 µA.
+  - Start-up is not covered.
+- **Limits:** from SPEC only.
+  - pad_ref_rb vcm / vref bands in modes 0 / 1.
+  - en_ctrl static current on vdd_3v3, slot disabled: 240 nA while vdd_3v3 ≤ vdd_5v0, 2 µA while vdd_3v3 > vdd_5v0
+    (owner 4 Dec).
+  - Everything else is reported without a limit.
+- **Rerun** (from `macros/slot_16/verification/cace/`):
+  - `cace slot_16.yaml -s schematic -j 4 --no-plot`
+  - `touch netlist/rcx/slot_16.spice && cace slot_16.yaml -s rcx -j 4 --no-plot`
+  - Then `scripts/g2slot/cace_slot16_table.py <RUN> <view> results/<view>`.
+
+| Deck | View | Cases | Pass / fail / not run | Worst case (conditions) |
+| --- | --- | ---: | --- | --- |
+| slot_16 | schematic | 39 | 39 / 0 / 0 | vcm 1.0882 V (ss/ss 125 °C 3.0/3.0 V, bandgap; band 1.03..1.15); vref 0.4198 V (ff/ss −40 °C 3.0 V, bandgap; band 0.10..1.15) and 0.9577 V (ss/ff 125 °C 5.5 V; band ..1.28); I(vdd_3v3) disabled 65.8 nA (ff/ff 125 °C 3.6 V; limit 240 nA / 2 µA) |
+| slot_16 | rcx (delivered slot_16, l2-slot 1cb9d2af, GDS md5 05e0f3ab…) | 39 | 39 / 0 / 0 | vcm 1.087 V; vref 0.4207 / 0.9588 V; I(vdd_3v3) disabled 66.5 nA (same cases); rcx − schematic ≤ 3.4 mV vcm, 2.5 mV vref, 3.8 µA I(vdd_5v0) |
+
+- **Supply currents, reported without a limit:**
+  - enabled: I(vdd_5v0) 145..273 µA; I(vdd_3v3) 0.57..2.65 µA;
+  - disabled: I(vdd_5v0) ≤ 0.105 µA.
+- **Mixed MOS × R corners:** they widen vref to 0.420..0.958 V. The resistor-tied corners gave 0.461..0.852 V. vcm is
+  unchanged.
+- **Results:** `macros/slot_16/verification/cace/results/` (`README.md`, per view `cases.md` / `cases.csv` /
+  `cace_summary.md` / console output `cace_console.txt`, `compare_schematic_rcx.md`).
