@@ -496,3 +496,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - claude/d-docs 911a6d05, PDFs built from 2d38234e: typical curves (reference currents, vcm / vref vs temperature) from `pix/make_plots.py`; data sheet 10 pp, data book 58 pp. Both sent to the owner.
 - d-docs correction: the g2-slot benches (`docs/migration/g2-slot/results/dist_corners_*.txt`, `rb_corners_oa.txt`) tie the resistor corner to the MOS corner (60 cases), not full MOS x resistor joint corners. Text now says "slot corners". Only the CACE pad_ref_rb deck (ideal 5 uA) is a full joint-corner run of the replica. Added to the owner's gap list.
 - Not done: pad typical curves, schematic renders. d-docs idle.
+
+## 4 Dec 15:45 UTC: owner orders all gaps closed
+
+- Owner: update OPERATING_LIMITS.md; pad curves and schematic renders; "close the verification gaps. All of them. With CACE testbench schematics."
+- Brief `docs/launch/V_gaps_TASK.md`, migration bbf79174. Rows: 1–2 l2-input-pad, 3 l2-output-pad, 4–5 l2-slot (LU.7, extracted slot first), 6 g2-slot (joint corners, slot currents, extracted references), 7 g1-test-decks (round trip), 8 g1-pad-devices (ESD), 9 h-harness (full harness run, top-level LVS). d-docs: OPERATING_LIMITS, pad curves, schematic renders, rebuild after each acceptance.
+- Relay: extracted netlists from l2-* go to g2-slot, g1-test-decks, g1-pad-devices as they arrive.
