@@ -19,8 +19,8 @@ P7, P9, `l2s_su_bg`, the `s16_ls5` repack, l1-passives P1 / P3) only make blocks
 
 | Strip | Band (slot y) | Draft length L | After the stretto | Reserved in the slot |
 | --- | --- | --- | --- | --- |
-| input, `s2d_slot` | 257.355 .. 332.355 | 210.0 (l2-input-pad cf699c96) | 175 .. 190 | x 0 .. 245 |
-| output, `d2s_slot` | 87.355 .. 162.355 | 239.4 (l2-output-pad d7e388ce) | 215 .. 225 | x 0 .. 245 |
+| input, `s2d_slot` | 257.355 .. 332.355 | 190.0 (agreed 8 Dec 17:30; draft cf699c96: 210) | 175 .. 190 | x 0 .. 245 |
+| output, `d2s_slot` | 87.355 .. 162.355 | 235.0 (l2-output-pad, final, 8 Dec 17:33; draft: 239.4) | fixed | x 0 .. 245 |
 
 The band edges are the pad cells' outlines (r270 at frame (26, 2088) / (26, 1918), slot at (375.76, 1755.65); the pads'
 rails reach 0.16 um beyond them).
@@ -42,7 +42,7 @@ moves only the feed shapes, which are tied to x = L.
 
 | | input strip | output strip |
 | --- | --- | --- |
-| slot-side pins | east end, x = L: outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0, en_3v3_b 18.0 (strip y; Metal2 0.38 um), as l2-input-pad proposed | east end, u = L: vinp, vinn, vref (net vcm), iref, en_3v3, en_3v3_b on Metal2 0.38 um, v 16 .. 64, positions from l2-output-pad |
+| slot-side pins | east end, x = L: outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0, en_3v3_b 18.0 (strip y; Metal2 0.38 um), as l2-input-pad proposed | east end, u = 235.0: vinp 18.25, vinn 23.75, vref (net vcm) 29.25, iref 34.75, en_3v3 40.25, en_3v3_b 45.75 (v; Metal2 0.38 um, stubs u 233.4 .. 235.0) |
 | supply landings at x = L (Metal2 + Metal3 exposed) | vdd_5v0 y 67 .. 75, vss_5v0 y 0 .. 8 | vss_5v0 v 0 .. 8, vdd_3v3 v 10 .. 13, vdd_5v0 v 67 .. 75 |
 | layers inside the strip | all, Metal1 to Metal5 | all, Metal1 to Metal5 |
 | supply straps over the strip | none (the strip draws its own) | none (the strip draws its own Metal4 straps) |
@@ -54,28 +54,31 @@ Constraints at x = 0 stay:
 
 The bands lie under no art box, so no shield and no Metal4 / Metal5 restriction applies there.
 
-## 3. Block placement
+## 3. Block placement (as built in step 3, 8 Dec 17:55: today's outlines after the confirmed l1 changes)
 
 | Inst | Block | Outline (um) | Place (x, y) | Orient. | State | Ports |
 | --- | --- | --- | --- | --- | --- | --- |
-| XC | `s16_ctrl` | 157.5 x 62.1 | 8.4, 16.8 (R1) | R0 | moved from 8.4, 150.5 | south: enable, d0..d6, bus0, bus1, vdd3 (the harness bundle runs right below, y 5 .. 13); east: all others |
-| XPD | `l2s_pd` | 7.24 x 7.53 | 170.8, 63.0 (R1) | R0 | moved from 128.8, 140 | next to s16_ctrl's vcm / vref |
-| XBG | `bg_core_pd` | 116.2 x 59.7 | 252.7, 21.0 (R1) | MX | unchanged | north, straight up the output corridor |
-| XOA | `oa_core_pd` | 66.74 x 59.96 | 104.0, 168.0 (R3) | MY | moved from 179.2, 21 | north (channel y 228 .. 257, 28 um) |
-| XD | `bias_dist_pd` | 182.24 x 33.08 | 170.74, 195.5 (R3) | R0 | moved from 179.2, 101.5 | south, into the output corridor |
-| XR | `pad_ref_rb` | 260.12 x 53.87 | 8.4, 338.8 (R5) | R0 | re-arranged as one row | south |
+| XC | `s16_ctrl` | 121.8 x 57.98 (was 157.5 x 62.1; repacked `s16_ls5`) | 16.8, 16.8 (R1) | MY | moved from 8.4, 150.5 | east (MY): the pad nets; west: the harness nets and the rest (the bundle comes along the bottom) |
+| XPD | `l2s_pd` | 7.24 x 7.53 | 142.1, 63.0 (R1) | R0 | moved from 128.8, 140 | next to s16_ctrl's vcm / vref |
+| XBG | `bg_core_pd` | 113.6 x 58.55 | 252.7, 21.0 (R1) | MX | same place | north, straight up the output corridor |
+| XOA | `oa_core_pd` | 61.6 x 59.96 | 104.3, 168.0 (R3) | R0 | moved from 179.2, 21 | north (channel y 228 .. 257) |
+| XD | `bias_dist_pd` | 175.28 x 33.08 | 165.9, 195.3 (R3) | R0 | moved from 179.2, 101.5; abuts XOA (P1) | south, into the output corridor |
+| XR | `pad_ref_rb` | 248.08 x 55.32 | 8.4, 338.8 (R5) | R0 | re-arranged as one row (P2 inside) | south |
 | XDO, XRB | `l2s_do`, `l2s_rbus` | | east edge | | unchanged | |
 
 - **R1** lies below the output band (y < 87), **R3** between the bands (y 162 .. 257), **R5** above the input band
   (y > 332).
 - The strips' east ends face the corridors east of them (x L .. 380 in each band's latitude). Both corridors carry
   wires and the supply feeds only.
-- **The oa + dist row is arranged for P1.** oa_core_pd is mirrored so that its mirror PM sits at its east end.
-  bias_dist_pd follows with its mirror A at its west end, rows aligned (bias_dist_pd y = oa y + 27.5). l1-pmos-arrays'
-  one gate line through PM and A then joins them, and bias_dist_pd moves 13.56 um west (2 x 2.1 block margins + 9.36).
-- **pad_ref_rb as one row:** vref_s2d_rb | bias_tree_rb (MY) | vcm_rb | bypass_rb.
+- **The oa + dist row is the P1 joint (built).** oa_core_pd's upper row runs the other way, so its core mirror
+  `pmos_oa_core_mirror` (east side open) sits on the block's east edge. bias_dist_pd's `pmos_dist_oa_mirror` (west
+  side open) sits on its west edge. The two blocks abut with their rows aligned: bias_dist_pd at y = oa y + 27.3, on
+  the 0.7 grid; its row is at 3.7 for this. One gate line vpg_oa, one n-well and one ring run across. The slot's DRC
+  is 0 with the joint, and the merged well's LU.7 is above 3 %.
+- **pad_ref_rb as one row:** vref_s2d_rb | bias_tree_rb | vcm_rb | bypass_rb (built: 248.08 x 55.32, all checks pass).
   - Its 2 x 2 form (136.44 x 98.79) is taller than any gap between the bands (R3 95 um, R5 80 um).
-  - bias_tree_rb sits 15.4 um up, so that pmos_tree_mirror's row meets pmos_vcm_tail's: P2.
+  - bias_tree_rb (its `pmos_tree_mirror`, east side open, on its east edge) abuts vcm_rb (its `pmos_vcm_tail`, west
+    side open, on its west edge). bias_tree_rb sits 15.4 um up, so that the two mirror rows meet: P2, one gate line vbp.
   - The neighbours keep today's short nets: ni / vbnc between vref_s2d_rb and bias_tree_rb, vbp between bias_tree_rb
     and vcm_rb, vcm between vcm_rb and bypass_rb. vref to its bypass capacitor runs about 200 um along the channel.
 - **Free after the move:** R3 west of oa_core_pd (x 4 .. 100), R1 x 180 .. 250, R5 above pad_ref_rb.
@@ -110,17 +113,18 @@ The bands lie under no art box, so no shield and no Metal4 / Metal5 restriction 
 
 | Segment | to the input strip | to the output strip |
 | --- | ---: | ---: |
-| Metal5 pin pad + riser, 66 um wide (east zone, x 1200 .. 1274) | 0.05 | 0.05 |
-| Metal5 top trunk, 19.5 um (y 378.5 .. 398), to the feed / spine | 2.06 | 1.88 |
-| input: Metal5 feed plate, 40 um wide, down to the north-east corner | 0.06 | |
-| output: Metal5 spine 15 um (x 310 .. 325) + Metal4 crossing under the vss spine + Metal5 plate (9.8 um) | | 1.18 |
+| Metal5 pin pad + riser, 28.25 um wide (east zone, x 1246 .. 1274; Metal5 wider than 30 um needs slots, MSLOT5.1) | 0.12 | 0.12 |
+| Metal5 top trunk, 19.5 um (y 378.5 .. 398), to the feed / spine | 2.16 | 1.93 |
+| input: Metal5 feed plate, 28 um wide, down to the north-east corner | 0.09 | |
+| output: Metal5 spine 15 um (x 310 .. 325) + Metal4 crossing under the vss spine + Metal5 plate (9.8 um) | | 1.21 |
 | via stack Via4 / Via3 / Via2, 10 x 7.4 um, 192 vias per level | 0.07 | 0.07 |
 | Metal2 + Metal3 landing | 0.03 | 0.03 |
-| **total (Ohm)** | **2.27 (11.9x less)** | **3.21 (10.6x less)** |
-| option: Metal4 under the trunk, x 312 .. 1190 | 1.71 (15.8x) | 2.66 (12.8x) |
+| **total (Ohm), L_in 190 / L_out 235** | **2.47 (11.0x less)** | **3.35 (10.2x less)** |
+| option: Metal4 under the trunk, x 312 .. 1190 | 1.91 (14.2x) | 2.80 (12.2x) |
 
-- The brief asks for at least 4x and aims at 6x; the input path gets 11.9x.
-- Drop at the input strip's entry [I]: about 100 uA (pad part + s2d_slot, 5.0 V, DIGEST I1) x 2.27 Ohm = 0.23 mV.
+- The brief asks for at least 4x and aims at 6x; the input path gets 11.0x. As built in step 3; the slot's DRC is 0
+  with these shapes.
+- Drop at the input strip's entry [I]: about 100 uA (pad part + s2d_slot, 5.0 V, DIGEST I1) x 2.47 Ohm = 0.25 mV.
   The rest of the slot's vdd_5v0 current shares the trunk east of x 317 (1.88 Ohm): about 0.1 .. 0.2 mV for 50 ..
   100 uA (not simulated in this round).
 - Today: 100 uA x 27 Ohm = 2.7 mV plus the shared part. l2-input-pad estimated 2.4 mV at S01.
@@ -188,3 +192,27 @@ Merges 3, 5, 15 and 16 are the remaining stretto of these singles: shared wells 
    `s16_ls5`, pnp8 / bg_res. Before each, ask the l1 session for the current state (rule 10).
 3. Put the strips' cells in when the pad sessions push them, then the final check and the hand-off with h-harness
    (step 4).
+
+## 8. State, 8 Dec 18:00 UTC (claude/l2-slot fed6a5fe)
+
+Built with every confirmed step-1 cell (migration 163a80d9; lock `R1` in `scripts/l2_slot/p3prims.py`):
+
+| Block | Outline (um) | KLayout DRC | KLayout LVS | Magic DRC | netgen | LU (verdict) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `s16_ctrl` | 121.8 x 57.98 | 0 | match | 0 | match | ok |
+| `oa_core_pd` | 61.6 x 59.96 | 0 | dummy W only (XDN, XDMPL) | 0 | match | ok |
+| `bias_dist_pd` | 175.28 x 33.08 | 0 | dummy W only (XDPOL) | 0 | match | ok |
+| `bg_core_pd` | 113.6 x 58.55 | 0 | dummy W only (XDNP) | 0 | match | ok |
+| `pad_ref_rb` | 248.08 x 55.32 | 0 | dummy W only (XMDM, in `vcm_rb`) | 0 | match | ok |
+| sub-blocks `bias_tree_rb` / `vref_s2d_rb` / `bypass_rb` | 36.44 x 29.52 / 48.08 x 18.92 / 75.18 x 43.56 | 0 | match | 0 | match | ok |
+| `vcm_rb` | 79.98 x 44.92 | 0 | dummy W only (XMDM) | 0 | match | one well 2.78 % alone; closed by the P2 joint in `pad_ref_rb` |
+| `slot_16` (strips as placeholders) | 1274.27 x 412.71 | 0 | the same 5 dummy W, nothing else (reference without XS2D / XD2S) | 0 | netlists match with property errors (the same dummies); pins wait for the strips | ok |
+
+- The negative test fails, as it must, in every block and in the slot.
+- The five dummy W changes are sheet back-annotations (`BACKANNOTATION.md` section 5). The coordinator decides who
+  edits the sheets.
+- Open in my blocks:
+  - logic-macros P2 (xgates stacked mirrored in `s16_ctrl`);
+  - P9 shared ring sides (on request to l1-pmos-arrays);
+  - the real strip cells, when the pad sessions push them (`STRIPS_DELIVERED` in `p3slotroute.py`; the strip LVS
+    references come back then).
