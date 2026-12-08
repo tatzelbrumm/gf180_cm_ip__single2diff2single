@@ -171,3 +171,23 @@ Times UTC, 2026-12-01.
   identifiers only. Re-exported (23 turns, through 16:11 Berlin) with the model redaction alone (41 identifiers); the
   full address never appears in the displayed conversation, only fragments in this session's own commands, which
   now stay as written.
+
+## 8 Dec 2026: task R step 1 (re-join and stretto round), report
+
+- 16:54 UTC, coordinator (owner, 8 Dec): report by 9 Dec 10:00 UTC, for each logic / glue macro used in the pads or the
+  slot: its outline, its changes since 4 Dec, compactness proposals with sizes before / after, and what the block
+  must supply. No cell change until the coordinator confirms.
+- Measured:
+  - `scripts/l2_slot/lu_check.py` on the six glue cells in use: LU.3 / LU.4 worst 4.14 um, LU.7 lowest 8.6 %, no
+    double ring.
+  - Tap contacts per `tap_2`: 3 n-tap, 2 p-tap.
+  - Instance positions in `s16_ctrl`, `s16_ls5` and `s16_mode` (migration e269f33a): `s16_ls5` is 32 % filled and
+    takes 52 % of `s16_ctrl`.
+- 17:30 UTC: `docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md`, `claude/l1-logic-macros` b7d405f5 (fast-forwarded
+  to migration e269f33a first). Proposals:
+  - P1: `s16_ls5` repack, 632 -> about 370 um2.
+  - P2: mirrored xgate stacking, 78 um2.
+  - P3: tapless std row cells plus `std_tap_2`, 69 to 88 um2.
+  - P4: pads unchanged.
+
+  Sent to the coordinator; waiting for confirmation. Changes are due 9 Dec 20:00.
