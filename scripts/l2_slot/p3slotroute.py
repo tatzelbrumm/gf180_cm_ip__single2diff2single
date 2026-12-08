@@ -410,7 +410,10 @@ def via_array(box, enc=0.06):
 # slot ports that reach the input strip's east-end stubs (the sheet's names, RN): labelled there at the top level
 STUB_PORT = {"s16_an_0_outp": "s16_an_0_outp", "s16_an_0_outn": "s16_an_0_outn", "vcm": "s16_an_0_vcm",
              "vref": "s16_an_0_vref"}
-STRIPS_DELIVERED = {"in": False, "out": True}     # task R: the pad sessions' strip cells in place of the placeholders
+# task R: the pad sessions' strip cells in place of the placeholders. Off by default (the owner holds the global placement,
+# 8 Dec 18:20; the pushed slot_16 stays as it is): S16_STRIP_OUT=1 puts l2-output-pad's delivered d2s_slot (D2S_R) in,
+# S16_STRIP_IN=1 the input strip once its cell and lock exist.
+STRIPS_DELIVERED = {"in": os.environ.get("S16_STRIP_IN") == "1", "out": os.environ.get("S16_STRIP_OUT") == "1"}
 STRIP_OF = {"s2d_slot": "in", "d2s_slot": "out"}
 
 
