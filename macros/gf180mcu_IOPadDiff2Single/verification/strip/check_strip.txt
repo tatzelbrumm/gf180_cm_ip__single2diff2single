@@ -1,0 +1,4 @@
+macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:plan: blocks end at x 235.34 um (HPWL 3287 um), 20 instances
+macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:pass 0: 39 nets routed, failed: ['l1', 'iref']
+macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:pass 0 after rip-up: failed: []
+macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:wrote macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz (240.0 x 75.0 um)
