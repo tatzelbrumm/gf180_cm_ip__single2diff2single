@@ -273,3 +273,55 @@ today:
 | P2 | l2-slot's block only | l2-slot's checks |
 | P3 | four new glue cells, plus a demo row of `s16_mode`'s first row with 2 `std_tap_2` | the full set on the cells, and `lu_check.py --per-well` on the demo row |
 | P4 | nothing | none |
+
+## 8. Outcome: P1 built (owner, 8 Dec 17:20 UTC; s16_ls5 assigned to l1-logic-macros)
+
+The owner confirmed P1 and assigned `s16_ls5` to this session. P3 is not in this round; l2-slot does P2 and
+l2-output-pad does P4.
+
+**What was built.** `s16_ls5` was rebuilt with l2-slot's block flow. Only its `block()` entry in
+`scripts/l2_slot/p3block.py` changed: the outline, the three placements and the port ranges.
+- The router, the reference netlists (sheet at fd5d2c48) and the checks are l2-slot's.
+- The flow first reproduced the old cell exactly (XOR 0).
+- Cell name and ports are unchanged: `vdd3 vdd5 vss in out out_b`, on Metal3 at the bottom edge.
+- The three glue cells inside are unchanged (`std_inv_2`, `level_shift_5v`, `hv_inv_1`, migration 2475ada6).
+
+| | before | after |
+| --- | --- | --- |
+| outline | 27.13 x 23.30 um = 632.1 um2 | **18.90 x 17.00 um = 321.3 um2 (−49 %)** |
+| eight instances | 5057 um2 | 2570 um2 (2487 um2 saved, 25 % of today's `s16_ctrl`) |
+| placements (lower left) | XI (2.1, 9.5), XL (9.1, 3.5), XO (21.85, 7.5) | XI (0.78, 2.35), XL (4.95, 0.35), XO (15.14, 5.55) |
+| port x on the bottom edge | vdd3 2.45, in 4.55, vss 21.35, out 24.15, out_b 24.85, vdd5 25.55 | vdd3 1.05, in 1.75, vss 7.35, out_b 16.45, out 17.15, vdd5 17.85 |
+
+**Grid alignment.** The width is 27 grid steps. The ports lie on the 0.7 um grid (x = 0.35 + 0.7 k), so a cell
+placed at a multiple of 0.7 keeps its ports on the router's grid.
+
+**Spacing chosen** (rule distances; section 6):
+- **XI:** its 3.3 V n-well top is 1.735 um below the vdd5 n-well of XL (NW.2b_MV 1.7 um).
+- **XO:** 0.44 um right of XL's Dualgate (DV.2). The n-wells are then 0.775 um apart (NW.2a_MV 0.74 um). XO's A pin
+  is level with XL's out.
+- **Margins:** 0.35 um. The bbox equals the boundary: no shape lies outside it.
+
+**Checks, all passed** (`python3 scripts/l2_slot/p3block.py <sheets at fd5d2c48> s16_ls5 all`; results in
+`macros/s16_ctrl/s16_ls5/verification/layout/RESULTS.json`):
+- KLayout DRC: 0.
+- KLayout LVS: match.
+- Negative test: `MXI_x1__M0` with W doubled fails, as it should.
+- Magic DRC: 0.
+- netgen: match.
+- lu_check: LU.3 / LU.4 at most 3.12 um; LU.7 at least 18.8 %.
+- PNG: `macros/s16_ctrl/s16_ls5/layout/render/s16_ls5.png`.
+
+**Abutment test** (`python3 macros/glue/scripts/s16_ls5_abut.py`, KLayout DRC with the PDK deck): two instances,
+outlines touching. KLayout DRC is 0 in all four cases:
+- side by side, r0 next to r0;
+- side by side, r0 next to MY (XO faces XO);
+- side by side, MY next to r0 (XI faces XI);
+- top edge to top edge, r0 under MX.
+
+**For l2-slot.** `s16_ctrl` still uses the old outline:
+- `_CP = 29.4` and the row heights of 23.3 in `p3block.py`;
+- `macros/s16_ctrl/layout/s16_ctrl.gds`.
+
+l2-slot re-places and re-routes the block in its stretto with the new outline (18.9 x 17.0) and the new port
+positions. This session did not touch the `s16_ctrl` entry.
