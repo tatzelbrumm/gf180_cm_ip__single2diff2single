@@ -1,0 +1,39 @@
+s2d_slot as the 75 um STRIP (task R, re-join; brief docs/launch/L2_REJOIN_STRETTO_TASK.md, owner's decisions 2ee0ed12),
+built by scripts/layout/build_strip.py; session l2-input-pad, 2026-12-08. Cell s2d_slot (name and ports kept, plus the
+layout-forced feed-through port vref, BACKANNOTATION.md item 13), 195 x 75 um, PR boundary 0 0 195 75, at slot x = 0,
+strip y = slot y - 257.355 (interface agreed with l2-slot 8 Dec 17:25). Today's l1 cells from migration 163a80d9:
+ncasc_s2d_pad with narrow end dummies, nsw_s2d_pad / nen_s2d_pad ringless (vss on Metal2 buses; the strip's vss rail
+carries the P+ tap), nmirror_tree_s2d_pad without its west ring side abutted to nsink_s2d_pad's east ring, capl_pair
+with the bottom tap strip, pmos_s2d_bias_tails P5. Routing: l2-slot's glue-mode router (s16_core.py / router.py at
+eea9710f, read only), Metal1 / Metal2, all nets in the first attempt. md5 of the gds.gz: see the commit.
+
+scripts/layout/run_checks.sh layout/klayout/s2d_slot_strip.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice verification/s2d_slot_strip
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 6 {'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}  (density, chip level)
+magic+netgen: LVS s2d_slot vs s2d_slot: MATCH (magic_lvs/s2d_slot.lvs.out; 51 devices, 26 nets, pin lists equivalent)
+negative test (unit u0 of the 2-unit array with its drains xc / yc swapped, negative/s2d_slot_wrong_u0_xy.spice):
+  macros/gf180_cm_io/scripts/lvs_magic.sh ... -> MISMATCH (negative/magic_lvs/)
+lu_check.py --per-well (scripts/l2_slot/lu_check.py, 799ce305): 11 n-wells and the substrate ok, LU.7 >= 3.2 %
+  (lu_check_per_well.md)
+
+Pins (strip frame), Metal2, 1.2 x 0.38 um:
+  west (x 0 .. 1.2, from the pad cell's core-edge pins): outn 55.0, outp 50.0, vref 45.0, vbp 38.03, vcm 35.2, x 30.0, y 25.0
+  east (x 193.8 .. 195, to the slot): outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0, en_3v3_b 18.0
+    (en_3v3_b connects to nothing inside, as before)
+Supplies: vss rail y 0.3 .. 2.6, vdd rail y 72.4 .. 75, x 1 .. 195, Metal1 + Metal2 + Metal3 with via arrays; landings at
+  the east end x 191.5 .. 195, vss y 0 .. 8, vdd y 67 .. 75 (Metal1 / Metal2 / Metal3), labels vss (193.25, 4.0) and
+  vdd (193.25, 71.0) on Metal2. The vss rail has a P+ substrate tap (COMP / Pplus / contacts) along its length.
+Metal3: the two rails and landings, and the 2-unit array's resistor tie (x 64.20 .. 64.58, y 43.61 .. 48.31); clear of the
+  harness Metal3 strip (x 0.24 .. 4.24, y 15.34 .. 59.66). Metal1 starts at x 0.85 (>= 0.255).
+
+Outline / area: before, s2d_slot 112 x 133 um = 14896 um2 at slot (4.2, 225.4), 58 um of its height outside the input
+band; after, 195 x 75 um = 14625 um2 (-271 um2, -1.8 %), entirely in the band. Pad cell (75 x 350, unchanged) plus the
+strip form one rectangle 75 x 545 um.
+
+Merges / shared structures: the tree's west ring side omitted, the tree abutted to the sink's east ring (one ring side
+shared, l1-nmos-arrays); nsw / nen without their own rings, tapped by the vss rail; Dualgate gaps below DV.2 between
+neighbouring cells closed (3 fills, PD | LD 0.12 um); notch fills on Metal1 (2).
+Placement (lower left, strip frame): SNK (4.0, 4.0), TR (66.18, 4.0), EN (100.03, 4.0), CAS (100.03, 18.2),
+SW (132.98, 4.0), CL (134.5, 16.7), TL (163.71, 4.0), IP (125.7, 34.0), M12 rotated (4.0, 43.2), LC (127.7, 42.2),
+PD (127.7, 59.2), LD (145.2, 42.2).
+Not run this round (brief): simulation, PEX.

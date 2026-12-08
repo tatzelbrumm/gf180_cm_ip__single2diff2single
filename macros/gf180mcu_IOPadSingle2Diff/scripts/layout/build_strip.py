@@ -79,7 +79,11 @@ def rail_cell(path, net, length, height, land_y1, land_y2, tap=False, y0=0.0):
     from gf180prim import route
     from gf180prim.tech import R as TR
     b = L.Builder(f"s2dpin_{net}")
-    for bx in (Box(0, y0, length, height), Box(length - LAND_W, land_y1, length, land_y2)):
+    rail, land = Box(0, y0, length, height), Box(length - LAND_W, land_y1, length, land_y2)
+    for m in ("m1", "m2", "m3"):
+        b.box(m, rail)
+    # via arrays: the rail west of the landing (0.5 um apart, so the two arrays keep the via spacing) and the landing
+    for bx in (Box(0, y0, length - LAND_W - 0.5, height), land):
         L.via(b, bx, "m1", "m2")
         L.via(b, bx, "m2", "m3")
     if tap:
@@ -91,6 +95,27 @@ def rail_cell(path, net, length, height, land_y1, land_y2, tap=False, y0=0.0):
     L.label(b, "m2", length - LAND_W / 2, (land_y1 + land_y2) / 2, net)
     b.cell.shapes(b.layout.layer(0, 0)).insert(kdb.DBox(0, 0, length, height))
     b.write(path)
+    return path
+
+
+def relabel_cell(src, path, name, net, new, y_min):
+    """A copy of a primitive with the labels `net` above y_min (cell frame) renamed `new`: a second bus of the same net
+    that the cell does not join inside (the ringless nen_s2d_pad: vss buses at y 1.65 and 10.45), so that the router
+    connects each bus on its own."""
+    ly = kdb.Layout()
+    ly.read(src)
+    top = ly.top_cells()[0]
+    top.name = name
+    n = 0
+    for li in ly.layer_indexes():
+        sh = top.shapes(li)
+        for s in list(sh.each(kdb.Shapes.STexts)):
+            tx = s.text
+            if tx.string == net and tx.y * ly.dbu > y_min:
+                sh.replace(s, kdb.Text(new, tx.trans))
+                n += 1
+    assert n, (src, net)
+    ly.write(path)
     return path
 
 
@@ -109,11 +134,12 @@ Y_S, Y_N = 4.0, 42.2           # first row y of the south (NMOS) and north (PMOS
 DX = 3.0                              # west routing column between the pins (x 0 .. 1.2) and the first cells
 SNK_W = 62.18
 LD_X = 142.2
-# 4.0 um channels between the south-row cells (TR|EN, EN|SW, SW|TL): their W/E pins share them
+# 4.0 um channels between the south-row cells (TR|EN, EN|SW, SW|TL): their W/E pins share them;
+# LC / PD 2.92 um east of M12 (the column for vbpc, lp and vdd into the north row)
 PLACE = [
     ("SNK", "nsink_s2d_pad", 1.0, Y_S, None, dict(x="x", y="y", xc="xc", yc="yc", vbn="vbn", vss="vss")),
     ("TR", "nmirror_tree_s2d_pad", 1.0 + SNK_W, Y_S, None, dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="vss")),
-    ("EN", "nen_s2d_pad", 97.03, Y_S, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
+    ("EN", "s2d_nen", 97.03, Y_S, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss", vss_b="vss")),
     ("CAS", "s2d_cas", 97.03, 18.2, None, dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn",
                                                y="y", yc="yc", vdd="vdd", vss="vss", vbnc="vbnc")),
     ("SW", "nsw_s2d_pad", 129.98, Y_S, None, dict(iref="iref", ni="ni", voutp="outp", vcm="vcm", voutn="outn",
@@ -123,9 +149,9 @@ PLACE = [
     ("IP", "pmos_s2d_ip", 122.7, 34.0, None, dict(vss="vss", en_b="en_b", vdd="vdd")),
     ("M12", "s2d_m12r", 1.0, 43.2, None, dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u1_gp="outn",
                                                u1_gn="vcm", u1_x="xc", u1_y="yc", vdd="vdd", vbp="vbp", vss="vss")),
-    ("LC", "pmos_s2d_load_cascodes", 123.3, Y_N, None, dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd",
+    ("LC", "pmos_s2d_load_cascodes", 124.7, Y_N, None, dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd",
                                                              voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd")),
-    ("PD", "pmos_s2d_pd_switches", 123.3, 59.2, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
+    ("PD", "pmos_s2d_pd_switches", 124.7, 59.2, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
                                                             vbpc="vbpc", vcm="vcm", vdd="vdd")),
     ("LD", "s2d_ld", LD_X, Y_N, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
 ]
@@ -144,6 +170,13 @@ def finish(raw, out, r, box):
                 sh.erase(s)
     top.flatten(-1, True)
     fills = S.fill_notches(ly, top)
+    # DV.2: Dualgate gaps below the space rule between neighbouring cells (PD | LD 0.12 um) are merged; every device
+    # of the strip is a 6 V device under Dualgate
+    dgl = ly.layer(55, 0)
+    dg = kdb.Region(top.shapes(dgl)).merged()
+    dgf = dg.sized(300).sized(-300) - dg
+    top.shapes(dgl).insert(dgf)
+    fills["55/0"] = dgf.count()
     lb = ly.layer(0, 0)
     top.shapes(lb).clear()
     top.shapes(lb).insert(kdb.DBox(0, 0, *box))
@@ -171,6 +204,8 @@ def main():
     gds["s2d_m12"] = S.m12_cell(os.path.join(C, "s2d_m12.gds"))
     gds["s2d_m12r"] = rot90_cell(gds["s2d_m12"], os.path.join(C, "s2d_m12r.gds"), "s2d_m12r")
     gds["s2d_cas"] = S.cas_cell(os.path.join(C, "s2d_cas.gds"))
+    gds["s2d_nen"] = relabel_cell(os.path.join(S.N, "nen_s2d_pad.gds"), os.path.join(C, "s2d_nen.gds"), "s2d_nen",
+                                  "vss", "vss_b", 5.0)
     gds["s2d_ld"] = S.ext_cell(os.path.join(C, "s2d_ld_strip.gds"), os.path.join(S.P, "pmos_s2d_loads.gds"),
                                "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5), ("dd", "N", 1.5)])   # dd: to the north channel
     place = [(i, c, x + DX, y, o, n) for i, c, x, y, o, n in PLACE]

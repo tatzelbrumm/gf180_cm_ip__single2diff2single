@@ -1,0 +1,148 @@
+* LVS reference of the wide input pad layout (build_pad_wide.py), session l2-input-pad.
+* 
+* The layout is built from primitives whose own netlists were checked against their layouts (KLayout and netgen).
+* This netlist instantiates exactly those netlists and wires them as the source netlists of g2-input-pad
+* (netlist/source/s2d_*.spice, gf180mcu_IOPadSingle2Diff.spice) prescribe: unit assignment A1 A2 = u0 u1, F1 = u3,
+* F2 = u2 of the 4-unit array; M1 M2 = u0 u1 of the 2-unit array; one deg_r*_ab resistor (4 x 37.6 kOhm) per unit
+* between its sources. Differences from the source netlist (BACKANNOTATION.md): the primitives' dummies and finger
+* splits; KP as two series devices (nen_s2d_pad); the gate ties' resistor bodies on VSS; NMOS bulks on DVSS through
+* their own taps (ISOSUB regions); the unused port en_3v3_b.
+
+* this file: slot part s2d_slot of the split (sink form nsink_s2d_pad)
+
+* --- pmos_unit_array2_g50: macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array2_g50.spice
+.subckt pmos_unit_array2_g50 u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa vdd vbp
+XMa_u0 u0_y u0_gp u0_sa u0_sa pfet_06v0 W=20u L=1u nf=2
+XTa_u0 u0_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XMb_u0 u0_x u0_gn u0_sb u0_sb pfet_06v0 W=20u L=1u nf=2
+XTb_u0 u0_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XMb_u1 u1_x u1_gn u1_sb u1_sb pfet_06v0 W=20u L=1u nf=2
+XTb_u1 u1_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XMa_u1 u1_y u1_gp u1_sa u1_sa pfet_06v0 W=20u L=1u nf=2
+XTa_u1 u1_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XTD2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XTD3 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends
+
+* --- deg_r2_ab: macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/passives/netlist/source/deg_r2_ab.spice
+.subckt deg_r2_ab a0 b0 a1 b1 vss
+XR0 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR1 u0_n1 a0 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR2 u0_n1 u0_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR3 u1_n1 a1 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR4 u1_n1 u1_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR5 u1_n3 b1 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR6 u1_n3 u1_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR7 u0_n3 b0 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR8 u0_n3 u0_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR9 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+.ends deg_r2_ab
+
+* --- nsink_s2d_pad: macros/nmos_primitives/netlist/schematic/nsink_s2d_pad_magic.spice
+.subckt nsink_s2d_pad x y vbn xc yc vss
+XM0 vbn vbn vss vss nfet_06v0 L=6u W=6u nf=1 m=1
+XM1 vss vbn vss vss nfet_06v0 L=6u W=42u nf=7 m=1
+XM2 vss vbn x vss nfet_06v0 L=6u W=30u nf=5 m=1
+XM3 vss vbn xc vss nfet_06v0 L=6u W=18u nf=3 m=1
+XM4 vss vbn y vss nfet_06v0 L=6u W=30u nf=5 m=1
+XM5 vss vbn yc vss nfet_06v0 L=6u W=18u nf=3 m=1
+.ends
+
+* --- capl_pair: macros/passives/netlist/source/capl_pair.spice
+.subckt capl_pair voutp voutn vss
+XC0 voutp vss cap_nmos_06v0 c_width=10.000u c_length=10.000u
+XC1 voutn vss cap_nmos_06v0 c_width=10.000u c_length=10.000u
+.ends capl_pair
+
+* --- ncasc_s2d_pad: macros/nmos_primitives/netlist/schematic/ncasc_s2d_pad_magic.spice
+.subckt ncasc_s2d_pad voutp voutn vss vbnc x y vdd vcmfb xc yc
+XM0 vcmfb vbnc xc vss nfet_06v0 L=2u W=10u nf=1 m=1
+XM1 vdd vbnc yc vss nfet_06v0 L=2u W=10u nf=1 m=1
+XM2 voutn vbnc y vss nfet_06v0 L=2u W=10u nf=1 m=1
+XM3 voutp vbnc x vss nfet_06v0 L=2u W=10u nf=1 m=1
+XM4 vss vbnc vss vss nfet_06v0 L=2u W=4u nf=4 m=1
+.ends
+
+* --- nmirror_tree_s2d_pad: macros/nmos_primitives/netlist/schematic/nmirror_tree_s2d_pad_magic.spice
+.subckt nmirror_tree_s2d_pad ni vss vbp vbpc
+XM0 ni ni vss vss nfet_06v0 L=6u W=6u nf=4 m=1
+XM1 vbp ni vss vss nfet_06v0 L=6u W=6u nf=4 m=1
+XM2 vbpc ni vss vss nfet_06v0 L=6u W=2.4u nf=2 m=1
+XM3 vss ni vss vss nfet_06v0 L=6u W=12u nf=8 m=1
+.ends
+
+* --- nsw_s2d_pad: macros/nmos_primitives/netlist/schematic/nsw_s2d_pad_magic.spice
+.subckt nsw_s2d_pad iref ni vss voutp vcm voutn vbnc en_3v3 en_3v3_b
+XM0 iref en_3v3 ni vss nfet_06v0 L=1u W=2u nf=1 m=1
+XM1 ni en_3v3_b vss vss nfet_06v0 L=1u W=1u nf=1 m=1
+XM2 vbnc vbnc vss vss nfet_06v0 L=15u W=1u nf=1 m=1
+XM3 vcm en_3v3_b voutn vss nfet_06v0 L=1u W=1u nf=1 m=1
+XM4 vcm en_3v3_b voutp vss nfet_06v0 L=1u W=1u nf=1 m=1
+.ends
+
+* --- nen_s2d_pad: macros/nmos_primitives/netlist/schematic/nen_s2d_pad_magic.spice
+.subckt nen_s2d_pad vss en_b en_3v3 kpm
+XM0 en_3v3 en_b kpm vss nfet_06v0 L=25u W=1u nf=1 m=1
+XM1 en_b en_3v3 vss vss nfet_06v0 L=1u W=2u nf=1 m=1
+XM2 kpm en_b vss vss nfet_06v0 L=25u W=1u nf=1 m=1
+.ends
+
+* --- pmos_s2d_loads: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_loads.spice
+.subckt pmos_s2d_loads vcmfb dd lp ln vdd
+XLP_r0c0 lp vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+XD_r0c1 dd vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+XLN_r0c2 ln vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDE0_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE7_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XLN_r1c0 ln vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+XD_r1c1 dd vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+XLP_r1c2 lp vcmfb vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDE0_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE7_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+.ends
+
+* --- pmos_s2d_load_cascodes: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_load_cascodes.spice
+.subckt pmos_s2d_load_cascodes voutp lp vcmfb dd voutn ln vbpc vdd
+XLPC voutp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
+XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
+XLNC voutn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
+.ends
+
+* --- pmos_s2d_bias_tails: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_bias_tails.spice
+.subckt pmos_s2d_bias_tails vbn vbnc vbp vdd
+XBP_0 vbp vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XPBN_1 vbn vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XPBNC_2 vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+XTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends
+
+* --- pmos_s2d_pd_switches: macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_pd_switches.spice
+.subckt pmos_s2d_pd_switches en_3v3 voutp voutn vbpc vcm vdd
+XTPP voutp en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+XTNP voutn en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
+.ends
+
+* --- pmos_s2d_ip: macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_s2d_ip.spice
+.subckt pmos_s2d_ip vss en_b vdd
+XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
+.ends
+
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref
+Xa2 outp xc a2_u0_sa vcm yc a2_u0_sb vcm xc a2_u1_sb outn yc a2_u1_sa vdd vbp pmos_unit_array2_g50
+Xra2 a2_u0_sa a2_u0_sb a2_u1_sa a2_u1_sb vss deg_r2_ab
+Xsink x y vbn xc yc vss nsink_s2d_pad
+Xcapl outp outn vss capl_pair
+Xncasc outp outn vss vbnc x y vdd vcmfb xc yc ncasc_s2d_pad
+Xtree ni vss vbp vbpc nmirror_tree_s2d_pad
+Xnsw iref ni vss outp vcm outn vbnc en_3v3 en_b nsw_s2d_pad
+Xnen vss en_b en_3v3 kpm nen_s2d_pad
+Xloads vcmfb dd lp ln vdd pmos_s2d_loads
+Xlcas outp lp vcmfb dd outn ln vbpc vdd pmos_s2d_load_cascodes
+Xtails vbn vbnc vbp vdd pmos_s2d_bias_tails
+Xpdsw en_3v3 outp outn vbpc vcm vdd pmos_s2d_pd_switches
+Xip vss en_b vdd pmos_s2d_ip
+.ends s2d_slot
