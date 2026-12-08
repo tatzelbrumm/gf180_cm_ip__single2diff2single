@@ -2,5 +2,5 @@
 .SUBCKT oa_npair_slot vss d10 vnc vres
 M0 d10 vnc vres vss nfet_06v0 W=90u L=2u
 M1 vnc vnc vss vss nfet_06v0 W=45u L=2u
-M2 vss vnc vss vss nfet_06v0 W=9.99u L=2u
+M2 vss vnc vss vss nfet_06v0 W=6u L=2u
 .ENDS oa_npair_slot

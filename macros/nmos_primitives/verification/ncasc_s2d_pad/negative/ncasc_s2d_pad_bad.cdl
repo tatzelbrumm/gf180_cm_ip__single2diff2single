@@ -4,5 +4,5 @@ M0 vcmfb vbnc xc vss nfet_06v0 W=7.5u L=2u
 M1 vdd vbnc yc vss nfet_06v0 W=10u L=2u
 M2 voutn vbnc y vss nfet_06v0 W=10u L=2u
 M3 voutp vbnc x vss nfet_06v0 W=10u L=2u
-M4 vss vbnc vss vss nfet_06v0 W=20u L=2u
+M4 vss vbnc vss vss nfet_06v0 W=4u L=2u
 .ENDS ncasc_s2d_pad
