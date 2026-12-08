@@ -1567,3 +1567,16 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Area of the four top blocks: 30446 -> 27715 um2 (-9 %).
 - Not merged: the branch also replaces `macros/slot_16/layout/slot_16.gds` with the interim, strip-less
   re-placement. The owner holds the global placement (8 Dec 18:20).
+
+## l2-input-pad 87e73f13: task R input strip s2d_slot, 195 x 75 um (checked 8 Dec 23:45 UTC; NOT merged)
+
+- Rerun from a clean detached worktree:
+  - `build_strip.py layout/klayout/s2d_slot_strip.gds.gz --length 195`: every net routed, box 195 x 75.
+  - `run_checks.sh`: KLayout DRC, all decks except density / antenna, 743 rules, 0 items. With all decks, only the
+    chip-level density rules (M1.4 .. M5.4, MT.3), one each.
+  - Magic + netgen LVS: MATCH.
+  - Rebuilt GDS against the pushed one: XOR 0. Outline (0,0;195,75).
+- Negative test and LU: the session's results (swapped drains -> MISMATCH; LU.7 >= 3.2 %), not rerun.
+- Not merged: the branch adds the layout-forced port vref to `s2d_slot` (6a58a8c0). It must land together with
+  slot_16's XS2D edit, otherwise the slot netlist has 11 nodes for 12 ports. It waits for the slot step, which the
+  owner holds.
