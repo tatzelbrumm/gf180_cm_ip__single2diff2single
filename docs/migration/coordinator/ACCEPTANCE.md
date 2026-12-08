@@ -1555,3 +1555,15 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - The delivered split d2s_slot is not rebuilt. With the fix, a rebuild would differ only in its supply taps:
   6 off-ring tap Via2 dropped, 2 others placed on the rings.
 - Merged as 1eba8e35.
+
+## l2-slot fe562ace: reference stretto, blocks only (checked 8 Dec 18:40 UTC; NOT merged)
+
+- Rerun from a clean detached worktree: `p3prims.py fetch`, then `p3block.py <worktree> <block> all` for
+  bias_tree_rb, vcm_rb, vref_s2d_rb, bypass_rb, pad_ref_rb, bg_core_pd, oa_core_pd and bias_dist_pd.
+  - Each block: KLayout DRC 0, KLayout LVS match, negative test fails as expected, Magic DRC 0, netgen match.
+  - LU.3 / LU.4 clean. LU.7 above 3 % in every well of the top blocks. vcm_rb alone has 2.78 %; the P2 joint inside
+    pad_ref_rb closes it.
+  - Rebuilt GDS against the pushed ones: XOR 0 for all eight.
+- Area of the four top blocks: 30446 -> 27715 um2 (-9 %).
+- Not merged: the branch also replaces `macros/slot_16/layout/slot_16.gds` with the interim, strip-less
+  re-placement. The owner holds the global placement (8 Dec 18:20).
