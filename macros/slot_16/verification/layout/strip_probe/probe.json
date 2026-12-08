@@ -8,13 +8,13 @@
  },
  "pads": {
   "s16_an[0]": {
-   "labels": 7,
-   "nets": 7,
+   "labels": 0,
+   "nets": 0,
    "shared": []
   },
   "s16_an[1]": {
-   "labels": 7,
-   "nets": 7,
+   "labels": 0,
+   "nets": 0,
    "shared": []
   }
  },

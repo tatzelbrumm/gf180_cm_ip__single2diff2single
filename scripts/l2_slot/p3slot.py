@@ -35,26 +35,7 @@ OUT = os.path.join(ROOT, "macros", "slot_16", "layout", "plan")
 DOC = os.path.join(ROOT, "docs", "migration", "l2-slot")
 OLD = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")   # l2s_pd / l2s_do / l2s_rbus @ b7ad4fa8
 
-# s2d_slot (l2-input-pad builds it; ports vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn): the box agreed with
-# l2-input-pad (2026-12-03): 150 x 140 first, compacted to 112 x 133 (same corner), its west edge 4.2 um from the slot's (a lane for vref, outp / outn / vcm), its
-# pad-side pins on the west edge at the pad pins' y (slot y = 332.355 - pad x: outn 312.355 .. y 282.355)
-S2D = (4.2, 225.4, 116.2, 358.4)
-# s2d_slot's pins as l2-input-pad confirmed them (2026-12-03 05:21), box frame: west edge Metal2 0.38 high, x 0 .. 1.2
-# (box y = 106.955 - pad x); south edge Metal2 stubs y 0 .. 1.2 (x centre, or x range for the supplies)
-S2D_PINS = {"outn": ("west", 86.955), "outp": ("west", 81.955), "vbp": ("west", 69.985), "vcm": ("west", 67.155),
-            "x": ("west", 61.955), "y": ("west", 56.955),
-            "iref": ("south", 15.05), "en_3v3": ("south", 25.55), "en_3v3_b": ("south", 50.75),
-            "vdd": ("south", (73.55, 75.55)), "vss": ("south", (80.55, 82.55))}     # compacted box (e28c3c62)
-# d2s_slot (l2-output-pad builds it, the output pad's split): the box the coordinator decided (3 Dec 13:16), 155 x 135
-# at (4.2, 2), directly behind the s16_an[1] pad; l2s_pd stays. Its pad-side pins on the west edge at the pad pins' y:
-# slot y = 162.355 - pad x, pad x 26 .. 56 (l2-output-pad 6596c001, on migration 5633df2b), all inside the harness
-# Metal3 strip s16_an[1] (y 102.695 .. 147.015): Metal2 only at x < 4.52 there (p3slotroute.STRIPS)
-# Fallback (coordinator 13:43): 155 x 145 with l2s_pd moved above s16_ctrl, if l2-output-pad cannot close the 135 box
-# (73 % fill). Selected by D2S_BOX=145 in the environment; the default is the decided box.
-D2S_BOXES = {"135": (4.2, 2.0, 159.2, 137.0), "145": (4.2, 2.0, 159.2, 147.0)}
-D2S_BOX = os.environ.get("D2S_BOX", "135")
-D2S = D2S_BOXES[D2S_BOX]
-XPD_AT = {"135": (128.8, 140.0), "145": (128.8, 214.9)}[D2S_BOX]   # 145: between s16_ctrl (top 212.6) and s2d_slot's y
+# phase 3's s2d_slot / d2s_slot boxes (112 x 133 at (4.2, 225.4); 155 x 135 at (4.2, 2)): retired by task R, see below.
 PAD1_Y = [136.355, 131.355, 126.355, 121.355, 116.355, 111.355, 106.355]     # top to bottom
 # the crossing nets in that order (top to bottom). The owner chose cut G7 at 13:42 UTC (migration 98b32e74) and
 # reversed it to option (c) at about 14:10 UTC: the harness RTL turns slot 16's supplies off after every reset and
@@ -63,16 +44,39 @@ PAD1_NETS = {"c": ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"],
              "G7": ["en_hvd", "en_bd", "vfb", "dabp", "a", "dabn", "b"]}            # G7: chosen 13:42, reversed
 PAD1_CUT = "c"
 CUT_NAME = {"c": "option (c)", "G7": "cut G7"}
+# ---- task R (8 Dec): the pads re-joined; their slot parts become 75 um-wide strips at x = 0 in the pads' bands -------
+# (docs/migration/l2-slot/FLOORPLAN_R.md, plan_r.py). Strip lengths from the pad sessions (drafts; env overrides).
+import plan_r as PR  # noqa: E402
+STRIP_L = {"in": float(os.environ.get("STRIP_L_IN", PR.STRIP_L["in"])),
+           "out": float(os.environ.get("STRIP_L_OUT", PR.STRIP_L["out"]))}
+BANDS = PR.BANDS
+S2D = (0.0, BANDS["in"][0], STRIP_L["in"], BANDS["in"][1])          # the input strip (s2d_slot), slot frame
+D2S = (0.0, BANDS["out"][0], STRIP_L["out"], BANDS["out"][1])       # the output strip (d2s_slot)
+# the strips' slot-side signal pins at their east end (x = L): slot net -> strip y (band south edge = 0); Metal2 0.38.
+# Input: as l2-input-pad proposed (cf699c96), agreed 8 Dec 17:30. Output: placeholder positions in l2-output-pad's
+# range (v 16 .. 64) until it sends its own.
+STRIP_PINS = {"in": {"s16_an_0_outp": 58.0, "s16_an_0_outn": 54.0, "vcm": 46.0, "vref": 42.0, "s2d_iref": 30.0,
+                     "en_3v3": 22.0, "en_3v3_b": 18.0},
+              "out": {"d2s_vinp": 60.0, "d2s_vinn": 56.0, "vcm": 48.0, "d2s_iref": 40.0, "en_3v3": 24.0,
+                      "en_3v3_b": 20.0}}
+STRIP_PORT = {"in": {"s16_an_0_outp": "outp", "s16_an_0_outn": "outn", "vcm": "vcm", "vref": "vref",
+                     "s2d_iref": "iref", "en_3v3": "en_3v3", "en_3v3_b": "en_3v3_b"},
+              "out": {"d2s_vinp": "vinp", "d2s_vinn": "vinn", "vcm": "vref", "d2s_iref": "iref", "en_3v3": "en_3v3",
+                      "en_3v3_b": "en_3v3_b"}}
+# supply landings at x = L (strip y ranges; Metal2 + Metal3): the via stacks of plan_r.stacks() meet them
+STRIP_SUPPLY = {"in": {"vdd_5v0": (67.3, 74.7), "vss_5v0": (0.3, 7.7)},
+                "out": {"vss_5v0": (0.3, 7.7), "vdd_3v3": (10.3, 13.0), "vdd_5v0": (67.3, 74.7)}}
+STUB = 2.1          # slot-side Metal2 stub x L .. L + 2.1 over each signal pin (the router's terminal)
 # (instance, cell, x, y, orient): lower left of the outline after orient, slot frame; on the 0.7 um grid
 PLACE = [
-    ("XC", "s16_ctrl", 8.4, 150.5, None),           # ports left (pad nets) and right (to the blocks, from the east)
-    ("XR", "pad_ref_rb", 179.2, 151.2, None),       # ports left, facing s16_ctrl across a 13.3 um channel
-    ("XD", "bias_dist_pd", 179.2, 101.5, None),     # ports bottom
-    ("XOA", "oa_core_pd", 179.2, 21.0, None),       # ports top
-    ("XBG", "bg_core_pd", 252.7, 21.0, "MX"),       # mirrored: ports facing up
-    ("XPD", "l2s_pd", *XPD_AT, None),               # XPDV / XPDR: vcm / vref pulled down while disabled
-    ("XDO", "l2s_do", 1225.0, 120.0, None),         # XDO0..11: dig_out0..11 held low, next to their pins (as slot16_top.py)
-    ("XRB", "l2s_rbus", 1199.6, 192.0, "R270"),     # RB0..3 next to the analog_bus pins (as slot16_top.py: y 192 .. 207.4)
+    ("XC", "s16_ctrl", 16.8, 16.8, "MY"),           # R1, below the output band; MY: the pad nets on its east edge
+    ("XPD", "l2s_pd", 177.8, 63.0, None),           # XPDV / XPDR next to s16_ctrl's vcm / vref
+    ("XBG", "bg_core_pd", 252.7, 21.0, "MX"),       # unchanged: ports facing up, into the output corridor
+    ("XOA", "oa_core_pd", 104.3, 168.0, "MY"),      # R3; MY: its mirror PM at its east end (P1 joint with A)
+    ("XD", "bias_dist_pd", 171.5, 195.3, None),     # R3, east of oa_core_pd, rows aligned; ports bottom
+    ("XR", "pad_ref_rb", 8.4, 338.8, None),         # R5, above the input band: one row, ports bottom
+    ("XDO", "l2s_do", 1225.0, 120.0, None),         # XDO0..11: dig_out0..11 held low, next to their pins
+    ("XRB", "l2s_rbus", 1199.6, 192.0, "R270"),     # RB0..3 next to the analog_bus pins
 ]
 HALO = 5.0      # routing room counted around every block for the free area
 # the input pad's core-edge pins (Metal2, 0.38 um, reaching the pad's core edge; l2-input-pad 09789c70), slot y =

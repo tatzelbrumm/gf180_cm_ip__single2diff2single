@@ -47,6 +47,7 @@ sys.path.insert(0, HERE)
 import p3block as PB  # noqa: E402
 import p3prims as P  # noqa: E402
 import p3slot as SL  # noqa: E402
+import plan_r as PR  # noqa: E402
 import router as R  # noqa: E402
 import s16_core as B  # noqa: E402
 import slot_frame as F  # noqa: E402
@@ -71,39 +72,43 @@ RAILS = {"s16_an[0]": (-1.0, 257.195, 0.025, 332.515), "s16_an[1]": (-1.0, 87.19
 M1_SPACE = 0.23        # PDK deck metal.rb, Metal1 min_space (M1.2a): slot Metal1 at x >= 0.255 along the rails
 EAST_USED = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(7)] + ["enable"]
 SUPPLY_PORT = {"vdd": "vdd_5v0", "vss": "vss_5v0", "vdd5": "vdd_5v0", "vdd3": "vdd_3v3", "sub": "vss_5v0"}
-# supply taps (lower left, slot frame; 1.4 x 1.4): instance port -> position; on the 0.7 grid + 0.35 - 0.7 (centre on
-# a node)
+# supply taps (lower left, slot frame; 1.4 x 1.4, on the 0.7 grid): instance port -> position. Task R (8 Dec): the
+# blocks between and below the pad bands (R1, R3) cannot drop straight to the top trunks (a strip lies above them), so
+# their taps sit on horizontal Metal4 straps to the Metal5 spines (plan_r: vss x 290 .. 305, vdd x 310 .. 325); the
+# others drop vertically to their trunk as before. TAP_ROUTE: ("v", net) = vertical Metal4 drop to the net's trunk,
+# ("h", net) = horizontal Metal4 strap at the tap's centre line to the net's spine
 TAPS = {
-    ("XC", "vss"): (167.3, 171.5), ("XC", "vdd5"): (169.4, 168.7), ("XC", "vdd3"): (171.5, 165.9),
-    ("XR", "vss"): (175.0, 196.0), ("XR", "vdd"): (177.1, 205.1),
-    ("XD", "vdd"): (271.6, 93.8), ("XD", "vss"): (352.1, 93.8),
-    ("XOA", "vdd"): (206.5, 86.8), ("XOA", "vss"): (217.0, 86.8),
-    ("XBG", "vss"): (282.1, 86.8), ("XBG", "vdd"): (359.8, 86.8),
-    ("XS2D", "vdd"): (78.05, 220.5), ("XS2D", "vss"): (85.05, 220.5),     # under s2d_slot's supply pins (e28c3c62)
-    ("XPD", "vss"): (round(SL.XPD_AT[0] + 9.8, 3), round(SL.XPD_AT[1] + 0.7, 3)),   # (138.6, 140.7); 145: above s16_ctrl
+    # R1 straps (y 81.4 .. 82.4 vss, 83.5 .. 84.5 vdd): s16_ctrl (MY, supply ports on its west edge), l2s_pd, bg_core_pd
+    ("XC", "vss"): (9.1, 81.2), ("XC", "vdd5"): (11.2, 83.3), ("XC", "vdd3"): (9.1, 18.2),
+    ("XPD", "vss"): (183.4, 81.2),
+    ("XBG", "vss"): (296.1, 81.2), ("XBG", "vdd"): (316.4, 83.3),
+    # R3: oa_core_pd's taps on the straps above the oa + dist row (y 251.5 .. 252.5 vss, 253.6 .. 254.6 vdd);
+    # bias_dist_pd's below it (y 185.7 .. 186.7 vss, 187.8 .. 188.8 vdd)
+    ("XOA", "vss"): (131.6, 251.3), ("XOA", "vdd"): (142.1, 253.4),
+    ("XD", "vdd"): (271.6, 187.6), ("XD", "vss"): (352.1, 185.5),
+    # R5: pad_ref_rb's taps below it, vertical drops over it to the top trunks
+    ("XR", "vss"): (151.2, 333.9), ("XR", "vdd"): (153.3, 333.9),
+    # east zone, as delivered
     ("XRB", "sub"): (1190.8, 196.0),
     ("XDO", "g"): (1220.1, 128.1), ("XDO", "vss"): (1242.5, 125.3),
 }
 TAP_NET = {("XDO", "g"): "vdd_3v3", ("XDO", "vss"): "vss_3v3"}
-# d2s_slot's taps (only with XD2S on the sheet), from l2-output-pad's plan GDS (31a75b82: vdd north x 140.7 .. 146.7,
-# vss north x 149.7 .. 155.7, vdd3 east y 9 .. 11); recheck against the accepted GDS (p3d2s.py "supplies"). vdd / vss
-# in the 3 um band between the box top (137) and l2s_pd (140), east of l2s_pd and its Metal4 drop (x 138.8 .. 139.8),
-# drops straight up (s16_ctrl, s2d_slot: no Metal4); vdd3 east of the box under the vdd_3v3 trunk's west end (x 160)
-D2S_TAPS = {("XD2S", "vdd"): (143.15, SL.D2S[3] + 0.55), ("XD2S", "vss"): (152.05, SL.D2S[3] + 0.55),
-            ("XD2S", "vdd3"): (159.85, 9.3)}          # 145 box: vdd / vss taps in the band 147 .. 150.5 under s16_ctrl
+TAP_ROUTE = {k: ("h" if k[0] in ("XC", "XPD", "XBG", "XOA", "XD") and k[1] != "vdd3" else "v") for k in TAPS}
 
 
 def taps(pad1=None):
-    """the supply taps in use: d2s_slot's only once it is placed (pad1 given)"""
-    return {**TAPS, **D2S_TAPS} if pad1 else TAPS
+    """the supply taps in use (task R: the strips are fed by via stacks, not taps)"""
+    return TAPS
 
 
 def tap_net(iname, port):
     """the local net of a supply port: <supply>~<instance>"""
     return f"{TAP_NET[(iname, port)] if (iname, port) in TAP_NET else SUPPLY_PORT[port]}~{iname}"
-# Metal5 trunks (y range) and the Metal5 pins they reach on the east edge
-TRUNK = {"vss_5v0": (391.0, 399.0), "vdd_5v0": (379.0, 387.0), "vdd_3v3": (9.0, 17.0), "vss_3v3": (116.0, 124.0)}
-TRUNK_X0 = {"vss_5v0": 2.0, "vdd_5v0": 2.0, "vdd_3v3": 160.0, "vss_3v3": 1236.0}
+
+
+# trunks (y range) a vertical drop ends in, and spines (x range) a strap ends in: plan_r.supplies(); vss_3v3 as before
+TRUNK = {"vss_5v0": (400.0, 412.2), "vdd_5v0": (378.5, 398.0), "vdd_3v3": (9.0, 17.0), "vss_3v3": (116.0, 124.0)}
+SPINE = {"vss_5v0": (290.0, 305.0), "vdd_5v0": (310.0, 325.0)}
 
 
 def um(v):
@@ -152,29 +157,17 @@ def helper_cells(pins, pad1=None):
     (d2s_slot placed): p3_pad1, Metal2 stubs over the output pad's core-edge pins, instead of p3_pinw1"""
     L = lambda ly, a, b: ly.layer(a, b)  # noqa: E731
     out = {}
-    # input pad stubs
-    ly, c = new_cell("p3_pad0")
-    for n, y in SL.PAD0.items():
-        x1 = 2.8 if n.endswith("vref") else SL.S2D[0]
-        c.shapes(L(ly, 36, 0)).insert(db.Box(0, um(y - 0.19), um(x1), um(y + 0.19)))
-        c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
-    save(ly, "p3_pad0")
-    out["p3_pad0"] = c.bbox().to_dtype(0.001)
-    if pad1:        # output pad split: Metal2 stubs x 0 .. 4.2 over its core-edge pins, abutting d2s_slot's west pins
-        ly, c = new_cell("p3_pad1")
-        for n, y in pad1.items():
-            c.shapes(L(ly, 36, 0)).insert(db.Box(0, um(y - 0.19), um(SL.D2S[0]), um(y + 0.19)))
-            c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
-        save(ly, "p3_pad1")
-        out["p3_pad1"] = c.bbox().to_dtype(0.001)
-    else:           # output pad pins (west): the wrapper's pin boxes, on Metal2 (the harness strip s16_an[1] above)
-        ly, c = new_cell("p3_pinw1")
-        for n, bb in pins.items():
-            if n.startswith("s16_an_1_"):
-                c.shapes(L(ly, 36, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
-                c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(bb.left + 2.24), um((bb.bottom + bb.top) / 2))))
-        save(ly, "p3_pinw1")
-        out["p3_pinw1"] = c.bbox().to_dtype(0.001)
+    # task R: the pads' pins at x = 0 lie inside the strips now; the slot meets each strip at its east end with
+    # Metal2 stubs x L .. L + STUB over the strip's signal pins (labelled with the slot net)
+    for k, cname in (("in", "p3_sin"), ("out", "p3_sout")):
+        Ls, y0 = SL.STRIP_L[k], SL.BANDS[k][0]
+        ly, c = new_cell(cname)
+        for n, v in SL.STRIP_PINS[k].items():
+            y = y0 + v
+            c.shapes(L(ly, 36, 0)).insert(db.Box(um(Ls), um(y - 0.19), um(Ls + SL.STUB), um(y + 0.19)))
+            c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(Ls + SL.STUB - 0.35), um(y))))
+        save(ly, cname)
+        out[cname] = c.bbox().to_dtype(0.001)
     # east digital run: every pin from dig_out[0] to clk (obstacles), the used ones with a staggered fan-in
     ly, c = new_cell("p3_fane")
     run = sorted([(n, bb) for n, bb in pins.items() if bb.left > 1260 and 150.0 < bb.bottom < 174.0],
@@ -294,9 +287,7 @@ def placements(sheets, boxes, pad1=None):
     inst = subs["slot_16"]["insts"]
     j = lambda n: JOIN.get(n, n)  # noqa: E731
     out = []
-    parts = [("XS2D", "s2d_slot", SL.S2D[0], SL.S2D[1], None)]
-    if "XD2S" in inst:              # the output pad split (g2-slot's sheet with XD2S)
-        parts.append(("XD2S", "d2s_slot", SL.D2S[0], SL.D2S[1], None))
+    parts = []                      # task R: the strips are not router instances (stubs p3_sin / p3_sout, keep-outs)
     for name, cell, x, y, orient in SL.PLACE + parts:
         if cell in PB.BLOCKS or cell in SLOT_PARTS:
             nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[name]["nodes"])}
@@ -319,7 +310,9 @@ def placements(sheets, boxes, pad1=None):
     for c, bb in boxes.items():
         if c == "p3_tap":
             continue
-        if c == "p3_pad0":
+        if c in ("p3_sin", "p3_sout"):
+            nets = {n: j(n) for n in SL.STRIP_PINS["in" if c == "p3_sin" else "out"]}
+        elif c == "p3_pad0":
             nets = {n: j(n) for n in SL.PAD0}
         elif c == "p3_pad1":
             nets = {n: j(n) for n in pad1}
@@ -337,6 +330,20 @@ def placements(sheets, boxes, pad1=None):
     return out
 
 
+def strip_keepout():
+    """task R: the router stays out of the strips (x 0 .. L, the band, KEEP around it but not east of x = L: the stubs
+    begin there) and out of the via-stack zones at their east ends (x L .. L + 10.8, Metal1 to Metal3)"""
+    ko = []
+    for k, sk in (("in", SL.S2D), ("out", SL.D2S)):
+        for lay in range(3):
+            ko.append((lay, -1.0, sk[1] - PR.KEEP, sk[2], sk[3] + PR.KEEP))
+    for n, sk, bx, lv in PR.stacks(SL.STRIP_L):
+        L = SL.STRIP_L[sk]
+        for lay in range(3):
+            ko.append((lay, L, bx[1], L + 10.8, bx[3]))
+    return ko
+
+
 MAX_EXP = 4000000      # A* expansions per path: the harness pins' nets detour through the bottom corridor (about
 #                        2000 grid steps, most of the west region explored); the block default (600000) is too few
 
@@ -352,10 +359,7 @@ def route(sheets):
         route_more.slot_patched = True
         R.Grid.route = route_more
     pins, m5 = wrapper()
-    pad1 = d2s_pad1(sheets)
-    missing = [p for p in ("vdd", "vss", "vdd3") if pad1 is not None and ("XD2S", p) not in taps(pad1)]
-    if missing:
-        raise SystemExit(f"d2s_slot: set D2S_TAPS[('XD2S', port)] for {missing} (beside its supply pins) first")
+    pad1 = None                     # task R: the output pad's pins at x = 0 are inside its strip
     boxes = helper_cells(pins, pad1)
     pl = placements(sheets, boxes, pad1)
     B.I.clear()
@@ -365,7 +369,7 @@ def route(sheets):
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = {}, "vss_5v0", None, True
     B.GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}
     # the pads' Metal1 rails as fixed Metal1 (KEEPOUT blocks like metal: nodes and wires keep the Metal1 space)
-    B.KEEPOUT, B.PORT_EDGE = list(KEEPOUT) + [(0, *r) for r in RAILS.values()], "bottom"
+    B.KEEPOUT, B.PORT_EDGE = list(KEEPOUT) + [(0, *r) for r in RAILS.values()] + strip_keepout(), "bottom"
     B.FIXED_M3 = [(0.0, y0 - STRIP_MARGIN, x1 + STRIP_MARGIN, y1 + STRIP_MARGIN) for _, y0, x1, y1 in STRIPS.values()]
     B.prim_gds = prim_gds
     B.prims = P
@@ -385,63 +389,116 @@ def route(sheets):
     return gds, r
 
 
-BRANCH_W = 1.0       # Metal4 drop width (DC supply currents of a few uA to some 100 uA)
-VDD5_RISER = (1259.0, 300.0, 1267.0, 387.0)   # Metal5 from the vdd_5v0 pin (y 251 .. 353) up to its trunk
+BRANCH_W = 1.0       # Metal4 drop / strap width (DC supply currents of a few uA to some 100 uA)
+LAY = {"M2": (36, 0), "M3": (42, 0), "M4": (46, 0), "M5": (81, 0), "V2": (38, 0), "V3": (40, 0), "V4": (41, 0)}
+VIA_LOWER = {"V2": "M2", "V3": "M3", "V4": "M4"}
+VIA_UPPER = {"V2": "M3", "V3": "M4", "V4": "M5"}
+
+
+def via_array(box, enc=0.06):
+    """0.26 um vias at 0.62 um pitch filling box (x1, y1, x2, y2) less enc on every side, centred"""
+    x1, y1, x2, y2 = box[0] + enc, box[1] + enc, box[2] - enc, box[3] - enc
+    nx, ny = int((x2 - x1 - 0.26) / 0.62 + 1e-9) + 1, int((y2 - y1 - 0.26) / 0.62 + 1e-9) + 1
+    if x2 - x1 < 0.26 or y2 - y1 < 0.26:
+        return []
+    ox = x1 + (x2 - x1 - (0.26 + 0.62 * (nx - 1))) / 2
+    oy = y1 + (y2 - y1 - (0.26 + 0.62 * (ny - 1))) / 2
+    return [(ox + 0.62 * i, oy + 0.62 * j, ox + 0.62 * i + 0.26, oy + 0.62 * j + 0.26) for i in range(nx) for j in range(ny)]
+
+
+# slot ports that reach the input strip's east-end stubs (the sheet's names, RN): labelled there at the top level
+STUB_PORT = {"s16_an_0_outp": "s16_an_0_outp", "s16_an_0_outn": "s16_an_0_outn", "vcm": "s16_an_0_vcm",
+             "vref": "s16_an_0_vref"}
+STRIPS_DELIVERED = False     # task R: True once the pad sessions' strip cells replace the placeholders
+
+
+def strip_cell(ly, k):
+    """placeholder strip until the pad session delivers it: the outline (PR boundary) and its east-end pins (Metal2
+    signal pins x L - 1 .. L; supply landings Metal2 + Metal3), no devices"""
+    name = {"in": "s2d_slot", "out": "d2s_slot"}[k]
+    c = ly.create_cell(name)
+    L, w = SL.STRIP_L[k], SL.BANDS[k][1] - SL.BANDS[k][0]
+    c.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, um(L), um(w)))
+    for n, v in SL.STRIP_PINS[k].items():          # unlabelled: the slot's stub labels name these nets
+        c.shapes(ly.layer(36, 0)).insert(db.Box(um(L - 1.0), um(v - 0.19), um(L), um(v + 0.19)))
+    for n, (v0, v1) in SL.STRIP_SUPPLY[k].items():
+        for lay in ("M2", "M3"):
+            c.shapes(ly.layer(*LAY[lay])).insert(db.Box(um(L - 1.0), um(v0), um(L), um(v1)))
+    return c
 
 
 def supplies(routed, final, pad1=None):
-    """Metal5 trunks, Metal4 drops from every tap to its trunk with Via4 arrays, the wrapper's Metal5 pins and the
-    top-level pin labels; checks that Metal4 of different supplies stays 0.3 um apart"""
+    """task R supply network (plan_r.supplies / stacks: Metal5 trunks, spines and feed plates, Metal4 crossings), Via4
+    where Metal4 meets Metal5 of its net, the via stacks at the strips' east ends with their Metal2 / Metal3 landings
+    abutting the strips' supply pins, Metal4 drops (vertical, to a trunk) and straps (horizontal, to a spine) from
+    every tap, the wrapper's Metal5 pins and labels, and the strips (placeholders until delivered). Checks: Metal4 /
+    Metal5 of different supplies at least 0.3 / 0.5 um apart"""
     pins, m5 = wrapper()
     ly = db.Layout()
     ly.read(routed)
     top = ly.cell("slot_16")
-    M4, M5, V4 = ly.layer(46, 0), ly.layer(81, 0), ly.layer(41, 0)
-    m4_by_net = {}
-    trunks = {n: db.Region() for n in TRUNK}
-    for n, (y0, y1) in TRUNK.items():
-        x1 = VDD5_RISER[2] if n == "vdd_5v0" else W - 0.02
-        trunks[n].insert(db.Box(um(TRUNK_X0[n]), um(y0), um(x1), um(y1)))
-    trunks["vdd_5v0"].insert(db.Box(*[um(v) for v in VDD5_RISER]))
-    trunks["vdd_5v0"].insert(db.Box(um(VDD5_RISER[0]), um(VDD5_RISER[1]), um(W - 0.02), um(VDD5_RISER[1] + 10.0)))
-    for (iname, port), (x, y) in taps(pad1).items():
+    li = {k: ly.layer(*v) for k, v in LAY.items()}
+    by = {}                                            # (net, layer) -> Region
+    add = lambda n, lay, b: by.setdefault((n, lay), db.Region()).insert(db.Box(*[um(v) for v in b]))  # noqa: E731
+    for n, lay, nm, b in PR.supplies(SL.STRIP_L):
+        add(n, lay, b)
+    for n, bb in m5.items():                           # the wrapper's Metal5 pins
+        add(n, "M5", (bb.left, bb.bottom, bb.right, bb.top))
+    add("vss_3v3", "M5", (1236.0, TRUNK["vss_3v3"][0], W - 0.02, TRUNK["vss_3v3"][1]))
+    vias = []
+    for n, sk, bx, lv in PR.stacks(SL.STRIP_L):        # via stacks and landings (x L .. stack east end)
+        L = SL.STRIP_L[sk]
+        land = (L, bx[1], bx[2], bx[3])
+        for v in lv:
+            add(n, VIA_LOWER[v], land if VIA_LOWER[v] in ("M2", "M3") else bx)
+            add(n, VIA_UPPER[v], land if VIA_UPPER[v] in ("M2", "M3") else bx)
+            vias += [(v, q) for q in via_array(bx)]
+    for (iname, port), (x, y) in taps(pad1).items():   # drops and straps from the taps
         net = TAP_NET.get((iname, port)) or SUPPLY_PORT[port]
-        y0, y1 = TRUNK[net]
-        xc = x + 0.7
-        lo, hi = (min(y, y0), max(y + 1.4, y1))
-        br = db.Box(um(xc - BRANCH_W / 2), um(lo), um(xc + BRANCH_W / 2), um(hi))
-        top.shapes(M4).insert(br)
-        m4_by_net.setdefault(net, db.Region()).insert(br)
-        m4_by_net[net].insert(db.Box(um(x), um(y), um(x + 1.4), um(y + 1.4)))      # the tap's Metal4 pad
-        yv = y0 + 0.5
-        while yv + 0.26 <= y1 - 0.5 + 1e-9:          # Via4 column where the drop meets the trunk
-            top.shapes(V4).insert(db.Box(um(xc - 0.13), um(yv), um(xc + 0.13), um(yv + 0.26)))
-            yv += 0.6
-    for n, r in trunks.items():
-        top.shapes(M5).insert(r.merged())
-    # checks: different supplies' Metal4 at least 0.3 apart, and every drop's Metal5 trunk free of other supplies
-    nets = list(m4_by_net)
-    for a in range(len(nets)):
-        for b in range(a + 1, len(nets)):
-            near = m4_by_net[nets[a]].merged().sized(um(0.3)) & m4_by_net[nets[b]].merged()
-            assert near.is_empty(), (nets[a], nets[b], near.bbox().to_dtype(0.001))
-    for a in trunks:
-        for b in trunks:
-            if a < b:
-                assert (trunks[a].merged().sized(um(0.5)) & trunks[b].merged()).is_empty(), (a, b)
-    # wrapper Metal5 pins and labels; top-level labels of the Metal3 pins and the input pad stubs
+        xc, yc = x + 0.7, y + 0.7
+        add(net, "M4", (x, y, x + 1.4, y + 1.4))
+        if TAP_ROUTE[(iname, port)] == "v":
+            y0, y1 = TRUNK[net]
+            add(net, "M4", (xc - BRANCH_W / 2, min(y, y0), xc + BRANCH_W / 2, max(y + 1.4, y1)))
+        else:
+            x0, x1 = SPINE[net]
+            add(net, "M4", (min(x, x0), yc - BRANCH_W / 2, max(x + 1.4, x1), yc + BRANCH_W / 2))
+    # Via4 wherever a net's Metal4 meets its Metal5 (overlap boxes, 0.1 um inside)
+    for (n, lay), r in list(by.items()):
+        if lay != "M4" or (n, "M5") not in by:
+            continue
+        ov = (r.merged() & by[(n, "M5")].merged())
+        for p in ov.each():
+            bb = p.bbox().to_dtype(0.001)
+            vias += [("V4", q) for q in via_array((bb.left, bb.bottom, bb.right, bb.top), enc=0.1)]
+    # checks: different supplies apart on Metal4 (0.3) and Metal5 (0.5)
+    nets = sorted({n for n, _ in by})
+    for lay, sp in (("M4", 0.3), ("M5", 0.5), ("M3", 0.3), ("M2", 0.3)):
+        for i, a in enumerate(nets):
+            for b in nets[i + 1:]:
+                if (a, lay) in by and (b, lay) in by:
+                    near = by[(a, lay)].merged().sized(um(sp)) & by[(b, lay)].merged()
+                    assert near.is_empty(), (lay, a, b, near.bbox().to_dtype(0.001))
+    for (n, lay), r in by.items():
+        top.shapes(li[lay]).insert(r.merged())
+    for v, q in vias:
+        top.shapes(li[v]).insert(db.Box(*[um(t) for t in q]))
+    # labels: wrapper Metal5 pins, the harness Metal3 pins (east)
     for n, bb in m5.items():
-        top.shapes(M5).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
         top.shapes(ly.layer(81, 10)).insert(db.Text(n, db.Trans(um(bb.left + 3.155), um((bb.bottom + bb.top) / 2))))
     for n, bb in pins.items():
-        if n.startswith("s16_an_0_") or (pad1 and n.startswith("s16_an_1_")):   # the split pads: their stubs' labels
+        if n.startswith(("s16_an_0_", "s16_an_1_")):
             continue
-        top.shapes(ly.layer(36 if n.startswith("s16_an_1_") else 42, 10)).insert(db.Text(n, db.Trans(um(bb.left + (2.24 if bb.left < 1 else 3.155)),
-                                                                 um((bb.bottom + bb.top) / 2))))
-    for n, y in list(SL.PAD0.items()) + list((pad1 or {}).items()):
-        top.shapes(ly.layer(36, 10)).insert(db.Text(n, db.Trans(um(0.12), um(y))))
+        top.shapes(ly.layer(42, 10)).insert(db.Text(n, db.Trans(um(bb.left + 3.155), um((bb.bottom + bb.top) / 2))))
+    for n, v in SL.STRIP_PINS["in"].items():           # top-level names of the slot ports on the input strip's stubs
+        if n in STUB_PORT:
+            top.shapes(ly.layer(36, 10)).insert(db.Text(STUB_PORT[n], db.Trans(um(SL.STRIP_L["in"] + 0.35),
+                                                                            um(SL.BANDS["in"][0] + v))))
+    for k in ("in", "out"):                            # the strips (placeholders until delivered)
+        c = strip_cell(ly, k)
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(0, um(SL.BANDS[k][0]))))
     write_gds(ly, final)
-    return {n: round(r.merged().area() * 1e-6, 1) for n, r in trunks.items()}
+    return {f"{n} {lay}": round(r.merged().area() * 1e-6, 1) for (n, lay), r in sorted(by.items())}
 
 
 def check_pad_stubs(final, pad1=None):
@@ -658,6 +715,8 @@ def refs(sheets, d):
     ports = list(dict.fromkeys(rn(p) for p in subs["slot_16"]["ports"]))
     used = {ins["cell"] for ins in subs["slot_16"]["insts"].values()}
     part_refs = {c: P.path(c, "net") for c in SLOT_PARTS if c in used}      # s2d_slot, and d2s_slot after the split
+    if not STRIPS_DELIVERED:        # task R interim: placeholder strips (no devices); the reference leaves them out
+        part_refs = {}
     os.makedirs(d, exist_ok=True)
     for c in FLAT_PARTS & set(part_refs):
         flat = os.path.join(d, c + "_flat.spice")
@@ -666,7 +725,7 @@ def refs(sheets, d):
     lines = []
     for iname, ins in subs["slot_16"]["insts"].items():
         cell = ins["cell"]
-        if cell == "vsource":
+        if cell == "vsource" or (cell in SLOT_PARTS and not STRIPS_DELIVERED):
             continue
         if cell in BLOCK_CELLS or cell in part_refs:
             bmap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))
@@ -774,7 +833,7 @@ def check(sheets):
     rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
     res = dict(block="slot_16", sheets_commit=r["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok,
                lvs_log=rel(log), negative=dict(changed=r["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn,
-               netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds, d2s_pad1(sheets)),
+               netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs="task R: the pads' pins at x = 0 lie inside the strips",
                ports=ports, harness_strips=dict(strips=STRIPS, m3_space=M3_SPACE, check=sc, probe=sp), pad_rails=rail,
                primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
@@ -968,7 +1027,5 @@ if __name__ == "__main__":
     if what in ("route", "all"):
         route(sheets)
     if what in ("supplies", "all"):
-        pad1 = d2s_pad1(sheets)
-        tr = supplies(os.path.join(OUT, "slot_16_routed.gds"), os.path.join(OUT, "slot_16.gds"), pad1)
-        print("Metal5 trunks (um2):", tr)
-        print("pad stub overlap:", check_pad_stubs(os.path.join(OUT, "slot_16.gds"), pad1))
+        tr = supplies(os.path.join(OUT, "slot_16_routed.gds"), os.path.join(OUT, "slot_16.gds"))
+        print("supply metal (um2):", tr)

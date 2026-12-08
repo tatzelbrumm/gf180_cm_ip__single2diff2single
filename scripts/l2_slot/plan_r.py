@@ -50,16 +50,16 @@ def nvia(w, h):
 # their 2.1 um margins (positions below); with P1 bias_dist_pd moves 13.56 um west (block margins 2 x 2.1 + 9.36).
 # pad_ref_rb: its four sub-blocks as one row (was 2 x 2, 136.44 x 98.79, too tall for any gap between the bands):
 # vref_s2d_rb | bias_tree_rb (MY) | vcm_rb | bypass_rb; bias_tree_rb 15.4 um up, so that its pmos_tree_mirror row
-# meets pmos_vcm_tail's row (P2). Row: 2.1 + 49.16 + 2.1 + 40.3 + 2.1 + 80.98 + 2.1 + 79.18 + 2.1 = 260.12 wide;
-# 1.0 + 5.6 (channel) + 46.27 + 1.0 = 53.87 high.
+# meets pmos_vcm_tail's row (P2; with today's cells all four sit on the channel). Row: 2.1 + 49.16 + 2.1 + 40.3 + 2.1 +
+# 80.98 + 2.1 + 79.18 + 2.1 = 260.12 wide; 1.0 + 8.4 (channel) + 46.27 + 1.0 = 56.67 high (built and checked).
 BLOCKS = [
-    ("XC", "s16_ctrl", 8.4, 16.8, 157.5, 62.1, "R0", "moved (was 8.4, 150.5)",
-     "south: enable, d0..d6, bus0, bus1, vdd3 (the harness bundle below); east: all others"),
-    ("XPD", "l2s_pd", 170.8, 63.0, 7.24, 7.53, "R0", "moved (was 128.8, 140)", "east of s16_ctrl's vcm / vref"),
+    ("XC", "s16_ctrl", 16.8, 16.8, 157.5, 62.1, "MY", "moved (was 8.4, 150.5)",
+     "east (MY): the pad nets; west: the others (the harness bundle comes along the bottom)"),
+    ("XPD", "l2s_pd", 177.8, 63.0, 7.24, 7.53, "R0", "moved (was 128.8, 140)", "east of s16_ctrl's vcm / vref"),
     ("XBG", "bg_core_pd", 252.7, 21.0, 116.2, 59.7, "MX", "unchanged", "north (as today)"),
-    ("XOA", "oa_core_pd", 104.0, 168.0, 66.74, 59.96, "MY", "moved (was 179.2, 21)", "north"),
-    ("XD", "bias_dist_pd", 170.74, 195.5, 182.24, 33.08, "R0", "moved (was 179.2, 101.5)", "south (as today)"),
-    ("XR", "pad_ref_rb", 8.4, 338.8, 260.12, 53.87, "R0", "re-arranged 1 x 4 (was 2 x 2 at 179.2, 151.2)", "south"),
+    ("XOA", "oa_core_pd", 104.3, 168.0, 66.74, 59.96, "MY", "moved (was 179.2, 21)", "north"),
+    ("XD", "bias_dist_pd", 171.5, 195.3, 182.24, 33.08, "R0", "moved (was 179.2, 101.5)", "south (as today)"),
+    ("XR", "pad_ref_rb", 8.4, 338.8, 260.12, 56.67, "R0", "re-arranged 1 x 4 (was 2 x 2 at 179.2, 151.2)", "south"),
     ("XDO", "l2s_do", 1225.0, 120.0, 14.26, 19.18, "R0", "unchanged", "as today"),
     ("XRB", "l2s_rbus", 1199.6, 192.0, 55.4, 15.4, "R270", "unchanged", "as today"),
 ]
@@ -75,12 +75,13 @@ def supplies(L):
     yi0, yi1 = BANDS["in"]
     yo0, yo1 = BANDS["out"]
     s = [
-        # vdd_5v0: pin pad and riser (east zone, free rectangle 3), top trunk 19.5 um, input feed plate 40 um,
+        # vdd_5v0: pin pad and riser (east zone, free rectangle 3), top trunk 19.5 um, input feed plate 28 um (Metal5
+        # wider than 30 um needs slots, MSLOT5.1: the riser + pin pad is 28.25 um, the feed plate 28 um),
         # spine 15 um down to R1, output feed on Metal4 (it crosses the vss spine)
         ("vdd_5v0", "M5", "pin pad", (1266.0, 251.145, 1274.25, 352.985)),
-        ("vdd_5v0", "M5", "riser", (1200.0, 251.145, 1266.0, 398.0)),
-        ("vdd_5v0", "M5", "trunk", (205.0, 378.5, 1266.0, 398.0)),
-        ("vdd_5v0", "M5", "input feed", (li + KEEP, yi1 - 8.0, li + KEEP + 40.0, 398.0)),
+        ("vdd_5v0", "M5", "riser", (1246.0, 251.145, 1266.0, 398.0)),
+        ("vdd_5v0", "M5", "trunk", (0.5, 378.5, 1266.0, 398.0)),
+        ("vdd_5v0", "M5", "input feed", (li + KEEP, yi1 - 8.0, li + KEEP + 28.0, 398.0)),
         ("vdd_5v0", "M5", "spine", (310.0, 20.0, 325.0, 378.5)),
         ("vdd_5v0", "M5", "output feed", (lo + KEEP, yo1 - 10.1, 288.0, yo1 - 0.3)),
         ("vdd_5v0", "M4", "output crossing", (285.0, yo1 - 10.1, 325.0, yo1 - 0.3)),
@@ -91,9 +92,11 @@ def supplies(L):
         ("vss_5v0", "M4", "spine crossing", (290.0, 371.0, 305.0, 412.0)),
         ("vss_5v0", "M5", "input feed", (li + KEEP, yi0 + 0.3, 305.0, yi0 + 12.6)),
         ("vss_5v0", "M5", "output feed", (lo + KEEP, yo0 + 0.3, 305.0, yo0 + 9.6)),
-        # vdd_3v3: bottom trunk extended west to s16_ctrl; a 2 um Metal4 strap up to the output strip's vdd3 landing
+        # vdd_3v3: bottom trunk extended west to s16_ctrl; a 2 um riser to the output strip's vdd3 landing, Metal5
+        # up to y 86 (it crosses the R1 Metal4 straps of the blocks' taps, y 81.4 .. 84.5), then Metal4
         ("vdd_3v3", "M5", "trunk", (4.5, 9.0, 1274.25, 17.0)),
-        ("vdd_3v3", "M4", "output strap", (257.0, 9.0, 259.0, yo0 + 13.0)),
+        ("vdd_3v3", "M5", "output riser", (257.0, 9.0, 259.0, 86.0)),
+        ("vdd_3v3", "M4", "output strap", (257.0, 85.2, 259.0, yo0 + 13.0)),
         ("vdd_3v3", "M4", "output jog", (lo + KEEP, yo0 + 10.3, 259.0, yo0 + 13.0)),
     ]
     return s
@@ -209,8 +212,8 @@ def today_paths(cnt):
 def proposed_paths(L, m4_under_trunk=False):
     li, lo = L["in"], L["out"]
     yi1, yo1 = BANDS["in"][1], BANDS["out"][1]
-    x_riser = 1233.0
-    xin = li + KEEP + 20.0                    # input feed plate centre
+    x_riser = 1256.0
+    xin = li + KEEP + 14.0                    # input feed plate centre
     xsp = 317.5                               # vdd spine centre
     ytr = (378.5 + 398.0) / 2
 
@@ -223,10 +226,10 @@ def proposed_paths(L, m4_under_trunk=False):
         r4a = RHO["M4"] * span / 19.5
         return r5 - r5a + r5a * r4a / (r5a + r4a)
     sin = ("in", nvia(10.0, 7.4))
-    p_in = [("Metal5 pin pad + riser, 66 um wide, pin (y 302) to the trunk", RHO["M5"] * (ytr - 302.0) / 66.0),
+    p_in = [("Metal5 pin pad + riser, 28.25 um wide, pin (y 302) to the trunk", RHO["M5"] * (ytr - 302.0) / 28.25),
             (f"Metal5 trunk, 19.5 um (y 378.5 .. 398), x {x_riser:.0f} -> {xin:.1f}"
              + (" (+ Metal4 under it, x 312 .. 1190)" if m4_under_trunk else ""), trunk(x_riser, xin)),
-            ("Metal5 input feed plate, 40 um wide, trunk -> stack", RHO["M5"] * (ytr - (yi1 - 4.0)) / 40.0),
+            ("Metal5 input feed plate, 28 um wide, trunk -> stack", RHO["M5"] * (ytr - (yi1 - 4.0)) / 28.0),
             (f"via stack Via4 + Via3 + Via2, {sin[1]} vias per level (10 x 7.4 um)", 3 * RVIA / sin[1]),
             ("Metal2 + Metal3 landing, 7.4 um, to the strip's vdd pin", 0.045 * 5.0 / 7.4)]
     sout = nvia(10.0, 7.4)

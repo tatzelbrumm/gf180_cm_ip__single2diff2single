@@ -67,8 +67,8 @@ Class pad_ref_rb (1):  Merged 25 series devices.
 Subcircuit summary:
 Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb                      
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (32->13)                         |nfet_06v0 (14->13)                         
 pfet_06v0 (33->7)                          |pfet_06v0 (9->7)                           
+nfet_06v0 (32->13)                         |nfet_06v0 (14->13)                         
 ppolyf_u_1k_6p0 (30->2)                    |ppolyf_u_1k_6p0 (30->2)                    
 cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
 Number of devices: 24                      |Number of devices: 24                      
@@ -79,14 +79,14 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb                      
 -------------------------------------------|-------------------------------------------
-en                                         |en                                         
 iref                                       |iref                                       
 ivcm                                       |ivcm                                       
+en                                         |en                                         
 vcm                                        |vcm                                        
-vdd                                        |vdd                                        
+vss                                        |vss                                        
 en_b                                       |en_b                                       
 vref                                       |vref                                       
-vss                                        |vss                                        
+vdd                                        |vdd                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pad_ref_rb and pad_ref_rb are equivalent.

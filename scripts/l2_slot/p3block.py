@@ -81,7 +81,8 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
 
 # bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the
 # bottom edge, the others facing up). Second row: pnp8, bg_npair_slot (l2s_su_bg above it), pmos_bg_mirror,
-# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG; l2s_su_bg (67.3 um) in a third row above them. 2.1 um between cells, 3.5 um margins, ports on the bottom edge.
+# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG; l2s_su_bg (34.42 x 6.92, task R: the owner's relaid cell) in a
+# third row above them. 2.1 um between cells, 3.5 um margins, ports on the bottom edge.
 _ya = 3.5
 _yb = _ya + 18.08 + _G
 _xp = _G
@@ -90,7 +91,7 @@ _xm = _xn + 36.28 + _G
 _xk = _xm + 24.96 + _G
 _xs = _xk + 6.94 + _G
 block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd",
-      round(_G + 112.0 + _G, 2), round(_yb + 23.84 + _G + 6.58 + 3.5, 2), [
+      round(_G + 112.0 + _G, 2), round(_yb + 23.84 + _G + 6.92 + 3.5, 2), [
     ("R", "bg_res", _G, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
     ("Q", "pnp8", _xp, _yb, None, dict(ea="ea", e2="e2", vss="vss")),
     ("N", "bg_npair_slot", _xn, _yb, None, dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss")),
@@ -194,22 +195,25 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
     "en_b": ("top", 2, 66), "vss": ("top", 40, 66)}, detail=(28.0, 28.0, 66.74, 59.96))
 
 
-# pad_ref_rb (parent of the four sub-blocks above): 2 x 2 around one horizontal channel. Top row (ports facing down):
-# bias_tree_rb, vcm_rb; bottom row mirrored (MX, ports facing up): vref_s2d_rb under bias_tree_rb (ni / vbnc short),
-# bypass_rb under vcm_rb (vcm short). The block's ports leave on the left edge of the channel (iref / en / en_b come
-# from the left column; the slot-level side is chosen at assembly). Nets from the sheet.
-_PCH = 5.6                       # channel height (8 tracks)
-_pyc0 = 1.0 + 46.27              # channel bottom = top of bypass_rb
-_pyc1 = _pyc0 + _PCH             # channel top = bottom of the upper row
-_pxr = _G + 49.16 + _G           # right column
+# pad_ref_rb (parent of the four sub-blocks above), task R (8 Dec): one row above one horizontal channel, so that it
+# fits above the input pad's band (slot R5; the 2 x 2 form, 136.44 x 98.79, was taller than any gap between the two
+# pad bands). West to east: vref_s2d_rb, bias_tree_rb mirrored (MY: its NMOS column faces vref_s2d_rb, ni / vbnc
+# short; its PMOS mirror faces vcm_rb, vbp short and ready for l1-pmos-arrays' P2), vcm_rb, bypass_rb (vcm short).
+# Every sub-block's ports face the channel; the block's ports leave on the bottom edge at its east end (toward the
+# input pad's corridor). Nets from the sheet. Phase 3's 2 x 2 form: git history before task R.
+_PCH = 8.4                       # channel height (12 tracks)
+_py = round(1.0 + _PCH, 2)       # sub-blocks' bottom = channel top
+_pxs = [_G]
+for _w in (49.16, 40.3, 80.98):
+    _pxs.append(round(_pxs[-1] + _w + _G, 2))
 block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
-      round(_pxr + 80.98 + _G, 2), round(_pyc1 + 44.92 + 1.0, 2), [
-    ("Xt", "bias_tree_rb", _G, _pyc1, None, None),
-    ("Xc", "vcm_rb", _pxr, _pyc1, None, None),
-    ("Xr", "vref_s2d_rb", _G, round(_pyc0 - 18.92, 2), "MX", None),
-    ("Xb", "bypass_rb", _pxr, 1.0, "MX", None),
-], {n: ("left", 2.0, round(_pyc1 + 44.92 - 1.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
-    detail=(0.0, _pyc0 - 12.0, 60.0, _pyc1 + 12.0))
+      round(_pxs[-1] + 79.18 + _G, 2), round(_py + 46.27 + 1.0, 2), [
+    ("Xr", "vref_s2d_rb", _pxs[0], _py, None, None),
+    ("Xt", "bias_tree_rb", _pxs[1], _py, "MY", None),
+    ("Xc", "vcm_rb", _pxs[2], _py, None, None),
+    ("Xb", "bypass_rb", _pxs[3], _py, None, None),
+], {n: ("bottom", 150.0, round(_pxs[-1] + 79.18, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+    detail=(40.0, 0.0, 110.0, _py + 30.0))
 
 
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------

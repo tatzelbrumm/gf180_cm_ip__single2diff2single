@@ -40,6 +40,9 @@ S2D = ("e28c3c62", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
 D2S = ("16c69ca0", "macros/gf180mcu_IOPadDiff2Single/layout/klayout/{c}.gds.gz",
        "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/{c}_sch_lvs.spice")
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
+# l2s_su_bg relaid by l1-pmos-arrays like l2s_su_oa (MS1A / MS1B under one 30 um gate, 34.42 x 6.92 um; was 67.30 x
+# 6.58), released by the owner for task R (migration a5f9c000, 8 Dec)
+SUBG = ("a5f9c000", "macros/l1_pmos_primitives/layout/{c}.gds", "macros/l1_pmos_primitives/netlist/schematic/{c}.cdl")
 
 LOCK = {
     # PMOS (decisions 1-3)
@@ -54,7 +57,7 @@ LOCK = {
     # l2-slot: single transistors and own cells
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
     "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,
-    "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
+    "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": SUBG, "l2s_rvcm": OLDMINE,
     # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
     "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
     "s2d_slot": S2D, "d2s_slot": D2S,
