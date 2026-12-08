@@ -349,3 +349,8 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   Floorplan section 7 (41bd3aac): case B tested sizes 203 um; case C ~175..185 [I]; P4 (one 6-unit array, the six
   units are the same device) takes M12 out of the strip -> ~140 um [I], wanted if the pad cell content may change.
   Correction sent: the delivered pad has the two-row pmos_unit_array4_g53 (6cffbf50 ancestor of 76aaa1ec).
+- 17:18 owner GO (17:20): two cells per pad, pad cell unchanged (no P4), slot makes room; confirmed l1 changes only
+  (brief "Decisions" 2ee0ed12). Final plan, floorplan section 8 (6d7e682a): north row limited by M12 (121 um);
+  L 183 dense, 190 with Metal3 routing in the strip, about 200 with M1/M2 only. Requests: l1-nmos-arrays (ringless
+  nsw / nen, tree next to sink), l1-pmos-arrays (P9 open sides LC/PD east, LD west), l2-slot (length, pin edge,
+  Metal3). Reminder set for 9 Dec 18:00 UTC to finalize by 20:00.
