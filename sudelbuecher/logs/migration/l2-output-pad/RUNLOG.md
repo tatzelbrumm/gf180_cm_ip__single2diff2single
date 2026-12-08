@@ -391,3 +391,33 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   (skyline under local search). Variant A2 (units alone in the south lane; loads, ncasc, bpc, tree in the north lane;
   sink and nmisc as full-width columns; best of 96 lane orders by HPWL): 229.8 um, HPWL 3197 vs 3853 um (draft A,
   239.3 um); pure packing 217.8 um; B2 204.4 um. FLOORPLAN_REJOIN.md updated (still DRAFT), ffc5b78e; addendum sent.
+- 8 Dec ~17:10-17:30 (machine clock): the four l1 reports read (l1-pmos 1c453f38, l1-nmos a669b798, l1-passives
+  4e570e0f, l1-logic b7d405f5); questions to l1-pmos (P5 on pmos_d2s_bias_tails: yes; P8 keeps the channel; P8b offered)
+  and l1-nmos (finger-row dummies: no; offered its accepted ncasc_d2s_pad). Planner: free orientations (coordinate
+  descent), templates T1..T9, size cases base / v / vi / round / round_p8b with sources. Owner's GO (17:20: pad cell
+  unchanged + strip; A2 not B2; confirmed l1 list) and P8b (17:25, faster pace). Final floorplan c9e07ee0: T9, 226.0 um
+  planned. l2-slot decided the interface (east-end pins at v 16..64, landings vss 0..8 / vdd3 10..13 / vdd 67..75 with
+  Metal2 + Metal3, strip owns all layers, L <= 245): accepted, L = 235.0 sent with pin positions.
+- Step 3 started: build_strip.py (T9 placement from the actual cells, units r270 so vinp / vinn face east, deg turned
+  with them; Metal3 comb with explicit stripes, east-zone Metal4 spines, landings, Metal3 signal tracks in the comb
+  gaps with Via2 pickups; edge margin 0.5 um since the delivered P8b units are 37.42 wide), check_strip.sh (KLayout +
+  Magic DRC, struct / source / sys LVS, LU, negative test). l1 cells pulled: d2s_units4 P8b + d2s_ptails2 /
+  pmos_d2s_bias_tails P5 (l1-pmos ce2ee98f / 0e6b5012), ncasc_d2s_pad narrow (e171c992), deg_r4_ab P1 (1387a28a).
+- Strip layout, 8 Dec ~17:30-18:30 (machine clock). Routing at L 235 failed (l1, b, en_hvd, then l1 alone): west end
+  too tight, and ncasc_d2s_pad's inner buses (l1, b) unreachable end-on (found by routing them alone). Fixes: west pin
+  channel 3.5 um, two 7 um channels in section A, a 5 um channel after it, ncasc first in the north lane, Metal2 fan-out
+  of l1 / b, en_hvd on a Metal3 track; L = 240.0 (l2-slot told; <= 245). Supply: connectivity check added; the turned
+  units' vdd straps under vdd stripes with Via2 rows; supply route targets start at the stripes; supply nets not ripped
+  up; via arrays deduplicated; same-polygon notches filled (grid-snapped).
+- en_bd-vdd short traced (instrumented build): the ring-tap code (shared with build_d2s_slot) took the bbox of a
+  U-shaped ring piece in a stripe window (a ring side touching the window by 0.02 um) and put a vdd stack onto en_bd's
+  Metal1 inside d2s_edp. Fixed in the strip builder (no slivers, cut must lie on the ring). The split builder has the
+  same latent flaw (its delivered output was LVS-clean).
+- Final 0a6e1678: KLayout DRC die coverage only, antenna clean; Magic 11 x the known CO.1+2CO.6 class; LVS structural
+  MATCH, design netlist and pad + strip vs d2s_sys match uniquely; LU ok; supply check 0; negative test (vinp / vinn
+  short) MISMATCH (the first variant, a removed via, still matched by topology). STRIP.md, SUMMARY; reported to the
+  coordinator and l2-slot.
+- Coordinator accepted 0a6e1678 by rerun, merged into migration (record 5d34765f); asked for the ring-tap fix in the
+  split builder too. e3e58f48: build_d2s_slot.supplies_direct fixed (no window slivers, cut on the ring), the strip
+  builder inherits it (strip rebuild byte-identical, md5 28198c2f). On the split d2s_slot the old code had put 6 of
+  117 tap Via2 off their rings (harmless there, LVS / DRC clean); not rebuilt (coordinator).

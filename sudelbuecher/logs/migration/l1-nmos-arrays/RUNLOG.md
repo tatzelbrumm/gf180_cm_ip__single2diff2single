@@ -519,3 +519,37 @@ sizes, and what the block must supply where a cell drops a guard structure (LU.*
 Report `docs/migration/l1-nmos-arrays/STEP1_REPORT.md` (f04b9578); sent to the coordinator with the question which of
 the five proposals to make. From now on the commit attribution line carries no model name ("No model identifiers in
 files or commits", task R brief).
+
+## 2026-12-08, about 17:02 to 17:31: task R step 1 built
+
+Owner decisions 8 Dec 17:20 (`L2_REJOIN_STRETTO_TASK.md`, "Decisions"): build proposals 1 (narrow end dummies) and
+2 (F of `nfold_rb_slot` as one island); proposals 4 and 5 on an l2 session's request; proposal 3 not in this round.
+Owner at 17:25: "Make it faster if you can": push each cell as soon as it passes.
+
+- **Narrow end dummies (1 um)**, e171c992 and 0e6bbdd3:
+  - `oa_npair_slot` 56.92, `nmirror_bd_slot` 21.88, `ncasc_d2s_pad` 39.34, `ncasc_s2d_pad` 26.96 um wide
+    (e171c992);
+  - `bg_npair_slot` 28.28, `nab_d2s_pad` 27.29 um wide (0e6bbdd3);
+  - heights unchanged.
+- **`nfold_rb_slot`:** F as one 40 um island, 43.88 x 6.84 (e171c992).
+- **l2-input-pad requests:**
+  - ringless `nsw_s2d_pad` 26.73 x 12.15 and `nen_s2d_pad` 28.95 x 13.65 (e551c772);
+  - `nmirror_tree_s2d_pad` without its west ring side, 29.85 x 22.61 (9b06492a).
+- **Shared tree/sink dummy:** not feasible (5 rows of W 1.5 against 3 rows of W 6, separate diffusions); l2-input-pad
+  took the shared ring side instead.
+- **A cell without a substrate tap fails on its own:** `DF.14_MV` (the deck's coded 15 um tap distance) and LVS (bulk
+  on `SUB`). New in `run_nmos.py`: a test fixture (the cell plus a one-row P+ ring tied to its `vss` pins) gets all
+  four checks and the negative test. The bare cell's DRC may show `DF.14_MV` only.
+- **Row builder:** at an open ring side, the adjacent ring bars stop 0.16 um inside the outline so that their P+
+  extends beyond COMP. The first build of the tree had failed `PP.5di`.
+- **Checks:** every changed cell passes all checks and its negative test. The cells the full run regenerated
+  without change are XOR 0 and were restored.
+- **Docs:** `BACKANNOTATION.md` started (F nf 4 -> 1, dummy W totals, earlier layout decisions); SUMMARY /
+  PRIMITIVES / STEP1_REPORT updated (a2e2233c).
+- Coordinator and the three l2 sessions have the commits and outlines.
+
+## 2026-12-08, 17:38: step 1 accepted
+
+The coordinator accepted a2e2233c by rerun (`run_nmos.py all`: 22 cells PASS, XOR 0 on all 25 GDS). It is merged
+into `migration` (merge 0ef1b7aa, record 163a80d9). Step 1 is closed; standing by for l2 requests (proposals 4 and 5
+on demand).

@@ -1,0 +1,48 @@
+Netgen 1.5.332 compiled on Tue Dec  1 15:23:39 UTC 2026
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/pnp8/pnp8_ext.spice for /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/pnp8/pnp8_ext.spice pnp8
+Call to undefined subcircuit pnp_05p00x05p00
+Creating placeholder cell definition.
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/passives/netlist/source/pnp8.spice for /home/user/gf180_cm_ip__single2diff2single/macros/passives/netlist/source/pnp8.spice pnp8
+Call to undefined subcircuit pnp_05p00x05p00
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+No property par found for device pnp_05p00x05p00
+No property par found for device pnp_05p00x05p00
+Comparison output logged to file /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/pnp8/netgen_lvs.out
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/pnp8/netgen_lvs.out" enabled
+Circuit pnp_05p00x05p00 contains no devices.
+
+Contents of circuit 1:  Circuit: 'pnp8'
+Circuit pnp8 contains 9 device instances.
+  Class: pnp_05p00x05p00       instances:   9
+Circuit contains 3 nets.
+Contents of circuit 2:  Circuit: 'pnp8'
+Circuit pnp8 contains 9 device instances.
+  Class: pnp_05p00x05p00       instances:   9
+Circuit contains 3 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'pnp8'
+Circuit pnp8 contains 2 device instances.
+  Class: pnp_05p00x05p00       instances:   2
+Circuit contains 3 nets.
+Contents of circuit 2:  Circuit: 'pnp8'
+Circuit pnp8 contains 2 device instances.
+  Class: pnp_05p00x05p00       instances:   2
+Circuit contains 3 nets.
+
+Circuit 1 contains 2 devices, Circuit 2 contains 2 devices.
+Circuit 1 contains 3 nets,    Circuit 2 contains 3 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/pnp8/netgen_lvs.out" disabled
+LVS Done.

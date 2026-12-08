@@ -137,3 +137,12 @@ pieces in `61004be` / `d984ad4` is moot under this correction.
   prototype cell through all checks: all pass (`tool_logs/step1_prototype/<cell>_summary.json`). Savings 10 to 50 %
   per cell, totals input pad 2604 -> 2182, output pad 2885 -> 2403, slot 5922 -> 5045 um2.
 - Waiting for the coordinator's confirmation before changing cells (brief: changes due 9 Dec 20:00 UTC).
+
+**17:20-18:05 UTC, task R step 1 built** (owner's decision 8 Dec 17:20 via the coordinator: P1, P3, P5; not P2, P4;
+"make it faster"). Prototype options ported to the generators (`--strip`, `pnp_array --no-ring`; defaults unchanged).
+Eight placed cells regenerated with P1 / P3, dummies unchanged. New `negtest.py`: first version deleted the device
+marker nearest the centre; for the n-well capacitor Magic still found the varactor without MOS_CAP_MK (netgen
+matched), so capacitors now get their gate shortened by 2 um (netgen property error on c_length); for `pnp8` Magic
+takes either BJT marker, so both are deleted. All eight: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS
+match, negative test PASS (`tool_logs/step1_built/<cell>/`). Pushed `1387a28a` (cells), `e7ccfe2d` (pnp8 negative),
+docs; outlines sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
