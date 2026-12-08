@@ -229,7 +229,7 @@ necessary. Go."
 | Block | Cell | Outline for the plan (um) | Change | Status |
 | --- | --- | --- | --- | --- |
 | M12 | `s2d_m12` (2-unit array + `deg_r2_ab`) | 24.14 x 120.78, rotated | none (`deg_r2_ab` P1 / P5 inside the array's channel, outline unchanged) | today |
-| SNK + TR | `nsink_s2d_pad` + `nmirror_tree_s2d_pad`, abutted, one shared end dummy | about 55.2 + 23.9 [I] (today 62.18 + 30.50) | NMOS proposal 5, on request (asked of l1-nmos-arrays) | to confirm |
+| SNK + TR | `nsink_s2d_pad` + `nmirror_tree_s2d_pad` without its west ring side, abutted to the sink's east ring | 62.18 + 29.85 (today 62.18 + 30.50) | NMOS proposal 4, one side, on request (agreed with l1-nmos-arrays 8 Dec 17:21). A shared end dummy is not feasible: the two cells' diffusion rows differ in W and pitch | builder value |
 | CAS | `s2d_cas` (`ncasc_s2d_pad` + bus extensions) | 30.96 x 14.44 (26.96 + 4 um extensions) | NMOS proposal 1, narrow end dummies (confirmed) | builder value |
 | EN | `nen_s2d_pad` ringless | 28.95 x 13.65 | NMOS proposal 4, on request; the block supplies the tap | builder value |
 | SW | `nsw_s2d_pad` ringless | 26.73 x 12.15 | NMOS proposal 4, on request | builder value |
@@ -244,18 +244,18 @@ necessary. Go."
 | Row | Blocks, west -> east | x (um) | y (um) |
 | --- | --- | --- | --- |
 | rail | vss, M1 + M2, 3.5 um | 0 .. L | 0 .. 3.5 |
-| south (NMOS) | SNK, TR abutted on SNK's east end | 1.0 .. 56.2, 56.2 .. 80.1 | 3.5 .. 39.3, 3.5 .. 26.1 |
-| | CAS under EN | 81.6 .. 112.6 | 3.5 .. 17.9 / 18.4 .. 32.1 |
-| | SW under CL | 114.1 .. 140.8 | 3.5 .. 15.7 / 16.2 .. 29.3 |
-| | IP, horizontal across the two columns above | 85.6 .. 140.8 | 33.6 .. 39.5 |
-| | TL | 142.3 .. 165.0 | 3.5 .. 26.0 |
+| south (NMOS) | SNK, TR abutted on SNK's east ring | 1.0 .. 63.2, 63.2 .. 93.0 | 3.5 .. 39.3, 3.5 .. 26.1 |
+| | CAS under EN | 94.5 .. 125.5 | 3.5 .. 17.9 / 18.4 .. 32.1 |
+| | SW under CL | 127.0 .. 153.7 | 3.5 .. 15.7 / 16.2 .. 29.3 |
+| | IP, horizontal across the two columns above | 98.5 .. 153.7 | 33.6 .. 39.5 |
+| | TL | 155.2 .. 177.9 | 3.5 .. 26.0 |
 | channel | vref, vcm, vbp, outn return, x / y to CAS | 0 .. L | 39.6 .. 42.3 |
 | north (PMOS) | M12, rotated (outp gate at the west end) | 1.0 .. 121.8 | 44.0 .. 68.1 |
 | | LC under PD (east sides open, P9) | 123.3 .. 140.7 | 42.5 .. 58.1 / 59.6 .. 68.2 |
 | | LD, its west ring side shared with LC / PD (P9, -2.38 um) | 138.3 .. 182.3 | 44.0 .. 69.6 |
 | rail | vdd, M1 + M2, 3.5 um; entry and pins at x = L | 0 .. L | 71.5 .. 75 |
 
-- **Length.** The north row ends at 182.3 um: M12 (121 um, a matched pair) is the limit. The south row ends at 165 um.
+- **Length.** The north row ends at 182.3 um: M12 (121 um, a matched pair) is the limit. The south row ends at 177.9 um.
   - L = 183 um dense.
   - **L = 190 um** with routing over the cells in Metal3 (if l2-slot allows Metal3 inside the strip).
   - **About 200 um** with Metal1 / Metal2 only, as today's router; there the routing reserve goes into wider gaps between
@@ -268,10 +268,12 @@ necessary. Go."
 
 ### Requests sent (8 Dec)
 
-- **l1-nmos-arrays** (proposals 4 and 5, "when an l2 session asks"):
-  - ringless `nsw_s2d_pad`, `nen_s2d_pad`;
-  - `nmirror_tree_s2d_pad` abutting `nsink_s2d_pad` on the sink's east end, sharing one end dummy;
-  - exact widths and the tap the block must supply.
+- **l1-nmos-arrays** (proposal 4, "when an l2 session asks"; answered 8 Dec 17:21):
+  - ringless `nsw_s2d_pad` (26.73 x 12.15; block tap within 9.87 um of its outline, 13 LU.7 contacts) and
+    `nen_s2d_pad` (28.95 x 13.65; within 12.26 um, 33 contacts), vss on Metal2 bus pins;
+  - the tree without its west ring side (29.85 x 22.61) abutting the sink's east ring; proposal 5, a shared end
+    dummy, is withdrawn as not feasible;
+  - `ncasc_s2d_pad` narrow end dummies: being built.
 - **l1-pmos-arrays (P9):** open sides are `pmos_s2d_load_cascodes` east, `pmos_s2d_pd_switches` east and
   `pmos_s2d_loads` west, all n-wells on `vdd`.
 - **l2-slot:** the strip length and the east-end pins.
