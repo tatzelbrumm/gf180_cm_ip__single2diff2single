@@ -344,3 +344,8 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - Reported to the coordinator; three interface questions to l2-slot (pins edge, Metal3 in the strip, art over the band).
   Next: redo the floorplan from the l1 step-1 reports (9 Dec 10:00), due 9 Dec 20:00. No layout commits before the
   coordinator fixes the l1 state.
+- 17:00 coordinator's answers: art (232.0, 187.7)..(687.25, 225.05) outside the band; aim 6x; pins / Metal3 by l2-slot.
+- 17:10 l1 step-1 reports in (nmos a669b798, pmos 1c453f38, passives 4e570e0f, logic b7d405f5); base = today's cells.
+  Floorplan section 7 (41bd3aac): case B tested sizes 203 um; case C ~175..185 [I]; P4 (one 6-unit array, the six
+  units are the same device) takes M12 out of the strip -> ~140 um [I], wanted if the pad cell content may change.
+  Correction sent: the delivered pad has the two-row pmos_unit_array4_g53 (6cffbf50 ancestor of 76aaa1ec).
