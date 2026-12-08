@@ -17,8 +17,13 @@ the proposal costs.
 Strip coordinates: u along the strip from the slot's west edge (u = slot x), v across it from the band's south edge
 (v = slot y - 87.355). Pad pin at pad x p crosses at v = 75 - p (pad x 26 .. 56 -> v 49 .. 19).
 
-    python3 scripts/l2_output_pad/plan_rejoin.py [--variant A|B] [--ref <git ref>] [--sizes f.json] [--pack N] [--png f]
-      -> macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin[_B].png, stdout table
+    python3 scripts/l2_output_pad/plan_rejoin.py [--variant A|B|A2|B2|auto|autoB] [--ref <git ref>] [--sizes f.json]
+                                                 [--case name] [--pack N] [--png f]
+      -> macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin[_<variant>][_<case>].png, stdout table
+
+Variants: A / B (first draft) and A2 / B2 (evening draft) are fixed plans; auto / autoB search the templates T1 .. T6
+(TEMPLATES) with free orientations and keep the best by score() (B: section A in the pad cell's D1 zone).
+Outline cases for the l1 step-1 reports: docs/migration/l2-output-pad/rejoin_sizes/{base,v,vi}.json.
 """
 import argparse
 import json
@@ -42,6 +47,8 @@ U_A = 2.0                                   # blocks start east of the pin stubs
 PINS = [("en_hvd", 26.0), ("vfb", 31.0), ("vabp", 36.0), ("a", 41.0), ("vcn2", 46.0), ("b", 51.0), ("vabn", 56.0)]
 KEEPOUT = (0.0, 4.52, 102.4 - BAND_Y0, 147.3 - BAND_Y0)     # Tim's Metal3 / Via2 strip at the slot's west edge
 CELLS = {n: c for n, c, *_ in B.PLACE}
+CELLS["Xinvs"] = "std_inv_2_pair"           # Xinv1 + Xinv2 as one block (l1-logic-macros P4: abutted, 7.58 x 4.78)
+ALIAS = {"Xinv1": "Xinvs", "Xinv2": "Xinvs"}
 INNER = {"Xdeg": "Xunits"}                  # deg_r4_ab sits inside the units' channel, as today
 
 
@@ -56,6 +63,10 @@ class Sizes:
         if cell in self.override:
             w, h = self.override[cell]
             self.src[cell] = "--sizes"
+        elif cell == "std_inv_2_pair":      # default: two std_inv_2 side by side, GAP apart (not abutted)
+            w, h = self("std_inv_2")
+            w = 2 * w + GAP
+            self.src[cell] = "2 x std_inv_2 + GAP"
         else:
             path = B.CELLS[cell]
             ly = db.Layout()
@@ -75,22 +86,36 @@ class Sizes:
 
 
 # ---- composition: X (one block), H (row along u), V (column along v) -------------------------------------------------
+ASSIGN = {}                                 # orientation of the free blocks (rot=None) of the plan being evaluated
+
+
 class X:
-    def __init__(self, inst, rot=False):
+    """One block. rot: True = turned by 90 deg, False = as drawn, None = free (chosen by optimise())."""
+    def __init__(self, inst, rot=None):
         self.inst, self.rot = inst, rot
+
+    @property
+    def turned(self):
+        return ASSIGN.get(self.inst, False) if self.rot is None else self.rot
+
+    def leaves(self):
+        return [self]
 
     def size(self, sz):
         w, h = sz(CELLS[self.inst])
-        return (h, w) if self.rot else (w, h)
+        return (h, w) if self.turned else (w, h)
 
     def place(self, sz, u, v):
         du, dv = self.size(sz)
-        return [(self.inst, CELLS[self.inst], self.rot, db.DBox(u, v, u + du, v + dv))]
+        return [(self.inst, CELLS[self.inst], self.turned, db.DBox(u, v, u + du, v + dv))]
 
 
 class H:
     def __init__(self, *items):
         self.items = items
+
+    def leaves(self):
+        return [x for i in self.items for x in i.leaves()]
 
     def size(self, sz):
         s = [i.size(sz) for i in self.items]
@@ -118,25 +143,82 @@ class V(H):
 
 
 # section A at the pad edge: the drivers of the crossing nets vabn / vcn2 (PABN PCN2, NCL FNL), a (PCR), vabp copy (FPL)
-SEC_A = V(X("Xnabs"), X("Xptails2"), X("Xlcasc"), X("Xpabs", True))
+SEC_A = V(X("Xnabs", False), X("Xptails2", False), X("Xlcasc", False), X("Xpabs", True))
 # two lanes: south = fold cascodes (b), loads, the unit array (vfb; vinp / vinn / vref at its east end);
 #            north = bias tree (vabp), sinks, nmisc (iref), the small cells in their spare width
 LANES = V(H(X("Xncasc", True), X("Xloads", True), X("Xunits", True)),
-          H(V(X("Xtree"), H(X("Xinv1"), X("Xinv2"))), V(X("Xsink"), X("Xbpc", True)), V(X("Xnmisc"), X("Xedn", True))))
+          H(V(X("Xtree", False), H(X("Xinv1", False), X("Xinv2", False))), V(X("Xsink", False), X("Xbpc", True)),
+            V(X("Xnmisc", False), X("Xedn", True))))
 # section B at the east end: bias tails, level shifter, en_delay (the en_3v3, en_3v3_b, vdd3 ports here)
-SEC_B = V(X("Xptails", True), X("Xlsp", True), X("Xlsn", True), H(X("Xedc"), X("Xedp", True)))
+SEC_B = V(X("Xptails", True), X("Xlsp", True), X("Xlsn", True), H(X("Xedc", False), X("Xedp", True)))
 # variant A2: the units alone in the south lane; loads (pl, pr, l2 to lcasc), ncasc (l1, b; x, y over the units), bpc
 # and tree (vbpc, vbn) in the north lane; sink (x, y, vbn) and nmisc (iref, en_*) turned into full-width columns at the
 # units' east end, small cells on their tops; the en_delay trio together at the east end (edc + edn in section B, edp
 # on top of the nmisc column next to it). The lane order is the best of the 96 orders tried for the HPWL below
 # (signal nets x3), at the same length.
-LANES2 = V(X("Xunits", True), H(X("Xloads", True), X("Xncasc", True), X("Xbpc", True), X("Xtree")))
-COLS2 = H(V(X("Xsink", True), H(X("Xinv1"), X("Xinv2"))), V(X("Xnmisc", True), X("Xedp", True)))
-SEC_B2 = V(X("Xptails", True), X("Xlsp", True), X("Xlsn", True), H(X("Xedc"), X("Xedn", True)))
+LANES2 = V(X("Xunits", True), H(X("Xloads", True), X("Xncasc", True), X("Xbpc", True), X("Xtree", False)))
+COLS2 = H(V(X("Xsink", True), H(X("Xinv1", False), X("Xinv2", False))), V(X("Xnmisc", True), X("Xedp", True)))
+SEC_B2 = V(X("Xptails", True), X("Xlsp", True), X("Xlsn", True), H(X("Xedc", False), X("Xedn", True)))
 PLANS = {"A": H(SEC_A, LANES, SEC_B),       # pad cell unchanged (the 8 Dec draft)
          "B": H(LANES, SEC_B),              # section A moved into the pad cell's D1 zone (FLOORPLAN_REJOIN.md)
          "A2": H(SEC_A, LANES2, COLS2, SEC_B2),
          "B2": H(LANES2, COLS2, SEC_B2)}
+
+
+# ---- templates with free orientations (variants auto / autoB): which block goes in which section is fixed by the
+# template, the orientation of every block is chosen by optimise(). Section A: a1 (one column) or a2 (pabs beside nabs).
+def _sec_a(kind):
+    if kind == "a1":
+        return V(X("Xnabs"), X("Xptails2"), X("Xlcasc"), X("Xpabs"))
+    return V(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc"))
+
+
+def _east(kind):
+    """Everything east of section A: the units' lane, the north lane, columns, section B."""
+    if kind == "T1":    # A2: tree in the north lane; sink and nmisc columns
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xtree"))),
+                V(X("Xsink"), X("Xinvs")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), H(X("Xedc"), X("Xedn")))]
+    if kind == "T2":    # sink in the north lane; tree column with edc / edn on top
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"))),
+                V(X("Xtree"), X("Xedc"), X("Xedn")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xinvs"))]
+    if kind == "T3":    # sink in the north lane with edc / edn after it; tree column
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"), V(X("Xedc"), X("Xedn")))),
+                V(X("Xtree"), X("Xinvs")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"))]
+    if kind == "T4":    # tree and sink stacked in one column
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), V(X("Xedc"), X("Xedn")))),
+                V(X("Xtree"), X("Xsink")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xinvs"))]
+    if kind == "T5":    # sink in the north lane, the level shifter in its slack; tree column with edc / edn on top
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"), V(X("Xlsp"), X("Xlsn")))),
+                V(X("Xtree"), X("Xedc"), X("Xedn")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xinvs"))]
+    if kind == "T6":    # sink in the north lane, en_delay / inverters in its slack; tree column with the bias tails
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"),
+                                 V(X("Xedc"), X("Xedn"), X("Xinvs")))),
+                V(X("Xtree"), X("Xptails")), V(X("Xnmisc"), X("Xedp")), V(X("Xlsp"), X("Xlsn"))]
+    if kind == "T7":    # a flat fold-cascode cell (ncasc_d2s_pad) in the north lane, en_delay / bpc / inverters on it
+        return [V(X("Xunits"), H(X("Xloads"), V(X("Xncasc"), H(X("Xedc"), X("Xedn"), V(X("Xbpc"), X("Xinvs")))),
+                                 X("Xtree"))),
+                V(X("Xsink"), X("Xedp")), V(X("Xnmisc")), V(X("Xptails"), X("Xlsp"), X("Xlsn"))]
+    if kind == "T8":    # a flat fold-cascode cell in the north lane, the level shifter on it
+        return [V(X("Xunits"), H(X("Xloads"), V(X("Xncasc"), H(X("Xlsp"), X("Xlsn"))), X("Xtree"))),
+                V(X("Xsink"), X("Xinvs")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xedc"), X("Xedn"), X("Xbpc"))]
+    if kind == "T9":    # a flat fold-cascode cell with bpc on it; all enable logic (shifter, en_delay, inverters) east
+        return [V(X("Xunits"), H(X("Xloads"), V(X("Xncasc"), X("Xbpc")), X("Xtree"))),
+                V(X("Xsink"), X("Xedp")), V(X("Xnmisc"), H(X("Xedn"), X("Xinvs"))),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xedc"))]
+    raise KeyError(kind)
+
+
+TEMPLATES = [(a, e) for e in ("T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9") for a in ("a1", "a2")]
+
+
+def template(a, e, with_a=True):
+    return H(*(([_sec_a(a)] if with_a else []) + _east(e)))
 # slot-side ports at the east end (u = L, mid band) unless l2-slot wants them elsewhere; supplies not counted
 EAST_PORTS = ("vinp", "vinn", "vref", "iref", "en_3v3", "en_3v3_b")
 SUPPLIES = ("vdd", "vss", "vdd3")
@@ -152,12 +234,20 @@ def nets():
     return out
 
 
+def in_pad(variant):
+    """Variants with section A inside the pad cell (D1)."""
+    return variant in ("B", "B2", "autoB")
+
+
 def hpwl(bx, length, variant):
     """Half-perimeter wire length over the block centres and the pins (west pins at u = 0; in variant B* the nets that
     then cross the edge from section A in the pad cell; east ports at u = L, v = 37.5). Supplies excluded."""
     c = {i: ((b.left + b.right) / 2, (b.bottom + b.top) / 2) for i, *_, b in bx}
+    for i, j in ALIAS.items():
+        if i not in c and j in c:
+            c[i] = c[j]
     west = {n: (0.0, WIDTH - p) for n, p in PINS}
-    if variant.startswith("B"):                 # section A sits in the pad cell: its nets enter at the edge
+    if in_pad(variant):                 # section A sits in the pad cell: its nets enter at the edge
         for inst in ("Xnabs", "Xptails2", "Xlcasc", "Xpabs"):
             c[inst] = (-20.0, WIDTH / 2)
     tot, per = 0.0, {}
@@ -184,6 +274,62 @@ def check(bx):
             if gap < GAP - 1e-6:
                 err.append(f"{bx[i][0]} / {bx[j][0]}: gap {gap:.2f} < {GAP}")
     return err
+
+
+SIGNAL = ("a", "b", "l1", "l2", "pl", "pr", "x", "y", "vfb")    # weighted x3 in the score
+
+
+def score(plan, sz, variant):
+    """(score, length, HPWL, boxes, errors). score = L + 0.002 x HPWL with the signal nets x3 (500 um of weighted
+    wiring count as 1 um of strip); a plan that fails check() scores 1e6 per error."""
+    bx = plan.place(sz, U_A, MARGIN)
+    err = check(bx)
+    length = max(b.right for *_, b in bx) + MARGIN
+    tot, per = hpwl(bx, length, variant)
+    w = sum(x * (3 if n in SIGNAL else 1) for n, x in per.items())
+    return (1e6 * len(err) if err else 0) + length + 0.002 * w, length, tot, bx, err
+
+
+def optimise(plan, sz, variant, starts=30, seed=1):
+    """Orientations of the plan's free blocks by coordinate descent (turn one block, keep it if the score drops) from
+    `starts` random starts; the first start has every block as drawn. Leaves the best orientations in ASSIGN."""
+    free = [x.inst for x in plan.leaves() if x.rot is None]
+    rng = random.Random(seed)
+    best = None
+    for s in range(starts):
+        ASSIGN.clear()
+        ASSIGN.update({i: (s > 0 and rng.random() < 0.5) for i in free})
+        cur = score(plan, sz, variant)[0]
+        improved = True
+        while improved:
+            improved = False
+            for i in rng.sample(free, len(free)):
+                ASSIGN[i] = not ASSIGN[i]
+                n = score(plan, sz, variant)[0]
+                if n < cur - 1e-9:
+                    cur, improved = n, True
+                else:
+                    ASSIGN[i] = not ASSIGN[i]
+        if best is None or cur < best[0] - 1e-9:
+            best = (cur, dict(ASSIGN))
+    ASSIGN.clear()
+    ASSIGN.update(best[1])
+    return score(plan, sz, variant)
+
+
+def search(sz, with_a=True):
+    """Every template, orientations optimised; returns [(score, length, hpwl, name, plan, assign)], best first."""
+    out = []
+    variant = "auto" if with_a else "autoB"
+    for a, e in TEMPLATES:
+        if not with_a and a != "a1":
+            continue
+        plan = template(a, e, with_a)
+        sc, length, tot, _, err = optimise(plan, sz, variant)
+        name = f"{e}" + (f"/{a}" if with_a else "")
+        out.append((sc, length, tot, name, plan, dict(ASSIGN), err))
+    out.sort(key=lambda r: r[0])
+    return out
 
 
 # ---- reference: pure rectangle packing (skyline, bottom-left along u), ignoring signal flow --------------------------
@@ -269,7 +415,7 @@ def pack_reference(blocks, sz, tries, seeds=(1, 2, 3, 4)):
 
 
 # ---- render -----------------------------------------------------------------------------------------------------------
-def render(bx, length, png, variant):
+def render(bx, length, png, variant, label=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -278,18 +424,18 @@ def render(bx, length, png, variant):
     # pad cell: pad y 0..350 runs along slot x -350..0 (r270 in the frame, core edge at slot x = 0)
     ax.add_patch(Rectangle((-350, 0), 350, WIDTH, fill=True, fc="#eeeeee", ec="k", lw=1))
     ax.text(-345, WIDTH - 6, "pad cell gf180mcu_IOPadDiff2Single (75 x 350, unchanged outline; "
-            + ("section A moved into D1)" if variant.startswith("B") else "pad part as delivered)"), fontsize=8)
+            + ("section A moved into D1)" if in_pad(variant) else "pad part as delivered)"), fontsize=8)
     for zy0, zy1, lab in ((209.75, 264.25, "D0: pad part (OP/ON drive, class-AB, Miller caps)"),
-                          (311.75, 346.75, "D1: section A (nabs, ptails2, lcasc, pabs)" if variant.startswith("B")
+                          (311.75, 346.75, "D1: section A (nabs, ptails2, lcasc, pabs)" if in_pad(variant)
                            else "D1")):
         ax.add_patch(Rectangle((zy0 - 350, 2.5), zy1 - zy0, 70, fill=False, ec="0.5", ls="--", lw=0.8))
         ax.text(zy0 - 348, 4, lab, fontsize=6, color="0.3")
     ax.add_patch(Rectangle((0, 0), length, WIDTH, fill=False, ec="tab:blue", lw=1.5))
     ax.add_patch(Rectangle((KEEPOUT[0], KEEPOUT[2]), KEEPOUT[1], KEEPOUT[3] - KEEPOUT[2], fc="tab:red", alpha=0.15))
-    if variant.startswith("B"):
+    if in_pad(variant):
         ax.text(-2, WIDTH / 2, "10 crossing nets, positions open:\nen_hvd vfb vabp b l1 l2\npl pr vbpc vbp", fontsize=5,
                 ha="right", va="center", color="tab:red")
-    for net, px in ([] if variant.startswith("B") else PINS):
+    for net, px in ([] if in_pad(variant) else PINS):
         v = WIDTH - px
         ax.plot([-1.6, 2.0], [v, v], color="tab:red", lw=1.5)
         ax.text(-2, v, net, fontsize=5, ha="right", va="center", color="tab:red")
@@ -303,20 +449,41 @@ def render(bx, length, png, variant):
     ax.set_ylim(-3, WIDTH + 3)
     ax.set_aspect("equal")
     ax.set_xlabel("slot x (um); the strip v axis = slot y - 87.355")
-    ax.set_title(f"Re-joined output pad, plan variant {variant}: pad cell 350 + strip {length:.1f} um, 75 um wide")
+    ax.set_title(f"Re-joined output pad, plan variant {label or variant}: pad cell 350 + strip {length:.1f} um, "
+                 "75 um wide")
     plt.savefig(png, dpi=140, bbox_inches="tight")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--variant", default="A", choices=sorted(PLANS))
+    ap.add_argument("--variant", default="A", choices=sorted(PLANS) + ["auto", "autoB"],
+                    help="A / B: first draft; A2 / B2: evening draft; auto / autoB: template search (B: section A in "
+                         "the pad cell)")
+    ap.add_argument("--case", default="", help="label of the outline case (title, render name)")
     ap.add_argument("--ref", help="read the cell GDS files at this git ref (e.g. origin/claude/l1-pmos-arrays)")
     ap.add_argument("--sizes", help='JSON {"<cell>": [width, height]} (um, unrotated) replacing the GDS outlines')
     ap.add_argument("--pack", type=int, default=0, help="also run the pure-packing reference with N restarts")
     ap.add_argument("--png", help="render file (default macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin[_B].png)")
     a = ap.parse_args()
-    sz = Sizes(a.ref, json.load(open(a.sizes)) if a.sizes else None)
-    plan = PLANS[a.variant]
+    over = None
+    if a.sizes:
+        js = json.load(open(a.sizes))
+        over = {k: v for k, v in js.items() if not k.startswith("_")}
+        CELLS.update(js.get("_cells", {}))          # e.g. {"Xncasc": "ncasc_d2s_pad"}
+    sz = Sizes(a.ref, over)
+    ASSIGN.clear()
+    if a.variant.startswith("auto"):
+        res = search(sz, a.variant == "auto")
+        print(f"template search ({a.variant}{', case ' + a.case if a.case else ''}): template, strip length, HPWL, "
+              "checks")
+        for sc, length, tot, name, _, _, err in res:
+            print(f"  {name:6s} L {length:7.1f} um  HPWL {tot:5.0f} um  score {sc:8.1f}  "
+                  + ("pass" if not err else f"{len(err)} errors"))
+        _, _, _, name, plan, asg, _ = res[0]
+        ASSIGN.update(asg)
+        print("best:", name)
+    else:
+        plan = PLANS[a.variant]
     bx = plan.place(sz, U_A, MARGIN)
     err = check(bx)
     length = max(b.right for *_, b in bx) + MARGIN
@@ -342,9 +509,9 @@ def main():
         if ref:
             print("    checks:", "pass" if not check([(n, "", False, b) for n, b in pk]) else check(
                 [(n, "", False, b) for n, b in pk]))
-    png = a.png or os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "render",
-                                "plan_rejoin.png" if a.variant == "A" else f"plan_rejoin_{a.variant}.png")
-    render(bx, length, png, a.variant)
+    tag = ("" if a.variant == "A" else f"_{a.variant}") + (f"_{a.case}" if a.case else "")
+    png = a.png or os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "render", f"plan_rejoin{tag}.png")
+    render(bx, length, png, a.variant, a.variant + (f", outlines {a.case}" if a.case else ""))
     print("render:", os.path.relpath(png, R))
     return 0 if not err else 1
 
