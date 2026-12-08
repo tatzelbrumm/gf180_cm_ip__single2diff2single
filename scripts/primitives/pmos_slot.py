@@ -554,6 +554,90 @@ def tub_row(devices, cell_name="pmos_tub_row"):
 RB_TUBS = [("BA", 20.0, 1.0, 2, False), ("BB", 20.0, 1.0, 2, True)]
 
 
+def pair_tub(cell_name="pmos_rb_tubs", wf=10.0, l=1.0, a=("BA", "BA_g", "BA_d"), b=("BB", "BB_d"), src="bt"):
+    """Task R P7 (owner, 8 Dec): two PMOS of 2 fingers each in ONE n-well whose n+ ring is their common source = bulk
+    (`src`), instead of a well each (tub_row). Both devices: W = 2 * wf, L = l. Device b is a diode (gate = drain).
+    One COMP, fingers in common-centroid order A B B A, vertical gates:
+        strip:  Da | A | S | B | Db | B | S | A | Da
+    Sources (strips 1, 3) go to the ring sides by a Metal2 line across the device; the two Da strips are joined by a
+    Metal2 line above it; A's two outer fingers have their own poly heads above the COMP, joined by a Metal1 bridge;
+    B's two inner fingers share a poly strap below the COMP, which Db's Metal1 joins (diode). Pins: a's gate and
+    drain on the N edge, b's drain on the S edge, `src` on the ring (Metal1).
+    """
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
+    co, cp, ce = R["co"], R["co_pitch"], R["co_enc"]
+    f = fingers(g, 0.0, 0.0, wf, l, 4, "p", "v", implant=False)
+    lu, sx, gx = f["lu"], f["sd_c"], f["gates"]
+    ys1, ys2 = -0.70, -0.30                                   # B strap below the COMP (field poly 0.30 from COMP)
+    yh1, yh2 = wf + 0.30, wf + 0.70                            # A heads above it
+    # B: fingers 1, 2 down to the strap, the strap, contacts, Metal1; Db's strip joins it (diode)
+    for i in (1, 2):
+        g.box("poly", gx[i][0], ys1, gx[i][1], -R["endcap"])
+    g.box("poly", gx[1][0], ys1, gx[2][1], ys2)
+    xs_c = positions(gx[1][0], gx[2][1], co, cp, ce)
+    for xx in xs_c:
+        g.box("contact", xx, (ys1 + ys2) / 2 - co / 2, xx + co, (ys1 + ys2) / 2 + co / 2)
+    g.box("m1", xs_c[0] - 0.06, ys1, xs_c[-1] + co + 0.06, ys2)
+    g.box("m1", sx[2] - 0.19, ys1, sx[2] + 0.19, 0.0)
+    # A: fingers 0, 3 up to their heads, a contact on each, a Metal1 bridge
+    hx = []
+    for i in (0, 3):
+        g.box("poly", gx[i][0], wf + R["endcap"], gx[i][1], yh2)
+        cx = snap((gx[i][0] + gx[i][1]) / 2 - co / 2)
+        g.box("contact", cx, (yh1 + yh2) / 2 - co / 2, cx + co, (yh1 + yh2) / 2 + co / 2)
+        hx.append(cx)
+    g.box("m1", hx[0] - 0.07, yh1, hx[1] + co + 0.07, yh2)
+    # ring (= src), implant
+    rin = (-rg, ys1 - 0.30, round(lu + rg, 3), yh2 + 0.30)
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    y_n = round(ring[3] + ne + 0.85 - 0.14, 3)
+    y_s = round(ring[1] - ne - 0.85 + 0.14, 3)
+    # sources: Metal2 across at mid height, Via1 on strips 1, 3 and on both ring sides
+    ym = round(wf / 2, 3)
+    xl_r, xr_r = round(rin[0] - rw / 2, 3), round(rin[2] + rw / 2, 3)
+    for xx in (sx[1], sx[3]):
+        g.via_at(xx, ym, m1=False, m2=False)
+    for xx in (xl_r, xr_r):
+        g.via_at(xx, ym, m1=True, m2=False)
+    g.box("m2", xl_r - 0.19, ym - 0.19, xr_r + 0.19, ym + 0.19)
+    # Da: the two outer strips joined above the source line; a's drain pin up from strip 0
+    yd = round(wf - 2.0, 3)
+    for xx in (sx[0], sx[4]):
+        g.via_at(xx, yd, m1=False, m2=False)
+    g.box("m2", sx[0] - 0.19, yd - 0.19, sx[4] + 0.19, yd + 0.19)
+    g.box("m2", sx[0] - 0.19, yd - 0.19, sx[0] + 0.19, y_n)
+    # a's gate pin from the bridge (over Db's strip)
+    yg = round((yh1 + yh2) / 2, 3)
+    g.via_at(sx[2], yg, m1=False, m2=False)
+    g.box("m2", sx[2] - 0.19, yg - 0.19, sx[2] + 0.19, y_n)
+    # b's drain pin down from Db's strip
+    yb = 2.0
+    g.via_at(sx[2], yb, m1=False, m2=False)
+    g.box("m2", sx[2] - 0.19, y_s, sx[2] + 0.19, yb + 0.19)
+    pins = []
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    pin("m2", a[2], sx[0], y_n - 0.2)
+    pin("m2", a[1], sx[2], y_n - 0.2)
+    pin("m2", b[1], sx[2], y_s + 0.2)
+    pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
+    devs = [(a[0], a[2], a[1], src, src, 2 * wf, l, 2), (b[0], b[1], b[1], src, src, 2 * wf, l, 2)]
+    ports = [a[1], a[2], b[1], src]
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="pair_tub", order="A B B A",
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
 def switch_row(devices, bulk="vdd", gap=1.20, cell_name="pmos_switch_row"):
     """Single-finger PMOS switches in one n-well (bulk) with a closed n+ ring, each with its own gate.
 

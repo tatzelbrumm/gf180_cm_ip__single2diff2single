@@ -148,8 +148,10 @@ PRIMITIVES = {
                            cell_name="pmos_vcm_tail"),
                       ("bt", "vbp")),
     # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
-    "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
-                     ("BA_g", "BB_d")),
+    # task R P7 (owner, 8 Dec): BA and BB in ONE n-well on bt (both have source = bulk = bt on the vcm_rb sheet),
+    # fingers A B B A (common centroid) on one COMP; was tub_row, a well each. The ports BA_s and BB_s are one node
+    # now and become one port, bt.
+    "pmos_rb_tubs": (pmos_slot.pair_tub, dict(cell_name="pmos_rb_tubs"), ("BA_d", "BB_d")),
     # s16_bg, bg_core_pd (repartition 2026-12-03; the hold is lifted): core mirror PA, PB only, 24/4/4 each as 6 um
     # fingers, gate vpg_bg; rot_mirror, 2 columns x 2 rows, cross-coupled. The legs PB0..2 / PBV moved to
     # pmos_dist_bg_mirror; pmos_bg_leg_cascodes (PBC0..2) retired (-> pmos_dist_bg_cascodes); pmos_bg_startup dropped
