@@ -1445,3 +1445,14 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Negative tests: 7 PASS. pnp8's negative test is not yet effective: netgen still matches after the marker deletion,
   while KLayout catches it. The session says so and is replacing it with a device change.
 - Merged as c49b2ca7.
+
+## l1-logic-macros 2117c819: s16_ls5 repacked, task R logic P1 (accepted 8 Dec 17:50 UTC)
+
+- Rerun from a clean detached worktree, sheets at fd5d2c48:
+  `p3prims.py fetch`, then `p3block.py <sheets> s16_ls5 all`: "KLayout DRC 0; LVS match; negative fails as
+  expected; Magic DRC 0; netgen match; 18.9 x 17.0 um". lu_check: LU.3 / LU.4 at most 3.12 um, LU.7 at least 18.8 %.
+- Rebuilt GDS against the pushed one: XOR 0.
+- Abutment, `s16_ls5_abut.py`: r0/r0, r0/MY, MY/r0, r0 under MX, KLayout DRC 0 each.
+- 632.1 -> 321.3 um2 per instance (-49 %), eight instances. Cell name, ports and the glue cells inside are unchanged.
+  s16_ctrl still carries the old outline; l2-slot re-places it.
+- Merged as 6f7a8d4a.
