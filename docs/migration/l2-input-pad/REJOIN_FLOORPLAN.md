@@ -4,6 +4,9 @@ Brief: `docs/launch/L2_REJOIN_STRETTO_TASK.md` (migration `e269f33a`). Proposal 
 the coordinator confirms the l1 state (l1 reports due 9 Dec 10:00 UTC). No simulation this round. Numbers: [V] measured
 from the files named; [I] estimate.
 
+**Final plan: section 8** (owner's decisions, 8 Dec 17:20 UTC: two cells per pad, pad cell unchanged, the confirmed l1
+changes only). Sections 1 to 7 are the proposal and the cases that led to it.
+
 **Primitive outlines are today's** (`migration` after `e269f33a`; `macros/nmos_primitives`, `macros/l1_pmos_primitives`,
 `macros/passives`, this macro's `layout/klayout/prims` and the builder's pre-assembled cells). The step-1 reports may
 change them. The floorplan is redone from the reported outlines on 9 Dec, before step 3.
@@ -212,3 +215,63 @@ Moving PD south gives a north row of about 166 um. **L about 175 .. 185 um** wit
   - pad cell DRC / LVS / contact check / PDK-cell XOR again.
 - **My answer: yes, I want P4**, if the owner allows the pad cell's content to change (or chooses one cell). It is
   the largest single saving for this pad. Otherwise the base case stands.
+
+## 8. Final plan (owner, 8 Dec 17:20 UTC; brief section "Decisions", `2ee0ed12`)
+
+Owner: "pad layouts plus strips in the slot. Assume that all other slot content will get moved out of the way as
+necessary. Go."
+- Pad cell unchanged: no `deg_r6_ab` / 6-unit array, so P4 is out.
+- The strip cell `s2d_slot` is 75 um wide at slot x = 0, band y 257.35 .. 332.35, as long as necessary.
+- The slot makes room.
+
+### Cells, with the confirmed l1 changes only
+
+| Block | Cell | Outline for the plan (um) | Change | Status |
+| --- | --- | --- | --- | --- |
+| M12 | `s2d_m12` (2-unit array + `deg_r2_ab`) | 24.14 x 120.78, rotated | none (`deg_r2_ab` P1 / P5 inside the array's channel, outline unchanged) | today |
+| SNK + TR | `nsink_s2d_pad` + `nmirror_tree_s2d_pad`, abutted, one shared end dummy | about 55.2 + 23.9 [I] (today 62.18 + 30.50) | NMOS proposal 5, on request (asked of l1-nmos-arrays) | to confirm |
+| CAS | `s2d_cas` (`ncasc_s2d_pad` + bus extensions) | 30.96 x 14.44 (26.96 + 4 um extensions) | NMOS proposal 1, narrow end dummies (confirmed) | builder value |
+| EN | `nen_s2d_pad` ringless | 28.95 x 13.65 | NMOS proposal 4, on request; the block supplies the tap | builder value |
+| SW | `nsw_s2d_pad` ringless | 26.73 x 12.15 | NMOS proposal 4, on request | builder value |
+| CL | `capl_pair` | 23.76 x 13.06 | passives P1, bottom tap strip (confirmed) | [V] prototype |
+| TL | `pmos_s2d_bias_tails` | 22.72 x 22.52 | PMOS P5 (confirmed) | [V] trial build |
+| LD | `s2d_ld` (`pmos_s2d_loads` + stub) | 44.02 x 25.62 | P3 not this round; P9 shared ring side with LC / PD | today |
+| LC, PD | `pmos_s2d_load_cascodes`, `pmos_s2d_pd_switches` | 15.38 x 15.62, 17.38 x 8.60 | P4 not this round; P9 east sides open | today |
+| IP | `pmos_s2d_ip` | 55.22 x 5.94, horizontal | P6 not this round | today |
+
+### Placement (strip coordinates; [I] until the cells are built)
+
+| Row | Blocks, west -> east | x (um) | y (um) |
+| --- | --- | --- | --- |
+| rail | vss, M1 + M2, 3.5 um | 0 .. L | 0 .. 3.5 |
+| south (NMOS) | SNK, TR abutted on SNK's east end | 1.0 .. 56.2, 56.2 .. 80.1 | 3.5 .. 39.3, 3.5 .. 26.1 |
+| | CAS under EN | 81.6 .. 112.6 | 3.5 .. 17.9 / 18.4 .. 32.1 |
+| | SW under CL | 114.1 .. 140.8 | 3.5 .. 15.7 / 16.2 .. 29.3 |
+| | IP, horizontal across the two columns above | 85.6 .. 140.8 | 33.6 .. 39.5 |
+| | TL | 142.3 .. 165.0 | 3.5 .. 26.0 |
+| channel | vref, vcm, vbp, outn return, x / y to CAS | 0 .. L | 39.6 .. 42.3 |
+| north (PMOS) | M12, rotated (outp gate at the west end) | 1.0 .. 121.8 | 44.0 .. 68.1 |
+| | LC under PD (east sides open, P9) | 123.3 .. 140.7 | 42.5 .. 58.1 / 59.6 .. 68.2 |
+| | LD, its west ring side shared with LC / PD (P9, -2.38 um) | 138.3 .. 182.3 | 44.0 .. 69.6 |
+| rail | vdd, M1 + M2, 3.5 um; entry and pins at x = L | 0 .. L | 71.5 .. 75 |
+
+- **Length.** The north row ends at 182.3 um: M12 (121 um, a matched pair) is the limit. The south row ends at 165 um.
+  - L = 183 um dense.
+  - **L = 190 um** with routing over the cells in Metal3 (if l2-slot allows Metal3 inside the strip).
+  - **About 200 um** with Metal1 / Metal2 only, as today's router; there the routing reserve goes into wider gaps between
+    the columns.
+- **Area:** 190 x 75 = 14250 um2 (today `s2d_slot` 14896 um2, -4 %); 200 x 75 = 15000 um2.
+- **The pad cell plus the strip form one rectangle 75 x (350 + 190 .. 200) um.**
+- **Crossings:** section 4 unchanged. West crossings at strip y 25.0 / 30.0 / 35.2 / 38.03 / 45.0 / 50.0 / 55.0, set by
+  the pad pins. The slot-side pins are proposed at the east end. Length and pins are to be agreed with l2-slot.
+- **vdd_5v0:** section 5 unchanged. Strip entry -> loads about 0.3 Ohm, so the slot-level path must reach 6x.
+
+### Requests sent (8 Dec)
+
+- **l1-nmos-arrays** (proposals 4 and 5, "when an l2 session asks"):
+  - ringless `nsw_s2d_pad`, `nen_s2d_pad`;
+  - `nmirror_tree_s2d_pad` abutting `nsink_s2d_pad` on the sink's east end, sharing one end dummy;
+  - exact widths and the tap the block must supply.
+- **l1-pmos-arrays (P9):** open sides are `pmos_s2d_load_cascodes` east, `pmos_s2d_pd_switches` east and
+  `pmos_s2d_loads` west, all n-wells on `vdd`.
+- **l2-slot:** the strip length and the east-end pins.
