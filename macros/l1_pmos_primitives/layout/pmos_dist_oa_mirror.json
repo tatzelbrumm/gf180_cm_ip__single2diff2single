@@ -63,11 +63,11 @@
  "bbox": [
   0.0,
   0.0,
-  90.6,
+  89.16,
   25.46
  ],
  "size": [
-  90.6,
+  89.16,
   25.46
  ],
  "pins": [
@@ -423,6 +423,9 @@
   0.85,
   17.4,
   25.32
+ ],
+ "shared": [
+  "E"
  ],
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

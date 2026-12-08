@@ -40,14 +40,15 @@
    "PB2"
   ]
  ],
+ "outline_fix": {},
  "bbox": [
   0.0,
   0.0,
-  42.56,
+  41.12,
   26.08
  ],
  "size": [
-  42.56,
+  41.12,
   26.08
  ],
  "pins": [
@@ -200,6 +201,9 @@
   0.85,
   28.26,
   25.94
+ ],
+ "shared": [
+  "E"
  ],
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

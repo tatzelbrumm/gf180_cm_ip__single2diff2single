@@ -78,21 +78,28 @@ PRIMITIVES = {
     # bias_dist_pd: OA legs PO0..2, 80/4/20 each, 15 columns x 2 rows, point-symmetric
     "pmos_dist_oa_mirror": (functools.partial(pmos_slot.rot_mirror, [("PO0", "co0", 20), ("PO1", "co1", 20),
                                                                      ("PO2", "co2", 20)]),
-                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, open_=("W",),
-                                 cell_name="pmos_dist_oa_mirror"),
+                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, open_=("W",), shared=("E",),
+                                 cell_name="pmos_dist_oa_mirror"),   # task R P9 (l2-slot, 8 Dec): E shared, keeps contacts
                             ("co0", "vpg_oa")),
     # bias_dist_pd: cascodes POC0..2 only (gate_stack, 3 rows on 5 common vertical gate fingers); P8C, P0C, P2C are
     # single transistors (l2-slot). Was device_row, then rot_row, then gate_stack with P8C.
-    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_stack, dict(cell_name="pmos_oa_cascodes"), ("d0", "d1")),
+    # task R P9 (l2-slot, 8 Dec): W and E ring sides shared (two rows, as the mirrors'); pins on N / S (sources co0..2
+    # and the gate N, next to the OA mirror's co pins; drains S); the W side drops its contacts, the E side keeps them
+    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_stack, dict(cell_name="pmos_oa_cascodes", ns_pins=True, src_edge="N",
+                                                           ring_rows_lr=2, shared=("W", "E")), ("d0", "d1")),
     # bias_dist_pd: BG legs PB0..2 and PBV (decision 1 a, "move the legs"), 24/4/4 each as 6 um fingers, 4 x 2
     "pmos_dist_bg_mirror": (functools.partial(pmos_slot.rot_mirror, [("PB0", "cb0", 4), ("PB1", "cb1", 4),
                                                                      ("PB2", "cb2", 4), ("PBV", "cbv", 4)]),
-                            dict(w=6.0, gate="vpg_bg", ncols=4, gap=1.60, ring_rows=2, cell_name="pmos_dist_bg_mirror"),
+                            dict(w=6.0, gate="vpg_bg", ncols=4, gap=1.60, ring_rows=2, shared=("E",),
+                                 cell_name="pmos_dist_bg_mirror"),   # task R P9: E shared (placed R180), keeps contacts
                             ("cb0", "vpg_bg")),
     # bias_dist_pd: the BG legs' cascodes PBC0..2 on vpcl (12/1/2, 6 um fingers), rows on 2 common gate fingers
     "pmos_dist_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
         ("PBC0", 6.0, "cb0", "d0"), ("PBC1", 6.0, "cb1", "d1"), ("PBC2", 6.0, "cb2", "d2")]),
-        dict(nf=2, l=1.0, gate="vpcl", cell_name="pmos_dist_bg_cascodes"), ("d0", "vpcl")),
+        # task R P9: W and E shared (two-row sides), both without contacts (the partners keep theirs: the OA
+        # cascodes' E side, the BG mirror's E side, which faces west at R180); sources cb0..2 S, drains and gate N
+        dict(nf=2, l=1.0, gate="vpcl", ns_pins=True, src_edge="S", ring_rows_lr=2, shared=("W", "E"),
+             nocontact=("E",), cell_name="pmos_dist_bg_cascodes"), ("d0", "vpcl")),
     # RETIRED (coordinator, 2026-12-03): PBCV is a single transistor of l2-slot (l2s_p_w12l1nf2); kept buildable.
     # bias_dist_pd: PBCV (12/1/2) alone, gate vpc_bg (no gate shared with PBC0..2)
     "pmos_dist_bgv_cascode": (functools.partial(pmos_slot.gate_stack, [("PBCV", 6.0, "cbv", "ivcm")]),
@@ -204,7 +211,7 @@ PRIMITIVES = {
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
-def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0):
+def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0, nocontact=()):
     """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
     outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
     NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
@@ -216,7 +223,9 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0):
       the n-well run to that edge, for a neighbour that continues them): the outline edge is exactly there.
     - shared = ("N", "S", "W", "E" ...), option P9: on these sides the outline runs through the middle of the n+ ring
       side, so that a neighbour on the same well potential overlaps it (one ring segment, merged n-wells). The n-well
-      then reaches past the outline by half the ring width plus 0.16 um."""
+      then reaches past the outline by half the ring width plus 0.16 um.
+    - nocontact: shared N / E sides that drop their contacts as well (the S / W ones always do): for two cells whose
+      facing sides are both N or both E in their own frames (one of them placed rotated, bias_dist_pd's BG mirror)."""
     import klayout.db as kdb
     # one flat cell: Magic extracts each cell on its own, and a subcell without its own Dualgate (the tubs, the
     # halves) came out as pfet_03v3 there; KLayout's deep extraction saw the parent's Dualgate
@@ -259,7 +268,7 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0):
                 side_box = kdb.Box(tb.left, o.bottom, tb.right, o.top)
             # Dualgate past the outline: half the ring plus DV.6 (0.24) around its COMP
             dg_ext[sd] = round(rwid * ly.dbu / 2 + 0.24, 3)
-            if sd in "SW":
+            if sd in "SW" or sd in nocontact:
                 # of two cells sharing a ring side, only the one with the side on its N / E keeps the contacts there
                 # (their contact grids would not coincide); this cell's S / W side keeps COMP and Metal1 only
                 cl = ly.layer(33, 0)
@@ -331,8 +340,9 @@ def build(name):
     kw = dict(kw)
     shared = kw.pop("shared", ())                 # task R P9: ring sides shared with a neighbour (outline option)
     pad_ns = kw.pop("pad_ns", 0.0)
+    nocontact = kw.pop("nocontact", ())
     ly, top, info, ports = gen(**kw)
-    finalize(ly, top, info, shared=shared, pad_ns=pad_ns)
+    finalize(ly, top, info, shared=shared, pad_ns=pad_ns, nocontact=nocontact)
     cell = info["cell"]
     lay = os.path.join(OUT, "layout")
     net = os.path.join(OUT, "netlist", "schematic")

@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:53
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:15
 
 .SUBCKT pmos_dist_bg_cascodes cb0 cb1 cb2 d0 d1 d2 vdd vpcl
 M$1 d2 d0 cb2 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U

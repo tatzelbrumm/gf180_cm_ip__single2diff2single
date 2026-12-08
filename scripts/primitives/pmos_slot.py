@@ -724,7 +724,8 @@ def switch_row(devices, bulk="vdd", gap=1.20, cell_name="pmos_switch_row"):
     return ly, top, info, ports
 
 
-def gate_stack(rows, nf=2, l=1.0, gate="vpc", bulk="vdd", gap=0.90, cell_name="pmos_gate_stack"):
+def gate_stack(rows, nf=2, l=1.0, gate="vpc", bulk="vdd", gap=None, cell_name="pmos_gate_stack", ns_pins=False,
+               src_edge="S", tracks=None, gate_x=None, ring_rows_lr=None):
     """PMOS devices that share one gate net, stacked along their width on common gate fingers (owner, 2026-12-02):
     every gate finger is one poly line through all rows (gates connected by abutment, no metal between them), one
     poly strap with contacts above the top row joins them to the gate net.
@@ -734,11 +735,26 @@ def gate_stack(rows, nf=2, l=1.0, gate="vpc", bulk="vdd", gap=0.90, cell_name="p
     drains on the east edge (Via1 on the drain strip, Metal2 up into the gap above the row and right, never over a
     channel); the gate on the north edge. A source on the bulk net is tied to the n+ ring instead. Two rows with the
     same drain net (adjacent rows) are joined outside the ring by Metal2. One n-well with a closed n+ ring (bulk).
+
+    ns_pins (task R P9 for bias_dist_pd, l2-slot request 8 Dec): every pin on the N or S edge, so that the W and E ring
+    sides can be shared with neighbours. Each row gets a Metal1 bar below it and one above it (row gap 1.45 um: two
+    bars, 0.23 um Metal1 spacing); with src_edge "S" the sources use the lower bar and the drains the upper one, with
+    "N" the other way round. Row k has one vertical Metal2 track (x: `tracks`, strip indices, default the odd strips
+    when there are enough, else strips 0, 1, 2 ...): from its lower bar down to the S edge and from its upper bar up to
+    the N edge; the two pieces do not overlap, so one x serves both nets of the row. The tracks run over S / D strips,
+    not over channels. The gate leaves on the N edge from the strap at `gate_x` (default strip 0 when it is free,
+    else the centre of finger 0, i.e. above the rows only). ring_rows_lr: contact rows of the ring's W / E sides
+    (2 to match a neighbour with a two-row ring, whose side it shares).
     """
     ly = new_layout()
     top = ly.create_cell(cell_name)
     g = Geo(ly, top)
     ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
+    if gap is None:
+        gap = 1.45 if ns_pins else 0.90
+    if ns_pins:
+        assert all(sn != bulk for (_, _, sn, _) in rows), "ns_pins: no source on the bulk net"
+        assert len({r[3] for r in rows}) == len(rows), "ns_pins: one drain net per row"
     ys, y = [], 0.0
     for (name, wf, sn, dn) in rows:
         ys.append(round(y, 3))
@@ -759,10 +775,21 @@ def gate_stack(rows, nf=2, l=1.0, gate="vpc", bulk="vdd", gap=0.90, cell_name="p
         g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
     xg = round(f0["sd_c"][0], 3)
     g.box("m1", xg - 0.19, st1, xs_c[-1] + R["co"] + 0.06, st2)
+    xtr = []
+    if ns_pins:
+        ns_ = len(f0["sd_c"])
+        if tracks is None:
+            tracks = [2 * k + 1 for k in range(len(rows))] if ns_ >= 2 * len(rows) else list(range(len(rows)))
+        assert len(tracks) == len(rows) and max(tracks) < ns_, tracks
+        xtr = [round(f0["sd_c"][t], 3) for t in tracks]
+        if gate_x is None:
+            gate_x = xg if 0 not in tracks else round(sum(f0["gates"][0]) / 2, 3)
+        xg = round(gate_x, 3)
     g.via_at(xg, (st1 + st2) / 2, m1=False, m2=False)
     x_w = round(rin[0] - rw - ne - 0.85 + 0.14, 3)            # pin ends: 0.14 um inside the outline (well + 0.85)
     x_e = round(rin[2] + rw + ne + 0.85 - 0.14, 3)
     y_n = round(rin[3] + rw + ne + 0.85 - 0.14, 3)
+    y_s = round(rin[1] - rw - ne - 0.85 + 0.14, 3)
     g.box("m2", xg - 0.19, (st1 + st2) / 2 - 0.19, xg + 0.19, y_n)
     pins, devs, d_exits = [], [], {}
 
@@ -772,6 +799,27 @@ def gate_stack(rows, nf=2, l=1.0, gate="vpc", bulk="vdd", gap=0.90, cell_name="p
 
     for k, (name, wf, sn, dn) in enumerate(rows):
         f, yb = fs[k], ys[k]
+        if ns_pins:                                                           # bars below / above, one track
+            xa = min(f["sd_c"][0], min(xtr)) - 0.19
+            xb = max(f["sd_c"][-1], max(xtr)) + 0.19
+            lo, hi = (("s", sn), ("d", dn)) if src_edge == "S" else (("d", dn), ("s", sn))
+            yt = yb + wf
+            for (kd_, net_), below in ((lo, True), (hi, False)):
+                cols = [c for c, kd in zip(f["sd_c"], f["kind"]) if kd == kd_]
+                ya, yz = (yb - 0.61, yb - 0.23) if below else (yt + 0.23, yt + 0.61)
+                for c in cols:
+                    g.box("m1", c - 0.19, ya if below else yt, c + 0.19, yb if below else yz)
+                g.box("m1", xa, ya, xb, yz)
+                ym = round((ya + yz) / 2, 3)
+                g.via_at(xtr[k], ym, m1=False, m2=False)
+                if below:
+                    g.box("m2", xtr[k] - 0.19, y_s, xtr[k] + 0.19, ym + 0.19)
+                    pin("m2", net_, xtr[k], y_s + 0.2)
+                else:
+                    g.box("m2", xtr[k] - 0.19, ym - 0.19, xtr[k] + 0.19, y_n)
+                    pin("m2", net_, xtr[k], y_n - 0.2)
+            devs.append((name, dn, gate, sn, bulk, wf * nf, l, nf))
+            continue
         sc = [c for c, kd in zip(f["sd_c"], f["kind"]) if kd == "s"]
         dc = [c for c, kd in zip(f["sd_c"], f["kind"]) if kd == "d"]
         # sources
@@ -818,12 +866,20 @@ def gate_stack(rows, nf=2, l=1.0, gate="vpc", bulk="vdd", gap=0.90, cell_name="p
         pin("m2", dn, x_e - 0.2, yl[0])
     pin("m2", gate, xg, y_n - 0.2)
     g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
-    ring = tap_ring(g, *rin, "p")
+    ring = tap_ring(g, *rin, "p", rows_lr=ring_rows_lr)
     pin("m1", bulk, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
-    ports = list(dict.fromkeys(p["name"] for p in pins))
+    if ns_pins:                                   # the port order of the side-pin mode: sources, drains, gate, bulk
+        ports = list(dict.fromkeys([r[2] for r in rows] + [r[3] for r in rows] + [gate, bulk]))
+    else:
+        ports = list(dict.fromkeys(p["name"] for p in pins))
     bb = top.dbbox()
     y_det = ys[-2] - 1.0 if len(ys) > 1 else bb.bottom                  # zoom: the top two rows and the strap
-    info = dict(cell=cell_name, kind="gate_stack", rows_spec=rows, nf=nf, l=l,
+    extra = {}
+    if ns_pins:
+        extra = dict(ns_pins=True, src_edge=src_edge, tracks=list(tracks), gate_x=xg, gap=gap)
+    if ring_rows_lr:
+        extra["ring_rows_lr"] = ring_rows_lr
+    info = dict(cell=cell_name, kind="gate_stack", rows_spec=rows, nf=nf, l=l, **extra,
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
                 detail=[round(bb.left, 3), round(y_det, 3), round(bb.right, 3), round(bb.top, 3)])
