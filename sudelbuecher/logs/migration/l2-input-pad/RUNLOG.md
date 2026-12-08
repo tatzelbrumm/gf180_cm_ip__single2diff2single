@@ -332,3 +332,15 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   pmos_arrays.unit_array) may change without detailed notice. Not acted on now. BEFORE ANY RE-LAYOUT (e.g. TODO item
   1, the vdd widening): ask the l1 layout sessions (PMOS: l1-pmos-arrays; NMOS, passives likewise) for the current
   state of their primitives first.
+
+## 2026-12-08 16:55 UTC -: task R (re-join, stretto), step 2 floorplan (coordinator; brief L2_REJOIN_STRETTO_TASK.md e269f33a)
+
+- Merged migration e269f33a. Floorplan proposal from today's outlines: docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md
+  (63f5d48a). Cells sum 10052 um2; strip 210 x 75 um (dense 203; stretto 175 .. 190 [I]); two rows (PMOS north under
+  vdd, NMOS south over vss), M12 rotated along the north row, loads at the east supply entry; west crossings fixed by
+  the pad pins (strip y 25 .. 55); slot-side pins proposed at the east end.
+- vdd_5v0: 3.5 um M1+M2 rail, entry -> loads about 0.3 Ohm (today about 62 Ohm); slot level l2-slot's. Linear scaling
+  of the task V what-ifs: 4x in both parts +4.3 .. +29.1 mV (0.9 mV margin at S08), 6x -1.2 .. +22.7: aim 6x.
+- Reported to the coordinator; three interface questions to l2-slot (pins edge, Metal3 in the strip, art over the band).
+  Next: redo the floorplan from the l1 step-1 reports (9 Dec 10:00), due 9 Dec 20:00. No layout commits before the
+  coordinator fixes the l1 state.
