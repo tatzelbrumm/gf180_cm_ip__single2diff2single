@@ -1509,3 +1509,41 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   - nfold F nf 4 -> 1;
   - dummy widths, where a sheet carries the dummies.
 - Merged as 0ef1b7aa.
+
+## l1-pmos-arrays 58d7c86c and 2cb13549: task R P9 (accepted 8 Dec 18:05 UTC)
+
+- 58d7c86c: P9 `shared=` option in the generator.
+  - Rerun at 58d7c86c: full `pmos_build.py`, exit 0. All 33 cells "DRC clean; LVS match; negative LVS test
+    fails as expected".
+  - XOR 0 against the committed GDS for all 33: the option changes no existing cell.
+- 2cb13549: P9 applied for l2-input-pad.
+
+  | Cell | Before (um) | After (um) | Shared side |
+  | --- | --- | --- | --- |
+  | pmos_s2d_load_cascodes | 15.38 x 15.62 | 14.19 x 15.62 | E |
+  | pmos_s2d_pd_switches | 17.38 x 8.60 | 16.19 x 9.00 | E |
+  | pmos_s2d_loads | 44.02 x 24.12 | 42.83 x 24.12 | W |
+
+  - pmos_s2d_pd_switches is 0.40 um taller: pad_ns fixes the M2.2a flaw at its N/S edges.
+  - Rerun of the three cells: KLayout DRC/LVS, negative test, Magic DRC, netgen all pass; XOR 0.
+- Latent flaw, not fixed: the other switch_row cells (pmos_d2s_switches, pmos_slot_switches, pmos_slot_misc,
+  d2s_psw_pad, d2s_pbpc) need 0.20 um to an N/S neighbour. l2-slot and l2-output-pad are told.
+- Merged as 0606d060.
+
+## l2-output-pad 0a6e1678: task R output strip d2s_slot, 240 x 75 um (accepted 8 Dec 18:15 UTC)
+
+- Rerun from a clean detached worktree: `bash scripts/l2_output_pad/check_strip.sh` (build and check), exit 0.
+  - Build: 20 instances, every net routed after rip-up.
+  - Rebuilt GDS against the pushed one: XOR 0. Outline (0,0;240,75).
+- KLayout DRC: only the die-coverage rules M1.4 / M2.4 / M4.4 / M5.4 / MT.3, one each. Antenna: none.
+- Magic DRC: 11 "MV Diffusion contact width (CO.1 + 2 CO.6)". This is the known class at the corners of the
+  unchanged l1 cell pmos_d2s_loads; KLayout is clean there. The accepted split layout had 15.
+- LVS, all three "Circuits match uniquely":
+  - structural, strip against itself;
+  - strip against the design netlist d2s_slot;
+  - pad part (unchanged) plus strip against d2s_sys.
+- Negative test: a Metal2 bar shorting vinp / vinn gives MISMATCH.
+- Latch-up: LU.3 12.78 um, LU.4 9.53 um; LU.7 NMOS 6.5 %, PMOS 5.5 %.
+- Cells: P8b units, P5 tails, passives P1, NMOS ncasc_d2s_pad with narrow dummies (in BACKANNOTATION.md).
+- Not yet in slot_16: l2-slot places it.
+- Merged as 69782342.
