@@ -135,6 +135,12 @@ effect on the CM error (task V); the vss rail mirrors the vdd rail for symmetry.
 
 ## 6. Questions before step 3
 
+Coordinator's answers, 8 Dec 17:00 UTC:
+- the art (`papst_text`) is (232.0, 187.7) .. (687.25, 225.05) um in `slot_16`, outside the band, so its Metal4 / Metal5
+  restriction does not apply to the strip (question 3);
+- vdd_5v0: aim at 6x (l2-slot told the same);
+- pins and Metal3 inside the strip: l2-slot decides in its floorplan (questions 1, 2).
+
 1. **Pins:** the east end (proposal) or the south edge for the slot-side nets? (l2-slot)
 2. **Metal3 inside the strip** for rails and the channel? Today Metal3 was kept out of the `s2d_slot` box (l2-slot's
    routing). In the band nothing else of the slot lies. (l2-slot, coordinator)
