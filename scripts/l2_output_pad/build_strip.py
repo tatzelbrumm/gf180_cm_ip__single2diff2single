@@ -205,6 +205,74 @@ class StripBuild(S.SlotBuild):
             n += 1
         return n
 
+    def supplies_direct(self):
+        """(copy of SlotBuild.supplies_direct with two fixes, see below) Each supply ring to the stripes of its net that cross it: a Via1 + Via2 stack on the ring's centre line
+        inside the stripe (0.3 um from its edges), where no other metal of Metal2 comes within 0.29 um of the 0.38 um
+        Metal2 pad; up to 2 stacks per ring and stripe, at most 6 per ring. Rings no stripe reaches are routed
+        (build_pad.supplies_routed)."""
+        m2 = db.Region(self.top.begin_shapes_rec(self.li["m2"])).merged()
+        for _n, _t in self.terms.items():
+            for _l, _r in _t:
+                if _l == "m2" and _n not in B.SUPPLIES:
+                    m2 += _r
+        m2.merge()
+        m3 = db.Region(self.top.begin_shapes_rec(self.ly.layer(42, 0))).merged()
+        failed, n_ok, n_via = [], 0, 0
+        for net in B.SUPPLIES:
+            for pr in self.supply_rings(net):
+                k = 0
+                for snet, y0, y1 in S.STRIPES:
+                    if snet != net or k >= 6:
+                        continue
+                    win = pr & db.Region(db.Box(um(0), um(y0 + 0.3), um(S.BOX[0]), um(y1 - 0.3)))
+                    # no slivers (a ring side touching the window by a few nm joined two sides into one U-shaped
+                    # piece, whose bounding box was then taken for one wide side)
+                    win = win.sized(-um(0.13)).sized(um(0.13))
+                    for piece in win.each():
+                        bb = piece.bbox()
+                        if bb.width() < um(0.26) or bb.height() < um(0.26):
+                            continue
+                        done = 0
+                        cands = []
+                        if bb.width() <= bb.height():       # vertical ring side: centre x, along y
+                            xc = (bb.left + bb.right) // 2 // 5 * 5
+                            cands = [(xc, (bb.bottom + bb.top) // 2 // 5 * 5)]
+                        else:                               # horizontal ring side inside the stripe: along x
+                            yc = (bb.bottom + bb.top) // 2 // 5 * 5
+                            cands = [(xx // 5 * 5, yc) for xx in range(bb.left + um(0.3), bb.right - um(0.3), um(0.7))]
+                        for xx, yy in cands:
+                            if done >= 2:
+                                break
+                            pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))
+                            if not (db.Region(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+                                    - pr).is_empty():
+                                continue                    # the cut must sit on the ring's own Metal1
+                            if not (m2 & db.Region(pad.enlarged(um(0.29), um(0.29)))).is_empty():
+                                continue
+                            if not (db.Region(pad.enlarged(um(0.01), um(0.01))) - m3).is_empty():
+                                continue
+                            cut = db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13))
+                            self.top.shapes(self.li["via1"]).insert(cut)
+                            self.top.shapes(self.li["via2"]).insert(cut)
+                            self.top.shapes(self.li["m2"]).insert(pad)
+                            # Metal1 enclosure of the Via1 along the ring (the ring may be narrower than the pad)
+                            if bb.width() <= bb.height():
+                                self.top.shapes(self.li["m1"]).insert(db.Box(xx - um(0.13), yy - um(0.19),
+                                                                             xx + um(0.13), yy + um(0.19)))
+                            else:
+                                self.top.shapes(self.li["m1"]).insert(db.Box(xx - um(0.19), yy - um(0.13),
+                                                                             xx + um(0.19), yy + um(0.13)))
+                            m2 += db.Region(pad)
+                            done += 1
+                            n_via += 1
+                        k += done
+                n_ok += k > 0
+                if k == 0:
+                    failed.append((net, pr))
+        print(f"supplies: {n_ok} rings tapped in place ({n_via} stacks), {len(failed)} to route")
+        self.supply_straps()
+        return failed
+
     def ripup_reroute(self, rt, bad, rounds=None):
         """As SlotBuild.ripup_reroute, but the supply nets are never ripped up: their ring routes end in Via2s that
         are drawn from a list made before the signal routing, and a ripped-up supply route left such a Via2 under a
