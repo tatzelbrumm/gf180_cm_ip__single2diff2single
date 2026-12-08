@@ -29,7 +29,7 @@ import lvs_equiv as LE  # noqa: E402
 
 R = LE.R
 SRC = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "source")
-STRUCT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout")
+STRUCT = os.environ.get("LVS_STRUCT", os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout"))
 TOPS = {"pad": "gf180mcu_IOPadDiff2Single", "slot": "d2s_slot", "sys": "d2s_sys"}
 NO_DUMMIES = {"d2s_edc"}
 
