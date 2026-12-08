@@ -190,11 +190,28 @@ class StripBuild(S.SlotBuild):
         self.top.shapes(self.lix[lay]).insert(db.Box(um(x0), um(y0), um(x1), um(y1)))
 
     def _via(self, lay, x0, x1, y0, y1):
+        """A via array; vias that would come closer than 0.26 um to one already drawn on that layer are skipped
+        (overlapping arrays where a landing and a stripe share a spine)."""
+        done = self.__dict__.setdefault("_vdone", {}).setdefault(lay, db.Region())
         n = 0
         for xx, yy in _vias(x0, x1, y0, y1):
-            self.top.shapes(self.lix[lay]).insert(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+            v = db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13))
+            if not done.interacting(db.Region(v.enlarged(um(0.255), um(0.255)))).is_empty():
+                continue
+            self.top.shapes(self.lix[lay]).insert(v)
+            done.insert(v)
             n += 1
         return n
+
+    def supplies_routed(self, rt, failed):
+        """As Build.supplies_routed, with the stripes' target windows starting where the stripes start (x 5.0): the
+        window used to start at the router grid's edge, and a ring route could end west of its stripe."""
+        g = B.GRID
+        B.GRID = (STRIPE_X0 + 0.4, g[1], E0 - 1.5, g[3])
+        try:
+            return super().supplies_routed(rt, failed)
+        finally:
+            B.GRID = g
 
     def _label(self, lay, net, x, y):
         self.top.shapes(self.lix[lay]).insert(db.Text(net, db.Trans(um(x), um(y))))
