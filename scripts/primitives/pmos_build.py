@@ -112,14 +112,19 @@ PRIMITIVES = {
     "pmos_d2s_load_cascodes": (functools.partial(pmos_slot.device_row, [
         ("PCL", 15.0, 2, "pl", "l2"), ("PCR", 15.0, 2, "pr", "a")]),
         dict(gate="vbpc", l=3.0, cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
+    # task R P5 (owner, 8 Dec): column gap 1.0 um instead of 1.94 (fingers unchanged)
     # bias trees of the pads: BP (diode), PBN, PBNC on vbp, drawn as tails (match group T of the pad tables:
     # same 5 um horizontal fingers and orientation as the unit tails); PBNC W 8 = 4 fingers of 2 um
     "pmos_s2d_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
-                            dict(l=4.0, nf=4, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
+                            dict(l=4.0, nf=4, gap=1.0, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
-                            dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+                            dict(l=4.0, nf=4, gap=1.0, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+    # output pad, l2-output-pad's d2s_ptails2 (PABN W 40 = 4 x 10 um, PCN2 W 8 = 4 x 2 um, L 4, gate vbp), built here
+    # with the task R gap (P5)
+    "d2s_ptails2": (functools.partial(pmos_slot.tail_row, [("PABN", 10.0, "vabn"), ("PCN2", 2.0, "vcn2")]),
+                    dict(l=4.0, nf=4, gate="vbp", src="vdd", gap=1.0, cell_name="d2s_ptails2"), ("vabn", "vcn2")),
     # RETIRED by the repartition (2026-12-03, owner decision 3 "separate cells side by side"): replaced by
     # pmos_tree_mirror (bias_tree_rb) + pmos_vcm_tail (vcm_rb); kept buildable until l2-slot's blocks are accepted.
     # slot, replica bias (g2-slot DEVICES.md v3, pad_ref_rb.spice): BP, PBNC (W 8) and the replica tail BT (W 20, the
