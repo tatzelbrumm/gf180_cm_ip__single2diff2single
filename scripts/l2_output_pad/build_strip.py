@@ -87,7 +87,9 @@ TURN = {"Xunits": 270}               # fixed orientations (degrees); the others 
 CHA = float(os.environ.get("STRIP_CHA", "0"))      # extra width of the channel between section A and the lanes
 SEC_A = (Vc(H(X("Xnabs"), X("Xpabs")), VSpacer(VSA), X("Xptails2"), VSpacer(VSA), X("Xlcasc")) if VSA > 0
          else Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc")))
-LANES = Vc(X("Xunits", True), H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree")))
+NCASC_FIRST = os.environ.get("STRIP_NCASC_FIRST", "1") == "1"   # fold cascodes next to section A (l1, b, x, y)
+LANES = Vc(X("Xunits", True), H(Vc(X("Xncasc"), X("Xbpc")), X("Xloads"), X("Xtree")) if NCASC_FIRST
+           else H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree")))
 COLS = [Vc(X("Xsink"), X("Xedp")), Vc(X("Xnmisc"), H(X("Xedn"), X("Xinvs", False)))]
 SEC_B = Vc(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xedc"))
 PLAN = H(*([SEC_A] + ([Spacer(CHA)] if CHA > 0 else []) + [LANES]
