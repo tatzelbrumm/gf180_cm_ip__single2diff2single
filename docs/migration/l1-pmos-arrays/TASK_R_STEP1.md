@@ -58,11 +58,33 @@ change is listed for `BACKANNOTATION.md` and the sheet.
 | P4 | `pmos_d2s_load_cascodes` | `gate_stack`: PCL, PCR as rows on 3 common gate fingers (`vbpc`) | 20.34 x 20.62 (419 um2) | 14.46 x 26.20 (379 um2) [V] | 40 um2 | finger split: each W 30 L 3 as nf 3 x 10 um (was 2 x 15) |
 | P5 | `pmos_s2d_bias_tails` | `tail_row` column gap 1.0 um instead of 1.94 (as `pmos_tree_mirror`) | 26.48 x 22.52 (596 um2) | 22.72 x 22.52 (512 um2) [V] | 84 um2 | none |
 | P5 | `d2s_ptails2` (`l2-output-pad`'s call) | the same | 23.84 x 23.27 (555 um2) | 21.72 x 22.52 (489 um2) [V] | 66 um2 | none |
+| P5 | `pmos_d2s_bias_tails` (in `d2s_slot`; added 8 Dec on `l2-output-pad`'s question) | the same generator call as `pmos_s2d_bias_tails` | 26.48 x 22.52 (596 um2) | 22.72 x 22.52 (512 um2) [V: the same geometry as the checked s2d variant] | 84 um2 | none |
 | P6 | `pmos_s2d_ip` | IP (W 1 L 50) as two series halves IPA, IPB (W 1 L 25 each, node `ipm`) under one 25 um gate (`gate_stack`), as `l2s_su_bg` | 55.22 x 5.94 (328 um2) | 29.42 x 8.20 (241 um2) [V] | 87 um2, half the length | series split (layout-forced) |
 | P7 | `pmos_rb_tubs` | BA and BB share one n-well on `bt` (both have source = bulk = `bt`, sheet `vcm_rb`): one COMP, shared source strip, separate gate straps, one ring (= `bt`) instead of two wells 1.70 um apart | 13.88 x 14.26 (198 um2) | about 10.5 x 15 (about 158 um2) [I] | about 40 um2 | none (needs a small generator addition) |
 | P8 | `d2s_units4` (`l2-output-pad`'s call) | **owner rule (second contact row where LU.7 < 3 %)**: its two tail wells are at 2.9 % (per well, `lu_check.py --per-well`); `tail_ring_rows=2` as `pmos_unit_array4_g53` | 35.72 x 124.08 | 36.72 x 126.08 [V: +1.00 x +2.00 um, tail wells 6.0 %] | grows 189 um2 | none |
 
 P8 is a required fix, not a compaction. `pmos_unit_array2_g50`'s tail wells are at 4.0 % and need nothing.
+- Where P8's growth goes (answer to `l2-output-pad`, 8 Dec): in the array's native, centred coordinates the resistor
+  channel stays exactly where it is, (-3.10, -27.00) to (28.48, 27.00). The cell grows on the outer edges only:
+  - x: -5.17 .. 30.55 becomes -5.67 .. 31.05;
+  - y: +-62.04 becomes +-63.04;
+  - the tail rows move 0.5 um outward, the tub rows and the outer-edge pins 1.0 um;
+  - the channel-edge pins stay;
+  - the `vdd` lines on the ring sides move 0.25 um outward.
+- **P8b (option for the owner):** a second contact row on the tail rings' left and right sides only.
+  - The tail well (gate 352 um2) has 214 contacts in one row: 2.9 %. The top and bottom sides hold 67 each, the left
+    and right sides 40 each.
+  - Second row left / right only: 294 contacts, 4.0 % [I]. That costs +1.00 um across the strip and nothing along it:
+    the array keeps its length (124.08 um delivered), 2.0 um shorter than full P8.
+  - Second row top / bottom only would give 4.8 %, but costs the full +2.00 um along the strip.
+  - Needs a per-side row option in `tap_ring` (small), and the owner's agreement that a partial second row satisfies
+    the "second contact row" rule.
+- Along the strip, nothing else in `unit_array` is cheap:
+  - tub to tail well is NW.2b 1.70 um (different potentials);
+  - the tail row height is 4 fingers of L 4;
+  - the tub height is the 10 um fingers.
+  - The one large lever is the channel height `r_gap` (54 um today), a parameter of `l2-output-pad`'s call. It only
+    has to hold `deg_r4_ab` (44.09 um, 43.10 with l1-passives' P1 + P2) plus its clearance.
 
 Generic option for the stretto (P9): **shared ring sides.** A generator option `open=` lists cell sides. On those sides
 the outline runs through the middle of the ring side, so that a neighbour on the same well potential overlaps it:
