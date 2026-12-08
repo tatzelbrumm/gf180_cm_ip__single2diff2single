@@ -205,6 +205,21 @@ class StripBuild(S.SlotBuild):
             n += 1
         return n
 
+    def ripup_reroute(self, rt, bad, rounds=None):
+        """As SlotBuild.ripup_reroute, but the supply nets are never ripped up: their ring routes end in Via2s that
+        are drawn from a list made before the signal routing, and a ripped-up supply route left such a Via2 under a
+        signal wire (en_bd to vdd)."""
+        orig = rt.blockers
+
+        def blockers(net, terminals):
+            hit = orig(net, terminals)
+            return None if hit is None else [h for h in hit if h not in B.SUPPLIES]
+        rt.blockers = blockers
+        try:
+            return super().ripup_reroute(rt, bad, rounds=rounds)
+        finally:
+            rt.blockers = orig
+
     def supply_straps(self):
         """Build.supply_straps (vertical straps), then the horizontal Metal2 supply straps (the turned units' vdd): a
         Via2 every 1.5 um along the strap where a stripe of its net covers it with 0.1 um to spare."""
@@ -315,6 +330,16 @@ class StripBuild(S.SlotBuild):
         for c in list(self.ly.top_cells()):
             if c.cell_index() != top.cell_index():
                 self.ly.prune_cell(c.cell_index(), -1)
+        # notches inside one merged polygon (same net, e.g. a tap stack's enclosure next to a cell's tie line): filled
+        for (ln, dt), space in (((34, 0), 0.23), ((36, 0), 0.28)):
+            li = self.ly.layer(ln, dt)
+            reg = db.Region(top.shapes(li)).merged()
+            fill = db.Region()
+            for ep in reg.notch_check(um(space)).each():
+                fill.insert(ep.polygon(0))
+            if not fill.is_empty():
+                top.shapes(li).insert(fill.merged())
+                print(f"notch fill: layer {ln}/{dt}: {fill.count()} same-polygon notch(es) closed")
         keep = {(34, 0), (36, 0), (36, 10), (42, 10), (46, 10)}
         for li in self.ly.layer_indexes():
             info = self.ly.get_info(li)
