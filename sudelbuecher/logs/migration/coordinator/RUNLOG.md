@@ -566,3 +566,38 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   - round-trip input window around the slot's vref;
   - power-up transient for the slot reference's zero-current state.
 - Proposal: remove the xschemrc UTF-8 BOM.
+
+## 8 Dec 2026, to 17:10 UTC: task R (re-join the pads, ask the l1 sessions first, then stretto)
+
+- Owner (after the design review passed):
+  - Tim Edwards asks to lengthen, not widen, the pads;
+  - Tim freezes around 13 Dec; the wafer.space submission deadline is 16 Dec;
+  - no further simulations while the design changes;
+  - the owner leads the bottom-up rework.
+- UTF-8 byte order mark removed from both xschemrc files (e4227f69); xschem netlists the top without errors.
+- Brief `docs/launch/L2_REJOIN_STRETTO_TASK.md` (e269f33a).
+  - Each pad: the 75 × 350 µm pad cell, plus a 75 µm strip cell in its band of the slot. Delivery form open with the owner.
+  - Steps and deadlines:
+    1. l1 reports 9 Dec 10:00, changes 9 Dec 20:00;
+    2. l2 floorplans 9 Dec 20:00;
+    3. stretto layout 11 Dec 18:00;
+    4. package and harness run 12 Dec 18:00.
+- Step 1 reports so far (no cell changed):
+
+  | Session | Report | Proposals |
+  |---|---|---|
+  | l1-nmos-arrays | STEP1_REPORT.md @ f04b9578 | five |
+  | l1-pmos-arrays | TASK_R_STEP1.md @ 1c453f38 | P1–P9; P8 needed under the owner's LU.7 rule (d2s_units4 tail wells at 2.9 %) |
+
+  Both proposal lists were relayed to the owner. Both sessions were told to change nothing until the owner decides.
+- Step 2 drafts:
+  - l2-input-pad: REJOIN_FLOORPLAN.md @ 63f5d48a;
+  - l2-output-pad: FLOORPLAN_REJOIN.md @ d7e388ce.
+- l2-slot:
+  - the delivered slot_16 has no nmirror_rb_slot and no s16_core; s16_core_route.json is the retired phase-2 assembly;
+  - the new floorplan keeps nmirror_tree_rb and l2s_n_w2l6nf2;
+  - s16_core gets a retired note in step 3 (nothing deleted). Relayed to l1-nmos-arrays.
+- Waiting for:
+  - l1-passives and l1-logic-macros reports (9 Dec 10:00);
+  - the l2-slot floorplan (9 Dec 20:00);
+  - the owner's choice of l1 proposals, and the delivery form.
