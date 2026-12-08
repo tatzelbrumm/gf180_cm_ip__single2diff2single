@@ -346,10 +346,11 @@ class MosArray:
         ox1 = (in_e + RWd + RM) if ring["E"] else (max(x_right, x_end + R["imp_enc_comp"]) + OM)
         oy0 = (in_s - RWd - RM) if ring["S"] else (y_lo - OM)
         oy1 = (in_n + RWd + RM) if ring["N"] else (y_hi + OM)
-        rx0 = in_w - RWd if ring["W"] else ox0
-        rx1 = in_e + RWd if ring["E"] else ox1
-        ry0 = in_s - RWd if ring["S"] else oy0
-        ry1 = in_n + RWd if ring["N"] else oy1
+        iqo = R["imp_to_comp"]                             # at an open side the ring bars stop this far inside,
+        rx0 = in_w - RWd if ring["W"] else ox0 + iqo       # so that their P+ still extends beyond COMP (PP.5di)
+        rx1 = in_e + RWd if ring["E"] else ox1 - iqo
+        ry0 = in_s - RWd if ring["S"] else oy0 + iqo
+        ry1 = in_n + RWd if ring["N"] else oy1 - iqo
         ring_box = dict(S=(rx0, in_s - RWd, rx1, in_s), N=(rx0, in_n, rx1, in_n + RWd),
                         W=(in_w - RWd, ry0, in_w, ry1), E=(in_e, ry0, in_e + RWd, ry1))
         bus_x0, bus_x1 = ox0 + R["m2_sp"] // 2, ox1 - R["m2_sp"] // 2
@@ -449,13 +450,13 @@ class MosArray:
             self.box("m1", x0, y0, x1, y1)
             ie = R["imp_to_comp"]
             if side == "S":
-                self.box(imp_tap, ox0 if ring["W"] else x0, oy0, ox1 if ring["E"] else x1, y1 + ie)
+                self.box(imp_tap, ox0 if ring["W"] else x0 - ie, oy0, ox1 if ring["E"] else x1 + ie, y1 + ie)
             elif side == "N":
-                self.box(imp_tap, ox0 if ring["W"] else x0, y0 - ie, ox1 if ring["E"] else x1, oy1)
+                self.box(imp_tap, ox0 if ring["W"] else x0 - ie, y0 - ie, ox1 if ring["E"] else x1 + ie, oy1)
             elif side == "W":
-                self.box(imp_tap, ox0, oy0 if ring["S"] else y0, x1 + ie, oy1 if ring["N"] else y1)
+                self.box(imp_tap, ox0, oy0 if ring["S"] else y0 - ie, x1 + ie, oy1 if ring["N"] else y1 + ie)
             else:
-                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0, ox1, oy1 if ring["N"] else y1)
+                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0 - ie, ox1, oy1 if ring["N"] else y1 + ie)
             two = RWd >= 2 * (co + e) + R["co_sp"]                # two contact rows fit (0.84 um ring)
             if side in "SN":
                 for yc in ((y0 + e + co // 2, y1 - e - co // 2) if two else ((y0 + y1) // 2,)):

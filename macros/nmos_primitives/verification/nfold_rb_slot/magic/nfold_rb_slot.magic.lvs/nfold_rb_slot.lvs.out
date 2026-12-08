@@ -14,11 +14,10 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class nfold_rb_slot (0):  Merged 3 parallel devices.
 Subcircuit summary:
 Circuit 1: nfold_rb_slot                   |Circuit 2: nfold_rb_slot                   
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (4->1)                           |nfet_06v0 (1)                              
+nfet_06v0 (1)                              |nfet_06v0 (1)                              
 Number of devices: 1                       |Number of devices: 1                       
 Number of nets: 4                          |Number of nets: 4                          
 ---------------------------------------------------------------------------------------

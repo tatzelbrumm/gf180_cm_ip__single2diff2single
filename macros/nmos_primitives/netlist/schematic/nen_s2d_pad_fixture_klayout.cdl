@@ -1,0 +1,6 @@
+* reference netlist of nen_s2d_pad_fixture for KLayout LVS (gf180prim)
+.SUBCKT nen_s2d_pad_fixture vss en_b en_3v3 kpm
+M0 en_3v3 en_b kpm vss nfet_06v0 W=1u L=25u
+M1 en_b en_3v3 vss vss nfet_06v0 W=2u L=1u
+M2 kpm en_b vss vss nfet_06v0 W=1u L=25u
+.ENDS nen_s2d_pad_fixture
