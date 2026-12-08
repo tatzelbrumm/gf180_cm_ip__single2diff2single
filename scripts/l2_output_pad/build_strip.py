@@ -74,10 +74,19 @@ class Spacer:
         return []
 
 
+class VSpacer(Spacer):
+    """An empty block of height h along y (adds h + one GAP inside a V)."""
+    def size(self, sz):
+        return 0.0, self.w
+
+
 X, H, Vc = P.X, P.H, P.V
+P.U_A = float(os.environ.get("STRIP_UA", "2.0"))   # blocks start here; the west pin stubs and a routing channel before
+VSA = float(os.environ.get("STRIP_VSA", "0"))      # height of two horizontal channels inside section A
 TURN = {"Xunits": 270}               # fixed orientations (degrees); the others follow the optimiser (0 / 90)
 CHA = float(os.environ.get("STRIP_CHA", "0"))      # extra width of the channel between section A and the lanes
-SEC_A = Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc"))
+SEC_A = (Vc(H(X("Xnabs"), X("Xpabs")), VSpacer(VSA), X("Xptails2"), VSpacer(VSA), X("Xlcasc")) if VSA > 0
+         else Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc")))
 LANES = Vc(X("Xunits", True), H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree")))
 COLS = [Vc(X("Xsink"), X("Xedp")), Vc(X("Xnmisc"), H(X("Xedn"), X("Xinvs", False)))]
 SEC_B = Vc(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xedc"))
