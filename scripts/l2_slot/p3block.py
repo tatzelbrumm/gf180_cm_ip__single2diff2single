@@ -216,12 +216,16 @@ block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_re
 _CTRL = "macros/s16_ctrl/netlist/source/s16_ctrl.spice"
 # s16_ls5: input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat
 # s16_ctrl before; no keepers (owner, 3 Dec 11:35). Nets from the sheet.
-block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 27.13, 23.3, [
-    ("XI", "std_inv_2", 2.1, 9.5, None, None),
-    ("XL", "level_shift_5v", 9.1, 3.5, None, None),
-    ("XO", "hv_inv_1", 21.85, 7.5, None, None),
-], {"vdd3": ("bottom", 2, 12), "in": ("bottom", 2, 12), "vss": ("bottom", 2, 26), "vdd5": ("bottom", 8, 26),
-    "out_b": ("bottom", 8, 26), "out": ("bottom", 15, 26)})
+# Task R P1 (owner, 8 Dec 17:20; built by l1-logic-macros): repacked from 27.13 x 23.3 to 18.9 x 17.0, the gaps down to
+# the rule distances, the three cells unchanged. XI beside XL's NMOS half: its 3.3 V n-well top 1.735 um below XL's
+# vdd5 n-well (NW.2b_MV 1.7 um); XO 0.44 um right of XL (DV.2), its A pin level with XL's out; 0.35 um margins (abutted,
+# MY- or MX-mirrored neighbours are DRC-clean); W = 27 grid steps, ports on the 0.7 um grid (x = 0.35 + 0.7 k).
+block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 18.9, 17.0, [
+    ("XI", "std_inv_2", 0.78, 2.35, None, None),
+    ("XL", "level_shift_5v", 4.95, 0.35, None, None),
+    ("XO", "hv_inv_1", 15.14, 5.55, None, None),
+], {"vdd3": ("bottom", 0.7, 4.2), "in": ("bottom", 0.7, 4.9), "vss": ("bottom", 0.7, 18.2),
+    "vdd5": ("bottom", 10.0, 18.2), "out_b": ("bottom", 10.0, 18.2), "out": ("bottom", 12.0, 18.2)})
 
 
 
