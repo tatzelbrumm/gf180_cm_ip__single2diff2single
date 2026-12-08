@@ -564,3 +564,20 @@ content will get moved out of the way as necessary. Go." Task R is running.
 - Running:
   - l2-slot: stretto on the reference blocks, compact, no aspect-ratio constraint;
   - l2-input-pad: input strip, L 195 um.
+
+**8 Dec 18:40 UTC: reference stretto finished on `claude/l2-slot` (head b2e5a00f). The coordinator has not yet
+rerun the later passes or merged them.**
+
+| Block | Delivered (um2) | Now (um2) | Change |
+| --- | --- | --- | --- |
+| bg_core_pd | 6937 | 5524 | -20 % |
+| oa_core_pd | 4002 | 3478 | -13 % |
+| bias_dist_pd | 6029 | 5081 | -16 % |
+| pad_ref_rb | 13479 | 11847 | -12 % |
+| **Four reference blocks** | **30446** | **25930** | **-14.8 %** |
+| s16_ctrl (logic-macros P1 + P2) | 9781 | 6891 | -30 % |
+
+- bias_dist_pd needs l1-pmos-arrays 1bdf9f4d (P9 cells), which is not on `migration` yet; it must be merged together
+  with the l2-slot branch.
+- The input strip is WIP at `claude/l2-input-pad` d89745b3: 195 x 75 um, 2 terminals unrouted, no checks yet.
+- Global placement on hold (owner).
