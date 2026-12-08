@@ -67,16 +67,14 @@ Class pad_ref_rb (1):  Merged 25 series devices.
 Subcircuit summary:
 Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb                      
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (29->13)                         |nfet_06v0 (14->13)                         
-pfet_06v0 (33->7)                          |pfet_06v0 (9->7)                           
-cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
 ppolyf_u_1k_6p0 (30->2)                    |ppolyf_u_1k_6p0 (30->2)                    
+pfet_06v0 (33->7)                          |pfet_06v0 (9->7)                           
+nfet_06v0 (29->13)                         |nfet_06v0 (14->13)                         
+cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
 Number of devices: 24                      |Number of devices: 24                      
 Number of nets: 13                         |Number of nets: 13                         
 ---------------------------------------------------------------------------------------
-Netlists match uniquely with property errors.
-nfet_06v0:19 vs. vcm_rb:c/nfet_06v0:MDM:
- w circuit1: 2e-06   circuit2: 3e-06   (delta=40%, cutoff=1%)
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb                      
@@ -84,9 +82,9 @@ Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb
 en                                         |en                                         
 iref                                       |iref                                       
 ivcm                                       |ivcm                                       
-vcm                                        |vcm                                        
 en_b                                       |en_b                                       
 vref                                       |vref                                       
+vcm                                        |vcm                                        
 vdd                                        |vdd                                        
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
@@ -94,7 +92,4 @@ Cell pin lists are equivalent.
 Device classes pad_ref_rb and pad_ref_rb are equivalent.
 
 Final result: Circuits match uniquely.
-Property errors were found.
-
-The following cells had property errors:
- pad_ref_rb
+.

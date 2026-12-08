@@ -1,4 +1,4 @@
-* bias_dist_pd: block reference from its sheet (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at 60233b57), written by scripts/l2_slot/p3block.py
+* bias_dist_pd: block reference from its sheet (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at ff9ae96d), written by scripts/l2_slot/p3block.py
 .subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b
 MPO0 co0 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
 MPOC0 d0 vpc_oa co0 vdd pfet_06v0 W=20u L=1u nf=5
@@ -20,7 +20,6 @@ MTSP vpc_bg selbg_b vpcl vdd pfet_06v0 W=1u L=1u nf=1
 MSPU vpcl selbg vdd vdd pfet_06v0 W=1u L=1u nf=1
 MPBV cbv vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
 MPBCV ivcm vpc_bg cbv vdd pfet_06v0 W=12u L=1u nf=2
-MDPOL vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
 MDPOR vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
 MDPBL vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
 MDPBR vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4

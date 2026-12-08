@@ -60,7 +60,7 @@ _xb = _xd + 6.94 + _G
 _x1 = _xb + 42.56 + _G
 _x2 = _x1 + 6.30 + _G
 block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "bias_dist_pd",
-      round(_x2 + 4.78 + _G, 2), round(_YD + 26.08 + 3.3, 2), [
+      round(_x2 + 4.78 + _G, 2), round(_YD + 26.08 + 2.1, 2), [      # stretto: 2.1 um on top
     ("A", "pmos_dist_oa_mirror", _xa, _YD, None, dict(vpg_oa="vpg_oa", co0="co0", co1="co1", co2="co2", vdd="vdd")),
     ("C", "pmos_oa_cascodes", _xc, _YD, None, dict(co0="co0", co1="co1", co2="co2", d0="d0", d1="d1", d2="d2",
                                                    vpc_oa="vpc_oa", vdd="vdd")),
@@ -82,27 +82,30 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
     "en0_b": ("bottom", 160, 180), "en1_b": ("bottom", 160, 180), "en2_b": ("bottom", 160, 180),
     "selbg": ("bottom", 160, 180), "selbg_b": ("bottom", 160, 180), "vss": ("bottom", 160, 180),
 }, keepout=[(k, 0.0, 0.0, 1.0, round(_YD - 0.1, 2)) for k in range(3)]       # the P1 joint: the router stays off
-    + [(k, 0.0, round(_YD + 25.46 + 0.1, 2), 1.0, 33.08) for k in range(3)],    # the west edge beside A
-    detail=(0.0, 0.0, 40.0, 33.08))
+    + [(k, 0.0, round(_YD + 25.46 + 0.1, 2), 1.0, round(_YD + 26.08 + 2.1, 2)) for k in range(3)],   # beside A
+    detail=(0.0, 0.0, 40.0, round(_YD + 26.08 + 2.1, 2)))
 
 
 # bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the
 # bottom edge, the others facing up). Second row: pnp8, bg_npair_slot (l2s_su_bg above it), pmos_bg_mirror,
-# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG; l2s_su_bg (34.42 x 6.92, task R: the owner's relaid cell) in a
-# third row above them. 2.1 um between cells, 3.5 um margins, ports on the bottom edge.
+# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG. Stretto (owner 8 Dec 18:20, "compact"): l2s_su_bg (34.42 x 6.92,
+# the owner's relaid cell) sits in the second row above bg_npair_slot (pnp8, 26.04, sets the row height), so the third
+# row goes; the mirror, cascodes and singles move right by 6.14. 2.1 um between cells; 3.5 um below (ports on the
+# bottom edge), 2.1 um on top (S1's en_b pin).
 _ya = 3.5
 _yb = _ya + 16.59 + _G          # task R: bg_res 109.40 x 16.59 (bottom tap strip), pnp8 26.04 (no outer ring),
 _xp = _G                         # bg_npair_slot 28.28 (1 um end dummies)
 _xn = _xp + 26.04 + _G
-_xm = _xn + 28.28 + _G
+_ys1 = round(_yb + 17.32 + _G, 2)   # S1 above bg_npair_slot
+_xm = _xn + 34.42 + _G               # clear of S1 (it overlaps the mirror's y range)
 _xk = _xm + 24.96 + _G
 _xs = _xk + 6.94 + _G
 block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd",
-      round(_G + 109.4 + _G, 2), round(_yb + 23.84 + _G + 6.92 + 3.5, 2), [
+      round(_G + 109.4 + _G, 2), round(max(_yb + 26.04, _ys1 + 6.92) + _G, 2), [
     ("R", "bg_res", _G, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
     ("Q", "pnp8", _xp, _yb, None, dict(ea="ea", e2="e2", vss="vss")),
     ("N", "bg_npair_slot", _xn, _yb, None, dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss")),
-    ("S1", "l2s_su_bg", _xn, _yb + 23.84 + _G, None, dict(en_b="en_b", ms1m="ms1m", ks="ks", vdd="vdd")),
+    ("S1", "l2s_su_bg", _xn, _ys1, None, dict(en_b="en_b", ms1m="ms1m", ks="ks", vdd="vdd")),
     ("M", "pmos_bg_mirror", _xm, _yb, None, dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd")),
     ("K", "pmos_bg_cascodes", _xk, _yb, None, dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="vdd")),
     ("MS2", "l2s_n_w10l1", _xs, _yb, None, dict(d="ks", g="g", s="vss", vss="vss")),
@@ -125,7 +128,7 @@ _ty1 = _Y + 10.53 + 1.4
 _ty2 = _ty1 + 3.68 + 1.4
 _tW = round(_G + 20.28 + _G + 11.96, 2)       # 36.44
 block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bias_tree_rb",
-      _tW, round(_Y + 22.52 + 3.5, 2), [
+      _tW, round(_Y + 22.52 + 1.4, 2), [          # stretto: 1.4 um on top (no ports there)
     ("P", "pmos_tree_mirror", round(_tW - 11.96, 2), _Y, None, dict(vbp="vbp", vbnc="vbnc", vdd="vdd")),
     ("N", "nmirror_tree_rb", _tx, _Y, None, dict(ni="ni", vbp="vbp", vss="vss")),
     ("BNC", "l2s_n_w1l15", _tx, _ty1, None, dict(d="vbnc", g="vbnc", s="vss", vss="vss")),
@@ -136,8 +139,8 @@ block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_
     "vdd": ("bottom", 20, 34), "vbp": ("bottom", 2, 34), "vbnc": ("bottom", 2, 34), "vss": ("bottom", 2, 22),
     "ni": ("bottom", 2, 22), "iref": ("bottom", 2, 22), "en": ("bottom", 2, 22), "en_b": ("bottom", 2, 22),
 }, keepout=[(k, round(_tW - 1.0, 2), 0.0, _tW, round(_Y - 0.1, 2)) for k in range(3)]       # the P2 joint
-    + [(k, round(_tW - 1.0, 2), round(_Y + 22.52 + 0.1, 2), _tW, 29.52) for k in range(3)],
-    detail=(0.0, 0.0, _tW, 29.52))
+    + [(k, round(_tW - 1.0, 2), round(_Y + 22.52 + 0.1, 2), _tW, 27.42) for k in range(3)],
+    detail=(0.0, 0.0, _tW, 27.42))
 
 
 # vref_s2d_rb (pad_ref_rb sub-sheet): F (nfold_rb_slot) in a row, SF (next to NI at slot level, decision 3) and SPD
@@ -170,19 +173,22 @@ block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref
 # (capb_cb 12 x 12; the stretto stage may change its aspect ratio). Ports on the bottom edge.
 # Task R: pmos_vcm_tail (14.96 x 22.52, west side open) on the block's west edge (P2 joint with bias_tree_rb's
 # pmos_tree_mirror); pmos_rb_tubs as one n-well on bt (P7: ports BA_g BA_d BB_d bt), 9.98 x 14.74; nmirror_bd_slot 21.88;
-# capb_cb 16.44 x 15.06 (bottom tap strip).
+# capb_cb 16.44 x 15.06 (bottom tap strip). Stretto (owner 8 Dec 18:20, "compact"): BD / BM / MDM (nmirror_bd_slot) and
+# SPD move up into the second row's free width (after the pair and CB; SPD above BD), so the first row holds RVCM
+# only: 79.98 -> 71.66 wide.
 _vyb = _Y + 13.30 + _G
 _vxu = 14.96 + _G
+_vxb = round(_vxu + 9.98 + _G + 16.44 + _G, 2)     # BDM
 block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vcm_rb",
-      round(_G + 46.2 + _G + 21.88 + _G + 3.5 + _G, 2), round(_vyb + 22.52 + 3.5, 2), [
+      round(_vxb + 21.88 + _G, 2), round(_vyb + 22.52 + 3.5, 2), [
     ("RV", "l2s_rvcm", _G, _Y, None, dict(ivcm="ivcm", vssv="vss", sub="vss")),
-    ("BDM", "nmirror_bd_slot", _G + 46.2 + _G, _Y, None, dict(bd="bd", vcm="vcm", vss="vss")),
-    ("SPD", "l2s_n_w1l1", _G + 46.2 + _G + 21.88 + _G, _Y, None, dict(d="vcm", g="en_b", s="vss", vss="vss")),
+    ("BDM", "nmirror_bd_slot", _vxb, _vyb, None, dict(bd="bd", vcm="vcm", vss="vss")),
+    ("SPD", "l2s_n_w1l1", _vxb, round(_vyb + 11.74 + 1.4, 2), None, dict(d="vcm", g="en_b", s="vss", vss="vss")),
     ("BT", "pmos_vcm_tail", 0.0, _vyb, None, dict(bt="bt", vbp="vbp", vdd="vdd")),
     ("BAB", "pmos_rb_tubs", _vxu, _vyb, None, dict(BA_g="ivcm", BA_d="bd", BB_d="vcm", bt="bt")),
     ("CB", "capb_cb", _vxu + 9.98 + _G, _vyb, None, dict(vcm="vcm", vss="vss")),
-], {"ivcm": ("bottom", 2, 45), "vss": ("bottom", 2, 78), "vdd": ("bottom", 2, 45), "vbp": ("bottom", 2, 45),
-    "vcm": ("bottom", 45, 78), "en_b": ("bottom", 60, 78)},
+], {"ivcm": ("bottom", 2, 45), "vss": ("bottom", 2, 70), "vdd": ("bottom", 2, 45), "vbp": ("bottom", 2, 45),
+    "vcm": ("bottom", 30, 70), "en_b": ("bottom", 40, 70)},
     keepout=[(k, 0.0, 0.0, 1.0, round(_vyb - 0.1, 2)) for k in range(3)]          # the P2 joint
     + [(k, 0.0, round(_vyb + 22.52 + 0.1, 2), 1.0, 44.92) for k in range(3)],
     detail=(0.0, 15.0, 40.0, 44.92))
@@ -191,7 +197,8 @@ block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb
 # oa_core_pd: the Oguey-Aebischer core. Bottom row: the NMOS pair (oa_npair_slot), the start-up (l2s_su_oa) above it;
 # upper row: the PMOS mirror (pmos_oa_core_mirror, fddad169), a column of PMOS single transistors (P8C, P2C, P0C, SVPG),
 # two columns of NMOS ones (MC10 / MS2; SKS / MS3), the triode pair (oa_triode_slot). Ports on the top edge.
-_oyb = _Y + 16.10 + _G + 7.20 + _G
+_YO = 1.4                                    # stretto: 1.4 um below (the ports are on the top edge)
+_oyb = round(_YO + 16.10 + _G + 7.20 + _G, 2)   # 28.9: the P1 joint puts bias_dist_pd at oa y + 28.9 - 3.7 = + 25.2
 # Task R (P1, l1-pmos-arrays 163a80d9): the upper row runs the other way: triode pair west, then the NMOS and PMOS single
 # columns, and pmos_oa_core_mirror (23.55 x 25.46, its east side open) on the block's east edge, where bias_dist_pd's
 # pmos_dist_oa_mirror continues it (one gate line vpg_oa). Width 61.6 (88 grid steps; the bottom row needs 61.12).
@@ -204,8 +211,8 @@ _oxt = round(_oxn2 - _G - 12.28, 2)          # TR
 assert _oxt >= _G - 1e-9
 block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd",
       _OW, round(_oyb + 25.46 + 3.5, 2), [
-    ("NP", "oa_npair_slot", _G, _Y, None, dict(d10="d10", vnc="vnc", vres="vres", vss="vss")),
-    ("SU", "l2s_su_oa", _G, _Y + 16.10 + _G, None, dict(ks="ks", ms1="ms1", en_b="en_b", vdd="vdd")),
+    ("NP", "oa_npair_slot", _G, _YO, None, dict(d10="d10", vnc="vnc", vres="vres", vss="vss")),
+    ("SU", "l2s_su_oa", _G, round(_YO + 16.10 + _G, 2), None, dict(ks="ks", ms1="ms1", en_b="en_b", vdd="vdd")),
     ("PM", "pmos_oa_core_mirror", _opm, _oyb, None, dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd")),
     ("P8C", "l2s_p_w8l1nf2", _oxp, _oyb, None, dict(d="vnc", g="vpc", s="c8", vdd="vdd")),
     ("P2C", "l2s_p_w2l1", _oxp, _oyb + 7.48, None, dict(d="vbr", g="vpc", s="c2", vdd="vdd")),
@@ -219,8 +226,8 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
 ], {"vpg": ("top", 33, 58), "vdd": ("top", 30, 58), "vpc": ("top", 15, 40), "en": ("top", 25, 40),
     "en_b": ("top", 2, 58), "vss": ("top", 2, 30)},
     keepout=[(k, round(_OW - 1.0, 2), 0.0, _OW, round(_oyb - 0.1, 2)) for k in range(3)]       # the P1 joint
-    + [(k, round(_OW - 1.0, 2), round(_oyb + 25.46 + 0.1, 2), _OW, 59.96) for k in range(3)],
-    detail=(0.0, 28.0, _OW, 59.96))
+    + [(k, round(_OW - 1.0, 2), round(_oyb + 25.46 + 0.1, 2), _OW, round(_oyb + 25.46 + 3.5, 2)) for k in range(3)],
+    detail=(0.0, 26.0, _OW, round(_oyb + 25.46 + 3.5, 2)))
 
 
 # pad_ref_rb (parent of the four sub-blocks above), task R (8 Dec): one row above one horizontal channel, so that it
@@ -230,22 +237,24 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
 # Every sub-block's ports face the channel; the block's ports leave on the bottom edge at its east end (toward the
 # input pad's corridor). Nets from the sheet. Phase 3's 2 x 2 form: git history before task R.
 _PCH = 8.4                       # channel height (12 tracks)
-_py = round(1.0 + _PCH, 2)       # sub-blocks' bottom = channel top
-# x: vref_s2d_rb (48.08), bias_tree_rb (36.44, R0: its tree mirror on its east edge), vcm_rb (79.98) abutted to it
-# (P2 joint: pmos_tree_mirror | pmos_vcm_tail, rows aligned, so bias_tree_rb sits 15.4 um higher: P at 3.5, BT at
-# 18.9 in their blocks), bypass_rb (75.18)
-_pxs = [_G, round(_G + 48.08 + _G, 2)]
-_pxs.append(round(_pxs[1] + 36.44, 2))
-_pxs.append(round(_pxs[2] + 79.98 + _G, 2))
-_pyt = round(_py + 15.4, 2)
+# Stretto (owner 8 Dec 18:20, "compact", no outline constraint): 2 x 2 around one horizontal channel again.
+# Bottom row, both mirrored (MX, ports facing up): bias_tree_rb | vcm_rb, abutted for the P2 joint (the pair mirrored as a
+# whole; the tree mirror's row is 1.4 above its block's bottom, the tail's 3.5 above vcm_rb's, so bias_tree_rb sits
+# 2.1 higher). Top row (ports facing down): vref_s2d_rb over bias_tree_rb (ni / vbnc short), bypass_rb over vcm_rb
+# (vcm short). Ports on the west edge of the channel, as in phase 3.
+_pyb = 1.0
+_pxv = round(_G + 36.44, 2)              # vcm_rb, abutting bias_tree_rb
+_pyc0 = round(_pyb + 44.92, 2)           # channel bottom = top of vcm_rb
+_pyt = round(_pyc0 + _PCH, 2)            # top row
+_pxb = round(_G + 48.08 + _G, 2)         # bypass_rb
 block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
-      round(_pxs[3] + 75.18 + _G, 2), round(max(_pyt + 29.52, _py + 44.92, _py + 43.56) + 1.0, 2), [
-    ("Xr", "vref_s2d_rb", _pxs[0], _py, None, None),
-    ("Xt", "bias_tree_rb", _pxs[1], _pyt, None, None),
-    ("Xc", "vcm_rb", _pxs[2], _py, None, None),
-    ("Xb", "bypass_rb", _pxs[3], _py, None, None),
-], {n: ("bottom", 140.0, round(_pxs[3] + 75.18, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
-    detail=(40.0, 0.0, 130.0, _pyt + 30.0))
+      round(max(_pxv + 71.66, _pxb + 75.18) + _G, 2), round(_pyt + 43.56 + 1.0, 2), [
+    ("Xt", "bias_tree_rb", _G, round(_pyb + 2.1, 2), "MX", None),
+    ("Xc", "vcm_rb", _pxv, _pyb, "MX", None),
+    ("Xr", "vref_s2d_rb", _G, _pyt, None, None),
+    ("Xb", "bypass_rb", _pxb, _pyt, None, None),
+], {n: ("left", 2.0, round(_pyt + 18.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+    detail=(0.0, 0.0, 60.0, _pyt + 20.0))
 
 
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------

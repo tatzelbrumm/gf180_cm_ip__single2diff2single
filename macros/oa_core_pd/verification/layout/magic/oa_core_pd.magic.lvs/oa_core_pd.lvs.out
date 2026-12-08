@@ -30,36 +30,28 @@ Cell pin lists are equivalent.
 Device classes pfet_06v0 and pfet_06v0 are equivalent.
 
 Class oa_core_pd (0):  Merged 45 parallel devices.
-Class oa_core_pd (1):  Merged 1 parallel devices.
 Subcircuit summary:
 Circuit 1: oa_core_pd                      |Circuit 2: oa_core_pd                      
 -------------------------------------------|-------------------------------------------
 nfet_06v0 (43->10)                         |nfet_06v0 (10)                             
-pfet_06v0 (23->11)                         |pfet_06v0 (12->11)                         
+pfet_06v0 (23->11)                         |pfet_06v0 (11)                             
 Number of devices: 21                      |Number of devices: 21                      
 Number of nets: 14                         |Number of nets: 14                         
 ---------------------------------------------------------------------------------------
-Netlists match uniquely with property errors.
-pfet_06v0:5 vs. pfet_06v0:DMPL:
- w circuit1: 4e-06   circuit2: 8e-06   (delta=66.7%, cutoff=1%)
-nfet_06v0:26 vs. nfet_06v0:DN:
- w circuit1: 6e-06   circuit2: 9.99e-06   (delta=49.9%, cutoff=1%)
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: oa_core_pd                      |Circuit 2: oa_core_pd                      
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
-en_b                                       |en_b                                       
-vdd                                        |vdd                                        
-vpg                                        |vpg                                        
 vpc                                        |vpc                                        
+en_b                                       |en_b                                       
+vpg                                        |vpg                                        
+vdd                                        |vdd                                        
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes oa_core_pd and oa_core_pd are equivalent.
 
 Final result: Circuits match uniquely.
-Property errors were found.
-
-The following cells had property errors:
- oa_core_pd
+.

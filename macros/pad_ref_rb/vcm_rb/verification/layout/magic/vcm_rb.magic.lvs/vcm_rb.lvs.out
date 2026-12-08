@@ -70,9 +70,7 @@ cap_nmos_06v0_b (1)                        |cap_nmos_06v0_b (1)
 Number of devices: 11                      |Number of devices: 11                      
 Number of nets: 8                          |Number of nets: 8                          
 ---------------------------------------------------------------------------------------
-Netlists match uniquely with property errors.
-nfet_06v0:10 vs. nfet_06v0:MDM:
- w circuit1: 2e-06   circuit2: 3e-06   (delta=40%, cutoff=1%)
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: vcm_rb                          |Circuit 2: vcm_rb                          
@@ -88,7 +86,4 @@ Cell pin lists are equivalent.
 Device classes vcm_rb and vcm_rb are equivalent.
 
 Final result: Circuits match uniquely.
-Property errors were found.
-
-The following cells had property errors:
- vcm_rb
+.

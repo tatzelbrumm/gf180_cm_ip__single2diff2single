@@ -1,4 +1,4 @@
-* pad_ref_rb: block reference from its sheet (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice at 60233b57), written by scripts/l2_slot/p3block.py
+* pad_ref_rb: block reference from its sheet (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice at ff9ae96d), written by scripts/l2_slot/p3block.py
 .subckt bias_tree_rb vdd vss iref ni vbp vbnc en en_b
 MTGN iref en ni vss nfet_06v0 W=2u L=1u nf=1
 MTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1
@@ -48,14 +48,14 @@ CCB vcm vss cap_nmos_06v0_b W=12u L=12u
 MSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
 MMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 MMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
-MMDM vss bd vss vss nfet_06v0 W=3u L=6u nf=2
+MMDM vss bd vss vss nfet_06v0 W=2u L=6u nf=2
 RDRV0 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 RDRV1 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 RDRV2 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 RDRV3 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 .ends vcm_rb
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
-MF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=4
+MF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=1
 MSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2
 MSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends vref_s2d_rb

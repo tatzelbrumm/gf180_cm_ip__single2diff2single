@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:50
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:09
 
 .SUBCKT bias_tree_rb en en_b iref ni vbnc vbp vdd vss
 M$1 ni en_b iref vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U

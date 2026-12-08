@@ -1,10 +1,10 @@
 {
  "block": "pad_ref_rb",
- "sheets_commit": "60233b57",
+ "sheets_commit": "ff9ae96d",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/pad_ref_rb/verification/layout/drc/pad_ref_rb.klayout.drc/pad_ref_rb.lyrdb",
- "lvs": false,
+ "lvs": true,
  "lvs_log": "macros/pad_ref_rb/verification/layout/lvs/pad_ref_rb.lvs.log",
  "negative": {
   "changed": "MTGN",
@@ -15,197 +15,197 @@
  "netgen": true,
  "magic_report": "macros/pad_ref_rb/verification/layout/magic/pad_ref_rb.magic.drc/pad_ref_rb.magic.drc.rpt",
  "netgen_report": "macros/pad_ref_rb/verification/layout/magic/pad_ref_rb.magic.lvs/pad_ref_rb.lvs.out",
- "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 2 (106.6, 29.2; 8.3 x 13.0 um) | LU.4 | 3.36 (ok) | 9.4 % (ok) |\n| n-well 4 (62.2, 46.2; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 5 (77.6, 29.7; 25.2 x 20.3 um) | LU.4 | 9.53 (ok) | 3.3 % (ok) |\n| substrate | LU.3 | 2.88 (ok) | 16.6 % (ok) |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %.",
+ "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 1 (12.1, 6.5; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 3 (27.4, 5.4; 25.2 x 20.3 um) | LU.4 | 9.53 (ok) | 3.3 % (ok) |\n| n-well 4 (56.5, 13.1; 8.3 x 13.0 um) | LU.4 | 3.36 (ok) | 9.4 % (ok) |\n| substrate | LU.3 | 2.88 (ok) | 16.6 % (ok) |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %.",
  "size": [
-  248.08,
-  55.32
+  129.56,
+  98.88
  ],
  "metal3": [
   [
-   140.15,
    0.0,
-   140.55,
-   0.55
+   29.55,
+   0.55,
+   29.95
   ],
   [
-   141.55,
-   0.0,
-   141.95,
-   0.55
+   2.25,
+   29.27,
+   5.45,
+   30.52
   ],
   [
-   142.25,
    0.0,
-   142.65,
-   0.55
+   30.95,
+   0.55,
+   31.35
   ],
   [
-   146.45,
-   0.0,
-   146.85,
-   0.55
+   4.35,
+   29.97,
+   4.75,
+   31.35
   ],
   [
-   159.05,
-   0.0,
-   159.45,
-   0.55
+   12.75,
+   29.97,
+   13.15,
+   31.35
   ],
   [
-   182.85,
-   0.0,
-   183.25,
-   0.55
+   13.45,
+   29.97,
+   13.85,
+   31.35
   ],
   [
-   222.75,
-   0.0,
-   223.15,
-   0.55
+   25.35,
+   29.97,
+   25.75,
+   31.35
   ],
   [
-   139.45,
+   26.75,
+   29.97,
+   27.15,
+   31.35
+  ],
+  [
+   35.15,
+   29.97,
+   35.55,
+   31.35
+  ],
+  [
    0.0,
-   141.25,
-   1.25
+   31.65,
+   0.55,
+   32.05
   ],
   [
    3.65,
-   9.25,
+   29.97,
+   6.15,
+   32.05
+  ],
+  [
+   0.0,
+   32.35,
+   0.55,
+   32.75
+  ],
+  [
+   0.0,
+   44.95,
+   0.55,
+   45.35
+  ],
+  [
+   46.35,
+   45.37,
+   47.49,
+   46.05
+  ],
+  [
+   50.55,
+   45.37,
+   51.69,
+   46.05
+  ],
+  [
+   83.45,
+   45.37,
+   83.89,
+   46.75
+  ],
+  [
+   90.45,
+   45.37,
+   90.89,
+   46.75
+  ],
+  [
+   53.35,
+   45.37,
+   53.79,
+   48.15
+  ],
+  [
+   68.75,
+   45.37,
+   69.19,
+   48.15
+  ],
+  [
+   0.0,
+   48.45,
+   0.55,
+   48.85
+  ],
+  [
+   0.0,
+   49.15,
+   0.55,
+   49.55
+  ],
+  [
+   0.0,
+   53.35,
+   0.55,
+   53.75
+  ],
+  [
+   4.35,
+   52.65,
    4.75,
-   9.95
+   54.87
   ],
   [
    21.15,
-   8.55,
+   53.35,
    21.55,
-   9.95
+   54.87
   ],
   [
    22.55,
-   7.15,
+   53.35,
    22.95,
-   9.95
+   54.87
   ],
   [
    23.95,
-   8.55,
+   53.35,
    24.35,
-   9.95
-  ],
-  [
-   24.65,
-   7.15,
-   25.05,
-   9.95
+   54.87
   ],
   [
    26.05,
-   9.25,
-   27.15,
-   9.95
+   53.35,
+   26.45,
+   54.87
   ],
   [
-   97.27,
-   4.35,
-   97.85,
-   9.95
+   96.53,
+   53.35,
+   97.15,
+   54.87
   ],
   [
-   100.25,
-   8.55,
-   102.05,
-   9.95
-  ],
-  [
-   103.57,
-   7.15,
-   104.15,
-   9.95
-  ],
-  [
-   162.55,
-   7.85,
-   163.47,
-   9.95
-  ],
-  [
-   163.77,
-   8.55,
-   164.35,
-   9.95
-  ],
-  [
-   165.87,
-   9.25,
-   167.15,
-   9.95
-  ],
-  [
-   215.05,
-   8.55,
-   215.45,
-   9.95
-  ],
-  [
-   192.65,
-   9.4,
-   193.05,
-   13.68
-  ],
-  [
-   229.05,
-   9.4,
-   229.45,
-   13.68
-  ],
-  [
-   54.05,
-   23.95,
-   54.93,
-   25.35
-  ],
-  [
-   55.93,
-   23.95,
-   56.55,
-   25.35
-  ],
-  [
-   61.75,
    24.65,
-   63.33,
-   25.35
+   54.05,
+   27.15,
+   55.85
   ],
   [
-   63.63,
-   23.95,
-   64.25,
-   25.35
+   74.13,
+   54.32,
+   74.75,
+   58.6
   ],
   [
-   75.53,
-   20.45,
-   76.15,
-   25.35
-  ],
-  [
-   76.93,
-   23.95,
-   77.55,
-   25.35
-  ],
-  [
-   85.33,
-   23.95,
-   85.95,
-   25.35
-  ],
-  [
-   53.83,
-   24.8,
-   55.85,
-   26.45
+   110.53,
+   54.32,
+   111.15,
+   58.6
   ]
  ],
  "primitives": {
@@ -446,9 +446,9 @@
    "netlist": "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice"
   },
   "d2s_slot": {
-   "commit": "16c69ca0",
-   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz",
-   "netlist": "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/d2s_slot_sch_lvs.spice"
+   "commit": "0a6e1678",
+   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz",
+   "netlist": "macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_src/d2s_slot_sch_lvs.spice"
   }
  }
 }

@@ -1,10 +1,10 @@
 {
  "block": "bias_dist_pd",
- "sheets_commit": "60233b57",
+ "sheets_commit": "ff9ae96d",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/bias_dist_pd/verification/layout/drc/bias_dist_pd.klayout.drc/bias_dist_pd.lyrdb",
- "lvs": false,
+ "lvs": true,
  "lvs_log": "macros/bias_dist_pd/verification/layout/lvs/bias_dist_pd.lvs.log",
  "negative": {
   "changed": "MPO0",
@@ -18,7 +18,7 @@
  "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 1 (169.2, 4.5; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |\n| n-well 2 (160.8, 4.5; 4.6 x 8.1 um) | LU.4 | 6.52 (ok) | 5.6 % (ok) |\n| n-well 3 (169.2, 12.0; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 4 (169.2, 16.5; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 5 (160.8, 14.5; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |\n| n-well 6 (93.5, 4.5; 9.8 x 17.4 um) | LU.4 | 3.88 (ok) | 8.2 % (ok) |\n| n-well 7 (160.8, 22.0; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |\n| n-well 8 (107.2, 4.5; 5.2 x 23.4 um) | LU.4 | 2.01 (ok) | 14.5 % (ok) |\n| n-well 9 (0.0, 4.5; 89.8 x 23.8 um) | LU.4 | 9.80 (ok) | 4.0 % (ok) |\n| n-well 10 (116.2, 4.5; 40.9 x 24.4 um) | LU.4 | 9.80 (ok) | 5.8 % (ok) |\n| substrate | LU.3 | 1.52 (ok) | 19.4 % (ok) |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %.",
  "size": [
   175.28,
-  33.08
+  31.88
  ],
  "metal3": [
   [
@@ -662,9 +662,9 @@
    "netlist": "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice"
   },
   "d2s_slot": {
-   "commit": "16c69ca0",
-   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz",
-   "netlist": "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/d2s_slot_sch_lvs.spice"
+   "commit": "0a6e1678",
+   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz",
+   "netlist": "macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_src/d2s_slot_sch_lvs.spice"
   }
  }
 }

@@ -30,20 +30,18 @@ Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
 Class bias_dist_pd (0):  Merged 95 parallel devices.
-Class bias_dist_pd (1):  Merged 2 parallel devices.
+Class bias_dist_pd (1):  Merged 1 parallel devices.
 Subcircuit summary:
 Circuit 1: bias_dist_pd                    |Circuit 2: bias_dist_pd                    
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (116->21)                        |pfet_06v0 (23->21)                         
+pfet_06v0 (116->21)                        |pfet_06v0 (22->21)                         
 nfet_06v0 (1)                              |nfet_06v0 (1)                              
 Number of devices: 22                      |Number of devices: 22                      
 Number of nets: 26                         |Number of nets: 26                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
-Netlists match uniquely with property errors.
-pfet_06v0:29 vs. pfet_06v0:DPOL:
- w circuit1: 4e-06   circuit2: 8e-06   (delta=66.7%, cutoff=1%)
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: bias_dist_pd                    |Circuit 2: bias_dist_pd                    
@@ -68,7 +66,4 @@ Cell pin lists are equivalent.
 Device classes bias_dist_pd and bias_dist_pd are equivalent.
 
 Final result: Circuits match uniquely.
-Property errors were found.
-
-The following cells had property errors:
- bias_dist_pd
+.

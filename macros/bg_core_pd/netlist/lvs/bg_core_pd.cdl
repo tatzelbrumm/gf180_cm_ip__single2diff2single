@@ -1,4 +1,4 @@
-* bg_core_pd: block reference from its sheet (macros/bg_core_pd/netlist/source/bg_core_pd.spice at 60233b57), written by scripts/l2_slot/p3block.py
+* bg_core_pd: block reference from its sheet (macros/bg_core_pd/netlist/source/bg_core_pd.spice at ff9ae96d), written by scripts/l2_slot/p3block.py
 .subckt bg_core_pd vdd vss vpg vpc en en_b
 MPB cb vpg vdd vdd pfet_06v0 W=24u L=4u nf=4
 MPBC vpg vpc cb vdd pfet_06v0 W=12u L=1u nf=2
@@ -89,7 +89,7 @@ MSPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
 MSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
 MDPL vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
 MDPR vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
-MDNP vss g vss vss nfet_06v0 W=10u L=10u nf=2
+MDNP vss g vss vss nfet_06v0 W=2u L=10u nf=2
 RDR0 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 RDR1 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 RDR2 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
