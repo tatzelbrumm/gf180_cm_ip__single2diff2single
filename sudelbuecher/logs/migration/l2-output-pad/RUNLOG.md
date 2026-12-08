@@ -417,3 +417,7 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   MATCH, design netlist and pad + strip vs d2s_sys match uniquely; LU ok; supply check 0; negative test (vinp / vinn
   short) MISMATCH (the first variant, a removed via, still matched by topology). STRIP.md, SUMMARY; reported to the
   coordinator and l2-slot.
+- Coordinator accepted 0a6e1678 by rerun, merged into migration (record 5d34765f); asked for the ring-tap fix in the
+  split builder too. e3e58f48: build_d2s_slot.supplies_direct fixed (no window slivers, cut on the ring), the strip
+  builder inherits it (strip rebuild byte-identical, md5 28198c2f). On the split d2s_slot the old code had put 6 of
+  117 tap Via2 off their rings (harmless there, LVS / DRC clean); not rebuilt (coordinator).
