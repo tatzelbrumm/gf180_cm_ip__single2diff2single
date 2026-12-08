@@ -68,8 +68,8 @@ Class s16_ls5 (1):  Merged 2 parallel devices.
 Subcircuit summary:
 Circuit 1: s16_ls5                         |Circuit 2: s16_ls5                         
 -------------------------------------------|-------------------------------------------
-nfet_05v0 (11->5)                          |nfet_05v0 (11->5)                          
 pfet_05v0 (11->5)                          |pfet_05v0 (11->5)                          
+nfet_05v0 (11->5)                          |nfet_05v0 (11->5)                          
 nfet_03v3 (2->1)                           |nfet_03v3 (2->1)                           
 pfet_03v3 (2->1)                           |pfet_03v3 (2->1)                           
 Number of devices: 12                      |Number of devices: 12                      
@@ -82,10 +82,10 @@ Circuit 1: s16_ls5                         |Circuit 2: s16_ls5
 -------------------------------------------|-------------------------------------------
 vdd3                                       |vdd3                                       
 out                                        |out                                        
+out_b                                      |out_b                                      
+vss                                        |vss                                        
 in                                         |in                                         
 vdd5                                       |vdd5                                       
-vss                                        |vss                                        
-out_b                                      |out_b                                      
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes s16_ls5 and s16_ls5 are equivalent.

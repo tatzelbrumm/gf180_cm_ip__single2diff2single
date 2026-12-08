@@ -30,6 +30,5 @@ XPO0_r0c13 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
 XPO2_r1c13 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
 XPO2_r0c14 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
 XPO1_r1c14 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
-XDEL vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
 XDER vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
 .ends

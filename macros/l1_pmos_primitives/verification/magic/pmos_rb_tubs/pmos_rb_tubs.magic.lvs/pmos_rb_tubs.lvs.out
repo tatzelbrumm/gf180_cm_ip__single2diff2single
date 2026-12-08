@@ -20,18 +20,17 @@ Circuit 1: pmos_rb_tubs                    |Circuit 2: pmos_rb_tubs
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (4->2)                           |pfet_06v0 (2)                              
 Number of devices: 2                       |Number of devices: 2                       
-Number of nets: 5                          |Number of nets: 5                          
+Number of nets: 4                          |Number of nets: 4                          
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: pmos_rb_tubs                    |Circuit 2: pmos_rb_tubs                    
 -------------------------------------------|-------------------------------------------
+BB_d                                       |BB_d                                       
+bt                                         |bt                                         
 BA_d                                       |BA_d                                       
 BA_g                                       |BA_g                                       
-BA_s                                       |BA_s                                       
-BB_d                                       |BB_d                                       
-BB_s                                       |BB_s                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_rb_tubs and pmos_rb_tubs are equivalent.

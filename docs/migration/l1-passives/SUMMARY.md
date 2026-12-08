@@ -8,6 +8,11 @@ pictures: [`PRIMITIVES.md`](PRIMITIVES.md). Run log and tool logs: branch `sudel
 **Shared library:** not changed. The passives have their own helpers in `scripts/primitives/passives/` (written
 before `scripts/primitives/gf180prim` existed); their checks call `gf180prim.checks.run_all` as well.
 
+
+**Task R step 1 (8 Dec 2026):** the eight cells placed by the blocks were rebuilt on the owner's decision (P1 bottom
+tap strip, P3 `pnp8` without outer ring): all pass Magic DRC, netgen, KLayout DRC and LVS and a negative test; sizes
+-7 to -38 % in area. Details: `STEP1_REPORT.md` section 5.
+
 ## Assumptions made
 
 1. **6 V variants everywhere:** every resistor is `ppolyf_u_1k_6p0` (Dualgate over the cell), every capacitor a 6 V
