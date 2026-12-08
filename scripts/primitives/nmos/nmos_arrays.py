@@ -480,7 +480,9 @@ def nmirror_tree_s2d_pad(**k):
     2 x 1.5 um, one leg per row in four rows (NI, NBP centred in y: narrow, for the 37 um strip of the input
     pad); NBPC (`vbpc`, 2.4 / 6 um) as a strip of 2 x 1.2 um in a fifth row."""
     args = dict(legs=dict(NI=2, NBP=2), drains=dict(NI="ni", NBP="vbp"), extra=dict(NBPC=("vbpc", 2, 1.2)),
-                extra_row=True, grid=(4, 1))
+                extra_row=True, grid=(4, 1),
+                # no west ring side: abuts nsink_s2d_pad's east ring, which serves both (l2-input-pad, task R, 8 Dec)
+                ring=dict(N=True, S=True, E=True, W=False))
     args.update(k)
     return nmirror(name="nmirror_tree_s2d_pad", rows=4, **args)
 
@@ -493,6 +495,8 @@ def nsw_s2d_pad(**k):
             Segment(["ni", "vss"], ["en_3v3_b"], w=1.0, l=1.0),
             Segment(["voutp", "vcm", "voutn"], ["en_3v3_b", "en_3v3_b"], w=1.0, l=1.0),
             Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0)]
+    # no guard ring: the input pad's block supplies the substrate tap (l2-input-pad, task R, 8 Dec); vss on Metal2 pins
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
     spec = ArraySpec(name="nsw_s2d_pad", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["TGN | TDN | TPN TNN | BNC"], legend={})
     return spec
@@ -507,6 +511,8 @@ def nen_s2d_pad(**k):
     r0 = [Segment(["vss", "en_b"], ["en_3v3"], w=2.0, l=1.0)]
     r1 = [Segment(["en_3v3", "kpm"], ["en_b"], w=1.0, l=25.0)]
     r2 = [Segment(["kpm", "vss"], ["en_b"], w=1.0, l=25.0)]
+    # no guard ring: the input pad's block supplies the substrate tap (l2-input-pad, task R, 8 Dec); vss on Metal2 pins
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
     spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["IN", "KP (upper half)", "KP (lower half)"], legend={})
     return spec
