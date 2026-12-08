@@ -547,3 +547,9 @@ Owner at 17:25: "Make it faster if you can": push each cell as soon as it passes
 - **Docs:** `BACKANNOTATION.md` started (F nf 4 -> 1, dummy W totals, earlier layout decisions); SUMMARY /
   PRIMITIVES / STEP1_REPORT updated (a2e2233c).
 - Coordinator and the three l2 sessions have the commits and outlines.
+
+## 2026-12-08, 17:38: step 1 accepted
+
+The coordinator accepted a2e2233c by rerun (`run_nmos.py all`: 22 cells PASS, XOR 0 on all 25 GDS). It is merged
+into `migration` (merge 0ef1b7aa, record 163a80d9). Step 1 is closed; standing by for l2 requests (proposals 4 and 5
+on demand).
