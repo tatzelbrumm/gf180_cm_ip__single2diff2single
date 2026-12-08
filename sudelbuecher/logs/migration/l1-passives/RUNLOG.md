@@ -122,3 +122,18 @@ primitives since 1 December 19:25; design branch unchanged at `a242703`.
 model identifiers redacted. `tools/redact_chatlog.py` got `--keep-address` (model identifiers only, header line
 "Redacted: model identifiers."); chat log re-exported with it; README entry says so. The note above about the address
 pieces in `61004be` / `d984ad4` is moot under this correction.
+
+## 2026-12-08
+
+**17:00-17:55 UTC, task R step 1** (coordinator's message; brief `docs/launch/L2_REJOIN_STRETTO_TASK.md`, `migration`
+`e269f33a`). Report `docs/migration/l1-passives/STEP1_REPORT.md` (design branch `4e570e0f`), no cell changed.
+- State: no passive cell changed since 1 Dec; the owner's 3 Dec remark on `capb_cb` (aspect ratio) went to l2-slot.
+  Placed cells found in the blocks' build scripts on `migration`: `deg_r4_ab`, `rtie_pair` (input pad part),
+  `deg_r2_ab` and `capl_pair` (input slot part; `deg_r2_ab` made by l2-input-pad with my generator), `deg_r4_ab`,
+  `d2s_cma/cmb`, `d2s_rsa/rsb` (output pad; the last four made by l2-output-pad with `moscap.py` / `rpair.py`), `pnp8`,
+  `bg_res`, `capb_cb`, `capb_vcm`, `capb_vref` (slot; l2-slot uses its own `l2s_rvcm`).
+- Prototype in a scratch copy of the generators (diff: `tool_logs/step1_prototype/generators.diff`): bottom tap strip
+  instead of the ring (`strip`), one dummy per end, `pnp8 --no-ring` with the label on the collector grid. Every
+  prototype cell through all checks: all pass (`tool_logs/step1_prototype/<cell>_summary.json`). Savings 10 to 50 %
+  per cell, totals input pad 2604 -> 2182, output pad 2885 -> 2403, slot 5922 -> 5045 um2.
+- Waiting for the coordinator's confirmation before changing cells (brief: changes due 9 Dec 20:00 UTC).
