@@ -16,26 +16,26 @@ definitions are in `scripts/l2_slot/p3block.py`.
 
 | Block | Delivered (914eea3) | Step 3 (fed6a5fe) | Stretto | vs delivered |
 | --- | --- | --- | --- | --- |
-| `bg_core_pd` | 116.2 x 59.7 = 6937 | 113.6 x 58.55 = 6651 | **113.6 x 50.63 = 5752** | -17.1 % |
+| `bg_core_pd` | 116.2 x 59.7 = 6937 | 113.6 x 58.55 = 6651 | **113.6 x 49.23 = 5592** | -19.4 % |
 | `oa_core_pd` | 66.74 x 59.96 = 4002 | 61.6 x 59.96 = 3694 | **61.6 x 57.86 = 3564** | -10.9 % |
-| `bias_dist_pd` | 182.24 x 33.08 = 6029 | 175.28 x 33.08 = 5798 | **175.28 x 31.88 = 5588** | -7.3 % |
-| `pad_ref_rb` | 136.44 x 98.79 = 13479 | 248.08 x 55.32 = 13724 (one row) | **129.56 x 98.88 = 12811** | -5.0 % |
+| `bias_dist_pd` | 182.24 x 33.08 = 6029 | 175.28 x 33.08 = 5798 | **175.28 x 30.48 = 5343** | -11.4 % |
+| `pad_ref_rb` | 136.44 x 98.79 = 13479 | 248.08 x 55.32 = 13724 (one row) | **129.56 x 97.48 = 12630** | -6.3 % |
 | (in it) `bias_tree_rb` | 40.3 x 29.52 = 1190 | 36.44 x 29.52 = 1076 | **36.44 x 27.42 = 999** | -16.0 % |
 | (in it) `vcm_rb` | 80.98 x 44.92 = 3638 | 79.98 x 44.92 = 3593 | **71.66 x 44.92 = 3219** | -11.5 % |
 | (in it) `vref_s2d_rb` | 49.16 x 18.92 = 930 | 48.08 x 18.92 = 910 | 48.08 x 18.92 = 910 | -2.2 % |
 | (in it) `bypass_rb` | 79.18 x 46.27 = 3664 | 75.18 x 43.56 = 3275 | 75.18 x 43.56 = 3275 | -10.6 % |
-| **top-level reference blocks** (`bg` + `oa` + `bias_dist` + `pad_ref_rb`) | 30446 | 29867 | **27715** | **-9.0 %** |
+| **top-level reference blocks** (`bg` + `oa` + `bias_dist` + `pad_ref_rb`) | 30446 | 29867 | **27129** | **-10.9 %** |
 
 ## What changed (stretto, on top of the l1 cells)
 
 | Block | Change | Saves |
 | --- | --- | --- |
-| `bg_core_pd` | `l2s_su_bg` (the owner's relaid cell, 34.42 x 6.92) moves into the second row, above `bg_npair_slot` (28.28 x 17.32; `pnp8`, 26.04, sets the row height). The mirror, cascodes and singles move 6.14 um right, which the row has room for. The third row goes; top margin 2.1. | 7.92 um of height |
-| `oa_core_pd` | Bottom margin 3.5 -> 1.4 (its ports are on the top edge). The P1 joint offset becomes bias_dist_pd y = oa y + 25.2, still on the 0.7 grid. | 2.1 um of height |
-| `bias_dist_pd` | Top margin 3.3 -> 2.1 (its ports are on the bottom edge). | 1.2 um of height |
+| `bg_core_pd` | `l2s_su_bg` (the owner's relaid cell, 34.42 x 6.92) moves into the second row, above `bg_npair_slot` (28.28 x 17.32; `pnp8`, 26.04, sets the row height). The mirror, cascodes and singles move 6.14 um right, which the row has room for. The third row goes; top margin 2.1; bottom (port) margin 3.5 -> 2.1. | 9.32 um of height |
+| `oa_core_pd` | Bottom margin 3.5 -> 1.4 (its ports are on the top edge). With bias_dist_pd's row at 2.3, the P1 joint puts bias_dist_pd at oa y + 26.6, on the 0.7 grid. | 2.1 um of height |
+| `bias_dist_pd` | Top margin 3.3 -> 2.1; row (port side) 3.7 -> 2.3, so the P1 joint puts it at oa y + 26.6, on the 0.7 grid. | 2.6 um of height |
 | `vcm_rb` | BD / BM / MDM (`nmirror_bd_slot`) and SPD move up into the second row's free width (SPD above BD), so the first row holds RVCM only. | 8.32 um of width |
 | `bias_tree_rb` | Top margin 3.5 -> 1.4. | 2.1 um of height |
-| `pad_ref_rb` | 2 x 2 around one channel again. Bottom row: `bias_tree_rb` and `vcm_rb`, both mirrored (MX, ports up), abutted for the P2 joint (the pair mirrored as a whole; `bias_tree_rb` 2.1 up so the mirror rows meet). Top row: `vref_s2d_rb` over `bias_tree_rb`, `bypass_rb` over `vcm_rb`. Ports on the west edge of the channel. | 913 um2 against the row |
+| `pad_ref_rb` | 2 x 2 around one channel again. Bottom row: `bias_tree_rb` and `vcm_rb`, both mirrored (MX, ports up), abutted for the P2 joint (the pair mirrored as a whole; `bias_tree_rb` 2.1 up so the mirror rows meet). Top row: `vref_s2d_rb` over `bias_tree_rb`, `bypass_rb` over `vcm_rb`. Ports on the west edge of the channel; channel 8.4 -> 7.0 um (10 tracks). | 1094 um2 against the row |
 
 From the l1 cells (already in step 3): P1 (one gate line `pmos_oa_core_mirror` | `pmos_dist_oa_mirror` across
 `oa_core_pd` | `bias_dist_pd`), P2 (`pmos_tree_mirror` | `pmos_vcm_tail` across `bias_tree_rb` | `vcm_rb`), P7

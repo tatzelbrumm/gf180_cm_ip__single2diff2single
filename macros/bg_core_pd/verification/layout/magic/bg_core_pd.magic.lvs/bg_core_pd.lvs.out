@@ -28,20 +28,6 @@ Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0
 Cell pin lists are equivalent.
 Device classes pfet_06v0 and pfet_06v0 are equivalent.
 
-Circuit 1 cell pnp_05p00x05p00 and Circuit 2 cell pnp_05p00x05p00 are black boxes.
-Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
-Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
-
-Subcircuit pins:
-Circuit 1: pnp_05p00x05p00                 |Circuit 2: pnp_05p00x05p00                 
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes pnp_05p00x05p00 and pnp_05p00x05p00 are equivalent.
-
 Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
 Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
 Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
@@ -57,6 +43,20 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
+Circuit 1 cell pnp_05p00x05p00 and Circuit 2 cell pnp_05p00x05p00 are black boxes.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pnp_05p00x05p00                 |Circuit 2: pnp_05p00x05p00                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pnp_05p00x05p00 and pnp_05p00x05p00 are equivalent.
+
 Class bg_core_pd (0):  Merged 28 parallel devices.
 Class bg_core_pd (0):  Merged 69 series devices.
 Class bg_core_pd (1):  Merged 4 parallel devices.
@@ -65,9 +65,9 @@ Subcircuit summary:
 Circuit 1: bg_core_pd                      |Circuit 2: bg_core_pd                      
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (23->8)                          |pfet_06v0 (9->8)                           
+nfet_06v0 (9->6)                           |nfet_06v0 (6)                              
 ppolyf_u_1k_6p0 (77->5)                    |ppolyf_u_1k_6p0 (77->5)                    
 pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
-nfet_06v0 (9->6)                           |nfet_06v0 (6)                              
 Number of devices: 21                      |Number of devices: 21                      
 Number of nets: 14                         |Number of nets: 14                         
 ---------------------------------------------------------------------------------------
@@ -77,11 +77,11 @@ Subcircuit pins:
 Circuit 1: bg_core_pd                      |Circuit 2: bg_core_pd                      
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
-vpc                                        |vpc                                        
-vdd                                        |vdd                                        
 en_b                                       |en_b                                       
-vss                                        |vss                                        
+vpc                                        |vpc                                        
 vpg                                        |vpg                                        
+vdd                                        |vdd                                        
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes bg_core_pd and bg_core_pd are equivalent.

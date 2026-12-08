@@ -52,7 +52,7 @@ _Y, _G = 3.5, 2.1
 # west edge (x 0) and continues pmos_oa_core_mirror (east side open, on oa_core_pd's east edge): one gate line, one
 # n-well, one ring across the two blocks. The row sits at 3.7 so that the joint keeps both blocks on the 0.7 grid
 # (bias_dist_pd y = oa_core_pd y + 31.0 - 3.7 = + 27.3).
-_YD = 3.7
+_YD = 2.3                        # stretto: 2.3 (was 3.7); P1 offset oa y + 28.9 - 2.3 = + 26.6, on the 0.7 grid
 _xa = 0.0
 _xc = _xa + 90.60 + _G     # pmos_dist_bg_mirror (second contact row, fddad169): 42.56 x 26.08
 _xd = _xc + 11.50 + _G
@@ -92,7 +92,7 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
 # the owner's relaid cell) sits in the second row above bg_npair_slot (pnp8, 26.04, sets the row height), so the third
 # row goes; the mirror, cascodes and singles move right by 6.14. 2.1 um between cells; 3.5 um below (ports on the
 # bottom edge), 2.1 um on top (S1's en_b pin).
-_ya = 3.5
+_ya = 2.1                        # stretto: 2.1 below (was 3.5; the ports' stubs)
 _yb = _ya + 16.59 + _G          # task R: bg_res 109.40 x 16.59 (bottom tap strip), pnp8 26.04 (no outer ring),
 _xp = _G                         # bg_npair_slot 28.28 (1 um end dummies)
 _xn = _xp + 26.04 + _G
@@ -236,7 +236,7 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
 # short; its PMOS mirror faces vcm_rb, vbp short and ready for l1-pmos-arrays' P2), vcm_rb, bypass_rb (vcm short).
 # Every sub-block's ports face the channel; the block's ports leave on the bottom edge at its east end (toward the
 # input pad's corridor). Nets from the sheet. Phase 3's 2 x 2 form: git history before task R.
-_PCH = 8.4                       # channel height (12 tracks)
+_PCH = 7.0                       # channel height (10 tracks; stretto: was 8.4)
 # Stretto (owner 8 Dec 18:20, "compact", no outline constraint): 2 x 2 around one horizontal channel again.
 # Bottom row, both mirrored (MX, ports facing up): bias_tree_rb | vcm_rb, abutted for the P2 joint (the pair mirrored as a
 # whole; the tree mirror's row is 1.4 above its block's bottom, the tail's 3.5 above vcm_rb's, so bias_tree_rb sits

@@ -1,4 +1,4 @@
-* bg_core_pd: block reference from its sheet (macros/bg_core_pd/netlist/source/bg_core_pd.spice at ff9ae96d), written by scripts/l2_slot/p3block.py
+* bg_core_pd: block reference from its sheet (macros/bg_core_pd/netlist/source/bg_core_pd.spice at fe562ace), written by scripts/l2_slot/p3block.py
 .subckt bg_core_pd vdd vss vpg vpc en en_b
 XPB cb vpg vdd vdd pfet_06v0 W=24u L=4u nf=4
 XPBC vpg vpc cb vdd pfet_06v0 W=12u L=1u nf=2
