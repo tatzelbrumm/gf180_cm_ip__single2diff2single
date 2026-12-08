@@ -1433,3 +1433,26 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   trial script `scripts/primitives/taskR_trials.py`; no other cell changed.
 - Not yet in the slot or the package: l2-slot places it in the task R floorplan.
 - Merged as a5f9c000.
+
+## l1-passives 1387a28a: task R step 1, P1 and P3 (accepted 8 Dec 17:40 UTC)
+
+- Rerun from a clean detached worktree: `source .designinit; bash scripts/primitives/passives/run_all.sh`, exit 0.
+- All 16 cells: Magic DRC 0, netgen "Circuits match uniquely", KLayout DRC beyond the die rules 0, KLayout LVS match;
+  shared flow 743 rules, no violations.
+- Rebuilt GDS against the pushed ones: KLayout XOR 0 shapes for all 16.
+- New outlines (um): deg_r4_ab 29.60 x 43.10, rtie_pair 7.20 x 8.73, capl_pair 23.76 x 13.06, pnp8 26.04 x 26.04,
+  bg_res 109.40 x 16.59, capb_cb 16.44 x 15.06, capb_vcm 28.44 x 27.06, capb_vref 40.44 x 39.06.
+- Negative tests: 7 PASS. pnp8's negative test is not yet effective: netgen still matches after the marker deletion,
+  while KLayout catches it. The session says so and is replacing it with a device change.
+- Merged as c49b2ca7.
+
+## l1-logic-macros 2117c819: s16_ls5 repacked, task R logic P1 (accepted 8 Dec 17:50 UTC)
+
+- Rerun from a clean detached worktree, sheets at fd5d2c48:
+  `p3prims.py fetch`, then `p3block.py <sheets> s16_ls5 all`: "KLayout DRC 0; LVS match; negative fails as
+  expected; Magic DRC 0; netgen match; 18.9 x 17.0 um". lu_check: LU.3 / LU.4 at most 3.12 um, LU.7 at least 18.8 %.
+- Rebuilt GDS against the pushed one: XOR 0.
+- Abutment, `s16_ls5_abut.py`: r0/r0, r0/MY, MY/r0, r0 under MX, KLayout DRC 0 each.
+- 632.1 -> 321.3 um2 per instance (-49 %), eight instances. Cell name, ports and the glue cells inside are unchanged.
+  s16_ctrl still carries the old outline; l2-slot re-places it.
+- Merged as 6f7a8d4a.

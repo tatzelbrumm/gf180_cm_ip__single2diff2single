@@ -63,7 +63,7 @@ def pattern(U, S, n_dummy=2, sub="vss", ab=False):
 
 
 def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None,
-             ab=False):
+             ab=False, strip=False):
     """L (um) given: use it (the device tables of the pad sessions say 36.3); else from r_unit by the model."""
     L = L if L else rstripes.l_for_r(r_unit / segs, W)
     name = name or f"deg_r{units}"
@@ -74,9 +74,10 @@ def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macr
         # a on the top edge, b on the bottom edge; compact ring (0.5 um COMP, 0.9 um to the stripes, 1.45 um to the
         # bottom heads, boundary 0.3 um beyond the ring COMP) so that the extra channel row costs no height
         c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt", ring_w=0.5, ring_gap_x=0.9,
-                                 ring_min_gap_y=1.45, margin=0.3, crossings=crossings)
+                                 ring_min_gap_y=1.45, margin=0.3, crossings=crossings, strip=strip)
     else:
-        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt")
+        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt",
+                                 ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6, strip=strip)
     ports = []
     for u in range(units):
         ports += [f"a{u}", f"b{u}"]
@@ -118,6 +119,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", default=None)
     ap.add_argument("--ab", action="store_true", help="a pins on the top edge, b pins on the bottom edge")
+    ap.add_argument("--strip", action="store_true", help="bottom tap strip only, no ring")
     a = ap.parse_args()
-    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab)
+    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab, a.strip)
     print(json.dumps({k: m[k] for k in ("cell", "gds", "device", "W_um", "L_um", "R_unit_ohm", "size_um", "area_um2")}))

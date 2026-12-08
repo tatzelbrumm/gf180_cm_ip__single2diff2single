@@ -1,0 +1,12 @@
+{
+ "cell": "pnp8",
+ "removed": {
+  "change": "marker 118/5 deleted",
+  "box_um": "(10.52,10.52;15.52,15.52)"
+ },
+ "netgen": "Circuits match uniquely.",
+ "netgen_pass": true,
+ "klayout_lvs": "ERROR : Netlists don't match",
+ "klayout_lvs_pass": false,
+ "negative_test_passed": false
+}

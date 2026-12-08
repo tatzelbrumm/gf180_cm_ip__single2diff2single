@@ -1,0 +1,40 @@
+
+Circuit 1 cell cap_nmos_06v0 and Circuit 2 cell cap_nmos_06v0 are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0                   |Circuit 2: cap_nmos_06v0                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0 and cap_nmos_06v0 are equivalent.
+
+Subcircuit summary:
+Circuit 1: capl_pair                       |Circuit 2: capl_pair                       
+-------------------------------------------|-------------------------------------------
+cap_nmos_06v0 (2)                          |cap_nmos_06v0 (2)                          
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely with property errors.
+cap_nmos_06v0:1 vs. cap_nmos_06v0:C1:
+ c_length circuit1: 8e-06   circuit2: 1e-05   (delta=22.2%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: capl_pair                       |Circuit 2: capl_pair                       
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+voutp                                      |voutn **Mismatch**                         
+voutn                                      |voutp **Mismatch**                         
+---------------------------------------------------------------------------------------
+Cell pin lists for capl_pair and capl_pair altered to match.
+Device classes capl_pair and capl_pair are equivalent.
+
+Final result: Top level cell failed pin matching.
+
+The following cells had property errors:
+ capl_pair
