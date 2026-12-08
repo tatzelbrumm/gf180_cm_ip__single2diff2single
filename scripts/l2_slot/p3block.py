@@ -54,13 +54,15 @@ _Y, _G = 3.5, 2.1
 # (bias_dist_pd y = oa_core_pd y + 31.0 - 3.7 = + 27.3).
 _YD = 2.3                        # stretto: 2.3 (was 3.7); P1 offset oa y + 28.9 - 2.3 = + 26.6, on the 0.7 grid
 _xa = 0.0
-_xc = _xa + 90.60 + _G     # pmos_dist_bg_mirror (second contact row, fddad169): 42.56 x 26.08
-_xd = _xc + 11.50 + _G
-_xb = _xd + 6.94 + _G
-_x1 = _xb + 42.56 + _G
+# Stretto P9 (l1-pmos-arrays 1bdf9f4d): A | C | D | Bm abutted with shared ring sides, one n-well; the row is 144.96
+# long (was 157.90 with 2.1 um gaps) and 26.20 high (the BG cascodes)
+_xc = _xa + 89.16
+_xd = _xc + 9.62
+_xb = _xd + 5.06
+_x1 = round(_xb + 41.12 + _G, 2)
 _x2 = _x1 + 6.30 + _G
 block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "bias_dist_pd",
-      round(_x2 + 4.78 + _G, 2), round(_YD + 26.08 + 2.1, 2), [      # stretto: 2.1 um on top
+      round(_x2 + 4.78 + _G, 2), round(_YD + 26.20 + 2.8, 2), [      # stretto: 2.8 um on top (co / d nets)
     ("A", "pmos_dist_oa_mirror", _xa, _YD, None, dict(vpg_oa="vpg_oa", co0="co0", co1="co1", co2="co2", vdd="vdd")),
     ("C", "pmos_oa_cascodes", _xc, _YD, None, dict(co0="co0", co1="co1", co2="co2", d0="d0", d1="d1", d2="d2",
                                                    vpc_oa="vpc_oa", vdd="vdd")),
@@ -76,14 +78,19 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
     ("SPU", "l2s_p_w1l1", _x2, _YD + 7.48 + 4.48, None, dict(d="vpcl", g="selbg", s="vdd", vdd="vdd")),
     ("TSN", "l2s_tsn", _x2, _YD + 7.48 + 2 * 4.48, None, dict(vpc_bg="vpc_bg", vpcl="vpcl", selbg="selbg", vss="vss")),
 ], {
-    "vpg_oa": ("bottom", 5, 40), "vdd": ("bottom", 40, 95), "vpc_oa": ("bottom", 96, 112),
-    "vpg_bg": ("bottom", 120, 165), "vpc_bg": ("bottom", 160, 180), "ivcm": ("bottom", 160, 180),
-    "iout0": ("bottom", 160, 180), "iout1": ("bottom", 160, 180), "iout2": ("bottom", 160, 180),
-    "en0_b": ("bottom", 160, 180), "en1_b": ("bottom", 160, 180), "en2_b": ("bottom", 160, 180),
-    "selbg": ("bottom", 160, 180), "selbg_b": ("bottom", 160, 180), "vss": ("bottom", 160, 180),
+    "vpg_oa": ("bottom", 5, 40), "vdd": ("bottom", 40, 88), "vpc_oa": ("bottom", 86, 100),     # P9 row: windows
+    "vpg_bg": ("bottom", 100, 146), "vpc_bg": ("bottom", 130, 161), "ivcm": ("bottom", 130, 161),  # follow the
+    "iout0": ("bottom", 130, 161), "iout1": ("bottom", 130, 161), "iout2": ("bottom", 130, 161),   # shorter row
+    "en0_b": ("bottom", 130, 161), "en1_b": ("bottom", 130, 161), "en2_b": ("bottom", 130, 161),
+    "selbg": ("bottom", 130, 161), "selbg_b": ("bottom", 130, 161), "vss": ("bottom", 130, 161),
 }, keepout=[(k, 0.0, 0.0, 1.0, round(_YD - 0.1, 2)) for k in range(3)]       # the P1 joint: the router stays off
-    + [(k, 0.0, round(_YD + 25.46 + 0.1, 2), 1.0, round(_YD + 26.08 + 2.1, 2)) for k in range(3)],   # beside A
-    detail=(0.0, 0.0, 40.0, round(_YD + 26.08 + 2.1, 2)))
+    + [(k, 0.0, round(_YD + 25.46 + 0.1, 2), 1.0, round(_YD + 26.20 + 2.8, 2)) for k in range(3)]   # beside A
+    # P9: where a shared ring side stands above a shorter neighbour (ring 0.43, n-well 0.59, Dualgate 0.67 past the
+    # outline), no router Metal1 (l1-pmos-arrays): above the OA cascodes on both sides, above the BG mirror at D
+    + [(0, round(_xc - 0.3, 2), round(_YD + 20.1, 2), round(_xc + 0.8, 2), round(_YD + 26.4, 2)),
+       (0, round(_xd - 0.8, 2), round(_YD + 20.1, 2), round(_xd + 0.3, 2), round(_YD + 26.4, 2)),
+       (0, round(_xb - 0.3, 2), round(_YD + 25.9, 2), round(_xb + 0.8, 2), round(_YD + 26.4, 2))],
+    detail=(80.0, 0.0, 150.0, round(_YD + 26.20 + 2.8, 2)))
 
 
 # bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the

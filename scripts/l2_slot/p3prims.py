@@ -53,14 +53,18 @@ OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s
 # island; l1-passives P1 (bottom tap strip: bg_res, capb_*) and P3 (pnp8 without the outer ring)
 R1 = "163a80d9"
 PMOS_R = (R1, PMOS[1], PMOS[2])
+# P9 (l1-pmos-arrays 1bdf9f4d, 8 Dec, on l2-slot's request): bias_dist_pd's row with shared ring sides, the four cells
+# abutted: pmos_dist_oa_mirror 89.16 (W open for P1, E shared), pmos_oa_cascodes 9.62 x 20.20 and pmos_dist_bg_cascodes
+# 5.06 x 26.20 (both sides shared; sources / drains on N / S), pmos_dist_bg_mirror 41.12 (E shared)
+PMOS_P9 = ("1bdf9f4d", PMOS[1], PMOS[2])
 NMOS_R = (R1, NMOS[1], NMOS[2])
 PASS_R = (R1, PASS[1], PASS[2])
 SUBG = ("a5f9c000", "macros/l1_pmos_primitives/layout/{c}.gds", "macros/l1_pmos_primitives/netlist/schematic/{c}.cdl")
 
 LOCK = {
     # PMOS (decisions 1-3)
-    "pmos_oa_core_mirror": PMOS_R, "pmos_dist_oa_mirror": PMOS_R, "pmos_oa_cascodes": PMOS, "pmos_dist_bg_mirror": PMOS2,
-    "pmos_dist_bg_cascodes": PMOS, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS_R,
+    "pmos_oa_core_mirror": PMOS_R, "pmos_dist_oa_mirror": PMOS_P9, "pmos_oa_cascodes": PMOS_P9,
+    "pmos_dist_bg_mirror": PMOS_P9, "pmos_dist_bg_cascodes": PMOS_P9, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS_R,
     "pmos_vcm_tail": PMOS_R, "pmos_rb_tubs": PMOS_R,
     # NMOS
     "oa_npair_slot": NMOS_R, "oa_triode_slot": NMOS, "bg_npair_slot": NMOS_R, "nmirror_bd_slot": NMOS_R,
