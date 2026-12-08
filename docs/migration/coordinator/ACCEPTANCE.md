@@ -1509,3 +1509,23 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   - nfold F nf 4 -> 1;
   - dummy widths, where a sheet carries the dummies.
 - Merged as 0ef1b7aa.
+
+## l1-pmos-arrays 58d7c86c and 2cb13549: task R P9 (accepted 8 Dec 18:05 UTC)
+
+- 58d7c86c: P9 `shared=` option in the generator.
+  - Rerun at 58d7c86c: full `pmos_build.py`, exit 0. All 33 cells "DRC clean; LVS match; negative LVS test
+    fails as expected".
+  - XOR 0 against the committed GDS for all 33: the option changes no existing cell.
+- 2cb13549: P9 applied for l2-input-pad.
+
+  | Cell | Before (um) | After (um) | Shared side |
+  | --- | --- | --- | --- |
+  | pmos_s2d_load_cascodes | 15.38 x 15.62 | 14.19 x 15.62 | E |
+  | pmos_s2d_pd_switches | 17.38 x 8.60 | 16.19 x 9.00 | E |
+  | pmos_s2d_loads | 44.02 x 24.12 | 42.83 x 24.12 | W |
+
+  - pmos_s2d_pd_switches is 0.40 um taller: pad_ns fixes the M2.2a flaw at its N/S edges.
+  - Rerun of the three cells: KLayout DRC/LVS, negative test, Magic DRC, netgen all pass; XOR 0.
+- Latent flaw, not fixed: the other switch_row cells (pmos_d2s_switches, pmos_slot_switches, pmos_slot_misc,
+  d2s_psw_pad, d2s_pbpc) need 0.20 um to an N/S neighbour. l2-slot and l2-output-pad are told.
+- Merged as 0606d060.
