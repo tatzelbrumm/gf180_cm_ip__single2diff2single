@@ -650,3 +650,17 @@ Owner, 18:20: "hold off on the global placement … do stretto on the references
 - Reference stretto fe562ace: four top blocks 30446 -> 27715 um2 (-9 %). My rerun was running at 18:25.
 
 Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session was told to push its current state.
+
+## 8 Dec 18:25–18:45 UTC: reference stretto finished (owner's pause; session quota at 99 %)
+
+- Reference stretto, l2-slot c25a6bc1:
+  - four reference blocks 30446 -> 25930 um2 (-14.8 %); s16_ctrl 9781 -> 6891 um2 (-30 %);
+  - first pass (fe562ace) checked by rerun, XOR 0 (record 8789679e);
+  - later passes (7713c863, 50901879, 1b9643ed, c25a6bc1) not yet rerun by the coordinator;
+  - not merged: the branch carries an interim, strip-less slot_16, and the global placement is on hold.
+- PMOS P9 cells for bias_dist_pd: l1-pmos-arrays 1bdf9f4d. Not merged; merge together with the l2-slot branch.
+- Input strip: claude/l2-input-pad d89745b3, WIP, 195 x 75 um, 2 terminals unrouted, no checks yet.
+- Next after the pause:
+  1. rerun and accept the later stretto passes and 1bdf9f4d;
+  2. accept the input strip;
+  3. the owner decides when to resume the global placement.
