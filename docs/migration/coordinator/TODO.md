@@ -23,6 +23,11 @@ Items the owner put on the list, to do if the design review (4 Dec 2026, ~19:00 
 | 300 pF peaking 4.041 dB against 4 dB (output pad) | `LIMIT_CHANGES.md` |
 | Input and output pad offset under mismatch | `LIMIT_CHANGES.md` |
 
+## Owner's standing rule (8 Dec 23:35 UTC)
+
+"don't proactively proceed with higher level layout as you did so far. I can't afford it." No layout work, rebuild or
+new pass by any session unless the owner asks for it. The coordinator only checks and merges what is already pushed.
+
 ## Held by the owner
 
 | Item | State | Owner's words |
