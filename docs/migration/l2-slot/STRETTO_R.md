@@ -51,6 +51,20 @@ From the l1 cells (already in step 3): P1 (one gate line `pmos_oa_core_mirror` |
     (`pmos_vcm_tail`, its west ring side open for the P2 joint) at 2.78 %.
   - In `pad_ref_rb`, where the joint closes that well with `pmos_tree_mirror`, no well is below 3 %.
 
+## Not a reference block: `s16_ctrl` (owner's 8 Dec 17:20 list: logic-macros P1 and P2)
+
+| | Delivered | Now |
+| --- | --- | --- |
+| `s16_ctrl` | 157.5 x 62.1 = 9781 | **121.8 x 56.58 = 6891 (-29.5 %)** |
+
+- l1-logic-macros' repacked `s16_ls5` (18.9 x 17.0), eight of them abutted at an 18.9 um pitch.
+- P2 (mine): the ten xgates stacked mirrored (R0 / MX / R0 per column), abutted at their bounding boxes (pitch 4.90
+  instead of 5.98), so the bottom row shrinks from 21.0 to 19.6.
+  - The seams get n-well, Dualgate, Nplus and Pplus fill: `seam_fill()` in `p3block.py`, run after routing. It closes
+    each column's shapes on those layers: 6 seam fills per layer.
+  - Without the implant fill, KLayout DRC showed NP.2 / PP.2 at every seam.
+- Checks: KLayout DRC 0, KLayout LVS match, negative test fails, Magic DRC 0, netgen match, LU ok, PNG.
+
 ## Open
 
 - P9 shared ring sides in `bias_dist_pd`'s row (A | C | D | Bm, about 13.4 um), requested from l1-pmos-arrays 8 Dec

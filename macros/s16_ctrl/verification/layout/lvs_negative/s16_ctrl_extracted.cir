@@ -1,49 +1,50 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:43
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:20
 
 .SUBCKT s16_ctrl bs5 bs5_b bus0 bus1 d0 d1 d2 d3 d4 d5 d6 en5 en5_b en_3v3
 + en_3v3_b enable oa5 oa5_b outn outp vcm_pad vcm_rb vdd3 vdd5 vinn vinp
 + vref_pad vref_rb vss
-X$7 \$46 \$20 \$5 vdd3 vdd5 vss s16_ls5
-X$8 \$31 en5_b en5 vdd3 vdd5 vss s16_ls5
-X$13 \$36 \$16 \$10 vdd3 vdd5 vss s16_ls5
-X$14 \$26 \$19 \$18 vdd3 vdd5 vss s16_ls5
-X$15 d0 vdd3 d3 \$46 \$26 d4 enable \$39 \$31 d5 \$36 \$41 d2 \$29 \$32 d6 d1
+X$2 \$37 en5_b en5 vdd3 vdd5 vss s16_ls5
+X$12 \$48 \$14 \$9 vdd3 vdd5 vss s16_ls5
+X$13 \$50 \$15 \$10 vdd3 vdd5 vss s16_ls5
+X$14 \$34 \$17 \$30 vdd3 vdd5 vss s16_ls5
+X$15 d0 vdd3 d3 \$55 \$34 d4 enable \$48 \$37 d5 \$50 \$51 d2 \$41 \$44 d6 d1
 + vss s16_mode
-X$16 \$32 oa5_b oa5 vdd3 vdd5 vss s16_ls5
-X$17 \$29 bs5_b bs5 vdd3 vdd5 vss s16_ls5
-X$18 \$41 \$21 \$14 vdd3 vdd5 vss s16_ls5
-X$19 \$39 \$15 \$22 vdd3 vdd5 vss s16_ls5
-M$1 vinn \$22 outp vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$2 vinn \$5 outn vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$3 vinn \$14 bus1 vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$4 vinp \$5 outp vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$5 vref_pad \$18 vref_rb vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
+X$16 \$44 oa5_b oa5 vdd3 vdd5 vss s16_ls5
+X$17 \$41 bs5_b bs5 vdd3 vdd5 vss s16_ls5
+X$18 \$55 \$31 \$22 vdd3 vdd5 vss s16_ls5
+X$19 \$51 \$16 \$25 vdd3 vdd5 vss s16_ls5
+M$1 vcm_pad \$30 vcm_rb vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
 + PD=4.88U
-M$6 bus1 \$10 outn vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$7 vinp \$14 bus0 vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$8 bus0 \$10 outp vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$9 vinp \$22 outn vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
-M$10 vcm_pad \$18 vcm_rb vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
+M$2 bus1 \$10 outn vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$3 vinn \$25 bus1 vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$4 bus0 \$10 outp vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$5 vinp \$25 bus0 vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$6 vinn \$9 outp vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$7 vinn \$22 outn vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$8 vinp \$9 outn vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$9 vref_pad \$30 vref_rb vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
 + PD=4.88U
-M$11 vinn \$15 outp vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
+M$10 vinp \$22 outp vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
 + PD=4.88U
-M$12 vinn \$20 outn vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
+M$11 vcm_pad \$17 vcm_rb vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
 + PD=4.88U
-M$13 vinn \$21 bus1 vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
+M$12 bus1 \$15 outn vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
 + PD=4.88U
-M$14 vinp \$20 outp vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
+M$13 vinn \$16 bus1 vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
 + PD=4.88U
-M$15 vref_pad \$19 vref_rb vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P
+M$14 bus0 \$15 outp vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$15 vinp \$16 bus0 vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$16 vinn \$14 outp vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$17 vinn \$31 outn vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$18 vinp \$14 outn vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$19 vref_pad \$17 vref_rb vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P
 + PS=4.88U PD=4.88U
-M$16 bus1 \$16 outn vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
-+ PD=4.88U
-M$17 vinp \$21 bus0 vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
-+ PD=4.88U
-M$18 bus0 \$16 outp vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
-+ PD=4.88U
-M$19 vinp \$15 outn vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
-+ PD=4.88U
-M$20 vcm_pad \$19 vcm_rb vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
+M$20 vinp \$31 outp vdd5 pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
 + PD=4.88U
 M$21 en_3v3 en_3v3_b vss vss nfet_05v0 L=0.6U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U

@@ -38,9 +38,9 @@ CHECKS = os.path.join(HERE, ".cache", "src_pmos_abut", "scripts", "primitives")
 BLOCKS = {}
 
 
-def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None):
+def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None):
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
-                        join=join or {},
+                        join=join or {}, post=post,
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -323,9 +323,9 @@ block("s16_mode", _CTRL, "s16_ctrl/s16_mode", round(_G + 25.2 + _G, 2), round(_M
 # under the two-high xgate columns and vss reaches the cluster from below; width 157.5 -> 121.8, height 62.1 -> 57.98.
 _LSW, _LSH = 18.9, 17.0          # s16_ls5 outline
 _CCH = 15.4                      # channel height (22 tracks)
-_cy0 = 21.0                      # channel bottom (30 grid steps)
-_cyb = round(_cy0 - _LSH, 2)     # bottom row shifters (MX): stub ends at 21.0 - 0.35 = 20.65 = 0.35 + 0.7 * 29
-_cy1 = round(_cy0 + _CCH, 2)     # top row y = 36.4 = 0.7 * 52
+_cy0 = 19.6                      # channel bottom (28 grid steps; P2 stacking frees the cluster's bottom)
+_cyb = round(_cy0 - _LSH, 2)     # bottom row shifters (MX): stub ends at 19.6 - 0.35 = 19.25 = 0.35 + 0.7 * 27
+_cy1 = round(_cy0 + _CCH, 2)     # top row y = 35.0 = 0.7 * 50
 _CP = _LSW                       # shifter pitch: abutted
 _cplace = []
 for _k, _n in enumerate(("XLLD", "XLLX", "XLSB", "XLBD")):
@@ -334,10 +334,14 @@ _XS = 44.1                       # bottom row shifters from here: 6.44 um of roo
 _CW = round(_XS + 4 * _LSW + _G, 2)   # 121.8 = 174 grid steps
 _cplace.append(("XM", "s16_mode", round(_CW - _G - 29.4, 2), _cy1, None, None))
 _cxc = (_G, 12.04, 21.98, 31.92)  # cluster columns (5.74 wide, 4.2 apart)
-_cyt = round(_cy0 - 0.3 - 0.505 - 3.88, 2)   # top xgate of a column (its Metal2 bars 0.3 below the channel edge)
+_cyt = round(_cy0 - 0.3 - 0.505 - 3.88, 3)   # top xgate of a column (its Metal2 bars 0.3 below the channel edge)
+# logic-macros P2 (owner 8 Dec): the xgates of a column stacked mirrored (R0, MX, R0), abutted at their bounding boxes
+# (the vdd / vss Metal2 rails merge; outline 3.885 high, bbox 0.51 below / 0.505 above it in R0): pitch 4.905 / 4.895
+# instead of 5.98; the n-well and Dualgate seams are filled by seam_fill() after routing
+_XG_OFF = (0.0, 4.905, 9.8)
 for _col, _names in enumerate((("XT1", "XT2", "XT3"), ("XT4", "XT5", "XT6"), ("XT7", "XT8"), ("XT9", "XT10"))):
     for _r, _n in enumerate(_names):
-        _cplace.append((_n, "xgate", _cxc[_col], round(_cyt - _r * (3.88 + 2.1), 2), None, None))
+        _cplace.append((_n, "xgate", _cxc[_col], round(_cyt - _XG_OFF[_r], 3), "MX" if _r % 2 else None, None))
 _cplace += [("XH1", "hv_inv_1", 21.98, 0.5, None, None), ("XH2", "hv_inv_1", 31.92, 0.5, None, None)]
 for _k, _n in enumerate(("XLRC", "XLE", "XLO", "XLS")):
     _cplace.append((_n, "s16_ls5", round(_XS + _k * _CP, 2), _cyb, "MX", None))
@@ -349,7 +353,8 @@ block("s16_ctrl", _CTRL, "s16_ctrl", _CW, _CH_, _cplace, dict(
     **{n: ("right", 2.0, round(_CH_ - 2.0, 2)) for n in
        ("vcm_rb", "vref_rb", "en5", "en5_b", "oa5", "oa5_b", "bs5", "bs5_b", "bus0", "bus1", "vdd5", "vss", "vdd3",
         "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6")}),
-    join={"bg5": "en5", "bg5_b": "en5_b"}, detail=(0.0, 0.0, 40.0, _cy1 + 6.0))
+    join={"bg5": "en5", "bg5_b": "en5_b"}, detail=(0.0, 0.0, 40.0, _cy1 + 6.0),
+    post=lambda gds, top: seam_fill("xgate")(gds, top))       # seam_fill is defined further down
 
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def load_sheet(sheets, blk):
@@ -542,7 +547,47 @@ def build(blk, out_dir, subs=None):
     r["deduped"] = dedupe(gds)
     if r["deduped"]:
         print(f"{blk['name']}: merged identical copies {r['deduped']}", flush=True)
+    if blk.get("post"):                  # a block's own finishing step (e.g. well / Dualgate seam fill)
+        r["post"] = blk["post"](gds, blk["name"])
+        print(f"{blk['name']}: post {r['post']}", flush=True)
     return gds, r
+
+
+def seam_fill(cell_name, layers=((21, 0, 0.25), (55, 0, 0.15), (32, 0, 0.19), (31, 0, 0.19))):
+    """post step: fill the gaps between abutted, mirrored instances of cell_name in a block (layer, datatype, closing
+    half-width): per column of instances (same x), the union of their shapes on the layer is closed; what the closing
+    adds is drawn in the block's top cell. logic-macros P2: xgate n-wells 0.33 / 0.35 um apart (NW.2a_MV 0.74 merge),
+    Dualgates 0.17 / 0.18 um apart (DV.2 0.44 merge) and Nplus / Pplus 0.33 .. 0.35 um apart (NP.2 / PP.2 0.4; mirrored,
+    so the same implant faces itself) across each seam; the closing half-widths stay below half of every gap inside a
+    cell that the rules already allow (0.4 um implant spaces stay open)"""
+    def post(gds, top_name):
+        import klayout.db as db
+        ly = db.Layout()
+        ly.read(gds)
+        top = ly.cell(top_name)
+        cols = {}
+        for inst in top.each_inst():
+            if ly.cell(inst.cell_index).name == cell_name:
+                cols.setdefault(inst.trans.disp.x, []).append(inst)
+        added = {}
+        for x, insts in cols.items():
+            if len(insts) < 2:
+                continue
+            for lay, dt, d in layers:
+                li = ly.find_layer(lay, dt)
+                if li is None:
+                    continue
+                reg = db.Region()
+                for inst in insts:
+                    reg += db.Region(ly.cell(inst.cell_index).begin_shapes_rec(li)).transformed(inst.cplx_trans)
+                reg.merge()
+                dd = int(round(d / ly.dbu))
+                fill = (reg.sized(dd).sized(-dd) - reg).merged()
+                top.shapes(li).insert(fill)
+                added[f"{lay}/{dt}"] = added.get(f"{lay}/{dt}", 0) + fill.count()
+        ly.write(gds)
+        return added
+    return post
 
 
 def dedupe(gds):
