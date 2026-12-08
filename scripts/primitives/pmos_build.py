@@ -39,6 +39,11 @@ PRIMITIVES = {
     # input pad, l2-input-pad's integration form (its gen_prims.py, pinned 616fa52a: 53 um resistor channel for
     # deg_r4_ab), built here with two contact rows on the tail wells' rings (owner, migration 1e1e840c: LU.7 of the
     # two tail wells was 2.9 % < 3 %); the tub rings keep one row
+    # output pad, l2-output-pad's d2s_units4 (unit_array 4 units, r_gap 54, no substrate ring): its tail wells were at
+    # LU.7 2.9 %; owner (8 Dec 17:25, task R P8b): second contact row on the tail rings' left / right sides only
+    # (4.0 %, no growth along the array)
+    "d2s_units4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=4.0, r_gap=54.0, sub_ring=False, tail_ring_rows_lr=2,
+                                                cell_name="d2s_units4"), ("u1_x", "u1_y")),
     "pmos_unit_array4_g53": (pmos_arrays.unit_array, dict(n_units=4, l_tail=4.0, r_gap=53.0, sub_ring=False,
                                                           tail_ring_rows=2, cell_name="pmos_unit_array4_g53"),
                              ("u1_x", "u1_y")),
@@ -59,17 +64,22 @@ PRIMITIVES = {
     # accepted pmos_oa_mirror v2 (rot_mirror), column gap 1.60 (drain lines at +-0.34 um in the gap). The two OA
     # arrays have the same row heights (3 channel tracks each), so they abut with their rows aligned. Owner (migration
     # 1e1e840c): "second contact row" where LU.7 < 3 %: pmos_dist_oa_mirror (2.2 %) and pmos_dist_bg_mirror (2.9 %);
-    # pmos_oa_core_mirror gets the same ring so that the two OA arrays stay aligned for abutment. Negative
+    # pmos_oa_core_mirror gets the same ring so that the two OA arrays stay aligned for abutment. Task R P1 (owner,
+    # 8 Dec): one gate line across the two cells: the core's E side and the distribution's W side are open (no ring
+    # side, no end dummy, no gate head), placed side by side (core west, distribution east, rows at the same y) their
+    # gate bars, n-wells, source buses and ring continue across the common edge. Negative
     # tests of arrays of equal devices swap a drain with the gate (two equal drains swapped are an equivalent circuit).
     # oa_core_pd: P0 (diode) / P2 / P8 on vpg_oa; 3 columns, centre P2 / P0 + partner, P8 in the side columns
     "pmos_oa_core_mirror": (functools.partial(pmos_slot.rot_mirror, [("P0", "vpg_oa", 1), ("P2", "c2", 2),
                                                                      ("P8", "c8", 8)]),
-                            dict(gate="vpg_oa", ncols=3, gap=1.60, ring_rows=2, cell_name="pmos_oa_core_mirror"),
+                            dict(gate="vpg_oa", ncols=3, gap=1.60, ring_rows=2, open_=("E",),
+                                 cell_name="pmos_oa_core_mirror"),
                             ("c2", "c8")),
     # bias_dist_pd: OA legs PO0..2, 80/4/20 each, 15 columns x 2 rows, point-symmetric
     "pmos_dist_oa_mirror": (functools.partial(pmos_slot.rot_mirror, [("PO0", "co0", 20), ("PO1", "co1", 20),
                                                                      ("PO2", "co2", 20)]),
-                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, cell_name="pmos_dist_oa_mirror"),
+                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, open_=("W",),
+                                 cell_name="pmos_dist_oa_mirror"),
                             ("co0", "vpg_oa")),
     # bias_dist_pd: cascodes POC0..2 only (gate_stack, 3 rows on 5 common vertical gate fingers); P8C, P0C, P2C are
     # single transistors (l2-slot). Was device_row, then rot_row, then gate_stack with P8C.
@@ -102,14 +112,19 @@ PRIMITIVES = {
     "pmos_d2s_load_cascodes": (functools.partial(pmos_slot.device_row, [
         ("PCL", 15.0, 2, "pl", "l2"), ("PCR", 15.0, 2, "pr", "a")]),
         dict(gate="vbpc", l=3.0, cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
+    # task R P5 (owner, 8 Dec): column gap 1.0 um instead of 1.94 (fingers unchanged)
     # bias trees of the pads: BP (diode), PBN, PBNC on vbp, drawn as tails (match group T of the pad tables:
     # same 5 um horizontal fingers and orientation as the unit tails); PBNC W 8 = 4 fingers of 2 um
     "pmos_s2d_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
-                            dict(l=4.0, nf=4, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
+                            dict(l=4.0, nf=4, gap=1.0, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
-                            dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+                            dict(l=4.0, nf=4, gap=1.0, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+    # output pad, l2-output-pad's d2s_ptails2 (PABN W 40 = 4 x 10 um, PCN2 W 8 = 4 x 2 um, L 4, gate vbp), built here
+    # with the task R gap (P5)
+    "d2s_ptails2": (functools.partial(pmos_slot.tail_row, [("PABN", 10.0, "vabn"), ("PCN2", 2.0, "vcn2")]),
+                    dict(l=4.0, nf=4, gate="vbp", src="vdd", gap=1.0, cell_name="d2s_ptails2"), ("vabn", "vcn2")),
     # RETIRED by the repartition (2026-12-03, owner decision 3 "separate cells side by side"): replaced by
     # pmos_tree_mirror (bias_tree_rb) + pmos_vcm_tail (vcm_rb); kept buildable until l2-slot's blocks are accepted.
     # slot, replica bias (g2-slot DEVICES.md v3, pad_ref_rb.spice): BP, PBNC (W 8) and the replica tail BT (W 20, the
@@ -118,21 +133,25 @@ PRIMITIVES = {
                                                              ("PBNC", 2.0, "vbnc")]),
                       dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("bt", "vbnc")),
     # repartition 2026-12-03: the two halves of pmos_rb_tails, drawn to sit side by side (same height, gate bars at
-    # the same y). tail_row (horizontal gates, 4 fingers stacked in y, one poly bar per finger across the row, outer
+    # the same y; task R P2, owner 8 Dec: the tree's E side and the tail's W side open, so that abutted their gate bars,
+    # n-wells, source buses and ring continue across the common edge). tail_row (horizontal gates, 4 fingers stacked in y, one poly bar per finger across the row, outer
     # sources on the ring), column gap 1.0. The end dummies are the sheets' dummies.
     # bias_tree_rb: BP (diode) and PBNC, W 8 L 4 as 4 x 2 um; MDPBN (W 8 L 4, D = S = vdd) = the two end dummies of
     # 4 x 1 um
     "pmos_tree_mirror": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("PBNC", 2.0, "vbnc")]),
-                         dict(l=4.0, nf=4, gap=1.0, w_dum=1.0, dummy_names=("MDPBN_0", "MDPBN_1"),
+                         dict(l=4.0, nf=4, gap=1.0, w_dum=1.0, dummy_names=("MDPBN_0", "MDPBN_1"), open_=("E",),
                               cell_name="pmos_tree_mirror"), ("vbnc", "vbp")),
     # vcm_rb: BT W 20 L 4 as 4 x 5 um (the fingers of the pads' unit tails); MDT0 / MDT1 (W 10 L 4 each) = the end
     # dummies, 4 x 2.5 um
     "pmos_vcm_tail": (functools.partial(pmos_slot.tail_row, [("BT", 5.0, "bt")]),
-                      dict(l=4.0, nf=4, gap=1.0, w_dum=2.5, dummy_names=("MDT0", "MDT1"), cell_name="pmos_vcm_tail"),
+                      dict(l=4.0, nf=4, gap=1.0, w_dum=2.5, dummy_names=("MDT0", "MDT1"), open_=("W",),
+                           cell_name="pmos_vcm_tail"),
                       ("bt", "vbp")),
     # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
-    "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
-                     ("BA_g", "BB_d")),
+    # task R P7 (owner, 8 Dec): BA and BB in ONE n-well on bt (both have source = bulk = bt on the vcm_rb sheet),
+    # fingers A B B A (common centroid) on one COMP; was tub_row, a well each. The ports BA_s and BB_s are one node
+    # now and become one port, bt.
+    "pmos_rb_tubs": (pmos_slot.pair_tub, dict(cell_name="pmos_rb_tubs"), ("BA_d", "BB_d")),
     # s16_bg, bg_core_pd (repartition 2026-12-03; the hold is lifted): core mirror PA, PB only, 24/4/4 each as 6 um
     # fingers, gate vpg_bg; rot_mirror, 2 columns x 2 rows, cross-coupled. The legs PB0..2 / PBV moved to
     # pmos_dist_bg_mirror; pmos_bg_leg_cascodes (PBC0..2) retired (-> pmos_dist_bg_cascodes); pmos_bg_startup dropped
@@ -184,12 +203,19 @@ PRIMITIVES = {
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
-def finalize(ly, top, info, margin=0.85, pin_in=0.14):
+def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=()):
     """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
     outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
     NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
     bounding box of all shapes. Pin lines (Metal2, 0.38 wide) within 1.5 um of the top or bottom edge are extended to
-    `pin_in` inside that edge; pins further inside are left where they are."""
+    `pin_in` inside that edge; pins further inside are left where they are.
+
+    Task R (owner, 8 Dec):
+    - info["outline_fix"] = {side: coordinate}: an open side of the generator (no ring side there; the gate bars and
+      the n-well run to that edge, for a neighbour that continues them): the outline edge is exactly there.
+    - shared = ("N", "S", "W", "E" ...), option P9: on these sides the outline runs through the middle of the n+ ring
+      side, so that a neighbour on the same well potential overlaps it (one ring segment, merged n-wells). The n-well
+      then reaches past the outline by half the ring width plus 0.16 um."""
     import klayout.db as kdb
     # one flat cell: Magic extracts each cell on its own, and a subcell without its own Dualgate (the tubs, the
     # halves) came out as pfet_03v3 there; KLayout's deep extraction saw the parent's Dualgate
@@ -204,6 +230,28 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14):
     if "outline_min" in info:                     # room a generator reserves (tail_row: the diode jumper level)
         ob = ob + kdb.DBox(*info["outline_min"])
     ob = kdb.DBox(round(ob.left - 0.0, 3), round(ob.bottom, 3), round(ob.right, 3), round(ob.top, 3))
+    edges = {"W": ob.left, "S": ob.bottom, "E": ob.right, "N": ob.top}
+    edges.update(info.get("outline_fix", {}))
+    if shared:                                    # P9: outline through the middle of the outermost n+ ring side
+        tap = (kdb.Region(top.begin_shapes_rec(ly.layer(22, 0))) & kdb.Region(top.begin_shapes_rec(ly.layer(32, 0)))
+               & nw).merged()
+        tb = tap.bbox()
+        for sd in shared:
+            c = tb.center()
+            cut = {"W": kdb.Box(tb.left, c.y - 5, c.x, c.y + 5), "E": kdb.Box(c.x, c.y - 5, tb.right, c.y + 5),
+                   "S": kdb.Box(c.x - 5, tb.bottom, c.x + 5, c.y), "N": kdb.Box(c.x - 5, c.y, c.x + 5, tb.top)}[sd]
+            part = (tap & kdb.Region(cut)).merged()
+            outer = [p.bbox() for p in part.each()]
+            if sd in "WE":
+                o = min(outer, key=lambda b: b.left) if sd == "W" else max(outer, key=lambda b: b.right)
+                rwid = o.width()
+                edges[sd] = round((o.left + rwid / 2) * ly.dbu, 3)
+            else:
+                o = min(outer, key=lambda b: b.bottom) if sd == "S" else max(outer, key=lambda b: b.top)
+                rwid = o.height()
+                edges[sd] = round((o.bottom + rwid / 2) * ly.dbu, 3)
+        info["shared"] = list(shared)
+    ob = kdb.DBox(edges["W"], edges["S"], edges["E"], edges["N"])
     m2 = ly.layer(36, 0)
     for p in info["pins"]:
         if p["layer"] != "m2":
@@ -226,7 +274,11 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14):
         else:
             top.shapes(m2).insert(kdb.DBox(x, y - 0.19, ob.right - pin_in, y + 0.19))
         p["edge"] = side.upper()
-    top.shapes(dg).insert(ob)
+    # Dualgate: the outline, except on an open side (task R): there it reaches 0.40 um past the outline so that the
+    # gate bars running to the edge keep DV.8 (0.40) in the cell alone; the neighbour's Dualgate overlaps it
+    fx = info.get("outline_fix", {})
+    top.shapes(dg).insert(kdb.DBox(ob.left - (0.40 if "W" in fx else 0), ob.bottom - (0.40 if "S" in fx else 0),
+                                   ob.right + (0.40 if "E" in fx else 0), ob.top + (0.40 if "N" in fx else 0)))
     top.shapes(ly.layer(0, 0)).insert(ob)
     dx, dy = -ob.left, -ob.bottom
     top.transform(kdb.DTrans(dx, dy))
