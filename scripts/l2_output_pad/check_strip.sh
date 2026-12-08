@@ -9,7 +9,7 @@
 #   - the strip joined with the unchanged pad part (its extraction from the split check,
 #     verification/split/pad/lvs_struct/) against d2s_sys;
 #   - latch-up: l2-slot's lu_check.py (LU.3 / LU.4 distances, LU.7 per well);
-#   - a negative test: the vinp track's Via2 at its pickup removed, LVS must fail.
+#   - a negative test: the vinp and vinn pickups shorted by a Metal2 bar, LVS must fail.
 #     bash scripts/l2_output_pad/check_strip.sh [--no-build]
 #     (repository root; outputs in macros/gf180mcu_IOPadDiff2Single/verification/strip/, the summary in
 #     verification/strip/check_strip.txt)
@@ -49,21 +49,19 @@ LVS_STRUCT_SLOT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_s
 LVS_STRUCT_SLOT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_split.py sys $PE $SE $V/sys
 python3 scripts/l2_slot/lu_check.py $G > $V/lu_check.txt 2>&1
 grep "^| " $V/lu_check.txt | tail -n +3 | sed "s/^/LU strip /"
-# negative test: the Via2 of the vinp pickup removed -> the extraction must not match
+# negative test: the vinp and vinn pickups shorted by a Metal2 bar -> the extraction must not match (a removed via
+# only left the vinp pin floating, which netgen matched by topology)
 python3 - "$V/$T.gds" "$V/neg_$T.gds" <<'EOF'
 import json, sys, klayout.db as db
 src, dst = sys.argv[1:3]
 pl = json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.place.json'))
 ly = db.Layout(); ly.read(src); top = ly.top_cells()[0]
-yv = dict(pl['east_pins'])['vinp']
-xp = pl['pickups']['vinp']
-win = db.Box(int((xp - 0.3) * 1000), int((yv - 0.3) * 1000), int((xp + 0.3) * 1000), int((yv + 0.3) * 1000))
-li = ly.layer(38, 0)
-gone = [s for s in top.shapes(li).each_overlapping(win)]
-for s in gone:
-    top.shapes(li).erase(s)
+pins = dict(pl['east_pins'])
+x = pl['pickups']['vinp']
+bar = db.DBox(x - 0.19, pins['vinp'], x + 0.19, pins['vinn'])
+top.shapes(ly.layer(36, 0)).insert(bar)
 ly.write(dst)
-print(f'NEGATIVE: removed {len(gone)} Via2 at the vinp pickup ({xp}, {yv})')
+print(f'NEGATIVE: Metal2 bar {bar} shorts the vinp and vinn pickups')
 EOF
 bash macros/gf180_cm_io/scripts/lvs_magic.sh $V/neg_$T.gds $T $M/netlist/layout/strip/${T}_struct.spice $T $V/lvs_negative \
   | tail -1 | sed "s/^/NEGATIVE (must be MISMATCH): /"

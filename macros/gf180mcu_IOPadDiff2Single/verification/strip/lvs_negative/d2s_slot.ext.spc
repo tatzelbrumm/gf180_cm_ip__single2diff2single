@@ -1,12 +1,12 @@
 * NGSPICE file created from d2s_slot.ext - technology: gf180mcuD
 
-.subckt d2s_slot vss vdd vinp vinn vref iref en_3v3 vdd3 en_3v3_b en_hvd vfb vabp
-+ a vcn2 b vabn
+.subckt d2s_slot vss vdd vinp vref iref en_3v3 vdd3 en_3v3_b en_hvd vfb vabp a vcn2
++ b vabn
 X0 b a_6280_8434# a_6518_1470# vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
 X1 rb_u1 vref a_6518_1470# rb_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
 X2 rt_u2 vbp vdd vdd pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
 X3 en_b ls_s2n vss vss nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
-X4 vdd vbp vdd vdd pfet_06v0 ad=0.44p pd=2.88u as=0.14892n ps=0.72032m w=1u l=4u
+X4 vdd vbp vdd vdd pfet_06v0 ad=0.44p pd=2.88u as=0.14844n ps=0.71736m w=1u l=4u
 X5 a_39632_472# en_b vss vss nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
 X6 vss ni ni vss nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
 X7 vss ni vss vss nfet_06v0 ad=0.45p pd=2.1u as=0.10423n ps=0.46532m w=1.5u l=6u
@@ -25,7 +25,7 @@ X19 vdd vbp vdd vdd pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
 X20 vss a_6280_8434# vss vss nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
 X21 ni a_39632_472# iref vss nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
 X22 vss ni vss vss nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
-X23 en_hvd vdd vss vss nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X23 en_hvd en_bd vss vss nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
 X24 vss ni vss vss nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
 X25 vdd vbp vdd vdd pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
 X26 vdd vbp vdd vdd pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
@@ -51,9 +51,9 @@ X45 a_39632_5388# a_39632_5388# vss vss nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.
 X46 vdd vdd vdd vdd pfet_06v0 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=4u
 X47 rt_u3 vbp vdd vdd pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
 X48 vss ls_s1n ls_s2n vss nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X49 a_6518_4246# vinn rt_u1 rt_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X49 a_6518_4246# vinp rt_u1 rt_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
 X50 vcn2 vbp vdd vdd pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
-X51 vdd ed_x vdd vdd pfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=0.7u
+X51 vdd ed_x en_bd vdd pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
 X52 vss ni vss vss nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
 X53 rb_u1 vbp vdd vdd pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
 X54 a_14534_3882# rt_u3 vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
@@ -95,7 +95,7 @@ X89 vss vbn a_6518_1470# vss nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u 
 X90 vss vbn vss vss nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
 X91 a_14534_5002# a_21922_2202# vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
 X92 vdd vbp rt_u3 vdd pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X93 en_hvd vdd vdd vdd pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X93 en_hvd en_bd vdd vdd pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
 X94 vss ed_x vss vss nfet_06v0 ad=4.8p pd=20.96u as=0 ps=0 w=10u l=10u
 X95 vabp ni vss vss nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
 X96 vdd vbp vdd vdd pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
@@ -205,7 +205,7 @@ X199 l1 a_6280_8434# a_6518_4246# vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.
 X200 vcn2 vbp vdd vdd pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
 X201 vss vss vss vss nfet_06v0 ad=0.96p pd=4.96u as=0 ps=0 w=2u l=1u
 X202 ls_inn en_3v3 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X203 vdd ed_x vss vss nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X203 en_bd ed_x vss vss nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
 X204 vss ls_inn ls_inp vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
 X205 a_39632_5908# a_39632_5908# a_39632_5388# vss nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=2u
 X206 vss ni vabp vss nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
@@ -245,7 +245,7 @@ X239 vss ni vabp vss nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
 X240 vdd vbp rb_u1 vdd pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
 X241 rt_u0 vbp vdd vdd pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
 X242 a_39632_472# en_b vss vss nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X243 rt_u1 vinn a_6518_4246# rt_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X243 rt_u1 vinp a_6518_4246# rt_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
 X244 l2 vcn2 a_1440_780# vss nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
 X245 rb_u0 vbp vdd vdd pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
 X246 a_14534_5562# a_21922_1642# vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u

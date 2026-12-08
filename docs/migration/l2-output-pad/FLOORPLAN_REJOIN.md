@@ -1,5 +1,8 @@
 # Re-joined output pad: floorplan (task R, step 2, final 8 Dec evening)
 
+> **Step 3 result (8 Dec):** the strip is laid out at **240.0 x 75 um** (DRC / LVS clean), longer than the 226 um
+> planned here: the router needed channels at the west end. See `STRIP.md`.
+
 Task: `docs/launch/L2_REJOIN_STRETTO_TASK.md`, Decisions (migration 2ee0ed12) and Pace (a395f552).
 
 - **Delivery form (owner, 8 Dec 17:20):** the pad cell `gf180mcu_IOPadDiff2Single`, unchanged (75 x 350 um, r270 at

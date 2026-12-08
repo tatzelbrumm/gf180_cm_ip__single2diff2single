@@ -96,50 +96,35 @@ ppolyf_u_1k_6p0 (20->5)                    |ppolyf_u_1k_6p0 (20->5)
 pfet_03v3 (4->2)                           |pfet_03v3 (4->2)                           
 nfet_03v3 (4->2)                           |nfet_03v3 (4->2)                           
 Number of devices: 80                      |Number of devices: 80                      
-Number of nets: 47 **Mismatch**            |Number of nets: 48 **Mismatch**            
+Number of nets: 48                         |Number of nets: 48                         
 ---------------------------------------------------------------------------------------
-NET mismatches: Class fragments follow (with fanout counts):
-Circuit 1: d2s_slot                        |Circuit 2: d2s_slot                        
-
----------------------------------------------------------------------------------------
-Net: vdd                                   |Net: vdd                                   
-  pfet_06v0/(1|3) = 29                     |  pfet_06v0/(1|3) = 28                     
-  pfet_06v0/4 = 29                         |  pfet_06v0/4 = 29                         
-  pfet_06v0/2 = 2                          |  pfet_06v0/2 = 1                          
-  nfet_06v0/2 = 1                          |                                           
-  nfet_06v0/(1|3) = 1                      |                                           
-                                           |                                           
-(no matching net)                          |Net: en_bd                                 
-                                           |  pfet_06v0/(1|3) = 1                      
-                                           |  nfet_06v0/(1|3) = 1                      
-                                           |  pfet_06v0/2 = 1                          
-                                           |  nfet_06v0/2 = 1                          
----------------------------------------------------------------------------------------
-Netlists do not match.
-Port matching may fail to disambiguate symmetries.
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 7 symmetries.
 
 Subcircuit pins:
 Circuit 1: d2s_slot                        |Circuit 2: d2s_slot                        
 -------------------------------------------|-------------------------------------------
-vdd                                        |(no pin, node is en_bd)                    
-vcn2                                       |vcn2                                       
-vdd3                                       |vdd3                                       
-vref                                       |vref                                       
 en_3v3                                     |en_3v3                                     
 iref                                       |iref                                       
 vabp                                       |vabp                                       
 vabn                                       |vabn                                       
 en_hvd                                     |en_hvd                                     
 vfb                                        |vfb                                        
+vdd                                        |vdd                                        
+vdd3                                       |vdd3                                       
+vcn2                                       |vcn2                                       
+vref                                       |vref                                       
 vss                                        |vss                                        
 vinp                                       |vinp                                       
 vinn                                       |vinn                                       
 a                                          |a                                          
 b                                          |b                                          
 en_3v3_b                                   |en_3v3_b                                   
-(no pin, node is vdd)                      |vdd                                        
 ---------------------------------------------------------------------------------------
-Cell pin lists for d2s_slot and d2s_slot altered to match.
+Cell pin lists are equivalent.
+Device classes d2s_slot and d2s_slot are equivalent.
 
-Final result: Netlists do not match.
-Port matching may fail to disambiguate symmetries.
+Final result: Circuits match uniquely.
+.

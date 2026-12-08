@@ -4616,30 +4616,6 @@
  <items>
   <item>
    <tags/>
-   <category>metal1_OFFGRID</category>
-   <cell>d2s_slot</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (72.099,4.91;72.099,4.91)/(72.099,4.91;72.099,4.91)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>metal1_ACUTE</category>
-   <cell>d2s_slot</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge: (72.099,4.91;72.32,4.975)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
    <category>'M1.4'</category>
    <cell>d2s_slot</cell>
    <visited>false</visited>
