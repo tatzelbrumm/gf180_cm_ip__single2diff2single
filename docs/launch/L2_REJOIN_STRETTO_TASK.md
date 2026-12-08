@@ -94,6 +94,14 @@ The dates above are upper limits only. New targets (UTC, 8 Dec):
 
 The coordinator accepts each push as it arrives.
 
+**Owner, 8 Dec 18:20 UTC:** "hold off on the global placement. when you're done with pad layout, do stretto on the
+references to compactify layouts. no aspect ratio constraints, just 'compact'."
+- l2-slot does not place the strips into `slot_16` and does not route the slot until the owner says so.
+- The pad sessions finish their strips (output strip accepted, 0a6e1678; input strip in progress).
+- l2-slot then runs stretto on the reference and bias blocks, each as compact as possible with no aspect-ratio or
+  outline constraint: `bg_core_pd`, `oa_core_pd` + `bias_dist_pd`, `bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`,
+  `bypass_rb`, `pad_ref_rb`. Checks per block as in step 1, plus area before / after.
+
 ## Step 1: what the l1 sessions report
 
 Per primitive used in the pads or the slot:
