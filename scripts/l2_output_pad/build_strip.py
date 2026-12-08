@@ -336,7 +336,8 @@ class StripBuild(S.SlotBuild):
             reg = db.Region(top.shapes(li)).merged()
             fill = db.Region()
             for ep in reg.notch_check(um(space)).each():
-                fill.insert(ep.polygon(0))
+                bb = ep.bbox()                      # the notch as a rectangle, snapped outward to the 5 nm grid
+                fill.insert(db.Box(bb.left // 5 * 5, bb.bottom // 5 * 5, -(-bb.right // 5) * 5, -(-bb.top // 5) * 5))
             if not fill.is_empty():
                 top.shapes(li).insert(fill.merged())
                 print(f"notch fill: layer {ln}/{dt}: {fill.count()} same-polygon notch(es) closed")
