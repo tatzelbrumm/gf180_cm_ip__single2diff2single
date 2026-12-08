@@ -39,7 +39,8 @@ from gf180prim.geom import Box  # noqa: E402
 
 BAND = 75.0
 LENGTH = 195.0
-RAIL = 2.8                      # rail height (Metal1 + Metal2 + Metal3)
+RAIL = 2.6                      # rail height (Metal1 + Metal2 + Metal3); 2.6 keeps the router's grid row
+                                # y 3.15 free beside the vss rail (its only access row below the cells)
 LAND_W, LAND_H = 3.5, 8.0       # east-end landings (l2-slot: vdd y 67 .. 75, vss y 0 .. 8)
 PAD_X = {"outn": 20.0, "outp": 25.0, "vref": 30.0, "vbp": 36.97, "vcm": 39.8, "x": 45.0, "y": 50.0}
 WEST = {n: round(75.0 - x, 3) for n, x in PAD_X.items()}
@@ -69,18 +70,20 @@ def rot90_cell(src, out, name):
     return out
 
 
-def rail_cell(path, net, length, height, land_y1, land_y2, tap=False):
+def rail_cell(path, net, length, height, land_y1, land_y2, tap=False, y0=0.0):
     """A supply rail: Metal1 + Metal2 + Metal3 (Via1 / Via2) over 0..length x 0..height, and at the east end a landing
     LAND_W wide over land_y1 .. land_y2 (cell frame) with the same metals; label on Metal2 at the landing. tap: a P+
-    substrate tap (COMP, Pplus, contacts) under the rail west of the landing, dualgate over it. Outline = the rail."""
+    substrate tap (COMP, Pplus, contacts) under the rail west of the landing, dualgate over it. y0: the rail's metal starts
+    there (the vss rail: 0.3, so that its centre line lies 2 grid steps below the router's free row y 3.15, the reach of
+    the router's pin jogs). Outline = 0..length x 0..height."""
     from gf180prim import route
     from gf180prim.tech import R as TR
     b = L.Builder(f"s2dpin_{net}")
-    for bx in (Box(0, 0, length, height), Box(length - LAND_W, land_y1, length, land_y2)):
+    for bx in (Box(0, y0, length, height), Box(length - LAND_W, land_y1, length, land_y2)):
         L.via(b, bx, "m1", "m2")
         L.via(b, bx, "m2", "m3")
     if tap:
-        cb = Box(0.4, 0.6, length - LAND_W - 0.6, height - 0.6)
+        cb = Box(0.4, y0 + 0.6, length - LAND_W - 0.6, height - 0.6)
         b.box("comp", cb)
         b.box("pplus", cb.grow(TR["imp_enc_comp"]))
         route.contacts(b, cb)
@@ -102,19 +105,21 @@ def epin_cell(path, net):
 
 
 # ---- placement (x, y = lower left of the outline; x before the shift DX) -------------------------------------------
-Y_S, Y_N = RAIL + 1.2, 42.2           # first row y of the south (NMOS) and north (PMOS) rows
+Y_S, Y_N = 4.0, 42.2           # first row y of the south (NMOS) and north (PMOS) rows
 DX = 3.0                              # west routing column between the pins (x 0 .. 1.2) and the first cells
 SNK_W = 62.18
+LD_X = 142.2
+# 4.0 um channels between the south-row cells (TR|EN, EN|SW, SW|TL): their W/E pins share them
 PLACE = [
     ("SNK", "nsink_s2d_pad", 1.0, Y_S, None, dict(x="x", y="y", xc="xc", yc="yc", vbn="vbn", vss="vss")),
     ("TR", "nmirror_tree_s2d_pad", 1.0 + SNK_W, Y_S, None, dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="vss")),
-    ("EN", "nen_s2d_pad", 94.5, Y_S, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
-    ("CAS", "s2d_cas", 94.5, 18.2, None, dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn",
+    ("EN", "nen_s2d_pad", 97.03, Y_S, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
+    ("CAS", "s2d_cas", 97.03, 18.2, None, dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn",
                                                y="y", yc="yc", vdd="vdd", vss="vss", vbnc="vbnc")),
-    ("SW", "nsw_s2d_pad", 127.0, Y_S, None, dict(iref="iref", ni="ni", voutp="outp", vcm="vcm", voutn="outn",
+    ("SW", "nsw_s2d_pad", 129.98, Y_S, None, dict(iref="iref", ni="ni", voutp="outp", vcm="vcm", voutn="outn",
                                                  vbnc="vbnc", en_3v3="en_3v3", en_3v3_b="en_b", vss="vss")),
-    ("CL", "capl_pair", 127.0, 16.7, None, dict(voutp="outp", voutn="outn", vss="vss")),
-    ("TL", "pmos_s2d_bias_tails", 155.2, Y_S, None, dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd")),
+    ("CL", "capl_pair", 131.5, 16.7, None, dict(voutp="outp", voutn="outn", vss="vss")),
+    ("TL", "pmos_s2d_bias_tails", 160.71, Y_S, None, dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd")),
     ("IP", "pmos_s2d_ip", 122.7, 34.0, None, dict(vss="vss", en_b="en_b", vdd="vdd")),
     ("M12", "s2d_m12r", 1.0, 43.2, None, dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u1_gp="outn",
                                                u1_gn="vcm", u1_x="xc", u1_y="yc", vdd="vdd", vbp="vbp", vss="vss")),
@@ -122,7 +127,7 @@ PLACE = [
                                                              voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd")),
     ("PD", "pmos_s2d_pd_switches", 123.3, 59.2, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
                                                             vbpc="vbpc", vcm="vcm", vdd="vdd")),
-    ("LD", "s2d_ld", 142.2, Y_N, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
+    ("LD", "s2d_ld", LD_X, Y_N, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
 ]
 
 
@@ -166,8 +171,8 @@ def main():
     gds["s2d_m12"] = S.m12_cell(os.path.join(C, "s2d_m12.gds"))
     gds["s2d_m12r"] = rot90_cell(gds["s2d_m12"], os.path.join(C, "s2d_m12r.gds"), "s2d_m12r")
     gds["s2d_cas"] = S.cas_cell(os.path.join(C, "s2d_cas.gds"))
-    gds["s2d_ld"] = S.ext_cell(os.path.join(C, "s2d_ld.gds"), os.path.join(S.P, "pmos_s2d_loads.gds"),
-                               "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5)])
+    gds["s2d_ld"] = S.ext_cell(os.path.join(C, "s2d_ld_strip.gds"), os.path.join(S.P, "pmos_s2d_loads.gds"),
+                               "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5), ("dd", "N", 1.5)])   # dd: to the north channel
     place = [(i, c, x + DX, y, o, n) for i, c, x, y, o, n in PLACE]
     for net, y in WEST.items():
         gds[f"s2dpin_{net}"] = S.pin_cell(os.path.join(C, f"s2dpin_{net}.gds"), net, "W")
@@ -177,8 +182,9 @@ def main():
         place.append((f"PE_{net}", f"s2dpin_e_{net}", length - S.PIN_L, y - S.PIN_W / 2, None,
                       {net: ("_" + net if net == "en_3v3_b" else net)}))
     rl = length - 1.0                                     # rails from x 1.0 (clear of the pad cell) to the east edge
-    for net, y, ly1, ly2, tap in (("vss", 0.0, 0.0, LAND_H, True), ("vdd", BAND - RAIL, RAIL - LAND_H, RAIL, False)):
-        gds[f"s2dpin_{net}"] = rail_cell(os.path.join(C, f"s2dpin_rail_{net}.gds"), net, rl, RAIL, ly1, ly2, tap)
+    for net, y, ly1, ly2, tap, y0 in (("vss", 0.0, 0.0, LAND_H, True, 0.3),
+                                      ("vdd", BAND - RAIL, RAIL - LAND_H, RAIL, False, 0.0)):
+        gds[f"s2dpin_{net}"] = rail_cell(os.path.join(C, f"s2dpin_rail_{net}.gds"), net, rl, RAIL, ly1, ly2, tap, y0)
         place.append((f"PR_{net}", f"s2dpin_{net}", 1.0, y, None, {net: net}))
     B = S.load_router()
     B.I.clear()
