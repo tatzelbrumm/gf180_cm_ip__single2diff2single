@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:12
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:15
 
 .SUBCKT bg_core_pd en en_b vdd vpc vpg vss
 M$1 vpg en vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U

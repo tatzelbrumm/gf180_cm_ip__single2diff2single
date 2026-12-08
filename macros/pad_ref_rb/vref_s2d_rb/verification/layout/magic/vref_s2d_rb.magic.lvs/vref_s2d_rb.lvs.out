@@ -28,12 +28,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: vref_s2d_rb                     |Circuit 2: vref_s2d_rb                     
 -------------------------------------------|-------------------------------------------
-vss                                        |vss                                        
 vref                                       |vref                                       
 vdd                                        |vdd                                        
 vbnc                                       |vbnc                                       
 ni                                         |ni                                         
 en_b                                       |en_b                                       
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes vref_s2d_rb and vref_s2d_rb are equivalent.

@@ -1,11 +1,11 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:09
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:15
 
 .SUBCKT vcm_rb en_b ivcm vbp vcm vdd vss
 C$1 vcm vss 3.312e-13 cap_nmos_06v0_b A=144P P=48U
 M$2 \$7 ivcm \$8 \$7 pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
 M$3 vcm vcm \$7 \$7 pfet_06v0 L=1U W=20U AS=5.2P AD=5.2P PS=21.04U PD=21.04U
-M$6 vdd vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=29.88U PD=29.88U
-M$10 \$7 vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$6 \$7 vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$10 vdd vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=29.88U PD=29.88U
 M$18 vcm en_b vss vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
 M$19 vcm \$8 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
 M$20 \$8 \$8 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U

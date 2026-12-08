@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:12
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 18:15
 
 .SUBCKT bg_core_pd en en_b vdd vpc vpg vss
 M$1 vpg en vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
@@ -9,7 +9,7 @@ M$5 \$12 vpc \$11 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
 M$7 vpg vpc \$10 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
 M$9 vdd vpg vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
 M$15 \$11 vpg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$19 \$10 vpg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$21 \$10 vpg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
 M$25 \$14 en_b \$13 vdd pfet_06v0 L=30U W=0.36U AS=0.1584P AD=0.1584P PS=1.6U
 + PD=1.6U
 M$26 \$14 en_b vdd vdd pfet_06v0 L=30U W=0.36U AS=0.1584P AD=0.1584P PS=1.6U

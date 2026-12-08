@@ -1,4 +1,4 @@
-* bias_tree_rb: block reference from its sheet (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice at ff9ae96d), written by scripts/l2_slot/p3block.py
+* bias_tree_rb: block reference from its sheet (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice at 9bb0443b), written by scripts/l2_slot/p3block.py
 .subckt bias_tree_rb vdd vss iref ni vbp vbnc en en_b
 MTGN iref en ni vss nfet_06v0 W=2u L=1u nf=1
 MTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1

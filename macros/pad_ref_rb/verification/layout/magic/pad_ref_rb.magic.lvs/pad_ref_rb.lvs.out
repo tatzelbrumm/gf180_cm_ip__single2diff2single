@@ -67,9 +67,9 @@ Class pad_ref_rb (1):  Merged 25 series devices.
 Subcircuit summary:
 Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb                      
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (30->2)                    |ppolyf_u_1k_6p0 (30->2)                    
-pfet_06v0 (33->7)                          |pfet_06v0 (9->7)                           
 nfet_06v0 (29->13)                         |nfet_06v0 (14->13)                         
+pfet_06v0 (33->7)                          |pfet_06v0 (9->7)                           
+ppolyf_u_1k_6p0 (30->2)                    |ppolyf_u_1k_6p0 (30->2)                    
 cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
 Number of devices: 24                      |Number of devices: 24                      
 Number of nets: 13                         |Number of nets: 13                         

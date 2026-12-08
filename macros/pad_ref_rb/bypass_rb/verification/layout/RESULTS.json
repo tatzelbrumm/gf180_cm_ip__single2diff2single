@@ -1,6 +1,6 @@
 {
  "block": "bypass_rb",
- "sheets_commit": "60233b57",
+ "sheets_commit": "9bb0443b",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/pad_ref_rb/bypass_rb/verification/layout/drc/bypass_rb.klayout.drc/bypass_rb.lyrdb",
@@ -17,39 +17,39 @@
  "netgen_report": "macros/pad_ref_rb/bypass_rb/verification/layout/magic/bypass_rb.magic.lvs/bypass_rb.lvs.out",
  "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %.",
  "size": [
-  75.18,
-  43.56
+  73.78,
+  42.16
  ],
  "metal3": [
   [
-   44.25,
+   43.55,
    0.0,
-   44.65,
+   43.95,
    0.55
   ],
   [
-   21.85,
+   21.15,
    0.0,
-   22.25,
-   4.28
+   21.55,
+   2.88
   ],
   [
-   58.25,
+   56.85,
    0.0,
-   58.65,
-   4.28
+   57.25,
+   2.88
   ],
   [
-   40.05,
-   13.45,
-   40.78,
-   13.85
+   39.35,
+   12.75,
+   40.08,
+   13.15
   ],
   [
-   46.35,
-   13.45,
-   46.8,
-   13.85
+   45.65,
+   12.75,
+   46.1,
+   13.15
   ]
  ],
  "primitives": {
@@ -290,9 +290,9 @@
    "netlist": "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice"
   },
   "d2s_slot": {
-   "commit": "16c69ca0",
-   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz",
-   "netlist": "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/d2s_slot_sch_lvs.spice"
+   "commit": "0a6e1678",
+   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz",
+   "netlist": "macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_src/d2s_slot_sch_lvs.spice"
   }
  }
 }

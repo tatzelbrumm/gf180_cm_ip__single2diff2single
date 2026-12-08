@@ -94,15 +94,15 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
 # bottom edge), 2.1 um on top (S1's en_b pin).
 _ya = 2.1                        # stretto: 2.1 below (was 3.5; the ports' stubs)
 _yb = _ya + 16.59 + _G          # task R: bg_res 109.40 x 16.59 (bottom tap strip), pnp8 26.04 (no outer ring),
-_xp = _G                         # bg_npair_slot 28.28 (1 um end dummies)
+_xp = 1.4                        # bg_npair_slot 28.28 (1 um end dummies); stretto: 1.4 um side margins
 _xn = _xp + 26.04 + _G
 _ys1 = round(_yb + 17.32 + _G, 2)   # S1 above bg_npair_slot
 _xm = _xn + 34.42 + _G               # clear of S1 (it overlaps the mirror's y range)
 _xk = _xm + 24.96 + _G
 _xs = _xk + 6.94 + _G
 block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd",
-      round(_G + 109.4 + _G, 2), round(max(_yb + 26.04, _ys1 + 6.92) + _G, 2), [
-    ("R", "bg_res", _G, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
+      round(1.4 + 109.4 + 1.4, 2), round(max(_yb + 26.04, _ys1 + 6.92) + _G, 2), [
+    ("R", "bg_res", 1.4, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
     ("Q", "pnp8", _xp, _yb, None, dict(ea="ea", e2="e2", vss="vss")),
     ("N", "bg_npair_slot", _xn, _yb, None, dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss")),
     ("S1", "l2s_su_bg", _xn, _ys1, None, dict(en_b="en_b", ms1m="ms1m", ks="ks", vdd="vdd")),
@@ -124,13 +124,15 @@ block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_cor
 # east side open) on the block's east edge: it continues pmos_vcm_tail (west side open) on vcm_rb's west edge in
 # pad_ref_rb (one gate line vbp, one n-well).
 _tx = _G
-_ty1 = _Y + 10.53 + 1.4
+_YT = 2.1                                     # stretto: 2.1 below (the ports), 1.4 on top
+_ty1 = _YT + 10.53 + 1.4
 _ty2 = _ty1 + 3.68 + 1.4
 _tW = round(_G + 20.28 + _G + 11.96, 2)       # 36.44
+_tH = round(_YT + 22.52 + 1.4, 2)             # 26.02
 block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bias_tree_rb",
-      _tW, round(_Y + 22.52 + 1.4, 2), [          # stretto: 1.4 um on top (no ports there)
-    ("P", "pmos_tree_mirror", round(_tW - 11.96, 2), _Y, None, dict(vbp="vbp", vbnc="vbnc", vdd="vdd")),
-    ("N", "nmirror_tree_rb", _tx, _Y, None, dict(ni="ni", vbp="vbp", vss="vss")),
+      _tW, _tH, [
+    ("P", "pmos_tree_mirror", round(_tW - 11.96, 2), _YT, None, dict(vbp="vbp", vbnc="vbnc", vdd="vdd")),
+    ("N", "nmirror_tree_rb", _tx, _YT, None, dict(ni="ni", vbp="vbp", vss="vss")),
     ("BNC", "l2s_n_w1l15", _tx, _ty1, None, dict(d="vbnc", g="vbnc", s="vss", vss="vss")),
     ("TGN", "l2s_n_w1l1", _tx, _ty2, None, dict(d="iref", g="en", s="ni", vss="vss")),
     ("TDN", "l2s_n_w1l1", _tx + 3.5, _ty2, None, dict(d="ni", g="en_b", s="vss", vss="vss")),
@@ -138,22 +140,22 @@ block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_
 ], {
     "vdd": ("bottom", 20, 34), "vbp": ("bottom", 2, 34), "vbnc": ("bottom", 2, 34), "vss": ("bottom", 2, 22),
     "ni": ("bottom", 2, 22), "iref": ("bottom", 2, 22), "en": ("bottom", 2, 22), "en_b": ("bottom", 2, 22),
-}, keepout=[(k, round(_tW - 1.0, 2), 0.0, _tW, round(_Y - 0.1, 2)) for k in range(3)]       # the P2 joint
-    + [(k, round(_tW - 1.0, 2), round(_Y + 22.52 + 0.1, 2), _tW, 27.42) for k in range(3)],
-    detail=(0.0, 0.0, _tW, 27.42))
+}, keepout=[(k, round(_tW - 1.0, 2), 0.0, _tW, round(_YT - 0.1, 2)) for k in range(3)]       # the P2 joint
+    + [(k, round(_tW - 1.0, 2), round(_YT + 22.52 + 0.1, 2), _tW, _tH) for k in range(3)],
+    detail=(0.0, 0.0, _tW, _tH))
 
 
 # vref_s2d_rb (pad_ref_rb sub-sheet): F (nfold_rb_slot) in a row, SF (next to NI at slot level, decision 3) and SPD
 # above it. Ports on the bottom edge.
 _vy = _Y + 6.84 + 1.4
 block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vref_s2d_rb",
-      round(_G + 43.88 + _G, 2), round(_vy + 3.68 + 3.5, 2), [
-    ("F", "nfold_rb_slot", _G, _Y, None, dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss")),
-    ("SF", "l2s_n_w2l6nf2", _G, _vy, None, dict(d="vref", g="ni", vss="vss")),
-    ("SPD", "l2s_n_w1l1", _G + 15.02 + _G, _vy, None, dict(d="vref", g="en_b", s="vss", vss="vss")),
+      round(1.4 + 43.88 + 1.4, 2), round(_vy + 3.68 + 3.5, 2), [       # stretto: 1.4 um side margins
+    ("F", "nfold_rb_slot", 1.4, _Y, None, dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss")),
+    ("SF", "l2s_n_w2l6nf2", 1.4, _vy, None, dict(d="vref", g="ni", vss="vss")),
+    ("SPD", "l2s_n_w1l1", 1.4 + 15.02 + _G, _vy, None, dict(d="vref", g="en_b", s="vss", vss="vss")),
 ], {
-    "vdd": ("bottom", 2, 25), "vbnc": ("bottom", 2, 25), "vref": ("bottom", 20, 46), "vss": ("bottom", 20, 46),
-    "ni": ("bottom", 2, 46), "en_b": ("bottom", 20, 46),
+    "vdd": ("bottom", 2, 25), "vbnc": ("bottom", 2, 25), "vref": ("bottom", 20, 45), "vss": ("bottom", 20, 45),
+    "ni": ("bottom", 2, 45), "en_b": ("bottom", 20, 45),
 }, detail=(0.0, 0.0, 25.0, 18.92))
 
 
@@ -161,10 +163,10 @@ block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_r
 # plate pins face the ports on the bottom edge (rebuilt 2026-12-03 with the true MX; the first build had R0, see
 # s16_core.ORIENT).
 block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bypass_rb",
-      round(_G + 40.44 + _G + 28.44 + _G, 2), round(_Y + 39.06 + 1.0, 2), [
-    ("CBR", "capb_vref", _G, _Y, "MX", dict(vref="vref", vss="vss")),
-    ("CBM", "capb_vcm", _G + 40.44 + _G, _Y, "MX", dict(vcm="vcm", vss="vss")),
-], {"vref": ("bottom", 2, 42), "vss": ("bottom", 2, 73), "vcm": ("bottom", 42, 73)},
+      round(1.4 + 40.44 + _G + 28.44 + 1.4, 2), round(2.1 + 39.06 + 1.0, 2), [    # stretto: 2.1 below, 1.4 sides
+    ("CBR", "capb_vref", 1.4, 2.1, "MX", dict(vref="vref", vss="vss")),
+    ("CBM", "capb_vcm", 1.4 + 40.44 + _G, 2.1, "MX", dict(vcm="vcm", vss="vss")),
+], {"vref": ("bottom", 2, 41), "vss": ("bottom", 2, 72), "vcm": ("bottom", 41, 72)},
     detail=(30.0, 0.0, 60.0, 15.0))
 
 
@@ -180,7 +182,7 @@ _vyb = _Y + 13.30 + _G
 _vxu = 14.96 + _G
 _vxb = round(_vxu + 9.98 + _G + 16.44 + _G, 2)     # BDM
 block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vcm_rb",
-      round(_vxb + 21.88 + _G, 2), round(_vyb + 22.52 + 3.5, 2), [
+      round(_vxb + 21.88 + _G, 2), round(_vyb + 22.52 + 1.4, 2), [    # stretto: 1.4 um on top
     ("RV", "l2s_rvcm", _G, _Y, None, dict(ivcm="ivcm", vssv="vss", sub="vss")),
     ("BDM", "nmirror_bd_slot", _vxb, _vyb, None, dict(bd="bd", vcm="vcm", vss="vss")),
     ("SPD", "l2s_n_w1l1", _vxb, round(_vyb + 11.74 + 1.4, 2), None, dict(d="vcm", g="en_b", s="vss", vss="vss")),
@@ -190,7 +192,7 @@ block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb
 ], {"ivcm": ("bottom", 2, 45), "vss": ("bottom", 2, 70), "vdd": ("bottom", 2, 45), "vbp": ("bottom", 2, 45),
     "vcm": ("bottom", 30, 70), "en_b": ("bottom", 40, 70)},
     keepout=[(k, 0.0, 0.0, 1.0, round(_vyb - 0.1, 2)) for k in range(3)]          # the P2 joint
-    + [(k, 0.0, round(_vyb + 22.52 + 0.1, 2), 1.0, 44.92) for k in range(3)],
+    + [(k, 0.0, round(_vyb + 22.52 + 0.1, 2), 1.0, round(_vyb + 22.52 + 1.4, 2)) for k in range(3)],
     detail=(0.0, 15.0, 40.0, 44.92))
 
 
@@ -210,7 +212,7 @@ _oxn2 = round(_oxn1 - _G - 4.50, 2)          # SKS / MS3
 _oxt = round(_oxn2 - _G - 12.28, 2)          # TR
 assert _oxt >= _G - 1e-9
 block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd",
-      _OW, round(_oyb + 25.46 + 3.5, 2), [
+      _OW, round(_oyb + 25.46 + 2.1, 2), [         # stretto: 2.1 um on top (the ports)
     ("NP", "oa_npair_slot", _G, _YO, None, dict(d10="d10", vnc="vnc", vres="vres", vss="vss")),
     ("SU", "l2s_su_oa", _G, round(_YO + 16.10 + _G, 2), None, dict(ks="ks", ms1="ms1", en_b="en_b", vdd="vdd")),
     ("PM", "pmos_oa_core_mirror", _opm, _oyb, None, dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd")),
@@ -226,8 +228,8 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
 ], {"vpg": ("top", 33, 58), "vdd": ("top", 30, 58), "vpc": ("top", 15, 40), "en": ("top", 25, 40),
     "en_b": ("top", 2, 58), "vss": ("top", 2, 30)},
     keepout=[(k, round(_OW - 1.0, 2), 0.0, _OW, round(_oyb - 0.1, 2)) for k in range(3)]       # the P1 joint
-    + [(k, round(_OW - 1.0, 2), round(_oyb + 25.46 + 0.1, 2), _OW, round(_oyb + 25.46 + 3.5, 2)) for k in range(3)],
-    detail=(0.0, 26.0, _OW, round(_oyb + 25.46 + 3.5, 2)))
+    + [(k, round(_OW - 1.0, 2), round(_oyb + 25.46 + 0.1, 2), _OW, round(_oyb + 25.46 + 2.1, 2)) for k in range(3)],
+    detail=(0.0, 26.0, _OW, round(_oyb + 25.46 + 2.1, 2)))
 
 
 # pad_ref_rb (parent of the four sub-blocks above), task R (8 Dec): one row above one horizontal channel, so that it
@@ -243,13 +245,14 @@ _PCH = 7.0                       # channel height (10 tracks; stretto: was 8.4)
 # 2.1 higher). Top row (ports facing down): vref_s2d_rb over bias_tree_rb (ni / vbnc short), bypass_rb over vcm_rb
 # (vcm short). Ports on the west edge of the channel, as in phase 3.
 _pyb = 1.0
-_pxv = round(_G + 36.44, 2)              # vcm_rb, abutting bias_tree_rb
-_pyc0 = round(_pyb + 44.92, 2)           # channel bottom = top of vcm_rb
+_VH = round(_vyb + 22.52 + 1.4, 2)       # vcm_rb height; MX puts its tail 1.4 above its bottom, as the tree mirror
+_pxv = round(_G + _tW, 2)                # vcm_rb, abutting bias_tree_rb
+_pyc0 = round(_pyb + _VH, 2)             # channel bottom = top of vcm_rb
 _pyt = round(_pyc0 + _PCH, 2)            # top row
-_pxb = round(_G + 48.08 + _G, 2)         # bypass_rb
+_pxb = round(_G + 46.68 + _G, 2)         # bypass_rb
 block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
-      round(max(_pxv + 71.66, _pxb + 75.18) + _G, 2), round(_pyt + 43.56 + 1.0, 2), [
-    ("Xt", "bias_tree_rb", _G, round(_pyb + 2.1, 2), "MX", None),
+      round(max(_pxv + 71.66, _pxb + 73.78) + 1.4, 2), round(_pyt + 42.16 + 1.0, 2), [
+    ("Xt", "bias_tree_rb", _G, _pyb, "MX", None),
     ("Xc", "vcm_rb", _pxv, _pyb, "MX", None),
     ("Xr", "vref_s2d_rb", _G, _pyt, None, None),
     ("Xb", "bypass_rb", _pxb, _pyt, None, None),

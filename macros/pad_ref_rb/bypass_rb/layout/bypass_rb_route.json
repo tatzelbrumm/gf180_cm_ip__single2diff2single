@@ -22,34 +22,34 @@
  ],
  "vss_per_strip": [],
  "ports": {
-  "vss": 44.45,
-  "vcm": 58.45,
-  "vref": 22.05
+  "vss": 43.75,
+  "vcm": 57.05,
+  "vref": 21.35
  },
  "metal_um2": {
   "vcm": {
-   "M3": 1.4
+   "M3": 0.98
   },
   "vref": {
-   "M3": 1.4
+   "M3": 0.98
   },
   "vss": {
-   "M2": 6.2,
+   "M2": 5.99,
    "M3": 0.69
   }
  },
- "time_s": 1.5,
+ "time_s": 0.8,
  "instances": {
   "CBR": {
    "cell": "capb_vref",
-   "x": 2.1,
-   "y": 3.5,
+   "x": 1.4,
+   "y": 2.1,
    "orient": "MX"
   },
   "CBM": {
    "cell": "capb_vcm",
-   "x": 44.64,
-   "y": 3.5,
+   "x": 43.94,
+   "y": 2.1,
    "orient": "MX"
   }
  }
