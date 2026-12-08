@@ -386,3 +386,8 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   sets the lane length.
 - Draft sent to the coordinator. Next: after the l1 reports, ask l1-pmos-arrays (and the other l1 sessions) for the
   current primitive state, redo the plan, final by 9 Dec 20:00 UTC.
+- Evening: plan_rejoin.py rewritten as a row / column composition (re-plans from new outlines; --ref <l1 branch>,
+  --sizes JSON), with an HPWL estimate from the d2s_slot connectivity (B.PLACE port maps) and a pure-packing reference
+  (skyline under local search). Variant A2 (units alone in the south lane; loads, ncasc, bpc, tree in the north lane;
+  sink and nmisc as full-width columns; best of 96 lane orders by HPWL): 229.8 um, HPWL 3197 vs 3853 um (draft A,
+  239.3 um); pure packing 217.8 um; B2 204.4 um. FLOORPLAN_REJOIN.md updated (still DRAFT), ffc5b78e; addendum sent.
