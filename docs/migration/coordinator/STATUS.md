@@ -550,3 +550,17 @@ content will get moved out of the way as necessary. Go." Task R is running.
 - Delivery form: pad cell unchanged plus a strip cell in the slot.
 - Confirmed l1 changes: `L2_REJOIN_STRETTO_TASK.md`, section "Decisions" (2ee0ed12).
 - All seven sessions have their go.
+
+**8 Dec 18:25 UTC: task R state**
+- Merged into `migration`:
+  - every confirmed l1 change;
+  - the output strip `d2s_slot`, 240 x 75 um (0a6e1678, builder fix e3e58f48).
+- Not merged:
+  - `claude/l2-slot` @ ff9ae96d holds the back-annotation (five dummy W, XF nf 1; check_sheets 0 mismatches) and the
+    rebuilt blocks;
+  - it also replaces `macros/slot_16/layout/slot_16.gds` with an interim, strip-less re-placement. The owner holds
+    the global placement, so the branch waits.
+  - It is merged after the reference stretto, once the slot state is the owner's choice.
+- Running:
+  - l2-slot: stretto on the reference blocks, compact, no aspect-ratio constraint;
+  - l2-input-pad: input strip, L 195 um.
