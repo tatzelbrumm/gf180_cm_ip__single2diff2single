@@ -41,9 +41,9 @@ change them. The floorplan is redone from the reported outlines on 9 Dec, before
 
 | | Today (delivered) | Proposal, today's cells | After the stretto (step 3) [I] |
 | --- | --- | --- | --- |
-| Slot part | `s2d_slot` 112 x 133 um = 14896 um2, at (4.2, 225.4); 58 um of its height lies outside the band | strip **210 x 75 um = 15750 um2** (dense packing 203 um; 7 um kept for routing channels) | about 175 .. 190 x 75 um (13100 .. 14300 um2): shared guard rings / tap rows between abutting cells, single contact rows (owner 3 Dec); the l1 step-1 savings not counted |
+| Slot part | `s2d_slot` 112 x 133 um = 14896 um2, at (4.2, 225.4); 58 um of its height lies outside the band | strip **210 x 75 um = 15750 um2** (dense packing 203 um; 7 um kept for routing channels) | about 180 .. 195 x 75 um: shared ring sides (l1-pmos-arrays P9), tap strips (l1-passives P1), single contact rows. The north row cannot get shorter than M12 (121 um) + loads + cascodes, about 166 um. Section 7 has the l1 cases |
 | Pad cell | 75 x 350 um = 26250 um2 | unchanged | unchanged |
-| Pad + slot part, as one rectangle | (two shapes) | 75 x (350 + 210) um | 75 x (350 + 175 .. 190) um |
+| Pad + slot part, as one rectangle | (two shapes) | 75 x (350 + 210) um | 75 x (350 + 180 .. 195) um |
 
 The band is 75 um wide in y, so the length follows from the cell area. M12 (121 um long, a matched pair: not split) sets
 the north row. The proposal is 6 % longer than area / 75 = 199 um, because two rows of different heights do not
@@ -154,3 +154,61 @@ Coordinator's answers, 8 Dec 17:00 UTC:
 Effort for step 3 [I]: place, route with l2-slot's glue-mode router, the stretto merges and the rail straps: about
 6 h. DRC, Magic / netgen LVS against the existing sheet (`s2d_slot`, ports unchanged), negative test, render: about
 2 h. No simulation.
+
+## 7. The l1 step-1 reports (coordinator 17:10: today's cells stay the base case)
+
+Reports: l1-nmos-arrays `STEP1_REPORT.md` @ `a669b798`, l1-pmos-arrays `TASK_R_STEP1.md` @ `1c453f38`, l1-passives
+`STEP1_REPORT.md` @ `4e570e0f`, l1-logic-macros `RELAYOUT_PROPOSAL.md` @ `b7d405f5` (it lists no cell of the input
+pad: `s2d_en` is drawn at device level in `nen_s2d_pad`). No cell of this strip changed since 4 Dec, per the three
+reports.
+
+**Correction to l1-pmos-arrays' table [V]:** the delivered pad cell does contain the two-row `pmos_unit_array4_g53`
+(`af5c76d1`). The pad part was rebuilt with it in `6cffbf50` (tail wells LU.7 6.0 %,
+`verification/gf180mcu_IOPadSingle2Diff/lu_check_per_well.md`). `af5c76d1` is an ancestor of `76aaa1ec`, from which
+the package's pad view was made (`handoff/gf180_cm_slot16/PROVENANCE.json`).
+
+### Case B: the tested [V] sizes (PMOS trial builds, passives prototypes); NMOS as today
+
+The NMOS sizes are computed by the builder, not yet DRC / LVS checked (`a669b798`), so they are not in this case.
+
+| Block | Today | Case B | Source |
+| --- | --- | --- | --- |
+| LD (`pmos_s2d_loads` + stub) | 44.02 x 25.62 | 33.26 x 25.96 | PMOS P3 (`rot_mirror`; dummy change on the sheet) |
+| LC (`pmos_s2d_load_cascodes`) | 15.38 x 15.62 | 8.94 x 22.10 | PMOS P4 (finger split nf 2 x 5 um: back-annotation) |
+| TL (`pmos_s2d_bias_tails`) | 26.48 x 22.52 | 22.72 x 22.52 | PMOS P5 |
+| IP (`pmos_s2d_ip`) | 55.22 x 5.94 | 29.42 x 8.20 | PMOS P6 (two series halves, layout-forced: back-annotation) |
+| CL (`capl_pair`) | 25.76 x 15.77 | 23.76 x 13.06 | passives P1 |
+| M12 (`deg_r2_ab` inside) | 24.14 x 120.78 | unchanged (the array sets the outline; `deg_r2_ab` with P1 is 15.60 x 41.90) | - |
+
+Packing: the same two rows, the PD switches beside LC (LC is now 22.10 um tall). IP rotated (8.20 wide) ends the north
+row.
+- North: M12 120.8 + LC 8.9 + PD 17.4 + LD 33.3 + IP 8.2 + gaps = 196 um.
+- South: SNK 62.2 + CAS / EN 39.0 + SW / CL 28.3 + TR 30.5 + TL 22.7 + gaps = 189 um.
+- **L = 196 um dense, about 203 um with the routing reserve** (15200 um2), against 210 for case A.
+
+The PMOS savings shorten mostly the north row, which M12 dominates.
+
+### Case C [I]: with the NMOS proposals, computed but untested
+
+`ncasc_s2d_pad` with narrow end dummies (26.96 wide), `nmirror_tree_s2d_pad` next to the sink with shared end dummies
+(17.30 wide, and the sink about 55 wide), `nsw` / `nen` without their own ring. The south row shrinks to about 160 um.
+Moving PD south gives a north row of about 166 um. **L about 175 .. 185 um** with the routing reserve. The north row
+(M12) is then the limit.
+
+### P4 (l1-passives, the block's choice): one 6-unit array for all input-pad units [I]
+
+- Electrically consistent: the pad part's four units (A1 A2 F1 F2) and the slot part's two (M1 M2) are the same device.
+  Inputs W 20 L 1 nf 2, tails W 20 L 4 nf 4 [V, `netlist/lvs/*_lvs.spice`].
+- `deg_r6_ab` with P1 + P2 is 38.00 x 44.30 um [V, l1-passives]. The 6-unit PMOS array around it would be about 45.5 x 128
+  um [I], against today's 4-unit array, 37.42 x 125.78, in the pad cell at pad x 2.0 .. 39.4. I generate these arrays
+  myself (`unit_array` of l1-pmos-arrays), so `pmos_unit_array6` would be mine to build.
+- **Effect: M12 (121 um) leaves the strip.** The strip falls to about **135 um dense, about 140 um** with the routing
+  reserve (case B sizes; [I]), 60 to 70 um shorter.
+- Cost:
+  - the pad cell's content changes. The owner keeps the pad cell unchanged until he decides the delivery form;
+  - the 6-unit array must fit the pad cell's free zone, about 8 um wider than today's array [I, to check];
+  - two more nets cross the pad / strip edge (`xc`, `yc`, the drains of M1 / M2 to the sink and cascodes), unless the
+    two cells are delivered as one;
+  - pad cell DRC / LVS / contact check / PDK-cell XOR again.
+- **My answer: yes, I want P4**, if the owner allows the pad cell's content to change (or chooses one cell). It is
+  the largest single saving for this pad. Otherwise the base case stands.
