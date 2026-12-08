@@ -73,6 +73,19 @@ These are properties of the circuits; a layout primitive does not change them ex
 
 ## Open problems
 
+- **Owner's bottom-up layout review (2026-12-04), procedure:** the owner reviews the layout elements bottom-up,
+  the l1 primitives first. This session makes the changes the owner asks for in that review and records them
+  (generators, cells, checks, PRIMITIVES.md, this file, the running log), but does **not** tell the l2 sessions to
+  act on them (no takeover, no block re-layout) before the owner has finished the primitives review. Changes so far
+  in this review: `l2s_su_bg` (6a3a2a6d). On the owner's instruction, the coordinator, `l2-slot`, `l2-input-pad` and
+  `l2-output-pad` were told (4 Dec, evening) that changes are being made but not reported in detail, and that a
+  session prompted to re-layout should assume the primitives may have changed and ask the l1 layout sessions first.
+  Dependents reported back (l2-output-pad, 4 Dec, as of the delivered package gf180_cm_slot16 @ 914eea3):
+  `pmos_d2s_loads`, `pmos_d2s_load_cascodes` (in `d2s_slot`); `d2s_units4` (`pmos_arrays.unit_array`, 4 units, r_gap
+  54, no substrate ring); `d2s_pab_pad`, `d2s_pab_slot`, `d2s_psw_pad`, `d2s_pbpc`, `d2s_ptails2` (`pmos_slot.tub_row`,
+  `switch_row`, `tail_row`); `d2s_pps` (l1-nmos-arrays' `mos_array` in PMOS, not a generator of this session).
+  Generator changes here can therefore reach cells that are not in `macros/l1_pmos_primitives/`.
+
 - **Done (was unfinished 2026-12-02, on hold):** the abutted-gate s16_bg cells. With the repartition the s16_bg
   cells are `pmos_bg_mirror` (PA / PB, `rot_mirror`) and `pmos_bg_cascodes` (PBC / PAC, `gate_stack`), built and
   checked; `mirror_array(..., abut=True)` stays in `pmos_slot.py` unused.
@@ -116,6 +129,9 @@ These are properties of the circuits; a layout primitive does not change them ex
 - `pmos_unit_array4_g53` (2026-12-03, owner: second contact row where LU.7 < 3 %): `unit_array(tail_ring_rows=2)`,
   tail wells 2.9 % -> 6.0 %, 37.42 x 125.78 um (was 36.42 x 123.78, `l2-input-pad`'s 616fa52a); PRIMITIVES.md
   section 1. Every other cell regenerates XOR-identical.
+- `l2s_su_bg` relaid like `l2s_su_oa` (owner, 2026-12-04): MS1A / MS1B under one 30 um gate, 34.42 x 6.92 um (was
+  67.30 x 6.58); all checks pass. Owner: "Much better. Don't trigger a re-layout quite yet": `l2-slot` does not take
+  it over (no block re-layout) until the owner says so. PRIMITIVES.md section 9.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.
