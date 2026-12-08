@@ -100,11 +100,12 @@ PRIMITIVES = {
     # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
     # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
     "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),
-                       dict(rows=2, w=6.0, l=4.0, gate="vcmfb", cell_name="pmos_s2d_loads"), ("lp", "vcmfb")),
+                       dict(rows=2, w=6.0, l=4.0, gate="vcmfb", shared=("W",), cell_name="pmos_s2d_loads"),
+                       ("lp", "vcmfb")),   # task R P9 (l2-input-pad, 8 Dec): W ring side shared with LC / PD
     # input pad: cascodes LPC, DC, LNC, W 10 L 2, gate vbpc (DC drain = vcmfb, the loads' gate)
     "pmos_s2d_load_cascodes": (functools.partial(pmos_slot.device_row, [
         ("LPC", 10.0, 1, "lp", "voutp"), ("DC", 10.0, 1, "dd", "vcmfb"), ("LNC", 10.0, 1, "ln", "voutn")]),
-        dict(gate="vbpc", l=2.0, cell_name="pmos_s2d_load_cascodes"), ("voutp", "vbpc")),
+        dict(gate="vbpc", l=2.0, shared=("E",), cell_name="pmos_s2d_load_cascodes"), ("voutp", "vbpc")),  # P9: E shared
     # output pad (g2-output-pad DEVICES.md): loads PL, PR, W 24 L 4 as 4 fingers of 6 um, gate l2, cross-coupled quad
     "pmos_d2s_loads": (functools.partial(pmos_slot.mirror_array, [("PL", "pl", 4), ("PR", "pr", 4)]),
                        dict(rows=2, w=6.0, l=4.0, gate="l2", cell_name="pmos_d2s_loads"), ("pl", "l2")),
@@ -173,7 +174,7 @@ PRIMITIVES = {
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
         ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3"),
         ("BPC", 2.0, 6.0, "vdd", "vbpc", "vbpc")]),
-        dict(cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),
+        dict(shared=("E",), pad_ns=0.20, cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),  # task R P9: E shared
     # output pad (g2-output-pad DEVICES.md): XIEP, XSA, XSABP (gate en_hv, sources on DVDD = vdd = vddo, W 2 / 2 / 1,
     # L 0.7 as the table) and XBPC (diode on vbpc, W 1 L 4)
     "pmos_d2s_switches": (functools.partial(pmos_slot.switch_row, [
@@ -203,7 +204,7 @@ PRIMITIVES = {
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
-def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=()):
+def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0):
     """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
     outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
     NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
@@ -226,7 +227,10 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=()):
         ly.cell(ci).shapes(dg).clear()
     nw = kdb.Region(top.begin_shapes_rec(ly.layer(21, 0)))
     wb = nw.bbox().to_dtype(ly.dbu).enlarged(margin, margin)
-    ob = top.dbbox() + wb
+    # pad_ns: switch_row joins two pin lines of one net beyond the ring by a Metal1 bar with Via1, which then sets the
+    # bounding box, so they sat on the outline itself; pad_ns keeps them that far inside the N / S edges (found 8 Dec:
+    # a cell abutting pmos_s2d_pd_switches' S edge gave M2.2a at the corners)
+    ob = top.dbbox().enlarged(0, pad_ns) + wb
     if "outline_min" in info:                     # room a generator reserves (tail_row: the diode jumper level)
         ob = ob + kdb.DBox(*info["outline_min"])
     ob = kdb.DBox(round(ob.left - 0.0, 3), round(ob.bottom, 3), round(ob.right, 3), round(ob.top, 3))
@@ -326,8 +330,9 @@ def build(name):
     gen, kw, neg = PRIMITIVES[name]
     kw = dict(kw)
     shared = kw.pop("shared", ())                 # task R P9: ring sides shared with a neighbour (outline option)
+    pad_ns = kw.pop("pad_ns", 0.0)
     ly, top, info, ports = gen(**kw)
-    finalize(ly, top, info, shared=shared)
+    finalize(ly, top, info, shared=shared, pad_ns=pad_ns)
     cell = info["cell"]
     lay = os.path.join(OUT, "layout")
     net = os.path.join(OUT, "netlist", "schematic")

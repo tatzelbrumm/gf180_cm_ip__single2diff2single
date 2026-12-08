@@ -508,6 +508,17 @@ the pair: DRC, LVS against both netlists merged (one gate net through the abutte
   Each alone DRC 0 / LVS match; the stack is 6.94 x 40.92 um (43.30 separately), DRC 0, LVS match, one n-well LU.4
   2.01 um, LU.7 14.4 %.
 - Cells get `shared=` only when an l2 session asks for the sides.
+- **Applied (l2-input-pad's request, 8 Dec, REJOIN_FLOORPLAN.md section 8):** `pmos_s2d_load_cascodes` (E shared)
+  15.38 -> 14.19 x 15.62, `pmos_s2d_pd_switches` (E shared) 17.38 x 8.60 -> 16.19 x 9.00, `pmos_s2d_loads` (W shared)
+  44.02 -> 42.83 x 24.12. Pins move with the outline (W shared: all x -1.19).
+  - Checked as planned: load cascodes under the switches in one column, right-aligned, loads on the column's E edge.
+    The assembly is 59.02 x 24.62, DRC 0, LVS match (nets kept apart per cell), one n-well LU.4 9.64 um, LU.7 4.1 %.
+  - `pmos_s2d_pd_switches` is 0.40 um taller (`pad_ns=0.20`). `switch_row` joins two pin lines of one net beyond the
+    ring by a Metal1 bar with Via1, and these set the bounding box, so they sat on the N / S outline itself. A cell
+    abutting that edge gave M2.2a at the corners.
+  - The same holds, unchanged, for the other `switch_row` cells with such joins (`pmos_d2s_switches`,
+    `pmos_slot_switches`, `pmos_slot_misc`, and `l2-output-pad`'s `d2s_psw_pad`, `d2s_pbpc`): a neighbour on their N / S
+    edge needs 0.20 um, or the cell gets `pad_ns`.
 
 Checks, every changed cell: KLayout DRC 0, KLayout LVS match, negative test fails, Magic DRC 0, netgen match,
 render in `macros/l1_pmos_primitives/render/img/`. Every other cell regenerates XOR-identical.
