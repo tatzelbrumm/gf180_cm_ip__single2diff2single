@@ -1,0 +1,8 @@
+* reference netlist of nsw_s2d_pad_fixture for Magic + netgen LVS (gf180prim)
+.subckt nsw_s2d_pad_fixture iref ni vss voutp vcm voutn vbnc en_3v3 en_3v3_b
+XM0 iref en_3v3 ni vss nfet_06v0 L=1u W=2u nf=1 m=1
+XM1 ni en_3v3_b vss vss nfet_06v0 L=1u W=1u nf=1 m=1
+XM2 vbnc vbnc vss vss nfet_06v0 L=15u W=1u nf=1 m=1
+XM3 vcm en_3v3_b voutn vss nfet_06v0 L=1u W=1u nf=1 m=1
+XM4 vcm en_3v3_b voutp vss nfet_06v0 L=1u W=1u nf=1 m=1
+.ends

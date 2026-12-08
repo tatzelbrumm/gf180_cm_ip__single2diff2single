@@ -15,7 +15,7 @@
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 44.82,
+   "x": 43.74,
    "y": 4.91,
    "width": 0.38
   },
@@ -33,7 +33,7 @@
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 44.82,
+   "x": 43.74,
    "y": 5.57,
    "width": 0.38
   },
@@ -51,7 +51,7 @@
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 44.82,
+   "x": 43.74,
    "y": 1.27,
    "width": 0.38
   },
@@ -59,7 +59,7 @@
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "S",
-   "x": 22.48,
+   "x": 21.94,
    "y": 0.59,
    "width": 0.38
   },
@@ -67,7 +67,7 @@
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "N",
-   "x": 22.48,
+   "x": 21.94,
    "y": 6.25,
    "width": 0.38
   },
@@ -83,7 +83,7 @@
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "E",
-   "x": 44.37,
+   "x": 43.29,
    "y": 3.42,
    "width": 0.38
   }
@@ -94,42 +94,9 @@
    "g": "vbnc",
    "a": "vref",
    "b": "vdd",
-   "x": 6.94,
+   "x": 21.94,
    "y": 3.09,
-   "w": 10.0,
-   "l": 2.0,
-   "dev": "F"
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vref",
-   "b": "vdd",
-   "x": 17.3,
-   "y": 3.09,
-   "w": 10.0,
-   "l": 2.0,
-   "dev": "F"
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vref",
-   "b": "vdd",
-   "x": 27.66,
-   "y": 3.09,
-   "w": 10.0,
-   "l": 2.0,
-   "dev": "F"
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vref",
-   "b": "vdd",
-   "x": 38.02,
-   "y": 3.09,
-   "w": 10.0,
+   "w": 40.0,
    "l": 2.0,
    "dev": "F"
   }
@@ -144,7 +111,7 @@
    ],
    "comp_x": [
     1.94,
-    43.02
+    41.94
    ],
    "sd_buses": {
     "vref": 1.27,
@@ -153,21 +120,21 @@
    "gate_buses": {
     "vbnc": 5.57
    },
-   "length": 42.6
+   "length": 41.52
   }
  ],
  "stubs_moved": 0,
  "outline": [
   0,
   0,
-  44.96,
+  43.88,
   6.84
  ],
- "width": 44.96,
+ "width": 43.88,
  "height": 6.84,
- "area": 307.53,
+ "area": 300.14,
  "straps": [],
- "w": 10.0,
+ "w": 40.0,
  "l": 2.0,
  "model": "nfet_06v0",
  "ring_net": "vss",
@@ -183,18 +150,18 @@
    "line": 0,
    "gate": "vbnc",
    "l": 2.0,
-   "islands": 4
+   "islands": 1
   }
  ],
  "meta": {
   "kind": "gate lines",
   "pattern": [
-   "F F F F"
+   "F (one island)"
   ]
  },
  "centroids": {
   "F": {
-   "fingers": 4,
+   "fingers": 1,
    "dx_um": 0.0,
    "dy_um": 0.0,
    "drow": 0
