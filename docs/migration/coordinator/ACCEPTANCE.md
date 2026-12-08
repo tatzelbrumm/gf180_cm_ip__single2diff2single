@@ -1529,3 +1529,21 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Latent flaw, not fixed: the other switch_row cells (pmos_d2s_switches, pmos_slot_switches, pmos_slot_misc,
   d2s_psw_pad, d2s_pbpc) need 0.20 um to an N/S neighbour. l2-slot and l2-output-pad are told.
 - Merged as 0606d060.
+
+## l2-output-pad 0a6e1678: task R output strip d2s_slot, 240 x 75 um (accepted 8 Dec 18:15 UTC)
+
+- Rerun from a clean detached worktree: `bash scripts/l2_output_pad/check_strip.sh` (build and check), exit 0.
+  - Build: 20 instances, every net routed after rip-up.
+  - Rebuilt GDS against the pushed one: XOR 0. Outline (0,0;240,75).
+- KLayout DRC: only the die-coverage rules M1.4 / M2.4 / M4.4 / M5.4 / MT.3, one each. Antenna: none.
+- Magic DRC: 11 "MV Diffusion contact width (CO.1 + 2 CO.6)". This is the known class at the corners of the
+  unchanged l1 cell pmos_d2s_loads; KLayout is clean there. The accepted split layout had 15.
+- LVS, all three "Circuits match uniquely":
+  - structural, strip against itself;
+  - strip against the design netlist d2s_slot;
+  - pad part (unchanged) plus strip against d2s_sys.
+- Negative test: a Metal2 bar shorting vinp / vinn gives MISMATCH.
+- Latch-up: LU.3 12.78 um, LU.4 9.53 um; LU.7 NMOS 6.5 %, PMOS 5.5 %.
+- Cells: P8b units, P5 tails, passives P1, NMOS ncasc_d2s_pad with narrow dummies (in BACKANNOTATION.md).
+- Not yet in slot_16: l2-slot places it.
+- Merged as 69782342.
