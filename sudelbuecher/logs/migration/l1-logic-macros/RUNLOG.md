@@ -191,3 +191,17 @@ Times UTC, 2026-12-01.
   - P4: pads unchanged.
 
   Sent to the coordinator; waiting for confirmation. Changes are due 9 Dec 20:00.
+- 17:07 UTC, coordinator: report received; change nothing until the owner decides.
+- 17:17 UTC, coordinator, task R step 1 GO (owner, 8 Dec 17:20; migration 2ee0ed12, section "Decisions"): build P1.
+  `s16_ls5` is assigned to this session. P2 goes to l2-slot, P4 to l2-output-pad; P3 is not in this round.
+- 17:25 UTC, owner via the coordinator: "Make it faster if you can"; target 18:15 UTC.
+- 17:26 UTC: `s16_ls5` repacked, `claude/l1-logic-macros` 2117c819.
+  - Built with l2-slot's flow: `scripts/l2_slot/p3block.py`, with only the s16_ls5 entry changed; it reproduced the
+    old cell first (XOR 0).
+  - Size: 27.13 x 23.30 -> 18.90 x 17.00 um (632.1 -> 321.3 um2).
+  - Checks: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, lu_check ok, PNG.
+  - Abutment test (`macros/glue/scripts/s16_ls5_abut.py`: r0 r0, r0 MY, MY r0, r0 MX): KLayout DRC 0 in each case.
+  - The bottom channel went 3.5 -> 0.35 um. The router managed with every trial channel: 2.8, 2.1, 1.4, 0.7 and
+    0.35 um.
+  - W 18.7 -> 18.9: an outer-track Metal2 wire stuck out 0.05 um past the boundary.
+  - Commit and outline sent to the coordinator and l2-slot. l2-slot re-places `s16_ctrl`.
