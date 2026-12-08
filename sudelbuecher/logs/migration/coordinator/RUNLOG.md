@@ -601,3 +601,25 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   - l1-passives and l1-logic-macros reports (9 Dec 10:00);
   - the l2-slot floorplan (9 Dec 20:00);
   - the owner's choice of l1 proposals, and the delivery form.
+
+## 8 Dec 17:10–17:25 UTC: l2s_su_bg released; task R go
+
+- l1-passives (4e570e0f) and l1-logic-macros (b7d405f5) reported. All four l1 reports went to the owner in one table.
+- l2-output-pad: variant A2 (ffc5b78e), strip 229.8 um.
+- l2-input-pad (41bd3aac): strip length per case:
+
+  | Case | Strip length |
+  | --- | --- |
+  | Base | 210 um |
+  | Tested sizes | about 203 um |
+  | Plus the NMOS proposals | 175–185 um |
+  | Plus deg_r6_ab | about 140 um |
+
+- l1-pmos-arrays corrected its report (b572b735): the delivered input pad already has the two-row g53 array.
+- Owner, "Release l2s_su_bg.":
+  - rerun clean (KLayout DRC/LVS, negative test, Magic, netgen, XOR 0);
+  - merged as a5f9c000; record 77597e89.
+- Owner, "pad layouts plus strips in the slot … all other slot content will get moved out of the way … Go.":
+  - decisions written to the brief (2ee0ed12);
+  - every l1 and l2 session got its go with the confirmed items;
+  - the "your call" items are left out of this round (schematic or pad-cell changes, or new layouts near the freeze).
