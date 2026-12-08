@@ -1419,3 +1419,17 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Round trip on both views of the 24-case subset; the gap lists say the nine rows of 4 Dec are closed and state
   what remains of each; a stray "no" in the digests' not-done line fixed. Rebuild from a clean detached worktree:
   0 problems, 81 / 15 / 2 / 3 / 5 pages; `pdftotext` identical except the commit reference and one blank line.
+
+## l1-pmos-arrays 1c453f38: l2s_su_bg released by the owner (accepted 8 Dec 17:15 UTC)
+
+- Owner, 8 Dec: "Release l2s_su_bg." (held since 4 Dec, see `TODO.md`).
+- Cell: bandgap start-up switch MS1A / MS1B (W 0.36 L 30) under one 30 um gate, 34.42 x 6.92 um (was 67.30 x 6.58).
+- Rerun from a clean detached worktree at 1c453f38:
+  - `export USER=root; python3 -I scripts/primitives/pmos_build.py l2s_su_bg`: "DRC clean; LVS match; negative LVS
+    test fails as expected" (labels ks <-> ms1m); lyrdb 0 items;
+  - `python3 -I scripts/primitives/pmos_build.py --magic l2s_su_bg`: "Magic DRC 0; netgen match";
+  - rebuilt GDS against the committed one: KLayout XOR over 13 layers, 0 shapes; outline 34.42 x 6.92 um.
+- The branch tip also carries the task R step 1 report (`docs/migration/l1-pmos-arrays/TASK_R_STEP1.md`) and the
+  trial script `scripts/primitives/taskR_trials.py`; no other cell changed.
+- Not yet in the slot or the package: l2-slot places it in the task R floorplan.
+- Merged as a5f9c000.
