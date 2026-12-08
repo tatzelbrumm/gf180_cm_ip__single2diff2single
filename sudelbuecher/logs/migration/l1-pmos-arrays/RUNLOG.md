@@ -118,3 +118,18 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   re-layout quite yet." Owner's procedure: bottom-up layout review, l1 primitives first; the l1 sessions make and
   record the changes, but do not tell the l2 sessions to act on them before the owner has finished the primitives
   review. My hand-over request for `l2s_su_bg` to the coordinator was withdrawn.
+
+## 2026-12-08 (UTC): task R, compact primitives for the re-joined pads
+
+- 16:55 to 17:05 Step 1 report `TASK_R_STEP1.md` (1c453f38): inventory of 26 PMOS cells in the pads and the slot,
+  proposals P1-P9 with trial builds, LU per cell. Corrected the input pad's g53 line (b572b735). Answered
+  `l2-output-pad`'s questions (P8b found: second row on the tail rings' short sides only).
+- 17:20 Owner's go (P1, P2, P5, P7, P8 -> P8b, P9; not P3, P4, P6) and "make it faster". Built and pushed one by one:
+  P8b ce2ee98f, P1 767573d7, P2 e517f8b6, P5 0e6b5012, P7 8fc69261, P9 + docs 58d7c86c (17:37).
+- Problems on the way:
+  - Open sides first failed DRC (ring COMP, n-well, poly and Dualgate flush with the edge). Fixed: ring COMP stops
+    0.18 um short of the edge, Dualgate 0.40 um past it.
+  - The core mirror's east source-bus piece floated (its ring side was gone); fixed with an M2 tie to the outer source.
+  - P9's first demo pair failed: on a shared side the pin lines reached into the neighbour, and overlapping contact
+    grids merged (CO.1). Fixed: clip Metal2 on shared sides; contacts only on the N / E partner's side.
+- All 34 cells regenerate XOR-identical.
