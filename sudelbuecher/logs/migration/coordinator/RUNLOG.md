@@ -623,3 +623,30 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   - decisions written to the brief (2ee0ed12);
   - every l1 and l2 session got its go with the confirmed items;
   - the "your call" items are left out of this round (schematic or pad-cell changes, or new layouts near the freeze).
+
+## 8 Dec 17:25–18:20 UTC: task R at speed
+
+Owner, 17:25: "do P8b … Make it faster if you can, in particular for the next 90 minutes." The targets were moved to
+18:15 today (brief a395f552).
+
+Accepted by rerun and merged into `migration`:
+
+| Session | Commit | Content | Record |
+| --- | --- | --- | --- |
+| l1-passives | 1387a28a, 4423668d | P1 bottom tap strip, P3 pnp8 without outer ring, negative tests 8/8 | e82ea58a, 85dd9ccb |
+| l1-logic-macros | 2117c819 | s16_ls5 632 -> 321 um2 | 60233b57 |
+| l1-pmos-arrays | 8fc69261 | P8b, P1, P2, P5, P7 (pmos_rb_tubs port bt) | be8bace9 |
+| l1-pmos-arrays | 58d7c86c, 2cb13549 | P9; all 33 cells XOR 0; three input-pad cells | 14690cb9 |
+| l1-nmos-arrays | a2e2233c | narrow dummies, nfold one island, ringless nsw / nen, tree west-open | 163a80d9 |
+| l2-output-pad | 0a6e1678, e3e58f48 | output strip d2s_slot, 240 x 75 um: DRC die coverage only, LVS 3x match | 5d34765f, 3e785088 |
+
+Interface: input strip L 195 um, output strip L 240 um, slot reserve 245 um.
+
+Owner, 18:20: "hold off on the global placement … do stretto on the references … just 'compact'." (brief 61e9e678)
+- l2-slot stopped the slot_16 placement. The strip-placed slot is kept local, and its scripts are to be committed
+  switched off.
+- Back-annotation ff9ae96d (five dummy W, XF nf 1), not merged: the branch also carries an interim, strip-less
+  slot_16.
+- Reference stretto fe562ace: four top blocks 30446 -> 27715 um2 (-9 %). My rerun was running at 18:25.
+
+Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session was told to push its current state.
