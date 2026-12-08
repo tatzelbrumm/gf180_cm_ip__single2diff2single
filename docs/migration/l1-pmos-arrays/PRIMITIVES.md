@@ -45,10 +45,10 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
 | `pmos_oa_mirror` | **retired** by the repartition (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`); slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
 | `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates; two-row ring; E side open, task R P1) | 23.55 x 25.46 | 9, 10 |
-| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; two-row ring; W side open, continues `pmos_oa_core_mirror`'s gate line, task R P1) | 90.60 x 25.46 | 9, 10 |
-| `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot) | 11.50 x 19.10 | 3, 9 |
-| `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates; two-row ring) | 42.56 x 26.08 | 9 |
-| `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers) | 6.94 x 25.10 | 9 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; two-row ring; W side open, continues `pmos_oa_core_mirror`'s gate line, task R P1; E side shared with `pmos_oa_cascodes`, P9) | 89.16 x 25.46 | 9, 10 |
+| `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot; pins N / S, W and E sides shared, P9) | 9.62 x 20.20 | 3, 9, 10 |
+| `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates; two-row ring; E side shared, placed R180, P9) | 41.12 x 26.08 | 9, 10 |
+| `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers; pins N / S, W and E sides shared without contacts, P9) | 5.06 x 26.20 | 9, 10 |
 | `pmos_dist_bgv_cascode` | **retired** (coordinator: PBCV is `l2-slot`'s single transistor `l2s_p_w12l1nf2`); `bias_dist_pd`: PBCV | 6.94 x 11.30 | 9 |
 | `pmos_s2d_loads` | input pad: LP, D, LN | 44.02 x 24.12 | 4 |
 | `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC | 15.38 x 15.62 | 4 |
@@ -504,7 +504,8 @@ the pair: DRC, LVS against both netlists merged (one gate net through the abutte
 - Metal2 pin lines are clipped 0.14 um inside the new edge.
 - Contacts on a shared S / W side are left out, so that the partner's N / E side alone sets the contact grid. The
   partner must therefore have that side as N / E.
-- Demonstrated, not committed as a cell change: `pmos_dist_bg_cascodes` (shared N) under `pmos_bg_cascodes` (shared S).
+- Demonstrated with the cells of that time, not committed as a cell change: `pmos_dist_bg_cascodes` (shared N; the
+  cell before the bias_dist_pd change below) under `pmos_bg_cascodes` (shared S).
   Each alone DRC 0 / LVS match; the stack is 6.94 x 40.92 um (43.30 separately), DRC 0, LVS match, one n-well LU.4
   2.01 um, LU.7 14.4 %.
 - Cells get `shared=` only when an l2 session asks for the sides.
@@ -519,6 +520,41 @@ the pair: DRC, LVS against both netlists merged (one gate net through the abutte
   - The same holds, unchanged, for the other `switch_row` cells with such joins (`pmos_d2s_switches`,
     `pmos_slot_switches`, `pmos_slot_misc`, and `l2-output-pad`'s `d2s_psw_pad`, `d2s_pbpc`): a neighbour on their N / S
     edge needs 0.20 um, or the cell gets `pad_ns`.
+- **Applied (l2-slot's request, 8 Dec, owner 18:20 "do stretto on the references to compactify layouts"):**
+  `bias_dist_pd`'s row, west to east: `pmos_dist_oa_mirror` | `pmos_oa_cascodes` | `pmos_dist_bg_cascodes` |
+  `pmos_dist_bg_mirror` (placed R180), every n-well on `vdd`. Port names and order unchanged.
+
+  | cell | before | after | sides | pins |
+  | --- | --- | --- | --- | --- |
+  | `pmos_dist_oa_mirror` | 90.60 x 25.46 | 89.16 x 25.46 | W open (P1), E shared, keeps contacts | N, unchanged x / y (the outline lost 1.44 um on the E side only) |
+  | `pmos_oa_cascodes` | 11.50 x 19.10 | 9.62 x 20.20 | W shared (no contacts), E shared (keeps) | N: `vpc_oa`, `co0..2`; S: `d0..2` |
+  | `pmos_dist_bg_cascodes` | 6.94 x 25.10 | 5.06 x 26.20 | W and E shared, both without contacts | S: `cb0..2`; N: `d0..2`, `vpcl` |
+  | `pmos_dist_bg_mirror` | 42.56 x 26.08 | 41.12 x 26.08 | E shared (faces west at R180), keeps contacts | N, unchanged x / y (S at R180) |
+  | the row, abutted | 151.60 + 3 x 2.1 gaps = 157.90 | 144.96 x 26.20 | one n-well, one ring | |
+
+  - The cascodes had their sources on the W edge and their drains on the E edge, so no side could be shared.
+    `gate_stack(..., ns_pins=True, src_edge=...)` puts every pin on N / S: each row has a Metal1 bar below it and one
+    above it (row gap 0.90 -> 1.45 um, two bars at 0.23 um Metal1 spacing), and one Metal2 track per row, from the
+    lower bar down to the S edge and from the upper bar up to the N edge. The two pieces do not overlap, so one x
+    serves both nets of the row. The tracks run over S / D strips, not over channels. `src_edge="N"` (OA cascodes:
+    the sources next to the OA mirror's `co` pins) uses the upper bar for the sources, `"S"` (BG cascodes: next to the
+    BG mirror's `cb` pins, which face down at R180) the lower one. The gate leaves on N (OA cascodes: strip 0; BG
+    cascodes: the centre of finger 0, over the strap only, its Via1 over the strap contacts).
+  - Shared sides must be equally wide, or the wider ring reaches into the narrower cell's ring gap. The mirrors have
+    two-row rings (0.86 um), so both cascode cells get two-row W / E sides (`ring_rows_lr=2`).
+  - Contacts: `finalize(..., nocontact=("E",))` drops them on a shared N / E side too. It is needed where both
+    facing sides are E in their own frames: `pmos_dist_bg_cascodes`' E side against the BG mirror's E side at R180.
+    The contacts that remain: OA mirror E, OA cascodes E, BG mirror E.
+  - Checks: each cell KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match. The row, assembled flat
+    by `scripts/primitives/row_check.py <outdir> pmos_dist_oa_mirror pmos_oa_cascodes pmos_dist_bg_cascodes
+    pmos_dist_bg_mirror:R180` (each cell's nets get a suffix, only `vdd` is joined, so the two cells' `d0..2` stay
+    apart): 144.96 x 26.20, DRC 0, LVS match. l2-slot's `lu_check.py --per-well` on it: one n-well, LU.4 9.80 um,
+    LU.7 4.6 %. `pmos_dist_bg_cascodes` alone reads LU.7 2.15 % (no contacts on either side ring); the figure only
+    holds in the row with both partners.
+  - Keep-outs: on a shared side the ring (COMP, Metal1) reaches 0.43 um past the outline, the n-well 0.59, the
+    Dualgate 0.67, along that cell's full height. Where the partner is shorter, that strip stands above the
+    partner's outline: above `pmos_oa_cascodes` (20.20 tall) x 0..0.59 up to 25.46 (the OA mirror) and its last
+    0.59 um up to 26.20 (the BG cascodes), in the cascode cell's frame.
 
 Checks, every changed cell: KLayout DRC 0, KLayout LVS match, negative test fails, Magic DRC 0, netgen match,
 render in `macros/l1_pmos_primitives/render/img/`. Every other cell regenerates XOR-identical.

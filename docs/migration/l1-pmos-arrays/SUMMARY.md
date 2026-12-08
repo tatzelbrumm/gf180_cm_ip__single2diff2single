@@ -133,6 +133,11 @@ These are properties of the circuits; a layout primitive does not change them ex
   67.30 x 6.58); all checks pass. Owner: "Much better. Don't trigger a re-layout quite yet" (4 Dec); released 8 Dec
   ("Release l2s_su_bg.", coordinator's TODO.md): accepted by rerun, merged into `migration` a5f9c000, `l2-slot`
   places it in the task R floorplan. PRIMITIVES.md section 9.
+- Task R P9 for `bias_dist_pd`'s row (l2-slot's request, 8 Dec; owner 18:20 "do stretto on the references to
+  compactify layouts"): `pmos_dist_oa_mirror` 89.16 x 25.46 (E shared), `pmos_oa_cascodes` 9.62 x 20.20 and
+  `pmos_dist_bg_cascodes` 5.06 x 26.20 (pins on N / S, `gate_stack(ns_pins=True)`; W and E shared),
+  `pmos_dist_bg_mirror` 41.12 x 26.08 (E shared, placed R180). The row is 144.96 x 26.20 (was 157.90 with gaps),
+  DRC 0, LVS match, one n-well LU.7 4.6 %. PRIMITIVES.md section 10. Every other cell regenerates XOR-identical.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.
