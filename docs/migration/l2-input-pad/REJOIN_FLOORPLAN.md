@@ -277,3 +277,21 @@ necessary. Go."
 - **l1-pmos-arrays (P9):** open sides are `pmos_s2d_load_cascodes` east, `pmos_s2d_pd_switches` east and
   `pmos_s2d_loads` west, all n-wells on `vdd`.
 - **l2-slot:** the strip length and the east-end pins.
+
+## 9. As built (8 Dec, evening; `verification/s2d_slot_strip/RESULTS.txt`)
+
+- **Interface, agreed with l2-slot 17:25:** strip y = slot y - 257.355, **L = 195 um**, strip at slot x = 0; west pins as
+  section 4; east pins (Metal2 1.2 x 0.38) outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0,
+  en_3v3_b 18.0; landings vdd y 67 .. 75, vss y 0 .. 8 at x 191.5 .. 195 (Metal1 / Metal2 / Metal3); the strip owns all
+  layers; Metal3 kept clear of the harness strip (x 0.24 .. 4.24, y 15.34 .. 59.66).
+- **vref** crosses the strip on Metal2 (west y 45.0 to east y 42.0): layout-forced port of `s2d_slot`
+  (BACKANNOTATION.md item 13). slot_16's XS2D line gets the node at the slot step (coordinator 18:00).
+- **Cells:** today's l1 cells (migration 163a80d9) with the confirmed changes; P9 (l1-pmos-arrays 2cb13549) not used
+  this round: the north-east cluster was routed before it arrived, and L is fixed at 195 um by the agreed interface.
+- **Placement** (lower left): SNK (4.0, 4.0), TR (66.18, 4.0) on SNK's east ring, EN (100.03, 4.0), CAS (100.03, 18.2),
+  SW (132.98, 4.0), CL (134.5, 16.7), TL (163.71, 4.0), IP (125.7, 34.0), M12 rotated (4.0, 43.2), LC (127.7, 42.2),
+  PD (127.7, 59.2), LD (145.2, 42.2). 4 um channels between the south-row cells; LC / PD 2.92 um east of M12.
+- **Rails** 2.6 um high, Metal1 + Metal2 + Metal3, plus Metal1 straps from each rail onto the cells' supply rings.
+  vdd wiring from the port to every PMOS terminal 0.05 .. 0.45 Ohm (delivered `s2d_slot`: 50.7 .. 69.7 Ohm).
+- **Area:** 195 x 75 = 14625 um2 (delivered 14896 um2, -1.8 %), entirely in the input band; with the pad cell one
+  rectangle 75 x 545 um.

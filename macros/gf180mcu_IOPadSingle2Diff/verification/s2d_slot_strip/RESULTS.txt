@@ -30,9 +30,21 @@ Outline / area: before, s2d_slot 112 x 133 um = 14896 um2 at slot (4.2, 225.4), 
 band; after, 195 x 75 um = 14625 um2 (-271 um2, -1.8 %), entirely in the band. Pad cell (75 x 350, unchanged) plus the
 strip form one rectangle 75 x 545 um.
 
+Supply straps (build_strip.py rail_straps, after routing): Metal1 straps from each rail straight onto the next Metal1
+of the same net (the cells' supply rings), in every 0.5 um column that keeps 0.3 um from other nets' Metal1, at least
+1 um wide: vdd 5 straps (600 um2: onto M12's two array n-well rings, LC / PD and LD), vss 1 strap (211 um2, onto the
+sink / tree rings). The router alone joins each cell's supply pin by one 0.3 um wire.
+Supply path, Magic rcx (scripts/layout/rcx_magic.sh, extresist tolerance 10; scripts/layout/supply_path.py), effective resistance from the port to each
+PMOS S/D terminal on vdd (NMOS on vss); "wiring" = with the device-side contact / diffusion resistors shorted:
+  vdd wiring, strip:      all PMOS 0.05 .. 0.45 Ohm, the loads 0.05 Ohm
+  vdd wiring, delivered s2d_slot (verification/delivered/rcx_s2d_slot): 50.7 .. 69.7 Ohm, the loads 68.6 .. 69.7 Ohm
+  vdd incl. contacts, loads: 1.65 .. 2.42 Ohm (delivered 92.6 .. 96.8 Ohm)
+  vss wiring, strip: below the extraction's resolution (0.00); delivered s2d_slot 15.8 Ohm
+  (the slot-level vdd_5v0 path is l2-slot's: 2.27 Ohm in their plan)
+
 Merges / shared structures: the tree's west ring side omitted, the tree abutted to the sink's east ring (one ring side
 shared, l1-nmos-arrays); nsw / nen without their own rings, tapped by the vss rail; Dualgate gaps below DV.2 between
-neighbouring cells closed (3 fills, PD | LD 0.12 um); notch fills on Metal1 (2).
+neighbouring cells closed (3 fills, PD | LD 0.12 um); notch fills on Metal1 (1).
 Placement (lower left, strip frame): SNK (4.0, 4.0), TR (66.18, 4.0), EN (100.03, 4.0), CAS (100.03, 18.2),
 SW (132.98, 4.0), CL (134.5, 16.7), TL (163.71, 4.0), IP (125.7, 34.0), M12 rotated (4.0, 43.2), LC (127.7, 42.2),
 PD (127.7, 59.2), LD (145.2, 42.2).

@@ -157,6 +157,56 @@ PLACE = [
 ]
 
 
+def rail_straps(ly, top, box, step=0.5, gap=0.3, reach=8.0):
+    """Metal1 straps from each rail straight to the next Metal1 of the same net (the supply rings of the cells beside the
+    rail), in every column (step wide) whose strap keeps `gap` from any other net's Metal1. The router joins each cell's
+    supply pin by a 0.3 um wire only; the straps put the rings on the rails directly (task V: the vdd IR drop set the
+    output common-mode error). Connectivity: Metal1 .. Metal3 with Via1 / Via2 (the nets the LVS checked)."""
+    d = ly.dbu
+    l2n = kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly, top, []))
+    lay = {n: l2n.make_layer(ly.layer(*ld), n) for n, ld in
+           (("m1", (34, 0)), ("v1", (35, 0)), ("m2", (36, 0)), ("v2", (38, 0)), ("m3", (42, 0)))}
+    for n in lay.values():
+        l2n.connect(n)
+    for a_, b_ in (("m1", "v1"), ("v1", "m2"), ("m2", "v2"), ("v2", "m3")):
+        l2n.connect(lay[a_], lay[b_])
+    l2n.extract_netlist()
+    m1 = kdb.Region(top.begin_shapes_rec(ly.layer(34, 0))).merged()
+    out = {}
+    for net, px, py, y_rail, up in (("vdd", box[0] - LAND_W / 2, BAND - RAIL / 2, BAND - RAIL, False),
+                                    ("vss", box[0] - LAND_W / 2, (0.3 + RAIL) / 2, RAIL, True)):
+        n = l2n.probe_net(lay["m2"], kdb.DPoint(px, py))
+        own = l2n.shapes_of_net(n, lay["m1"], True).merged()
+        other = (m1 - own).sized(int(round(gap / d)))
+        straps = kdb.Region()
+        x = 1.0
+        while x + step <= box[0] - LAND_W - 0.5:
+            if up:      # vss: from the rail's top edge up to the first own Metal1 above it
+                col = kdb.Region(kdb.DBox(x, y_rail + 0.01, x + step, y_rail + reach).to_itype(d))
+                hit = own & col
+                if not hit.is_empty():
+                    y_hit = hit.bbox().bottom * d
+                    s = kdb.Region(kdb.DBox(x, y_rail - 0.3, x + step, y_hit + 0.3).to_itype(d))
+                    if (s & other).is_empty():
+                        straps += s
+            else:       # vdd: from the rail's bottom edge down to the first own Metal1 below it
+                col = kdb.Region(kdb.DBox(x, y_rail - reach, x + step, y_rail - 0.01).to_itype(d))
+                hit = own & col
+                if not hit.is_empty():
+                    y_hit = hit.bbox().top * d
+                    s = kdb.Region(kdb.DBox(x, y_hit - 0.3, x + step, y_rail + 0.3).to_itype(d))
+                    if (s & other).is_empty():
+                        straps += s
+            x += step
+        straps.merge()
+        # keep straps at least 1 um wide (narrow leftovers are not worth a notch); no sizing, so the edges stay
+        # rectilinear
+        straps = kdb.Region([p for p in straps.each() if p.bbox().width() * d >= 1.0 - 1e-6])
+        top.shapes(ly.layer(34, 0)).insert(straps)
+        out[net] = (straps.count(), round(straps.area() * d * d, 1))
+    return out
+
+
 def finish(raw, out, r, box):
     ly = kdb.Layout()
     ly.read(raw)
@@ -177,13 +227,16 @@ def finish(raw, out, r, box):
     dgf = dg.sized(300).sized(-300) - dg
     top.shapes(dgl).insert(dgf)
     fills["55/0"] = dgf.count()
+    straps = rail_straps(ly, top, box)
+    fills.update(S.fill_notches(ly, top))
     lb = ly.layer(0, 0)
     top.shapes(lb).clear()
     top.shapes(lb).insert(kdb.DBox(0, 0, *box))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     ly.write(out)
     m3 = kdb.Region(top.shapes(ly.layer(42, 0))).merged()
-    print(f"wrote {out}; failed {r['failed']}; notch fills {fills}; Metal3 shapes {m3.count()}; box {box}; "
+    print(f"wrote {out}; failed {r['failed']}; notch fills {fills}; rail straps (count, um2) {straps}; "
+          f"Metal3 shapes {m3.count()}; box {box}; "
           f"west {WEST}; east {EAST}")
 
 
