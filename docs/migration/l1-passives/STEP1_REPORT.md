@@ -112,3 +112,45 @@ The `vss` / `sub` port of every cell stays, on the tap strip; the block connects
   l2-input-pad (`deg_r2_ab`) and l2-output-pad (`d2s_cm*`, `d2s_rs*`) generate themselves need only the new flag.
 - Per changed cell, as `PRIMITIVE_RELAYOUT_TASK.md` rule 2 asks: KLayout DRC 0, KLayout LVS match, Magic DRC 0, netgen
   match, one negative test, size before / after, a render.
+
+
+## 5. Built (owner's decision 8 Dec 17:20 UTC: P1, P3, P5; not P2, P4)
+
+Design branch `claude/l1-passives`: cells `1387a28a`, `pnp8` negative test `e7ccfe2d`. P1: ring -> one p+ tap strip on the
+bottom edge (`--strip`), dummies unchanged (P2 not built); P3: `pnp8 --no-ring`; P5 needs no change (any orientation).
+Unchanged: the cells not placed by any block. Rerun: `source .designinit && bash scripts/primitives/passives/run_all.sh
+deg_r4_ab rtie_pair capl_pair pnp8 bg_res capb_cb capb_vcm capb_vref`. Results from
+`macros/passives/verification/<cell>/summary.json` and `.../negative/negative.json`; renders
+`docs/migration/l1-passives/img/<cell>.png`. **[V]**
+
+| Cell | Before (um) | After (um) | Area (um2) | Change | Magic DRC | netgen | KLayout DRC | KLayout LVS | Negative test |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `deg_r4_ab` | 31.00 x 44.09 | 29.60 x 43.10 | 1367 -> 1276 | -7 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+| `rtie_pair` | 9.80 x 10.40 | 7.20 x 8.73 | 102 -> 63 | -38 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+| `capl_pair` | 25.76 x 15.77 | 23.76 x 13.06 | 406 -> 310 | -24 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+| `pnp8` | 29.84 x 29.84 | 26.04 x 26.04 | 890 -> 678 | -24 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+| `bg_res` | 112.00 x 18.08 | 109.40 x 16.59 | 2025 -> 1815 | -10 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+| `capb_cb` | 18.44 x 17.77 | 16.44 x 15.06 | 328 -> 248 | -24 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+| `capb_vcm` | 30.44 x 29.77 | 28.44 x 27.06 | 906 -> 770 | -15 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+| `capb_vref` | 42.44 x 41.77 | 40.44 x 39.06 | 1773 -> 1580 | -11 % | 0 | Circuits match uniquely. | clean | Netlists match | PASS |
+
+`deg_r4_ab` and `bg_res` keep two dummies per end (P2 not built), so they are 2.8 um wider than the prototype of
+section 2. KLayout DRC "clean": nothing beyond the die-coverage rules; the shared flow (FLOW.md) passes for all eight.
+Negative test (`scripts/primitives/passives/negtest.py`): the device nearest the centre is changed (resistor: RES_MK
+deleted; capacitor: gate shortened by 2 um; PNP: LVS_BJT and DRC_BJT deleted) and both netgen and KLayout LVS must
+fail.
+
+| Cell | Pins after (x, y in um; origin lower left) |
+| --- | --- |
+| `deg_r4_ab` | a0 (4.3, 42.9); a1 (7.1, 42.9); a2 (9.9, 42.9); a3 (12.7, 42.9); b0 (24.6, 0.2); b1 (21.8, 0.2); b2 (19.0, 0.2); b3 (16.2, 0.2); vss (14.8, 0.55) |
+| `rtie_pair` | ng (2.9, 0.2); pg (4.3, 0.2); dvss (2.9, 8.53); dvdd (4.3, 8.53); vss (3.6, 0.6) |
+| `capl_pair` | voutp (6.62, 12.86); voutn (17.14, 12.86); vss (11.88, 0.6) |
+| `pnp8` | e2 (13.02, 25.84); ea (11.62, 0.2); vss (0.56, 13.02) |
+| `bg_res` | eb (53.3, 0.2); vpg (54.7, 0.2); ea (4.3, 16.39); vssr (105.1, 16.39); vpc (15.5, 16.39); e2 (56.1, 16.39); sub (54.7, 0.6) |
+| `capb_cb` | vcm (8.22, 14.86); vss (8.22, 0.6) |
+| `capb_vcm` | vcm (14.22, 26.86); vss (14.22, 0.6) |
+| `capb_vref` | vref (20.22, 38.86); vss (20.22, 0.6) |
+
+Cells the pads generate themselves: `deg_r2_ab` (l2-input-pad): add `--strip`; `d2s_cma` / `d2s_cmb`, `d2s_rsa` /
+`d2s_rsb` (l2-output-pad): `strip=True` in the `moscap.generate` / `rpair.generate` calls. Sent to l2-input-pad,
+l2-output-pad and l2-slot with the outlines on 8 Dec.

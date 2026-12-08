@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:24
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:25
 
 .SUBCKT pnp8 e2 vss
 Q$1 vss vss e2 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U AC=41.9904P
