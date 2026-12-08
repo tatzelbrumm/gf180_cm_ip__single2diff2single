@@ -410,7 +410,8 @@ def via_array(box, enc=0.06):
 # slot ports that reach the input strip's east-end stubs (the sheet's names, RN): labelled there at the top level
 STUB_PORT = {"s16_an_0_outp": "s16_an_0_outp", "s16_an_0_outn": "s16_an_0_outn", "vcm": "s16_an_0_vcm",
              "vref": "s16_an_0_vref"}
-STRIPS_DELIVERED = False     # task R: True once the pad sessions' strip cells replace the placeholders
+STRIPS_DELIVERED = {"in": False, "out": True}     # task R: the pad sessions' strip cells in place of the placeholders
+STRIP_OF = {"s2d_slot": "in", "d2s_slot": "out"}
 
 
 def strip_cell(ly, k):
@@ -496,8 +497,20 @@ def supplies(routed, final, pad1=None):
             top.shapes(ly.layer(36, 10)).insert(db.Text(STUB_PORT[n], db.Trans(um(SL.STRIP_L["in"] + 0.35),
                                                                             um(SL.BANDS["in"][0] + v))))
     for k in ("in", "out"):                            # the strips (placeholders until delivered)
-        c = strip_cell(ly, k)
+        if STRIPS_DELIVERED[k]:
+            name = {"in": "s2d_slot", "out": "d2s_slot"}[k]
+            src = db.Layout()
+            src.read(P.path(name))
+            c = ly.create_cell(name)
+            c.copy_tree(src.cell(name))
+            bb = c.bbox().to_dtype(ly.dbu)
+            assert abs(bb.width() - SL.STRIP_L[k]) < 1e-3 and abs(bb.height() - 75.0) < 1e-3, (name, bb)
+        else:
+            c = strip_cell(ly, k)
         top.insert(db.CellInstArray(c.cell_index(), db.Trans(0, um(SL.BANDS[k][0]))))
+    if STRIPS_DELIVERED["out"]:                        # top-level names of the output pad's nets at its pins (x 0)
+        for n, y in zip(SL.PAD1_NETS[SL.PAD1_CUT], SL.PAD1_Y):
+            top.shapes(ly.layer(36, 10)).insert(db.Text("s16_an_1_" + n, db.Trans(um(0.12), um(y))))
     write_gds(ly, final)
     return {f"{n} {lay}": round(r.merged().area() * 1e-6, 1) for (n, lay), r in sorted(by.items())}
 
@@ -716,8 +729,7 @@ def refs(sheets, d):
     ports = list(dict.fromkeys(rn(p) for p in subs["slot_16"]["ports"]))
     used = {ins["cell"] for ins in subs["slot_16"]["insts"].values()}
     part_refs = {c: P.path(c, "net") for c in SLOT_PARTS if c in used}      # s2d_slot, and d2s_slot after the split
-    if not STRIPS_DELIVERED:        # task R interim: placeholder strips (no devices); the reference leaves them out
-        part_refs = {}
+    part_refs = {c: f for c, f in part_refs.items() if STRIPS_DELIVERED[STRIP_OF[c]]}   # placeholders: left out
     os.makedirs(d, exist_ok=True)
     for c in FLAT_PARTS & set(part_refs):
         flat = os.path.join(d, c + "_flat.spice")
@@ -726,7 +738,7 @@ def refs(sheets, d):
     lines = []
     for iname, ins in subs["slot_16"]["insts"].items():
         cell = ins["cell"]
-        if cell == "vsource" or (cell in SLOT_PARTS and not STRIPS_DELIVERED):
+        if cell == "vsource" or (cell in SLOT_PARTS and not STRIPS_DELIVERED[STRIP_OF[cell]]):
             continue
         if cell in BLOCK_CELLS or cell in part_refs:
             bmap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))

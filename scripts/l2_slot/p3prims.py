@@ -39,6 +39,10 @@ S2D = ("e28c3c62", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
 # cells in s16_ctrl, so KLayout would not flatten them inside d2s_slot)
 D2S = ("16c69ca0", "macros/gf180mcu_IOPadDiff2Single/layout/klayout/{c}.gds.gz",
        "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/{c}_sch_lvs.spice")
+# task R: l2-output-pad's re-joined strip d2s_slot (240 x 75 at slot (0, 87.355); final and clean on claude/l2-output-pad
+# 0a6e1678: DRC die coverage only, LVS match); its LVS reference is the strip's own schematic-hierarchy netlist
+D2S_R = ("0a6e1678", "macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/{c}.gds.gz",
+         "macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_src/{c}_sch_lvs.spice")
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 # l2s_su_bg relaid by l1-pmos-arrays like l2s_su_oa (MS1A / MS1B under one 30 um gate, 34.42 x 6.92 um; was 67.30 x
 # 6.58), released by the owner for task R (migration a5f9c000, 8 Dec)
@@ -69,7 +73,7 @@ LOCK = {
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": SUBG, "l2s_rvcm": OLDMINE,
     # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
     "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
-    "s2d_slot": S2D, "d2s_slot": D2S,
+    "s2d_slot": S2D, "d2s_slot": D2S_R,
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
     "xgate": GLUE,

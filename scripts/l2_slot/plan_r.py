@@ -7,8 +7,8 @@ render; no layout file is written and no block is rebuilt (no layout commits bef
 state).
 
 Strips (the pads' slot parts, 75 um wide, from slot x = 0 in their bands; the pad sessions' step-2 drafts):
-  input  s2d_slot  band y 257.355 .. 332.355, L = 190.0  (agreed with l2-input-pad 8 Dec 17:30; draft cf699c96: 210)
-  output d2s_slot  band y  87.355 .. 162.355, L = 235.0  (l2-output-pad, final, 8 Dec 17:33; draft d7e388ce: 239.4)
+  input  s2d_slot  band y 257.355 .. 332.355, L = 195.0  (l2-input-pad's final, 8 Dec 17:45)
+  output d2s_slot  band y  87.355 .. 162.355, L = 240.0  (l2-output-pad's final, delivered 0a6e1678)
 The plan is checked for the drafts' lengths and for every length up to L_MAX (the reserve) in steps.
 
     python3 scripts/l2_slot/plan_r.py [--png <file>]
@@ -23,7 +23,7 @@ DELIVERED = os.path.join(ROOT, "handoff", "gf180_cm_slot16", "final", "gds", "sl
 
 SLOT = (0.0, 0.0, 1274.27, 412.71)
 BANDS = {"in": (257.355, 332.355), "out": (87.355, 162.355)}   # pad frame: r270 at (26, 2088) / (26, 1918), slot at
-STRIP_L = {"in": 190.0, "out": 235.0}                          # (375.76, 1755.65); pad x -0.16 .. 75.16 = the rails
+STRIP_L = {"in": 195.0, "out": 240.0}                          # (375.76, 1755.65); pad x -0.16 .. 75.16 = the rails
 L_MAX = 245.0              # reserve: either strip may grow to this length without a change of the slot plan
 WEST = 380.0               # west zone x < 380: the slot circuits; x 380.5 .. 1189.5 is the art reserve
 ART1 = (380.5, 18.0, 1189.5, 378.0)          # phase 3: free on every layer, Metal4 and Metal5 included
