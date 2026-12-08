@@ -1484,3 +1484,28 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Port change: pmos_rb_tubs BA_s and BB_s merged into one port, bt (the sheet already ties both to bt).
 - P9 not yet included.
 - Merged as aa9c34d2.
+
+## l1-nmos-arrays a2e2233c: task R step 1 (accepted 8 Dec 18:00 UTC)
+
+- Rerun from a clean detached worktree: `run_nmos.py all --out <dir>`, exit 0.
+  - All 22 cells: KLayout DRC, KLayout LVS, Magic DRC, netgen and the negative test PASS.
+  - Rebuilt GDS against the committed ones: XOR 0 for all 25 files, including the two fixtures.
+- Changed cells:
+
+  | Cell | Before (um) | After (um) | Change |
+  | --- | --- | --- | --- |
+  | oa_npair_slot | 58.25 x 16.10 | 56.92 x 16.10 | narrow end dummies |
+  | nmirror_bd_slot | 22.88 x 11.74 | 21.88 x 11.74 | narrow end dummies |
+  | ncasc_d2s_pad | 44.84 x 15.12 | 39.34 x 15.12 | narrow end dummies |
+  | ncasc_s2d_pad | 34.96 x 14.44 | 26.96 x 14.44 | narrow end dummies |
+  | bg_npair_slot | 36.28 x 17.32 | 28.28 x 17.32 | narrow end dummies |
+  | nab_d2s_pad | 32.54 x 12.44 | 27.29 x 12.44 | narrow end dummies |
+  | nfold_rb_slot | 44.96 x 6.84 | 43.88 x 6.84 | F as one island, nf 4 -> 1 |
+  | nsw_s2d_pad | 28.26 x 13.01 | 26.73 x 12.15 | no ring, checked on a fixture |
+  | nen_s2d_pad | 30.48 x 14.51 | 28.95 x 13.65 | no ring, checked on a fixture |
+  | nmirror_tree_s2d_pad | 30.50 x 22.61 | 29.85 x 22.61 | west ring side open |
+
+- Back-annotation, listed in `BACKANNOTATION.md` (netlist edits only; no simulation this round):
+  - nfold F nf 4 -> 1;
+  - dummy widths, where a sheet carries the dummies.
+- Merged as 0ef1b7aa.
