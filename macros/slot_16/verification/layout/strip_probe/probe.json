@@ -1,5 +1,5 @@
 {
- "lvs": true,
+ "lvs": false,
  "lvs_log": "macros/slot_16/verification/layout/strip_probe/lvs/slot_16.lvs.log",
  "same_label_nets": true,
  "strip_net_labels": {
@@ -18,5 +18,5 @@
    "shared": []
   }
  },
- "ok": true
+ "ok": false
 }

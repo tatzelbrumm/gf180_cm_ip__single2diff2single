@@ -54,3 +54,23 @@ which carries these items:
 | `pad_ref_rb.sch` (`vcm_rb`) | none | `l2s_rvcm`: 4 dummy stripes 1 x 7.90 on `vss` | add |
 | `bg_core_pd.sch` | XMS1 2 x 0.36 / 30 in series (v4) | `l2s_su_bg`, the same | none |
 | `pad_ref_rb.sch` (`vcm_rb`) | RVCM 26 stripes (v4) | `l2s_rvcm`, 26 stripes (l1-passives' `rvcm` at `a242703` has 27; regenerated here with their generator) | none |
+
+## 5. Task R step 3 (8 Dec): dummies changed by the confirmed l1 cells
+
+The l1 changes the owner confirmed on 8 Dec (migration 163a80d9) change the size of some dummies. Layout decides
+(stretto rule 7). Each block's KLayout LVS against today's sheet shows only these devices as "MatchWithWarning"
+(parameter W). Their nets and all other devices match, and netgen matches every block.
+
+| Sheet (netlist) | Device | Sheet today | Drawn | Cause |
+| --- | --- | --- | --- | --- |
+| `bg_core_pd` (`bg_core_pd.spice:115`) | XDNP | W = {wn} (10 um total), L {lnp} = 10, nf 2 | W 2 (two 1 um end dummies) | l1-nmos-arrays: narrow end dummies in `bg_npair_slot` |
+| `oa_core_pd` (`oa_core_pd.spice:37`) | XDN | W 9.99 um, L 2, nf 6 | W 6 | l1-nmos-arrays: narrow end dummies in `oa_npair_slot` |
+| `oa_core_pd` (`oa_core_pd.spice:34`) | XDMPL | W = {wpu} (8 um total), L 4, nf 4 | W 4 | l1-pmos-arrays P1: the end dummies at the joint with `pmos_dist_oa_mirror` go |
+| `bias_dist_pd` (`bias_dist_pd.spice:41`) | XDPOL | W = {wpu} (8 um total), L 4, nf 4 | W 4 | P1, the same joint, other side |
+| `pad_ref_rb` / `vcm_rb` (`pad_ref_rb.spice:80`) | XMDM | W 3 um, L 6, nf 2 | W 2 | l1-nmos-arrays: narrow end dummies in `nmirror_bd_slot` |
+| `pad_ref_rb` / `vref_s2d_rb` | XF (fold) | nf 4 | nf 1 (one 40 um island) | l1-nmos-arrays: `nfold_rb_slot` F as one island. KLayout combines the fingers and matches; for the sheet's record |
+| `pad_ref_rb` / `vcm_rb` | XBA, XBB | sources BA_s, BB_s | one node bt (one n-well) | l1-pmos-arrays P7: `pmos_rb_tubs` ports BA_g BA_d BB_d bt. The same net on the sheet, so no change |
+
+LU.7 in the blocks alone: `vcm_rb` n-well 3 (`pmos_vcm_tail`, its west ring side open for the P2 joint) is at 2.78 %.
+In `pad_ref_rb`, where the joint closes it with `pmos_tree_mirror`, no well is below 3 %. The P1 pair
+(`oa_core_pd` | `bias_dist_pd`) is joined in `slot_16`; the slot's per-well check covers it.

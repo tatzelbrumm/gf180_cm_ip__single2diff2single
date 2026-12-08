@@ -65,26 +65,31 @@ Subcircuit summary:
 Circuit 1: bg_core_pd                      |Circuit 2: bg_core_pd                      
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (23->8)                          |pfet_06v0 (9->8)                           
-nfet_06v0 (9->6)                           |nfet_06v0 (6)                              
 ppolyf_u_1k_6p0 (77->5)                    |ppolyf_u_1k_6p0 (77->5)                    
+nfet_06v0 (9->6)                           |nfet_06v0 (6)                              
 pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
 Number of devices: 21                      |Number of devices: 21                      
 Number of nets: 14                         |Number of nets: 14                         
 ---------------------------------------------------------------------------------------
-Netlists match uniquely.
+Netlists match uniquely with property errors.
+nfet_06v0:41 vs. nfet_06v0:DNP:
+ w circuit1: 2e-06   circuit2: 1e-05   (delta=133%, cutoff=1%)
 
 Subcircuit pins:
 Circuit 1: bg_core_pd                      |Circuit 2: bg_core_pd                      
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
-vpc                                        |vpc                                        
-vpg                                        |vpg                                        
-vdd                                        |vdd                                        
 en_b                                       |en_b                                       
+vdd                                        |vdd                                        
+vpc                                        |vpc                                        
 vss                                        |vss                                        
+vpg                                        |vpg                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes bg_core_pd and bg_core_pd are equivalent.
 
 Final result: Circuits match uniquely.
-.
+Property errors were found.
+
+The following cells had property errors:
+ bg_core_pd

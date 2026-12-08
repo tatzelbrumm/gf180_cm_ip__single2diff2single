@@ -1,10 +1,10 @@
 {
  "block": "oa_core_pd",
- "sheets_commit": "fd5d2c48",
+ "sheets_commit": "60233b57",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/oa_core_pd/verification/layout/drc/oa_core_pd.klayout.drc/oa_core_pd.lyrdb",
- "lvs": true,
+ "lvs": false,
  "lvs_log": "macros/oa_core_pd/verification/layout/lvs/oa_core_pd.lvs.log",
  "negative": {
   "changed": "MP0",
@@ -15,34 +15,34 @@
  "netgen": true,
  "magic_report": "macros/oa_core_pd/verification/layout/magic/oa_core_pd.magic.drc/oa_core_pd.magic.drc.rpt",
  "netgen_report": "macros/oa_core_pd/verification/layout/magic/oa_core_pd.magic.lvs/oa_core_pd.lvs.out",
- "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 1 (3.0, 22.6; 52.7 x 5.5 um) | LU.4 | 0.84 (ok) | 21.9 % (ok) |\n| n-well 2 (32.6, 31.9; 4.6 x 5.6 um) | LU.4 | 4.52 (ok) | 4.2 % (ok) |\n| n-well 3 (32.6, 39.3; 3.1 x 3.6 um) | LU.4 | 2.52 (ok) | 9.7 % (ok) |\n| n-well 4 (32.6, 44.8; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 5 (32.6, 49.3; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 6 (3.0, 31.9; 25.9 x 23.8 um) | LU.4 | 9.80 (ok) | 8.1 % (ok) |\n| substrate | LU.3 | 10.52 (ok) | 5.2 % (ok) |",
+ "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 1 (3.0, 22.6; 52.7 x 5.5 um) | LU.4 | 0.84 (ok) | 21.9 % (ok) |\n| n-well 2 (30.5, 31.9; 4.6 x 5.6 um) | LU.4 | 4.52 (ok) | 4.2 % (ok) |\n| n-well 3 (30.5, 39.3; 3.1 x 3.6 um) | LU.4 | 2.52 (ok) | 9.7 % (ok) |\n| n-well 4 (30.5, 44.8; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 5 (30.5, 49.3; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |\n| n-well 6 (38.9, 31.9; 22.7 x 23.8 um) | LU.4 | 9.80 (ok) | 6.2 % (ok) |\n| substrate | LU.3 | 10.52 (ok) | 5.3 % (ok) |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %.",
  "size": [
-  66.74,
+  61.6,
   59.96
  ],
  "metal3": [
   [
-   40.05,
+   23.25,
    13.83,
-   40.45,
+   23.65,
    15.25
   ],
   [
-   32.35,
-   18.13,
-   32.75,
-   19.45
-  ],
-  [
-   33.05,
-   17.47,
-   33.45,
-   19.45
-  ],
-  [
-   42.15,
+   22.55,
    18.81,
-   42.55,
+   22.95,
+   19.45
+  ],
+  [
+   28.85,
+   17.47,
+   29.25,
+   19.45
+  ],
+  [
+   30.95,
+   18.13,
+   31.35,
    19.45
   ],
   [
@@ -58,9 +58,9 @@
    25.83
   ],
   [
-   28.85,
+   35.15,
    27.45,
-   29.25,
+   35.55,
    27.91
   ],
   [
@@ -70,260 +70,248 @@
    29.95
   ],
   [
-   42.15,
+   26.05,
    31.59,
-   42.55,
+   26.45,
    32.05
   ],
   [
-   33.05,
    31.65,
-   33.45,
+   31.65,
+   32.05,
    32.39
   ],
   [
-   63.85,
+   12.75,
    32.35,
-   64.25,
-   32.75
+   13.15,
+   32.98
   ],
   [
-   46.35,
+   15.55,
    31.59,
-   48.15,
-   33.45
+   18.75,
+   34.15
   ],
   [
-   46.35,
-   33.75,
-   47.71,
+   19.0,
+   33.05,
+   19.45,
    34.37
   ],
   [
-   30.25,
-   34.29,
-   32.75,
-   34.85
-  ],
-  [
-   48.45,
    30.95,
-   49.55,
-   34.85
-  ],
-  [
-   34.45,
-   33.05,
-   35.55,
+   32.35,
+   33.45,
    35.55
   ],
   [
-   47.05,
+   20.45,
    35.15,
-   47.45,
+   20.85,
    35.67
   ],
   [
-   46.35,
-   35.85,
-   48.15,
+   33.75,
+   34.29,
+   34.15,
+   36.25
+  ],
+  [
+   17.65,
+   35.15,
+   18.75,
    36.95
   ],
   [
-   33.75,
-   37.25,
-   35.11,
+   19.5,
+   32.79,
+   20.85,
    37.65
   ],
   [
-   49.15,
+   21.15,
    36.22,
-   49.55,
+   21.55,
    37.65
   ],
   [
-   40.75,
+   24.65,
    35.85,
-   41.15,
+   27.15,
    37.69
   ],
   [
-   42.85,
+   25.35,
    36.55,
-   46.05,
+   29.25,
    37.69
   ],
   [
-   47.75,
-   37.25,
-   50.25,
-   38.35
-  ],
-  [
-   33.05,
+   32.35,
    39.35,
-   33.45,
+   32.75,
    39.87
   ],
   [
-   30.25,
+   30.95,
    41.17,
-   32.75,
-   41.85
-  ],
-  [
-   35.85,
-   41.17,
-   36.25,
+   31.35,
    42.55
   ],
   [
-   28.02,
+   33.05,
+   41.17,
+   33.45,
+   42.55
+  ],
+  [
+   39.29,
    42.85,
-   28.55,
+   39.75,
    43.25
   ],
   [
-   42.15,
-   44.25,
-   42.55,
-   44.67
+   25.35,
+   42.85,
+   27.85,
+   43.95
   ],
   [
-   26.75,
-   44.25,
-   28.55,
-   45.35
-  ],
-  [
-   33.05,
-   44.95,
-   33.45,
-   45.35
+   40.05,
+   42.85,
+   40.74,
+   44.65
   ],
   [
    26.05,
-   42.85,
-   27.15,
-   46.05
+   44.25,
+   26.45,
+   44.67
   ],
   [
-   40.75,
-   42.85,
-   42.11,
-   46.05
+   32.35,
+   44.95,
+   32.75,
+   45.35
   ],
   [
-   33.75,
-   40.05,
-   36.25,
-   48.15
+   39.35,
+   45.65,
+   41.44,
+   46.05
   ],
   [
    30.95,
-   46.15,
-   34.15,
-   49.55
-  ],
-  [
-   40.75,
-   49.15,
-   41.15,
-   50.37
-  ],
-  [
-   42.85,
-   49.85,
-   46.05,
-   50.37
-  ],
-  [
-   3.65,
-   50.55,
-   4.75,
-   50.95
+   37.25,
+   33.45,
+   48.15
   ],
   [
    32.35,
    49.15,
-   33.45,
-   51.03
+   32.75,
+   49.83
   ],
   [
-   35.15,
-   49.85,
-   35.55,
-   51.03
+   24.65,
+   49.15,
+   25.05,
+   50.37
   ],
   [
-   52.65,
+   25.35,
+   48.45,
+   27.15,
+   50.37
+  ],
+  [
+   39.35,
    50.55,
-   53.05,
+   42.14,
+   50.95
+  ],
+  [
+   30.95,
+   49.85,
+   31.35,
+   51.03
+  ],
+  [
+   30.25,
+   46.15,
+   36.25,
+   51.03
+  ],
+  [
+   14.15,
+   51.25,
+   17.35,
    51.91
   ],
   [
-   33.05,
+   30.95,
    51.95,
-   34.35,
+   32.24,
    52.35
   ],
   [
-   53.35,
+   13.45,
    52.41,
-   53.75,
+   13.85,
    53.75
   ],
   [
-   41.45,
+   25.35,
    54.75,
-   42.11,
+   26.0,
    56.05
   ],
   [
-   6.45,
+   16.25,
    59.65,
-   6.85,
+   16.65,
    60.05
   ],
   [
-   29.55,
+   23.25,
    59.65,
-   29.95,
+   23.65,
    60.05
   ],
   [
-   33.05,
+   28.85,
    59.65,
-   33.45,
+   29.25,
    60.05
   ],
   [
-   37.25,
+   30.95,
    59.65,
-   37.65,
+   31.35,
    60.05
   ],
   [
-   40.05,
+   35.15,
    59.65,
-   40.45,
+   35.55,
    60.05
   ],
   [
-   44.95,
+   38.65,
    59.65,
-   45.35,
+   39.05,
    60.05
   ]
  ],
  "primitives": {
   "pmos_oa_core_mirror": {
-   "commit": "fddad169",
+   "commit": "163a80d9",
    "gds": "macros/l1_pmos_primitives/layout/pmos_oa_core_mirror.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_oa_core_mirror.cdl"
   },
   "pmos_dist_oa_mirror": {
-   "commit": "fddad169",
+   "commit": "163a80d9",
    "gds": "macros/l1_pmos_primitives/layout/pmos_dist_oa_mirror.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_dist_oa_mirror.cdl"
   },
@@ -353,22 +341,22 @@
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_bg_cascodes.cdl"
   },
   "pmos_tree_mirror": {
-   "commit": "f1a75251",
+   "commit": "163a80d9",
    "gds": "macros/l1_pmos_primitives/layout/pmos_tree_mirror.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_tree_mirror.cdl"
   },
   "pmos_vcm_tail": {
-   "commit": "f1a75251",
+   "commit": "163a80d9",
    "gds": "macros/l1_pmos_primitives/layout/pmos_vcm_tail.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_vcm_tail.cdl"
   },
   "pmos_rb_tubs": {
-   "commit": "f1a75251",
+   "commit": "163a80d9",
    "gds": "macros/l1_pmos_primitives/layout/pmos_rb_tubs.gds",
    "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_rb_tubs.cdl"
   },
   "oa_npair_slot": {
-   "commit": "89ed17e7",
+   "commit": "163a80d9",
    "gds": "macros/nmos_primitives/layout/gds/oa_npair_slot.gds",
    "netlist": "macros/nmos_primitives/netlist/schematic/oa_npair_slot_klayout.cdl"
   },
@@ -378,17 +366,17 @@
    "netlist": "macros/nmos_primitives/netlist/schematic/oa_triode_slot_klayout.cdl"
   },
   "bg_npair_slot": {
-   "commit": "89ed17e7",
+   "commit": "163a80d9",
    "gds": "macros/nmos_primitives/layout/gds/bg_npair_slot.gds",
    "netlist": "macros/nmos_primitives/netlist/schematic/bg_npair_slot_klayout.cdl"
   },
   "nmirror_bd_slot": {
-   "commit": "89ed17e7",
+   "commit": "163a80d9",
    "gds": "macros/nmos_primitives/layout/gds/nmirror_bd_slot.gds",
    "netlist": "macros/nmos_primitives/netlist/schematic/nmirror_bd_slot_klayout.cdl"
   },
   "nfold_rb_slot": {
-   "commit": "89ed17e7",
+   "commit": "163a80d9",
    "gds": "macros/nmos_primitives/layout/gds/nfold_rb_slot.gds",
    "netlist": "macros/nmos_primitives/netlist/schematic/nfold_rb_slot_klayout.cdl"
   },
@@ -398,27 +386,27 @@
    "netlist": "macros/nmos_primitives/netlist/schematic/nmirror_tree_rb_klayout.cdl"
   },
   "capb_cb": {
-   "commit": "a242703",
+   "commit": "163a80d9",
    "gds": "macros/passives/layout/gds/capb_cb.gds",
    "netlist": "macros/passives/netlist/source/capb_cb.spice"
   },
   "capb_vcm": {
-   "commit": "a242703",
+   "commit": "163a80d9",
    "gds": "macros/passives/layout/gds/capb_vcm.gds",
    "netlist": "macros/passives/netlist/source/capb_vcm.spice"
   },
   "capb_vref": {
-   "commit": "a242703",
+   "commit": "163a80d9",
    "gds": "macros/passives/layout/gds/capb_vref.gds",
    "netlist": "macros/passives/netlist/source/capb_vref.spice"
   },
   "pnp8": {
-   "commit": "a242703",
+   "commit": "163a80d9",
    "gds": "macros/passives/layout/gds/pnp8.gds",
    "netlist": "macros/passives/netlist/source/pnp8.spice"
   },
   "bg_res": {
-   "commit": "a242703",
+   "commit": "163a80d9",
    "gds": "macros/passives/layout/gds/bg_res.gds",
    "netlist": "macros/passives/netlist/source/bg_res.spice"
   },
@@ -488,14 +476,29 @@
    "netlist": "macros/l2_slot_primitives/netlist/l2s_tsn.cdl"
   },
   "l2s_su_bg": {
-   "commit": "b7ad4fa8",
-   "gds": "macros/s16_core/layout/klayout/prims/l2s_su_bg.gds",
-   "netlist": "macros/s16_core/layout/klayout/prims/l2s_su_bg.cdl"
+   "commit": "a5f9c000",
+   "gds": "macros/l1_pmos_primitives/layout/l2s_su_bg.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/l2s_su_bg.cdl"
   },
   "l2s_rvcm": {
    "commit": "b7ad4fa8",
    "gds": "macros/s16_core/layout/klayout/prims/l2s_rvcm.gds",
    "netlist": "macros/s16_core/layout/klayout/prims/l2s_rvcm.cdl"
+  },
+  "l2s_pd": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/s16_core/layout/klayout/prims/l2s_pd.gds",
+   "netlist": "macros/s16_core/layout/klayout/prims/l2s_pd.cdl"
+  },
+  "l2s_do": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/s16_core/layout/klayout/prims/l2s_do.gds",
+   "netlist": "macros/s16_core/layout/klayout/prims/l2s_do.cdl"
+  },
+  "l2s_rbus": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/s16_core/layout/klayout/prims/l2s_rbus.gds",
+   "netlist": "macros/s16_core/layout/klayout/prims/l2s_rbus.cdl"
   },
   "std_inv_2": {
    "commit": "2475ada6",
@@ -532,6 +535,16 @@
    "gds": "macros/glue/xgate/layout/xgate.gds",
    "netlist": "macros/glue/xgate/netlist/schematic/xgate_klayout.cdl",
    "netgen": "macros/glue/xgate/netlist/schematic/xgate_magic.spice"
+  },
+  "s2d_slot": {
+   "commit": "e28c3c62",
+   "gds": "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot.gds.gz",
+   "netlist": "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice"
+  },
+  "d2s_slot": {
+   "commit": "16c69ca0",
+   "gds": "macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz",
+   "netlist": "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/d2s_slot_sch_lvs.spice"
   }
  }
 }

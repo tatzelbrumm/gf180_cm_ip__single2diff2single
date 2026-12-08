@@ -7,8 +7,8 @@ render; no layout file is written and no block is rebuilt (no layout commits bef
 state).
 
 Strips (the pads' slot parts, 75 um wide, from slot x = 0 in their bands; the pad sessions' step-2 drafts):
-  input  s2d_slot  band y 257.355 .. 332.355, L = 210.0  (l2-input-pad cf699c96; 175 .. 190 after the stretto)
-  output d2s_slot  band y  87.355 .. 162.355, L = 239.4  (l2-output-pad d7e388ce; 215 .. 225 after the stretto)
+  input  s2d_slot  band y 257.355 .. 332.355, L = 190.0  (agreed with l2-input-pad 8 Dec 17:30; draft cf699c96: 210)
+  output d2s_slot  band y  87.355 .. 162.355, L = 235.0  (l2-output-pad, final, 8 Dec 17:33; draft d7e388ce: 239.4)
 The plan is checked for the drafts' lengths and for every length up to L_MAX (the reserve) in steps.
 
     python3 scripts/l2_slot/plan_r.py [--png <file>]
@@ -23,7 +23,7 @@ DELIVERED = os.path.join(ROOT, "handoff", "gf180_cm_slot16", "final", "gds", "sl
 
 SLOT = (0.0, 0.0, 1274.27, 412.71)
 BANDS = {"in": (257.355, 332.355), "out": (87.355, 162.355)}   # pad frame: r270 at (26, 2088) / (26, 1918), slot at
-STRIP_L = {"in": 210.0, "out": 239.4}                          # (375.76, 1755.65); pad x -0.16 .. 75.16 = the rails
+STRIP_L = {"in": 190.0, "out": 235.0}                          # (375.76, 1755.65); pad x -0.16 .. 75.16 = the rails
 L_MAX = 245.0              # reserve: either strip may grow to this length without a change of the slot plan
 WEST = 380.0               # west zone x < 380: the slot circuits; x 380.5 .. 1189.5 is the art reserve
 ART1 = (380.5, 18.0, 1189.5, 378.0)          # phase 3: free on every layer, Metal4 and Metal5 included
@@ -56,10 +56,10 @@ BLOCKS = [
     ("XC", "s16_ctrl", 16.8, 16.8, 121.8, 57.98, "MY", "moved (was 8.4, 150.5)",
      "east (MY): the pad nets; west: the others (the harness bundle comes along the bottom)"),
     ("XPD", "l2s_pd", 142.1, 63.0, 7.24, 7.53, "R0", "moved (was 128.8, 140)", "east of s16_ctrl's vcm / vref"),
-    ("XBG", "bg_core_pd", 252.7, 21.0, 116.2, 60.04, "MX", "unchanged", "north (as today)"),
-    ("XOA", "oa_core_pd", 104.3, 168.0, 66.74, 59.96, "MY", "moved (was 179.2, 21)", "north"),
-    ("XD", "bias_dist_pd", 171.5, 195.3, 182.24, 33.08, "R0", "moved (was 179.2, 101.5)", "south (as today)"),
-    ("XR", "pad_ref_rb", 8.4, 338.8, 260.12, 56.67, "R0", "re-arranged 1 x 4 (was 2 x 2 at 179.2, 151.2)", "south"),
+    ("XBG", "bg_core_pd", 252.7, 21.0, 113.6, 58.55, "MX", "unchanged", "north (as today)"),
+    ("XOA", "oa_core_pd", 104.3, 168.0, 61.6, 59.96, "R0", "moved (was 179.2, 21)", "north"),
+    ("XD", "bias_dist_pd", 165.9, 195.3, 175.28, 33.08, "R0", "moved (was 179.2, 101.5)", "south (as today)"),
+    ("XR", "pad_ref_rb", 8.4, 338.8, 248.08, 55.32, "R0", "re-arranged 1 x 4 (was 2 x 2 at 179.2, 151.2)", "south"),
     ("XDO", "l2s_do", 1225.0, 120.0, 14.26, 19.18, "R0", "unchanged", "as today"),
     ("XRB", "l2s_rbus", 1199.6, 192.0, 55.4, 15.4, "R270", "unchanged", "as today"),
 ]

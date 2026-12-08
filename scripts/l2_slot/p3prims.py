@@ -42,18 +42,27 @@ D2S = ("16c69ca0", "macros/gf180mcu_IOPadDiff2Single/layout/klayout/{c}.gds.gz",
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 # l2s_su_bg relaid by l1-pmos-arrays like l2s_su_oa (MS1A / MS1B under one 30 um gate, 34.42 x 6.92 um; was 67.30 x
 # 6.58), released by the owner for task R (migration a5f9c000, 8 Dec)
+# task R step 1 (owner's decisions 8 Dec, all on migration 163a80d9): l1-pmos-arrays P1 (pmos_oa_core_mirror E side
+# open + pmos_dist_oa_mirror W side open: one gate line across oa_core_pd | bias_dist_pd), P2 (pmos_tree_mirror E open +
+# pmos_vcm_tail W open, across bias_tree_rb | vcm_rb), P7 (pmos_rb_tubs one n-well, ports BA_g BA_d BB_d bt);
+# l1-nmos-arrays narrow end dummies (oa_npair_slot, nmirror_bd_slot, bg_npair_slot) and nfold_rb_slot's F as one
+# island; l1-passives P1 (bottom tap strip: bg_res, capb_*) and P3 (pnp8 without the outer ring)
+R1 = "163a80d9"
+PMOS_R = (R1, PMOS[1], PMOS[2])
+NMOS_R = (R1, NMOS[1], NMOS[2])
+PASS_R = (R1, PASS[1], PASS[2])
 SUBG = ("a5f9c000", "macros/l1_pmos_primitives/layout/{c}.gds", "macros/l1_pmos_primitives/netlist/schematic/{c}.cdl")
 
 LOCK = {
     # PMOS (decisions 1-3)
-    "pmos_oa_core_mirror": PMOS2, "pmos_dist_oa_mirror": PMOS2, "pmos_oa_cascodes": PMOS, "pmos_dist_bg_mirror": PMOS2,
-    "pmos_dist_bg_cascodes": PMOS, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS,
-    "pmos_vcm_tail": PMOS, "pmos_rb_tubs": PMOS,
+    "pmos_oa_core_mirror": PMOS_R, "pmos_dist_oa_mirror": PMOS_R, "pmos_oa_cascodes": PMOS, "pmos_dist_bg_mirror": PMOS2,
+    "pmos_dist_bg_cascodes": PMOS, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS_R,
+    "pmos_vcm_tail": PMOS_R, "pmos_rb_tubs": PMOS_R,
     # NMOS
-    "oa_npair_slot": NMOS, "oa_triode_slot": NMOS, "bg_npair_slot": NMOS, "nmirror_bd_slot": NMOS,
-    "nfold_rb_slot": NMOS, "nmirror_tree_rb": NMOS_TREE,
+    "oa_npair_slot": NMOS_R, "oa_triode_slot": NMOS, "bg_npair_slot": NMOS_R, "nmirror_bd_slot": NMOS_R,
+    "nfold_rb_slot": NMOS_R, "nmirror_tree_rb": NMOS_TREE,
     # passives
-    "capb_cb": PASS, "capb_vcm": PASS, "capb_vref": PASS, "pnp8": PASS, "bg_res": PASS,
+    "capb_cb": PASS_R, "capb_vcm": PASS_R, "capb_vref": PASS_R, "pnp8": PASS_R, "bg_res": PASS_R,
     # l2-slot: single transistors and own cells
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
     "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,

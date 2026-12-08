@@ -53,12 +53,11 @@ BANDS = PR.BANDS
 S2D = (0.0, BANDS["in"][0], STRIP_L["in"], BANDS["in"][1])          # the input strip (s2d_slot), slot frame
 D2S = (0.0, BANDS["out"][0], STRIP_L["out"], BANDS["out"][1])       # the output strip (d2s_slot)
 # the strips' slot-side signal pins at their east end (x = L): slot net -> strip y (band south edge = 0); Metal2 0.38.
-# Input: as l2-input-pad proposed (cf699c96), agreed 8 Dec 17:30. Output: placeholder positions in l2-output-pad's
-# range (v 16 .. 64) until it sends its own.
+# Input: as l2-input-pad proposed (cf699c96), agreed 8 Dec 17:30. Output: l2-output-pad's final numbers (8 Dec 17:33).
 STRIP_PINS = {"in": {"s16_an_0_outp": 58.0, "s16_an_0_outn": 54.0, "vcm": 46.0, "vref": 42.0, "s2d_iref": 30.0,
                      "en_3v3": 22.0, "en_3v3_b": 18.0},
-              "out": {"d2s_vinp": 60.0, "d2s_vinn": 56.0, "vcm": 48.0, "d2s_iref": 40.0, "en_3v3": 24.0,
-                      "en_3v3_b": 20.0}}
+              "out": {"d2s_vinp": 18.25, "d2s_vinn": 23.75, "vcm": 29.25, "d2s_iref": 34.75, "en_3v3": 40.25,
+                      "en_3v3_b": 45.75}}       # l2-output-pad, final (8 Dec 17:33)
 STRIP_PORT = {"in": {"s16_an_0_outp": "outp", "s16_an_0_outn": "outn", "vcm": "vcm", "vref": "vref",
                      "s2d_iref": "iref", "en_3v3": "en_3v3", "en_3v3_b": "en_3v3_b"},
               "out": {"d2s_vinp": "vinp", "d2s_vinn": "vinn", "vcm": "vref", "d2s_iref": "iref", "en_3v3": "en_3v3",
@@ -72,8 +71,8 @@ PLACE = [
     ("XC", "s16_ctrl", 16.8, 16.8, "MY"),           # R1, below the output band; MY: the pad nets on its east edge
     ("XPD", "l2s_pd", 142.1, 63.0, None),           # XPDV / XPDR next to s16_ctrl's vcm / vref (its east edge, 138.6)
     ("XBG", "bg_core_pd", 252.7, 21.0, "MX"),       # unchanged: ports facing up, into the output corridor
-    ("XOA", "oa_core_pd", 104.3, 168.0, "MY"),      # R3; MY: its mirror PM at its east end (P1 joint with A)
-    ("XD", "bias_dist_pd", 171.5, 195.3, None),     # R3, east of oa_core_pd, rows aligned; ports bottom
+    ("XOA", "oa_core_pd", 104.3, 168.0, None),      # R3; its mirror PM on its east edge (P1 joint with A)
+    ("XD", "bias_dist_pd", 165.9, 195.3, None),     # R3, abutting oa_core_pd (x 104.3 + 61.6), rows aligned (+27.3)
     ("XR", "pad_ref_rb", 8.4, 338.8, None),         # R5, above the input band: one row, ports bottom
     ("XDO", "l2s_do", 1225.0, 120.0, None),         # XDO0..11: dig_out0..11 held low, next to their pins
     ("XRB", "l2s_rbus", 1199.6, 192.0, "R270"),     # RB0..3 next to the analog_bus pins

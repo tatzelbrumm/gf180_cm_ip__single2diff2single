@@ -45,13 +45,13 @@ Subcircuit pins:
 Circuit 1: bias_tree_rb                    |Circuit 2: bias_tree_rb                    
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
-vbnc                                       |vbnc                                       
 iref                                       |iref                                       
 en_b                                       |en_b                                       
+vbnc                                       |vbnc                                       
 vbp                                        |vbp                                        
 vdd                                        |vdd                                        
-ni                                         |ni                                         
 vss                                        |vss                                        
+ni                                         |ni                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes bias_tree_rb and bias_tree_rb are equivalent.

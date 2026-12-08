@@ -96,7 +96,7 @@ RDR2 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 RDR3 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
 .ends bg_core_pd
 
-* oa_core_pd: block reference from its sheet (macros/oa_core_pd/netlist/source/oa_core_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+* oa_core_pd: block reference from its sheet (macros/oa_core_pd/netlist/source/oa_core_pd.spice at 60233b57), written by scripts/l2_slot/p3block.py
 .subckt oa_core_pd vdd vss vpg vpc en en_b
 MP0 vpg vpg vdd vdd pfet_06v0 W=4u L=4u nf=1
 MP0C vpc vpc vpg vdd pfet_06v0 W=1u L=1u nf=1
@@ -122,7 +122,7 @@ MDN vss vnc vss vss nfet_06v0 W=9.99u L=2u nf=6
 MDT vss vbr vss vss nfet_06v0 W=2u L=17.5u nf=2
 .ends oa_core_pd
 
-* bias_dist_pd: block reference from its sheet (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+* bias_dist_pd: block reference from its sheet (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at 60233b57), written by scripts/l2_slot/p3block.py
 .subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b
 MPO0 co0 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
 MPOC0 d0 vpc_oa co0 vdd pfet_06v0 W=20u L=1u nf=5
@@ -150,7 +150,7 @@ MDPBL vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
 MDPBR vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
 .ends bias_dist_pd
 
-* pad_ref_rb: block reference from its sheet (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice at a395f552), written by scripts/l2_slot/p3block.py
+* pad_ref_rb: block reference from its sheet (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice at 60233b57), written by scripts/l2_slot/p3block.py
 .subckt bias_tree_rb vdd vss iref ni vbp vbnc en en_b
 MTGN iref en ni vss nfet_06v0 W=1u L=1u nf=1
 MTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1

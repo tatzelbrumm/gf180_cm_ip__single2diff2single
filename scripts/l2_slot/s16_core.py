@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """s16_core: the slot circuits under the `papst_text` art (session l2-slot).
 
+RETIRED as a cell (task R, 8 Dec 2026; macros/s16_core/RETIRED.md): phase 3's per-sheet blocks replaced it. This
+module stays in use as the router library (glue mode: build, place, KEEPOUT, FIXED_M3) of p3block / p3slotroute.
+
 Contents (coordinator's split, docs/migration/coordinator/STATUS.md 2026-12-01 18:08): the Oguey-Aebischer core
 (`oa_core_pd`) with the OA legs of the distribution (`bias_dist_pd`: PO / POC, the output switches PS0..2, the select
 switches TSN / TSP / SPU, SPG), the replica bias cores (`pad_ref_rb`: `bias_tree_rb`, `vcm_rb` without RVCM,

@@ -1,4 +1,4 @@
-* oa_core_pd: block reference from its sheet (macros/oa_core_pd/netlist/source/oa_core_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+* oa_core_pd: block reference from its sheet (macros/oa_core_pd/netlist/source/oa_core_pd.spice at 60233b57), written by scripts/l2_slot/p3block.py
 .subckt oa_core_pd vdd vss vpg vpc en en_b
 XP0 vpg vpg vdd vdd pfet_06v0 W=4u L=4u nf=1
 XP0C vpc vpc vpg vdd pfet_06v0 W=1u L=1u nf=1
