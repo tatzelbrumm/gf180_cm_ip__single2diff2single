@@ -1468,3 +1468,19 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
     accepted for this round.
 - No cell changed after 1387a28a.
 - Merged as 3aea2bca.
+
+## l1-pmos-arrays 8fc69261: task R P8b, P1, P2, P5, P7 (accepted 8 Dec 17:55 UTC)
+
+- Rerun from a clean detached worktree: `pmos_build.py` and `pmos_build.py --magic` on the nine changed cells:
+  d2s_ptails2, d2s_units4, pmos_d2s_bias_tails, pmos_dist_oa_mirror, pmos_oa_core_mirror, pmos_rb_tubs,
+  pmos_s2d_bias_tails, pmos_tree_mirror, pmos_vcm_tail.
+  - Each: "DRC clean; LVS match; negative LVS test fails as expected"; "Magic DRC 0; netgen match".
+  - Rebuilt GDS against the pushed ones: XOR 0 for all nine.
+- Abutted pairs, `pair_check.py`:
+  - pmos_oa_core_mirror + pmos_dist_oa_mirror: 114.15 x 25.46 um, DRC 0, LVS match.
+  - pmos_tree_mirror + pmos_vcm_tail: 26.92 x 22.52 um, DRC 0, LVS match.
+  - The open-sided cells are for abutted use only.
+- P8b: d2s_units4 tail wells LU.7 4.0 %, +1.00 um across the strip.
+- Port change: pmos_rb_tubs BA_s and BB_s merged into one port, bt (the sheet already ties both to bt).
+- P9 not yet included.
+- Merged as aa9c34d2.
