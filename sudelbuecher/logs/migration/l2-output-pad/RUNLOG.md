@@ -367,3 +367,22 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   schematic 3.763 dB); the owner accepted it as a known deviation (limit unchanged, LIMIT_CHANGES.md migration
   5e742513). Transients all pass on both views. Owner's provenance question on LU.7 wells 50 / 58: our own tail wells of
   d2s_units4 (pmos_arrays.unit_array), no ESD copy. Final commit 3c8f6457, reported.
+
+## 2026-12-08: task R step 2 (re-joined output pad, floorplan DRAFT)
+
+- Brief `docs/launch/L2_REJOIN_STRETTO_TASK.md` (migration e269f33a): pad cell + slot part re-joined into one 75 um-wide
+  rectangle continuing into slot_16 at x = 0 (band y 87.355 .. 162.355). Step 2 only: floorplan proposal; no layout
+  commits before the coordinator confirms the l1 state (l1 reports due 9 Dec 10:00 UTC); final floorplan due 9 Dec
+  20:00 UTC; no simulations this round.
+- DRAFT from today's cells (delivered d2s_slot, 914eea3 = 7d37b47f): `scripts/l2_output_pad/plan_rejoin.py` (outlines
+  and spacing checks only, no routing), `docs/migration/l2-output-pad/FLOORPLAN_REJOIN.md`, render
+  `macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin.png`; commit d7e388ce.
+- Variant A (proposed): pad cell unchanged; strip 75 x 239.4 um (17957 um2, outlines 13478 um2, fill 75.1 %; today's
+  d2s_slot 20925 um2, 64 %). Order: section A at the pad edge (nabs, ptails2, lcasc, pabs: the crossing-net drivers),
+  two lanes (south: ncasc, loads, d2s_units4 turned; north: tree, sink, nmisc + invs, bpc, edn), section B at the east
+  end (ptails, lsp, lsn, edc, edp). The same 7 crossing nets at the same pad pins; slot-side ports at the east end.
+- Variant B: section A into the pad cell's D1 zone; about 214 um, 10 crossing nets, pad cell re-routed and re-verified.
+  Recommendation A. Estimate after the stretto and l1 changes: A 215 .. 225 um, B 190 .. 200 um. d2s_units4 (124 um)
+  sets the lane length.
+- Draft sent to the coordinator. Next: after the l1 reports, ask l1-pmos-arrays (and the other l1 sessions) for the
+  current primitive state, redo the plan, final by 9 Dec 20:00 UTC.
