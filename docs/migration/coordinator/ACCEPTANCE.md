@@ -1547,3 +1547,11 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Cells: P8b units, P5 tails, passives P1, NMOS ncasc_d2s_pad with narrow dummies (in BACKANNOTATION.md).
 - Not yet in slot_16: l2-slot places it.
 - Merged as 69782342.
+
+## l2-output-pad e3e58f48: ring-tap fix in the shared builder (accepted 8 Dec 18:20 UTC)
+
+- Rerun: `check_strip.sh` from a clean detached worktree, exit 0.
+- Rebuilt strip byte-identical to the accepted one (md5 28198c2f). DRC, LVS and the negative test as in the 0a6e1678 record.
+- The delivered split d2s_slot is not rebuilt. With the fix, a rebuild would differ only in its supply taps:
+  6 off-ring tap Via2 dropped, 2 others placed on the rings.
+- Merged as 1eba8e35.
