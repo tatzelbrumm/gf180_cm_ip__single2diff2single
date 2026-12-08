@@ -6,7 +6,9 @@
 * Devices and sizes as in s2d_mpdda.spice / s2d_pd.spice (same names); nets renamed: voutp = vfbp = outp,
 * voutn = vfbn = outn. en_3v3_b: port kept, NOT USED (fail-safe enable makes en_b on the ring, as before).
 * Includes: s2d_units.spice s2d_pd.spice
-.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn
+* vref: feed-through port, no device (layout-forced, task R: the 75 um strip s2d_slot carries vref from the pad
+* edge to the slot side; docs/migration/l2-input-pad/BACKANNOTATION.md)
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref
 * --- CMFB units (same polarity), sinks, cascodes, loads, CMFB diode (s2d_mpdda)
 XM1 xc yc outp vcm vdd vss vbp unit_r2
 XM2 xc yc outn vcm vdd vss vbp unit_r2

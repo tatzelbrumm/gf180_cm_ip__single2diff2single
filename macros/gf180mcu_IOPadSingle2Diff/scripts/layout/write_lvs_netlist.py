@@ -87,7 +87,7 @@ def inst(name, cell, conn, blocks):
 
 PAD_PART = ("gf180_cm_io__asig_in", "rtie_pair", "pmos_unit_array4_g53", "deg_r4_ab")
 PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"
-SLOT_PART_PORTS = "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"
+SLOT_PART_PORTS = "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref"  # vref: feed-through (task R strip)
 SINKS = ("nsink_s2d_el", "nsink_s2d_pad", "nsink_s2d_narrow")
 
 

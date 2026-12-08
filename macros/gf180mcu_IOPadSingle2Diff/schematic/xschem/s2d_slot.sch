@@ -15,6 +15,8 @@ C {devices/ipin.sym} 60 -460 0 0 {name=p_x lab=x}
 C {devices/ipin.sym} 60 -440 0 0 {name=p_y lab=y}
 C {devices/opin.sym} 3800 -820 0 0 {name=p9 lab=outp}
 C {devices/opin.sym} 3800 -800 0 0 {name=p11 lab=outn}
+C {devices/iopin.sym} 60 -1100 0 1 {name=p_vref lab=vref}
+T {vref: feed-through only, no device (layout-forced, task R: the 75 um strip carries vref from the pad edge to the slot side; BACKANNOTATION.md)} 90 -1108 0 0 0.2 0.2 {}
 N 2820 -800 2860 -800 {lab=outn}
 N 1540 -1160 1840 -1160 {lab=vbp}
 N 2300 -600 2480 -600 {lab=vbnc}

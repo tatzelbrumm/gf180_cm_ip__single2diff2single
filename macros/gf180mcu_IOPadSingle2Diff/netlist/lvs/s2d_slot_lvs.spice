@@ -62,7 +62,7 @@ XM0 vcmfb vbnc xc vss nfet_06v0 L=2u W=10u nf=1 m=1
 XM1 vdd vbnc yc vss nfet_06v0 L=2u W=10u nf=1 m=1
 XM2 voutn vbnc y vss nfet_06v0 L=2u W=10u nf=1 m=1
 XM3 voutp vbnc x vss nfet_06v0 L=2u W=10u nf=1 m=1
-XM4 vss vbnc vss vss nfet_06v0 L=2u W=20u nf=4 m=1
+XM4 vss vbnc vss vss nfet_06v0 L=2u W=4u nf=4 m=1
 .ends
 
 * --- nmirror_tree_s2d_pad: macros/nmos_primitives/netlist/schematic/nmirror_tree_s2d_pad_magic.spice
@@ -74,7 +74,7 @@ XM3 vss ni vss vss nfet_06v0 L=6u W=12u nf=8 m=1
 .ends
 
 * --- nsw_s2d_pad: macros/nmos_primitives/netlist/schematic/nsw_s2d_pad_magic.spice
-.subckt nsw_s2d_pad iref ni voutp vcm voutn vbnc en_3v3 en_3v3_b vss
+.subckt nsw_s2d_pad iref ni vss voutp vcm voutn vbnc en_3v3 en_3v3_b
 XM0 iref en_3v3 ni vss nfet_06v0 L=1u W=2u nf=1 m=1
 XM1 ni en_3v3_b vss vss nfet_06v0 L=1u W=1u nf=1 m=1
 XM2 vbnc vbnc vss vss nfet_06v0 L=15u W=1u nf=1 m=1
@@ -83,7 +83,7 @@ XM4 vcm en_3v3_b voutp vss nfet_06v0 L=1u W=1u nf=1 m=1
 .ends
 
 * --- nen_s2d_pad: macros/nmos_primitives/netlist/schematic/nen_s2d_pad_magic.spice
-.subckt nen_s2d_pad en_b en_3v3 kpm vss
+.subckt nen_s2d_pad vss en_b en_3v3 kpm
 XM0 en_3v3 en_b kpm vss nfet_06v0 L=25u W=1u nf=1 m=1
 XM1 en_b en_3v3 vss vss nfet_06v0 L=1u W=2u nf=1 m=1
 XM2 kpm en_b vss vss nfet_06v0 L=25u W=1u nf=1 m=1
@@ -131,15 +131,15 @@ XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
 XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
 .ends
 
-.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref
 Xa2 outp yc a2_u0_sa vcm xc a2_u0_sb vcm xc a2_u1_sb outn yc a2_u1_sa vdd vbp pmos_unit_array2_g50
 Xra2 a2_u0_sa a2_u0_sb a2_u1_sa a2_u1_sb vss deg_r2_ab
 Xsink x y vbn xc yc vss nsink_s2d_pad
 Xcapl outp outn vss capl_pair
 Xncasc outp outn vss vbnc x y vdd vcmfb xc yc ncasc_s2d_pad
 Xtree ni vss vbp vbpc nmirror_tree_s2d_pad
-Xnsw iref ni outp vcm outn vbnc en_3v3 en_b vss nsw_s2d_pad
-Xnen en_b en_3v3 kpm vss nen_s2d_pad
+Xnsw iref ni vss outp vcm outn vbnc en_3v3 en_b nsw_s2d_pad
+Xnen vss en_b en_3v3 kpm nen_s2d_pad
 Xloads vcmfb dd lp ln vdd pmos_s2d_loads
 Xlcas outp lp vcmfb dd outn ln vbpc vdd pmos_s2d_load_cascodes
 Xtails vbn vbnc vbp vdd pmos_s2d_bias_tails

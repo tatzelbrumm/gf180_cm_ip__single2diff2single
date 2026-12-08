@@ -21,9 +21,11 @@ LVS reference `macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle
 | 10 | `en_3v3_b` | port, not used | pin at the core edge, connected to nothing | none | none | gf180mcu_IOPadSingle2Diff.sch |
 | 11 | Pad `ana` | internal | internal (no label); the `s2d_pad_in` stand-alone cell has it as a pin | none | none | s2d_pad_in.sch |
 | 12 | Pad cell, tap ring (2026-12-02) | gutted pad `gf180_cm_io__asig_in_w4_4` | `gf180_cm_io__asig_in_wr4_4`: the VSS tap ring of 3LM_METAL_RAIL moved to the cell edges (x -40 / 115), its inner sides at x 0 / 75 removed (owner's rule of 03:20; `make_pad_lohi.py`) | substrate tie of the pad part and the strips by the outer ring only; rails and devices unchanged (pad LVS match, rails one net each) | none (layout of the pad cell, no device) | none |
+| 13 | `vref` through `s2d_slot` (task R, 2026-12-08) | `vref` runs from the pad part to the slot beside `s2d_slot` | the strip `s2d_slot` (195 x 75 um at slot x 0 in the input band, `build_strip.py`) fills the band between the pad and the slot, so `vref` crosses it on Metal2 as a feed-through: pin at the west edge (y 45.0, from the pad) and at the east edge (y 42.0, to the slot), no device on it | wiring R and C of about 200 um of Metal2 on `vref` (a reference input, low impedance) [I] | DONE here: new port `vref` on `s2d_slot` (last in the port list), `s2d_sys` connects it; slot_16's `XS2D` must connect it to `s16_an_0_vref` (l2-slot) | s2d_slot.sch / .sym (pin `vref`, no device), s2d_sys.sch |
+| 14 | ncasc end dummies (l1-nmos-arrays `e171c992`) | not in the source (dummies) | the narrow end dummies of `ncasc_s2d_pad`: W 4 L 2 nf 4 (was W 20), gate `vbnc`, the rest on vss | less gate capacitance on `vbnc` [I] | none | none |
 
-The layout-forced changes for the sheets are items 1, 2, 5, 6, 7 and 8. Item 8 is already in g2-input-pad's v4.1.
-Items 3, 4, 9, 10, 11 and 12 need no change in a sheet.
+The layout-forced changes for the sheets are items 1, 2, 5, 6, 7, 8 and 13 (13 done in the sheets on `claude/l2-input-pad`). Item 8 is already in g2-input-pad's v4.1.
+Items 3, 4, 9, 10, 11, 12 and 14 need no change in a sheet.
 
 Not changed: every W, L and device count of the source netlist (the LVS reference instantiates the primitives' own
 netlists; their totals per device equal the source's).
