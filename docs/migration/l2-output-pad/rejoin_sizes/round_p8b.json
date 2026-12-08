@@ -1,0 +1,34 @@
+{
+  "_case": "round + P8b: as round, with l1-pmos-arrays' P8b (second contact row on the tail rings' left and right sides only; pending the owner's OK, put to the coordinator 8 Dec 17:17)",
+  "_sources": {
+    "d2s_units4": "l1-pmos-arrays P8b [I]: +1.00 um across the strip, +0 along it: 36.72 x 124.08; LU.7 4.0 %",
+    "d2s_ptails2": "l1-pmos-arrays P5 [V]: 23.84 x 23.27 -> 21.72 x 22.52",
+    "pmos_d2s_bias_tails": "l1-pmos-arrays P5: same generator call as pmos_s2d_bias_tails, 26.48 x 22.52 -> 22.72 x 22.52 (l1-pmos-arrays, 8 Dec 17:17; ad57c961)",
+    "ncasc_d2s_pad": "l1-nmos-arrays proposal 1 (narrow end dummies) on its accepted ncasc_d2s_pad: 44.84 x 15.12 -> 39.34 x 15.12; same devices and ports as d2s_ncasc2 (CX x->l1, CY y->b, W 30 L 3, gate vbnc), offered 8 Dec 17:16; replaces d2s_ncasc2 (30.98 x 29.46)",
+    "std_inv_2_pair": "l1-logic-macros P4: the two std_inv_2 abutted, 7.58 x 4.78 (b7d405f5)",
+    "deg_r4_ab": "l1-passives P1 only (P2 not in this round): inside the units' channel, no effect on the strip; not modelled"
+  },
+  "_cells": {
+    "Xncasc": "ncasc_d2s_pad"
+  },
+  "d2s_units4": [
+    36.72,
+    124.08
+  ],
+  "d2s_ptails2": [
+    21.72,
+    22.52
+  ],
+  "pmos_d2s_bias_tails": [
+    22.72,
+    22.52
+  ],
+  "ncasc_d2s_pad": [
+    39.34,
+    15.12
+  ],
+  "std_inv_2_pair": [
+    7.58,
+    4.78
+  ]
+}
