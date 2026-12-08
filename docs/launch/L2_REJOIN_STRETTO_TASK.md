@@ -39,7 +39,7 @@ round (owner, 4 Dec: "further simulations don't make sense, as the design change
   - Estimate from today's areas: input about 200 um, output about 280 um, before the stretto.
   - Nothing else of the slot lies inside a pad's band.
   - The pad-to-slot connections cross the slot's west edge inside the band.
-- **Delivery form, pending the owner's confirmation:**
+- **Delivery form, decided by the owner (8 Dec, see "Decisions"): pad cell plus strip cell in the slot.**
   - the pad cell keeps its outline (75 x 350 um) and its position in the frame;
   - the slot part becomes a 75 um-wide strip cell placed at slot x = 0 in the same band, so that the two abut into one
     rectangle.
@@ -54,6 +54,33 @@ round (owner, 4 Dec: "further simulations don't make sense, as the design change
 - The vdd_5v0 path from the slot pins to the pad circuits is re-drawn in this round. Draw it wide enough for the
   input pad's output loads (`TODO.md` item 1: today 41.5 to 89 mV of output common-mode error from IR drop, both in
   `s2d_slot` and on the slot level; target at least 4 times less resistance).
+
+## Decisions, 8 Dec 17:20 UTC
+
+Owner: "For the pad layouts: pad layouts plus strips in the slot. Assume that all other slot content will get moved out
+of the way as necessary. Go."
+
+- **Delivery form:** two cells per pad.
+  - The pad cell keeps its 75 x 350 um outline and its place in the frame. Its content does not change in this round:
+    - output pad: variant A2, not B2;
+    - input pad: no `deg_r6_ab` / 6-unit array inside the pad cell.
+  - The strip cell is 75 um wide, at slot x = 0 in the pad's band, as long as necessary.
+- **Slot:** every other slot block moves out of the two bands as necessary. That covers `s16_ctrl`, `bias_dist_pd`,
+  `pad_ref_rb` and anything a longer strip reaches. The strip length is not limited by today's slot floorplan.
+- **Step 1, l1 changes confirmed** (build by 9 Dec 20:00 with the checks below):
+
+  | Session | Build | Not in this round |
+  | --- | --- | --- |
+  | l1-nmos-arrays | 1 narrow end dummies; 2 `nfold_rb_slot` one island for F. Ringless variants (proposal 4) and neighbour end dummies (proposal 5) when an l2 session asks | 3 gate-line form of the 6 um arrays |
+  | l1-pmos-arrays | P1, P2 (merged gate lines), P5 (tail gap 1.0), P7 (`pmos_rb_tubs` one well), **P8** (`d2s_units4` two-row tail rings, required), P9 (`open=` option) | P3, P4, P6 (they change the schematics) |
+  | l1-passives | P1 (bottom tap strip), P3 (`pnp8` without the outer ring), P5 (any orientation) | P2 (`bg_res` dummies), P4 (`deg_r6_ab`) |
+  | l1-logic-macros | P1: repack `s16_ls5` (assigned to l1-logic-macros; cell names and ports kept; l2-slot places it) | P3 (tapless cells) |
+  | l2-slot | logic-macros P2 (xgates stacked mirrored in `s16_ctrl`) in the stretto | |
+  | l2-output-pad | logic-macros P4 (the two `std_inv_2` in the strip abutted) | |
+
+  The "not in this round" items change the schematic or the pad cell, or are new layouts close to the freeze. They can
+  come back only on the owner's word.
+- `l2s_su_bg` is released (34.42 x 6.92 um, `migration` a5f9c000); l2-slot uses it.
 
 ## Step 1: what the l1 sessions report
 

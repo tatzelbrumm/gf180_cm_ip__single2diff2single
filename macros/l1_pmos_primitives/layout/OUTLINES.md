@@ -396,6 +396,15 @@ Free resistor channel: x 2.92 to 34.5, y 36.39 to 89.39.
 | `cb` | m2 | N | 22.97 | 23.5 |
 | `vdd` | m1 | - | 12.48 | 1.19 |
 
+## `l2s_su_bg`: 34.42 x 6.92 um, 238 um2
+
+| Pin | Layer | Edge | x | y |
+| --- | --- | --- | --- | --- |
+| `ks` | m2 | W | 0.34 | 3.72 |
+| `ms1m` | m2 | E | 34.08 | 2.46 |
+| `en_b` | m2 | N | 1.95 | 6.58 |
+| `vdd` | m1 | - | 17.21 | 1.19 |
+
 ## `pmos_bg_cascodes`: 6.94 x 18.2 um, 126 um2
 
 | Pin | Layer | Edge | x | y |
