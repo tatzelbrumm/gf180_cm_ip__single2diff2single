@@ -2,3 +2,11 @@ macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:plan: blocks end a
 macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:pass 0: 39 nets routed, failed: ['l1', 'iref']
 macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:pass 0 after rip-up: failed: []
 macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:wrote macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz (240.0 x 75.0 um)
+DRC d2s_slot.klayout.lyrdb {'metal1_OFFGRID': 1, 'metal1_ACUTE': 1, 'M1.4': 1, 'M2.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+DRC d2s_slot.antenna.lyrdb {}
+MAGIC DRC d2s_slot 4 drc(fast) drc(full) drc(routing) empty {'MV Diffusion contact width < 0.23um (CO.1 + 2 * CO.6)': 11}
+LVS d2s_slot vs d2s_slot: MISMATCH (macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_struct/d2s_slot.lvs.out)
+LVS slot: Netlists do not match. MISMATCH -> macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_src/d2s_slot.lvs.out
+LU strip | `d2s_slot` | 12.78 (ok) | 9.53 (ok) | 6.5 % (ok) | 5.5 % (ok) |
+NEGATIVE: removed 1 Via2 at the vinp pickup (157.0, 18.25)
+NEGATIVE (must be MISMATCH): LVS d2s_slot vs d2s_slot: MISMATCH (macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_negative/d2s_slot.lvs.out)

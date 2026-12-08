@@ -29,13 +29,15 @@ import lvs_equiv as LE  # noqa: E402
 
 R = LE.R
 SRC = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "source")
-STRUCT = os.environ.get("LVS_STRUCT", os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout"))
+STRUCT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout")
+# LVS_STRUCT_SLOT: another folder for d2s_slot's structural reference only (the task R strip: netlist/layout/strip)
+STRUCT_SLOT = os.environ.get("LVS_STRUCT_SLOT", STRUCT)
 TOPS = {"pad": "gf180mcu_IOPadDiff2Single", "slot": "d2s_slot", "sys": "d2s_sys"}
 NO_DUMMIES = {"d2s_edc"}
 
 
 def dummies(top):
-    t = open(os.path.join(STRUCT, f"{top}_struct.spice")).read()
+    t = open(os.path.join(STRUCT_SLOT if top == "d2s_slot" else STRUCT, f"{top}_struct.spice")).read()
     cells = LE.subckts(t)
     out = []
     for line in cells[top][1]:

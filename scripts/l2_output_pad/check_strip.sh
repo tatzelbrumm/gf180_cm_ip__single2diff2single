@@ -45,8 +45,8 @@ EOF
 python3 scripts/l2_output_pad/lvs_ref_split.py strip > /dev/null
 bash macros/gf180_cm_io/scripts/lvs_magic.sh $G $T $M/netlist/layout/strip/${T}_struct.spice $T $V/lvs_struct | tail -1
 PE=$PWD/$M/verification/split/pad/lvs_struct/gf180mcu_IOPadDiff2Single.ext.spc; SE=$V/lvs_struct/$T.ext.spc
-LVS_STRUCT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_split.py slot $PE $SE $V/lvs_src
-LVS_STRUCT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_split.py sys $PE $SE $V/sys
+LVS_STRUCT_SLOT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_split.py slot $PE $SE $V/lvs_src
+LVS_STRUCT_SLOT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_split.py sys $PE $SE $V/sys
 python3 scripts/l2_slot/lu_check.py $G > $V/lu_check.txt 2>&1
 grep "^| " $V/lu_check.txt | tail -n +3 | sed "s/^/LU strip /"
 # negative test: the Via2 of the vinp pickup removed -> the extraction must not match
