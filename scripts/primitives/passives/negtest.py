@@ -6,7 +6,7 @@ The changed device is the one nearest to the cell's centre:
   - resistors: its RES_MK (110/5) stripe marker is deleted (the stripe extracts as plain Poly2, the resistor is gone);
   - MOS capacitors: its gate is shortened by 2 um in L (c_length changes; Magic recognises the n-well varactor
     without MOS_CAP_MK, so deleting the marker is not a change both tools see);
-  - PNP: its LVS_BJT (118/5) emitter marker is deleted (the device is gone).
+  - PNP: its LVS_BJT (118/5) and DRC_BJT (127/5) markers are deleted (the device is gone; Magic accepts either).
 
   PYTHONPATH=scripts/primitives python3 -m passives.negtest <gds> <cell> <reference spice> <out dir>
 
@@ -52,6 +52,14 @@ def main(gds, cell, ref, out):
         else:
             removed = {"change": f"marker {ld[0]}/{ld[1]} deleted", "box_um": str(sh.bbox().to_dtype(ly.dbu))}
             top.shapes(li).erase(sh)
+            if ld == (118, 5):
+                # Magic takes a PNP from LVS_BJT or DRC_BJT (gf180mcuD-cifin.tech: "and BJTDEF,BJTDRC"): delete the
+                # device's DRC_BJT (127/5) too
+                l2 = ly.find_layer(127, 5)
+                if l2 is not None:
+                    q = min(top.shapes(l2).each(), key=lambda s: s.bbox().center().distance(centre))
+                    top.shapes(l2).erase(q)
+                    removed["change"] += " and its DRC_BJT 127/5"
         break
     neg = os.path.join(out, f"{cell}_neg.gds")
     ly.write(neg)
