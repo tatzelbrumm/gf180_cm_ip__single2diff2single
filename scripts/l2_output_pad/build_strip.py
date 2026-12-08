@@ -253,6 +253,7 @@ class StripBuild(S.SlotBuild):
         for net, yc in EAST_STUB_ONLY:
             self._box("m2", L - 1.6, yc - 0.19, L, yc + 0.19)
             self._label("m2_lbl", net, L - 0.25, yc)
+        self.ncasc_fanout()
         print(f"supply: {len(S.STRIPES)} Metal3 stripes from x {STRIPE_X0}, east spines vdd {SPINE[V]} vss {SPINE[G]},"
               f" ties at {TIES_X}, {nv3} Via3; landings {LANDING}; tracks {[(n, y) for n, y, _ in TRACKS]}")
 
@@ -276,6 +277,25 @@ class StripBuild(S.SlotBuild):
         top.shapes(self.ly.layer(0, 0)).clear()
         top.shapes(self.ly.layer(0, 0)).insert(db.Box(0, 0, um(L), um(WIDTH)))
         B.write_gds(self.ly, path)
+
+    def ncasc_fanout(self):
+        """ncasc_d2s_pad brings vss, l1, b, vbnc out as four Metal2 buses at 0.66 um pitch; the router cannot reach the
+        inner two (l1, b) end-on between their neighbours. At the cell's west end, l1 and b are extended west by
+        different lengths (Metal2, their own width), so each extension's end is open from below; the extensions are
+        terminals of their nets."""
+        inst = next(p for p in PLACE if p[0] == "Xncasc")
+        if inst[4] != 0:
+            print("ncasc fan-out: skipped (cell turned)")
+            return
+        pins = json.load(open(os.path.join(B.R, "macros/nmos_primitives/layout/ncasc_d2s_pad.json")))["pins"]
+        x0, y0 = inst[2], inst[3]
+        for net, ext in (("l1", 1.2), ("b", 2.4)):
+            p = next(q for q in pins if q["net"] == net and q["side"] == "W")
+            yc, hw = y0 + p["y"], p["width"] / 2
+            box = db.Box(um(x0 - ext), um(yc - hw), um(x0 + p["x"] + 0.3), um(yc + hw))
+            self.top.shapes(self.lix["m2"]).insert(box)
+            self.add_term(net, "m2", db.Region(box))
+        print("ncasc fan-out: l1 / b extended west by 1.2 / 2.4 um")
 
     def ports(self):
         """West: the seven pad-cell nets (Metal2 stubs, as before). East: drawn in prewire()."""
