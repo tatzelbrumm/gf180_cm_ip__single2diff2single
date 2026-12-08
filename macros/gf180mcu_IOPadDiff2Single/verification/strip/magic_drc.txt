@@ -1,0 +1,2 @@
+1	Metal1 spacing < 0.23um (M1.2a)
+11	MV Diffusion contact width < 0.23um (CO.1 + 2 * CO.6)
