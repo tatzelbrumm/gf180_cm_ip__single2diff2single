@@ -18,9 +18,11 @@ happens per changed cell after confirmation.
 - The sink cells have P+ tap strips (LU.3 / LU.7).
 - Not used by any block: `nmirror_tree_slot`. `nsink_s2d_narrow` appears only as an alternative in the input pad's
   LVS netlist script.
-- Retired: `nmirror_rb_slot`, replaced by `nmirror_tree_rb`, which was accepted at 6a567e6a. `s16_core` on
-  `migration` still places `nmirror_rb_slot`, in `s16_core_route.json`; l2-slot should take `nmirror_tree_rb` and
-  SF there.
+- Retired: `nmirror_rb_slot`, replaced by `nmirror_tree_rb`, which was accepted at 6a567e6a. Correction (l2-slot,
+  via the coordinator, 8 Dec): the delivered `slot_16` does not contain it. It uses `nmirror_tree_rb` (in
+  `bias_tree_rb`) and `nmirror_bd_slot` (in `vcm_rb`), and the source follower is l2-slot's single primitive
+  `l2s_n_w2l6nf2` (in `vref_s2d_rb`). `s16_core` / `s16_core_route.json`, where I had found it, is the retired
+  phase-2 assembly.
 
 ## Proposals, in order of preference
 
