@@ -341,7 +341,7 @@ def device_row(devices, gate="vpc", bulk="vdd", l=1.0, gap=1.20, cell_name="pmos
 
 
 def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94, cell_name="pmos_tail_row",
-             dummy_names=("TD0", "TD1")):
+             dummy_names=("TD0", "TD1"), open_=()):
     """A row of PMOS current sources drawn exactly like the tails of the unit array (pmos_arrays.unit_array):
     horizontal gates, nf fingers stacked in y, one continuous poly bar per finger across the row (= gate net),
     the source strips as Metal1 buses to the n+ ring (= source net = bulk), a narrow dummy at both ends.
@@ -352,6 +352,10 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     Put diodes first (leftmost): their jumper below the ring crosses no other drain line.
     dummy_names: names of the left / right end dummies (nf fingers of w_dum each, drain = source = src): the sheet's
     dummies where it has them (2026-12-03 repartition: MDPBN as two halves, MDT0 / MDT1).
+    open_: ("E",) or ("W",) (task R P2, owner 8 Dec): on that side no gate head, no gate line and no ring side (the
+    end dummy stays); the gate bars, n-well, source buses and the ring's bottom / top run to the outline, 0.60 um past
+    the end dummy, so that a neighbour with the opposite side open (same gate net, same row height) continues them.
+    Open W moves the gate pin to the east gate line.
     """
     ly = new_layout()
     top = ly.create_cell(cell_name)
@@ -365,19 +369,28 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     for name, wf, dn in positions_:
         xs.append(round(x, 3))
         x = round(x + wf + gap, 3)
+    open_ = tuple(open_ or ())
+    assert len(open_) <= 1 and set(open_) <= {"W", "E"}, open_
+    has_w, has_e = "W" not in open_, "E" not in open_
     xdl = round(-gap - w_dum, 3)
     xdr = round(xs[-1] + positions_[-1][1] + gap, 3)
     xdr2 = round(xdr + w_dum, 3)
-    bar1, bar2 = round(xdl - 0.59, 3), round(xdr2 + 0.59, 3)
-    rx1, rx2 = round(bar1 - 0.40, 3), round(bar2 + 0.40, 3)
+    edge_w, edge_e = round(xdl - 0.60, 3), round(xdr2 + 0.60, 3)      # outline on an open side
+    bar1 = round(xdl - 0.59, 3) if has_w else edge_w
+    bar2 = round(xdr2 + 0.59, 3) if has_e else edge_e
+    rx1 = round(bar1 - 0.40, 3) if has_w else edge_w
+    rx2 = round(bar2 + 0.40, 3) if has_e else edge_e
     fs = [fingers(g, xs[k], cy, wf, l, nf, "p", "h", implant=False) for k, (_, wf, _) in enumerate(positions_)]
     dl = fingers(g, xdl, cy, w_dum, l, nf, "p", "h", implant=False)
     dr = fingers(g, xdr, cy, w_dum, l, nf, "p", "h", implant=False)
     f0 = fs[0]
-    vg = (round(xdl - 0.41, 3), round(xdr2 + 0.41, 3))
+    vg = (round(xdl - 0.41, 3) if has_w else None, round(xdr2 + 0.41, 3) if has_e else None)
+    vgp = vg[0] if has_w else vg[1]                                    # the gate pin's line
     for (ga, gb) in f0["gates"]:
         g.box("poly", bar1, ga, bar2, gb)
-        for (h1, h2) in ((xdl - 0.61, xdl - 0.21), (xdr2 + 0.21, xdr2 + 0.61)):
+        for (h1, h2), present in (((xdl - 0.61, xdl - 0.21), has_w), ((xdr2 + 0.21, xdr2 + 0.61), has_e)):
+            if not present:
+                continue
             g.box("m1", h1, ga + 0.22, h2, gb - 0.22)
             cx = snap((h1 + h2) / 2 - R["co"] / 2)
             for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
@@ -412,9 +425,10 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
                 g.box("m2", xm - 0.19, min(c, cs) - 0.19, xm + 0.19, max(c, cs) + 0.19)
     # gate lines over the heads, from below the ring to the top edge
     for xv in vg:
-        g.box("m2", xv - 0.19, ybot, xv + 0.19, ytop)
+        if xv is not None:
+            g.box("m2", xv - 0.19, ybot, xv + 0.19, ytop)
     g.box("pplus", rx1 + 0.20, ry1 + 0.20, rx2 - 0.20, ry2 - 0.20)
-    ring = tap_ring(g, rx1, ry1, rx2, ry2, "p")
+    ring = tap_ring(g, rx1, ry1, rx2, ry2, "p", open_={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_})
     pins, devs, seen = [], [], {}
 
     def pin(lay, name, xx, yy):
@@ -430,7 +444,7 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
         dn = lst[0][0]
         xsl = [xl for _, xl in lst]
         if dn == gate:
-            xsl.append(vg[0])
+            xsl.append(vgp)
         if len(xsl) > 1:
             for xl in xsl:
                 g.box("m2", xl - 0.19, yj - 0.19, xl + 0.19, ybot + 0.1)
@@ -441,7 +455,7 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
         devs.append((f"{name}_{len(devs)}", dn, gate, src, src, wf * nf, l, nf))
     for i in range(2):
         devs.append((dummy_names[i], src, gate, src, src, w_dum * nf, l, nf))
-    pin("m2", gate, vg[0], ytop - 0.2)
+    pin("m2", gate, vgp, ytop - 0.2)
     pin("m1", src, (ring[0] + ring[2]) / 2, ring[3] - rw / 2)
     g.box("dualgate", ring[0] - ne - 0.5, yj - 0.69, ring[2] + ne + 0.5, ytop + 0.5)
     ports = list(dict.fromkeys(p["name"] for p in pins))
@@ -449,6 +463,7 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     # the outline always reaches the diode jumper level, so that tail rows with and without a diode have the same
     # height and their gate bars at the same y (pmos_tree_mirror next to pmos_vcm_tail)
     info = dict(cell=cell_name, kind="tail_row", positions=positions_, l=l, nf=nf,
+                outline_fix={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_},
                 outline_min=[round(ring[0], 3), round(yj - 0.19, 3), round(ring[2], 3), round(ring[3], 3)],
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,

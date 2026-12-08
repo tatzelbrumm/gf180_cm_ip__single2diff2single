@@ -1,6 +1,6 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 02:00
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:28
 
 .SUBCKT pmos_vcm_tail bt vbp vdd
-M$1 vbp bt vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$5 vdd bt vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=29.88U PD=29.88U
+M$1 vdd bt vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=29.88U PD=29.88U
+M$5 vbp bt vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
 .ENDS pmos_vcm_tail
