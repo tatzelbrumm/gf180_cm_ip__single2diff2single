@@ -23042,7 +23042,7 @@ Notifications are queued for this session (more may arrive before you read them)
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; grep -c -i "gmail\|hardware.software" $F; grep -c -i "redacted" $F; grep -o -i "\[model[^]]*redacted\]" $F | sort | uniq -c
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; grep -c -i "gmail\|[address fragment redacted]" $F; grep -c -i "redacted" $F; grep -o -i "\[model[^]]*redacted\]" $F | sort | uniq -c
 ```
 
 </details>
@@ -23052,7 +23052,7 @@ cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-outpu
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -n -o -i ".\{0,60\}\(gmail\|hardware.software\).\{0,30\}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
+cd /home/user/sudel && grep -n -o -i ".\{0,60\}\(gmail\|[address fragment redacted]\).\{0,30\}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
 ```
 
 </details>
