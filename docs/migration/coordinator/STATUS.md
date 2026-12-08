@@ -565,7 +565,7 @@ content will get moved out of the way as necessary. Go." Task R is running.
   - l2-slot: stretto on the reference blocks, compact, no aspect-ratio constraint;
   - l2-input-pad: input strip, L 195 um.
 
-**8 Dec 18:40 UTC: reference stretto finished on `claude/l2-slot` (head b2e5a00f). The coordinator has not yet
+**8 Dec 18:40 UTC: reference stretto finished on `claude/l2-slot` (head c25a6bc1). The coordinator has not yet
 rerun the later passes or merged them.**
 
 | Block | Delivered (um2) | Now (um2) | Change |
