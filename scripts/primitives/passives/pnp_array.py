@@ -130,7 +130,8 @@ def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", r
             c.box(Ly.METAL1, a, b, e, f)
         ox1, oy1, ox2, oy2 = outer[0] - 0.5, outer[1] - 0.5, outer[2] + 0.5, outer[3] + 0.5
     else:
-        ox1, oy1, ox2, oy2 = ax1, ay1, ax2, ay2
+        # no outer ring: boundary 0.2 beyond the PPlus of the cells (PP.2 with a neighbour's 0.2)
+        ox1, oy1, ox2, oy2 = ax1 - 0.2, ay1 - 0.2, ax2 + 0.2, ay2 + 0.2
     c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)
     # pins
     xt = centers[(1, 2)][0]
@@ -138,7 +139,11 @@ def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", r
     c.label(Ly.METAL2_LABEL, e2, xt, oy2 - 0.2)
     c.box(Ly.METAL2, ea_x[0], oy1, ea_x[1], yq + h)
     c.label(Ly.METAL2_LABEL, e1, (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2)
-    lx, lyy = snap(ax1 - gap - 0.3), snap((ay1 + ay2) / 2)
+    if ring:
+        lx, lyy = snap(ax1 - gap - 0.3), snap((ay1 + ay2) / 2)
+    else:
+        # no outer ring: the label goes on the collector grid (left edge of the array, middle)
+        lx, lyy = snap(um(col_box[0]) + 0.2), snap((ay1 + ay2) / 2)
     c.label(Ly.METAL1_LABEL, sub, lx, lyy)
     pins = {e2: ("Metal2", xt, oy2 - 0.2), e1: ("Metal2", (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2), sub: ("Metal1", lx, lyy)}
     # origin at the lower-left corner

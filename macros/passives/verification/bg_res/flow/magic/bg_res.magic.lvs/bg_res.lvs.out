@@ -31,12 +31,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: bg_res                          |Circuit 2: bg_res                          
 -------------------------------------------|-------------------------------------------
+vssr                                       |vssr                                       
+eb                                         |eb                                         
 vpc                                        |vpc                                        
 vpg                                        |vpg                                        
 ea                                         |ea                                         
 e2                                         |e2                                         
-vssr                                       |vssr                                       
-eb                                         |eb                                         
 sub                                        |sub                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
