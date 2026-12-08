@@ -1456,3 +1456,15 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - 632.1 -> 321.3 um2 per instance (-49 %), eight instances. Cell name, ports and the glue cells inside are unchanged.
   s16_ctrl still carries the old outline; l2-slot re-places it.
 - Merged as 6f7a8d4a.
+
+## l1-passives 4423668d: pnp8 negative test, docs (accepted 8 Dec 17:40 UTC)
+
+- Rerun from a clean detached worktree: `run_all.sh deg_r4_ab rtie_pair capl_pair pnp8 bg_res capb_cb capb_vcm
+  capb_vref`, exit 0. All eight cells clean in both flows.
+- Negative tests: 8/8 PASS.
+  - pnp8: both markers of the centre PNP deleted; netgen and KLayout both mismatch.
+  - In several cells only KLayout catches the defect while netgen still matches: the capacitor cells (gate L
+    shortened) and the resistor cells (marker deleted). The script counts that as a pass. One tool catching it is
+    accepted for this round.
+- No cell changed after 1387a28a.
+- Merged as 3aea2bca.
