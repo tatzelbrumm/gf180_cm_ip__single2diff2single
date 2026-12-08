@@ -1,4 +1,4 @@
-* s16_ctrl: block reference from its sheet (macros/s16_ctrl/netlist/source/s16_ctrl.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+* s16_ctrl: block reference from its sheet (macros/s16_ctrl/netlist/source/s16_ctrl.spice at 60233b57), written by scripts/l2_slot/p3block.py
 * 0 V joins as one net: {'bg5': 'en5', 'bg5_b': 'en5_b'}
 .subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs
 XI3 vdd3 vss d3 d3_b std_inv_2

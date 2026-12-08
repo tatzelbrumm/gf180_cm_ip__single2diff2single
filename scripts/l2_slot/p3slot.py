@@ -70,7 +70,7 @@ STUB = 2.1          # slot-side Metal2 stub x L .. L + 2.1 over each signal pin 
 # (instance, cell, x, y, orient): lower left of the outline after orient, slot frame; on the 0.7 um grid
 PLACE = [
     ("XC", "s16_ctrl", 16.8, 16.8, "MY"),           # R1, below the output band; MY: the pad nets on its east edge
-    ("XPD", "l2s_pd", 177.8, 63.0, None),           # XPDV / XPDR next to s16_ctrl's vcm / vref
+    ("XPD", "l2s_pd", 142.1, 63.0, None),           # XPDV / XPDR next to s16_ctrl's vcm / vref (its east edge, 138.6)
     ("XBG", "bg_core_pd", 252.7, 21.0, "MX"),       # unchanged: ports facing up, into the output corridor
     ("XOA", "oa_core_pd", 104.3, 168.0, "MY"),      # R3; MY: its mirror PM at its east end (P1 joint with A)
     ("XD", "bias_dist_pd", 171.5, 195.3, None),     # R3, east of oa_core_pd, rows aligned; ports bottom

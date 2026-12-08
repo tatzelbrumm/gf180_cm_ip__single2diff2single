@@ -77,10 +77,10 @@ Subcircuit pins:
 Circuit 1: bg_core_pd                      |Circuit 2: bg_core_pd                      
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
-en_b                                       |en_b                                       
 vpc                                        |vpc                                        
-vdd                                        |vdd                                        
 vpg                                        |vpg                                        
+vdd                                        |vdd                                        
+en_b                                       |en_b                                       
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

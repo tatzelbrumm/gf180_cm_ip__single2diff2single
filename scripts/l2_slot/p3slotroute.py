@@ -78,10 +78,11 @@ SUPPLY_PORT = {"vdd": "vdd_5v0", "vss": "vss_5v0", "vdd5": "vdd_5v0", "vdd3": "v
 # others drop vertically to their trunk as before. TAP_ROUTE: ("v", net) = vertical Metal4 drop to the net's trunk,
 # ("h", net) = horizontal Metal4 strap at the tap's centre line to the net's spine
 TAPS = {
-    # R1 straps (y 81.4 .. 82.4 vss, 83.5 .. 84.5 vdd): s16_ctrl (MY, supply ports on its west edge), l2s_pd, bg_core_pd
-    ("XC", "vss"): (9.1, 81.2), ("XC", "vdd5"): (11.2, 83.3), ("XC", "vdd3"): (9.1, 18.2),
-    ("XPD", "vss"): (183.4, 81.2),
-    ("XBG", "vss"): (296.1, 81.2), ("XBG", "vdd"): (316.4, 83.3),
+    # R1 straps (y 82.1 .. 83.1 vss, 84.2 .. 85.2 vdd), above bg_core_pd (top 81.04): s16_ctrl (MY, supply ports on
+    # its west edge), l2s_pd, bg_core_pd
+    ("XC", "vss"): (9.1, 81.9), ("XC", "vdd5"): (11.2, 84.0), ("XC", "vdd3"): (9.1, 18.2),
+    ("XPD", "vss"): (146.3, 81.9),
+    ("XBG", "vss"): (296.1, 81.9), ("XBG", "vdd"): (316.4, 84.0),
     # R3: oa_core_pd's taps on the straps above the oa + dist row (y 251.5 .. 252.5 vss, 253.6 .. 254.6 vdd);
     # bias_dist_pd's below it (y 185.7 .. 186.7 vss, 187.8 .. 188.8 vdd)
     ("XOA", "vss"): (131.6, 251.3), ("XOA", "vdd"): (142.1, 253.4),

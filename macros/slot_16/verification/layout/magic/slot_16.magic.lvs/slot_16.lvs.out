@@ -223,12 +223,12 @@ Cell slot_16 (1) disconnected node: s16_an_1_vabn
 Subcircuit summary:
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 -------------------------------------------|-------------------------------------------
+pfet_05v0 (100->52)                        |pfet_05v0 (100->52)                        
+nfet_05v0 (100->52)                        |nfet_05v0 (100->52)                        
 pfet_06v0 (203->45)                        |pfet_06v0 (53->45)                         
 nfet_03v3 (90->45)                         |nfet_03v3 (90->45)                         
 pfet_03v3 (90->45)                         |pfet_03v3 (90->45)                         
-pfet_05v0 (100->52)                        |pfet_05v0 (100->52)                        
 nfet_06v0 (99->44)                         |nfet_06v0 (45->44)                         
-nfet_05v0 (100->52)                        |nfet_05v0 (100->52)                        
 ppolyf_u_1k_6p0 (115->10)                  |ppolyf_u_1k_6p0 (115->10)                  
 pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
 cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
@@ -269,11 +269,11 @@ dig_in[6]                                  |dig_in[6]
 dig_in[1]                                  |dig_in[1]                                  
 dig_in[5]                                  |dig_in[5]                                  
 vss_5v0                                    |vss_5v0                                    
+s16_an_0_vcm                               |s16_an_0_vcm                               
+s16_an_0_vref                              |s16_an_0_vref                              
 vdd_5v0                                    |vdd_5v0                                    
-(no pin, node is s16_ctrl_0.outp)          |s16_an_0_outp                              
-(no pin, node is s16_ctrl_0.outn)          |s16_an_0_outn                              
-(no pin, node is s16_ctrl_0.vcm_pad)       |s16_an_0_vcm                               
-(no pin, node is s16_ctrl_0.vref_pad)      |s16_an_0_vref                              
+s16_an_0_outp                              |s16_an_0_outp                              
+s16_an_0_outn                              |s16_an_0_outn                              
 (no matching pin)                          |s16_an_0_vbp                               
 (no matching pin)                          |s16_an_0_x                                 
 (no matching pin)                          |s16_an_0_y                                 

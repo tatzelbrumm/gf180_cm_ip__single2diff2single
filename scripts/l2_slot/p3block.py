@@ -274,26 +274,31 @@ block("s16_mode", _CTRL, "s16_ctrl/s16_mode", round(_G + 25.2 + _G, 2), round(_M
 # s16_ls5 is placed as built: no keepers (owner, 3 Dec 11:35). Ports (slot floorplan, p3slot.py): the pad nets
 # on the west edge (the pads' pins and s2d_slot), everything else on the east edge (pad_ref_rb, the cores, the
 # harness pins and the bus resistors).
-_CCH = 14.0                      # channel height (20 tracks)
-_cyb = 0.5                       # bottom row (MX): stub ends at 0.5 + 23.3 - 0.35 = 23.45 = 0.35 + 0.7 * 33
-_cy0 = _cyb + 23.3               # channel bottom
-_cy1 = round(_cy0 + _CCH, 2)     # top row y = 37.8 = 0.7 * 54
-_CP = 29.4                       # shifter pitch (27.13 + 2.27, a multiple of 0.7)
+# Task R (8 Dec): s16_ls5 repacked by l1-logic-macros to 18.9 x 17.0 (abutment-tested r0|r0, r0|MY, MX top to top):
+# the shifters abut at an 18.9 um pitch (27 grid steps); the bottom row is 21.0 high so that the en_3v3 drivers fit
+# under the two-high xgate columns and vss reaches the cluster from below; width 157.5 -> 121.8, height 62.1 -> 57.98.
+_LSW, _LSH = 18.9, 17.0          # s16_ls5 outline
+_CCH = 15.4                      # channel height (22 tracks)
+_cy0 = 21.0                      # channel bottom (30 grid steps)
+_cyb = round(_cy0 - _LSH, 2)     # bottom row shifters (MX): stub ends at 21.0 - 0.35 = 20.65 = 0.35 + 0.7 * 29
+_cy1 = round(_cy0 + _CCH, 2)     # top row y = 36.4 = 0.7 * 52
+_CP = _LSW                       # shifter pitch: abutted
 _cplace = []
 for _k, _n in enumerate(("XLLD", "XLLX", "XLSB", "XLBD")):
     _cplace.append((_n, "s16_ls5", round(_G + _k * _CP, 2), _cy1, None, None))
-_CW = 157.5                      # 225 grid steps
+_XS = 44.1                       # bottom row shifters from here: 6.44 um of room east of the cluster (was 2.24)
+_CW = round(_XS + 4 * _LSW + _G, 2)   # 121.8 = 174 grid steps
 _cplace.append(("XM", "s16_mode", round(_CW - _G - 29.4, 2), _cy1, None, None))
 _cxc = (_G, 12.04, 21.98, 31.92)  # cluster columns (5.74 wide, 4.2 apart)
 _cyt = round(_cy0 - 0.3 - 0.505 - 3.88, 2)   # top xgate of a column (its Metal2 bars 0.3 below the channel edge)
 for _col, _names in enumerate((("XT1", "XT2", "XT3"), ("XT4", "XT5", "XT6"), ("XT7", "XT8"), ("XT9", "XT10"))):
     for _r, _n in enumerate(_names):
         _cplace.append((_n, "xgate", _cxc[_col], round(_cyt - _r * (3.88 + 2.1), 2), None, None))
-_cplace += [("XH1", "hv_inv_1", 21.98, 1.0, None, None), ("XH2", "hv_inv_1", 31.92, 1.0, None, None)]
+_cplace += [("XH1", "hv_inv_1", 21.98, 0.5, None, None), ("XH2", "hv_inv_1", 31.92, 0.5, None, None)]
 for _k, _n in enumerate(("XLRC", "XLE", "XLO", "XLS")):
-    _cplace.append((_n, "s16_ls5", round(39.9 + _k * _CP, 2), _cyb, "MX", None))
-assert 39.9 + 3 * _CP + 27.13 <= _CW - _G
-_CH_ = round(_cy1 + 23.3 + 1.0, 2)
+    _cplace.append((_n, "s16_ls5", round(_XS + _k * _CP, 2), _cyb, "MX", None))
+assert _XS + 3 * _CP + _LSW <= _CW - _G + 1e-9
+_CH_ = round(_cy1 + max(_LSH, _MY0 + 4 * 3.92 + 1.4) + 1.0, 2)      # the top row: shifters 17.0, s16_mode 20.58
 block("s16_ctrl", _CTRL, "s16_ctrl", _CW, _CH_, _cplace, dict(
     {n: ("left", 2.0, round(_CH_ - 2.0, 2)) for n in
      ("outp", "outn", "vinp", "vinn", "vcm_pad", "vref_pad", "en_3v3", "en_3v3_b")},

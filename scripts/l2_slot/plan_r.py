@@ -53,10 +53,10 @@ def nvia(w, h):
 # meets pmos_vcm_tail's row (P2; with today's cells all four sit on the channel). Row: 2.1 + 49.16 + 2.1 + 40.3 + 2.1 +
 # 80.98 + 2.1 + 79.18 + 2.1 = 260.12 wide; 1.0 + 8.4 (channel) + 46.27 + 1.0 = 56.67 high (built and checked).
 BLOCKS = [
-    ("XC", "s16_ctrl", 16.8, 16.8, 157.5, 62.1, "MY", "moved (was 8.4, 150.5)",
+    ("XC", "s16_ctrl", 16.8, 16.8, 121.8, 57.98, "MY", "moved (was 8.4, 150.5)",
      "east (MY): the pad nets; west: the others (the harness bundle comes along the bottom)"),
-    ("XPD", "l2s_pd", 177.8, 63.0, 7.24, 7.53, "R0", "moved (was 128.8, 140)", "east of s16_ctrl's vcm / vref"),
-    ("XBG", "bg_core_pd", 252.7, 21.0, 116.2, 59.7, "MX", "unchanged", "north (as today)"),
+    ("XPD", "l2s_pd", 142.1, 63.0, 7.24, 7.53, "R0", "moved (was 128.8, 140)", "east of s16_ctrl's vcm / vref"),
+    ("XBG", "bg_core_pd", 252.7, 21.0, 116.2, 60.04, "MX", "unchanged", "north (as today)"),
     ("XOA", "oa_core_pd", 104.3, 168.0, 66.74, 59.96, "MY", "moved (was 179.2, 21)", "north"),
     ("XD", "bias_dist_pd", 171.5, 195.3, 182.24, 33.08, "R0", "moved (was 179.2, 101.5)", "south (as today)"),
     ("XR", "pad_ref_rb", 8.4, 338.8, 260.12, 56.67, "R0", "re-arranged 1 x 4 (was 2 x 2 at 179.2, 151.2)", "south"),
@@ -93,10 +93,10 @@ def supplies(L):
         ("vss_5v0", "M5", "input feed", (li + KEEP, yi0 + 0.3, 305.0, yi0 + 12.6)),
         ("vss_5v0", "M5", "output feed", (lo + KEEP, yo0 + 0.3, 305.0, yo0 + 9.6)),
         # vdd_3v3: bottom trunk extended west to s16_ctrl; a 2 um riser to the output strip's vdd3 landing, Metal5
-        # up to y 86 (it crosses the R1 Metal4 straps of the blocks' taps, y 81.4 .. 84.5), then Metal4
+        # up to y 86.6 (it crosses the R1 Metal4 straps of the blocks' taps, y 82.1 .. 85.2), then Metal4
         ("vdd_3v3", "M5", "trunk", (4.5, 9.0, 1274.25, 17.0)),
-        ("vdd_3v3", "M5", "output riser", (257.0, 9.0, 259.0, 86.0)),
-        ("vdd_3v3", "M4", "output strap", (257.0, 85.2, 259.0, yo0 + 13.0)),
+        ("vdd_3v3", "M5", "output riser", (257.0, 9.0, 259.0, 86.6)),
+        ("vdd_3v3", "M4", "output strap", (257.0, 85.8, 259.0, yo0 + 13.0)),
         ("vdd_3v3", "M4", "output jog", (lo + KEEP, yo0 + 10.3, 259.0, yo0 + 13.0)),
     ]
     return s
