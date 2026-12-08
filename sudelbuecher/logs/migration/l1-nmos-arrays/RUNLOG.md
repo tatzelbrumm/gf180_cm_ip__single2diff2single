@@ -495,3 +495,27 @@ names no model, model identifiers and personal addresses redacted, and no intern
   address is the attribution's noreply address);
 - its README entry updated;
 - this entry appended.
+
+## 2026-12-08, about 16:54 to 18:30: task R step 1 report
+
+Coordinator, task R (owner 8 Dec): the split pads are re-joined into one 75 um-wide rectangle per pad, then a stretto
+round. Step 1 (`docs/launch/L2_REJOIN_STRETTO_TASK.md`, migration e269f33a), due 9 Dec 10:00 UTC: per NMOS primitive
+used in the pads or the slot, its current outline, the changes since 4 Dec, proposed compactness improvements with
+sizes, and what the block must supply where a cell drops a guard structure (LU.*). No cell changes until confirmed.
+
+- **State:**
+  - no change since 4 Dec; the last change is 20604d0c, and the owner's last word to me was "Yes" on 3 Dec;
+  - `nmirror_tree_slot` is unused;
+  - `s16_core` on `migration` still places the retired `nmirror_rb_slot`.
+- **Sizes:** computed with a scratch copy of the builders, with experimental options: ring sides off (block
+  supplies the tap) and end dummies off (neighbour). Plus estimates of narrow 1 um gate-line dummies, F as one
+  island, and a gate-line form of the L 6 um finger-row pad arrays (sinks, trees), and latch-up figures for each.
+- **Main results:**
+  - narrow dummies: `bg_npair_slot` 628 -> 490 um2, `ncasc_s2d_pad` 505 -> 389 um2;
+  - gate-line form of the sinks and trees: 26 to 44 % smaller, but the sinks then need tap strips for LU.7;
+  - ring dropped: 1.3 to 1.8 um per direction; for the sinks it would make the block supply 144 to 200 um of
+    tap, so they should keep their ring except on sides shared with a neighbour.
+
+Report `docs/migration/l1-nmos-arrays/STEP1_REPORT.md` (f04b9578); sent to the coordinator with the question which of
+the five proposals to make. From now on the commit attribution line carries no model name ("No model identifiers in
+files or commits", task R brief).
