@@ -133,3 +133,9 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   - P9's first demo pair failed: on a shared side the pin lines reached into the neighbour, and overlapping contact
     grids merged (CO.1). Fixed: clip Metal2 on shared sides; contacts only on the N / E partner's side.
 - All 34 cells regenerate XOR-identical.
+- 17:40 to 18:05 l2-input-pad's P9 request: `pmos_s2d_load_cascodes` (E), `pmos_s2d_pd_switches` (E), `pmos_s2d_loads`
+  (W) with shared ring sides (2cb13549). The planned assembly first gave M2.2a: `switch_row`'s pin-joining bars sit on
+  the N / S outline (latent); `pad_ns` 0.20 for the switches; then the assembly is DRC 0, LVS match, LU.7 4.1 %.
+- Correction: the build has 33 cells, not 34 (the count included the XOR script's summary line); all 33 regenerate
+  XOR-identical. The XOR script first failed on the new `shared=` / `pad_ns=` options; fixed and rerun before
+  reporting.
