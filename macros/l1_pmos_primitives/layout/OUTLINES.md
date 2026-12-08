@@ -326,17 +326,17 @@ Free resistor channel: x 2.92 to 34.5, y 36.39 to 89.39.
 | `vpc_bg` | m2 | N | 1.95 | 10.96 |
 | `vdd` | m1 | - | 3.47 | 1.19 |
 
-## `pmos_s2d_loads`: 44.02 x 24.12 um, 1062 um2
+## `pmos_s2d_loads`: 42.83 x 24.12 um, 1033 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `vcmfb` | m2 | N | 2.05 | 23.51 |
-| `dd` | m2 | N | 40.57 | 23.51 |
-| `lp` | m2 | N | 41.27 | 23.51 |
-| `ln` | m2 | N | 41.97 | 23.51 |
-| `vdd` | m1 | - | 22.01 | 1.19 |
+| `vcmfb` | m2 | N | 0.86 | 23.51 |
+| `dd` | m2 | N | 39.38 | 23.51 |
+| `lp` | m2 | N | 40.08 | 23.51 |
+| `ln` | m2 | N | 40.78 | 23.51 |
+| `vdd` | m1 | - | 20.82 | 1.19 |
 
-## `pmos_s2d_load_cascodes`: 15.38 x 15.62 um, 240 um2
+## `pmos_s2d_load_cascodes`: 14.19 x 15.62 um, 222 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
@@ -459,16 +459,16 @@ Free resistor channel: x 2.92 to 34.5, y 36.39 to 89.39.
 | `vpc_bg` | m2 | N | 1.95 | 17.86 |
 | `vdd` | m1 | - | 3.47 | 1.19 |
 
-## `pmos_s2d_pd_switches`: 17.38 x 8.6 um, 149 um2
+## `pmos_s2d_pd_switches`: 16.19 x 9.0 um, 146 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `en_3v3` | m2 | - | 3.11 | 6.71 |
-| `voutp` | m2 | - | 3.87 | 6.71 |
-| `voutn` | m2 | - | 6.95 | 6.71 |
-| `vbpc` | m2 | - | 11.77 | 6.71 |
-| `vcm` | m2 | S | 2.35 | 0.99 |
-| `vdd` | m1 | - | 8.69 | 1.57 |
+| `en_3v3` | m2 | - | 3.11 | 6.91 |
+| `voutp` | m2 | - | 3.87 | 6.91 |
+| `voutn` | m2 | - | 6.95 | 6.91 |
+| `vbpc` | m2 | - | 11.77 | 6.91 |
+| `vcm` | m2 | S | 2.35 | 1.19 |
+| `vdd` | m1 | - | 8.69 | 1.77 |
 
 ## `pmos_d2s_switches`: 17.56 x 8.22 um, 144 um2
 
