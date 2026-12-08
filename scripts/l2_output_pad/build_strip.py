@@ -81,10 +81,10 @@ class VSpacer(Spacer):
 
 
 X, H, Vc = P.X, P.H, P.V
-P.U_A = float(os.environ.get("STRIP_UA", "2.0"))   # blocks start here; the west pin stubs and a routing channel before
-VSA = float(os.environ.get("STRIP_VSA", "0"))      # height of two horizontal channels inside section A
+P.U_A = float(os.environ.get("STRIP_UA", "3.5"))   # blocks start here; the west pin stubs and a routing channel before
+VSA = float(os.environ.get("STRIP_VSA", "4.0"))      # height of two horizontal channels inside section A
 TURN = {"Xunits": 270}               # fixed orientations (degrees); the others follow the optimiser (0 / 90)
-CHA = float(os.environ.get("STRIP_CHA", "0"))      # extra width of the channel between section A and the lanes
+CHA = float(os.environ.get("STRIP_CHA", "2.0"))      # extra width of the channel between section A and the lanes
 SEC_A = (Vc(H(X("Xnabs"), X("Xpabs")), VSpacer(VSA), X("Xptails2"), VSpacer(VSA), X("Xlcasc")) if VSA > 0
          else Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc")))
 NCASC_FIRST = os.environ.get("STRIP_NCASC_FIRST", "1") == "1"   # fold cascodes next to section A (l1, b, x, y)
@@ -132,7 +132,7 @@ def placement():
 
 
 LENGTH, PLACE, BOXES = placement()
-L = float(os.environ.get("STRIP_L", "235.0"))          # agreed with l2-slot (8 Dec): the strip ends at x = 235.0
+L = float(os.environ.get("STRIP_L", "240.0"))          # l2-slot allows L <= 245 (8 Dec); 235.0 did not route
 E0 = round(L - EZ, 2)                                  # east zone x E0 .. L, no cells
 if LENGTH > E0 + 1e-6:
     raise SystemExit(f"blocks end at {LENGTH - P.MARGIN:.2f}: they do not fit before the east zone at {E0}")
@@ -143,8 +143,10 @@ S.WEST = [(n, round(WIDTH - px, 3)) for n, px in P.PINS]
 S.NORTH, S.EAST = [], []
 
 # Metal3 comb: explicit stripes; the gaps carry the signal tracks; no vss stripe crosses the vdd3 / vdd landings
-S.STRIPES = [(G, 1.0, 3.0), (V, 4.5, 6.5), (G, 14.5, 16.5), (V, 20.0, 22.0), (G, 25.5, 27.5), (V, 31.0, 33.0),
-             (G, 36.5, 38.5), (V, 42.0, 44.0), (G, 47.5, 49.5), (V, 53.0, 55.0), (G, 58.5, 60.5), (V, 64.0, 66.0),
+# The bottom stripe and the one at 35.9 .. 37.9 are vdd: they lie over the units' Metal2 vdd straps (turned with the
+# units, the straps run along the strip, under the stripes; Via2 rows in supply_straps()).
+S.STRIPES = [(V, 1.0, 3.0), (G, 4.5, 6.5), (G, 14.5, 16.5), (V, 20.0, 22.0), (G, 25.5, 27.5), (V, 31.0, 33.0),
+             (V, 35.9, 37.9), (G, 42.0, 44.0), (V, 47.5, 49.5), (G, 53.0, 55.0), (V, 58.5, 60.5), (G, 64.0, 66.0),
              (V, 69.5, 71.5)]
 B.RAILS = S.STRIPES
 STRIPE_X0 = 5.0
@@ -165,7 +167,7 @@ EAST_STUB_ONLY = [("en_3v3_b", 45.75)]                         # port kept, noth
 _a = max(BOXES["Xptails2"].right, BOXES["Xlcasc"].right, BOXES["Xnabs"].right)
 _ln = min(BOXES["Xunits"].left, BOXES["Xloads"].left)
 INNER = {"en_hvd": (51.25, round((_a + _ln) / 2, 2), round((_sk.right + _nm.left) / 2, 2))}
-INNER = {n: v for n, v in INNER.items() if n in os.environ.get("STRIP_INNER", "").split(",")}
+INNER = {n: v for n, v in INNER.items() if n in os.environ.get("STRIP_INNER", "en_hvd").split(",")}
 TRACK_W = {"vdd3": 2.7}
 LAYER = {"m2": (36, 0), "m2_lbl": (36, 10), "m3": (42, 0), "m3_lbl": (42, 10), "via2": (38, 0), "via3": (40, 0),
          "m4": (46, 0), "m4_lbl": (46, 10)}
@@ -202,6 +204,35 @@ class StripBuild(S.SlotBuild):
             done.insert(v)
             n += 1
         return n
+
+    def supply_straps(self):
+        """Build.supply_straps (vertical straps), then the horizontal Metal2 supply straps (the turned units' vdd): a
+        Via2 every 1.5 um along the strap where a stripe of its net covers it with 0.1 um to spare."""
+        super().supply_straps()
+        m3 = db.Region(self.top.begin_shapes_rec(self.ly.layer(42, 0))).merged()
+        for net in B.SUPPLIES:
+            n = 0
+            for lay, reg in self.terms.get(net, []):
+                if lay != "m2":
+                    continue
+                for poly in reg.each_merged():
+                    bx = poly.bbox()
+                    if bx.width() < um(5.0) or bx.height() > um(0.5):
+                        continue
+                    yc = (bx.bottom + bx.top) // 2 // 5 * 5
+                    for snet, y0, y1 in S.STRIPES:
+                        if snet != net or not (um(y0 + 0.1) <= bx.bottom and bx.top <= um(y1 - 0.1)):
+                            continue
+                        x = max(bx.left, um(STRIPE_X0)) + um(0.3)
+                        while x <= min(bx.right, um(E0 - 1.0)) - um(0.3):
+                            xc = x // 5 * 5
+                            v = db.Box(xc - um(0.13), yc - um(0.13), xc + um(0.13), yc + um(0.13))
+                            if (db.Region(v.enlarged(um(0.06), um(0.06))) - m3).is_empty():
+                                self.top.shapes(self.li["via2"]).insert(v)
+                                n += 1
+                            x += um(1.5)
+            if n:
+                print(f"supplies: {net} horizontal Metal2 straps: {n} Via2 to the stripes")
 
     def supplies_routed(self, rt, failed):
         """As Build.supplies_routed, with the stripes' target windows starting where the stripes start (x 5.0): the
@@ -323,6 +354,44 @@ class StripBuild(S.SlotBuild):
             self.add_term(net, "m2", db.Region(box))
 
 
+def supply_check(gds, terms):
+    """Every supply terminal (cell rings, straps) must be on the same metal net as its east landing: a KLayout
+    connectivity extraction over Metal1 .. Metal4 and their vias. Prints the terminals that are not, by position."""
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.top_cells()[0]
+    l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    lay = {}
+    for name, (ln, dt) in (("m1", (34, 0)), ("via1", (35, 0)), ("m2", (36, 0)), ("via2", (38, 0)), ("m3", (42, 0)),
+                           ("via3", (40, 0)), ("m4", (46, 0))):
+        lay[name] = l2n.make_layer(ly.layer(ln, dt), name)
+    for k in lay:
+        l2n.connect(lay[k])
+    for a, v, b2 in (("m1", "via1", "m2"), ("m2", "via2", "m3"), ("m3", "via3", "m4")):
+        l2n.connect(lay[a], lay[v])
+        l2n.connect(lay[v], lay[b2])
+    l2n.extract_netlist()
+    ref = {G: l2n.probe_net(lay["m3"], db.DPoint(L - 0.5, sum(LANDING[G]) / 2)),
+           V: l2n.probe_net(lay["m3"], db.DPoint(L - 0.5, sum(LANDING[V]) / 2))}
+    bad = []
+    for net in (V, G):
+        for lyr, reg in terms.get(net, []):
+            for poly in reg.each_merged():
+                # a point on the metal: the centre of the polygon's first edge, moved 10 nm inside
+                e = next(poly.each_edge())
+                c = e.bbox().center()
+                pts = [db.DPoint((c.x + dx) * 0.001, (c.y + dy) * 0.001) for dx, dy in ((0, 10), (0, -10), (10, 0),
+                                                                                         (-10, 0))]
+                ok = any((n := l2n.probe_net(lay[lyr], p)) is not None and ref[net] is not None
+                         and n.cluster_id == ref[net].cluster_id for p in pts)
+                if not ok:
+                    bad.append((net, lyr, str(poly.bbox().to_dtype(0.001))))
+    print(f"supply check: {len(bad)} supply terminal(s) not on their landing's net")
+    for b in bad:
+        print("   ", b)
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--place-only", action="store_true")
@@ -341,6 +410,7 @@ def main():
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     b.write(a.out)
     print("wrote", a.out, f"({L} x {WIDTH} um)")
+    supply_check(a.out, b.terms)
     json.dump({n: [(lay, str(r.bbox().to_dtype(0.001))) for lay, r in t] for n, t in b.terms.items()},
               open(re.sub(r"\.gds(\.gz)?$", ".terms.json", a.out), "w"), indent=1)
     json.dump({"length": L, "place": [(n, c, round(x, 3), round(y, 3), r) for n, c, x, y, r, m in PLACE],
