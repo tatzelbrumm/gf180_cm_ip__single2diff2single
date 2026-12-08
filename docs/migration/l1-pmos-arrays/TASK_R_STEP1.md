@@ -25,7 +25,7 @@ flattened; the output pad's list as `l2-output-pad` gave it on 4 Dec).
 | `pmos_rb_tubs` | `vcm_rb` | this session (`tub_row`) | 13.88 x 14.26 | no |
 | `l2s_su_bg` | `bg_core_pd` | `l2-slot`'s cell; relaid here (`gate_stack`) | 34.42 x 6.92 (delivered: 67.30 x 6.58) | **yes, 4 Dec, the owner directly** ("relaid out like l2s_su_oa"), 6a3a2a6d; **held by the owner**, not in the delivered slot |
 | `l2s_su_oa` | `oa_core_pd` | `l2-slot` (`gate_stack` of this session) | 54.42 x 7.20 | no |
-| `pmos_unit_array4_g53` | input pad, pad part | `l2-input-pad` (`unit_array`) | 36.42 x 123.78 delivered (one-row tail rings) | the two-row version (37.42 x 125.78, af5c76d1, 3 Dec, owner rule via the coordinator) is merged into `migration` but not yet in the delivered pad |
+| `pmos_unit_array4_g53` | input pad, pad part | `l2-input-pad` (`unit_array`) | 37.42 x 125.78 (two-row tail rings, af5c76d1) | no; the two-row version (3 Dec, owner rule via the coordinator) is in the delivered pad: `l2-input-pad`'s 6cffbf50 rebuilt the pad part with it, an ancestor of the package source 76aaa1ec (tail rings 0.86 um, measured in the pad cell). Corrected 8 Dec: the first version of this report read a stale JSON in `l2-input-pad`'s prims folder |
 | `pmos_unit_array2_g50` | `s2d_slot` | `l2-input-pad` (`unit_array`) | 22.54 x 120.78 | no |
 | `pmos_s2d_loads` | `s2d_slot` | this session (`mirror_array`) | 44.02 x 24.12 | no |
 | `pmos_s2d_load_cascodes` | `s2d_slot` | this session (`device_row`) | 15.38 x 15.62 | no |
