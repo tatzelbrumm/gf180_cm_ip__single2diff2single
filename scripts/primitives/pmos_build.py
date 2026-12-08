@@ -64,17 +64,22 @@ PRIMITIVES = {
     # accepted pmos_oa_mirror v2 (rot_mirror), column gap 1.60 (drain lines at +-0.34 um in the gap). The two OA
     # arrays have the same row heights (3 channel tracks each), so they abut with their rows aligned. Owner (migration
     # 1e1e840c): "second contact row" where LU.7 < 3 %: pmos_dist_oa_mirror (2.2 %) and pmos_dist_bg_mirror (2.9 %);
-    # pmos_oa_core_mirror gets the same ring so that the two OA arrays stay aligned for abutment. Negative
+    # pmos_oa_core_mirror gets the same ring so that the two OA arrays stay aligned for abutment. Task R P1 (owner,
+    # 8 Dec): one gate line across the two cells: the core's E side and the distribution's W side are open (no ring
+    # side, no end dummy, no gate head), placed side by side (core west, distribution east, rows at the same y) their
+    # gate bars, n-wells, source buses and ring continue across the common edge. Negative
     # tests of arrays of equal devices swap a drain with the gate (two equal drains swapped are an equivalent circuit).
     # oa_core_pd: P0 (diode) / P2 / P8 on vpg_oa; 3 columns, centre P2 / P0 + partner, P8 in the side columns
     "pmos_oa_core_mirror": (functools.partial(pmos_slot.rot_mirror, [("P0", "vpg_oa", 1), ("P2", "c2", 2),
                                                                      ("P8", "c8", 8)]),
-                            dict(gate="vpg_oa", ncols=3, gap=1.60, ring_rows=2, cell_name="pmos_oa_core_mirror"),
+                            dict(gate="vpg_oa", ncols=3, gap=1.60, ring_rows=2, open_=("E",),
+                                 cell_name="pmos_oa_core_mirror"),
                             ("c2", "c8")),
     # bias_dist_pd: OA legs PO0..2, 80/4/20 each, 15 columns x 2 rows, point-symmetric
     "pmos_dist_oa_mirror": (functools.partial(pmos_slot.rot_mirror, [("PO0", "co0", 20), ("PO1", "co1", 20),
                                                                      ("PO2", "co2", 20)]),
-                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, cell_name="pmos_dist_oa_mirror"),
+                            dict(gate="vpg_oa", ncols=15, gap=1.60, ring_rows=2, open_=("W",),
+                                 cell_name="pmos_dist_oa_mirror"),
                             ("co0", "vpg_oa")),
     # bias_dist_pd: cascodes POC0..2 only (gate_stack, 3 rows on 5 common vertical gate fingers); P8C, P0C, P2C are
     # single transistors (l2-slot). Was device_row, then rot_row, then gate_stack with P8C.
