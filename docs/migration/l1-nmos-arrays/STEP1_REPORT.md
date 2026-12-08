@@ -1,5 +1,12 @@
 # Task R, step 1: NMOS primitives of l1-nmos-arrays (state and proposals, 2026-12-08)
 
+**Outcome** (owner, 8 Dec 17:20):
+- Proposals 1 and 2 are built: e171c992, 0e6bbdd3.
+- Proposal 4 is built on l2-input-pad's request (e551c772, 9b06492a): ringless `nsw_s2d_pad` and `nen_s2d_pad`;
+  `nmirror_tree_s2d_pad` without its west ring side.
+- Proposal 5 (tree / sink shared dummy) is not feasible: different W and rows. Proposal 3 is not in this round.
+- Sizes and checks: `SUMMARY.md`. Back-annotation: `BACKANNOTATION.md`.
+
 Brief: `docs/launch/L2_REJOIN_STRETTO_TASK.md` (migration e269f33a), section "Step 1". Nothing is changed until
 the coordinator confirms. The sizes of the proposals are computed with a copy of this session's builders
 (`scripts/primitives/nmos/`), with the option in question added. They are not yet checked with DRC / LVS; that
