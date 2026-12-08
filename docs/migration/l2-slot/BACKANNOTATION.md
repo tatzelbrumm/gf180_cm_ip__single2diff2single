@@ -71,6 +71,16 @@ The l1 changes the owner confirmed on 8 Dec (migration 163a80d9) change the size
 | `pad_ref_rb` / `vref_s2d_rb` | XF (fold) | nf 4 | nf 1 (one 40 um island) | l1-nmos-arrays: `nfold_rb_slot` F as one island. KLayout combines the fingers and matches; for the sheet's record |
 | `pad_ref_rb` / `vcm_rb` | XBA, XBB | sources BA_s, BB_s | one node bt (one n-well) | l1-pmos-arrays P7: `pmos_rb_tubs` ports BA_g BA_d BB_d bt. The same net on the sheet, so no change |
 
+**Done (8 Dec, coordinator: "edit the five dummy W values (and the vref_s2d_rb XF nf 4 -> 1) yourself, in both the
+netlists and the .sch, in one commit"):**
+- XDNP W 2u; XDN W 6u; XMDM W 2u; XF nf 1.
+- XDMPR removed from `oa_core_pd` and XDPOL from `bias_dist_pd`: the joint-side dummy of each mirror, which P1 removed.
+  The sheets drew two dummies per mirror, W 4 each, which LVS combined to 8.
+- The comment texts on the sheets are updated.
+- `scripts/g2slot/check_sheets.py` (xschem netlists every sheet and compares it with its source netlist, device by
+  device, sizes included): TOTAL MISMATCHES 0 before and after. `oa_core_pd` has 21 devices (was 22),
+  `bias_dist_pd` 23 (was 24).
+
 LU.7 in the blocks alone: `vcm_rb` n-well 3 (`pmos_vcm_tail`, its west ring side open for the P2 joint) is at 2.78 %.
 In `pad_ref_rb`, where the joint closes it with `pmos_tree_mirror`, no well is below 3 %. The P1 pair
 (`oa_core_pd` | `bias_dist_pd`) is joined in `slot_16`; the slot's per-well check covers it.

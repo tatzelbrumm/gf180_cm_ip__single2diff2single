@@ -453,7 +453,7 @@ sig_type=std_logic
 lab=vss}
 P 10 5 1930.0 -950.0 2570.0 -950.0 2570.0 -290.0 1930.0 -290.0 1930.0 -950.0 {dash=6}
 T {[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md, l1-nmos-arrays bg_npair_slot)} 1935.0 -1034.0 0 0 0.3 0.3 {layer=10}
-T {DNP: bg_npair_slot's dummy (XM2, W 10 L 10 nf 2; claude/l1-nmos-arrays 89ed17e7), gate on g, D = S = B = vss} 1935.0 -1008.0 0 0 0.2 0.2 {layer=10}
+T {DNP: bg_npair_slot's dummies (two 1 um end dummies, W 2 L 10 nf 2; task R, l1-nmos-arrays 163a80d9; was W 10), gate on g, D = S = B = vss} 1935.0 -1008.0 0 0 0.2 0.2 {layer=10}
 T {DR0..3: bg_res dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss} 1935.0 -990.0 0 0 0.2 0.2 {layer=10}
 T {DPL, DPR: pmos_bg_mirror end dummies (XDEL / XDER, l1-pmos-arrays c33b0ab6), W 4 L 4 nf 4, gate on vpg} 1935.0 -972.0 0 0 0.2 0.2 {layer=10}
 C {symbols/pfet_06v0.sym} 2050 -810 0 0 {name=DPL
@@ -502,7 +502,7 @@ sig_type=std_logic
 lab=vpg}
 C {symbols/nfet_06v0.sym} 2050 -610 0 0 {name=DNP
 L=10u
-W=10u
+W=2u
 nf=2
 m=1
 ad="'int((nf+1)/2) * W/nf * 0.18u'"
