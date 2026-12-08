@@ -44,8 +44,8 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
 | `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
 | `pmos_oa_mirror` | **retired** by the repartition (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`); slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
-| `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates; two-row ring) | 27.56 x 25.46 | 9 |
-| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; abuts `pmos_oa_core_mirror`, rows aligned; two-row ring) | 95.46 x 25.46 | 9 |
+| `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates; two-row ring; E side open, task R P1) | 23.55 x 25.46 | 9, 10 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; two-row ring; W side open, continues `pmos_oa_core_mirror`'s gate line, task R P1) | 90.60 x 25.46 | 9, 10 |
 | `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot) | 11.50 x 19.10 | 3, 9 |
 | `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates; two-row ring) | 42.56 x 26.08 | 9 |
 | `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers) | 6.94 x 25.10 | 9 |
@@ -54,12 +54,14 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC | 15.38 x 15.62 | 4 |
 | `pmos_d2s_loads` | output pad: PL, PR | 34.28 x 22.88 | 4 |
 | `pmos_d2s_load_cascodes` | output pad: PCL, PCR | 20.34 x 20.62 | 4 |
-| `pmos_s2d_bias_tails` | input pad: BP, PBN, PBNC | 26.48 x 22.52 | 5 |
-| `pmos_d2s_bias_tails` | output pad: BP, PBN, PBNC | 26.48 x 22.52 | 5 |
+| `pmos_s2d_bias_tails` | input pad: BP, PBN, PBNC (gap 1.0, task R P5) | 22.72 x 22.52 | 5, 10 |
+| `pmos_d2s_bias_tails` | output pad: BP, PBN, PBNC (gap 1.0, task R P5) | 22.72 x 22.52 | 5, 10 |
+| `d2s_ptails2` | output pad (`l2-output-pad`'s call, built here): PABN, PCN2 (gap 1.0, task R P5) | 21.72 x 22.52 | 10 |
+| `d2s_units4` | output pad (`l2-output-pad`'s call, built here): 4 units, r_gap 54, tail rings two rows on the left / right sides (task R P8b) | 37.42 x 124.78 | 10 |
 | `pmos_rb_tails` | **retired** by the repartition (-> `pmos_tree_mirror` + `pmos_vcm_tail`); slot replica: BP, BT, PBNC (v3) | 23.48 x 22.52 | 5 |
-| `pmos_tree_mirror` | `bias_tree_rb`: BP, PBNC, dummy MDPBN | 13.72 x 22.52 | 9 |
-| `pmos_vcm_tail` | `vcm_rb`: BT, dummies MDT0, MDT1 (sits next to `pmos_tree_mirror`, gate bars aligned) | 16.72 x 22.52 | 9 |
-| `pmos_rb_tubs` | slot replica OTA pair: BA, BB (v3) | 13.88 x 14.26 | 6 |
+| `pmos_tree_mirror` | `bias_tree_rb`: BP, PBNC, dummy MDPBN (E side open, task R P2) | 11.96 x 22.52 | 9, 10 |
+| `pmos_vcm_tail` | `vcm_rb`: BT, dummies MDT0, MDT1 (W side open, continues `pmos_tree_mirror`'s gate line, task R P2) | 14.96 x 22.52 | 9, 10 |
+| `pmos_rb_tubs` | `vcm_rb`: BA, BB in one n-well on `bt`, fingers A B B A (task R P7) | 9.98 x 14.74 | 6, 10 |
 | `pmos_bg_mirror` | `s16_bg` (`bg_core_pd`): PA, PB (rotated, abutted gates) | 24.96 x 23.84 | 7, 9 |
 | `pmos_bg_cascodes` | `s16_bg` (`bg_core_pd`): PBC, PAC (gate `vpc_bg`, common gate fingers) | 6.94 x 18.20 | 7, 9 |
 | `l2s_su_bg` | `bg_core_pd`: start-up MS1A, MS1B (W 0.36 L 30 each) under one 30 um gate; `l2-slot`'s cell, relaid here | 34.42 x 6.92 | 9 |
@@ -468,6 +470,47 @@ Renders (whole cell; zoom on the gate abutment), `macros/l1_pmos_primitives/rend
 `pmos_vcm_tail` zoom (left end: the four gate bars and their heads):
 
 ![pmos_vcm_tail detail](../../../macros/l1_pmos_primitives/render/img/pmos_vcm_tail_detail.png)
+
+## 10. Task R (owner, 8 Dec): compact primitives for the re-joined pads and the slot
+
+Brief `docs/launch/L2_REJOIN_STRETTO_TASK.md` on `migration` (a395f552), "Decisions": build P1, P2, P5, P7, P8b, P9;
+not P3, P4, P6. Proposals and their reasons: `TASK_R_STEP1.md`. Cell names kept; ports kept except `pmos_rb_tubs` (P7).
+
+| # | cell | before | after | what changed |
+| --- | --- | --- | --- | --- |
+| P8b | `d2s_units4` (`l2-output-pad`'s call) | 36.42 x 124.78 (35.72 x 124.08 raw) | 37.42 x 124.78 (36.72 x 124.08 raw) | tail rings: second contact row on the left / right sides only; tail wells LU.7 2.9 -> 4.0 % |
+| P1 | `pmos_oa_core_mirror` | 27.56 x 25.46 | 23.55 x 25.46 | E side open; drain pins moved to the west end |
+| P1 | `pmos_dist_oa_mirror` | 95.46 x 25.46 | 90.60 x 25.46 | W side open; gate pin on the east gate line |
+| P1 | the pair, abutted | 123.02 x 25.46 | 114.15 x 25.46 | one gate line, one n-well (LU.4 9.80 um, LU.7 4.4 %) |
+| P2 | `pmos_tree_mirror` | 13.72 x 22.52 | 11.96 x 22.52 | E side open |
+| P2 | `pmos_vcm_tail` | 16.72 x 22.52 | 14.96 x 22.52 | W side open; gate pin on the east gate line |
+| P2 | the pair, abutted | 30.44 x 22.52 | 26.92 x 22.52 | one gate line, one n-well (LU.4 9.53 um, LU.7 3.3 %) |
+| P5 | `pmos_s2d_bias_tails`, `pmos_d2s_bias_tails` | 26.48 x 22.52 | 22.72 x 22.52 | column gap 1.0 um |
+| P5 | `d2s_ptails2` (`l2-output-pad`'s call) | 23.84 x 23.27 | 21.72 x 22.52 | column gap 1.0 um |
+| P7 | `pmos_rb_tubs` | 13.88 x 14.26 | 9.98 x 14.74 | one n-well on `bt`, A B B A; ports `BA_s`, `BB_s` -> `bt` |
+
+**Abutting P1 / P2:** the west cell (core mirror, tree mirror) and the east cell (distribution mirror, vcm tail) are
+placed edge to edge at the same y (the pair may be mirrored as a whole). On the open side a cell has no ring side,
+no gate head and no gate line; its gate bars, n-well, source buses and ring top / bottom run to the outline and are
+continued by the partner. There the ring COMP stops 0.18 um short of the edge (0.36 um between the two, DF.3a) and
+the Dualgate reaches 0.40 um past it (DV.8 for the gate bars running to the edge). Each cell alone is DRC / LVS
+clean; it is meant to be used only with its partner. `scripts/primitives/pair_check.py <west> <east> <outdir>` checks
+the pair: DRC, LVS against both netlists merged (one gate net through the abutted poly).
+
+**P9, shared ring sides:** `finalize(..., shared=("N", "E", ...))`, or `shared=` in a cell's `pmos_build.py` entry.
+- On those sides the outline runs through the middle of the outermost n+ ring side, so that a neighbour on the same
+  well potential overlaps it: one ring segment, merged n-wells. Saves 2.38 um per shared edge (one-row rings).
+- The Dualgate reaches half the ring plus 0.24 um past the outline (DV.6 / DV.7).
+- Metal2 pin lines are clipped 0.14 um inside the new edge.
+- Contacts on a shared S / W side are left out, so that the partner's N / E side alone sets the contact grid. The
+  partner must therefore have that side as N / E.
+- Demonstrated, not committed as a cell change: `pmos_dist_bg_cascodes` (shared N) under `pmos_bg_cascodes` (shared S).
+  Each alone DRC 0 / LVS match; the stack is 6.94 x 40.92 um (43.30 separately), DRC 0, LVS match, one n-well LU.4
+  2.01 um, LU.7 14.4 %.
+- Cells get `shared=` only when an l2 session asks for the sides.
+
+Checks, every changed cell: KLayout DRC 0, KLayout LVS match, negative test fails, Magic DRC 0, netgen match,
+render in `macros/l1_pmos_primitives/render/img/`. Every other cell regenerates XOR-identical.
 
 ## Checks (all cells)
 

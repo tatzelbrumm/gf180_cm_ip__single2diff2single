@@ -232,6 +232,7 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=()):
     ob = kdb.DBox(round(ob.left - 0.0, 3), round(ob.bottom, 3), round(ob.right, 3), round(ob.top, 3))
     edges = {"W": ob.left, "S": ob.bottom, "E": ob.right, "N": ob.top}
     edges.update(info.get("outline_fix", {}))
+    dg_ext = {sd: 0.40 for sd in info.get("outline_fix", {})}     # Dualgate past the outline on open / shared sides
     if shared:                                    # P9: outline through the middle of the outermost n+ ring side
         tap = (kdb.Region(top.begin_shapes_rec(ly.layer(22, 0))) & kdb.Region(top.begin_shapes_rec(ly.layer(32, 0)))
                & nw).merged()
@@ -246,10 +247,39 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=()):
                 o = min(outer, key=lambda b: b.left) if sd == "W" else max(outer, key=lambda b: b.right)
                 rwid = o.width()
                 edges[sd] = round((o.left + rwid / 2) * ly.dbu, 3)
+                side_box = kdb.Box(o.left, tb.bottom, o.right, tb.top)
             else:
                 o = min(outer, key=lambda b: b.bottom) if sd == "S" else max(outer, key=lambda b: b.top)
                 rwid = o.height()
                 edges[sd] = round((o.bottom + rwid / 2) * ly.dbu, 3)
+                side_box = kdb.Box(tb.left, o.bottom, tb.right, o.top)
+            # Dualgate past the outline: half the ring plus DV.6 (0.24) around its COMP
+            dg_ext[sd] = round(rwid * ly.dbu / 2 + 0.24, 3)
+            if sd in "SW":
+                # of two cells sharing a ring side, only the one with the side on its N / E keeps the contacts there
+                # (their contact grids would not coincide); this cell's S / W side keeps COMP and Metal1 only
+                cl = ly.layer(33, 0)
+                for sh in list(top.shapes(cl).each()):
+                    if side_box.contains(sh.bbox().p1) and side_box.contains(sh.bbox().p2):
+                        top.shapes(cl).erase(sh)
+        # the generators draw pin lines to the standard outline: on a shared side, clip Metal2 to pin_in inside the
+        # new edge and move the labels / pin coordinates with it, so that nothing reaches into the neighbour
+        m2l, m2t = ly.layer(36, 0), ly.layer(36, 10)
+        lim = {sd: edges[sd] - pin_in if sd in "NE" else edges[sd] + pin_in for sd in shared}
+        keep = kdb.DBox(lim.get("W", -1e6), lim.get("S", -1e6), lim.get("E", 1e6), lim.get("N", 1e6))
+        clipped = kdb.Region(top.shapes(m2l)) & kdb.Region(keep.to_itype(ly.dbu))
+        top.shapes(m2l).clear()
+        top.shapes(m2l).insert(clipped)
+        for sh in list(top.shapes(m2t).each()):
+            t_ = sh.dtext
+            nx = min(max(t_.x, keep.left + 0.06), keep.right - 0.06)
+            ny = min(max(t_.y, keep.bottom + 0.06), keep.top - 0.06)
+            if (nx, ny) != (t_.x, t_.y):
+                sh.dtext = kdb.DText(t_.string, kdb.DTrans(nx, ny))
+        for p_ in info["pins"]:
+            if p_["layer"] == "m2":
+                p_["x"] = round(min(max(p_["x"], keep.left + 0.06), keep.right - 0.06), 3)
+                p_["y"] = round(min(max(p_["y"], keep.bottom + 0.06), keep.top - 0.06), 3)
         info["shared"] = list(shared)
     ob = kdb.DBox(edges["W"], edges["S"], edges["E"], edges["N"])
     m2 = ly.layer(36, 0)
@@ -276,9 +306,8 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=()):
         p["edge"] = side.upper()
     # Dualgate: the outline, except on an open side (task R): there it reaches 0.40 um past the outline so that the
     # gate bars running to the edge keep DV.8 (0.40) in the cell alone; the neighbour's Dualgate overlaps it
-    fx = info.get("outline_fix", {})
-    top.shapes(dg).insert(kdb.DBox(ob.left - (0.40 if "W" in fx else 0), ob.bottom - (0.40 if "S" in fx else 0),
-                                   ob.right + (0.40 if "E" in fx else 0), ob.top + (0.40 if "N" in fx else 0)))
+    top.shapes(dg).insert(kdb.DBox(ob.left - dg_ext.get("W", 0), ob.bottom - dg_ext.get("S", 0),
+                                   ob.right + dg_ext.get("E", 0), ob.top + dg_ext.get("N", 0)))
     top.shapes(ly.layer(0, 0)).insert(ob)
     dx, dy = -ob.left, -ob.bottom
     top.transform(kdb.DTrans(dx, dy))
@@ -295,8 +324,10 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=()):
 
 def build(name):
     gen, kw, neg = PRIMITIVES[name]
+    kw = dict(kw)
+    shared = kw.pop("shared", ())                 # task R P9: ring sides shared with a neighbour (outline option)
     ly, top, info, ports = gen(**kw)
-    finalize(ly, top, info)
+    finalize(ly, top, info, shared=shared)
     cell = info["cell"]
     lay = os.path.join(OUT, "layout")
     net = os.path.join(OUT, "netlist", "schematic")
