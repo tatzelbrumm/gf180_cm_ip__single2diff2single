@@ -391,3 +391,15 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   (skyline under local search). Variant A2 (units alone in the south lane; loads, ncasc, bpc, tree in the north lane;
   sink and nmisc as full-width columns; best of 96 lane orders by HPWL): 229.8 um, HPWL 3197 vs 3853 um (draft A,
   239.3 um); pure packing 217.8 um; B2 204.4 um. FLOORPLAN_REJOIN.md updated (still DRAFT), ffc5b78e; addendum sent.
+- 8 Dec ~17:10-17:30 (machine clock): the four l1 reports read (l1-pmos 1c453f38, l1-nmos a669b798, l1-passives
+  4e570e0f, l1-logic b7d405f5); questions to l1-pmos (P5 on pmos_d2s_bias_tails: yes; P8 keeps the channel; P8b offered)
+  and l1-nmos (finger-row dummies: no; offered its accepted ncasc_d2s_pad). Planner: free orientations (coordinate
+  descent), templates T1..T9, size cases base / v / vi / round / round_p8b with sources. Owner's GO (17:20: pad cell
+  unchanged + strip; A2 not B2; confirmed l1 list) and P8b (17:25, faster pace). Final floorplan c9e07ee0: T9, 226.0 um
+  planned. l2-slot decided the interface (east-end pins at v 16..64, landings vss 0..8 / vdd3 10..13 / vdd 67..75 with
+  Metal2 + Metal3, strip owns all layers, L <= 245): accepted, L = 235.0 sent with pin positions.
+- Step 3 started: build_strip.py (T9 placement from the actual cells, units r270 so vinp / vinn face east, deg turned
+  with them; Metal3 comb with explicit stripes, east-zone Metal4 spines, landings, Metal3 signal tracks in the comb
+  gaps with Via2 pickups; edge margin 0.5 um since the delivered P8b units are 37.42 wide), check_strip.sh (KLayout +
+  Magic DRC, struct / source / sys LVS, LU, negative test). l1 cells pulled: d2s_units4 P8b + d2s_ptails2 /
+  pmos_d2s_bias_tails P5 (l1-pmos ce2ee98f / 0e6b5012), ncasc_d2s_pad narrow (e171c992), deg_r4_ab P1 (1387a28a).
