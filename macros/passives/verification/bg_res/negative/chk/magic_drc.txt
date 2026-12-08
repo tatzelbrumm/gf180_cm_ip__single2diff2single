@@ -1,0 +1,2 @@
+2	High value resistor spacing to poly < 0.7um (HRES.6 + HRES.4)
+4	Poly resistor spacing to unrelated poly < 0.6um (PRES/LRES.4)

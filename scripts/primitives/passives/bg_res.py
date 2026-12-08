@@ -50,7 +50,7 @@ def arrangement(res):
     return seq + mid + seq[::-1]
 
 
-def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub"):
+def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub", strip=False):
     """res: list of (name, a, b, stripes). Even stripe count: a and b on the top edge. Odd: a on the top edge, b on the
     bottom edge (the chain ends in a single stripe)."""
     order = arrangement([(r[0], r[3]) for r in res])
@@ -96,7 +96,8 @@ def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub"):
                 raise ValueError(f"net {net} would need pins on both edges; swap the ends of an odd resistor")
     ly = kdb.Layout()
     ly.dbu = 0.001
-    c, info = rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub)
+    c, info = rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub, strip=strip,
+                             ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6)
     ports = []
     for _, s_, e_, _ in res:
         for p in (s_, e_):
@@ -134,6 +135,7 @@ if __name__ == "__main__":
     ap.add_argument("--w", type=float, default=1.0)
     ap.add_argument("--dummies", type=int, default=2)
     ap.add_argument("--lv", action="store_true")
+    ap.add_argument("--strip", action="store_true")
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", default="bg_res")
     a = ap.parse_args()
@@ -141,6 +143,6 @@ if __name__ == "__main__":
     for x in a.res.split(","):
         nm, s_, e_, n = x.split(":")
         res.append((nm, s_, e_, int(n)))
-    m = generate(res, a.unit_l, a.out, a.name, a.w, a.dummies, not a.lv)
+    m = generate(res, a.unit_l, a.out, a.name, a.w, a.dummies, not a.lv, strip=a.strip)
     print(json.dumps({k: m[k] for k in ("cell", "device", "R_unit_ohm", "resistors", "size_um", "area_um2")}))
     print(" ".join(m["arrangement"]))

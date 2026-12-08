@@ -18,7 +18,7 @@ except ImportError:
 from . import rstripes
 
 
-def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss"):
+def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss", strip=False):
     stripes = [(sub, sub)] * n_dummy + [(b, t) for b, t in res] + [(sub, sub)] * n_dummy
     pins = {}
     for b, t in res:
@@ -26,7 +26,8 @@ def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss"):
         pins[t] = "top"
     ly = kdb.Layout()
     ly.dbu = 0.001
-    c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub)
+    c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub, strip=strip,
+                             ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6)
     ports = [n for bt in res for n in bt] + [sub]
     os.makedirs(f"{out}/layout/gds", exist_ok=True)
     os.makedirs(f"{out}/netlist/source", exist_ok=True)
@@ -54,9 +55,10 @@ if __name__ == "__main__":
     ap.add_argument("--res", required=True, help="bottom:top,bottom:top,... (one resistor each)")
     ap.add_argument("--dummies", type=int, default=1)
     ap.add_argument("--lv", action="store_true")
+    ap.add_argument("--strip", action="store_true")
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", required=True)
     a = ap.parse_args()
     res = [tuple(x.split(":")) for x in a.res.split(",")]
-    m = generate(a.w, a.l, res, a.out, a.name, a.dummies, not a.lv)
+    m = generate(a.w, a.l, res, a.out, a.name, a.dummies, not a.lv, strip=a.strip)
     print(json.dumps({k: m[k] for k in ("cell", "device", "W_um", "L_um", "R_ohm", "size_um", "area_um2")}))

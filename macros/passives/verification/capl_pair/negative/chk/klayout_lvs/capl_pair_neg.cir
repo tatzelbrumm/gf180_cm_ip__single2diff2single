@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:21
+
+.SUBCKT capl_pair voutn voutp vss
+C$1 voutp vss 1.84e-13 cap_nmos_06v0 A=80P P=36U
+C$2 voutn vss 2.3e-13 cap_nmos_06v0 A=100P P=40U
+.ENDS capl_pair
