@@ -403,3 +403,17 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   gaps with Via2 pickups; edge margin 0.5 um since the delivered P8b units are 37.42 wide), check_strip.sh (KLayout +
   Magic DRC, struct / source / sys LVS, LU, negative test). l1 cells pulled: d2s_units4 P8b + d2s_ptails2 /
   pmos_d2s_bias_tails P5 (l1-pmos ce2ee98f / 0e6b5012), ncasc_d2s_pad narrow (e171c992), deg_r4_ab P1 (1387a28a).
+- Strip layout, 8 Dec ~17:30-18:30 (machine clock). Routing at L 235 failed (l1, b, en_hvd, then l1 alone): west end
+  too tight, and ncasc_d2s_pad's inner buses (l1, b) unreachable end-on (found by routing them alone). Fixes: west pin
+  channel 3.5 um, two 7 um channels in section A, a 5 um channel after it, ncasc first in the north lane, Metal2 fan-out
+  of l1 / b, en_hvd on a Metal3 track; L = 240.0 (l2-slot told; <= 245). Supply: connectivity check added; the turned
+  units' vdd straps under vdd stripes with Via2 rows; supply route targets start at the stripes; supply nets not ripped
+  up; via arrays deduplicated; same-polygon notches filled (grid-snapped).
+- en_bd-vdd short traced (instrumented build): the ring-tap code (shared with build_d2s_slot) took the bbox of a
+  U-shaped ring piece in a stripe window (a ring side touching the window by 0.02 um) and put a vdd stack onto en_bd's
+  Metal1 inside d2s_edp. Fixed in the strip builder (no slivers, cut must lie on the ring). The split builder has the
+  same latent flaw (its delivered output was LVS-clean).
+- Final 0a6e1678: KLayout DRC die coverage only, antenna clean; Magic 11 x the known CO.1+2CO.6 class; LVS structural
+  MATCH, design netlist and pad + strip vs d2s_sys match uniquely; LU ok; supply check 0; negative test (vinp / vinn
+  short) MISMATCH (the first variant, a removed via, still matched by topology). STRIP.md, SUMMARY; reported to the
+  coordinator and l2-slot.
