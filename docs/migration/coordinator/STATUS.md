@@ -540,3 +540,13 @@ list is pending from the owner.
 **4 Dec, evening, owner:** "At this time, further simulations don't make sense, as the design changes." The round-trip
 window question and the slot-reference start-up transient are deferred until the reworked design exists; no new
 simulation runs are started. Byte order mark removed from both xschemrc files (owner's go).
+
+**8 Dec, owner:** "Release l2s_su_bg." Accepted by a clean rerun (KLayout DRC/LVS, negative test, Magic DRC, netgen,
+XOR against the committed GDS) and merged into `migration` (a5f9c000), 34.42 x 6.92 um. Not yet in the slot or the
+package; l2-slot places it in the task R floorplan.
+
+**8 Dec 17:20 UTC, owner:** "For the pad layouts: pad layouts plus strips in the slot. Assume that all other slot
+content will get moved out of the way as necessary. Go." Task R is running.
+- Delivery form: pad cell unchanged plus a strip cell in the slot.
+- Confirmed l1 changes: `L2_REJOIN_STRETTO_TASK.md`, section "Decisions" (2ee0ed12).
+- All seven sessions have their go.

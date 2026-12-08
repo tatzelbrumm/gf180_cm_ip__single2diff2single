@@ -138,6 +138,12 @@ PRIMITIVES = {
     # pmos_dist_bg_mirror; pmos_bg_leg_cascodes (PBC0..2) retired (-> pmos_dist_bg_cascodes); pmos_bg_startup dropped
     "pmos_bg_mirror": (functools.partial(pmos_slot.rot_mirror, [("PA", "ca", 4), ("PB", "cb", 4)]),
                        dict(w=6.0, gate="vpg_bg", ncols=2, gap=1.60, cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
+    # bg_core_pd: the bandgap start-up MS1A (vdd - ms1m), MS1B (ms1m - ks), W 0.36 L 30 each, gate en_b. Owner
+    # (2026-12-04): "l2s_su_bg needs to be relaid out like l2s_su_oa": the two devices as rows under ONE 30 um gate
+    # (gates connected by abutment), as l2-slot's l2s_su_oa (gate_stack, 1e83197d); was switch_row, two 30 um gates end
+    # to end, 67.30 x 6.58 um. Cell name and ports (en_b, ms1m, ks, vdd) kept for l2-slot's block (l2-slot's cell).
+    "l2s_su_bg": (functools.partial(pmos_slot.gate_stack, [("MS1A", 0.36, "vdd", "ms1m"), ("MS1B", 0.36, "ks", "ms1m")]),
+                  dict(nf=1, l=30.0, gate="en_b", cell_name="l2s_su_bg"), ("ks", "ms1m")),
     # bg_core_pd: cascodes on vpc_bg, PBC (drain vpg_bg, closes the diode), PAC (drain g), 12/1/2 as 2 fingers of
     # 6 um, rows on common gate fingers (PBCV moved to pmos_dist_bgv_cascode)
     "pmos_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
