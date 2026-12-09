@@ -553,3 +553,32 @@ Owner at 17:25: "Make it faster if you can": push each cell as soon as it passes
 The coordinator accepted a2e2233c by rerun (`run_nmos.py all`: 22 cells PASS, XOR 0 on all 25 GDS). It is merged
 into `migration` (merge 0ef1b7aa, record 163a80d9). Step 1 is closed; standing by for l2 requests (proposals 4 and 5
 on demand).
+
+## 2026-12-09: owner rejects the step-1 acceptance; rework
+
+Owner: "accepting your step-1 work was completely premature", with a list of corrections per cell, and "Also update
+your layout skills, learning from the corrections"; then: "there are layout drawing skills in
+sg13cmos5l_cm_ip__single2diff2single that you should have used as template".
+
+- **l2 sessions and coordinator told** (before any change) that the primitives are being reworked and not to start
+  updating yet.
+- **Template found**: IHP repository, branch `sudel_buecher`, `agents/A3_oa_nmos_primitives/out/skill` (rotated-row MOS
+  arrays) and `agents/A4_oa_pmos_primitives/out/skill` (compact MOS primitives), plus the block-assembly skill of
+  `bg_core_pd_2026-10-28`. Most corrections are rules there already (rotated fingers on one gate strip, up to three
+  vias per finger, pure rows / one track per line, coda for small devices, narrow strapped dummies, ties only where
+  latch-up needs them).
+- **Line builder** (4b8c663b): S/D stubs as wide as 2-4 vias; clash test with the islands' pads and Euclidean
+  corners (first DRC failure: M1.2a 0.215 um corner to corner in `nab_d2s_pad`); same-net landings bridged; options
+  for strapped dummies, P+ tap channels, local series nodes, open / absent ring sides. Nine gate-line cells
+  regenerated: same size, 2-4 vias, all checks pass.
+- **Rework of the other cells**: trees and sinks as gate lines in their old patterns, `nsw_rb_slot` two lines,
+  `nsw_s2d_pad` / `nen_s2d_pad` / `nmisc_d2s_pad` cut down to the same-size / series devices (the rest out, for the
+  l2 stages), gate heads per device in `oa_nsmall_slot` / `bg_nsmall_slot`. Failures on the way: `nsink_s2d_pad`
+  stubs collided (landing of the facing line 0.16 um from a pad: `tb` 0.22 for the reworked cells);
+  `nmirror_tree_s2d_pad` DV.8 at the open side (open margin 0.40); `nen_s2d_pad` LVS (the fixture did not know
+  S / N pins of a turned cell); `nsink_s2d_pad` LU.7 2.9 % (tap strip with two contact rows: 3.6 %).
+- **Skill**: `.claude/skills/gate-line-mos-primitives/` (SKILL.md: rules R1-R9 from the owner's corrections with
+  the template rule each matches; gf180mcuD.md: values, pitfalls).
+- **Full run** (`run_nmos.py all`): 21 cells + `nmirror_tree_rb` pass all checks and the negative test; the nine
+  multi-via cells XOR 0 against 4b8c663b. Commits on `claude/l1-nmos-arrays`: 4b8c663b (multi-via), 9f3c275b
+  (builders, specs, skill), 80be55da (cells, docs). Not reviewed by the owner; l2 sessions told to keep waiting.
