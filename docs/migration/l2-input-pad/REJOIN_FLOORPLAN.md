@@ -312,3 +312,23 @@ Outlines as reported by l1-nmos-arrays (data: `macros/nmos_primitives/layout/<ce
 Owner (9 Dec): l1 pin positions are suggestions; buses are only as long as their landings; the strip may move pins and
 connect inside a cell. `nsink_s2d_el` / `_narrow` retired. PMOS (l1-pmos-arrays) and passives (l1-passives `3843234e`:
 `deg_r2_ab` without `--ab`, b pins on top) are being reworked as well; the strip is rebuilt when the owner releases them.
+
+## 11. Reworked PMOS cells (l1-pmos-arrays `2fb8efe9`, owner 9 Dec: "good enough"; data only, no layout yet)
+
+As reported by l1-pmos-arrays (pins: `macros/l1_pmos_primitives/layout/OUTLINES.md`; changes: their PRIMITIVES.md
+"Owner's review of 9 Dec 2026", REWORK_DDA.md); not yet checked here.
+
+| Cell | Outline (um) | Note |
+| --- | --- | --- |
+| `pmos_dda_pairs6` (new) | 41.64 x 28.52 | all six units' input transistors, 2 x 2 common-centroid quads, one well each; replaces `pmos_unit_array4_g53` + the 2-unit array (retired) |
+| `pmos_dda_tails6` (new) | 40.12 x 42.58 | the six tail sources in one well, same column order; ports u<i>_sa/_sb, vbp, vdd |
+| `pmos_s2d_loads` | 45.12 x 15.50 | redrawn, two gate lines; P9 gone |
+| `pmos_s2d_load_cascodes` | 39.12 x 9.98 | redrawn, one gate line; P9 gone |
+| `pmos_s2d_bias_tails` | 22.72 x 22.52 | vias only |
+| `pmos_s2d_pd_switches` | retired | **TPP, TNP (1/1, gate en_3v3) and BPC (2/6 diode, vbpc) placed by the strip** |
+
+Owner's rule: all DDA input transistors stay in ONE block (no 4 + 2 split); the tails, the degeneration resistors
+(`deg_r6_ab` 38.00 x 43.65, l1-passives) and anything else go beside it, never between input transistors.
+Consequence for the next layout [I]: the 4 + 2 split between pad part and strip ends; the 121 um M12 that set the strip
+length goes away, so the strip can get much shorter; where the DDA block sits (pad cell or strip) is the owner's call.
+New narrow end dummies (D = S = vdd) in loads / load cascodes: back-annotation item when the strip is rebuilt.
