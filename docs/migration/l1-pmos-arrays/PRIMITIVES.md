@@ -61,6 +61,9 @@ start-up).
   ring side to ring side (on an open side to the edge's margin), no Metal2 pads or vias at the track ends, the cells
   lose the 0.70 um-per-net pin area beside the gate line; pins are Metal1 labels (34/10) on the tracks (drains) and on
   the top gate head (gate). The Metal2 gate line over the heads inside the ring stays.
+- `pmos_dist_oa_mirror`'s open west side (task R P1): the owner asked why it looks "sawed off" and, after the
+  answer (it continues `pmos_oa_core_mirror`'s gate line; the narrow devices at its east end are the end dummies DER,
+  4 x 1 um, D = S = B = vdd, gate vpg_oa): "keep it open, it's fine as a pair".
 - `pmos_s2d_loads`: "make the horizontal dd, ln, lp metal1 lines equal length (for symmetry)": the three channel
   buses (Metal2) span the same x range (`gate_lines(equal_buses=True)`).
 - `pmos_d2s_switches`, `pmos_s2d_pd_switches`, `pmos_slot_switches`: "need to get broken up": retired
