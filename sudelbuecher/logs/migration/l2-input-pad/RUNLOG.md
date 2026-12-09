@@ -370,3 +370,11 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   2-step jog reach of the free row y 3.15); loads' lp / dd / ln stubs north + an M2 keepout over the loads' east part
   (their pins leave north instead of being walled in). Route: vss solved, dd open on the first variant; second variant
   running.
+- 8 Dec 18:15-23:35: strip routed and checked; claude/l2-input-pad 87e73f13 (L 195, DRC 0, LVS match, negative
+  mismatch, LU ok, Metal1 rail straps: vdd wiring 0.05..0.45 Ohm vs 51..70 delivered; REJOIN_FLOORPLAN.md section 9
+  as built). Reported to the coordinator; paths sent to l2-slot; P9 not used (told l1-pmos-arrays).
+- 8 Dec 23:35 owner (via coordinator): no proactive higher-level layout; no layout work unless the owner asks directly.
+- 9 Dec: l1-nmos-arrays and l1-pmos-arrays rework their primitives at the owner's request (NMOS pushed 4b8c663b /
+  9f3c275b / 80be55da, not yet reviewed; PMOS in progress). Do not update the strip until the owner releases them.
+  Owner on pins: l1 pin positions are suggestions; l2 may move / shorten them and connect inside cells.
+- 9 Dec 18:00 reminder (finalize floorplan): already done (section 9, 87e73f13). Idle.
