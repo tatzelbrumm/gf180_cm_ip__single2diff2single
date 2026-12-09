@@ -352,7 +352,47 @@
    "length": 24.6
   }
  ],
+ "vias_per_stub": [
+  [
+   "vcmfb",
+   4
+  ],
+  [
+   "vdd",
+   4
+  ],
+  [
+   "voutn",
+   4
+  ],
+  [
+   "voutp",
+   4
+  ],
+  [
+   "vss",
+   2
+  ],
+  [
+   "x",
+   4
+  ],
+  [
+   "xc",
+   4
+  ],
+  [
+   "y",
+   4
+  ],
+  [
+   "yc",
+   4
+  ]
+ ],
+ "stubs_reduced": [],
  "stubs_moved": 0,
+ "pad_bridges": 4,
  "outline": [
   0,
   0,
@@ -373,6 +413,8 @@
   "E": true,
   "W": true
  },
+ "dummy_straps": false,
+ "tap_strips": [],
  "shared_gaps": {
   "0": [
    "voutp",

@@ -608,7 +608,31 @@
    "length": 52.12
   }
  ],
+ "vias_per_stub": [
+  [
+   "d10",
+   4
+  ],
+  [
+   "vnc",
+   4
+  ],
+  [
+   "vres",
+   4
+  ],
+  [
+   "vss",
+   2
+  ],
+  [
+   "vss",
+   4
+  ]
+ ],
+ "stubs_reduced": [],
  "stubs_moved": 0,
+ "pad_bridges": 44,
  "outline": [
   0,
   0,
@@ -633,6 +657,8 @@
   "E": true,
   "W": true
  },
+ "dummy_straps": false,
+ "tap_strips": [],
  "shared_gaps": {
   "0": [
    "vss",

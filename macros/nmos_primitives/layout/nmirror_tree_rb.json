@@ -214,7 +214,19 @@
    "length": 17.92
   }
  ],
+ "vias_per_stub": [
+  [
+   "ni",
+   2
+  ],
+  [
+   "vbp",
+   2
+  ]
+ ],
+ "stubs_reduced": [],
  "stubs_moved": 0,
+ "pad_bridges": 5,
  "outline": [
   0,
   0,
@@ -235,6 +247,8 @@
   "E": true,
   "W": true
  },
+ "dummy_straps": false,
+ "tap_strips": [],
  "shared_gaps": {},
  "abutment": [
   {

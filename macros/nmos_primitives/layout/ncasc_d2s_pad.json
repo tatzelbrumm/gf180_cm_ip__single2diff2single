@@ -360,7 +360,31 @@
    "length": 35.32
   }
  ],
+ "vias_per_stub": [
+  [
+   "b",
+   4
+  ],
+  [
+   "l1",
+   4
+  ],
+  [
+   "vss",
+   2
+  ],
+  [
+   "x",
+   4
+  ],
+  [
+   "y",
+   4
+  ]
+ ],
+ "stubs_reduced": [],
  "stubs_moved": 0,
+ "pad_bridges": 8,
  "outline": [
   0,
   0,
@@ -384,6 +408,8 @@
   "E": true,
   "W": true
  },
+ "dummy_straps": false,
+ "tap_strips": [],
  "shared_gaps": {
   "0": [
    "vss",
