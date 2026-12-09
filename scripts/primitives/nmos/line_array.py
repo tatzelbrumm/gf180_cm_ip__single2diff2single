@@ -162,7 +162,8 @@ class LineArray(MosArray):
         # ---- stack the lines and place the buses (global y) -------------------------------------------
         yoff, busy = [], [dict(s={}, d={}) for _ in range(nl)]
         gap_nets = {}
-        TW = um(s.ring_w)                                        # tap strip: one contact row, as wide as the ring
+        TROWS = int(lo_.get("tap_rows", 1))                      # tap strip: one contact row, as wide as the ring;
+        TW = um(s.ring_w) if TROWS == 1 else snap(2 * co + R["co_sp"] + 2 * e)   # two rows where LU.7 needs them
         TG = R["imp_enc_comp"] + R["imp_to_comp"] + 10           # N+ of the islands, P+ of the strip: 0.40 um
         taps = []                                                # (y0, y1) of the tap strips
         tap_side = {}                                            # (line, local side) -> (y0, y1) of its strip
@@ -223,7 +224,7 @@ class LineArray(MosArray):
         RGP = um(lo_["ring_gap"])                                # outermost bus / band / strap to the ring
         in_w, in_e = -SG, max(x_lines_end + SG, x_right + RGP)
         in_s, in_n = y_lo - RGP, y_hi + RGP
-        OMx = um(lo_.get("open_margin", 0.30))                   # content to outline on a side without ring
+        OMx = um(lo_.get("open_margin", 0.40))                   # content to outline without ring (DV.8: poly 0.40)
         ox0 = (in_w - RWd - RM) if ring["W"] else -OMx
         ox1 = (in_e + RWd + RM) if ring["E"] else max(x_lines_end, x_right) + OMx
         oy0 = (in_s - RWd - RM) if ring["S"] else y_lo - OMx
@@ -545,8 +546,8 @@ class LineArray(MosArray):
             self.box("comp", xa, ty0, xb, ty1)
             self.box("m1", xa, ty0, xb, ty1)
             self.box("pplus", xa - (0 if ring["W"] else iq), ty0 - iq, xb + (0 if east else iq), ty1 + iq)
-            self.contacts_x((in_w + 300) if ring["W"] else (xa + e), (in_e - 300) if east else (xb - e),
-                            (ty0 + ty1) // 2)
+            for yc in (((ty0 + ty1) // 2,) if TROWS == 1 else (ty0 + e + co // 2, ty1 - e - co // 2)):
+                self.contacts_x((in_w + 300) if ring["W"] else (xa + e), (in_e - 300) if east else (xb - e), yc)
         self.box("dualgate", ox0, oy0, ox1, oy1)
         self.box("prbnd", ox0, oy0, ox1, oy1)
 

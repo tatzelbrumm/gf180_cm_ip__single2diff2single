@@ -125,7 +125,7 @@ def has_ptap(arr):
 def build_fixture(arr, name, gds_path):
     """Test fixture of a cell without its own substrate tap (owner, task R step 1, proposal 4: "the block supplies
     the tap"): the cell inside a one-row P+ ring 0.30 um outside its outline, the ring tied to the cell's ring-net
-    Metal2 pins on W and E by Metal2 + Via1, as the block will. Flattened, so that the cell's labels are the
+    Metal2 pins (W / E, or S / N for a cell turned 90 degrees) by Metal2 + Via1, as the block will. Flattened, so that the cell's labels are the
     fixture's ports. Returns the fixture's cell name."""
     import klayout.db as db
     from mos_array import R
@@ -143,16 +143,24 @@ def build_fixture(arr, name, gds_path):
     sides = dict(S=(x0i - RW, y0i - RW, x1i + RW, y0i), N=(x0i - RW, y1i, x1i + RW, y1i + RW),
                  W=(x0i - RW, y0i, x0i, y1i), E=(x1i, y0i, x1i + RW, y1i))
     ties = [p for p in arr.info["pins"] if p["net"] == s.ring_net and p["layer"] == "Metal2"]
-    tie_y = sorted({round(off + p["y"] * 1000) for p in ties})
+    tie_y = sorted({round(off + p["y"] * 1000) for p in ties if p["side"] in "WE"})
+    tie_x = sorted({round(off + p["x"] * 1000) for p in ties if p["side"] in "SN"})
     for k, (a, b, c, d) in sides.items():
         box("comp", a, b, c, d); box("m1", a, b, c, d)
         box("pplus", a - iq, b - iq, c + iq, d + iq)
         if k in "SN":
-            n = (c - a - 2 * e + sp) // (co + sp)
-            xs = a + ((c - a) - (n * co + (n - 1) * sp)) // 2
             yc = (b + d) // 2
-            for i in range(n):
-                box("contact", xs + i * (co + sp), yc - co // 2, xs + i * (co + sp) + co, yc + co // 2)
+            segs = [(a + e, c - e)]
+            for tx in tie_x:                                    # no contact under a tie via
+                sa, sb = segs.pop()
+                segs += [(sa, tx - 400), (tx + 400, sb)]
+            for (sa, sb) in segs:
+                if sb - sa < co:
+                    continue
+                n = (sb - sa + sp) // (co + sp)
+                xs = sa + ((sb - sa) - (n * co + (n - 1) * sp)) // 2
+                for i in range(n):
+                    box("contact", xs + i * (co + sp), yc - co // 2, xs + i * (co + sp) + co, yc + co // 2)
         else:
             xc = (a + c) // 2
             segs = [(b + 350, d - 350)]
@@ -168,6 +176,16 @@ def build_fixture(arr, name, gds_path):
                     box("contact", xc - co // 2, ys + i * (co + sp), xc + co // 2, ys + i * (co + sp) + co)
     for p in ties:
         y = round(off + p["y"] * 1000); bw = round(p["width"] * 1000)
+        if p["side"] in "SN":
+            x = round(off + p["x"] * 1000)
+            if p["side"] == "S":
+                yr = y0i - RW // 2
+                box("m2", x - bw // 2, yr - land // 2, x + bw // 2, off + 400)
+            else:
+                yr = y1i + RW // 2
+                box("m2", x - bw // 2, off + H - 400, x + bw // 2, yr + land // 2)
+            fx.shapes(li["via1"]).insert(db.Box(x - v1 // 2, yr - v1 // 2, x + v1 // 2, yr + v1 // 2))
+            continue
         if p["side"] == "W":
             xr = x0i - RW // 2
             box("m2", xr - land // 2, y - bw // 2, off + 400, y + bw // 2)
@@ -244,7 +262,7 @@ def one(name, out, ports=False):
     with open(os.path.join(d["verification"], name, "summary.txt"), "w") as fh:
         fh.write(r["summary"].replace(os.path.abspath(out) + "/", "") + "\n")
     row = dict(name=name, w=info["width"], h=info["height"], area=info["area"],
-               drc="PASS" if r["drc"]["pass"] else "FAIL", lvs="PASS" if r["lvs"]["pass"] else "FAIL",
+               drc="PASS" if (r["drc"]["pass"] and (not fixture or fixture["bare_ok"])) else "FAIL", lvs="PASS" if r["lvs"]["pass"] else "FAIL",
                mdrc="PASS" if r["magic_drc"]["pass"] else "FAIL", mlvs="PASS" if r["magic_lvs"]["pass"] else "FAIL",
                ok=r["pass"])
     if ports:

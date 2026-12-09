@@ -371,7 +371,9 @@ class MosArray:
             ie = R["imp_enc_comp"]
             self.box(imp_dev, -ie, Y(i, -ie), p["x_end"] + ie, Y(i, W + ie))
             for (fx0, fx1, g, a, b, si, Ws, Lg) in p["fingers"]:
-                self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, p["head0"]))
+                # gate head just above the finger's own COMP (owner, 9 Dec: "get rid of unnecessarily wide poly
+                # gate connections"): a short device in a row of tall ones no longer runs its poly up to the row's head
+                self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, Ws + R["head_gap"]))
                 self.info["fingers"].append(dict(row=i, g=g, a=a, b=b, x=(fx0 + fx1) / 2000,
                                                  w=Ws / 1000, l=Lg / 1000))
             # S/D contacts, strips, vias
@@ -394,16 +396,19 @@ class MosArray:
                 if runs and runs[-1][2] == f[2] and runs[-1][3] == f[5] and f[0] - runs[-1][1] <= p["SD"]:
                     runs[-1][1] = f[1]
                 else:
-                    runs.append([f[0], f[1], f[2], f[5]])
-            for (hx0, hx1, net, si) in runs:
-                self.box("poly", hx0, Y(i, p["head0"]), hx1, Y(i, p["head0"] + p["head_h"]))
-                self.contacts_x(hx0 + R["poly_enc_co"], hx1 - R["poly_enc_co"], Y(i, p["headc"]))
+                    runs.append([f[0], f[1], f[2], f[5], f[6]])
+            for (hx0, hx1, net, si, Ws) in runs:
+                h0 = Ws + R["head_gap"]                          # this segment's head (its own W)
+                hc = h0 + p["head_h"] // 2
+                self.box("poly", hx0, Y(i, h0), hx1, Y(i, h0 + p["head_h"]))
+                self.contacts_x(hx0 + R["poly_enc_co"], hx1 - R["poly_enc_co"], Y(i, hc))
                 mh = R["m1_head_h"] // 2
-                self.box("m1", hx0, Y(i, p["headc"] - mh), hx1, Y(i, p["headc"] + mh))
+                self.box("m1", hx0, Y(i, hc - mh), hx1, Y(i, hc + mh))
                 yb = p["yg"][net]
-                if yb != p["headc"]:
+                if yb != hc:
                     sx = snap((hx0 + hx1) // 2)
-                    self.box("m1", sx - land // 2, Y(i, p["headc"]), sx + land // 2, Y(i, yb + land // 2))
+                    self.box("m1", sx - land // 2, Y(i, min(hc, yb) - land // 2 if yb < hc else hc),
+                             sx + land // 2, Y(i, yb + land // 2))
                     self.via1(sx, Y(i, yb))
                 else:
                     pitch = v1 + 2 * R["v1_sp"]

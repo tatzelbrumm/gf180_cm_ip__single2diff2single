@@ -850,3 +850,178 @@ PRIMITIVES.pop("bg_npair_slot_r90", None)
 # Retired (coordinator, 2026-12-03: nmirror_tree_rb accepted, 6a567e6a): nmirror_rb_slot (NI, NBP and SF on one line).
 # Its generator functions stay above; its files stay in macros/nmos_primitives, marked in RETIRED.md.
 PRIMITIVES.pop("nmirror_rb_slot", None)
+
+
+# ---- rework, owner 2026-12-09 ("accepting your step-1 work was completely premature"): ------------------------------
+# finger-row cells turned into gate lines ("rotate transistors by 90 degrees, connect poly by abutment"), Metal1 stubs
+# wide enough for 2 to 4 vias (line_array.py), small or differently sized transistors out of the arrays (the l2 stages
+# place them as single devices), series nodes as short local bridges ("reverse direction of one long transistor").
+# Template: the IHP primitive skills (sg13cmos5l_cm_ip__single2diff2single, sudel_buecher,
+# agents/A3_oa_nmos_primitives/out/skill and agents/A4_oa_pmos_primitives/out/skill): rotated fingers on one gate
+# strip, narrow end dummies with a Metal1 strap (D = S), ties only where latch-up needs them, small devices out of the
+# matched array or as a coda.
+# tb 0.22 um: a via landing of the facing line on the bus next to a line keeps M1.2a (0.23 um) from that line's
+# contact pads (with 0.15 um only a same-net pad could sit under it).
+REWORK_OPTS = dict(COMPACT, dummy_strap=True, taps=True, tb=0.22)
+
+
+def _leg_lines(rows, drains, gate, w, l, fingers=2, coda=None):
+    """Lines from a placement pattern of legs (one row of the pattern = one gate line, same order): every leg is
+    `fingers` islands of w (its drain, source `vss`), '*' a dummy leg (D = S = `vss`, strapped), narrow end dummies.
+    coda: {line index: [islands]} appended after that line's east end dummy (not part of the matched pattern)."""
+    lines = []
+    for r, q in enumerate(rows):
+        isl = [_dum(END_DUM)]
+        for d in q:
+            for _ in range(fingers):
+                isl.append(_dum(w) if d == "*" else _isl(d, w, "vss", drains[d]))
+        isl.append(_dum(END_DUM))
+        isl += [dict(x) for x in (coda or {}).get(r, [])]
+        lines.append(dict(gate=gate, l=l, islands=isl))
+    return lines
+
+
+def nmirror_tree_pad_line(**k):
+    """Output pad tree on gate `ni` (NI diode `ni`, NBP `vbp`, NABP `vabp`; legs of 2 x 1.5 / 6 um) in the same
+    3 x 3 leg pattern as before (cc_grid), each pattern row one gate line `ni`, L 6 um; NBPC (`vbpc`, 2 x 1.2 um) as a
+    coda at the east end of line 2; BN (`vbn` diode, one island 6 / 6 um) on its own gate line `vbn` on top.
+    Lines up / down / up / down: drain sides of lines 0-1 and 2-3 share one set of buses, the `vss` sources of
+    lines 1-2 share a P+ tap strip."""
+    rows = cc_grid(TREE_LEGS, 3, 3, weights=dict.fromkeys(TREE_LEGS, 1.0), yscale=0.7)
+    lines = _leg_lines(rows, TREE_DRAINS, "ni", 1.5, 6.0,
+                       coda={2: [_isl("NBPC", 1.2, "vss", "vbpc"), _isl("NBPC", 1.2, "vss", "vbpc")]})
+    lines.append(dict(gate="vbn", l=6.0, islands=[_isl("BN", 6.0, "vss", "vbn")]))
+    lg = {d: chr(65 + i) for i, d in enumerate(TREE_LEGS)}
+    return _line_spec("nmirror_tree_pad", lines, 1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(lg.get(d, d) for d in q) for q in rows] + ["BN"],
+                                legend=lg), **{**CKW, **k})
+
+
+def nmirror_tree_slot_line(**k):
+    """Output pad tree, slot form: the 1-D pattern of legs as before (cc_rows); NI, NBP, NABP on gate line `ni`
+    (NBPC 2 x 1.2 um as the coda at its east end), BN (2 legs, gate `vbn`) on its own line above; drain sides facing
+    (one set of buses)."""
+    legs = dict(TREE_LEGS, BN=2)
+    seq = cc_rows(legs, 1)[0]
+    ni = [d for d in seq if d != "BN"]
+    lines = _leg_lines([ni], TREE_DRAINS, "ni", 1.5, 6.0,
+                       coda={0: [_isl("NBPC", 1.2, "vss", "vbpc"), _isl("NBPC", 1.2, "vss", "vbpc")]})
+    lines += _leg_lines([["BN", "BN"]], TREE_DRAINS, "vbn", 1.5, 6.0)
+    lg = {d: chr(65 + i) for i, d in enumerate(legs)}
+    return _line_spec("nmirror_tree_slot", lines, 1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(lg[d] for d in ni), "DD"], legend=lg), **{**CKW, **k})
+
+
+def nmirror_tree_s2d_pad_line(**k):
+    """Input pad tree on gate `ni`: NI (diode) and NBP (`vbp`), 2 legs of 2 x 1.5 / 6 um each, on ONE gate line
+    (dummy NI NBP NBP NI dummy, common centroid along the line), NBPC (`vbpc`, 2 x 1.2 um) as the coda. No west ring
+    side (abuts the sink cell's east ring, l2-input-pad, task R)."""
+    lines = _leg_lines([["NI", "NBP", "NBP", "NI"]], dict(NI="ni", NBP="vbp"), "ni", 1.5, 6.0,
+                       coda={0: [_isl("NBPC", 1.2, "vss", "vbpc"), _isl("NBPC", 1.2, "vss", "vbpc")]})
+    k.setdefault("ring", dict(N=True, S=True, E=True, W=False))
+    return _line_spec("nmirror_tree_s2d_pad", lines, 1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["*IIPPPPII* CC"]), **{**CKW, **k})
+
+
+def nsink_d2s_pad_line(**k):
+    """Fold sinks SX (`x`), SY (`y`) of the output pad, gate `vbn`, legs of 2 x 4.5 / 6 um, 4 legs each, in the same
+    3 x 3 leg pattern as before (one dummy leg in the centre), each pattern row one gate line."""
+    legs = dict(SX=4, SY=4)
+    rows = cc_grid(legs, 3, 3, weights=dict.fromkeys(legs, 1.0), yscale=0.7)
+    lines = _leg_lines(rows, dict(SX="x", SY="y"), "vbn", 4.5, 6.0)
+    return _line_spec("nsink_d2s_pad", lines, 4.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(dict(SX="X", SY="Y").get(d, d) for d in q) for q in rows]),
+                      **{**CKW, **k})
+
+
+def nsink_s2d_line(rows=3, cols=6, name="nsink_s2d_pad", **k):
+    """Input pad sink group S (17 fingers 6 / 6 um on gate `vbn`: SX 5, SY 5, SXC 3, SYC 3, BN 1) in the same
+    cc_grid pattern as before, each pattern row one gate line of islands 6 um wide (pattern dummies keep 6 um,
+    end dummies 1 um, all strapped D = S = `vss`)."""
+    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                   pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)])
+    drains = dict(X="x", Y="y", P="xc", Q="yc", B="vbn")
+    names = dict(X="SX", Y="SY", P="SXC", Q="SYC", B="BN")
+    lines = []
+    for q in grid:
+        isl = [_dum(END_DUM)] + [_dum(6.0) if d == "*" else _isl(names[d], 6.0, "vss", drains[d]) for d in q] \
+            + [_dum(END_DUM)]
+        lines.append(dict(gate="vbn", l=6.0, islands=isl))
+    return _line_spec(name, lines, 6.0, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(q) for q in grid], legend=names), **{**CKW, **k})
+
+
+def nsink_s2d_pad_line(**k):
+    """Three lines leave one `vss` channel: its tap strip has two contact rows (LU.7 guideline 3 %: 2.9 % with one)."""
+    spec = nsink_s2d_line(3, 6, "nsink_s2d_pad", **k)
+    spec.line_opts["tap_rows"] = 2
+    return spec
+
+
+def nsink_s2d_narrow_line(**k):
+    return nsink_s2d_line(6, 3, "nsink_s2d_narrow", **k)
+
+
+def nsink_s2d_el_line(**k):
+    return nsink_s2d_line(9, 2, "nsink_s2d_el", **k)
+
+
+def nsw_rb_slot_line(**k):
+    """Switches of the replica bias, 1 / 1 um each: gate line `en_b` with TDN (s `vss`, d `ni`), SPD (s `vss`,
+    d `vcm`), SPD (s `vss`, d `vref`); gate line `en` with TGN (s `ni`, d `iref`) above it, its source `ni` facing
+    the `ni` drain of TDN (one shared bus)."""
+    l0 = [_isl("TDN", 1.0, "vss", "ni"), _isl("SPD_vcm", 1.0, "vss", "vcm"), _isl("SPD_vref", 1.0, "vss", "vref")]
+    l1 = [_isl("TGN", 1.0, "ni", "iref")]
+    return _line_spec("nsw_rb_slot", [dict(gate="en_b", l=1.0, islands=l0), dict(gate="en", l=1.0, islands=l1)],
+                      1.0, 1.0, opts=dict(COMPACT, orient=[1, 1], tb=0.22), meta=dict(pattern=["TDN SPD SPD", "TGN"]),
+                      **{**CKW, **k})
+
+
+def nsw_s2d_pad_line(**k):
+    """Input pad enable switches of one size (1 / 1 um) on ONE gate line `en_3v3_b`: TDN (s `vss`, d `ni`), TPN
+    (s `voutp`, d `vcm`), TNN (s `voutn`, d `vcm`); one Metal2 bus per net. TGN (2 / 1 um, gate `en_3v3`) and BNC
+    (`vbnc` diode, 1 / 15 um) are out of this cell (owner, 9 Dec: "break up array of differently sized
+    transistors"): the l2 stage places them as single transistors. No guard ring (abuts its neighbours)."""
+    isl = [_isl("TDN", 1.0, "vss", "ni"), _isl("TPN", 1.0, "voutp", "vcm"), _isl("TNN", 1.0, "voutn", "vcm")]
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
+    return _line_spec("nsw_s2d_pad", [dict(gate="en_3v3_b", l=1.0, islands=isl)], 1.0, 1.0,
+                      opts=dict(COMPACT, min_ext=0.30), meta=dict(pattern=["TDN TPN TNN"]), **{**CKW, **k})
+
+
+def nen_s2d_pad_line(**k):
+    """Input pad enable keeper: KP1 (`en_3v3` - `kpm`) and KP2 (`kpm` - `vss`), 1 / 25 um each, on ONE gate line
+    `en_b`; KP2 turned the other way (owner, 9 Dec: "reverse direction of one long transistor"), so that both `kpm`
+    terminals are side by side and joined by a Metal1 bridge (no bus). IN (2 / 1 um) is out of this cell: the l2
+    stage places it. No guard ring; cell turned 90 degrees (gate line vertical)."""
+    isl = [_isl("KP1", 1.0, "kpm", "en_3v3"), _isl("KP2", 1.0, "kpm", "vss")]
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
+    return _line_spec("nen_s2d_pad", [dict(gate="en_b", l=25.0, islands=isl, local=["kpm"])], 1.0, 25.0,
+                      opts=dict(COMPACT, min_ext=0.30, rotate=90), meta=dict(pattern=["KP1 KP2 (kpm bridged)"]),
+                      **{**CKW, **k})
+
+
+def nmisc_d2s_pad_line(**k):
+    """Output pad power-down pair PDE1 (`en_3v3` - `pde`, diode-connected) and PDE2 (`pde` - `vss`), 0.5 / 50 um,
+    on ONE gate line `en_3v3`; PDE2 turned the other way, both `pde` terminals joined by a Metal1 bridge. The short
+    transistors (DC1, DC2, DC3, IEN, TGN, TDN, SABN) and the `vbnc` diode BNC are out of this cell (owner, 9 Dec):
+    the l2 stage places them as single transistors. Cell turned 90 degrees (gate line vertical)."""
+    isl = [_isl("PDE1", 0.5, "pde", "en_3v3"), _isl("PDE2", 0.5, "pde", "vss")]
+    return _line_spec("nmisc_d2s_pad", [dict(gate="en_3v3", l=50.0, islands=isl, local=["pde"])], 0.5, 50.0,
+                      opts=dict(COMPACT, rotate=90), meta=dict(pattern=["PDE1 PDE2 (pde bridged)"]),
+                      **{**CKW, **k})
+
+
+REWORK = {
+    "nmirror_tree_pad": nmirror_tree_pad_line,
+    "nmirror_tree_slot": nmirror_tree_slot_line,
+    "nmirror_tree_s2d_pad": nmirror_tree_s2d_pad_line,
+    "nsink_d2s_pad": nsink_d2s_pad_line,
+    "nsink_s2d_pad": nsink_s2d_pad_line,
+    "nsink_s2d_narrow": nsink_s2d_narrow_line,
+    "nsink_s2d_el": nsink_s2d_el_line,
+    "nsw_rb_slot": nsw_rb_slot_line,
+    "nsw_s2d_pad": nsw_s2d_pad_line,
+    "nen_s2d_pad": nen_s2d_pad_line,
+    "nmisc_d2s_pad": nmisc_d2s_pad_line,
+}
+PRIMITIVES.update(REWORK)
