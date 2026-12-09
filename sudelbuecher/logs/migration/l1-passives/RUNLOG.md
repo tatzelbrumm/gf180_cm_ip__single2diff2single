@@ -146,3 +146,14 @@ matched), so capacitors now get their gate shortened by 2 um (netgen property er
 takes either BJT marker, so both are deleted. All eight: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS
 match, negative test PASS (`tool_logs/step1_built/<cell>/`). Pushed `1387a28a` (cells), `e7ccfe2d` (pnp8 negative),
 docs; outlines sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
+
+## 2026-12-09
+
+**16:25-17:00 UTC.** l1-pmos-arrays relayed the owner's word of 9 Dec ("coordinate with the other l1 agents ... a common
+set of rules and skills") and the shared skill `.claude/skills/gate-line-mos-primitives/` (SKILL.md R1-R9 on
+`claude/l1-nmos-arrays`, `pmos_gf180mcuD.md` R10-R14 on `claude/l1-pmos-arrays`). Wrote the passives companion
+`passives_gf180mcuD.md` (P1-P10), pushed `ab852b3c`. Measured my placed cells against R2 / R10: single Via1 in every
+connection of the resistor arrays (`deg_r4_ab` 16, `bg_res` 78, `rtie_pair` 4); long Metal2 pin lines in `deg_r4_ab`
+(39.8 um) and `pnp8` (22.3 um). `multivia.py` on scratch copies: DRC / LVS clean, grows `bg_res` 12 / 78, `deg_r4_ab`
+10 / 16, `rtie_pair` 4 / 4. Proposed a generator fix (two vias along each track) and R10 labels to the coordinator;
+no cell changed, waiting for the word.

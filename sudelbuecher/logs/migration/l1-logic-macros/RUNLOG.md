@@ -205,3 +205,13 @@ Times UTC, 2026-12-01.
     0.35 um.
   - W 18.7 -> 18.9: an outer-track Metal2 wire stuck out 0.05 um past the boundary.
   - Commit and outline sent to the coordinator and l2-slot. l2-slot re-places `s16_ctrl`.
+
+## 9 Dec 2026
+
+- 16:25 UTC, l1-pmos-arrays relayed the owner's request of 9 Dec: the l1 agents share one set of rules and skills.
+  The shared skill is `.claude/skills/gate-line-mos-primitives/`: SKILL.md R1-R9 from l1-nmos-arrays, PMOS companion
+  R10-R14.
+  - Added `logic_gf180mcuD.md` (lessons L1-L9), `claude/l1-logic-macros` deac4706. Documentation only.
+  - R2 (more than one via per connection) on `s16_ls5`: its routing, from l2-slot's router, has 6 of 7 Via1 and 11 of
+    15 Via2 connections on a single cut.
+  - Asked the coordinator: fix it in `s16_ls5` (option a) or in l2-slot's router (option b). No cell changed.

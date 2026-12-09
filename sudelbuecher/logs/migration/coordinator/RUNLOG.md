@@ -623,3 +623,44 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   - decisions written to the brief (2ee0ed12);
   - every l1 and l2 session got its go with the confirmed items;
   - the "your call" items are left out of this round (schematic or pad-cell changes, or new layouts near the freeze).
+
+## 8 Dec 17:25–18:20 UTC: task R at speed
+
+Owner, 17:25: "do P8b … Make it faster if you can, in particular for the next 90 minutes." The targets were moved to
+18:15 today (brief a395f552).
+
+Accepted by rerun and merged into `migration`:
+
+| Session | Commit | Content | Record |
+| --- | --- | --- | --- |
+| l1-passives | 1387a28a, 4423668d | P1 bottom tap strip, P3 pnp8 without outer ring, negative tests 8/8 | e82ea58a, 85dd9ccb |
+| l1-logic-macros | 2117c819 | s16_ls5 632 -> 321 um2 | 60233b57 |
+| l1-pmos-arrays | 8fc69261 | P8b, P1, P2, P5, P7 (pmos_rb_tubs port bt) | be8bace9 |
+| l1-pmos-arrays | 58d7c86c, 2cb13549 | P9; all 33 cells XOR 0; three input-pad cells | 14690cb9 |
+| l1-nmos-arrays | a2e2233c | narrow dummies, nfold one island, ringless nsw / nen, tree west-open | 163a80d9 |
+| l2-output-pad | 0a6e1678, e3e58f48 | output strip d2s_slot, 240 x 75 um: DRC die coverage only, LVS 3x match | 5d34765f, 3e785088 |
+
+Interface: input strip L 195 um, output strip L 240 um, slot reserve 245 um.
+
+Owner, 18:20: "hold off on the global placement … do stretto on the references … just 'compact'." (brief 61e9e678)
+- l2-slot stopped the slot_16 placement. The strip-placed slot is kept local, and its scripts are to be committed
+  switched off.
+- Back-annotation ff9ae96d (five dummy W, XF nf 1), not merged: the branch also carries an interim, strip-less
+  slot_16.
+- Reference stretto fe562ace: four top blocks 30446 -> 27715 um2 (-9 %). My rerun was running at 18:25.
+
+Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session was told to push its current state.
+
+## 8 Dec 18:25–18:45 UTC: reference stretto finished (owner's pause; session quota at 99 %)
+
+- Reference stretto, l2-slot c25a6bc1:
+  - four reference blocks 30446 -> 25930 um2 (-14.8 %); s16_ctrl 9781 -> 6891 um2 (-30 %);
+  - first pass (fe562ace) checked by rerun, XOR 0 (record 8789679e);
+  - later passes (7713c863, 50901879, 1b9643ed, c25a6bc1) not yet rerun by the coordinator;
+  - not merged: the branch carries an interim, strip-less slot_16, and the global placement is on hold.
+- PMOS P9 cells for bias_dist_pd: l1-pmos-arrays 1bdf9f4d. Not merged; merge together with the l2-slot branch.
+- Input strip: claude/l2-input-pad d89745b3, WIP, 195 x 75 um, 2 terminals unrouted, no checks yet.
+- Next after the pause:
+  1. rerun and accept the later stretto passes and 1bdf9f4d;
+  2. accept the input strip;
+  3. the owner decides when to resume the global placement.
