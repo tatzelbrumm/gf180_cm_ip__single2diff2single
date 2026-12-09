@@ -146,7 +146,7 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   cell's nets kept apart (new `row_check.py`), LU.7 4.6 %. Deviations from my plan message to l2-slot: OA cascodes'
   sources on N (not S); row gap 1.45 (not 1.70); both cascode cells got two-row side rings so that shared sides are
   equally wide (found while planning, before any build). All other 29 cells XOR-identical.
-- 9 Dec, about 15:50 to 16:45 UTC, owner's review of the PMOS primitives ("need massive revisions"; coordinate rules
+- 9 Dec, about 15:50 to 16:35 UTC, owner's review of the PMOS primitives ("need massive revisions"; coordinate rules
   and skills with the other l1 agents). Coordinator and the three l2 sessions told, at the owner's request, that the
   cells are under review and not to be acted on, with the owner's note that pins are suggestions. Shared skill: l1-nmos-arrays'
   `gate-line-mos-primitives` adopted (R10-R14 added there from this review); companions from this session (PMOS),
