@@ -91,7 +91,11 @@ its PMOS values and pitfalls go into `pmos_gf180mcuD.md` next to this file.
 
 R10. **A pin is a label on the bus where the net already is.** No Metal2 pin lines that run from an internal bus or
      channel track to a cell edge ("the pins do not have to be on top"); the l2 stage connects to the bus and may
-     remove interconnect stubs.
+     remove interconnect stubs. Do not over-apply it: a line that is the net's own connection stays. In particular
+     the Metal2 line inside the ring that joins abutted gate heads stays; only its continuation over the ring to a cell
+     edge, there just to offer a pin, goes. Owner, after it had been replaced by poly: "no, the vertical metal2
+     connection within the guard ring between two horizontal abutted gates is okay. DO NOT REPLACE WITH ONLY POLY."
+     (`pmos_gf180mcuD.md`, pitfall 5.)
 
 R11. **Symmetry about a shared bias line.** Two devices that share a gate (a cascode pair on `vbpc`, `vpc_bg`) put
      that gate line in the vertical middle of the cell, and the two devices are mirror images under a flip about it.
