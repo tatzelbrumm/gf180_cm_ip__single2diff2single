@@ -3,6 +3,43 @@
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-nmos-arrays` (from `migration`, merged
 again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md`.
 
+## Rework after the owner's corrections of 9 Dec
+
+The owner: "accepting your step-1 work was completely premature", with a list of corrections per cell. Template now
+followed: the IHP primitive skills of the predecessor project (`sg13cmos5l_cm_ip__single2diff2single`, branch
+`sudel_buecher`, `agents/A3_oa_nmos_primitives/out/skill`, `agents/A4_oa_pmos_primitives/out/skill`). Lessons as
+a project skill: `.claude/skills/gate-line-mos-primitives/` (rules R1-R9, gf180mcuD values and pitfalls). Device
+changes for the sheets: `BACKANNOTATION.md`, first section. **None of this has been reviewed by the owner yet.**
+
+| Cell | Owner's correction | Now | W x H um before -> after | Vias per S/D stub |
+| --- | --- | --- | --- | --- |
+| `bg_npair_slot` | widen S/D for 3 or 4 vias | wide stubs | 28.28 x 17.32 (same) | 4 (dummies 2) |
+| `ncasc_d2s_pad`, `ncasc_s2d_pad` | the same | wide stubs | 39.34 x 15.12, 26.96 x 14.44 (same) | 4 (dummies 2) |
+| `nfold_rb_slot` | the same | wide stubs | 43.88 x 6.84 (same) | 4 |
+| `nab_d2s_pad` | widen if possible | wide stubs | 27.29 x 12.44 (same) | 4; seven stubs in the crossing centre channel 1 to 3 |
+| `nmirror_bd_slot` | widen if possible | wide stubs | 21.88 x 11.74 (same) | 3 (1.5 um islands) |
+| `nmirror_tree_rb` | widen if possible | wide stubs | 20.28 x 10.53 (same) | 2 (1.2 um islands) |
+| `oa_npair_slot` | widen if possible | wide stubs | 56.92 x 16.10 (same) | 4 (dummies 2) |
+| `oa_triode_slot` | widen if possible | wide stubs | 12.28 x 23.24 (same) | 2 (1 um islands) |
+| `nmirror_rb_slot` | widen if possible | retired since 3 Dec (`RETIRED.md`); not reworked | - | - |
+| `nmirror_tree_pad` | rotate 90 deg, poly by abutment | gate lines `ni` x 3 (same leg pattern) + `vbn` (BN); NBPC coda | 59.24 x 27.16 -> 22.96 x 37.22 (1609 -> 855 um2) | 2 to 4 |
+| `nmirror_tree_slot` | the same | gate lines `ni` (NBPC coda) and `vbn` (BN), drain sides facing | 164.00 x 10.71 -> 39.12 x 19.98 (1756 -> 782 um2) | 3 (NBPC 2) |
+| `nmirror_tree_s2d_pad` | the same | ONE gate line `ni` (I P P I in legs), NBPC coda; west side open as before | 29.85 x 22.61 -> 23.46 x 11.26 (675 -> 264 um2) | 3 (NBPC 2) |
+| `nsink_d2s_pad` | the same | three gate lines `vbn` (same leg pattern), P+ tap strip in the `vss` channel | 58.46 x 24.91 -> 37.84 x 28.50 (1456 -> 1078 um2) | 4 |
+| `nsink_s2d_pad` | the same | three gate lines (same cc_grid), tap strip with two contact rows (LU.7) | 62.18 x 35.79 -> 48.40 x 31.59 (2225 -> 1529 um2) | 3 to 4 |
+| `nsink_s2d_narrow` | the same | six gate lines, two tap strips | 41.66 x 64.10 -> 29.32 x 56.44 (2670 -> 1655 um2) | 4 |
+| `nsink_s2d_el` | the same | nine gate lines, four tap strips | 33.86 x 88.45 -> 22.96 x 82.20 (2995 -> 1887 um2) | 4 |
+| `nsw_rb_slot` | rotate, abutment, widen | gate lines `en_b` (TDN, SPD, SPD) and `en` (TGN), `ni` shared | 10.24 x 9.31 -> 7.60 x 10.36 | 2 (1 um islands) |
+| `nsw_s2d_pad` | rotate same-size devices, no duplicate M2, widen, break up | TDN, TPN, TNN on ONE line `en_3v3_b`, one bus per net; TGN, BNC out (l2) | 26.73 x 12.15 -> 6.04 x 6.46 | 2 |
+| `nen_s2d_pad` | gates by abutment, reverse one, short `kpm`, IN out | KP1, KP2 on ONE line `en_b`, `kpm` bridged (no pin); IN out (l2); turned 90 deg | 28.95 x 13.65 -> 28.83 x 4.68 | 2 |
+| `nmisc_d2s_pad` | the same, short ones out, no redundant M2 | PDE1, PDE2 on ONE line `en_3v3`, `pde` bridged (no pin); DC1-3, IEN, TGN, TDN, SABN, BNC out (l2); turned 90 deg | 58.60 x 24.31 -> 53.87 x 5.24 | 1 (0.5 um islands) |
+| `oa_nsmall_slot` | l2 breaks it up; no over-wide poly | gate heads per device (short devices' poly ends above their own COMP) | 13.66 x 18.31 (same) | - |
+| `bg_nsmall_slot` | (not listed; same builder) | the same | 11.34 x 17.41 (same) | - |
+
+Pins: same nets everywhere, except `nsw_s2d_pad` (no `en_3v3`, `iref`, `vbnc`), `nen_s2d_pad` (no `kpm`; pins now
+on S / N, turned) and `nmisc_d2s_pad` (only `en_3v3`, `vss` left). Latch-up (l2-slot's `lu_check.py`): LU.3 at most
+7.48 um in all cells, LU.7 3.0 % to 75 % (nsink_s2d_pad 3.6 % with the two-row strip, 2.9 % with one).
+
 ## At the top: assumptions and departures
 
 1. **Own array generator, not `gf180prim.mos`.** This session's generator,

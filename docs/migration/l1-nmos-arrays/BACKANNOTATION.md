@@ -4,6 +4,32 @@ Rule 7 of `docs/launch/L2_REJOIN_STRETTO_TASK.md`: a finger split, a series devi
 by the layout is listed here, and goes into the block's xschem sheet. Total W and L of every device are those of the
 sheets unless a row says otherwise.
 
+## Rework, owner corrections of 9 Dec (gate lines, multi-via stubs, devices out of the arrays)
+
+Finger W and L of every matched device are unchanged. In a gate line every finger is its own COMP island with its own
+source and drain contact row (no diffusion shared between neighbouring fingers): on the sheet a device of n fingers
+becomes **m = n** (separate islands) instead of nf = n, and its junction areas (AS / AD, PS / PD) come from the
+extraction, not from the nf formula. Dummies: end dummies 1 um wide (D = S = `vss`, G = the line's gate), pattern
+dummies keep the device width.
+
+| Cell | Device / sheet | Change | Sheet action |
+| --- | --- | --- | --- |
+| `nmirror_tree_pad` | NI 4 x 1.5, NBP 4 x 1.5, NABP 8 x 1.5, NBPC 2 x 1.2 (L 6), BN 1 x 6 / 6 | gate lines `ni` (3) and `vbn` (1); dummies 6 x 1.0 + 2 x 1.5 (were 8 x 1.5) | m = finger count |
+| `nmirror_tree_slot` | NI 4, NBP 4, NABP 8, BN 4 islands of 1.5 / 6; NBPC 2 x 1.2 | gate lines `ni` and `vbn` (BN no longer in the `ni` row); dummies 4 x 1.0 (were 2 x 1.5) | m = finger count |
+| `nmirror_tree_s2d_pad` | NI 4 x 1.5, NBP 4 x 1.5, NBPC 2 x 1.2 (L 6) | ONE gate line (was four rows + one); dummies 2 x 1.0 (were 8 x 1.5) | m = finger count |
+| `nsink_d2s_pad` | SX, SY 8 x 4.5 / 6 each | three gate lines `vbn`; dummies 6 x 1.0 + 2 x 4.5 (were 8 x 4.5) | m = 8 |
+| `nsink_s2d_pad` | SX 5, SY 5, SXC 3, SYC 3, BN 1 islands of 6 / 6 | three gate lines; dummies 6 x 1.0 + 1 x 6 (were 7 x 6) | m = finger count |
+| `nsink_s2d_narrow` | as above | six gate lines; dummies 12 x 1.0 + 1 x 6 (were 13 x 6) | the same |
+| `nsink_s2d_el` | as above | nine gate lines; dummies 18 x 1.0 + 1 x 6 (were 19 x 6) | the same |
+| `nsw_rb_slot` | TDN, SPD (2), TGN, 1 / 1 | gate lines `en_b` (TDN, SPD, SPD) and `en` (TGN) | none |
+| `nsw_s2d_pad` | TGN (2 / 1, gate `en_3v3`), BNC (`vbnc` diode, 1 / 15) | **out of the cell**: the l2 stage places them as single transistors | instances move to the block sheet / layout |
+| `nen_s2d_pad` | IN (2 / 1) | **out of the cell** (l2 places it) | the same |
+| `nen_s2d_pad` | KP2 (`kpm` - `vss`) | S / D swapped on the line (symmetric device), `kpm` bridged to KP1 | none |
+| `nmisc_d2s_pad` | DC1, DC2, DC3 (2 / 2), IEN, TGN, TDN, SABN (L 0.7), BNC (1 / 12) | **out of the cell** (l2 places them) | instances move to the block sheet / layout |
+| `nmisc_d2s_pad` | PDE2 (`pde` - `vss`) | S / D swapped, `pde` bridged to PDE1 | none |
+| `oa_nsmall_slot`, `bg_nsmall_slot` | all | gate heads per device (shorter field poly over the small devices); devices unchanged | none |
+| all gate-line cells | S / D stubs | 2 to 4 Via1 per terminal (was 1) | none (PEX) |
+
 ## Task R step 1 (owner decisions 8 Dec; claude/l1-nmos-arrays e171c992, 0e6bbdd3, e551c772, 9b06492a)
 
 | Cell | Device / sheet | Change | Sheet action |

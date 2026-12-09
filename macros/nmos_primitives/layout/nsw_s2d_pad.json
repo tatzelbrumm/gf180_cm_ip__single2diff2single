@@ -2,76 +2,22 @@
  "name": "nsw_s2d_pad",
  "pins": [
   {
-   "net": "iref",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 6.15,
-   "width": 0.5
-  },
-  {
-   "net": "iref",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 26.59,
-   "y": 6.15,
-   "width": 0.5
-  },
-  {
    "net": "ni",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 5.25,
-   "width": 0.5
+   "y": 4.55,
+   "width": 0.38
   },
   {
    "net": "ni",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 26.59,
-   "y": 5.25,
-   "width": 0.5
-  },
-  {
-   "net": "vss",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 4.35,
-   "width": 0.5
-  },
-  {
-   "net": "vss",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 26.59,
-   "y": 4.35,
-   "width": 0.5
-  },
-  {
-   "net": "voutp",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 3.45,
-   "width": 0.5
-  },
-  {
-   "net": "voutp",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 26.59,
-   "y": 3.45,
-   "width": 0.5
+   "x": 5.9,
+   "y": 4.55,
+   "width": 0.38
   },
   {
    "net": "vcm",
@@ -79,71 +25,17 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 2.55,
-   "width": 0.5
+   "y": 5.21,
+   "width": 0.38
   },
   {
    "net": "vcm",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 26.59,
-   "y": 2.55,
-   "width": 0.5
-  },
-  {
-   "net": "voutn",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 1.65,
-   "width": 0.5
-  },
-  {
-   "net": "voutn",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 26.59,
-   "y": 1.65,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 0.75,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 26.59,
-   "y": 0.75,
-   "width": 0.5
-  },
-  {
-   "net": "en_3v3",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 9.6,
-   "width": 0.5
-  },
-  {
-   "net": "en_3v3",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 26.59,
-   "y": 9.6,
-   "width": 0.5
+   "x": 5.9,
+   "y": 5.21,
+   "width": 0.38
   },
   {
    "net": "en_3v3_b",
@@ -151,125 +43,168 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 10.5,
-   "width": 0.5
+   "y": 5.87,
+   "width": 0.38
   },
   {
    "net": "en_3v3_b",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 26.59,
-   "y": 10.5,
-   "width": 0.5
+   "x": 5.9,
+   "y": 5.87,
+   "width": 0.38
   },
   {
-   "net": "vbnc",
+   "net": "vss",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 11.4,
-   "width": 0.5
+   "y": 1.91,
+   "width": 0.38
   },
   {
-   "net": "vbnc",
+   "net": "vss",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 26.59,
-   "y": 11.4,
-   "width": 0.5
+   "x": 5.9,
+   "y": 1.91,
+   "width": 0.38
+  },
+  {
+   "net": "voutp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 1.25,
+   "width": 0.38
+  },
+  {
+   "net": "voutp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 5.9,
+   "y": 1.25,
+   "width": 0.38
+  },
+  {
+   "net": "voutn",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 0.59,
+   "width": 0.38
+  },
+  {
+   "net": "voutn",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 5.9,
+   "y": 0.59,
+   "width": 0.38
   }
  ],
  "fingers": [
   {
    "row": 0,
-   "g": "en_3v3",
-   "a": "iref",
-   "b": "ni",
-   "x": 1.71,
-   "w": 2.0,
-   "l": 1.0
-  },
-  {
-   "row": 0,
    "g": "en_3v3_b",
-   "a": "ni",
-   "b": "vss",
-   "x": 4.03,
+   "a": "vss",
+   "b": "ni",
+   "x": 1.66,
+   "y": 3.23,
    "w": 1.0,
-   "l": 1.0
+   "l": 1.0,
+   "dev": "TDN"
   },
   {
    "row": 0,
    "g": "en_3v3_b",
    "a": "voutp",
    "b": "vcm",
-   "x": 6.35,
+   "x": 3.02,
+   "y": 3.23,
    "w": 1.0,
-   "l": 1.0
+   "l": 1.0,
+   "dev": "TPN"
   },
   {
    "row": 0,
    "g": "en_3v3_b",
-   "a": "vcm",
-   "b": "voutn",
-   "x": 7.95,
+   "a": "voutn",
+   "b": "vcm",
+   "x": 4.38,
+   "y": 3.23,
    "w": 1.0,
-   "l": 1.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vss",
-   "b": "vbnc",
-   "x": 17.27,
-   "w": 1.0,
-   "l": 15.0
+   "l": 1.0,
+   "dev": "TNN"
   }
  ],
  "rows": [
   {
    "row": 0,
-   "orient": "up",
+   "orient": "up, gate en_3v3_b",
    "comp_y": [
-    7.02,
-    9.02
+    2.25,
+    4.21
+   ],
+   "comp_x": [
+    1.16,
+    4.88
    ],
    "sd_buses": {
-    "iref": 6.15,
-    "ni": 5.25,
-    "vss": 4.35,
-    "voutp": 3.45,
-    "vcm": 2.55,
-    "voutn": 1.65,
-    "vbnc": 0.75
+    "vss": 1.91,
+    "voutp": 1.25,
+    "voutn": 0.59,
+    "ni": 4.55,
+    "vcm": 5.21
    },
    "gate_buses": {
-    "en_3v3": 9.6,
-    "en_3v3_b": 10.5,
-    "vbnc": 11.4
+    "en_3v3_b": 5.87
    },
-   "length": 24.52,
-   "comp_x": [
-    0.73,
-    25.25
-   ]
+   "length": 5.24
   }
  ],
+ "vias_per_stub": [
+  [
+   "ni",
+   2
+  ],
+  [
+   "vcm",
+   2
+  ],
+  [
+   "voutn",
+   2
+  ],
+  [
+   "voutp",
+   2
+  ],
+  [
+   "vss",
+   2
+  ]
+ ],
+ "stubs_reduced": [],
+ "stubs_moved": 0,
+ "pad_bridges": 2,
  "outline": [
-  0.0,
-  0.0,
-  26.73,
-  12.15
+  0,
+  0,
+  6.04,
+  6.46
  ],
- "width": 26.73,
- "height": 12.15,
- "area": 324.77,
- "straps": [
-  "vbnc"
- ],
+ "width": 6.04,
+ "height": 6.46,
+ "area": 39.02,
+ "straps": [],
  "w": 1.0,
  "l": 1.0,
  "model": "nfet_06v0",
@@ -280,46 +215,47 @@
   "E": false,
   "W": false
  },
+ "dummy_straps": false,
  "tap_strips": [],
- "merged_channels": {},
+ "shared_gaps": {},
+ "abutment": [
+  {
+   "line": 0,
+   "gate": "en_3v3_b",
+   "l": 1.0,
+   "islands": 3
+  }
+ ],
  "meta": {
-  "kind": "strips",
+  "kind": "gate lines",
   "pattern": [
-   "TGN | TDN | TPN TNN | BNC"
-  ],
-  "legend": {}
+   "TDN TPN TNN"
+  ]
  },
  "centroids": {
-  "iref en_3v3 ni": {
+  "TDN": {
    "fingers": 1,
-   "dx_um": -5.752,
-   "drow": 0.0
+   "dx_um": -1.36,
+   "dy_um": 0.0,
+   "drow": 0
   },
-  "ni en_3v3_b vss": {
+  "TNN": {
    "fingers": 1,
-   "dx_um": -3.432,
-   "drow": 0.0
+   "dx_um": 1.36,
+   "dy_um": 0.0,
+   "drow": 0
   },
-  "vcm en_3v3_b voutp": {
+  "TPN": {
    "fingers": 1,
-   "dx_um": -1.112,
-   "drow": 0.0
-  },
-  "vcm en_3v3_b voutn": {
-   "fingers": 1,
-   "dx_um": 0.488,
-   "drow": 0.0
-  },
-  "vbnc vbnc vss": {
-   "fingers": 1,
-   "dx_um": 9.808,
-   "drow": 0.0
+   "dx_um": 0.0,
+   "dy_um": 0.0,
+   "drow": 0
   }
  },
  "fixture": {
   "name": "nsw_s2d_pad_fixture",
-  "w": 28.89,
-  "h": 14.31,
+  "w": 8.2,
+  "h": 8.62,
   "bare_ok": true
  }
 }

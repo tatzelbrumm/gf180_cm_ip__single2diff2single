@@ -29,11 +29,11 @@ Subcircuit pins:
 Circuit 1: nmirror_tree_pad                |Circuit 2: nmirror_tree_pad                
 -------------------------------------------|-------------------------------------------
 vbn                                        |vbn                                        
-vss                                        |vss                                        
-ni                                         |ni                                         
 vabp                                       |vabp                                       
 vbp                                        |vbp                                        
 vbpc                                       |vbpc                                       
+ni                                         |ni                                         
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nmirror_tree_pad and nmirror_tree_pad are equivalent.

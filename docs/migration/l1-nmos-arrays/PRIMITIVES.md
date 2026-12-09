@@ -11,7 +11,21 @@ negative test of the LVS deck on these cells is `macros/nmos_primitives/verifica
 This session's Python ports of DRC and LVS (`scripts/primitives/nmos/ports/`, from before the container was
 repaired) still run with `--ports`.
 
-## How every primitive is built (`scripts/primitives/nmos/mos_array.py`)
+## Rework of 9 Dec (owner: "accepting your step-1 work was completely premature")
+
+Since 9 Dec all cells but `oa_nsmall_slot` and `bg_nsmall_slot` are **gate lines** (`line_array.py`): fingers turned
+so that W runs along one shared poly line per gate net and L (gates connected by abutment), Metal1 S/D stubs wide
+enough for 2 to 4 Via1, one Metal2 bus per net per channel, narrow end dummies (1 um, D = S = `vss` strapped by one
+Metal1 plate), a `vss`-only channel between two lines drawn as a P+ tap strip, series devices turned so that their
+internal node is one short Metal1 bridge (`kpm`, `pde`), and devices of another size or gate moved out of the cells
+(`nsw_s2d_pad`: TGN, BNC; `nen_s2d_pad`: IN; `nmisc_d2s_pad`: DC1-3, IEN, TGN, TDN, SABN, BNC; the l2 stages place
+them). `oa_nsmall_slot`, `bg_nsmall_slot` keep finger rows with a gate head per device. Rules, template and
+gf180mcuD values: `.claude/skills/gate-line-mos-primitives/`. Sizes before / after and the list per cell:
+`SUMMARY.md`, first section; sheet actions: `BACKANNOTATION.md`. Where the older text below disagrees (finger rows,
+legs sharing sources, tap strips between finger rows, devices in strips), the rework and the per-cell sections
+generated below are current.
+
+## How the finger-row primitives were built (`scripts/primitives/nmos/mos_array.py`; now only `*_nsmall_slot`)
 
 ```
    +-- ring (P+ substrate tap, 2 contact rows, Metal1), may be opened per side ----------------+
@@ -133,25 +147,25 @@ W and L are those of the schematics.
 
 ```
 primitive                      W x H um  area um2  KLayout-DRC  KLayout-LVS  Magic-DRC  netgen-LVS  LVS-negative
-nmirror_tree_slot       164.00 x  10.71    1756.4  PASS         PASS         PASS       PASS        PASS
-nmirror_tree_pad         59.24 x  27.16    1609.0  PASS         PASS         PASS       PASS        PASS
+nmirror_tree_slot        39.12 x  19.98     781.6  PASS         PASS         PASS       PASS        PASS
+nmirror_tree_pad         22.96 x  37.22     854.6  PASS         PASS         PASS       PASS        PASS
 oa_npair_slot            56.92 x  16.10     916.4  PASS         PASS         PASS       PASS        PASS
 oa_triode_slot           12.28 x  23.24     285.4  PASS         PASS         PASS       PASS        PASS
-nsink_d2s_pad            58.46 x  24.91    1456.2  PASS         PASS         PASS       PASS        PASS
+nsink_d2s_pad            37.84 x  28.50    1078.4  PASS         PASS         PASS       PASS        PASS
 ncasc_d2s_pad            39.34 x  15.12     594.8  PASS         PASS         PASS       PASS        PASS
 nmirror_bd_slot          21.88 x  11.74     256.9  PASS         PASS         PASS       PASS        PASS
 nfold_rb_slot            43.88 x   6.84     300.1  PASS         PASS         PASS       PASS        PASS
 oa_nsmall_slot           13.66 x  18.31     250.1  PASS         PASS         PASS       PASS        PASS
-nsw_rb_slot              10.24 x   9.31      95.3  PASS         PASS         PASS       PASS        PASS
-nsink_s2d_pad            62.18 x  35.79    2225.4  PASS         PASS         PASS       PASS        PASS
-nsink_s2d_narrow         41.66 x  64.10    2670.4  PASS         PASS         PASS       PASS        PASS
-nsink_s2d_el             33.86 x  88.45    2994.9  PASS         PASS         PASS       PASS        PASS
+nsw_rb_slot               7.60 x  10.36      78.7  PASS         PASS         PASS       PASS        PASS
+nsink_s2d_pad            48.40 x  31.59    1529.0  PASS         PASS         PASS       PASS        PASS
+nsink_s2d_narrow         29.32 x  56.44    1654.8  PASS         PASS         PASS       PASS        PASS
+nsink_s2d_el             22.96 x  82.20    1887.3  PASS         PASS         PASS       PASS        PASS
 ncasc_s2d_pad            26.96 x  14.44     389.3  PASS         PASS         PASS       PASS        PASS
-nmirror_tree_s2d_pad     29.85 x  22.61     674.9  PASS         PASS         PASS       PASS        PASS
-nsw_s2d_pad              26.73 x  12.15     324.8  PASS         PASS         PASS       PASS        PASS   (checked on the fixture)
-nen_s2d_pad              28.95 x  13.65     395.2  PASS         PASS         PASS       PASS        PASS   (checked on the fixture)
+nmirror_tree_s2d_pad     23.46 x  11.26     264.2  PASS         PASS         PASS       PASS        PASS
+nsw_s2d_pad               6.04 x   6.46      39.0  PASS         PASS         PASS       PASS        PASS
+nen_s2d_pad              28.83 x   4.68     134.9  PASS         PASS         PASS       PASS        PASS
 nab_d2s_pad              27.29 x  12.44     339.5  PASS         PASS         PASS       PASS        PASS
-nmisc_d2s_pad            58.60 x  24.31    1424.6  PASS         PASS         PASS       PASS        PASS
+nmisc_d2s_pad            53.87 x   5.24     282.3  PASS         PASS         PASS       PASS        PASS
 bg_npair_slot            28.28 x  17.32     489.8  PASS         PASS         PASS       PASS        PASS
 bg_nsmall_slot           11.34 x  17.41     197.4  PASS         PASS         PASS       PASS        PASS
 nmirror_tree_rb          20.28 x  10.53     213.6  PASS         PASS         PASS       PASS        PASS
@@ -159,46 +173,41 @@ nmirror_tree_rb          20.28 x  10.53     213.6  PASS         PASS         PAS
 
 ## `nmirror_tree_slot`
 
-NMOS mirror of the bias tree (`bias_tree_pd` of the output pad, GF180 sizes of `g2-output-pad`):
-the diode NI that receives `iref` (drain = gate `ni`), the sinks NBP (`vbp`) and NABP (`vabp`) in
-legs of 2 x 1.5 um / 6 um (NI 6 um, NBP 6 um, NABP 12 um), and BN (the `vbn` diode, own gate `vbn`,
-6 um; matching group G13 of `g2-output-pad`), common source `vss`; NBPC (`vbpc`, 2 x 1.2 um = 2.4 um)
-as its own strip at the east end. Slot form: one row, 1-D common centroid.
+Output pad tree, slot form: the 1-D pattern of legs as before (cc_rows); NI, NBP, NABP on gate line `ni`
+(NBPC 2 x 1.2 um as the coda at its east end), BN (2 legs, gate `vbn`) on its own line above; drain sides facing
+(one set of buses).
 
-- Outline (PR_bndry): **164.00 x 10.71 um**, area 1756.44 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **39.12 x 19.98 um**, area 781.62 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs), C = NABP (drain `vabp`, 4 legs), D = BN (drain `vbn`, 2 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
-- NBPC: own strip at the east end of row 0, drain `vbpc`, 2 fingers of 1.2 um.
-- Metal1 straps in the east gap join the buses of: `ni`, `vbn`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 2 fingers, dx -6.66 um, drow 0.0; `vabp ni vss` 8 fingers, dx -6.66 um, drow 0.0; `ni ni vss` 4 fingers, dx -6.66 um, drow 0.0; `vbp ni vss` 4 fingers, dx -6.66 um, drow 0.0; `vbn vbn vss` 4 fingers, dx -6.66 um, drow 0.0; `vbpc ni vss` 2 fingers, dx 73.26 um, drow 0.0
-- Row 0 (up): COMP x 1.38 to 160.86 um, y 6.1 to 7.6 um; S/D buses (y um) `vabp` 5.23, `ni` 4.33, `vbp` 3.43, `vbn` 2.53, `vbpc` 1.63; gate buses `ni` 8.18, `vbn` 9.08.
+- Letters in the patterns: `NI` / `A`, `NBP` / `B`, `NABP` / `C`, `BN` / `D`; `*` = dummy (D = S = `vss`, the line's gate).
+- Vias per S/D stub (net, vias): `ni` 3, `vabp` 3, `vbn` 3, `vbp` 3, `vbpc` 2.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `BN` 4 fingers, dx 0.0 um, drow 0; `NABP` 8 fingers, dx -1.978 um, drow 0; `NBP` 4 fingers, dx -1.978 um, drow 0; `NBPC` 2 fingers, dx 15.822 um, drow 0; `NI` 4 fingers, dx -1.978 um, drow 0
+- Row 0 (up, gate ni): COMP x 1.94 to 37.18 um, y 1.3 to 8.26 um; S/D buses (y um) `vabp` 8.67, `vbp` 9.99, `vbpc` 10.65; gate buses `ni` 9.33.
+- Row 1 (down, gate vbn): COMP x 14.66 to 24.46 um, y 11.72 to 18.68 um; S/D buses (y um) ; gate buses `vbn` 11.31.
+- Gate lines (one poly line each, bottom first): `ni` L 6.0 um through 20 islands; `vbn` L 6.0 um through 6 islands. Patterns: `CABCCBAC` / `DD`.
 
-![nmirror_tree_slot](../../../macros/nmos_primitives/render/nmirror_tree_slot.png)
+![nmirror_tree_slot](../../../macros/nmos_primitives/render/nmirror_tree_slot_legible.png)
 
-Detail, west end: ![nmirror_tree_slot detail](../../../macros/nmos_primitives/render/nmirror_tree_slot_detail.png)
+Gate abutment, zoom: ![nmirror_tree_slot abutment](../../../macros/nmos_primitives/render/nmirror_tree_slot_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `vabp` | Metal2 | W | 0.140 | 5.230 | 0.5 |
-| `vabp` | Metal2 | E | 163.860 | 5.230 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 4.330 | 0.5 |
-| `ni` | Metal2 | E | 163.860 | 4.330 | 0.5 |
-| `vbp` | Metal2 | W | 0.140 | 3.430 | 0.5 |
-| `vbp` | Metal2 | E | 163.860 | 3.430 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 2.530 | 0.5 |
-| `vbn` | Metal2 | E | 163.860 | 2.530 | 0.5 |
-| `vbpc` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `vbpc` | Metal2 | E | 163.860 | 1.630 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 8.180 | 0.5 |
-| `ni` | Metal2 | E | 163.860 | 8.180 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 9.080 | 0.5 |
-| `vbn` | Metal2 | E | 163.860 | 9.080 | 0.5 |
-| `vss` | Metal1 ring | S | 82.000 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 82.000 | 10.120 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 5.355 | 0.38 |
-| `vss` | Metal1 ring | E | 163.410 | 5.355 | 0.38 |
+| `vabp` | Metal2 | W | 0.140 | 8.670 | 0.38 |
+| `vabp` | Metal2 | E | 38.980 | 8.670 | 0.38 |
+| `ni` | Metal2 | W | 0.140 | 9.330 | 0.38 |
+| `ni` | Metal2 | E | 38.980 | 9.330 | 0.38 |
+| `vbp` | Metal2 | W | 0.140 | 9.990 | 0.38 |
+| `vbp` | Metal2 | E | 38.980 | 9.990 | 0.38 |
+| `vbpc` | Metal2 | W | 0.140 | 10.650 | 0.38 |
+| `vbpc` | Metal2 | E | 38.980 | 10.650 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 11.310 | 0.38 |
+| `vbn` | Metal2 | E | 38.980 | 11.310 | 0.38 |
+| `vss` | Metal1 ring | S | 19.560 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 19.560 | 19.390 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 9.990 | 0.38 |
+| `vss` | Metal1 ring | E | 38.530 | 9.990 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nmirror_tree_slot/summary.txt`):
 
@@ -212,61 +221,52 @@ magic_lvs  PASS  verification/nmirror_tree_slot/magic/nmirror_tree_slot.magic_lv
 
 ## `nmirror_tree_pad`
 
-The same mirror, pad form: NI, NBP, NABP (8 legs and one dummy leg) on a 3 x 3 grid of legs placed by
-search for common centroids (cc_grid); BN (the `vbn` diode, ONE finger 6 / 6 um as in the schematic and
-near the fold sinks' 4.5 um fingers: narrow fingers raised the output stage's I_Q by 15 %, l2-output-pad
-BACKANNOTATION.md item 10) and NBPC (strip) in a fourth, short row.
-Width under 70 um for the pad's device zone.
+Output pad tree on gate `ni` (NI diode `ni`, NBP `vbp`, NABP `vabp`; legs of 2 x 1.5 / 6 um) in the same
+3 x 3 leg pattern as before (cc_grid), each pattern row one gate line `ni`, L 6 um; NBPC (`vbpc`, 2 x 1.2 um) as a
+coda at the east end of line 2; BN (`vbn` diode, one island 6 / 6 um) on its own gate line `vbn` on top.
+Lines up / down / up / down: drain sides of lines 0-1 and 2-3 share one set of buses, the `vss` sources of
+lines 1-2 share a P+ tap strip.
 
-- Outline (PR_bndry): **59.24 x 27.16 um**, area 1608.96 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **22.96 x 37.22 um**, area 854.57 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs), C = NABP (drain `vabp`, 4 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
-- NBPC: own strip at the east end of row 0, drain `vbpc`, 2 fingers of 1.2 um.
-- Metal1 straps in the east gap join the buses of: `vabp`, `vbp`, `ni`, `vbn`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 8 fingers, dx 1.78 um, drow -0.222; `vabp ni vss` 8 fingers, dx 1.78 um, drow -0.222; `vbp ni vss` 4 fingers, dx 1.78 um, drow -0.222; `ni ni vss` 4 fingers, dx 1.78 um, drow -0.222; `vbn vbn vss` 1 fingers, dx -21.32 um, drow 1.778; `vbpc ni vss` 2 fingers, dx -10.7 um, drow 1.778
-- Row 0 (up): COMP x 1.38 to 54.54 um, y 3.4 to 4.9 um; S/D buses (y um) `vabp` 2.53, `vbp` 1.63; gate buses `ni` 5.48.
-- Row 1 (down): COMP x 1.38 to 54.54 um, y 7.16 to 8.66 um; S/D buses (y um) `vss` 10.43, `ni` 9.53; gate buses `ni` 6.58.
-- Row 2 (up): COMP x 1.38 to 54.54 um, y 13.1 to 14.6 um; S/D buses (y um) `vss` 10.43, `vabp` 12.23, `vbp` 11.33; gate buses `ni` 15.18.
-- Row 3 (down): COMP x 1.38 to 22.26 um, y 17.76 to 23.76 um; S/D buses (y um) `vbn` 24.63, `vbpc` 25.53; gate buses `vbn` 17.18, `ni` 16.28.
+- Letters in the patterns: `NI` / `A`, `NBP` / `B`, `NABP` / `C`; `*` = dummy (D = S = `vss`, the line's gate).
+- Vias per S/D stub (net, vias): `ni` 3, `vabp` 3, `vbn` 4, `vbp` 3, `vbpc` 2; P+ tap strips (y um): [[17.76, 18.14]].
+- Metal1 straps in the east gap join the buses of: `vabp`, `vbp`, `ni`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `BN` 1 fingers, dx 0.0 um, drow 0; `NABP` 8 fingers, dx -1.031 um, drow 0; `NBP` 4 fingers, dx -1.031 um, drow 0; `NBPC` 2 fingers, dx 6.689 um, drow 0; `NI` 4 fingers, dx -0.251 um, drow 0
+- Row 0 (up, gate ni): COMP x 3.5 to 17.02 um, y 1.3 to 8.26 um; S/D buses (y um) `vabp` 8.67, `vbp` 9.33; gate buses `ni` 9.99.
+- Row 1 (down, gate ni): COMP x 3.5 to 17.02 um, y 10.4 to 17.36 um; S/D buses (y um) ; gate buses `ni` 9.99.
+- Row 2 (up, gate ni): COMP x 1.94 to 18.58 um, y 18.54 to 25.5 um; S/D buses (y um) `vabp` 25.91, `vbp` 26.57, `vbpc` 27.23; gate buses `ni` 27.89.
+- Row 3 (down, gate vbn): COMP x 7.26 to 13.26 um, y 28.96 to 35.92 um; S/D buses (y um) ; gate buses `vbn` 28.55.
+- Gate lines (one poly line each, bottom first): `ni` L 6.0 um through 8 islands; `ni` L 6.0 um through 8 islands; `ni` L 6.0 um through 10 islands; `vbn` L 6.0 um through 1 islands. Patterns: `CBC` / `A*A` / `CBC` / `BN`.
 
-![nmirror_tree_pad](../../../macros/nmos_primitives/render/nmirror_tree_pad.png)
+![nmirror_tree_pad](../../../macros/nmos_primitives/render/nmirror_tree_pad_legible.png)
 
-Detail, west end: ![nmirror_tree_pad detail](../../../macros/nmos_primitives/render/nmirror_tree_pad_detail.png)
+Gate abutment, zoom: ![nmirror_tree_pad abutment](../../../macros/nmos_primitives/render/nmirror_tree_pad_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `vabp` | Metal2 | W | 0.140 | 2.530 | 0.5 |
-| `vabp` | Metal2 | E | 59.100 | 2.530 | 0.5 |
-| `vbp` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `vbp` | Metal2 | E | 59.100 | 1.630 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 5.480 | 0.5 |
-| `ni` | Metal2 | E | 59.100 | 5.480 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 10.430 | 0.5 |
-| `vss` | Metal2 | E | 59.100 | 10.430 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 9.530 | 0.5 |
-| `ni` | Metal2 | E | 59.100 | 9.530 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 6.580 | 0.5 |
-| `ni` | Metal2 | E | 59.100 | 6.580 | 0.5 |
-| `vabp` | Metal2 | W | 0.140 | 12.230 | 0.5 |
-| `vabp` | Metal2 | E | 59.100 | 12.230 | 0.5 |
-| `vbp` | Metal2 | W | 0.140 | 11.330 | 0.5 |
-| `vbp` | Metal2 | E | 59.100 | 11.330 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 15.180 | 0.5 |
-| `ni` | Metal2 | E | 59.100 | 15.180 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 24.630 | 0.5 |
-| `vbn` | Metal2 | E | 59.100 | 24.630 | 0.5 |
-| `vbpc` | Metal2 | W | 0.140 | 25.530 | 0.5 |
-| `vbpc` | Metal2 | E | 59.100 | 25.530 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 17.180 | 0.5 |
-| `vbn` | Metal2 | E | 59.100 | 17.180 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 16.280 | 0.5 |
-| `ni` | Metal2 | E | 59.100 | 16.280 | 0.5 |
-| `vss` | Metal1 ring | S | 29.620 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 29.620 | 26.570 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 13.580 | 0.38 |
-| `vss` | Metal1 ring | E | 58.650 | 13.580 | 0.38 |
+| `vabp` | Metal2 | W | 0.140 | 8.670 | 0.38 |
+| `vabp` | Metal2 | E | 22.820 | 8.670 | 0.38 |
+| `vabp` | Metal2 | W | 0.140 | 25.910 | 0.38 |
+| `vabp` | Metal2 | E | 22.820 | 25.910 | 0.38 |
+| `vbp` | Metal2 | W | 0.140 | 9.330 | 0.38 |
+| `vbp` | Metal2 | E | 22.820 | 9.330 | 0.38 |
+| `vbp` | Metal2 | W | 0.140 | 26.570 | 0.38 |
+| `vbp` | Metal2 | E | 22.820 | 26.570 | 0.38 |
+| `ni` | Metal2 | W | 0.140 | 9.990 | 0.38 |
+| `ni` | Metal2 | E | 22.820 | 9.990 | 0.38 |
+| `ni` | Metal2 | W | 0.140 | 27.890 | 0.38 |
+| `ni` | Metal2 | E | 22.820 | 27.890 | 0.38 |
+| `vbpc` | Metal2 | W | 0.140 | 27.230 | 0.38 |
+| `vbpc` | Metal2 | E | 22.820 | 27.230 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 28.550 | 0.38 |
+| `vbn` | Metal2 | E | 22.820 | 28.550 | 0.38 |
+| `vss` | Metal1 ring | S | 11.480 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 11.480 | 36.630 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 18.610 | 0.38 |
+| `vss` | Metal1 ring | E | 22.370 | 18.610 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nmirror_tree_pad/summary.txt`):
 
@@ -287,6 +287,7 @@ and y), ONE set of buses between facing lines. End dummies D = S = `vss`, G = `v
 
 - Outline (PR_bndry): **56.92 x 16.10 um**, area 916.41 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 5.0 um, l = 2.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `d10` 4, `vnc` 4, `vres` 4, `vss` 2, `vss` 4.
 - Metal1 straps in the east gap join the buses of: `d10`, `vnc`, `vres`.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `M10` 18 fingers, dx -0.0 um, drow 0; `M11` 9 fingers, dx -0.0 um, drow 0
 - Row 0 (up, gate vnc): COMP x 1.94 to 52.54 um, y 1.61 to 4.57 um; S/D buses (y um) `vres` 1.27, `vss` 4.91, `d10` 5.57; gate buses `vnc` 6.23.
@@ -340,6 +341,7 @@ each as two islands of 1 um: ONE gate line through dummy MCS MCL MCL MCS dummy.
 
 - Outline (PR_bndry): **12.28 x 23.24 um**, area 285.39 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.0 um, l = 17.5 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `vbr` 2, `vres` 2.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `MCL` 2 fingers, dx 0.0 um, drow 0; `MCS` 2 fingers, dx 0.0 um, drow 0
 - Row 0 (up, gate vbr): COMP x 2.14 to 10.14 um, y 1.6 to 20.06 um; S/D buses (y um) `vres` 21.61; gate buses `vbr` 20.71.
 - Gate lines (one poly line each, bottom first): `vbr` L 17.5 um through 6 islands. Patterns: `*  MCS MCL MCL MCS  *`.
@@ -373,48 +375,43 @@ magic_lvs  PASS  verification/oa_triode_slot/magic/oa_triode_slot.magic_lvs.out
 
 ## `nsink_d2s_pad`
 
-Fold sinks of the output pad's DDA (`d2s_mpdda_pd` XSX, XSY: 36 um / 6 um each, gate `vbn`,
-drains `x`, `y`, source `vss`; `g2-output-pad` matching group G4) in legs of 2 x 4.5 um / 6 um,
-4 legs each, on a 3 x 3 grid of legs (one dummy leg in the centre) placed by search: SX and SY both
-centred. Width under 70 um.
+Fold sinks SX (`x`), SY (`y`) of the output pad, gate `vbn`, legs of 2 x 4.5 / 6 um, 4 legs each, in the same
+3 x 3 leg pattern as before (one dummy leg in the centre), each pattern row one gate line.
 
-- Outline (PR_bndry): **58.46 x 24.91 um**, area 1456.24 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **37.84 x 28.50 um**, area 1078.44 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 4.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Legs: A = SX (drain `x`, 4 legs), B = SY (drain `y`, 4 legs); `*` = dummy leg. Gate `vbn`, source `vss`; end dummies per row: 1 finger(s), gate `vbn`.
-- Metal1 straps in the east gap join the buses of: `x`, `y`, `vbn`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss vbn vss` 8 fingers, dx 0.0 um, drow 0.0; `vss vbn x` 8 fingers, dx 0.0 um, drow 0.0; `vss vbn y` 8 fingers, dx 0.0 um, drow 0.0
-- Row 0 (up): COMP x 1.38 to 54.54 um, y 3.4 to 7.9 um; S/D buses (y um) `x` 2.53, `y` 1.63; gate buses `vbn` 8.48.
-- Row 1 (down): COMP x 1.38 to 54.54 um, y 10.16 to 14.66 um; S/D buses (y um) `vss` 15.53, `x` 16.43; gate buses `vbn` 9.58.
-- Row 2 (up): COMP x 1.38 to 54.54 um, y 18.2 to 22.7 um; S/D buses (y um) `vss` 15.53, `y` 17.33, `x` 16.43; gate buses `vbn` 23.28.
+- Vias per S/D stub (net, vias): `x` 4, `y` 4; P+ tap strips (y um): [[17.76, 18.14]].
+- Metal1 straps in the east gap join the buses of: `y`, `x`, `vbn`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `SX` 8 fingers, dx 0.0 um, drow 0; `SY` 8 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate vbn): COMP x 1.94 to 33.46 um, y 1.3 to 8.26 um; S/D buses (y um) `y` 8.67, `x` 9.33; gate buses `vbn` 9.99.
+- Row 1 (down, gate vbn): COMP x 1.94 to 33.46 um, y 10.4 to 17.36 um; S/D buses (y um) `x` 9.33; gate buses `vbn` 9.99.
+- Row 2 (up, gate vbn): COMP x 1.94 to 33.46 um, y 18.54 to 25.5 um; S/D buses (y um) `y` 25.91, `x` 26.57; gate buses `vbn` 27.23.
+- Gate lines (one poly line each, bottom first): `vbn` L 6.0 um through 8 islands; `vbn` L 6.0 um through 8 islands; `vbn` L 6.0 um through 8 islands. Patterns: `XYY` / `X*X` / `YYX`.
 
-![nsink_d2s_pad](../../../macros/nmos_primitives/render/nsink_d2s_pad.png)
+![nsink_d2s_pad](../../../macros/nmos_primitives/render/nsink_d2s_pad_legible.png)
 
-Detail, west end: ![nsink_d2s_pad detail](../../../macros/nmos_primitives/render/nsink_d2s_pad_detail.png)
+Gate abutment, zoom: ![nsink_d2s_pad abutment](../../../macros/nmos_primitives/render/nsink_d2s_pad_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `x` | Metal2 | W | 0.140 | 2.530 | 0.5 |
-| `x` | Metal2 | E | 58.320 | 2.530 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `y` | Metal2 | E | 58.320 | 1.630 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 8.480 | 0.5 |
-| `vbn` | Metal2 | E | 58.320 | 8.480 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 15.530 | 0.5 |
-| `vss` | Metal2 | E | 58.320 | 15.530 | 0.5 |
-| `x` | Metal2 | W | 0.140 | 16.430 | 0.5 |
-| `x` | Metal2 | E | 58.320 | 16.430 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 9.580 | 0.5 |
-| `vbn` | Metal2 | E | 58.320 | 9.580 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 17.330 | 0.5 |
-| `y` | Metal2 | E | 58.320 | 17.330 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 23.280 | 0.5 |
-| `vbn` | Metal2 | E | 58.320 | 23.280 | 0.5 |
-| `vss` | Metal1 ring | S | 29.230 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 29.230 | 24.320 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 12.455 | 0.38 |
-| `vss` | Metal1 ring | E | 57.870 | 12.455 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 8.670 | 0.38 |
+| `y` | Metal2 | E | 37.700 | 8.670 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 25.910 | 0.38 |
+| `y` | Metal2 | E | 37.700 | 25.910 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 9.330 | 0.38 |
+| `x` | Metal2 | E | 37.700 | 9.330 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 26.570 | 0.38 |
+| `x` | Metal2 | E | 37.700 | 26.570 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 9.990 | 0.38 |
+| `vbn` | Metal2 | E | 37.700 | 9.990 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 27.230 | 0.38 |
+| `vbn` | Metal2 | E | 37.700 | 27.230 | 0.38 |
+| `vss` | Metal1 ring | S | 18.920 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 18.920 | 27.910 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 14.250 | 0.38 |
+| `vss` | Metal1 ring | E | 37.250 | 14.250 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nsink_d2s_pad/summary.txt`):
 
@@ -435,6 +432,7 @@ G = `vbnc`, 1 um each.
 
 - Outline (PR_bndry): **39.34 x 15.12 um**, area 594.82 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 7.5 um, l = 3.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `b` 4, `l1` 4, `vss` 2, `x` 4, `y` 4.
 - Metal1 straps in the east gap join the buses of: `x`, `y`.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `CX` 4 fingers, dx 0.0 um, drow 0; `CY` 4 fingers, dx 0.0 um, drow 0
 - Row 0 (up, gate vbnc): COMP x 1.94 to 35.74 um, y 2.27 to 6.23 um; S/D buses (y um) `x` 1.93, `y` 1.27, `vss` 6.57, `l1` 7.23, `b` 7.89; gate buses `vbnc` 8.55.
@@ -487,6 +485,7 @@ of 1.5 um: ONE gate line through dummy BD BD BM BM BM BM BD BD dummy.
 
 - Outline (PR_bndry): **21.88 x 11.74 um**, area 256.87 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `bd` 3, `vcm` 3.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `BD` 4 fingers, dx 0.0 um, drow 0; `BM` 4 fingers, dx 0.0 um, drow 0
 - Row 0 (up, gate bd): COMP x 2.14 to 19.74 um, y 1.6 to 8.56 um; S/D buses (y um) `vcm` 10.11; gate buses `bd` 9.21.
 - Gate lines (one poly line each, bottom first): `bd` L 6.0 um through 10 islands. Patterns: `*DDMMMMDD*`.
@@ -529,6 +528,7 @@ are removed (owner decision), so the line has no end dummies.
 
 - Outline (PR_bndry): **43.88 x 6.84 um**, area 300.14 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 40.0 um, l = 2.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `vdd` 4, `vref` 4.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `F` 1 fingers, dx 0.0 um, drow 0
 - Row 0 (up, gate vbnc): COMP x 1.94 to 41.94 um, y 1.61 to 4.57 um; S/D buses (y um) `vref` 1.27, `vdd` 4.91; gate buses `vbnc` 5.57.
 - Gate lines (one poly line each, bottom first): `vbnc` L 2.0 um through 1 islands. Patterns: `F (one island)`.
@@ -611,39 +611,42 @@ magic_lvs  PASS  verification/oa_nsmall_slot/magic/oa_nsmall_slot.magic_lvs.out
 
 ## `nsw_rb_slot`
 
-NMOS switches of the replica bias (1 / 1 um each, `g2-slot` DEVICES.md v3): TGN (`iref` - `ni`, gate `en`), TDN (`ni` -
-`vss`, gate `en_b`), SPD of `vcm_rb` (`vcm` - `vss`, `en_b`), SPD of `vref_s2d_rb` (`vref` - `vss`,
-`en_b`). Strips share a terminal where the nets allow.
+Switches of the replica bias, 1 / 1 um each: gate line `en_b` with TDN (s `vss`, d `ni`), SPD (s `vss`,
+d `vcm`), SPD (s `vss`, d `vref`); gate line `en` with TGN (s `ni`, d `iref`) above it, its source `ni` facing
+the `ni` drain of TDN (one shared bus).
 
-- Outline (PR_bndry): **10.24 x 9.31 um**, area 95.33 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **7.60 x 10.36 um**, area 78.74 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.0 um, l = 1.0 um; ring net `vss`, ring sides NSEW.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `iref en ni` 1 fingers, dx -2.58 um, drow 0.0; `ni en_b vss` 1 fingers, dx -0.98 um, drow 0.0; `vcm en_b vss` 1 fingers, dx 0.62 um, drow 0.0; `vref en_b vss` 1 fingers, dx 2.94 um, drow 0.0
-- Row 0 (up): COMP x 1.38 to 8.86 um, y 5.2 to 6.2 um; S/D buses (y um) `iref` 4.33, `ni` 3.43, `vcm` 2.53, `vref` 1.63; gate buses `en` 6.78, `en_b` 7.68.
+- Vias per S/D stub (net, vias): `iref` 2, `ni` 2, `vcm` 2, `vref` 2.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `SPD_vcm` 1 fingers, dx -0.0 um, drow 0; `SPD_vref` 1 fingers, dx 1.36 um, drow 0; `TDN` 1 fingers, dx -1.36 um, drow 0; `TGN` 1 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate en_b): COMP x 1.94 to 5.66 um, y 1.3 to 3.26 um; S/D buses (y um) `vcm` 3.67, `vref` 4.33, `ni` 5.65; gate buses `en_b` 4.99.
+- Row 1 (up, gate en): COMP x 3.3 to 4.3 um, y 6.06 to 8.02 um; S/D buses (y um) `ni` 5.65, `iref` 8.43; gate buses `en` 9.09.
+- Gate lines (one poly line each, bottom first): `en_b` L 1.0 um through 3 islands; `en` L 1.0 um through 1 islands. Patterns: `TDN SPD SPD` / `TGN`.
 
-![nsw_rb_slot](../../../macros/nmos_primitives/render/nsw_rb_slot.png)
+![nsw_rb_slot](../../../macros/nmos_primitives/render/nsw_rb_slot_legible.png)
 
-Detail, west end: ![nsw_rb_slot detail](../../../macros/nmos_primitives/render/nsw_rb_slot_detail.png)
+Gate abutment, zoom: ![nsw_rb_slot abutment](../../../macros/nmos_primitives/render/nsw_rb_slot_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `iref` | Metal2 | W | 0.140 | 4.330 | 0.5 |
-| `iref` | Metal2 | E | 10.100 | 4.330 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 3.430 | 0.5 |
-| `ni` | Metal2 | E | 10.100 | 3.430 | 0.5 |
-| `vcm` | Metal2 | W | 0.140 | 2.530 | 0.5 |
-| `vcm` | Metal2 | E | 10.100 | 2.530 | 0.5 |
-| `vref` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `vref` | Metal2 | E | 10.100 | 1.630 | 0.5 |
-| `en` | Metal2 | W | 0.140 | 6.780 | 0.5 |
-| `en` | Metal2 | E | 10.100 | 6.780 | 0.5 |
-| `en_b` | Metal2 | W | 0.140 | 7.680 | 0.5 |
-| `en_b` | Metal2 | E | 10.100 | 7.680 | 0.5 |
-| `vss` | Metal1 ring | S | 5.120 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 5.120 | 8.720 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 4.655 | 0.38 |
-| `vss` | Metal1 ring | E | 9.650 | 4.655 | 0.38 |
+| `vcm` | Metal2 | W | 0.140 | 3.670 | 0.38 |
+| `vcm` | Metal2 | E | 7.460 | 3.670 | 0.38 |
+| `vref` | Metal2 | W | 0.140 | 4.330 | 0.38 |
+| `vref` | Metal2 | E | 7.460 | 4.330 | 0.38 |
+| `en_b` | Metal2 | W | 0.140 | 4.990 | 0.38 |
+| `en_b` | Metal2 | E | 7.460 | 4.990 | 0.38 |
+| `ni` | Metal2 | W | 0.140 | 5.650 | 0.38 |
+| `ni` | Metal2 | E | 7.460 | 5.650 | 0.38 |
+| `iref` | Metal2 | W | 0.140 | 8.430 | 0.38 |
+| `iref` | Metal2 | E | 7.460 | 8.430 | 0.38 |
+| `en` | Metal2 | W | 0.140 | 9.090 | 0.38 |
+| `en` | Metal2 | E | 7.460 | 9.090 | 0.38 |
+| `vss` | Metal1 ring | S | 3.800 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 3.800 | 9.770 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 5.180 | 0.38 |
+| `vss` | Metal1 ring | E | 7.010 | 5.180 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nsw_rb_slot/summary.txt`):
 
@@ -657,64 +660,51 @@ magic_lvs  PASS  verification/nsw_rb_slot/magic/nsw_rb_slot.magic_lvs.out
 
 ## `nsink_s2d_pad`
 
-Matching group S of the input pad: 17 identical fingers 6 / 6 um on gate `vbn`, source `vss`:
-SX 5 (`x`), SY 5 (`y`), SXC 3 (`xc`), SYC 3 (`yc`), BN 1 (the `vbn` diode). All counts are odd, so
-no symmetric pattern centres them all; cc_grid places them on a 3 x 6 grid by search (for the pad's device
-zone D0, 70 x 54.75 um), SX and SY weighted most, and the difference of their centroids weighted again
-(it sets the offset). `nsink_s2d_narrow`
-is the same group on a 6 x 3 grid. Neighbours of different devices share their
-source where the orientation allows, else the diffusion breaks. Dummies at the row ends on `vbn`.
+Three lines leave one `vss` channel: its tap strip has two contact rows (LU.7 guideline 3 %: 2.9 % with one).
 
-- Outline (PR_bndry): **62.18 x 35.79 um**, area 2225.42 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **48.40 x 31.59 um**, area 1528.96 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 6.0 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Fingers: X = SX (s `vss`, d `x`, g `vbn`), Y = SY (s `vss`, d `y`, g `vbn`), P = SXC (s `vss`, d `xc`, g `vbn`), Q = SYC (s `vss`, d `yc`, g `vbn`), B = BN (s `vss`, d `vbn`, g `vbn`); end dummies 1 finger(s) per row end, gate `vbn`.
-- Pattern, west to east, row 0 (bottom) first: `XYBPYQ` / `QXXYPX` / `PYQYX*`
+- Letters in the patterns: `X` / `SX`, `Y` / `SY`, `P` / `SXC`, `Q` / `SYC`, `B` / `BN`; `*` = dummy (D = S = `vss`, the line's gate).
+- Vias per S/D stub (net, vias): `vbn` 3, `x` 4, `xc` 3, `xc` 4, `y` 3, `y` 4, `yc` 3, `yc` 4; reduced in a crossing channel: [['y', 13.39, 4, 3], ['vbn', 19.75, 4, 3], ['xc', 26.11, 4, 3], ['yc', 35.01, 4, 3]]; P+ tap strips (y um): [[19.08, 19.91]].
 - Metal1 straps in the east gap join the buses of: `x`, `y`, `vbn`, `xc`, `yc`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss vbn vss` 7 fingers, dx 2.541 um, drow 0.143; `vss vbn x` 5 fingers, dx -0.702 um, drow 0.0; `vss vbn y` 5 fingers, dx -0.702 um, drow 0.0; `vbn vbn vss` 1 fingers, dx -3.63 um, drow -1.0; `vss vbn xc` 3 fingers, dx -1.19 um, drow 0.0; `vss vbn yc` 3 fingers, dx -1.19 um, drow 0.0
-- Row 0 (up): COMP x 1.38 to 56.7 um, y 6.1 to 12.1 um; S/D buses (y um) `x` 5.23, `y` 4.33, `vbn` 3.43, `xc` 2.53, `yc` 1.63; gate buses `vbn` 12.68.
-- Row 1 (down): COMP x 1.38 to 56.7 um, y 15.34 to 21.34 um; S/D buses (y um) `vss` 22.21, `yc` 24.01, `x` 23.11, `y` 25.81, `xc` 24.91; gate buses `vbn` 14.76.
-- Row 2 (up): COMP x 1.38 to 56.7 um, y 27.58 to 33.58 um; S/D buses (y um) `vss` 26.71, `xc` 24.91, `y` 25.81, `yc` 24.01, `x` 23.11; gate buses `vbn` 34.16.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `BN` 1 fingers, dx -2.245 um, drow 0; `SX` 5 fingers, dx 0.299 um, drow 0; `SXC` 3 fingers, dx -0.125 um, drow 0; `SY` 5 fingers, dx 0.299 um, drow 0; `SYC` 3 fingers, dx -0.125 um, drow 0
+- Row 0 (up, gate vbn): COMP x 1.94 to 42.46 um, y 1.3 to 8.26 um; S/D buses (y um) `x` 8.67, `y` 9.33, `xc` 10.65, `yc` 11.31; gate buses `vbn` 9.99.
+- Row 1 (down, gate vbn): COMP x 1.94 to 42.46 um, y 11.72 to 18.68 um; S/D buses (y um) `x` 8.67, `y` 9.33, `xc` 10.65, `yc` 11.31; gate buses `vbn` 9.99.
+- Row 2 (up, gate vbn): COMP x 1.94 to 42.46 um, y 20.31 to 27.27 um; S/D buses (y um) `xc` 27.68, `y` 28.34, `yc` 29.0, `x` 29.66; gate buses `vbn` 30.32.
+- Gate lines (one poly line each, bottom first): `vbn` L 6.0 um through 8 islands; `vbn` L 6.0 um through 8 islands; `vbn` L 6.0 um through 8 islands. Patterns: `XYBPYQ` / `QXXYPX` / `PYQYX*`.
 
-![nsink_s2d_pad](../../../macros/nmos_primitives/render/nsink_s2d_pad.png)
+![nsink_s2d_pad](../../../macros/nmos_primitives/render/nsink_s2d_pad_legible.png)
 
-Detail, west end: ![nsink_s2d_pad detail](../../../macros/nmos_primitives/render/nsink_s2d_pad_detail.png)
+Gate abutment, zoom: ![nsink_s2d_pad abutment](../../../macros/nmos_primitives/render/nsink_s2d_pad_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `x` | Metal2 | W | 0.140 | 5.230 | 0.5 |
-| `x` | Metal2 | E | 62.040 | 5.230 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 4.330 | 0.5 |
-| `y` | Metal2 | E | 62.040 | 4.330 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 3.430 | 0.5 |
-| `vbn` | Metal2 | E | 62.040 | 3.430 | 0.5 |
-| `xc` | Metal2 | W | 0.140 | 2.530 | 0.5 |
-| `xc` | Metal2 | E | 62.040 | 2.530 | 0.5 |
-| `yc` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `yc` | Metal2 | E | 62.040 | 1.630 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 12.680 | 0.5 |
-| `vbn` | Metal2 | E | 62.040 | 12.680 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 22.210 | 0.5 |
-| `vss` | Metal2 | E | 62.040 | 22.210 | 0.5 |
-| `yc` | Metal2 | W | 0.140 | 24.010 | 0.5 |
-| `yc` | Metal2 | E | 62.040 | 24.010 | 0.5 |
-| `x` | Metal2 | W | 0.140 | 23.110 | 0.5 |
-| `x` | Metal2 | E | 62.040 | 23.110 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 25.810 | 0.5 |
-| `y` | Metal2 | E | 62.040 | 25.810 | 0.5 |
-| `xc` | Metal2 | W | 0.140 | 24.910 | 0.5 |
-| `xc` | Metal2 | E | 62.040 | 24.910 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 14.760 | 0.5 |
-| `vbn` | Metal2 | E | 62.040 | 14.760 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 26.710 | 0.5 |
-| `vss` | Metal2 | E | 62.040 | 26.710 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 34.160 | 0.5 |
-| `vbn` | Metal2 | E | 62.040 | 34.160 | 0.5 |
-| `vss` | Metal1 ring | S | 31.090 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 31.090 | 35.200 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 17.895 | 0.38 |
-| `vss` | Metal1 ring | E | 61.590 | 17.895 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 8.670 | 0.38 |
+| `x` | Metal2 | E | 48.260 | 8.670 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 29.660 | 0.38 |
+| `x` | Metal2 | E | 48.260 | 29.660 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 9.330 | 0.38 |
+| `y` | Metal2 | E | 48.260 | 9.330 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 28.340 | 0.38 |
+| `y` | Metal2 | E | 48.260 | 28.340 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 9.990 | 0.38 |
+| `vbn` | Metal2 | E | 48.260 | 9.990 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 30.320 | 0.38 |
+| `vbn` | Metal2 | E | 48.260 | 30.320 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 10.650 | 0.38 |
+| `xc` | Metal2 | E | 48.260 | 10.650 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 27.680 | 0.38 |
+| `xc` | Metal2 | E | 48.260 | 27.680 | 0.38 |
+| `yc` | Metal2 | W | 0.140 | 11.310 | 0.38 |
+| `yc` | Metal2 | E | 48.260 | 11.310 | 0.38 |
+| `yc` | Metal2 | W | 0.140 | 29.000 | 0.38 |
+| `yc` | Metal2 | E | 48.260 | 29.000 | 0.38 |
+| `vss` | Metal1 ring | S | 24.200 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 24.200 | 31.000 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 15.795 | 0.38 |
+| `vss` | Metal1 ring | E | 47.810 | 15.795 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nsink_s2d_pad/summary.txt`):
 
@@ -728,76 +718,60 @@ magic_lvs  PASS  verification/nsink_s2d_pad/magic/nsink_s2d_pad.magic_lvs.out
 
 ## `nsink_s2d_narrow`
 
-Input pad sink group S (as `nsink_s2d_pad`) on a 6 x 3 grid: narrower and taller, for the narrow strip of
-the input pad's moved-block variant (still wider than 37 um at L 6 um with end dummies).
-
-- Outline (PR_bndry): **41.66 x 64.10 um**, area 2670.41 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **29.32 x 56.44 um**, area 1654.82 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 6.0 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Fingers: X = SX (s `vss`, d `x`, g `vbn`), Y = SY (s `vss`, d `y`, g `vbn`), P = SXC (s `vss`, d `xc`, g `vbn`), Q = SYC (s `vss`, d `yc`, g `vbn`), B = BN (s `vss`, d `vbn`, g `vbn`); end dummies 1 finger(s) per row end, gate `vbn`.
-- Pattern, west to east, row 0 (bottom) first: `XYP` / `YQQ` / `YXX` / `*BP` / `XXY` / `PYQ`
-- Metal1 straps in the east gap join the buses of: `x`, `y`, `xc`, `vbn`, `yc`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss vbn vss` 13 fingers, dx -0.545 um, drow 0.038; `vss vbn x` 5 fingers, dx -1.512 um, drow -0.1; `vss vbn y` 5 fingers, dx -1.368 um, drow -0.1; `vss vbn xc` 3 fingers, dx 2.44 um, drow 0.167; `vss vbn yc` 3 fingers, dx 4.88 um, drow -0.167; `vbn vbn vss` 1 fingers, dx -0.48 um, drow 0.5
-- Row 0 (up): COMP x 1.38 to 36.18 um, y 4.3 to 10.3 um; S/D buses (y um) `x` 3.43, `y` 2.53, `xc` 1.63; gate buses `vbn` 10.88.
-- Row 1 (down): COMP x 1.38 to 35.46 um, y 13.54 to 19.54 um; S/D buses (y um) `vss` 21.31, `y` 22.21, `yc` 20.41; gate buses `vbn` 12.96.
-- Row 2 (up): COMP x 1.38 to 35.46 um, y 23.98 to 29.98 um; S/D buses (y um) `vss` 21.31, `y` 22.21, `x` 23.11; gate buses `vbn` 30.56.
-- Row 3 (down): COMP x 1.38 to 35.46 um, y 33.22 to 39.22 um; S/D buses (y um) `vss` 41.89, `vbn` 40.09, `xc` 40.99; gate buses `vbn` 32.64.
-- Row 4 (up): COMP x 1.38 to 35.46 um, y 44.56 to 50.56 um; S/D buses (y um) `vss` 41.89, `x` 42.79, `y` 43.69; gate buses `vbn` 51.14.
-- Row 5 (down): COMP x 1.38 to 36.18 um, y 53.8 to 59.8 um; S/D buses (y um) `xc` 60.67, `y` 61.57, `yc` 62.47; gate buses `vbn` 53.22.
+- Letters in the patterns: `X` / `SX`, `Y` / `SY`, `P` / `SXC`, `Q` / `SYC`, `B` / `BN`; `*` = dummy (D = S = `vss`, the line's gate).
+- Vias per S/D stub (net, vias): `vbn` 4, `x` 4, `xc` 4, `y` 4, `yc` 4; P+ tap strips (y um): [[19.08, 19.46], [36.98, 37.36]].
+- Metal1 straps in the east gap join the buses of: `x`, `xc`, `y`, `vbn`, `yc`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `BN` 1 fingers, dx -0.374 um, drow 0; `SX` 5 fingers, dx -1.646 um, drow 0; `SXC` 3 fingers, dx 1.746 um, drow 0; `SY` 5 fingers, dx -1.646 um, drow 0; `SYC` 3 fingers, dx 3.866 um, drow 0
+- Row 0 (up, gate vbn): COMP x 1.94 to 23.38 um, y 1.3 to 8.26 um; S/D buses (y um) `x` 8.67, `xc` 9.33, `y` 9.99; gate buses `vbn` 10.65.
+- Row 1 (down, gate vbn): COMP x 1.94 to 23.38 um, y 11.72 to 18.68 um; S/D buses (y um) `y` 9.99, `yc` 11.31; gate buses `vbn` 10.65.
+- Row 2 (up, gate vbn): COMP x 1.94 to 23.38 um, y 19.86 to 26.82 um; S/D buses (y um) `y` 27.23, `x` 27.89; gate buses `vbn` 28.55.
+- Row 3 (down, gate vbn): COMP x 1.94 to 23.38 um, y 29.62 to 36.58 um; S/D buses (y um) `xc` 29.21; gate buses `vbn` 28.55.
+- Row 4 (up, gate vbn): COMP x 1.94 to 23.38 um, y 37.76 to 44.72 um; S/D buses (y um) `x` 45.13, `y` 45.79; gate buses `vbn` 46.45.
+- Row 5 (down, gate vbn): COMP x 1.94 to 23.38 um, y 48.18 to 55.14 um; S/D buses (y um) `y` 45.79, `yc` 47.11, `xc` 47.77; gate buses `vbn` 46.45.
+- Gate lines (one poly line each, bottom first): `vbn` L 6.0 um through 5 islands; `vbn` L 6.0 um through 5 islands; `vbn` L 6.0 um through 5 islands; `vbn` L 6.0 um through 5 islands; `vbn` L 6.0 um through 5 islands; `vbn` L 6.0 um through 5 islands. Patterns: `XYP` / `YQQ` / `YXX` / `*BP` / `XXY` / `PYQ`.
 
-![nsink_s2d_narrow](../../../macros/nmos_primitives/render/nsink_s2d_narrow.png)
+![nsink_s2d_narrow](../../../macros/nmos_primitives/render/nsink_s2d_narrow_legible.png)
 
-Detail, west end: ![nsink_s2d_narrow detail](../../../macros/nmos_primitives/render/nsink_s2d_narrow_detail.png)
+Gate abutment, zoom: ![nsink_s2d_narrow abutment](../../../macros/nmos_primitives/render/nsink_s2d_narrow_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `x` | Metal2 | W | 0.140 | 3.430 | 0.5 |
-| `x` | Metal2 | E | 41.520 | 3.430 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 2.530 | 0.5 |
-| `y` | Metal2 | E | 41.520 | 2.530 | 0.5 |
-| `xc` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `xc` | Metal2 | E | 41.520 | 1.630 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 10.880 | 0.5 |
-| `vbn` | Metal2 | E | 41.520 | 10.880 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 21.310 | 0.5 |
-| `vss` | Metal2 | E | 41.520 | 21.310 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 22.210 | 0.5 |
-| `y` | Metal2 | E | 41.520 | 22.210 | 0.5 |
-| `yc` | Metal2 | W | 0.140 | 20.410 | 0.5 |
-| `yc` | Metal2 | E | 41.520 | 20.410 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 12.960 | 0.5 |
-| `vbn` | Metal2 | E | 41.520 | 12.960 | 0.5 |
-| `x` | Metal2 | W | 0.140 | 23.110 | 0.5 |
-| `x` | Metal2 | E | 41.520 | 23.110 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 30.560 | 0.5 |
-| `vbn` | Metal2 | E | 41.520 | 30.560 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 41.890 | 0.5 |
-| `vss` | Metal2 | E | 41.520 | 41.890 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 40.090 | 0.5 |
-| `vbn` | Metal2 | E | 41.520 | 40.090 | 0.5 |
-| `xc` | Metal2 | W | 0.140 | 40.990 | 0.5 |
-| `xc` | Metal2 | E | 41.520 | 40.990 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 32.640 | 0.5 |
-| `vbn` | Metal2 | E | 41.520 | 32.640 | 0.5 |
-| `x` | Metal2 | W | 0.140 | 42.790 | 0.5 |
-| `x` | Metal2 | E | 41.520 | 42.790 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 43.690 | 0.5 |
-| `y` | Metal2 | E | 41.520 | 43.690 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 51.140 | 0.5 |
-| `vbn` | Metal2 | E | 41.520 | 51.140 | 0.5 |
-| `xc` | Metal2 | W | 0.140 | 60.670 | 0.5 |
-| `xc` | Metal2 | E | 41.520 | 60.670 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 61.570 | 0.5 |
-| `y` | Metal2 | E | 41.520 | 61.570 | 0.5 |
-| `yc` | Metal2 | W | 0.140 | 62.470 | 0.5 |
-| `yc` | Metal2 | E | 41.520 | 62.470 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 53.220 | 0.5 |
-| `vbn` | Metal2 | E | 41.520 | 53.220 | 0.5 |
-| `vss` | Metal1 ring | S | 20.830 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 20.830 | 63.510 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 32.050 | 0.38 |
-| `vss` | Metal1 ring | E | 41.070 | 32.050 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 8.670 | 0.38 |
+| `x` | Metal2 | E | 29.180 | 8.670 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 27.890 | 0.38 |
+| `x` | Metal2 | E | 29.180 | 27.890 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 45.130 | 0.38 |
+| `x` | Metal2 | E | 29.180 | 45.130 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 9.330 | 0.38 |
+| `xc` | Metal2 | E | 29.180 | 9.330 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 29.210 | 0.38 |
+| `xc` | Metal2 | E | 29.180 | 29.210 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 47.770 | 0.38 |
+| `xc` | Metal2 | E | 29.180 | 47.770 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 9.990 | 0.38 |
+| `y` | Metal2 | E | 29.180 | 9.990 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 27.230 | 0.38 |
+| `y` | Metal2 | E | 29.180 | 27.230 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 45.790 | 0.38 |
+| `y` | Metal2 | E | 29.180 | 45.790 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 10.650 | 0.38 |
+| `vbn` | Metal2 | E | 29.180 | 10.650 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 28.550 | 0.38 |
+| `vbn` | Metal2 | E | 29.180 | 28.550 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 46.450 | 0.38 |
+| `vbn` | Metal2 | E | 29.180 | 46.450 | 0.38 |
+| `yc` | Metal2 | W | 0.140 | 11.310 | 0.38 |
+| `yc` | Metal2 | E | 29.180 | 11.310 | 0.38 |
+| `yc` | Metal2 | W | 0.140 | 47.110 | 0.38 |
+| `yc` | Metal2 | E | 29.180 | 47.110 | 0.38 |
+| `vss` | Metal1 ring | S | 14.660 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 14.660 | 55.850 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 28.220 | 0.38 |
+| `vss` | Metal1 ring | E | 28.730 | 28.220 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nsink_s2d_narrow/summary.txt`):
 
@@ -811,90 +785,71 @@ magic_lvs  PASS  verification/nsink_s2d_narrow/magic/nsink_s2d_narrow.magic_lvs.
 
 ## `nsink_s2d_el`
 
-Input pad sink group S (as `nsink_s2d_pad`) for the side strip EL of the wide input pad (at most 35.0 um
-wide, request of `l2-input-pad`): two fingers per row in nine rows (cc_grid 9 x 2, one dummy position),
-Metal1 straps at 0.28 um space.
-
-- Outline (PR_bndry): **33.86 x 88.45 um**, area 2994.92 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **22.96 x 82.20 um**, area 1887.31 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 6.0 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Fingers: X = SX (s `vss`, d `x`, g `vbn`), Y = SY (s `vss`, d `y`, g `vbn`), P = SXC (s `vss`, d `xc`, g `vbn`), Q = SYC (s `vss`, d `yc`, g `vbn`), B = BN (s `vss`, d `vbn`, g `vbn`); end dummies 1 finger(s) per row end, gate `vbn`.
-- Pattern, west to east, row 0 (bottom) first: `*X` / `QY` / `YP` / `QY` / `XX` / `PB` / `PX` / `XY` / `YQ`
-- Metal1 straps in the east gap join the buses of: `x`, `vbn`, `yc`, `y`, `xc`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss vbn vss` 19 fingers, dx -0.191 um, drow -0.211; `vss vbn x` 5 fingers, dx 0.628 um, drow 0.2; `vss vbn yc` 3 fingers, dx -1.18 um, drow 0.0; `vss vbn y` 5 fingers, dx 0.772 um, drow 0.2; `vss vbn xc` 3 fingers, dx -1.18 um, drow 0.333; `vbn vbn vss` 1 fingers, dx 3.7 um, drow 1.0
-- Row 0 (up): COMP x 1.38 to 28.86 um, y 2.5 to 8.5 um; S/D buses (y um) `x` 1.63; gate buses `vbn` 9.08.
-- Row 1 (down): COMP x 1.38 to 28.86 um, y 11.74 to 17.74 um; S/D buses (y um) `vss` 19.51, `yc` 18.61, `y` 20.41; gate buses `vbn` 11.16.
-- Row 2 (up): COMP x 1.38 to 28.86 um, y 22.18 to 28.18 um; S/D buses (y um) `vss` 19.51, `y` 20.41, `xc` 21.31; gate buses `vbn` 28.76.
-- Row 3 (down): COMP x 1.38 to 28.86 um, y 30.44 to 36.44 um; S/D buses (y um) `vss` 39.11, `yc` 37.31, `y` 38.21; gate buses `vbn` 29.86.
-- Row 4 (up): COMP x 1.38 to 28.14 um, y 40.88 to 46.88 um; S/D buses (y um) `vss` 39.11, `x` 40.01; gate buses `vbn` 47.46.
-- Row 5 (down): COMP x 1.38 to 28.86 um, y 50.12 to 56.12 um; S/D buses (y um) `vss` 57.89, `xc` 58.79, `vbn` 56.99; gate buses `vbn` 49.54.
-- Row 6 (up): COMP x 1.38 to 28.86 um, y 60.56 to 66.56 um; S/D buses (y um) `vss` 57.89, `xc` 58.79, `x` 59.69; gate buses `vbn` 67.14.
-- Row 7 (down): COMP x 1.38 to 28.86 um, y 69.8 to 75.8 um; S/D buses (y um) `vss` 77.57, `x` 76.67, `y` 78.47; gate buses `vbn` 69.22.
-- Row 8 (up): COMP x 1.38 to 28.86 um, y 80.24 to 86.24 um; S/D buses (y um) `vss` 77.57, `y` 78.47, `yc` 79.37; gate buses `vbn` 86.82.
+- Letters in the patterns: `X` / `SX`, `Y` / `SY`, `P` / `SXC`, `Q` / `SYC`, `B` / `BN`; `*` = dummy (D = S = `vss`, the line's gate).
+- Vias per S/D stub (net, vias): `vbn` 4, `x` 4, `xc` 4, `y` 4, `yc` 4; P+ tap strips (y um): [[18.42, 18.8], [36.32, 36.7], [53.56, 53.94], [71.46, 71.84]].
+- Metal1 straps in the east gap join the buses of: `x`, `vbn`, `y`, `yc`, `xc`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `BN` 1 fingers, dx 2.993 um, drow 0; `SX` 5 fingers, dx 0.449 um, drow 0; `SXC` 3 fingers, dx -1.247 um, drow 0; `SY` 5 fingers, dx 0.449 um, drow 0; `SYC` 3 fingers, dx -1.247 um, drow 0
+- Row 0 (up, gate vbn): COMP x 1.94 to 17.02 um, y 1.3 to 8.26 um; S/D buses (y um) `x` 8.67; gate buses `vbn` 9.33.
+- Row 1 (down, gate vbn): COMP x 1.94 to 17.02 um, y 11.06 to 18.02 um; S/D buses (y um) `y` 9.99, `yc` 10.65; gate buses `vbn` 9.33.
+- Row 2 (up, gate vbn): COMP x 1.94 to 17.02 um, y 19.2 to 26.16 um; S/D buses (y um) `xc` 26.57, `y` 27.23; gate buses `vbn` 27.89.
+- Row 3 (down, gate vbn): COMP x 1.94 to 17.02 um, y 28.96 to 35.92 um; S/D buses (y um) `y` 27.23, `yc` 28.55; gate buses `vbn` 27.89.
+- Row 4 (up, gate vbn): COMP x 1.94 to 17.02 um, y 37.1 to 44.06 um; S/D buses (y um) `x` 44.47; gate buses `vbn` 45.13.
+- Row 5 (down, gate vbn): COMP x 1.94 to 17.02 um, y 46.2 to 53.16 um; S/D buses (y um) `xc` 45.79; gate buses `vbn` 45.13.
+- Row 6 (up, gate vbn): COMP x 1.94 to 17.02 um, y 54.34 to 61.3 um; S/D buses (y um) `xc` 61.71, `x` 62.37; gate buses `vbn` 63.03.
+- Row 7 (down, gate vbn): COMP x 1.94 to 17.02 um, y 64.1 to 71.06 um; S/D buses (y um) `x` 62.37, `y` 63.69; gate buses `vbn` 63.03.
+- Row 8 (up, gate vbn): COMP x 1.94 to 17.02 um, y 72.24 to 79.2 um; S/D buses (y um) `y` 79.61, `yc` 80.27; gate buses `vbn` 80.93.
+- Gate lines (one poly line each, bottom first): `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands; `vbn` L 6.0 um through 4 islands. Patterns: `*X` / `QY` / `YP` / `QY` / `XX` / `PB` / `PX` / `XY` / `YQ`.
 
-![nsink_s2d_el](../../../macros/nmos_primitives/render/nsink_s2d_el.png)
+![nsink_s2d_el](../../../macros/nmos_primitives/render/nsink_s2d_el_legible.png)
 
-Detail, west end: ![nsink_s2d_el detail](../../../macros/nmos_primitives/render/nsink_s2d_el_detail.png)
+Gate abutment, zoom: ![nsink_s2d_el abutment](../../../macros/nmos_primitives/render/nsink_s2d_el_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `x` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `x` | Metal2 | E | 33.720 | 1.630 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 9.080 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 9.080 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 19.510 | 0.5 |
-| `vss` | Metal2 | E | 33.720 | 19.510 | 0.5 |
-| `yc` | Metal2 | W | 0.140 | 18.610 | 0.5 |
-| `yc` | Metal2 | E | 33.720 | 18.610 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 20.410 | 0.5 |
-| `y` | Metal2 | E | 33.720 | 20.410 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 11.160 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 11.160 | 0.5 |
-| `xc` | Metal2 | W | 0.140 | 21.310 | 0.5 |
-| `xc` | Metal2 | E | 33.720 | 21.310 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 28.760 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 28.760 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 39.110 | 0.5 |
-| `vss` | Metal2 | E | 33.720 | 39.110 | 0.5 |
-| `yc` | Metal2 | W | 0.140 | 37.310 | 0.5 |
-| `yc` | Metal2 | E | 33.720 | 37.310 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 38.210 | 0.5 |
-| `y` | Metal2 | E | 33.720 | 38.210 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 29.860 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 29.860 | 0.5 |
-| `x` | Metal2 | W | 0.140 | 40.010 | 0.5 |
-| `x` | Metal2 | E | 33.720 | 40.010 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 47.460 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 47.460 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 57.890 | 0.5 |
-| `vss` | Metal2 | E | 33.720 | 57.890 | 0.5 |
-| `xc` | Metal2 | W | 0.140 | 58.790 | 0.5 |
-| `xc` | Metal2 | E | 33.720 | 58.790 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 56.990 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 56.990 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 49.540 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 49.540 | 0.5 |
-| `x` | Metal2 | W | 0.140 | 59.690 | 0.5 |
-| `x` | Metal2 | E | 33.720 | 59.690 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 67.140 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 67.140 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 77.570 | 0.5 |
-| `vss` | Metal2 | E | 33.720 | 77.570 | 0.5 |
-| `x` | Metal2 | W | 0.140 | 76.670 | 0.5 |
-| `x` | Metal2 | E | 33.720 | 76.670 | 0.5 |
-| `y` | Metal2 | W | 0.140 | 78.470 | 0.5 |
-| `y` | Metal2 | E | 33.720 | 78.470 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 69.220 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 69.220 | 0.5 |
-| `yc` | Metal2 | W | 0.140 | 79.370 | 0.5 |
-| `yc` | Metal2 | E | 33.720 | 79.370 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 86.820 | 0.5 |
-| `vbn` | Metal2 | E | 33.720 | 86.820 | 0.5 |
-| `vss` | Metal1 ring | S | 16.930 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 16.930 | 87.860 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 44.225 | 0.38 |
-| `vss` | Metal1 ring | E | 33.270 | 44.225 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 8.670 | 0.38 |
+| `x` | Metal2 | E | 22.820 | 8.670 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 44.470 | 0.38 |
+| `x` | Metal2 | E | 22.820 | 44.470 | 0.38 |
+| `x` | Metal2 | W | 0.140 | 62.370 | 0.38 |
+| `x` | Metal2 | E | 22.820 | 62.370 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 9.330 | 0.38 |
+| `vbn` | Metal2 | E | 22.820 | 9.330 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 27.890 | 0.38 |
+| `vbn` | Metal2 | E | 22.820 | 27.890 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 45.130 | 0.38 |
+| `vbn` | Metal2 | E | 22.820 | 45.130 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 63.030 | 0.38 |
+| `vbn` | Metal2 | E | 22.820 | 63.030 | 0.38 |
+| `vbn` | Metal2 | W | 0.140 | 80.930 | 0.38 |
+| `vbn` | Metal2 | E | 22.820 | 80.930 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 9.990 | 0.38 |
+| `y` | Metal2 | E | 22.820 | 9.990 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 27.230 | 0.38 |
+| `y` | Metal2 | E | 22.820 | 27.230 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 63.690 | 0.38 |
+| `y` | Metal2 | E | 22.820 | 63.690 | 0.38 |
+| `y` | Metal2 | W | 0.140 | 79.610 | 0.38 |
+| `y` | Metal2 | E | 22.820 | 79.610 | 0.38 |
+| `yc` | Metal2 | W | 0.140 | 10.650 | 0.38 |
+| `yc` | Metal2 | E | 22.820 | 10.650 | 0.38 |
+| `yc` | Metal2 | W | 0.140 | 28.550 | 0.38 |
+| `yc` | Metal2 | E | 22.820 | 28.550 | 0.38 |
+| `yc` | Metal2 | W | 0.140 | 80.270 | 0.38 |
+| `yc` | Metal2 | E | 22.820 | 80.270 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 26.570 | 0.38 |
+| `xc` | Metal2 | E | 22.820 | 26.570 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 45.790 | 0.38 |
+| `xc` | Metal2 | E | 22.820 | 45.790 | 0.38 |
+| `xc` | Metal2 | W | 0.140 | 61.710 | 0.38 |
+| `xc` | Metal2 | E | 22.820 | 61.710 | 0.38 |
+| `vss` | Metal1 ring | S | 11.480 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 11.480 | 81.610 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 41.100 | 0.38 |
+| `vss` | Metal1 ring | E | 22.370 | 41.100 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nsink_s2d_el/summary.txt`):
 
@@ -915,6 +870,7 @@ CYC: s `yc`, d `vdd`); drain sides facing: ONE set of centre buses. End dummies 
 
 - Outline (PR_bndry): **26.96 x 14.44 um**, area 389.3 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 10.0 um, l = 2.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `vcmfb` 4, `vdd` 4, `voutn` 4, `voutp` 4, `vss` 2, `x` 4, `xc` 4, `y` 4, `yc` 4.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `CX` 1 fingers, dx -5.18 um, drow 0; `CXC` 1 fingers, dx -5.18 um, drow 0; `CY` 1 fingers, dx 5.18 um, drow 0; `CYC` 1 fingers, dx 5.18 um, drow 0
 - Row 0 (up, gate vbnc): COMP x 1.94 to 25.02 um, y 2.27 to 5.23 um; S/D buses (y um) `x` 1.93, `y` 1.27, `voutp` 5.57, `voutn` 6.23, `vss` 6.89; gate buses `vbnc` 7.55.
 - Row 1 (down, gate vbnc): COMP x 1.94 to 25.02 um, y 9.21 to 12.17 um; S/D buses (y um) `xc` 12.51, `yc` 13.17, `vss` 6.89, `vdd` 8.21, `vcmfb` 8.87; gate buses `vbnc` 7.55.
@@ -965,55 +921,34 @@ magic_lvs  PASS  verification/ncasc_s2d_pad/magic/ncasc_s2d_pad.magic_lvs.out
 
 ## `nmirror_tree_s2d_pad`
 
-Input pad tree on gate `ni` (`s2d_bias_tree`): NI (diode, 6 / 6 um) and NBP (`vbp`, 6 / 6 um) in legs of
-2 x 1.5 um, one leg per row in four rows (NI, NBP centred in y: narrow, for the 37 um strip of the input
-pad); NBPC (`vbpc`, 2.4 / 6 um) as a strip of 2 x 1.2 um in a fifth row.
+Input pad tree on gate `ni`: NI (diode) and NBP (`vbp`), 2 legs of 2 x 1.5 / 6 um each, on ONE gate line
+(dummy NI NBP NBP NI dummy, common centroid along the line), NBPC (`vbpc`, 2 x 1.2 um) as the coda. No west ring
+side (abuts the sink cell's east ring, l2-input-pad, task R).
 
-- Outline (PR_bndry): **29.85 x 22.61 um**, area 674.91 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **23.46 x 11.26 um**, area 264.16 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.5 um, l = 6.0 um; ring net `vss`, ring sides NSE.
-- Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
-- NBPC: own strip at the east end of row 0, drain `vbpc`, 2 fingers of 1.2 um.
-- Metal1 straps in the east gap join the buses of: `ni`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 8 fingers, dx 0.733 um, drow -0.278; `ni ni vss` 4 fingers, dx 0.733 um, drow -0.278; `vbp ni vss` 4 fingers, dx 0.733 um, drow -0.278; `vbpc ni vss` 2 fingers, dx -5.867 um, drow 2.222
-- Row 0 (up): COMP x 0.73 to 27.49 um, y 2.5 to 4.0 um; S/D buses (y um) `ni` 1.63; gate buses `ni` 4.58.
-- Row 1 (down): COMP x 0.73 to 27.49 um, y 6.26 to 7.76 um; S/D buses (y um) `vss` 8.63, `vbp` 9.53; gate buses `ni` 5.68.
-- Row 2 (up): COMP x 0.73 to 27.49 um, y 10.4 to 11.9 um; S/D buses (y um) `vss` 8.63, `vbp` 9.53; gate buses `ni` 12.48.
-- Row 3 (down): COMP x 0.73 to 27.49 um, y 14.16 to 15.66 um; S/D buses (y um) `vss` 17.43, `ni` 16.53; gate buses `ni` 13.58.
-- Row 4 (up): COMP x 0.73 to 14.29 um, y 19.2 to 20.4 um; S/D buses (y um) `vss` 17.43, `vbpc` 18.33; gate buses `ni` 20.98.
+- Vias per S/D stub (net, vias): `ni` 3, `vbp` 3, `vbpc` 2.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `NBP` 4 fingers, dx -2.072 um, drow 0; `NBPC` 2 fingers, dx 8.288 um, drow 0; `NI` 4 fingers, dx -2.072 um, drow 0
+- Row 0 (up, gate ni): COMP x 1.16 to 21.52 um, y 1.3 to 8.26 um; S/D buses (y um) `vbp` 9.33, `vbpc` 9.99; gate buses `ni` 8.67.
+- Gate lines (one poly line each, bottom first): `ni` L 6.0 um through 12 islands. Patterns: `*IIPPPPII* CC`.
 
-![nmirror_tree_s2d_pad](../../../macros/nmos_primitives/render/nmirror_tree_s2d_pad.png)
+![nmirror_tree_s2d_pad](../../../macros/nmos_primitives/render/nmirror_tree_s2d_pad_legible.png)
 
-Detail, west end: ![nmirror_tree_s2d_pad detail](../../../macros/nmos_primitives/render/nmirror_tree_s2d_pad_detail.png)
+Gate abutment, zoom: ![nmirror_tree_s2d_pad abutment](../../../macros/nmos_primitives/render/nmirror_tree_s2d_pad_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `ni` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `ni` | Metal2 | E | 29.710 | 1.630 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 4.580 | 0.5 |
-| `ni` | Metal2 | E | 29.710 | 4.580 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 8.630 | 0.5 |
-| `vss` | Metal2 | E | 29.710 | 8.630 | 0.5 |
-| `vbp` | Metal2 | W | 0.140 | 9.530 | 0.5 |
-| `vbp` | Metal2 | E | 29.710 | 9.530 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 5.680 | 0.5 |
-| `ni` | Metal2 | E | 29.710 | 5.680 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 12.480 | 0.5 |
-| `ni` | Metal2 | E | 29.710 | 12.480 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 17.430 | 0.5 |
-| `vss` | Metal2 | E | 29.710 | 17.430 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 16.530 | 0.5 |
-| `ni` | Metal2 | E | 29.710 | 16.530 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 13.580 | 0.5 |
-| `ni` | Metal2 | E | 29.710 | 13.580 | 0.5 |
-| `vbpc` | Metal2 | W | 0.140 | 18.330 | 0.5 |
-| `vbpc` | Metal2 | E | 29.710 | 18.330 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 20.980 | 0.5 |
-| `ni` | Metal2 | E | 29.710 | 20.980 | 0.5 |
-| `vss` | Metal1 ring | S | 14.805 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 14.805 | 22.020 | 0.38 |
-| `vss` | Metal1 ring | E | 29.260 | 11.305 | 0.38 |
+| `ni` | Metal2 | W | 0.140 | 8.670 | 0.38 |
+| `ni` | Metal2 | E | 23.320 | 8.670 | 0.38 |
+| `vbp` | Metal2 | W | 0.140 | 9.330 | 0.38 |
+| `vbp` | Metal2 | E | 23.320 | 9.330 | 0.38 |
+| `vbpc` | Metal2 | W | 0.140 | 9.990 | 0.38 |
+| `vbpc` | Metal2 | E | 23.320 | 9.990 | 0.38 |
+| `vss` | Metal1 ring | S | 11.610 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 11.610 | 10.670 | 0.38 |
+| `vss` | Metal1 ring | E | 22.870 | 5.630 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nmirror_tree_s2d_pad/summary.txt`):
 
@@ -1027,44 +962,38 @@ magic_lvs  PASS  verification/nmirror_tree_s2d_pad/magic/nmirror_tree_s2d_pad.ma
 
 ## `nsw_s2d_pad`
 
-Small NMOS of the input pad, not matched: TGN (`iref` - `ni`, gate `en_3v3`, 2 / 1 um), TDN (`ni` -
-`vss`, `en_3v3_b`, 1 / 1 um), TPN / TNN (`voutp` / `voutn` - `vcm`, `en_3v3_b`, 1 / 1 um), BNC (the
-`vbnc` diode, 1 / 15 um).
+Input pad enable switches of one size (1 / 1 um) on ONE gate line `en_3v3_b`: TDN (s `vss`, d `ni`), TPN
+(s `voutp`, d `vcm`), TNN (s `voutn`, d `vcm`); one Metal2 bus per net. TGN (2 / 1 um, gate `en_3v3`) and BNC
+(`vbnc` diode, 1 / 15 um) are out of this cell (owner, 9 Dec: "break up array of differently sized
+transistors"): the l2 stage places them as single transistors. No guard ring (abuts its neighbours).
 
-- Outline (PR_bndry): **26.73 x 12.15 um**, area 324.77 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **6.04 x 6.46 um**, area 39.02 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.0 um, l = 1.0 um; ring net `vss`, ring sides none.
-- Metal1 straps in the east gap join the buses of: `vbnc`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `iref en_3v3 ni` 1 fingers, dx -5.752 um, drow 0.0; `ni en_3v3_b vss` 1 fingers, dx -3.432 um, drow 0.0; `vcm en_3v3_b voutp` 1 fingers, dx -1.112 um, drow 0.0; `vcm en_3v3_b voutn` 1 fingers, dx 0.488 um, drow 0.0; `vbnc vbnc vss` 1 fingers, dx 9.808 um, drow 0.0
-- Row 0 (up): COMP x 0.73 to 25.25 um, y 7.02 to 9.02 um; S/D buses (y um) `iref` 6.15, `ni` 5.25, `vss` 4.35, `voutp` 3.45, `vcm` 2.55, `voutn` 1.65, `vbnc` 0.75; gate buses `en_3v3` 9.6, `en_3v3_b` 10.5, `vbnc` 11.4.
+- Vias per S/D stub (net, vias): `ni` 2, `vcm` 2, `voutn` 2, `voutp` 2, `vss` 2.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `TDN` 1 fingers, dx -1.36 um, drow 0; `TNN` 1 fingers, dx 1.36 um, drow 0; `TPN` 1 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate en_3v3_b): COMP x 1.16 to 4.88 um, y 2.25 to 4.21 um; S/D buses (y um) `vss` 1.91, `voutp` 1.25, `voutn` 0.59, `ni` 4.55, `vcm` 5.21; gate buses `en_3v3_b` 5.87.
+- Gate lines (one poly line each, bottom first): `en_3v3_b` L 1.0 um through 3 islands. Patterns: `TDN TPN TNN`.
 
-![nsw_s2d_pad](../../../macros/nmos_primitives/render/nsw_s2d_pad.png)
+![nsw_s2d_pad](../../../macros/nmos_primitives/render/nsw_s2d_pad_legible.png)
 
-Detail, west end: ![nsw_s2d_pad detail](../../../macros/nmos_primitives/render/nsw_s2d_pad_detail.png)
+Gate abutment, zoom: ![nsw_s2d_pad abutment](../../../macros/nmos_primitives/render/nsw_s2d_pad_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `iref` | Metal2 | W | 0.140 | 6.150 | 0.5 |
-| `iref` | Metal2 | E | 26.590 | 6.150 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 5.250 | 0.5 |
-| `ni` | Metal2 | E | 26.590 | 5.250 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 4.350 | 0.5 |
-| `vss` | Metal2 | E | 26.590 | 4.350 | 0.5 |
-| `voutp` | Metal2 | W | 0.140 | 3.450 | 0.5 |
-| `voutp` | Metal2 | E | 26.590 | 3.450 | 0.5 |
-| `vcm` | Metal2 | W | 0.140 | 2.550 | 0.5 |
-| `vcm` | Metal2 | E | 26.590 | 2.550 | 0.5 |
-| `voutn` | Metal2 | W | 0.140 | 1.650 | 0.5 |
-| `voutn` | Metal2 | E | 26.590 | 1.650 | 0.5 |
-| `vbnc` | Metal2 | W | 0.140 | 0.750 | 0.5 |
-| `vbnc` | Metal2 | E | 26.590 | 0.750 | 0.5 |
-| `en_3v3` | Metal2 | W | 0.140 | 9.600 | 0.5 |
-| `en_3v3` | Metal2 | E | 26.590 | 9.600 | 0.5 |
-| `en_3v3_b` | Metal2 | W | 0.140 | 10.500 | 0.5 |
-| `en_3v3_b` | Metal2 | E | 26.590 | 10.500 | 0.5 |
-| `vbnc` | Metal2 | W | 0.140 | 11.400 | 0.5 |
-| `vbnc` | Metal2 | E | 26.590 | 11.400 | 0.5 |
+| `ni` | Metal2 | W | 0.140 | 4.550 | 0.38 |
+| `ni` | Metal2 | E | 5.900 | 4.550 | 0.38 |
+| `vcm` | Metal2 | W | 0.140 | 5.210 | 0.38 |
+| `vcm` | Metal2 | E | 5.900 | 5.210 | 0.38 |
+| `en_3v3_b` | Metal2 | W | 0.140 | 5.870 | 0.38 |
+| `en_3v3_b` | Metal2 | E | 5.900 | 5.870 | 0.38 |
+| `vss` | Metal2 | W | 0.140 | 1.910 | 0.38 |
+| `vss` | Metal2 | E | 5.900 | 1.910 | 0.38 |
+| `voutp` | Metal2 | W | 0.140 | 1.250 | 0.38 |
+| `voutp` | Metal2 | E | 5.900 | 1.250 | 0.38 |
+| `voutn` | Metal2 | W | 0.140 | 0.590 | 0.38 |
+| `voutn` | Metal2 | E | 5.900 | 0.590 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nsw_s2d_pad/summary.txt`):
 
@@ -1078,44 +1007,32 @@ magic_lvs  PASS  verification/nsw_s2d_pad/magic/nsw_s2d_pad_fixture.magic_lvs.ou
 
 ## `nen_s2d_pad`
 
-Enable devices of the input pad (`s2d_en`, `g2-input-pad`): IN (d `en_b`, g `en_3v3`, s `vss`, 2 / 1 um) and
-the keeper KP (d `en_3v3`, g `en_b`, s `vss`, 1 / 50 um). Layout decision: KP is drawn as two fingers of
-1 / 25 um in series (internal node `kpm`), one per row, so that the cell fits the 37 um strip; the
-schematic should be back-annotated (two series devices, or L 50 um kept if the simulation shows no
-difference).
+Input pad enable keeper: KP1 (`en_3v3` - `kpm`) and KP2 (`kpm` - `vss`), 1 / 25 um each, on ONE gate line
+`en_b`; KP2 turned the other way (owner, 9 Dec: "reverse direction of one long transistor"), so that both `kpm`
+terminals are side by side and joined by a Metal1 bridge (no bus). IN (2 / 1 um) is out of this cell: the l2
+stage places it. No guard ring; cell turned 90 degrees (gate line vertical).
 
-- Outline (PR_bndry): **28.95 x 13.65 um**, area 395.17 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **28.83 x 4.68 um**, area 134.92 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.0 um, l = 25.0 um; ring net `vss`, ring sides none.
-- Metal1 straps in the east gap join the buses of: `en_b`, `en_3v3`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `en_b en_3v3 vss` 1 fingers, dx -8.0 um, drow -1.0; `en_3v3 en_b kpm` 1 fingers, dx 4.0 um, drow 0.0; `kpm en_b vss` 1 fingers, dx 4.0 um, drow 1.0
-- Row 0 (up): COMP x 0.73 to 2.69 um, y 2.52 to 4.52 um; S/D buses (y um) `vss` 1.65, `en_b` 0.75; gate buses `en_3v3` 5.1.
-- Row 1 (down): COMP x 0.73 to 26.69 um, y 6.78 to 7.78 um; S/D buses (y um) `en_3v3` 8.65, `kpm` 9.55; gate buses `en_b` 6.2.
-- Row 2 (up): COMP x 0.73 to 26.69 um, y 11.32 to 12.32 um; S/D buses (y um) `kpm` 9.55, `vss` 10.45; gate buses `en_b` 12.9.
+- Vias per S/D stub (net, vias): `en_3v3` 2, `vss` 2.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `KP1` 1 fingers, dx 0.0 um, drow 0; `KP2` 1 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate en_b (cell rotated 90 deg)): COMP x 1.16 to 3.52 um, y 0.62 to 26.58 um; S/D buses (y um) `en_3v3` 26.92, `vss` 27.58; gate buses `en_b` 28.24.
+- Gate lines (one poly line each, bottom first): `en_b` L 25.0 um through 2 islands. Patterns: `KP1 KP2 (kpm bridged)`.
 
-![nen_s2d_pad](../../../macros/nmos_primitives/render/nen_s2d_pad.png)
+![nen_s2d_pad](../../../macros/nmos_primitives/render/nen_s2d_pad_legible.png)
 
-Detail, west end: ![nen_s2d_pad detail](../../../macros/nmos_primitives/render/nen_s2d_pad_detail.png)
+Gate abutment, zoom: ![nen_s2d_pad abutment](../../../macros/nmos_primitives/render/nen_s2d_pad_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `vss` | Metal2 | W | 0.140 | 1.650 | 0.5 |
-| `vss` | Metal2 | E | 28.810 | 1.650 | 0.5 |
-| `en_b` | Metal2 | W | 0.140 | 0.750 | 0.5 |
-| `en_b` | Metal2 | E | 28.810 | 0.750 | 0.5 |
-| `en_3v3` | Metal2 | W | 0.140 | 5.100 | 0.5 |
-| `en_3v3` | Metal2 | E | 28.810 | 5.100 | 0.5 |
-| `en_3v3` | Metal2 | W | 0.140 | 8.650 | 0.5 |
-| `en_3v3` | Metal2 | E | 28.810 | 8.650 | 0.5 |
-| `kpm` | Metal2 | W | 0.140 | 9.550 | 0.5 |
-| `kpm` | Metal2 | E | 28.810 | 9.550 | 0.5 |
-| `en_b` | Metal2 | W | 0.140 | 6.200 | 0.5 |
-| `en_b` | Metal2 | E | 28.810 | 6.200 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 10.450 | 0.5 |
-| `vss` | Metal2 | E | 28.810 | 10.450 | 0.5 |
-| `en_b` | Metal2 | W | 0.140 | 12.900 | 0.5 |
-| `en_b` | Metal2 | E | 28.810 | 12.900 | 0.5 |
+| `en_3v3` | Metal2 | S | 1.910 | 0.140 | 0.38 |
+| `en_3v3` | Metal2 | N | 1.910 | 4.540 | 0.38 |
+| `vss` | Metal2 | S | 1.250 | 0.140 | 0.38 |
+| `vss` | Metal2 | N | 1.250 | 4.540 | 0.38 |
+| `en_b` | Metal2 | S | 0.590 | 0.140 | 0.38 |
+| `en_b` | Metal2 | N | 0.590 | 4.540 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nen_s2d_pad/summary.txt`):
 
@@ -1137,6 +1054,7 @@ of line `vabn` share ONE set of centre buses (no straps). End dummies D = S = `v
 
 - Outline (PR_bndry): **27.29 x 12.44 um**, area 339.49 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 2.0 um, l = 1.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `a` 4, `b` 4, `dabn` 4, `l1` 4, `l2` 4, `nda` 1, `nda` 2, `nda` 4, `ndl` 2, `ndl` 3, `ndl` 4, `vabn` 4, `vss` 1, `vss` 2; reduced in a crossing channel: [['vss', 2.345, 2, 1], ['ndl', 4.12, 4, 2], ['ndl', 6.565, 4, 3], ['nda', 8.925, 4, 1], ['nda', 11.185, 4, 2], ['nda', 14.235, 4, 1], ['nda', 15.545, 4, 2], ['vss', 22.585, 2, 1], ['ndl', 8.05, 4, 2]].
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `ABN` 1 fingers, dx 4.435 um, drow 0; `FNL` 3 fingers, dx -4.285 um, drow 0; `NCA` 4 fingers, dx 0.0 um, drow 0; `NCL` 4 fingers, dx 0.0 um, drow 0; `RN2` 1 fingers, dx 8.42 um, drow 0
 - Row 0 (down, gate vcn2): COMP x 3.025 to 24.265 um, y 2.93 to 4.89 um; S/D buses (y um) `vss` 5.23, `ndl` 5.89, `nda` 6.55, `l2` 2.59, `a` 1.93; gate buses `vcn2` 1.27.
 - Row 1 (down, gate vabn): COMP x 1.94 to 25.35 um, y 7.55 to 9.51 um; S/D buses (y um) `l1` 9.85, `b` 10.51, `dabn` 11.17, `vss` 5.23, `ndl` 5.89, `nda` 6.55; gate buses `vabn` 7.21.
@@ -1187,71 +1105,32 @@ magic_lvs  PASS  verification/nab_d2s_pad/magic/nab_d2s_pad.magic_lvs.out
 
 ## `nmisc_d2s_pad`
 
-Small NMOS of the output pad, not matched (`g2-output-pad` DEVICES.md): row 0: tree switches TGN
-(`iref` - `ni`, gate `en_hv`, 2 / 0.7 um), TDN (`ni` - `vss`, `en_b`, 1 / 0.7), SABN (`vabn` - `vss`, `en_b`,
-1 / 0.7), IEN (`en_b` - `vss`, `en_hv`, 1 / 0.7), BNC (the `vbnc` diode, 1 / 12 um), the `vcn2` stack DC3,
-DC2, DC1 (diodes 2 / 2 um in series `vcn2` - `dc2` - `dc1` - `vss`); rows 1 and 2: the enable pull-down
-PDE1, PDE2 (0.5 / 50 um in series, `en_3v3` - `pde` - `vss`, gates `en_3v3`), one per row so that the
-cell stays narrower than a pad. Not here: SB (bulk on `vsso`).
+Output pad power-down pair PDE1 (`en_3v3` - `pde`, diode-connected) and PDE2 (`pde` - `vss`), 0.5 / 50 um,
+on ONE gate line `en_3v3`; PDE2 turned the other way, both `pde` terminals joined by a Metal1 bridge. The short
+transistors (DC1, DC2, DC3, IEN, TGN, TDN, SABN) and the `vbnc` diode BNC are out of this cell (owner, 9 Dec):
+the l2 stage places them as single transistors. Cell turned 90 degrees (gate line vertical).
 
-- Outline (PR_bndry): **58.60 x 24.31 um**, area 1424.57 um2, origin at the lower-left corner.
-- Device `nfet_06v0`, finger w = 1.0 um, l = 0.7 um; ring net `vss`, ring sides NSEW.
-- Metal1 straps in the east gap join the buses of: `en_b`, `vbnc`, `dc1`, `dc2`, `vcn2`, `en_3v3`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `iref en_hv ni` 1 fingers, dx -13.974 um, drow -0.3; `ni en_b vss` 1 fingers, dx -12.674 um, drow -0.3; `vabn en_b vss` 1 fingers, dx -11.374 um, drow -0.3; `en_b en_hv vss` 1 fingers, dx -9.354 um, drow -0.3; `vbnc vbnc vss` 1 fingers, dx -1.684 um, drow -0.3; `dc1 dc1 vss` 1 fingers, dx 6.636 um, drow -0.3; `dc1 dc2 dc2` 1 fingers, dx 9.236 um, drow -0.3; `dc2 vcn2 vcn2` 1 fingers, dx 11.836 um, drow -0.3; `en_3v3 en_3v3 pde` 1 fingers, dx 10.676 um, drow 0.7; `pde en_3v3 vss` 1 fingers, dx 10.676 um, drow 1.7
-- Row 0 (up): COMP x 1.38 to 29.5 um, y 8.8 to 10.8 um; S/D buses (y um) `iref` 7.93, `ni` 7.03, `vabn` 6.13, `en_b` 5.23, `vbnc` 4.33, `dc1` 3.43, `dc2` 2.53, `vcn2` 1.63; gate buses `en_hv` 11.38, `en_b` 12.28, `vbnc` 13.18, `dc1` 14.08, `dc2` 14.98, `vcn2` 15.88.
-- Row 1 (down): COMP x 1.38 to 52.34 um, y 17.56 to 18.06 um; S/D buses (y um) `pde` 19.83, `en_3v3` 18.93; gate buses `en_3v3` 16.98.
-- Row 2 (up): COMP x 1.38 to 52.34 um, y 21.6 to 22.1 um; S/D buses (y um) `vss` 20.73, `pde` 19.83; gate buses `en_3v3` 22.68.
+- Outline (PR_bndry): **53.87 x 5.24 um**, area 282.28 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 0.5 um, l = 50.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `en_3v3` 1.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `PDE1` 1 fingers, dx 0.0 um, drow 0; `PDE2` 1 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate en_3v3 (cell rotated 90 deg)): COMP x 1.94 to 3.3 um, y 1.3 to 52.26 um; S/D buses (y um) ; gate buses `en_3v3` 52.6.
+- Gate lines (one poly line each, bottom first): `en_3v3` L 50.0 um through 2 islands. Patterns: `PDE1 PDE2 (pde bridged)`.
 
-![nmisc_d2s_pad](../../../macros/nmos_primitives/render/nmisc_d2s_pad.png)
+![nmisc_d2s_pad](../../../macros/nmos_primitives/render/nmisc_d2s_pad_legible.png)
 
-Detail, west end: ![nmisc_d2s_pad detail](../../../macros/nmos_primitives/render/nmisc_d2s_pad_detail.png)
+Gate abutment, zoom: ![nmisc_d2s_pad abutment](../../../macros/nmos_primitives/render/nmisc_d2s_pad_abutment.png)
 
 Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `iref` | Metal2 | W | 0.140 | 7.930 | 0.5 |
-| `iref` | Metal2 | E | 58.460 | 7.930 | 0.5 |
-| `ni` | Metal2 | W | 0.140 | 7.030 | 0.5 |
-| `ni` | Metal2 | E | 58.460 | 7.030 | 0.5 |
-| `vabn` | Metal2 | W | 0.140 | 6.130 | 0.5 |
-| `vabn` | Metal2 | E | 58.460 | 6.130 | 0.5 |
-| `en_b` | Metal2 | W | 0.140 | 5.230 | 0.5 |
-| `en_b` | Metal2 | E | 58.460 | 5.230 | 0.5 |
-| `vbnc` | Metal2 | W | 0.140 | 4.330 | 0.5 |
-| `vbnc` | Metal2 | E | 58.460 | 4.330 | 0.5 |
-| `dc1` | Metal2 | W | 0.140 | 3.430 | 0.5 |
-| `dc1` | Metal2 | E | 58.460 | 3.430 | 0.5 |
-| `dc2` | Metal2 | W | 0.140 | 2.530 | 0.5 |
-| `dc2` | Metal2 | E | 58.460 | 2.530 | 0.5 |
-| `vcn2` | Metal2 | W | 0.140 | 1.630 | 0.5 |
-| `vcn2` | Metal2 | E | 58.460 | 1.630 | 0.5 |
-| `en_hv` | Metal2 | W | 0.140 | 11.380 | 0.5 |
-| `en_hv` | Metal2 | E | 58.460 | 11.380 | 0.5 |
-| `en_b` | Metal2 | W | 0.140 | 12.280 | 0.5 |
-| `en_b` | Metal2 | E | 58.460 | 12.280 | 0.5 |
-| `vbnc` | Metal2 | W | 0.140 | 13.180 | 0.5 |
-| `vbnc` | Metal2 | E | 58.460 | 13.180 | 0.5 |
-| `dc1` | Metal2 | W | 0.140 | 14.080 | 0.5 |
-| `dc1` | Metal2 | E | 58.460 | 14.080 | 0.5 |
-| `dc2` | Metal2 | W | 0.140 | 14.980 | 0.5 |
-| `dc2` | Metal2 | E | 58.460 | 14.980 | 0.5 |
-| `vcn2` | Metal2 | W | 0.140 | 15.880 | 0.5 |
-| `vcn2` | Metal2 | E | 58.460 | 15.880 | 0.5 |
-| `pde` | Metal2 | W | 0.140 | 19.830 | 0.5 |
-| `pde` | Metal2 | E | 58.460 | 19.830 | 0.5 |
-| `en_3v3` | Metal2 | W | 0.140 | 18.930 | 0.5 |
-| `en_3v3` | Metal2 | E | 58.460 | 18.930 | 0.5 |
-| `en_3v3` | Metal2 | W | 0.140 | 16.980 | 0.5 |
-| `en_3v3` | Metal2 | E | 58.460 | 16.980 | 0.5 |
-| `vss` | Metal2 | W | 0.140 | 20.730 | 0.5 |
-| `vss` | Metal2 | E | 58.460 | 20.730 | 0.5 |
-| `en_3v3` | Metal2 | W | 0.140 | 22.680 | 0.5 |
-| `en_3v3` | Metal2 | E | 58.460 | 22.680 | 0.5 |
-| `vss` | Metal1 ring | S | 29.300 | 0.590 | 0.38 |
-| `vss` | Metal1 ring | N | 29.300 | 23.720 | 0.38 |
-| `vss` | Metal1 ring | W | 0.590 | 12.155 | 0.38 |
-| `vss` | Metal1 ring | E | 58.010 | 12.155 | 0.38 |
+| `en_3v3` | Metal2 | S | 1.270 | 0.140 | 0.38 |
+| `en_3v3` | Metal2 | N | 1.270 | 5.100 | 0.38 |
+| `vss` | Metal1 ring | E | 53.280 | 2.620 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 2.620 | 0.38 |
+| `vss` | Metal1 ring | S | 26.935 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 26.935 | 4.650 | 0.38 |
 
 - Checks (`macros/nmos_primitives/verification/nmisc_d2s_pad/summary.txt`):
 
@@ -1271,6 +1150,7 @@ sources below, drains above.
 
 - Outline (PR_bndry): **28.28 x 17.32 um**, area 489.81 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 5.0 um, l = 10.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `ea` 4, `eb` 4, `g` 4, `vpc` 4.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `NA` 2 fingers, dx 0.0 um, drow 0; `NB` 2 fingers, dx 0.0 um, drow 0
 - Row 0 (up, gate g): COMP x 2.14 to 26.14 um, y 3.18 to 14.14 um; S/D buses (y um) `ea` 2.53, `eb` 1.63, `vpc` 15.69; gate buses `g` 14.79.
 - Gate lines (one poly line each, bottom first): `g` L 10.0 um through 6 islands. Patterns: `*  NA NB NB NA  *`.
@@ -1361,6 +1241,7 @@ the end islands, MDTN6 where SF was, split over both ends (layout split: MDTN6 a
 
 - Outline (PR_bndry): **20.28 x 10.53 um**, area 213.55 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.2 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `ni` 2, `vbp` 2.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `MDTN6` 2 fingers, dx 0.0 um, drow 0; `MDTN7` 2 fingers, dx 0.0 um, drow 0; `NBP` 2 fingers, dx 0.0 um, drow 0; `NI` 5 fingers, dx 0.0 um, drow 0
 - Row 0 (up, gate ni): COMP x 1.94 to 18.34 um, y 1.3 to 8.26 um; S/D buses (y um) `vbp` 9.26; gate buses `ni` 8.6.
 - Gate lines (one poly line each, bottom first): `ni` L 6.0 um through 11 islands. Patterns: `7 6 IIPIPII 6 7`.

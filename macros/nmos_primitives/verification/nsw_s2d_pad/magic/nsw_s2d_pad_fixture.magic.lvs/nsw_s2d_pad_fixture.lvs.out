@@ -17,9 +17,9 @@ Device classes nfet_06v0 and nfet_06v0 are equivalent.
 Subcircuit summary:
 Circuit 1: nsw_s2d_pad_fixture             |Circuit 2: nsw_s2d_pad_fixture             
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (5)                              |nfet_06v0 (5)                              
-Number of devices: 5                       |Number of devices: 5                       
-Number of nets: 9                          |Number of nets: 9                          
+nfet_06v0 (3)                              |nfet_06v0 (3)                              
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 6                          |Number of nets: 6                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -28,15 +28,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nsw_s2d_pad_fixture             |Circuit 2: nsw_s2d_pad_fixture             
 -------------------------------------------|-------------------------------------------
+vcm                                        |vcm                                        
+vss                                        |vss                                        
 en_3v3_b                                   |en_3v3_b                                   
-iref                                       |iref                                       
-en_3v3                                     |en_3v3                                     
+ni                                         |ni                                         
 voutp                                      |voutp                                      
 voutn                                      |voutn                                      
-vss                                        |vss                                        
-ni                                         |ni                                         
-vbnc                                       |vbnc                                       
-vcm                                        |vcm                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nsw_s2d_pad_fixture and nsw_s2d_pad_fixture are equivalent.
