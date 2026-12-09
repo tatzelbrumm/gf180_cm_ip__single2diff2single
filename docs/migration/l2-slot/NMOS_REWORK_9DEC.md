@@ -4,7 +4,7 @@ Owner, 9 Dec, relayed by l1-nmos-arrays: "ok looks good enough. tell the l2 agen
 data but not to start their layout quite yet." This note is that data update. **No block has been rebuilt and the lock
 table (`scripts/l2_slot/p3prims.py`) is unchanged.** Every delivered block still uses the cells it was checked with.
 
-Released state: `claude/l1-nmos-arrays` @ `ce250b0a`. Compared with the locked commits by reading both GDS files (outline:
+Released state: `claude/l1-nmos-arrays` @ `ce250b0a` (then eb731a63: `oa_nsmall_slot` and `nsw_rb_slot` retired). l1-nmos-arrays' cells for l2-slot are now `bg_npair_slot`, `oa_npair_slot`, `oa_triode_slot`, `nmirror_bd_slot`, `nfold_rb_slot`, and `nmirror_tree_rb` or `nmirror_rb_slot` (owner's call). Compared with the locked commits by reading both GDS files (outline:
 PR boundary 0/0, else the bounding box; pins: Metal1 / Metal2 labels and the polygon under each) and both `_klayout.cdl`
 netlists.
 
@@ -38,9 +38,9 @@ My blocks already place these devices as my own single transistors (`l2s_n_*`, `
 asked for are done on my side:
 
 - `bg_nsmall_slot` (retired): MS2, SKS, MS3 are `l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2` in `bg_core_pd`.
-- `oa_nsmall_slot` (now MC10 + MS2 on one gate line, 24.24 x 6.64): `oa_core_pd` places MC10, MS2, SKS, MS3 as singles.
-  The released two-device line could replace the two `l2s_n_w10l1`; that is a choice for the owner.
-- `nsw_rb_slot` (staging, owner: l2 breaks it up): TGN, TDN (`bias_tree_rb`) and the two SPD (`vref_s2d_rb`, `vcm_rb`)
+- `oa_nsmall_slot` (retired, owner 9 Dec; `claude/l1-nmos-arrays` eb731a63): `oa_core_pd` places MC10, MS2, SKS, MS3
+  as singles.
+- `nsw_rb_slot` (retired, owner 9 Dec; eb731a63): TGN, TDN (`bias_tree_rb`) and the two SPD (`vref_s2d_rb`, `vcm_rb`)
   are already single `l2s_n_w1l1`.
 - `nmirror_tree_slot`: not used by l2-slot.
 
