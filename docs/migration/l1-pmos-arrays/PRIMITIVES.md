@@ -39,6 +39,12 @@ start-up).
   a label on the pad / bus / gate line where the net is. The l2 agents were told (9 Dec) that pins are suggestions.
 - *"the vertical metal2 connection within the guard ring between two horizontal abutted gates is okay. DO NOT REPLACE
   WITH ONLY POLY"*: kept in every gate-line cell (a poly-only trial on the mirrors was reverted the same hour).
+- Owner (9 Dec, on the retired unit arrays): "Break up into separate-well input transistors, and transistor array in a
+  common well, which is good in itself, but COMPLETELY MISPLACED if it adds distance to the input transistors of the
+  DDA." So: all input transistors of one DDA in ONE pair block, nothing between them (`pmos_dda_pairs6` for the input
+  pad's 6 units A1 A2 F1 F2 M1 M2, `pmos_dda_pairs4` for the output pad's 4); the tail array (`pmos_dda_tails6` / `4`)
+  goes beside that block, never between input transistors. `pmos_dda_pairs2` / `tails2` retired (they served only a
+  4 + 2 split of the input pad's units, which would separate M1 / M2 from the others).
 - Latch-up decides the DDA tail cells' rings: with one-row rings and no tap strip their wells measured LU.7 1.4 to
   2.6 % and `pmos_dda_tails6` LU.4 18.1 um (> 15 um); hence the n+ tap strip between the stacks and two contact rows
   (tails6 9.53 um / 3.2 %, tails4 9.53 um / 3.9 %, tails2 one row 7.32 um / 3.1 %). Their gates are contacted at the west
@@ -108,8 +114,8 @@ start-up).
 | `pmos_dda_tails6` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 6 units | 40.12 x 42.58 | review, `REWORK_DDA.md` |
 | `pmos_dda_pairs4` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 4 units | 27.76 x 28.52 | review, `REWORK_DDA.md` |
 | `pmos_dda_tails4` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 4 units | 29.32 x 42.58 | review, `REWORK_DDA.md` |
-| `pmos_dda_pairs2` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 2 units | 13.88 x 28.52 | review, `REWORK_DDA.md` |
-| `pmos_dda_tails2` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 2 units | 17.52 x 41.58 | review, `REWORK_DDA.md` |
+| `pmos_dda_pairs2` | **retired** (`layout/retired/`, owner 9 Dec: one pair block per DDA): DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 2 units | 13.88 x 28.52 | review, `REWORK_DDA.md` |
+| `pmos_dda_tails2` | **retired** (`layout/retired/`, owner 9 Dec: one pair block per DDA): DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 2 units | 17.52 x 41.58 | review, `REWORK_DDA.md` |
 | `pmos_oa_mirror` | **retired** (`layout/retired/`): slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
 | `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates; two-row ring; E side open, task R P1) | 23.55 x 25.46 | 9, 10 |
 | `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; two-row ring; W side open, continues `pmos_oa_core_mirror`'s gate line, task R P1; E side shared with `pmos_oa_cascodes`, P9) | 89.16 x 25.46 | 9, 10 |

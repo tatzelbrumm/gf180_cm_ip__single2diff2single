@@ -233,7 +233,10 @@ PRIMITIVES = {
 # Cells no longer delivered (their sheets use the cells that replaced them); still buildable by name, written to
 # layout/retired/ and render/img/retired/ so that layout/ holds only the delivered set (owner's review, 9 Dec)
 RETIRED = {"pmos_unit_array6", "pmos_unit_array4", "pmos_unit_array4_g53", "d2s_units4", "pmos_unit_stack6",
-           "pmos_unit_stack4", "pmos_unit_stack2", "pmos_oa_mirror", "pmos_rb_tails", "pmos_dist_bgv_cascode"}
+           "pmos_unit_stack4", "pmos_unit_stack2", "pmos_oa_mirror", "pmos_rb_tails", "pmos_dist_bgv_cascode",
+           # owner (9 Dec): the common-well array is "COMPLETELY MISPLACED if it adds distance to the input transistors
+           # of the DDA": one pair block per DDA (input pad 6 units, output pad 4), never split 4 + 2
+           "pmos_dda_pairs2", "pmos_dda_tails2"}
 
 
 def lay_dir(name):

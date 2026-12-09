@@ -43,7 +43,9 @@ R13. **Fold long devices.** A device that is much longer in one direction than t
 R14. **Matching groups are separate primitives, close together.** A matched input pair (with its degeneration) is
      one primitive, its tail current sources another; never one stack that mixes them, and no empty space inside a
      matched array (passives that belong between them are placed by the level-2 stage). The members of a pair sit
-     side by side, common-centroid with their partner pair.
+     side by side, common-centroid with their partner pair. A common-well array (the tail sources) is good in itself
+     but "COMPLETELY MISPLACED if it adds distance to the input transistors" (owner, 9 Dec): all input transistors of
+     one amplifier form ONE block, never split, and the other arrays go beside it, never between its members.
 
 ## PMOS values (gf180mcuD, `pfet_06v0` under Dualgate)
 
