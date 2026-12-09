@@ -582,3 +582,16 @@ sg13cmos5l_cm_ip__single2diff2single that you should have used as template".
 - **Full run** (`run_nmos.py all`): 21 cells + `nmirror_tree_rb` pass all checks and the negative test; the nine
   multi-via cells XOR 0 against 4b8c663b. Commits on `claude/l1-nmos-arrays`: 4b8c663b (multi-via), 9f3c275b
   (builders, specs, skill), 80be55da (cells, docs). Not reviewed by the owner; l2 sessions told to keep waiting.
+
+## 2026-12-09, later: owner's second review ("reviewing in detail")
+
+- Builder: via strips over the full contact line, same-net neighbours on one contact line, 2-3 vias on gate
+  connections, buses trimmed to their landings (owner: full-width Metal2 buses are a nuisance; l2 may move pins),
+  strapped dummies by default, shared buses ordered for the least crossing, crossing stubs split.
+- Cells: one end dummy per side with the matching width; NBPC at the array ends inside the dummies; BN out of both
+  tree cells; nmirror_tree_pad 2 x 4 legs (no inner dummy); nsink_d2s_pad two lines (no inner dummy, two-row ring for
+  LU.7); sink BN + full-size dummy in the middle; nmirror_tree_rb without MDTN6; nmirror_rb_slot rebuilt (owner gave
+  it instructions although retired on 3 Dec); oa_nsmall_slot = MC10 + MS2; bg_nsmall_slot retired; nsw_rb_slot a
+  staging cell for l2.
+- All 22 cells pass all checks (d1847cd2; builder and specs da9fe660). Skill R2, R3, R4, R7, R10 rewritten.
+- Peer review with l1-pmos-arrays (common skill, R10-R14 from the owner's PMOS review, c60dcd69).
