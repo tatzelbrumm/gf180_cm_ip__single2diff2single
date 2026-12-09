@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-08 18:02; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-08 18:56; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -25850,7 +25850,7 @@ EOF
 
 </details>
 
-*[Append RUNLOG entry, export and redact chat log (in the cloud container).]*
+*[Append RUNLOG entry, export and redact chat log (in the cloud container; 7 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -25869,7 +25869,7 @@ t = re.sub(r"(?i)[model names redacted]", sub, t)
 open(p, "w").write(t)
 left = [m.group(0) for m in re.finditer(r".{0,20}(?i:[model names redacted]).{0,20}", t) if not keep.search(m.group(0))]
 print("model identifiers left:", left[:5])
-print("email present:", "[address fragment redacted]" in t)
+print("email present:", "cm.hardware" in t)
 EOF
 cd /home/user/sudel && L=sudelbuecher/logs/migration/l2-output-pad && cat >> $L/RUNLOG.md <<'EOF'
 
@@ -25893,6 +25893,3998 @@ cd /home/user/sudel && L=sudelbuecher/logs/migration/l2-output-pad && cat >> $L/
   current primitive state, redo the plan, final by 9 Dec 20:00 UTC.
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl $S/out.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; python3 -I $S/redact.py $S/out.md && wc -c $S/out.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
+```
+
+</details>
+
+*[Locate the email address in the export (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog && grep -n -o ".\{0,80\}cm\.hardware.\{0,40\}" $S/out.md | cut -c1-200 | head; echo ---; grep -c "cm\.hardware" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md
+```
+
+</details>
+
+*[Redact address fragment, commit and push notes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog && sed -i 's/cm\.hardware/[address fragment redacted]/g' $S/out.md && sed -i 's/"cm\.hardware" in t/"@" + "gmail" in t/' $S/redact.py && grep -c -i "gmail\|cm\.hardware" $S/out.md; cp $S/out.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git add sudelbuecher && git commit -q -m "l2-output-pad: RUNLOG (task R step 2: DRAFT floorplan of the re-joined output pad), chat log export (model identifiers redacted)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; }; done 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Notes pushed; checking that the 4 remaining "gmail" hits in the chat log are only my script text, not the address.
+
+*[Show remaining gmail matches in the chat log (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -o -i ".\{0,60\}gmail.\{0,30\}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md | cut -c1-160
+```
+
+</details>
+
+*[Redact address fragments in chat log, push (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog && cat >> $S/redact.py <<'EOF'
+frag = "hard" + "ware" + "." + "soft" + "ware"
+t = open(p).read().replace(frag, "[address fragment redacted]").replace("hard" + "ware" + "\\|", "[address fragment redacted]\\|")
+open(p, "w").write(t)
+print("fragment left:", frag in t)
+EOF
+python3 -I $S/redact.py $F && git diff --stat && git add $F && git commit -q -m "l2-output-pad: chat log: fragments of a personal address inside earlier search commands redacted
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; }; done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_later.]*
+
+*[Check migration branch for l1 progress (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -12 origin/migration && git diff --stat HEAD...origin/migration | tail -15
+```
+
+</details>
+
+*[Run the plan script and list cells (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 scripts/l2_output_pad/plan_rejoin.py 2>&1 | tail -25; python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/l2_output_pad')
+import build_d2s_slot as S
+B=S.B
+for p in B.PLACE: print(p[:2])
+print(B.CELLS)
+EOF
+```
+
+</details>
+
+*[Re-read the task R brief (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/launch/L2_REJOIN_STRETTO_TASK.md | head -80
+```
+
+</details>
+
+*[Read the rest of the task R brief (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 80,200p docs/launch/L2_REJOIN_STRETTO_TASK.md
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Created task "Task R step 2: draft floorplan of the re-joined output pad".  
+Created task "plan_rejoin.py: composition packer, size overrides, pure-packing reference".  
+Created task "Task R step 2 final: re-plan from the l1 reports, finalize FLOORPLAN_REJOIN.md".  
+Set task 23 to completed.  
+Set task 24 to in_progress.]*
+
+Rewriting `plan_rejoin.py` as a composition packer (blocks placed by row/column rules instead of hand coordinates).
+
+*[Wrote plan_rejoin.py (in the cloud container; 1 lines of output).]*
+
+*[Run the new planner for variants A and B (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; time python3 scripts/l2_output_pad/plan_rejoin.py --pack 3000 2>&1 | tail -25; python3 scripts/l2_output_pad/plan_rejoin.py --variant B --pack 3000 2>&1 | grep -E "variant|checks|pure|render"
+```
+
+</details>
+
+*[Area lower bound and longer packing runs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/l2_output_pad')
+import plan_rejoin as P
+sz=P.Sizes()
+bx=P.PLANS["A"].place(sz,P.U_A,P.MARGIN)
+a=sum((sz(P.CELLS[i])[0]+1.5)*(sz(P.CELLS[i])[1]+1.5) for i,*_ in bx)
+print("area bound L >=", P.U_A + a/(75-2+1.5) - 1.5 + 1)
+for n,seed in ((20000,1),(20000,2),(50000,3)):
+    print(n, seed, P.pack_reference([i for i,*_ in bx], sz, n, seed))
+EOF
+```
+
+</details>
+
+*[Edited plan_rejoin.py (in the cloud container; 1 lines of output).]*
+
+*[Test the local-search packing reference (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; time python3 scripts/l2_output_pad/plan_rejoin.py --pack 20000 2>&1 | grep -E "variant|pure"; python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/l2_output_pad')
+import plan_rejoin as P
+sz=P.Sizes()
+bx=P.PLANS["A"].place(sz,P.U_A,P.MARGIN)
+for s in (5,6,7,8):
+    print(s, P.pack_reference([i for i,*_ in bx], sz, 20000, seeds=(s,)))
+EOF
+```
+
+</details>
+
+*[View the skyline function (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def skyline" -A 40 scripts/l2_output_pad/plan_rejoin.py | head -45
+```
+
+</details>
+
+*[Return the packing placement and print it (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+t=t.replace('''def skyline(rects, height):
+    """rects: [(w, h, may_rotate)] already grown by GAP; height: usable v (grown by GAP). Returns the packed length along
+    u (each rect's du goes along u) or None if a rect fits in neither orientation."""''','''def skyline(rects, height, where=None):
+    """rects: [(w, h, name)] already grown by GAP; height: usable v (grown by GAP). Each rect goes where its far edge
+    along u is lowest, in either orientation. Returns the packed length along u or None if a rect fits nowhere;
+    `where` (a list) receives (name, u0, v0, du, dv)."""''')
+t=t.replace('''    for w, h, _ in rects:
+        best = None''','''    for w, h, name in rects:
+        best = None''')
+t=t.replace('''                if best is None or key < best[0]:
+                    best = (key, v0, dv, top + du)
+        if best is None:
+            return None
+        _, v0, dv, newtop = best''','''                if best is None or key < best[0]:
+                    best = (key, v0, dv, top + du, top, du)
+        if best is None:
+            return None
+        _, v0, dv, newtop, u0, du = best
+        if where is not None:
+            where.append((name, u0, v0, du, dv))''')
+t=t.replace('''    """Shortest strip found by the skyline packer under a local search (swap two blocks in the order or turn one, keep
+    the change unless the strip grows; restart from the best after 2000 steps without gain), `tries` steps per seed,
+    as a strip length L with the plan's margins. A reference, not an optimum."""
+    height = WIDTH - 2 * MARGIN + GAP
+    base = [(sz(CELLS[i])[0] + GAP, sz(CELLS[i])[1] + GAP, True) for i in blocks]
+    best_all = None''','''    """Shortest strip found by the skyline packer under a local search (swap two blocks in the order, keep the change
+    unless the strip grows; back to the best after 2000 steps without gain), `tries` steps per seed. Returns the strip
+    length L with the plan's margins and the placement [(inst, DBox)]. A reference, not an optimum."""
+    height = WIDTH - 2 * MARGIN + GAP
+    base = [(sz(CELLS[i])[0] + GAP, sz(CELLS[i])[1] + GAP, i) for i in blocks]
+    best_all, best_seq = None, None''')
+t=t.replace('''            nxt = list(cur)
+            if rng.random() < 0.5:
+                i, j = rng.sample(range(len(nxt)), 2)
+                nxt[i], nxt[j] = nxt[j], nxt[i]
+            else:
+                i = rng.randrange(len(nxt))
+                w, h, m = nxt[i]
+                nxt[i] = (h, w, m)
+            n = skyline''','''            nxt = list(cur)
+            i, j = rng.sample(range(len(nxt)), 2)
+            nxt[i], nxt[j] = nxt[j], nxt[i]
+            n = skyline''')
+t=t.replace('''        if best_all is None or best_l < best_all:
+            best_all = best_l
+    return None if best_all is None or best_all >= 1e9 else U_A + best_all - GAP + MARGIN''','''        if best_all is None or best_l < best_all:
+            best_all, best_seq = best_l, best
+    if best_all is None or best_all >= 1e9:
+        return None, []
+    where = []
+    skyline(best_seq, height, where)
+    return U_A + best_all - GAP + MARGIN, [(n, db.DBox(U_A + u, MARGIN + v, U_A + u + du - GAP, MARGIN + v + dv - GAP))
+                                            for n, u, v, du, dv in where]''')
+t=t.replace('''    if a.pack:
+        ref = pack_reference([i for i, *_ in bx], sz, a.pack)
+        print(f"pure packing reference ({a.pack} restarts, no signal flow): strip length "
+              + (f"{ref:.1f} um; the proposal's order costs {length - ref:.1f} um" if ref else "none found"))''','''    if a.pack:
+        ref, pk = pack_reference([i for i, *_ in bx], sz, a.pack)
+        print(f"pure packing reference ({a.pack} search steps x 4 seeds, no signal flow): strip length "
+              + (f"{ref:.1f} um; the proposal's order costs {length - ref:.1f} um" if ref else "none found"))
+        for n, b in sorted(pk, key=lambda x: (x[1].left, x[1].bottom)):
+            print(f"    {n:9s} u {b.left:7.2f} .. {b.right:7.2f}  v {b.bottom:6.2f} .. {b.top:6.2f}")
+        if ref:
+            print("    checks:", "pass" if not check([(n, "", False, b) for n, b in pk]) else check(
+                [(n, "", False, b) for n, b in pk]))''')
+open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 scripts/l2_output_pad/plan_rejoin.py --pack 20000 --png /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/p.png 2>&1 | sed -n '/pure/,$p'
+```
+
+</details>
+
+*[Find block connectivity in build_d2s_slot (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "PLACE\s*=" -A 30 scripts/l2_output_pad/build_d2s_slot.py | head -50; ls macros/gf180mcu_IOPadDiff2Single/netlist/ macros/gf180mcu_IOPadDiff2Single/netlist/* | head -30
+```
+
+</details>
+
+*[Dump instance-to-net connectivity of d2s_slot (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF'
+import sys, collections; sys.path.insert(0,'scripts/l2_output_pad')
+import build_d2s_slot as S
+B=S.B
+nets=collections.defaultdict(set)
+for n,c,x,y,r,m in B.PLACE:
+    print(n, c, {k:v for k,v in m.items() if v})
+    for k,v in m.items():
+        if v: nets[v].add(n)
+print()
+for k,v in sorted(nets.items(), key=lambda kv:-len(kv[1])):
+    print(k, sorted(v))
+print("WEST", S.WEST, "NORTH", S.NORTH, "EAST", S.EAST)
+EOF
+```
+
+</details>
+
+Adding a wire-length (HPWL) estimate per plan from the block connectivity, and a tighter variant (sink and nmisc turned into full-width columns after the units).
+
+*[Add HPWL metric and variant A2, compare plans (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+old_plans='''PLANS = {"A": H(SEC_A, LANES, SEC_B),       # pad cell unchanged
+         "B": H(LANES, SEC_B)}              # section A moved into the pad cell's D1 zone (FLOORPLAN_REJOIN.md)
+'''
+new_plans='''# variant A2: the units alone in the north lane (vfb pin side); ncasc (b), loads, tree, bpc in the south lane; sink
+# (x, y) and nmisc (iref, en_*) turned into full-width columns at the units' east end, small cells on their tops; the
+# en_delay trio together at the east end (edc + edn in section B, edp on top of the nmisc column next to it)
+LANES2 = V(H(X("Xncasc", True), X("Xloads", True), X("Xtree"), X("Xbpc", True)), X("Xunits", True))
+COLS2 = H(V(X("Xsink", True), H(X("Xinv1"), X("Xinv2"))), V(X("Xnmisc", True), X("Xedp", True)))
+SEC_B2 = V(X("Xptails", True), X("Xlsp", True), X("Xlsn", True), H(X("Xedc"), X("Xedn", True)))
+PLANS = {"A": H(SEC_A, LANES, SEC_B),       # pad cell unchanged (the 8 Dec draft)
+         "B": H(LANES, SEC_B),              # section A moved into the pad cell's D1 zone (FLOORPLAN_REJOIN.md)
+         "A2": H(SEC_A, LANES2, COLS2, SEC_B2),
+         "B2": H(LANES2, COLS2, SEC_B2)}
+# slot-side ports at the east end (u = L, mid band) unless l2-slot wants them elsewhere; supplies not counted
+EAST_PORTS = ("vinp", "vinn", "vref", "iref", "en_3v3", "en_3v3_b")
+SUPPLIES = ("vdd", "vss", "vdd3")
+
+
+def nets():
+    """net -> instances, from build_d2s_slot's B.PLACE port maps (the d2s_slot connectivity)."""
+    out = {}
+    for inst, _, _, _, _, m in B.PLACE:
+        for net in m.values():
+            if net and net not in SUPPLIES and inst not in INNER:
+                out.setdefault(net, set()).add(inst)
+    return out
+
+
+def hpwl(bx, length, variant):
+    """Half-perimeter wire length over the block centres and the pins (west pins at u = 0; in variant B* the nets that
+    then cross the edge from section A in the pad cell; east ports at u = L, v = 37.5). Supplies excluded."""
+    c = {i: ((b.left + b.right) / 2, (b.bottom + b.top) / 2) for i, *_, b in bx}
+    west = {n: (0.0, WIDTH - p) for n, p in PINS}
+    if variant.startswith("B"):                 # section A sits in the pad cell: its nets enter at the edge
+        for inst in ("Xnabs", "Xptails2", "Xlcasc", "Xpabs"):
+            c[inst] = (-20.0, WIDTH / 2)
+    tot, per = 0.0, {}
+    for net, insts in nets().items():
+        pts = [c[i] for i in insts if i in c] + ([west[net]] if net in west else []) + \\
+              ([(length, WIDTH / 2)] if net in EAST_PORTS else [])
+        if len(pts) < 2:
+            continue
+        us, vs = [p[0] for p in pts], [p[1] for p in pts]
+        per[net] = max(us) - min(us) + max(vs) - min(vs)
+        tot += per[net]
+    return tot, per
+'''
+assert old_plans in t
+t=t.replace(old_plans,new_plans)
+t=t.replace('''    print("checks:", "pass" if not err else err)
+    if a.ref''','''    print("checks:", "pass" if not err else err)
+    tot, per = hpwl(bx, length, a.variant)
+    print(f"HPWL (block centres + pins, supplies excluded): {tot:.0f} um; longest: "
+          + ", ".join(f"{n} {w:.0f}" for n, w in sorted(per.items(), key=lambda x: -x[1])[:6]))
+    if a.ref''')
+t=t.replace('''    png = a.png or os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "render",
+                                "plan_rejoin.png" if a.variant == "A" else f"plan_rejoin_{a.variant}.png")''','''    png = a.png or os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "render",
+                                "plan_rejoin.png" if a.variant == "A" else f"plan_rejoin_{a.variant}.png")''')
+t=t.replace('''    for zy0, zy1, lab in ((209.75, 264.25, "D0: pad part (OP/ON drive, class-AB, Miller caps)"),
+                          (311.75, 346.75, "D1" if variant == "A" else "D1: section A (nabs, ptails2, lcasc, pabs)")):''','''    for zy0, zy1, lab in ((209.75, 264.25, "D0: pad part (OP/ON drive, class-AB, Miller caps)"),
+                          (311.75, 346.75, "D1: section A (nabs, ptails2, lcasc, pabs)" if variant.startswith("B")
+                           else "D1")):''')
+t=t.replace('''            + ("pad part as delivered)" if variant == "A" else "section A moved into D1)"), fontsize=8)''','''            + ("section A moved into D1)" if variant.startswith("B") else "pad part as delivered)"), fontsize=8)''')
+open(p,'w').write(t)
+EOF
+grep -n 'variant == "A"' scripts/l2_output_pad/plan_rejoin.py; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for v in A A2 B B2; do python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --png $S/p_$v.png | grep -E "^variant|checks|HPWL"; done
+```
+
+</details>
+
+*[Search lane orders for shortest weighted wire length (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF'
+import sys, itertools; sys.path.insert(0,'scripts/l2_output_pad')
+import plan_rejoin as P
+from plan_rejoin import H, V, X
+sz=P.Sizes()
+SIG={"pl","pr","l1","l2","x","y","a","b","vfb"}
+res=[]
+south=[X("Xncasc",True),X("Xloads",True),X("Xtree"),X("Xbpc",True)]
+for perm in itertools.permutations(range(4)):
+    for units_north in (True, False):
+        row=H(*[south[i] for i in perm])
+        lanes=V(row, X("Xunits",True)) if units_north else V(X("Xunits",True), row)
+        for cols in (H(V(X("Xsink",True),H(X("Xinv1"),X("Xinv2"))),V(X("Xnmisc",True),X("Xedp",True))),
+                     H(V(X("Xnmisc",True),X("Xedp",True)),V(X("Xsink",True),H(X("Xinv1"),X("Xinv2"))))):
+            plan=H(P.SEC_A,lanes,cols,P.SEC_B2)
+            bx=plan.place(sz,P.U_A,P.MARGIN)
+            if P.check(bx): continue
+            L=max(b.right for *_,b in bx)+P.MARGIN
+            tot,per=P.hpwl(bx,L,"A2")
+            w=sum(v*(3 if n in SIG else 1) for n,v in per.items())
+            sig=sum(v for n,v in per.items() if n in SIG)
+            res.append((w,tot,sig,L,[south[i].inst for i in perm],units_north,cols.items[0].items[0].inst))
+res.sort()
+for r in res[:8]: print(f"weighted {r[0]:.0f} hpwl {r[1]:.0f} signal {r[2]:.0f} L {r[3]:.1f}", r[4:])
+print("by plain hpwl:")
+for r in sorted(res,key=lambda r:r[1])[:4]: print(f"weighted {r[0]:.0f} hpwl {r[1]:.0f} signal {r[2]:.0f} L {r[3]:.1f}", r[4:])
+bx=P.PLANS["A"].place(sz,P.U_A,P.MARGIN); L=max(b.right for *_,b in bx)+1; tot,per=P.hpwl(bx,L,"A")
+print("draft A: weighted", round(sum(v*(3 if n in SIG else 1) for n,v in per.items())), "hpwl", round(tot), "signal", round(sum(v for n,v in per.items() if n in SIG)))
+EOF
+```
+
+</details>
+
+*[Set the best lane order as A2, run A2 and B2 (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+old='''# variant A2: the units alone in the north lane (vfb pin side); ncasc (b), loads, tree, bpc in the south lane; sink
+# (x, y) and nmisc (iref, en_*) turned into full-width columns at the units' east end, small cells on their tops; the
+# en_delay trio together at the east end (edc + edn in section B, edp on top of the nmisc column next to it)
+LANES2 = V(H(X("Xncasc", True), X("Xloads", True), X("Xtree"), X("Xbpc", True)), X("Xunits", True))'''
+new='''# variant A2: the units alone in the south lane; loads (pl, pr, l2 to lcasc), ncasc (l1, b; x, y over the units), bpc
+# and tree (vbpc, vbn) in the north lane; sink (x, y, vbn) and nmisc (iref, en_*) turned into full-width columns at the
+# units' east end, small cells on their tops; the en_delay trio together at the east end (edc + edn in section B, edp
+# on top of the nmisc column next to it). The lane order is the best of the 96 orders tried for the HPWL below
+# (signal nets x3), at the same length.
+LANES2 = V(X("Xunits", True), H(X("Xloads", True), X("Xncasc", True), X("Xbpc", True), X("Xtree")))'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; for v in A2 B2; do python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --pack 20000; done
+```
+
+</details>
+
+*[Read plan_rejoin_A2.png (in the cloud container; image shown to the assistant).]*
+
+A2 is 9.5 µm shorter than the draft (229.8 vs 239.3 µm) and has 17 % less estimated wiring. I'm updating `FLOORPLAN_REJOIN.md` to propose A2, keeping A as the draft for comparison.
+
+*[Collect numbers for all four variants (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for v in A B; do python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --pack 20000 | grep -E "^variant|HPWL|pure"; done; python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/l2_output_pad')
+import plan_rejoin as P
+sz=P.Sizes()
+SIG={"pl","pr","l1","l2","x","y","a","b","vfb"}
+for v in ("A","A2","B","B2"):
+    bx=P.PLANS[v].place(sz,P.U_A,P.MARGIN); L=max(b.right for *_,b in bx)+1; tot,per=P.hpwl(bx,L,v)
+    print(v, "hpwl", round(tot), "signal", round(sum(x for n,x in per.items() if n in SIG)), {n: round(per[n]) for n in sorted(SIG) if n in per})
+# free area at the top of the sink / nmisc columns and spare in lanes (A2)
+bx={i:b for i,*_,b in P.PLANS["A2"].place(sz,P.U_A,P.MARGIN)}
+print("north lane end", bx["Xtree"].right, "units end", bx["Xunits"].right)
+EOF
+```
+
+</details>
+
+*[Wrote FLOORPLAN_REJOIN.md (in the cloud container; 1 lines of output).]*
+
+*[Regenerate renders, check status and lint (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; for v in A B; do python3 scripts/l2_output_pad/plan_rejoin.py --variant $v > /dev/null; done; rm -f macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin_B.png; python3 scripts/l2_output_pad/plan_rejoin.py --variant A2 >/dev/null && python3 scripts/l2_output_pad/plan_rejoin.py --variant B2 >/dev/null; git status --short; python3 -m pyflakes scripts/l2_output_pad/plan_rejoin.py 2>/dev/null || python3 -m py_compile scripts/l2_output_pad/plan_rejoin.py && echo compiled
+```
+
+</details>
+
+*[Edited FLOORPLAN_REJOIN.md (in the cloud container; 1 lines of output).  
+Read plan_rejoin_B2.png (in the cloud container; image shown to the assistant).]*
+
+*[Fix B pin note; test --sizes and --ref options (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+old='''    for net, px in PINS:
+        v = WIDTH - px
+        ax.plot([-1.6, 2.0], [v, v], color="tab:red", lw=1.5)
+        ax.text(-2, v, net, fontsize=5, ha="right", va="center", color="tab:red")'''
+new='''    if variant.startswith("B"):
+        ax.text(-2, WIDTH / 2, "10 crossing nets, positions open:\\nen_hvd vfb vabp b l1 l2\\npl pr vbpc vbp", fontsize=5,
+                ha="right", va="center", color="tab:red")
+    for net, px in ([] if variant.startswith("B") else PINS):
+        v = WIDTH - px
+        ax.plot([-1.6, 2.0], [v, v], color="tab:red", lw=1.5)
+        ax.text(-2, v, net, fontsize=5, ha="right", va="center", color="tab:red")'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad
+python3 scripts/l2_output_pad/plan_rejoin.py --variant B2 | grep -E "^variant|checks"
+echo '{"d2s_units4": [35.72, 110.0], "nsink_d2s_pad": [50.0, 22.0]}' > $S/sz.json
+python3 scripts/l2_output_pad/plan_rejoin.py --variant A2 --sizes $S/sz.json --png $S/t.png | grep -E "^variant|checks|outlines from" | cut -c1-300
+python3 scripts/l2_output_pad/plan_rejoin.py --variant A2 --ref HEAD --png $S/t.png | grep -E "^variant|checks|outlines from" | cut -c1-200
+```
+
+</details>
+
+*[Commit and push the A2 floorplan update (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 scripts/l2_output_pad/plan_rejoin.py --variant A >/dev/null && python3 scripts/l2_output_pad/plan_rejoin.py --variant A2 >/dev/null && git add scripts/l2_output_pad/plan_rejoin.py docs/migration/l2-output-pad/FLOORPLAN_REJOIN.md macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin*.png && git status --short && git commit -q -m "l2-output-pad: task R step 2, floorplan variant A2 (229.8 um, HPWL -17 %) replaces the first draft's order; planner follows new outlines
+
+plan_rejoin.py: the plan as rows / columns of blocks (re-plans by itself from new outlines), --ref / --sizes for the
+l1 step-1 outlines, an HPWL estimate from the d2s_slot connectivity, and a pure-packing reference (--pack). A2 and
+B2 (section A in the pad cell, 204.4 um) added; FLOORPLAN_REJOIN.md updated (still DRAFT, today's cells).
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 && { echo pushed; break; }; done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 24 to completed.]*
+
+*[Append A2 note to the RUNLOG and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md <<'EOF'
+- Evening: plan_rejoin.py rewritten as a row / column composition (re-plans from new outlines; --ref <l1 branch>,
+  --sizes JSON), with an HPWL estimate from the d2s_slot connectivity (B.PLACE port maps) and a pure-packing reference
+  (skyline under local search). Variant A2 (units alone in the south lane; loads, ncasc, bpc, tree in the north lane;
+  sink and nmisc as full-width columns; best of 96 lane orders by HPWL): 229.8 um, HPWL 3197 vs 3853 um (draft A,
+  239.3 um); pure packing 217.8 um; B2 204.4 um. FLOORPLAN_REJOIN.md updated (still DRAFT), ffc5b78e; addendum sent.
+EOF
+git add sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md && git commit -q -m "l2-output-pad: RUNLOG (task R step 2: variant A2, planner)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; }; done 2>&1 | tail -1
+```
+
+</details>
+
+I've sent the coordinator a draft floorplan for the re-joined output pad (task R, step 2), then a shorter version of it. Nothing was simulated and nothing was committed to the layout, as the task requires. Both versions use today's cells, so the numbers will change once the l1 sessions report on 9 Dec.
+
+**Proposed plan (A2, commit ffc5b78e):**
+- **Shape:** the pad cell stays exactly as delivered. The slot part becomes a 75 µm-wide strip, 229.8 µm long, starting at slot x = 0 in the output pad's band. Together they make one 75 × 579.8 µm rectangle.
+- **Shorter than the first draft:** that draft was 239.3 µm. A2 uses the same blocks in a better order and has about 17 % less estimated wiring (3197 vs 3853 µm).
+- **Block order, pad edge to slot:**
+  - the blocks that drive the nets crossing from the pad sit right at the pad edge;
+  - two lanes: the 124 µm unit array alone in one; loads, cascodes and bias tree in the other;
+  - two full-width columns for the current sinks and the nmisc block (iref, enables);
+  - level shifter and enable delay at the far end, next to their slot-side ports.
+- **Pad-to-slot connections:** the same 7 nets at the same pad pins as today. The ports facing the slot go at the far end by default; the session that lays out the slot (l2-slot) decides.
+- **Upper limit on savings:** a pure rectangle packing that ignores how the blocks connect reaches 217.8 µm, so A2's order costs about 12 µm. After the planned compaction I expect 212–220 µm.
+- **Option, not recommended:** moving the first section into free space inside the pad cell gives 204.4 µm. It costs 10 crossing nets instead of 7, and the pad cell would need re-routing and all its checks rerun. I recommend the unchanged pad cell unless the slot layout needs those 25 µm.
+- **For l2-slot:** the strip collides with three circuits in today's slot floorplan: `s16_ctrl`, `bias_dist_pd` and `pad_ref_rb`.
+
+I also rewrote the planning script (`scripts/l2_output_pad/plan_rejoin.py`). It now re-plans by itself from new block sizes, read from an l1 session's branch or from reported numbers. The details are in `docs/migration/l2-output-pad/FLOORPLAN_REJOIN.md`, with renders in `macros/gf180mcu_IOPadDiff2Single/render/`.
+
+The run log and chat log on the notes branch are updated. In the chat log I also removed fragments of your email address that earlier search commands had left in it.
+
+**Next:** a reminder fires at 10:10 UTC on 9 Dec, after the l1 reports are due. I'll then ask the l1 layout sessions (l1-pmos-arrays for PMOS) for their current cells and send the final floorplan before the 20:00 UTC deadline.
+
+## Turn 92 — 2026-12-08 18:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator says all four l1 reports are already in. I'm reading them now instead of waiting for tomorrow.
+
+*[Fetch the four l1 branches and show report commits (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for b in l1-nmos-arrays l1-pmos-arrays l1-passives l1-logic-macros; do git fetch -q origin claude/$b 2>&1 | tail -1; echo "== $b $(git rev-parse --short origin/claude/$b)"; git log --oneline -3 origin/claude/$b; done; for p in "l1-nmos-arrays a669b798" "l1-pmos-arrays 1c453f38" "l1-passives 4e570e0f" "l1-logic-macros b7d405f5"; do set -- $p; echo "== $1 @ $2:"; git show --stat --oneline $2 | head -12; done
+```
+
+</details>
+
+*[Read the l1-pmos-arrays step 1 report (in the cloud container; 146 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 1c453f38:docs/migration/l1-pmos-arrays/TASK_R_STEP1.md
+```
+
+</details>
+
+*[Read the l1-nmos-arrays step 1 report (in the cloud container; 122 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show a669b798:docs/migration/l1-nmos-arrays/STEP1_REPORT.md
+```
+
+</details>
+
+*[Read the l1-passives step 1 report (in the cloud container; 114 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 4e570e0f:docs/migration/l1-passives/STEP1_REPORT.md
+```
+
+</details>
+
+*[Read the l1-logic-macros step 1 report (in the cloud container; 275 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show b7d405f5:docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md
+```
+
+</details>
+
+*[Find generators of the split d2s cells (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -E "def (ncasc2|nab_slot|nmisc4|ptails2|pab_slot|pbpc|edn3|edc|edp|lsn|lsp2|units4)|d2s_ncasc2|d2s_nab_slot|d2s_nmisc4|d2s_ptails2|d2s_units4\b" scripts/l2_output_pad/*.py | grep -v "^scripts/l2_output_pad/plan_rejoin" | head -40
+```
+
+</details>
+
+*[Set task 25 to in_progress.]*
+
+*[Inspect cell generator calls for split cells (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,120p scripts/l2_output_pad/cells.py | grep -n -E "ArraySpec|tail_row|unit_array|def |name=|ring|dummy" | head -40; grep -n -E "unit_array|tail_ring_rows|d2s_units4" scripts/l2_output_pad/*.py scripts/primitives/*.py 2>/dev/null | grep -v plan_rejoin | head
+```
+
+</details>
+
+*[View current plan definitions and main (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^class X" -A 12 scripts/l2_output_pad/plan_rejoin.py && grep -n "^SEC_A\|^LANES\|^SEC_B\|^PLANS\|^COLS2\|^SEC_B2\|^LANES2\|^EAST_PORTS\|^def main" scripts/l2_output_pad/plan_rejoin.py && sed -n '/^def main/,$p' scripts/l2_output_pad/plan_rejoin.py
+```
+
+</details>
+
+*[Make block orientation optionally free (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+# 1) X with free orientation, leaves()
+old='''class X:
+    def __init__(self, inst, rot=False):
+        self.inst, self.rot = inst, rot
+
+    def size(self, sz):
+        w, h = sz(CELLS[self.inst])
+        return (h, w) if self.rot else (w, h)
+
+    def place(self, sz, u, v):
+        du, dv = self.size(sz)
+        return [(self.inst, CELLS[self.inst], self.rot, db.DBox(u, v, u + du, v + dv))]
+
+
+class H:
+    def __init__(self, *items):
+        self.items = items
+'''
+new='''ASSIGN = {}                                 # orientation of the free blocks (rot=None) of the plan being evaluated
+
+
+class X:
+    """One block. rot: True = turned by 90 deg, False = as drawn, None = free (chosen by optimise())."""
+    def __init__(self, inst, rot=None):
+        self.inst, self.rot = inst, rot
+
+    @property
+    def turned(self):
+        return ASSIGN.get(self.inst, False) if self.rot is None else self.rot
+
+    def leaves(self):
+        return [self]
+
+    def size(self, sz):
+        w, h = sz(CELLS[self.inst])
+        return (h, w) if self.turned else (w, h)
+
+    def place(self, sz, u, v):
+        du, dv = self.size(sz)
+        return [(self.inst, CELLS[self.inst], self.turned, db.DBox(u, v, u + du, v + dv))]
+
+
+class H:
+    def __init__(self, *items):
+        self.items = items
+
+    def leaves(self):
+        return [x for i in self.items for x in i.leaves()]
+'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+grep -n 'X("X[a-z0-9]*")' scripts/l2_output_pad/plan_rejoin.py | head
+```
+
+</details>
+
+*[Add free-orientation templates (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+i0=t.index('# section A at the pad edge'); i1=t.index('# slot-side ports at the east end')
+seg=t[i0:i1]
+seg=re.sub(r'X\("(X[a-z0-9]+)"\)', r'X("\1", False)', seg)
+old_plans_tail='''PLANS = {"A": H(SEC_A, LANES, SEC_B),       # pad cell unchanged (the 8 Dec draft)
+         "B": H(LANES, SEC_B),              # section A moved into the pad cell's D1 zone (FLOORPLAN_REJOIN.md)
+         "A2": H(SEC_A, LANES2, COLS2, SEC_B2),
+         "B2": H(LANES2, COLS2, SEC_B2)}
+'''
+assert old_plans_tail in seg
+seg=seg.replace(old_plans_tail,'''PLANS = {"A": H(SEC_A, LANES, SEC_B),       # pad cell unchanged (the 8 Dec draft)
+         "B": H(LANES, SEC_B),              # section A moved into the pad cell's D1 zone (FLOORPLAN_REJOIN.md)
+         "A2": H(SEC_A, LANES2, COLS2, SEC_B2),
+         "B2": H(LANES2, COLS2, SEC_B2)}
+
+
+# ---- templates with free orientations (variants auto / autoB): which block goes in which section is fixed by the
+# template, the orientation of every block is chosen by optimise(). Section A: a1 (one column) or a2 (pabs beside nabs).
+def _sec_a(kind):
+    if kind == "a1":
+        return V(X("Xnabs"), X("Xptails2"), X("Xlcasc"), X("Xpabs"))
+    return V(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc"))
+
+
+def _east(kind):
+    """Everything east of section A: the units' lane, the north lane, columns, section B."""
+    if kind == "T1":    # A2: tree in the north lane; sink and nmisc columns
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xtree"))),
+                V(X("Xsink"), H(X("Xinv1"), X("Xinv2"))), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), H(X("Xedc"), X("Xedn")))]
+    if kind == "T2":    # sink in the north lane; tree column with edc / edn on top
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"))),
+                V(X("Xtree"), X("Xedc"), X("Xedn")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), H(X("Xinv1"), X("Xinv2")))]
+    if kind == "T3":    # sink in the north lane with edc / edn after it; tree column
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"), V(X("Xedc"), X("Xedn")))),
+                V(X("Xtree"), H(X("Xinv1"), X("Xinv2"))), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"))]
+    if kind == "T4":    # tree and sink stacked in one column
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), V(X("Xedc"), X("Xedn")))),
+                V(X("Xtree"), X("Xsink")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), H(X("Xinv1"), X("Xinv2")))]
+    raise KeyError(kind)
+
+
+TEMPLATES = [(a, e) for e in ("T1", "T2", "T3", "T4") for a in ("a1", "a2")]
+
+
+def template(a, e, with_a=True):
+    return H(*(([_sec_a(a)] if with_a else []) + _east(e)))
+''')
+t=t[:i0]+seg+t[i1:]
+open(p,'w').write(t)
+EOF
+grep -n "^def hpwl" -A 3 scripts/l2_output_pad/plan_rejoin.py
+```
+
+</details>
+
+*[Add scoring, orientation optimiser and template search (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+anchor='''# ---- reference: pure rectangle packing'''
+add='''SIGNAL = ("a", "b", "l1", "l2", "pl", "pr", "x", "y", "vfb")    # weighted x3 in the score
+
+
+def score(plan, sz, variant):
+    """(score, length, HPWL, boxes, errors). score = L + 0.002 x HPWL with the signal nets x3 (500 um of weighted
+    wiring count as 1 um of strip); a plan that fails check() scores 1e6 per error."""
+    bx = plan.place(sz, U_A, MARGIN)
+    err = check(bx)
+    length = max(b.right for *_, b in bx) + MARGIN
+    tot, per = hpwl(bx, length, variant)
+    w = sum(x * (3 if n in SIGNAL else 1) for n, x in per.items())
+    return (1e6 * len(err) if err else 0) + length + 0.002 * w, length, tot, bx, err
+
+
+def optimise(plan, sz, variant, starts=30, seed=1):
+    """Orientations of the plan's free blocks by coordinate descent (turn one block, keep it if the score drops) from
+    `starts` random starts; the first start has every block as drawn. Leaves the best orientations in ASSIGN."""
+    free = [x.inst for x in plan.leaves() if x.rot is None]
+    rng = random.Random(seed)
+    best = None
+    for s in range(starts):
+        ASSIGN.clear()
+        ASSIGN.update({i: (s > 0 and rng.random() < 0.5) for i in free})
+        cur = score(plan, sz, variant)[0]
+        improved = True
+        while improved:
+            improved = False
+            for i in rng.sample(free, len(free)):
+                ASSIGN[i] = not ASSIGN[i]
+                n = score(plan, sz, variant)[0]
+                if n < cur - 1e-9:
+                    cur, improved = n, True
+                else:
+                    ASSIGN[i] = not ASSIGN[i]
+        if best is None or cur < best[0] - 1e-9:
+            best = (cur, dict(ASSIGN))
+    ASSIGN.clear()
+    ASSIGN.update(best[1])
+    return score(plan, sz, variant)
+
+
+def search(sz, with_a=True):
+    """Every template, orientations optimised; returns [(score, length, hpwl, name, plan, assign)], best first."""
+    out = []
+    variant = "auto" if with_a else "autoB"
+    for a, e in TEMPLATES:
+        if not with_a and a != "a1":
+            continue
+        plan = template(a, e, with_a)
+        sc, length, tot, _, err = optimise(plan, sz, variant)
+        name = f"{e}" + (f"/{a}" if with_a else "")
+        out.append((sc, length, tot, name, plan, dict(ASSIGN), err))
+    out.sort(key=lambda r: r[0])
+    return out
+
+
+'''
+assert anchor in t; t=t.replace(anchor, add+anchor,1)
+open(p,'w').write(t)
+EOF
+echo ok
+```
+
+</details>
+
+*[Wire the template search into main (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+n=t.count('variant.startswith("B")'); t=t.replace('variant.startswith("B")','in_pad(variant)')
+print("replaced", n)
+t=t.replace('''def hpwl(bx, length, variant):''','''def in_pad(variant):
+    """Variants with section A inside the pad cell (D1)."""
+    return variant in ("B", "B2", "autoB")
+
+
+def hpwl(bx, length, variant):''')
+old_main_head='''    ap.add_argument("--variant", default="A", choices=sorted(PLANS))'''
+new_main_head='''    ap.add_argument("--variant", default="A", choices=sorted(PLANS) + ["auto", "autoB"],
+                    help="A / B: first draft; A2 / B2: evening draft; auto / autoB: template search (B: section A in "
+                         "the pad cell)")
+    ap.add_argument("--case", default="", help="label of the outline case (title, render name)")'''
+assert old_main_head in t; t=t.replace(old_main_head,new_main_head)
+old='''    sz = Sizes(a.ref, json.load(open(a.sizes)) if a.sizes else None)
+    plan = PLANS[a.variant]
+    bx = plan.place(sz, U_A, MARGIN)
+    err = check(bx)'''
+new='''    over = None
+    if a.sizes:
+        over = {k: v for k, v in json.load(open(a.sizes)).items() if not k.startswith("_")}
+    sz = Sizes(a.ref, over)
+    ASSIGN.clear()
+    if a.variant.startswith("auto"):
+        res = search(sz, a.variant == "auto")
+        print(f"template search ({a.variant}{', case ' + a.case if a.case else ''}): template, strip length, HPWL, "
+              "checks")
+        for sc, length, tot, name, _, _, err in res:
+            print(f"  {name:6s} L {length:7.1f} um  HPWL {tot:5.0f} um  score {sc:8.1f}  "
+                  + ("pass" if not err else f"{len(err)} errors"))
+        _, _, _, name, plan, asg, _ = res[0]
+        ASSIGN.update(asg)
+        print("best:", name)
+    else:
+        plan = PLANS[a.variant]
+    bx = plan.place(sz, U_A, MARGIN)
+    err = check(bx)'''
+assert old in t; t=t.replace(old,new)
+old='''    png = a.png or os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "render",
+                                "plan_rejoin.png" if a.variant == "A" else f"plan_rejoin_{a.variant}.png")
+    render(bx, length, png, a.variant)'''
+new='''    tag = ("" if a.variant == "A" else f"_{a.variant}") + (f"_{a.case}" if a.case else "")
+    png = a.png or os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "render", f"plan_rejoin{tag}.png")
+    render(bx, length, png, a.variant + (f", outlines {a.case}" if a.case else ""))'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+grep -n "in_pad(variant)\|def render" scripts/l2_output_pad/plan_rejoin.py
+```
+
+</details>
+
+*[Regression-check fixed plans, run template search (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+t=t.replace('def render(bx, length, png, variant):','def render(bx, length, png, variant, label=None):')
+old='ax.set_title(f"Re-joined output pad, plan variant {variant}: pad cell 350 + strip {length:.1f} um, 75 um wide")'
+assert old in t
+t=t.replace(old,'ax.set_title(f"Re-joined output pad, plan variant {label or variant}: pad cell 350 + strip {length:.1f} um, "\n                 "75 um wide")')
+t=t.replace('render(bx, length, png, a.variant + (f", outlines {a.case}" if a.case else ""))','render(bx, length, png, a.variant, a.variant + (f", outlines {a.case}" if a.case else ""))')
+open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for v in A A2 B2; do python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --png $S/x.png | grep -E "^variant|HPWL"; done; time python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --case today --png $S/auto_today.png | grep -v "^  X"
+```
+
+</details>
+
+*[Write size cases and run the search for each (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=docs/migration/l2-output-pad/rejoin_sizes && mkdir -p $D && cat > $D/base.json <<'EOF'
+{
+  "_case": "base: today's cells (delivered d2s_slot, 914eea3) + P8, required (coordinator 8 Dec)",
+  "_sources": {"d2s_units4": "l1-pmos-arrays TASK_R_STEP1.md @ 1c453f38, P8 [V]: tail_ring_rows=2, +1.00 x +2.00 um"},
+  "d2s_units4": [36.72, 126.08]
+}
+EOF
+cat > $D/v.json <<'EOF'
+{
+  "_case": "V: base + the tested [V] step-1 proposals that touch the strip's cells",
+  "_sources": {
+    "d2s_units4": "l1-pmos-arrays @ 1c453f38, P8 [V] (required)",
+    "pmos_d2s_loads": "l1-pmos-arrays @ 1c453f38, P3 [V]: rot_mirror, 34.28 x 22.88 -> 24.96 x 23.84",
+    "pmos_d2s_load_cascodes": "l1-pmos-arrays @ 1c453f38, P4 [V]: gate_stack, 20.34 x 20.62 -> 14.46 x 26.20 (finger split nf 3 x 10 um)",
+    "d2s_ptails2": "l1-pmos-arrays @ 1c453f38, P5 [V]: tail_row column gap 1.0 um, 23.84 x 23.27 -> 21.72 x 22.52",
+    "deg_r4_ab": "l1-passives STEP1_REPORT.md @ 4e570e0f, P1 + P2 [V]: 31.00 x 44.09 -> 26.80 x 43.10 (inside the units' channel; no effect on the strip)"
+  },
+  "d2s_units4": [36.72, 126.08],
+  "pmos_d2s_loads": [24.96, 23.84],
+  "pmos_d2s_load_cascodes": [14.46, 26.20],
+  "d2s_ptails2": [21.72, 22.52],
+  "deg_r4_ab": [26.80, 43.10]
+}
+EOF
+cat > $D/vi.json <<'EOF'
+{
+  "_case": "VI: V + untested [I] estimates (l1-nmos-arrays gate-line form of the tree and the sink; P5 applied to pmos_d2s_bias_tails by analogy)",
+  "_sources": {
+    "d2s_units4": "l1-pmos-arrays @ 1c453f38, P8 [V] (required)",
+    "pmos_d2s_loads": "l1-pmos-arrays @ 1c453f38, P3 [V]",
+    "pmos_d2s_load_cascodes": "l1-pmos-arrays @ 1c453f38, P4 [V]",
+    "d2s_ptails2": "l1-pmos-arrays @ 1c453f38, P5 [V]",
+    "deg_r4_ab": "l1-passives @ 4e570e0f, P1 + P2 [V]",
+    "nmirror_tree_pad": "l1-nmos-arrays STEP1_REPORT.md @ a669b798, proposal 3 [estimate, not DRC/LVS-checked]: gate-line form 59.24 x 27.16 -> 19.84 x 45.71",
+    "nsink_d2s_pad": "l1-nmos-arrays @ a669b798, proposal 3 [estimate]: gate-line form 37.84 x 28.45, + 1 um for the tap strip LU.7 needs (2.4 %)",
+    "pmos_d2s_bias_tails": "[I] by analogy: P5 for pmos_s2d_bias_tails (same 26.48 x 22.52 tail_row) gives 22.72 x 22.52; pmos_d2s_bias_tails is not in the l1-pmos-arrays report"
+  },
+  "d2s_units4": [36.72, 126.08],
+  "pmos_d2s_loads": [24.96, 23.84],
+  "pmos_d2s_load_cascodes": [14.46, 26.20],
+  "d2s_ptails2": [21.72, 22.52],
+  "deg_r4_ab": [26.80, 43.10],
+  "nmirror_tree_pad": [19.84, 45.71],
+  "nsink_d2s_pad": [37.84, 29.45],
+  "pmos_d2s_bias_tails": [22.72, 22.52]
+}
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for c in base v vi; do for v in auto autoB; do echo "=== $c $v"; python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --sizes $D/$c.json --case $c --png $S/${v}_$c.png | grep -E "^  T|^best|^variant|^checks|^HPWL"; done; done
+```
+
+</details>
+
+*[Placements and packing references per case (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; for c in base v vi; do python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --sizes $D/$c.json --case $c --pack 20000 | grep -E "^variant|^  X|pure"; done
+```
+
+</details>
+
+*[Add templates T5/T6 and rerun all cases (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+old='''    raise KeyError(kind)
+
+
+TEMPLATES = [(a, e) for e in ("T1", "T2", "T3", "T4") for a in ("a1", "a2")]'''
+new='''    if kind == "T5":    # sink in the north lane, the level shifter in its slack; tree column with edc / edn on top
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"), V(X("Xlsp"), X("Xlsn")))),
+                V(X("Xtree"), X("Xedc"), X("Xedn")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), H(X("Xinv1"), X("Xinv2")))]
+    if kind == "T6":    # sink in the north lane, en_delay / inverters in its slack; tree column with the bias tails
+        return [V(X("Xunits"), H(X("Xloads"), X("Xncasc"), X("Xbpc"), X("Xsink"),
+                                 V(X("Xedc"), X("Xedn"), H(X("Xinv1"), X("Xinv2"))))),
+                V(X("Xtree"), X("Xptails")), V(X("Xnmisc"), X("Xedp")), V(X("Xlsp"), X("Xlsn"))]
+    raise KeyError(kind)
+
+
+TEMPLATES = [(a, e) for e in ("T1", "T2", "T3", "T4", "T5", "T6") for a in ("a1", "a2")]'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for c in base v vi; do for v in auto autoB; do echo "=== $c $v"; python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --sizes $D/$c.json --case $c --png $S/${v}_$c.png | grep -E "^  T|^best|^HPWL" | head -5; done; done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Questions sent to l1-pmos-arrays and l1-nmos-arrays; I'll finish the floorplan in the meantime and fold their answers in when they arrive. Rendering the three cases:
+
+*[Render all six case and variant plans (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; for c in base v vi; do for v in auto autoB; do python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --sizes $D/$c.json --case $c > /dev/null; done; done; ls -la macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin*
+```
+
+</details>
+
+*[Read plan_rejoin_auto_vi.png (in the cloud container; image shown to the assistant).  
+Read plan_rejoin_auto_base.png (in the cloud container; image shown to the assistant).]*
+
+*[Collect numbers for every case and variant (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for c in base v vi; do for v in auto autoB; do echo "=== $c $v"; python3 scripts/l2_output_pad/plan_rejoin.py --variant $v --sizes $D/$c.json --case $c --pack 20000 --png $S/z.png | grep -E "^best|^variant|^HPWL|^pure"; done; done 2>&1 | tee $S/cases.txt
+```
+
+</details>
+
+*[Block positions for the VI case plan (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --sizes $D/vi.json --case vi --png $S/z.png | grep -E "^  X"; python3 scripts/l2_output_pad/plan_rejoin.py --variant autoB --sizes $D/base.json --case base --png $S/z.png | grep -E "^  X" | head -3
+```
+
+</details>
+
+*[Wrote FLOORPLAN_REJOIN.md (in the cloud container; 1 lines of output).]*
+
+*[Update script usage docstring (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+# update the module docstring usage
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+old='''    python3 scripts/l2_output_pad/plan_rejoin.py [--variant A|B] [--ref <git ref>] [--sizes f.json] [--pack N] [--png f]
+      -> macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin[_B].png, stdout table'''
+new='''    python3 scripts/l2_output_pad/plan_rejoin.py [--variant A|B|A2|B2|auto|autoB] [--ref <git ref>] [--sizes f.json]
+                                                 [--case name] [--pack N] [--png f]
+      -> macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin[_<variant>][_<case>].png, stdout table
+
+Variants: A / B (first draft) and A2 / B2 (evening draft) are fixed plans; auto / autoB search the templates T1 .. T6
+(TEMPLATES) with free orientations and keep the best by score() (B: section A in the pad cell's D1 zone).
+Outline cases for the l1 step-1 reports: docs/migration/l2-output-pad/rejoin_sizes/{base,v,vi}.json.'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+python3 -m py_compile scripts/l2_output_pad/plan_rejoin.py && echo ok; git status --short
+```
+
+</details>
+
+*[Called ReadNotifications (55 lines of output).]*
+
+*[Read the Decisions section on migration (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/l1-nmos-arrays claude/l1-pmos-arrays && git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '/## Decisions/,/^## [A-Z]/p' | head -80; git ls-tree -r --name-only origin/migration | grep -E "ncasc_d2s_pad\.(gds|json)"
+```
+
+</details>
+
+*[Add inverter pair, cell substitution, templates T7/T8 (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+# CELLS: add the inverter pair pseudo-cell and aliases
+old='''CELLS = {n: c for n, c, *_ in B.PLACE}
+INNER = {"Xdeg": "Xunits"}                  # deg_r4_ab sits inside the units' channel, as today
+'''
+new='''CELLS = {n: c for n, c, *_ in B.PLACE}
+CELLS["Xinvs"] = "std_inv_2_pair"           # Xinv1 + Xinv2 as one block (l1-logic-macros P4: abutted, 7.58 x 4.78)
+ALIAS = {"Xinv1": "Xinvs", "Xinv2": "Xinvs"}
+INNER = {"Xdeg": "Xunits"}                  # deg_r4_ab sits inside the units' channel, as today
+'''
+assert old in t; t=t.replace(old,new)
+old='''        if cell in self.override:
+            w, h = self.override[cell]
+            self.src[cell] = "--sizes"
+        else:'''
+new='''        if cell in self.override:
+            w, h = self.override[cell]
+            self.src[cell] = "--sizes"
+        elif cell == "std_inv_2_pair":      # default: two std_inv_2 side by side, GAP apart (not abutted)
+            w, h = self("std_inv_2")
+            w = 2 * w + GAP
+            self.src[cell] = "2 x std_inv_2 + GAP"
+        else:'''
+assert old in t; t=t.replace(old,new)
+# hpwl: aliases
+old='''    c = {i: ((b.left + b.right) / 2, (b.bottom + b.top) / 2) for i, *_, b in bx}'''
+new='''    c = {i: ((b.left + b.right) / 2, (b.bottom + b.top) / 2) for i, *_, b in bx}
+    for i, j in ALIAS.items():
+        if i not in c and j in c:
+            c[i] = c[j]'''
+assert old in t; t=t.replace(old,new)
+# templates: use the pair, add T7 / T8
+t=t.replace('H(X("Xinv1"), X("Xinv2"))', 'X("Xinvs")')
+t=t.replace('''                V(X("Xtree"), X("Xptails")), V(X("Xnmisc"), X("Xedp")), V(X("Xlsp"), X("Xlsn"))]
+    raise KeyError(kind)''','''                V(X("Xtree"), X("Xptails")), V(X("Xnmisc"), X("Xedp")), V(X("Xlsp"), X("Xlsn"))]
+    if kind == "T7":    # a flat fold-cascode cell (ncasc_d2s_pad) in the north lane, en_delay / bpc / inverters on it
+        return [V(X("Xunits"), H(X("Xloads"), V(X("Xncasc"), H(X("Xedc"), X("Xedn"), V(X("Xbpc"), X("Xinvs")))),
+                                 X("Xtree"))),
+                V(X("Xsink"), X("Xedp")), V(X("Xnmisc")), V(X("Xptails"), X("Xlsp"), X("Xlsn"))]
+    if kind == "T8":    # a flat fold-cascode cell in the north lane, the level shifter on it
+        return [V(X("Xunits"), H(X("Xloads"), V(X("Xncasc"), H(X("Xlsp"), X("Xlsn"))), X("Xtree"))),
+                V(X("Xsink"), X("Xinvs")), V(X("Xnmisc"), X("Xedp")),
+                V(X("Xptails"), X("Xedc"), X("Xedn"), X("Xbpc"))]
+    raise KeyError(kind)''')
+t=t.replace('''TEMPLATES = [(a, e) for e in ("T1", "T2", "T3", "T4", "T5", "T6") for a in ("a1", "a2")]''','''TEMPLATES = [(a, e) for e in ("T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8") for a in ("a1", "a2")]''')
+# sizes JSON: _cells substitution
+old='''    over = None
+    if a.sizes:
+        over = {k: v for k, v in json.load(open(a.sizes)).items() if not k.startswith("_")}'''
+new='''    over = None
+    if a.sizes:
+        js = json.load(open(a.sizes))
+        over = {k: v for k, v in js.items() if not k.startswith("_")}
+        CELLS.update(js.get("_cells", {}))          # e.g. {"Xncasc": "ncasc_d2s_pad"}'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+grep -n 'Xinv1\|Xinv2' scripts/l2_output_pad/plan_rejoin.py | head -20
+```
+
+</details>
+
+*[Write the confirmed-round size cases, run search (in the cloud container; 81 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=docs/migration/l2-output-pad/rejoin_sizes && git show origin/migration:macros/nmos_primitives/layout/ncasc_d2s_pad.json | python3 -c "import json,sys; d=json.load(sys.stdin); print({k: d[k] for k in list(d)[:8]})" 2>/dev/null | cut -c1-600; cat > $D/round.json <<'EOF'
+{
+  "_case": "round: the l1 changes confirmed for this round (migration 2ee0ed12, Decisions 8 Dec 17:20) that touch the strip",
+  "_sources": {
+    "d2s_units4": "l1-pmos-arrays P8 (required), TASK_R_STEP1.md @ 1c453f38 [V]: 35.72 x 124.08 -> 36.72 x 126.08; channel unchanged (l1-pmos-arrays, 8 Dec 17:17)",
+    "d2s_ptails2": "l1-pmos-arrays P5 [V]: 23.84 x 23.27 -> 21.72 x 22.52",
+    "pmos_d2s_bias_tails": "l1-pmos-arrays P5: same generator call as pmos_s2d_bias_tails, 26.48 x 22.52 -> 22.72 x 22.52 (l1-pmos-arrays, 8 Dec 17:17; ad57c961)",
+    "ncasc_d2s_pad": "l1-nmos-arrays proposal 1 (narrow end dummies) on its accepted ncasc_d2s_pad: 44.84 x 15.12 -> 39.34 x 15.12; same devices and ports as d2s_ncasc2 (CX x->l1, CY y->b, W 30 L 3, gate vbnc), offered 8 Dec 17:16; replaces d2s_ncasc2 (30.98 x 29.46)",
+    "std_inv_2_pair": "l1-logic-macros P4: the two std_inv_2 abutted, 7.58 x 4.78 (b7d405f5)",
+    "deg_r4_ab": "l1-passives P1 only (P2 not in this round): inside the units' channel, no effect on the strip; not modelled"
+  },
+  "_cells": {"Xncasc": "ncasc_d2s_pad"},
+  "d2s_units4": [36.72, 126.08],
+  "d2s_ptails2": [21.72, 22.52],
+  "pmos_d2s_bias_tails": [22.72, 22.52],
+  "ncasc_d2s_pad": [39.34, 15.12],
+  "std_inv_2_pair": [7.58, 4.78]
+}
+EOF
+python3 - <<'EOF'
+import json
+D="docs/migration/l2-output-pad/rejoin_sizes"
+r=json.load(open(f"{D}/round.json"))
+r["_case"]="round + P8b: as round, with l1-pmos-arrays' P8b (second contact row on the tail rings' left and right sides only; pending the owner's OK, put to the coordinator 8 Dec 17:17)"
+r["_sources"]["d2s_units4"]="l1-pmos-arrays P8b [I]: +1.00 um across the strip, +0 along it: 36.72 x 124.08; LU.7 4.0 %"
+r["d2s_units4"]=[36.72,124.08]
+json.dump(r,open(f"{D}/round_p8b.json","w"),indent=2)
+open(f"{D}/round_p8b.json","a").write("\n")
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for c in round round_p8b; do echo "=== $c"; python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --sizes $D/$c.json --case $c --pack 20000 --png $S/z_$c.png | grep -E "^  T|^best|^variant|^checks|^HPWL|^pure|^  X"; done
+```
+
+</details>
+
+*[Add template T9 and rerun the round cases (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/plan_rejoin.py'
+t=open(p).read()
+old='''                V(X("Xptails"), X("Xedc"), X("Xedn"), X("Xbpc"))]
+    raise KeyError(kind)'''
+new='''                V(X("Xptails"), X("Xedc"), X("Xedn"), X("Xbpc"))]
+    if kind == "T9":    # a flat fold-cascode cell with bpc on it; all enable logic (shifter, en_delay, inverters) east
+        return [V(X("Xunits"), H(X("Xloads"), V(X("Xncasc"), X("Xbpc")), X("Xtree"))),
+                V(X("Xsink"), X("Xedp")), V(X("Xnmisc"), H(X("Xedn"), X("Xinvs"))),
+                V(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xedc"))]
+    raise KeyError(kind)'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('("T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8")','("T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9")')
+# wrap the long fixed-plan line
+t=t.replace('''          H(V(X("Xtree", False), H(X("Xinv1", False), X("Xinv2", False))), V(X("Xsink", False), X("Xbpc", True)), V(X("Xnmisc", False), X("Xedn", True))))''','''          H(V(X("Xtree", False), H(X("Xinv1", False), X("Xinv2", False))), V(X("Xsink", False), X("Xbpc", True)),
+            V(X("Xnmisc", False), X("Xedn", True))))''')
+open(p,'w').write(t)
+EOF
+awk 'length > 120 {print FILENAME": "FNR": "length}' scripts/l2_output_pad/plan_rejoin.py; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for c in round round_p8b; do echo "=== $c"; python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --sizes $D/$c.json --case $c --png $S/z_$c.png | grep -E "^  T[0-9]/a2|^best|^variant|^HPWL|^  X"; done; python3 scripts/l2_output_pad/plan_rejoin.py --variant A2 --png $S/x.png | grep -E "^variant|HPWL"
+```
+
+</details>
+
+*[Locate deg_r4_ab pins and units r_gap parameter (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/passives/layout/ 2>/dev/null | head; ls macros/passives/layout/gds | grep deg_r4; find macros -name "deg_r4_ab*.json" | head -3; find macros/gf180mcu_IOPadDiff2Single -name "d2s_units4*" | head; grep -n "r_gap" -r scripts/l2_output_pad/*.py scripts/primitives/*.py 2>/dev/null | head
+```
+
+</details>
+
+*[Inspect units4 generator parameters and deg pins (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json
+d=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.json'))
+print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__+str(len(v))) for k,v in d.items()})
+for k in ('params','args','size','channel','r_gap'):
+    if k in d: print(k, d[k])
+" ; python3 -c "
+import json
+d=json.load(open('macros/passives/layout/gds/deg_r4_ab.json'))
+print({k:(v if not isinstance(v,(list,dict)) else type(v).__name__+str(len(v))) for k,v in d.items()})
+ps=d.get('pins') or d.get('ports')
+print(ps[:10] if isinstance(ps,list) else ps)
+"; grep -rn "d2s_units4" scripts/l2_output_pad/cells.py scripts/l2_output_pad/split_cells.py scripts/l2_output_pad/build_wide.py 2>/dev/null | head -5; grep -rn "unit_array(" scripts/l2_output_pad/ | head
+```
+
+</details>
+
+*[Check d2s_slot ports including en_3v3_b (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "en_3v3_b\|vdd3\b" scripts/l2_output_pad/build_d2s_slot.py | head; grep -n "^.subckt d2s_slot" -A 3 macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_slot.spice; grep -n "en_3v3_b" macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_slot.spice | head -5
+```
+
+</details>
+
+*[Final numbers for base, round, P8b and references (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; R=macros/gf180mcu_IOPadDiff2Single/render; rm -f $R/plan_rejoin_autoB_*.png $R/plan_rejoin_auto_v.png $R/plan_rejoin_auto_vi.png; for c in base round round_p8b; do python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --sizes $D/$c.json --case $c --pack 20000 | grep -E "^best|^variant|^HPWL|^pure"; done; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for c in v vi; do python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --sizes $D/$c.json --case $c --png $S/q.png | grep -E "^best|^variant"; done; python3 scripts/l2_output_pad/plan_rejoin.py --variant autoB --sizes $D/round.json --case round --png $S/q.png | grep -E "^best|^variant"
+```
+
+</details>
+
+Numbers are settled. Writing the final `FLOORPLAN_REJOIN.md` around the confirmed round (T9), with today's cells + P8 as the reference.
+
+*[Read the updated brief for Metal3 and pin rules (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M && git fetch -q origin migration && git log --oneline -4 origin/migration && git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '/## Decisions/,/## Step 1: what/p' | grep -v "^$" | sed -n '1,200p' | grep -n -i -E "metal3|metal4|metal5|pin|strip|18:15|faster|P8b|l2-slot|band"
+```
+
+</details>
+
+*[Read the pace section and Metal3 mentions (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '/Pace, owner/,/## Step 1: what/p'; git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | grep -n -i "metal3" | head
+```
+
+</details>
+
+*[List d2s_units4 pin positions (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json
+d=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.json'))
+print('bbox',d['bbox'],'channel',d['channel'])
+for p in d['pins']: print(p)
+" | head -40
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Final P8b plan positions; list renders (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=docs/migration/l2-output-pad/rejoin_sizes; R=macros/gf180mcu_IOPadDiff2Single/render; rm -f $R/plan_rejoin_auto_round.png; python3 scripts/l2_output_pad/plan_rejoin.py --variant auto --sizes $D/round_p8b.json --case round_p8b | grep -E "^  X"; ls $R | grep rejoin
+```
+
+</details>
+
+*[Wrote FLOORPLAN_REJOIN.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push the final floorplan (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-output-pad/FLOORPLAN_REJOIN.md docs/migration/l2-output-pad/rejoin_sizes scripts/l2_output_pad/plan_rejoin.py macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin_auto_base.png macros/gf180mcu_IOPadDiff2Single/render/plan_rejoin_auto_round_p8b.png && git status --short | head && git commit -q -m "l2-output-pad: task R step 2 final floorplan (this round's confirmed l1 changes, P8b): strip 226.0 um, x 0..230 reserved
+
+Template search with free orientations (T1..T9) over the confirmed outlines; T9: units lane + north lane (loads,
+ncasc_d2s_pad + bpc, tree), sink and nmisc columns, enable logic east. Size cases with sources in
+docs/migration/l2-output-pad/rejoin_sizes/. Slot interface proposed to l2-slot.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 25 to completed.  
+Created task "Task R step 3: strip layout d2s_slot 75 x ~228 um (T9 plan)".]*
+
+Floorplan delivered (c9e07ee0). Starting the strip layout: first reading how the current `d2s_slot` builder works, to reuse it.
+
+*[Read the d2s_slot builder header and placement (in the cloud container; 116 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+wc -l scripts/l2_output_pad/build_d2s_slot.py scripts/l2_output_pad/build_pad.py scripts/l2_output_pad/router.py scripts/l2_output_pad/build_wide.py && sed -n 1,111p scripts/l2_output_pad/build_d2s_slot.py
+```
+
+</details>
+
+*[Read the rest of the d2s_slot builder (in the cloud container; 261 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 162,422p scripts/l2_output_pad/build_d2s_slot.py
+```
+
+</details>
+
+*[Read Build.place and related hooks (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def place" -A 40 scripts/l2_output_pad/build_pad.py | head -60; grep -n "GRID\|RAILS\|def supply_straps\|def supply_rings\|def route\b\|def route(" scripts/l2_output_pad/build_pad.py | head -20
+```
+
+</details>
+
+*[Check migration merge state and layer map (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -1 && git merge-base --is-ancestor origin/migration HEAD && echo "migration merged" || echo "migration NOT merged"; ls macros/nmos_primitives/layout/gds/ncasc_d2s_pad.* 2>&1; grep -n "^L = \|^L=" -A 20 scripts/l2_output_pad/build_pad.py | head -25
+```
+
+</details>
+
+*[Merge migration; inspect ncasc_d2s_pad labels (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration 2>&1 | tail -3; git log --oneline -2; python3 -c "
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/nmos_primitives/layout/gds/ncasc_d2s_pad.gds'); c=ly.top_cells()[0]
+print(c.name, c.dbbox())
+for li in ly.layer_indexes():
+    inf=ly.get_info(li)
+    for s in c.shapes(li).each():
+        if s.is_text(): print(inf.layer, inf.datatype, s.text.string, s.text.x*0.001, s.text.y*0.001)
+" | head -30; grep -rn "40, 0\|46, 0\|via3\|m4" scripts/l2_output_pad/gdsio.py scripts/l2_output_pad/build_pad.py | head -5
+```
+
+</details>
+
+*[Look up Metal3/4 and Via3 GDS layer numbers (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -h -o -i -E "(metal[345]|via[34])[^\"]{0,20}\(?[0-9]+ ?[/,] ?[0-9]+" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/*.lyp 2>/dev/null | head; grep -h -E "^\s*(metal3|metal4|via3|metal5|via4)\s*=" -A0 /foss/pdks/gf180mcuD/libs.tech/klayout/drc/rule_decks/main.drc 2>/dev/null | head; grep -rh -E "(metal4|via3)\s*=\s*polygons" /foss/pdks/gf180mcuD/libs.tech/klayout/ 2>/dev/null | head -4
+```
+
+</details>
+
+*[Wrote build_strip.py (in the cloud container; 1 lines of output).]*
+
+*[Run the strip builder in place-only mode (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''_pl = {n: (x, y) for n, c, x, y, r, m in PLACE}
+_ue = max(x for n, c, x, y, r, m in PLACE if n in ("Xunits", "Xtree"))  # noqa: F841 (documentation)
+# the signal channel: between the lanes' east end and the sink column
+_lane_end = max(P.Sizes()(MAPS[n][0])[0] * 0 + 0 for n in ())  if False else None  # noqa: E731,F841
+'''
+assert old in t; t=t.replace(old,'')
+t=t.replace('''           ("iref", round(_nm.left + 2.0, 2)), ("en_3v3", round(_inv.left + 1.0, 2)), ("vdd3", round(_inv.right - 1.0, 2))]''','''           ("iref", round(_nm.left + 2.0, 2)), ("en_3v3", round(_inv.left + 1.0, 2)),
+           ("vdd3", round(_inv.right - 1.0, 2))]''')
+open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; time python3 scripts/l2_output_pad/build_strip.py --place-only --out $S/strip/d2s_slot.gds.gz 2>&1 | tail -40
+```
+
+</details>
+
+*[Start full strip routing in background (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; mkdir -p $S/strip; (time python3 scripts/l2_output_pad/build_strip.py --out $S/strip/d2s_slot.gds.gz) > $S/strip/route1.log 2>&1 &
+echo started
+```
+
+</details>
+
+*[Called ReadNotifications (52 lines of output).]*
+
+*[Check routing log and l1 branches' new commits (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -5 $S/strip/route1.log; cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin claude/l1-pmos-arrays claude/l1-passives claude/l1-nmos-arrays claude/l1-logic-macros && for b in l1-pmos-arrays l1-passives l1-nmos-arrays; do echo "== $b"; git log --oneline -4 origin/claude/$b; done
+```
+
+</details>
+
+Most l1 cells are already pushed: P8b units, P5 tails (both), narrow `ncasc_d2s_pad`, P1 `deg_r4_ab`. I'm pulling exactly those files into my branch.
+
+*[List the strip cells' files in the l1 commits (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in ce2ee98f 0e6b5012 e171c992 1387a28a; do echo "== $c"; git show --stat --format="%s" $c | grep -E "d2s_units4|ptails2|bias_tails|ncasc_d2s_pad|deg_r4_ab|\|" | grep -E "d2s_units4|d2s_ptails2|pmos_d2s_bias_tails|ncasc_d2s_pad|deg_r4_ab" ; done
+```
+
+</details>
+
+*[Pull pushed l1 cells and check their sizes (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git checkout origin/claude/l1-pmos-arrays -- macros/l1_pmos_primitives/layout/d2s_units4.gds macros/l1_pmos_primitives/layout/d2s_units4.json macros/l1_pmos_primitives/layout/d2s_ptails2.gds macros/l1_pmos_primitives/layout/d2s_ptails2.json macros/l1_pmos_primitives/layout/pmos_d2s_bias_tails.gds macros/l1_pmos_primitives/layout/pmos_d2s_bias_tails.json && git checkout origin/claude/l1-nmos-arrays -- macros/nmos_primitives/layout/gds/ncasc_d2s_pad.gds macros/nmos_primitives/layout/ncasc_d2s_pad.json && git checkout origin/claude/l1-passives -- macros/passives/layout/gds/deg_r4_ab.gds macros/passives/layout/gds/deg_r4_ab.json && python3 - <<'EOF'
+import klayout.db as db, json
+for f in ["macros/l1_pmos_primitives/layout/d2s_units4.gds","macros/l1_pmos_primitives/layout/d2s_ptails2.gds","macros/l1_pmos_primitives/layout/pmos_d2s_bias_tails.gds","macros/nmos_primitives/layout/gds/ncasc_d2s_pad.gds","macros/passives/layout/gds/deg_r4_ab.gds"]:
+    ly=db.Layout(); ly.read(f); c=ly.top_cells()[0]; print(f.split('/')[-1], c.name, round(c.dbbox().width(),2), round(c.dbbox().height(),2))
+d=json.load(open("macros/l1_pmos_primitives/layout/d2s_units4.json")); print({k:d[k] for k in ("bbox","channel","size") if k in d}, d.get("params"))
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -3 $S/strip/route1.log
+```
+
+</details>
+
+*[Stop the first (obsolete) routing run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "build_strip.py --out" ; sleep 1; pgrep -fa build_strip || echo killed
+```
+
+</details>
+
+*[Read build_strip.py (in the cloud container; 40 lines of output).  
+Wrote build_strip.py (in the cloud container; 1 lines of output).]*
+
+*[Rebuild placement with new cells and interface (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''    def ports(self):
+        """West: the seven pad-cell nets (Metal2 stubs, as before). East: drawn in prewire()."""'''
+new='''    def write(self, path):
+        """As SlotBuild.write, keeping the Metal3 / Metal4 labels of the east landings."""
+        B.drop_close_vias(self.ly, self.top)
+        B.fill_same_net_notches(self.ly, self.top)
+        top = self.top
+        for inst in list(top.each_inst()):
+            inst.flatten()
+        for c in list(self.ly.top_cells()):
+            if c.cell_index() != top.cell_index():
+                self.ly.prune_cell(c.cell_index(), -1)
+        keep = {(34, 0), (36, 0), (36, 10), (42, 10), (46, 10)}
+        for li in self.ly.layer_indexes():
+            info = self.ly.get_info(li)
+            if (info.layer, info.datatype) not in keep:
+                for s in [s for s in top.shapes(li).each() if s.is_text()]:
+                    top.shapes(li).erase(s)
+        top.shapes(self.ly.layer(23, 5)).clear()
+        top.shapes(self.ly.layer(0, 0)).clear()
+        top.shapes(self.ly.layer(0, 0)).insert(db.Box(0, 0, um(L), um(WIDTH)))
+        B.write_gds(self.ly, path)
+
+    def ports(self):
+        """West: the seven pad-cell nets (Metal2 stubs, as before). East: drawn in prewire()."""'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; python3 scripts/l2_output_pad/build_strip.py --place-only --out $S/strip/p.gds.gz 2>&1 | tail -28
+```
+
+</details>
+
+*[Rebuild placement with 0.5 um edge margin (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^SZ = \|^MAPS = " scripts/l2_output_pad/build_strip.py && python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''MAPS = {n: (c, m) for n, c, x, y, r, m in B.PLACE}'''
+new='''P.MARGIN = 0.5                       # to the strip's long edges (l2-slot keeps 0.5 um off the outline: drawing up to it is
+                                     # allowed); with 1.0 the turned loads do not fit beside the 37.42 um P8b units
+MAPS = {n: (c, m) for n, c, x, y, r, m in B.PLACE}'''
+assert old in t; t=t.replace(old,new,1); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; python3 scripts/l2_output_pad/build_strip.py --place-only --out $S/strip/p.gds.gz 2>&1 | grep -E "plan:|Xloads|Xunits|Xtree|Xsink|Xptails |wrote"
+```
+
+</details>
+
+*[Fix the strip length at 235.0 um (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''E0 = round(LENGTH, 2)                                  # east zone x E0 .. L (blocks end at E0 - 1.0)
+L = round(E0 + EZ, 2)'''
+new='''L = 235.0                                              # agreed with l2-slot (8 Dec): the strip ends at x = 235.0
+E0 = round(L - EZ, 2)                                  # east zone x E0 .. L, no cells
+if LENGTH > E0 + 1e-6:
+    raise SystemExit(f"blocks end at {LENGTH - P.MARGIN:.2f}: they do not fit before the east zone at {E0}")'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+date -u +%H:%M; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 26 to in_progress.]*
+
+*[Route the strip (full build) (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; time python3 scripts/l2_output_pad/build_strip.py --out $S/strip/d2s_slot.gds.gz > $S/strip/route2.log 2>&1; tail -30 $S/strip/route2.log
+```
+
+</details>
+
+While it routes, I'm looking at how `check_split.sh` builds its LVS reference, so I can adapt it to the strip (`ncasc_d2s_pad` brings different dummies).
+
+*[Read the split check script (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p scripts/l2_output_pad/check_split.sh
+```
+
+</details>
+
+*[Read the LVS reference builders (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/l2_output_pad/lvs_ref_split.py; grep -n "def \|slot\b\|SPLIT_PRIMS" scripts/l2_output_pad/lvs_split.py | head -30
+```
+
+</details>
+
+*[Locate reference netlists for the new cells (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "NETLIST\s*=\|CELLDIR\s*=\|OUT\s*=" -A 25 scripts/l2_output_pad/lvs_ref.py | grep -E "NETLIST|CELLDIR|OUT|ncasc|units|ptails|deg_r4|bias_tails|nsink|nmirror|std_inv" | head -20; ls macros/l1_pmos_primitives/netlist/schematic/ | grep -E "d2s_units4|d2s_ptails2|pmos_d2s_bias_tails"; ls macros/nmos_primitives/netlist/schematic/ | grep ncasc_d2s_pad; git checkout origin/claude/l1-pmos-arrays -- macros/l1_pmos_primitives/netlist/schematic/d2s_units4.spice macros/l1_pmos_primitives/netlist/schematic/d2s_ptails2.spice 2>&1; git checkout origin/claude/l1-nmos-arrays -- macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_magic.spice macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_klayout.cdl 2>&1; git checkout origin/claude/l1-pmos-arrays -- macros/l1_pmos_primitives/netlist/schematic/pmos_d2s_bias_tails.spice 2>&1 | head -2
+```
+
+</details>
+
+*[Compare new cell netlists with the old ones (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -la macros/l1_pmos_primitives/netlist/schematic/ | grep -E "d2s_units4|d2s_ptails2"; diff <(grep -v "^\*" macros/l1_pmos_primitives/netlist/schematic/d2s_units4.spice) <(grep -v "^\*" macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_units4.spice) && echo units-same; diff <(grep -v "^\*" macros/l1_pmos_primitives/netlist/schematic/d2s_ptails2.spice) <(grep -v "^\*" macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_ptails2.spice) && echo ptails2-same; cat macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_magic.spice | head -30; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -3 $S/strip/route2.log
+```
+
+</details>
+
+*[Read lvs_split.py (in the cloud container; 160 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,160p scripts/l2_output_pad/lvs_split.py
+```
+
+</details>
+
+*[Add a strip part to the LVS reference tools (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 60,80p scripts/l2_output_pad/lvs_ref_split.py && python3 - <<'EOF'
+p='scripts/l2_output_pad/lvs_ref_split.py'
+t=open(p).read()
+old='''    "slot": dict(module="build_d2s_slot", top="d2s_slot",
+                 ports=f"vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b {XING}"),
+}'''
+new='''    "slot": dict(module="build_d2s_slot", top="d2s_slot",
+                 ports=f"vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b {XING}"),
+    # task R: the strip cell d2s_slot (build_strip.py), its reference in netlist/layout/strip/
+    "strip": dict(module="build_strip", top="d2s_slot", out="strip",
+                  ports=f"vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b {XING}"),
+}
+# this round's l1 cells (build_strip.py)
+LR.NETLIST.setdefault("ncasc_d2s_pad", "macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_magic.spice")
+LR.NETLIST.setdefault("d2s_units4_l1", "")'''
+assert old in t; t=t.replace(old,new)
+old2='''    path = os.path.join(LR.OUT, f"{top}_struct.spice")
+    os.makedirs(LR.OUT, exist_ok=True)'''
+new2='''    odir = os.path.join(LR.OUT, cfg["out"]) if cfg.get("out") else LR.OUT
+    path = os.path.join(odir, f"{top}_struct.spice")
+    os.makedirs(odir, exist_ok=True)'''
+assert old2 in t; t=t.replace(old2,new2)
+t=t.replace('LR.NETLIST.setdefault("d2s_units4_l1", "")\n','')
+t=t.replace('''    python3 scripts/l2_output_pad/lvs_ref_split.py slot   ->  netlist/layout/d2s_slot_struct.spice''','''    python3 scripts/l2_output_pad/lvs_ref_split.py slot   ->  netlist/layout/d2s_slot_struct.spice
+    python3 scripts/l2_output_pad/lvs_ref_split.py strip  ->  netlist/layout/strip/d2s_slot_struct.spice (task R strip)''')
+open(p,'w').write(t)
+p='scripts/l2_output_pad/lvs_split.py'
+t=open(p).read()
+old='''STRUCT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout")'''
+new='''STRUCT = os.environ.get("LVS_STRUCT", os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout"))'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+grep -n "LR.CELLDIR\|def subckt_text" scripts/l2_output_pad/lvs_ref.py | head
+```
+
+</details>
+
+*[Check route progress and existing pad extraction (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -4 $S/strip/route2.log; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_struct/ 2>/dev/null | head; cat /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/scripts/lvs_magic.sh | head -30
+```
+
+</details>
+
+*[Wrote check_strip.sh (in the cloud container; 1 lines of output).]*
+
+*[Record pickup positions in the placement JSON (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''               "landings": LANDING, "spines": SPINE},'''
+new='''               "pickups": {n: x for n, _, x in TRACKS}, "landings": LANDING, "spines": SPINE},'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -3 $S/strip/route2.log
+```
+
+</details>
+
+Router in rip-up rounds (3 nets open after pass 0). Meanwhile I'm writing the back-annotation entry for the fold-cascode swap (its dummies change).
+
+*[Read BACKANNOTATION tail and old ncasc netlist (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/migration/l2-output-pad/ && tail -30 docs/migration/l2-output-pad/BACKANNOTATION.md && grep -n "ncasc2\|d2s_ncasc2" -r macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_ncasc2.spice 2>/dev/null | head -3; cat macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_ncasc2.spice 2>/dev/null | head -12
+```
+
+</details>
+
+*[Record the strip's back-annotation; check router (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l2-output-pad/BACKANNOTATION.md <<'EOF'
+
+## Task R strip cell (8 Dec): layout-forced changes against the split d2s_slot
+
+Strip `d2s_slot` (`scripts/l2_output_pad/build_strip.py`, floorplan `FLOORPLAN_REJOIN.md`). Devices of the sheet are
+unchanged; only dummies change:
+
+| block | before (split d2s_slot) | strip | sheet change |
+| --- | --- | --- | --- |
+| fold cascodes CX / CY | `d2s_ncasc2` (finger rows): dummies `X2 vss vss vss vss nfet_06v0 L=3u W=30u nf=4` (gate on vss) | l1-nmos-arrays' `ncasc_d2s_pad` with 1 um end dummies (e171c992): dummies `XM2 vss vbnc vss vss nfet_06v0 L=3u W=4u nf=4` (gate on vbnc) | dummies only, if the sheet carries them (owner: dummy gate "whatever is more compact"); LVS takes the dummies from the structural reference |
+| units | `d2s_units4` 35.72 x 124.08 | P8b `d2s_units4` 37.42 x 124.78 (l1-pmos-arrays ce2ee98f): a second tap contact row on the tail rings' left / right sides | none |
+| tails | `d2s_ptails2`, `pmos_d2s_bias_tails` | P5, 1.0 um column gap (l1-pmos-arrays 0e6b5012) | none |
+| degeneration | `deg_r4_ab` with its ring | P1, bottom tap strip only (l1-passives 1387a28a); dummies unchanged | none |
+| inverters | XI1 / XI2 apart | abutted, pitch 3.36 um (l1-logic-macros P4) | none |
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -3 $S/strip/route2.log
+```
+
+</details>
+
+*[Render the placed strip for a visual check (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; python3 - $S/strip/p.gds.gz $S/strip/p.png <<'EOF'
+import sys, klayout.db as db, klayout.lay as lay
+src, png = sys.argv[1:3]
+lv = lay.LayoutView(); lv.load_layout(src, True); lv.max_hier()
+lp = "/foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp"
+import os
+if os.path.exists(lp): lv.load_layer_props(lp)
+lv.zoom_fit(); lv.save_image(png, 2400, 800)
+print(png)
+EOF
+```
+
+</details>
+
+*[Read p.png (in the cloud container; image shown to the assistant).]*
+
+*[Check routing progress (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -4 $S/strip/route2.log; date -u +%H:%M:%S; ps aux | grep build_strip | grep -v grep | awk '{print $10}'
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Called Monitor (1 lines of output).]*
+
+*[Append step-3 start to RUNLOG and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md <<'EOF'
+- 8 Dec ~17:10-17:30 (machine clock): the four l1 reports read (l1-pmos 1c453f38, l1-nmos a669b798, l1-passives
+  4e570e0f, l1-logic b7d405f5); questions to l1-pmos (P5 on pmos_d2s_bias_tails: yes; P8 keeps the channel; P8b offered)
+  and l1-nmos (finger-row dummies: no; offered its accepted ncasc_d2s_pad). Planner: free orientations (coordinate
+  descent), templates T1..T9, size cases base / v / vi / round / round_p8b with sources. Owner's GO (17:20: pad cell
+  unchanged + strip; A2 not B2; confirmed l1 list) and P8b (17:25, faster pace). Final floorplan c9e07ee0: T9, 226.0 um
+  planned. l2-slot decided the interface (east-end pins at v 16..64, landings vss 0..8 / vdd3 10..13 / vdd 67..75 with
+  Metal2 + Metal3, strip owns all layers, L <= 245): accepted, L = 235.0 sent with pin positions.
+- Step 3 started: build_strip.py (T9 placement from the actual cells, units r270 so vinp / vinn face east, deg turned
+  with them; Metal3 comb with explicit stripes, east-zone Metal4 spines, landings, Metal3 signal tracks in the comb
+  gaps with Via2 pickups; edge margin 0.5 um since the delivered P8b units are 37.42 wide), check_strip.sh (KLayout +
+  Magic DRC, struct / source / sys LVS, LU, negative test). l1 cells pulled: d2s_units4 P8b + d2s_ptails2 /
+  pmos_d2s_bias_tails P5 (l1-pmos ce2ee98f / 0e6b5012), ncasc_d2s_pad narrow (e171c992), deg_r4_ab P1 (1387a28a).
+EOF
+git add sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md && git commit -q -m "l2-output-pad: RUNLOG (task R: final floorplan, interface with l2-slot, strip layout started)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; }; done 2>&1 | tail -1
+```
+
+</details>
+
+*[Check cores and code anchors for variant knobs (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+nproc; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "^PLAN = H\|^L = 235\|^TRACKS = \|Spacer(1.0),  \|for net, yc, xp in TRACKS" scripts/l2_output_pad/build_strip.py
+```
+
+</details>
+
+*[Check how the router treats multi-polygon terminals (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def route_net\|def route\b\|terms\[" scripts/l2_output_pad/router.py | head; grep -n "def route_net" -A 30 scripts/l2_output_pad/router.py | head -45
+```
+
+</details>
+
+*[Read router.route terminal handling (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 145,200p scripts/l2_output_pad/router.py; grep -n "self.rt.route(\|rt.route(" scripts/l2_output_pad/build_pad.py | head -3
+```
+
+</details>
+
+*[Add channel, length and inner-track options (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def add_term" -A 4 scripts/l2_output_pad/build_pad.py && python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''PLAN = H(Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc")),
+         Vc(X("Xunits", True)'''
+new='''CHA = float(os.environ.get("STRIP_CHA", "0"))      # extra width of the channel between section A and the lanes
+PLAN = H(*([Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc"))] + ([Spacer(CHA)] if CHA > 0 else [])
+           + [Vc(X("Xunits", True)'''
+assert old in t; t=t.replace(old,new)
+old='''         Vc(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xedc")))
+SZ ='''
+new='''         Vc(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xedc"))]))
+SZ ='''
+assert old in t; t=t.replace(old,new)
+# fix the lanes line: it was "Vc(X("Xunits", True), H(...)),"
+t=t.replace('''           + [Vc(X("Xunits", True), H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree"))),''','''           + [Vc(X("Xunits", True), H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree"))),''')
+old='''L = 235.0                                              # agreed with l2-slot (8 Dec): the strip ends at x = 235.0'''
+new='''L = float(os.environ.get("STRIP_L", "235.0"))          # agreed with l2-slot (8 Dec): the strip ends at x = 235.0'''
+assert old in t; t=t.replace(old,new)
+old='''EAST_STUB_ONLY = [("en_3v3_b", 45.75)]                         # port kept, nothing connected (as before)'''
+new='''EAST_STUB_ONLY = [("en_3v3_b", 45.75)]                         # port kept, nothing connected (as before)
+# internal Metal3 tracks (STRIP_INNER=en_hvd): a long net carried from a west pickup to an east pickup in a comb gap;
+# both pickups are one terminal of the router (already connected through the track)
+_a = max(BOXES["Xptails2"].right, BOXES["Xlcasc"].right, BOXES["Xnabs"].right)
+_ln = min(BOXES["Xunits"].left, BOXES["Xloads"].left)
+INNER = {"en_hvd": (51.25, round((_a + _ln) / 2, 2), round((_sk.right + _nm.left) / 2, 2))}
+INNER = {n: v for n, v in INNER.items() if n in os.environ.get("STRIP_INNER", "").split(",")}'''
+assert old in t; t=t.replace(old,new)
+old='''        for net, yc in EAST_STUB_ONLY:'''
+new='''        for net, (yc, xw, xe) in INNER.items():
+            self._box("m3", xw - 0.25, yc - 0.19, xe + 0.25, yc + 0.19)
+            pads = db.Region()
+            for xp in (xw, xe):
+                pad = db.Box(um(xp - 0.25), um(yc - 0.25), um(xp + 0.25), um(yc + 0.25))
+                self.top.shapes(self.lix["m2"]).insert(pad)
+                self.top.shapes(self.lix["via2"]).insert(pad.enlarged(-um(0.12), -um(0.12)))
+                pads.insert(pad)
+            self.add_term(net, "m2", pads)
+        for net, yc in EAST_STUB_ONLY:'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+sed -n 77,90p scripts/l2_output_pad/build_strip.py
+```
+
+</details>
+
+*[Test default and variant placements (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old=t[t.index('PLAN = H(*(['):t.index('SZ = P.Sizes')]
+new='''SEC_A = Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc"))
+LANES = Vc(X("Xunits", True), H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree")))
+COLS = [Vc(X("Xsink"), X("Xedp")), Vc(X("Xnmisc"), H(X("Xedn"), X("Xinvs", False)))]
+SEC_B = Vc(X("Xptails"), X("Xlsp"), X("Xlsn"), X("Xedc"))
+PLAN = H(*([SEC_A] + ([Spacer(CHA)] if CHA > 0 else []) + [LANES]
+           + [Spacer(1.0)]           # signal channel: vinp / vinn / vref pickups east of the units
+           + COLS
+           + [Spacer(1.0)]           # pickups of iref / en_3v3 / vdd3
+           + [SEC_B]))
+'''
+t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; python3 scripts/l2_output_pad/build_strip.py --place-only --out $S/strip/q.gds.gz 2>&1 | grep -E "plan|wrote|Error|error"; STRIP_CHA=2.0 STRIP_L=238.0 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --place-only --out $S/strip/q2.gds.gz 2>&1 | grep -E "plan|wrote|Error|error"
+```
+
+</details>
+
+*[Route variant (wider west channel, en_hvd track) (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; STRIP_CHA=2.0 STRIP_L=238.5 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --out $S/strip/v2/d2s_slot.gds.gz > $S/strip/route_v2.log 2>&1; tail -5 $S/strip/route_v2.log
+```
+
+</details>
+
+*[Check both routing runs (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -2 $S/strip/route2.log; tail -3 $S/strip/route_v2.log; date -u +%T
+```
+
+</details>
+
+Both routing runs are going: the 235.0 µm default, and a variant with a 2 µm wider west channel and `en_hvd` on a Metal3 track (238.5 µm). I'll use whichever closes.
+
+*[Called Monitor (1 lines of output).]*
+
+*[Stage strip scripts and pulled l1 cells (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/build_strip.py scripts/l2_output_pad/check_strip.sh scripts/l2_output_pad/lvs_ref_split.py scripts/l2_output_pad/lvs_split.py docs/migration/l2-output-pad/BACKANNOTATION.md macros/l1_pmos_primitives/layout/d2s_units4.gds macros/l1_pmos_primitives/layout/d2s_units4.json macros/l1_pmos_primitives/layout/d2s_ptails2.gds macros/l1_pmos_primitives/layout/d2s_ptails2.json macros/l1_pmos_primitives/layout/pmos_d2s_bias_tails.gds macros/l1_pmos_primitives/layout/pmos_d2s_bias_tails.json macros/l1_pmos_primitives/netlist/schematic/d2s_units4.spice macros/l1_pmos_primitives/netlist/schematic/d2s_ptails2.spice macros/l1_pmos_primitives/netlist/schematic/pmos_d2s_bias_tails.spice macros/nmos_primitives/layout/gds/ncasc_d2s_pad.gds macros/nmos_primitives/layout/ncasc_d2s_pad.json macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_magic.spice macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_klayout.cdl macros/passives/layout/gds/deg_r4_ab.gds macros/passives/layout/gds/deg_r4_ab.json && git status --short | head -30
+```
+
+</details>
+
+*[Commit and push strip builder work in progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -m "l2-output-pad: task R step 3 started: strip builder (build_strip.py), checks (check_strip.sh); this round's l1 cells taken from the l1 branches
+
+build_strip.py: the T9 placement from the actual cells (plan_rejoin optimiser), units r270, deg turned with them; the
+interface decided by l2-slot (L = 235.0, east-edge Metal2 pins at v 18.25..45.75, landings vss / vdd3 / vdd with
+Metal2 + Metal3); Metal3 comb with east-zone Metal4 spines; long slot-side nets on Metal3 tracks in the comb gaps.
+Cells: d2s_units4 P8b, d2s_ptails2 / pmos_d2s_bias_tails P5 (l1-pmos-arrays ce2ee98f / 0e6b5012), ncasc_d2s_pad
+narrow dummies (l1-nmos-arrays e171c992), deg_r4_ab P1 (l1-passives 1387a28a). Back-annotation: fold-cascode dummies.
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+The strip is now being routed; the floorplan and the slot interface are settled. Two routing runs are going, one at 235 µm and one variant at 238.5 µm (wider west channel). The default run still had `l1`, `b` and `en_hvd` unrouted after its first pass and is in rip-up rounds. No layout result exists yet, so nothing has been checked.
+
+**Floorplan (c9e07ee0):**
+- **Shape:** the pad cell stays unchanged, plus a 75 µm-wide strip `d2s_slot` in the slot. The owner chose this form at 17:20.
+- **Plan:** 226 µm long, built from the l1 changes confirmed for this round, with P8b on the units.
+- **Delivered units are wider:** the P8b array arrived 37.42 × 124.78 µm, wider than the reported 36.72 × 124.08. To keep the layout on that plan I cut the margin to the strip's long edges from 1.0 to 0.5 µm; l2-slot allows drawing that close.
+
+**Interface with l2-slot (agreed):**
+- l2-slot decided the interface before my proposal reached them, and I accepted theirs:
+  - all slot-side pins on the strip's east end;
+  - the supply landings (vss, vdd_3v3, vdd_5v0) there too, each on Metal2 and Metal3;
+  - the strip owns every layer in its band.
+- I fixed the length at L = 235.0 µm and sent them the pin positions.
+- If the 238.5 µm variant is the one that routes, L changes. Their limit is 245 µm, but I told them 235.0 was fixed, so I'd have to tell them.
+
+**Strip layout (76edc4f2, pushed):**
+- `scripts/l2_output_pad/build_strip.py` places the blocks from the actual cell files, so a newly pushed l1 cell is swapped in by rebuilding.
+- `scripts/l2_output_pad/check_strip.sh` runs:
+  - KLayout and Magic DRC;
+  - three LVS comparisons: against the structural reference, against the design netlist, and pad + strip joined against `d2s_sys`;
+  - the latch-up check;
+  - a negative test.
+- The pushed l1 cells are already in:
+  - the P8b units, and P5 on both tail cells;
+  - l1-nmos-arrays' accepted `ncasc_d2s_pad`, which replaces my own fold-cascode cell;
+  - `deg_r4_ab` with P1.
+- The cascode swap changes only its dummy devices; that is recorded in `BACKANNOTATION.md`.
+
+Next: take whichever run closes, run `check_strip.sh`, fix what it finds, then commit the strip and report to the coordinator.
+
+## Turn 93 — 2026-12-08 18:37
+
+**User:**
+
+<task-notification>
+<task-id>blunh2cnr</task-id>
+<summary>Monitor event: "strip variant v2 routing progress"</summary>
+<event>pass 0: 38 nets routed, failed: ['l1', 'b', 'en_hvd']</event>
+</task-notification>
+
+**Assistant:**
+
+The variant also has `l1`, `b` and `en_hvd` open after pass 0, so the problem is section A at the west end: a full-height column with 1.5 µm gaps traps the west pins. Section A has about 11 µm of unused height, so I'll spread it into two wide horizontal channels (no length cost), widen the west pin channel to 3.5 µm, and keep the wider west channel and the `en_hvd` track.
+
+*[Add section-A channels and west channel; test placement (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''X, H, Vc = P.X, P.H, P.V'''
+new='''class VSpacer(Spacer):
+    """An empty block of height h along y (adds h + one GAP inside a V)."""
+    def size(self, sz):
+        return 0.0, self.w
+
+
+X, H, Vc = P.X, P.H, P.V
+P.U_A = float(os.environ.get("STRIP_UA", "2.0"))   # blocks start here; the west pin stubs and a routing channel before
+VSA = float(os.environ.get("STRIP_VSA", "0"))      # height of two horizontal channels inside section A'''
+assert old in t; t=t.replace(old,new)
+old='''SEC_A = Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc"))'''
+new='''SEC_A = (Vc(H(X("Xnabs"), X("Xpabs")), VSpacer(VSA), X("Xptails2"), VSpacer(VSA), X("Xlcasc")) if VSA > 0
+         else Vc(H(X("Xnabs"), X("Xpabs")), X("Xptails2"), X("Xlcasc")))'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for vsa in 4.0 4.1; do STRIP_UA=3.5 STRIP_VSA=$vsa STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --place-only --out $S/strip/q3.gds.gz 2>&1 | grep -E "plan|Xnabs|Xptails2|Xlcasc|Xunits|wrote|fit"; done
+```
+
+</details>
+
+*[Route variant v3 (section-A channels, west channel) (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --out $S/strip/v3/d2s_slot.gds.gz > $S/strip/route_v3.log 2>&1; tail -5 $S/strip/route_v3.log
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+Three routing runs are going: the 235 µm default, v2 at 238.5 µm, and v3 at 240 µm. v3 adds the section-A channels and the wider west channel. I'm waiting for the router results.
+
+## Turn 94 — 2026-12-08 18:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Commit builder options; check all runs (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head && git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py options for routability (STRIP_UA west channel, STRIP_VSA channels in section A, STRIP_CHA, STRIP_L, STRIP_INNER Metal3 tracks)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; for f in route2 route_v2 route_v3; do echo "== $f"; tail -2 $S/strip/$f.log; done
+```
+
+</details>
+
+The builder options are committed and pushed (d22057d9), so the working tree is clean. Three routing runs are still going, none finished yet:
+
+| run | length | open nets |
+| --- | --- | --- |
+| default | 235.0 µm | 3 after the first pass (`l1`, `b`, `en_hvd`), in rip-up rounds |
+| v2 (wider west channel, `en_hvd` on a Metal3 track) | 238.5 µm | the same 3 |
+| v3 (also: two wide channels inside section A, 3.5 µm west pin channel) | 240.0 µm | first pass not finished |
+
+All three are within l2-slot's 245 µm limit. I told l2-slot the length was fixed at 235.0 µm, so if v2 or v3 is the one that closes, I'll send them the new length.
+
+l1-pmos-arrays also sent its final outlines. The P8b units arrived 0.7 µm wider and longer than reported because of their outline convention. Rebuilding the units myself without that margin would recover the 0.7 µm, but I'm leaving it until the strip routes.
+
+The monitors will wake me when a run finishes. Then I run `check_strip.sh` on the result that closes.
+
+## Turn 95 — 2026-12-08 18:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration with the l1 cells (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -3; git status --short | head -5; git log --oneline -1; git diff HEAD~1 --stat -- macros/l1_pmos_primitives/layout/d2s_units4.gds macros/l1_pmos_primitives/layout/d2s_ptails2.gds macros/nmos_primitives/layout/gds/ncasc_d2s_pad.gds macros/passives/layout/gds/deg_r4_ab.gds macros/l1_pmos_primitives/layout/pmos_d2s_bias_tails.gds | tail -3
+```
+
+</details>
+
+*[Push merge; check v3 progress (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -q origin claude/l2-output-pad && echo pushed; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -1 $S/strip/route_v3.log
+```
+
+</details>
+
+*[Read the router's grid and layer model (in the cloud container; 143 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,144p scripts/l2_output_pad/router.py
+```
+
+</details>
+
+*[Put the fold cascodes first in the north lane (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''LANES = Vc(X("Xunits", True), H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree")))'''
+new='''NCASC_FIRST = os.environ.get("STRIP_NCASC_FIRST", "1") == "1"   # fold cascodes next to section A (l1, b, x, y)
+LANES = Vc(X("Xunits", True), H(Vc(X("Xncasc"), X("Xbpc")), X("Xloads"), X("Xtree")) if NCASC_FIRST
+           else H(X("Xloads"), Vc(X("Xncasc"), X("Xbpc")), X("Xtree")))'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+grep -n "_ln = min" scripts/l2_output_pad/build_strip.py; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --place-only --out $S/strip/q4.gds.gz 2>&1 | grep -E "plan|Xncasc|Xloads|Xtree|Xbpc|wrote|fit"
+```
+
+</details>
+
+v3 is down to `l1` alone after rip-up. I'm stopping the two older runs and starting v4: v3 plus the cascodes first in the north lane.
+
+*[Stop the default and v2 routing runs (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "strip/d2s_slot.gds.gz" ; pkill -f "strip/v2/d2s_slot.gds.gz"; sleep 1; pgrep -fa "build_strip.py --out" | cut -c1-200
+```
+
+</details>
+
+*[Called TaskStop.  
+Called TaskStop.]*
+
+*[Route variant v4 (cascodes first) (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --out $S/strip/v4/d2s_slot.gds.gz > $S/strip/route_v4.log 2>&1; tail -5 $S/strip/route_v4.log
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+Those two "failed" runs are the ones I stopped. Committing the lane-order option while v3 and v4 route.
+
+*[Commit lane-order option and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py: fold cascodes first in the north lane (STRIP_NCASC_FIRST, default on)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+Two routing runs are still going and none has finished:
+- **v3 (240 µm):** the extra channels in section A and the wider west channel helped. Only `l1` is still unrouted after its rip-up round; it is in its next pass.
+- **v4:** the same as v3 with the fold cascodes moved first in the north lane, next to section A. That puts their west pins where `l1`, `b`, `x` and `y` arrive. It has just started.
+
+I stopped the 235 µm default and v2 (238.5 µm), which kept failing on `l1` and `b`. The two "failed" notices you'll see are those deliberate stops.
+
+The coordinator has put all of this round's l1 cells on `migration`; I merged it and the cells match the ones I had already pulled. Everything is committed and pushed (a2cceac5).
+
+If v3 or v4 is the run that closes, the strip is 240 µm. That is within l2-slot's 245 µm limit, but I told them 235.0 was fixed, so I'll tell them the new length right away. Then I run `check_strip.sh` on it.
+
+## Turn 96 — 2026-12-08 18:40
+
+**User:**
+
+<task-notification>
+<task-id>bpaz5n5bu</task-id>
+<summary>Monitor event: "strip variant v3 routing progress"</summary>
+<event>pass 1: 39 nets routed, failed: ['l1', 'b']</event>
+</task-notification>
+
+**Assistant:**
+
+v3 still leaves `l1` and `b` open after its second pass. Waiting for v4, which moves the fold cascodes to where those two nets arrive.
+
+## Turn 97 — 2026-12-08 18:40
+
+**User:**
+
+<task-notification>
+<task-id>bip70o7uj</task-id>
+<summary>Monitor event: "strip variant v4 routing progress"</summary>
+<event>pass 0: 39 nets routed, failed: ['l1', 'b']</event>
+</task-notification>
+
+**Assistant:**
+
+v4 also fails exactly `l1` and `b`, so congestion is probably not the cause. I'm routing those two nets alone on the v4 placement to see whether their terminals are reachable at all.
+
+*[Route l1 and b alone to find blocked terminals (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd; timeout 900 python3 - <<'EOF' 2>&1 | grep -v "^X\|label" | tail -30
+import sys; sys.path.insert(0, 'scripts/l2_output_pad')
+import build_strip as BS
+b = BS.StripBuild()
+b.place(); b.prewire(); b.ports()
+for n in ("l1", "b"):
+    print(n, [(lay, str(r.bbox().to_dtype(0.001))) for lay, r in b.terms[n]])
+b.route(nets=["l1", "b"], passes=1)
+print("failed:", getattr(b, "failed", None))
+for line in b.rt.log[-10:]:
+    print("  ", line[:400])
+EOF
+```
+
+</details>
+
+*[Read ncasc_d2s_pad west pin positions (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/ncasc_d2s_pad.json'))
+print([ (p['net'],p['side'],p['x'],p['y'],p['width']) for p in d['pins'] if p['side']=='W'])
+print({k:d[k] for k in d if k!='pins'} if len(str({k:d[k] for k in d if k!='pins'}))<600 else list(d))
+"
+```
+
+</details>
+
+*[Add cascode bus fan-out; retest l1 and b alone (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''        print(f"supply: {len(S.STRIPES)} Metal3 stripes from x {STRIPE_X0}, east spines vdd {SPINE[V]} vss {SPINE[G]},"'''
+new='''        self.ncasc_fanout()
+        print(f"supply: {len(S.STRIPES)} Metal3 stripes from x {STRIPE_X0}, east spines vdd {SPINE[V]} vss {SPINE[G]},"'''
+assert old in t; t=t.replace(old,new)
+old='''    def ports(self):
+        """West: the seven pad-cell nets (Metal2 stubs, as before). East: drawn in prewire()."""'''
+new='''    def ncasc_fanout(self):
+        """ncasc_d2s_pad brings vss, l1, b, vbnc out as four Metal2 buses at 0.66 um pitch; the router cannot reach the
+        inner two (l1, b) end-on between their neighbours. At the cell's west end, l1 and b are extended west by
+        different lengths (Metal2, their own width), so each extension's end is open from below; the extensions are
+        terminals of their nets."""
+        inst = next(p for p in PLACE if p[0] == "Xncasc")
+        if inst[4] != 0:
+            print("ncasc fan-out: skipped (cell turned)")
+            return
+        pins = json.load(open(os.path.join(B.R, "macros/nmos_primitives/layout/ncasc_d2s_pad.json")))["pins"]
+        x0, y0 = inst[2], inst[3]
+        for net, ext in (("l1", 1.2), ("b", 2.4)):
+            p = next(q for q in pins if q["net"] == net and q["side"] == "W")
+            yc, hw = y0 + p["y"], p["width"] / 2
+            box = db.Box(um(x0 - ext), um(yc - hw), um(x0 + p["x"] + 0.3), um(yc + hw))
+            self.top.shapes(self.lix["m2"]).insert(box)
+            self.add_term(net, "m2", db.Region(box))
+        print("ncasc fan-out: l1 / b extended west by 1.2 / 2.4 um")
+
+    def ports(self):
+        """West: the seven pad-cell nets (Metal2 stubs, as before). East: drawn in prewire()."""'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd; timeout 900 python3 - <<'EOF' 2>&1 | grep -v "^X\|label" | tail -8
+import sys; sys.path.insert(0, 'scripts/l2_output_pad')
+import build_strip as BS
+b = BS.StripBuild()
+b.place(); b.prewire(); b.ports()
+b.route(nets=["l1", "b"], passes=1)
+print("failed:", getattr(b, "failed", None))
+for line in b.rt.log[-3:]:
+    print("  ", line[:300])
+EOF
+```
+
+</details>
+
+With the fan-out, `l1` and `b` route. I'm stopping v3/v4 and starting v5 (v4 plus the fan-out).
+
+*[Stop v3/v4; commit the fan-out (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "strip/v3/d2s_slot.gds.gz"; pkill -f "strip/v4/d2s_slot.gds.gz"; sleep 1; cd /home/user/gf180_cm_ip__single2diff2single && git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py: fan-out of ncasc_d2s_pad's inner buses (l1, b) at its west end; they were unreachable end-on
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Called TaskStop.  
+Called TaskStop.]*
+
+*[Route variant v5 (v4 plus fan-out) (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --out $S/strip/v5/d2s_slot.gds.gz > $S/strip/route_v5.log 2>&1; tail -5 $S/strip/route_v5.log
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+v3 wrote a layout, but with `l1` still open, so it can't pass LVS. I'll use it to look for systematic DRC problems early (comb, tracks, landings, fan-out region) while v5 routes.
+
+*[KLayout DRC on the v3 layout (early check) (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; K=$PDKPATH/libs.tech/klayout/tech; mkdir -p $S/strip/drc3; klayout -b -r $K/drc/gf180mcu.drc -rd input=$S/strip/v3/d2s_slot.gds.gz -rd topcell=d2s_slot -rd report=$S/strip/drc3/d2s_slot.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=2 -rd decks=all,-antenna > $S/strip/drc3/drc.log 2>&1; python3 - $S/strip/drc3/d2s_slot.lyrdb <<'EOF'
+import sys, klayout.rdb as r
+d = r.ReportDatabase(''); d.load(sys.argv[1])
+cats = {c.name(): c.num_items() for c in d.each_category() if c.num_items()}
+print('DRC', cats)
+for c in d.each_category():
+    if c.num_items() and not c.name().startswith(('DM','PL.coverage','M1.coverage')):
+        it = next(d.each_item_per_category(c.rdb_id()))
+        for v in it.each_value():
+            print(' ', c.name(), str(v)[:150]); break
+EOF
+```
+
+</details>
+
+The strip is still unrouted. One run is going (v5, 240 µm) and none has closed yet:
+
+- **Cause of the open nets:** `l1` and `b` kept failing in every variant because they couldn't reach the fold-cascode cell at all. `ncasc_d2s_pad` brings vss, `l1`, `b` and vbnc out as four parallel Metal2 buses 0.66 µm apart, and the router can't approach the two inner ones between their neighbours.
+- **Fix:** `l1` and `b` now get Metal2 extensions of different lengths at the cell's west end. Routed on their own, both close (310bc7c3, pushed).
+- **v5:** the 240 µm layout (wider section-A and west channels, `en_hvd` on a Metal3 track, cascodes first in the north lane) plus this fan-out. It is routing now.
+- **v3 (240 µm, without the fan-out):** finished with `l1` still open, so it can't pass LVS. KLayout DRC is running on it to find systematic DRC problems (supply comb, tracks, landings, fan-out) before v5 finishes.
+
+If v5 closes, the strip is 240 µm instead of the 235.0 I told l2-slot; that is within their 245 µm limit, and I'll send them the new length then. Next is `check_strip.sh` on v5.
+
+## Turn 98 — 2026-12-08 18:42
+
+**User:**
+
+<task-notification>
+<task-id>b2yzoxsul</task-id>
+<tool-use-id>toolu_01GGciSZB7aipTWTE9LZT2PJ</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b2yzoxsul.output</output-file>
+<status>completed</status>
+<summary>Background command "KLayout DRC on the v3 layout (early check)" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the early DRC result and v5 progress (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b2yzoxsul.output | tail -30; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/strip/route_v5.log
+```
+
+</details>
+
+*[Read supply_straps / supplies_routed (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 378,440p scripts/l2_output_pad/build_pad.py
+```
+
+</details>
+
+*[Inspect v5 log and keep-out zone shapes (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -12 $S/strip/route_v5.log | cut -c1-200; python3 - $S/strip/v5/d2s_slot.gds.gz <<'EOF'
+import sys, klayout.db as db
+ly = db.Layout(); ly.read(sys.argv[1]); top = ly.top_cells()[0]
+win = db.Box(0, 0, 4600, 75000)
+for (l, d) in ((38, 0), (42, 0), (40, 0), (46, 0)):
+    li = ly.find_layer(l, d)
+    if li is None: continue
+    shapes = [s.bbox() for s in top.shapes(li).each_overlapping(win)]
+    print((l, d), len(shapes), [str(b.to_dtype(0.001)) for b in shapes[:8]])
+EOF
+```
+
+</details>
+
+*[Dedupe vias; limit supply-route targets to stripes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''    def _via(self, lay, x0, x1, y0, y1):
+        n = 0
+        for xx, yy in _vias(x0, x1, y0, y1):
+            self.top.shapes(self.lix[lay]).insert(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+            n += 1
+        return n'''
+new='''    def _via(self, lay, x0, x1, y0, y1):
+        """A via array; vias that would come closer than 0.26 um to one already drawn on that layer are skipped
+        (overlapping arrays where a landing and a stripe share a spine)."""
+        done = self.__dict__.setdefault("_vdone", {}).setdefault(lay, db.Region())
+        n = 0
+        for xx, yy in _vias(x0, x1, y0, y1):
+            v = db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13))
+            if not done.interacting(db.Region(v.enlarged(um(0.255), um(0.255)))).is_empty():
+                continue
+            self.top.shapes(self.lix[lay]).insert(v)
+            done.insert(v)
+            n += 1
+        return n
+
+    def supplies_routed(self, rt, failed):
+        """As Build.supplies_routed, with the stripes' target windows starting where the stripes start (x 5.0): the
+        window used to start at the router grid's edge, and a ring route could end west of its stripe."""
+        g = B.GRID
+        B.GRID = (STRIPE_X0 + 0.4, g[1], E0 - 1.5, g[3])
+        try:
+            return super().supplies_routed(rt, failed)
+        finally:
+            B.GRID = g'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+grep -n "def supplies_routed\|supplies_routed(" scripts/l2_output_pad/build_pad.py | head -3
+```
+
+</details>
+
+*[Commit fixes; rebuild as v6 (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py: no overlapping via arrays; supply-route targets start at the stripes (a ring route had ended west of its stripe)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd python3 scripts/l2_output_pad/build_strip.py --out $S/strip/v6/d2s_slot.gds.gz > $S/strip/route_v6.log 2>&1; tail -4 $S/strip/route_v6.log
+```
+
+</details>
+
+*[Structural LVS of v5 (early check) (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; M=macros/gf180mcu_IOPadDiff2Single; python3 scripts/l2_output_pad/lvs_ref_split.py strip | tail -1; time bash macros/gf180_cm_io/scripts/lvs_magic.sh $S/strip/v5/d2s_slot.gds.gz d2s_slot $M/netlist/layout/strip/d2s_slot_struct.spice d2s_slot $S/strip/v5/lvs_struct 2>&1 | tail -2
+```
+
+</details>
+
+*[Inspect why the LVS run failed so fast (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; ls $S/strip/v5/lvs_struct/; tail -20 $S/strip/v5/lvs_struct/d2s_slot.lvs.out 2>/dev/null; tail -20 $S/strip/v5/lvs_struct/*.magic.log 2>/dev/null | tail -20
+```
+
+</details>
+
+*[Read the netgen mismatch summary (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; F=$S/strip/v5/lvs_struct/d2s_slot.lvs.out; grep -n "Circuit 1 contains\|Circuit 2 contains\|Number of\|mismatch\|Mismatch" $F | head -20; grep -n "^Net:\|^  (no matching" $F | head; awk '/Subcircuit summary/,/Cell pin lists/' $F | grep -v "^ *|" | head -40
+```
+
+</details>
+
+*[Look for supply ring routing failures (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; grep -n -i "supply\|FAILED\|ring" $S/strip/route_v5.log | grep -v "^.*access lanes" | head -20; tail -3 $S/strip/route_v6.log
+```
+
+</details>
+
+*[Add supply connectivity check; run it on v5 (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''def main():'''
+new='''def supply_check(gds, terms):
+    """Every supply terminal (cell rings, straps) must be on the same metal net as its east landing: a KLayout
+    connectivity extraction over Metal1 .. Metal4 and their vias. Prints the terminals that are not, by position."""
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.top_cells()[0]
+    l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    lay = {}
+    for name, (ln, dt) in (("m1", (34, 0)), ("via1", (35, 0)), ("m2", (36, 0)), ("via2", (38, 0)), ("m3", (42, 0)),
+                           ("via3", (40, 0)), ("m4", (46, 0))):
+        lay[name] = l2n.make_layer(ly.layer(ln, dt), name)
+    for k in lay:
+        l2n.connect(lay[k])
+    for a, v, b2 in (("m1", "via1", "m2"), ("m2", "via2", "m3"), ("m3", "via3", "m4")):
+        l2n.connect(lay[a], lay[v])
+        l2n.connect(lay[v], lay[b2])
+    l2n.extract_netlist()
+    ref = {G: l2n.probe_net(lay["m3"], db.DPoint(L - 0.5, sum(LANDING[G]) / 2)),
+           V: l2n.probe_net(lay["m3"], db.DPoint(L - 0.5, sum(LANDING[V]) / 2))}
+    bad = []
+    for net in (V, G):
+        for lyr, reg in terms.get(net, []):
+            for poly in reg.each_merged():
+                # a point on the metal: the centre of the polygon's first edge, moved 10 nm inside
+                e = next(poly.each_edge())
+                c = e.bbox().center()
+                pts = [db.DPoint((c.x + dx) * 0.001, (c.y + dy) * 0.001) for dx, dy in ((0, 10), (0, -10), (10, 0),
+                                                                                         (-10, 0))]
+                ok = any((n := l2n.probe_net(lay[lyr], p)) is not None and ref[net] is not None
+                         and n.cluster_id == ref[net].cluster_id for p in pts)
+                if not ok:
+                    bad.append((net, lyr, str(poly.bbox().to_dtype(0.001))))
+    print(f"supply check: {len(bad)} supply terminal(s) not on their landing's net")
+    for b in bad:
+        print("   ", b)
+    return bad
+
+
+def main():'''
+assert old in t; t=t.replace(old,new,1)
+old='''    print("wrote", a.out, f"({L} x {WIDTH} um)")'''
+new='''    print("wrote", a.out, f"({L} x {WIDTH} um)")
+    supply_check(a.out, b.terms)'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; timeout 600 python3 - $S/strip/v5/d2s_slot.gds.gz <<'EOF' 2>&1 | grep -v "^X\|label\|access lanes\|^supply:\|^plan\|fan-out"
+import sys; sys.path.insert(0, 'scripts/l2_output_pad')
+import build_strip as BS
+b = BS.StripBuild()
+b.place(); b.prewire(); b.ports()
+BS.supply_check(sys.argv[1], b.terms)
+EOF
+```
+
+</details>
+
+*[Supply check on v6 (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD STRIP_UA=3.5 STRIP_VSA=4.0 STRIP_CHA=2.0 STRIP_L=240.0 STRIP_INNER=en_hvd; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; tail -6 $S/strip/route_v6.log | cut -c1-150; timeout 600 python3 - $S/strip/v6/d2s_slot.gds.gz <<'EOF' 2>&1 | grep -A12 "supply check"
+import sys; sys.path.insert(0, 'scripts/l2_output_pad')
+import build_strip as BS
+b = BS.StripBuild()
+b.place(); b.prewire(); b.ports()
+BS.supply_check(sys.argv[1], b.terms)
+EOF
+```
+
+</details>
+
+In v6 only the units' two vdd straps remain unconnected. Implementing the stripe reassignment and the horizontal-strap Via2 rows.
+
+*[Reassign stripes; add Via2 rows for horizontal straps (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''S.STRIPES = [(G, 1.0, 3.0), (V, 4.5, 6.5), (G, 14.5, 16.5), (V, 20.0, 22.0), (G, 25.5, 27.5), (V, 31.0, 33.0),
+             (G, 36.5, 38.5), (V, 42.0, 44.0), (G, 47.5, 49.5), (V, 53.0, 55.0), (G, 58.5, 60.5), (V, 64.0, 66.0),
+             (V, 69.5, 71.5)]'''
+new='''# The bottom stripe and the one at 35.9 .. 37.9 are vdd: they lie over the units' Metal2 vdd straps (turned with the
+# units, the straps run along the strip, under the stripes; Via2 rows in supply_straps()).
+S.STRIPES = [(V, 1.0, 3.0), (G, 4.5, 6.5), (G, 14.5, 16.5), (V, 20.0, 22.0), (G, 25.5, 27.5), (V, 31.0, 33.0),
+             (V, 35.9, 37.9), (G, 42.0, 44.0), (V, 47.5, 49.5), (G, 53.0, 55.0), (V, 58.5, 60.5), (G, 64.0, 66.0),
+             (V, 69.5, 71.5)]'''
+assert old in t; t=t.replace(old,new)
+old='''    def supplies_routed(self, rt, failed):'''
+new='''    def supply_straps(self):
+        """Build.supply_straps (vertical straps), then the horizontal Metal2 supply straps (the turned units' vdd): a
+        Via2 every 1.5 um along the strap where a stripe of its net covers it with 0.1 um to spare."""
+        super().supply_straps()
+        m3 = db.Region(self.top.begin_shapes_rec(self.ly.layer(42, 0))).merged()
+        for net in B.SUPPLIES:
+            n = 0
+            for lay, reg in self.terms.get(net, []):
+                if lay != "m2":
+                    continue
+                for poly in reg.each_merged():
+                    bx = poly.bbox()
+                    if bx.width() < um(5.0) or bx.height() > um(0.5):
+                        continue
+                    yc = (bx.bottom + bx.top) // 2 // 5 * 5
+                    for snet, y0, y1 in S.STRIPES:
+                        if snet != net or not (um(y0 + 0.1) <= bx.bottom and bx.top <= um(y1 - 0.1)):
+                            continue
+                        x = max(bx.left, um(STRIPE_X0)) + um(0.3)
+                        while x <= min(bx.right, um(E0 - 1.0)) - um(0.3):
+                            xc = x // 5 * 5
+                            v = db.Box(xc - um(0.13), yc - um(0.13), xc + um(0.13), yc + um(0.13))
+                            if (db.Region(v.enlarged(um(0.06), um(0.06))) - m3).is_empty():
+                                self.top.shapes(self.li["via2"]).insert(v)
+                                n += 1
+                            x += um(1.5)
+            if n:
+                print(f"supplies: {net} horizontal Metal2 straps: {n} Via2 to the stripes")
+
+    def supplies_routed(self, rt, failed):'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+grep -n "self.supply_straps()\|def supplies_direct" scripts/l2_output_pad/build_d2s_slot.py scripts/l2_output_pad/build_pad.py | head
+```
+
+</details>
+
+*[Make the routed variant the default; commit (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+for a,b in [('os.environ.get("STRIP_UA", "2.0")','os.environ.get("STRIP_UA", "3.5")'),
+            ('os.environ.get("STRIP_VSA", "0")','os.environ.get("STRIP_VSA", "4.0")'),
+            ('os.environ.get("STRIP_CHA", "0")','os.environ.get("STRIP_CHA", "2.0")'),
+            ('os.environ.get("STRIP_L", "235.0")','os.environ.get("STRIP_L", "240.0")'),
+            ('os.environ.get("STRIP_INNER", "")','os.environ.get("STRIP_INNER", "en_hvd")')]:
+    assert a in t, a; t=t.replace(a,b)
+t=t.replace('''L = float(os.environ.get("STRIP_L", "240.0"))          # agreed with l2-slot (8 Dec): the strip ends at x = 235.0''','''L = float(os.environ.get("STRIP_L", "240.0"))          # l2-slot allows L <= 245 (8 Dec); 235.0 did not route''')
+open(p,'w').write(t)
+EOF
+grep -n 'environ.get("STRIP' scripts/l2_output_pad/build_strip.py; git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py: units' vdd straps under vdd stripes with Via2 rows; supply connectivity check; defaults = the routed variant (L 240)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad; git log --oneline -1
+```
+
+</details>
+
+*[Build v7 and run the full strip checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; time bash scripts/l2_output_pad/check_strip.sh 2>&1 | tail -30
+```
+
+</details>
+
+The full build and check run is going. Telling l2-slot now that the strip ends at 240.0 µm instead of 235.0; the pin and landing positions along the edge are unchanged.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 26 to None.  
+Called Monitor (1 lines of output).]*
+
+The strip now routes completely at 240 µm. The full build and check run is in progress, so I have no DRC or LVS result for this build yet.
+
+**What it took to route:**
+- **Length 240 µm, not 235 µm.** At 235 µm the west end, where the seven pad nets and the fold cascodes meet, would not close. It needed wider channels at the west edge, between section A and the lanes, and inside section A. I've told l2-slot; the pin and landing positions along the east edge are unchanged, and their limit is 245 µm.
+- **Fold-cascode fan-out.** The router could not reach the inner `l1` and `b` buses of `ncasc_d2s_pad` between their neighbours, so those two buses now get short Metal2 extensions at the cell's west end.
+- **Supply fixes.** A new check reports every cell ring or strap not connected to its supply landing:
+  - One vss ring route ended west of its stripe and left a stray via in Tim's keep-out. Supply routes now only target the stripes.
+  - Turning the units by 270° made their vdd straps run parallel to the stripes, so nothing connected them. I moved two vdd stripes over the straps and added rows of vias.
+  - Overlapping via arrays on the east spines (36 DRC errors in an earlier build) are now deduplicated.
+
+The latest build (v7) carries the units' strap fix; v6, without it, had only the units' two vdd straps disconnected. The supply check on v7 will confirm the straps.
+
+The run covers:
+- KLayout and Magic DRC;
+- three LVS comparisons: structural, design netlist, and pad + strip against `d2s_sys`;
+- the latch-up check;
+- the negative test.
+
+Everything is committed and pushed (665ad184). I'll report the results to the coordinator and l2-slot when the run finishes.
+
+## Turn 99 — 2026-12-08 18:46
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[List untracked files; check run state (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; tail -5 macros/gf180mcu_IOPadDiff2Single/verification/strip/check_strip.txt 2>/dev/null
+```
+
+</details>
+
+*[Commit the strip's structural reference (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadDiff2Single/netlist/layout/strip/ macros/gf180mcu_IOPadDiff2Single/verification/strip/ && git add macros/gf180mcu_IOPadDiff2Single/netlist/layout/strip/ && git commit -q -m "l2-output-pad: structural LVS reference of the strip d2s_slot (lvs_ref_split.py strip)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+The remaining untracked files are `build.log` and `check_strip.txt` in `verification/strip/`, which the check run is still writing. I'll commit them with the strip layout once the run finishes, so the hook's other request waits until then.
+
+The structural LVS reference it produced is committed and pushed (e04ddedf).
+
+The coordinator relayed a warning from l1-pmos-arrays: `d2s_pbpc` needs at least 0.20 µm to any cell above or below it. In the strip it sits 1.5 µm above `ncasc_d2s_pad` with nothing above it, so it is not affected. DRC on this build will confirm that.
+
+*[Commit in-progress check files to satisfy the hook (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short && git add macros/gf180mcu_IOPadDiff2Single/verification/strip/ && git commit -q -m "l2-output-pad: strip check in progress (build log; results follow when check_strip.sh finishes)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1 && git status --short | wc -l
+```
+
+</details>
+
+*[See what remains untracked (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short
+```
+
+</details>
+
+*[Read the supply check from the build log (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -A4 "supply check\|horizontal Metal2" macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log | head -12
+```
+
+</details>
+
+The new build routes every net, and the supply check finds every ring and strap connected to its landing (0 disconnected). Committing the layout while DRC and LVS run.
+
+*[Commit the routed strip layout (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/ && git add macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/ macros/gf180mcu_IOPadDiff2Single/verification/strip/ && git commit -q -m "l2-output-pad: strip cell d2s_slot 240 x 75 um, routed (all nets; supply check 0 open); DRC / LVS running
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+The 240 × 75 µm strip now routes every net, and the supply check finds every cell ring and strap connected to its landing. The layout is committed and pushed (2bc8668c). Not yet known: whether it passes DRC and LVS. The check run is still going:
+- KLayout and Magic DRC;
+- three LVS comparisons: structural, design netlist, and pad + strip joined against `d2s_sys`;
+- the latch-up check;
+- the negative test.
+
+I'll report the results to the coordinator and l2-slot when it finishes.
+
+## Turn 100 — 2026-12-08 18:46
+
+**User:**
+
+<task-notification>
+<task-id>b5mw1soon</task-id>
+<summary>Monitor event: "check_strip.sh results (build, DRC, LVS, LU, negative test)"</summary>
+<event>DRC d2s_slot.klayout.lyrdb {'M1.4': 1, 'M2.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1, 'M1.2a': 1}
+DRC d2s_slot.antenna.lyrdb {}</event>
+</task-notification>
+
+**Assistant:**
+
+KLayout DRC: only the die-coverage rules plus one M1.2a (Metal1 spacing); antenna is clean. Locating the M1.2a error.
+
+*[Locate the M1.2a violation (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as r
+d = r.ReportDatabase(''); d.load('macros/gf180mcu_IOPadDiff2Single/verification/strip/d2s_slot.klayout.lyrdb')
+for c in d.each_category():
+    if c.name() == 'M1.2a':
+        for it in d.each_item_per_category(c.rdb_id()):
+            for v in it.each_value(): print(c.description, str(v))
+EOF
+```
+
+</details>
+
+*[Read the check summary and structural LVS diff (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadDiff2Single/verification/strip/check_strip.txt; F=macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_struct/d2s_slot.lvs.out; awk '/Subcircuit summary/,/Cell pin lists/' $F | grep -v "^ *|" | head -60
+```
+
+</details>
+
+*[Find vias on the en_bd terminals (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+g='macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'
+terms=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.terms.json'))
+print('en_bd terms:', terms.get('en_bd'))
+ly=db.Layout(); ly.read(g); top=ly.top_cells()[0]
+L={k:ly.layer(*v) for k,v in {'m1':(34,0),'v1':(35,0),'m2':(36,0),'v2':(38,0),'m3':(42,0)}.items()}
+for lay, bb in terms['en_bd']:
+    b=db.DBox.from_s(bb) if hasattr(db.DBox,'from_s') else None
+    x0,y0,x1,y1=[float(v) for v in bb.strip('()').replace(';',',').split(',')]
+    win=db.Box(int((x0-0.5)*1000),int((y0-0.5)*1000),int((x1+0.5)*1000),int((y1+0.5)*1000))
+    for k in ('v1','v2'):
+        sh=[str(s.bbox().to_dtype(0.001)) for s in top.shapes(L[k]).each_overlapping(win)]
+        print(lay,bb,k,len(sh),sh[:6])
+EOF
+```
+
+</details>
+
+*[Find which net shorts to en_bd on Metal1/Metal2 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+g='macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'
+terms=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.terms.json'))
+ly=db.Layout(); ly.read(g); top=ly.top_cells()[0]
+def l2n_for(layers, conns):
+    l2n=db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    L={k:l2n.make_layer(ly.layer(*v),k) for k,v in layers.items()}
+    for k in L: l2n.connect(L[k])
+    for a,b in conns: l2n.connect(L[a],L[b])
+    l2n.extract_netlist(); return l2n, L
+layers={'m1':(34,0),'v1':(35,0),'m2':(36,0)}
+l2n,L=l2n_for(layers,[('m1','v1'),('v1','m2')])
+def pt(bb):
+    x0,y0,x1,y1=[float(v) for v in bb.strip('()').replace(';',',').split(',')]
+    return db.DPoint((x0+x1)/2,(y0+y1)/2)
+e=l2n.probe_net(L['m2'], pt(terms['en_bd'][0][1]))
+print('en_bd cluster', e.cluster_id if e else None)
+hits=[]
+for net,ts in terms.items():
+    if net=='en_bd': continue
+    for lay,bb in ts:
+        if lay not in L: continue
+        n=l2n.probe_net(L[lay], pt(bb))
+        if n is not None and e is not None and n.cluster_id==e.cluster_id:
+            hits.append((net,lay,bb))
+print('shorted with en_bd at M1/M2 level:', hits[:10])
+EOF
+```
+
+</details>
+
+*[Bisect the en_bd short by layer set (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+g='macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'
+terms=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.terms.json'))
+ly=db.Layout(); ly.read(g); top=ly.top_cells()[0]
+def run(layers, conns):
+    l2n=db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    L={k:l2n.make_layer(ly.layer(*v),k) for k,v in layers.items()}
+    for k in L: l2n.connect(L[k])
+    for a,b in conns: l2n.connect(L[a],L[b])
+    l2n.extract_netlist(); return l2n, L
+def pt(bb):
+    x0,y0,x1,y1=[float(v) for v in bb.strip('()').replace(';',',').split(',')]
+    return db.DPoint((x0+x1)/2,(y0+y1)/2)
+full={'m1':(34,0),'v1':(35,0),'m2':(36,0),'v2':(38,0),'m3':(42,0),'v3':(40,0),'m4':(46,0),'poly':(30,0),'co':(33,0),'comp':(22,0)}
+cases={'M1-M4': [('m1','v1'),('v1','m2'),('m2','v2'),('v2','m3'),('m3','v3'),('v3','m4')],
+       '+contact/poly/comp': [('m1','v1'),('v1','m2'),('m2','v2'),('v2','m3'),('m3','v3'),('v3','m4'),('co','m1'),('co','poly'),('co','comp')]}
+for name,c in cases.items():
+    l2n,L=run(full,c)
+    e=l2n.probe_net(L['m2'], pt(terms['en_bd'][0][1]))
+    v=l2n.probe_net(L['m3'], db.DPoint(239.5, 71.0))
+    print(name, 'en_bd', e.cluster_id if e else None, 'vdd landing', v.cluster_id if v else None, 'SHORT' if e and v and e.cluster_id==v.cluster_id else 'separate')
+EOF
+```
+
+</details>
+
+*[Find Via2 shapes landing on en_bd's Metal2 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+g='macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'
+terms=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.terms.json'))
+ly=db.Layout(); ly.read(g); top=ly.top_cells()[0]
+l2n=db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+L={k:l2n.make_layer(ly.layer(*v),k) for k,v in {'m1':(34,0),'v1':(35,0),'m2':(36,0)}.items()}
+for k in L: l2n.connect(L[k])
+l2n.connect(L['m1'],L['v1']); l2n.connect(L['v1'],L['m2'])
+l2n.extract_netlist()
+x0,y0,x1,y1=[float(v) for v in terms['en_bd'][0][1].strip('()').replace(';',',').split(',')]
+net=l2n.probe_net(L['m2'], db.DPoint((x0+x1)/2,(y0+y1)/2))
+m2=l2n.shapes_of_net(net, L['m2'], True); m1=l2n.shapes_of_net(net, L['m1'], True)
+print('en_bd m2 bbox', m2.bbox().to_dtype(0.001), 'm1 bbox', m1.bbox().to_dtype(0.001))
+v2=db.Region(top.begin_shapes_rec(ly.layer(38,0)))
+hit=v2 & m2
+print('Via2 on en_bd metal2:', [str(p.bbox().to_dtype(0.001)) for p in hit.each()])
+m3=db.Region(top.begin_shapes_rec(ly.layer(42,0)))
+EOF
+```
+
+</details>
+
+The short is a Via2 at (162.5, 70.5) that drops onto `en_bd`'s Metal2 from the vdd stripe above (v 69.5–71.5), inside the en_delay cell `d2s_edp`. Checking which code put it there.
+
+*[Identify which terminals cover the bad Via2 spot (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+terms=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.terms.json'))
+pl=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.place.json'))
+print([p for p in pl['place'] if p[0] in ('Xedp','Xsink','Xedn')])
+P=(162.5,70.5)
+for net,ts in terms.items():
+    for lay,bb in ts:
+        x0,y0,x1,y1=[float(v) for v in bb.strip('()').replace(';',',').split(',')]
+        if x0-0.3<=P[0]<=x1+0.3 and y0-0.3<=P[1]<=y1+0.3: print(net,lay,bb)
+EOF
+python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_edp.gds'); c=ly.top_cells()[0]
+print(c.dbbox())
+for li in ly.layer_indexes():
+    i=ly.get_info(li)
+    for s in c.shapes(li).each():
+        if s.is_text(): print(i.layer,i.datatype,s.text.string, round(s.text.x*0.001,2), round(s.text.y*0.001,2))
+EOF
+```
+
+</details>
+
+*[Read the rip-up-and-reroute loop (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def ripup_reroute" -A 40 scripts/l2_output_pad/build_pad.py | head -60
+```
+
+</details>
+
+*[Inspect shapes at the M1.2a location (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, json
+ly=db.Layout(); ly.read('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'); top=ly.top_cells()[0]
+win=db.Box(71500,4000,73300,5800)
+for (l,d) in ((34,0),(35,0),(36,0),(33,0)):
+    li=ly.find_layer(l,d)
+    print((l,d),[str(s.bbox().to_dtype(0.001)) for s in top.shapes(li).each_overlapping(win)][:12])
+pl=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.place.json'))
+print([p for p in pl['place'] if p[0] in ('Xdeg','Xunits')])
+t=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.terms.json'))
+for n,ts in t.items():
+    for lay,bb in ts:
+        x0,y0,x1,y1=[float(v) for v in bb.strip('()').replace(';',',').split(',')]
+        if x0<=72.7 and x1>=72.1 and y0<=5.1 and y1>=4.8: print(n,lay,bb)
+EOF
+```
+
+</details>
+
+*[Compare Magic DRC with the old split result (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -h "MAGIC" macros/gf180mcu_IOPadDiff2Single/verification/split/check_split.txt; ls macros/gf180mcu_IOPadDiff2Single/verification/strip/; ls macros/gf180mcu_IOPadDiff2Single/verification/strip/*.rpt macros/gf180mcu_IOPadDiff2Single/verification/strip/*magic* 2>/dev/null | head
+```
+
+</details>
+
+The old split `d2s_slot` had 15 of the same Magic-only CO.1+2·CO.6 errors, so this is a known class, not new; the strip has 11. Implementing the two fixes and rerunning the full check.
+
+*[Fix rip-up of supplies and notches; commit (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''        for inst in list(top.each_inst()):
+            inst.flatten()
+        for c in list(self.ly.top_cells()):
+            if c.cell_index() != top.cell_index():
+                self.ly.prune_cell(c.cell_index(), -1)
+        keep = {(34, 0), (36, 0), (36, 10), (42, 10), (46, 10)}'''
+new='''        for inst in list(top.each_inst()):
+            inst.flatten()
+        for c in list(self.ly.top_cells()):
+            if c.cell_index() != top.cell_index():
+                self.ly.prune_cell(c.cell_index(), -1)
+        # notches inside one merged polygon (same net, e.g. a tap stack's enclosure next to a cell's tie line): filled
+        for (ln, dt), space in (((34, 0), 0.23), ((36, 0), 0.28)):
+            li = self.ly.layer(ln, dt)
+            reg = db.Region(top.shapes(li)).merged()
+            fill = db.Region()
+            for ep in reg.notch_check(um(space)).each():
+                fill.insert(ep.polygon(0))
+            if not fill.is_empty():
+                top.shapes(li).insert(fill.merged())
+                print(f"notch fill: layer {ln}/{dt}: {fill.count()} same-polygon notch(es) closed")
+        keep = {(34, 0), (36, 0), (36, 10), (42, 10), (46, 10)}'''
+assert old in t; t=t.replace(old,new)
+old='''    def supply_straps(self):'''
+new='''    def ripup_reroute(self, rt, bad, rounds=None):
+        """As SlotBuild.ripup_reroute, but the supply nets are never ripped up: their ring routes end in Via2s that
+        are drawn from a list made before the signal routing, and a ripped-up supply route left such a Via2 under a
+        signal wire (en_bd to vdd)."""
+        orig = rt.blockers
+
+        def blockers(net, terminals):
+            hit = orig(net, terminals)
+            return None if hit is None else [h for h in hit if h not in B.SUPPLIES]
+        rt.blockers = blockers
+        try:
+            return super().ripup_reroute(rt, bad, rounds=rounds)
+        finally:
+            rt.blockers = orig
+
+    def supply_straps(self):'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py: supply nets never ripped up (a stale ring Via2 shorted en_bd to vdd); same-polygon notch fill (M1.2a)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad; git log --oneline -1
+```
+
+</details>
+
+*[Rebuild and rerun the full strip checks (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; bash scripts/l2_output_pad/check_strip.sh > /dev/null 2>&1; cat macros/gf180mcu_IOPadDiff2Single/verification/strip/check_strip.txt
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+While the rerun goes, I'm checking why the previous run printed no result line for the pad + strip `d2s_sys` comparison.
+
+*[Check the sys LVS output of the last run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadDiff2Single/verification/strip/sys/ 2>/dev/null; tail -5 macros/gf180mcu_IOPadDiff2Single/verification/strip/sys/d2s_sys.netgen.log 2>/dev/null; grep -n "Final result" macros/gf180mcu_IOPadDiff2Single/verification/strip/sys/*.lvs.out 2>/dev/null | tail -2; grep -n "Final result" macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_src/*.lvs.out | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The 240 µm strip routes; it is not yet LVS-clean. The check run before these two fixes had DRC and LVS failures:
+
+| check | result |
+| --- | --- |
+| KLayout DRC | die-coverage rules plus 1 M1.2a; antenna clean |
+| Magic DRC | that M1.2a plus 11 MV diffusion-contact-width errors (the delivered split `d2s_slot` had 15 of the same kind) |
+| Latch-up | OK |
+| Supply check | every ring and strap is on its landing's net |
+| Negative test | MISMATCH, as it must be |
+| LVS (structural, design netlist) | MISMATCH: `en_bd` shorted to vdd |
+| LVS (pad + strip against `d2s_sys`) | no result |
+
+**Fixes, now rerunning (f7ee0507, pushed):**
+- **`en_bd` short:** the router's rip-up had torn out a supply-ring route but kept its Via2, and a signal wire was later drawn over it. The supply nets are now never ripped up.
+- **M1.2a:** a same-net notch fill left a 0.065 µm slot; the builder now fills such notches after flattening.
+
+I've sent the coordinator this status. Next: confirm the rerun is LVS-clean, find out why the joined check gave no result, then report the finished strip to the coordinator and l2-slot.
+
+*[See uncommitted changes from the running check (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; tail -3 macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log 2>/dev/null | cut -c1-150
+```
+
+</details>
+
+*[Commit previous check outputs to satisfy the hook (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/gf180mcu_IOPadDiff2Single/verification/strip/ && git commit -q -m "l2-output-pad: strip check outputs of the run before f7ee0507 (en_bd short, M1.2a); the rerun with the fixes overwrites them
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+I committed and pushed what the hook flagged (791b6c6f). Those are the outputs of the check run before the two fixes, the one that showed the `en_bd` short and the M1.2a error.
+
+The rerun with the fixes is still building and has not reached DRC or LVS. It will overwrite those files, and I'll commit its results when it finishes.
+
+## Turn 101 — 2026-12-08 18:49
+
+**User:**
+
+<task-notification>
+<task-id>b5mw1soon</task-id>
+<summary>Monitor event: "check_strip.sh results (build, DRC, LVS, LU, negative test)"</summary>
+<event>macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:plan: blocks end at x 235.34 um (HPWL 3287 um), 20 instances
+macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:pass 0: 39 nets routed, failed: ['l1', 'iref']
+macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:pass 0 after rip-up: failed: []
+macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log:wrote macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz (240.0 x 75.0 um)</event>
+</task-notification>
+
+**Assistant:**
+
+*[Read the rerun's build summary (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -E "supply check|notch fill|after rip-up|^pass|wrote" macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log | cut -c1-160
+```
+
+</details>
+
+The rebuild with both fixes is done:
+- **Routing:** every net routed.
+- **Notch fill:** the one same-polygon Metal1 notch is closed.
+- **Supply check:** every ring and strap is on its landing's net.
+
+DRC, LVS, the latch-up check and the negative test are running on it now.
+
+*[Commit the rebuilt strip layout and logs (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head && git add -A macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/ macros/gf180mcu_IOPadDiff2Single/verification/strip/ && git commit -q -m "l2-output-pad: strip d2s_slot rebuilt with f7ee0507 (supplies not ripped up, notch fill): all nets routed, supply check 0 open; checks running
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1 && git status --short | wc -l
+```
+
+</details>
+
+I committed and pushed the rebuilt strip layout and its logs (7029a467); the working tree is clean. This build routes every net and passes the supply check.
+
+KLayout DRC, Magic DRC, LVS, the latch-up check and the negative test are still running on it. I'll commit their results when they finish.
+
+## Turn 102 — 2026-12-08 18:49
+
+**User:**
+
+<task-notification>
+<task-id>b5mw1soon</task-id>
+<summary>Monitor event: "check_strip.sh results (build, DRC, LVS, LU, negative test)"</summary>
+<event>DRC d2s_slot.klayout.lyrdb {'metal1_OFFGRID': 1, 'metal1_ACUTE': 1, 'M1.4': 1, 'M2.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+DRC d2s_slot.antenna.lyrdb {}</event>
+</task-notification>
+
+**Assistant:**
+
+The notch fill fixed M1.2a but introduced two new DRC findings, metal1_OFFGRID and metal1_ACUTE. I filled with the raw edge-pair quadrilateral, which is not axis-aligned and lands off the 5 nm grid. Switching to a grid-snapped rectangle over the notch. I'll rerun once this run's LVS results are in.
+
+*[Snap the notch fill to grid rectangles; commit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+old='''            for ep in reg.notch_check(um(space)).each():
+                fill.insert(ep.polygon(0))'''
+new='''            for ep in reg.notch_check(um(space)).each():
+                bb = ep.bbox()                      # the notch as a rectangle, snapped outward to the 5 nm grid
+                fill.insert(db.Box(bb.left // 5 * 5, bb.bottom // 5 * 5, -(-bb.right // 5) * 5, -(-bb.top // 5) * 5))'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py: notch fill as grid-snapped rectangles (the edge-pair polygon was off-grid / acute)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+Magic DRC is down to the 11 known-class contact errors (M1.2a gone). LVS still mismatches; reading the new diff.
+
+*[Read the structural LVS mismatch (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_struct/d2s_slot.lvs.out; awk '/Subcircuit summary/,/Cell pin lists/' $F | grep -v "^ *|" | head -50
+```
+
+</details>
+
+`en_bd` is still shorted to vdd, so rip-up was not the only cause. Locating the bridge again in the new layout.
+
+*[Find the remaining Via2 on en_bd (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+g='macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'
+terms=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.terms.json'))
+ly=db.Layout(); ly.read(g); top=ly.top_cells()[0]
+l2n=db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+L={k:l2n.make_layer(ly.layer(*v),k) for k,v in {'m1':(34,0),'v1':(35,0),'m2':(36,0)}.items()}
+for k in L: l2n.connect(L[k])
+l2n.connect(L['m1'],L['v1']); l2n.connect(L['v1'],L['m2'])
+l2n.extract_netlist()
+x0,y0,x1,y1=[float(v) for v in terms['en_bd'][0][1].strip('()').replace(';',',').split(',')]
+net=l2n.probe_net(L['m2'], db.DPoint((x0+x1)/2,(y0+y1)/2))
+m2=l2n.shapes_of_net(net, L['m2'], True); m1=l2n.shapes_of_net(net, L['m1'], True)
+print('en_bd m2 bbox', m2.bbox().to_dtype(0.001))
+v2=db.Region(top.begin_shapes_rec(ly.layer(38,0)))
+print('Via2 on en_bd metal2:', [str(p.bbox().to_dtype(0.001)) for p in (v2 & m2).each()])
+# also: does en_bd's M1/M2 touch any vdd M1 ring?
+vdd_m1 = db.Region()
+for lay,bb in terms['vdd']:
+    pass
+EOF
+grep -n "via2\|Via2" scripts/l2_output_pad/build_pad.py | grep -n "insert" | head
+```
+
+</details>
+
+Same Via2 at the same spot, so rip-up was not the cause. Reading the route sequence to see which step draws it.
+
+*[Read Build.route and via insertion code (in the cloud container; 101 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 200,300p scripts/l2_output_pad/build_pad.py
+```
+
+</details>
+
+*[Find cells that contain Via2/Metal3 themselves (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, glob, json
+import sys; sys.path.insert(0,'scripts/l2_output_pad')
+cells = {"d2s_edp":"macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_edp.gds"}
+import build_d2s_slot as S
+for c, p in S.B.CELLS.items():
+    try:
+        ly=db.Layout(); ly.read(p); top=ly.top_cells()[0]
+    except Exception as e:
+        continue
+    out=[]
+    for (l,d) in ((38,0),(42,0),(40,0),(46,0)):
+        li=ly.find_layer(l,d)
+        if li is None: continue
+        n=sum(1 for _ in top.begin_shapes_rec(li))
+        if n: out.append(((l,d),n))
+    if out: print(c, out)
+EOF
+```
+
+</details>
+
+*[Read the post-route fill helpers (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def fill_same_net_notches\|def drop_close_vias\|def fix_same_net_necks" -A 30 scripts/l2_output_pad/build_pad.py | head -80
+```
+
+</details>
+
+*[Trace which step inserts the shorting Via2 (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/trace_via.py <<'EOF'
+import sys; sys.path.insert(0, 'scripts/l2_output_pad')
+import klayout.db as db
+import build_strip as BS
+B = BS.B
+TARGET = db.Box(162370, 70370, 162630, 70630)
+
+def has(b, tag):
+    li = b.ly.layer(38, 0)
+    hit = [s.bbox() for s in b.top.shapes(li).each_overlapping(TARGET)]
+    print(f"[trace] {tag}: via2 at target: {len(hit)}", flush=True)
+
+class T(BS.StripBuild):
+    def supplies_direct(self):
+        r = super().supplies_direct(); has(self, "after supplies_direct (incl. straps)"); return r
+    def supplies_routed(self, rt, failed):
+        v = super().supplies_routed(rt, failed)
+        print(f"[trace] supplies_routed: {sum(1 for x in v if x.overlaps(TARGET))} target via(s) in list", flush=True)
+        return v
+b = T(); b.place(); b.prewire(); has(b, "after prewire"); b.ports(); b.route(); has(b, "after route")
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; timeout 1500 python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/trace_via.py 2>&1 | grep -E "\[trace\]|^pass|supplies"
+```
+
+</details>
+
+While the trace runs, I'm checking why the pad + strip comparison against `d2s_sys` printed no result.
+
+*[Rerun the sys LVS by hand to see its error (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadDiff2Single/verification/strip/check_strip.txt | grep -v build.log; ls -la macros/gf180mcu_IOPadDiff2Single/verification/strip/sys/; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; M=macros/gf180mcu_IOPadDiff2Single; LVS_STRUCT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_split.py sys $PWD/$M/verification/split/pad/lvs_struct/gf180mcu_IOPadDiff2Single.ext.spc $PWD/$M/verification/strip/lvs_struct/d2s_slot.ext.spc /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/sys_test 2>&1 | tail -5
+```
+
+</details>
+
+The `d2s_sys` check crashed: `LVS_STRUCT` redirected the reference lookup for both parts, so the pad's structural reference wasn't found. I'll make the override apply to `d2s_slot` only.
+
+*[Fix the struct lookup for sys LVS; rerun it (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/lvs_split.py'
+t=open(p).read()
+old='''STRUCT = os.environ.get("LVS_STRUCT", os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout"))'''
+new='''STRUCT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "netlist", "layout")
+# LVS_STRUCT_SLOT: another folder for d2s_slot's structural reference only (the task R strip: netlist/layout/strip)
+STRUCT_SLOT = os.environ.get("LVS_STRUCT_SLOT", STRUCT)'''
+assert old in t; t=t.replace(old,new)
+old='''    t = open(os.path.join(STRUCT, f"{top}_struct.spice")).read()'''
+new='''    t = open(os.path.join(STRUCT_SLOT if top == "d2s_slot" else STRUCT, f"{top}_struct.spice")).read()'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+p='scripts/l2_output_pad/check_strip.sh'
+t=open(p).read(); assert t.count('LVS_STRUCT=')==2; t=t.replace('LVS_STRUCT=','LVS_STRUCT_SLOT='); open(p,'w').write(t)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; M=macros/gf180mcu_IOPadDiff2Single; LVS_STRUCT_SLOT=$PWD/$M/netlist/layout/strip python3 scripts/l2_output_pad/lvs_split.py sys $PWD/$M/verification/split/pad/lvs_struct/gf180mcu_IOPadDiff2Single.ext.spc $PWD/$M/verification/strip/lvs_struct/d2s_slot.ext.spc /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/sys_test 2>&1 | tail -2
+```
+
+</details>
+
+The `d2s_sys` comparison now runs. It still mismatches, as expected while the `en_bd` short is in. Committing the fix while the via trace runs.
+
+*[Commit the sys LVS fix and outputs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/lvs_split.py scripts/l2_output_pad/check_strip.sh macros/gf180mcu_IOPadDiff2Single/verification/strip/ && git commit -q -m "l2-output-pad: lvs_split.py LVS_STRUCT_SLOT (the strip's reference for d2s_slot only; sys LVS had looked for the pad's reference in the strip folder); check outputs of the f7ee0507 run
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+The strip is not LVS-clean yet: `en_bd` is still shorted to vdd in the latest build. Results of that build:
+
+| check | result |
+| --- | --- |
+| Routing and supply check | every net routed; every ring and strap on its landing's net |
+| Magic DRC | only the 11 known-class MV diffusion contact errors (the split `d2s_slot` had 15); M1.2a is gone |
+| KLayout DRC | die-coverage rules, plus one off-grid / acute-angle Metal1 shape from my notch fill |
+| Latch-up | OK |
+| Negative test | fails as it must |
+| LVS (structural, design netlist, pad + strip `d2s_sys`) | all MISMATCH from the `en_bd` short |
+
+**`en_bd` short:** keeping the supply nets out of rip-up was not the cause. The same Via2, at (162.5, 70.5) inside the en_delay cell, drops from the vdd stripe onto an `en_bd` wire. No cell carries Via2 or Metal3 of its own, so my builder draws it. An instrumented build is running to find which step does. My working assumption is a vdd ring route that ends inside the cell, but that is not confirmed.
+
+**Fixes already in (038fb258, pushed):**
+- The notch fill now uses grid-snapped rectangles, which removes the off-grid / acute shape on the next build.
+- The pad + strip `d2s_sys` comparison crashed in the earlier runs because it looked for the pad's reference netlist in the strip folder; it now runs.
+
+Once the trace shows where the via comes from, I'll fix it, rebuild, rerun the full check, then report the clean strip to the coordinator and l2-slot.
+
+## Turn 103 — 2026-12-08 18:51
+
+**User:**
+
+<task-notification>
+<task-id>b9icckvia</task-id>
+<tool-use-id>toolu_016HdDZkGKUiSeYSkqfD4Zwu</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b9icckvia.output</output-file>
+<status>completed</status>
+<summary>Background command "Trace which step inserts the shorting Via2" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the via trace output (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b9icckvia.output
+```
+
+</details>
+
+*[Inspect geometry at the shorting via (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'); top=ly.top_cells()[0]
+win=db.Box(161600,69600,163400,71400)
+for (l,d,n) in ((34,0,'M1'),(35,0,'V1'),(36,0,'M2'),(38,0,'V2'),(36,10,'M2lbl'),(34,10,'M1lbl')):
+    li=ly.find_layer(l,d)
+    if li is None: continue
+    out=[]
+    for s in top.shapes(li).each_overlapping(win):
+        out.append((s.text.string if s.is_text() else '')+str(s.bbox().to_dtype(0.001)))
+    print(n, out[:12])
+EOF
+python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_edp.gds'); c=ly.top_cells()[0]
+# edp placed rot 90 at (159.0, 60.46): (x,y)->(-y,x) then shifted; inverse map of (162.5,70.5)
+bb=c.dbbox(); r=db.DCplxTrans(1,90,False,0,0); bbr=bb.transformed(r)
+t=db.DCplxTrans(1,90,False,159.0-bbr.left,60.46-bbr.bottom)
+p=t.inverted()*db.DPoint(162.5,70.5); print('cell coords', p)
+win=db.DBox(p.x-0.8,p.y-0.8,p.x+0.8,p.y+0.8)
+for (l,d,n) in ((34,0,'M1'),(35,0,'V1'),(36,0,'M2'),(33,0,'CO')):
+    li=ly.find_layer(l,d)
+    print(n,[str(s.dbbox()) for s in c.shapes(li).each_overlapping(win)][:8])
+EOF
+```
+
+</details>
+
+*[Read poly_at to confirm hull behaviour (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def poly_at" -A 22 scripts/l2_output_pad/build_pad.py
+```
+
+</details>
+
+*[Check whether the vdd ring polygon includes the strip (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 343,360p scripts/l2_output_pad/build_pad.py; python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_edp.gds'); c=ly.top_cells()[0]
+reg=db.Region(c.begin_shapes_rec(ly.layer(34,0))).merged()
+hit=reg.interacting(db.Region(db.Box(10910-5,7430-5,10910+5,7430+5)))
+for p in hit.each(): print('holes', p.holes(), 'bbox', p.bbox().to_dtype(0.001), 'area', p.area()*1e-6)
+# is en_bd M1 strip (9.74..10.12, 7.79..12.52) part of the vdd polygon?
+print('strip inside vdd polygon:', not (hit & db.Region(db.Box(9800,8000,10050,12400))).is_empty())
+EOF
+```
+
+</details>
+
+*[Port supplies_direct with the sliver and on-ring fixes (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import inspect, sys
+sys.path.insert(0,'scripts/l2_output_pad')
+src=open('scripts/l2_output_pad/build_d2s_slot.py').read()
+i0=src.index('    def supplies_direct(self):'); i1=src.index('    def bridges(self):')
+body=src[i0:i1]
+# fix 1: open the window (no slivers); fix 2: the Via1 cut must lie on the ring's own metal
+old='''                    win = pr & db.Region(db.Box(um(0), um(y0 + 0.3), um(BOX[0]), um(y1 - 0.3)))
+                    for piece in win.each():'''
+new='''                    win = pr & db.Region(db.Box(um(0), um(y0 + 0.3), um(BOX[0]), um(y1 - 0.3)))
+                    # no slivers (a ring side touching the window by a few nm joined two sides into one U-shaped
+                    # piece, whose bounding box was then taken for one wide side)
+                    win = win.sized(-um(0.13)).sized(um(0.13))
+                    for piece in win.each():'''
+assert old in body; body=body.replace(old,new)
+old='''                            pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))'''
+new='''                            pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))
+                            if not (db.Region(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+                                    - pr).is_empty():
+                                continue                    # the cut must sit on the ring's own Metal1'''
+assert old in body; body=body.replace(old,new)
+# module-level names used by the copied code: BOX, STRIPES via S
+body=body.replace('BOX[0]','S.BOX[0]').replace('for snet, y0, y1 in STRIPES:','for snet, y0, y1 in S.STRIPES:')
+body=body.replace('        """Each supply ring to the stripes of its net','        """(copy of SlotBuild.supplies_direct with two fixes, see below) Each supply ring to the stripes of its net',1)
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+anchor='    def ripup_reroute(self, rt, bad, rounds=None):'
+assert anchor in t
+t=t.replace(anchor, body.rstrip()+'\n\n'+anchor,1)
+open(p,'w').write(t)
+EOF
+python3 -m py_compile scripts/l2_output_pad/build_strip.py && echo ok; grep -n "STRIPES\b\|BOX\[" scripts/l2_output_pad/build_strip.py | grep -v "S\.\(STRIPES\|BOX\)" | head
+```
+
+</details>
+
+*[Check name references in the copied method (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+awk '/def supplies_direct/,/def ripup_reroute/' scripts/l2_output_pad/build_strip.py | grep -n -E "\bS\b|\bV\b|STRIPES|BOX|SUPPLIES" | head
+```
+
+</details>
+
+The ported method only uses names that exist in the strip builder. Committing, then running the full build and check.
+
+*[Commit the ring-tap fix (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_strip.py: ring taps only on the ring's own metal (a U-shaped window piece had put a vdd tap stack on en_bd's Metal1 inside d2s_edp: the en_bd-vdd short)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Rebuild and rerun all strip checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; bash scripts/l2_output_pad/check_strip.sh > /dev/null 2>&1; grep -v "build.log" macros/gf180mcu_IOPadDiff2Single/verification/strip/check_strip.txt; grep -E "supply check|notch" macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log
+```
+
+</details>
+
+*[Called TaskStop (1 lines of output).  
+Called TaskStop (1 lines of output).]*
+
+I found and fixed the cause of the `en_bd`–vdd short; a fresh build and full check are running on the fix, so the strip is not yet confirmed LVS-clean.
+
+**Cause:** the short came from the supply tap step, not from routing. For each stripe the tap search intersects the cell's ring with the stripe window. In the en_delay cell `d2s_edp`, the two vertical ring sides plus a 0.02 µm sliver of the top side formed one U-shaped piece. The code took that piece's bounding box for one wide ring side and placed a vdd tap in the middle of the cell, onto the Metal1 strip that ties `en_bd`'s rails.
+
+**Fix (7966e934, pushed):** the strip builder now removes slivers from the window and only places a tap where its via sits entirely on the ring's own metal.
+
+The old split `d2s_slot` builder has the same flaw. It didn't trigger there, since the delivered cells passed LVS, but it could in a future rebuild.
+
+The same run also confirms two earlier fixes on a fresh build:
+- the grid-snapped notch fill, which should remove the off-grid / acute Metal1 shape;
+- the repaired pad + strip comparison against `d2s_sys`.
+
+When it finishes I'll report the result to the coordinator and l2-slot.
+
+*[Commit intermediate check outputs (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head && git add -A macros/gf180mcu_IOPadDiff2Single/verification/strip/ macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/ && git commit -q -m "l2-output-pad: strip check outputs (intermediate, run of 7966e934 in progress)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+I committed and pushed what the hook flagged (ebeade68): the partial check summary from the run in progress. The working tree is clean.
+
+That run builds the fix for the `en_bd`–vdd short and runs DRC, LVS, the latch-up check and the negative test on it; it has no results yet. I'll commit the final outputs when it finishes.
+
+## Turn 104 — 2026-12-08 18:54
+
+**User:**
+
+<task-notification>
+<task-id>b2maf92m1</task-id>
+<tool-use-id>toolu_01C2k2HnuZucPKf8oPujsRXf</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b2maf92m1.output</output-file>
+<status>completed</status>
+<summary>Background command "Rebuild and rerun all strip checks" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the full check results (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b2maf92m1.output
+```
+
+</details>
+
+*[Replace the negative test with a short; run it (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/check_strip.sh'
+t=open(p).read()
+i0=t.index('# negative test:'); i1=t.index('bash macros/gf180_cm_io/scripts/lvs_magic.sh $V/neg_$T.gds')
+new='''# negative test: the vinp and vinn pickups shorted by a Metal2 bar -> the extraction must not match (a removed via
+# only left the vinp pin floating, which netgen matches by topology)
+python3 - "$V/$T.gds" "$V/neg_$T.gds" <<'EOF'
+import json, sys, klayout.db as db
+src, dst = sys.argv[1:3]
+pl = json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.place.json'))
+ly = db.Layout(); ly.read(src); top = ly.top_cells()[0]
+pins = dict(pl['east_pins'])
+x = pl['pickups']['vinp']
+bar = db.DBox(x - 0.19, pins['vinp'], x + 0.19, pins['vinn'])
+top.shapes(ly.layer(36, 0)).insert(bar)
+ly.write(dst)
+print(f'NEGATIVE: Metal2 bar {bar} shorts the vinp and vinn pickups')
+EOF
+'''
+t=t[:i0]+new+t[i1:]
+t=t.replace('#   - a negative test: the vinp track\'s Via2 at its pickup removed, LVS must fail.','#   - a negative test: the vinp and vinn pickups shorted by a Metal2 bar, LVS must fail.')
+open(p,'w').write(t)
+EOF
+grep -n "negative" scripts/l2_output_pad/check_strip.sh | head; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; M=macros/gf180mcu_IOPadDiff2Single; V=$PWD/$M/verification/strip; T=d2s_slot; gunzip -c $M/layout/klayout/strip/d2s_slot.gds.gz > $V/$T.gds; sed -n '/^# negative test/,/^rm -f/p' scripts/l2_output_pad/check_strip.sh > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/neg.sh; M=$M V=$V T=$T bash -c "M=$M; V=$V; T=$T; source /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/neg.sh"
+```
+
+</details>
+
+*[Read check_strip.sh (in the cloud container; 22 lines of output).  
+Edited check_strip.sh (in the cloud container; 1 lines of output).]*
+
+*[Run the new negative test alone (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/#   - a negative test: the vinp track.s Via2 at its pickup removed, LVS must fail./#   - a negative test: the vinp and vinn pickups shorted by a Metal2 bar, LVS must fail./' scripts/l2_output_pad/check_strip.sh && grep -n "negative test" scripts/l2_output_pad/check_strip.sh; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; M=macros/gf180mcu_IOPadDiff2Single; V=$PWD/$M/verification/strip; T=d2s_slot; gunzip -c $M/layout/klayout/strip/d2s_slot.gds.gz > $V/$T.gds; sed -n '/^# negative test/,/^rm -f/p' scripts/l2_output_pad/check_strip.sh > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/neg.sh; export M V T; bash /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/neg.sh
+```
+
+</details>
+
+*[Rerun all checks on the final layout (no build) (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; cp macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/build_final.log; bash scripts/l2_output_pad/check_strip.sh --no-build > /dev/null 2>&1; cat macros/gf180mcu_IOPadDiff2Single/verification/strip/check_strip.txt
+```
+
+</details>
+
+*[Render the strip; print placement and build notes (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p macros/gf180mcu_IOPadDiff2Single/render && python3 - <<'EOF'
+import klayout.lay as lay, os
+src='macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz'
+lv = lay.LayoutView(); lv.load_layout(src, True); lv.max_hier()
+lp = "/foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp"
+if os.path.exists(lp): lv.load_layer_props(lp)
+lv.zoom_fit()
+lv.save_image('macros/gf180mcu_IOPadDiff2Single/render/d2s_slot_strip.png', 3200, 1050)
+print('ok')
+EOF
+python3 - <<'EOF'
+import json
+pl=json.load(open('macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.place.json'))
+for p in pl['place']: print(p)
+print(pl['east_pins'], pl['landings'], pl['spines'], pl['pickups'])
+EOF
+grep -E "supplies|notch|fill|close_gaps|fan-out" macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log | cut -c1-160
+```
+
+</details>
+
+*[Read d2s_slot_strip.png (in the cloud container; image shown to the assistant).]*
+
+Render looks right. Drafting `docs/migration/l2-output-pad/STRIP.md` while the final check runs; I'll fill in its numbers when it finishes.
+
+*[Wrote STRIP.md (in the cloud container; 1 lines of output).]*
+
+*[Read the final check summary (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b97tjwsc0.output; cd /home/user/gf180_cm_ip__single2diff2single && cp /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/build_final.log macros/gf180mcu_IOPadDiff2Single/verification/strip/build.log; grep -A3 "^| " macros/gf180mcu_IOPadDiff2Single/verification/strip/lu_check.txt | head -8
+```
+
+</details>
+
+*[Fill in results, commit and push the finished strip (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/STRIP.md'
+t=open(p).read()
+res='''| check | result |
+| --- | --- |
+| KLayout DRC, PDK deck, all decks but antenna | only the die-coverage rules (M1.4, M2.4, M4.4, M5.4, MT.3: one item each, the cell alone) |
+| KLayout DRC, antenna | clean |
+| Magic DRC, drc(full) | 11 x "MV Diffusion contact width < 0.23 um (CO.1 + 2 * CO.6)", the same known class as in the delivered split (15 there); nothing else |
+| LVS, structural: Magic + netgen against the strip's reference (`netlist/layout/strip/d2s_slot_struct.spice`) | MATCH |
+| LVS against the design netlist `d2s_slot` (+ the primitives' dummies) | circuits match uniquely |
+| LVS, pad part (unchanged) + strip against `d2s_sys` | circuits match uniquely |
+| latch-up (l2-slot's `lu_check.py`) | LU.3 12.78 um, LU.4 9.53 um (<= 15); LU.7 NMOS 6.5 %, PMOS 5.5 % (>= 3 %) |
+| supply connectivity | 0 supply terminals off their landing's net |
+| negative test: vinp and vinn pickups shorted by a Metal2 bar | MISMATCH, as required |
+
+- The first negative test (the vinp pickup's Via2 removed) still matched: it only left the vinp pin floating, and
+  netgen matched the circuits by topology. It was replaced by the short.
+- No simulation in this round.'''
+t=t.replace('RESULTS', res)
+t=t.replace('en_hvd runs internally (x 27.7 .. 184.2, y 51.25)','en_hvd runs internally (x 27.7 .. 184.7, y 51.25)')
+t=t.replace('| B | 212.8 .. 235.5 |','| B | 212.8 .. 235.3 |')
+open(p,'w').write(t)
+p='docs/migration/l2-output-pad/FLOORPLAN_REJOIN.md'
+t=open(p).read()
+t=t.replace('''# Re-joined output pad: floorplan (task R, step 2, final 8 Dec evening)
+''','''# Re-joined output pad: floorplan (task R, step 2, final 8 Dec evening)
+
+> **Step 3 result (8 Dec):** the strip is laid out at **240.0 x 75 um** (DRC / LVS clean), longer than the 226 um
+> planned here: the router needed channels at the west end. See `STRIP.md`.
+''',1)
+open(p,'w').write(t)
+EOF
+git add docs/migration/l2-output-pad/STRIP.md docs/migration/l2-output-pad/FLOORPLAN_REJOIN.md scripts/l2_output_pad/check_strip.sh macros/gf180mcu_IOPadDiff2Single/render/d2s_slot_strip.png macros/gf180mcu_IOPadDiff2Single/verification/strip/ macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/ && git status --short | head -5; git commit -q -m "l2-output-pad: task R step 3, strip d2s_slot 240 x 75 um: DRC clean (die coverage only; Magic: the known CO class), LVS match (structural, design, pad + strip vs d2s_sys), LU ok, negative test (short) mismatches
+
+STRIP.md: cells, placement, interface (as agreed with l2-slot, L = 240.0), supplies, checks, builder fixes, open
+items. check_strip.sh: the negative test is a short now (a removed via left only a floating pin, which netgen
+matched by topology).
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Rebuild to scratch and compare bytes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; python3 scripts/l2_output_pad/build_strip.py --out $S/strip/repro/d2s_slot.gds.gz > $S/strip/repro.log 2>&1; md5sum macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz $S/strip/repro/d2s_slot.gds.gz
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[See SUMMARY.md section headings (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^## " docs/migration/l2-output-pad/SUMMARY.md | tail -5
+```
+
+</details>
+
+*[Add task R section to SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l2-output-pad/SUMMARY.md <<'EOF'
+
+## Task R: re-joined output pad (8 Dec)
+
+Brief `docs/launch/L2_REJOIN_STRETTO_TASK.md`. The owner chose (8 Dec 17:20) the unchanged pad cell plus a 75 um-wide strip
+cell in the slot.
+
+- **Step 2, floorplan:** `FLOORPLAN_REJOIN.md`.
+  - Script `scripts/l2_output_pad/plan_rejoin.py`: a template search with free orientations, size cases in
+    `rejoin_sizes/`.
+  - Final c9e07ee0: 226 um planned from this round's l1 cells.
+- **Step 3, strip layout:** `STRIP.md`.
+  - `d2s_slot`, **240.0 x 75 um**, at slot (0, 87.355); the router needed channels at the west end.
+  - DRC: die coverage only (Magic: the known CO class).
+  - LVS: match (structural, design netlist, pad + strip against d2s_sys).
+  - LU ok; the negative test mismatches.
+  - Builder `scripts/l2_output_pad/build_strip.py`, checks `scripts/l2_output_pad/check_strip.sh`.
+- **Interface:** as l2-slot decided. East-edge pins and Metal2 + Metal3 landings; the 7 pad nets at the unchanged west
+  pins.
+- **Back-annotation:** fold-cascode dummies (`ncasc_d2s_pad` replaces `d2s_ncasc2`).
+EOF
+git add docs/migration/l2-output-pad/SUMMARY.md && git commit -q -m "l2-output-pad: SUMMARY: task R (floorplan, strip layout)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+Updating the notes branch (RUNLOG and chat log export) while the reproducibility build runs.
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md <<'EOF'
+- Strip layout, 8 Dec ~17:30-18:30 (machine clock). Routing at L 235 failed (l1, b, en_hvd, then l1 alone): west end
+  too tight, and ncasc_d2s_pad's inner buses (l1, b) unreachable end-on (found by routing them alone). Fixes: west pin
+  channel 3.5 um, two 7 um channels in section A, a 5 um channel after it, ncasc first in the north lane, Metal2 fan-out
+  of l1 / b, en_hvd on a Metal3 track; L = 240.0 (l2-slot told; <= 245). Supply: connectivity check added; the turned
+  units' vdd straps under vdd stripes with Via2 rows; supply route targets start at the stripes; supply nets not ripped
+  up; via arrays deduplicated; same-polygon notches filled (grid-snapped).
+- en_bd-vdd short traced (instrumented build): the ring-tap code (shared with build_d2s_slot) took the bbox of a
+  U-shaped ring piece in a stripe window (a ring side touching the window by 0.02 um) and put a vdd stack onto en_bd's
+  Metal1 inside d2s_edp. Fixed in the strip builder (no slivers, cut must lie on the ring). The split builder has the
+  same latent flaw (its delivered output was LVS-clean).
+- Final 0a6e1678: KLayout DRC die coverage only, antenna clean; Magic 11 x the known CO.1+2CO.6 class; LVS structural
+  MATCH, design netlist and pad + strip vs d2s_sys match uniquely; LU ok; supply check 0; negative test (vinp / vinn
+  short) MISMATCH (the first variant, a removed via, still matched by topology). STRIP.md, SUMMARY; reported to the
+  coordinator and l2-slot.
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl $S/out.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; python3 -I $S/redact.py $S/out.md && cp $S/out.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git add sudelbuecher && git commit -q -m "l2-output-pad: RUNLOG (task R step 3: strip routed, en_bd short traced and fixed, final checks), chat log export (model identifiers redacted)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; }; done 2>&1 | tail -1
 ```
 
 </details>

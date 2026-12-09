@@ -133,3 +133,16 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   - P9's first demo pair failed: on a shared side the pin lines reached into the neighbour, and overlapping contact
     grids merged (CO.1). Fixed: clip Metal2 on shared sides; contacts only on the N / E partner's side.
 - All 34 cells regenerate XOR-identical.
+- 17:40 to 18:05 l2-input-pad's P9 request: `pmos_s2d_load_cascodes` (E), `pmos_s2d_pd_switches` (E), `pmos_s2d_loads`
+  (W) with shared ring sides (2cb13549). The planned assembly first gave M2.2a: `switch_row`'s pin-joining bars sit on
+  the N / S outline (latent); `pad_ns` 0.20 for the switches; then the assembly is DRC 0, LVS match, LU.7 4.1 %.
+- Correction: the build has 33 cells, not 34 (the count included the XOR script's summary line); all 33 regenerate
+  XOR-identical. The XOR script first failed on the new `shared=` / `pad_ns=` options; fixed and rerun before
+  reporting.
+- 18:05 to 18:20 UTC l2-slot's P9 request for `bias_dist_pd`'s row (owner 18:20 "do stretto on the references to
+  compactify layouts"): `pmos_dist_oa_mirror` (E shared), `pmos_oa_cascodes`, `pmos_dist_bg_cascodes` (W and E
+  shared, pins moved to N / S by a new `gate_stack` mode), `pmos_dist_bg_mirror` (E shared, R180). Checked WIP pushed
+  at the coordinator's request (1bdf9f4d), docs 80ac4431. Row 144.96 x 26.20 (was 157.90), DRC 0, LVS match with each
+  cell's nets kept apart (new `row_check.py`), LU.7 4.6 %. Deviations from my plan message to l2-slot: OA cascodes'
+  sources on N (not S); row gap 1.45 (not 1.70); both cascode cells got two-row side rings so that shared sides are
+  equally wide (found while planning, before any build). All other 29 cells XOR-identical.
