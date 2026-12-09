@@ -69,7 +69,12 @@ class LineArray(MosArray):
         ring_net = s.ring_net
         ring = dict(N=True, S=True, E=True, W=True)
         ring.update(getattr(s, "ring", None) or {})
-        DSTRAP = lo_.get("dummy_strap", False)    # D = S = ring-net dummies: Metal1 strap over the island
+        DSTRAP = lo_.get("dummy_strap", True)     # D = S = ring-net dummies: Metal1 strap over the island
+        RUNS = lo_.get("runs", True)              # adjacent same-net terminals: one contact line, one stub
+        BUS_ORDER = lo_.get("bus_order", True)    # shared buses ordered for the least stub crossing
+        SPLIT = lo_.get("split", True)            # crossing stubs of facing lines share the overlap
+        GVIAS = int(lo_.get("gate_vias", 3))      # gate connections: up to this many vias where there is room
+        TRIM = lo_.get("trim", True)              # buses only as long as their landings (owner, 9 Dec, 2nd review)
         TAPS = lo_.get("taps", False)             # a shared channel of the ring net only: P+ tap strip
         lines = s.lines
         nl = len(lines)
@@ -151,7 +156,24 @@ class LineArray(MosArray):
         def merged(k):
             lower = plans[k]["need"][plans[k]["top"]]
             upper = plans[k + 1]["need"][plans[k + 1]["bot"]]
-            return ([n for n in lower if n not in upper] + [n for n in lower if n in upper]
+            both = [n for n in lower if n in upper]
+            if BUS_ORDER and 1 < len(both) <= 6:                 # the order of the shared buses with the least
+                import itertools                                 # crossing between facing stubs (x overlap)
+                pl, pu = plans[k], plans[k + 1]
+                lo_t = [(pl["dx"] + d["x0"], pl["dx"] + d["x1"], d[pl["top"]]) for d in pl["isl"] if d[pl["top"]] in both]
+                up_t = [(pu["dx"] + d["x0"], pu["dx"] + d["x1"], d[pu["bot"]]) for d in pu["isl"]
+                        if d[pu["bot"]] in both]
+
+                def cost(order):
+                    ix = {n: j for j, n in enumerate(order)}
+                    c = 0
+                    for (a0, a1, na) in lo_t:
+                        for (b0, b1, nb) in up_t:
+                            if na != nb and ix[na] > ix[nb]:
+                                c += max(0, min(a1, b1) - max(a0, b0))
+                    return c
+                both = list(min(itertools.permutations(both), key=lambda o: (cost(o), [both.index(n) for n in o])))
+            return ([n for n in lower if n not in upper] + both
                     + list(reversed([n for n in upper if n not in lower])))
 
         # common x origin: centre the lines on the longest one
@@ -242,22 +264,25 @@ class LineArray(MosArray):
         stubs = []
 
         VV = R["v1"] + R["v1_sp"]
-        NV_MAX = int(lo_.get("nv_max", 4))
+        NV_MAX = int(lo_.get("nv_max") or 999)                   # owner, 9 Dec (2nd review): via strips over the
+                                                                 # full width of the Metal1 contact line
         vland = lambda n: n * VV - R["v1_sp"] + 2 * R["mx_enc_v1"]   # Metal1 under a row of n vias
 
         def stub(net, x, xmin, xmax_, ya, yb, w, yend=None, via=True, nv=1, pad=None):
             """pad: (x0, x1) of the terminal's Metal1 pad; a wide stub (nv vias) stays inside it."""
             stubs.append(dict(net=net, x=x, xmin=xmin, xmax=xmax_, ya=ya, yb=yb, w=w,
-                              yend=yb if yend is None else yend, via=via, nv=nv, nv0=nv, pad=pad))
+                              yend=yb if yend is None else yend, via=via, nv=nv, nv0=nv, pad=pad, line=cur_line[0]))
 
         def fit_nv(pw):
-            """Vias in a row on a stub as wide as the terminal pad allows (owner 2026-12-09: 3 or 4)."""
+            """Vias in a row on a stub as wide as the terminal pad allows."""
             return max(1, min(NV_MAX, (pw - 2 * R["mx_enc_v1"] + R["v1_sp"]) // VV))
 
         def set_nv(t, n):
             t["nv"] = n
-            t["w"] = max(strip, vland(n)) if n > 1 else t["w0"]
             px0, px1 = t["pad"]
+            t["w"] = max(strip, vland(n)) if n > 1 else t["w0"]
+            if n > 1 and n == fit_nv(px1 - px0):
+                t["w"] = px1 - px0                               # the full contact line
             lo, hi = px0 + t["w"] // 2, px1 - t["w"] // 2
             if hi < lo:
                 lo = hi = (px0 + px1) // 2
@@ -265,33 +290,46 @@ class LineArray(MosArray):
             t["x"] = min(max(t["x"], lo), hi)
 
         ie = R["imp_enc_comp"]
+        cur_line = [0]
         for i, p in enumerate(plans):
+            cur_line[0] = i
             Lg, ytop, o = p["Lg"], p["ytop"], p["o"]
             g = lines[i]["gate"]
             gy = busy[i]["d"][g]
-            for xc in (p["px0"] + PADW // 2, p["px1"] - PADW // 2):
+            for xc, inward in ((p["px0"] + PADW // 2, 1), (p["px1"] - PADW // 2, -1)):
                 stub(g, X(i, xc), X(i, xc), X(i, xc), Y(i, end + pe - m1e), gy, strip,
                      yend=gy + gdir(i, "d") * (land // 2))
-            for d in p["isl"]:
-                x0, x1 = d["x0"], d["x1"]
+                stubs[-1]["inward"] = inward
+            runs_ = []                                           # (side, net, first island, last island)
+            for side in "sd":
+                for k_, d in enumerate(p["isl"]):
+                    net = d[side]
+                    if (side == "d" and d["strap"]) or net in p["local"]:
+                        continue                                 # drawn with the pads (strap / local bridge)
+                    if RUNS and runs_ and runs_[-1][0] == side and runs_[-1][1] == net and runs_[-1][3] == k_ - 1:
+                        runs_[-1][3] = k_
+                    else:
+                        runs_.append([side, net, k_, k_])
+            p["runs"] = runs_
+            for side, net, ka, kb in runs_:
+                x0, x1 = p["isl"][ka]["x0"], p["isl"][kb]["x1"]
                 xm = (x0 + x1) // 2
                 sw = min(land, (x1 - x0) - 2 * (e - m1e))
                 lo_x, hi_x = (X(i, x0 + land // 2), X(i, x1 - land // 2)) if x1 - x0 >= land else (X(i, xm),) * 2
                 pad = (X(i, x0 + e - m1e), X(i, x1 - e + m1e))
                 nv = fit_nv(pad[1] - pad[0])
-                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
-                    if (side == "d" and d["strap"]) or net in p["local"]:
-                        continue                                 # drawn with the pads (strap / local bridge)
+                yc = e + co // 2 if side == "s" else ytop - e - co // 2
+                if True:
                     if net == ring_net and (i, side) in tap_side:
                         ty0, ty1 = tap_side[(i, side)]
                         edge = ty0 if gdir(i, side) > 0 else ty1
-                        wr = max(sw, min(vland(nv), pad[1] - pad[0]))
-                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, wr, via=False)
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10,
+                             max(sw, pad[1] - pad[0]), via=False)
                         continue
                     if net == ring_net and side in p["out"] and net not in busy[i][side]:
                         edge = in_n if gdir(i, side) > 0 else in_s
-                        wr = max(sw, min(vland(nv), pad[1] - pad[0]))
-                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, wr, via=False)
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10,
+                             max(sw, pad[1] - pad[0]), via=False)
                         continue
                     stub(net, X(i, xm), lo_x, hi_x, Y(i, yc), busy[i][side][net], sw, nv=nv, pad=pad)
             # lying devices: band beyond the buses of their side
@@ -337,8 +375,15 @@ class LineArray(MosArray):
             if t["pad"] is not None:
                 set_nv(t, t["nv"])
 
+        def lnd(t):
+            """Landing at the bus: centre and width (a gate stub's landing may be wider than its body)."""
+            if "lw" in t:
+                return t["lx"], t["lw"]
+            return t["x"], max(land, t["w"])
+
         def vxs(t):
-            return [t["x"] + (2 * k - (t["nv"] - 1)) * VV // 2 for k in range(t["nv"])]
+            lx = lnd(t)[0]
+            return [lx + (2 * k - (t["nv"] - 1)) * VV // 2 for k in range(t["nv"])]
 
         # fixed Metal1: the islands' terminal pads (a stub of the facing line may land next to them)
         pads = []
@@ -365,6 +410,13 @@ class LineArray(MosArray):
                     extra_m1.append(dict(net=net, via=False,
                                          fixed=[(X(i, p["isl"][k_[0]]["x0"] + e - m1e), ya,
                                                  X(i, p["isl"][k_[-1]]["x1"] - e + m1e), yb)]))
+            for side, net, ka, kb in p["runs"]:                  # a run's terminals: one contact line
+                if kb > ka:
+                    yc = e + co // 2 if side == "s" else ytp - e - co // 2
+                    ya, yb = sorted((Y(i, yc - co // 2 - m1e), Y(i, yc + co // 2 + m1e)))
+                    extra_m1.append(dict(net=net, via=False, run=True,
+                                         fixed=[(X(i, p["isl"][ka]["x0"] + e - m1e), ya,
+                                                 X(i, p["isl"][kb]["x1"] - e + m1e), yb)]))
         pads += extra_m1
 
         def rects(t):
@@ -372,8 +424,8 @@ class LineArray(MosArray):
                 return t["fixed"]
             out = [(t["x"] - t["w"] // 2, min(t["ya"], t["yend"]), t["x"] + t["w"] // 2, max(t["ya"], t["yend"]))]
             if t["via"]:
-                lw = max(land, t["w"]) // 2
-                out.append((t["x"] - lw, t["yb"] - land // 2, t["x"] + lw, t["yb"] + land // 2))
+                lx, lw = lnd(t)
+                out.append((lx - lw // 2, t["yb"] - land // 2, lx + lw // 2, t["yb"] + land // 2))
             return out
 
         def clash(a, b):
@@ -410,6 +462,25 @@ class LineArray(MosArray):
             return out
 
         moved = 0
+        if SPLIT:                                                # crossing stubs of facing lines: share the overlap
+            isl_st = [t for t in stubs if t["pad"] is not None and t["via"]]
+            for a in isl_st:
+                for b in isl_st:
+                    if a is b or a["line"] == b["line"] or a["net"] == b["net"] or not clash(a, b):
+                        continue
+                    ox0_, ox1_ = max(a["pad"][0], b["pad"][0]), min(a["pad"][1], b["pad"][1])
+                    if ox1_ - ox0_ <= 0:
+                        continue
+                    mid = snap((ox0_ + ox1_) // 2)
+                    left, right = (a, b) if sum(a["pad"]) <= sum(b["pad"]) else (b, a)
+                    nl_ = (left["pad"][0], min(left["pad"][1], mid - M1S // 2 - 10))
+                    nr_ = (max(right["pad"][0], mid + M1S // 2 + 10), right["pad"][1])
+                    if nl_[1] - nl_[0] < land or nr_[1] - nr_[0] < land:
+                        continue
+                    for t, pd in ((left, nl_), (right, nr_)):
+                        t["pad"] = pd
+                        t["x"] = (pd[0] + pd[1]) // 2
+                        set_nv(t, fit_nv(pd[1] - pd[0]))
 
         def place(a):
             same = {b["x"] for b in stubs if b is not a and b["net"] == a["net"] and b["via"] and a["via"]
@@ -436,6 +507,20 @@ class LineArray(MosArray):
                 if place(a):
                     moved += 1
                     break
+        gate_v = []
+        for t in stubs:                                          # gate connections: 2 or 3 vias where there is room
+            if "inward" not in t:
+                continue
+            for k in range(GVIAS, 1, -1):
+                t["nv"], t["lw"] = k, vland(k)
+                t["lx"] = t["x"] + t["inward"] * (t["lw"] - land) // 2
+                if not any(clash(t, b) for b in others(t)):
+                    break
+            else:
+                t["nv"] = 1
+                t.pop("lw", None); t.pop("lx", None)
+            gate_v.append(t["nv"])
+        self.info["gate_vias"] = gate_v
         self.info["vias_per_stub"] = sorted({(t["net"], t["nv"]) for t in stubs if t["via"] and t["pad"]})
         self.info["stubs_reduced"] = [(t["net"], round(t["x"] / 1000, 3), t["nv0"], t["nv"])
                                       for t in stubs if t["pad"] and t["nv"] < t["nv0"]]
@@ -480,17 +565,36 @@ class LineArray(MosArray):
         for t in stubs:
             self.box("m1", t["x"] - t["w"] // 2, t["ya"], t["x"] + t["w"] // 2, t["yend"])
             if t["via"]:
-                lw = max(land, t["w"]) // 2
-                self.box("m1", t["x"] - lw, t["yb"] - land // 2, t["x"] + lw, t["yb"] + land // 2)
+                lx, lw = lnd(t)
+                self.box("m1", lx - lw // 2, t["yb"] - land // 2, lx + lw // 2, t["yb"] + land // 2)
                 for xv in vxs(t):
                     self.via1(xv, t["yb"])
         for net, lst in buses.items():
             for gy, i in lst:
-                self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)
-                for xe, side in ((bus_x0, "W"), (bus_x1, "E")):
-                    self.text("m2_lbl", net, xe + (200 if side == "W" else -200), gy)
+                bx0, bx1 = bus_x0, bus_x1
+                if TRIM:                                         # from the first to the last landing (strap, ring)
+                    xs_ = []
+                    for t in stubs:
+                        if t["via"] and t["net"] == net and t["yb"] == gy:
+                            lx, lw = lnd(t)
+                            xs_ += [lx - lw // 2, lx + lw // 2]
+                    if net in straps:
+                        xs_ += [straps[net] - land // 2, straps[net] + land // 2]
+                    if net == ring_net:
+                        for side in "WE":
+                            if ring[side]:
+                                rb0, _, rb1, _ = ring_box[side]
+                                xs_ += [(rb0 + rb1) // 2 - land // 2, (rb0 + rb1) // 2 + land // 2]
+                    if xs_:
+                        bx0, bx1 = min(xs_), max(xs_)
+                self.box("m2", bx0, gy - BW // 2, bx1, gy + BW // 2)
+                ends = ((bx0, "W"), (bx1, "E")) if bx1 - bx0 >= 1200 else (((bx0 + bx1) // 2, "W"),)
+                for xe, side in ends:
+                    dx_ = 0 if len(ends) == 1 else (200 if side == "W" else -200)
+                    self.text("m2_lbl", net, xe + dx_, gy)
                     self.info["pins"].append(dict(net=net, layer="Metal2", side=side, row=i,
-                                                  x=xe / 1000, y=gy / 1000, width=s.bus_w))
+                                                  x=(xe + dx_) / 1000, y=gy / 1000, width=s.bus_w,
+                                                  x0=bx0 / 1000, x1=bx1 / 1000))
                 if net == ring_net:
                     for side in "WE":
                         if not ring[side]:
@@ -556,6 +660,9 @@ class LineArray(MosArray):
         self.cell.transform(kdb.Trans(dx, dy))
         for pn in self.info["pins"]:
             pn["x"] = round(pn["x"] + dx / 1000, 3); pn["y"] = round(pn["y"] + dy / 1000, 3)
+            for k_ in ("x0", "x1"):
+                if k_ in pn:
+                    pn[k_] = round(pn[k_] + dx / 1000, 3)
         for f in self.info["fingers"]:
             f["x"] = round(f["x"] + dx / 1000, 3); f["y"] = round(f["y"] + dy / 1000, 3)
         for rw in self.info["rows"]:
@@ -570,6 +677,8 @@ class LineArray(MosArray):
             for pn in self.info["pins"]:
                 pn["x"], pn["y"] = round(H_ / 1000 - pn["y"], 3), pn["x"]
                 pn["side"] = side_map[pn["side"]]
+                if "x0" in pn:                                   # a bus turned vertical: its y extent
+                    pn["y0"], pn["y1"] = pn.pop("x0"), pn.pop("x1")
             for f in self.info["fingers"]:
                 f["x"], f["y"] = round(H_ / 1000 - f["y"], 3), f["x"]
             for rw in self.info["rows"]:

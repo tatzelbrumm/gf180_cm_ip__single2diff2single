@@ -45,6 +45,17 @@ PR_bndry 0/0; labels Metal1 34/10, Metal2 36/10.
 8. **Finger W is electrical**: narrower fingers of the output pad's BN diode raised the output stage's I_Q by 15 %
    (l2-output-pad); keep the sheet's finger W unless the change is back-annotated and simulated.
 
+9. **Full-width via strips cannot dodge.** Once a stub spans its whole contact line, two stubs of facing lines that
+   cross in a shared channel have no room to move, and the first-come stub kept its strip while the other fell to one
+   via. Fixes: order the shared buses for the least crossing overlap (`bus_order`), and split each crossing overlap
+   between the two stubs (`split`). Point-symmetric line pairs ask for contradictory bus orders; some crossing stays.
+10. **Bus trimming and the test fixture.** With buses trimmed to their landings, a ringless cell's `vss` pin is no
+    longer at the edge: the fixture runs its Metal2 tie to the bus's own end (`x0` / `x1`, or `y0` / `y1` for a cell
+    turned 90 degrees, kept in the pin table).
+11. **LU.7 after a pattern change.** Two lines whose sources face the ring leave no `vss` channel for a tap strip
+    (`nsink_d2s_pad`: 2.7 %); a ring with two contact rows on that cell gave 5.6 %. Check LU.7 after every change of
+    line count or orientation.
+
 ## Numbers of the reworked cells (2026-12-09)
 
 See `docs/migration/l1-nmos-arrays/SUMMARY.md` (sizes before / after, vias per stub, checks) and

@@ -178,20 +178,20 @@ def build_fixture(arr, name, gds_path):
         y = round(off + p["y"] * 1000); bw = round(p["width"] * 1000)
         if p["side"] in "SN":
             x = round(off + p["x"] * 1000)
-            if p["side"] == "S":
+            if p["side"] == "S":                                # to the bus's own end (trimmed buses)
                 yr = y0i - RW // 2
-                box("m2", x - bw // 2, yr - land // 2, x + bw // 2, off + 400)
+                box("m2", x - bw // 2, yr - land // 2, x + bw // 2, off + round(p.get("y0", 0.0) * 1000) + 400)
             else:
                 yr = y1i + RW // 2
-                box("m2", x - bw // 2, off + H - 400, x + bw // 2, yr + land // 2)
+                box("m2", x - bw // 2, off + round(p.get("y1", H / 1000) * 1000) - 400, x + bw // 2, yr + land // 2)
             fx.shapes(li["via1"]).insert(db.Box(x - v1 // 2, yr - v1 // 2, x + v1 // 2, yr + v1 // 2))
             continue
         if p["side"] == "W":
             xr = x0i - RW // 2
-            box("m2", xr - land // 2, y - bw // 2, off + 400, y + bw // 2)
+            box("m2", xr - land // 2, y - bw // 2, off + round(p.get("x0", 0.0) * 1000) + 400, y + bw // 2)
         else:
             xr = x1i + RW // 2
-            box("m2", off + W - 400, y - bw // 2, xr + land // 2, y + bw // 2)
+            box("m2", off + round(p.get("x1", W / 1000) * 1000) - 400, y - bw // 2, xr + land // 2, y + bw // 2)
         fx.shapes(li["via1"]).insert(db.Box(xr - v1 // 2, y - v1 // 2, xr + v1 // 2, y + v1 // 2))
     FW, FH = W + 2 * off, H + 2 * off
     box("dualgate", 0, 0, FW, FH); box("prbnd", 0, 0, FW, FH)

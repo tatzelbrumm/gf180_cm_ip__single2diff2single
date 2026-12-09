@@ -5,7 +5,10 @@ Files of these cells stay here for reference. The generator no longer builds the
 
 | Cell | Retired | Replaced by | Why |
 | --- | --- | --- | --- |
-| `nmirror_rb_slot` | 2026-12-03 (coordinator accepted `nmirror_tree_rb` at 6a567e6a) | `nmirror_tree_rb` | owner decision 3: SF separate from NI; l2-slot places SF as a single transistor |
+| `bg_nsmall_slot` | 2026-12-09 (owner's second review: "lining up transistors of different width in an array makes no sense. Needs to be broken up") | single transistors placed by the l2 stage: MS2 (10 / 1), SKS (1 / 1), MS3 (0.5 / 2) | no two devices of the same size and gate are left to share a line |
 
-The last checked state of `nmirror_rb_slot` (one-row ring, gate line `ni`, 21.08 x 12.64 um, all checks PASS) is at
-commit 6a567e6a.
+Back in the build since 2026-12-09:
+
+| Cell | Was retired | Now |
+| --- | --- | --- |
+| `nmirror_rb_slot` | 2026-12-03 (coordinator accepted `nmirror_tree_rb` at 6a567e6a; owner decision 3: SF separate from NI) | rebuilt after the owner's review of 9 Dec, which gave it layout instructions (SF at the array ends inside the dummies, dummies as narrow as SF, via strips over the full contact lines). Whether the slot uses it or `nmirror_tree_rb` (+ SF placed by l2) is the owner's call |

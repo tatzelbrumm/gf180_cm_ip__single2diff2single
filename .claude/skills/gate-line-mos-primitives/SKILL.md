@@ -35,6 +35,20 @@ sufficient. Every item below came from looking at the pictures:
 | "DOUBLE GUARD RING MAY BE EXCESSIVE" | R8 | A3 rule 4, A4 G5 |
 | acceptance before the owner looked | R9 | — |
 
+Second review, same day, of the reworked cells (the first rework had followed the list above literally and still
+fell short):
+
+| owner's correction | rule |
+| --- | --- |
+| "long vertical metal2 buses running full width are a nuisance"; l2 may move pins anywhere, also inside a primitive | R3, R10 |
+| "extend the via strips ... to the full width of the metal1 source/drain contact line"; "full transistor array width drain contacts" | R2 |
+| "one dummy at each side is quite enough", "the one with matching width"; "what's the point of the dummies in the middle of the array?" | R7 |
+| "lining up transistors of different width in an array makes no sense" | R4 |
+| "place vbpc transistors at the ends of the matched array, inside of the dummies" | R4 |
+| "this not-so-primitive needs to be broken up into several primitives" (mirror + BN of another bias line) | R4, R14 |
+| "Why the full sized dummy at the edge of a row? If it complements a diode connected single transistor, both should be in the middle" | R7 |
+| questions on row counts and "special ESD transistors": write down why a layout has its shape (strip width, constraint) in the cell's docstring | R9 |
+
 ## Rules
 
 R1. **Gate lines.** Turn every finger so that W runs along x and L across: each finger is one COMP island, and all
@@ -43,21 +57,31 @@ R1. **Gate lines.** Turn every finger so that W runs along x and L across: each 
     on the other. Gate contacts only at the two line ends. Several lines stack in y, alternating up / down so that
     facing sides share one channel. A device whose gate or L differs gets its own line, never a second poly comb.
 
-R2. **Two to four vias per terminal.** The Metal1 stub from a contact row to its bus is as wide as a row of n vias
-    (n = what the island's contact pad holds, at most 4), and lands with n vias. Islands of 1 um take 2, 1.5 um take 3,
-    2 um and wider take 4. Where stubs of facing lines cross in a shared channel, move the stub first and drop vias
-    one at a time only if no position is clean; report every stub left below its maximum.
+R2. **Via strips over the full contact line.** The Metal1 stub from a contact row to its bus is as wide as the
+    contact line, and lands with as many vias as fit (1 um islands 2, 1.5 um 3, 2 um 4, 40 um 77). Adjacent islands
+    with the same net on the same side form ONE contact line (Metal1 bridged across the gaps) with ONE stub and via strip
+    over the whole run: full transistor-array width where the pattern allows it, full single-transistor width where it
+    does not (owner, 9 Dec: "Full transistor array width drain contacts, or, if DRCs don't allow it, full single
+    transistor width drain contacts"; "extend the via strips ... to the full width of the metal1 source/drain contact
+    line"). Gate connections too: 2 or 3 vias where there is room. Where stubs of facing lines cross in a shared
+    channel, move the stub first and drop vias one at a time only if no position is clean; report every stub left
+    below its maximum. (The first form of this rule, "3 or 4 vias", was too timid.)
 
 R3. **One bus per net per channel; no duplicated routes.** Two facing line sides share ONE set of Metal2 buses
     (nets of the lower side only, then nets of both, then nets of the upper side only). A net with buses in two
     channels gets one Metal1 strap at the side, not a second full-width bus in the same channel. Prefer pure lines (one
     S net, one D net per side), as in the template's pattern P1, where the matching allows it: then the
-    side needs one bus.
+    side needs one bus. A bus is only as long as its landings (from the first via strip to the last, plus a strap or
+    the ring where the net goes there); never a full-width Metal2 line to the cell edges (owner, 9 Dec: "long ... metal2
+    buses running full width are a nuisance"; R10).
 
 R4. **Same-size transistors only in a matched array.** A device of another W, L or gate (switches, diodes of
     another bias line, cascode bias devices) goes out of the cell. The level-2 stage places it as a single
-    transistor; list it in `BACKANNOTATION.md`. Exception, as the template's coda: devices on the SAME gate net and L
-    may follow a line's east end dummy when this does not widen the cell beyond its longest line.
+    transistor; list it in `BACKANNOTATION.md`. Never line up transistors of different width in one array (owner,
+    9 Dec, on `oa_nsmall_slot` / `bg_nsmall_slot`: "makes no sense"). A cell that holds several unrelated groups (a
+    "not-so-primitive", such as a mirror plus a diode of another bias line) is broken up into one primitive per
+    matched group. A small device on the SAME gate net and L that belongs to the group (a cascode bias such as NBPC)
+    sits at the ends of the matched array, just inside the dummies, symmetric (owner, 9 Dec), not after them.
 
 R5. **Series devices: short internal node.** Two series devices on one gate go on one line, the second one turned
     (its S/D swapped), so that both terminals of the internal node are side by side on the same side of the line.
@@ -69,9 +93,14 @@ R6. **Poly only as long as needed.** In finger rows (gate vertical) each segment
     gate line: it runs along the full L next to the outer island, and that is wanted, also for long L (owner, 9 Dec,
     on `nmisc_d2s_pad` with L 50 um: "long gate contact strips are good in this case").
 
-R7. **Dummies.** End dummies are narrow islands (1 um, same L, the line's gate), D = S = the bulk net, both terminals
-    tied by ONE Metal1 plate over the island (no bus on the drain side for them). Dummies inside a pattern keep the
-    full width (symmetry partners, A4 G2). Never add dummies that are on no sheet (DFLD).
+R7. **Dummies: one at each end, the one with matching width.** One end dummy per line end (owner: "one dummy at each
+    side is quite enough"), same L, the line's gate, D = S = the bulk net, both terminals tied by ONE Metal1 plate over
+    the island (no bus on the drain side for them). Width: the neighbouring transistor's for narrow units (<= 1.5 um:
+    "the one with matching width", "narrow the dummy transistors to the vref transistor width"), 1 um for wide units.
+    No dummies in the middle of an array: choose a pattern that fills the grid (owner: "what's the point of the dummies
+    in the middle of the array?"). The one exception: a full-size dummy that completes a grid for a single odd device
+    (the sinks' diode BN) sits next to it in the middle, for an approximate common centroid. Never add dummies that are
+    on no sheet (DFLD); a sheet dummy that the layout does not need is removed from the sheet.
 
 R8. **Ties.** One contact row (single-row guard ring, 0.38 um); a channel that carries only the bulk net between two
     lines becomes a P+ tap strip that the sources reach directly (LU.3 distance and the LU.7 tap-area guideline
@@ -95,7 +124,8 @@ R10. **A pin is a label on the bus where the net already is.** No Metal2 pin lin
      the Metal2 line inside the ring that joins abutted gate heads stays; only its continuation over the ring to a cell
      edge, there just to offer a pin, goes. Owner, after it had been replaced by poly: "no, the vertical metal2
      connection within the guard ring between two horizontal abutted gates is okay. DO NOT REPLACE WITH ONLY POLY."
-     (`pmos_gf180mcuD.md`, pitfall 5.)
+     (`pmos_gf180mcuD.md`, pitfall 5.) The l2 stage is free to move pins anywhere, also into the primitive where it can
+     route there (owner, 9 Dec).
 
 R11. **Symmetry about a shared bias line.** Two devices that share a gate (a cascode pair on `vbpc`, `vpc_bg`) put
      that gate line in the vertical middle of the cell, and the two devices are mirror images under a flip about it.
@@ -132,8 +162,11 @@ R14. **Only what matches goes together, and no gap without a job.** Degenerated 
 
 - `scripts/primitives/nmos/line_array.py` (`LineArray`): gate lines. Per line: `gate`, `l`, `islands`
   (`dev`, `w`, `s`, `d`), optional `local` (series nodes, R5), `lying`. `line_opts`: `share`, `tb`, `gap`,
-  `ring_gap`, `orient`, `rotate` (90: cell turned, gate lines vertical), `nv_max` (4), `dummy_strap`, `taps`,
-  `min_ext`, `open_margin`; spec `ring` (any side may be open).
+  `ring_gap`, `orient`, `rotate` (90: cell turned, gate lines vertical), `nv_max` (none: full contact line),
+  `runs` (same-net neighbours on one contact line), `gate_vias` (3), `trim` (buses only between their landings),
+  `bus_order` (shared buses ordered for the least crossing), `split` (crossing stubs share the overlap),
+  `dummy_strap` (default on), `taps`, `tap_rows`, `min_ext`, `open_margin`; spec `ring` (any side may be open),
+  `ring_w` (0.84 = two contact rows where LU.7 needs it).
 - `scripts/primitives/nmos/mos_array.py` (`MosArray`): finger rows (gate vertical) for the few cells still drawn
   that way; per-segment gate heads (R6).
 - `scripts/primitives/nmos/nmos_arrays.py`: one spec function per cell (`*_line`), `RELAYOUT` / `REWORK` tables.
