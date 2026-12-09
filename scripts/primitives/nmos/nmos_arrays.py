@@ -1198,3 +1198,7 @@ PRIMITIVES.update(REWORK2)
 # bg_nsmall_slot: MS2 (10 / 1), SKS (1 / 1), MS3 (0.5 / 2) are three single transistors of different size: retired,
 # the l2 stage places them (owner, 9 Dec). nsw_rb_slot stays as a staging cell: l2 breaks it up (owner, 9 Dec).
 PRIMITIVES.pop("bg_nsmall_slot", None)
+# nsink_s2d_el, nsink_s2d_narrow: retired (owner, 9 Dec). Their row counts came from the 35 / 37 um strips of the old
+# wide input pad build, which is gone; the current input design uses only nsink_s2d_pad (l2-input-pad).
+PRIMITIVES.pop("nsink_s2d_el", None)
+PRIMITIVES.pop("nsink_s2d_narrow", None)

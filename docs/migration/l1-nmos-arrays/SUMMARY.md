@@ -43,7 +43,8 @@ Answers to the owner's questions:
   **Correction (l2-input-pad, 9 Dec, later):** the 35 / 37 um strips belonged to the old wide-pad build and are gone.
   The current input design (75 um strip `s2d_slot`) uses only `nsink_s2d_pad`; `_el` and `_narrow` have no width
   limit any more and are not instantiated. The south row there leaves about 38 um of height for the sink. So the row
-  counts of `_el` / `_narrow` have no reason left: retire them, or redraw them as 4 rows if a use comes back.
+  counts of `_el` / `_narrow` have no reason left. **Owner: "retire nsink_s2d_el and nsink_s2d_narrow"** (done,
+  `macros/nmos_primitives/RETIRED.md`).
 
 ## Rework after the owner's corrections of 9 Dec
 
