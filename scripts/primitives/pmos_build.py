@@ -23,6 +23,7 @@ sys.path.insert(0, HERE)
 import l1_checks  # noqa: E402
 from multivia import add_vias  # noqa: E402
 import pmos_arrays  # noqa: E402
+import pmos_dda  # noqa: E402
 import pmos_slot  # noqa: E402
 import render  # noqa: E402
 
@@ -31,6 +32,10 @@ OUT = os.path.join(ROOT, "macros", "l1_pmos_primitives")
 
 # name: (generator, kwargs, negative-test label pair)
 PRIMITIVES = {
+    # RETIRED (owner review, 2026-12-09: "the stacks combining input transistors and cascoded sources must be broken
+    # up into separate primitives", "the large gap makes absolutely no sense"): the unit arrays / stacks below
+    # (pmos_unit_array6 / 4 / 4_g53, d2s_units4, pmos_unit_stack6 / 4 / 2) are replaced by pmos_dda_pairs<N> (input
+    # pairs) + pmos_dda_tails<N> (tail sources), further down; kept buildable until the l2 sessions have moved.
     # unit arrays with the resistor channel inside; tails L 4 in both pads (coordinator, 2026-12-01 17:12); no outer
     # substrate ring (the pad's guard structures and the integration's shared rings take its place)
     "pmos_unit_array6": (pmos_arrays.unit_array, dict(n_units=6, l_tail=4.0, sub_ring=False,
@@ -53,6 +58,19 @@ PRIMITIVES = {
     "pmos_unit_stack6": (pmos_arrays.unit_stack, dict(n_units=6, cell_name="pmos_unit_stack6"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack4": (pmos_arrays.unit_stack, dict(n_units=4, cell_name="pmos_unit_stack4"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack2": (pmos_arrays.unit_stack, dict(n_units=2, cell_name="pmos_unit_stack2"), ("u1_x", "u1_y")),
+    # owner review 2026-12-09: the DDA units split into input pairs and tail sources (pmos_dda.py). Pairs: one tub
+    # per device (W 20 L 1, 2 x 10 um, own n-well, ring = source), 2 rows; per unit pair (u, v) a 2 x 2 quad with each
+    # unit's a and b on a diagonal (nearest neighbours, per-unit common centroid). Tails: W 20 L 4 (4 x 5 um), one
+    # n-well, 8-finger column stacks in the same quad pattern, gate lines into a west poly spine (Metal1 contact
+    # strip), drains on Metal2 spines (4 vias per drain strip). Input pad 6 units (or 4 + 2), output pad 4 units.
+    "pmos_dda_pairs6": (pmos_dda.dda_pairs, dict(n_units=6, cell_name="pmos_dda_pairs6"), ("u0_gp", "u0_gn")),
+    "pmos_dda_pairs4": (pmos_dda.dda_pairs, dict(n_units=4, cell_name="pmos_dda_pairs4"), ("u0_gp", "u0_gn")),
+    "pmos_dda_pairs2": (pmos_dda.dda_pairs, dict(n_units=2, cell_name="pmos_dda_pairs2"), ("u0_gp", "u0_gn")),
+    "pmos_dda_tails6": (pmos_dda.dda_tails, dict(n_units=6, ring_rows=2, cell_name="pmos_dda_tails6"),
+                        ("u0_sa", "vbp")),
+    "pmos_dda_tails4": (pmos_dda.dda_tails, dict(n_units=4, ring_rows=2, cell_name="pmos_dda_tails4"),
+                        ("u0_sa", "vbp")),
+    "pmos_dda_tails2": (pmos_dda.dda_tails, dict(n_units=2, cell_name="pmos_dda_tails2"), ("u0_sa", "vbp")),
     # RETIRED by the repartition (2026-12-03, owner: "split with the two arrays abutted"): replaced by
     # pmos_oa_core_mirror + pmos_dist_oa_mirror; kept buildable until l2-slot's blocks are accepted.
     # slot: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
