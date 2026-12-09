@@ -6,54 +6,66 @@
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
+   "x": 2.15,
    "y": 4.91,
-   "width": 0.38
+   "width": 0.38,
+   "x0": 1.95,
+   "x1": 41.93
   },
   {
    "net": "vdd",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 43.74,
+   "x": 41.73,
    "y": 4.91,
-   "width": 0.38
+   "width": 0.38,
+   "x0": 1.95,
+   "x1": 41.93
   },
   {
    "net": "vbnc",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
+   "x": 1.37,
    "y": 5.57,
-   "width": 0.38
+   "width": 0.38,
+   "x0": 1.17,
+   "x1": 42.71
   },
   {
    "net": "vbnc",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 43.74,
+   "x": 42.51,
    "y": 5.57,
-   "width": 0.38
+   "width": 0.38,
+   "x0": 1.17,
+   "x1": 42.71
   },
   {
    "net": "vref",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
+   "x": 2.15,
    "y": 1.27,
-   "width": 0.38
+   "width": 0.38,
+   "x0": 1.95,
+   "x1": 41.93
   },
   {
    "net": "vref",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 43.74,
+   "x": 41.73,
    "y": 1.27,
-   "width": 0.38
+   "width": 0.38,
+   "x0": 1.95,
+   "x1": 41.93
   },
   {
    "net": "vss",
@@ -123,14 +135,18 @@
    "length": 41.52
   }
  ],
+ "gate_vias": [
+  3,
+  3
+ ],
  "vias_per_stub": [
   [
    "vdd",
-   4
+   77
   ],
   [
    "vref",
-   4
+   77
   ]
  ],
  "stubs_reduced": [],
@@ -156,7 +172,7 @@
   "E": true,
   "W": true
  },
- "dummy_straps": false,
+ "dummy_straps": true,
  "tap_strips": [],
  "shared_gaps": {},
  "abutment": [

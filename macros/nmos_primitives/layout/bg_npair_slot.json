@@ -6,72 +6,88 @@
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
+   "x": 1.57,
    "y": 14.79,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 1.37,
+   "x1": 26.91
   },
   {
    "net": "g",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 28.14,
+   "x": 26.71,
    "y": 14.79,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 1.37,
+   "x1": 26.91
   },
   {
    "net": "vpc",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
+   "x": 9.15,
    "y": 15.69,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 8.95,
+   "x1": 19.33
   },
   {
    "net": "vpc",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 28.14,
+   "x": 19.13,
    "y": 15.69,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 8.95,
+   "x1": 19.33
   },
   {
    "net": "ea",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
+   "x": 3.75,
    "y": 2.53,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 3.55,
+   "x1": 24.73
   },
   {
    "net": "ea",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 28.14,
+   "x": 24.53,
    "y": 2.53,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 3.55,
+   "x1": 24.73
   },
   {
    "net": "eb",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
+   "x": 9.15,
    "y": 1.63,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 8.95,
+   "x1": 19.33
   },
   {
    "net": "eb",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 28.14,
+   "x": 19.13,
    "y": 1.63,
-   "width": 0.5
+   "width": 0.5,
+   "x0": 8.95,
+   "x1": 19.33
   },
   {
    "net": "vss",
@@ -197,22 +213,26 @@
    "length": 25.52
   }
  ],
+ "gate_vias": [
+  3,
+  3
+ ],
  "vias_per_stub": [
   [
    "ea",
-   4
+   9
   ],
   [
    "eb",
-   4
+   20
   ],
   [
    "g",
-   4
+   9
   ],
   [
    "vpc",
-   4
+   20
   ]
  ],
  "stubs_reduced": [],
@@ -238,7 +258,7 @@
   "E": true,
   "W": true
  },
- "dummy_straps": false,
+ "dummy_straps": true,
  "tap_strips": [],
  "shared_gaps": {},
  "abutment": [

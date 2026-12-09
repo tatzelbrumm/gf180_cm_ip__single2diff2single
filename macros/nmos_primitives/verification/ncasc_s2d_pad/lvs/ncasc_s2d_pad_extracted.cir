@@ -1,9 +1,9 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 03:51
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 21:34
 
 .SUBCKT ncasc_s2d_pad vbnc vcmfb vdd voutn voutp vss x xc y yc
-M$1 vss vbnc vss vss nfet_06v0 L=2U W=4U AS=1.92P AD=1.92P PS=11.84U PD=11.84U
-M$2 yc vbnc vdd vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
-M$3 voutn vbnc y vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
-M$4 voutp vbnc x vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
-M$8 xc vbnc vcmfb vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
+M$1 yc vbnc vdd vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
+M$2 vss vbnc vss vss nfet_06v0 L=2U W=4U AS=1.92P AD=1.92P PS=11.84U PD=11.84U
+M$4 voutn vbnc y vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
+M$5 voutp vbnc x vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
+M$7 xc vbnc vcmfb vss nfet_06v0 L=2U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
 .ENDS ncasc_s2d_pad

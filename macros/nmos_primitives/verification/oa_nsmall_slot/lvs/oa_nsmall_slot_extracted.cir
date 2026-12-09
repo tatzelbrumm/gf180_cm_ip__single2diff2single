@@ -1,8 +1,6 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 04:01
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 21:32
 
-.SUBCKT oa_nsmall_slot d10 en_b ks vbr vpc vss
+.SUBCKT oa_nsmall_slot d10 ks vbr vpc vss
 M$1 ks vbr vss vss nfet_06v0 L=1U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
 M$2 vpc vbr d10 vss nfet_06v0 L=1U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
-M$3 ks en_b vss vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
-M$4 vpc ks vss vss nfet_06v0 L=2U W=0.5U AS=0.24P AD=0.24P PS=1.96U PD=1.96U
 .ENDS oa_nsmall_slot

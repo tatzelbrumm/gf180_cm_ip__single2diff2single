@@ -1,6 +1,6 @@
 * reference netlist of nsink_d2s_pad for Magic + netgen LVS (gf180prim)
-.subckt nsink_d2s_pad y x vbn vss
-XM0 vss vbn vss vss nfet_06v0 L=6u W=15u nf=8 m=1
+.subckt nsink_d2s_pad x y vbn vss
+XM0 vss vbn vss vss nfet_06v0 L=6u W=4u nf=4 m=1
 XM1 vss vbn x vss nfet_06v0 L=6u W=36u nf=8 m=1
 XM2 vss vbn y vss nfet_06v0 L=6u W=36u nf=8 m=1
 .ends

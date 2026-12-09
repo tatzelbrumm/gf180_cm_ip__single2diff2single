@@ -1,10 +1,10 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 04:02
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 21:33
 
 .SUBCKT nsink_s2d_narrow vbn vss x xc y yc
 M$1 vss vbn vss vss nfet_06v0 L=6U W=18U AS=8.64P AD=8.64P PS=48.48U PD=48.48U
-M$2 x vbn vss vss nfet_06v0 L=6U W=30U AS=14.4P AD=14.4P PS=64.8U PD=64.8U
+M$2 vbn vbn vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U PD=12.96U
+M$5 x vbn vss vss nfet_06v0 L=6U W=30U AS=14.4P AD=14.4P PS=64.8U PD=64.8U
 M$6 vss vbn y vss nfet_06v0 L=6U W=30U AS=14.4P AD=14.4P PS=64.8U PD=64.8U
-M$10 vss vbn yc vss nfet_06v0 L=6U W=18U AS=8.64P AD=8.64P PS=38.88U PD=38.88U
-M$12 vss vbn vbn vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U PD=12.96U
-M$17 xc vbn vss vss nfet_06v0 L=6U W=18U AS=8.64P AD=8.64P PS=38.88U PD=38.88U
+M$9 yc vbn vss vss nfet_06v0 L=6U W=18U AS=8.64P AD=8.64P PS=38.88U PD=38.88U
+M$19 xc vbn vss vss nfet_06v0 L=6U W=18U AS=8.64P AD=8.64P PS=38.88U PD=38.88U
 .ENDS nsink_s2d_narrow

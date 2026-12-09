@@ -30,8 +30,8 @@ Circuit 1: nmirror_tree_s2d_pad            |Circuit 2: nmirror_tree_s2d_pad
 -------------------------------------------|-------------------------------------------
 vbp                                        |vbp                                        
 vbpc                                       |vbpc                                       
-vss                                        |vss                                        
 ni                                         |ni                                         
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nmirror_tree_s2d_pad and nmirror_tree_s2d_pad are equivalent.

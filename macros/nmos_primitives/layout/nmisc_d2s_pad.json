@@ -7,8 +7,10 @@
    "side": "S",
    "row": 0,
    "x": 1.27,
-   "y": 0.14,
-   "width": 0.38
+   "y": 1.37,
+   "width": 0.38,
+   "y0": 1.17,
+   "y1": 4.07
   },
   {
    "net": "en_3v3",
@@ -16,8 +18,10 @@
    "side": "N",
    "row": 0,
    "x": 1.27,
-   "y": 5.1,
-   "width": 0.38
+   "y": 3.87,
+   "width": 0.38,
+   "y0": 1.17,
+   "y1": 4.07
   },
   {
    "net": "vss",
@@ -95,6 +99,10 @@
    "length": 2.88
   }
  ],
+ "gate_vias": [
+  1,
+  1
+ ],
  "vias_per_stub": [
   [
    "en_3v3",
@@ -124,7 +132,7 @@
   "E": true,
   "W": true
  },
- "dummy_straps": false,
+ "dummy_straps": true,
  "tap_strips": [],
  "shared_gaps": {},
  "abutment": [

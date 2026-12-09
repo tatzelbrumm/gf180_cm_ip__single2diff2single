@@ -4,6 +4,23 @@ Rule 7 of `docs/launch/L2_REJOIN_STRETTO_TASK.md`: a finger split, a series devi
 by the layout is listed here, and goes into the block's xschem sheet. Total W and L of every device are those of the
 sheets unless a row says otherwise.
 
+## Second review of 9 Dec (dummies, placement, break-ups)
+
+| Cell | Device / sheet | Change | Sheet action |
+| --- | --- | --- | --- |
+| `nmirror_tree_pad` | BN (`vbn` diode, 6 / 6, `bias_tree_pd`) | **out of the cell** (another gate, another bias line): the l2 stage places it as one 6 / 6 transistor, as the sheet has it | instance moves to the block sheet / layout |
+| `nmirror_tree_pad` | NI, NBP, NABP (legs of 2 x 1.5 / 6), NBPC 2 x 1.2 | 2 x 4 leg pattern on two lines, NBPC at the array ends inside the dummies; dummies 1.2 + 1.5 per line (were 6 x 1.0 + 2 x 1.5) | m = finger count (unchanged) |
+| `nmirror_tree_slot` | BN (was 2 legs = 4 x 1.5 / 6 on its own line) | **out of the cell**, one 6 / 6 transistor as the sheet (nf 1; narrow fingers had raised I_Q, l2-output-pad BACKANNOTATION item 10) | as above |
+| `nmirror_tree_slot`, `nmirror_tree_s2d_pad` | NBPC 2 x 1.2 / 6 | at both ends of the matched array, inside the dummies (was after the east dummy); dummies 2 x 1.2 | none |
+| `nmirror_tree_rb` | MDTN6 (2 / 6, D = S = `vss`) | **not drawn** (one dummy per side, MDTN7, the one with the matching width) | delete MDTN6 from `pad_ref_rb.spice` |
+| `nmirror_rb_slot` | SF (`vref`, 2 x 1.0 / 6) | at both ends of the array inside the dummies; dummies 2 x 1.0 (SF width) | none (cell back in the build; see RETIRED.md) |
+| `nsink_d2s_pad` | SX, SY (8 x 4.5 / 6 each) | two lines SX SY SY SX / SY SX SX SY in legs; no dummy leg in the middle; dummies 4 x 1.0 (were 6 x 1.0 + 2 x 4.5); ring with two contact rows (LU.7) | dummy W only |
+| `nsink_s2d_pad`, `_narrow`, `_el` | BN 6 / 6 and the one full-size dummy | together in the middle of the array (were at a row edge) | none |
+| `oa_nsmall_slot` | SKS (1 / 1, `en_b`), MS3 (0.5 / 2, `ks`) | **out of the cell** (l2 places them); MC10 and MS2 (10 / 1, `vbr`) on one gate line | instances move to the block sheet / layout |
+| `bg_nsmall_slot` | MS2 (10 / 1), SKS (1 / 1), MS3 (0.5 / 2) | cell **retired**: three single transistors of different size, the l2 stage places them | the same |
+| `nsw_rb_slot` | TDN, SPD (2), TGN | unchanged; a staging cell, the l2 stage breaks it up (owner) | when l2 places them |
+| all gate-line cells | S / D connections | via strips over the full contact line; same-net neighbours share one contact line; gate connections 2-3 vias where there is room; buses only as long as their landings | none (PEX) |
+
 ## Rework, owner corrections of 9 Dec (gate lines, multi-via stubs, devices out of the arrays)
 
 Finger W and L of every matched device are unchanged. In a gate line every finger is its own COMP island with its own

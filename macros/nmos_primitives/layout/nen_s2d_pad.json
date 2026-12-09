@@ -7,17 +7,10 @@
    "side": "S",
    "row": 0,
    "x": 1.91,
-   "y": 0.14,
-   "width": 0.38
-  },
-  {
-   "net": "en_3v3",
-   "layer": "Metal2",
-   "side": "N",
-   "row": 0,
-   "x": 1.91,
-   "y": 4.54,
-   "width": 0.38
+   "y": 1.66,
+   "width": 0.38,
+   "y0": 1.17,
+   "y1": 2.15
   },
   {
    "net": "vss",
@@ -25,17 +18,10 @@
    "side": "S",
    "row": 0,
    "x": 1.25,
-   "y": 0.14,
-   "width": 0.38
-  },
-  {
-   "net": "vss",
-   "layer": "Metal2",
-   "side": "N",
-   "row": 0,
-   "x": 1.25,
-   "y": 4.54,
-   "width": 0.38
+   "y": 3.02,
+   "width": 0.38,
+   "y0": 2.53,
+   "y1": 3.51
   },
   {
    "net": "en_b",
@@ -43,8 +29,10 @@
    "side": "S",
    "row": 0,
    "x": 0.59,
-   "y": 0.14,
-   "width": 0.38
+   "y": 0.59,
+   "width": 0.38,
+   "y0": 0.39,
+   "y1": 4.29
   },
   {
    "net": "en_b",
@@ -52,8 +40,10 @@
    "side": "N",
    "row": 0,
    "x": 0.59,
-   "y": 4.54,
-   "width": 0.38
+   "y": 4.09,
+   "width": 0.38,
+   "y0": 0.39,
+   "y1": 4.29
   }
  ],
  "fingers": [
@@ -102,6 +92,10 @@
    "length": 3.88
   }
  ],
+ "gate_vias": [
+  3,
+  3
+ ],
  "vias_per_stub": [
   [
    "en_3v3",
@@ -135,7 +129,7 @@
   "E": false,
   "W": false
  },
- "dummy_straps": false,
+ "dummy_straps": true,
  "tap_strips": [],
  "shared_gaps": {},
  "abutment": [

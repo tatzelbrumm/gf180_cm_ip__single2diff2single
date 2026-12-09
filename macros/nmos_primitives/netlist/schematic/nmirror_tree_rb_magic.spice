@@ -2,5 +2,5 @@
 .subckt nmirror_tree_rb ni vbp vss
 XM0 ni ni vss vss nfet_06v0 L=6u W=6u nf=5 m=1
 XM1 vbp ni vss vss nfet_06v0 L=6u W=2.4u nf=2 m=1
-XM2 vss ni vss vss nfet_06v0 L=6u W=4.4u nf=4 m=1
+XM2 vss ni vss vss nfet_06v0 L=6u W=2.4u nf=2 m=1
 .ends

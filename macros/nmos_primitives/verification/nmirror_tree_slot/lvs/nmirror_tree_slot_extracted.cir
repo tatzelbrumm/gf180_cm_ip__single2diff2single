@@ -1,11 +1,9 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 03:59
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 21:30
 
-.SUBCKT nmirror_tree_slot ni vabp vbn vbp vbpc vss
-M$1 vss vbn vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
-M$2 vss vbn vbn vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
-M$7 vbpc ni vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U PD=6.72U
-M$9 vss ni vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
-M$10 vabp ni vss vss nfet_06v0 L=6U W=12U AS=5.76P AD=5.76P PS=31.68U PD=31.68U
-M$12 ni ni vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
-M$13 vbp ni vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
+.SUBCKT nmirror_tree_slot ni vabp vbp vbpc vss
+M$1 vss ni vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U PD=6.72U
+M$2 vabp ni vss vss nfet_06v0 L=6U W=12U AS=5.76P AD=5.76P PS=31.68U PD=31.68U
+M$4 ni ni vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
+M$5 vbp ni vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
+M$10 vbpc ni vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U PD=6.72U
 .ENDS nmirror_tree_slot

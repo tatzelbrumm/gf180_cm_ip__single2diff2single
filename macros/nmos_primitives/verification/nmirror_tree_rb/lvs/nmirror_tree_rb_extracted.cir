@@ -1,7 +1,7 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 03:51
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 21:36
 
 .SUBCKT nmirror_tree_rb ni vbp vss
-M$1 vss ni vss vss nfet_06v0 L=6U W=4.4U AS=2.112P AD=2.112P PS=12.64U PD=12.64U
-M$2 ni ni vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=16.8U PD=16.8U
-M$4 vbp ni vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U PD=6.72U
+M$1 ni ni vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=16.8U PD=16.8U
+M$2 vbp ni vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U PD=6.72U
+M$7 vss ni vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U PD=6.72U
 .ENDS nmirror_tree_rb
