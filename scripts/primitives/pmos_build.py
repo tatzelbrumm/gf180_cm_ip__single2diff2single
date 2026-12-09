@@ -25,6 +25,7 @@ from multivia import add_vias  # noqa: E402
 import pmos_arrays  # noqa: E402
 import pmos_dda  # noqa: E402
 import pmos_slot  # noqa: E402
+import pmos_rework  # noqa: E402
 import render  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -125,20 +126,30 @@ PRIMITIVES = {
                               dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_dist_bgv_cascode"), ("ivcm", "vpc_bg")),
     # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
     # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
-    "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),
-                       dict(rows=2, w=6.0, l=4.0, gate="vcmfb", shared=("W",), cell_name="pmos_s2d_loads"),
-                       ("lp", "vcmfb")),   # task R P9 (l2-input-pad, 8 Dec): W ring side shared with LC / PD
+    # owner's review (9 Dec): "rotate transistors by 90 degrees, poly by abutment", no vertical vcmfb / dd / lp / ln
+    # Metal2 wires, narrow end dummies, no duplicate horizontal Metal1, >= 2 vias: two gate lines (pmos_rework); the
+    # task R P9 shared W side (8 Dec, not used by l2-input-pad) is dropped
+    "pmos_s2d_loads": (pmos_rework.s2d_loads, dict(cell_name="pmos_s2d_loads"), ("lp", "vcmfb")),
     # input pad: cascodes LPC, DC, LNC, W 10 L 2, gate vbpc (DC drain = vcmfb, the loads' gate)
     "pmos_s2d_load_cascodes": (functools.partial(pmos_slot.device_row, [
         ("LPC", 10.0, 1, "lp", "voutp"), ("DC", 10.0, 1, "dd", "vcmfb"), ("LNC", 10.0, 1, "ln", "voutn")]),
         dict(gate="vbpc", l=2.0, shared=("E",), cell_name="pmos_s2d_load_cascodes"), ("voutp", "vbpc")),  # P9: E shared
+    # owner's review (9 Dec): "rotate transistors for gate abutment", >= 2 vias: one gate line (pmos_rework); the
+    # task R P9 shared E side is dropped (replaces the entry above)
+    "pmos_s2d_load_cascodes": (pmos_rework.s2d_load_cascodes, dict(cell_name="pmos_s2d_load_cascodes"),
+                               ("voutp", "vbpc")),
     # output pad (g2-output-pad DEVICES.md): loads PL, PR, W 24 L 4 as 4 fingers of 6 um, gate l2, cross-coupled quad
     "pmos_d2s_loads": (functools.partial(pmos_slot.mirror_array, [("PL", "pl", 4), ("PR", "pr", 4)]),
                        dict(rows=2, w=6.0, l=4.0, gate="l2", cell_name="pmos_d2s_loads"), ("pl", "l2")),
+    # owner's review (9 Dec): "rotate transistors by 90 degrees, poly by abutment", >= 2 vias (replaces the entry above)
+    "pmos_d2s_loads": (pmos_rework.d2s_loads, dict(cell_name="pmos_d2s_loads"), ("pl", "l2")),
     # output pad: cascodes PCL (drain l2, low-voltage cascode diode of the loads), PCR (drain a), W 30 L 3, 2 x 15 um
     "pmos_d2s_load_cascodes": (functools.partial(pmos_slot.device_row, [
         ("PCL", 15.0, 2, "pl", "l2"), ("PCR", 15.0, 2, "pr", "a")]),
         dict(gate="vbpc", l=3.0, cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
+    # owner's review (9 Dec): "rotate transistors by 90 degrees, vbpc in vertical center, cascodes mirror symmetric
+    # w.r.t. vertical center line", >= 2 vias (replaces the entry above)
+    "pmos_d2s_load_cascodes": (pmos_rework.d2s_load_cascodes, dict(cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
     # task R P5 (owner, 8 Dec): column gap 1.0 um instead of 1.94 (fingers unchanged)
     # bias trees of the pads: BP (diode), PBN, PBNC on vbp, drawn as tails (match group T of the pad tables:
     # same 5 um horizontal fingers and orientation as the unit tails); PBNC W 8 = 4 fingers of 2 um
@@ -195,6 +206,9 @@ PRIMITIVES = {
     "pmos_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
         ("PBC", 6.0, "cb", "vpg_bg"), ("PAC", 6.0, "ca", "g")]),
         dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
+    # owner's review (9 Dec): "vpc_bg in the (vertical) middle, layouts connected to ca/g and cb/vpg_bg mirror
+    # symmetric under vertical flip", >= 2 vias: strap between the rows (pmos_rework.mid_strap_pair); replaces the above
+    "pmos_bg_cascodes": (pmos_rework.bg_cascodes, dict(cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
     # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
@@ -225,6 +239,10 @@ PRIMITIVES = {
         ("MS1A", 0.5, 50.0, "vdd", "ms1", "en_b"), ("MS1B", 0.5, 50.0, "ks", "ms1", "en_b"),
         ("MS1", 0.36, 60.0, "vdd", "ks_bg", "en_b_bg"), ("TGP", 1.0, 1.0, "iref", "ni", "en_b_rb")]),
         dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),
+    # owner's review (9 Dec): "stack horizontally long transistors vertically, gate abutment where possible", >= 2 vias,
+    # "move small transistor out of the array": MS1 / MS1B + MS1A stacked (pmos_rework.long_stack), TGP out (l2 places
+    # it); ports iref, ni, en_b_rb dropped. Replaces the entry above.
+    "pmos_slot_misc": (pmos_rework.slot_misc, dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
