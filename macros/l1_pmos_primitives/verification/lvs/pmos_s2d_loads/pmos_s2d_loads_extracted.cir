@@ -1,8 +1,11 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:40
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 16:29
 
 .SUBCKT pmos_s2d_loads dd ln lp vcmfb vdd
-M$1 vdd vdd vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$2 ln vcmfb vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U PD=26.08U
-M$4 dd vcmfb vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U PD=26.08U
-M$6 lp vcmfb vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U PD=26.08U
+M$1 vdd vcmfb lp vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
++ PD=51.52U
+M$2 vdd vcmfb ln vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
++ PD=51.52U
+M$5 dd vcmfb vdd vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
++ PD=51.52U
+M$7 vdd vcmfb vdd vdd pfet_06v0 L=4U W=4U AS=1.76P AD=1.76P PS=11.52U PD=11.52U
 .ENDS pmos_s2d_loads

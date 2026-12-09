@@ -17,26 +17,21 @@ Device classes pfet_06v0 and pfet_06v0 are equivalent.
 Subcircuit summary:
 Circuit 1: pmos_slot_misc                  |Circuit 2: pmos_slot_misc                  
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (4)                              |pfet_06v0 (4)                              
-Number of devices: 4                       |Number of devices: 4                       
-Number of nets: 9                          |Number of nets: 9                          
+pfet_06v0 (3)                              |pfet_06v0 (3)                              
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 6                          |Number of nets: 6                          
 ---------------------------------------------------------------------------------------
-Resolving symmetries by property value.
-Resolving symmetries by pin name.
 Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: pmos_slot_misc                  |Circuit 2: pmos_slot_misc                  
 -------------------------------------------|-------------------------------------------
-ms1                                        |ms1                                        
-en_b                                       |en_b                                       
-vdd                                        |vdd                                        
-ks                                         |ks                                         
 ks_bg                                      |ks_bg                                      
 en_b_bg                                    |en_b_bg                                    
-en_b_rb                                    |en_b_rb                                    
-iref                                       |iref                                       
-ni                                         |ni                                         
+ks                                         |ks                                         
+vdd                                        |vdd                                        
+ms1                                        |ms1                                        
+en_b                                       |en_b                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_slot_misc and pmos_slot_misc are equivalent.

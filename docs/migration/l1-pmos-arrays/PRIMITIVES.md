@@ -94,40 +94,46 @@ start-up).
 
 | Cell | Use | Size um | Section |
 | --- | --- | --- | --- |
-| `pmos_unit_array6` | input pad, 6 units with resistor channel | 50.30 x 117.28 | 1 |
-| `pmos_unit_array4` | output pad, 4 units with resistor channel | 36.42 x 117.28 | 1 |
-| `pmos_unit_array4_g53` | input pad (`l2-input-pad`'s integration form, 53 um channel for `deg_r4_ab`), tail rings with two contact rows | 37.42 x 125.78 | 1 |
-| `pmos_unit_stack6` | 6 units, compact (no channel) | 50.30 x 68.58 | 1b |
-| `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
-| `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
-| `pmos_oa_mirror` | **retired** by the repartition (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`); slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
+| `pmos_unit_array6` | **retired** (`layout/retired/`): input pad, 6 units with resistor channel | 50.30 x 117.28 | 1 |
+| `pmos_unit_array4` | **retired** (`layout/retired/`): output pad, 4 units with resistor channel | 36.42 x 117.28 | 1 |
+| `pmos_unit_array4_g53` | **retired** (`layout/retired/`): input pad (`l2-input-pad`'s integration form, 53 um channel for `deg_r4_ab`), tail rings with two contact rows | 37.42 x 125.78 | 1 |
+| `pmos_unit_stack6` | **retired** (`layout/retired/`): 6 units, compact (no channel) | 50.30 x 68.58 | 1b |
+| `pmos_unit_stack4` | **retired** (`layout/retired/`): 4 units, compact | 36.42 x 68.58 | 1b |
+| `pmos_unit_stack2` | **retired** (`layout/retired/`): 2 units, compact | 22.54 x 68.58 | 1b |
+| `pmos_dda_pairs6` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 6 units | 41.64 x 28.52 | review, `REWORK_DDA.md` |
+| `pmos_dda_tails6` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 6 units | 40.12 x 42.58 | review, `REWORK_DDA.md` |
+| `pmos_dda_pairs4` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 4 units | 27.76 x 28.52 | review, `REWORK_DDA.md` |
+| `pmos_dda_tails4` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 4 units | 29.32 x 42.58 | review, `REWORK_DDA.md` |
+| `pmos_dda_pairs2` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 2 units | 13.88 x 28.52 | review, `REWORK_DDA.md` |
+| `pmos_dda_tails2` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 2 units | 17.52 x 41.58 | review, `REWORK_DDA.md` |
+| `pmos_oa_mirror` | **retired** (`layout/retired/`): slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
 | `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates; two-row ring; E side open, task R P1) | 23.55 x 25.46 | 9, 10 |
 | `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; two-row ring; W side open, continues `pmos_oa_core_mirror`'s gate line, task R P1; E side shared with `pmos_oa_cascodes`, P9) | 89.16 x 25.46 | 9, 10 |
-| `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot; pins N / S, W and E sides shared, P9) | 9.62 x 20.20 | 3, 9, 10 |
+| `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot; pins N / S, W and E sides shared, P9) | 9.62 x 20.2 | 3, 9, 10 |
 | `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates; two-row ring; E side shared, placed R180, P9) | 41.12 x 26.08 | 9, 10 |
-| `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers; pins N / S, W and E sides shared without contacts, P9) | 5.06 x 26.20 | 9, 10 |
-| `pmos_dist_bgv_cascode` | **retired** (coordinator: PBCV is `l2-slot`'s single transistor `l2s_p_w12l1nf2`); `bias_dist_pd`: PBCV | 6.94 x 11.30 | 9 |
-| `pmos_s2d_loads` | input pad: LP, D, LN | 44.02 x 24.12 | 4 |
-| `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC | 15.38 x 15.62 | 4 |
-| `pmos_d2s_loads` | output pad: PL, PR | 34.28 x 22.88 | 4 |
-| `pmos_d2s_load_cascodes` | output pad: PCL, PCR | 20.34 x 20.62 | 4 |
+| `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers; pins N / S, W and E sides shared without contacts, P9) | 5.06 x 26.2 | 9, 10 |
+| `pmos_dist_bgv_cascode` | **retired** (`layout/retired/`): `bias_dist_pd`: PBCV | 6.94 x 11.30 | 9 |
+| `pmos_s2d_loads` | input pad: LP, D, LN; two gate lines (owner's review 9 Dec) | 45.12 x 15.5 | 4, review |
+| `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC; one gate line (9 Dec) | 39.12 x 9.98 | 4, review |
+| `pmos_d2s_loads` | output pad: PL, PR; two gate lines (9 Dec) | 32.4 x 14.84 | 4, review |
+| `pmos_d2s_load_cascodes` | output pad: PCL, PCR; vbpc in the vertical centre, halves mirrored (9 Dec) | 39.18 x 13.1 | 4, review |
 | `pmos_s2d_bias_tails` | input pad: BP, PBN, PBNC (gap 1.0, task R P5) | 22.72 x 22.52 | 5, 10 |
 | `pmos_d2s_bias_tails` | output pad: BP, PBN, PBNC (gap 1.0, task R P5) | 22.72 x 22.52 | 5, 10 |
 | `d2s_ptails2` | output pad (`l2-output-pad`'s call, built here): PABN, PCN2 (gap 1.0, task R P5) | 21.72 x 22.52 | 10 |
-| `d2s_units4` | output pad (`l2-output-pad`'s call, built here): 4 units, r_gap 54, tail rings two rows on the left / right sides (task R P8b) | 37.42 x 124.78 | 10 |
-| `pmos_rb_tails` | **retired** by the repartition (-> `pmos_tree_mirror` + `pmos_vcm_tail`); slot replica: BP, BT, PBNC (v3) | 23.48 x 22.52 | 5 |
+| `d2s_units4` | **retired** (`layout/retired/`): output pad (`l2-output-pad`'s call, built here): 4 units, r_gap 54, tail rings two rows on the left / right sides (task R P8b) | 37.42 x 124.78 | 10 |
+| `pmos_rb_tails` | **retired** (`layout/retired/`): slot replica: BP, BT, PBNC (v3) | 23.48 x 22.52 | 5 |
 | `pmos_tree_mirror` | `bias_tree_rb`: BP, PBNC, dummy MDPBN (E side open, task R P2) | 11.96 x 22.52 | 9, 10 |
 | `pmos_vcm_tail` | `vcm_rb`: BT, dummies MDT0, MDT1 (W side open, continues `pmos_tree_mirror`'s gate line, task R P2) | 14.96 x 22.52 | 9, 10 |
 | `pmos_rb_tubs` | `vcm_rb`: BA, BB in one n-well on `bt`, fingers A B B A (task R P7) | 9.98 x 14.74 | 6, 10 |
 | `pmos_bg_mirror` | `s16_bg` (`bg_core_pd`): PA, PB (rotated, abutted gates) | 24.96 x 23.84 | 7, 9 |
-| `pmos_bg_cascodes` | `s16_bg` (`bg_core_pd`): PBC, PAC (gate `vpc_bg`, common gate fingers) | 6.94 x 18.20 | 7, 9 |
+| `pmos_bg_cascodes` | `s16_bg` (`bg_core_pd`): PBC, PAC (gate `vpc_bg`, common gate fingers); vpc_bg strap in the middle, halves mirrored (9 Dec) | 6.94 x 17.42 | 7, 9, review |
 | `l2s_su_bg` | `bg_core_pd`: start-up MS1A, MS1B (W 0.36 L 30 each) under one 30 um gate; `l2-slot`'s cell, relaid here | 34.42 x 6.92 | 9 |
-| `pmos_bg_leg_cascodes` | **retired** by the repartition (-> `pmos_dist_bg_cascodes`); files of `ff6264e` kept | 16.94 x 11.62 | 7 |
-| `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC | 17.38 x 8.60 | 8 |
-| `pmos_d2s_switches` | output pad: XIEP, XSA, XSABP, XBPC | 17.56 x 8.22 | 8 |
+| `pmos_bg_leg_cascodes` | **retired** (`layout/retired/`): files of `ff6264e` kept | 16.94 x 11.62 | 7 |
+| `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC; **to be broken up by the l2 agents** (owner, 9 Dec): a staging cell, not a primitive | 16.19 x 9.0 | 8 |
+| `pmos_d2s_switches` | output pad: XIEP, XSA, XSABP, XBPC; **to be broken up by the l2 agents** (owner, 9 Dec): a staging cell, not a primitive | 17.56 x 8.22 | 8 |
 | `pmos_d2s_classab_tubs` | output pad class-AB: FPL, ABP, RP2 (own n-wells) | 16.26 x 12.26 | 6 |
-| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU | 24.70 x 9.32 | 8 |
-| `pmos_slot_misc` | slot: start-up MS1A, MS1B, MS1 (L 50 / 60), TGP | 172.46 x 7.22 | 8 |
+| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU; **to be broken up by the l2 agents** (owner, 9 Dec): a staging cell, not a primitive | 24.7 x 9.32 | 8 |
+| `pmos_slot_misc` | slot: start-up MS1A, MS1B, MS1 (L 50 / 60), TGP; long devices stacked, TGP out (9 Dec) | 65.58 x 7.16 | 8, review |
 
 All slot cells are below 33 um high (strip under `papst_text`).
 
