@@ -157,3 +157,22 @@ connection of the resistor arrays (`deg_r4_ab` 16, `bg_res` 78, `rtie_pair` 4); 
 (39.8 um) and `pnp8` (22.3 um). `multivia.py` on scratch copies: DRC / LVS clean, grows `bg_res` 12 / 78, `deg_r4_ab`
 10 / 16, `rtie_pair` 4 / 4. Proposed a generator fix (two vias along each track) and R10 labels to the coordinator;
 no cell changed, waiting for the word.
+
+**~19:00-20:40 UTC, owner review (direct from the owner, 9 Dec).** Requests: `deg_r4_ab` / `deg_r6_ab` without the long
+Metal2 lines taking b to the bottom (b at the top like a, l2 routes); one dummy per end on every resistor array; `pnp8`:
+share the p+ outer guard rings if legal; more than one via where space allows. Mid-turn question from the owner: "move
+the BJTs on top of each other? maybe overlapping guard rings? does this hurt DRC?"
+- `pnp8` shared rings (pitch 7.54, 23.76 um square): Magic DRC 0, netgen match, KLayout LVS shorts `ea|e2|vss` with one
+  merged DRC_BJT (collector terminal = extents of p+ in DRC_BJT). DRC_BJT per device cut on the shared segment (0.02 um
+  gap) with contacts drawn once: KLayout LVS match, but KLayout DRC BJT.2 x9 (DRC_BJT must cover all PCOM in psub it
+  touches, `drc_bjt.rb:41`) and DF.3c_LV x28 (0.32 COMP space inside DRC_BJT, broken at the cut). Verdict: not legal
+  under the KLayout deck; kept as opt-in `--share`.
+- Instead: separate rings 0.34 um apart (DF.3c_LV 0.32; PDK DRC_BJT 0.16 beyond COMP -> markers 0.02 apart, BJT.3 0.18),
+  p+ filled across the gaps (PP.2), pitch 8.30 (was 8.68): all checks pass, 26.04 -> 25.28 um square.
+- Via pairs in `rstripes`: first version with 0.38 um tall pads gave M2.2a x10 / M1.2a x4 on `deg_r6` (0.26 to the
+  next track, 0.21 notch over the heads); pads cut to the 0.30 um track width, clean.
+- Eleven cells regenerated (`deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3 deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm`):
+  Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean beyond die rules, shared flow pass, negative tests pass
+  (resistors: netgen "match uniquely" + "Property errors were found" = fail, KLayout "Netlists don't match").
+  Areas -3 to -13 % (rser_pair / rtie_pair unchanged size, via pairs only). Pushed `3843234e` on `claude/l1-passives`
+  (after merging `migration` at `7e6b9e7b`); STEP1_REPORT.md section 6 has sizes and pins.
