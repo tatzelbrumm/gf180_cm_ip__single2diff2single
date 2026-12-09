@@ -1,98 +1,202 @@
 {
  "cell": "pmos_s2d_load_cascodes",
- "kind": "device_row",
- "devices_spec": [
+ "kind": "gate_lines",
+ "lines_spec": [
+  {
+   "gate": "vbpc",
+   "l": 2.0,
+   "orient": 1,
+   "islands": [
+    {
+     "dev": "LPC",
+     "w": 5.0,
+     "s": "lp",
+     "d": "voutp",
+     "flip": false
+    },
+    {
+     "dev": "LNC",
+     "w": 5.0,
+     "s": "ln",
+     "d": "voutn",
+     "flip": false
+    },
+    {
+     "dev": "DC",
+     "w": 5.0,
+     "s": "dd",
+     "d": "vcmfb",
+     "flip": false
+    },
+    {
+     "dev": "DC",
+     "w": 5.0,
+     "s": "dd",
+     "d": "vcmfb",
+     "flip": true
+    },
+    {
+     "dev": "LNC",
+     "w": 5.0,
+     "s": "ln",
+     "d": "voutn",
+     "flip": true
+    },
+    {
+     "dev": "LPC",
+     "w": 5.0,
+     "s": "lp",
+     "d": "voutp",
+     "flip": true
+    }
+   ]
+  }
+ ],
+ "w_dum": 1.0,
+ "gate_at": "ends",
+ "vias_per_stub": [
   [
-   "LPC",
-   10.0,
-   1,
-   "lp",
-   "voutp"
+   "gate head",
+   "vbpc",
+   4
   ],
   [
-   "DC",
-   10.0,
-   1,
-   "dd",
-   "vcmfb"
+   "gate head",
+   "vbpc",
+   4
+  ],
+  [
+   "LPC",
+   "lp",
+   4
+  ],
+  [
+   "LPC",
+   "voutp",
+   4
   ],
   [
    "LNC",
-   10.0,
-   1,
    "ln",
-   "voutn"
+   4
+  ],
+  [
+   "LNC",
+   "voutn",
+   4
+  ],
+  [
+   "DC",
+   "dd",
+   4
+  ],
+  [
+   "DC",
+   "vcmfb",
+   4
+  ],
+  [
+   "DC",
+   "dd",
+   4
+  ],
+  [
+   "DC",
+   "vcmfb",
+   4
+  ],
+  [
+   "LNC",
+   "ln",
+   4
+  ],
+  [
+   "LNC",
+   "voutn",
+   4
+  ],
+  [
+   "LPC",
+   "lp",
+   4
+  ],
+  [
+   "LPC",
+   "voutp",
+   4
   ]
  ],
- "l": 2.0,
  "bbox": [
   0.0,
   0.0,
-  14.19,
-  15.62
+  39.12,
+  9.98
  ],
  "size": [
-  14.19,
-  15.62
+  39.12,
+  9.98
  ],
  "pins": [
   {
-   "name": "voutp",
+   "name": "vbpc",
    "layer": "m2",
-   "x": 4.87,
-   "y": 15.01,
-   "edge": "N"
+   "x": 1.85,
+   "y": 4.99
   },
   {
    "name": "lp",
    "layer": "m2",
-   "x": 2.35,
-   "y": 0.61,
-   "edge": "S"
-  },
-  {
-   "name": "vcmfb",
-   "layer": "m2",
-   "x": 8.95,
-   "y": 15.01,
-   "edge": "N"
-  },
-  {
-   "name": "dd",
-   "layer": "m2",
-   "x": 6.43,
-   "y": 0.61,
-   "edge": "S"
-  },
-  {
-   "name": "voutn",
-   "layer": "m2",
-   "x": 13.03,
-   "y": 15.01,
-   "edge": "N"
+   "x": 6.97,
+   "y": 1.79
   },
   {
    "name": "ln",
    "layer": "m2",
-   "x": 10.51,
-   "y": 0.61,
-   "edge": "S"
+   "x": 12.33,
+   "y": 2.45
   },
   {
-   "name": "vbpc",
+   "name": "dd",
    "layer": "m2",
-   "x": 2.91,
-   "y": 15.01,
-   "edge": "N"
+   "x": 17.69,
+   "y": 3.11
+  },
+  {
+   "name": "voutp",
+   "layer": "m2",
+   "x": 3.91,
+   "y": 6.87
+  },
+  {
+   "name": "voutn",
+   "layer": "m2",
+   "x": 9.27,
+   "y": 7.53
+  },
+  {
+   "name": "vcmfb",
+   "layer": "m2",
+   "x": 14.63,
+   "y": 8.19
   },
   {
    "name": "vdd",
    "layer": "m1",
-   "x": 7.69,
+   "x": 19.56,
    "y": 1.19
   }
  ],
  "devices": [
+  [
+   "DUM0",
+   "vdd",
+   "vbpc",
+   "vdd",
+   "vdd",
+   2.0,
+   2.0,
+   2
+  ],
   [
    "LPC",
    "voutp",
@@ -101,17 +205,7 @@
    "vdd",
    10.0,
    2.0,
-   1
-  ],
-  [
-   "DC",
-   "vcmfb",
-   "vbpc",
-   "dd",
-   "vdd",
-   10.0,
-   2.0,
-   1
+   2
   ],
   [
    "LNC",
@@ -121,17 +215,30 @@
    "vdd",
    10.0,
    2.0,
-   1
+   2
+  ],
+  [
+   "DC",
+   "vcmfb",
+   "vbpc",
+   "dd",
+   "vdd",
+   10.0,
+   2.0,
+   2
   ]
  ],
  "detail": [
-  0.35,
-  -0.09,
-  25.35,
-  15.71
+  0.85,
+  0.85,
+  14.85,
+  9.13
  ],
- "shared": [
-  "E"
- ],
+ "vias": {
+  "single": 0,
+  "grown": 0,
+  "cuts_added": 0,
+  "left_single": 0
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

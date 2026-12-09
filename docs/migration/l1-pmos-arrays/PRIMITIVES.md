@@ -1,14 +1,19 @@
 # PMOS primitives (session l1-pmos-arrays)
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-pmos-arrays`. Generators in
-`scripts/primitives/`: `pmos_draw.py` (this session's drawing core), `pmos_arrays.py` (unit arrays),
-`pmos_slot.py` (mirror arrays, device rows, tail rows, tub rows, switch rows), `pmos_build.py` (builds and checks
-every cell). Outputs in `macros/l1_pmos_primitives/`.
+`scripts/primitives/`: `pmos_draw.py` (this session's drawing core), `pmos_slot.py` (mirrors, tail rows, cascode
+stacks, tubs, switch rows), `pmos_rework.py` (loads, load cascodes, BG cascodes, slot start-up; 9 Dec),
+`pmos_dda.py` (DDA input pairs and tail sources; 9 Dec), `pmos_arrays.py` (the retired unit arrays),
+`multivia.py` (via-doubling post-pass), `pmos_build.py` (builds and checks every cell). Outputs in
+`macros/l1_pmos_primitives/`: **the delivered GDS files are `macros/l1_pmos_primitives/layout/<cell>.gds`**, the
+reference netlists `macros/l1_pmos_primitives/netlist/schematic/<cell>.cdl` / `.spice`; retired cells in
+`layout/retired/`.
 
 ```
 export USER=root
-python3 -I scripts/primitives/pmos_build.py                     # all 23 cells, about 7 min
-python3 -I scripts/primitives/pmos_build.py pmos_unit_stack4     # one cell
+python3 -I scripts/primitives/pmos_build.py                     # every delivered cell (not the retired ones)
+python3 -I scripts/primitives/pmos_build.py pmos_dda_tails4      # one cell
+python3 -I scripts/primitives/pmos_build.py --magic              # Magic DRC + netgen on the built cells
 ```
 
 Per cell (one flat cell): `layout/<cell>.gds`, `layout/<cell>.json` (outline, pins, parameters, placement),
@@ -16,6 +21,56 @@ Per cell (one flat cell): `layout/<cell>.gds`, `layout/<cell>.json` (outline, pi
 `verification/lvs/<cell>/`, `verification/lvs/<cell>_negative/`, `render/img/<cell>.png`.
 **Outlines and every pin coordinate: `macros/l1_pmos_primitives/layout/OUTLINES.md`** (generated; the numbers
 below are rounded from it). Check results: `macros/l1_pmos_primitives/verification/RESULTS.md`.
+
+## Owner's review of 9 Dec 2026: what was done per item
+
+The owner reviewed every GDS in `macros/l1_pmos_primitives/layout/` ("need massive revisions") and asked for shared
+rules with the other l1 agents. **Not yet reviewed again by the owner.** Rules: skill
+`.claude/skills/gate-line-mos-primitives/` (`SKILL.md` R1-R14 of `l1-nmos-arrays`, `pmos_gf180mcuD.md` of this
+session). Details of the two restructurings: `REWORK_DDA.md` (unit arrays), `REWORK_LOADS.md` (loads, cascodes,
+start-up).
+
+**General items**
+- *"more than just 1 via per connection where possible"*: every cell. `scripts/primitives/multivia.py` grows every lone
+  Via1 into a row of up to 4 cuts or a 2 x 2 block where the spacing allows (post-pass in `finalize`); the new cells
+  are drawn with 2-4 vias per terminal. Lone vias left per cell: `info["vias"]["left_single"]` in `layout/<cell>.json`.
+- *"the pins do not have to be on top"* and (to the l2 agents) *"feel free to move the pins freely, even away from the
+  boundaries"*: no Metal2 pin lines to the edges any more in the mirrors, tubs, loads, cascodes and DDA cells; a pin is
+  a label on the pad / bus / gate line where the net is. The l2 agents were told (9 Dec) that pins are suggestions.
+- *"the vertical metal2 connection within the guard ring between two horizontal abutted gates is okay. DO NOT REPLACE
+  WITH ONLY POLY"*: kept in every gate-line cell (a poly-only trial on the mirrors was reverted the same hour).
+- Retired cells moved out of the review set: `layout/retired/` (`pmos_unit_array6`, `_array4`, `_array4_g53`,
+  `d2s_units4`, `pmos_unit_stack6` / `4` / `2`, `pmos_oa_mirror`, `pmos_rb_tails`, `pmos_dist_bgv_cascode`,
+  `pmos_bg_leg_cascodes`). They stay buildable by name.
+
+**Per cell**
+
+| cell (owner's note) | done |
+| --- | --- |
+| `d2s_ptails2` ("looks okay") | vias only |
+| `d2s_units4` ("what is this for?!?") | `l2-output-pad`'s 4-unit DDA input array of the output pad (units XA, XB, XC1, XC2) with a 54 um resistor channel, built here on its call. Retired; replaced by `pmos_dda_pairs4` + `pmos_dda_tails4` |
+| `l2s_su_bg` ("looks okay") | vias only |
+| `pmos_bg_cascodes` (vpc_bg in the middle, ca/g and cb/vpg_bg halves mirror symmetric under a vertical flip, vias) | redrawn: PAC below, PBC above on 2 common gate fingers, the vpc_bg strap in the middle, the halves mirror images |
+| `pmos_bg_leg_cascodes` (vias) | retired since 3 Dec (-> `pmos_dist_bg_cascodes`); moved to `layout/retired/` |
+| `pmos_d2s_bias_tails`, `pmos_s2d_bias_tails` (vias) | vias |
+| `pmos_d2s_classab_tubs` (shorten RP2_d metal2 n shape) | RP2's diode joined in Metal1; no pin lines; all pins on pads |
+| `pmos_d2s_load_cascodes` (rotate 90, vbpc in the vertical centre, mirror symmetric about the vertical centre line, vias) | redrawn: two gate lines, each PCL / vbpc head / PCR, vbpc down the centre, PCR the mirror image of PCL |
+| `pmos_d2s_loads` (rotate 90, poly by abutment, vias) | redrawn: two gate lines `PL PR PR PL` / `PR PL PL PR` |
+| `pmos_d2s_switches` (l2 breaks up the array, vias) | vias; the cell stays until the l2 agents place single transistors |
+| `pmos_dist_bg_mirror` (no vertical cbv, cb0..2 wires, vias) | pin lines removed (pads at the track ends), vias |
+| `pmos_dist_bgv_cascode` (vias) | retired since 3 Dec (l2-slot's single transistor); moved to `layout/retired/` |
+| `pmos_dist_oa_mirror` (no vertical vpg_oa, co0..2 wires, vias) | pin lines removed, vias; the Metal2 gate line over the heads inside the ring stays |
+| `pmos_oa_core_mirror` (no vertical vpg_oa, c2, c8 lines, vias) | same |
+| `pmos_oa_mirror` (no vertical c2, c8, co0..2 lines, vias) | retired since 3 Dec; rebuilt the same way, moved to `layout/retired/` |
+| `pmos_rb_tails` (vias) | retired since 3 Dec (-> `pmos_tree_mirror` + `pmos_vcm_tail`); moved to `layout/retired/` |
+| `pmos_s2d_load_cascodes` (rotate for gate abutment, vias) | redrawn: one gate line `LPC LNC DC DC LNC LPC` |
+| `pmos_s2d_loads` (rotate 90, poly by abutment, vias, no vertical vcmfb / dd / lp / ln wires, narrower end dummies, no duplicate horizontal Metal1) | redrawn: two gate lines of 6 um islands, common centroid, one shared drain channel, 1 um end dummies |
+| `pmos_s2d_pd_switches`, `pmos_slot_switches` (l2 breaks up the array) | vias; the cells stay until the l2 agents place single transistors |
+| `pmos_slot_misc` (rotate 90, stack long transistors vertically, gate abutment, vias, small transistor out) | redrawn: MS1 below, MS1B / MS1A on one L 50 gate above; TGP out (l2 places it; ports `iref`, `ni`, `en_b_rb` dropped) |
+| `pmos_dist_bg_switches` | no such cell on any branch (asked) |
+| `pmos_oa_cascodes` (vias; "l2 agent should be allowed to remove the vertical metal2 interconnect stubs") | vias; the stubs may be removed by l2 |
+| `pmos_rb_tubs`, `pmos_tree_mirror`, `pmos_vcm_tail` (vias) | vias |
+| input pairs / unit arrays ("the degraded differential input pairs must be close together and match. the stacks combining input transistors and cascoded sources must be broken up into separate primitives"; "the large gap makes absolutely no sense"; unit stacks: no long vertical Metal2 lines at the sides) | new `pmos_dda_pairs6` / `4` / `2` (one tub per input device, each unit's a and b on a diagonal of a 2 x 2 quad with its partner unit, no gap) and `pmos_dda_tails6` / `4` / `2` (one n-well, gate lines on vbp, tap strip between the stacks, same column order); the seven old unit cells retired |
 
 ## 0. Conventions (common with `l1-nmos-arrays`, agreed by reading their `PRIMITIVES.md` on `migration`)
 
@@ -25,9 +80,11 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
   inside its outline) keeps DF.16/DF.17 to these n-wells.
 - **Layers:** COMP, Poly2, Pplus, Nplus, Nwell, Dualgate, Contact, Metal1, Via1, Metal2, PR_bndry. **No Via2 and no
   Metal3 to Metal5.** No deep n-well, no V5_XTOR. Device `pfet_06v0` everywhere.
-- **Pins:** Metal2 lines 0.38 um wide ending 0.14 um inside the top (N) or bottom (S) edge, label on 36/10. The
-  n-well rings (`vdd`) are Metal1, label on 34/10. The NMOS cells put their bus pins on the west / east edges; ours
-  are on north / south because the PMOS cells are columns of devices with their own nets.
+- **Pins (since the owner's review of 9 Dec):** a label (Metal2 36/10, Metal1 34/10) on the pad, bus or gate line
+  where the net is, inside the cell; no Metal2 line to an edge just to offer a pin. The pins are suggestions: the l2
+  agents move them freely. Cells built before (the switch rows, tails, cascode stacks) still have some Metal2 pin lines
+  ending 0.14 um inside the N / S edge; the l2 agents may shorten or remove them. The n-well rings (`vdd`) are Metal1,
+  label on 34/10.
 - **Guard rings:** every n-well has a closed n+ ring (COMP 0.36 um, contacts at 0.5 um pitch, Metal1 over it),
   0.40 um from the device COMP. The ring of an input tub is the device's source (bulk = source); all other rings
   are `vdd`. Rings are inside the outline, not on it; neighbours share wells by placing cells so that their `vdd`

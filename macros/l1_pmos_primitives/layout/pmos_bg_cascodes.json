@@ -1,67 +1,84 @@
 {
  "cell": "pmos_bg_cascodes",
- "kind": "gate_stack",
+ "kind": "mid_strap_pair",
  "rows_spec": [
-  [
-   "PBC",
-   6.0,
-   "cb",
-   "vpg_bg"
-  ],
   [
    "PAC",
    6.0,
    "ca",
    "g"
+  ],
+  [
+   "PBC",
+   6.0,
+   "cb",
+   "vpg_bg"
   ]
  ],
  "nf": 2,
  "l": 1.0,
+ "vias_per_connection": [
+  [
+   "vpc_bg",
+   4
+  ],
+  [
+   "ca",
+   4
+  ],
+  [
+   "g",
+   4
+  ],
+  [
+   "cb",
+   4
+  ],
+  [
+   "vpg_bg",
+   4
+  ]
+ ],
  "bbox": [
   0.0,
   0.0,
   6.94,
-  18.2
+  17.42
  ],
  "size": [
   6.94,
-  18.2
+  17.42
  ],
  "pins": [
   {
-   "name": "cb",
+   "name": "vpc_bg",
    "layer": "m2",
-   "x": 0.34,
-   "y": 1.86,
-   "edge": "W"
+   "x": 3.47,
+   "y": 8.71
   },
   {
    "name": "ca",
    "layer": "m2",
-   "x": 0.34,
-   "y": 8.76,
-   "edge": "W"
-  },
-  {
-   "name": "vpg_bg",
-   "layer": "m2",
-   "x": 6.6,
-   "y": 8.7,
-   "edge": "E"
+   "x": 2.21,
+   "y": 1.79
   },
   {
    "name": "g",
    "layer": "m2",
-   "x": 6.6,
-   "y": 15.6,
-   "edge": "E"
+   "x": 3.47,
+   "y": 1.62
   },
   {
-   "name": "vpc_bg",
+   "name": "cb",
    "layer": "m2",
-   "x": 1.95,
-   "y": 17.86,
-   "edge": "N"
+   "x": 2.21,
+   "y": 15.63
+  },
+  {
+   "name": "vpg_bg",
+   "layer": "m2",
+   "x": 3.47,
+   "y": 15.8
   },
   {
    "name": "vdd",
@@ -72,16 +89,6 @@
  ],
  "devices": [
   [
-   "PBC",
-   "vpg_bg",
-   "vpc_bg",
-   "cb",
-   "vdd",
-   12.0,
-   1.0,
-   2
-  ],
-  [
    "PAC",
    "g",
    "vpc_bg",
@@ -90,13 +97,29 @@
    12.0,
    1.0,
    2
+  ],
+  [
+   "PBC",
+   "vpg_bg",
+   "vpc_bg",
+   "cb",
+   "vdd",
+   12.0,
+   1.0,
+   2
   ]
  ],
  "detail": [
-  0.14,
-  1.28,
-  6.8,
-  18.06
+  0.85,
+  4.51,
+  6.09,
+  12.91
  ],
+ "vias": {
+  "single": 0,
+  "grown": 0,
+  "cuts_added": 0,
+  "left_single": 0
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

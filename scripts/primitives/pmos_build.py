@@ -131,24 +131,16 @@ PRIMITIVES = {
     # task R P9 shared W side (8 Dec, not used by l2-input-pad) is dropped
     "pmos_s2d_loads": (pmos_rework.s2d_loads, dict(cell_name="pmos_s2d_loads"), ("lp", "vcmfb")),
     # input pad: cascodes LPC, DC, LNC, W 10 L 2, gate vbpc (DC drain = vcmfb, the loads' gate)
-    "pmos_s2d_load_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("LPC", 10.0, 1, "lp", "voutp"), ("DC", 10.0, 1, "dd", "vcmfb"), ("LNC", 10.0, 1, "ln", "voutn")]),
-        dict(gate="vbpc", l=2.0, shared=("E",), cell_name="pmos_s2d_load_cascodes"), ("voutp", "vbpc")),  # P9: E shared
     # owner's review (9 Dec): "rotate transistors for gate abutment", >= 2 vias: one gate line (pmos_rework); the
-    # task R P9 shared E side is dropped (replaces the entry above)
+    # task R P9 shared E side is dropped (was device_row)
     "pmos_s2d_load_cascodes": (pmos_rework.s2d_load_cascodes, dict(cell_name="pmos_s2d_load_cascodes"),
                                ("voutp", "vbpc")),
     # output pad (g2-output-pad DEVICES.md): loads PL, PR, W 24 L 4 as 4 fingers of 6 um, gate l2, cross-coupled quad
-    "pmos_d2s_loads": (functools.partial(pmos_slot.mirror_array, [("PL", "pl", 4), ("PR", "pr", 4)]),
-                       dict(rows=2, w=6.0, l=4.0, gate="l2", cell_name="pmos_d2s_loads"), ("pl", "l2")),
-    # owner's review (9 Dec): "rotate transistors by 90 degrees, poly by abutment", >= 2 vias (replaces the entry above)
+    # owner's review (9 Dec): "rotate transistors by 90 degrees, poly by abutment", >= 2 vias (was mirror_array / device_row)
     "pmos_d2s_loads": (pmos_rework.d2s_loads, dict(cell_name="pmos_d2s_loads"), ("pl", "l2")),
     # output pad: cascodes PCL (drain l2, low-voltage cascode diode of the loads), PCR (drain a), W 30 L 3, 2 x 15 um
-    "pmos_d2s_load_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("PCL", 15.0, 2, "pl", "l2"), ("PCR", 15.0, 2, "pr", "a")]),
-        dict(gate="vbpc", l=3.0, cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
     # owner's review (9 Dec): "rotate transistors by 90 degrees, vbpc in vertical center, cascodes mirror symmetric
-    # w.r.t. vertical center line", >= 2 vias (replaces the entry above)
+    # w.r.t. vertical center line", >= 2 vias (was mirror_array / device_row)
     "pmos_d2s_load_cascodes": (pmos_rework.d2s_load_cascodes, dict(cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
     # task R P5 (owner, 8 Dec): column gap 1.0 um instead of 1.94 (fingers unchanged)
     # bias trees of the pads: BP (diode), PBN, PBNC on vbp, drawn as tails (match group T of the pad tables:
@@ -203,11 +195,8 @@ PRIMITIVES = {
                   dict(nf=1, l=30.0, gate="en_b", cell_name="l2s_su_bg"), ("ks", "ms1m")),
     # bg_core_pd: cascodes on vpc_bg, PBC (drain vpg_bg, closes the diode), PAC (drain g), 12/1/2 as 2 fingers of
     # 6 um, rows on common gate fingers (PBCV moved to pmos_dist_bgv_cascode)
-    "pmos_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
-        ("PBC", 6.0, "cb", "vpg_bg"), ("PAC", 6.0, "ca", "g")]),
-        dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
     # owner's review (9 Dec): "vpc_bg in the (vertical) middle, layouts connected to ca/g and cb/vpg_bg mirror
-    # symmetric under vertical flip", >= 2 vias: strap between the rows (pmos_rework.mid_strap_pair); replaces the above
+    # symmetric under vertical flip", >= 2 vias: strap between the rows (pmos_rework.mid_strap_pair); was gate_stack
     "pmos_bg_cascodes": (pmos_rework.bg_cascodes, dict(cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
     # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
@@ -232,18 +221,23 @@ PRIMITIVES = {
         ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg"), ("TSP", 1.0, 1.0, "vpc_bg", "vpcl", "selbg_b"),
         ("SPU", 1.0, 1.0, "vdd", "vpcl", "selbg")]),
         dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),
-    # slot start-up and misc (g2-slot v3): OA core MS1A / MS1B (W 0.5 L 50, in series vdd - ms1 - ks; MS1B drawn with
-    # source and drain swapped so that both ms1 pins are on the N edge), BG core MS1 (table W 0.3 L 50: drawn W 0.36
-    # L 60, the same W/L, because a 0.3 um COMP takes no contact without a dogbone), replica TGP
-    "pmos_slot_misc": (functools.partial(pmos_slot.switch_row, [
-        ("MS1A", 0.5, 50.0, "vdd", "ms1", "en_b"), ("MS1B", 0.5, 50.0, "ks", "ms1", "en_b"),
-        ("MS1", 0.36, 60.0, "vdd", "ks_bg", "en_b_bg"), ("TGP", 1.0, 1.0, "iref", "ni", "en_b_rb")]),
-        dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),
+    # slot start-up and misc (g2-slot v3): OA core MS1A / MS1B (W 0.5 L 50, in series vdd - ms1 - ks), BG core MS1
+    # (table W 0.3 L 50: drawn W 0.36 L 60, the same W/L, because a 0.3 um COMP takes no contact without a dogbone);
+    # was switch_row with the replica's TGP
     # owner's review (9 Dec): "stack horizontally long transistors vertically, gate abutment where possible", >= 2 vias,
     # "move small transistor out of the array": MS1 / MS1B + MS1A stacked (pmos_rework.long_stack), TGP out (l2 places
-    # it); ports iref, ni, en_b_rb dropped. Replaces the entry above.
+    # it); ports iref, ni, en_b_rb dropped.
     "pmos_slot_misc": (pmos_rework.slot_misc, dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),
 }
+
+# Cells no longer delivered (their sheets use the cells that replaced them); still buildable by name, written to
+# layout/retired/ and render/img/retired/ so that layout/ holds only the delivered set (owner's review, 9 Dec)
+RETIRED = {"pmos_unit_array6", "pmos_unit_array4", "pmos_unit_array4_g53", "d2s_units4", "pmos_unit_stack6",
+           "pmos_unit_stack4", "pmos_unit_stack2", "pmos_oa_mirror", "pmos_rb_tails", "pmos_dist_bgv_cascode"}
+
+
+def lay_dir(name):
+    return os.path.join(OUT, "layout", "retired") if name in RETIRED else os.path.join(OUT, "layout")
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
@@ -385,9 +379,9 @@ def build(name):
     ly, top, info, ports = gen(**kw)
     finalize(ly, top, info, shared=shared, pad_ns=pad_ns, nocontact=nocontact)
     cell = info["cell"]
-    lay = os.path.join(OUT, "layout")
+    lay = lay_dir(cell)
     net = os.path.join(OUT, "netlist", "schematic")
-    img = os.path.join(OUT, "render", "img")
+    img = os.path.join(OUT, "render", "img", "retired") if cell in RETIRED else os.path.join(OUT, "render", "img")
     for d in (lay, net, img):
         os.makedirs(d, exist_ok=True)
     gds = os.path.join(lay, cell + ".gds")
@@ -418,9 +412,10 @@ def write_outlines():
     """macros/l1_pmos_primitives/layout/OUTLINES.md: outline and pins of every cell, from the .json files."""
     lay = os.path.join(OUT, "layout")
     out = ["# Outlines and pins of the PMOS primitives (written by scripts/primitives/pmos_build.py)", "",
-           "Origin at the lower-left corner of the outline (PR_bndry 0/0 = Dualgate box). Coordinates in um. Pins are",
-           "Metal2 lines 0.38 um wide ending 0.14 um inside the edge given (N, S, W, E), label on 36/10; `vdd` on a",
-           "Metal1 ring is labelled on 34/10 (edge `-`: inside the cell).", ""]
+           "Origin at the lower-left corner of the outline (PR_bndry 0/0 = Dualgate box). Coordinates in um. A pin is a",
+           "label (Metal2 36/10, Metal1 34/10) on the pad, bus or line where the net is; edge N / S / W / E when that",
+           "shape ends 0.14 um inside the edge, `-` inside the cell. Owner (9 Dec): the pins are suggestions; the l2",
+           "agents move them freely, also away from the edges. Retired cells: layout/retired/.", ""]
     for name in PRIMITIVES:
         f = os.path.join(lay, name + ".json")
         if not os.path.exists(f):
@@ -440,7 +435,7 @@ def write_outlines():
 
 
 def main(names):
-    names = names or list(PRIMITIVES)
+    names = names or [n for n in PRIMITIVES if n not in RETIRED]
     res = [build(n) for n in names]
     write_outlines()
     path = os.path.join(OUT, "verification", "RESULTS.md")
@@ -468,11 +463,11 @@ def main(names):
 def magic_all(names):
     """Secondary path on the built cells: Magic DRC and Magic + netgen LVS (FLOW.md section 4), results in
     verification/RESULTS_MAGIC.md, reports in verification/magic/<cell>/."""
-    names = names or list(PRIMITIVES)
+    names = names or [n for n in PRIMITIVES if n not in RETIRED]
     rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
     rows, good = [], True
     for name in names:
-        gds = os.path.join(OUT, "layout", name + ".gds")
+        gds = os.path.join(lay_dir(name), name + ".gds")
         sp = os.path.join(OUT, "netlist", "schematic", name + ".spice")
         wd = os.path.join(OUT, "verification", "magic", name)
         shutil.rmtree(wd, ignore_errors=True)

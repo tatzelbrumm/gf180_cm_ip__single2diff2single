@@ -1,0 +1,11 @@
+* pmos_dda_pairs4: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_dda_pairs4 u0_gp u0_gn u0_x u0_y u0_sa u0_sb u1_gp u1_gn u1_x u1_y u1_sa u1_sb u2_gp u2_gn u2_x u2_y u2_sa u2_sb u3_gp u3_gn u3_x u3_y u3_sa u3_sb
+MMa_u0 u0_y u0_gp u0_sa u0_sa pfet_06v0 W=20u L=1u nf=2
+MMb_u1 u1_x u1_gn u1_sb u1_sb pfet_06v0 W=20u L=1u nf=2
+MMa_u2 u2_y u2_gp u2_sa u2_sa pfet_06v0 W=20u L=1u nf=2
+MMb_u3 u3_x u3_gn u3_sb u3_sb pfet_06v0 W=20u L=1u nf=2
+MMa_u1 u1_y u1_gp u1_sa u1_sa pfet_06v0 W=20u L=1u nf=2
+MMb_u0 u0_x u0_gn u0_sb u0_sb pfet_06v0 W=20u L=1u nf=2
+MMa_u3 u3_y u3_gp u3_sa u3_sa pfet_06v0 W=20u L=1u nf=2
+MMb_u2 u2_x u2_gn u2_sb u2_sb pfet_06v0 W=20u L=1u nf=2
+.ends

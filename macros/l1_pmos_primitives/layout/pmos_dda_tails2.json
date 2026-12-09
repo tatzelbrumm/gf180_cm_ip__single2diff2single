@@ -1,0 +1,184 @@
+{
+ "cell": "pmos_dda_tails2",
+ "kind": "dda_tails",
+ "n_units": 2,
+ "grid": [
+  [
+   [
+    0,
+    "a"
+   ],
+   [
+    1,
+    "b"
+   ]
+  ],
+  [
+   [
+    1,
+    "a"
+   ],
+   [
+    0,
+    "b"
+   ]
+  ]
+ ],
+ "quads": [
+  [
+   0,
+   1
+  ]
+ ],
+ "params": {
+  "w": 20.0,
+  "l": 4.0,
+  "nf": 4,
+  "w_dum": 1.0,
+  "gap": 0.4,
+  "ring_rows": 1,
+  "strip_rows": 1
+ },
+ "vias_per_drain": [
+  {
+   "dev": "Ta_u0",
+   "d": 8
+  },
+  {
+   "dev": "Ta_u1",
+   "d": 8
+  },
+  {
+   "dev": "Tb_u1",
+   "d": 8
+  },
+  {
+   "dev": "Tb_u0",
+   "d": 8
+  }
+ ],
+ "gate_vias": 56,
+ "bbox": [
+  0.0,
+  0.0,
+  17.52,
+  41.58
+ ],
+ "size": [
+  17.52,
+  41.58
+ ],
+ "pins": [
+  {
+   "name": "u0_sa",
+   "layer": "m2",
+   "x": 6.33,
+   "y": 30.59
+  },
+  {
+   "name": "u1_sa",
+   "layer": "m2",
+   "x": 6.33,
+   "y": 10.99
+  },
+  {
+   "name": "u1_sb",
+   "layer": "m2",
+   "x": 11.73,
+   "y": 30.59
+  },
+  {
+   "name": "u0_sb",
+   "layer": "m2",
+   "x": 11.73,
+   "y": 10.99
+  },
+  {
+   "name": "vbp",
+   "layer": "m2",
+   "x": 1.99,
+   "y": 20.79
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 8.76,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "Ta_u0",
+   "u0_sa",
+   "vbp",
+   "vdd",
+   "vdd",
+   20.0,
+   4.0,
+   4
+  ],
+  [
+   "Ta_u1",
+   "u1_sa",
+   "vbp",
+   "vdd",
+   "vdd",
+   20.0,
+   4.0,
+   4
+  ],
+  [
+   "Tb_u1",
+   "u1_sb",
+   "vbp",
+   "vdd",
+   "vdd",
+   20.0,
+   4.0,
+   4
+  ],
+  [
+   "Tb_u0",
+   "u0_sb",
+   "vbp",
+   "vdd",
+   "vdd",
+   20.0,
+   4.0,
+   4
+  ],
+  [
+   "TD0",
+   "vdd",
+   "vbp",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   8
+  ],
+  [
+   "TD1",
+   "vdd",
+   "vbp",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   8
+  ]
+ ],
+ "detail": [
+  0.85,
+  12.61,
+  14.85,
+  28.97
+ ],
+ "vias": {
+  "single": 0,
+  "grown": 0,
+  "cuts_added": 0,
+  "left_single": 0
+ },
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}
