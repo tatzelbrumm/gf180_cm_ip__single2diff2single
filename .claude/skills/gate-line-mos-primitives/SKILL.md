@@ -64,7 +64,9 @@ R5. **Series devices: short internal node.** Two series devices on one gate go o
 
 R6. **Poly only as long as needed.** In finger rows (gate vertical) each segment's gate head sits just above its own
     COMP (`head_gap` 0.40 um), and Metal1 carries the gate up to the bus. Never run a short device's poly up to the
-    head height of the tallest device in the row.
+    head height of the tallest device in the row. Not to be confused with the gate contact strip at each end of a
+    gate line: it runs along the full L next to the outer island, and that is wanted, also for long L (owner, 9 Dec,
+    on `nmisc_d2s_pad` with L 50 um: "long gate contact strips are good in this case").
 
 R7. **Dummies.** End dummies are narrow islands (1 um, same L, the line's gate), D = S = the bulk net, both terminals
     tied by ONE Metal1 plate over the island (no bus on the drain side for them). Dummies inside a pattern keep the
