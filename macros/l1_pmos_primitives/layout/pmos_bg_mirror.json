@@ -26,6 +26,7 @@
    "PA"
   ]
  ],
+ "outline_fix": {},
  "bbox": [
   0.0,
   0.0,
@@ -41,22 +42,19 @@
    "name": "vpg_bg",
    "layer": "m2",
    "x": 1.95,
-   "y": 23.5,
-   "edge": "N"
+   "y": 19.63
   },
   {
    "name": "ca",
    "layer": "m2",
    "x": 22.27,
-   "y": 23.5,
-   "edge": "N"
+   "y": 11.61
   },
   {
    "name": "cb",
    "layer": "m2",
    "x": 22.97,
-   "y": 23.5,
-   "edge": "N"
+   "y": 12.23
   },
   {
    "name": "vdd",
@@ -131,7 +129,13 @@
   0.85,
   0.85,
   20.16,
-  23.7
+  22.99
  ],
+ "vias": {
+  "single": 18,
+  "grown": 17,
+  "cuts_added": 48,
+  "left_single": 1
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

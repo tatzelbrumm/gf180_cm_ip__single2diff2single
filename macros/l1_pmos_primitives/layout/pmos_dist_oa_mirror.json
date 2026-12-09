@@ -75,29 +75,25 @@
    "name": "vpg_oa",
    "layer": "m2",
    "x": 86.01,
-   "y": 25.12,
-   "edge": "N"
+   "y": 20.75
   },
   {
    "name": "co1",
    "layer": "m2",
    "x": 86.71,
-   "y": 25.12,
-   "edge": "N"
+   "y": 12.11
   },
   {
    "name": "co2",
    "layer": "m2",
    "x": 87.41,
-   "y": 25.12,
-   "edge": "N"
+   "y": 12.73
   },
   {
    "name": "co0",
    "layer": "m2",
    "x": 88.11,
-   "y": 25.12,
-   "edge": "N"
+   "y": 13.35
   },
   {
    "name": "vdd",
@@ -422,10 +418,16 @@
   0.0,
   0.85,
   17.4,
-  25.32
+  24.61
  ],
  "shared": [
   "E"
  ],
+ "vias": {
+  "single": 67,
+  "grown": 66,
+  "cuts_added": 194,
+  "left_single": 1
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

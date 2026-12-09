@@ -39,56 +39,51 @@
    "name": "FPL_g",
    "layer": "m2",
    "x": 2.71,
-   "y": 11.81,
-   "edge": "N"
+   "y": 10.39
   },
   {
    "name": "FPL_d",
    "layer": "m2",
    "x": 3.47,
-   "y": 11.81,
-   "edge": "N"
+   "y": 9.7
   },
   {
    "name": "FPL_s",
    "layer": "m2",
    "x": 4.23,
-   "y": 0.45,
+   "y": 1.19,
    "edge": "S"
   },
   {
    "name": "ABP_g",
    "layer": "m2",
    "x": 8.13,
-   "y": 11.81,
-   "edge": "N"
+   "y": 10.39
   },
   {
    "name": "ABP_d",
    "layer": "m2",
    "x": 8.89,
-   "y": 11.81,
-   "edge": "N"
+   "y": 9.7
   },
   {
    "name": "ABP_s",
    "layer": "m2",
    "x": 9.65,
-   "y": 0.45,
+   "y": 1.19,
    "edge": "S"
   },
   {
    "name": "RP2_d",
    "layer": "m2",
    "x": 14.31,
-   "y": 11.81,
-   "edge": "N"
+   "y": 8.2
   },
   {
    "name": "RP2_s",
    "layer": "m2",
    "x": 15.07,
-   "y": 0.45,
+   "y": 1.19,
    "edge": "S"
   }
  ],
@@ -130,5 +125,11 @@
   25.35,
   12.51
  ],
+ "vias": {
+  "single": 8,
+  "grown": 8,
+  "cuts_added": 24,
+  "left_single": 0
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

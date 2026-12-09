@@ -117,5 +117,11 @@
  "shared": [
   "E"
  ],
+ "vias": {
+  "single": 14,
+  "grown": 10,
+  "cuts_added": 30,
+  "left_single": 4
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

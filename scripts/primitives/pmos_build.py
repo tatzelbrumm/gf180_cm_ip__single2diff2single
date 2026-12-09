@@ -21,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import l1_checks  # noqa: E402
+from multivia import add_vias  # noqa: E402
 import pmos_arrays  # noqa: E402
 import pmos_slot  # noqa: E402
 import render  # noqa: E402
@@ -211,7 +212,7 @@ PRIMITIVES = {
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
-def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0, nocontact=()):
+def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0, nocontact=(), multivia=True):
     """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
     outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
     NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
@@ -322,6 +323,10 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0, noc
     top.shapes(dg).insert(kdb.DBox(ob.left - dg_ext.get("W", 0), ob.bottom - dg_ext.get("S", 0),
                                    ob.right + dg_ext.get("E", 0), ob.top + dg_ext.get("N", 0)))
     top.shapes(ly.layer(0, 0)).insert(ob)
+    # owner's review (9 Dec): more than one via per connection where possible; on shared sides keep the grown pads
+    # inside the outline as well (keep_in 0.30 um)
+    if multivia:
+        info["vias"] = add_vias(ly, top, ob)
     dx, dy = -ob.left, -ob.bottom
     top.transform(kdb.DTrans(dx, dy))
     for p in info["pins"]:

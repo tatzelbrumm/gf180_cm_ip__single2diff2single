@@ -131,5 +131,11 @@
   17.21,
   8.72
  ],
+ "vias": {
+  "single": 13,
+  "grown": 11,
+  "cuts_added": 30,
+  "left_single": 2
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

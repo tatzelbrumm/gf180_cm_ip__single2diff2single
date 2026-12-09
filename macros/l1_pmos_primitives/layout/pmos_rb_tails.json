@@ -20,6 +20,13 @@
  ],
  "l": 4.0,
  "nf": 4,
+ "outline_fix": {},
+ "outline_min": [
+  -4.29,
+  -1.39,
+  17.17,
+  20.12
+ ],
  "bbox": [
   0.0,
   0.0,
@@ -117,5 +124,11 @@
   25.35,
   22.77
  ],
+ "vias": {
+  "single": 14,
+  "grown": 14,
+  "cuts_added": 42,
+  "left_single": 0
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

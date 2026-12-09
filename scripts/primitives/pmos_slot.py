@@ -512,29 +512,33 @@ def tub_row(devices, cell_name="pmos_tub_row"):
             g.box("m1", f["sd_c"][-1] - 0.19, 0.0, rin[2], wf)
         g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
         ring = tap_ring(g, *rin, "p")
+        # owner's review (9 Dec): no Metal2 lines to the edges ("shorten RP2_d metal2 n shape"); every pin is a
+        # Metal2 pad over its Via1 group where the net is: drain at the top of its strip, gate on the strap, source on
+        # the ring. A diode's gate and drain are joined by Metal1 (strap extended over the drain column).
         xd = f["sd_c"][1]
         yv = wf - 0.19
         g.via_at(xd, yv, m1=False, m2=False)
-        g.box("m2", xd - 0.19, yv - 0.19, xd + 0.19, y_top)
+        g.box("m2", xd - 0.19, yv - 0.19, xd + 0.19, yv + 0.19)
         xg = snap((f["gates"][0][0] + f["gates"][0][1]) / 2)
         if nf == 1 and abs(xg - xd) < 0.70:
             xg = round(xd - 0.70, 3)
         yg = (ys1 + ys2) / 2
-        g.via_at(xg, yg, m1=False, m2=False)
-        g.box("m2", xg - 0.19, yg - 0.19, xg + 0.19, y_top)
         xs = round(rin[2] + rw / 2, 3)
         ysv = rin[1] - rw / 2
         g.via_at(xs, ysv, m1=False, m2=False)
-        g.box("m2", xs - 0.19, y_bot, xs + 0.19, ysv + 0.19)
+        g.box("m2", xs - 0.19, ysv - 0.19, xs + 0.19, ysv + 0.19)
         if diode:
-            g.box("m2", min(xg, xd) - 0.19, y_top - 0.38, max(xg, xd) + 0.19, y_top)
-            pin(f"{name}_d", xd, y_top - 0.2)
+            g.box("m1", xs_c[-1] + R["co"], ys1, xd + 0.19, ys2)
+            g.box("m1", xd - 0.19, wf - 0.40, xd + 0.19, ys2)
+            pin(f"{name}_d", xd, yv)
             dn = gn = f"{name}_d"
         else:
-            pin(f"{name}_g", xg, y_top - 0.2)
-            pin(f"{name}_d", xd, y_top - 0.2)
+            g.via_at(xg, yg, m1=False, m2=False)
+            g.box("m2", xg - 0.19, yg - 0.19, xg + 0.19, yg + 0.19)
+            pin(f"{name}_g", xg, yg)
+            pin(f"{name}_d", xd, yv)
             dn, gn = f"{name}_d", f"{name}_g"
-        pin(f"{name}_s", xs, y_bot + 0.2)
+        pin(f"{name}_s", xs, ysv)
         devs.append((name, dn, gn, f"{name}_s", f"{name}_s", w, l, nf))
         x = round(ring[2] + ne + R["nw_sp"], 3)
     bb0 = top.dbbox()
@@ -1029,6 +1033,9 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
             for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
                 g.box("contact", cxx, yy, cxx + R["co"], yy + R["co"])
             g.vias(h1, ga + 0.22, h2, gb - 0.22, enc=0.07, enc_y=0.06, max_x=1, max_y=None)
+    # the gate line: Metal2 over the heads, inside the guard ring, joining the abutted gate bars (owner, 9 Dec: "the
+    # vertical metal2 connection within the guard ring between two horizontal abutted gates is okay. DO NOT REPLACE
+    # WITH ONLY POLY."); it no longer continues over the ring to the cell edge
     for xv in vg:
         if xv is not None:
             g.box("m2", xv - 0.19, gates[0][0] + 0.22, xv + 0.19, gates[-1][1] - 0.22)
@@ -1119,19 +1126,20 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     ring = tap_ring(g, *rin, "p", rows=ring_rows,
                     open_={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_})
     rw = round(rin[1] - ring[1], 3)                          # ring width (one or two contact rows)
-    y_pin = round(ring[3] + ne + 0.85 - 0.14, 3)
-    vgp = vg[0] if has_w else vg[1]                          # the gate pin's line
-    g.box("m2", vgp - 0.19, gates[0][0] + 0.22, vgp + 0.19, y_pin)          # heads, gate track, pin: one line
+    vgp = vg[0] if has_w else vg[1]                          # the gate pin: on the gate line, at its top head
+    ga, gb = gates[-1]
+    # drain pins: a Metal2 pad over the Via1 group at each track's end (the integration routes from there)
     for net, xn in zip(all_nets, x_net):
-        g.box("m2", xn - 0.19, track_y(net) - 0.19, xn + 0.19, y_pin)
+        ty = track_y(net)
+        g.box("m2", xn - 0.19, ty - 0.19, xn + 0.19, ty + 0.19)
 
     def pin(lay, name, xx, yy):
         g.label(lay + "_label", name, xx, yy)
         pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
 
-    pin("m2", gate, vgp, y_pin - 0.2)
+    pin("m2", gate, vgp, round((ga + gb) / 2, 3))
     for net, xn in zip(all_nets, x_net):
-        pin("m2", net, xn, y_pin - 0.2)
+        pin("m2", net, xn, round(track_y(net), 3))
     pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
     ports = list(dict.fromkeys(p["name"] for p in pins))
     bb = top.dbbox()

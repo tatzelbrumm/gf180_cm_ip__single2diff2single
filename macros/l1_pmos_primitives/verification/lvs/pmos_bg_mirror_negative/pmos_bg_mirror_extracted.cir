@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:54
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 16:23
 
 .SUBCKT pmos_bg_mirror ca cb vdd vpg_bg
 M$1 vdd ca vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
