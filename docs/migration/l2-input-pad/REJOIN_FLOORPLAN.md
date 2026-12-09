@@ -295,3 +295,20 @@ necessary. Go."
   vdd wiring from the port to every PMOS terminal 0.05 .. 0.45 Ohm (delivered `s2d_slot`: 50.7 .. 69.7 Ohm).
 - **Area:** 195 x 75 = 14625 um2 (delivered 14896 um2, -1.8 %), entirely in the input band; with the pad cell one
   rectangle 75 x 545 um.
+
+## 10. Reworked NMOS cells (l1-nmos-arrays `ce250b0a`, owner 9 Dec: "good enough"; data only, no layout yet)
+
+Outlines as reported by l1-nmos-arrays (data: `macros/nmos_primitives/layout/<cell>.json`, netlists
+`netlist/schematic/*`, sheet actions `docs/migration/l1-nmos-arrays/BACKANNOTATION.md`); not yet checked here.
+
+| Cell | Outline (um), was | Change for the strip |
+| --- | --- | --- |
+| `nsink_s2d_pad` | 48.40 x 31.59, was 62.18 x 35.79 | gate lines; BN and one dummy in the middle; fits the south row (38 um) |
+| `nmirror_tree_s2d_pad` | 23.86 x 11.26, was 29.85 x 22.61 | one gate line `ni`, NBPC at the ends; west side open |
+| `ncasc_s2d_pad` | 26.96 x 13.78, was 26.96 x 14.44 | S/D stubs with 4 Via1, no vss bus for the dummies |
+| `nsw_s2d_pad` | 6.04 x 6.46, was 26.73 x 12.15 | TDN, TPN, TNN only; **TGN (2/1, en_3v3, iref-ni) and BNC (vbnc diode 1/15) placed by the strip** |
+| `nen_s2d_pad` | 28.83 x 4.68, was 28.95 x 13.65 | KP1, KP2 only, turned 90 deg, kpm inside; **IN (2/1) placed by the strip** |
+
+Owner (9 Dec): l1 pin positions are suggestions; buses are only as long as their landings; the strip may move pins and
+connect inside a cell. `nsink_s2d_el` / `_narrow` retired. PMOS (l1-pmos-arrays) and passives (l1-passives `3843234e`:
+`deg_r2_ab` without `--ab`, b pins on top) are being reworked as well; the strip is rebuilt when the owner releases them.
