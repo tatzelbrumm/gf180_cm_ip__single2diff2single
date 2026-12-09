@@ -581,3 +581,16 @@ rerun the later passes or merged them.**
   with the l2-slot branch.
 - The input strip is WIP at `claude/l2-input-pad` d89745b3: 195 x 75 um, 2 terminals unrouted, no checks yet.
 - Global placement on hold (owner).
+
+**9 Dec, owner to l1-nmos-arrays directly:** accepting the NMOS step-1 work was "completely premature". The owner wants
+a rework of nearly all NMOS primitives:
+- wider source / drain connections for 3–4 vias;
+- finger-row cells rotated 90 degrees, with poly connected by abutment;
+- nen / nmisc gates abutted;
+- duplicate Metal2 lines removed;
+- oa_nsmall_slot broken up.
+
+"without the rework, l2 layout, verification, and schematic backannotation steps make no sense."
+- The NMOS cells merged on `migration` (a2e2233c) are therefore provisional.
+- The l2 strips and blocks built on them, and their back-annotation, wait for the rework.
+- l1-nmos-arrays reports per cell. The coordinator accepts nothing further on NMOS until the owner has reviewed it.
