@@ -7,8 +7,6 @@ nsink_d2s_pad            46.04 x  19.58     901.5  PASS         PASS         PAS
 ncasc_d2s_pad            39.34 x  14.46     568.9  PASS         PASS         PASS       PASS        PASS
 nmirror_bd_slot          21.88 x  11.74     256.9  PASS         PASS         PASS       PASS        PASS
 nfold_rb_slot            43.88 x   6.84     300.1  PASS         PASS         PASS       PASS        PASS
-oa_nsmall_slot           24.24 x   6.64     160.9  PASS         PASS         PASS       PASS        PASS
-nsw_rb_slot               7.60 x  10.36      78.7  PASS         PASS         PASS       PASS        PASS
 nsink_s2d_pad            48.40 x  31.59    1529.0  PASS         PASS         PASS       PASS        PASS
 ncasc_s2d_pad            26.96 x  13.78     371.5  PASS         PASS         PASS       PASS        PASS
 nmirror_tree_s2d_pad     23.86 x  11.26     268.7  PASS         PASS         PASS       PASS        PASS

@@ -45,6 +45,8 @@ Answers to the owner's questions:
   limit any more and are not instantiated. The south row there leaves about 38 um of height for the sink. So the row
   counts of `_el` / `_narrow` have no reason left. **Owner: "retire nsink_s2d_el and nsink_s2d_narrow"** (done,
   `macros/nmos_primitives/RETIRED.md`).
+- `oa_nsmall_slot`, `nsw_rb_slot`: l2-slot places MC10, MS2, SKS, MS3, TGN, TDN and SPD as its own single
+  transistors (l2-slot, 9 Dec). **Owner: "retire oa_nsmall_slot and nsw_rb_slot"** (done, `RETIRED.md`).
 
 ## Rework after the owner's corrections of 9 Dec
 

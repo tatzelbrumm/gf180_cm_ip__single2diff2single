@@ -1202,3 +1202,7 @@ PRIMITIVES.pop("bg_nsmall_slot", None)
 # wide input pad build, which is gone; the current input design uses only nsink_s2d_pad (l2-input-pad).
 PRIMITIVES.pop("nsink_s2d_el", None)
 PRIMITIVES.pop("nsink_s2d_narrow", None)
+# oa_nsmall_slot, nsw_rb_slot: retired (owner, 9 Dec). l2-slot places MC10, MS2, SKS, MS3, TGN, TDN and SPD as its own
+# single transistors, so neither cell has a user.
+PRIMITIVES.pop("oa_nsmall_slot", None)
+PRIMITIVES.pop("nsw_rb_slot", None)
