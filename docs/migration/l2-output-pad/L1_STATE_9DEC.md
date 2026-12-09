@@ -31,11 +31,31 @@ Consequences for the strip:
 - **Floorplan:** the tree (23.4 x 19.3) and the sink (46.0 x 19.6) are now small enough to sit in the north lane beside
   the units, so the sink and tree columns of T9 can go. To be re-planned with `plan_rejoin.py` when layout is released.
 
-## PMOS (l1-pmos-arrays, owner reviewing; not released)
+## PMOS (l1-pmos-arrays, `claude/l1-pmos-arrays` 2fb8efe9; released by the owner for the l2 data, 9 Dec)
 
-- The unit arrays split into input-pair and tail-source primitives.
-- Loads and load cascodes rotated for gate abutment.
-- No outlines yet: wait for the owner's release.
+Source: `macros/l1_pmos_primitives/layout/` (pins in `OUTLINES.md`), `docs/migration/l1-pmos-arrays/PRIMITIVES.md`
+(section "Owner's review of 9 Dec 2026"), `REWORK_DDA.md`. Pins are suggestions (owner).
+
+| cell | used in the strip as | outline (um) | was | change |
+| --- | --- | --- | --- | --- |
+| `d2s_units4` | Xunits | **retired** | 37.42 x 124.78 (P8b) | the 4-unit array with the 54 um resistor gap is gone |
+| `pmos_dda_pairs4` (new) | replaces the input pairs of Xunits | 27.76 x 28.52 | - | input transistors of XA, XB, XC1, XC2, each in its own well, 2 x 2 common-centroid quads, no gap |
+| `pmos_dda_tails4` (new) | replaces the tails of Xunits | 29.32 x 42.58 | - | tail current sources in one well |
+| `pmos_d2s_loads` | Xloads | 32.40 x 14.84 | 34.28 x 22.88 | two gate lines PL PR PR PL / PR PL PL PR; narrow end dummies (D = S = vdd) |
+| `pmos_d2s_load_cascodes` | Xlcasc | 39.18 x 13.10 | 20.34 x 20.62 | vbpc in the vertical centre, PCR the mirror of PCL; narrow end dummies |
+| `pmos_d2s_bias_tails`, `d2s_ptails2` | Xptails, Xptails2 | as P5 | | vias only |
+| `pmos_d2s_classab_tubs` | pad part | 16.26 x 12.26 | | pins on short pads; RP2's diode joined in Metal1 |
+| `pmos_d2s_switches` | (pad / my switch rows) | **retired** | | XIEP (2 / 0.7, vdd -> en_b, gate en_hv), XSA (2 / 0.7, vdd -> a, gate en_hv), XSABP (1 / 0.7, vdd -> vabp, gate en_hv) and XBPC (1 / 4, vdd -> vbpc, diode) become single transistors placed at this level |
+
+Consequences for the strip:
+- **Units:** the 124.78 um unit array is gone. That was what set the strip's length.
+- **New front end:** pairs (27.8 x 28.5) + tails (29.3 x 42.6) + the four degeneration resistors (`deg_r4_ab` 26.80 x
+  42.45, or as single units) are placed by this level. The owner's rule: the tail array beside the pair block, never
+  between input transistors.
+- **Length:** with the NMOS changes above, the strip should come out much shorter than 240 um. To be planned when
+  layout is released.
+- **Back-annotation:** the narrow end dummies of loads and load cascodes, and the single transistors XIEP / XSA / XSABP
+  / XBPC. Today they sit in my own switch-row cells (`d2s_lsp2` third row, `d2s_pbpc`, the pad part's `d2s_psw_pad`).
 
 ## Passives (l1-passives, `claude/l1-passives` 3843234e)
 
