@@ -70,7 +70,7 @@ def _tracks(intervals):
 
 
 def gate_lines(lines, cell_name, bulk="vdd", w_dum=1.0, nv_max=4, ring_rows=1, gate_at="ends", strap_side=None,
-               port_order=None, gate_pin="m2"):
+               port_order=None, gate_pin="m2", equal_buses=False):
     """Gate-line cell. lines: bottom to top, each dict(gate, l, islands=[dict(dev, w, s, d, flip=False)],
     orient=+1 (source row below the line, drain row above) or -1).
     gate_at: "ends" (contact columns beyond both end dummies; one Metal1 strip at each end joins the lines' gates) or
@@ -187,6 +187,12 @@ def gate_lines(lines, cell_name, bulk="vdd", w_dum=1.0, nv_max=4, ring_rows=1, g
             if net in strap_x:
                 a, b = iv[net]
                 iv[net] = (min(a, strap_x[net] - 0.45), max(b, strap_x[net] + 0.45))
+        if equal_buses and iv:
+            # owner (9 Dec, pmos_s2d_loads): "make the horizontal dd, ln, lp metal1 lines equal length (for
+            # symmetry)": every bus of the channel spans the same x range (one track each)
+            a = min(v[0] for v in iv.values())
+            b = max(v[1] for v in iv.values())
+            iv = {net: (a, b) for net in iv}
         trk[c] = (_tracks(iv), iv)
 
     # ---- y layout ------------------------------------------------------------------------------------------------
@@ -372,6 +378,7 @@ def s2d_loads(cell_name="pmos_s2d_loads", **kw):
         return out
     lines = [dict(gate="vcmfb", l=4.0, orient=1, islands=isl(["LP", "LN", "D", "D", "LN", "LP"])),
              dict(gate="vcmfb", l=4.0, orient=-1, islands=isl(["LN", "LP", "D", "D", "LP", "LN"]))]
+    kw.setdefault("equal_buses", True)
     return gate_lines(lines, cell_name, port_order=["vcmfb", "dd", "lp", "ln", "vdd"], **kw)
 
 
@@ -615,10 +622,11 @@ def long_stack(groups, bulk="vdd", cell_name="pmos_long_stack", port_order=None)
 
 
 def slot_misc(cell_name="pmos_slot_misc", **kw):
-    """Slot start-up devices: MS1 (vdd -> ks_bg, W 0.36 L 60, gate en_b_bg) at the bottom with its strap below;
-    MS1B (ks -> ms1) and MS1A (vdd -> ms1), W 0.5 L 50, on ONE en_b gate finger above, strap on top, ms1 bridged.
+    """Slot start-up devices: MS1B (ks -> ms1) and MS1A (vdd -> ms1), W 0.5 L 50, in series on ONE en_b gate finger,
+    strap on top, ms1 bridged. MS1 (W 0.36 L 60) is out of the cell (owner, 9 Dec), as is TGP.
     TGP (W 1 L 1, iref -> ni, gate en_b_rb) is out of the cell (owner, 9 Dec: "move small transistor out of the
     array"): the l2 agent places it as a single transistor."""
-    groups = [dict(gate="en_b_bg", l=60.0, strap="bot", rows=[("MS1", 0.36, "vdd", "ks_bg")]),
-              dict(gate="en_b", l=50.0, strap="top", rows=[("MS1B", 0.5, "ks", "ms1"), ("MS1A", 0.5, "vdd", "ms1")])]
-    return long_stack(groups, cell_name=cell_name, port_order=["en_b", "ms1", "en_b_bg", "ks_bg", "ks", "vdd"], **kw)
+    # owner (9 Dec, second pass): "series connected transistors are good, l2 needs to break off the long single
+    # transistor": MS1 (vdd -> ks_bg, W 0.36 L 60, gate en_b_bg) is out as well; the l2 agent places it
+    groups = [dict(gate="en_b", l=50.0, strap="top", rows=[("MS1B", 0.5, "ks", "ms1"), ("MS1A", 0.5, "vdd", "ms1")])]
+    return long_stack(groups, cell_name=cell_name, port_order=["en_b", "ms1", "ks", "vdd"], **kw)

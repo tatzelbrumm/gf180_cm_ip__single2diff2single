@@ -227,7 +227,9 @@ PRIMITIVES = {
     # owner's review (9 Dec): "stack horizontally long transistors vertically, gate abutment where possible", >= 2 vias,
     # "move small transistor out of the array": MS1 / MS1B + MS1A stacked (pmos_rework.long_stack), TGP out (l2 places
     # it); ports iref, ni, en_b_rb dropped.
-    "pmos_slot_misc": (pmos_rework.slot_misc, dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),
+    # Owner, second pass: "series connected transistors are good, l2 needs to break off the long single transistor":
+    # MS1 out too; ports en_b_bg, ks_bg dropped (now en_b ms1 ks vdd)
+    "pmos_slot_misc": (pmos_rework.slot_misc, dict(cell_name="pmos_slot_misc"), ("ms1", "en_b")),
 }
 
 # Cells no longer delivered (their sheets use the cells that replaced them); still buildable by name, written to
@@ -236,7 +238,10 @@ RETIRED = {"pmos_unit_array6", "pmos_unit_array4", "pmos_unit_array4_g53", "d2s_
            "pmos_unit_stack4", "pmos_unit_stack2", "pmos_oa_mirror", "pmos_rb_tails", "pmos_dist_bgv_cascode",
            # owner (9 Dec): the common-well array is "COMPLETELY MISPLACED if it adds distance to the input transistors
            # of the DDA": one pair block per DDA (input pad 6 units, output pad 4), never split 4 + 2
-           "pmos_dda_pairs2", "pmos_dda_tails2"}
+           "pmos_dda_pairs2", "pmos_dda_tails2",
+           # owner (9 Dec): "pmos_d2s_switches, pmos_s2d_pd_switches pmos_slot_switches need to get broken up": the l2
+           # agents place their devices as single transistors (device lists in PRIMITIVES.md)
+           "pmos_d2s_switches", "pmos_s2d_pd_switches", "pmos_slot_switches"}
 
 
 def lay_dir(name):

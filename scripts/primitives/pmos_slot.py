@@ -1007,15 +1007,10 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     bar1 = round(xdl - 0.59, 3) if has_w else edge_w
     bar2 = round(xdr2 + 0.59, 3) if has_e else edge_e
     vg = (round(xdl - 0.41, 3) if has_w else None, round(xdr2 + 0.41, 3) if has_e else None)   # gate lines
-    pins_west = not has_e                                    # drain pin lines at the west end when E is open
-    if pins_west:
-        x_net = [round(vg[0] - 0.70 * (i + 1), 3) for i in range(len(all_nets))]
-        rx1 = round(x_net[-1] - 0.19 - 0.23 - 0.20, 3)
-        rx2 = edge_e
-    else:
-        x_net = [round(vg[1] + 0.70 * (i + 1), 3) for i in range(len(all_nets))]
-        rx1 = round(bar1 - 0.40, 3) if has_w else edge_w
-        rx2 = round(x_net[-1] + 0.19 + 0.23 + 0.20, 3)
+    # owner's review (9 Dec, second pass): no staggered pin vias, no area reserved for pin lines beside the gate line;
+    # the channel tracks run from end to end, the pins are Metal1 labels on them (the l2 agent contacts them)
+    rx1 = round(bar1 - 0.40, 3) if has_w else edge_w
+    rx2 = round(bar2 + 0.40, 3) if has_e else edge_e
     rin = (rx1, 0.0, rx2, ry2)
     fs = [[fingers(g, xs[k], cy[r], w, l, nf, "p", "h", implant=False) for k in range(ncols)] for r in (0, 1)]
     ends = [(side, x1) for side, x1, present in (("L", xdl, has_w), ("R", xdr, has_e)) if present]
@@ -1110,36 +1105,31 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
         for r in (0, 1):
             jumper(x1, w_dum, r)
         devs.append((f"DE{side}", src, gate, src, src, 2 * nf * w_dum, l, 2 * nf))
-    # tracks in the channel; the gate track (diode only) from the left gate line to the centre column
+    # tracks in the channel, all from end to end (equal length): 0.23 from the ring side, or on an open side 0.30
+    # inside the edge (W) / just past the last drain line's via (E), so that the abutted partner's tracks keep 0.23;
+    # the gate track (diode only) lands on the gate line(s) over the heads with a via where it crosses them
+    xt1 = round(rx1 + 0.23, 3) if has_w else round(edge_w + 0.30, 3)
+    xt2 = round(rx2 - 0.23, 3) if has_e else round(x_st[1][-1] + 0.19, 3)
     for net, ty in zip(nets, y_tr):
+        g.box("m1", xt1, ty, xt2, ty + TRACK_W)
         if net == gate and diode:
-            g.box("m1", vg[0] - 0.19, ty, x_st[1][cc] + 0.25, ty + TRACK_W)
-            g.via_at(vg[0], ty + TRACK_W / 2, m1=False, m2=False)
-        else:
-            xn = x_net[all_nets.index(net)]
-            if pins_west:
-                g.box("m1", xn - 0.19, ty, x_st[1][-1] + 0.25, ty + TRACK_W)
-            else:
-                g.box("m1", x_st[0][0] - 0.25, ty, xn + 0.19, ty + TRACK_W)
-            g.via_at(xn, ty + TRACK_W / 2, m1=False, m2=False)
+            for xv in vg:
+                if xv is not None:
+                    g.via_at(xv, ty + TRACK_W / 2, m1=False, m2=False)
     g.box("pplus", rx1 + 0.20, 0.20, rx2 - 0.20, ry2 - 0.20)
     ring = tap_ring(g, *rin, "p", rows=ring_rows,
                     open_={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_})
     rw = round(rin[1] - ring[1], 3)                          # ring width (one or two contact rows)
-    vgp = vg[0] if has_w else vg[1]                          # the gate pin: on the gate line, at its top head
+    vgp = vg[0] if has_w else vg[1]                          # the gate pin: the top head's Metal1 on that side
     ga, gb = gates[-1]
-    # drain pins: a Metal2 pad over the Via1 group at each track's end (the integration routes from there)
-    for net, xn in zip(all_nets, x_net):
-        ty = track_y(net)
-        g.box("m2", xn - 0.19, ty - 0.19, xn + 0.19, ty + 0.19)
 
     def pin(lay, name, xx, yy):
         g.label(lay + "_label", name, xx, yy)
         pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
 
-    pin("m2", gate, vgp, round((ga + gb) / 2, 3))
-    for net, xn in zip(all_nets, x_net):
-        pin("m2", net, xn, round(track_y(net), 3))
+    pin("m1", gate, vgp, round((ga + gb) / 2, 3))
+    for net in all_nets:                                     # drain pins: Metal1 labels at the tracks' west ends
+        pin("m1", net, round(xt1 + 0.30, 3), round(track_y(net), 3))
     pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
     ports = list(dict.fromkeys(p["name"] for p in pins))
     bb = top.dbbox()

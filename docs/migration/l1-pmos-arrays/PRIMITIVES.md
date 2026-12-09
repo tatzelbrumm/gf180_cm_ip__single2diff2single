@@ -53,6 +53,33 @@ start-up).
   `d2s_units4`, `pmos_unit_stack6` / `4` / `2`, `pmos_oa_mirror`, `pmos_rb_tails`, `pmos_dist_bgv_cascode`,
   `pmos_bg_leg_cascodes`). They stay buildable by name.
 
+**Second pass (owner, 9 Dec evening)**
+- Rotated mirrors (`pmos_oa_core_mirror`, `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`, `pmos_bg_mirror`, retired
+  `pmos_oa_mirror`): "get rid of the staggered ... vias", "get rid of the area to the right that was reserved for the
+  vertical metal2 lines", "Make the horizontal metal1 lines go from end to end. make the pins (labels) metal1 and let
+  the l2 layout agent figure out how to contact them with their metal2 routing." Done: every channel track runs from
+  ring side to ring side (on an open side to the edge's margin), no Metal2 pads or vias at the track ends, the cells
+  lose the 0.70 um-per-net pin area beside the gate line; pins are Metal1 labels (34/10) on the tracks (drains) and on
+  the top gate head (gate). The Metal2 gate line over the heads inside the ring stays.
+- `pmos_s2d_loads`: "make the horizontal dd, ln, lp metal1 lines equal length (for symmetry)": the three channel
+  buses (Metal2) span the same x range (`gate_lines(equal_buses=True)`).
+- `pmos_d2s_switches`, `pmos_s2d_pd_switches`, `pmos_slot_switches`: "need to get broken up": retired
+  (`layout/retired/`); the l2 agents place their devices as single transistors (all `pfet_06v0`, bulk `vdd`):
+
+  | cell | device: W / L um, source -> drain, gate |
+  | --- | --- |
+  | `pmos_s2d_pd_switches` | **retired** (`layout/retired/`, owner 9 Dec: broken up by the l2 agents): TPP 1 / 1, vcm -> voutp, en_3v3; TNP 1 / 1, vcm -> voutn, en_3v3; BPC 2 / 6, vdd -> vbpc, gate vbpc (diode) |
+  | `pmos_d2s_switches` | **retired** (`layout/retired/`, owner 9 Dec: broken up by the l2 agents): XIEP 2 / 0.7, vdd -> en_b, en_hv; XSA 2 / 0.7, vdd -> a, en_hv; XSABP 1 / 0.7, vdd -> vabp, en_hv; XBPC 1 / 4, vdd -> vbpc, gate vbpc (diode) |
+  | `pmos_slot_switches` | **retired** (`layout/retired/`, owner 9 Dec: broken up by the l2 agents): PS0..2 4 / 1, d<j> -> iout<j>, en<j>_b; SVPG 1 / 1, vdd -> vpg, en; SPG 1 / 1, vdd -> vpg_bg, en_bg; TSP 1 / 1, vpc_bg -> vpcl, selbg_b; SPU 1 / 1, vdd -> vpcl, selbg |
+
+- `pmos_slot_misc`: "series connected transistors are good, l2 needs to break off the long single transistor": the
+  cell keeps MS1B / MS1A in series on one L 50 gate; MS1 (vdd -> ks_bg, gate en_b_bg; drawn W 0.36 L 60 for the
+  table's W 0.3 L 50) and TGP (W 1 L 1, iref -> ni, gate en_b_rb) are placed by the l2 agent. Ports now
+  `en_b ms1 ks vdd`.
+- `pmos_dda_pairs2` / `tails2` were retired because they only served a 4 + 2 split of the input pad's six units
+  (A1, A2, F1, F2 | M1, M2), which would put distance between M1 / M2 and the other input transistors; restored at
+  once if a 2-unit DDA is wanted.
+
 **Per cell**
 
 | cell (owner's note) | done |
