@@ -40,6 +40,10 @@ Answers to the owner's questions:
   wide (2 per row: 22.96 um), the narrow strip 37 um (3 per row: 29.32 um). Four rows would take 5 per row: about
   38 um with ring, just over both strips; two rows of 9 about 61 um. The one full-size dummy completes the 18-position
   grid for 17 fingers; it now sits next to BN in the middle.
+  **Correction (l2-input-pad, 9 Dec, later):** the 35 / 37 um strips belonged to the old wide-pad build and are gone.
+  The current input design (75 um strip `s2d_slot`) uses only `nsink_s2d_pad`; `_el` and `_narrow` have no width
+  limit any more and are not instantiated. The south row there leaves about 38 um of height for the sink. So the row
+  counts of `_el` / `_narrow` have no reason left: retire them, or redraw them as 4 rows if a use comes back.
 
 ## Rework after the owner's corrections of 9 Dec
 
