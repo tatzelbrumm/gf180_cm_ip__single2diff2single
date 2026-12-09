@@ -39,6 +39,10 @@ start-up).
   a label on the pad / bus / gate line where the net is. The l2 agents were told (9 Dec) that pins are suggestions.
 - *"the vertical metal2 connection within the guard ring between two horizontal abutted gates is okay. DO NOT REPLACE
   WITH ONLY POLY"*: kept in every gate-line cell (a poly-only trial on the mirrors was reverted the same hour).
+- Latch-up decides the DDA tail cells' rings: with one-row rings and no tap strip their wells measured LU.7 1.4 to
+  2.6 % and `pmos_dda_tails6` LU.4 18.1 um (> 15 um); hence the n+ tap strip between the stacks and two contact rows
+  (tails6 9.53 um / 3.2 %, tails4 9.53 um / 3.9 %, tails2 one row 7.32 um / 3.1 %). Their gates are contacted at the west
+  end only (DC bias `vbp`).
 - Retired cells moved out of the review set: `layout/retired/` (`pmos_unit_array6`, `_array4`, `_array4_g53`,
   `d2s_units4`, `pmos_unit_stack6` / `4` / `2`, `pmos_oa_mirror`, `pmos_rb_tails`, `pmos_dist_bgv_cascode`,
   `pmos_bg_leg_cascodes`). They stay buildable by name.
