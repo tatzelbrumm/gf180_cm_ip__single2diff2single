@@ -14,7 +14,8 @@ primitive: their `generic/rules.md` (rules 1-28, G1-G24), `generic/patterns.md` 
 in their `generic/SKILL_draft.md` apply here unchanged unless a rule below says otherwise. The block-assembly skill
 (level 2, placing primitives) is `.../bg_core_pd_2026-10-28/skill/generic/` there.
 
-Process values, rule numbers and pitfalls of gf180mcuD: `gf180mcuD.md` next to this file.
+Process values, rule numbers and pitfalls of gf180mcuD: `gf180mcuD.md` (NMOS, `nfet_06v0`) and `pmos_gf180mcuD.md`
+(PMOS, `pfet_06v0`, written by `l1-pmos-arrays`) next to this file.
 
 ## Lesson first: what the owner rejected (9 Dec), and the rule that prevents it
 
@@ -82,6 +83,29 @@ R9. **Look before reporting.** Render every cell at legible scale, and check it 
     device widen the array? Is any poly or metal longer than its job? Then report DRC / LVS results, sizes before /
     after and the pictures, and say plainly that the owner has not reviewed them yet. A rerun, XOR or DRC by a
     coordinator is not acceptance of the layout style.
+
+## Rules from the owner's PMOS review (9 Dec, relayed by `l1-pmos-arrays`; common to both polarities)
+
+`l1-pmos-arrays` uses this skill as the common one (owner: "establish and share a common set of rules and skills");
+its PMOS values and pitfalls go into `pmos_gf180mcuD.md` next to this file.
+
+R10. **A pin is a label on the bus where the net already is.** No Metal2 pin lines that run from an internal bus or
+     channel track to a cell edge ("the pins do not have to be on top"); the l2 stage connects to the bus and may
+     remove interconnect stubs.
+
+R11. **Symmetry about a shared bias line.** Two devices that share a gate (a cascode pair on `vbpc`, `vpc_bg`) put
+     that gate line in the vertical middle of the cell, and the two devices are mirror images under a flip about it.
+
+R12. **Unrelated switches are not a primitive.** An array of switches that do not match each other is broken up;
+     the l2 stage places them as single transistors (R4, stronger).
+
+R13. **Fold long transistors.** A transistor much longer than the rest of the cell is split into islands on lines
+     stacked vertically; a small transistor next to it moves out of the array. (An owner decision for one cell
+     wins: `nfold_rb_slot` keeps F as one 40 um island, 8 Dec.)
+
+R14. **Only what matches goes together, and no gap without a job.** Degenerated differential input pairs sit close
+     together and match; input transistors and cascoded current sources are separate primitives; no empty channel
+     that carries nothing (a 50 um resistor channel in a unit array: "makes absolutely no sense").
 
 ## Procedure
 
