@@ -23,6 +23,20 @@ STUB_W = 0.38       # Metal1 stub from a head to its track; via enclosure 0.06 o
 TRK_W = 0.30        # Metal2 track
 TRK_P = 0.60        # Metal2 track pitch (0.30 space)
 PIN_W = 0.38        # Metal2 pin stub across the ring
+VP_H = Ly.V1_SIZE / 2 + Ly.V1_SPACE / 2    # via pair: two Via1 side by side along x, centres at xc -/+ 0.26
+PAD_H = Ly.V1_SIZE / 2 + VP_H + Ly.V1_ENC_EOL   # half width of the Metal1 / Metal2 pad of a via pair (0.45)
+
+
+def via_pair(c, x, y):
+    """Two Via1 side by side along x (owner, 9 Dec: more than one via where space allows), with 0.90 x 0.30 um Metal1
+    and Metal2 pads: 0.06 um enclosure at the ends (V1.3c / V1.4b), 0.02 um at the sides as on a 0.30 um track, so
+    the pad keeps 0.30 um to the next track (M2.2a 0.28) and 0.25 um to the head pads (M1.2a 0.23); fits the 1.40 um
+    stripe pitch (0.50 um to a neighbour's pad)."""
+    for dx in (-VP_H, VP_H):
+        via1(c, x + dx, y)
+    h = TRK_W / 2
+    c.box(Ly.METAL1, x - PAD_H, y - h, x + PAD_H, y + h)
+    c.box(Ly.METAL2, x - PAD_H, y - h, x + PAD_H, y + h)
 
 
 def r_seg(W, L, rsh=Ly.RSH_1K):
@@ -159,16 +173,16 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
             uc = u0 + assign[net] * TRK_P
             for i in idx:
                 stub_top[i] = max(stub_top.get(i, 0), uc + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
-                via1(c, xc[i], Y(uc))
-            x1 = xc[idx[0]] - Ly.V1_SIZE / 2 - Ly.V1_ENC_EOL
-            x2 = xc[idx[-1]] + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL
+                via_pair(c, xc[i], Y(uc))
+            x1 = xc[idx[0]] - PAD_H
+            x2 = xc[idx[-1]] + PAD_H
             c.box(Ly.METAL2, x1, Y(uc - TRK_W / 2), x2, Y(uc + TRK_W / 2))
             info["tracks"][side][net] = (round(snap(Y(uc)), 3), idx)
         # pin vias beyond the last track: 0.7 keeps the pin's Metal2 0.36 from that track (M2.2a 0.28)
         u_out = u0 + (len(rows) - 1) * TRK_P + 0.7 if rows else u0
         for net, i in pinned:
             stub_top[i] = max(stub_top.get(i, 0), u_out + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
-            via1(c, xc[i], Y(u_out))
+            via_pair(c, xc[i], Y(u_out))
         for i, ut in stub_top.items():
             c.box(Ly.METAL1, xc[i] - STUB_W / 2, Y(Ly.HEAD_M1[0]), xc[i] + STUB_W / 2, Y(ut))
         # ring inner edge beyond the channel

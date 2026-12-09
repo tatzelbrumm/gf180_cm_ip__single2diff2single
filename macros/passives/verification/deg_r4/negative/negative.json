@@ -1,0 +1,12 @@
+{
+ "cell": "deg_r4",
+ "removed": {
+  "change": "marker 110/5 deleted",
+  "box_um": "(13.5,2.7;14.5,39)"
+ },
+ "netgen": "Circuits match uniquely.",
+ "netgen_pass": false,
+ "klayout_lvs": "ERROR : Netlists don't match",
+ "klayout_lvs_pass": false,
+ "negative_test_passed": true
+}

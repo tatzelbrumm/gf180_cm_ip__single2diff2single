@@ -2,7 +2,7 @@
  "cell": "bg_res",
  "removed": {
   "change": "marker 110/5 deleted",
-  "box_um": "(54.2,3.09;55.2,10.99)"
+  "box_um": "(52.8,3.09;53.8,10.99)"
  },
  "netgen": "Circuits match uniquely.",
  "netgen_pass": false,

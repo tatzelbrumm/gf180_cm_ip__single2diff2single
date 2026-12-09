@@ -2,7 +2,7 @@
  "cell": "pnp8",
  "removed": {
   "change": "marker 118/5 deleted and its DRC_BJT 127/5",
-  "box_um": "(10.52,10.52;15.52,15.52)"
+  "box_um": "(10.14,10.14;15.14,15.14)"
  },
  "netgen": "Netlists do not match.",
  "netgen_pass": false,

@@ -71,14 +71,13 @@ P10. **A negative test must change something both tools see.** Deleting a recogn
 
 ## What the MOS reviews (R1-R14) mean for the passive cells (proposed, not yet applied)
 
-- **R2, two to four vias.** The resistor arrays connect every head and pin with one Via1 (`deg_r4_ab` 16, `bg_res`
-  78, `rtie_pair` 4 single-via connections); the capacitors and `pnp8` already use via rows. `multivia.py`
-  (`l1-pmos-arrays`) grows only some of them (the 0.30 um channel tracks at 0.60 um pitch leave no room: `bg_res` 12 of
-  78, `deg_r4_ab` 10 of 16, `rtie_pair` 4 of 4; DRC and LVS stay clean). The full fix belongs in the generator: two
-  vias side by side along each track, the Metal1 stub widened to 0.90 um at the via (inside the 1.40 um stripe pitch).
-- **R10, no pin lines.** `deg_r4_ab`'s b lines (39.8 um of Metal2 in the stripe gaps) and `pnp8`'s `ea` line (22.3 um)
-  exist only to put a pin on an edge. Under R10 the pin is a label on the head stub or the emitter pad, and the ab
-  variant becomes the plain array with labels. The short Metal2 stubs over the tap strip (under 1.6 um) are pin pads.
+- **R2, two to four vias.** Applied in the generator (owner, 9 Dec: "use more than 1 via where space allows"): every
+  channel-track and pin connection of the resistor arrays (`rstripes.py`) is a pair of Via1 side by side along the
+  track, centres 0.26 um either side of the stripe centre, on a 0.90 x 0.38 um Metal1 and Metal2 pad (inside the
+  1.40 um stripe pitch). The capacitors and `pnp8` already had via rows. The `--ab` crossing via (superseded) is single.
+- **R10, no pin lines.** Applied to `deg_r6_ab` / `deg_r4_ab` (owner, 9 Dec): the b lines down the stripe gaps are gone,
+  a and b pins are both on the top edge and the routing is left to l2. `pnp8`'s `ea` line (22.3 um of Metal2 down to
+  the bottom edge) still exists; under R10 it would become a label on the centre emitter pad (not asked yet).
 - **R14, no gap without a job.** The owner called a resistor channel inside a PMOS unit array "makes absolutely no
   sense". The degeneration resistors are a primitive of their own; the block places them next to the input pairs,
   not in an empty channel of the PMOS array.

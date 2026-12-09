@@ -4,7 +4,7 @@
 
 Each device is the PDK's fixed layout of the vertical PNP (libs.tech/klayout/tech/pymacros/klayout_api_cells/bjt/
 <device>.gds: emitter, n-well base ring, p+ collector ring, DRC_BJT and LVS_BJT markers), copied without its text
-labels, at a pitch of cell + 0.40 um (PPlus 0.40 apart, PP.2). Base = collector = vss, as in the Banba core
+labels, collector rings 0.34 um apart (DF.3c_LV 0.32 inside DRC_BJT), p+ implant filled across the gaps. Base = collector = vss, as in the Banba core
 (`XQ1 vss vss ea pnp_05p00x05p00`): every base ring is joined to its collector ring by Metal1 at the four corners,
 and all collector rings form one Metal1 grid tied to an outer p+ ring.
 
@@ -61,11 +61,22 @@ def load_unit(device):
     return regs, size, rings
 
 
-def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", ring=True):
+def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", ring=True, share=False, gap=0.34):
     regs, size, rings = load_unit(device)
     (col_box, col_hole), (base_box, base_hole), (em_box, _) = rings
     um = lambda v: v * 0.001
-    P = snap(size + 0.40)
+    # shared collector rings (owner request, 9 Dec; opt-in, NOT legal under the PDK KLayout deck): neighbours overlap so
+    # that the right collector-ring segment of one device is the left segment of the next (pitch = hole edge - ring
+    # outer edge). Magic DRC and netgen accept it. The KLayout deck does not: BJT.2 (drc_bjt.rb:41) wants each DRC_BJT
+    # to cover all p+ COMP in psub it touches, i.e. the whole shared collector grid, while the LVS deck takes the
+    # collector terminal from the extents of p+ inside DRC_BJT (bjt_derivations.lvs), so merged markers short e1/e2/sub.
+    # Cut markers give BJT.2 x9 and DF.3c_LV x28 (COMP cut at the marker gap). Default: separate rings, PP.2 between.
+    # separate rings (default): collector-ring COMP gap `gap` between neighbours. 0.34 um (owner, 9 Dec: as close as
+    # legal): DF.3c_LV wants 0.32 um COMP space inside DRC_BJT; the PDK's DRC_BJT sits 0.16 um beyond the collector
+    # COMP, so 0.34 keeps the neighbours' markers 0.02 um apart (separate collector terminals for the LVS deck) and
+    # 0.18 um from the other device's COMP (BJT.3, 0.1). The p+ implant is filled across the gap (else PP.2, 0.40).
+    # Until 9 Dec the pitch was cell + 0.40 um (PPlus 0.40 apart), i.e. gap 0.72.
+    P = snap((col_hole[2] - col_box[0]) * 0.001) if share else snap((col_box[2] - col_box[0]) * 0.001 + gap)
     ly = kdb.Layout()
     ly.dbu = 0.001
     c = Cell(ly, name)
@@ -76,9 +87,29 @@ def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", r
             ox, oy = d(i * P), d(j * P)
             t = kdb.Trans(ox, oy)
             for ld, r in regs.items():
-                if ld == (34, 0):
+                if ld == (34, 0) or (share and ld in ((33, 0), (127, 5))):
                     continue
                 c.cell.shapes(ly.layer(*ld)).insert(r.transformed(t))
+            if share:
+                # contacts: a shared collector-ring segment keeps the contacts of the cell to its left / below only
+                for q in regs[(33, 0)].each():
+                    b = q.bbox()
+                    cxl, cyl = b.center().x, b.center().y
+                    if (i > 0 and cxl < col_hole[0]) or (j > 0 and cyl < col_hole[1]):
+                        continue
+                    c.cell.shapes(ly.layer(33, 0)).insert(b.moved(ox, oy))
+                # DRC_BJT per device, cut at the centre line of each shared ring segment with a 0.02 um gap: the
+                # PDK LVS deck takes the collector terminal from the extents of p+ COMP inside DRC_BJT
+                # (bjt_derivations.lvs:84, 94); one merged marker would give all nine devices one collector region
+                g = 10
+                cl, cr = (col_box[0] + col_hole[0]) // 2, (col_hole[2] + col_box[2]) // 2
+                cb, ct = (col_box[1] + col_hole[1]) // 2, (col_hole[3] + col_box[3]) // 2
+                full = int(round(size / 0.001))
+                x1 = 0 if i == 0 else cl + g
+                x2 = full if i == 2 else cr - g
+                y1 = 0 if j == 0 else cb + g
+                y2 = full if j == 2 else ct - g
+                c.cell.shapes(ly.layer(127, 5)).insert(kdb.Box(ox + x1, oy + y1, ox + x2, oy + y2))
             # Metal1: emitter, base ring, collector ring (from the PDK cell), plus corner bridges base <-> collector
             m1 += regs[(34, 0)].transformed(t)
             # bridges from the collector ring into the base ring at the four corners (0.1 um into the collector
@@ -98,6 +129,15 @@ def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", r
         for j in range(3):
             grid -= kdb.Region(kdb.Box(col_hole[0], col_hole[1], col_hole[2], col_hole[3]).moved(d(i * P), d(j * P)))
     m1 = (m1 + grid).merged()
+    if not share:
+        # p+ implant filled across the gaps between the cells (one implant region; PPlus 0.02 um apart otherwise)
+        pp = regs[(31, 0)].bbox()
+        outer = kdb.Region()
+        for i in range(3):
+            for j in range(3):
+                outer += kdb.Region(pp.moved(d(i * P), d(j * P)))
+        fill = kdb.Region(outer.bbox()) - outer
+        c.cell.shapes(ly.layer(31, 0)).insert(fill)
     c.cell.shapes(ly.layer(*Ly.METAL1)).insert(m1)
     ex = um(em_box[2] - em_box[0]) / 2                     # half emitter
     # Metal2 and Via1
@@ -181,8 +221,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--device", default="pnp_05p00x05p00")
     ap.add_argument("--no-ring", action="store_true")
+    ap.add_argument("--gap", type=float, default=0.34, help="collector-ring COMP gap between neighbours (um)")
+    ap.add_argument("--share", action="store_true",
+                    help="shared collector rings (fails PDK KLayout DRC BJT.2/DF.3c_LV; Magic/netgen pass)")
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", default="pnp8")
     a = ap.parse_args()
-    m = generate(a.out, a.name, a.device, ring=not a.no_ring)
+    m = generate(a.out, a.name, a.device, ring=not a.no_ring, share=a.share, gap=a.gap)
     print(json.dumps({k: m[k] for k in ("cell", "device", "pitch_um", "size_um", "area_um2")}))

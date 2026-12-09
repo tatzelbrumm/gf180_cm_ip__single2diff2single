@@ -50,7 +50,7 @@ def arrangement(res):
     return seq + mid + seq[::-1]
 
 
-def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub", strip=False):
+def generate(res, unit_l, out, name, W=1.0, n_dummy=1, hv=True, sub="sub", strip=False):
     """res: list of (name, a, b, stripes). Even stripe count: a and b on the top edge. Odd: a on the top edge, b on the
     bottom edge (the chain ends in a single stripe)."""
     order = arrangement([(r[0], r[3]) for r in res])
@@ -133,7 +133,7 @@ if __name__ == "__main__":
     ap.add_argument("--res", required=True, help="name:a:b:stripes,... (odd stripes: b on the bottom edge)")
     ap.add_argument("--unit-l", type=float, required=True, help="body length of the unit stripe (um)")
     ap.add_argument("--w", type=float, default=1.0)
-    ap.add_argument("--dummies", type=int, default=2)
+    ap.add_argument("--dummies", type=int, default=1, help="dummy stripes per end (owner, 9 Dec: one is enough)")
     ap.add_argument("--lv", action="store_true")
     ap.add_argument("--strip", action="store_true")
     ap.add_argument("--out", default="macros/passives")

@@ -13,32 +13,32 @@ Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
 
-Class bg_res (0):  Merged 3 parallel devices.
+Class bg_res (0):  Merged 1 parallel devices.
 Class bg_res (0):  Merged 68 series devices.
-Class bg_res (1):  Merged 3 parallel devices.
+Class bg_res (1):  Merged 1 parallel devices.
 Class bg_res (1):  Merged 69 series devices.
 Subcircuit summary:
 Circuit 1: bg_res                          |Circuit 2: bg_res                          
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (76->5)                    |ppolyf_u_1k_6p0 (77->5)                    
+ppolyf_u_1k_6p0 (74->5)                    |ppolyf_u_1k_6p0 (75->5)                    
 Number of devices: 5                       |Number of devices: 5                       
 Number of nets: 7                          |Number of nets: 7                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
 Netlists match uniquely with property errors.
-ppolyf_u_1k_6p0:10 vs. ppolyf_u_1k_6p0:R10:
+ppolyf_u_1k_6p0:9 vs. ppolyf_u_1k_6p0:R9:
  r_length circuit1: 6.32e-05   circuit2: 7.11e-05   (delta=11.8%, cutoff=1%)
 
 Subcircuit pins:
 Circuit 1: bg_res                          |Circuit 2: bg_res                          
 -------------------------------------------|-------------------------------------------
-vssr                                       |vssr                                       
-eb                                         |eb                                         
 vpc                                        |vpc                                        
 vpg                                        |vpg                                        
 ea                                         |ea                                         
 e2                                         |e2                                         
+vssr                                       |vssr                                       
+eb                                         |eb                                         
 sub                                        |sub                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

@@ -1,24 +1,22 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:20
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 20:11
 
 .SUBCKT deg_r4_ab a0 a1 a2 a3 b0 b1 b2 b3 vss
-R$1 \$9 b0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$2 \$8 b1 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$3 \$7 \$15 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$4 \$7 b2 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$5 \$6 \$17 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$6 \$5 \$17 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$7 \$9 \$11 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$8 \$4 \$15 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$9 \$2 a0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$10 \$3 \$13 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$11 \$2 \$11 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$12 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$13 \$5 a3 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$14 \$4 a2 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$1 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$2 \$9 \$11 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$3 \$8 b1 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$4 \$7 \$15 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$5 \$7 b2 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$6 \$6 \$17 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$7 \$5 a3 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$8 \$8 \$13 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$9 \$6 b3 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$10 \$2 a0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$11 \$3 \$13 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$12 \$4 a2 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$13 \$9 b0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$14 \$5 \$17 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
 R$15 \$3 a1 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$16 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$17 \$8 \$13 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$18 \$6 b3 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$19 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$20 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$16 \$2 \$11 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$17 \$4 \$15 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$18 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
 .ENDS deg_r4_ab

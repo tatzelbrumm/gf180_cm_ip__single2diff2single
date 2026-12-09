@@ -13,14 +13,14 @@ Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
 
-Class rvcm (0):  Merged 3 parallel devices.
+Class rvcm (0):  Merged 1 parallel devices.
 Class rvcm (0):  Merged 26 series devices.
-Class rvcm (1):  Merged 3 parallel devices.
+Class rvcm (1):  Merged 1 parallel devices.
 Class rvcm (1):  Merged 26 series devices.
 Subcircuit summary:
 Circuit 1: rvcm                            |Circuit 2: rvcm                            
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (31->2)                    |ppolyf_u_1k_6p0 (31->2)                    
+ppolyf_u_1k_6p0 (29->2)                    |ppolyf_u_1k_6p0 (29->2)                    
 Number of devices: 2                       |Number of devices: 2                       
 Number of nets: 3                          |Number of nets: 3                          
 ---------------------------------------------------------------------------------------
@@ -31,8 +31,8 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: rvcm                            |Circuit 2: rvcm                            
 -------------------------------------------|-------------------------------------------
-ivcm                                       |ivcm                                       
 vssv                                       |vssv                                       
+ivcm                                       |ivcm                                       
 sub                                        |sub                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

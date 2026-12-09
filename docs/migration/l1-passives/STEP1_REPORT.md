@@ -154,3 +154,74 @@ fail.
 Cells the pads generate themselves: `deg_r2_ab` (l2-input-pad): add `--strip`; `d2s_cma` / `d2s_cmb`, `d2s_rsa` /
 `d2s_rsb` (l2-output-pad): `strip=True` in the `moscap.generate` / `rpair.generate` calls. Sent to l2-input-pad,
 l2-output-pad and l2-slot with the outlines on 8 Dec.
+
+## 6. Owner review (9 Dec 2026)
+
+The owner's word, 9 Dec, after looking at the GDS: `deg_r4_ab` / `deg_r6_ab` without the long Metal2 lines that take
+b0..b3 (b0..b5) to the bottom; b at the top like a, l2 decides the routing; one dummy at each end of every resistor
+array, not two; `pnp8`: share the p+ outer guard rings of adjacent PNPs if that is legal; generally more than one via
+where space allows.
+
+What changed in the generators (`scripts/primitives/passives/`):
+
+- **B** `deg_r6_ab` / `deg_r4_ab`: built without `--ab`, so every a and b pin is a Metal2 stub on the top edge (as
+  in `deg_r6` / `deg_r4`); bottom tap strip (`--strip`, P1) as before. Names kept so that the blocks' scripts need no
+  rename. `deg_r.py --ab` still exists and is not used.
+- **D** one dummy stripe per end: new default of `deg_r.py` and `bg_res.py` (`--dummies`; `rpair.py` had one
+  already). -2.8 um width per array.
+- **V** via pairs (`rstripes.via_pair`): every channel-track and pin connection of the resistor arrays has two Via1
+  side by side along the track (centres 0.26 um either side of the stripe centre) on a 0.90 x 0.30 um Metal1 and
+  Metal2 pad: 0.06 um enclosure at the ends, 0.02 um at the sides as on a 0.30 um track. A first try with
+  0.38 um tall pads gave M2.2a x10 and M1.2a x4 on `deg_r6` (0.26 um to the next track, 0.21 um notch above the
+  heads) and was corrected before this run. The capacitors and `pnp8` had via rows already.
+- **P** `pnp8`: shared collector rings are **not legal under the PDK KLayout deck** (built and checked, PRIMITIVES.md
+  section 5, "Packing"): with one DRC_BJT over the array KLayout LVS joins the nine collector terminals (extents of the
+  p+ inside DRC_BJT) and shorts `ea`, `e2`, `vss`; with one DRC_BJT per device, cut on the shared ring, BJT.2 fires
+  x9 and DF.3c_LV x28. Magic DRC and netgen accept both (opt-in `pnp_array.py --share`, 23.76 x 23.76 um). Built
+  instead: separate rings 0.34 um apart (DF.3c_LV 0.32 um), p+ implant filled across the gaps, pitch 8.30 um (was
+  8.68).
+
+Rerun: `source .designinit && bash scripts/primitives/passives/run_all.sh deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3
+deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm`. Results from `macros/passives/verification/<cell>/summary.json` and
+`.../negative/negative.json`; renders `docs/migration/l1-passives/img/<cell>.png`. "Before" is the state of
+`claude/l1-passives` at `ab852b3c`. **[V]**
+
+| Cell | Change | Before (um) | After (um) | Area (um2) | Change | Magic DRC | netgen | KLayout DRC | KLayout LVS | Shared flow | Negative test |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `deg_r6` | D, V | 43.40 x 45.29 | 40.60 x 45.29 | 1966 -> 1839 | -6 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r4` | D, V | 32.20 x 44.09 | 29.40 x 44.09 | 1420 -> 1296 | -9 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r6_ab` | B, D, V | 42.20 x 45.29 | 38.00 x 43.65 | 1911 -> 1659 | -13 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r4_ab` | B, D, V | 29.60 x 43.10 | 26.80 x 42.45 | 1276 -> 1138 | -11 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r3` | D, V | 26.60 x 43.49 | 23.80 x 43.49 | 1157 -> 1035 | -11 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r2` | D, V | 21.00 x 42.89 | 18.20 x 42.89 | 901 -> 781 | -13 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `rser_pair` | V | 13.80 x 9.40 | 13.80 x 9.40 | 130 -> 130 | +0 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | - |
+| `rtie_pair` | V | 7.20 x 8.73 | 7.20 x 8.73 | 63 -> 63 | +0 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `pnp8` | P | 26.04 x 26.04 | 25.28 x 25.28 | 678 -> 639 | -6 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `bg_res` | D, V | 109.40 x 16.59 | 106.60 x 16.59 | 1815 -> 1768 | -3 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `rvcm` | D, V | 47.60 x 14.49 | 44.80 x 14.49 | 690 -> 649 | -6 % | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+
+KLayout DRC "clean": nothing beyond the die-coverage rules; "Shared flow": FLOW.md DRC 743 rules no violation, LVS
+match, sak-drc COUNT 0, sak-lvs pass. Negative test as in section 5 (`rser_pair` is placed by no block and has none).
+In the resistor negative tests netgen prints "Circuits match uniquely." followed by "Property errors were found."
+(the stripe without RES_MK changes the merged resistance), which `negtest.py` counts as a failure, as P10 asks;
+KLayout reports "Netlists don't match". **[V]**
+
+| Cell | Pins (x, y in um; origin lower left) |
+| --- | --- |
+| `deg_r6` | a0 (4.2, 45.09); a1 (7.0, 45.09); a2 (9.8, 45.09); a3 (12.6, 45.09); a4 (15.4, 45.09); a5 (18.2, 45.09); b5 (21.0, 45.09); b4 (23.8, 45.09); b3 (26.6, 45.09); b2 (29.4, 45.09); b1 (32.2, 45.09); b0 (35.0, 45.09); vss (0.8, 22.645) |
+| `deg_r4` | a0 (4.2, 43.89); a1 (7.0, 43.89); a2 (9.8, 43.89); a3 (12.6, 43.89); b3 (15.4, 43.89); b2 (18.2, 43.89); b1 (21.0, 43.89); b0 (23.8, 43.89); vss (0.8, 22.045) |
+| `deg_r6_ab` | a0 (2.9, 43.45); a1 (5.7, 43.45); a2 (8.5, 43.45); a3 (11.3, 43.45); a4 (14.1, 43.45); a5 (16.9, 43.45); b5 (19.7, 43.45); b4 (22.5, 43.45); b3 (25.3, 43.45); b2 (28.1, 43.45); b1 (30.9, 43.45); b0 (33.7, 43.45); vss (19.0, 0.6) |
+| `deg_r4_ab` | a0 (2.9, 42.25); a1 (5.7, 42.25); a2 (8.5, 42.25); a3 (11.3, 42.25); b3 (14.1, 42.25); b2 (16.9, 42.25); b1 (19.7, 42.25); b0 (22.5, 42.25); vss (13.4, 0.6) |
+| `deg_r3` | a0 (4.2, 43.29); a1 (7.0, 43.29); a2 (9.8, 43.29); b2 (12.6, 43.29); b1 (15.4, 43.29); b0 (18.2, 43.29); vss (0.8, 21.745) |
+| `deg_r2` | a0 (4.2, 42.69); a1 (7.0, 42.69); b1 (9.8, 42.69); b0 (12.6, 42.69); vss (0.8, 21.445) |
+| `rser_pair` | pa (5.7, 0.2); pb (8.1, 0.2); pad_a (5.7, 9.2); pad_b (8.1, 9.2); vss (0.8, 4.7) |
+| `rtie_pair` | ng (2.9, 0.2); pg (4.3, 0.2); dvss (2.9, 8.53); dvdd (4.3, 8.53); vss (3.6, 0.6) |
+| `pnp8` | e2 (12.64, 25.08); ea (11.24, 0.2); vss (0.56, 12.64) |
+| `bg_res` | eb (51.9, 0.2); vpg (53.3, 0.2); ea (2.9, 16.39); vssr (103.7, 16.39); vpc (14.1, 16.39); e2 (54.7, 16.39); sub (53.3, 0.6) |
+| `rvcm` | vssv (21.0, 0.2); ivcm (4.2, 14.29); sub (0.8, 7.245) |
+
+
+`bg_res` with one dummy per end: the dummies DR0..DR3 of g2-slot's sheet become two (one each end); l2-slot and g2-slot
+should back-annotate that. Cells the pads generate themselves with these generators (`deg_r2_ab` of l2-input-pad;
+`d2s_rsa` / `d2s_rsb` of l2-output-pad) pick up one dummy and the via pairs on their next run; `deg_r2_ab` drops `--ab`
+to have its b pins on the top edge too.

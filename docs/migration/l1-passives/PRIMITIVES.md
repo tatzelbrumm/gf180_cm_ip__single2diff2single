@@ -37,6 +37,13 @@ Conventions common to all cells:
 > outlines and pins are in `STEP1_REPORT.md` section 5 and `macros/passives/layout/gds/<cell>.json`; where the
 > sections below give other sizes for these cells, they describe the ring versions. The other cells are unchanged.
 
+> **Owner review (9 Dec 2026):** every resistor array has one dummy per end (was two), every channel-track and pin
+> connection has two Via1 side by side (was one), `deg_r6_ab` / `deg_r4_ab` have their b pins on the top edge like
+> the a pins, and `pnp8`'s collector rings are 0.34 um apart (pitch 8.30 um, was 8.68). Shared collector rings were
+> tried and are not legal under the PDK KLayout deck. Current outlines, pins and checks: `STEP1_REPORT.md` section 6
+> and `macros/passives/layout/gds/<cell>.json`. Sizes, pin positions and dummy counts in the sections below are
+> those of the earlier versions. The capacitors are unchanged.
+
 ## 1. `deg_r6`, `deg_r4`: degeneration resistors of the unit cell
 
 The 150 kOhm resistor between the split-tail sources of the unit cell (IHP `unit_r2`, `units.spice` of
@@ -104,7 +111,13 @@ labels a0 and a1 swapped: netgen "Netlists do not match.", KLayout "Netlists don
 (`gf180mcuD-cifout.tech:861-884`); the PCell position fails it with 80 errors on `deg_r4`. The KLayout deck accepts
 both. **[V]**
 
-### `deg_r6_ab`, `deg_r4_ab`: a pins on the top edge, b pins on the bottom edge
+### `deg_r6_ab`, `deg_r4_ab`: the tap-strip versions (since 9 Dec: all pins on the top edge)
+
+> **Owner review, 9 Dec:** the b lines down the stripe gaps are removed. a and b pins are both on the top edge, as in
+> `deg_r6` / `deg_r4`, and l2 decides the routing from there. The names stay, so the blocks' build scripts need no
+> rename. Each is now `deg_r6` / `deg_r4` with the bottom tap strip instead of the ring (`--strip`), one dummy per end
+> and via pairs. Current outlines and pins: `STEP1_REPORT.md` section 6. The text and table below describe the
+> version of 1 to 8 Dec (`deg_r.py --ab`, still available, not used).
 
 For the channel that `l1-pmos-arrays` leaves between the two halves of `pmos_unit_array6` / `pmos_unit_array4`
 (45.46 / 31.58 um wide, 46.5 um high with 0.6 um to its n-wells on both sides): same stripes, pattern and resistance
@@ -228,6 +241,19 @@ Pins: `e2` Metal2 at (14.92, top = 29.84), `ea` Metal2 at (13.52, bottom = 0), `
 
 If a 10 x 10 um emitter is wanted (`--device pnp_10p00x10p00`), the array grows to about 45 um and no longer fits the
 strip; a 1 x 9 row (Q2 Q2 Q2 Q2 Q1 Q2 Q2 Q2 Q2) would then be the way, common centroid in x only. Not built.
+
+**Packing (owner, 9 Dec: share the p+ guard rings if legal).** Two layouts were built and checked:
+
+- *Shared collector rings* (`--share`, pitch 7.54 um, 23.76 x 23.76 um, one ring segment between neighbours, its
+  contacts drawn once). Magic DRC 0 and netgen match, but the PDK KLayout deck rejects it whichever way DRC_BJT is
+  drawn. One marker over the array: the LVS deck takes each collector terminal from the extents of the p+ COMP inside
+  DRC_BJT (`bjt_derivations.lvs`), so all nine collectors become one box and `ea`, `e2` and `vss` short. One marker
+  per device, cut on the shared segment with a 0.02 um gap: KLayout LVS matches, but BJT.2 fires 9 times (each
+  DRC_BJT must cover all the p+ COMP in psub it touches, `drc_bjt.rb:41`, i.e. the whole shared grid) and DF.3c_LV
+  28 times (0.32 um COMP space inside DRC_BJT, broken at the cut). **Not legal under the KLayout deck; not used.** **[V]**
+- *Separate rings, closer* (default since 9 Dec): collector-ring COMP 0.34 um apart (DF.3c_LV 0.32; the PDK's DRC_BJT
+  is 0.16 um beyond the COMP, so the markers stay 0.02 um apart and 0.18 um from the other device's COMP, BJT.3 0.1),
+  p+ implant filled across the gaps (else PP.2 0.40), pitch 8.30 um (was 8.68). All checks pass. **[V]**
 
 ### `bg_res`: bandgap resistors of `bg_core_pd`
 

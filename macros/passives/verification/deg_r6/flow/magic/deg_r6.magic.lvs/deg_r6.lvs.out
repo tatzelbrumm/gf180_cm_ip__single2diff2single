@@ -13,14 +13,14 @@ Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
 
-Class deg_r6 (0):  Merged 3 parallel devices.
+Class deg_r6 (0):  Merged 1 parallel devices.
 Class deg_r6 (0):  Merged 18 series devices.
-Class deg_r6 (1):  Merged 3 parallel devices.
+Class deg_r6 (1):  Merged 1 parallel devices.
 Class deg_r6 (1):  Merged 18 series devices.
 Subcircuit summary:
 Circuit 1: deg_r6                          |Circuit 2: deg_r6                          
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (28->7)                    |ppolyf_u_1k_6p0 (28->7)                    
+ppolyf_u_1k_6p0 (26->7)                    |ppolyf_u_1k_6p0 (26->7)                    
 Number of devices: 7                       |Number of devices: 7                       
 Number of nets: 13                         |Number of nets: 13                         
 ---------------------------------------------------------------------------------------
@@ -31,19 +31,19 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: deg_r6                          |Circuit 2: deg_r6                          
 -------------------------------------------|-------------------------------------------
-a3                                         |a3                                         
+vss                                        |vss                                        
 a5                                         |a5                                         
+a4                                         |a4                                         
+b5                                         |b5                                         
 b4                                         |b4                                         
 b3                                         |b3                                         
 b1                                         |b1                                         
-a0                                         |a0                                         
-a2                                         |a2                                         
-a1                                         |a1                                         
-a4                                         |a4                                         
-b5                                         |b5                                         
 b2                                         |b2                                         
+a0                                         |a0                                         
 b0                                         |b0                                         
-vss                                        |vss                                        
+a1                                         |a1                                         
+a2                                         |a2                                         
+a3                                         |a3                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes deg_r6 and deg_r6 are equivalent.

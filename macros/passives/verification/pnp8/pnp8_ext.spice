@@ -5,7 +5,7 @@ X0 vss vss e2 pnp_05p00x05p00
 **devattr s=1000000,4000
 X1 vss vss e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X2 vss vss ea pnp_05p00x05p00
+X2 vss vss e2 pnp_05p00x05p00
 **devattr s=1000000,4000
 X3 vss vss e2 pnp_05p00x05p00
 **devattr s=1000000,4000
@@ -13,7 +13,7 @@ X4 vss vss e2 pnp_05p00x05p00
 **devattr s=1000000,4000
 X5 vss vss e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X6 vss vss e2 pnp_05p00x05p00
+X6 vss vss ea pnp_05p00x05p00
 **devattr s=1000000,4000
 X7 vss vss e2 pnp_05p00x05p00
 **devattr s=1000000,4000
