@@ -75,23 +75,6 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | `u2_x` | m2 | - | 24.29 | 3.37 |
 | `u2_sb` | m2 | - | 22.395 | 2.87 |
 
-## `pmos_dda_pairs2`: 13.88 x 28.52 um, 396 um2
-
-| Pin | Layer | Edge | x | y |
-| --- | --- | --- | --- | --- |
-| `u0_gp` | m2 | - | 3.47 | 26.65 |
-| `u0_y` | m2 | - | 3.47 | 25.15 |
-| `u0_sa` | m2 | - | 1.575 | 25.65 |
-| `u1_gn` | m2 | - | 10.41 | 26.65 |
-| `u1_x` | m2 | - | 10.41 | 25.15 |
-| `u1_sb` | m2 | - | 8.515 | 25.65 |
-| `u1_gp` | m2 | - | 3.47 | 1.87 |
-| `u1_y` | m2 | - | 3.47 | 3.37 |
-| `u1_sa` | m2 | - | 1.575 | 2.87 |
-| `u0_gn` | m2 | - | 10.41 | 1.87 |
-| `u0_x` | m2 | - | 10.41 | 3.37 |
-| `u0_sb` | m2 | - | 8.515 | 2.87 |
-
 ## `pmos_dda_tails6`: 40.12 x 42.58 um, 1708 um2
 
 | Pin | Layer | Edge | x | y |
@@ -126,35 +109,24 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | `vbp` | m2 | - | 2.49 | 21.29 |
 | `vdd` | m1 | - | 14.66 | 1.44 |
 
-## `pmos_dda_tails2`: 17.52 x 41.58 um, 728 um2
+## `pmos_oa_core_mirror`: 22.11 x 25.46 um, 563 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `u0_sa` | m2 | - | 6.33 | 30.59 |
-| `u1_sa` | m2 | - | 6.33 | 10.99 |
-| `u1_sb` | m2 | - | 11.73 | 30.59 |
-| `u0_sb` | m2 | - | 11.73 | 10.99 |
-| `vbp` | m2 | - | 1.99 | 20.79 |
-| `vdd` | m1 | - | 8.76 | 1.19 |
+| `vpg_oa` | m1 | - | 2.45 | 20.75 |
+| `c2` | m1 | - | 2.4 | 12.73 |
+| `c8` | m1 | - | 2.4 | 13.35 |
+| `vdd` | m1 | - | 11.56 | 1.44 |
 
-## `pmos_oa_core_mirror`: 23.55 x 25.46 um, 600 um2
+## `pmos_dist_oa_mirror`: 87.02 x 25.46 um, 2216 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `vpg_oa` | m2 | - | 3.89 | 20.75 |
-| `c2` | m2 | - | 3.19 | 12.73 |
-| `c8` | m2 | - | 2.49 | 13.35 |
-| `vdd` | m1 | - | 12.28 | 1.44 |
-
-## `pmos_dist_oa_mirror`: 89.16 x 25.46 um, 2270 um2
-
-| Pin | Layer | Edge | x | y |
-| --- | --- | --- | --- | --- |
-| `vpg_oa` | m2 | - | 86.01 | 20.75 |
-| `co1` | m2 | - | 86.71 | 12.11 |
-| `co2` | m2 | - | 87.41 | 12.73 |
-| `co0` | m2 | - | 88.11 | 13.35 |
-| `vdd` | m1 | - | 44.795 | 1.44 |
+| `vpg_oa` | m1 | - | 86.01 | 20.75 |
+| `co1` | m1 | - | 0.6 | 12.11 |
+| `co2` | m1 | - | 0.6 | 12.73 |
+| `co0` | m1 | - | 0.6 | 13.35 |
+| `vdd` | m1 | - | 43.725 | 1.44 |
 
 ## `pmos_oa_cascodes`: 9.62 x 20.2 um, 194 um2
 
@@ -169,16 +141,16 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | `vpc_oa` | m2 | N | 1.01 | 19.86 |
 | `vdd` | m1 | - | 4.81 | 1.19 |
 
-## `pmos_dist_bg_mirror`: 41.12 x 26.08 um, 1072 um2
+## `pmos_dist_bg_mirror`: 38.28 x 26.08 um, 998 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `vpg_bg` | m2 | - | 2.45 | 21.37 |
-| `cb2` | m2 | - | 37.97 | 12.11 |
-| `cb0` | m2 | - | 38.67 | 12.73 |
-| `cb1` | m2 | - | 39.37 | 13.35 |
-| `cbv` | m2 | - | 40.07 | 13.97 |
-| `vdd` | m1 | - | 21.28 | 1.44 |
+| `vpg_bg` | m1 | - | 2.45 | 21.37 |
+| `cb2` | m1 | - | 2.4 | 12.11 |
+| `cb0` | m1 | - | 2.4 | 12.73 |
+| `cb1` | m1 | - | 2.4 | 13.35 |
+| `cbv` | m1 | - | 2.4 | 13.97 |
+| `vdd` | m1 | - | 19.86 | 1.44 |
 
 ## `pmos_dist_bg_cascodes`: 5.06 x 26.2 um, 133 um2
 
@@ -199,8 +171,8 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | --- | --- | --- | --- | --- |
 | `vcmfb` | m2 | - | 1.85 | 7.75 |
 | `lp` | m2 | - | 3.91 | 7.09 |
-| `ln` | m2 | - | 7.97 | 7.75 |
-| `dd` | m2 | - | 16.63 | 8.41 |
+| `ln` | m2 | - | 3.91 | 7.75 |
+| `dd` | m2 | - | 3.91 | 8.41 |
 | `vdd` | m1 | - | 22.56 | 1.19 |
 
 ## `pmos_s2d_load_cascodes`: 39.12 x 9.98 um, 390 um2
@@ -288,14 +260,14 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | `BB_d` | m2 | S | 4.99 | 0.34 |
 | `bt` | m1 | - | 4.99 | 1.19 |
 
-## `pmos_bg_mirror`: 24.96 x 23.84 um, 595 um2
+## `pmos_bg_mirror`: 23.52 x 23.84 um, 561 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `vpg_bg` | m2 | - | 1.95 | 19.63 |
-| `ca` | m2 | - | 22.27 | 11.61 |
-| `cb` | m2 | - | 22.97 | 12.23 |
-| `vdd` | m1 | - | 12.48 | 1.19 |
+| `vpg_bg` | m1 | - | 1.95 | 19.63 |
+| `ca` | m1 | - | 1.9 | 11.61 |
+| `cb` | m1 | - | 1.9 | 12.23 |
+| `vdd` | m1 | - | 11.76 | 1.19 |
 
 ## `l2s_su_bg`: 34.42 x 6.92 um, 238 um2
 
@@ -317,28 +289,6 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | `vpg_bg` | m2 | - | 3.47 | 15.8 |
 | `vdd` | m1 | - | 3.47 | 1.19 |
 
-## `pmos_s2d_pd_switches`: 16.19 x 9.0 um, 146 um2
-
-| Pin | Layer | Edge | x | y |
-| --- | --- | --- | --- | --- |
-| `en_3v3` | m2 | - | 3.11 | 6.91 |
-| `voutp` | m2 | - | 3.87 | 6.91 |
-| `voutn` | m2 | - | 6.95 | 6.91 |
-| `vbpc` | m2 | - | 11.77 | 6.91 |
-| `vcm` | m2 | S | 2.35 | 1.19 |
-| `vdd` | m1 | - | 8.69 | 1.77 |
-
-## `pmos_d2s_switches`: 17.56 x 8.22 um, 144 um2
-
-| Pin | Layer | Edge | x | y |
-| --- | --- | --- | --- | --- |
-| `en_hv` | m2 | - | 2.87 | 6.33 |
-| `en_b` | m2 | - | 3.57 | 6.33 |
-| `a` | m2 | - | 6.35 | 6.33 |
-| `vabp` | m2 | - | 9.13 | 6.33 |
-| `vbpc` | m2 | - | 12.95 | 6.33 |
-| `vdd` | m1 | - | 8.78 | 1.19 |
-
 ## `pmos_d2s_classab_tubs`: 16.26 x 12.26 um, 199 um2
 
 | Pin | Layer | Edge | x | y |
@@ -352,36 +302,11 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | `RP2_d` | m2 | - | 14.31 | 8.2 |
 | `RP2_s` | m2 | S | 15.07 | 1.19 |
 
-## `pmos_slot_switches`: 24.7 x 9.32 um, 230 um2
+## `pmos_slot_misc`: 55.58 x 5.62 um, 312 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `en0_b` | m2 | N | 3.11 | 8.33 |
-| `iout0` | m2 | N | 3.87 | 8.33 |
-| `en1_b` | m2 | N | 6.19 | 8.33 |
-| `iout1` | m2 | N | 6.95 | 8.33 |
-| `en2_b` | m2 | N | 9.27 | 8.33 |
-| `iout2` | m2 | N | 10.03 | 8.33 |
-| `en` | m2 | N | 12.35 | 8.33 |
-| `vpg` | m2 | N | 13.11 | 8.33 |
-| `en_bg` | m2 | N | 15.43 | 8.33 |
-| `vpg_bg` | m2 | N | 16.19 | 8.33 |
-| `selbg_b` | m2 | N | 18.51 | 8.33 |
-| `vpcl` | m2 | N | 19.27 | 8.33 |
-| `selbg` | m2 | N | 21.59 | 8.33 |
-| `d0` | m2 | S | 2.35 | 0.61 |
-| `d1` | m2 | S | 5.43 | 0.61 |
-| `d2` | m2 | S | 8.51 | 0.61 |
-| `vpc_bg` | m2 | S | 17.75 | 0.61 |
-| `vdd` | m1 | - | 12.35 | 1.19 |
-
-## `pmos_slot_misc`: 65.58 x 7.16 um, 470 um2
-
-| Pin | Layer | Edge | x | y |
-| --- | --- | --- | --- | --- |
-| `en_b_bg` | m2 | - | 3.98 | 1.87 |
-| `ks_bg` | m2 | - | 63.53 | 2.55 |
-| `en_b` | m2 | - | 3.98 | 5.29 |
-| `ks` | m2 | - | 2.49 | 3.68 |
-| `ms1` | m2 | - | 53.53 | 3.68 |
-| `vdd` | m1 | - | 32.79 | 1.19 |
+| `en_b` | m2 | - | 3.98 | 3.75 |
+| `ks` | m2 | - | 2.49 | 2.14 |
+| `ms1` | m2 | - | 53.53 | 2.14 |
+| `vdd` | m1 | - | 27.79 | 1.19 |

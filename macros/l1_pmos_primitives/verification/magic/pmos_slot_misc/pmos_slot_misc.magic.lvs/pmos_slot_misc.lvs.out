@@ -17,17 +17,15 @@ Device classes pfet_06v0 and pfet_06v0 are equivalent.
 Subcircuit summary:
 Circuit 1: pmos_slot_misc                  |Circuit 2: pmos_slot_misc                  
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (3)                              |pfet_06v0 (3)                              
-Number of devices: 3                       |Number of devices: 3                       
-Number of nets: 6                          |Number of nets: 6                          
+pfet_06v0 (2)                              |pfet_06v0 (2)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: pmos_slot_misc                  |Circuit 2: pmos_slot_misc                  
 -------------------------------------------|-------------------------------------------
-ks_bg                                      |ks_bg                                      
-en_b_bg                                    |en_b_bg                                    
 ks                                         |ks                                         
 vdd                                        |vdd                                        
 ms1                                        |ms1                                        

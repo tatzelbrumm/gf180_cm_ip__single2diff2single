@@ -63,42 +63,42 @@
  "bbox": [
   0.0,
   0.0,
-  89.16,
+  87.02,
   25.46
  ],
  "size": [
-  89.16,
+  87.02,
   25.46
  ],
  "pins": [
   {
    "name": "vpg_oa",
-   "layer": "m2",
+   "layer": "m1",
    "x": 86.01,
    "y": 20.75
   },
   {
    "name": "co1",
-   "layer": "m2",
-   "x": 86.71,
+   "layer": "m1",
+   "x": 0.6,
    "y": 12.11
   },
   {
    "name": "co2",
-   "layer": "m2",
-   "x": 87.41,
+   "layer": "m1",
+   "x": 0.6,
    "y": 12.73
   },
   {
    "name": "co0",
-   "layer": "m2",
-   "x": 88.11,
+   "layer": "m1",
+   "x": 0.6,
    "y": 13.35
   },
   {
    "name": "vdd",
    "layer": "m1",
-   "x": 44.795,
+   "x": 43.725,
    "y": 1.44
   }
  ],
@@ -424,10 +424,10 @@
   "E"
  ],
  "vias": {
-  "single": 67,
-  "grown": 66,
-  "cuts_added": 194,
-  "left_single": 1
+  "single": 64,
+  "grown": 64,
+  "cuts_added": 191,
+  "left_single": 0
  },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

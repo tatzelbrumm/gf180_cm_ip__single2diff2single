@@ -1,11 +1,11 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 16:22
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 19:29
 
 .SUBCKT pmos_oa_core_mirror c2 c8 vdd vpg_oa
-M$1 vpg_oa vpg_oa vpg_oa vdd pfet_06v0 L=4U W=4U AS=1.76P AD=1.04P PS=8.88U
+M$1 c2 vpg_oa vdd vdd pfet_06v0 L=4U W=32U AS=11.2P AD=11.2P PS=53.6U PD=53.6U
+M$3 vpg_oa vpg_oa vpg_oa vdd pfet_06v0 L=4U W=4U AS=1.76P AD=1.04P PS=8.88U
 + PD=4.52U
-M$2 vdd vpg_oa vpg_oa vdd pfet_06v0 L=4U W=4U AS=1.04P AD=1.76P PS=4.52U
+M$4 vdd vpg_oa vpg_oa vdd pfet_06v0 L=4U W=4U AS=1.04P AD=1.76P PS=4.52U
 + PD=8.88U
-M$3 c2 vpg_oa vdd vdd pfet_06v0 L=4U W=32U AS=11.2P AD=11.2P PS=53.6U PD=53.6U
-M$5 vdd vpg_oa vdd vdd pfet_06v0 L=4U W=4U AS=1.4P AD=1.4P PS=8.8U PD=8.8U
-M$9 c8 vpg_oa vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=13.4U PD=13.4U
+M$7 vdd vpg_oa vdd vdd pfet_06v0 L=4U W=4U AS=1.4P AD=1.4P PS=8.8U PD=8.8U
+M$13 c8 vpg_oa vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=13.4U PD=13.4U
 .ENDS pmos_oa_core_mirror

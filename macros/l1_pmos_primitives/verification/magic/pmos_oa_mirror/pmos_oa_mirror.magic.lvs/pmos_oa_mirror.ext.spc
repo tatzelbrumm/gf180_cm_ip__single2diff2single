@@ -1,6 +1,6 @@
 * NGSPICE file created from pmos_oa_mirror.ext - technology: gf180mcuD
 
-.subckt pmos_oa_mirror vdd vpg c2 co0 co1 c8 co2
+.subckt pmos_oa_mirror vpg c2 co0 co1 c8 co2 vdd
 X0 vdd vpg co2 vdd pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
 X1 vdd vpg co0 vdd pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
 X2 vdd vpg co1 vdd pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u

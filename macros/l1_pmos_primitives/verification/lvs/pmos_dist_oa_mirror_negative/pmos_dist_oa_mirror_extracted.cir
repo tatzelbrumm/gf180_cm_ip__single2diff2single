@@ -1,8 +1,8 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 16:22
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 19:29
 
 .SUBCKT pmos_dist_oa_mirror co0 co1 co2 vdd vpg_oa
 M$1 co1 co0 vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
 M$3 co2 co0 vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
 M$5 vpg_oa co0 vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
-M$23 vdd co0 vdd vdd pfet_06v0 L=4U W=4U AS=1.4P AD=1.4P PS=8.8U PD=8.8U
+M$29 vdd co0 vdd vdd pfet_06v0 L=4U W=4U AS=1.4P AD=1.4P PS=8.8U PD=8.8U
 .ENDS pmos_dist_oa_mirror

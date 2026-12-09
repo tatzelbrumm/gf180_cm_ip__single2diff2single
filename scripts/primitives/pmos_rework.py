@@ -554,7 +554,8 @@ def long_stack(groups, bulk="vdd", cell_name="pmos_long_stack", port_order=None)
             st = (round(y + 0.30, 3), round(y + 0.70, 3))    # strap poly 0.30 above the ring's inner edge
             y = round(st[1] + 0.30, 3)
         elif gi == 0:
-            y = round(y + R["ring_gap"], 3)
+            # the poly end cap below the first row keeps PL.5 (0.30) from the ring's COMP
+            y = round(y + max(R["ring_gap"], R["endcap"] + R["poly_comp"]), 3)
         rows = []
         for k, (name, w, sn, dn) in enumerate(grp["rows"]):
             f = fingers(g, x0, y, w, grp["l"], 1, "p", "v", implant=False)
