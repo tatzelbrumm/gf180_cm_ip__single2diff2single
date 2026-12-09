@@ -28,13 +28,13 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nsw_rb_slot                     |Circuit 2: nsw_rb_slot                     
 -------------------------------------------|-------------------------------------------
-en_b                                       |en_b                                       
+ni                                         |ni                                         
 vss                                        |vss                                        
+en_b                                       |en_b                                       
 iref                                       |iref                                       
 en                                         |en                                         
 vcm                                        |vcm                                        
 vref                                       |vref                                       
-ni                                         |ni                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nsw_rb_slot and nsw_rb_slot are equivalent.

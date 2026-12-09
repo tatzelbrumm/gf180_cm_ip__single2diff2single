@@ -10,6 +10,7 @@
 * Disabled (en = 0, en_b = vdd): MS1 off, SKS pulls ks to vss, SVPG pulls vpg to vdd -> all legs off.
 * Ratios that set the circuit: P8 : P2 : P0 = 8 : 2 : 1 (units of P0; legs 20), M10 : M11 = 2 : 1 (W),
 * MCS : MCL = 1 : 1.  vres = n U_T ln(16) across MCL (triode).
+* Back-annotated from l1-nmos-arrays oa_triode_slot (2026-12-01): MCS / MCL as 2 fingers of 1 um (total W, L unchanged).
 .subckt oa_core_pd vdd vss vpg vpc en en_b
 .param lpm=4u lpc=1u wpu=4u lnm=2u wnu=5u wcl=2u lcl=17.5u
 XP0 vpg vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
@@ -21,12 +22,18 @@ XP2C vbr vpc c2 vdd pfet_06v0 W={wpu/2} L={lpc} nf=1
 XM11 vnc vnc vss vss nfet_06v0 W={9*wnu} L={lnm} nf=9
 XM10 d10 vnc vres vss nfet_06v0 W={18*wnu} L={lnm} nf=18
 XMC10 vpc vbr d10 vss nfet_06v0 W=10u L=1u nf=1
-XMCS vbr vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=1
-XMCL vres vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=1
+XMCS vbr vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=2
+XMCL vres vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=2
 XMS1A ms1 en_b vdd vdd pfet_06v0 W=0.5u L=50u nf=1
 XMS1B ks en_b ms1 vdd pfet_06v0 W=0.5u L=50u nf=1
 XMS2 ks vbr vss vss nfet_06v0 W=10u L=1u nf=1
 XMS3 vpc ks vss vss nfet_06v0 W=0.5u L=2u nf=1
 XSVPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
 XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
+* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
+XDMPL vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=4
+XDMPR vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=4
+XDP0 vpg vpg vpg vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDN vss vnc vss vss nfet_06v0 W=9.99u L={lnm} nf=6
+XDT vss vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=2
 .ends oa_core_pd

@@ -1,0 +1,6 @@
+_work/
+_run_*.yaml
+runs/
+netlist/
+_docs/
+models/*_whatif_*.spice

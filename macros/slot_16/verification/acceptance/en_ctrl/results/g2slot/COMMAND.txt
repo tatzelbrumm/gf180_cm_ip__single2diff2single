@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot
+started 2026-12-02T15:20:00+00:00, CACE exit code 0

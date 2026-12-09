@@ -37,7 +37,7 @@ def parse(path):
                 params[k] = si(v)
         elif line.lower().startswith(".ends"):
             cur = None
-        elif cur and line[:1] in "XxRr" and not line.startswith("*"):
+        elif cur and line and line[0] in "XxRr":
             tok = line.split()
             kv = dict(re.findall(r"(\w+)=(\S+)", line))
             kvl = {k.lower(): v for k, v in kv.items()}

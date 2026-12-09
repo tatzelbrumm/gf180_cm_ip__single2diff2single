@@ -1,0 +1,7 @@
+# --model design on d2s_sys (run_deck.py --design-top, design_top.txt): the output devices sit one level deeper,
+# d2s_sys Xpad (pad part) -> Xpad (gf180_cm_io__asig_out) -> XMP0 / XMN0 (coordinator 2026-12-03 13:40). The finger
+# multipliers stay 10 / 6 (pad cell unchanged). run_deck checks these paths against the netlist before CACE starts.
+probe_ip: "@m.xdut.xpad.xpad.xmp0.m0[id]"
+probe_in: "@m.xdut.xpad.xpad.xmn0.m0[id]"
+probe_kp: 10
+probe_kn: 6

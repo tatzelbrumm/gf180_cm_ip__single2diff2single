@@ -14,23 +14,25 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class oa_npair_slot (0):  Merged 26 parallel devices.
+Class oa_npair_slot (0):  Merged 30 parallel devices.
 Subcircuit summary:
 Circuit 1: oa_npair_slot                   |Circuit 2: oa_npair_slot                   
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (29->3)                          |nfet_06v0 (3)                              
+nfet_06v0 (33->3)                          |nfet_06v0 (3)                              
 Number of devices: 3                       |Number of devices: 3                       
 Number of nets: 4                          |Number of nets: 4                          
 ---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
 Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: oa_npair_slot                   |Circuit 2: oa_npair_slot                   
 -------------------------------------------|-------------------------------------------
-d10                                        |d10                                        
-vnc                                        |vnc                                        
-vss                                        |vss                                        
 vres                                       |vres                                       
+d10                                        |d10                                        
+vss                                        |vss                                        
+vnc                                        |vnc                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes oa_npair_slot and oa_npair_slot are equivalent.

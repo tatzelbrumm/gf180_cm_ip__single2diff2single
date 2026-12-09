@@ -1,6 +1,14 @@
 # Device table of the slot circuits (g2-slot)
 
-Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Version 2, 2026-12-01 17:40 UTC (v1: bf90c70). Changes in v2: replica rows copy the input pad's DEVICES.md v1;
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Version 4, 2026-12-01 20:50 UTC (v1: bf90c70, v2: 0c6abd5, v3: c3268af). **v4:** back-annotation from layout
+(MCS / MCL nf 2; replica NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; bandgap R1A / R1B / R0 / RC and RVCM as chains of
+l1-passives' 1 x 7.90 um stripes: 32 / 29 / 3 / 9 and 26 stripes); new: 50 kOhm bus resistors RB0..RB3 in `slot_16`; bandgap MS1 as 2 x W 0.36 L 30 um in series (the drawn 0.36 / 60 has
+no model bin above L 50 um);
+area table from the drawn cells, with the bandgap proposed outside the box. v3: **v3: vcm redesigned** to the coordinator's constant
+1.15 V (LIMIT_CHANGES.md): `vcm_rb` is now RVCM (`ppolyf_u_1k_6p0` 1u x 209u; v3.1: recentred to vcm 1.12 V) fed by a bandgap leg, buffered by the
+unchanged OTA; the IHP detector / averaging devices (TR, MR, SH1, SH2, CY, SY, SU, SL1, SL2) are gone; the bandgap
+resistors are retuned (R0 24u, R1A 259u, R1B 235u); `bias_dist_pd` gains the vcm leg PBV / PBCV and the BG-leg
+select switches TSN / TSP / SPU. v2 notes: Changes in v2: replica rows copy the input pad's DEVICES.md v1;
 bandgap added; distribution BG legs sized to the bandgap branch; all resistors `ppolyf_u_1k_6p0` (the pads' type).
 v2.1 (18:10 UTC): every 6 V switch at L = 1 um instead of the minimum (they can see the full supply; SUMMARY.md, criterion 2).
 Generated from the source netlists by `python3 scripts/g2slot/devices_table.py <netlists>`; the tables below are
@@ -34,13 +42,12 @@ Supplies: `vdd` = slot `vdd_5v0`, `vss` = `vss_5v0` for every block here.
 | | MS1A/B (start-up pull-up, on while enabled) | about 0.1 uA at 3.3 V, about 0.5 uA at 5.5 V |
 | `bias_dist_pd` | each output leg PO<j> + POC<j> + PS<j> (OA selected) | 20 I0 = 5 uA |
 | | each BG leg PB<j> + PBC<j> | 0 while OA is selected; 5 uA when BG is selected |
-| `bg_core_pd` (when selected) | PB / PBC, PA / PAC, NA / NB, Q1 / Q2 branches | 5 uA each |
+| `bg_core_pd` (on whenever the slot is enabled: it makes vcm) | PB / PBC, PA / PAC, NA / NB, Q1 / Q2 branches | 5.1 uA each (typical 27 C; follows 1 / R_unit) |
 | | MS1 (start-up pull-up) | < 0.1 uA |
 | `pad_ref_rb` | NI (reference in) | 5 uA |
 | | (sizes: `bias_tree_rb` BP / PBNC 8u/4u at 2 uA = the pad's BP density, BNC 1u/15u) | |
 | | NBP / BP, PBNC / BNC | 2 uA each |
-| | SH1 + SH2 / TR / MR (top-edge detector) | 4 uA |
-| | SY / CY (fold replica) | 5 uA minus the averaging stack's current |
+| | PBV / PBCV -> RVCM (vcm leg, bandgap) | 5.1 uA, whenever the slot is enabled |
 | | BT / BA / BB / BD / BM (OTA) | 5 uA |
 | | SF / F (vref follower) | 1.7 uA |
 | total slot analog, `vdd_5v0` (simulated, slot_16, typical 27 C) | | OA selected: 37.6 uA (3.3 V ring), BG selected: 45.4 uA; of which 10 uA go to the pads (`results/slot_modes_3v3.txt`) |
@@ -58,33 +65,31 @@ Supplies: `vdd` = slot `vdd_5v0`, `vss` = `vss_5v0` for every block here.
 | BG NMOS pair | NA, NB (W 10u L 10u nf 2) | interdigitated, common centroid |
 | BG PNPs | Q1 (1) in the centre of Q2 (8), `pnp_05p00x05p00` | 3 x 3 array |
 | BG resistors | R1A, R1B, R0, RC: `ppolyf_u_1k_6p0` 1 um wide, unit segments of one length, interdigitated R1A / R1B | same width and orientation as the pads' unit resistors |
-| replica tree | NI, NBP, SH1, SH2, SY, SF (gate ni) | one NMOS row, L 6 um (the pad's sink finger 6u/6u), dummies at the ends |
-| replica tails | TR, BT (W 20u L 4u nf 2 = the pad's unit tail) with BP, PBNC (8u/4u) | one PMOS row, L 4 um |
-| replica followers | MR, BA, BB (W 20 um, L 1 um, 2 fingers = the shared unit cell's input device) | own n-wells (bulk = source), one row |
-| averaging diodes | SU, SL1, SL2 (W 1 um, L 4 um) | three identical devices, own wells (SU in gh, SL1 / SL2 in m) |
-| fold replicas | CY (W 10u L 2u), F (W 40u L 2u nf 4) | the pad's fold cascode CX (10u / 2u), one row |
+| replica tree | NI, NBP, SF (gate ni) | one NMOS row, L 6 um (the pad's sink finger 6u/6u), dummies at the ends |
+| replica tails | BT (W 20u L 4u nf 2 = the pad's unit tail) with BP, PBNC (8u/4u) | one PMOS row, L 4 um |
+| replica OTA pair | BA, BB (W 20 um, L 1 um, 2 fingers = the shared unit cell's input device) | own n-wells (bulk = source), one row |
+| vcm resistor | RVCM (1u x 209u) against the BG resistors R1A / R1B / R0 | same width, orientation and segment length as the BG resistors (the ratio sets vcm); may sit outside the box with the bypass |
+| BG mirror (v3) | add PBV (vcm leg, = PB) and PBCV (= PBC) to the BG mirror row | 1 : 1 with PB |
+| fold replica | F (W 40u L 2u nf 4) | the pad's fold cascode CX (10u / 2u) |
 
-## Area budget under the `papst_text` art (455.25 x 37.35 um, about 17000 um2)
+## Area budget under the `papst_text` art (455.25 x 37.35 um = 17004 um2)
 
-Estimate: device area from the formula in `scripts/g2slot/devices_table.py` x 2.2 (wells, 6 V spacings, guard
-rings, Metal1 / Metal2 routing). Not a layout.
+**v4: from the drawn cells** (bounding boxes in `docs/migration/l1-*/PRIMITIVES.md` on `migration`, 2026-12-01 ~20:00 UTC).
 
-| Block | Device area (um2) | Block estimate (um2) | Where |
-| --- | --- | --- | --- |
-| `oa_core_pd` | 1280 | 2817 | under the art |
-| `bg_core_pd` (NMOS pair shrunk 20u/20u -> 10u/10u in v2) | 2416 | 5315 | under the art |
-| `bias_dist_pd` (3 outputs, OA + BG legs) | 2480 | 5456 | under the art |
-| `pad_ref_rb` without bypass (`bias_tree_rb` 329, `vcm_rb` 1032, `vref_s2d_rb` 181) | 1542 | 3392 | under the art |
-| **subtotal under the art** | 7718 | **about 16980** | **at the limit of 17000 um2**: no margin in this estimate |
-| `bypass_rb` (vcm 576 um2 + vref 1296 um2 of `cap_nmos_06v0_b`) | 1994 | 4387 | outside the box (coordinator: accepted), next to the pad-side edge where `vcm` / `vref` leave the slot |
-| control: 10 switches (`analog_switch_small`, about 47 x 14 um each) + level shifters + gates | | about 8000 | outside the box (coordinator: accepted) |
+| Group | Cells (um2) | Sum (um2) |
+| --- | --- | --- |
+| Oguey-Aebischer core + OA legs | pmos_oa_mirror 3677, pmos_oa_cascodes 398, oa_npair_slot 1161, oa_triode_slot 856, oa_nsmall_slot 280, pmos_slot_switches 166 | 6538 |
+| replica bias (tree, OTA, vref follower, switches) | pmos_rb_tails 685, pmos_rb_tubs ~330 (half obsolete since v3), nmirror_rb_slot 689, nmirror_bd_slot 570, nfold_rb_slot 644, nsw_rb_slot 114 | ~3030 |
+| bandgap core + BG legs + vcm leg | pmos_bg_mirror 1689, pmos_bg_cascodes 304, bg_npair_slot 1018, bg_nsmall_slot 225, pnp8 890, bg_res 2025 | 6151 |
+| **all three** | (start-up pull-ups MS1 not yet drawn) | **~15700** of 17004: 92 % fill before routing: **does not fit** |
 
-**Does not fit as a whole** (about 30000 um2 for 17000 um2). Split (accepted by the coordinator, 2026-12-01): references,
-distribution and the replica cores under the art; the bypass capacitors and the control with its switches outside
-the box in the slot (between the pad-side edge at x = 0 and the box at x = 232 um, avoiding `aloisius_art` at x 70 to
-207 um, y 103.2 to 310 um; that leaves x 0 .. 70 and 207 .. 232 um, and y < 103 / > 310 around it, plus the area
-right of the box). If the bandgap does not fit next, it shrinks first (common rules): smaller PNP array and
-resistors at the minimum width.
+**Proposal (sent to the coordinator 20:40 UTC; the rules shrink or move the bandgap first):** the whole bandgap group
+(6151 um2 of cells) goes **outside the box**, next to RVCM (`rvcm` 690 um2) and the bypass capacitors (`capb_vref`
+1773, `capb_vcm` 906, `capb_cb` 328), left of `aloisius_art` (x 0 .. 70 um), where vcm, vref and the irefs leave toward
+the pad edge anyway. Under the art then: OA group + replica group, about 9600 um2 of cells (56 % fill).
+
+Outside the box in any case: RVCM, the bypass capacitors, CB, the four bus resistors RB0..RB3 (50 um each), the
+control with its switches (coordinator: accepted).
 
 ## Device tables
 
@@ -102,8 +107,8 @@ resistors at the minimum width.
 | XM11 | nfet_06v0 | 45 | 2 | 9 | 189.7 |
 | XM10 | nfet_06v0 | 90 | 2 | 18 | 379.4 |
 | XMC10 | nfet_06v0 | 10 | 1 | 1 | 26.9 |
-| XMCS | nfet_06v0 | 2 | 17.5 | 1 | 60.5 |
-| XMCL | nfet_06v0 | 2 | 17.5 | 1 | 60.5 |
+| XMCS | nfet_06v0 | 2 | 17.5 | 2 | 83.2 |
+| XMCL | nfet_06v0 | 2 | 17.5 | 2 | 83.2 |
 | XMS1A | pfet_06v0 | 0.5 | 50 | 1 | 87.4 |
 | XMS1B | pfet_06v0 | 0.5 | 50 | 1 | 87.4 |
 | XMS2 | nfet_06v0 | 10 | 1 | 1 | 26.9 |
@@ -111,7 +116,7 @@ resistors at the minimum width.
 | XSVPG | pfet_06v0 | 1 | 1 | 1 | 5.3 |
 | XSKS | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 
-Device area 1282 um2; block estimate x2.2 = **2820 um2**.
+Device area 1327 um2; block estimate x2.2 = **2920 um2**.
 
 #### `bg_core_pd` (macros/bg_core_pd/netlist/source/bg_core_pd.spice)
 
@@ -121,21 +126,91 @@ Device area 1282 um2; block estimate x2.2 = **2820 um2**.
 | XPBC | pfet_06v0 | 12 | 1 | 2 | 34.6 |
 | XPA | pfet_06v0 | 24 | 4 | 4 | 155.5 |
 | XPAC | pfet_06v0 | 12 | 1 | 2 | 34.6 |
-| XRC | ppolyf_u_1k_6p0 | 1 | 75 | 1 | 154.0 |
+| XRC_0 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_1 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_2 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_3 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_4 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_5 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_6 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_7 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRC_8 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
 | XNA | nfet_06v0 | 10 | 10 | 2 | 141.4 |
 | XNB | nfet_06v0 | 10 | 10 | 2 | 141.4 |
 | XQ1 | pnp_05p00x05p00 |  |  | 1 | 64.0 |
-| XR1A | ppolyf_u_1k_6p0 | 1 | 216 | 1 | 436.0 |
-| XR0 | ppolyf_u_1k_6p0 | 1 | 34 | 1 | 72.0 |
+| XR1A_0 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_1 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_2 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_3 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_4 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_5 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_6 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_7 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_8 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_9 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_10 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_11 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_12 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_13 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_14 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_15 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_16 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_17 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_18 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_19 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_20 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_21 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_22 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_23 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_24 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_25 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_26 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_27 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_28 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_29 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_30 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1A_31 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR0_0 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR0_1 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR0_2 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
 | XQ2 | pnp_05p00x05p00 |  |  | 8 | 512.0 |
-| XR1B | ppolyf_u_1k_6p0 | 1 | 196 | 1 | 396.0 |
-| XMS1 | pfet_06v0 | 0.3 | 50 | 1 | 77.1 |
+| XR1B_0 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_1 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_2 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_3 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_4 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_5 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_6 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_7 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_8 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_9 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_10 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_11 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_12 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_13 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_14 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_15 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_16 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_17 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_18 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_19 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_20 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_21 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_22 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_23 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_24 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_25 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_26 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_27 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XR1B_28 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XMS1A | pfet_06v0 | 0.36 | 30 | 1 | 49.0 |
+| XMS1B | pfet_06v0 | 0.36 | 30 | 1 | 49.0 |
 | XMS2 | nfet_06v0 | 10 | 1 | 1 | 26.9 |
 | XMS3 | nfet_06v0 | 0.5 | 2 | 1 | 5.8 |
 | XSPG | pfet_06v0 | 1 | 1 | 1 | 5.3 |
 | XSKS | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 
-Device area 2417 um2; block estimate x2.2 = **5318 um2**.
+Device area 2826 um2; block estimate x2.2 = **6217 um2**.
 
 #### `bias_dist_pd` (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice)
 
@@ -156,8 +231,13 @@ Device area 2417 um2; block estimate x2.2 = **5318 um2**.
 | XPB2 | pfet_06v0 | 24 | 4 | 4 | 155.5 |
 | XPBC2 | pfet_06v0 | 12 | 1 | 2 | 34.6 |
 | XPS2 | pfet_06v0 | 4 | 1 | 1 | 12.5 |
+| XTSN | nfet_06v0 | 1 | 1 | 1 | 5.3 |
+| XTSP | pfet_06v0 | 1 | 1 | 1 | 5.3 |
+| XSPU | pfet_06v0 | 1 | 1 | 1 | 5.3 |
+| XPBV | pfet_06v0 | 24 | 4 | 4 | 155.5 |
+| XPBCV | pfet_06v0 | 12 | 1 | 2 | 34.6 |
 
-Device area 2480 um2; block estimate x2.2 = **5456 um2**.
+Device area 2686 um2; block estimate x2.2 = **5909 um2**.
 
 #### `bias_tree_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
@@ -166,8 +246,8 @@ Device area 2480 um2; block estimate x2.2 = **5456 um2**.
 | XTGN | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 | XTGP | pfet_06v0 | 1 | 1 | 1 | 5.3 |
 | XTDN | nfet_06v0 | 1 | 1 | 1 | 5.3 |
-| XNI | nfet_06v0 | 6 | 6 | 1 | 53.3 |
-| XNBP | nfet_06v0 | 2.4 | 6 | 1 | 26.6 |
+| XNI | nfet_06v0 | 6 | 6 | 5 | 88.8 |
+| XNBP | nfet_06v0 | 2.4 | 6 | 2 | 35.5 |
 | XBP | pfet_06v0 | 8 | 4 | 1 | 49.7 |
 | XPBNC | pfet_06v0 | 8 | 4 | 1 | 49.7 |
 | XBNC | nfet_06v0 | 1 | 15 | 1 | 36.1 |
@@ -175,26 +255,43 @@ Device area 2480 um2; block estimate x2.2 = **5456 um2**.
 | XMDTN6 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 | XMDTN7 | nfet_06v0 | 2.4 | 6 | 1 | 26.6 |
 
-Device area 331 um2; block estimate x2.2 = **729 um2**.
+Device area 376 um2; block estimate x2.2 = **827 um2**.
 
 #### `vcm_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
 | Device | Type | W (um) | L (um) | nf | est. area (um2) |
 |---|---|---|---|---|---|
-| XTR | pfet_06v0 | 20 | 4 | 2 | 121.0 |
-| XMR | pfet_06v0 | 20 | 1 | 2 | 53.8 |
-| XSH1 | nfet_06v0 | 2.4 | 6 | 1 | 26.6 |
-| XSH2 | nfet_06v0 | 2.4 | 6 | 1 | 26.6 |
-| XCY | nfet_06v0 | 10 | 2 | 1 | 38.1 |
-| XSY | nfet_06v0 | 6 | 6 | 1 | 53.3 |
-| XSU | pfet_06v0 | 1 | 4 | 1 | 11.9 |
-| XSL1 | pfet_06v0 | 1 | 4 | 1 | 11.9 |
-| XSL2 | pfet_06v0 | 1 | 4 | 1 | 11.9 |
+| XRVCM_0 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_1 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_2 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_3 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_4 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_5 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_6 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_7 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_8 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_9 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_10 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_11 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_12 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_13 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_14 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_15 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_16 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_17 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_18 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_19 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_20 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_21 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_22 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_23 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_24 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
+| XRVCM_25 | ppolyf_u_1k_6p0 | 1 | 7.9 | 1 | 19.8 |
 | XBT | pfet_06v0 | 20 | 4 | 2 | 121.0 |
 | XBA | pfet_06v0 | 20 | 1 | 2 | 53.8 |
 | XBB | pfet_06v0 | 20 | 1 | 2 | 53.8 |
-| XBD | nfet_06v0 | 6 | 6 | 1 | 53.3 |
-| XBM | nfet_06v0 | 6 | 6 | 1 | 53.3 |
+| XBD | nfet_06v0 | 6 | 6 | 4 | 79.9 |
+| XBM | nfet_06v0 | 6 | 6 | 4 | 79.9 |
 | XCB | cap_nmos_06v0_b | 12 | 12 | 1 | 169.0 |
 | XSPD | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 | XMDT1 | pfet_06v0 | 10 | 4 | 1 | 60.5 |
@@ -202,17 +299,17 @@ Device area 331 um2; block estimate x2.2 = **729 um2**.
 | XMDM1 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 | XMDM0 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 
-Device area 1033 um2; block estimate x2.2 = **2273 um2**.
+Device area 1246 um2; block estimate x2.2 = **2741 um2**.
 
 #### `vref_s2d_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
 | Device | Type | W (um) | L (um) | nf | est. area (um2) |
 |---|---|---|---|---|---|
 | XF | nfet_06v0 | 40 | 2 | 4 | 152.3 |
-| XSF | nfet_06v0 | 2 | 6 | 1 | 23.7 |
+| XSF | nfet_06v0 | 2 | 6 | 2 | 32.6 |
 | XSPD | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 
-Device area 181 um2; block estimate x2.2 = **399 um2**.
+Device area 190 um2; block estimate x2.2 = **418 um2**.
 
 #### `bypass_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
@@ -227,9 +324,9 @@ Device area 1994 um2; block estimate x2.2 = **4387 um2**.
 
 | Device | Type | W (um) | L (um) | nf | est. area (um2) |
 |---|---|---|---|---|---|
-| Xt | instance of `bias_tree_rb` | | | | 331 |
-| Xc | instance of `vcm_rb` | | | | 1033 |
-| Xr | instance of `vref_s2d_rb` | | | | 181 |
+| Xt | instance of `bias_tree_rb` | | | | 376 |
+| Xc | instance of `vcm_rb` | | | | 1246 |
+| Xr | instance of `vref_s2d_rb` | | | | 190 |
 | Xb | instance of `bypass_rb` | | | | 1994 |
 
-Device area 3540 um2; block estimate x2.2 = **7787 um2**.
+Device area 3806 um2; block estimate x2.2 = **8373 um2**.

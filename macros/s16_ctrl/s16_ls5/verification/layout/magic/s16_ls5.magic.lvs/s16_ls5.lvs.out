@@ -1,0 +1,94 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+Flattening unmatched subcell std_inv_2 in circuit s16_ls5 (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2 in circuit s16_ls5 (1)(1 instance)
+Flattening unmatched subcell level_shift_5v in circuit s16_ls5 (1)(1 instance)
+Flattening unmatched subcell hv_inv_1 in circuit s16_ls5 (1)(1 instance)
+
+Class s16_ls5 (0):  Merged 14 parallel devices.
+Class s16_ls5 (1):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: s16_ls5                         |Circuit 2: s16_ls5                         
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (11->5)                          |pfet_05v0 (11->5)                          
+nfet_05v0 (11->5)                          |nfet_05v0 (11->5)                          
+nfet_03v3 (2->1)                           |nfet_03v3 (2->1)                           
+pfet_03v3 (2->1)                           |pfet_03v3 (2->1)                           
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: s16_ls5                         |Circuit 2: s16_ls5                         
+-------------------------------------------|-------------------------------------------
+vdd3                                       |vdd3                                       
+out                                        |out                                        
+out_b                                      |out_b                                      
+vss                                        |vss                                        
+in                                         |in                                         
+vdd5                                       |vdd5                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes s16_ls5 and s16_ls5 are equivalent.
+
+Final result: Circuits match uniquely.
+.

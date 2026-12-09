@@ -24,19 +24,26 @@ VDVDD dvdd 0 dc CACE\{vdd\} ac 0
 VVDD vdd3 0 dc CACE\{vddio=3.3\}
 Vslot vslot 0 dc CACE\{vdd\}
 * ---- one iref leg per pad, same corner as the pads (iref_sel 0 ideal, 1 slot reference / placeholder)
-Xiri iref_in vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=CACE\{iref_on=1\}
-Xiro iref_out vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=CACE\{iref_on=1\}
+* slot_bias = 1: the DUT makes vcm, vref and the iref legs itself (design model with the slot); the testbench
+* sources are then disconnected (1 GOhm) and the checks read the node voltages
+.param sb=CACE\{slot_bias=0\}
+Xiri iref_in vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=\{CACE\{iref_on=1\}*(1 - sb)\}
+Xiro iref_out vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=\{CACE\{iref_on=1\}*(1 - sb)\}
 Ven en 0 dc CACE\{ven=3.3\}
 Venb enb 0 dc CACE\{venb=0\}
 * ---- slot bias (ideal here; the replica bias has its own deck): vcm of both pads, vref of the input pad
-Vcm vcm 0 dc CACE\{v_cm=1.25\}
-Vref vref 0 dc CACE\{v_ref=0.5\}
+Vcm vcm0 0 dc CACE\{v_cm=1.25\}
+Rvcm vcm0 vcm \{sb > 0.5 ? 1e9 : 1e-3\}
+Vref vref0 0 dc CACE\{v_ref=0.5\}
+Rvref vref0 vref \{sb > 0.5 ? 1e9 : 1e-3\}
 * ---- the source at the input pad: vin0 (+ a step of vstep at 1 us), through rsrc
 Vpin src 0 dc CACE\{vin0=0.5\} ac 0 pulse(CACE[CACE\{vin0=0.5\} - CACE\{vstep=0\}/2] CACE[CACE\{vin0=0.5\} + CACE\{vstep=0\}/2] 1u 1n 1n 4u 10u)
 Rsrc src pad_in CACE\{rsrc=50\}
 * ---- load at the output pad (dc: unloaded as IHP tier 1; ac / tran: 1 kOhm and 100 pF as the output pad deck)
 RL pad_out vterm CACE\{rload=1e9\}
-Vterm vterm 0 dc CACE\{v_cm=1.25\}
+* the load returns to the actual vcm (Vterm adds an offset, 0 by default)
+Vterm vterm vterm0 dc 0
+Evterm vterm0 0 vcm 0 1
 CL pad_out 0 CACE\{cload=1e-12\}
 XDUT dvdd 0 vdd3 0 pad_in pad_out vcm vref iref_in iref_out en enb roundtrip_s2d_d2s
 "}
@@ -46,26 +53,64 @@ value="
 *      within 2 mV of its small-signal line), ring current, reference current
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
-save v(pad_in) v(pad_out) v(src) i(VDVDD) @b.xiri.bout[i]
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
+save v(pad_in) v(pad_out) v(src) v(vref) i(VDVDD) @b.xiri.bout[i]
 op
 let Iref = @b.xiri.bout[i]
 let Iring = -i(VDVDD)
 set s_iref = $&Iref
 set s_iring = $&Iring
+* centre = the actual vref (the slot's, with slot_bias = 1), not the condition
+let vr = v(vref)
+let vrp = vr + 0.1
+let vrm = vr - 0.1
+set s_vr = $&vr
+set s_vrp = $&vrp
+set s_vrm = $&vrm
 dc Vpin 0 CACE\{vdd\} 0.005
-meas dc vp find v(pad_out) when v(src)=CACE[CACE\{v_ref=0.5\} + 0.1]
-meas dc vm find v(pad_out) when v(src)=CACE[CACE\{v_ref=0.5\} - 0.1]
-meas dc v0 find v(pad_out) when v(src)=CACE\{v_ref=0.5\}
+meas dc vp find v(pad_out) when v(src)=$s_vrp
+meas dc vm find v(pad_out) when v(src)=$s_vrm
+meas dc v0 find v(pad_out) when v(src)=$s_vr
 let Gain_rt = (vp - vm)/0.2
-let dev = abs(v(pad_out) - v0 - Gain_rt*(v(src) - CACE\{v_ref=0.5\}))
-let dsrc = v(src) - CACE\{v_ref=0.5\}
-let ulo = -CACE\{v_ref=0.5\}
-let uhi = CACE[CACE\{vdd\} - CACE\{v_ref=0.5\}]
-meas dc ulo find dsrc when dev=2m fall=last
-meas dc uhi find dsrc when dev=2m rise=1
+let dev = abs(v(pad_out) - v0 - Gain_rt*(v(src) - $s_vr))
+let dsrc = v(src) - $s_vr
+* a failed measure never reads as the best case (g1-test-decks 2026-12-02): a sweep end counts as a window edge only
+* when the sweep reached it and the error there is within the threshold; otherwise the edge is set to the centre
+let ulo = -1e30
+let uhi = -1e30
+* each edge searched on its own side of the centre
+meas dc ulo find dsrc when dev=2m fall=last to=$s_vr
+meas dc uhi find dsrc when dev=2m rise=1 from=$s_vr
+let nlast = length(dev) - 1
+if ulo < -1e29
+  let ulo = 0
+  if dev[0] < 2m
+    let ulo = dsrc[0]
+  end
+* the edge in the first interval: interpolate
+  if dev[0] >= 2m
+    if dev[1] < 2m
+      let ulo = dsrc[0] + (2m - dev[0])*(dsrc[1] - dsrc[0])/(dev[1] - dev[0])
+    end
+  end
+end
+if uhi < -1e29
+  let uhi = 0
+  if dev[nlast] < 2m
+    if v(src)[nlast] > CACE[CACE\{vdd\} - 0.006]
+      let uhi = dsrc[nlast]
+    end
+  end
+* the edge in the last interval: interpolate
+  if dev[nlast] >= 2m
+    if dev[nlast-1] < 2m
+      let uhi = dsrc[nlast-1] + (2m - dev[nlast-1])*(dsrc[nlast] - dsrc[nlast-1])/(dev[nlast] - dev[nlast-1])
+    end
+  end
+end
 let Swing = uhi - ulo
 set s_g = $&Gain_rt
 set s_sw = $&Swing
@@ -74,7 +119,7 @@ ac dec 50 10 1G
 let A = mag(v(pad_out))
 meas ac a1k find A at=1k
 let adn = 20*log10(A/a1k)
-let f3dB = 1e12
+let f3dB = 0
 meas ac f3dB when adn=-3 fall=1
 let Gain_rt = $s_g
 let Swing = $s_sw

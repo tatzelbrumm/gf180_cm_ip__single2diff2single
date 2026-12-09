@@ -11,8 +11,10 @@
 *   sink finger nfet_06v0 6u/6u (5 uA)          -> SY;  tree NI 6u/6u, NBP / NBPC ratio 0.4 = 2.4u/6u
 *   tree BP 20u/4u nf 2 at 5 uA                 -> replica BP 8u/4u at 2 uA (same density, = the pad's PBNC)
 *   tree BNC 1u/15u at 2 uA                     -> BNC 1u/15u
+* Finger splits back-annotated from l1-nmos-arrays (nmirror_rb_slot, nmirror_bd_slot, 2026-12-01): NI nf 5, NBP nf 2,
+* SF nf 2, BD / BM nf 4 (total W, L unchanged).
 * Re-sync when the pads change (the replica is only as good as the copy).
-* Ports: vdd vss iref vcm vref en en_b
+* Ports: vdd vss iref ivcm vcm vref en en_b (ivcm: the bandgap leg for vcm, sourced in; since 2026-12-01 18:40)
 *   vdd / vss: the slot's vdd_5v0 / vss_5v0 (= the pads' DVDD / DVSS behind the slot's power gate).
 *   iref: 5 uA SOURCED into the cell (bias_dist_pd output 0).  en / en_b: 5 V levels.
 *   vcm: S2D vcm = D2S vref (the D2S input common mode).  vref: S2D vref (pad range from 0 V).
@@ -23,45 +25,70 @@
 XTGN iref en ni vss nfet_06v0 W=1u L=1u nf=1
 XTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1
 XTDN ni en_b vss vss nfet_06v0 W=1u L=1u nf=1
-XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1
-XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=5
+XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=2
 XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
 XMDPBN vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
-XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=1
-XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=2
+XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=2
 .ends bias_tree_rb
 
-* vcm_rb: centre of the band where both pads stay linear. gh = top-edge detector (unit tail + input follower),
-* xp = fold-node replica, m = average by three PMOS diodes, vcm = m buffered by a 5-transistor OTA of unit devices.
-.subckt vcm_rb vdd vss ni vbp vbnc vcm en_b
-XTR ts vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
-XMR gh gh ts ts pfet_06v0 W=20u L=1u nf=2
-XSH1 gh ni vss vss nfet_06v0 W=2.4u L=6u nf=1
-XSH2 gh ni vss vss nfet_06v0 W=2.4u L=6u nf=1
-XCY vdd vbnc xp vss nfet_06v0 W=10u L=2u nf=1
-XSY xp ni vss vss nfet_06v0 W=6u L=6u nf=1
-XSU m m gh gh pfet_06v0 W=1u L=4u nf=1
-XSL1 xp xp m m pfet_06v0 W=1u L=4u nf=1
-XSL2 xp xp m m pfet_06v0 W=1u L=4u nf=1
+* vcm_rb (g2-slot 2026-12-01 18:40, replaces the IHP band-centre detector): the coordinator set vcm as an interface
+* value, 1.15 V within 1.1 .. 1.2 V over all corners and 3.0 .. 5.5 V (docs/migration/coordinator/LIMIT_CHANGES.md).
+* m = I_vcm x RVCM, where I_vcm is a bandgap leg (bias_dist_pd ivcm) whose current follows 1 / R of ppolyf_u_1k_6p0
+* including its temperature coefficient: m is a resistor ratio times a bandgap voltage. vcm = m buffered by the
+* 5-transistor OTA of unit devices (pair 20u/1u nf 2 in own wells, tail 20u/4u nf 2 at vbp), as IHP.
+.subckt vcm_rb vdd vss vbp ivcm vcm en_b
+* RVCM: chain of the bandgap resistors' stripe (1 x 7.90 um), l1-passives' rvcm
+XRVCM_0 ivcm rvcm_1 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_1 rvcm_1 rvcm_2 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_2 rvcm_2 rvcm_3 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_3 rvcm_3 rvcm_4 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_4 rvcm_4 rvcm_5 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_5 rvcm_5 rvcm_6 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_6 rvcm_6 rvcm_7 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_7 rvcm_7 rvcm_8 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_8 rvcm_8 rvcm_9 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_9 rvcm_9 rvcm_10 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_10 rvcm_10 rvcm_11 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_11 rvcm_11 rvcm_12 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_12 rvcm_12 rvcm_13 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_13 rvcm_13 rvcm_14 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_14 rvcm_14 rvcm_15 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_15 rvcm_15 rvcm_16 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_16 rvcm_16 rvcm_17 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_17 rvcm_17 rvcm_18 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_18 rvcm_18 rvcm_19 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_19 rvcm_19 rvcm_20 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_20 rvcm_20 rvcm_21 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_21 rvcm_21 rvcm_22 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_22 rvcm_22 rvcm_23 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_23 rvcm_23 rvcm_24 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_24 rvcm_24 rvcm_25 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_25 rvcm_25 vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XBT bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
-XBA bd m bt bt pfet_06v0 W=20u L=1u nf=2
+XBA bd ivcm bt bt pfet_06v0 W=20u L=1u nf=2
 XBB vcm vcm bt bt pfet_06v0 W=20u L=1u nf=2
-XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=1
-XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=1
+XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=4
+XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=4
 XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
 XSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
-XMDM1 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
-XMDM0 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
+XMDM vss bd vss vss nfet_06v0 W=3u L=6u nf=2
+* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
+XDRV0 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV1 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV2 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 .ends vcm_rb
 
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
 XF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=4
-XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=1
+XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2
 XSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends vref_s2d_rb
 
@@ -71,9 +98,9 @@ XCBR vref vss cap_nmos_06v0_b c_width=36u c_length=36u
 XCBM vcm vss cap_nmos_06v0_b c_width=24u c_length=24u
 .ends bypass_rb
 
-.subckt pad_ref_rb vdd vss iref vcm vref en en_b
+.subckt pad_ref_rb vdd vss iref ivcm vcm vref en en_b
 Xt vdd vss iref ni vbp vbnc en en_b bias_tree_rb
-Xc vdd vss ni vbp vbnc vcm en_b vcm_rb
+Xc vdd vss vbp ivcm vcm en_b vcm_rb
 Xr vdd vss ni vbnc vref en_b vref_s2d_rb
 Xb vss vcm vref bypass_rb
 .ends pad_ref_rb

@@ -1,0 +1,203 @@
+* s16_ctrl: block reference from its sheet (macros/s16_ctrl/netlist/source/s16_ctrl.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+* 0 V joins as one net: {'bg5': 'en5', 'bg5_b': 'en5_b'}
+.subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs
+MXI3_x1__M0 vdd3 d3 d3_b vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXI3_x1__M1 d3_b d3 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXI3_x1__M2 d3_b d3 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXI3_x1__M3 vss d3 d3_b vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIE_x1__M0 vdd3 enable en_b vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIE_x1__M1 en_b enable vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIE_x1__M2 en_b enable vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIE_x1__M3 vss enable en_b vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIE2_x1__M0 vdd3 en_b en vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIE2_x1__M1 en en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIE2_x1__M2 en en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIE2_x1__M3 vss en_b en vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXNV_x1__M0 XNV_x1_a_28_440# d3_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXNV_x1__M1 valid d3_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXNV_x1__M2 valid d4 XNV_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXNV_x1__M3 vss d4 valid vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXNV_x1__M4 XNV_x1_a_28_440# d4 valid vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXNV_x1__M5 valid d4 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXNV_x1__M6 vdd3 d3_b XNV_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXNV_x1__M7 vss d3_b valid vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAS_x1__M0 vdd3 d0 s_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAS_x1__M1 vss d0 XAS_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAS_x1__M2 s_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAS_x1__M3 XAS_x1_a_28_68# valid s_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAS_x1__M4 vdd3 valid s_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAS_x1__M5 s_b valid XAS_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAS_x1__M6 s_b d0 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAS_x1__M7 XAS_x1_a_28_68# d0 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAM_x1__M0 vdd3 d1 m_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAM_x1__M1 vss d1 XAM_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAM_x1__M2 m_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAM_x1__M3 XAM_x1_a_28_68# valid m_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAM_x1__M4 vdd3 valid m_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAM_x1__M5 m_b valid XAM_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAM_x1__M6 m_b d1 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAM_x1__M7 XAM_x1_a_28_68# d1 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAF_x1__M0 vdd3 d2 f_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAF_x1__M1 vss d2 XAF_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAF_x1__M2 f_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAF_x1__M3 XAF_x1_a_28_68# valid f_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAF_x1__M4 vdd3 valid f_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAF_x1__M5 f_b valid XAF_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAF_x1__M6 f_b d2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAF_x1__M7 XAF_x1_a_28_68# d2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAX_x1__M0 vdd3 d5 x_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAX_x1__M1 vss d5 XAX_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAX_x1__M2 x_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAX_x1__M3 XAX_x1_a_28_68# valid x_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAX_x1__M4 vdd3 valid x_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAX_x1__M5 x_b valid XAX_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAX_x1__M6 x_b d5 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAX_x1__M7 XAX_x1_a_28_68# d5 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAB_x1__M0 vdd3 d6 b_b vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAB_x1__M1 vss d6 XAB_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXAB_x1__M2 b_b valid vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAB_x1__M3 XAB_x1_a_28_68# valid b_b vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXAB_x1__M4 vdd3 valid b_b vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXAB_x1__M5 b_b valid XAB_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXAB_x1__M6 b_b d6 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXAB_x1__M7 XAB_x1_a_28_68# d6 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXIS_x1__M0 vdd3 s_b s vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIS_x1__M1 s s_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIS_x1__M2 s s_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIS_x1__M3 vss s_b s vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIM_x1__M0 vdd3 m_b m vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIM_x1__M1 m m_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIM_x1__M2 m m_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIM_x1__M3 vss m_b m vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIX_x1__M0 vdd3 x_b x vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIX_x1__M1 x x_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIX_x1__M2 x x_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIX_x1__M3 vss x_b x vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXIB_x1__M0 vdd3 b_b bs vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXIB_x1__M1 bs b_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXIB_x1__M2 bs b_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXIB_x1__M3 vss b_b bs vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M0 vdd3 f_b t1 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M1 vss f_b XT1_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT1_x1__M2 t1 s_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M3 XT1_x1_a_28_68# s_b t1 vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M4 vdd3 s_b t1 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M5 t1 s_b XT1_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M6 t1 f_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT1_x1__M7 XT1_x1_a_28_68# f_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M0 vdd3 f_b t2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M1 vss f_b XT2_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT2_x1__M2 t2 s vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M3 XT2_x1_a_28_68# s t2 vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M4 vdd3 s t2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M5 t2 s XT2_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M6 t2 f_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT2_x1__M7 XT2_x1_a_28_68# f_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M0 vdd3 m t3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M1 vss m XT3_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT3_x1__M2 t3 f_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M3 XT3_x1_a_28_68# f_b t3 vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M4 vdd3 f_b t3 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M5 t3 f_b XT3_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M6 t3 m vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT3_x1__M7 XT3_x1_a_28_68# m vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLD_x1__M0 XOLD_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLD_x1__M1 ld en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOLD_x1__M2 ld t1 XOLD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLD_x1__M3 vss t1 ld vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLD_x1__M4 XOLD_x1_a_28_440# t1 ld vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLD_x1__M5 ld t1 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLD_x1__M6 vdd3 en_b XOLD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOLD_x1__M7 vss en_b ld vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLX_x1__M0 XOLX_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLX_x1__M1 lx en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOLX_x1__M2 lx t2 XOLX_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLX_x1__M3 vss t2 lx vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLX_x1__M4 XOLX_x1_a_28_440# t2 lx vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOLX_x1__M5 lx t2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOLX_x1__M6 vdd3 en_b XOLX_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOLX_x1__M7 vss en_b lx vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOSB_x1__M0 XOSB_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOSB_x1__M1 sb en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOSB_x1__M2 sb t3 XOSB_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOSB_x1__M3 vss t3 sb vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOSB_x1__M4 XOSB_x1_a_28_440# t3 sb vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOSB_x1__M5 sb t3 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOSB_x1__M6 vdd3 en_b XOSB_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOSB_x1__M7 vss en_b sb vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOBD_x1__M0 XOBD_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOBD_x1__M1 bd en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOBD_x1__M2 bd f_b XOBD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOBD_x1__M3 vss f_b bd vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOBD_x1__M4 XOBD_x1_a_28_440# f_b bd vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOBD_x1__M5 bd f_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOBD_x1__M6 vdd3 en_b XOBD_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOBD_x1__M7 vss en_b bd vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXORC_x1__M0 XORC_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXORC_x1__M1 rc en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXORC_x1__M2 rc x XORC_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXORC_x1__M3 vss x rc vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXORC_x1__M4 XORC_x1_a_28_440# x rc vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXORC_x1__M5 rc x vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXORC_x1__M6 vdd3 en_b XORC_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXORC_x1__M7 vss en_b rc vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOOA_x1__M0 XOOA_x1_a_28_440# en_b vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOOA_x1__M1 oa en_b vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXOOA_x1__M2 oa bs XOOA_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOOA_x1__M3 vss bs oa vss nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXOOA_x1__M4 XOOA_x1_a_28_440# bs oa vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXOOA_x1__M5 oa bs vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXOOA_x1__M6 vdd3 en_b XOOA_x1_a_28_440# vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXOOA_x1__M7 vss en_b oa vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+.ends s16_mode
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+MXI_x1__M0 vdd3 in in_b vdd3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXI_x1__M1 in_b in vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXI_x1__M2 in_b in vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXI_x1__M3 vss in in_b vss nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXL_8 XL_net1 in_b vss vss nfet_05v0 L=0.6u W=4.0u nf=1 m=2
+MXL_10 XL_net1 XL_S1_N vdd5 vdd5 pfet_05v0 L=0.5u W=1.0u nf=1 m=2
+MXL_2 out_b XL_S2_N vdd5 vdd5 pfet_05v0 L=0.5u W=2.0u nf=1 m=4
+MXL_9 XL_S1_N XL_net1 vdd5 vdd5 pfet_05v0 L=0.5u W=1.0u nf=1 m=2
+MXL_4 XL_S2_N XL_S1_N vdd5 vdd5 pfet_05v0 L=0.5u W=2.0u nf=1 m=2
+MXL_1 XL_S1_N in vss vss nfet_05v0 L=0.6u W=4.0u nf=1 m=2
+MXL_3 XL_S2_N XL_S1_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 m=2
+MXL_5 out_b XL_S2_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 m=4
+MXO_3 out out_b vdd5 vdd5 pfet_05v0 L=0.50u W=2.00u nf=1
+MXO_4 out out_b vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+.ends s16_ls5
+.subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6 en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bs5 bs5_b outp outn vinp vinn bus0 bus1 vcm_rb vref_rb vcm_pad vref_pad
+XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs s16_mode
+XLE vdd3 vdd5 vss en en5 en5_b s16_ls5
+XLO vdd3 vdd5 vss oa oa5 oa5_b s16_ls5
+XLS vdd3 vdd5 vss bs bs5 bs5_b s16_ls5
+XLLD vdd3 vdd5 vss ld ld5 ld5_b s16_ls5
+XLLX vdd3 vdd5 vss lx lx5 lx5_b s16_ls5
+XLSB vdd3 vdd5 vss sb sb5 sb5_b s16_ls5
+XLBD vdd3 vdd5 vss bd bd5 bd5_b s16_ls5
+XLRC vdd3 vdd5 vss rc rc5 rc5_b s16_ls5
+MXH1_3 en_3v3_b en5 vdd3 vdd3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXH1_4 en_3v3_b en5 vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+MXH2_3 en_3v3 en_3v3_b vdd3 vdd3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXH2_4 en_3v3 en_3v3_b vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+MXT1_3 outp ld5 vinp vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT1_4 outp ld5_b vinp vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT2_3 outn ld5 vinn vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT2_4 outn ld5_b vinn vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT3_3 outp lx5 vinn vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT3_4 outp lx5_b vinn vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT4_3 outn lx5 vinp vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT4_4 outn lx5_b vinp vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT5_3 outp sb5 bus0 vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT5_4 outp sb5_b bus0 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT6_3 outn sb5 bus1 vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT6_4 outn sb5_b bus1 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT7_3 bus0 bd5 vinp vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT7_4 bus0 bd5_b vinp vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT8_3 bus1 bd5 vinn vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT8_4 bus1 bd5_b vinn vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT9_3 vcm_rb rc5 vcm_pad vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT9_4 vcm_rb rc5_b vcm_pad vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+MXT10_3 vref_rb rc5 vref_pad vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT10_4 vref_rb rc5_b vref_pad vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
+.ends s16_ctrl

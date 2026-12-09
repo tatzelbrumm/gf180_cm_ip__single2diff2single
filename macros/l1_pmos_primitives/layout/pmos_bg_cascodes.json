@@ -1,0 +1,102 @@
+{
+ "cell": "pmos_bg_cascodes",
+ "kind": "gate_stack",
+ "rows_spec": [
+  [
+   "PBC",
+   6.0,
+   "cb",
+   "vpg_bg"
+  ],
+  [
+   "PAC",
+   6.0,
+   "ca",
+   "g"
+  ]
+ ],
+ "nf": 2,
+ "l": 1.0,
+ "bbox": [
+  0.0,
+  0.0,
+  6.94,
+  18.2
+ ],
+ "size": [
+  6.94,
+  18.2
+ ],
+ "pins": [
+  {
+   "name": "cb",
+   "layer": "m2",
+   "x": 0.34,
+   "y": 1.86,
+   "edge": "W"
+  },
+  {
+   "name": "ca",
+   "layer": "m2",
+   "x": 0.34,
+   "y": 8.76,
+   "edge": "W"
+  },
+  {
+   "name": "vpg_bg",
+   "layer": "m2",
+   "x": 6.6,
+   "y": 8.7,
+   "edge": "E"
+  },
+  {
+   "name": "g",
+   "layer": "m2",
+   "x": 6.6,
+   "y": 15.6,
+   "edge": "E"
+  },
+  {
+   "name": "vpc_bg",
+   "layer": "m2",
+   "x": 1.95,
+   "y": 17.86,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 3.47,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "PBC",
+   "vpg_bg",
+   "vpc_bg",
+   "cb",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ],
+  [
+   "PAC",
+   "g",
+   "vpc_bg",
+   "ca",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ]
+ ],
+ "detail": [
+  0.14,
+  1.28,
+  6.8,
+  18.06
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

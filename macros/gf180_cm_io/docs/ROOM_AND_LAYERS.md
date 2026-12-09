@@ -116,8 +116,9 @@ the PMOS row, all ending at the same height. Everything above the stub tops is f
 ## 6. Variant: resistor-and-diode block moved to the right edge (2026-12-01, not the default)
 
 Asked for by the coordinator because the first pad-circuit arrays (`pmos_unit_array6` 52.3 x 116.8 um,
-`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>.gds.gz`, made by
-`scripts/move_cdm.py layout/<cell>.gds.gz <cell> layout/variants/cdm_right/<cell>.gds.gz 19.6`.
+`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>_cdmr.gds.gz`, made by
+`scripts/move_cdm.py layout/<cell>.gds.gz <cell> <scratch>/<cell>.gds.gz 19.6`, then
+`scripts/rename_variant_cells.py layout/<cell>.gds.gz <scratch>/<cell>.gds.gz layout/variants/cdm_right` (below).
 
 - **Only a horizontal move keeps the block on its rails.** Its five supply parts reach the Metal3 rails through its
   own Via2/Metal3 and through base-cell Via2 (one DVSS part rises on Metal2 to the DVSS rail 326-333). The rails run
@@ -149,3 +150,99 @@ both pads (`<cell>.magic.lvs/<cell>.lvs.out`); KLayout DRC, PDK deck: `PL.8` 1 a
 net before and after, the moved ones shifted back): identical for DVDD, DVSS, PAD, VSS, `ana` and all stubs
 (`<cell>.move_cdm.txt`). A first run without the base-cell Via2 left 30 Via2 uncovered (`V2.3b`); LVS had still
 matched because that DVSS tap is redundant. Free zone: `docs/variants/cdm_right/free_zone_<pad>.{md,png}`.
+
+**Cell names (2026-12-03, coordinator's request).** A chip GDS that holds both pad forms merges cells of the same
+name. `scripts/rename_variant_cells.py` compares every cell of the variant with the default pad's cell of that name
+(shapes and texts per layer, instances by child name, transformation and array), bottom-up, and gives each cell that
+differs the suffix `_cdmr`; the file is named after the new top cell. Renamed, in both pads: the top cell
+(`gf180_cm_io__asig_in` / `_out` -> `..._cdmr`; it carries the moved `ana` label) and the base cell
+(`gf180_cm_io__asig_in_base` / `gf180_cm_io__asig_out_base` -> `..._cdmr`; moved Metal1/Via1/Metal2/Via2, PAD strap).
+Every other cell, `comp018green_esd_cdm` and `comp018green_out_paddrv_4T_PMOS_GROUP` included, is identical to the
+default pad's and to the PDK library's (`gf180mcu_ocd_io.gds`) and keeps its name. Checks [V]: flat XOR of the renamed
+against the previous variant identical (30 layers, texts); the four pads read into one layout and written out, each top
+cell XOR-identical to its own file (with the previous names the default `asig_in` picked up the variant's `ana` label);
+LVS and DRC of the renamed files as above (`verification/variants/cdm_right/<cell>_cdmr.*`).
+
+## 7. Rail straps (2026-12-01, in the default layouts and the variant)
+
+The harness's pad-frame LVS found that inside the gutted pads the supply bands of one net were no longer joined
+(gutting removed the logic that joined them): DVDD in 4 groups (bands up to 229 | 262-285 | 294-301 | 334-341), DVSS in
+3 (up to 245 | 286-293, 302-309, 326-333 | 342-348.39), VDD in 2 (254-261 | 310-317); VSS was whole. A plain Magic
+extraction then gives `DVDD_uq0..2`, `DVSS_uq0..1`, `VDD_uq0` [V] (`scripts/rail_groups.py`; plain extraction of the old
+layout). `scripts/make_pad_layouts.py` step 4 adds three vertical Metal2 straps in the pad's top cell, each with Via2
+under the Metal3 bands of its own net only (and only where the band's Metal3 covers the via by 0.06 um; the DVDD bands
+have notches near x 72.5):
+
+| Net | Metal2 strap x | y | Via2 |
+| --- | --- | --- | --- |
+| VDD | 0.75 - 1.95 | 254.0 - 317.0 | 36, under 254-261 and 310-317 |
+| DVDD | 72.1 - 72.9 | 210.1 - 341.0 | 70, under 206-229, 262-285, 294-301, 334-341 |
+| DVSS | 73.3 - 74.1 | 230.0 - 348.39 | 55, under 230-245, 286-293, 302-309, 326-333, 342-348.39 |
+
+They lie outside the device zone and outside the free Metal2 lanes of sections 2 and 6, except that Metal2 at the
+right edge is now taken from x 71.8 (default layouts: the Metal2 lane x 52.5-74.25 of section 2 ends at 71.8). [V]:
+every supply one net (`rail_groups.py`: RAILS_JOINED, all four layouts); Magic/netgen LVS match with and without
+`extract unique notopports`, one port per supply; KLayout DRC `PL.8` + `DCF.1a` only; `gut_pad.py` contact check
+identical before and after (default layouts) and for the moved variant.
+
+## 8. Wide pads (`gf180_cm_io__asig_in_w4_4`, `gf180_cm_io__asig_out_w4_4`; 2026-12-01, COMMON_RULES "Wide pads")
+
+Symmetric, as decided by the owner (22:25): `scripts/make_pad_layouts.py ... --wide n` adds **n whole fill10 stripes on
+each side**: rails-only copies of `gf180mcu_ocd_io__fill10` (`gf180_cm_io__fill10_rails`: Metal3, Via3, Metal4, Via4,
+Metal5; XOR 0 against the PDK on those layers) at pad-local x -10(k+1) and 75+10k. The 75 um pad is unchanged in its own
+coordinates (bond pad centred, at its chip position; stubs, replica legs, resistor-and-diode block, rail straps,
+core-side pins); abutment box (-10n, 0, 75+10n, 350), cell `<pad>_w<n>_<n>`: the construction and names of
+`custom_pads/tools/make_wide_pad.py` in the harness patch (`docs/migration/padframe-fillers/fork_patches/0001`). The
+rails continue by abutment into the remaining fillers. **n = 4 for both slot 16 pads: 155 x 350 um**
+(`layout/<pad>_w4_4.gds.gz`); n stays a parameter (`--wide lo,hi` for different counts per side). The one-sided build
+of commit `d1c6569` (stripes at x > 75 only, cell `<pad>_w`) stays available as `--wide-onesided n10[,n5]` (owner's
+request); it reproduces that commit's layouts exactly [V, flat XOR], but the pads in use are the symmetric ones.
+
+Free rectangles of the 155 um pads, pad-local coordinates (`docs/wide/free_zone_<pad>_w4_4.{md,png}`; rules of section 1
+plus 2 um for devices and 0.5 um for metal from the cell's side edges, the neighbouring fillers not being in the layout):
+
+| Zone | x0 | y0 | x1 | y1 | Size | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| EL (low-x strip, devices) | -38.0 | 66.0 | -2.25 | 348.0 | 35.75 x 282 = 10082 um2 | 2 um from the cell edge and from the pad's VSS tap ring (x 0-0.5) |
+| EH (high-x strip, devices) | 77.25 | 66.0 | 113.0 | 348.0 | 35.75 x 282 = 10082 um2 | 2 um from the pad's VSS tap ring (x 74.5-75) and the cell edge |
+| EL, EH (Metal1, Metal2) | -39.5 / 75.5 | 66.0 | -0.5 / 114.5 | 350.0 | 39 x 284 each | nothing on Metal1/Metal2 there yet |
+| D0-D3 (pad part) | | | | | as section 1 | unchanged |
+
+Devices about 20160 um2 in the two strips plus 7960 um2 in the pad part. The rail bands continue through both strips
+at the same y (section 3); Via2 taps are possible anywhere in the strips. The pad's VSS tap ring separates the strips
+from the pad part (it stays, with the rail straps of section 7).
+
+Checks [V] (`verification/wide/`, `verification/lvs/harness_<pad>_w4_4.magic.lvs/`,
+`verification/drc/harness_<pad>_w4_4.klayout.lyrdb`): one net per supply (`rail_groups.py`); Magic/netgen LVS against the
+pads' subcircuits: match with and without `extract unique notopports` (plain extraction: one port per supply); KLayout
+DRC, PDK deck: only coverage rules (`PL.8`, `DCF.1a` 3, `DCF.1b`, `M1.4`, `M2.4`: die densities, the empty strips);
+`gut_pad.py` contact check identical, 75 against 155 um. Harness views carry the `_w4_4` cells (LEF `ORIGIN 40 0`,
+`SIZE 155 BY 350`, `FIXED_BBOX -8000 0 23000 70000`); Magic round trip identical; with the harness patch 0001 applied to
+a scratch copy of the fork: `pad_edge_check.py --pins --absorb 4,4` `EDGE_SUMMARY ok`, `pad_abutment_check_custom.tcl`
+`WIDE ... absorbs 4 + 4 fill10`, `CUSTOM_OK`, both pads.
+
+**Note for the harness patch:** `make_wide_pad.py` copies the pad's `.mag` text and removes its `GDS_*` properties, so
+Magic writes the pad's top cell from the `.mag` geometry. Built that way from the 75 um views, the wide cell differs
+from this folder's `_w4_4` GDS [V, flat XOR]: `ESD_MK` (24/5, 2754 um2 over the output transistors) is lost, and three
+36/10 label boxes at the core edge (x 5.97, 10.33, 70.86) become Metal2 (36/0). The `_w4_4` views here keep `GDS_FILE`
+and are copied verbatim; use them, or let `make_wide_pad.py` instance the 75 um pad instead of copying its text.
+
+## 9. Orphaned pin boxes removed (2026-12-03)
+
+l2-output-pad found 8 Metal2 islands that Magic marks FLOATING in `gf180_cm_io__asig_out_wr4_4`. They are the 36/10 boxes
+of the stock pad's digital pins in the pad's top cell (`gf180mcu_ocd_io__bi_24t`: CS PU PD IE SL A OE Y;
+`gf180mcu_ocd_io__in_c`: PU PD Y). Gutting removed the Metal2 (36/0) stubs under them and their texts, not the boxes.
+They are the same three boxes as in the note above. `scripts/make_pad_layouts.py` step 3 now deletes every top-cell
+36/10 box or polygon with no 36/0 under it. Texts and every other shape stay.
+
+| Pad forms | Boxes deleted (0.38 um wide each), x0 in um |
+| --- | --- |
+| `gf180_cm_io__asig_in`, `_w4_4`, `_cdmr` (and l2-input-pad's `_wr4_4`, built from `_w4_4`) | 3, y 348.705-349.850: 5.965, 10.330, 70.860 |
+| `gf180_cm_io__asig_out`, `_w4_4`, `_cdmr` (and l2-output-pad's `_wr4_4`) | 8, y 348.795-349.760: 3.360, 5.965, 10.330, 11.385, 68.670, 69.400, 70.130, 70.860 |
+
+Checks [V]: before the change, the script rebuilt every committed form XOR-identical, and l2-input-pad's and
+l2-output-pad's `make_pad_lohi.py` / `make_pad_wr.py` (run unchanged in a scratch copy of the tree) rebuilt the archived
+`_wr4_4` files XOR-identical. After it, a flat XOR old against new, per layer, for all eight forms: only 36/10 differs,
+by exactly the boxes in the table, all of them removed; the other 29 layers and all texts are unchanged. Magic/netgen
+LVS of the pads: unchanged (match). The harness views (`harness/gf180_cm_io/`, now h-harness's) still carry the boxes
+until they are regenerated.

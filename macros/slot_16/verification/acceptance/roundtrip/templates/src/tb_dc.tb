@@ -2,13 +2,13 @@
 ** BLOCK NGSPICE
 .include CACE{DUT_path}
 .temp CACE{temp}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
 .option warn=1
 .control
-save v(pad_in) v(pad_out) v(src) i(VDVDD)
+save v(pad_in) v(pad_out) v(src) v(vcm) v(vref) i(VDVDD)
 * ---- error against the ideal round trip pad_out = vcm + (pad_in - vref), over pad_in 0 ... win_hi (IHP tier 1)
 dc Vpin 0 CACE{win_hi=1.0} 0.005
-let err = v(pad_out) - (CACE{v_cm=1.25} + v(pad_in) - CACE{v_ref=0.5})
+let err = v(pad_out) - (v(vcm) + v(pad_in) - v(vref))
 let aerr = abs(err)
 meas dc Err_max max aerr
 meas dc Offset find err when v(src)=CACE{v_ref=0.5}

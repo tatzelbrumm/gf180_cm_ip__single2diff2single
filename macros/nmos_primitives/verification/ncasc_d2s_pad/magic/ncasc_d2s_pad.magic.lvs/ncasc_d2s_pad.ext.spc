@@ -1,15 +1,17 @@
 * NGSPICE file created from ncasc_d2s_pad.ext - technology: gf180mcuD
 
-.subckt ncasc_d2s_pad vss x l1 y b vbnc
-X0 x vbnc x vss nfet_06v0 ad=3.6p pd=15.96u as=23.4p ps=96.24u w=7.5u l=3u
-X1 l1 vbnc x vss nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
-X2 x vbnc l1 vss nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
-X3 y vbnc b vss nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
-X4 b vbnc y vss nfet_06v0 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=3u
-X5 l1 vbnc x vss nfet_06v0 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=3u
-X6 b vbnc y vss nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
-X7 y vbnc b vss nfet_06v0 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=3u
-X8 x vbnc l1 vss nfet_06v0 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=3u
-X9 x vbnc x vss nfet_06v0 ad=2.25p pd=8.1u as=0 ps=0 w=7.5u l=3u
+.subckt ncasc_d2s_pad vss l1 b vbnc x y
+X0 vss vbnc vss vss nfet_06v0 ad=0.48p pd=2.96u as=3.84p ps=23.68u w=1u l=3u
+X1 l1 vbnc x vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X2 vss vbnc vss vss nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X3 l1 vbnc x vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X4 b vbnc y vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X5 y vbnc b vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X6 b vbnc y vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X7 y vbnc b vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X8 vss vbnc vss vss nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X9 x vbnc l1 vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X10 vss vbnc vss vss nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X11 x vbnc l1 vss nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
 .ends
 

@@ -1,0 +1,6 @@
+* reference netlist of nmirror_bd_slot for KLayout LVS (gf180prim)
+.SUBCKT nmirror_bd_slot bd vcm vss
+M0 bd bd vss vss nfet_06v0 W=4.5u L=6u
+M1 vcm bd vss vss nfet_06v0 W=6u L=6u
+M2 vss bd vss vss nfet_06v0 W=2u L=6u
+.ENDS nmirror_bd_slot

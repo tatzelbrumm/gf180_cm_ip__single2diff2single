@@ -1,81 +1,85 @@
-v {xschem version=3.4.4 file_version=1.2}
+v {xschem version=3.4.5 file_version=1.2}
 G {}
 K {}
 V {}
 S {}
 E {}
-N 60 -500 640 -500 {lab=vdd}
-N 60 -100 640 -100 {lab=vss}
-N 60 -300 230 -300 {lab=in}
-N 290 -300 520 -300 {lab=in_prot}
-N 260 -280 260 -100 {lab=vss}
-N 400 -350 400 -300 {lab=in_prot}
-N 400 -410 400 -500 {lab=vdd}
-N 400 -250 400 -300 {lab=in_prot}
-N 400 -190 400 -100 {lab=vss}
-N 60 -260 120 -260 {lab=vcm}
-N 580 -220 640 -220 {lab=outp}
-N 580 -180 640 -180 {lab=outn}
-C {devices/iopin.sym} 60 -500 0 1 {name=p1 lab=vdd}
-C {devices/opin.sym} 640 -220 0 0 {name=p2 lab=outp}
-C {devices/ipin.sym} 60 -260 0 0 {name=p3 lab=vcm}
-C {devices/ipin.sym} 60 -300 0 0 {name=p4 lab=in}
-C {devices/opin.sym} 640 -180 0 0 {name=p5 lab=outn}
-C {devices/iopin.sym} 60 -100 0 1 {name=p6 lab=vss}
-C {symbols/ppolyf_u_1k_6p0.sym} 260 -300 3 0 {name=Rcdm
-W=5e-6
-L=1e-6
-model=ppolyf_u_1k_6p0
-spiceprefix=X
-m=1}
-C {symbols/diode_pd2nw_06v0.sym} 400 -380 2 0 {name=Dcdmp
-model=diode_pd2nw_06v0
-r_w=2u
-r_l=12u
-m=1}
-C {symbols/diode_nd2ps_06v0.sym} 400 -220 2 0 {name=Dcdmn
-model=diode_nd2ps_06v0
-r_w=2u
-r_l=12u
-m=1}
-C {devices/lab_pin.sym} 520 -300 0 1 {name=l2 lab=in_prot}
-C {devices/lab_pin.sym} 120 -260 0 1 {name=l3 lab=vcm}
-C {devices/lab_pin.sym} 580 -220 0 0 {name=l4 lab=outp}
-C {devices/lab_pin.sym} 580 -180 0 0 {name=l5 lab=outn}
-C {devices/title.sym} 160 -40 0 0 {name=l1 author="Christoph Maier"}
-T {gf180mcu_IOPadSingle2Diff - PROOF OF CONCEPT, input side only (2026-10-06).
-Analog pad gf180mcu_ocd_io__asig_5p0 (harness side) has HBM diodes only; this is the
-CDM protection next to the gates, numbers from Tim Edwards (FOSSi Chipalooza chat):
-  series poly resistor > 50 Ohm   -> Rcdm ppolyf_u_1k_6p0, 5u x 1u, about 200 Ohm (placeholder)
-  diode perimeter > 25 um         -> 2u x 12u, perimeter 28 um, to vdd and to vss
-The single-ended -> differential buffer is NOT designed yet: in_en (behind InputEnable), outp, outn
-are unconnected (IHP counterpart was an empty stub as well).
-Note: the diode to vdd clamps in_prot (and the pad, through Rcdm) to about vdd + 0.6 V.
-With vdd = 3.3 V the input range is therefore NOT 5 V tolerant; see the CACE input_params.} 60 -900 0 0 0.3 0.3 {}
-C {devices/ipin.sym} 60 -200 0 0 {name=p101 lab=en}
-C {InputEnable.sym} 900 -300 0 0 {name=xinen}
-N 900 -400 900 -420 {lab=vdd}
-C {devices/lab_pin.sym} 900 -420 0 1 {name=l102 sig_type=std_logic lab=vdd}
-N 900 -200 900 -180 {lab=vss}
-C {devices/lab_pin.sym} 900 -180 0 1 {name=l103 sig_type=std_logic lab=vss}
-N 780 -300 760 -300 {lab=en}
-C {devices/lab_pin.sym} 760 -300 0 0 {name=l104 sig_type=std_logic lab=en}
-N 780 -260 760 -260 {lab=en_b}
-C {devices/lab_pin.sym} 760 -260 0 0 {name=l105 sig_type=std_logic lab=en_b}
-N 780 -340 760 -340 {lab=in_prot}
-C {devices/lab_pin.sym} 760 -340 0 0 {name=l106 sig_type=std_logic lab=in_prot}
-N 1020 -320 1040 -320 {lab=in_en}
-C {devices/lab_pin.sym} 1040 -320 0 1 {name=l107 sig_type=std_logic lab=in_en}
-N 1020 -280 1040 -280 {lab=vcm}
-C {devices/lab_pin.sym} 1040 -280 0 1 {name=l108 sig_type=std_logic lab=vcm}
-C {EnableInv.sym} 1300 -300 0 0 {name=xinv}
-N 1300 -360 1300 -380 {lab=vdd}
-C {devices/lab_pin.sym} 1300 -380 0 1 {name=l109 sig_type=std_logic lab=vdd}
-N 1300 -240 1300 -220 {lab=vss}
-C {devices/lab_pin.sym} 1300 -220 0 1 {name=l110 sig_type=std_logic lab=vss}
-N 1180 -300 1160 -300 {lab=en}
-C {devices/lab_pin.sym} 1160 -300 0 0 {name=l111 sig_type=std_logic lab=en}
-N 1420 -300 1440 -300 {lab=en_b}
-C {devices/lab_pin.sym} 1440 -300 0 1 {name=l112 sig_type=std_logic lab=en_b}
-T {2026-10-08: enable added. InputEnable (macros/PadEnable) passes in_prot to in_en while en = 1 and parks in_en on vcm
-while en = 0; EnableInv makes en_b. in_en is where the single-ended -> differential buffer will connect.} 700 -520 0 0 0.25 0.25 {layer=4}
+T {gf180mcu_IOPadSingle2Diff: PAD PART of the split input pad (input pair in the 75 um pad, owner 2026-12-03)} 60 -1400 0 0 0.4 0.4 {}
+T {the gutted pad Xp (clamp tie-offs) and the four signal units A1 A2 F1 F2 of the DDA; the rest is s2d_slot, s2d_sys joins both (l2-input-pad SPLIT_PROPOSAL.md)} 60 -1355 0 0 0.25 0.25 {}
+T {core-edge pins on the right: outn outp vref vbp vcm x y; Rsub: VSS to DVSS through the p-substrate (1 Ohm, LVS: open). Unsplit sheet: ../xschem_unsplit/} 60 -1330 0 0 0.25 0.25 {}
+T {netlist: ../../netlist/source/gf180mcu_IOPadSingle2Diff.spice} 60 -1305 0 0 0.25 0.25 {}
+C {devices/iopin.sym} 60 -1240 0 1 {name=p_DVDD lab=DVDD}
+C {devices/iopin.sym} 60 -200 0 1 {name=p_DVSS lab=DVSS}
+C {devices/iopin.sym} 60 -1220 0 1 {name=p_VDD lab=VDD}
+C {devices/iopin.sym} 60 -280 0 1 {name=p_VSS lab=VSS}
+C {devices/iopin.sym} 60 -620 0 1 {name=p_pad lab=pad}
+C {devices/iopin.sym} 1800 -820 0 0 {name=p_outn lab=outn}
+C {devices/iopin.sym} 1800 -840 0 0 {name=p_outp lab=outp}
+C {devices/iopin.sym} 1800 -880 0 0 {name=p_vref lab=vref}
+C {devices/iopin.sym} 1800 -1160 0 0 {name=p_vbp lab=vbp}
+C {devices/iopin.sym} 1800 -860 0 0 {name=p_vcm lab=vcm}
+C {devices/iopin.sym} 1800 -460 0 0 {name=p_x lab=x}
+C {devices/iopin.sym} 1800 -440 0 0 {name=p_y lab=y}
+C {s2d_pad_in.sym} 260 -620 0 0 {name=Xp}
+N 60 -1220 220 -1220 {lab=VDD}
+N 220 -1220 220.0 -720.0 {lab=VDD}
+N 300.0 -720.0 300 -1240 {lab=DVDD}
+N 60 -620 160.0 -620.0 {lab=pad}
+N 60 -280 220 -280 {lab=VSS}
+N 220 -280 220.0 -520.0 {lab=VSS}
+N 300.0 -520.0 300 -200 {lab=DVSS}
+C {devices/res.sym} 180 -250 2 0 {name=Rsub value=1 footprint=1206 device=resistor m=1 lvs_ignore=open}
+N 180 -220 180 -200 {lab=DVSS}
+N 60 -1240 1460 -1240 {lab=DVDD}
+N 60 -200 1540 -200 {lab=DVSS}
+N 640 -1160 1800 -1160 {lab=vbp}
+C {unit_r2.sym} 600 -1060 0 0 {name=XA1}
+N 560.0 -1140.0 560 -1240 {lab=DVDD}
+N 640.0 -1140.0 640 -1160 {lab=vbp}
+N 500.0 -1080.0 460 -1080 {lab=ana}
+N 460 -1080 460 -900 {lab=ana}
+N 500.0 -1040.0 480 -1040 {lab=vref}
+N 480 -1040 480 -880 {lab=vref}
+N 560.0 -980.0 560 -460 {lab=x}
+N 600.0 -980.0 600 -440 {lab=y}
+N 640.0 -980.0 640 -200 {lab=DVSS}
+C {unit_r2.sym} 900 -1060 0 0 {name=XA2}
+N 860.0 -1140.0 860 -1240 {lab=DVDD}
+N 940.0 -1140.0 940 -1160 {lab=vbp}
+N 800.0 -1080.0 760 -1080 {lab=ana}
+N 760 -1080 760 -900 {lab=ana}
+N 800.0 -1040.0 780 -1040 {lab=vref}
+N 780 -1040 780 -880 {lab=vref}
+N 860.0 -980.0 860 -460 {lab=x}
+N 900.0 -980.0 900 -440 {lab=y}
+N 940.0 -980.0 940 -200 {lab=DVSS}
+C {unit_r2.sym} 1200 -1060 0 0 {name=XF1}
+N 1160.0 -1140.0 1160 -1240 {lab=DVDD}
+N 1240.0 -1140.0 1240 -1160 {lab=vbp}
+N 1100.0 -1080.0 1060 -1080 {lab=vcm}
+N 1060 -1080 1060 -860 {lab=vcm}
+N 1100.0 -1040.0 1080 -1040 {lab=outp}
+N 1080 -1040 1080 -840 {lab=outp}
+N 1160.0 -980.0 1160 -460 {lab=x}
+N 1200.0 -980.0 1200 -440 {lab=y}
+N 1240.0 -980.0 1240 -200 {lab=DVSS}
+C {unit_r2.sym} 1500 -1060 0 0 {name=XF2}
+N 1460.0 -1140.0 1460 -1240 {lab=DVDD}
+N 1540.0 -1140.0 1540 -1160 {lab=vbp}
+N 1400.0 -1080.0 1360 -1080 {lab=outn}
+N 1360 -1080 1360 -820 {lab=outn}
+N 1400.0 -1040.0 1380 -1040 {lab=vcm}
+N 1380 -1040 1380 -860 {lab=vcm}
+N 1460.0 -980.0 1460 -460 {lab=x}
+N 1500.0 -980.0 1500 -440 {lab=y}
+N 1540.0 -980.0 1540 -200 {lab=DVSS}
+N 360.0 -620.0 400 -620 {lab=ana}
+N 400 -620 400 -900 {lab=ana}
+N 400 -900 760 -900 {lab=ana}
+C {devices/lab_wire.sym} 420 -900 0 0 {name=l1 sig_type=std_logic lab=ana}
+N 480 -880 1800 -880 {lab=vref}
+N 1060 -860 1800 -860 {lab=vcm}
+N 1080 -840 1800 -840 {lab=outp}
+N 1360 -820 1800 -820 {lab=outn}
+N 560 -460 1800 -460 {lab=x}
+N 600 -440 1800 -440 {lab=y}

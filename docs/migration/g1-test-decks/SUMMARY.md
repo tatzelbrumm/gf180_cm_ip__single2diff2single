@@ -81,6 +81,29 @@ See `MATCHED_VARIATION.md`. With k-dependent behavioural pads: matched reference
 0 ... 1 V is not centred on the replica's hot vref (0.61 V at 125 C); (b) at 3.0 V / -40 C / res ff the assumed
 headroom is used up. Both need the real netlists to be quantified.
 
+## Task V (verification gaps), row 7: round trip on the delivered circuit
+
+Report: `ROUNDTRIP_DELIVERED.md`. Deck `macros/gf180_cm_ip__single2diff2single/verification/cace/` (xschem testbench
+sheets `templates/tb_dc.sch`, `tb_ac.sch`), results `results/design/` (+ `WORST_CASES.md`). Rerun:
+`python3 scripts/acceptance/run_deck.py macros/gf180_cm_ip__single2diff2single/verification/cace/gf180_cm_ip__single2diff2single.yaml`
+(15 min, 4 cores), then `python3 macros/gf180_cm_ip__single2diff2single/verification/cace/worst_cases.py`.
+
+| Deck | View | Cases | Pass | Fail | Not run (no op) | Zero-current state | Worst case |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| round trip, dc_3v3 | schematic | 90 | 50 | 31 (error max) | 2 | 7 | error max 43.8 mV (3.3 V, ff, R ss, 125 C) against 6.5 mV; gain 0.996 ... 0.999, offset <= 2.5 mV pass |
+| round trip, dc_5v0 | schematic | 90 | 0 | 90 (error max, PROPOSED window) | 0 | 0 | error max 189 mV (5.0 V, sf, R ff, -40 C); gain, offset, ring current pass |
+| round trip, ac | schematic | 180 | 169 | 0 | 0 | 11 | bandwidth 1.37 MHz (3.3 V, ss, R ss, -40 C) against 0.64 MHz; no peaking |
+| round trip, subset (owner 4 Dec) | schematic | 24 | 11 | 10 (error max) | 1 | 2 | error max 189 mV (c12, 5.0 V sf R ff -40 C); f3dB min 1.37 MHz |
+| round trip, subset (owner 4 Dec) | rcx | 24 | 14 | 10 (error max) | 0 | 0 | error max 244 mV (c12); 3.3 V group 32.7 mV (c03); f3dB min 1.14 MHz (c19) |
+
+Representative subset: `subset.yaml` in the deck folder (24 cases with reasons, the same on both views); the 360-case
+full grid above ran before the owner's subset instruction. rcx = slot_16 rcx (l2-slot) + both pad-part extractions.
+
+Pass / fail counts are per run over the working operating point, all quantities of the run together. The failures
+are of the SPEC window, not of gain or offset: the slot's vref (0.47 ... 0.81 V over the corners) is not centred in
+the IHP window 0 ... 1.0 V or the PROPOSED 5 V window 0 ... 1.515 V. Zero-current state: at cold, slow-NMOS, 3.0 V
+corners the DC solution is the slot reference's zero-current state (start-up needs a transient: row 6).
+
 ## Open problems
 
 1. **No real netlist has run yet.** Each design session: `python3 scripts/acceptance/run_deck.py <deck> --model

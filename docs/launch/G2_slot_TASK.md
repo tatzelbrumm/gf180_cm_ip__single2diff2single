@@ -67,3 +67,7 @@ primitive layout sessions wait for it.
 
 **Interface file:** write `docs/migration/g2-slot/INTERFACE.md` first and push it within two hours: every net
 between slot and pads with direction, level and source, so the pad sessions can check their assumptions.
+
+**Building-block schematics (owner, 2026-12-02 03:25):** every slot building block gets an xschem sheet and symbol in
+`macros/<block>/schematic/xschem/` (oa_core_pd, bias_dist_pd, pad_ref_rb and its parts, bg_core_pd, the control),
+matching its netlist, and is back-annotated from l2-slot's BACKANNOTATION.md like the pads.

@@ -1,0 +1,10 @@
+== split: pad part /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/netlist/split/d2s_pad_c.spice
+3.0 gain 0.5000 off 0.03mV inl 0.29mV iq 199uA idd 293uA T0 81.4dB fc 1.44MHz PM 76.2 bw 2.00MHz
+3.3 gain 0.5000 off 0.03mV inl 0.18mV iq 206uA idd 301uA T0 81.6dB fc 1.45MHz PM 76.4 bw 2.00MHz
+5.0 gain 0.5000 off 0.04mV inl 0.13mV iq 231uA idd 332uA T0 82.1dB fc 1.48MHz PM 77.0 bw 2.00MHz
+5.5 gain 0.5000 off 0.04mV inl 0.11mV iq 236uA idd 339uA T0 82.0dB fc 1.49MHz PM 77.1 bw 2.00MHz
+== unsplit source netlist
+3.0 gain 0.5000 off 0.03mV inl 0.29mV iq 198uA idd 293uA T0 81.4dB fc 1.44MHz PM 76.2 bw 2.00MHz
+3.3 gain 0.5000 off 0.03mV inl 0.18mV iq 205uA idd 301uA T0 81.6dB fc 1.45MHz PM 76.4 bw 2.00MHz
+5.0 gain 0.5000 off 0.04mV inl 0.13mV iq 231uA idd 332uA T0 82.1dB fc 1.48MHz PM 77.0 bw 2.00MHz
+5.5 gain 0.5000 off 0.04mV inl 0.11mV iq 236uA idd 339uA T0 82.0dB fc 1.49MHz PM 77.1 bw 2.00MHz

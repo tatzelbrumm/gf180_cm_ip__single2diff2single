@@ -1,0 +1,4 @@
+* l2s_tsn: reference netlist (M cards) for layout-versus-schematic
+.subckt l2s_tsn vpc_bg vpcl selbg vss
+M0 vpc_bg selbg vpcl vss nfet_06v0 L=1u W=1u
+.ends l2s_tsn

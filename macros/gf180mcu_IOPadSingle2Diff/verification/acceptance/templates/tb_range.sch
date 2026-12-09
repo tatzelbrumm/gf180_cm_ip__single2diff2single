@@ -36,8 +36,8 @@ Vu u 0 dc CACE\{u0=0\} ac 0 pulse(CACE[CACE\{u0=0\} - CACE\{vstep=0\}/2] CACE[CA
 Ein vsrc vref u 0 1
 Rsrc vsrc pad CACE\{rsrc=50\}
 * ---- load per output (next stage, routing; cload in pF)
-Cp outp 0 CACE[CACE\{cload=0.5\}*1e-12]
-Cn outn 0 CACE[CACE\{cload=0.5\}*1e-12]
+Cp outp 0 CACE\{cload=0.5e-12\}
+Cn outn 0 CACE\{cload=0.5e-12\}
 * ---- the block under test (pins of docs/launch/G2_input_pad_TASK.md)
 XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
 "}
@@ -45,7 +45,7 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 .option warn=1
 .control
 save v(pad) v(outp) v(outn) v(u)
@@ -57,10 +57,39 @@ meas dc vd0 find vd at=0
 let Gain = (vdp - vdm)/0.2
 let err = abs(vd - vd0 - Gain*v(u))/Gain
 * the contiguous range around u = 0 that is linear to 1 mV (input-referred); the sweep ends by default
-let ulo = -CACE\{v_ref=1.2\}
-let uhi = CACE[CACE\{vdd\} - CACE\{v_ref=1.2\}]
+* a failed measure never reads as the best case (g1-test-decks 2026-12-02): a sweep end counts as a window edge only
+* when the sweep reached it and the error there is within the threshold; otherwise the edge is set to the centre
+let ulo = -1e30
+let uhi = -1e30
 meas dc ulo when err=1m fall=last to=0
 meas dc uhi when err=1m rise=1 from=0
+let nlast = length(err) - 1
+if ulo < -1e29
+  let ulo = 0
+  if err[0] < 1m
+    let ulo = v(u)[0]
+  end
+* the edge in the first interval (meas cannot see it): interpolate
+  if err[0] >= 1m
+    if err[1] < 1m
+      let ulo = v(u)[0] + (1m - err[0])*(v(u)[1] - v(u)[0])/(err[1] - err[0])
+    end
+  end
+end
+if uhi < -1e29
+  let uhi = 0
+  if err[nlast] < 1m
+    if v(u)[nlast] > CACE[CACE\{vdd\} - CACE\{v_ref=1.2\} - 0.011]
+      let uhi = v(u)[nlast]
+    end
+  end
+* the edge in the last interval: interpolate
+  if err[nlast] >= 1m
+    if err[nlast-1] < 1m
+      let uhi = v(u)[nlast-1] + (1m - err[nlast-1])*(v(u)[nlast] - v(u)[nlast-1])/(err[nlast] - err[nlast-1])
+    end
+  end
+end
 let Vin_min = ulo + CACE\{v_ref=1.2\}
 let Vin_max = uhi + CACE\{v_ref=1.2\}
 echo $&Vin_min $&Vin_max > CACE\{filename\}_CACE\{N\}.data

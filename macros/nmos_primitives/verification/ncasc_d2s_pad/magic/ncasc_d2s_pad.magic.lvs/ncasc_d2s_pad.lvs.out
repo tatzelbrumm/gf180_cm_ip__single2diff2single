@@ -14,11 +14,11 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class ncasc_d2s_pad (0):  Merged 7 parallel devices.
+Class ncasc_d2s_pad (0):  Merged 9 parallel devices.
 Subcircuit summary:
 Circuit 1: ncasc_d2s_pad                   |Circuit 2: ncasc_d2s_pad                   
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (10->3)                          |nfet_06v0 (3)                              
+nfet_06v0 (12->3)                          |nfet_06v0 (3)                              
 Number of devices: 3                       |Number of devices: 3                       
 Number of nets: 6                          |Number of nets: 6                          
 ---------------------------------------------------------------------------------------
@@ -29,12 +29,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: ncasc_d2s_pad                   |Circuit 2: ncasc_d2s_pad                   
 -------------------------------------------|-------------------------------------------
-b                                          |b                                          
 y                                          |y                                          
+b                                          |b                                          
+x                                          |x                                          
 l1                                         |l1                                         
 vbnc                                       |vbnc                                       
 vss                                        |vss                                        
-x                                          |x                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ncasc_d2s_pad and ncasc_d2s_pad are equivalent.

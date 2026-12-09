@@ -1,0 +1,44 @@
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Class deg_r2_ab (0):  Merged 1 parallel devices.
+Class deg_r2_ab (0):  Merged 6 series devices.
+Class deg_r2_ab (1):  Merged 1 parallel devices.
+Class deg_r2_ab (1):  Merged 6 series devices.
+Subcircuit summary:
+Circuit 1: deg_r2_ab                       |Circuit 2: deg_r2_ab                       
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k_6p0 (10->3)                    |ppolyf_u_1k_6p0 (10->3)                    
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 5                          |Number of nets: 5                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: deg_r2_ab                       |Circuit 2: deg_r2_ab                       
+-------------------------------------------|-------------------------------------------
+b1                                         |b1                                         
+b0                                         |b0                                         
+a1                                         |a1                                         
+a0                                         |a0                                         
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes deg_r2_ab and deg_r2_ab are equivalent.
+
+Final result: Circuits match uniquely.
+.

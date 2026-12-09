@@ -1,0 +1,13 @@
+testbenches/xschem/gf180_cm_ip__single2diff2single_tb_tran.sch: 21 instances checked, MISMATCHES 0
+  RESULT gain 0.997001 offset_to_vcm -0.000353 V vcm 1.10373 V I_vdd_5v0 184.12 uA I_vdd_3v3 1.25541 uA
+testbenches/xschem/gf180_cm_ip__single2diff2single_tb_mode.sch: 21 instances checked, MISMATCHES 0
+  RESULT default (20-29 us) out_minus_vcm 0.0989368 d2s_in 0.197875 vbus0 0.000719901 vbus1 0.000718707 en3 3.29424 i5_ua 184.409
+  RESULT mon (40-49 us) out_minus_vcm 0.0993547 d2s_in 0.198676 vbus0 1.20416 vbus1 1.00559 en3 3.29424 i5_ua 184.152
+  RESULT swap (60-69 us) out_minus_vcm -0.0993991 d2s_in -0.198863 vbus0 0.000749207 vbus1 0.00074292 en3 3.29424 i5_ua 184.13
+  RESULT bg_select (80-89 us) out_minus_vcm 0.0855815 d2s_in 0.171117 vbus0 0.000719819 vbus1 0.000718785 en3 3.29424 i5_ua 189.161
+  RESULT disabled (100-109 us) out_minus_vcm 1.09989 d2s_in 0.100645 vbus0 0.000711698 vbus1 0.000710555 en3 8.55087E-09 i5_ua 0.289002
+testbenches/xschem/gf180_cm_ip__single2diff2single_tb_powerup.sch: 21 instances checked, MISMATCHES 0
+  RESULT v5_on_v3_off (30-39 us) i5_ua 0.0334581 i3_ua -2.67152E-05 vout 1.1 vcm_s 4.11794E-05 en3 -2.39743E-07
+  RESULT all_on_enabled (85-94 us) i5_ua 184.131 i3_ua 1.25541 vout 1.20317 vcm_s 1.10373 en3 3.29424
+  RESULT after_v3_drop (125-134 us) i5_ua 124.8 i3_ua -0.000149398 vout 1.10345 vcm_s 1.1034 en3 1.03254E-07
+  RESULT peak I(vdd_5v0) while vdd_3v3 is off 8.58979 uA

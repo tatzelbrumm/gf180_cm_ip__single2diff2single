@@ -1,0 +1,29 @@
+# xschemrc of the slot_16 top sheet (g2-slot)
+if {![info exists ::env(PDK_ROOT)]} { set ::env(PDK_ROOT) /foss/pdks }
+set PDK_ROOT $env(PDK_ROOT)
+# xschem's own generic symbols (devices/lab_pin.sym, ipin, opin, title, ...)
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library
+append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem
+# this directory (slot_16.sym), when sourced from the project top's rc
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]]
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../oa_core_pd/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bg_core_pd/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bias_dist_pd/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../pad_ref_rb/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../s16_ctrl/schematic/xschem
+# glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)
+# the glue library rc needs env(PDK) (for the gf180mcu_as_sc_mcu7t3v3 symbols used inside std_nand2_2 / std_nor2_2) and
+# the project rcs' append_xschem_library_path_unique; set both only where the caller has not (standalone use of this rc)
+if {![info exists ::env(PDK)]} { set ::env(PDK) gf180mcuD }
+if {![llength [info commands append_xschem_library_path_unique]]} {
+  proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :[file normalize $p]}
+}
+# the output pad's sheets (d2s_slot, XD2S) BEFORE the glue paths: both have a std_inv_2.sym with different pin positions;
+# the pad's sheets use the bare name and need theirs, the slot's own sheets reference glue/std_inv_2/... by full path
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../../gf180mcu_IOPadDiff2Single/schematic/xschem]
+source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl
+# full-path symbol references below macros/ (glue/<cell>/schematic/xschem/<cell>.sym)
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../..]
+# the slot part of the split input pad (s2d_slot and its sub-cells; g2-input-pad's folder, 2026-12-03)
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../../gf180mcu_IOPadSingle2Diff/schematic/xschem]

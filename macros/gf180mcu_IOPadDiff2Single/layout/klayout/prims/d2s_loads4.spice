@@ -1,0 +1,15 @@
+* d2s_loads4: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_loads4 l2 pl pr vdd
+XPR_r0c0 pr l2 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDE0_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE3_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XPL_r1c0 pl l2 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDE0_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE3_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XPL_r2c0 pl l2 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDE0_r2 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE3_r2 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XPR_r3c0 pr l2 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDE0_r3 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE3_r3 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+.ends

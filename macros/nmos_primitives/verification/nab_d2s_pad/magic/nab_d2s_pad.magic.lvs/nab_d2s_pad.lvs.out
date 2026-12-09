@@ -1,0 +1,46 @@
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Class nab_d2s_pad (0):  Merged 10 parallel devices.
+Subcircuit summary:
+Circuit 1: nab_d2s_pad                     |Circuit 2: nab_d2s_pad                     
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (17->7)                          |nfet_06v0 (7)                              
+Number of devices: 7                       |Number of devices: 7                       
+Number of nets: 10                         |Number of nets: 10                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nab_d2s_pad                     |Circuit 2: nab_d2s_pad                     
+-------------------------------------------|-------------------------------------------
+vcn2                                       |vcn2                                       
+vss                                        |vss                                        
+nda                                        |nda                                        
+ndl                                        |ndl                                        
+vabn                                       |vabn                                       
+dabn                                       |dabn                                       
+b                                          |b                                          
+l1                                         |l1                                         
+a                                          |a                                          
+l2                                         |l2                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nab_d2s_pad and nab_d2s_pad are equivalent.
+
+Final result: Circuits match uniquely.
+.

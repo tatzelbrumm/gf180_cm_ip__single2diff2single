@@ -1,0 +1,29 @@
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+save v(outp) v(outn) v(vcm) v(u) i(VDVDD) i(VVDD)
+dc Vu -CACE{umax=0.5} CACE{umax=0.5} 0.005
+let vd = v(outp) - v(outn)
+let vc = (v(outp) + v(outn))/2 - v(vcm)
+meas dc vdp find vd at=0.1
+meas dc vdm find vd at=-0.1
+meas dc vd0 find vd at=0
+meas dc vc0 find vc at=0
+* small-signal gain (ideally 2), offset referred to the input, output common-mode error
+let Gain = (vdp - vdm)/0.2
+let Vos_in = vd0/Gain
+let Vcm_err = vc0
+* integral nonlinearity referred to the input: max deviation from the small-signal line over +-umax
+let dev = abs(vd - vd0 - Gain*v(u))/Gain
+meas dc INL max dev
+* ring current and 3.3 V-side current at u = 0
+let iio = -i(VDVDD)
+meas dc Iio find iio at=0
+let ic = -i(VVDD)
+meas dc Icore find ic at=0
+echo $&Gain $&Vos_in $&INL $&Vcm_err $&Iio $&Icore > CACE{filename}_CACE{N}.data
+.endc

@@ -1,0 +1,20 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* cap_nmos_06v0_bq: the GF180MCU PDK's cap_nmos_06v0_b (sm141064.ngspice) written as its charge, for
+* ngspice transients, which stall on the PDK's capacitance-expression form (ngspice 47).
+* Same C(V), constants and corner factor: d/dV of the Q below is the PDK's
+*   c = cap_nmos_06v0_b_corner * L * W * (cvar1 + cvar2 * tanh(cvar3 * V + cvar4)).
+* Use: include this file after the PDK libraries (the moscap_typical / _ss / _ff section defines
+* cap_nmos_06v0_b_corner) and call cap_nmos_06v0_bq where the netlist calls cap_nmos_06v0_b (same pins
+* and parameters). ngspice keeps the first .subckt of a name, so the PDK model cannot be overridden
+* under its own name. Evidence: verification/cace/results/qcap_check/ (small-signal C identical at
+* -3..6 V for moscap typical / ss / ff; a driven 0 -> 5 V ramp within 0.083 %).
+* Written by scripts/l2_output_pad/make_v_deck.py (QCAP).
+* cap_nmos_06v0_b as its charge (make_v_deck.py): same C(V), constants and corner factor as sm141064.ngspice
+.subckt cap_nmos_06v0_bq 1 2 c_length=l c_width=w dtemp=0
+.param cvar1=0.001293
+.param cvar2=0.000863
+.param cvar3=1.052632
+.param cvar4=0.736842
+C_moscap 1 2 Q='cap_nmos_06v0_b_corner*c_length*c_width*(cvar1*v(1,2)+cvar2/cvar3*ln(cosh(cvar3*v(1,2)+cvar4)))'
+.ends cap_nmos_06v0_bq

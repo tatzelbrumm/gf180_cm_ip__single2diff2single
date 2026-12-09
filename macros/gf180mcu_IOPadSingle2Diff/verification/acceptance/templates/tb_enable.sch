@@ -36,8 +36,8 @@ Vu u 0 dc CACE\{u0=0\} ac 0 pulse(CACE[CACE\{u0=0\} - CACE\{vstep=0\}/2] CACE[CA
 Ein vsrc vref u 0 1
 Rsrc vsrc pad CACE\{rsrc=50\}
 * ---- load per output (next stage, routing; cload in pF)
-Cp outp 0 CACE[CACE\{cload=0.5\}*1e-12]
-Cn outn 0 CACE[CACE\{cload=0.5\}*1e-12]
+Cp outp 0 CACE\{cload=0.5e-12\}
+Cn outn 0 CACE\{cload=0.5e-12\}
 * ---- the block under test (pins of docs/launch/G2_input_pad_TASK.md)
 XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
 "}
@@ -45,7 +45,7 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
 save v(outp) v(outn) v(vcm) i(VDVDD)
@@ -54,8 +54,16 @@ let vd = v(outp) - v(outn)
 let vc = (v(outp) + v(outn))/2 - v(vcm)
 meas tran vd_end find vd at=CACE\{tstop=10u\}
 let ee = abs(vd - vd_end)
-let t1 = 1u
+* t_on = 0 only when the output never left the 1 mV band after the edge; a failed measure gives t_on = 1 s
+let t1 = 1
+let eemax = 1
+meas tran eemax max ee from=1u to=CACE\{tstop=10u\}
 meas tran t1 when ee=1m cross=last from=1u to=CACE\{tstop=10u\}
+if t1 > 0.5
+  if eemax < 1m
+    let t1 = 1u
+  end
+end
 let t_on = t1 - 1u
 meas tran Vc_max max vc from=1u to=CACE\{tstop=10u\}
 meas tran Vc_min min vc from=1u to=CACE\{tstop=10u\}

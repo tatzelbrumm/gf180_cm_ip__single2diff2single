@@ -50,9 +50,10 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 .option warn=1
 .control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
 save v(pad)
 * ---- closed loop: gain, -3 dB, peaking, equivalent phase margin from H = 0.5 L/(1 + L)
 alter @Vd[acmag] = 1
@@ -60,15 +61,16 @@ ac dec 50 1 1G
 let adb = vdb(pad)
 meas ac Acl find adb at=1k
 let adn = adb - Acl
-let f3db = 1e12
+let f3db = 0
 meas ac f3db when adn=-3 fall=1
 meas ac Apk max adn
 let H = v(pad)
 let L = H/(0.5 - H)
 let Lm = mag(L)
 let Lp = 180/pi*cph(L)
-let fc = 1e12
+let fc = 0
 meas ac fc when Lm=1 fall=1
+let lpc = -180
 meas ac lpc find Lp at=fc
 let PM_eq = 180 + lpc
 set s_acl = $&Acl

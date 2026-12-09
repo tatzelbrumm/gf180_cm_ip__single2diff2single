@@ -1,0 +1,20 @@
+/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice
+| net | wiring C (fF) | largest partners (fF) |
+|---|---|---|
+| vbn | 230.5 | DVSS 89.1, DVDD 65.3, VSS 24.1 |
+| en_hv | 42.1 | DVDD 7.8, en_b 6.8, vbnc 6.6 |
+| vabp | 72.5 | DVSS 19.7, VSS 18.2, vbp 11.5 |
+| vabn | 70.7 | DVDD 20.1, DVSS 13.5, VSS 9.4 |
+| vcn2 | 111.8 | DVDD 24.5, VSS 14.1, a_18730_59332# 11.9 |
+| vbp | 359.7 | DVDD 199.4, DVSS 46.8, VSS 38.6 |
+| vbnc | 115.6 | DVSS 36.3, VSS 19.4, DVDD 11.5 |
+| iref | 49.6 | DVSS 12.2, DVDD 9.8, VSS 9.3 |
+| a | 373.1 | DVDD 140.1, PAD 95.6, VSS 49.3 |
+| b | 330.3 | DVSS 89.3, VSS 76.0, DVDD 60.6 |
+| vfb | 120.5 | DVDD 54.2, DVSS 37.7, VSS 14.5 |
+| x | 99.5 | DVSS 19.6, y 16.8, DVDD 15.6 |
+| y | 101.4 | DVDD 17.3, x 16.8, VSS 15.8 |
+| l1 | 62.4 | VSS 10.6, b 9.7, x 7.9 |
+| l2 | 83.8 | DVDD 25.6, VSS 18.3, DVSS 14.7 |
+| pa | 76.2 | VSS 59.5, DVSS 7.8, a 6.9 |
+| pb | 28.5 | b 7.5, VSS 6.4, DVSS 6.1 |

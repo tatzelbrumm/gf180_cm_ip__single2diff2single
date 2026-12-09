@@ -1,0 +1,34 @@
+* pmos_dist_oa_mirror: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_dist_oa_mirror vpg_oa co1 co2 co0 vdd
+XPO1_r0c0 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r1c0 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r0c1 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r1c1 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r0c2 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r1c2 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r0c3 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r1c3 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r0c4 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r1c4 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r0c5 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r1c5 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r0c6 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r1c6 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r0c7 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r1c7 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r0c8 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r1c8 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r0c9 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r1c9 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r0c10 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r1c10 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r0c11 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r1c11 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r0c12 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r1c12 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO0_r0c13 co0 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r1c13 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO2_r0c14 co2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XPO1_r1c14 co1 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+XDER vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

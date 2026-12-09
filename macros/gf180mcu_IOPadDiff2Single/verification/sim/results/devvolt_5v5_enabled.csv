@@ -1,0 +1,78 @@
+dev,vgs,vds,vgd,vgs_case,vds_case,vgd_case
+m.x1.xien.m0,5.5,2.44169e-08,5.49999999192087,typical -40 en vd=-3,ff 125 en vd=-3,ff -40 en vd=-3
+m.x1.xiep.m0,8.88178e-16,5.5,-5.499999999999999,typical -40 en vd=-3,typical -40 en vd=-3,typical -40 en vd=-3
+m.x1.xpad.xmp11.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp10.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp9.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp8.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp7.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp6.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp3.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp2.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp1.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmp0.m0,5.10052,5.49183,-5.229107,ff -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpad.xmn7.m0,5.19928,5.45201,5.19185194,ff -40 en vd=-3,ff -40 en vd=3,ff -40 en vd=-3
+m.x1.xpad.xmn6.m0,5.19928,5.45201,5.19185194,ff -40 en vd=-3,ff -40 en vd=3,ff -40 en vd=-3
+m.x1.xpad.xmn5.m0,5.19928,5.45201,5.19185194,ff -40 en vd=-3,ff -40 en vd=3,ff -40 en vd=-3
+m.x1.xpad.xmn4.m0,5.19928,5.45201,5.19185194,ff -40 en vd=-3,ff -40 en vd=3,ff -40 en vd=-3
+m.x1.xpad.xmn1.m0,5.19928,5.45201,5.19185194,ff -40 en vd=-3,ff -40 en vd=3,ff -40 en vd=-3
+m.x1.xpad.xmn0.m0,5.19928,5.45201,5.19185194,ff -40 en vd=-3,ff -40 en vd=3,ff -40 en vd=-3
+m.x1.xd.xsb.m0,2.44169e-08,5.19933,-5.1993299919208695,ff 125 en vd=-3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xd.xc2.xmb.m0,-2.69688,2.72976,-5.1086100000000005,typical 125 en vd=3,ss -40 en vd=3,ff -40 en vd=3
+m.x1.xd.xc1.xmb.m0,-2.69688,2.72976,-5.1086100000000005,typical 125 en vd=3,ss -40 en vd=3,ff -40 en vd=3
+m.x1.xd.xsa.m0,8.88178e-16,5.1008,-5.100799999999999,typical -40 en vd=-3,ff -40 en vd=3,ff -40 en vd=3
+m.x1.xd.xb.xtb.m0,1.38262,4.99965,-3.9747300000000005,ss -40 en vd=-3,ff -40 en vd=3,ff 125 en vd=3
+m.x1.xd.xa.xta.m0,1.38262,4.99814,-3.94206,ss -40 en vd=-3,ff -40 en vd=-3,ff 125 en vd=-3
+m.x1.xd.xcy.m0,1.2213,4.84453,-3.950655,ss -40 en vd=3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xd.xpcr.m0,1.82378,4.73649,-3.46894,ss 125 en vd=-3,ff -40 en vd=3,ff -40 en vd=3
+m.x1.xt.xtgn.m0,4.68966,0.0110582,4.68231064,ff 125 en vd=-3,ss 125 en vd=-3,ff 125 en vd=-3
+m.x1.xt.xpbn.m0,1.38262,4.67211,-3.6827,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xd.xc2.xtb.m0,1.38262,4.65842,-3.6690099999999997,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xd.xc1.xtb.m0,1.38262,4.65842,-3.6690099999999997,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xt.xnbp.m0,1.17345,4.51059,-3.7002509999999997,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xt.xpbnc.m0,1.38262,4.25133,-3.1890500000000004,ss -40 en vd=-3,ff -40 en vd=-3,ff 125 en vd=-3
+m.x1.xd.xb.xta.m0,1.38262,4.20788,-3.2184700000000004,ss -40 en vd=-3,ff 125 en vd=3,ff 125 en vd=3
+m.x1.xd.xabp.m0,-3.14918,4.20258,-3.3908059999999995,ff -40 en vd=3,ff 125 en vd=0,ff 125 en vd=3
+m.x1.xd.xa.xtb.m0,1.38262,4.17581,-3.1864000000000003,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xt.xpabn.m0,1.38262,4.08876,-3.09935,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xd.xnca.m0,3.97564,3.01186,3.97145977,ss -40 en vd=3,ff 125 en vd=0,ss -40 en vd=3
+m.x1.xd.xc2.xta.m0,1.38262,3.94991,-2.9605,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xd.xc1.xta.m0,1.38262,3.94991,-2.9605,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xt.xnabp.m0,1.17345,3.88415,-3.073811,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xt.xnbpc.m0,1.17345,3.86814,-2.967193,ss -40 en vd=-3,ff -40 en vd=-3,ff -40 en vd=-3
+m.x1.xd.xfpl.m0,1.04116,3.81473,-3.316324,ss -40 en vd=3,ff 125 en vd=3,ff 125 en vd=-3
+m.x1.xd.xabn.m0,-3.5856,-2.83696,1.9540304,ff 125 en vd=-3,ff -40 en vd=-3,ss -40 en vd=3
+m.x1.xpde2.m0,3.3,0.687706,2.724177,typical -40 en vd=-3,ff 125 en vd=-3,ss -40 en vd=-3
+m.x1.xd.xa.xma.m0,1.27169,2.77156,-2.1871929999999997,ss -40 en vd=-3,ss -40 en vd=3,ff -40 en vd=3
+m.x1.xd.xb.xmb.m0,1.27157,2.73413,-2.1604740000000002,ss -40 en vd=3,ss -40 en vd=-3,ff -40 en vd=-3
+m.x1.xpde1.m0,2.72418,2.72418,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xd.xncl.m0,1.80554,2.69346,-1.47096,ss -40 en vd=-3,ff 125 en vd=3,ff 125 en vd=3
+m.x1.xt.xpcn2.m0,1.38262,2.58496,-1.5955500000000002,ss -40 en vd=-3,ff 125 en vd=-3,ff 125 en vd=-3
+m.x1.xd.xsabp.m0,8.88178e-16,2.51487,-2.5148699999999993,typical -40 en vd=-3,ss -40 en vd=-3,ss -40 en vd=-3
+m.x1.xd.xsabn.m0,2.44169e-08,2.37531,-2.3753099890577998,ff 125 en vd=-3,ss -40 en vd=-3,ss -40 en vd=-3
+m.x1.xt.xbpc.m0,2.12496,2.12496,0,ss 125 en vd=-3,ss 125 en vd=-3,
+m.x1.xd.xc2.xma.m0,1.26378,1.91676,-0.687185,ss -40 en vd=3,ss -40 en vd=3,ff -40 en vd=3
+m.x1.xd.xc1.xma.m0,1.26378,1.91676,-0.687185,ss -40 en vd=3,ss -40 en vd=3,ff -40 en vd=3
+m.x1.xd.xa.xmb.m0,1.26388,1.87515,-0.660476,ss -40 en vd=3,ss -40 en vd=3,ff -40 en vd=-3
+m.x1.xd.xb.xma.m0,1.26391,1.86385,-0.687186,ss -40 en vd=-3,ss -40 en vd=-3,ff -40 en vd=3
+m.x1.xt.xdc3.m0,1.85044,1.85044,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xt.xbnc.m0,1.68279,1.68279,0,ss 125 en vd=-3,ss 125 en vd=-3,
+m.x1.xd.xfnl.m0,1.38026,1.59743,-0.29492000000000007,ss -40 en vd=-3,ss -40 en vd=3,ss 125 en vd=3
+m.x1.xd.xpcl.m0,1.57184,1.08167,0.7216299999999999,ss -40 en vd=-3,ss -40 en vd=-3,ss 125 en vd=3
+m.x1.xd.xpr.m0,1.49027,0.583737,1.27949,ss -40 en vd=-3,ss 125 en vd=3,ss -40 en vd=-3
+m.x1.xd.xpl.m0,1.49027,0.578703,1.081669,ss -40 en vd=-3,ss 125 en vd=3,ss -40 en vd=-3
+m.x1.xt.xdc2.m0,1.47073,1.47073,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xd.xrn2.m0,1.46712,1.46712,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xd.xrp2.m0,1.41368,1.41368,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xt.xbp.m0,1.38262,1.38262,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xd.xsy.m0,1.18468,0.5828,0.8376509999999999,ss -40 en vd=-3,ss 125 en vd=-3,ss -40 en vd=3
+m.x1.xd.xsx.m0,1.18468,0.56956,0.8001929999999999,ss -40 en vd=-3,ss 125 en vd=3,ss -40 en vd=-3
+m.x1.xt.xbn.m0,1.18468,1.18468,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xd.xcx.m0,1.18384,0.610631,0.8423690000000001,ss -40 en vd=-3,ss -40 en vd=3,ss 125 en vd=-3
+m.x1.xt.xni.m0,1.17345,1.17345,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xt.xtdn.m0,2.44169e-08,1.17345,-1.1734499890578,ff 125 en vd=-3,ss -40 en vd=-3,ss -40 en vd=-3
+m.x1.xpad.xmprep2_1.m,1.10119,1.10114,6.100000000008876e-05,ss -40 en vd=-3,ss -40 en vd=-3,ss 125 en vd=-3
+m.x1.xpad.xmprep2_0.m,1.10119,1.10114,6.100000000008876e-05,ss -40 en vd=-3,ss -40 en vd=-3,ss 125 en vd=-3
+m.x1.xt.xdc1.m0,1.07576,1.07576,0,ss -40 en vd=-3,ss -40 en vd=-3,
+m.x1.xpad.xmnrep1_1.m,0.908191,0.908153,4.599999999999049e-05,ss -40 en vd=-3,ss -40 en vd=-3,ss 125 en vd=-3
+m.x1.xpad.xmnrep1_0.m,0.908191,0.908153,4.599999999999049e-05,ss -40 en vd=-3,ss -40 en vd=-3,ss 125 en vd=-3

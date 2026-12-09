@@ -1,0 +1,113 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+
+Subcircuit summary:
+Circuit 1: s16_ctrl                        |Circuit 2: s16_ctrl                        
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (45)                             |pfet_03v3 (45)                             
+nfet_03v3 (45)                             |nfet_03v3 (45)                             
+nfet_05v0 (52)                             |nfet_05v0 (52)                             
+pfet_05v0 (52)                             |pfet_05v0 (52)                             
+Number of devices: 194                     |Number of devices: 194                     
+Number of nets: 108                        |Number of nets: 108                        
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: s16_ctrl                        |Circuit 2: s16_ctrl                        
+-------------------------------------------|-------------------------------------------
+vdd5                                       |vdd5                                       
+outn                                       |outn                                       
+outp                                       |outp                                       
+vinn                                       |vinn                                       
+vinp                                       |vinp                                       
+vss                                        |vss                                        
+en5_b                                      |en5_b                                      
+en5                                        |en5                                        
+oa5_b                                      |oa5_b                                      
+bs5_b                                      |bs5_b                                      
+en_3v3_b                                   |en_3v3_b                                   
+bus1                                       |bus1                                       
+bus0                                       |bus0                                       
+d3                                         |d3                                         
+enable                                     |enable                                     
+d4                                         |d4                                         
+d0                                         |d0                                         
+d2                                         |d2                                         
+d6                                         |d6                                         
+d1                                         |d1                                         
+d5                                         |d5                                         
+bs5                                        |bs5                                        
+oa5                                        |oa5                                        
+en_3v3                                     |en_3v3                                     
+vref_pad                                   |vref_pad                                   
+vref_rb                                    |vref_rb                                    
+vcm_pad                                    |vcm_pad                                    
+vcm_rb                                     |vcm_rb                                     
+vdd3                                       |vdd3                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes s16_ctrl and s16_ctrl are equivalent.
+
+Final result: Circuits match uniquely.
+.

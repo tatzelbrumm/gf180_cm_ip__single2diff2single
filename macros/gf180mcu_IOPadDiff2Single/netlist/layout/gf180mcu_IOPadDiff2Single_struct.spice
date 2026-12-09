@@ -1,0 +1,172 @@
+* gf180mcu_IOPadDiff2Single: structural reference of the layout (scripts/l2_output_pad/lvs_ref_split.py pad)
+.subckt d2s_nab_pad nda a vss vcn2 b dabn vabn
+X0 a vcn2 nda vss nfet_06v0 L=1u W=8u nf=4
+X1 b vabn nda vss nfet_06v0 L=1u W=4u nf=1
+X2 dabn vabn vabn vss nfet_06v0 L=1u W=3.25u nf=1
+X3 vss vss vss vss nfet_06v0 L=1u W=11.25u nf=4
+.ends d2s_nab_pad
+.subckt d2s_psw_pad en_hvd ag vabp en_bdp vdd
+XXSA ag en_hvd vdd vdd pfet_06v0 W=2u L=0.7u nf=1
+XXSABP vabp en_hvd vdd vdd pfet_06v0 W=1u L=0.7u nf=1
+XXPIP en_bdp en_hvd vdd vdd pfet_06v0 W=2u L=0.7u nf=1
+.ends d2s_psw_pad
+.subckt d2s_pps ag a en_bdp vdd
+X0 a en_bdp ag vdd pfet_06v0 L=0.7u W=40u nf=5
+.ends d2s_pps
+.subckt d2s_pab_pad ABP_g ABP_d ABP_s RP2_d RP2_s
+XABP ABP_d ABP_g ABP_s ABP_s pfet_06v0 W=8u L=1u nf=1
+XRP2 RP2_d RP2_d RP2_s RP2_s pfet_06v0 W=6.5u L=1u nf=1
+.ends d2s_pab_pad
+.subckt d2s_nsw_pad b vabn en_bdp en_hvd vss
+X0 b en_bdp vss vss nfet_06v0 L=0.7u W=2u nf=1
+X1 en_bdp en_hvd vss vss nfet_06v0 L=0.7u W=1u nf=1
+X2 vabn en_bdp vss vss nfet_06v0 L=0.7u W=1u nf=1
+.ends d2s_nsw_pad
+.subckt d2s_npdh30 en_hvd pdh vss
+X0 en_hvd en_hvd pdh vss nfet_06v0 L=30u W=0.5u nf=1
+X1 pdh en_hvd vss vss nfet_06v0 L=30u W=0.5u nf=1
+.ends d2s_npdh30
+.subckt d2s_dio pa pb vdd vss
+D0 vss pa diode_nd2ps_06v0 area=2e-12 pj=6e-6
+D1 pa vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
+D2 vss pb diode_nd2ps_06v0 area=2e-12 pj=6e-6
+D3 pb vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
+.ends d2s_dio
+.subckt d2s_cma a pa vss
+XC0 a pa cap_nmos_06v0_b c_width=20.000u c_length=20.000u
+.ends d2s_cma
+.subckt d2s_rsa pa pad vss
+XR0 pa pad vss ppolyf_u_1k_6p0 r_width=2.000u r_length=4.000u
+.ends d2s_rsa
+.subckt d2s_rsb pb pad vss
+XR0 pb pad vss ppolyf_u_1k_6p0 r_width=2.000u r_length=4.000u
+.ends d2s_rsb
+.subckt d2s_cmb pb b vss
+XC0 pb b cap_nmos_06v0_b c_width=20.000u c_length=20.000u
+.ends d2s_cmb
+.subckt gf180_cm_io__asig_out PAD ana ng0 ng1 nrep ng4 ng5 ng6 ng7 pg0 pg1 pg2 prep pg4 pg5 pg6 pg7 DVDD DVSS VDD VSS
+*.PININFO PAD:B ana:B ng0:B ng1:B nrep:B ng4:B ng5:B ng6:B ng7:B pg0:B pg1:B pg2:B prep:B pg4:B pg5:B pg6:B pg7:B DVDD:B DVSS:B VDD:B VSS:B
+XMN0 PAD ng0 DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=29.23p pd=45.22u ps=75.58u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMN1 PAD ng1 DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMNREP1_0 nrep nrep DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMNREP1_1 nrep nrep DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMN4 PAD ng4 DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMN5 PAD ng5 DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMN6 PAD ng6 DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMN7 PAD ng7 DVSS DVSS nfet_06v0_dss L=0.8u W=37u
++ nf=1 ad=152.07p as=29.23p pd=45.22u ps=75.58u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u
++ m=1 par=1
+XMP0 PAD pg0 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=47.4p pd=66.22u ps=121.58u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP1 PAD pg0 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP2 PAD pg1 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP3 PAD pg2 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMPREP2_0 prep prep DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMPREP2_1 prep prep DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP6 PAD pg4 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP7 PAD pg4 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP8 PAD pg5 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP9 PAD pg6 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP10 PAD pg7 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XMP11 PAD pg7 DVDD DVDD pfet_06v0_dss L=0.7u W=60u
++ nf=1 ad=186.6p as=47.4p pd=66.22u ps=121.58u
++ nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u
++ m=1 par=1
+XR1 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6 m=1
+XR2 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6 m=1
+XR3 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6 m=1
+XR4 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6 m=1
+DN1 DVSS ana diode_nd2ps_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
+DP1 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
+DN2 DVSS ana diode_nd2ps_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
+DP2 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
+.ends gf180_cm_io__asig_out
+
+.subckt gf180mcu_IOPadDiff2Single PAD en_hvd vfb vabp a vcn2 b vabn DVDD DVSS VDD VSS
+Xpad PAD vfb b b dabn b b b b ag ag ag dabp ag ag ag ag DVDD DVSS VDD VSS gf180_cm_io__asig_out
+Xnab Xnab_nda ag DVSS vcn2 b dabn vabn d2s_nab_pad
+Xpsw en_hvd ag vabp en_bdp DVDD d2s_psw_pad
+Xpps ag a en_bdp DVDD d2s_pps
+Xpab vabp b ag vabp dabp d2s_pab_pad
+Xnsw b vabn en_bdp en_hvd DVSS d2s_nsw_pad
+Xpdh en_hvd Xpdh_pdh DVSS d2s_npdh30
+Xdio pa pb DVDD DVSS d2s_dio
+Xcma ag pa DVSS d2s_cma
+Xrsa pa PAD DVSS d2s_rsa
+Xrsb pb PAD DVSS d2s_rsb
+Xcmb pb b DVSS d2s_cmb
+.ends gf180mcu_IOPadDiff2Single

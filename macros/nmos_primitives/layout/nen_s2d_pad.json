@@ -1,0 +1,307 @@
+{
+ "name": "nen_s2d_pad",
+ "pins": [
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 1.65,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 28.81,
+   "y": 1.65,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 0.75,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 28.81,
+   "y": 0.75,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.1,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 28.81,
+   "y": 5.1,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 8.65,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 28.81,
+   "y": 8.65,
+   "width": 0.5
+  },
+  {
+   "net": "kpm",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 9.55,
+   "width": 0.5
+  },
+  {
+   "net": "kpm",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 28.81,
+   "y": 9.55,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 6.2,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 28.81,
+   "y": 6.2,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 2,
+   "x": 0.14,
+   "y": 10.45,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 2,
+   "x": 28.81,
+   "y": 10.45,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 2,
+   "x": 0.14,
+   "y": 12.9,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 2,
+   "x": 28.81,
+   "y": 12.9,
+   "width": 0.5
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en_3v3",
+   "a": "vss",
+   "b": "en_b",
+   "x": 1.71,
+   "w": 2.0,
+   "l": 1.0
+  },
+  {
+   "row": 1,
+   "g": "en_b",
+   "a": "en_3v3",
+   "b": "kpm",
+   "x": 13.71,
+   "w": 1.0,
+   "l": 25.0
+  },
+  {
+   "row": 2,
+   "g": "en_b",
+   "a": "kpm",
+   "b": "vss",
+   "x": 13.71,
+   "w": 1.0,
+   "l": 25.0
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    2.52,
+    4.52
+   ],
+   "sd_buses": {
+    "vss": 1.65,
+    "en_b": 0.75
+   },
+   "gate_buses": {
+    "en_3v3": 5.1
+   },
+   "length": 1.96,
+   "comp_x": [
+    0.73,
+    2.69
+   ]
+  },
+  {
+   "row": 1,
+   "orient": "down",
+   "comp_y": [
+    6.78,
+    7.78
+   ],
+   "sd_buses": {
+    "en_3v3": 8.65,
+    "kpm": 9.55
+   },
+   "gate_buses": {
+    "en_b": 6.2
+   },
+   "length": 25.96,
+   "comp_x": [
+    0.73,
+    26.69
+   ]
+  },
+  {
+   "row": 2,
+   "orient": "up",
+   "comp_y": [
+    11.32,
+    12.32
+   ],
+   "sd_buses": {
+    "kpm": 9.55,
+    "vss": 10.45
+   },
+   "gate_buses": {
+    "en_b": 12.9
+   },
+   "length": 25.96,
+   "comp_x": [
+    0.73,
+    26.69
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  28.95,
+  13.65
+ ],
+ "width": 28.95,
+ "height": 13.65,
+ "area": 395.17,
+ "straps": [
+  "en_b",
+  "en_3v3"
+ ],
+ "w": 1.0,
+ "l": 25.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": false,
+  "S": false,
+  "E": false,
+  "W": false
+ },
+ "tap_strips": [],
+ "merged_channels": {
+  "1": {
+   "tracks": [
+    "en_3v3",
+    "kpm",
+    "vss"
+   ],
+   "split": false,
+   "strip": null
+  }
+ },
+ "meta": {
+  "kind": "strips",
+  "pattern": [
+   "IN",
+   "KP (upper half)",
+   "KP (lower half)"
+  ],
+  "legend": {}
+ },
+ "centroids": {
+  "en_b en_3v3 vss": {
+   "fingers": 1,
+   "dx_um": -8.0,
+   "drow": -1.0
+  },
+  "en_3v3 en_b kpm": {
+   "fingers": 1,
+   "dx_um": 4.0,
+   "drow": 0.0
+  },
+  "kpm en_b vss": {
+   "fingers": 1,
+   "dx_um": 4.0,
+   "drow": 1.0
+  }
+ },
+ "fixture": {
+  "name": "nen_s2d_pad_fixture",
+  "w": 31.11,
+  "h": 15.81,
+  "bare_ok": true
+ }
+}

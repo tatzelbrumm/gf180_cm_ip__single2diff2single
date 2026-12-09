@@ -1,0 +1,14 @@
+typical   27C vdd5 3.0: on-bit I(vdd5)    341.5 nA | 3.3 V loss: ob end 3.00 V, off at 2.08375E-05 | power-up: ob end 3.00 V
+typical   27C vdd5 5.5: on-bit I(vdd5)   1444.1 nA | 3.3 V loss: ob end 5.50 V, off at 2.08375E-05 | power-up: ob end 5.50 V
+ff       -40C vdd5 3.0: on-bit I(vdd5)    563.8 nA | 3.3 V loss: ob end 3.00 V, off at 2.08375E-05 | power-up: ob end 3.00 V
+ff       -40C vdd5 5.5: on-bit I(vdd5)   2226.6 nA | 3.3 V loss: ob end 5.50 V, off at 2.08375E-05 | power-up: ob end 5.50 V
+ff       125C vdd5 3.0: on-bit I(vdd5)    348.2 nA | 3.3 V loss: ob end 3.00 V, off at 2.08375E-05 | power-up: ob end 3.00 V
+ff       125C vdd5 5.5: on-bit I(vdd5)   1342.3 nA | 3.3 V loss: ob end 5.50 V, off at 2.08375E-05 | power-up: ob end 5.50 V
+ss       -40C vdd5 3.0: on-bit I(vdd5)    333.0 nA | 3.3 V loss: ob end 3.00 V, off at 2.08375E-05 | power-up: ob end 3.00 V
+ss       -40C vdd5 5.5: on-bit I(vdd5)   1562.8 nA | 3.3 V loss: ob end 5.50 V, off at 2.08375E-05 | power-up: ob end 5.50 V
+ss       125C vdd5 3.0: on-bit I(vdd5)    204.5 nA | 3.3 V loss: ob end 3.00 V, off at 2.08376E-05 | power-up: ob end 3.00 V
+ss       125C vdd5 5.5: on-bit I(vdd5)    911.9 nA | 3.3 V loss: ob end 5.50 V, off at 2.08375E-05 | power-up: ob end 5.50 V
+sf       125C vdd5 3.0: on-bit I(vdd5)    316.6 nA | 3.3 V loss: ob end 3.00 V, off at 2.08375E-05 | power-up: ob end 3.00 V
+sf       125C vdd5 5.5: on-bit I(vdd5)   1254.7 nA | 3.3 V loss: ob end 5.50 V, off at 2.08375E-05 | power-up: ob end 5.50 V
+fs       125C vdd5 3.0: on-bit I(vdd5)    225.1 nA | 3.3 V loss: ob end 3.00 V, off at 2.12016E-05 | power-up: ob end 3.00 V
+fs       125C vdd5 5.5: on-bit I(vdd5)    975.8 nA | 3.3 V loss: ob end 5.50 V, off at 2.10026E-05 | power-up: ob end 5.50 V

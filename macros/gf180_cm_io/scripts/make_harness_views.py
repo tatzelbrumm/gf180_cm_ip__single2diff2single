@@ -39,6 +39,15 @@ CELLS = {
     "gf180_cm_io__asig_out": [("vinp", "input"), ("vinn", "input"), ("vref", "input"), ("iref", "inout"),
                               ("en_3v3", "input"), ("en_3v3_b", "input")],
 }
+# wide pads (docs/launch/COMMON_RULES.md "Wide pads"): <cell>_w<n>_<n> from layout/<cell>_w<n>_<n>.gds.gz (made by
+# make_pad_layouts.py --wide n), same pins, the devices of <cell>; abutment box from the PR boundary. The 75 um cells
+# stay in the library as the fallback.
+for _c in list(CELLS):
+    for _f in sorted(os.listdir(os.path.join(MACRO, "layout"))):
+        _m = re.match(re.escape(_c) + r"(_w\d+_\d+)\.gds\.gz$", _f)
+        if _m:
+            CELLS[_c + _m.group(1)] = CELLS[_c]
+BOX = {}
 X0, PITCH, W, Y1, Y2 = 20.0, 5.0, 0.38, 348.4, 350.0
 INTERNAL = re.compile(r"^(ng\d|pg\d|nrep|prep|ana)$")
 MAGDIR = {"input": "input", "output": "output", "inout": "bidirectional"}
@@ -47,6 +56,7 @@ MAGDIR = {"input": "input", "output": "output", "inout": "bidirectional"}
 def write_gds(cell, pins, out):
     ly = kdb.Layout(); ly.read(os.path.join(MACRO, "layout", cell + ".gds.gz"))
     top = ly.cell(cell)
+    BOX[cell] = kdb.Region(top.begin_shapes_rec(ly.layer(0, 0))).merged().bbox().to_dtype(ly.dbu)
     dbu = ly.dbu
     for li in ly.layer_indexes():
         for sh in list(top.shapes(li).each()):
@@ -76,12 +86,33 @@ def pdk_mag_cells():
     return {f[:-4] for f in os.listdir(d) if f.endswith(".mag")}
 
 
+def stub_labels(s, pins):
+    """Replace 'rlabel metal2 s X Y X Y <pos> <pin>' by a label on the Metal2 rectangle that contains (X, Y)."""
+    rects, layer = [], None
+    for ln in s.splitlines():
+        if ln.startswith("<< "):
+            layer = ln[3:-3].strip()
+        elif layer == "metal2" and ln.startswith("rect "):
+            rects.append(tuple(int(v) for v in ln.split()[1:5]))
+
+    def repl(m):
+        x, y, pin = int(m.group(1)), int(m.group(2)), m.group(3)
+        hit = [r for r in rects if r[0] <= x <= r[2] and r[1] <= y <= r[3]]
+        if pin not in pins or len(hit) != 1:
+            return m.group(0)
+        r = hit[0]
+        return f"rlabel metal2 s {r[0]} {r[1]} {r[2]} {r[3]} 0 {pin}"
+    return re.sub(r"^rlabel metal2 s (-?\d+) (-?\d+) \1 \2 \d+ (\S+)$", repl, s, flags=re.M)
+
+
 def write_mag_lef(out, rtdir):
     os.makedirs(os.path.join(out, "mag"), exist_ok=True)
     os.makedirs(os.path.join(out, "lef"), exist_ok=True)
     pdk = pdk_mag_cells()
     tcl = ["drc off", "crashbackups stop", "locking disable", "gds readonly true", "gds rescale false"]
-    for cell, pins in CELLS.items():
+    # wide pads first: cells shared with the 75 um pads (base cells, replica block) then keep the GDS_FILE of the 75 um
+    # pad's GDS (Magic keeps the last read), so the fallback views do not depend on the wide files
+    for cell, pins in sorted(CELLS.items(), key=lambda kv: not re.search(r"_w\d+_\d+$", kv[0])):
         tcl += [f"gds read ../gds/{cell}.gds", f"load {cell}", "select top cell",
                 "property LEFclass {PAD INOUT}", "property LEFsite GF_IO_Site", "property LEFsymmetry {X Y R90}",
                 "property FIXED_BBOX {0 0 1 1}"]       # value replaced in the saved .mag (Magic rescales its grid)
@@ -108,7 +139,15 @@ def write_mag_lef(out, rtdir):
         # it (or with a .gds.gz, which Magic does not copy from) Magic writes them from the .mag geometry and loses
         # ESD_MK (24/5) and some Metal2 pin geometry (found by XOR, 2026-12-01)
         s = re.sub(r"^string GDS_FILE .*/gds/(\S+)$", r"string GDS_FILE ../gds/\1", s, flags=re.M)
-        s = re.sub(r"^string FIXED_BBOX .*$", "string FIXED_BBOX 0 0 15000 70000", s, flags=re.M)  # 75 x 350 um
+        b = BOX.get(f[:-4], kdb.DBox(0, 0, 75, 350))                           # Magic units of 5 nm
+        s = re.sub(r"^string FIXED_BBOX .*$", f"string FIXED_BBOX {int(round(b.left * 200))} 0 "
+                   f"{int(round(b.right * 200))} 70000", s, flags=re.M)
+        # core-side pins: rectangle labels over the whole Metal2 stub instead of the point labels the GDS read gives.
+        # The harness's label_left_signal (scripts/gen_padframe_template.tcl) paints its Metal3 strap from the label's
+        # box; a point label gives a box of zero height, nothing is painted, Magic moves the label "to space" and the
+        # pin is missing from slotN_wrapper (found by h-harness, 2026-12-01). The placeholders had rectangle labels.
+        if f[:-4] in CELLS:
+            s = stub_labels(s, [p for p, _ in CELLS[f[:-4]]])
         open(p, "w").write(s)
     # second run, from the saved .mag files as the harness reads them: LEF, and a GDS for the round-trip check
     tcl = ["drc off", "crashbackups stop", "locking disable", "addpath .", "gds compress 0"]
@@ -130,7 +169,8 @@ def write_spice_verilog(out):
     vl = [f"// {LIB}: gutted custom pads; port directions as seen from the pad.",
           "// scripts/parse_config.py reads this file for the core-side pins of each pad type.", ""]
     for cell, pins in CELLS.items():
-        txt = re.sub(r"\n\+", " ", open(os.path.join(MACRO, "netlist/schematic", cell + ".spice")).read())
+        base = re.sub(r"_w\d+_\d+$", "", cell)
+        txt = re.sub(r"\n\+", " ", open(os.path.join(MACRO, "netlist/schematic", base + ".spice")).read())
         devs = [l for l in txt.splitlines() if l[:1] in ("X", "D")]
         devs = [re.sub(r"(?<=\s)PAD(?=\s)", "pad", " " + l + " ").strip() for l in devs]
         names = [p for p, _ in pins]

@@ -41,6 +41,31 @@ PAD strap rerouted on Metal2 (jog at y 210.1-212.1). Free device rectangle **37.
 and `DCF.1a`, `gut_pad.py` contact check identical for every named net. `pmos_unit_array4` (38.4 um) fits only with
 about 1.5 um side spacing; `pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position.
 Details: `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md` section 6.
+2026-12-03: the variant's top and base cells (the only cells that differ from the default pad) renamed `<name>_cdmr`,
+files `layout/variants/cdm_right/<cell>_cdmr.gds.gz`, so both pad forms can share one chip GDS (`scripts/rename_variant_cells.py`;
+geometry identical, LVS and DRC rerun).
+2026-12-03: the digital-pin 36/10 boxes that gutting left in the top cells (3 in the input pad, 8 in the output pad;
+Magic reads them as floating Metal2) are deleted by `make_pad_layouts.py` step 3, in every form; XOR: only these boxes
+differ; LVS unchanged (`docs/ROOM_AND_LAYERS.md` section 9).
+
+## Added: rail straps (harness pad-frame LVS)
+
+Inside the gutted pads DVDD was 4 nets, DVSS 3, VDD 2 (gutting removed what joined the bands); the harness's plain
+extraction gave `DVDD_uq*` etc. Three Metal2 straps with Via2 now join each supply's bands, in the default layouts, the
+`cdm_right` variant and the harness views (`docs/ROOM_AND_LAYERS.md` section 7). [V]: one net per supply in all four
+layouts; Magic/netgen LVS match with and without `extract unique notopports` (plain extraction: one port per supply;
+the old layout gives DVDD x4, DVSS x3, VDD x2); KLayout DRC `PL.8` + `DCF.1a` only; contact check identical. My LVS
+script's `notopports` is therefore no longer needed for these pads (kept as the default, `NOTOPPORTS=0` for plain).
+
+## Added: wide pads (COMMON_RULES "Wide pads", symmetric)
+
+`make_pad_layouts.py --wide n`: n whole rails-only fill10 stripes on each side, the 75 um pad unchanged and centred;
+n = 4: `macros/gf180_cm_io/layout/<pad>_w4_4.gds.gz`, 155 x 350 um, abutment -40 0 115 350 (the construction and names of
+the harness patch's `make_wide_pad.py`). Two device strips of 35.75 x 282 um (10082 um2 each). [V]: rails XOR 0
+against the PDK stripe; one net per supply; LVS match (both extraction modes); DRC only coverage rules; contact check
+identical 75/155 um; harness views with the `_w4_4` cells, round trip identical; the patched harness checks pass. The
+one-sided build of `d1c6569` (crossed with the owner's correction) is removed. Finding for the harness patch:
+`make_wide_pad.py` drops `GDS_FILE` of the pad's top cell, which loses `ESD_MK` (`docs/ROOM_AND_LAYERS.md` section 8).
 
 ## Acceptance checks of the task file
 
@@ -81,6 +106,27 @@ These cells hold only the pad library's devices; the circuits around them are th
    With the gates open (as in these cells alone) the output fingers are not controlled; the pad circuits must drive or
    tie every gate stub.
 
+## Added: task V row 8, ESD of the delivered pads (representative subset, owner 4 Dec)
+
+CACE decks `macros/<pad>/verification/cace/<pad>_esd.yaml` with xschem testbench schematics (`templates_esd/`), HBM
+(+-2 kV, 100 pF / 1.5 kOhm) and CDM (+-500 V, field-induced, 60 Ohm / 6 nH) on the two delivered pads, the pad
+library's protection devices and the PDK `dvss` pad clamp. **Representative subset, owner 4 Dec:** 24 cases per pad;
+pad to DVSS, DVDD and VSS; typical corner on the schematic and the C-only extracted view (`pexc`), the clamp's worst
+corner (ss / res_ff / 125 C) on the schematic. Pass = completed and within the PDK ratings, the 6 V DC oxide rating
+(DRM 14.1.4.2) taken as the limit, since there is none for ns pulses. Report, ratings with sources and what the models
+cannot show (snapback, thermal failure, oxide breakdown): `docs/migration/g1-pad-devices/ESD_V8.md`.
+
+| Deck | Views | Cases | pass / fail / stopped | Worst completed case (conditions) | Results [V] |
+| --- | --- | ---: | --- | --- | --- |
+| `gf180mcu_IOPadSingle2Diff_esd` | schematic, pexc | 24 | 12 / 6 / 6 | CDM -500 V, schematic, ss / res_ff / 125 C: input pair `xa1.xma` oxide **11.78 V**, pad 14.96 V; HBM +2 kV pad-DVSS, same corner: **6.60 V** | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/results/gf180mcu_IOPadSingle2Diff_esd/summary.md` |
+| `gf180mcu_IOPadDiff2Single_esd` | schematic, pexc | 24 | 12 / 3 / 9 | HBM +2 kV pad-VSS, schematic, ss / res_ff / 125 C: `xnca` oxide **6.05 V**, Miller C 6.07 V, output fingers 6.68 V; CDM: no case completed | `macros/gf180mcu_IOPadDiff2Single/verification/cace/results/gf180mcu_IOPadDiff2Single_esd/summary.md` |
+
+The passes are the 12 typical-corner HBM cases of each pad (circuit oxide <= 5.47 V). Failures are failures: no
+design file, layout or hand-off file was changed. Stopped = ngspice did not reach the stop time (a diode internal node,
+or the 300 s limit of the run script); the stopped CDM cases of the output pad already exceed the ratings in their
+partial data. Open: CDM of the output pad is not shown by this deck; closing CDM needs a clamp / snapback model that
+ngspice integrates, or another simulator [I].
+
 ## Open problems
 
 - **No Makefile** for `macros/gf180_cm_io` (template targets `magic-lvs` etc.); the commands are in the README and
@@ -92,7 +138,8 @@ These cells hold only the pad library's devices; the circuits around them are th
   and 6 x 60 um of overlap per the PCell README); not extracted here.
 - The free zone is outside both ISOSUB regions; its substrate is tied by the VSS tap ring (core ground). Pad circuits
   meant to sit on DVSS need their own DVSS taps; how the harness LVS treats the two substrate nodes was not checked.
-- Only typical / 27 C for the simulations above; no ESD models exist in the PDK.
+- Only typical / 27 C for the simulations of the three first criteria. ESD (task V row 8): see its section above; the PDK
+  has no snapback model, so the ESD decks compare node voltages and current densities with the DRM's TLP data.
 
 ## Rerun everything
 
@@ -117,6 +164,9 @@ python3 -I scripts/drc_summary.py verification/drc/*.lyrdb
 python3 -I scripts/make_harness_views.py harness/gf180_cm_io /tmp_dir/roundtrip
 python3 -I scripts/xor_gds.py harness/gf180_cm_io/gds/<cell>.gds /tmp_dir/roundtrip/roundtrip_<cell>.gds <cell>
 (cd testbenches/spice && for t in tb_op_gutted_pads tb_pad_outside_rails tb_pad_unpowered tb_pad_unpowered_float; do ngspice -b $t.spice; done)
+cd ../..
+scripts/esd/run_esd_deck.sh gf180mcu_IOPadSingle2Diff      # task V row 8: ESD decks (about 40 min each with the 300 s limit)
+scripts/esd/run_esd_deck.sh gf180mcu_IOPadDiff2Single
 ```
 
 `/tmp_dir` stands for any scratch directory.

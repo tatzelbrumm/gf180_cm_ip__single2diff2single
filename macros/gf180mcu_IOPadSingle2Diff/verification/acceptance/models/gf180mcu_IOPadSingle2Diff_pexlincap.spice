@@ -1,0 +1,5 @@
+* g2-input-pad: the extracted layout of l2-input-pad with the two load capacitors linear (scripts/sim/make_lincap.py),
+* for the transient groups only (simulator limit of cap_nmos_06v0 in ngspice-47; see SUMMARY.md, "Deck").
+* Layout macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz, extraction
+* macros/gf180mcu_IOPadSingle2Diff/scripts/layout/pex_magic.sh.
+*@include macros/gf180mcu_IOPadSingle2Diff/netlist/sim/gf180mcu_IOPadSingle2Diff_pex_lincap.spice

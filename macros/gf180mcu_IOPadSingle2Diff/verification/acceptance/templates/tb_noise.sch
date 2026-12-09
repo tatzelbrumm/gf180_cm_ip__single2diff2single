@@ -36,8 +36,8 @@ Vu u 0 dc CACE\{u0=0\} ac 0 pulse(CACE[CACE\{u0=0\} - CACE\{vstep=0\}/2] CACE[CA
 Ein vsrc vref u 0 1
 Rsrc vsrc pad CACE\{rsrc=50\}
 * ---- load per output (next stage, routing; cload in pF)
-Cp outp 0 CACE[CACE\{cload=0.5\}*1e-12]
-Cn outn 0 CACE[CACE\{cload=0.5\}*1e-12]
+Cp outp 0 CACE\{cload=0.5e-12\}
+Cn outn 0 CACE\{cload=0.5e-12\}
 * ---- the block under test (pins of docs/launch/G2_input_pad_TASK.md)
 XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
 "}
@@ -45,7 +45,7 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 .option warn=1
 .control
 * ---- noise referred to u (includes rsrc), differential output

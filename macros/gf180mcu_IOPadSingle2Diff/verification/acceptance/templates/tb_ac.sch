@@ -36,8 +36,8 @@ Vu u 0 dc CACE\{u0=0\} ac 0 pulse(CACE[CACE\{u0=0\} - CACE\{vstep=0\}/2] CACE[CA
 Ein vsrc vref u 0 1
 Rsrc vsrc pad CACE\{rsrc=50\}
 * ---- load per output (next stage, routing; cload in pF)
-Cp outp 0 CACE[CACE\{cload=0.5\}*1e-12]
-Cn outn 0 CACE[CACE\{cload=0.5\}*1e-12]
+Cp outp 0 CACE\{cload=0.5e-12\}
+Cn outn 0 CACE\{cload=0.5e-12\}
 * ---- the block under test (pins of docs/launch/G2_input_pad_TASK.md)
 XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
 "}
@@ -45,9 +45,10 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 .option warn=1
 .control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
 save v(outp) v(outn)
 * ---- differential: closed-loop gain, -3 dB, equivalent phase margin from H = 2 L/(1 + L)
 alter @Vu[acmag] = 1
@@ -57,14 +58,15 @@ let A = mag(H)
 meas ac a1k find A at=1k
 meas ac a100k find A at=100k
 let a3 = a1k/sqrt(2)
-let f3dB = 1e12
+let f3dB = 0
 meas ac f3dB when A=a3 fall=1
 let Acl_dB = 20*log10(a1k)
 let L = H/(2 - H)
 let Lm = mag(L)
 let Lp = 180/pi*cph(L)
-let fc = 1e12
+let fc = 0
 meas ac fc when Lm=1 fall=1
+let lpc = -180
 meas ac lpc find Lp at=fc
 let PM_eq = 180 + lpc
 set s_a1k = $&a1k
@@ -80,8 +82,9 @@ let Hc = (v(outp) + v(outn))/2
 let Lc = Hc/(1 - Hc)
 let Lcm = mag(Lc)
 let Lcp = 180/pi*cph(Lc)
-let fcc = 1e12
+let fcc = 0
 meas ac fcc when Lcm=1 fall=1
+let lpcc = -180
 meas ac lpcc find Lcp at=fcc
 let PMcm_eq = 180 + lpcc
 set s_pmc = $&PMcm_eq

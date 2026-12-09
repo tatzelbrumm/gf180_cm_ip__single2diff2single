@@ -1,0 +1,127 @@
+{
+ "name": "d2s_nsb",
+ "pins": [
+  {
+   "net": "b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 4.28,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.08,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 4.28,
+   "y": 5.08,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 2.21,
+   "y": 0.59,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 2.21,
+   "y": 6.12,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.59,
+   "y": 3.355,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 3.83,
+   "y": 3.355,
+   "width": 0.38
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vss",
+   "b": "b",
+   "x": 2.21,
+   "w": 2.0,
+   "l": 0.7
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    2.5,
+    4.5
+   ],
+   "sd_buses": {
+    "b": 1.63
+   },
+   "gate_buses": {
+    "en_b": 5.08
+   },
+   "length": 1.66,
+   "comp_x": [
+    1.38,
+    3.04
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  4.42,
+  6.71
+ ],
+ "width": 4.42,
+ "height": 6.71,
+ "area": 29.66,
+ "straps": [],
+ "w": 2.0,
+ "l": 0.7,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "tap_strips": [],
+ "merged_channels": {}
+}

@@ -50,7 +50,7 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 .option warn=1
 .control
 * output-stage probes: CACE\{probe_ip\} and CACE\{probe_in\} (deck conditions; the design names its own devices)
@@ -68,8 +68,8 @@ let iio = -i(VDVDD)
 meas dc Iio find iio at=0
 let icore = -i(VVDD)
 meas dc Icore find icore at=0
-let ip = abs(CACE\{probe_ip\})
-let inn = abs(CACE\{probe_in\})
+let ip = CACE\{probe_kp=1\} * abs(CACE\{probe_ip\})
+let inn = CACE\{probe_kn=1\} * abs(CACE\{probe_in\})
 meas dc IqP find ip at=0
 meas dc IqN find inn at=0
 let imn = 0.5*(ip + inn - abs(ip - inn))

@@ -1,4 +1,4 @@
-﻿# Set default PDK_ROOT
+# Set default PDK_ROOT
 if { ![info exists env(PDK_ROOT)] } {
   puts stderr "Warning: PDK_ROOT env. var. not found or empty, trying to find an open_pdks install"
   if {[file isdir /usr/share/pdk]} {set ::env(PDK_ROOT) /usr/share/pdk
@@ -54,6 +54,9 @@ source [file dirname [info script]]/../../macros/OgueyAebischerBias/schematic/xs
 source [file dirname [info script]]/../../macros/ClassABBias/schematic/xschem/xschemrc
 source [file dirname [info script]]/../../macros/ClassABDriver/schematic/xschem/xschemrc
 source [file dirname [info script]]/../../macros/PadEnable/schematic/xschem/xschemrc
+# slot 16 (g2-slot): blocks, glue cells (referenced by full path below macros/), after the pads so that the pads'
+# own std_inv_2.sym keeps resolving for their sheets
+source [file dirname [info script]]/../../macros/slot_16/schematic/xschem/xschemrc
 
 # Pin the netlist directory to the simulations folder of the loaded schematic
 if {![llength [info commands pin_netlist_dir]]} {

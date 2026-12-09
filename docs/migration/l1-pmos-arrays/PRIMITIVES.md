@@ -1,249 +1,539 @@
 # PMOS primitives (session l1-pmos-arrays)
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-pmos-arrays`. Generators in
-`scripts/primitives/` (`pmos_draw.py` drawing core of this session, `pmos_arrays.py` PMOS cells, `pmos_build.py` build and checks).
-Generated cells, reference netlists, check reports and pictures in `macros/l1_pmos_primitives/`.
-
-Build and check everything with one command (repository root, about 35 s):
+`scripts/primitives/`: `pmos_draw.py` (this session's drawing core), `pmos_arrays.py` (unit arrays),
+`pmos_slot.py` (mirror arrays, device rows, tail rows, tub rows, switch rows), `pmos_build.py` (builds and checks
+every cell). Outputs in `macros/l1_pmos_primitives/`.
 
 ```
 export USER=root
-python3 -I scripts/primitives/pmos_build.py            # or: ... pmos_build.py pmos_unit_array6
+python3 -I scripts/primitives/pmos_build.py                     # all 23 cells, about 7 min
+python3 -I scripts/primitives/pmos_build.py pmos_unit_stack4     # one cell
 ```
 
-It prints one line per cell and rewrites `macros/l1_pmos_primitives/verification/RESULTS.md`. A single cell with
-other sizes: `python3 -I scripts/primitives/pmos_arrays.py unit_array --units 6 --l_tail 4 --r_gap 44 --outdir <dir>`.
+Per cell (one flat cell): `layout/<cell>.gds`, `layout/<cell>.json` (outline, pins, parameters, placement),
+`netlist/schematic/<cell>.cdl` (KLayout LVS reference) and `.spice` (netgen), `verification/drc/`,
+`verification/lvs/<cell>/`, `verification/lvs/<cell>_negative/`, `render/img/<cell>.png`.
+**Outlines and every pin coordinate: `macros/l1_pmos_primitives/layout/OUTLINES.md`** (generated; the numbers
+below are rounded from it). Check results: `macros/l1_pmos_primitives/verification/RESULTS.md`.
 
-All primitives: `pfet_06v0` drawn directly (COMP, Poly2, Pplus, Nplus, Nwell, Dualgate, Contact), **Metal1 and
-Metal2 only** (no Via2 and above), everything inside one Dualgate box, no deep n-well. Coordinates in um.
+## 0. Conventions (common with `l1-nmos-arrays`, agreed by reading their `PRIMITIVES.md` on `migration`)
 
-## 1. `pmos_unit_array6` / `pmos_unit_array4`: the PMOS devices of the units `unit_r2`
+- **Outline** = a box on `PR_bndry` (0/0), the same box on Dualgate (55/0), origin at its lower-left corner. Every
+  n-well is at least **0.85 um inside** the outline (half of NW.2b_MV 1.70 um): any two of these cells can abut on
+  their outlines without a well-spacing violation, and an abutted NMOS cell of `l1-nmos-arrays` (p+ ring 0.40 um
+  inside its outline) keeps DF.16/DF.17 to these n-wells.
+- **Layers:** COMP, Poly2, Pplus, Nplus, Nwell, Dualgate, Contact, Metal1, Via1, Metal2, PR_bndry. **No Via2 and no
+  Metal3 to Metal5.** No deep n-well, no V5_XTOR. Device `pfet_06v0` everywhere.
+- **Pins:** Metal2 lines 0.38 um wide ending 0.14 um inside the top (N) or bottom (S) edge, label on 36/10. The
+  n-well rings (`vdd`) are Metal1, label on 34/10. The NMOS cells put their bus pins on the west / east edges; ours
+  are on north / south because the PMOS cells are columns of devices with their own nets.
+- **Guard rings:** every n-well has a closed n+ ring (COMP 0.36 um, contacts at 0.5 um pitch, Metal1 over it),
+  0.40 um from the device COMP. The ring of an input tub is the device's source (bulk = source); all other rings
+  are `vdd`. Rings are inside the outline, not on it; neighbours share wells by placing cells so that their `vdd`
+  wells overlap (equal potential), not by opening ring sides (not offered here; the NMOS cells offer it).
+- **LVS:** the PDK's KLayout deck with `check_ports=true` and `combine=true` (fingers combine into one device on
+  both sides). Dummies are real devices in the reference netlist.
 
-What it holds, per unit `u<i>` (netlists `s2d_units.spice` of `claude/g2-input-pad`, `units.spice` of
-`claude/g2-output-pad`): input pair `Ma` (gate `gp`, drain `y`, source = bulk = `sa`) and `Mb` (`gn`, `x`, `sb`),
-`pfet_06v0` W 20 L 1, 2 fingers, **each in an n-well of its own on its source** (tub, with an n+ ring that is the
-source contact); the split tails `Ta` (drain `sa`) and `Tb` (drain `sb`), gate `vbp`, source = bulk = `vdd`, W 20,
-L 4 (6 units, input pad) or L 6 (4 units, output pad). The degeneration resistors are **not** in this cell: a
-channel is left free for the resistor array of `l1-passives` between the two halves, with the `sa` / `sb` pins of
-every unit on its edges.
+| Cell | Use | Size um | Section |
+| --- | --- | --- | --- |
+| `pmos_unit_array6` | input pad, 6 units with resistor channel | 50.30 x 117.28 | 1 |
+| `pmos_unit_array4` | output pad, 4 units with resistor channel | 36.42 x 117.28 | 1 |
+| `pmos_unit_array4_g53` | input pad (`l2-input-pad`'s integration form, 53 um channel for `deg_r4_ab`), tail rings with two contact rows | 37.42 x 125.78 | 1 |
+| `pmos_unit_stack6` | 6 units, compact (no channel) | 50.30 x 68.58 | 1b |
+| `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
+| `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
+| `pmos_oa_mirror` | **retired** by the repartition (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`); slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
+| `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates; two-row ring; E side open, task R P1) | 23.55 x 25.46 | 9, 10 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; two-row ring; W side open, continues `pmos_oa_core_mirror`'s gate line, task R P1) | 90.60 x 25.46 | 9, 10 |
+| `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot) | 11.50 x 19.10 | 3, 9 |
+| `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates; two-row ring) | 42.56 x 26.08 | 9 |
+| `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers) | 6.94 x 25.10 | 9 |
+| `pmos_dist_bgv_cascode` | **retired** (coordinator: PBCV is `l2-slot`'s single transistor `l2s_p_w12l1nf2`); `bias_dist_pd`: PBCV | 6.94 x 11.30 | 9 |
+| `pmos_s2d_loads` | input pad: LP, D, LN | 44.02 x 24.12 | 4 |
+| `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC | 15.38 x 15.62 | 4 |
+| `pmos_d2s_loads` | output pad: PL, PR | 34.28 x 22.88 | 4 |
+| `pmos_d2s_load_cascodes` | output pad: PCL, PCR | 20.34 x 20.62 | 4 |
+| `pmos_s2d_bias_tails` | input pad: BP, PBN, PBNC (gap 1.0, task R P5) | 22.72 x 22.52 | 5, 10 |
+| `pmos_d2s_bias_tails` | output pad: BP, PBN, PBNC (gap 1.0, task R P5) | 22.72 x 22.52 | 5, 10 |
+| `d2s_ptails2` | output pad (`l2-output-pad`'s call, built here): PABN, PCN2 (gap 1.0, task R P5) | 21.72 x 22.52 | 10 |
+| `d2s_units4` | output pad (`l2-output-pad`'s call, built here): 4 units, r_gap 54, tail rings two rows on the left / right sides (task R P8b) | 37.42 x 124.78 | 10 |
+| `pmos_rb_tails` | **retired** by the repartition (-> `pmos_tree_mirror` + `pmos_vcm_tail`); slot replica: BP, BT, PBNC (v3) | 23.48 x 22.52 | 5 |
+| `pmos_tree_mirror` | `bias_tree_rb`: BP, PBNC, dummy MDPBN (E side open, task R P2) | 11.96 x 22.52 | 9, 10 |
+| `pmos_vcm_tail` | `vcm_rb`: BT, dummies MDT0, MDT1 (W side open, continues `pmos_tree_mirror`'s gate line, task R P2) | 14.96 x 22.52 | 9, 10 |
+| `pmos_rb_tubs` | `vcm_rb`: BA, BB in one n-well on `bt`, fingers A B B A (task R P7) | 9.98 x 14.74 | 6, 10 |
+| `pmos_bg_mirror` | `s16_bg` (`bg_core_pd`): PA, PB (rotated, abutted gates) | 24.96 x 23.84 | 7, 9 |
+| `pmos_bg_cascodes` | `s16_bg` (`bg_core_pd`): PBC, PAC (gate `vpc_bg`, common gate fingers) | 6.94 x 18.20 | 7, 9 |
+| `l2s_su_bg` | `bg_core_pd`: start-up MS1A, MS1B (W 0.36 L 30 each) under one 30 um gate; `l2-slot`'s cell, relaid here | 34.42 x 6.92 | 9 |
+| `pmos_bg_leg_cascodes` | **retired** by the repartition (-> `pmos_dist_bg_cascodes`); files of `ff6264e` kept | 16.94 x 11.62 | 7 |
+| `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC | 17.38 x 8.60 | 8 |
+| `pmos_d2s_switches` | output pad: XIEP, XSA, XSABP, XBPC | 17.56 x 8.22 | 8 |
+| `pmos_d2s_classab_tubs` | output pad class-AB: FPL, ABP, RP2 (own n-wells) | 16.26 x 12.26 | 6 |
+| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU | 24.70 x 9.32 | 8 |
+| `pmos_slot_misc` | slot: start-up MS1A, MS1B, MS1 (L 50 / 60), TGP | 172.46 x 7.22 | 8 |
+
+All slot cells are below 33 um high (strip under `papst_text`).
+
+## 1. `pmos_unit_array6` / `pmos_unit_array4`: unit arrays with the resistor channel
+
+The PMOS devices of N units `unit_r2` (`s2d_units.spice` of `claude/g2-input-pad`, `units.spice` of
+`claude/g2-output-pad`): input pair Ma (gate `gp`, drain `y`, source = bulk = `sa`) and Mb (`gn`, `x`, `sb`),
+W 20 L 1, 2 fingers, **each in an n-well of its own on its source** (tub, n+ ring = source); split tails Ta (drain
+`sa`) and Tb (drain `sb`), gate `vbp`, source = bulk = `vdd`, W 20 **L 4 in both pads** (coordinator, 2026-12-01
+17:12). Pins per unit: `u<i>_gp`, `_gn`, `_x`, `_y`, `_sa`, `_sb`; shared `vdd`, `vbp`.
 
 ![pmos_unit_array6](../../../macros/l1_pmos_primitives/render/img/pmos_unit_array6.png)
 
-Close-up, lower left of the upper half (tubs with gate strap and drain on top, the tail row below with its
-horizontal gate bars, the `s` lines in Metal2 running down through the gaps between the tails to the channel):
+One column per unit, pitch 6.94 um (tub n-well 5.24 + 1.70); all columns drawn alike, the lower half the mirror
+image of the upper. Top to bottom: tub row (2 fingers 10 x 1 um, gate strap and drain exit on the outer side),
+1.70 um, tail row (one n-well `vdd`, 4 horizontal fingers of 5 x 4 um per tail, continuous `vbp` gate bars, a 1 um
+dummy at each end), **free channel 46.5 um** (parameter `r_gap`, fits `deg_r6` / `deg_r4` of `l1-passives`), and
+the mirror image. The upper sources end on the channel's top edge, the lower ones on its bottom edge (inside pins,
+see `OUTLINES.md`); `vdd` / `vbp` lines cross the channel at both ends.
 
-![detail](../../../macros/l1_pmos_primitives/render/img/pmos_unit_array6_detail.png)
+Common centroid: a unit's a and b are in the same column, one in each half (no a/b mismatch from an x gradient);
+units in pairs `(u0, u1)`, `(u2, u3)`, `(u4, u5)` on mirror columns with opposite halves (a y gradient cancels in
+each pair's sum, every pair's centroid is the array centre); pair (u0, u1) innermost. Column order 6 units
+`u4 u2 u0 | u1 u3 u5`, left half a up, right half b up. Suggested roles: input pad `A1, A2` = `u0, u1`, `F1, F2` =
+`u2, u3`, `M1, M2` = `u4, u5`; output pad `XA, XB` = `u0, u1`, `XC1, XC2` = `u2, u3`.
 
-### Floorplan
+**Resistors:** `l1-passives` made `deg_r6_ab` (42.20 x 45.29 um) and `deg_r4_ab` (31.00 x 44.09 um) for this
+channel (branch `claude/l1-passives` c80d8d2): one end of each resistor (`a_u`) on their top edge, the other (`b_u`)
+on their bottom edge, units interchangeable. They fit the channel (45.46 / 31.58 um wide between the `vdd` / `vbp`
+lines, 46.5 um high, no p+ implant of these cells inside it); the integration routes the upper source pins to the
+`a` pins and the lower ones to the `b` pins (a resistor has no orientation, so `sa` / `sb` may go to either end).
 
-One column per unit, pitch **6.94 um** (tub n-well 5.24 + n-well space 1.70), all columns drawn identically; the
-upper half is mirrored to make the lower half. From top to bottom:
+Differences from the tables (layout decides): tails as 4 fingers of 5 um (tables: 2 of 10 um, which do not fit the
+column); no BP / PBN in the tail rows (they are in section 5, drawn identically).
 
-| Band | Content | Height, 6 units (L tail 4) | Height, 4 units (L tail 6) |
-| --- | --- | --- | --- |
-| substrate ring | p+ ring, Metal1, pin `vss`, 1.0 um from the wells | 1.36 | 1.36 |
-| tub row | 6 (4) tubs: 2 fingers 10 x 1 um, S D S, gate strap on the outer side, n+ ring = source | 12.56 | 12.56 |
-| well space | | 1.70 | 1.70 |
-| tail row | 6 (4) tails in one n-well (`vdd`), 4 horizontal fingers of 5 x L, continuous gate bars = `vbp`, a dummy (1 um wide, same L, all terminals `vdd`, gate `vbp`) at each end, n+ ring = `vdd` | 20.28 | 26.28 |
-| **channel** | free, `r_gap` = 44 um (parameter) | 44 | 44 |
-| mirror image of the above | | | |
+### `pmos_unit_array4_g53`: second contact row on the tail rings (2026-12-03)
 
-Outline (cell origin at the channel centre, left edge of the outline arbitrary):
+`l2-input-pad` generates `pmos_unit_array4_g53` with `unit_array(n_units=4, l_tail=4.0, r_gap=53.0, sub_ring=False)`
+(its `gen_prims.py`, pinned 616fa52a; 36.42 x 123.78 um). Its per-well latch-up check gave LU.7 2.9 % in the two tail
+wells (`lu_check.py --per-well`, `claude/l2-slot` eea9710f). Owner (migration 1e1e840c): "second contact row" where
+LU.7 < 3 %. `unit_array` has a `tail_ring_rows` option (default 1, every other cell XOR-identical); this build uses
+2 on the two tail-well rings only (COMP 0.86 um, two contact rows); the eight tub rings keep one row.
 
-| Cell | Outline x1, y1, x2, y2 | Size | Area |
-| --- | --- | --- | --- |
-| `pmos_unit_array6` | -6.53, -58.40, 45.79, 58.40 | 52.32 x 116.80 | 6111 um2 (of which channel 45.5 x 44 = 2000) |
-| `pmos_unit_array4` | -6.53, -66.40, 31.91, 66.40 | 38.44 x 132.80 | 5105 um2 (of which channel 31.6 x 44 = 1390) |
-
-Free channel for the resistors (inside the `vbp` lines, Metal2 spacing kept): x -3.10 to 42.36 (6 units) /
--3.10 to 28.48 (4 units), y -22.0 to 22.0. Only Metal2 lines cross its left and right edges (`vdd`, `vbp`); nothing
-else of this cell is inside it. The substrate ring surrounds the channel too.
-
-### Pins (Metal2 unless stated; labels on 36/10, `vss` on 34/10)
-
-| Pin | Where | x (6 units) |
+| | before (616fa52a; reproduced here XOR-identical with one row) | now |
 | --- | --- | --- |
-| gate of the upper / lower tub of column k | top / bottom edge, line 0.38 wide | 2.71 + 6.94 k |
-| drain of the upper / lower tub of column k | top / bottom edge | 3.47 + 6.94 k |
-| source `sa` / `sb` of column k (tub ring = tail drain) | channel edge y = +22.0 (upper) / -22.0 (lower), line end | 5.75 + 6.94 k |
-| `vdd` | vertical lines over the tail rings, crossing the channel | -4.33 and 43.59 (4 units: 29.71) |
-| `vbp` | vertical lines over the gate heads, crossing the channel | -3.57 and 42.83 (4 units: 28.95) |
-| `vss` | substrate ring, Metal1 | whole ring |
+| size | 36.42 x 123.78 um | **37.42 x 125.78 um** |
+| tail wells, LU.4 / LU.7 | 9.53 um / 2.9 % | 9.53 um / **6.0 %** |
+| tub wells (8), LU.4 / LU.7 | 1.84 um / 15.5 % | unchanged |
+| resistor channel | (2.42, 35.39) - (34.00, 88.39) | (2.92, 36.39) - (34.50, 89.39), same 31.58 x 53.00 um |
 
-Which unit sits in which column and which half (`<cell>.json`, key `order`, as `[unit, flip]` per column; flip 0 =
-device a (`Ma`, `Ta`) in the upper half): 6 units `u4 u2 u0 | u1 u3 u5`, 4 units `u2 u0 | u1 u3`, the left half
-of the row flip 0, the right half flip 1. The full pin list with coordinates is in
-`macros/l1_pmos_primitives/layout/<cell>.json` (`pins`).
+Pin moves (origin at the outline's lower-left corner, as before): every pin +0.50 um in x; the bottom-edge g / d pins
+(8) keep their y, the top-edge g / d pins (8) move +2.00 um in y, the channel-edge `s` pins (8) and `vbp` (2) +1.00
+um; the `vdd` lines sit on the wider ring sides: x +0.25 (left) and +0.75 (right), y +1.00. Coordinates in
+`OUTLINES.md`. Checks: KLayout DRC 0, KLayout LVS match, negative test (`u1_x` / `u1_y`) fails, Magic DRC 0, netgen
+match.
 
-### Matching
+## 1b. `pmos_unit_stack6` / `4` / `2`: the compact unit arrays (no channel)
 
-- **Unit to unit:** all columns and both halves are the same drawing (mirror in y between halves); tubs, ring
-  distances, n-well edges and the Metal1 / Metal2 over every device are identical.
-- **a against b inside a unit:** both in the same column, so an x gradient gives no a/b mismatch.
-- **Common centroid:** units are taken in pairs `(u0, u1)`, `(u2, u3)`, `(u4, u5)` on mirror columns with opposite
-  halves, so a linear y gradient cancels in the sum of each pair and every pair has its centroid at the array
-  centre. Pair `(u0, u1)` is innermost. Suggested assignment, input pad: `A1, A2` = `u0, u1`, `F1, F2` = `u2, u3`,
-  `M1, M2` (CMFB) = `u4, u5`; output pad: `XA, XB` = `u0, u1`, `XC1, XC2` = `u2, u3`. The DDA balances on the sum
-  of all unit offsets (2u = 2(vin - vref) + sum of the four signal units' offsets), so pairwise cancellation is
-  what matters.
-- **Tails:** same orientation and current direction everywhere (translation within a row, the 4 fingers are
-  symmetric S D S D S), continuous poly gate bars (no gate contacts between tails), a narrow dummy at both row ends
-  at the regular tail-to-tail distance.
-- **No routing over channels:** the `s` lines run in the gaps between tails; the `g` / `d` lines leave each tub
-  over its own gate strap and drain end, not over a gate. Metal1 over the tails is the source buses only, the
-  same over every tail.
-- **Dummies:** tubs have none of their own (each tub is surrounded by its own ring at the same distance; no
-  dummy columns, they would cost 25 % of the width). Tail rows have a 1 um wide dummy at each end.
+For the pads' free zone (coordinator, 17:12 to 17:29: strip 37.25 x 137 um plus bands 32.75 um wide). Same devices
+as section 1. Per column: an upper tub, a **tail stack** of 8 horizontal fingers in one n-well for the whole row
+(lower tail fingers 1 to 4, upper tail 5 to 8, sharing the middle source strip), a mirrored lower tub. **Every
+tub's gate, drain and source pins are on its outer edge** (N for the upper, S for the lower tubs; the source line
+runs over the tub's own ring); `vdd` / `vbp` lines at both row ends reach both edges.
 
-### Guard structures
+A unit's a and b are in the **same half** on mirror columns; its pair partner has a and b in the other half,
+swapped (cross-coupled quad). Order (upper / lower per column): stack6 `u4a u2a u0a u0b u2b u4b` /
+`u5b u3b u1b u1a u3a u5a`; stack4 `u2a u0a u0b u2b` / `u3b u1b u1a u3a`; stack2 `u0a u0b` / `u1b u1a`.
+**Matching given up against section 1:** a unit's own a and b now see an x gradient (one column step apart per
+position), which cancels in each pair's sum, not per unit; pair centroids stay at the array centre. **Gained:**
+each unit's `sa` and `sb` are on one edge, as `l1-passives`' one-sided resistor arrays need (one block above for
+u0, u2, u4, one below for u1, u3, u5).
 
-Each tub: closed n+ ring in its own n-well, contacted at 0.5 um pitch, Metal1 over it, which is the source net.
-Tail row: closed n+ ring (`vdd`), same. Whole cell: closed p+ substrate ring (`vss`), 1.0 um outside all n-wells.
-Rings can be shared by the integration session by abutting: the outer ring is drawn in the top cell only, the
-halves (`<cell>_half`) carry the tubs and tail rows with their own rings.
+![pmos_unit_stack4](../../../macros/l1_pmos_primitives/render/img/pmos_unit_stack4.png)
 
-### Differences from the device tables (layout decides, schematics to follow)
+**Expected effect on offset** (for a mismatch / gradient back-annotation by `g2-input-pad`): random mismatch is
+unchanged (same devices, same surroundings). A linear gradient of a device parameter, e.g. dVth/dx = g, gives each
+unit a systematic input offset eps_u = g * dx_u, with dx_u the distance between its a and b columns: 6.94 um for
+the innermost pair (u0, u1), 20.82 um for (u2, u3), 34.70 um for (u4, u5); the partner unit has -eps_u, so the sum
+over a pair is 0 to first order. The DDA balances on the sum of all signal units' offsets (2u = 2(vin - vref) +
+sum of eps over A1, A2, F1, F2; M1 + M2 set the common mode), so with A1/A2 and F1/F2 assigned as pairs the
+output offset from a linear gradient is 0, as in section 1; what remains is the second order (a quadratic gradient
+over the pair distance) and a tail-current difference between a and b of one unit (its two tails are also dx_u
+apart), which skews that unit's transfer slightly. Neither is quantified here (inferred, not simulated); a
+gradient or mismatch Monte Carlo by `g2-input-pad` with these dx_u would settle it. In section 1 the per-unit term was 0 in x and cancelled pairwise in y; here it cancels pairwise
+in x and is 0 in y.
 
-- Tails drawn as **4 fingers of 5 um** (W 20 total), not 2 fingers of 10 um: a 10 um finger does not fit the
-  column pitch. Same W and L; the netlist written here says `nf=4`.
-- No `BP`, `PBN`, `PBNC` (match group T of `g2-input-pad`): they belong to the bias tree, are not in this cell, and
-  can take the place of the end dummies of a tail row if the integration wants them matched to the tails (not done).
+**Resistors:** one-sided blocks of `l1-passives` (branch `claude/l1-passives` a2d5dd9) fit above and below:
+`deg_r3` (3 units, 26.60 x 43.49 um, all pins on its top edge; mirrored in y for the block above) and `deg_r2`
+(2 units, 21.00 x 42.89 um). Units u0, u2, u4 (pins on the N edge) to the block above, u1, u3, u5 to the block below.
+`l1-passives` notes that the two blocks are about 40 um apart, so resistor matching across them is only that of
+two blocks (common centroid holds inside each).
 
-### Checks (`macros/l1_pmos_primitives/verification/RESULTS.md`, run 2026-12-01)
+In the input pad's strip (37.25 x 137): stack4 (A1, A2, F1, F2) 36.42 x 68.58 fits; stack2 (M1, M2) 22.54 x 68.58
+does not fit below it with routing room, nor in the 32.75 x 54.75 / 32.75 x 35 bands.
 
-| Check | Command (inside `pmos_build.py`) | Result |
-| --- | --- | --- |
-| KLayout DRC, PDK deck, level `macro` (all rules but density and antenna) | `sak-drc.sh -d -k -l macro -w <dir> <cell>.gds` | 0 violations, both cells (743 rules executed, `verification/drc/<cell>.klayout.drc/*.lyrdb` and `.drc.log`) |
-| KLayout LVS against the generated `netlist/schematic/<cell>.cdl` | PDK `gf180mcu.lvs`, switches as `sak-lvs.sh` but `check_ports=true combine=true` | match, both cells (`verification/lvs/<cell>/<cell>.lvs.log`); extracted 24 (16) devices + the combined end dummies |
-| negative LVS: two pin labels swapped (`u0_gp` with `u0_gn`, `u1_x` with `u1_y`) | same | fails as expected (`verification/lvs/<cell>_negative/`) |
+## 2. `pmos_oa_mirror`: Oguey-Aebischer mirror with the distribution legs (slot)
 
-Why `check_ports=true`: with `false` (as `sak-lvs.sh` runs it) the comparison is by topology only, and the swapped
-labels above still "match" (tried: `Congratulations! Netlists match.`). Why `combine=true`: the extracted fingers
-are separate devices, the reference has one device per `nf`.
+**Retired by the repartition of 2026-12-03 (section 9):** split into `pmos_oa_core_mirror` and `pmos_dist_oa_mirror`,
+same style. The cell stays buildable, and its files stay, until `l2-slot`'s blocks are accepted.
 
-## 2. `pmos_oa_mirror`: Oguey-Aebischer PMOS mirror with the distribution legs (slot, under `papst_text`)
+**Re-laid out 2026-12-03, in two steps** (owner: "rotate transistors so gates are connected by abutment",
+`docs/launch/PRIMITIVE_RELAYOUT_TASK.md`; then "maybe put source contacts on the outside, if connected to well tap,
+and wiring in the middle of the array to avoid duplication"). Generator `rot_mirror` in `pmos_slot.py`. Same
+devices, nets, cell name and ports as before. Sizes `claude/g2-slot` DEVICES.md v1: unit W 4 L 4, 1 finger; gate
+`vpg`, source = bulk `vdd`. P0 1 unit (diode, drain `vpg`), P2 2 (`c2`), P8 8 (`c8`), PO0, PO1, PO2 20 each
+(`co0..2`).
 
-Generator `scripts/primitives/pmos_slot.py` (`mirror_array`, any set of devices sharing one gate and one source
-net; `oa_mirror` = the set below). Sizes from `docs/migration/g2-slot/DEVICES.md` v1 (`claude/g2-slot`), netlists
-`macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `macros/bias_dist_pd/netlist/source/bias_dist_pd.spice`:
-unit `pfet_06v0` W 4 um, L 4 um, 1 finger; gate `vpg`, source = bulk = `vdd`.
+The transistors are rotated: gates horizontal. 19 columns (COMP 4 um wide) in two rows; per column and row one slot
+of 2 fingers, S G D G S stacked in y. **Each of the 4 gate fingers is one poly bar through all 19 columns and the two
+end dummies**, contacted only at the two row ends (no gate metal between the transistors).
 
-| Device | Units | Drain net |
-| --- | --- | --- |
-| P0 (diode) | 1 (+ 1 dummy finger, gate `vdd`, in the same slot) | `vpg` |
-| P2 | 2 | `c2` |
-| P8 | 8 | `c8` |
-| PO0, PO1, PO2 (distribution legs) | 20 each | `co0`, `co1`, `co2` |
+- **Sources on the outside, on the well tap:** the outer source strip of each row (bottom of the lower row, top of
+  the upper row) is joined in Metal1 to the n+ ring along the whole row; the inner source strips are Metal1 buses to
+  the ring's sides.
+- **Wiring in the middle:** one channel between the two rows holds one Metal1 track per drain net (`vpg`, `c2`,
+  `c8`, `co0..2`, 6 tracks). Each drain goes right into the gap between columns and on Metal2 up (lower row) or down
+  (upper row) to its track; the pin lines start on the tracks at the right end. Before, each row of slots had its own
+  channel (below / above the array, 5 + 5 tracks) and net lines at the right end joined the two.
+
+Placement (upper row on top; point-symmetric about the centre column):
+
+```
+  PO2   PO1   PO2   PO0   PO2   PO0   PO1    P8   PO1  P0+d   PO0   PO2   PO0   PO2   PO1    P8   PO1   PO0   DUM
+  DUM   PO0   PO1    P8   PO1   PO2   PO0   PO2   PO0    P2   PO1    P8   PO1   PO0   PO2   PO0   PO2   PO1   PO2
+```
+
+Centre column: lower slot P2; upper slot P0 on the outer finger (source on the ring) and on the inner finger a dummy
+with drain, gate and source on `vpg` (its inner source strip is cut from the `vdd` bus and goes onto P0's drain line)
+because the gate bar is continuous. `DUM`: one dummy slot pair (drain tied to `vdd`) at the outermost positions,
+filling the 2 x 18 grid. End dummies 1 um wide at both row ends, as in the tail rows.
+
+| | Size |
+| --- | --- |
+| Before (3 rows of vertical fingers, gates joined per row in Metal1) | 126.78 x 29.00 um (3677 um2) |
+| Rotated, 4 fingers per column, drain channels below and above | 125.06 x 28.50 um (3564 um2) |
+| **Now: 2 rows of 2 fingers, sources on the ring, one drain channel in the middle** | **125.06 x 26.32 um (3292 um2)** |
+
+Pins N: `vpg` at the left end (x 1.95), `c2`, `co0`, `co1`, `c8`, `co2` at the right end (x 120.27 to 123.07, pitch
+0.70), all at y 25.98; `vdd` on the ring. Checks: KLayout DRC 0, KLayout LVS match, negative test (`c2` / `c8`
+swapped) fails, Magic DRC 0, netgen "Circuits match uniquely".
 
 ![pmos_oa_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror.png)
 
-![detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror_detail.png)
+Zoom on the left end (the four gate bars running through the columns, their heads with contacts, the outer source
+strips on the ring, the drain channel between the rows with the `vpg` track reaching the gate line):
 
-**Outline:** x -2.70 to 123.38, y -1.42 to 27.32 (Dualgate box): **126.08 x 28.74 um** (3624 um2), fits the 33 um
-strip with 4.3 um left for rails. Metal1 / Metal2 only.
+![pmos_oa_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror_detail.png)
 
-**Structure:** 3 rows of 12 finger-pair slots (S G D G S, the drain column shared by the two fingers of one device),
-one dummy finger (gate `vdd`) at each row end. Row 0 and row 2 have their drain-track channel below, row 1 above;
-rows 0 and 1 share the source bus, rows 1 and 2 the track channel (one Metal1 track per drain net, 0.38 wide,
-pitch 0.62). Drains go to their track on Metal2 with a 0.35 um jog in the gate-strap zone (rows on the two sides
-of a shared channel have drain columns at the same x); gates are joined per slot by a poly strap and per row by a
-Metal1 strap on the track side. One n-well (`vdd`) with a closed n+ ring around the whole array.
+## 3. `pmos_oa_cascodes` (slot)
 
-**Placement (common centroid), row 2 on top, as written by the generator (`layout/pmos_oa_mirror.json`,
-`placement`):**
+**Repartition of 2026-12-03 (section 9):** P8C left the cell too (a single transistor placed by `l2-slot`, like
+P0C / P2C); the cell holds POC0..2 only, gate port `vpc_oa`, 11.50 x 19.10 um. The text below is the version with P8C.
 
-```
- PO2  PO2   P8  PO0  PO0  PO2  PO1   P8  PO2  PO2  PO1  PO1
- PO0  PO0  PO1  PO1  PO0   P0   P2  PO0  PO1  PO1  PO0  PO0
- PO1  PO1  PO2  PO2   P8  PO1  PO2  PO0  PO0   P8  PO2  PO2
-```
+**Re-laid out 2026-12-03, in two steps** (owner: "abut gates, maybe rotate transistors, break out small
+transistors"; then "should actually be rotated back 90 degrees for better aspect ratio"). Generator `gate_stack` in
+`pmos_slot.py`. Gate `vpc`, bulk `vdd`, L 1.
 
-Every slot of a device has its point-symmetric partner (about the array centre) in the same device, so P8 and
-the three legs have their centroid at the centre; P0 and P2 (one slot each) share the central symmetric pair.
+- **Broken out (leave the cell):** P0C (W 1 L 1, diode: drain = gate `vpc`, source `vpg`) and P2C (W 2 L 1, source
+  `c2`, drain `vbr`), to be placed by the integration at stretto level as single transistors. With them the ports
+  `vpg`, `c2` and `vbr` leave the cell; all other ports are unchanged.
+- **Gates vertical again, abutted by stacking:** the four devices are rows, bottom to top POC0, POC1, P8C, POC2, on
+  **5 common vertical gate fingers: each finger is one poly line through all four rows**, joined by one poly strap
+  with contacts above the top row (no gate metal between the transistors). POC0..2: 5 fingers of 4 um (as before);
+  **P8C: 5 fingers of 1.6 um (W 8, was 2 fingers of 4 um)**, so that it shares the 5 gate fingers; to be noted in the
+  schematic. Sources leave on the W edge (Metal1 bar below the row, Via1, Metal2), drains on the E edge (Metal2 in the
+  gap above the row), the gate on the N edge.
 
-**Pins:** Metal2 lines ending on the top edge (y 26.62): `vpg` at x -1.00 (left end; joins the three gate straps and
-the `vpg` tracks, i.e. P0's drain), `c2` 118.88, `c8` 119.58, `co0` 120.28, `co1` 120.98, `co2` 121.68 (right end,
-each joining its tracks of both channels). `vdd`: the n+ ring (Metal1).
+| | Devices | Size |
+| --- | --- | --- |
+| Before (`device_row`, 6 devices, gate straps joined in Metal1) | POC0..2, P8C, P0C, P2C | 41.38 x 9.62 um (398 um2) |
+| Rotated (`rot_row`, 17 single-finger transistors on one horizontal gate bar) | POC0..2, P8C | 79.12 x 5.42 um (429 um2) |
+| **Now (`gate_stack`, 4 rows on 5 vertical gate fingers)** | POC0..2, P8C | **11.50 x 21.60 um (248 um2)** |
 
-**Checks** (`pmos_build.py pmos_oa_mirror`): KLayout DRC 0 violations; KLayout LVS match (9 extracted devices after
-combining: P0, its dummy, P2, P8, PO0..PO2, the end dummies); negative test: labels `c2` and `c8` swapped fails. A
-swap of two identical legs (`co1`, `co2`) would still match, correctly, since PO1 and PO2 are interchangeable.
-
-**Not in it:** the cascodes P0C, P2C, P8C, POC0..2 (next primitive), the BG legs PB / PBC, the series switches PS.
-
-## 3. `pmos_oa_cascodes`: the cascodes of the OA mirror (slot, under `papst_text`)
-
-Generator `scripts/primitives/pmos_slot.py` (`device_row`: separate devices sharing only the gate net and the
-n-well; `oa_cascodes` = the set below). Sizes from `g2-slot` DEVICES.md v1: cascode unit W 1 um, L 1 um, gate `vpc`,
-bulk `vdd`, the same current density in all.
-
-| Device | Fingers x width | Source | Drain |
-| --- | --- | --- | --- |
-| POC0, POC1, POC2 | 5 x 4 um | `co0`, `co1`, `co2` | `d0`, `d1`, `d2` |
-| P8C | 2 x 4 um | `c8` | `vnc` |
-| P0C (diode) | 1 x 1 um | `vpg` | `vpc` (= gate) |
-| P2C | 1 x 2 um | `c2` | `vbr` |
+Pins: W edge (x 0.34): `co0` (y 1.86), `co1` (6.76), `c8` (11.66), `co2` (14.16); E edge (x 11.16): `d0` (6.70),
+`d1` (11.60), `vnc` (14.10), `d2` (19.00); N edge: `vpc` (x 1.95); `vdd` on the ring. Checks: KLayout DRC 0, KLayout
+LVS match (POC0..2 W 20, P8C W 8), negative test (`d0` / `vnc` swapped) fails, Magic DRC 0, netgen "Circuits match
+uniquely".
 
 ![pmos_oa_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes.png)
 
-**Outline:** x -1.82 to 38.86, y -2.56 to 7.24: **40.68 x 9.80 um** (399 um2). Metal1 / Metal2 only. One row, COMP
-tops aligned, gate straps on top joined by one Metal1 strap (`vpc`), one n-well with a closed n+ ring (`vdd`).
-Order left to right: POC0, POC1, P8C, P0C, P2C, POC2.
+Zoom on the top two rows (the five gate fingers running from the P8C row through POC2 into the strap, the `vpc` pin):
 
-**Pins** (Metal2 lines to the edges; x): top edge y 6.54: `vpc` 0.74, `d0` 4.74, `d1` 13.90, `vnc` 20.02, `vbr`
-27.70, `d2` 33.82; bottom edge y -1.86: `co0` 3.22, `co1` 12.38, `c8` 18.50, `vpg` 23.10, `c2` 26.18, `co2` 32.30.
-`vdd`: the ring (Metal1). The source pins face the mirror's drain nets (`pmos_oa_mirror` has them on its top edge
-at its right end); the integration routes between the two.
+![pmos_oa_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes_detail.png)
 
-**Checks** (`pmos_build.py pmos_oa_cascodes`): KLayout DRC 0 violations; KLayout LVS match (6 devices); negative
-test `d0` / `vnc` swapped fails. No dummies (the table asks for equal current density, not for matched cascodes).
+## 4. Pad loads and load cascodes
 
-## 4. Pad loads and their cascodes (same generators as sections 2 and 3)
+| Cell | Devices | Layout |
+| --- | --- | --- |
+| `pmos_s2d_loads` | LP, LN, D (CMFB diode): W 24 L 4, gate `vcmfb`, drains `lp`, `ln`, `dd` | `mirror_array`, 4 fingers of 6 um, 2 x 3 slots `LN D LP` / `LP D LN` (D in the middle, LP / LN on the diagonals) |
+| `pmos_s2d_load_cascodes` | LPC, DC, LNC: W 10 L 2, gate `vbpc`, sources `lp`, `dd`, `ln`, drains `voutp`, `vcmfb`, `voutn` | `device_row` |
+| `pmos_d2s_loads` | PL, PR: W 24 L 4, gate `l2`, drains `pl`, `pr` | `mirror_array`, 2 x 2 cross-coupled |
+| `pmos_d2s_load_cascodes` | PCL (drain `l2`), PCR (drain `a`): W 30 L 3, 2 x 15 um, gate `vbpc` | `device_row` |
 
-| Cell | Devices (from the pad tables) | Layout | Outline x1, y1, x2, y2 | Size um |
-| --- | --- | --- | --- | --- |
-| `pmos_s2d_loads` | input pad LP, LN (loads), D (CMFB diode, a replica of a load): `pfet_06v0` W 24 L 4, gate `vcmfb`, source = bulk `vdd`, drains `lp`, `ln`, `dd` | `mirror_array`, 4 fingers of 6 um each, 2 rows x 3 slots: `LN D LP` over `LP D LN` (D in the middle pair, LP / LN on the diagonals, common centroid), end dummies | -2.70, -1.42, 40.62, 22.44 | 43.32 x 23.86 |
-| `pmos_s2d_load_cascodes` | LPC, DC, LNC: W 10 L 2, 1 finger, gate `vbpc`; sources `lp`, `dd`, `ln`; drains `voutp`, `vcmfb`, `voutn` | `device_row` | -1.82, -2.56, 12.86, 13.24 | 14.68 x 15.80 |
-| `pmos_d2s_loads` | output pad PL, PR: W 24 L 4, gate `l2`, drains `pl`, `pr` | `mirror_array`, 4 fingers of 6 um, 2 x 2 slots, cross-coupled (`PR PL` over `PL PR`) | -2.70, -1.42, 30.88, 21.20 | 33.58 x 22.62 |
-| `pmos_d2s_load_cascodes` | PCL (drain `l2`), PCR (drain `a`): W 30 L 3, 2 fingers of 15 um, gate `vbpc`, sources `pl`, `pr` | `device_row` | -1.82, -2.56, 17.82, 18.24 | 19.64 x 20.80 |
-
-Pins (all Metal2 on the top / bottom edge, `vdd` on the ring; exact coordinates in `layout/<cell>.json`): mirrors
-have the gate net at the top left (x -1.00) and the drain nets at the top right; device rows have the gate net and
-the drains on the top edge, the sources on the bottom edge, each over its own device.
-
-Differences from the tables (layout decides): the input pad's loads are drawn as 4 fingers of 6 um (table: 2 of
-12 um), so that both pads use the same load fingers; same W and L.
-
-Checks (`pmos_build.py`, results in `verification/RESULTS.md`): all four DRC 0 violations and LVS match. Negative
-tests: `lp` / `vcmfb`, `voutp` / `vbpc`, `pl` / `l2`, `l2` / `a` swapped, each fails. (A swap of `lp` and `dd`
-still matches, correctly: LP and D are the same device on the same gate.)
+Input loads drawn as 4 fingers of 6 um (table: 2 of 12), so both pads use the same load fingers.
 
 ![pmos_s2d_loads](../../../macros/l1_pmos_primitives/render/img/pmos_s2d_loads.png)
 
-## 5. Tail rows: the pads' bias trees and the slot's replica tails (`pmos_slot.py`, `tail_row`)
+## 5. Tail rows: pad bias trees, slot replica tails
 
-A row of PMOS current sources drawn **exactly like the tails of the unit array**: horizontal gates, 4 fingers
-stacked in y, continuous poly gate bars (`vbp`) across the row, source strips as Metal1 buses to the n+ ring
-(`vdd` = bulk), a 1 um dummy at each end at the regular 1.94 um distance, every drain on a Metal2 line in the gap to
-its right, down to the bottom edge. So `BP` and `PBN` match the 12 unit tails in finger width, length,
-orientation and current direction (match group T of the pad tables). A device's positions and a diode's drain
-are joined to the gate line by Metal2 below the ring.
+`tail_row`: current sources drawn **exactly like the unit tails** (horizontal gates, 4 fingers, continuous `vbp`
+bars, source buses to the n+ ring, 1 um end dummies at the regular distance), so BP and PBN match the unit tails
+in finger width, length, orientation and current direction (match group T). `pmos_s2d_bias_tails` and
+`pmos_d2s_bias_tails`: BP (5 um fingers, diode on `vbp`), PBN (5, `vbn`), PBNC (2, `vbnc`), L 4. `pmos_rb_tails`
+(slot, `g2-slot` DEVICES.md v3, `pad_ref_rb.spice`): BP (2, diode), BT (5, `bt`, the pad's unit tail), PBNC (2);
+TR of v1/v2 dropped. Drains on the S edge, `vbp` on the N edge.
 
-| Cell | Positions (finger width, drain) | L | Outline x1, y1, x2, y2 | Size um |
+## 6. Tub rows: `pmos_rb_tubs` (slot replica OTA pair, v3), `pmos_d2s_classab_tubs` (output pad)
+
+`tub_row`: devices with bulk = source, each in its own n-well with an n+ ring = source, drawn like the unit's input
+tubs: BA (gate `ivcm`, drain `bd`) and BB (diode on `vcm`), both sources `bt` (pins `BA_s`, `BB_s`, joined by the
+integration). Pins per device terminal (`<dev>_g`, `_d`, `_s`). v1/v2 also had MR, SU, SL1, SL2 (dropped in v3).
+`pmos_d2s_classab_tubs`: the output pad's class-AB PMOS with bulk = source (match group G8: ABP ~ RP2, FPL a copy):
+FPL (W 8 L 1, gate `vabp`, drain `l1`, source `l2`), ABP (W 8 L 1, `vabp`, `b`, `a`), RP2 (W 6.5 L 1, diode on
+`vabp`, source `dabp`), one finger each, same tub style and orientation.
+
+## 7. Bandgap PMOS (slot): `pmos_bg_mirror`, `pmos_bg_cascodes`
+
+**Repartition of 2026-12-03 (section 9):** `pmos_bg_mirror` holds PA / PB only, `pmos_bg_cascodes` PBC / PAC only;
+the legs PB0..2 / PBV and their cascodes moved to `bias_dist_pd`'s cells; `pmos_bg_leg_cascodes` is retired. The
+text below is the earlier version.
+
+From `claude/g2-slot` DEVICES.md v3, `bg_core_pd.spice` and `bias_dist_pd.spice`. Mirror: PA, PB (core), PBV (the
+vcm leg, drain `cbv`) and the distribution's BG legs PB0..2, all W 24 L 4 as 4 fingers of 6 um on `vpg_bg`,
+2 x 6 slots `PB2 PB0 PB PA PBV PB1` / `PB1 PBV PA PB PB0 PB2` (PA and PB cross-coupled in the centre, every device
+point-symmetric). Cascodes on `vpc_bg`: PAC, PBC (diode closure, drain `vpg_bg`), PBCV (drain `ivcm`); the legs'
+cascodes PBC0..2 are on the switched gate `vpcl` (v3), hence a second row `pmos_bg_leg_cascodes`. All W 12 L 1 as
+2 x 6 um.
+
+## 8. Switches: `pmos_s2d_pd_switches`, `pmos_slot_switches`
+
+`switch_row`: single-finger switches with their own gates in one n-well; a source on `vdd` is tied to the ring;
+pins of one net on one edge are joined beyond the edge. Input pad TPP, TNP (W 1 L 1, gate `en_3v3`, source `vcm`).
+Slot PS0..2 (W 4 L 1, gates `en<j>_b`, sources `d<j>`, drains `iout<j>`), SVPG (`en`, drain `vpg`), SPG (`en_bg`,
+drain `vpg_bg`), and v3's TSP (`vpc_bg` to `vpcl`, gate `selbg_b`; drawn with source and drain swapped so that
+both `vpcl` pins are on the N edge and joined) and SPU (`vpcl` to `vdd`, gate `selbg`), all W 1 L 1 except PS.
+A diode is a switch whose gate net is its drain net (pins joined on the N edge): the input pad's BPC (W 2 L 6) is in
+`pmos_s2d_pd_switches`, the output pad's XBPC (W 1 L 4) in `pmos_d2s_switches` with XIEP (drain `en_b`), XSA
+(`a`), XSABP (`vabp`), gate `en_hv`, W 2 / 2 / 1 L 0.7 as the table (in the output pad `vdd`, `vddo` and `DVDD` are
+one net, so one well). `pmos_slot_misc`: OA start-up MS1A, MS1B (W 0.5 L 50 in series, `vdd` - `ms1` - `ks`, gate
+`en_b`; MS1B drawn with source and drain swapped so that both `ms1` pins are on the N edge), BG start-up MS1 (table
+W 0.3 L 50; **drawn W 0.36 L 60**, the same W/L, because a 0.3 um COMP takes no contact without a dogbone; gate
+`en_b_bg`, drain `ks_bg`), replica TGP (W 1 L 1, `iref` to `ni`, gate `en_b_rb`); net names with `_bg` / `_rb`
+are this cell's, to keep the three blocks' local names apart. 172 um long because of the L 50 / 60 gates: better
+placed outside the art box (the control area) or in an L-shaped gap.
+
+## 9. Repartition of 2026-12-03: one cell per sheet
+
+Owner's answers to the partition questions (`docs/launch/l2_s16_core_REPARTITION_TASK.md`, migration 717ddc1a;
+`docs/migration/l2-slot/S16_CORE_PARTITION.md` section 4, `claude/l2-slot` e8299413): every primitive holds the
+devices of one sheet only. Mirrors in the style of the accepted `pmos_oa_mirror` v2 (`rot_mirror`: horizontal gate
+fingers, each one poly bar through all columns and the end dummies; outer sources on the n+ ring; one drain channel
+between the two rows; column gap 1.60 um), cascodes as `gate_stack` (rows on common vertical gate fingers, one poly
+strap). Port names are the s16-level nets (S16_CORE_PARTITION.md section 2); the sheet's name in brackets.
+
+| cell | sheet | devices (W / L / nf) | placement (upper row / lower row) | ports | size um |
+| --- | --- | --- | --- | --- | --- |
+| `pmos_oa_core_mirror` | `oa_core_pd` | P0 4/4/1 (diode), P2 8/4/2, P8 32/4/8; P0 partner; end dummies | `P8 P0+d P8` / `P8 P2 P8` | `vpg_oa` (`vpg`), `c2`, `c8`, `vdd` | 27.56 x 25.46 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd` | PO0, PO1, PO2 80/4/20 each; end dummies | 15 columns, point-symmetric (`OUTLINES`) | `vpg_oa`, `co0..2` (`net1/3/5`), `vdd` | 95.46 x 25.46 |
+| `pmos_oa_cascodes` | `bias_dist_pd` | POC0..2 20/1/5 each, 3 rows on 5 fingers | | `vpc_oa`, `co0..2`, `d0..2`, `vdd` | 11.50 x 19.10 |
+| `pmos_dist_bg_mirror` | `bias_dist_pd` | PB0, PB1, PB2, PBV 24/4/4 each (6 um fingers); end dummies | `PBV PB1 PB0 PB2` / `PB2 PB0 PB1 PBV` | `vpg_bg`, `cb0..2`, `cbv` (`net2/4/6/7`), `vdd` | 42.56 x 26.08 |
+| `pmos_dist_bg_cascodes` | `bias_dist_pd` | PBC0..2 12/1/2 each, 3 rows on 2 fingers | | `vpcl`, `cb0..2`, `d0..2`, `vdd` | 6.94 x 25.10 |
+| ~~`pmos_dist_bgv_cascode`~~ (retired) | `bias_dist_pd` | PBCV 12/1/2; now `l2-slot`'s single transistor `l2s_p_w12l1nf2` | | `vpc_bg`, `cbv`, `ivcm`, `vdd` | 6.94 x 11.30 |
+| `pmos_tree_mirror` | `bias_tree_rb` | BP 8/4 (diode), PBNC 8/4, each 4 fingers of 2 um; MDPBN 8/4 = the two end dummies (4 x 1 um each) | `MDPBN BP PBNC MDPBN` | `vbp`, `vbnc`, `vdd` | 13.72 x 22.52 |
+| `pmos_vcm_tail` | `vcm_rb` | BT 20/4 as 4 fingers of 5 um; MDT0, MDT1 10/4 each = the end dummies (4 x 2.5 um) | `MDT0 BT MDT1` | `vbp`, `bt`, `vdd` | 16.72 x 22.52 |
+| `pmos_bg_mirror` | `bg_core_pd` (`s16_bg`) | PA, PB 24/4/4 each (6 um fingers); end dummies | `PB PA` / `PA PB` (cross-coupled) | `vpg_bg` (`vpg`), `ca`, `cb`, `vdd` | 24.96 x 23.84 |
+| `pmos_bg_cascodes` | `bg_core_pd` (`s16_bg`) | PBC (`cb` -> `vpg_bg`), PAC (`ca` -> `g`) 12/1/2, 2 rows on 2 fingers | | `vpc_bg` (`vpc`), `ca`, `cb`, `g`, `vpg_bg`, `vdd` | 6.94 x 18.20 |
+
+Note on placement: the JSON files hold the exact grid (`placement`, lower row first); every device of a mirror is a
+point-symmetric set of 2-finger slots about the array centre.
+
+- **Abutment of the OA mirrors:** `pmos_oa_core_mirror` and `pmos_dist_oa_mirror` have the same height (25.46 um)
+  and the same row and track positions (3 channel tracks each, the same two-row ring), so placed side by side on
+  their outlines their rows line up; P0 / P2 / P8 and PO0..2 then sit a few um apart. Together 123.02 x 25.46 um
+  (3132 um2) against 125.06 x 26.32 um (3292 um2) for the retired `pmos_oa_mirror`.
+- **Second contact row (owner, migration 1e1e840c, "Second contact row" where LU.7 < 3 %):** the n+ rings of
+  `pmos_dist_oa_mirror` (LU.7 was 2.2 %) and `pmos_dist_bg_mirror` (2.9 %) have two contact rows (COMP 0.86 um
+  instead of 0.36: 2 x 0.22 contacts at 0.50 pitch + 2 x 0.07); `pmos_oa_core_mirror` (4.0 %) got the same ring to
+  stay aligned with `pmos_dist_oa_mirror`. Each cell grew by 0.50 um on every side; all pins moved by +0.50 um in x
+  and +1.00 um in y (N-edge pins), the `vdd` label by +0.25 um in y. Before: 26.56 x 24.46, 94.46 x 24.46,
+  41.56 x 25.08 um.
+- **Dummies (for `g2-slot`'s sheets, owner: "go on the sheets"; gate-line end dummies on the gate net):** each
+  mirror has end dummies at both ends of both rows, 2 fingers of W 1 L 4 per row end, D = S = B = `vdd`, G = the
+  mirror's gate net; in KLayout's combined netlist W 8 per cell. P0's partner finger (W 4 L 4) in
+  `pmos_oa_core_mirror`: **D = G = S = `vpg_oa`, B = `vdd`** (the gate bar is continuous, so it cannot have its gate
+  on `vdd` as section 4's table proposed). The cascode cells have no dummies.
+- **Moved out:** P8C (with P0C, P2C) and PBCV (`l2s_p_w12l1nf2`) are single transistors of `l2-slot`;
+  `pmos_dist_bgv_cascode` was built first and is retired (coordinator, 2026-12-03).
+- **Replica tails (owner decision 3, "separate cells side by side"):** `pmos_tree_mirror` and `pmos_vcm_tail` are
+  `tail_row`s (horizontal gates, 4 fingers stacked in y, each finger one poly bar across the row, outer sources on the
+  ring), column gap 1.0 um. Both are 22.52 um high with their gate bars at the same y (the outline always reserves
+  the diode jumper level below the ring), so placed side by side their rows line up; together 30.44 x 22.52 um
+  (686 um2) against 23.48 x 22.52 (529 um2) for the retired `pmos_rb_tails` (two rings instead of one). The end
+  dummies are the sheets' own dummies (MDPBN, MDT0 / MDT1, D = S = B = `vdd`, G = `vbp`), so no dummies need adding
+  for these two sheets. BP / PBNC are side by side, not common-centroid (as in `pmos_rb_tails`).
+- **Retired:** `pmos_oa_mirror` (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`), `pmos_bg_leg_cascodes` (->
+  `pmos_dist_bg_cascodes`), `pmos_rb_tails` (-> `pmos_tree_mirror` + `pmos_vcm_tail`), `pmos_dist_bgv_cascode`; their
+  files stay until `l2-slot`'s blocks are accepted. `pmos_bg_startup` (unfinished,
+  never built) is dropped from the build.
+
+- **`l2s_su_bg` (owner, 2026-12-04: "l2s_su_bg needs to be relaid out like l2s_su_oa"):** the bandgap start-up of
+  `bg_core_pd`, MS1A (`vdd` - `ms1m`) and MS1B (`ms1m` - `ks`), W 0.36 L 30 each, gate `en_b`, drawn like `l2-slot`'s
+  relaid `l2s_su_oa` (1e83197d): `gate_stack`, the two devices as rows under one 30 um gate (gates connected by
+  abutment, poly strap with the `en_b` pin on the N edge), `ks` on the W edge, `ms1m` on the E edge (both drains joined
+  outside the ring), source `vdd` on the ring. 34.42 x 6.92 um, was 67.30 x 6.58 (`switch_row`, two 30 um gates end
+  to end). Cell name and ports (`en_b`, `ms1m`, `ks`, `vdd`) as `l2-slot`'s block expects; the cell belongs to
+  `l2-slot`, which takes it over from `macros/l1_pmos_primitives/`. LU.4 0.84 um, LU.7 32.7 %.
+
+Checks, every cell: KLayout DRC 0, KLayout LVS match, negative test fails (equal-device arrays swap a drain label
+with the gate label, because two equal drains swapped give an equivalent circuit), Magic DRC 0, netgen "Circuits
+match uniquely", `ring_check.py`: one n+ ring (COMP 0.36 um, one contact row; 0.86 um, two rows in the three mirrors above), no
+COMP outside the n-well; Metal1 and
+Metal2 only. Latch-up (`l2-slot`'s `scripts/l2_slot/lu_check.py`, design manual 14.3.1):
+
+| cell | LU.4 (MV <= 15 um) | LU.7 (guideline >= 3 %) |
+| --- | --- | --- |
+| `pmos_oa_core_mirror` | 9.80 ok | 8.1 % ok (two-row ring; 4.0 % with one row) |
+| `pmos_dist_oa_mirror` | 9.80 ok | 4.5 % ok (two-row ring; was 2.2 %) |
+| `pmos_oa_cascodes` | 3.88 ok | 8.2 % ok |
+| `pmos_dist_bg_mirror` | 9.80 ok | 5.8 % ok (two-row ring; was 2.9 %) |
+| `pmos_dist_bg_cascodes` | 2.01 ok | 14.5 % ok |
+| `pmos_dist_bgv_cascode` | 1.84 ok | 21.0 % ok |
+| `pmos_bg_mirror` | 9.80 ok | 3.8 % ok |
+| `pmos_bg_cascodes` | 2.01 ok | 16.1 % ok |
+| `pmos_tree_mirror` | 4.99 ok | 6.2 % ok |
+| `pmos_vcm_tail` | 6.99 ok | 4.1 % ok |
+
+The two LU.7 shortfalls of the first version (2.2 %, 2.9 %) are fixed by the second ring row (owner, migration
+1e1e840c); every cell is now at or above 3 %.
+
+```
+export USER=root
+C="pmos_oa_core_mirror pmos_dist_oa_mirror pmos_oa_cascodes pmos_dist_bg_mirror pmos_dist_bg_cascodes pmos_bg_mirror pmos_bg_cascodes pmos_tree_mirror pmos_vcm_tail"
+python3 -I scripts/primitives/pmos_build.py $C
+python3 -I scripts/primitives/pmos_build.py --magic $C
+python3 -I scripts/primitives/ring_check.py $C
+python3 -I scripts/l2_slot/lu_check.py $(for c in $C; do echo macros/l1_pmos_primitives/layout/$c.gds; done)   # claude/l2-slot
+```
+
+Renders (whole cell; zoom on the gate abutment), `macros/l1_pmos_primitives/render/img/`:
+
+![pmos_oa_core_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_oa_core_mirror.png)
+
+`pmos_oa_core_mirror` zoom (left end: gate bars through the columns, their heads, the channel):
+
+![pmos_oa_core_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_core_mirror_detail.png)
+
+![pmos_dist_oa_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_dist_oa_mirror.png)
+
+`pmos_dist_oa_mirror` zoom (left end):
+
+![pmos_dist_oa_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_oa_mirror_detail.png)
+
+![pmos_oa_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes.png)
+
+`pmos_oa_cascodes` zoom (top rows and the gate strap):
+
+![pmos_oa_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes_detail.png)
+
+![pmos_dist_bg_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_mirror.png)
+
+`pmos_dist_bg_mirror` zoom (left end):
+
+![pmos_dist_bg_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_mirror_detail.png)
+
+![pmos_dist_bg_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_cascodes.png)
+
+`pmos_dist_bg_cascodes` zoom (top rows and the gate strap):
+
+![pmos_dist_bg_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_cascodes_detail.png)
+
+![pmos_dist_bgv_cascode](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bgv_cascode.png)
+
+`pmos_dist_bgv_cascode` zoom (whole cell):
+
+![pmos_dist_bgv_cascode detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bgv_cascode_detail.png)
+
+![pmos_bg_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_bg_mirror.png)
+
+`pmos_bg_mirror` zoom (left end):
+
+![pmos_bg_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_bg_mirror_detail.png)
+
+![pmos_bg_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_bg_cascodes.png)
+
+`pmos_bg_cascodes` zoom (top row and the gate strap):
+
+![pmos_bg_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_bg_cascodes_detail.png)
+
+![pmos_tree_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_tree_mirror.png)
+
+`pmos_tree_mirror` zoom (left end: the four gate bars and their heads):
+
+![pmos_tree_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_tree_mirror_detail.png)
+
+![pmos_vcm_tail](../../../macros/l1_pmos_primitives/render/img/pmos_vcm_tail.png)
+
+`pmos_vcm_tail` zoom (left end: the four gate bars and their heads):
+
+![pmos_vcm_tail detail](../../../macros/l1_pmos_primitives/render/img/pmos_vcm_tail_detail.png)
+
+## 10. Task R (owner, 8 Dec): compact primitives for the re-joined pads and the slot
+
+Brief `docs/launch/L2_REJOIN_STRETTO_TASK.md` on `migration` (a395f552), "Decisions": build P1, P2, P5, P7, P8b, P9;
+not P3, P4, P6. Proposals and their reasons: `TASK_R_STEP1.md`. Cell names kept; ports kept except `pmos_rb_tubs` (P7).
+
+| # | cell | before | after | what changed |
 | --- | --- | --- | --- | --- |
-| `pmos_s2d_bias_tails` | BP (5, `vbp`, diode), PBN (5, `vbn`), PBNC (2, `vbnc`) | 4 | -4.95, -1.89, 20.83, 21.38 | 25.78 x 23.27 |
-| `pmos_d2s_bias_tails` | the same | 6 | -4.95, -1.89, 20.83, 29.38 | 25.78 x 31.27 |
-| `pmos_rb_tails` (slot, provisional sizes of `pad_ref_rb.spice`) | BP (2, `vbp`, diode), TR (5, `ts`), BT (5, `bt`), PBNC (2, `vbnc`) | 4 | -4.95, -1.89, 24.77, 21.38 | 29.72 x 23.27 |
+| P8b | `d2s_units4` (`l2-output-pad`'s call) | 36.42 x 124.78 (35.72 x 124.08 raw) | 37.42 x 124.78 (36.72 x 124.08 raw) | tail rings: second contact row on the left / right sides only; tail wells LU.7 2.9 -> 4.0 % |
+| P1 | `pmos_oa_core_mirror` | 27.56 x 25.46 | 23.55 x 25.46 | E side open; drain pins moved to the west end |
+| P1 | `pmos_dist_oa_mirror` | 95.46 x 25.46 | 90.60 x 25.46 | W side open; gate pin on the east gate line |
+| P1 | the pair, abutted | 123.02 x 25.46 | 114.15 x 25.46 | one gate line, one n-well (LU.4 9.80 um, LU.7 4.4 %) |
+| P2 | `pmos_tree_mirror` | 13.72 x 22.52 | 11.96 x 22.52 | E side open |
+| P2 | `pmos_vcm_tail` | 16.72 x 22.52 | 14.96 x 22.52 | W side open; gate pin on the east gate line |
+| P2 | the pair, abutted | 30.44 x 22.52 | 26.92 x 22.52 | one gate line, one n-well (LU.4 9.53 um, LU.7 3.3 %) |
+| P5 | `pmos_s2d_bias_tails`, `pmos_d2s_bias_tails` | 26.48 x 22.52 | 22.72 x 22.52 | column gap 1.0 um |
+| P5 | `d2s_ptails2` (`l2-output-pad`'s call) | 23.84 x 23.27 | 21.72 x 22.52 | column gap 1.0 um |
+| P7 | `pmos_rb_tubs` | 13.88 x 14.26 | 9.98 x 14.74 | one n-well on `bt`, A B B A; ports `BA_s`, `BB_s` -> `bt` |
 
-W = 4 x finger width: BP, PBN, TR, BT 20 um; PBNC (and the slot's BP) 8 um. Pins: `vbp` on the top edge at the left
-end (x -3.35), drains on the bottom edge (y -0.40) at x 12.91 (`vbn` / `ts`: 9.91), 16.85 (`vbnc` / `bt`), 20.79
-(`vbnc` of `pmos_rb_tails`); `vdd` on the ring. `pmos_rb_tails` is 23.27 um high: fits the slot strip.
+**Abutting P1 / P2:** the west cell (core mirror, tree mirror) and the east cell (distribution mirror, vcm tail) are
+placed edge to edge at the same y (the pair may be mirrored as a whole). On the open side a cell has no ring side,
+no gate head and no gate line; its gate bars, n-well, source buses and ring top / bottom run to the outline and are
+continued by the partner. There the ring COMP stops 0.18 um short of the edge (0.36 um between the two, DF.3a) and
+the Dualgate reaches 0.40 um past it (DV.8 for the gate bars running to the edge). Each cell alone is DRC / LVS
+clean; it is meant to be used only with its partner. `scripts/primitives/pair_check.py <west> <east> <outdir>` checks
+the pair: DRC, LVS against both netlists merged (one gate net through the abutted poly).
 
-Differences from the tables: the slot's BP and PBNC are W 8 as 4 fingers of 2 um, TR / BT as 4 fingers of 5 um (as
-the pad tails), L 4 um as in `pad_ref_rb.spice` (DEVICES.md v1 says "L 6 um row"; the replica copies the input pad,
-whose tails are L 4). Not drawn: `BPC` (W 1 to 2, L 4 to 6, diode on its own gate `vbpc`), the dummies `MDPBN`,
-`MDT0/1` of the slot netlist (the end dummies of the row take their place).
+**P9, shared ring sides:** `finalize(..., shared=("N", "E", ...))`, or `shared=` in a cell's `pmos_build.py` entry.
+- On those sides the outline runs through the middle of the outermost n+ ring side, so that a neighbour on the same
+  well potential overlaps it: one ring segment, merged n-wells. Saves 2.38 um per shared edge (one-row rings).
+- The Dualgate reaches half the ring plus 0.24 um past the outline (DV.6 / DV.7).
+- Metal2 pin lines are clipped 0.14 um inside the new edge.
+- Contacts on a shared S / W side are left out, so that the partner's N / E side alone sets the contact grid. The
+  partner must therefore have that side as N / E.
+- Demonstrated, not committed as a cell change: `pmos_dist_bg_cascodes` (shared N) under `pmos_bg_cascodes` (shared S).
+  Each alone DRC 0 / LVS match; the stack is 6.94 x 40.92 um (43.30 separately), DRC 0, LVS match, one n-well LU.4
+  2.01 um, LU.7 14.4 %.
+- Cells get `shared=` only when an l2 session asks for the sides.
+- **Applied (l2-input-pad's request, 8 Dec, REJOIN_FLOORPLAN.md section 8):** `pmos_s2d_load_cascodes` (E shared)
+  15.38 -> 14.19 x 15.62, `pmos_s2d_pd_switches` (E shared) 17.38 x 8.60 -> 16.19 x 9.00, `pmos_s2d_loads` (W shared)
+  44.02 -> 42.83 x 24.12. Pins move with the outline (W shared: all x -1.19).
+  - Checked as planned: load cascodes under the switches in one column, right-aligned, loads on the column's E edge.
+    The assembly is 59.02 x 24.62, DRC 0, LVS match (nets kept apart per cell), one n-well LU.4 9.64 um, LU.7 4.1 %.
+  - `pmos_s2d_pd_switches` is 0.40 um taller (`pad_ns=0.20`). `switch_row` joins two pin lines of one net beyond the
+    ring by a Metal1 bar with Via1, and these set the bounding box, so they sat on the N / S outline itself. A cell
+    abutting that edge gave M2.2a at the corners.
+  - The same holds, unchanged, for the other `switch_row` cells with such joins (`pmos_d2s_switches`,
+    `pmos_slot_switches`, `pmos_slot_misc`, and `l2-output-pad`'s `d2s_psw_pad`, `d2s_pbpc`): a neighbour on their N / S
+    edge needs 0.20 um, or the cell gets `pad_ns`.
 
-Checks: all three DRC 0 violations, LVS match; negative tests `vbn` / `vbnc` and `ts` / `vbnc` swapped fail.
+Checks, every changed cell: KLayout DRC 0, KLayout LVS match, negative test fails, Magic DRC 0, netgen match,
+render in `macros/l1_pmos_primitives/render/img/`. Every other cell regenerates XOR-identical.
 
-![pmos_rb_tails](../../../macros/l1_pmos_primitives/render/img/pmos_rb_tails.png)
+## Checks (all cells)
+
+KLayout DRC with the PDK deck (`sak-drc.sh -k -l macro`: all rules but density and antenna): 0 violations.
+KLayout LVS with the PDK deck (`check_ports=true combine=true`): match. Negative test per cell: a pair of pin
+labels of different devices swapped, LVS must fail; it does for every cell. A swap of two interchangeable devices'
+labels (e.g. `co1` / `co2`) would still match, correctly, so the pairs are chosen asymmetric. Why
+`check_ports=true`: with `false` (as `sak-lvs.sh` runs it) a swapped label pair still matches.
+
+Cross-check by the secondary path (FLOW.md section 4, `pmos_build.py --magic`, results in
+`verification/RESULTS_MAGIC.md`, reports in `verification/magic/<cell>/`): Magic DRC (`sak-drc.sh -m`) 0 on all 23
+cells; Magic extraction + netgen (`sak-lvs.sh`) "Circuits match uniquely" on all 23. The first Magic run found the
+five unit arrays extracted partly as `pfet_03v3`: their tub / half subcells had no Dualgate of their own (Magic
+extracts each cell alone; KLayout's deep extraction had used the parent's Dualgate). Since then every primitive
+is written as one flat cell.

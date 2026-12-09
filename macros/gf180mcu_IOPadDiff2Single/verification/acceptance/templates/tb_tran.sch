@@ -50,7 +50,7 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 .option warn=1
 .control
 * ---- vd step -vdstep/2 -> +vdstep/2 at 1 us and back at 5 us
@@ -70,8 +70,9 @@ meas tran vnmax max vn from=1u to=5u
 let Overshoot = vnmax - 1
 let er = abs(vn - 1)
 let ef = abs(vn)
-let tsr = 1u
-let tsf = 5u
+* a failed settling measure gives 1 s (fails), not 0
+let tsr = 1
+let tsf = 1
 meas tran tsr when er=0.01 cross=last from=1u to=5u
 meas tran tsf when ef=0.01 cross=last from=5u to=9u
 let ts_rise = tsr - 1u

@@ -1,0 +1,5 @@
+* pmos_rb_tubs: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_rb_tubs BA_g BA_d BB_d bt
+XBA BA_d BA_g bt bt pfet_06v0 W=20u L=1u nf=2
+XBB BB_d BB_d bt bt pfet_06v0 W=20u L=1u nf=2
+.ends

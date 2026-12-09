@@ -1,0 +1,246 @@
+# slot_16, phase 3 (session l2-slot): assembled, routed, checked
+
+Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
+`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), the two pads' slot parts s2d_slot
+(l2-input-pad e28c3c62) and d2s_slot (l2-output-pad 16c69ca0, option (c), 155 x 135 at (4.2, 2)), and the slot cells
+(`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against the slot_16 sheet at f1699549 (migration; g2-slot's
+XS2D and XD2S, the l2s_rbus dummies). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`. Pre-checks of d2s_slot:
+`p3d2s.py` (cell) and `p3d2s.py --plan` (everything up to routing), both PASS.
+
+| inst | cell | lower left (um) | orientation |
+| --- | --- | --- | --- |
+| XC | `s16_ctrl` | 8.4, 150.5 | R0 |
+| XR | `pad_ref_rb` | 179.2, 151.2 | R0 |
+| XD | `bias_dist_pd` | 179.2, 101.5 | R0 |
+| XOA | `oa_core_pd` | 179.2, 21 | R0 |
+| XBG | `bg_core_pd` | 252.7, 21 | MX |
+| XPD | `l2s_pd` | 128.8, 140 | R0 |
+| XDO | `l2s_do` | 1225, 120 | R0 |
+| XRB | `l2s_rbus` | 1199.6, 192 | R270 |
+| XS2D | `s2d_slot` | 4.2, 225.4 | R0 |
+| XD2S | `d2s_slot` | 4.2, 2 | R0 |
+
+## Routing
+
+Router of the blocks (`s16_core.py` glue mode, Metal1 to Metal3, 0.7 um grid) over the whole slot, A* limit raised to
+4000000 expansions (the harness pins' nets detour through the bottom corridor). A keep-out over x 380 .. 1190 above
+y 14 keeps the routing in a corridor along the bottom edge. Pad pins: Metal2 stubs x 0 .. 4.2 over the input pad's
+seven core-edge pins (`p3_pad0`, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane) and over the output
+pad's seven (`p3_pad1`, abutting d2s_slot's west pins en_hvd vfb vabp a vcn2 b vabn, slot y 136.355 .. 106.355,
+named by the sheet nets s16_an_1_*); the east harness pins (0.58 um apart) through a staggered fan-in
+(`p3_fane`). Routing metal: Metal1 153 um2, Metal2 6683 um2, Metal3 201 um2.
+
+Supplies: every supply port of a block is routed (as its own net, e.g. `vdd_5v0~XR`) to a tap beside it (Metal3 pad,
+four Via3, Metal4 pad); Metal4 drops (1 um) join the taps to Metal5 trunks along the top edge (vss_5v0 y 391 .. 399,
+vdd_5v0 y 379 .. 387 with a riser to its pin) and the bottom edge (vdd_3v3 y 9 .. 17), and vss_3v3 (XDO's source)
+by a short trunk to its pin (y 116 .. 124); Via4 columns where a drop meets its trunk. d2s_slot: vdd / vss taps
+0.55 um above its north edge (x 143.15 / 152.05, east of l2s_pd and its drop), vdd3 just east of it under the
+vdd_3v3 trunk's west end (159.85, 9.3). Different supplies' Metal4 stay
+at least 0.3 um apart (checked when drawn). The owner allows supply routing above Metal3; the blocks use Metal1 to
+Metal3 only.
+
+### The harness strips over the west edge
+
+The harness wrapper (`slot16_wrapper`, `chipalooza_frame`) draws one Metal3 strip per analog pin inside the slot's
+west edge, each one net in the chip: `s16_an[0]` x 0.24 .. 4.24, y 272.695 .. 317.015 and `s16_an[1]` x 0.24 .. 4.24,
+y 102.695 .. 147.015 (slot frame). Until 3 Dec the slot had Metal3 and Via2 there (router accesses to the input pad
+stubs, the output pad's six pins on Metal3), so in the chip all seven input pad nets were one net, and all six output
+pad nets another (found by h-harness's test build of 912d235b). Now the router treats both strips, from x 0 and
+0.02 um larger each way, as fixed Metal3 (`s16_core.FIXED_M3`): grid nodes and every pin access keep the
+Metal3 space to them, so the pad nets stay on Metal1 / Metal2 there and go up to Metal3 only east of x
+4.52. The output pad's stubs and d2s_slot's west pins are Metal2; d2s_slot keeps its own Metal3 /
+Via2 out of that zone (cell x < 0.32 above cell y 100.4; `p3d2s.py`).
+
+Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification/layout/strip_probe/`):
+
+- slot Metal3 and Via2 (flat) AND the strips grown by 0.28 um, and by 0.30 um: empty
+- chip-level probe, the strips inserted into a copy of slot_16: KLayout LVS match; the labels' metal nets
+  unchanged; the strips' nets carry no slot label; input pad: 7 labels on 7 nets; output pad: 7 labels on 7 nets
+
+### The pads' Metal1 rails
+
+Both pads carry a Metal1 rail along their core edge (cell `3LM_METAL_RAIL`, pad x -0.16 .. 75.16) that ends at slot
+x 0.025 (input pad: slot y 257.195 .. 332.515; output pad: 87.195 .. 162.515). Harness run 11's full-chip DRC found a
+slot Metal1 jumper at x 0.15 (router column x 0.35) 0.125 um from the input pad's rail (M1.2a, 0.23 um). The router
+now treats both rails as fixed Metal1 (`RAILS` in `KEEPOUT`), so slot Metal1 stays at x >= 0.255 along them; `rail_check`
+(slot Metal1 AND the rails grown by 0.23 um, and the rails' separation check against the slot Metal1):
+clean; negative test (a Metal1 box at x 0.15 added to a copy)
+fails as expected.
+
+## Checks
+
+| check | result |
+| --- | --- |
+| KLayout DRC (PDK deck, 743 rules) | 0 |
+| KLayout LVS (compare) | match |
+| ports (each reference port a layout pin) | ok (41 ports; joined pins vss_3v3,vss_5v0) |
+| negative LVS (MPDV W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| pads' Metal1 rails: slot Metal1 within 0.23 um; negative test | none; fails as expected |
+| harness strips: slot Metal3 / Via2 within 0.28 um; probe with the strips inserted | none; ok |
+| pad stubs over the pad pins (x 0 .. 0.24, whole height): input pad; output pad | outn ok, outp ok, vref ok, vbp ok, vcm ok, x ok, y ok; en_hvd ok, vfb ok, vabp ok, a ok, vcn2 ok, b ok, vabn ok |
+
+### Joined nets
+
+One net each in the layout; the LVS reference (`RN` in `p3slotroute.py`, restricted by `rn_for` to the sheet's own
+joins) names each group by its slot port:
+
+| nets | joined by | layout labels on the net |
+| --- | --- | --- |
+| vcm = s16_an_0_vcm | the sheet's 0 V source Vsv0 | s16_an_0_vcm (input pad stub) |
+| vref = s16_an_0_vref | Vsr0 | s16_an_0_vref (input pad stub) |
+| bg5 = en5, bg5_b = en5_b | s16_ctrl's 0 V sources Vbg5, Vbg5b | none (inside the slot) |
+| vss_3v3 = vss_5v0 | the substrate (XDO's source on vss_3v3 sits in the same p-substrate as every vss_5v0 tap; the harness joins the two grounds outside the slot too) | vss_3v3 **and** vss_5v0 (wrapper, Metal5) |
+
+The output pad split removed the sheet's joins en_3v3 = s16_an_1_en_3v3, en_3v3_b = s16_an_1_en_3v3_b and
+vcm = s16_an_1_vref: en_3v3 / en_3v3_b / vcm reach d2s_slot inside the slot, and the output pad's core-edge nets are
+the seven s16_an_1_* above. The net in bold carries two wrapper labels, both kept (the harness's pin names). KLayout
+names such a net "a,b", and the deck's own port check (`flag_missing_ports`) compares names one to one, so it fails
+although the compare matches. The LVS above therefore runs the deck with `check_ports=false`, and `p3slotroute.port_check`
+checks that every one of the reference's ports names a labelled net of the layout (either name of a joined net
+counts).
+
+d2s_slot's reference: l2-output-pad's own LVS source (`lvs_src/d2s_slot_sch_lvs.spice` at 16c69ca0, "Circuits match
+uniquely" there) flattened to one subcircuit (`FLAT_PARTS`): its GDS is one flat cell, and the std_inv_2 / inv_2 /
+tap_2 its hierarchy calls are layout cells in s16_ctrl too, so KLayout would keep them as subcircuits inside d2s_slot.
+
+Port names: the reference uses the wrapper's `dig_out[k]` / `dig_in[k]` where the sheet writes `dig_outk` / `dig_ink`
+(with the sheet's names the twelve identical dig_out pull-downs pair up arbitrarily).
+
+Latch-up (`lu_check.py --per-well`, whole slot):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (182.2, 43.6; 52.7 x 5.5 um) | LU.4 | 0.84 (ok) | 21.9 % (ok) |
+| n-well 2 (182.2, 52.9; 25.9 x 23.8 um) | LU.4 | 9.80 (ok) | 8.1 % (ok) |
+| n-well 3 (182.2, 105.9; 93.8 x 23.8 um) | LU.4 | 9.80 (ok) | 4.5 % (ok) |
+| n-well 6 (184.2, 209.0; 12.0 x 20.3 um) | LU.4 | 4.99 (ok) | 6.2 % (ok) |
+| n-well 7 (207.1, 225.4; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 8 (254.3, 223.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 9 (261.3, 223.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 11 (235.5, 224.4; 15.0 x 20.3 um) | LU.4 | 6.99 (ok) | 4.1 % (ok) |
+| n-well 12 (61.8, 198.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 13 (91.2, 198.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 14 (120.6, 198.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 15 (136.1, 201.4; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 11.5 % (ok) |
+| n-well 16 (20.1, 199.9; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 17 (49.5, 199.9; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 18 (78.9, 199.9; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 19 (108.3, 199.9; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 20 (136.1, 193.6; 26.1 x 4.3 um) | LU.4 | 4.14 (ok) | 10.9 % (ok) |
+| n-well 21 (12.2, 199.6; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 22 (41.6, 199.6; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 23 (71.0, 199.6; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 24 (100.4, 199.6; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 25 (32.4, 198.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 26 (97.7, 232.2; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 27 (104.6, 232.2; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 28 (92.2, 246.5; 20.8 x 20.3 um) | LU.4 | 8.93 (ok) | 4.0 % (ok) |
+| n-well 29 (52.1, 283.8; 24.8 x 20.3 um) | LU.4 | 9.53 (ok) | 3.8 % (ok) |
+| n-well 30 (57.1, 311.6; 15.7 x 5.2 um) | LU.4 | 2.10 (ok) | 27.0 % (ok) |
+| n-well 31 (38.1, 308.8; 13.7 x 13.9 um) | LU.4 | 5.32 (ok) | 8.4 % (ok) |
+| n-well 32 (92.2, 316.8; 20.8 x 20.3 um) | LU.4 | 8.93 (ok) | 4.0 % (ok) |
+| n-well 33 (9.1, 325.8; 42.3 x 22.4 um) | LU.4 | 9.64 (ok) | 3.2 % (ok) |
+| n-well 34 (97.7, 338.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 35 (104.6, 338.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 36 (9.1, 352.2; 53.5 x 4.2 um) | LU.4 | 1.24 (ok) | 21.7 % (ok) |
+| n-well 37 (99.6, 159.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 38 (129.0, 159.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 39 (158.4, 159.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 40 (10.2, 163.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 41 (20.1, 163.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 42 (30.0, 163.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 43 (40.0, 163.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 44 (10.2, 169.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 45 (20.1, 169.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 46 (30.0, 169.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 47 (40.0, 169.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 48 (148.5, 7.5; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 49 (11.1, 10.8; 32.6 x 21.2 um) | LU.4 | 9.02 (ok) | 3.5 % (ok) |
+| n-well 50 (122.2, 21.8; 34.7 x 20.3 um) | LU.4 | 9.53 (ok) | 2.9 % (< 3 %) |
+| n-well 51 (127.7, 7.5; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 52 (134.7, 7.5; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 53 (38.7, 106.5; 7.5 x 4.2 um) | LU.4 | 1.24 (ok) | 48.4 % (ok) |
+| n-well 54 (55.6, 92.4; 24.8 x 20.3 um) | LU.4 | 9.53 (ok) | 3.8 % (ok) |
+| n-well 55 (83.2, 92.9; 22.8 x 20.3 um) | LU.4 | 9.36 (ok) | 3.6 % (ok) |
+| n-well 56 (32.2, 104.6; 3.7 x 10.6 um) | LU.4 | 0.84 (ok) | 30.2 % (ok) |
+| n-well 57 (11.1, 97.4; 18.6 x 18.9 um) | LU.4 | 8.20 (ok) | 3.8 % (ok) |
+| n-well 58 (122.2, 96.0; 34.7 x 20.3 um) | LU.4 | 9.53 (ok) | 2.9 % (< 3 %) |
+| n-well 59 (54.7, 119.7; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 60 (60.2, 119.7; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 61 (141.6, 7.5; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 62 (127.7, 118.0; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 63 (134.7, 118.0; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 64 (141.6, 118.0; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 65 (148.5, 118.0; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 66 (10.2, 121.0; 11.5 x 14.9 um) | LU.4 | 4.62 (ok) | 44.8 % (ok) |
+| n-well 67 (80.7, 117.0; 14.1 x 19.1 um) | LU.4 | 6.20 (ok) | 46.2 % (ok) |
+| n-well 68 (30.4, 154.4; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 69 (40.4, 154.4; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 70 (10.2, 157.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 71 (20.1, 157.3; 3.1 x 4.6 um) | LU.4 | 0.80 (ok) | 106.5 % (ok) |
+| n-well 72 (57.9, 154.8; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 73 (87.3, 154.8; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 74 (116.7, 154.8; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 75 (146.1, 154.8; 8.9 x 8.0 um) | LU.4 | 3.01 (ok) | 32.7 % (ok) |
+| n-well 76 (50.0, 160.5; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 77 (79.4, 160.5; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 78 (108.8, 160.5; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 79 (138.2, 160.5; 4.2 x 2.6 um) | LU.4 | 2.46 (ok) | 18.8 % (ok) |
+| n-well 80 (70.2, 159.7; 3.1 x 4.2 um) | LU.4 | 2.62 (ok) | 24.2 % (ok) |
+| n-well 81 (287.6, 26.6; 65.6 x 3.6 um) | LU.4 | 1.28 (ok) | 60.1 % (ok) |
+| n-well 82 (347.0, 105.9; 4.6 x 8.1 um) | LU.4 | 6.52 (ok) | 5.6 % (ok) |
+| n-well 83 (257.6, 38.7; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 84 (355.4, 113.3; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 85 (266.3, 38.7; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 86 (275.0, 38.7; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 87 (355.4, 117.8; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 88 (347.0, 115.8; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
+| n-well 89 (362.1, 34.0; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 90 (257.6, 47.4; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 91 (279.7, 105.9; 9.8 x 17.4 um) | LU.4 | 3.88 (ok) | 8.2 % (ok) |
+| n-well 92 (347.0, 123.3; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
+| n-well 93 (293.3, 105.9; 5.2 x 23.4 um) | LU.4 | 2.01 (ok) | 14.5 % (ok) |
+| n-well 94 (266.3, 47.4; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 95 (302.4, 105.9; 40.9 x 24.4 um) | LU.4 | 9.80 (ok) | 5.8 % (ok) |
+| n-well 96 (275.0, 47.4; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 97 (326.0, 34.0; 23.3 x 22.1 um) | LU.4 | 9.80 (ok) | 3.8 % (ok) |
+| n-well 98 (353.0, 39.7; 5.2 x 16.5 um) | LU.4 | 2.01 (ok) | 16.1 % (ok) |
+| n-well 99 (211.8, 52.9; 4.6 x 5.6 um) | LU.4 | 4.52 (ok) | 4.2 % (ok) |
+| n-well 100 (211.8, 60.3; 3.1 x 3.6 um) | LU.4 | 2.52 (ok) | 9.7 % (ok) |
+| n-well 101 (211.8, 65.8; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 102 (211.8, 70.3; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 103 (257.6, 30.0; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 104 (266.3, 30.0; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 105 (355.4, 105.9; 3.1 x 5.6 um) | LU.4 | 4.52 (ok) | 4.8 % (ok) |
+| n-well 106 (275.0, 30.0; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| substrate | LU.3 | 12.78 (ok) | 10.6 % (ok) |
+
+## Free area
+
+Every shape on every layer grown by 1 um: 128979 um2 used, 396925 um2 free
+(75.5 %). Largest free rectangles (disjoint):
+
+| # | from, to (um) | size (um) | area (um2) |
+| --- | --- | --- | --- |
+| 1 | 380.5, 18.0 to 1189.5, 378.0 | 809.0 x 360.0 | 291240 |
+| 2 | 0.0, 400.0 to 1274.5, 412.5 | 1274.5 x 12.5 | 15931 |
+| 3 | 1193.0, 208.5 to 1258.0, 378.0 | 65.0 x 169.5 | 11018 |
+| 4 | 291.0, 220.5 to 351.0, 378.0 | 60.0 x 157.5 | 9450 |
+| 5 | 219.5, 246.5 to 270.5, 378.0 | 51.0 x 131.5 | 6706 |
+| 6 | 159.5, 0.0 to 1274.5, 4.0 | 1115.0 x 4.0 | 4460 |
+
+Rectangle 1 is free on every layer, Metal4 and Metal5 included (room for the art with its Metal4 shield).
+
+## Rerun
+
+The slot frame (wrapper pins) is read from tatzelbrumm/gf180_cm_slot16 @ 0033b25: set `SLOT16_GDS` to its
+`final/gds/slot_16.gds` (default `/home/user/ext/gf180_cm_slot16/final/gds/slot_16.gds`, `slot_frame.SLOT16`).
+
+    export SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds
+    python3 scripts/l2_slot/p3prims.py fetch
+    python3 scripts/l2_slot/p3d2s.py --plan <sheets> scripts/l2_slot/.cache/p3/d2s_slot.gds scripts/l2_slot/.cache/p3/d2s_slot.net
+    python3 scripts/l2_slot/p3slotroute.py <sheets: checkout of migration f1699549> route
+    python3 scripts/l2_slot/p3slotroute.py <same> supplies
+    python3 scripts/l2_slot/p3slotroute.py <same> check
+    python3 scripts/l2_slot/p3slotroute.py <same> report

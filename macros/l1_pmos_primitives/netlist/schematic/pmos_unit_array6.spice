@@ -1,5 +1,5 @@
 * pmos_unit_array6: reference netlist written by scripts/primitives/pmos_arrays.py
-.subckt pmos_unit_array6 u4_gp u4_y u4_sa u4_gn u4_x u4_sb u2_gp u2_y u2_sa u2_gn u2_x u2_sb u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa u3_gn u3_x u3_sb u3_gp u3_y u3_sa u5_gn u5_x u5_sb u5_gp u5_y u5_sa vdd vbp vss
+.subckt pmos_unit_array6 u4_gp u4_y u4_sa u4_gn u4_x u4_sb u2_gp u2_y u2_sa u2_gn u2_x u2_sb u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa u3_gn u3_x u3_sb u3_gp u3_y u3_sa u5_gn u5_x u5_sb u5_gp u5_y u5_sa vdd vbp
 XMa_u4 u4_y u4_gp u4_sa u4_sa pfet_06v0 W=20u L=1u nf=2
 XTa_u4 u4_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
 XMb_u4 u4_x u4_gn u4_sb u4_sb pfet_06v0 W=20u L=1u nf=2

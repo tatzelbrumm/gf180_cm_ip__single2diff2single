@@ -37,6 +37,22 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   the supply rails. The resistor-and-diode block stays where it is unless a layout session must move it. The pad's
   output transistors are the output stage of the output pad and the clamps of the input pad; the class-AB replicas
   are legs of that block (`scripts/pcells/README.md`, "Replica legs").
+- **Wide pads (coordinator's decision, 2026-12-01 22:20 UTC, delegated by the owner):** the pad circuits do not fit
+  the 75 um gutted pads (measured 12805 / 13910 um2 against about 8000 free). Instead of moving amplifier parts into
+  the slot, each custom pad is **widened into the pad-frame filler run beside it** (study:
+  `docs/migration/padframe-fillers/REPORT.md` on `claude/padframe-fillers`): the bond pad stays in place, the supply
+  rails continue through the added width, no other pad moves. The amplifiers stay **whole in the pads**, the core-side
+  pin lists stay as they are, and nothing of the pads moves into the slot (the `d2s_frontend` / `s2d_core` split of
+  the integration sessions is dropped). The number of absorbed filler cells is a **parameter per pad**, and only as
+  many as needed are taken (owner). **The widening is symmetric** around the pad (the same number of fillers on both
+  sides, the bond pad stays centred) and **some fillers stay between neighbouring pads** (owner, 22:25). The harness change lives on a branch of the owner's fork and needs the
+  harness maintainer's acceptance; until he accepts it, the 75 um gutted pads remain the fallback (protected pad
+  without amplifier, `COORDINATOR_TASK.md` section 4).
+  **Metal3 crossings in wide pads (coordinator, 22:58):** signals between the two extension strips may cross the
+  pad on Metal3 **inside the gaps between the rail bands**, at DRC spacing from the bands, never touching a band and
+  never reaching the cell's outer edges (abutment). Prefer low-impedance nets (bias, enables, supplies of the
+  circuit); a high-impedance signal node crosses only if the integration session states its added capacitance to
+  the rails and the schematic session checks it.
 - **Slot layout under the art (owner, 2026-12-01):** every slot circuit that can go under the art goes there: the
   current references (Oguey-Aebischer, bandgap), the current distribution, the replica bias (`vcm`, `vref`), and the
   control logic and switches where they fit. Those circuits use **no Metal4 and no Metal5, and if possible no
@@ -102,10 +118,30 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   silicide-blocked transistors or diodes, where the KLayout comparison is known to fail; the harness flow). The
   commands are in `docs/migration/g1-klayout-flow/FLOW.md` once the session `g1-klayout-flow` has pushed it; until
   then use the recipes of the template's Makefile (next point).
+- **Dualgate in every subcell (found by `l1-pmos-arrays`, 2026-12-01):** Magic extracts each cell on its own, so a
+  subcell that holds 6 V devices but not its own `Dualgate` shape is extracted as `pfet_03v3` / `nfet_03v3`, while
+  KLayout (flat) still matches. Give every cell with 6 V devices its own `Dualgate` over them, or write primitives
+  flat, and run the Magic/netgen check on hierarchical layouts.
 - **Conventions:** macros follow the GF180 project template
   `https://github.com/Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` (clone anonymously, read only): folder
   layout per macro (`schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`, `final`), file names, and
   the Makefile targets `klayout-drc`, `klayout-lvs`, `klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex`.
+
+- **Level shifters (owner, 2 Dec 12:30 UTC):** the digital glue logic does not use IHP-style emergency level
+  shifters (`ls_up_fs`). It uses the infrastructure's level shifters (Tim's `level_shift_5v`, the PDK's
+  `gf180mcu_ocd_io` `lvlshift_up`), characterized in `macros/glue/`. The coordinator's exception of 1 Dec for
+  `ls_up_fs` is withdrawn.
+
+- **Change of course (owner, 2 Dec 15:30 UTC): standard pad geometry, no harness changes.** The wide pads
+  (absorb=4,4, 155 um) and every change to Tim's harness (`parse_config.py`, extraction scripts) are abandoned;
+  the state is saved on branch `claude/archive-wide-pads-20261202` (and the session branches). The pads keep
+  the standard 75 x 350 um geometry: the gutted pads `gf180_cm_io__asig_in` / `_out` (protection structures
+  removed). Put into each pad what fits; move the rest into the slot. No new branches or changes on the
+  harness fork.
+
+- **Drawn schematics are the source (owner, 2 Dec 19:30 UTC).** The drawn xschem sheets of the slot and the pads
+  (merged on migration) may be hand-edited by the owner; no session reruns a sheet generator over them. For the
+  slot the schematic is master: the layout follows it.
 
 ## 3. Working rules
 

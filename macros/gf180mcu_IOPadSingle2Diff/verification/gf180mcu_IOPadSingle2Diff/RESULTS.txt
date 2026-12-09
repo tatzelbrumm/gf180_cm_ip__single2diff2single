@@ -1,0 +1,29 @@
+gf180mcu_IOPadSingle2Diff, PAD PART of the split (75 x 350 um, cdm_right pad + rtie_pair + pmos_unit_array4_g53 +
+deg_r4_ab), built by scripts/layout/build_pad75.py; session l2-input-pad, 2026-12-03.
+Pad: g1-pad-devices' gf180_cm_io__asig_in_cdmr (31a2a1c5; orphan 36/10 boxes removed in 36276de7), used as delivered. Array: l1-pmos-arrays' pmos_unit_array4_g53 af5c76d1 (two contact rows on the tail-well rings), 37.42 x 125.78 at (2.0, 215.5). Details: docs/migration/l2-input-pad/PAD_PART.md.
+(The 155 um wide-pad results that were here: branch claude/archive-wide-pads-20261202, 3b7568e3.)
+
+scripts/layout/run_checks.sh layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice verification/gf180mcu_IOPadSingle2Diff
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 3 {'DCF.1a': 2, 'PL.8': 1}
+magic+netgen: LVS gf180mcu_IOPadSingle2Diff vs gf180mcu_IOPadSingle2Diff: MATCH (magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out)
+
+scripts/layout/lvs_equiv.py --rev origin/claude/g2-input-pad --ref netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice --out verification/gf180mcu_IOPadSingle2Diff/lvs_equiv_pad75
+EQUIV: MATCH (LVS reference = g2-input-pad's pad-part sheet netlist at 98cbd21c; lvs_equiv_pad75/report.txt)
+negative test (F1 / F2 gates swapped, lvs_equiv_pad75/negative/): EQUIV: MISMATCH
+
+scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz gf180_cm_io__asig_in_cdmr layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana
+CONTACT CHECK: PASS (contacts.txt)
+
+scripts/layout/check_pdk_cells.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz
+PDK CELLS: SAME (16 common cells; pdk_cells.txt)
+
+pad_edge_check.py --pins (harness fork, branch wide-custom-pads-cm ba94c12): EDGE_SUMMARY ok (pad_edge_check.txt)
+core-edge pins: outn 20.0, outp 25.0, vref 30.0, vbp 36.97, vcm 39.8, x 45.0, y 50.0
+
+lu_check.py --per-well (scripts/l2_slot/lu_check.py, 1e76e21b): amplifier wells LU.4 <= 9.53 um; LU.7 15.5 % (tubs),
+6.0 % (the two tail wells; 2.9 % with the one-row array); substrate LU.3 0.84 um; the pad's clamps (Latchup_MK) reported
+separately under IO.1-IO.4 (lu_check_per_well.md)
+
+scripts/layout/pex_magic.sh ... verification/gf180mcu_IOPadSingle2Diff/pex "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"
+301 capacitors, no floating node; wiring C per net: pex/net_caps.md (scripts/sim_l2/net_caps.py)

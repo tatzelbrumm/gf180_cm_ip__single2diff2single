@@ -1,0 +1,179 @@
+{
+ "nets": {
+  "cb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "cbv": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vss": {
+   "terminals": 7,
+   "ok": true
+  },
+  "vdd": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vpg_bg": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vpc_bg": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bg5_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ea": {
+   "terminals": 3,
+   "ok": true
+  },
+  "g": {
+   "terminals": 3,
+   "ok": true
+  },
+  "ivcm": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ca": {
+   "terminals": 2,
+   "ok": true
+  },
+  "cb0": {
+   "terminals": 2,
+   "ok": true
+  },
+  "cb1": {
+   "terminals": 2,
+   "ok": true
+  },
+  "cb2": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d0": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d1": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d2": {
+   "terminals": 1,
+   "ok": true
+  },
+  "e2": {
+   "terminals": 2,
+   "ok": true
+  },
+  "eb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ks_bg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vpcl": {
+   "terminals": 1,
+   "ok": true
+  },
+  "ms1m": {
+   "terminals": 1,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "cb",
+  "cbv",
+  "vss",
+  "vdd",
+  "vpg_bg",
+  "vpc_bg",
+  "bg5_b",
+  "ea",
+  "g",
+  "ivcm",
+  "ca",
+  "cb0",
+  "cb1",
+  "cb2",
+  "d0",
+  "d1",
+  "d2",
+  "e2",
+  "eb",
+  "ks_bg",
+  "vpcl",
+  "ms1m"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "vss": 138.25,
+  "vdd": 144.55,
+  "vpg_bg": 81.55,
+  "vpc_bg": 80.15,
+  "bg5_b": 157.85,
+  "ivcm": 89.25,
+  "d0": 78.75,
+  "d1": 86.45,
+  "d2": 84.35,
+  "vpcl": 78.05
+ },
+ "time_s": 3.3,
+ "instances": {
+  "J": {
+   "cell": "pmos_bg_mirror",
+   "x": 1.0,
+   "y": 23.0
+  },
+  "H": {
+   "cell": "pmos_bg_leg_cascodes",
+   "x": 77.0,
+   "y": 23.6
+  },
+  "I": {
+   "cell": "pmos_bg_cascodes",
+   "x": 77.0,
+   "y": 39.0
+  },
+  "L": {
+   "cell": "pnp8",
+   "x": 97.0,
+   "y": 21.5
+  },
+  "O": {
+   "cell": "bg_nsmall_slot",
+   "x": 130.0,
+   "y": 32.0
+  },
+  "K": {
+   "cell": "l2s_su_bg",
+   "x": 145.0,
+   "y": 44.0
+  },
+  "RB": {
+   "cell": "bg_res",
+   "x": 1.0,
+   "y": 1.0
+  },
+  "RV": {
+   "cell": "l2s_rvcm",
+   "x": 116.0,
+   "y": 1.0
+  },
+  "N": {
+   "cell": "bg_npair_slot",
+   "x": 165.0,
+   "y": 1.0
+  }
+ }
+}

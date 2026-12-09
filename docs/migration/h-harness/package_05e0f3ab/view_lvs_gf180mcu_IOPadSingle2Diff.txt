@@ -1,0 +1,1 @@
+VIEW_LVS PASS gf180mcu_IOPadSingle2Diff: Number of devices: 26 |Number of devices: 26 ; Circuits match uniquely; no property errors

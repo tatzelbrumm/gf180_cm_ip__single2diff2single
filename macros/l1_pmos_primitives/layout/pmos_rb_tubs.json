@@ -1,0 +1,73 @@
+{
+ "cell": "pmos_rb_tubs",
+ "kind": "pair_tub",
+ "order": "A B B A",
+ "bbox": [
+  0.0,
+  0.0,
+  9.98,
+  14.74
+ ],
+ "size": [
+  9.98,
+  14.74
+ ],
+ "pins": [
+  {
+   "name": "BA_d",
+   "layer": "m2",
+   "x": 1.95,
+   "y": 14.4,
+   "edge": "N"
+  },
+  {
+   "name": "BA_g",
+   "layer": "m2",
+   "x": 4.99,
+   "y": 14.4,
+   "edge": "N"
+  },
+  {
+   "name": "BB_d",
+   "layer": "m2",
+   "x": 4.99,
+   "y": 0.34,
+   "edge": "S"
+  },
+  {
+   "name": "bt",
+   "layer": "m1",
+   "x": 4.99,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "BA",
+   "BA_d",
+   "BA_g",
+   "bt",
+   "bt",
+   20.0,
+   1.0,
+   2
+  ],
+  [
+   "BB",
+   "BB_d",
+   "BB_d",
+   "bt",
+   "bt",
+   20.0,
+   1.0,
+   2
+  ]
+ ],
+ "detail": [
+  0.85,
+  0.14,
+  9.13,
+  14.6
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

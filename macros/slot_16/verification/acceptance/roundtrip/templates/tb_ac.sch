@@ -24,19 +24,26 @@ VDVDD dvdd 0 dc CACE\{vdd\} ac 0
 VVDD vdd3 0 dc CACE\{vddio=3.3\}
 Vslot vslot 0 dc CACE\{vdd\}
 * ---- one iref leg per pad, same corner as the pads (iref_sel 0 ideal, 1 slot reference / placeholder)
-Xiri iref_in vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=CACE\{iref_on=1\}
-Xiro iref_out vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=CACE\{iref_on=1\}
+* slot_bias = 1: the DUT makes vcm, vref and the iref legs itself (design model with the slot); the testbench
+* sources are then disconnected (1 GOhm) and the checks read the node voltages
+.param sb=CACE\{slot_bias=0\}
+Xiri iref_in vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=\{CACE\{iref_on=1\}*(1 - sb)\}
+Xiro iref_out vslot 0 acc_iref sel=CACE\{iref_sel=0\} i0=CACE\{i_ref=5e-6\} on=\{CACE\{iref_on=1\}*(1 - sb)\}
 Ven en 0 dc CACE\{ven=3.3\}
 Venb enb 0 dc CACE\{venb=0\}
 * ---- slot bias (ideal here; the replica bias has its own deck): vcm of both pads, vref of the input pad
-Vcm vcm 0 dc CACE\{v_cm=1.25\}
-Vref vref 0 dc CACE\{v_ref=0.5\}
+Vcm vcm0 0 dc CACE\{v_cm=1.25\}
+Rvcm vcm0 vcm \{sb > 0.5 ? 1e9 : 1e-3\}
+Vref vref0 0 dc CACE\{v_ref=0.5\}
+Rvref vref0 vref \{sb > 0.5 ? 1e9 : 1e-3\}
 * ---- the source at the input pad: vin0 (+ a step of vstep at 1 us), through rsrc
 Vpin src 0 dc CACE\{vin0=0.5\} ac 0 pulse(CACE[CACE\{vin0=0.5\} - CACE\{vstep=0\}/2] CACE[CACE\{vin0=0.5\} + CACE\{vstep=0\}/2] 1u 1n 1n 4u 10u)
 Rsrc src pad_in CACE\{rsrc=50\}
 * ---- load at the output pad (dc: unloaded as IHP tier 1; ac / tran: 1 kOhm and 100 pF as the output pad deck)
 RL pad_out vterm CACE\{rload=1e9\}
-Vterm vterm 0 dc CACE\{v_cm=1.25\}
+* the load returns to the actual vcm (Vterm adds an offset, 0 by default)
+Vterm vterm vterm0 dc 0
+Evterm vterm0 0 vcm 0 1
 CL pad_out 0 CACE\{cload=1e-12\}
 XDUT dvdd 0 vdd3 0 pad_in pad_out vcm vref iref_in iref_out en enb roundtrip_s2d_d2s
 "}
@@ -44,16 +51,17 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
 save v(pad_out)
 alter @Vpin[acmag] = 1
 ac dec 50 10 1G
 let A = mag(v(pad_out))
 meas ac a1k find A at=1k
 let adn = 20*log10(A/a1k)
-let f3dB = 1e12
+let f3dB = 0
 meas ac f3dB when adn=-3 fall=1
 meas ac Peak_dB max adn
 let Acl_dB = 20*log10(a1k)

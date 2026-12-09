@@ -1,0 +1,45 @@
+idx,class,device,model,size,vox_V,vds_or_vr_V,id_A,jd_mA_per_um
+0 core xdut.xrp2 pfet_06v0 w=6.5u l=1u nf=1 m=1 0.0947892 0.0947892 1.09099E-15 1.67845E-13
+1 core xdut.xsabp pfet_06v0 w=1u l=0.7u nf=1 m=1 0.102678 0.0960792 2.47493E-16 2.47493E-13
+2 core xdut.xrn2 nfet_06v0 w=3.25u l=1u nf=1 m=1 0.00197937 0.00197652 6.67887E-16 2.05504E-13
+3 core xdut.xsabn nfet_06v0 w=1u l=0.7u nf=1 m=1 0.166627 0.00197937 1.13519E-17 1.13519E-14
+4 core xdut.xpip pfet_06v0 w=2u l=0.7u nf=1 m=1 0.165927 0.0666692 1.26833E-17 6.34166E-15
+5 core xdut.xpin nfet_06v0 w=1u l=0.7u nf=1 m=1 0.165927 0.166627 4.42193E-12 4.42193E-09
+6 core xdut.xps pfet_06v0 w=40u l=0.7u nf=5 m=1 0.469905 0.632016 5.25786E-13 2.62893E-12
+7 core xdut.xpdh1 nfet_06v0 w=0.5u l=30u nf=1 m=1 0.000700926 0.000500352 5.37719E-18 1.07544E-14
+8 core xdut.xpdh2 nfet_06v0 w=0.5u l=30u nf=1 m=1 0.000700926 0.000200574 2.12115E-18 4.24231E-15
+9 core xdut.xsa pfet_06v0 w=2u l=0.7u nf=1 m=1 0.634411 0.536574 5.10229E-17 2.55115E-14
+10 core xdut.xabp pfet_06v0 w=8u l=1u nf=1 m=1 0.627401 0.280237 5.42192E-16 6.7774E-14
+11 core xdut.xnca nfet_06v0 w=8u l=1u nf=1 m=1 0.62988 0.504229 2.11906E-05 0.00264882
+12 core xdut.xabn nfet_06v0 w=4u l=1u nf=1 m=1 0.60309 0.247353 1.0321E-05 0.00258026
+13 core xdut.xsb nfet_06v0 w=2u l=0.7u nf=1 m=1 0.350386 0.496374 8.1712E-08 4.0856E-05
+14 esd xdut.xpad.xmn0 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 0.726781 1.36005 0.202465 5.47203
+15 esd xdut.xpad.xmn1 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 0.726781 1.36005 0.202465 5.47203
+16 esd xdut.xpad.xmnrep1_0 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 2.84899E-06 2.84899E-06 1.47735E-09 3.99285E-08
+17 esd xdut.xpad.xmnrep1_1 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 2.84899E-06 2.84899E-06 1.47735E-09 3.99285E-08
+18 esd xdut.xpad.xmn4 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 0.726781 1.36005 0.202465 5.47203
+19 esd xdut.xpad.xmn5 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 0.726781 1.36005 0.202465 5.47203
+20 esd xdut.xpad.xmn6 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 0.726781 1.36005 0.202465 5.47203
+21 esd xdut.xpad.xmn7 nfet_06v0_dss w=37u l=0.8u nf=1 m=1 0.726781 1.36005 0.202465 5.47203
+22 esd xdut.xpad.xmp0 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+23 esd xdut.xpad.xmp1 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+24 esd xdut.xpad.xmp2 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+25 esd xdut.xpad.xmp3 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+26 esd xdut.xpad.xmprep2_0 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.00129004 0.00129004 2.44146E-06 4.06911E-05
+27 esd xdut.xpad.xmprep2_1 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.00129004 0.00129004 2.44146E-06 4.06911E-05
+28 esd xdut.xpad.xmp6 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+29 esd xdut.xpad.xmp7 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+30 esd xdut.xpad.xmp8 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+31 esd xdut.xpad.xmp9 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+32 esd xdut.xpad.xmp10 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+33 esd xdut.xpad.xmp11 pfet_06v0_dss w=60u l=0.7u nf=1 m=1 0.831149 1.25684 0.00199625 0.0332708
+34 dio xdut.xpad.dn1 diode_nd2ps_06v0 area=20u * 1u  pj=2*20u + 2*1u  m=1 ,-2.85445E-06 0.00209125 0.104562
+35 dio xdut.xpad.dp1 diode_pd2nw_06v0 area=20u * 1u  pj=2*20u + 2*1u  m=1 ,0.787889 8.7283E-05 0.00436415
+36 dio xdut.xpad.dn2 diode_nd2ps_06v0 area=20u * 1u  pj=2*20u + 2*1u  m=1 ,-2.85445E-06 0.00209125 0.104562
+37 dio xdut.xpad.dp2 diode_pd2nw_06v0 area=20u * 1u  pj=2*20u + 2*1u  m=1 ,0.787889 8.7283E-05 0.00436415
+38 cap xdut.xcmb cap_nmos_06v0_b c_width=20u c_length=20u 0.468397 ,
+39 dio xdut.xspb.d0 diode_pd2nw_06v0 area=1u * 2u  pj=2*1u + 2*2u  m=1 ,0.783814 4.56179E-06 0.0022809
+40 dio xdut.xspb.d1 diode_nd2ps_06v0 area=1u * 2u  pj=2*1u + 2*2u  m=1 ,-3.18929E-06 0.000226557 0.113278
+41 cap xdut.xcma cap_nmos_06v0_b c_width=20u c_length=20u 0.388136 ,
+42 dio xdut.xspa.d0 diode_pd2nw_06v0 area=1u * 2u  pj=2*1u + 2*2u  m=1 ,0.781882 4.37624E-06 0.00218812
+43 dio xdut.xspa.d1 diode_nd2ps_06v0 area=1u * 2u  pj=2*1u + 2*2u  m=1 ,-5.51496E-05 0.000223248 0.111624

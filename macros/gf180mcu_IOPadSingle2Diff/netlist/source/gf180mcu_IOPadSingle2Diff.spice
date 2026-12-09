@@ -1,0 +1,19 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180mcu_IOPadSingle2Diff: PAD PART of the split input pad (owner 2026-12-03, option B: input pair in the 75 um pad;
+* l2-input-pad docs/migration/l2-input-pad/SPLIT_PROPOSAL.md). The cell the pad frame places: the gutted pad with its
+* clamp tie-offs (Xp) and the four signal units of the DDA (A1 A2 on ana / vref, F1 F2 on vcm / outp and outn / vcm),
+* taken out of s2d_mpdda. Everything else is in s2d_slot (s2d_slot.spice); s2d_sys (s2d_sys.spice) joins both with
+* today's 12 deck pins. Before the split this file held the whole amplifier: unsplit/gf180mcu_IOPadSingle2Diff.spice
+* (reverting = that file back here and s2d_slot's devices back into the pad sheet).
+* Pad pins DVDD DVSS VDD VSS pad; core-edge pins (to the slot) outn outp vref vbp vcm x y.
+* Rsub (VSS to DVSS through the p-substrate, 1 Ohm, lvs_ignore) stays here: the pad part is the only part with both.
+* Includes: s2d_units.spice s2d_pad_in.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
+Xp DVDD DVSS VDD VSS pad ana s2d_pad_in
+XA1 x y ana vref DVDD DVSS vbp unit_r2
+XA2 x y ana vref DVDD DVSS vbp unit_r2
+XF1 x y vcm outp DVDD DVSS vbp unit_r2
+XF2 x y outn vcm DVDD DVSS vbp unit_r2
+Rsub DVSS VSS 1
+.ends gf180mcu_IOPadSingle2Diff

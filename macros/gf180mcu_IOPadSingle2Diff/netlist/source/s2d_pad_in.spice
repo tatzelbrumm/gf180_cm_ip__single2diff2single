@@ -1,0 +1,17 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* s2d_pad_in: the gutted input pad gf180_cm_io__asig_in (session g1-pad-devices,
+* macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice) with its clamp gates tied off, as in the IHP input pad (s2d_pad_esd: rppd gate ties RP / RN):
+*   - the 8 NMOS gate stubs ng0..ng7 joined (Metal2) to ng, through RN to DVSS;
+*   - the 8 PMOS gate stubs pg0..pg7 joined to pg, through RP to DVDD;
+*   RN, RP: ppolyf_u_1k_6p0 1u x 5u (about 5.3 kOhm), body on VSS (l2-input-pad BACKANNOTATION.md item 1: the
+*   substrate of the pad's free zone, tied to VSS by the pad's tap ring). The output transistors are off in operation and act as clamps
+*   (gate-coupled through the resistors during a fast edge).
+* The amplifier's input is the protected node ana (behind the pad's four ppolyf_u resistors, about 110 Ohm, and the
+* diodes to both rails), not the pad.
+* Ports: DVDD DVSS VDD VSS PAD ana.
+.subckt s2d_pad_in DVDD DVSS VDD VSS PAD ana
+Xpad PAD ana ng ng ng ng ng ng ng ng pg pg pg pg pg pg pg pg DVDD DVSS VDD VSS gf180_cm_io__asig_in
+XRN ng DVSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u
+XRP pg DVDD VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u
+.ends s2d_pad_in

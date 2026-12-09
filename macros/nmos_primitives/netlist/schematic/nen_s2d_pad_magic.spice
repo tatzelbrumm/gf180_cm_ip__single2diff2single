@@ -1,0 +1,6 @@
+* reference netlist of nen_s2d_pad for Magic + netgen LVS (gf180prim)
+.subckt nen_s2d_pad vss en_b en_3v3 kpm
+XM0 en_3v3 en_b kpm vss nfet_06v0 L=25u W=1u nf=1 m=1
+XM1 en_b en_3v3 vss vss nfet_06v0 L=1u W=2u nf=1 m=1
+XM2 kpm en_b vss vss nfet_06v0 L=25u W=1u nf=1 m=1
+.ends

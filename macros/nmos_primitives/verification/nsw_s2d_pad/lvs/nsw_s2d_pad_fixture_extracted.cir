@@ -1,0 +1,9 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:25
+
+.SUBCKT nsw_s2d_pad_fixture en_3v3 en_3v3_b iref ni vbnc vcm voutn voutp vss
+M$1 vbnc vbnc vss vss nfet_06v0 L=15U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$2 ni en_3v3 iref vss nfet_06v0 L=1U W=2U AS=0.96P AD=0.96P PS=4.96U PD=4.96U
+M$3 vcm en_3v3_b voutp vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.3P PS=2.96U PD=1.6U
+M$4 voutn en_3v3_b vcm vss nfet_06v0 L=1U W=1U AS=0.3P AD=0.48P PS=1.6U PD=2.96U
+M$5 vss en_3v3_b ni vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+.ENDS nsw_s2d_pad_fixture

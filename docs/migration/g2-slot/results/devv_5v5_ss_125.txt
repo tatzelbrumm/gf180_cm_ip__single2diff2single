@@ -1,3 +1,4 @@
+# SUPERSEDED 2026-12-03 by slot_modes_split/devv_5v5_ss_125_split.txt (fixed devv.py, 555 devices). This file checked only 96 / 103 devices: the glue cells (level shifters, hv_inv_1, switches) and the standard cells were not read (slot_modes_split/devv_README.txt).
 ## default, ring 5.5 V, ss, 125 C: 103 devices (0 without node data)
   5.500 V  xs.xr.xc.xcy  nfet_06v0  vgs=1.14 vgd=3.66 vds=4.80 vbs=0.70 vbd=5.50
   5.500 V  xs.xr.xr.xf  nfet_06v0  vgs=1.02 vgd=3.66 vds=4.68 vbs=0.82 vbd=5.50

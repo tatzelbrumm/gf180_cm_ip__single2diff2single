@@ -1,0 +1,4 @@
+* d2s_edc: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_edc x vss
+X0 vss x vss vss nfet_06v0 L=10u W=10u nf=1
+.ends d2s_edc

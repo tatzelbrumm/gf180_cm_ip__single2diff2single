@@ -1,0 +1,5 @@
+* d2s_npdh30: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_npdh30 en_hvd pdh vss
+X0 en_hvd en_hvd pdh vss nfet_06v0 L=30u W=0.5u nf=1
+X1 pdh en_hvd vss vss nfet_06v0 L=30u W=0.5u nf=1
+.ends d2s_npdh30

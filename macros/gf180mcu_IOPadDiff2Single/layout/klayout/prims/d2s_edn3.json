@@ -1,0 +1,224 @@
+{
+ "name": "d2s_edn3",
+ "pins": [
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 3.43,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.36,
+   "y": 3.43,
+   "width": 0.5
+  },
+  {
+   "net": "en_bd",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.53,
+   "width": 0.5
+  },
+  {
+   "net": "en_bd",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.36,
+   "y": 2.53,
+   "width": 0.5
+  },
+  {
+   "net": "en_hvd",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "en_hvd",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.36,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.88,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.36,
+   "y": 5.88,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 6.78,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.36,
+   "y": 6.78,
+   "width": 0.5
+  },
+  {
+   "net": "en_bd",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 7.68,
+   "width": 0.5
+  },
+  {
+   "net": "en_bd",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.36,
+   "y": 7.68,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 4.75,
+   "y": 0.59,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 4.75,
+   "y": 8.72,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.59,
+   "y": 4.655,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 8.91,
+   "y": 4.655,
+   "width": 0.38
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "x",
+   "b": "vss",
+   "x": 2.21,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "x",
+   "a": "vss",
+   "b": "en_bd",
+   "x": 3.51,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_bd",
+   "a": "vss",
+   "b": "en_hvd",
+   "x": 5.53,
+   "w": 1.0,
+   "l": 0.7
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    4.3,
+    5.3
+   ],
+   "sd_buses": {
+    "x": 3.43,
+    "en_bd": 2.53,
+    "en_hvd": 1.63
+   },
+   "gate_buses": {
+    "en_b": 5.88,
+    "x": 6.78,
+    "en_bd": 7.68
+   },
+   "length": 4.98,
+   "comp_x": [
+    1.38,
+    6.36
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  9.5,
+  9.31
+ ],
+ "width": 9.5,
+ "height": 9.31,
+ "area": 88.44,
+ "straps": [
+  "x",
+  "en_bd"
+ ],
+ "w": 1.0,
+ "l": 0.7,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "tap_strips": [],
+ "merged_channels": {}
+}

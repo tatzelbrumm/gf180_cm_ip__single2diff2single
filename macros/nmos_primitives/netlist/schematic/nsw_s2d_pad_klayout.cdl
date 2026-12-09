@@ -1,0 +1,8 @@
+* reference netlist of nsw_s2d_pad for KLayout LVS (gf180prim)
+.SUBCKT nsw_s2d_pad iref ni vss voutp vcm voutn vbnc en_3v3 en_3v3_b
+M0 iref en_3v3 ni vss nfet_06v0 W=2u L=1u
+M1 ni en_3v3_b vss vss nfet_06v0 W=1u L=1u
+M2 vbnc vbnc vss vss nfet_06v0 W=1u L=15u
+M3 vcm en_3v3_b voutn vss nfet_06v0 W=1u L=1u
+M4 vcm en_3v3_b voutp vss nfet_06v0 W=1u L=1u
+.ENDS nsw_s2d_pad

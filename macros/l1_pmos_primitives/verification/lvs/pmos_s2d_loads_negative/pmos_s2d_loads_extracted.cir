@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:19
+* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:40
 
 .SUBCKT pmos_s2d_loads dd ln lp vcmfb vdd
 M$1 vdd vdd vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U

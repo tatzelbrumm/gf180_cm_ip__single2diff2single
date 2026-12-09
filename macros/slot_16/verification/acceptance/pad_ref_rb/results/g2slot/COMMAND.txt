@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot
+started 2026-12-03T02:27:25+00:00, CACE exit code 0

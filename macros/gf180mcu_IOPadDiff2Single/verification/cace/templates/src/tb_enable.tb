@@ -1,0 +1,30 @@
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4
+.option warn=1
+.control
+* ---- en_3v3 0 -> vddio at 1 us (ven0 = 0, venb0 = vddio in the deck)
+save v(pad) v(vref) i(VDVDD)
+tran 5n CACE{tstop=20u}
+let e = v(pad) - v(vref)
+meas tran e_end find e at=CACE{tstop=20u}
+meas tran Glitch_max max e from=1u to=CACE{tstop=20u}
+meas tran Glitch_min min e from=1u to=CACE{tstop=20u}
+let ee = abs(e - e_end)
+* t_on = 0 only when the output never left the 1 mV band after the edge; a failed measure gives t_on = 1 s
+let t1 = 1
+let eemax = 1
+meas tran eemax max ee from=1u to=CACE{tstop=20u}
+meas tran t1 when ee=1m cross=last from=1u to=CACE{tstop=20u}
+if t1 > 0.5
+  if eemax < 1m
+    let t1 = 1u
+  end
+end
+let t_on = t1 - 1u
+let iio = -i(VDVDD)
+meas tran Iio_end find iio at=CACE{tstop=20u}
+echo $&t_on $&Glitch_max $&Glitch_min $&Iio_end > CACE{filename}_CACE{N}.data
+.endc

@@ -181,6 +181,10 @@ default_conditions:
     description: Local mismatch on
     display: Mismatch
     typical: 0
+  slot_bias:
+    description: '1: the DUT makes vcm, vref, iref (design model with the slot); 0: ideal sources'
+    display: Slot bias
+    typical: 0
   ven:
     description: en_3v3 level
     display: en

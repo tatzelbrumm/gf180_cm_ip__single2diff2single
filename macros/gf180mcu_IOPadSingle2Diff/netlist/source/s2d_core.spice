@@ -1,0 +1,14 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* NOT USED (coordinator 2026-12-01, "Wide pads" in COMMON_RULES): the whole amplifier stays in the widened pad; the
+* slot partition below was dropped. Kept only as a ready test fixture of the amplifier without the pad block.
+* s2d_core: the input pad without its pad block (Xp), for the partition l2-input-pad works with (owner's decision
+* pending): the amplifier, its bias tree and the enable in the slot, the pad's CDM block and gate ties in the pad,
+* connected by the new pad pin ana. Same instances and nets as gf180mcu_IOPadSingle2Diff.spice; that top cell is
+* unchanged and stays the reference. Ports: DVDD DVSS ana outp outn vcm vref iref en_3v3.
+* Includes: s2d_units.spice s2d_mpdda.spice s2d_pd.spice
+.subckt s2d_core DVDD DVSS ana outp outn vcm vref iref en_3v3
+Xe DVDD DVSS en_3v3 en_b s2d_en
+Xt DVDD DVSS iref vbp vbn vbpc vbnc en_3v3 en_b s2d_bias_tree
+Xa DVDD DVSS ana vref vcm outp outn outp outn vbp vbn vbpc vbnc en_3v3 en_b s2d_mpdda_pd
+.ends s2d_core

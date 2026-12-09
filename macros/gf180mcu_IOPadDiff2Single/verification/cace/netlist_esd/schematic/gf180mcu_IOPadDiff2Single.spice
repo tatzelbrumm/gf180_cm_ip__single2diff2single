@@ -1,0 +1,105 @@
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sch
+.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn
+*.PININFO DVDD:B VDD:B en_hvd:I vfb:B vabp:I a:I vcn2:I b:I vabn:I VSS:B DVSS:B pad:B
+XRP2 vabp vabp dabp dabp pfet_06v0 L=1u W=6.5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XSABP vabp en_hvd DVDD DVDD pfet_06v0 L=0.7u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XRN2 vabn vabn dabn DVSS nfet_06v0 L=1u W=3.25u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XSABN vabn en_bdp DVSS DVSS nfet_06v0 L=0.7u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 L=0.7u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 L=0.7u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPS a en_bdp ag DVDD pfet_06v0 L=0.7u W=40u nf=5 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 L=30u W=0.5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 L=30u W=0.5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XSA ag en_hvd DVDD DVDD pfet_06v0 L=0.7u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XABP b vabp ag ag pfet_06v0 L=1u W=8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XNCA ag vcn2 nda DVSS nfet_06v0 L=1u W=8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XABN nda vabn b DVSS nfet_06v0 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XSB b en_bdp DVSS DVSS nfet_06v0 L=0.7u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+Xpad pad vfb b b dabn b b b b ag ag ag dabp ag ag ag ag DVDD DVSS VDD VSS gf180_cm_io__asig_out
+XCMB pb b cap_nmos_06v0_b c_width=20u c_length=20u
+XSPB pb DVDD DVSS pad d2s_sp2k
+XCMA ag pa cap_nmos_06v0_b c_width=20u c_length=20u
+XSPA pa DVDD DVSS pad d2s_sp2k
+.ends
+
+* expanding   symbol:  gf180_cm_io__asig_out.sym # of pins=21
+** sym_path: /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_out.sym
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_out.sch
+.subckt gf180_cm_io__asig_out PAD ana ng0 ng1 nrep ng4 ng5 ng6 ng7 pg0 pg1 pg2 prep pg4 pg5 pg6 pg7 DVDD DVSS VDD VSS
+*.PININFO PAD:B ana:B ng0:B ng1:B nrep:B ng4:B ng5:B ng6:B ng7:B pg0:B pg1:B pg2:B prep:B pg4:B pg5:B pg6:B pg7:B DVDD:B DVSS:B
+*+ VDD:B VSS:B
+XMN0 PAD ng0 DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=29.23p pd=45.22u ps=75.58u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMN1 PAD ng1 DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMNREP1_0 nrep nrep DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMNREP1_1 nrep nrep DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMN4 PAD ng4 DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMN5 PAD ng5 DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMN6 PAD ng6 DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMN7 PAD ng7 DVSS DVSS nfet_06v0_dss L=0.8u W=37u nf=1 ad=152.07p as=29.23p pd=45.22u ps=75.58u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=3.78u s_sab=0.28u m=1 par=1
+XMP0 PAD pg0 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=47.4p pd=66.22u ps=121.58u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP1 PAD pg0 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP2 PAD pg1 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP3 PAD pg2 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMPREP2_0 prep prep DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMPREP2_1 prep prep DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP6 PAD pg4 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP7 PAD pg4 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP8 PAD pg5 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP9 PAD pg6 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP10 PAD pg7 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=36.6p pd=66.22u ps=61.22u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XMP11 PAD pg7 DVDD DVDD pfet_06v0_dss L=0.7u W=60u nf=1 ad=186.6p as=47.4p pd=66.22u ps=121.58u nrd=0 nrs=0 sa=0 sb=0 sd=0
++ d_sab=2.78u s_sab=0.28u m=1 par=1
+XR1 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+XR2 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+XR3 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+XR4 ana PAD DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+DN1 DVSS ana diode_nd2ps_06v0 area='20u * 1u ' pj='2*20u + 2*1u '
+DP1 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u '
+DN2 DVSS ana diode_nd2ps_06v0 area='20u * 1u ' pj='2*20u + 2*1u '
+DP2 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u '
+.ends
+
+
+* expanding   symbol:  d2s_sp2k.sym # of pins=4
+** sym_path: /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_sp2k.sym
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_sp2k.sch
+.subckt d2s_sp2k core vdd vss pad
+*.PININFO core:B vdd:B vss:B pad:B
+XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u
+D0 core vdd diode_pd2nw_06v0 area='1u * 2u ' pj='2*1u + 2*2u '
+D1 vss core diode_nd2ps_06v0 area='1u * 2u ' pj='2*1u + 2*2u '
+.ends
+

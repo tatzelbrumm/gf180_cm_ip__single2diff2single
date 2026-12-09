@@ -1,0 +1,5 @@
+| case | DVDD (V) | pad - vref at 60 us (V) | I(DVDD) at 60 us | en_3v3 at 60 us (V) | verdict |
+|---|---|---|---|---|---|
+| A | 5.0 | 0.0000 | 0.02 uA | -0.000 | pass (inactive) |
+| B | 5.0 | 0.0000 | 0.00 uA | 0.478 | pass (inactive) |
+| C | 5.0 | 0.2999 | 534.63 uA | 3.288 | pass (active) |

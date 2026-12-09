@@ -1,0 +1,53 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* d2s_mpdda_pd for gf180mcuD, 6 V devices: port of IHP d2s_mpdda_pd (branch claude/c4-replica-bias). The
+* Miller-compensated class-AB driver without its output stage: MP-DDA front end (4 x d2s_unit_r2), folded cascode,
+* class-AB control ABP / ABN with its copy FPL / FNL, the upper halves RP2 / RN2 of the class-AB diode stacks
+* (sources dabp / dabn on the replica legs RP1 / RN1 of the pad's output block), power-down switches.
+* With vfb tied to the pad: pad - vref = (vinp - vinn) / 2.
+* Disabled: a (gates of OP) -> vddo, b (gates of ON) -> vsso: the output legs are the pad's clamps again;
+*   vabp -> vdd, vabn -> vss so that ABP / ABN do not conduct between the two pulls.
+* vcn2: gate of the cascodes NCA / NCL (bias_tree_pd).
+* Enables, both at ring level, made in the pad top level: en_hv (high = vdd = enabled) drives the PMOS switches
+*   SA, SABP; en_b (its complement, high = vdd = disabled) the NMOS switches SB, SABN. en_hv comes from a level
+*   shifter of macros/glue (session l1-logic-macros) fed by en_3v3; until it exists, an ideal behavioural one.
+.subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd
++ wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wnc=8u
+XA x y vinp vref vdd vss vbp d2s_unit_r2
+XB x y vref vinn vdd vss vbp d2s_unit_r2
+XC1 x y vref vfb vdd vss vbp d2s_unit_r2
+XC2 x y vref vfb vdd vss vbp d2s_unit_r2
+* fold sinks (6 x BN = 30 uA each) and fold cascodes; fingers as laid out (l1-nmos-arrays: SX / SY nf 8, CX / CY nf 4)
+XSX x vbn vss vss nfet_06v0 w=36u l=6u nf=8
+XSY y vbn vss vss nfet_06v0 w=36u l=6u nf=8
+XCX l1 vbnc x vss nfet_06v0 w={wcn} l={lcn} nf=4
+XCY b vbnc y vss nfet_06v0 w={wcn} l={lcn} nf=4
+* cascoded PMOS mirror
+XPL pl l2 vdd vdd pfet_06v0 w=24u l=4u nf=4
+XPR pr l2 vdd vdd pfet_06v0 w=24u l=4u nf=4
+XPCL l2 vbpc pl vdd pfet_06v0 w={wcp} l={lcp} nf=2
+XPCR a vbpc pr vdd pfet_06v0 w={wcp} l={lcp} nf=2
+* class-AB control (ABP / ABN) and its copy in the mirror input branch (FPL / FNL).
+* ABP, FPL and RP2 sit in n-wells of their own on their sources: their impact-ionization current then stays inside
+* the a-b branch. ABN and FNL have the NMOS cascodes NCA / NCL on their drains, gate vcn2 (about 3.3 V above vss,
+* from bias_tree_pd, near vdd when the ring is low): at 5.5 V they take about half of a - b off ABN / FNL; at 3.0 V
+* they are in triode and transparent. Without them the NMOS impact-ionization current of ABN (Vds 3.7 V at 5.5 V)
+* is a negative conductance on the high-impedance node a / b that is larger than the cascodes' output conductance:
+* the DC loop gain changes sign above about 4.8 V (found 2026-12-01; gone with alpha0 = alpha1 = 0 in the models).
+XFPL l1 vabp l2 l2 pfet_06v0 w={wab_p} l={lab} nf=1
+XNCL l2 vcn2 ndl vss nfet_06v0 w={wnc} l=1u nf=1
+XFNL ndl vabn l1 vss nfet_06v0 w={3*wab_n} l={lab} nf=3
+XABP b vabp a a pfet_06v0 w={wab_p} l={lab} nf=1
+XNCA a vcn2 nda vss nfet_06v0 w={wnc} l=1u nf=1
+XABN nda vabn b vss nfet_06v0 w={wab_n} l={lab} nf=1
+* upper halves of the class-AB diode stacks (replicas of ABP / ABN)
+XRP2 vabp vabp dabp dabp pfet_06v0 w={wrp2} l={lab} nf=1
+XRN2 vabn vabn dabn vss nfet_06v0 w={wrn2} l={lab} nf=1
+* disable switches
+* output-gate clamps SA / SB and the class-AB clamps SABP / SABN on the DELAYED enable (en_delay in the top cell):
+* released together after the bias tree has settled (with SABP / SABN early, ABN bridges a to the clamped b)
+XSA a en_hvd vddo vddo pfet_06v0 w=2u l=0.7u nf=1
+XSB b en_bd vsso vsso nfet_06v0 w=2u l=0.7u nf=1
+XSABP vabp en_hvd vdd vdd pfet_06v0 w=1u l=0.7u nf=1
+XSABN vabn en_bd vss vss nfet_06v0 w=1u l=0.7u nf=1
+.ends d2s_mpdda_pd

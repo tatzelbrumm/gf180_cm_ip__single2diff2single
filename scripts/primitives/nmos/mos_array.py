@@ -23,8 +23,8 @@ in several rows, or a gate net that is also a diffusion net: diode connection) g
 Metal1 strap in the east side gap with a Via1 on each of its buses. No metal is routed over a
 channel; the only layers over channels are the fingers' own poly.
 
-Guard ring: substrate tap (P+ COMP, n-polarity) or n-well tap (N+ COMP in n-well, p-polarity), two
-contact rows, Metal1 on it; every side can be left off for sharing with a neighbour: the bars of
+Guard ring: substrate tap (P+ COMP, n-polarity) or n-well tap (N+ COMP in n-well, p-polarity), one
+contact row (0.38 um; 0.84 um gives two rows), Metal1 on it; every side can be left off for sharing with a neighbour: the bars of
 the adjacent sides then run to the outline, so that they join the neighbour's on abutment.
 Dualgate covers the whole outline; PR_bndry (0/0) marks it.
 
@@ -95,7 +95,8 @@ class ArraySpec:
     polarity: str = "n"            # "n": nfet_06v0, "p": pfet_06v0
     ring_net: str = "vss"          # net of the guard ring (bulk of every device)
     ring: dict = field(default_factory=lambda: dict(N=True, S=True, E=True, W=True))
-    ring_w: float = 0.84           # ring COMP width; 0.84 um holds two contact rows
+    ring_w: float = 0.38           # ring COMP width: one contact row (owner, 2026-12-03: "DOUBLE GUARD RING MAY BE
+    #                                EXCESSIVE"); 0.84 um holds two rows
     sd: float = 0.60               # inner S/D length (contact plus 2 x 0.19 um to poly)
     bus_w: float = 0.50            # Metal2 bus width
     bus_sp: float = 0.40           # Metal2 bus space
@@ -106,6 +107,9 @@ class ArraySpec:
     bus_order: dict = None         # optional {row: (sd_order, gate_order)}, nearest to COMP first
     model: str = None              # device name; default nfet_06v0 / pfet_06v0
     alternate: bool = True         # rows 1, 3, ... mirrored ("down")
+    strap_sp: float = 0.40         # space between the Metal1 straps in the east gap (>= M1.2a 0.23), um
+    taps_after: list = field(default_factory=list)   # P+ substrate tap strips after these rows (LU.3 / LU.7)
+    share_sd: bool = True          # rows facing with their S/D sides share ONE bus channel (no doubled routes)
 
     def __post_init__(self):
         if self.model is None:
@@ -215,6 +219,55 @@ class MosArray:
                     sd_nets=sd_nets, g_nets=g_nets, ysd=ysd, yg=yg, lo=lo, hi=hi, headc=headc,
                     head0=head0, head_h=head_h, tie=tie_to_ring)
 
+    # -- one S/D bus channel for two facing rows --------------------------------------------------
+    def _merge_channel(self, pl, pu, strip, land):
+        """Track order (bottom to top) of the channel between a lower "down" row pl and an upper "up" row pu.
+        Where a terminal of pl and one of pu are closer in x than a via land plus Metal1 space, pl's net must lie
+        below pu's (pl's stub ends at its bus before pu's begins). If no order of the nets satisfies all such
+        pairs, the ring net gets two tracks, the bottom one for pl and the top one for pu. Among valid orders the
+        one with the shortest stubs wins. strip: the ring-net track (the bottom one when split) is a P+ tap
+        strip under its Metal2 bus."""
+        import itertools
+        rn = self.s.ring_net
+        M1S, VV = R["m1_sp"], R["v1"] + R["v1_sp"]
+        tl = [(t[3], t[2]) for t in pl["terms"] if t[2] in pl["ysd"]]
+        tu = [(t[3], t[2]) for t in pu["terms"] if t[2] in pu["ysd"]]
+        near = [(a, b) for (xa, a) in tl for (xb, b) in tu if abs(xa - xb) < land + M1S and a != b]
+        close_same = [(a, xa, xb) for (xa, a) in tl for (xb, b) in tu if a == b and 0 < abs(xa - xb) < VV]
+        nl = list(pl["ysd"])
+        union = nl + [n for n in pu["ysd"] if n not in nl]
+
+        def search(nets, lo_fixed, hi_fixed, skip):
+            best = None
+            for perm in itertools.permutations(nets):
+                order = lo_fixed + list(perm) + hi_fixed
+                pl_pos = {n: k for k, n in enumerate(order) if not (n == rn and hi_fixed and k == len(order) - 1)}
+                pu_pos = {n: k for k, n in enumerate(order) if not (n == rn and lo_fixed and k == 0)}
+                if any(pl_pos[a] >= pu_pos[b] for (a, b) in near if not (skip and rn in (a, b))):
+                    continue
+                score = sum(pl_pos[n] for _, n in tl) + sum(len(order) - 1 - pu_pos[n] for _, n in tu)
+                if best is None or score < best[0]:
+                    best = (score, order, pl_pos, pu_pos)
+            return best
+
+        res = None if close_same else search(union, [], [], False)
+        split = False
+        if res is None and rn in union:
+            split = True
+            res = search([n for n in union if n != rn], [rn], [rn], True)
+        assert res is not None, f"no track order for the merged channel: {near} {close_same}"
+        _, order, pl_pos, pu_pos = res
+        lo = {n: pl_pos[n] for n in pl["ysd"]}
+        hi = {n: pu_pos[n] for n in pu["ysd"]}
+        k_strip = None
+        if strip:
+            if rn not in order:
+                order = [rn] + order
+                lo = {n: k + 1 for n, k in lo.items()}
+                hi = {n: k + 1 for n, k in hi.items()}
+            k_strip = 0 if split else order.index(rn)
+        return dict(tracks=order, lo=lo, hi=hi, strip=k_strip, split=split)
+
     # -- build ------------------------------------------------------------------------------------
     def _build(self):
         s = self.s
@@ -229,27 +282,54 @@ class MosArray:
             plans.append(self._row_plan(i, segs, facing))
         # stack rows: y0[i] is where the row's local y = 0 (COMP bottom edge for up rows) lands
         RG = um(s.row_gap)
+        TW = um(s.ring_w)                                  # tap strip: as wide as the ring, one contact row
+        taps_after = set(getattr(s, "taps_after", None) or [])
+        tap_strips = []                                    # (y0, y1) of each tap strip between rows
+        BW = um(s.bus_w)
+        BP = BW + um(s.bus_sp)
+        EC = R["poly_endcap"]
+        land_ = R["v1"] + 2 * R["mx_enc_v1"]
+        pairs = {}                                         # lower row index -> merged S/D channel
+        if getattr(s, "share_sd", False):
+            for i in range(1, nrows - 1, 2):
+                if orient[i] == -1 and orient[i + 1] == 1 and plans[i]["ysd"] and plans[i + 1]["ysd"]:
+                    pairs[i] = self._merge_channel(plans[i], plans[i + 1], i in taps_after, land_)
         yoff, top = [], None
         for i, p in enumerate(plans):
             lo, hi = (p["lo"], p["hi"]) if orient[i] == 1 else (-p["hi"], -p["lo"])
             if top is None:
                 y0 = -lo
+            elif (i - 1) in pairs:                         # one channel: tracks between the two rows' S/D sides
+                ch = pairs[i - 1]
+                ch["G0"] = yoff[i - 1] + EC + 400 + BW // 2
+                y0 = ch["G0"] + (len(ch["tracks"]) - 1) * BP + BW // 2 + 400 + EC
+            elif (i - 1) in taps_after:                    # 0.6 um, strip, 0.6 um: the ring's clearances
+                tap_strips.append((top + 600, top + 600 + TW, None))
+                y0 = top + 600 + TW + 600 - lo
             else:
                 y0 = top + RG - lo
             yoff.append(y0)
             top = y0 + hi
         Y = lambda i, y: yoff[i] + orient[i] * y          # local -> global y
         x_end = max(p["x_end"] for p in plans)
+        for i, ch in pairs.items():                        # bus y of the merged rows, in their local coordinates
+            gy = [ch["G0"] + k * BP for k in range(len(ch["tracks"]))]
+            ch["gy"] = gy
+            for r, key in ((i, "lo"), (i + 1, "hi")):
+                plans[r]["ysd"] = {net: (gy[k] - yoff[r]) * orient[r] for net, k in ch[key].items()}
+                plans[r]["lo"] = min([v - BW // 2 for v in plans[r]["ysd"].values()] + [-EC])
+            if ch["strip"] is not None:
+                k = ch["strip"]
+                tap_strips.append((gy[k] - TW // 2, gy[k] + TW // 2, i))
 
         # nets that need straps: more than one bus anywhere
-        buses = {}   # net -> list of global y
+        buses = {}   # net -> global y of its buses
         for i, p in enumerate(plans):
             for net, yy in list(p["ysd"].items()) + list(p["yg"].items()):
-                buses.setdefault(net, []).append(Y(i, yy))
+                buses.setdefault(net, set()).add(Y(i, yy))
         strap_nets = [n for n, ys in buses.items() if len(ys) > 1 and n != s.ring_net]
-        BW = um(s.bus_w)
         v1 = R["v1"]; land = v1 + 2 * R["mx_enc_v1"]
-        strap_pitch = land + 400
+        strap_pitch = land + um(s.strap_sp)
         x_strap0 = x_end + 600
         straps = {net: x_strap0 + k * strap_pitch + land // 2 for k, net in enumerate(strap_nets)}
         x_right = (max(straps.values()) + land // 2) if straps else x_end
@@ -266,10 +346,11 @@ class MosArray:
         ox1 = (in_e + RWd + RM) if ring["E"] else (max(x_right, x_end + R["imp_enc_comp"]) + OM)
         oy0 = (in_s - RWd - RM) if ring["S"] else (y_lo - OM)
         oy1 = (in_n + RWd + RM) if ring["N"] else (y_hi + OM)
-        rx0 = in_w - RWd if ring["W"] else ox0
-        rx1 = in_e + RWd if ring["E"] else ox1
-        ry0 = in_s - RWd if ring["S"] else oy0
-        ry1 = in_n + RWd if ring["N"] else oy1
+        iqo = R["imp_to_comp"]                             # at an open side the ring bars stop this far inside,
+        rx0 = in_w - RWd if ring["W"] else ox0 + iqo       # so that their P+ still extends beyond COMP (PP.5di)
+        rx1 = in_e + RWd if ring["E"] else ox1 - iqo
+        ry0 = in_s - RWd if ring["S"] else oy0 + iqo
+        ry1 = in_n + RWd if ring["N"] else oy1 - iqo
         ring_box = dict(S=(rx0, in_s - RWd, rx1, in_s), N=(rx0, in_n, rx1, in_n + RWd),
                         W=(in_w - RWd, ry0, in_w, ry1), E=(in_e, ry0, in_e + RWd, ry1))
         bus_x0, bus_x1 = ox0 + R["m2_sp"] // 2, ox1 - R["m2_sp"] // 2
@@ -281,6 +362,7 @@ class MosArray:
         strip_w = co + 2 * m1e
         e = R["comp_enc_co"]
 
+        drawn_buses = set()
         for i, p in enumerate(plans):
             W = p["W"]
             # diffusion, implant, poly fingers
@@ -330,9 +412,12 @@ class MosArray:
                     vx = snap(hx0 + (hx1 - hx0 - span) // 2)
                     for k in range(nv):
                         self.via1(vx + v1 // 2 + k * pitch, Y(i, yb))
-            # buses
+            # buses (a bus of a merged channel is drawn once)
             for net, yb in list(p["ysd"].items()) + list(p["yg"].items()):
                 gy = Y(i, yb)
+                if (net, gy) in drawn_buses:
+                    continue
+                drawn_buses.add((net, gy))
                 self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)
                 for xe, side in ((bus_x0, "W"), (bus_x1, "E")):
                     self.text("m2_lbl", net, xe + (200 if side == "W" else -200), gy)
@@ -365,24 +450,87 @@ class MosArray:
             self.box("m1", x0, y0, x1, y1)
             ie = R["imp_to_comp"]
             if side == "S":
-                self.box(imp_tap, ox0 if ring["W"] else x0, oy0, ox1 if ring["E"] else x1, y1 + ie)
+                self.box(imp_tap, ox0 if ring["W"] else x0 - ie, oy0, ox1 if ring["E"] else x1 + ie, y1 + ie)
             elif side == "N":
-                self.box(imp_tap, ox0 if ring["W"] else x0, y0 - ie, ox1 if ring["E"] else x1, oy1)
+                self.box(imp_tap, ox0 if ring["W"] else x0 - ie, y0 - ie, ox1 if ring["E"] else x1 + ie, oy1)
             elif side == "W":
-                self.box(imp_tap, ox0, oy0 if ring["S"] else y0, x1 + ie, oy1 if ring["N"] else y1)
+                self.box(imp_tap, ox0, oy0 if ring["S"] else y0 - ie, x1 + ie, oy1 if ring["N"] else y1 + ie)
             else:
-                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0, ox1, oy1 if ring["N"] else y1)
+                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0 - ie, ox1, oy1 if ring["N"] else y1 + ie)
+            two = RWd >= 2 * (co + e) + R["co_sp"]                # two contact rows fit (0.84 um ring)
             if side in "SN":
-                for yc in (y0 + e + co // 2, y1 - e - co // 2):
+                for yc in ((y0 + e + co // 2, y1 - e - co // 2) if two else ((y0 + y1) // 2,)):
                     self.contacts_x(x0 + e, x1 - e, yc)
             else:
                 ya = (y0 + RWd + 350) if ring["S"] else (y0 + e)
                 yb_ = (y1 - RWd - 350) if ring["N"] else (y1 - e)
-                for xc in (x0 + e + co // 2, x1 - e - co // 2):
-                    self.contacts_y(xc, ya, yb_)
+                segs = [(ya, yb_)]
+                if not two:                                      # no contact under the vias of the ring-net buses
+                    for gy in sorted(buses.get(s.ring_net, [])):
+                        sa, sb = segs.pop()
+                        segs += [(sa, gy - 400), (gy + 400, sb)]
+                for xc in ((x0 + e + co // 2, x1 - e - co // 2) if two else ((x0 + x1) // 2,)):
+                    for sa, sb in segs:
+                        if sb - sa >= co:
+                            self.contacts_y(xc, sa, sb)
             self.text("m1_lbl", s.ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
             self.info["pins"].append(dict(net=s.ring_net, layer="Metal1 ring", side=side,
                                           x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))
+        # tap strips between rows: joined to the west ring; east end short of the straps, or into the east ring
+        M1S = R["m1_sp"]
+        for (ya, yb, prow) in tap_strips:
+            assert ring["W"], "a tap strip needs the west ring"
+            xa = in_w - RWd
+            xb = (x_strap0 - land // 2 - 260) if straps else (in_e + RWd if ring["E"] else x_end + 150)
+            self.box("comp", xa, ya, xb, yb)
+            iq = R["imp_to_comp"]
+            self.box(imp_tap, xa, ya - iq, xb + (0 if (not straps and ring["E"]) else iq), yb + iq)
+            cb = (in_e - 300) if (not straps and ring["E"]) else (xb - e)
+            yc = (ya + yb) // 2
+            if prow is None:                               # between rows: plain strip
+                self.box("m1", xa, ya, xb, yb)
+                self.contacts_x(in_w + 300, cb, yc)
+                continue
+            # strip as the ring-net track of a merged channel: Metal1 broken where other stubs cross it,
+            # no contact under a via; every Metal1 piece tied to the Metal2 bus above it by a via
+            ch = pairs[prow]
+            k = ch["strip"]
+            cross, vias = [], []
+            for r, key in ((prow, "lo"), (prow + 1, "hi")):
+                for (tx0, tx1, net, xc, Ws) in plans[r]["terms"]:
+                    kk = ch[key].get(net)
+                    if kk is None:
+                        continue
+                    if kk == k:
+                        vias.append(xc)
+                    elif (r == prow and kk > k) or (r == prow + 1 and kk < k):
+                        cross.append(xc)
+            segs = [(xa, xb)]
+            for xc in sorted(cross):
+                g0, g1 = xc - strip_w // 2 - M1S, xc + strip_w // 2 + M1S
+                nxt = []
+                for (sa, sb) in segs:
+                    if g1 <= sa or g0 >= sb:
+                        nxt.append((sa, sb))
+                    else:
+                        nxt += [(sa, g0), (g1, sb)]
+                segs = [(sa, sb) for (sa, sb) in nxt if sb - sa >= land]
+            for (sa, sb) in segs:
+                self.box("m1", sa, ya, sb, yb)
+                own = [xv for xv in vias if sa + land // 2 <= xv <= sb - land // 2]
+                if not own and sa > xa:                    # a piece without a landing stub gets its own via
+                    xv = snap((sa + sb) // 2)
+                    self.via1(xv, yc)
+                    own = [xv]
+                lo_x = max(sa + m1e, in_w + 300)
+                hi_x = min(sb - m1e, cb)
+                free = [(lo_x, hi_x)]
+                for xv in own:
+                    f0, f1 = xv - land // 2 - R["co_sp"], xv + land // 2 + R["co_sp"]
+                    free = [q for (fa, fb) in free for q in ((fa, min(fb, f0)), (max(fa, f1), fb)) if q[1] > q[0]]
+                for (fa, fb) in free:
+                    if fb - fa >= R["co"]:
+                        self.contacts_x(fa, fb, yc)
         if s.polarity == "p":
             self.box("nwell", ox0, oy0, ox1, oy1)
         self.box("dualgate", ox0, oy0, ox1, oy1)
@@ -403,7 +551,10 @@ class MosArray:
         self.info.update(outline=(ox0 / 1000, oy0 / 1000, ox1 / 1000, oy1 / 1000),
                          width=(ox1 - ox0) / 1000, height=(oy1 - oy0) / 1000,
                          area=round((ox1 - ox0) * (oy1 - oy0) / 1e6, 2), straps=list(straps),
-                         w=s.w, l=s.l, model=s.model, ring_net=s.ring_net, ring=ring)
+                         w=s.w, l=s.l, model=s.model, ring_net=s.ring_net, ring=ring,
+                         tap_strips=[(round((a + dy) / 1000, 3), round((b + dy) / 1000, 3)) for a, b, _ in tap_strips],
+                         merged_channels={i: dict(tracks=ch["tracks"], split=ch["split"], strip=ch["strip"])
+                                          for i, ch in pairs.items()})
 
     # -- matching report -------------------------------------------------------------------------
     def centroids(self):

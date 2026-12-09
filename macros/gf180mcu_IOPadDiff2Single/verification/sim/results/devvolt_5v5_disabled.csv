@@ -1,0 +1,78 @@
+dev,vgs,vds,vgd,vgs_case,vds_case,vgd_case
+m.x1.xd.xabp.m0,-1.07995e-08,5.5,-5.5000000107995,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmn7.m0,5.79738e-08,5.5,-5.4999999420262,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xpad.xmn6.m0,5.79738e-08,5.5,-5.4999999420262,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xpad.xmn5.m0,5.79738e-08,5.5,-5.4999999420262,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xpad.xmn4.m0,5.79738e-08,5.5,-5.4999999420262,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xpad.xmn1.m0,5.79738e-08,5.5,-5.4999999420262,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xpad.xmn0.m0,5.79738e-08,5.5,-5.4999999420262,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xt.xnabp.m0,7.79446e-11,5.5,-5.499999999922055,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xsabn.m0,5.5,4.22321e-08,5.4999999577679,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xsb.m0,5.5,5.7974e-08,5.4999999728471,disabled pad=0.0,disabled pad=5.5,disabled pad=0.0
+m.x1.xt.xtdn.m0,5.5,7.79448e-11,5.499999999922055,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xien.m0,0,5.5,-5.5,,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp11.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp10.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp9.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp8.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp7.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp6.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp3.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp2.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp1.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xpad.xmp0.m0,5.87189e-08,5.5,-5.4999999412811,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xsabp.m0,5.5,4.79194e-08,5.4999999520807,disabled pad=0.0,disabled pad=0.0,disabled pad=5.5
+m.x1.xd.xsa.m0,5.5,5.87189e-08,5.4999999413047,disabled pad=0.0,disabled pad=0.0,disabled pad=5.5
+m.x1.xt.xpabn.m0,0.400473,5.5,-5.099527,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xiep.m0,5.5,2.3762e-08,5.499999976238,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xc2.xmb.m0,-4.10545,1.38017,-5.48562,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xd.xc1.xmb.m0,-4.10545,1.38017,-5.48562,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xd.xfpl.m0,-0.433917,5.05114,-5.485057,disabled pad=5.5,disabled pad=5.5,disabled pad=5.5
+m.x1.xt.xpbn.m0,0.400473,5.20547,-4.804997,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xt.xpbnc.m0,0.400473,5.14315,-4.7426770000000005,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xt.xnbp.m0,7.79446e-11,5.09953,-5.099529999922055,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xc2.xtb.m0,0.400473,5.08741,-4.686937,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xc2.xta.m0,0.400473,5.08741,-4.686937,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xc1.xtb.m0,0.400473,5.08741,-4.686937,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xc1.xta.m0,0.400473,5.08741,-4.686937,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xt.xnbpc.m0,7.79446e-11,4.98374,-4.983739999922055,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xnca.m0,0.486872,4.74456,-4.257688,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xncl.m0,0.488205,4.31538,-3.8274880000000002,disabled pad=5.5,disabled pad=0.0,disabled pad=0.0
+m.x1.xt.xpcn2.m0,0.400473,4.25769,-3.8572170000000003,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xb.xtb.m0,0.400473,4.1285,-3.728027,disabled pad=0.0,disabled pad=5.5,disabled pad=5.5
+m.x1.xd.xb.xta.m0,0.400473,4.1285,-3.728027,disabled pad=0.0,disabled pad=5.5,disabled pad=5.5
+m.x1.xd.xa.xtb.m0,0.400473,4.1285,-3.728027,disabled pad=0.0,disabled pad=5.5,disabled pad=5.5
+m.x1.xd.xa.xta.m0,0.400473,4.1285,-3.728027,disabled pad=0.0,disabled pad=5.5,disabled pad=5.5
+m.x1.xt.xtgn.m0,-7.79446e-11,3.3,-3.3000000000779446,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xc2.xma.m0,-0.587413,1.39188,-0.9989669999999999,disabled pad=0.0,disabled pad=5.5,disabled pad=0.0
+m.x1.xd.xc1.xma.m0,-0.587413,1.39188,-0.9989669999999999,disabled pad=0.0,disabled pad=5.5,disabled pad=0.0
+m.x1.xd.xb.xma.m0,0.371946,1.37091,-0.9989640000000001,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xa.xma.m0,0.371946,1.37091,-0.9989640000000001,disabled pad=0.0,disabled pad=0.0,disabled pad=0.0
+m.x1.xd.xb.xmb.m0,0.371946,1.35712,-0.9856180000000001,disabled pad=0.0,disabled pad=5.5,disabled pad=5.5
+m.x1.xd.xa.xmb.m0,0.371946,1.35712,-0.9856180000000001,disabled pad=0.0,disabled pad=5.5,disabled pad=5.5
+m.x1.xd.xfnl.m0,-0.846297,0.739166,-0.7544206,disabled pad=0.0,disabled pad=5.5,disabled pad=0.0
+m.x1.xd.xabn.m0,-1.5742e-08,0.755442,-0.755442015742,disabled pad=5.5,disabled pad=0.0,disabled pad=5.5
+m.x1.xd.xcx.m0,0.34247,0.721803,-0.48944999999999994,disabled pad=5.5,disabled pad=0.0,disabled pad=0.0
+m.x1.xt.xdc3.m0,0.579781,0.579781,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xd.xpcr.m0,0.516263,4.62621e-09,0.5162629957400701,disabled pad=0.0,disabled pad=5.5,disabled pad=0.0
+m.x1.xt.xbpc.m0,0.516263,0.516263,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xd.xpcl.m0,0.450347,0.368001,0.08606799999999998,disabled pad=5.5,disabled pad=5.5,disabled pad=0.0
+m.x1.xd.xpr.m0,0.433917,5.4459e-08,0.4339169459309,disabled pad=5.5,disabled pad=0.0,disabled pad=5.5
+m.x1.xd.xpl.m0,0.433917,0.0681177,0.368001,disabled pad=5.5,disabled pad=0.0,disabled pad=5.5
+m.x1.xt.xbp.m0,0.400473,0.400473,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xt.xdc2.m0,0.400207,0.400207,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xd.xcy.m0,0.355814,-0.00266919,0.35684777,disabled pad=0.0,disabled pad=5.5,disabled pad=0.0
+m.x1.xt.xbnc.m0,0.356847,0.356847,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xd.xsy.m0,0.294529,0.00266924,0.2934952,disabled pad=0.0,disabled pad=5.5,disabled pad=0.0
+m.x1.xd.xsx.m0,0.294529,0.124495,0.2801519,disabled pad=0.0,disabled pad=0.0,disabled pad=5.5
+m.x1.xt.xbn.m0,0.294529,0.294529,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xt.xdc1.m0,0.262326,0.262326,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xpad.xmprep2_1.m,2.52406e-05,2.52406e-05,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xpad.xmprep2_0.m,2.52406e-05,2.52406e-05,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xd.xrp2.m0,-2.51927e-05,-2.51927e-05,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xd.xrn2.m0,4.12455e-08,4.12455e-08,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xpad.xmnrep1_1.m,9.86549e-10,9.86549e-10,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xpad.xmnrep1_0.m,9.86549e-10,9.86549e-10,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xt.xni.m0,7.79446e-11,7.79446e-11,0,disabled pad=0.0,disabled pad=0.0,
+m.x1.xpde2.m0,0,0,0,,,
+m.x1.xpde1.m0,0,0,0,,,

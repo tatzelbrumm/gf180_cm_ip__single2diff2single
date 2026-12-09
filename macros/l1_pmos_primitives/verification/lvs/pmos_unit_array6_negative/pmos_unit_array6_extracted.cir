@@ -1,28 +1,28 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:07
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 18:06
 
 .SUBCKT pmos_unit_array6 u0_gn u0_gp u0_sa u0_sb u0_x u0_y u1_gn u1_gp u1_sa
 + u1_sb u1_x u1_y u2_gn u2_gp u2_sa u2_sb u2_x u2_y u3_gn u3_gp u3_sa u3_sb
 + u3_x u3_y u4_gn u4_gp u4_sa u4_sb u4_x u4_y u5_gn u5_gp u5_sa u5_sb u5_x u5_y
 + vbp vdd
-M$1 vdd vbp vdd vdd pfet_06v0 L=4U W=16U AS=4.88P AD=4.88P PS=29.76U PD=29.76U
-M$5 u4_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$9 u2_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$13 u0_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$17 u5_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$25 u1_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$29 u3_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$33 u4_x u4_gn u4_sb u4_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$35 u2_x u2_gn u2_sb u2_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$37 u0_x u0_gp u0_sb u0_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$39 u1_y u1_gp u1_sa u1_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$41 u3_y u3_gp u3_sa u3_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$43 u5_y u5_gp u5_sa u5_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$1 u4_x u4_gn u4_sb u4_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$3 u2_x u2_gn u2_sb u2_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$5 u0_x u0_gp u0_sb u0_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$7 u1_y u1_gp u1_sa u1_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$9 u3_y u3_gp u3_sa u3_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$11 u5_y u5_gp u5_sa u5_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$13 vdd vbp vdd vdd pfet_06v0 L=4U W=16U AS=4.88P AD=4.88P PS=29.76U PD=29.76U
+M$17 u4_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$21 u2_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$25 u0_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$29 u1_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$33 u3_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$37 u5_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
 M$49 u4_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
 M$53 u2_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
 M$57 u0_sa vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$61 u5_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$69 u1_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$73 u3_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$61 u1_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$65 u3_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$69 u5_sb vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
 M$77 u4_y u4_gp u4_sa u4_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
 M$79 u2_y u2_gp u2_sa u2_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
 M$81 u0_y u0_gn u0_sa u0_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
