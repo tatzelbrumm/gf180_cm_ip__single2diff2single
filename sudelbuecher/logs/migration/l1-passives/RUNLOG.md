@@ -176,3 +176,16 @@ the BJTs on top of each other? maybe overlapping guard rings? does this hurt DRC
   (resistors: netgen "match uniquely" + "Property errors were found" = fail, KLayout "Netlists don't match").
   Areas -3 to -13 % (rser_pair / rtie_pair unchanged size, via pairs only). Pushed `3843234e` on `claude/l1-passives`
   (after merging `migration` at `7e6b9e7b`); STEP1_REPORT.md section 6 has sizes and pins.
+
+## 2026-12-11
+
+**Owner: "yes, make the pnp8 ea pin a label on the emitter and then release your primitives for your higher-ups (l2
+and coordinator)"; mid-turn: "tell the higher ups that data is available, but they should not act on it until I tell
+them to."**
+- `pnp_array.py`: no `ea` line to the bottom edge; `ea` is a 2.4 x 2.4 um Metal2 pad (4 x 4 Via1) on the centre
+  emitter with its label at (12.64, 12.64); the Metal2 channel x 10.64-11.84 stays free (`ea_channel_x_um` in
+  `pnp8.json`). `run_all.sh pnp8`: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS match, shared flow pass,
+  negative test PASS (netgen "Netlists do not match.", KLayout "Netlists don't match"). Outline unchanged.
+- All 16 cells regenerated into scratch from `run_all.sh`'s own lines: KLayout XOR 0 shapes against the committed GDS.
+- STEP1_REPORT.md section 7 (release table, on hold), SUMMARY.md and the skill companion (R2, R10 applied) updated.
+  Pushed `ecd95c71`. Hold notice with the owner's words sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
