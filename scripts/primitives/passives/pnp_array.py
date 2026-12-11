@@ -4,13 +4,15 @@
 
 Each device is the PDK's fixed layout of the vertical PNP (libs.tech/klayout/tech/pymacros/klayout_api_cells/bjt/
 <device>.gds: emitter, n-well base ring, p+ collector ring, DRC_BJT and LVS_BJT markers), copied without its text
-labels, collector rings 0.34 um apart (DF.3c_LV 0.32 inside DRC_BJT), p+ implant filled across the gaps. Base = collector = vss, as in the Banba core
-(`XQ1 vss vss ea pnp_05p00x05p00`): every base ring is joined to its collector ring by Metal1 at the four corners,
+labels, collector rings 0.34 um apart (DF.3c_LV 0.32 inside DRC_BJT), p+ implant filled across the gaps.
+Base = collector = vss, as in the Banba core (`XQ1 vss vss ea pnp_05p00x05p00`): every base ring is joined to its collector ring by Metal1 at the four corners,
 and all collector rings form one Metal1 grid tied to an outer p+ ring.
 
 Metal2: e2 runs as a "C" through the eight outer emitters (left column, top row, right column, bottom right pair),
-open between the bottom-left and bottom-centre device; ea leaves the centre emitter downwards through that opening.
-Pins: e2 on the top edge, ea on the bottom edge (Metal2), vss on the ring (Metal1 label).
+open between the bottom-left and bottom-centre device. ea is a Metal2 pad with a Via1 array on the centre emitter
+and its pin is a label there (owner, 11 Dec: no pin line; l2 routes to it, in Metal2 through the opening of the C
+or from above). Pins: e2 on the top edge (Metal2), ea on the centre emitter (Metal2), vss on the collector grid
+(Metal1 label).
 
   PYTHONPATH=scripts/primitives python3 -m passives.pnp_array --out macros/passives --name pnp8
 """
@@ -149,10 +151,11 @@ def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", r
         if roles[(i, j)] == e2 and (i, j) != (1, 0):
             pad(x - h, y - h, x + h, y + h)
     xb, yb = centers[(1, 0)]
-    pad(xb + 0.4, yb - h, xb + 0.4 + 2 * h, yb + h)        # bottom-centre Q2: pad right of the ea strip
+    pad(xb + 0.4, yb - h, xb + 0.4 + 2 * h, yb + h)        # bottom-centre Q2: pad right of the ea channel
     xq, yq = centers[(1, 1)]
-    ea_x = (xq - 2.0, xq - 0.8)                            # ea strip, inside the emitter of Q1 and of the device below
-    pad(ea_x[0], yq - h, ea_x[1], yq + h)
+    ea_x = (xq - 2.0, xq - 0.8)                            # free Metal2 channel from the bottom edge up to the ea pad
+    he = 1.2                                               # ea pad 2.4 x 2.4 um on the centre emitter, 4 x 4 Via1
+    pad(xq - he, yq - he, xq + he, yq + he)
     (x00, y00), (x02, y02), (x20, y20), (x22, y22) = centers[(0, 0)], centers[(0, 2)], centers[(2, 0)], centers[(2, 2)]
     c.box(Ly.METAL2, x00 - h, y00 - h, x00 + h, y02 + h)   # left column
     c.box(Ly.METAL2, x20 - h, y20 - h, x20 + h, y22 + h)   # right column
@@ -177,15 +180,14 @@ def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", r
     xt = centers[(1, 2)][0]
     c.box(Ly.METAL2, xt - 0.3, y02, xt + 0.3, oy2)
     c.label(Ly.METAL2_LABEL, e2, xt, oy2 - 0.2)
-    c.box(Ly.METAL2, ea_x[0], oy1, ea_x[1], yq + h)
-    c.label(Ly.METAL2_LABEL, e1, (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2)
+    c.label(Ly.METAL2_LABEL, e1, xq, yq)                   # ea: label on its emitter pad, no pin line
     if ring:
         lx, lyy = snap(ax1 - gap - 0.3), snap((ay1 + ay2) / 2)
     else:
         # no outer ring: the label goes on the collector grid (left edge of the array, middle)
         lx, lyy = snap(um(col_box[0]) + 0.2), snap((ay1 + ay2) / 2)
     c.label(Ly.METAL1_LABEL, sub, lx, lyy)
-    pins = {e2: ("Metal2", xt, oy2 - 0.2), e1: ("Metal2", (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2), sub: ("Metal1", lx, lyy)}
+    pins = {e2: ("Metal2", xt, oy2 - 0.2), e1: ("Metal2", xq, yq), sub: ("Metal1", lx, lyy)}
     # origin at the lower-left corner
     dx, dy = -ox1, -oy1
     t = kdb.Trans(d(dx), d(dy))
@@ -210,6 +212,7 @@ def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", r
     meta = {"cell": name, "gds": gds, "device": device, "pitch_um": P, "array_um": (ax2 - ax1, ay2 - ay1),
             "outline_um": (0.0, 0.0, W, H), "size_um": (W, H), "area_um2": round(W * H, 1), "pins": pins,
             "roles": {f"{i},{j}": r for (i, j), r in roles.items()},
+            "ea_channel_x_um": (r3(ea_x[0] + dx), r3(ea_x[1] + dx)),
             "emitter_centres_um": {f"{i},{j}": (r3(x + dx), r3(y + dy)) for (i, j), (x, y) in centers.items()},
             "ports": [e1, e2, sub]}
     with open(f"{out}/layout/gds/{name}.json", "w") as f:

@@ -19,6 +19,10 @@ connection, `deg_r6_ab` / `deg_r4_ab` with their b pins on the top edge (routing
 DF.3c_LV, or a collector short in LVS), so they are not used. Eleven cells regenerated, all checks and negative tests
 pass: `STEP1_REPORT.md` section 6.
 
+**Release (11 Dec 2026), on hold:** `pnp8`'s `ea` is now a label on its emitter pad (no pin line). All 16 cells are
+available to l2 and the coordinator, who are told not to act on them until the owner says so (`STEP1_REPORT.md`
+section 7).
+
 ## Assumptions made
 
 1. **6 V variants everywhere:** every resistor is `ppolyf_u_1k_6p0` (Dualgate over the cell), every capacitor a 6 V

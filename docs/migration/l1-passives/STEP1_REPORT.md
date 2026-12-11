@@ -216,7 +216,7 @@ KLayout reports "Netlists don't match". **[V]**
 | `deg_r2` | a0 (4.2, 42.69); a1 (7.0, 42.69); b1 (9.8, 42.69); b0 (12.6, 42.69); vss (0.8, 21.445) |
 | `rser_pair` | pa (5.7, 0.2); pb (8.1, 0.2); pad_a (5.7, 9.2); pad_b (8.1, 9.2); vss (0.8, 4.7) |
 | `rtie_pair` | ng (2.9, 0.2); pg (4.3, 0.2); dvss (2.9, 8.53); dvdd (4.3, 8.53); vss (3.6, 0.6) |
-| `pnp8` | e2 (12.64, 25.08); ea (11.24, 0.2); vss (0.56, 12.64) |
+| `pnp8` | e2 (12.64, 25.08); ea (12.64, 12.64), label on the centre emitter pad since 11 Dec (was (11.24, 0.2) on a pin line); vss (0.56, 12.64) |
 | `bg_res` | eb (51.9, 0.2); vpg (53.3, 0.2); ea (2.9, 16.39); vssr (103.7, 16.39); vpc (14.1, 16.39); e2 (54.7, 16.39); sub (53.3, 0.6) |
 | `rvcm` | vssv (21.0, 0.2); ivcm (4.2, 14.29); sub (0.8, 7.245) |
 
@@ -225,3 +225,46 @@ KLayout reports "Netlists don't match". **[V]**
 should back-annotate that. Cells the pads generate themselves with these generators (`deg_r2_ab` of l2-input-pad;
 `d2s_rsa` / `d2s_rsb` of l2-output-pad) pick up one dummy and the via pairs on their next run; `deg_r2_ab` drops `--ab`
 to have its b pins on the top edge too.
+
+## 7. Release of the passives (11 Dec 2026): data available, ON HOLD
+
+Owner, 11 Dec: "release your primitives for your higher-ups (l2 and coordinator) in the migration posse" and "tell
+the higher ups that data is available, but they should not act on it until I tell them to." **The cells below are
+available on `claude/l1-passives`; neither the coordinator nor the l2 sessions act on them (no merge, no placement,
+no rerun of their blocks) until the owner says so.**
+
+Last change before the release (owner, 11 Dec, "make the pnp8 ea pin a label on the emitter"): `pnp8` has no `ea` pin
+line; `ea` is a label on a 2.4 x 2.4 um Metal2 pad (4 x 4 Via1) on the centre emitter at (12.64, 12.64). Outline
+unchanged. All checks and the negative test pass.
+
+Released: all 16 cells of `run_all.sh`, from the commit that adds this section (parent 3843234e). Outlines, ports and
+checks (from `macros/passives/verification/<cell>/summary.json` and `.../negative/negative.json`; pins in
+`macros/passives/layout/gds/<cell>.json`, current positions in section 6 for the eleven cells changed on 9 Dec and in
+section 5 for the rest): **[V]**
+
+| Cell | Outline (um) | Ports | Magic DRC | netgen | KLayout DRC | KLayout LVS | Shared flow | Negative test |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `deg_r6` | 40.60 x 45.29 | a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r4` | 29.40 x 44.09 | a0 b0 a1 b1 a2 b2 a3 b3 vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r6_ab` | 38.00 x 43.65 | a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r4_ab` | 26.80 x 42.45 | a0 b0 a1 b1 a2 b2 a3 b3 vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r3` | 23.80 x 43.49 | a0 b0 a1 b1 a2 b2 vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `deg_r2` | 18.20 x 42.89 | a0 b0 a1 b1 vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `capl_pair` | 23.76 x 13.06 | voutp voutn vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `capm_pair` | 50.68 x 26.37 | a pa pb b vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | - |
+| `capb_vref` | 40.44 x 39.06 | vref vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `capb_vcm` | 28.44 x 27.06 | vcm vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `capb_cb` | 16.44 x 15.06 | vcm vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `rser_pair` | 13.80 x 9.40 | pa pad_a pb pad_b vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | - |
+| `rtie_pair` | 7.20 x 8.73 | ng dvss pg dvdd vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `pnp8` | 25.28 x 25.28 | ea e2 vss | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `bg_res` | 106.60 x 16.59 | ea vssr eb e2 vpc vpg sub | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+| `rvcm` | 44.80 x 14.49 | ivcm vssv sub | 0 | Circuits match uniquely. | clean | Netlists match | pass | PASS |
+
+Reproduction: all 16 cells regenerated from the generators into a scratch directory, KLayout XOR against the committed
+GDS: 0 shapes for every cell. Rerun for acceptance (when the owner releases it): `source .designinit && bash
+scripts/primitives/passives/run_all.sh` from a clean worktree (about 25 minutes with the negative tests). The
+capacitors are unchanged since 8 Dec. `capm_pair` and `rser_pair` are placed by no block and have no negative test.
+
+Pending sheet changes (for g2 / l2 when released): `bg_res` dummies DR0..DR3 become two, one per end; `deg_r2_ab`
+(generated by l2-input-pad) drops `--ab`.

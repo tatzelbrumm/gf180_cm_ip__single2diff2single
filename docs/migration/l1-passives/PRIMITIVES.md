@@ -235,6 +235,10 @@ Metal1 grid, tied to an outer p+ ring.
 
 Metal2: `e2` as a "C" through the eight outer emitters, open between the bottom-left and bottom-centre devices; `ea`
 leaves the centre emitter downwards through that opening (over the bottom-centre emitter, no via there).
+**Since 11 Dec (owner): no `ea` line.** `ea` is a 2.4 x 2.4 um Metal2 pad with 4 x 4 Via1 on the centre emitter, its pin
+a Metal2 label at the emitter centre, (12.64, 12.64) in the 25.28 x 25.28 um cell. l2 routes to it: in Metal2 through
+the opening of the C (free channel x 10.64 to 11.84 um, where the line ran; `ea_channel_x_um` in `pnp8.json`), or
+from above.
 
 Pins: `e2` Metal2 at (14.92, top = 29.84), `ea` Metal2 at (13.52, bottom = 0), `vss` ring (Metal1 label at (0.8,
 14.92)). Emitter centres (um): row y 6.24 / 14.92 / 23.60, column x 6.24 / 14.92 / 23.60; Q1 at (14.92, 14.92).

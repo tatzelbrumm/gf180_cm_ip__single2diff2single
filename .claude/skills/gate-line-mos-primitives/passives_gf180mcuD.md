@@ -69,15 +69,16 @@ P10. **A negative test must change something both tools see.** Deleting a recogn
      uniquely." / "... correctly." without "Property errors were found" is a pass. netgen merges series and parallel
      resistors and parallel capacitors, so a dummy or a series segment can hide in a merge: change an active device.
 
-## What the MOS reviews (R1-R14) mean for the passive cells (proposed, not yet applied)
+## What the MOS reviews (R1-R14) mean for the passive cells (R2 and R10 applied 9 / 11 Dec)
 
 - **R2, two to four vias.** Applied in the generator (owner, 9 Dec: "use more than 1 via where space allows"): every
   channel-track and pin connection of the resistor arrays (`rstripes.py`) is a pair of Via1 side by side along the
-  track, centres 0.26 um either side of the stripe centre, on a 0.90 x 0.38 um Metal1 and Metal2 pad (inside the
-  1.40 um stripe pitch). The capacitors and `pnp8` already had via rows. The `--ab` crossing via (superseded) is single.
+  track, centres 0.26 um either side of the stripe centre, on a 0.90 x 0.30 um Metal1 and Metal2 pad (inside the
+  1.40 um stripe pitch; a 0.38 um tall pad breaks M2.2a to the next track and M1.2a above the heads). The
+  capacitors and `pnp8` already had via rows. The `--ab` crossing via (superseded) is single.
 - **R10, no pin lines.** Applied to `deg_r6_ab` / `deg_r4_ab` (owner, 9 Dec): the b lines down the stripe gaps are gone,
-  a and b pins are both on the top edge and the routing is left to l2. `pnp8`'s `ea` line (22.3 um of Metal2 down to
-  the bottom edge) still exists; under R10 it would become a label on the centre emitter pad (not asked yet).
+  a and b pins are both on the top edge and the routing is left to l2. Applied to `pnp8` (owner, 11 Dec): the
+  `ea` line to the bottom edge is gone, `ea` is a label on a 2.4 um Metal2 pad (4 x 4 Via1) on the centre emitter.
 - **R14, no gap without a job.** The owner called a resistor channel inside a PMOS unit array "makes absolutely no
   sense". The degeneration resistors are a primitive of their own; the block places them next to the input pairs,
   not in an empty channel of the PMOS array.
