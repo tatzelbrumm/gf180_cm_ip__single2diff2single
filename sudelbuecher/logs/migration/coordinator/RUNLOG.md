@@ -664,3 +664,15 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   1. rerun and accept the later stretto passes and 1bdf9f4d;
   2. accept the input strip;
   3. the owner decides when to resume the global placement.
+
+## 12 Dec, coordinator: hand edits propagated, drawing rules, switch-matrix draft
+
+- Owner: deleted duplicate label l51 in s16_ctrl.sch on claude/l1-logic-macros (40d7537e) and claude/l2-slot
+  (9f7c425d); netlist unchanged.
+- Owner: propagated 4f7b3489 + 40d7537e (9 files) to migration as 9186f600; record in ACCEPTANCE.md.
+- Owner: drawing rules from the 12 Dec hand edits, with the owner's label rule ("every connection is labeled at
+  least once"): sudelbuecher/skills/xschem-analog-schematic/SKILL.md (40cc8385). Base is the newest skill copy
+  (sg13cmos5l sudel_buecher); the synced plugin copy is older. One unnamed net found: level_shift_5v, the XM8 / XM10
+  drain node.
+- Owner: switch-matrix modes, bit budget and truth tables: docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
+  (migration e3d1d6a4). 22 of 24 latched dig_in bits used. Six decisions open; no session asked to build anything.
