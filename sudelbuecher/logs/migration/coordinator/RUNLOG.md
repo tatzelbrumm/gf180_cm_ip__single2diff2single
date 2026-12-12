@@ -728,3 +728,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   registration and the build ran in the migration checkout; only bg_core_pd build outputs changed, restored with
   git checkout, nothing committed; worktree pruned and the rerun repeated.) Render sent. Slot needs later: XBG MX -> R0
   (ports moved to the top edge); sheet dummies XDR2 / XDR3 listed for removal.
+- Owner: merge oa_core_pd and bg_core_pd into migration first. Taken by path from claude/l2-slot 560aa272 as migration fa89fda1 (blocks, scripts/l2_slot, notes); clean rerun on migration: both blocks all checks pass, XOR 0; check_sheets 0. ACCEPTANCE recorded. Owner: no need to mention the e-mail address.
