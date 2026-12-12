@@ -1631,3 +1631,21 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   vref_s2d_rb clean; vcm_rb reports label `gh` on the node `rvcm_18` (two names, one node), as before on migration.
 - Commit 5158271c. Layouts not taken: migration's bias_dist_pd / pad_ref_rb layouts (3 Dec) still carry the old
   dummies, so their LVS against these netlists is expected to report them (not run).
+
+## oa_core_pd and bg_core_pd stretto layouts from claude/l2-slot 560aa272 (owner, 12 Dec; merged by path)
+
+- Owner (12 Dec): "merge oa_core_pd and bg_core_pd into migration first".
+- Taken by path from claude/l2-slot 560aa272 (its tip): `macros/oa_core_pd`, `macros/bg_core_pd`, `scripts/l2_slot`,
+  `docs/migration/l2-slot/{BACKANNOTATION,STRETTO_OA,STRETTO_BG,NMOS_REWORK_9DEC,PMOS_REWORK_9DEC}.md`.
+  The rest of claude/l2-slot (pad_ref_rb, bias_dist_pd, slot-level layout, task R notes) is not taken.
+- Accepted earlier on claude/l2-slot by clean reruns: oa_core_pd 8a72c26b, a491129f, b64a59f5; bg_core_pd 560aa272.
+- Rerun on migration fa89fda1, clean worktree, `p3prims.py fetch; p3block.py . <block> all; xor_gds.py`:
+
+| Block | Size | Result |
+| --- | --- | --- |
+| oa_core_pd | 56.92 x 45.55 um (was 61.60 x 56.46) | KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.3 / LU.4 / LU.7 ok, XOR 0 |
+| bg_core_pd | 106.60 x 41.87 um (was 112.20 x 49.23) | same, XOR 0 |
+
+- `scripts/g2slot/check_sheets.py`: TOTAL MISMATCHES 0.
+- Open: slot_16's layout on migration still holds the old blocks; in the slot pass XBG goes MX -> R0 (bg_core_pd
+  ports now on the top edge); sheet dummies XDR2 / XDR3 of bg_core_pd listed for removal (BACKANNOTATION section 7).
