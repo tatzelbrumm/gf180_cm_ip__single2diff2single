@@ -1,5 +1,5 @@
 * reference netlist of oa_npair_slot for KLayout LVS (gf180prim)
-.SUBCKT oa_npair_slot vss d10 vnc vres
+.SUBCKT oa_npair_slot d10 vnc vres vss
 M0 d10 vnc vres vss nfet_06v0 W=67.5u L=2u
 M1 vnc vnc vss vss nfet_06v0 W=45u L=2u
 M2 vss vnc vss vss nfet_06v0 W=6u L=2u

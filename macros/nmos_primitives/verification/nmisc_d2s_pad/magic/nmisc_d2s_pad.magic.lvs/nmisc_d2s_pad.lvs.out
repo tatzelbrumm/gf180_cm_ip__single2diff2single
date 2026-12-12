@@ -17,27 +17,17 @@ Device classes nfet_06v0 and nfet_06v0 are equivalent.
 Subcircuit summary:
 Circuit 1: nmisc_d2s_pad                   |Circuit 2: nmisc_d2s_pad                   
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (10)                             |nfet_06v0 (10)                             
-Number of devices: 10                      |Number of devices: 10                      
-Number of nets: 12                         |Number of nets: 12                         
+nfet_06v0 (2)                              |nfet_06v0 (2)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 3                          |Number of nets: 3                          
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: nmisc_d2s_pad                   |Circuit 2: nmisc_d2s_pad                   
 -------------------------------------------|-------------------------------------------
-dc1                                        |dc1                                        
-dc2                                        |dc2                                        
 en_3v3                                     |en_3v3                                     
-en_b                                       |en_b                                       
 vss                                        |vss                                        
-iref                                       |iref                                       
-vabn                                       |vabn                                       
-vcn2                                       |vcn2                                       
-pde                                        |pde                                        
-en_hv                                      |en_hv                                      
-ni                                         |ni                                         
-vbnc                                       |vbnc                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nmisc_d2s_pad and nmisc_d2s_pad are equivalent.

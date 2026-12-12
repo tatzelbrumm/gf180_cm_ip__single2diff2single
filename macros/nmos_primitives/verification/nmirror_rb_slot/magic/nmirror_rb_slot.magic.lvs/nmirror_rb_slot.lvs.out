@@ -28,10 +28,10 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nmirror_rb_slot                 |Circuit 2: nmirror_rb_slot                 
 -------------------------------------------|-------------------------------------------
-vss                                        |vss                                        
-ni                                         |ni                                         
 vbp                                        |vbp                                        
 vref                                       |vref                                       
+vss                                        |vss                                        
+ni                                         |ni                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nmirror_rb_slot and nmirror_rb_slot are equivalent.

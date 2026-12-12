@@ -28,7 +28,21 @@ negative test of the LVS deck on these cells is `macros/nmos_primitives/verifica
 This session's Python ports of DRC and LVS (`scripts/primitives/nmos/ports/`, from before the container was
 repaired) still run with `--ports`.
 
-## How every primitive is built (`scripts/primitives/nmos/mos_array.py`)
+## Rework of 9 Dec (owner: "accepting your step-1 work was completely premature")
+
+Since 9 Dec all cells but `oa_nsmall_slot` and `bg_nsmall_slot` are **gate lines** (`line_array.py`): fingers turned
+so that W runs along one shared poly line per gate net and L (gates connected by abutment), Metal1 S/D stubs wide
+enough for 2 to 4 Via1, one Metal2 bus per net per channel, narrow end dummies (1 um, D = S = `vss` strapped by one
+Metal1 plate), a `vss`-only channel between two lines drawn as a P+ tap strip, series devices turned so that their
+internal node is one short Metal1 bridge (`kpm`, `pde`), and devices of another size or gate moved out of the cells
+(`nsw_s2d_pad`: TGN, BNC; `nen_s2d_pad`: IN; `nmisc_d2s_pad`: DC1-3, IEN, TGN, TDN, SABN, BNC; the l2 stages place
+them). `oa_nsmall_slot`, `bg_nsmall_slot` keep finger rows with a gate head per device. Rules, template and
+gf180mcuD values: `.claude/skills/gate-line-mos-primitives/`. Sizes before / after and the list per cell:
+`SUMMARY.md`, first section; sheet actions: `BACKANNOTATION.md`. Where the older text below disagrees (finger rows,
+legs sharing sources, tap strips between finger rows, devices in strips), the rework and the per-cell sections
+generated below are current.
+
+## How the finger-row primitives were built (`scripts/primitives/nmos/mos_array.py`; now only `*_nsmall_slot`)
 
 ```
    +-- ring (P+ substrate tap, 2 contact rows, Metal1), may be opened per side ----------------+
@@ -177,7 +191,14 @@ def main(out="macros/nmos_primitives", doc="docs/migration/l1-nmos-arrays/PRIMIT
                      f"origin at the lower-left corner.")
         parts.append(f"- Device `{info['model']}`, finger w = {info['w']} um, l = {info['l']} um; ring net `{info['ring_net']}`, "
                      f"ring sides {''.join(k for k, v in info['ring'].items() if v) or 'none'}.")
-        if meta.get("legend") and "drains" in meta:
+        if info.get("abutment"):
+            if meta.get("legend"):
+                parts.append("- Letters in the patterns: " + ", ".join(f"`{k}` / `{v}`" for k, v in meta["legend"].items())
+                             + "; `*` = dummy (D = S = `vss`, the line's gate).")
+            parts.append(f"- Vias per S/D stub (net, vias): {', '.join(f'`{n}` {v}' for n, v in info.get('vias_per_stub', []))}"
+                         + (f"; reduced in a crossing channel: {info['stubs_reduced']}" if info.get("stubs_reduced") else "")
+                         + (f"; P+ tap strips (y um): {info['tap_strips']}" if info.get("tap_strips") else "") + ".")
+        elif meta.get("legend") and "drains" in meta:
             leg = ", ".join(f"{v} = {k} (drain `{meta['drains'][k]}`, {meta['legs'][k]} legs)" for k, v in meta["legend"].items())
             parts.append(f"- Legs: {leg}; `*` = dummy leg. Gate `{meta.get('gate')}`, source `{meta.get('source')}`; "
                          f"end dummies per row: {meta.get('end_dummies')} finger(s), gate `{meta.get('dummy_gate')}`.")
