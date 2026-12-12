@@ -705,3 +705,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Owner: missing xschemrc in pad_ref_rb etc. Added macros/{pad_ref_rb,bias_dist_pd,oa_core_pd,bg_core_pd}/schematic/
   xschem/xschemrc on migration (c6b9f34f), s16_ctrl template. 8 sheets netlist from their folders, 0 missing.
   Pre-existing xschem errors left: vcm_rb label gh on rvcm_18; bypass_rb.sym pin directions vcm / vref.
+- Owner: add the four xschemrc files to claude/l2-slot too: pushed as 4cf82c89 (identical to migration c6b9f34f; 8 sheets netlist, 0 missing); l2-slot told.
