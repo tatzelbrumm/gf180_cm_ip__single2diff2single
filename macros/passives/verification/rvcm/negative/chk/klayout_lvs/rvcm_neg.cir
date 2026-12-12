@@ -1,0 +1,32 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 20:16
+
+.SUBCKT rvcm ivcm sub vssv
+R$1 sub sub sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$2 \$14 \$28 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$3 \$13 \$27 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$4 \$11 \$24 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$5 \$10 \$24 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$6 \$15 \$28 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$7 \$10 \$23 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$8 \$12 \$25 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$9 \$7 \$9 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$10 \$7 \$21 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$11 \$11 \$25 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$12 \$6 \$21 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$13 \$4 \$19 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$14 \$4 \$18 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$15 \$3 \$17 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$16 \$2 \$17 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$17 \$5 \$20 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$18 sub sub sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$19 \$2 ivcm sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$20 \$14 \$27 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$21 \$6 \$20 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$22 \$5 \$19 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$23 \$3 \$18 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$24 \$12 \$26 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$25 \$9 \$23 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$26 vssv \$22 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$27 \$13 \$26 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$28 \$15 \$22 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+.ENDS rvcm
