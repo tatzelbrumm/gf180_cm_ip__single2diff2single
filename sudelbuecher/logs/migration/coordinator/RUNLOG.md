@@ -696,3 +696,6 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   12 Dec 22:17 Berlin (874 turns, model identifiers redacted).
 - Owner: merge claude/l2-slot's bias_dist_pd and pad_ref_rb sheets into migration. Sheets plus source netlists from
   ff9ae96d (5 files) as migration 5158271c; check_sheets.py TOTAL MISMATCHES 0; layouts not taken.
+- l2-slot reported the oa_core_pd stretto (claude/l2-slot 8a72c26b): 56.92 x 48.10 um, -21 % area. Coordinator
+  rerun in a clean worktree (STRETTO_OA.md section 5): KLayout DRC 0, LVS match, negative fails, Magic DRC 0,
+  netgen match, LU.3 / LU.4 / LU.7 ok, XOR 0. Render sent to the owner; bg_core_pd waits for the owner's go.
