@@ -94,9 +94,8 @@ areas from the extraction).
 
 | Device | Sheet | Drawn | Sheet action |
 | --- | --- | --- | --- |
-| XP8C | W 8 u, L 1 u, nf 2 | two separate 4 um islands on the `vpc` gate line (`oas_psing`) | nf 2 -> m 2 |
+| XP8C | W 8 u, L 1 u, nf 2 | two separate 4 um islands on the `vpc` gate line (`oas_pvpc`, no ring) | nf 2 -> m 2 |
 | XMCS, XMCL | W 2 u, L 17.5 u, nf 2 each | two 1 um islands each (l1's `oa_triode_slot`, unchanged) | nf 2 -> m 2 |
 | XM10, XM11 | nf 18 / nf 9 | 18 / 9 islands (l1's `oa_npair_slot`, unchanged) | nf -> m (l1-nmos-arrays BACKANNOTATION, "Rework") |
-| XP2C, XP0C, XMC10, XMS2 | nf 1 | one island each on a gate line | none |
-| XSVPG, XSKS, XMS3 | nf 1 | one island each, lying beside a gate line (gate along x) | none |
+| XP2C, XP0C, XMC10, XMS2, XSVPG, XSKS, XMS3 | nf 1 | one island each on a gate line of their own gate net, no guard ring (owner 12 Dec: the small transistors do not belong into a guard ring) | none |
 | XDN, XDT, XDMPL, XDP0 | dummies | as the l1 cells draw them (6 x 1 um on `vnc`, 2 x 1 um on `vbr`, the mirror's) | none |

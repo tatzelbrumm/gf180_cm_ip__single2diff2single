@@ -36,7 +36,7 @@ import p3prims as P  # noqa: E402
 ROOT = P.ROOT
 GEN = {"n": "eb731a63", "p": "2fb8efe9"}
 SRC = os.path.join(HERE, ".cache", "stretto")
-CELLS = ("oas_npair", "oas_triode", "oas_nvbr", "oas_psing", "oas_mirror", "oas_su")
+CELLS = ("oas_npair", "oas_triode", "oas_nvbr", "oas_pvpc", "oas_svpg", "oas_mirror", "oas_su")
 
 
 def gen_src(kind):
@@ -80,10 +80,17 @@ def _spec(NA, LA, name, lines, w, l, ring, ring_net="vss", opts=None):
     return s
 
 
+OFF = dict(N=False, S=False, E=False, W=False)
+LOOSE_N = ("oas_nvbr",)
+LOOSE_P = ("oas_pvpc", "oas_svpg")
+
+
 def specs():
-    """rework (owner 12 Dec, "close the empty space"): the triode keeps its east ring side, which the shorter cells
-    beside it lean on; MS2 and MC10 on two vbr lines (one bus channel between them), SKS / MS3 lying above; the PMOS
-    singles unrotated with their north side open under the start-up row's south ring side"""
+    """owner, 12 Dec: "BREAK UP THE MIDDLE CELLS. THE SMALL TRANSISTORS DON'T BELONG INTO THE GUARD RING." / "move them
+    wherever they fit": the single devices are gate lines without any ring (ring sides all off, as l1-nmos-arrays'
+    nsw_s2d_pad / nen_s2d_pad), placed loose in the block; their bulk is the substrate tapped by the pair's and the
+    triode's rings (NMOS) or the n-well tapped by the mirror's and the start-up row's ring (PMOS), within the latch-up
+    distances. Same-gate devices share one gate line (vbr: MC10, MS2; vpc: P8C, P2C, P0C)."""
     NA, LA = _nmos()
     out = {}
     s = NA.oa_npair_slot_line()
@@ -92,22 +99,23 @@ def specs():
     s = NA.oa_triode_slot_line(ring=dict(N=True, S=False, E=True, W=True))
     s.name = "oas_triode"
     out["oas_triode"] = s
-    out["oas_nvbr"] = _spec(NA, LA, "oas_nvbr", [
+    out["oas_nvbr"] = _spec(NA, LA, "oas_nvbr", [                     # four lines, no ring: MS2, MC10 (vbr), MS3, SKS
         dict(gate="vbr", l=1.0, islands=[_isl("MS2", 10.0, "vss", "ks")]),
-        dict(gate="vbr", l=1.0, islands=[_isl("MC10", 10.0, "d10", "vpc")],
-             lying=[dict(dev="SKS", w=1.0, l=1.0, s="vss", d="ks", g="en_b", side="s"),
-                    dict(dev="MS3", w=0.5, l=2.0, s="vss", d="vpc", g="ks", side="s")])], 10.0, 1.0,
-        dict(N=True, S=False, E=True, W=False))
-    out["oas_psing"] = _spec(NA, LA, "oas_psing", [dict(
+        dict(gate="vbr", l=1.0, islands=[_isl("MC10", 10.0, "d10", "vpc")]),
+        dict(gate="ks", l=2.0, islands=[_isl("MS3", 0.5, "vss", "vpc")]),
+        dict(gate="en_b", l=1.0, islands=[_isl("SKS", 1.0, "vss", "ks")])], 10.0, 1.0, dict(OFF))
+    out["oas_pvpc"] = _spec(NA, LA, "oas_pvpc", [dict(
         gate="vpc", l=1.0, islands=[_isl("P8C", 4.0, "c8", "vnc"), _isl("P8C", 4.0, "c8", "vnc"),
-                                    _isl("P2C", 2.0, "c2", "vbr"), _isl("P0C", 1.0, "vpg", "vpc")],
-        lying=[dict(dev="SVPG", w=1.0, l=1.0, s="vdd", d="vpg", g="en", side="s")])], 4.0, 1.0,
-        dict(N=False, S=True, E=True, W=True), ring_net="vdd")
+                                    _isl("P2C", 2.0, "c2", "vbr"), _isl("P0C", 1.0, "vpg", "vpc")])], 4.0, 1.0,
+        dict(OFF), ring_net="vdd")
+    out["oas_svpg"] = _spec(NA, LA, "oas_svpg", [dict(
+        gate="en", l=1.0, islands=[_isl("SVPG", 1.0, "vdd", "vpg")])], 1.0, 1.0, dict(OFF), ring_net="vdd")
     return out
 
 
 def to_pmos(ly, top):
-    """the NMOS gate-line cell as PMOS: device implant n+ -> p+, tap implant p+ -> n+, n-well over the outline"""
+    """the NMOS gate-line cell as PMOS: device implant n+ -> p+, tap implant p+ -> n+, n-well 0.10 um beyond the
+    outline (it merges with the n-well of the neighbours it is placed against)"""
     import klayout.db as db
     top.flatten(True)
     nplus, pplus, nw = ly.layer(32, 0), ly.layer(31, 0), ly.layer(21, 0)
@@ -117,7 +125,34 @@ def to_pmos(ly, top):
     top.shapes(pplus).insert(a)
     top.shapes(nplus).insert(b)
     pr = db.Region(top.shapes(ly.layer(0, 0))).bbox()
-    top.shapes(nw).insert(pr)
+    top.shapes(nw).insert(pr.enlarged(100, 100))     # devices 0.50 um inside the outline; DF.4c_MV wants 0.60
+
+
+def split_pins(ly, top):
+    """a ringless gate-line cell does not join the buses of one net in different channels (the generator ties bulk
+    buses to the ring bars, which are left off): label every separate pin polygon of a net with its own name
+    (net@1, net@2 ...), so that the router connects each of them; the block maps them back to the net"""
+    import klayout.db as db
+    for ll, dl in ((34, 34), (36, 36)):
+        li, ld = ly.find_layer(ll, 10), ly.layer(dl, 0)
+        if li is None:
+            continue
+        draw = db.Region(top.begin_shapes_rec(ld)).merged()
+        polys = list(draw.each())
+        seen = {}
+        for sh in list(top.shapes(li).each()):
+            if not sh.is_text():
+                continue
+            t = sh.text
+            hit = [k for k, q in enumerate(polys) if q.inside(db.Point(t.x, t.y))]
+            if not hit:
+                continue
+            ids = seen.setdefault(t.string, [])
+            if hit[0] not in ids:
+                ids.append(hit[0])
+            k = ids.index(hit[0])
+            if k:
+                sh.text = db.Text(f"{t.string}@{k}", t.trans)
 
 
 def write(name, arr, pmos=False):
@@ -126,6 +161,8 @@ def write(name, arr, pmos=False):
     top = ly.top_cell()
     if pmos:
         to_pmos(ly, top)
+    if name in LOOSE_N + LOOSE_P:
+        split_pins(ly, top)
     os.makedirs(P.CACHE, exist_ok=True)
     gds = P.path(name)
     ly.write(gds)
@@ -211,7 +248,7 @@ def generate():
 
     for name, s in specs().items():
         arr = LA.LineArray(s)
-        rep[name] = write(name, arr, pmos=(name == "oas_psing"))
+        rep[name] = write(name, arr, pmos=(name in LOOSE_P))
         rep[name]["generator"] = f"claude/l1-nmos-arrays {GEN['n']} scripts/primitives/nmos/line_array.py"
     # outlines onto the wells / bars where the neighbour is known (geometry unchanged)
     rep["oas_mirror"]["size"] = trim("oas_mirror", "NSW")
@@ -237,9 +274,10 @@ def generate():
 # the short gaps between bar ends and bars, and between the parallel bars of the mirror and the start-up row (tap
 # COMP, implant and Metal1), so that each region has one continuous ring.
 #
-#   start-up oas_su (one row, its south ring side shared by the mirror below and the PMOS singles)
-#   oas_triode | oas_psing (N open) over oas_nvbr (W open) | channel | oas_mirror (E open: P1 joint)
-#   oas_npair (closed ring; its north side the tap of the NMOS cells above)
+#   start-up oas_su (one row, its south ring side shared by the mirror below)
+#   oas_triode | loose devices: PMOS (oas_svpg, oas_pvpc) under the start-up row against the mirror, NMOS (oas_nvbr:
+#                MS2, MC10, MS3, SKS on four lines) on the pair's tap beside the triode | oas_mirror (E open: P1 joint)
+#   oas_npair (closed ring; its north side the tap of the NMOS above)
 
 
 def sizes():
@@ -255,24 +293,35 @@ def sizes():
     return out
 
 
+GAP_D = 0.70        # between loose devices (their outlines carry 0.50 um margins already)
+
+
 def place():
     """[(instance, cell, x, y)] (lower left of the outline) and the block size"""
     S = sizes()
     wn, hn = S["oas_npair"]
     wt, ht = S["oas_triode"]
-    wv, hv = S["oas_nvbr"]
-    wp, hp = S["oas_psing"]
     wm, hm = S["oas_mirror"]
     ws, hs = S["oas_su"]
-    W = round(max(wn, ws, wt + max(wv, wp) + wm), 3)
-    yb = hn                                          # NMOS cells and the mirror stand on oas_npair's north side
+    W = round(max(wn, ws, wt + wm), 3)
+    yb = hn                                          # triode, NMOS devices and the mirror stand on the pair's tap
     ys = round(yb + max(hm, ht), 3)                  # start-up row on the mirror
-    yp = round(ys - hp, 3)                           # PMOS singles under the start-up row's south side
-    assert yp >= yb + hv - 1e-6, ("PMOS singles overlap oas_nvbr", yp, yb + hv)
+    xm = round(W - wm, 3)
     H = round(ys + hs, 3)
-    return [("NP", "oas_npair", 0.0, 0.0), ("TR", "oas_triode", 0.0, yb), ("NV", "oas_nvbr", wt, yb),
-            ("PS", "oas_psing", wt, yp), ("PM", "oas_mirror", round(W - wm, 3), yb),
-            ("SU", "oas_su", round(W - ws, 3), ys)], (W, H)
+    pl = [("NP", "oas_npair", 0.0, 0.0), ("TR", "oas_triode", 0.0, yb), ("PM", "oas_mirror", xm, yb),
+          ("SU", "oas_su", round(W - ws, 3), ys)]
+    # NMOS: the four single-device lines (no ring) on the pair's tap beside the triode
+    wv, hv = S["oas_nvbr"]
+    pl.append(("NV", "oas_nvbr", wt, yb))
+    # PMOS: the vpc line under the start-up row against the mirror, SVPG west of it (one n-well with both)
+    wp, hp = S["oas_pvpc"]
+    xp = round(xm - wp, 3)
+    pl.append(("PV", "oas_pvpc", xp, round(ys - hp, 3)))
+    wg, hg = S["oas_svpg"]
+    pl.append(("PG", "oas_svpg", round(xp - wg, 3), round(ys - hg, 3)))
+    assert wt + wv <= xm - 0.6 + 0.5, "NMOS devices too close to the mirror's n-well"
+    assert yb + hv - 0.5 + 0.6 <= round(ys - hp, 3) - 0.1, "NMOS devices too close to the PMOS n-well"
+    return pl, (W, H)
 
 
 def assemble(gds, name="oas_place"):

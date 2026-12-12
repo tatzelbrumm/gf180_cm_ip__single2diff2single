@@ -209,11 +209,13 @@ block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb
 # oa_core_pd, stretto (owner 12 Dec, via the coordinator: "redesign the block layouts of oa_core_pd and bg_core_pd. No
 # particular geometric constraints except compactness. Try not to get above metal2"; then "rework oa_core_pd further
 # first, close the empty space"): built by stretto_oa.py from the revised l1 generators (floorplan in its place()).
-# Bottom: oa_npair_slot (closed ring; its north side the tap of the NMOS cells above). Middle: the triode pair (east
-# ring side kept), the two vbr lines MS2 / MC10 with SKS and MS3 lying (leaning on the triode), the PMOS singles above
-# them (north side open), a routing channel, pmos_oa_core_mirror (east side open on the block's east edge: P1 joint
-# with bias_dist_pd). Top: the start-up row (l2s_su_oa unchanged) on the mirror, its south ring side shared by the
-# mirror and the singles: one NMOS ring, one PMOS ring, one n-well. Rings of abutted cells joined by stretto_oa.join
+# Bottom: oa_npair_slot (closed ring; its north side the tap of the NMOS above). Middle: the triode pair (east ring
+# side kept), the single devices loose, without rings (owner 12 Dec: "BREAK UP THE MIDDLE CELLS. THE SMALL TRANSISTORS
+# DON'T BELONG INTO THE GUARD RING", "move them wherever they fit"): MS2, MC10 (vbr), MS3, SKS on four lines on the
+# pair's tap; P8C / P2C / P0C (one vpc line) and SVPG under the start-up row against the mirror, in its n-well;
+# pmos_oa_core_mirror (east side open on the block's east edge: P1 joint with bias_dist_pd). Top: the start-up row
+# (l2s_su_oa unchanged) on the mirror, its south ring side bridged to the mirror's north side: one NMOS ring, one
+# PMOS ring, one n-well. Rings of abutted cells joined by stretto_oa.join
 # (post step); vss / vdd pins that the rings join are "_" nets (not routed). Ports on the west edge, on Metal2 (the
 # window is clipped to the block).
 import stretto_oa as SO  # noqa: E402
@@ -223,14 +225,16 @@ def _oa_place():
     pl, (W, H) = SO.place()
     nets = {"NP": dict(vss="vss", d10="d10", vnc="vnc", vres="vres"),
             "TR": dict(vss="_vss_tr", vbr="vbr", vres="vres"),
-            "NV": dict(vss="_vss_nv", vpc="vpc", ks="ks", vbr="vbr", d10="d10", en_b="en_b"),
-            "PS": dict(vdd="_vdd_ps", vnc="vnc", vbr="vbr", vpc="vpc", vpg="vpg", en="en", c8="c8", c2="c2"),
+            # loose single devices (no ring of their own): every pin piece routed, vss / vdd included (net@k: a
+            # separate piece of net, stretto_oa.split_pins)
+            "NV": None, "PV": None, "PG": None,
             "PM": dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd"),
             "SU": dict(ks="ks", ms1="_ms1", en_b="en_b", vdd="vdd")}
     # the tap bridges that the post step draws (Metal1): blocked for routing on Metal1, with the Metal1 space around
     keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
             for b in SO.bridge_boxes()]
-    return [(i, c, x, y, None, nets[i]) for i, c, x, y in pl], W, H, keep
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
 
 
 block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd", None, None, _oa_place,
