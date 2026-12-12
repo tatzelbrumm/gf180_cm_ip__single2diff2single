@@ -31,10 +31,10 @@ Circuit 1: pmos_bg_cascodes                |Circuit 2: pmos_bg_cascodes
 -------------------------------------------|-------------------------------------------
 vpc_bg                                     |vpc_bg                                     
 vdd                                        |vdd                                        
-ca                                         |ca                                         
-g                                          |g                                          
 cb                                         |cb                                         
 vpg_bg                                     |vpg_bg                                     
+ca                                         |ca                                         
+g                                          |g                                          
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_bg_cascodes and pmos_bg_cascodes are equivalent.

@@ -1,0 +1,14 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 16:27
+
+.SUBCKT pmos_dda_pairs4 u0_gn u0_gp u0_sa u0_sb u0_x u0_y u1_gn u1_gp u1_sa
++ u1_sb u1_x u1_y u2_gn u2_gp u2_sa u2_sb u2_x u2_y u3_gn u3_gp u3_sa u3_sb
++ u3_x u3_y
+M$1 u3_x u3_gn u3_sb u3_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$3 u2_y u2_gp u2_sa u2_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$5 u1_x u1_gn u1_sb u1_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$7 u0_y u0_gp u0_sa u0_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$9 u1_y u1_gp u1_sa u1_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$11 u2_x u2_gn u2_sb u2_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$13 u0_x u0_gn u0_sb u0_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$15 u3_y u3_gp u3_sa u3_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+.ENDS pmos_dda_pairs4
