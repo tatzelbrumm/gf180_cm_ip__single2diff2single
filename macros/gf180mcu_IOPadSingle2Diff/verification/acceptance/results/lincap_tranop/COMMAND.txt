@@ -1,2 +1,2 @@
-python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model lincap --tag tranop --cases /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/tranop_cases.yaml
-started 2026-12-12T23:05:23+00:00, CACE exit code 0
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model lincap --tag tranop --cases /home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/floor/tranop_cases.yaml
+started 2026-12-12T23:21:58+00:00, CACE exit code 0

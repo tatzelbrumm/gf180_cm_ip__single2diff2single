@@ -17,7 +17,7 @@ XF2 x y vfbn vcm vdd vss vbp unit_r2
 * --- folded cascode: 30 uA sinks (4 x 5 uA from the units + 10 uA branch) = 6 fingers of BN (6u / 6u at 5 uA)
 *     floor redesign (12 Dec, vcm fixed at 1.12 V): cascodes CX / CY / CXC / CYC 30u/3u nf 2 (were 10u/2u), sinks and
 *     their diode BN doubled in W (same mirror ratio), BNC 1u/6u (was 1u/15u) lowers vbnc; BN cascoded by BNK (s2d_pd.spice).
-*     Lowest output about 0.45 V (was 0.75 V) at ss 125 C; see docs/migration/g2-input-pad/SUMMARY.md, floor redesign.
+*     Lowest output at the window edge about 0.46 V (v5: about 0.66 V) at ss 125 C; see docs/migration/g2-input-pad/SUMMARY.md, floor redesign.
 XSX x vbn vss vss nfet_06v0 W=60u L=6u nf=10
 XSY y vbn vss vss nfet_06v0 W=60u L=6u nf=10
 XCX voutp vbnc x vss nfet_06v0 W=30u L=3u nf=2

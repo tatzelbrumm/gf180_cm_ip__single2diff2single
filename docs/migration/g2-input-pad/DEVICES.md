@@ -4,14 +4,14 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-inpu
 `macros/gf180mcu_IOPadSingle2Diff/netlist/source/` (`s2d_units.spice`, `s2d_mpdda.spice`, `s2d_pd.spice`,
 `s2d_pad_in.spice`, `macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice` (g1-pad-devices), `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
 
-**Version 6, 2026-12-12** (v6: floor redesign at vcm fixed 1.12 V, owner 12 Dec "lower the floor": N cascodes CX / CY / CXC / CYC 30u / 3u nf 2 (were 10u / 2u), sinks and BN doubled in W (same mirror ratio), BNC 1u / 6u (was 1u / 15u), new BNK cascodes BN; the dummies MDS1 / MDS2 are still those of the v5 layout; `SUMMARY.md` section 9. v5: layout back-annotation of l2-input-pad `docs/migration/l2-input-pad/BACKANNOTATION.md`:
+**Version 6, 2026-12-12** (v6: floor redesign at vcm fixed 1.12 V, owner 12 Dec "lower the floor": N cascodes CX / CY / CXC / CYC 30u / 3u nf 2 (were 10u / 2u), sinks and BN doubled in W (BN then 1.25 % wider for the CM trim: 12.15u), BNC 1u / 6u (was 1u / 15u), new BNK cascodes BN; the dummies MDS1 / MDS2 are still those of the v5 layout; `SUMMARY.md` section 9. v5: layout back-annotation of l2-input-pad `docs/migration/l2-input-pad/BACKANNOTATION.md`:
 unit tails and loads 4 fingers, 19 dummy sink fingers on vbn, RN / RP body on VSS; v4.1: keeper KP as two 1u / 25u in series, layout back-annotation; v4, coordinator decisions: shared-cell tails L 4 um in both pads, load capacitors 10 x 10 um;
 sinks stay L 6 um, see section 7. v3: fail-safe enable `s2d_en`, section 4b; v1 had tails L 4 um; v2 took the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
 at schematic level; see `SUMMARY.md`), not final. Layout wins: tell this session (or write in your own notes) where a
 layout choice departs from this table, and the schematic is back-annotated.
 
 Operating point: ring `DVDD` = 3.3 V, typical, 27 C, `vcm` = 1.2 V, `vref` = 1.0 V, pad = `vref`, `iref` = 5 uA
-(v6 currents: `LOG/floor/v7/devtable.txt`; BN and the sinks both at Vds 0.29 V, Vdsat 0.20 V; command: `python3 devtable.py` in the session's work folder, which is copied to
+(v6 currents: `LOG/floor/v8/devtable.txt`; BN at Vds 0.29 V, the sinks at 0.30 V, Vdsat 0.20 V; command: `python3 devtable.py` in the session's work folder, which is copied to
 `macros/gf180mcu_IOPadSingle2Diff/scripts/`). Currents in uA. W is the total width over all fingers (`nf`), as the
 PDK symbols use it; finger width = W / nf.
 
@@ -42,15 +42,15 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | F2 | unit_r2 | | | | 10 | x y vfbn vcm | U |
 | M1 | unit_r2 | | | | 10 | xc yc vfbp vcm | U |
 | M2 | unit_r2 | | | | 10 | xc yc vfbn vcm | U |
-| SX, SY | nfet_06v0 | 60u | 6u | 10 | 25.7 | x / y, vbn, vss, vss | S (unit finger 6u x 6u, = a BN finger) |
-| SXC, SYC | nfet_06v0 | 36u | 6u | 6 | 15.4 | xc / yc, vbn, vss, vss | S |
-| CX, CY | nfet_06v0 | 30u | 3u | 2 | 5.4 | voutp / voutn, vbnc, x / y, vss | CN |
-| CXC | nfet_06v0 | 30u | 3u | 2 | 5.4 | vcmfb, vbnc, xc, vss | CN |
-| CYC | nfet_06v0 | 30u | 3u | 2 | 5.2 | vdd, vbnc, yc, vss | CN |
-| LP, LN | pfet_06v0 | 24u | 4u | 4 | 5.4 | lp / ln, vcmfb, vdd, vdd | L |
-| D | pfet_06v0 | 24u | 4u | 4 | 5.4 | dd, vcmfb, vdd, vdd | L (CMFB diode, a replica of a load) |
-| LPC, LNC | pfet_06v0 | 10u | 2u | 1 | 5.4 | voutp / voutn, vbpc, lp / ln, vdd | CP |
-| DC | pfet_06v0 | 10u | 2u | 1 | 5.4 | vcmfb, vbpc, dd, vdd | CP |
+| SX, SY | nfet_06v0 | 60u | 6u | 10 | 25.4 | x / y, vbn, vss, vss | S (unit finger 6u x 6u, = a BN finger) |
+| SXC, SYC | nfet_06v0 | 36u | 6u | 6 | 15.2 | xc / yc, vbn, vss, vss | S |
+| CX, CY | nfet_06v0 | 30u | 3u | 2 | 5.1 | voutp / voutn, vbnc, x / y, vss | CN |
+| CXC | nfet_06v0 | 30u | 3u | 2 | 5.1 | vcmfb, vbnc, xc, vss | CN |
+| CYC | nfet_06v0 | 30u | 3u | 2 | 5.1 | vdd, vbnc, yc, vss | CN |
+| LP, LN | pfet_06v0 | 24u | 4u | 4 | 5.1 | lp / ln, vcmfb, vdd, vdd | L |
+| D | pfet_06v0 | 24u | 4u | 4 | 5.1 | dd, vcmfb, vdd, vdd | L (CMFB diode, a replica of a load) |
+| LPC, LNC | pfet_06v0 | 10u | 2u | 1 | 5.1 | voutp / voutn, vbpc, lp / ln, vdd | CP |
+| DC | pfet_06v0 | 10u | 2u | 1 | 5.1 | vcmfb, vbpc, dd, vdd | CP |
 | MDS1, MDS2 | nfet_06v0 | 60u, 54u | 6u | 10, 9 | 0 | vss, vbn, vss, vss | S: the 19 dummy fingers of nsink_s2d_el (v5 layout; to re-derive for the v6 sinks) |
 | CLP, CLN | cap_nmos_06v0 | 10u | 10u | - | - | voutp / voutn (gate), vss | C: 0.22 pF each above 1 V |
 
@@ -73,7 +73,7 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | PBN | pfet_06v0 | 20u | 4u | 2 | 5.1 | vbn, vbp, vdd, vdd | T (= a tail) |
 | PBNC | pfet_06v0 | 8u | 4u | 1 | 2.0 | vbnc, vbp, vdd, vdd | T (ratio 0.4) |
 | BP | pfet_06v0 | 20u | 4u | 2 | 5.1 | vbp, vbp, vdd, vdd | T (diode = a tail) |
-| BN | nfet_06v0 | 12u | 6u | 2 | 5.1 | bnx, vbn, vss, vss | S (diode, gate on BNK's drain vbn; 2 sink fingers) |
+| BN | nfet_06v0 | 12.15u | 6u | 2 | 5.1 | bnx, vbn, vss, vss | S (diode, gate on BNK's drain vbn; 2 fingers of 6.075u: 1.25 % wider than a sink finger on purpose, CM trim) |
 | BNK | nfet_06v0 | 30u | 3u | 2 | 5.1 | vbn, vbnc, bnx, vss | CN (= one CX: BN sees the sinks' drain voltage) |
 | BNC | nfet_06v0 | 1u | 6u | 1 | 2.0 | vbnc, vbnc, vss, vss | none (cascode bias) |
 | BPC | pfet_06v0 | 2u | 6u | 1 | 2.0 | vbpc, vbpc, vdd, vdd | none (cascode bias) |
@@ -110,7 +110,7 @@ Only RN and RP are new devices in the pad block; all other rows are already draw
 | U: units | A1, A2, F1, F2, M1, M2 as whole cells (layout identical, same orientation or common-centroid) | gain = 2 exactly (A vs F), output common mode (M vs F) |
 | inside each unit | Ma with Mb; Ta with Tb; the 4 resistor segments | offset of that unit |
 | T: tails | 12 tails Ta / Tb + BP + PBN (+ PBNC, 0.4 of one) | tail current = bias diode |
-| S: sinks | SX, SY (10 fingers each), SXC, SYC (6 each), BN (2): 34 identical fingers 6u x 6u | offset (SX vs SY dominates the mismatch offset); common-centroid |
+| S: sinks | SX, SY (10 fingers each), SXC, SYC (6 each): 32 identical fingers 6u x 6u; BN 2 fingers 6.075u x 6u (deliberate ratio) | offset (SX vs SY dominates the mismatch offset); common-centroid |
 | N: tree | NI, NBP (1 finger each), NBPC (0.4) | bias currents |
 | L: loads | LP, LN, D | output common mode, offset |
 | CN, CP: cascodes | CX = CY = CXC = CYC = BNK; LPC = LNC = DC | symmetry; BNK sets BN's drain voltage like CX sets the sinks' |
