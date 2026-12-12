@@ -408,3 +408,39 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   re-exported in full from the session transcript with export_chatlog.py (105 turns, through 4 Dec 16:09 Berlin);
   header names no model; model identifiers ("Claude [model]", "[model id]") and fragments of the owner's address
   ("[address]") redacted; the internal reasoning trace is not included. README entry updated.
+
+## 2026-12-05 to 2026-12-08 (Europe/Berlin) task V, task R, stretto R (summary; details in the repository)
+
+- Task V rows 4 / 5 (rcx netlist of slot_16, LU.7 question) answered.
+- Task R (owner, 8 Dec): pads re-joined as pad cell + 75 um strip; slot floorplan and vdd_5v0 network proposal
+  (docs/migration/l2-slot/FLOORPLAN_R.md, scripts/l2_slot/plan_r.py: input path 2.47 ohm, was 27.07); blocks re-placed
+  out of the bands; strip mode in the slot scripts, off by default; slot route stopped on the owner's word (18:20).
+- Stretto of the reference blocks (owner 8 Dec 18:20, "compact"): bg_core_pd, oa_core_pd, bias_dist_pd, pad_ref_rb
+  and its four sub-blocks, s16_ctrl (logic-macros P2); the four together -14.8 %; all checks pass
+  (docs/migration/l2-slot/STRETTO_R.md). Sheet back-annotation of the dummies (ff9ae96d, BACKANNOTATION.md section 5).
+- Owner, 8 Dec 23:35: stop proactive higher-level layout; claude/l2-slot at 9b52d605, nothing half-pushed.
+
+## 2026-12-09 to 2026-12-11 (Europe/Berlin) l1 reworks: data only, layout on hold
+
+- Owner via l1-nmos-arrays / l1-pmos-arrays: "update their data but not to start their layout". Notes on claude/l2-slot:
+  NMOS_REWORK_9DEC.md (e26ee530, 520b954c: pins stop short of the cell edges, nmirror_tree_rb narrower, MDTN6 off the
+  sheet; oa_nsmall_slot / nsw_rb_slot retired), PMOS_REWORK_9DEC.md (5f3052ea: mirrors narrower with Metal1 pins,
+  pmos_bg_cascodes redrawn, P1 pair 109.13, P9 row 139.98).
+- l1-passives (11 Dec): data available, owner: do not act until told. Nothing done.
+
+## 2026-12-12 (Europe/Berlin) owner's s16 sheet edits; oa_core_pd stretto
+
+- Owner asked for a sanity check of the hand edit 06ea285f (s16_ctrl.sch, s16_mode.sym): drawn for l1-logic-macros'
+  new xgate symbol, which claude/l2-slot did not have (s16_ctrl 10 mismatches). On the owner's word: the nine files of
+  claude/l1-logic-macros 4f7b3489 (four glue symbols, level_shift_5v.sch, s16_ls5 / s16_mode / s16_ctrl sheets,
+  s16_mode.sym) taken as 36b6276c: check_sheets 0 mismatches on all 13 sheets. The coordinator's 9f7c425d (duplicate
+  label), c08a771c (S1_P), a79855dc (label flip) merged; 0 mismatches each time.
+- oa_core_pd stretto (owner via the coordinator, 21:15 UTC): scripts/l2_slot/stretto_oa.py builds the block from the
+  revised l1 generators (nmos eb731a63, pmos 2fb8efe9; the same blobs as migration 65c012ce): one NMOS substrate region
+  with one ring, one n-well, singles on gate lines, ring gaps bridged by a post step. 56.92 x 48.10 um (was 61.60 x
+  56.46, -21.3 %), gate area 24.8 % (was 19.5 %); KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match,
+  LU ok, XOR 0, also from a clean worktree. Metal3 9.0 um2 of forced crossings. 3e969249, merged 8a72c26b; reported
+  to the coordinator; bg_core_pd waits for its go (docs/migration/l2-slot/STRETTO_OA.md).
+- Chat log re-exported in full with export_chatlog.py (137 turns, through 12 Dec 22:33 Berlin); header names no model;
+  model identifiers ("Claude [model]", "[model]", "[model id]") and fragments of the owner's address ("[address]")
+  redacted; the internal reasoning trace is not included.
