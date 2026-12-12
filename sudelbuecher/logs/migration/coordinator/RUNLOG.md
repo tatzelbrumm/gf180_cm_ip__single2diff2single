@@ -694,3 +694,5 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   (490927f8) and claude/l2-slot (a79855dc); both branches had the parent version, so no other change.
 - Owner: update chat logs and logs every now and then while work runs. Coordinator chat log re-exported through
   12 Dec 22:17 Berlin (874 turns, model identifiers redacted).
+- Owner: merge claude/l2-slot's bias_dist_pd and pad_ref_rb sheets into migration. Sheets plus source netlists from
+  ff9ae96d (5 files) as migration 5158271c; check_sheets.py TOTAL MISMATCHES 0; layouts not taken.
