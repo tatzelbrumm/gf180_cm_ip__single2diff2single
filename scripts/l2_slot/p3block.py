@@ -207,13 +207,15 @@ block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb
 
 
 # oa_core_pd, stretto (owner 12 Dec, via the coordinator: "redesign the block layouts of oa_core_pd and bg_core_pd. No
-# particular geometric constraints except compactness. Try not to get above metal2"): built by stretto_oa.py from the
-# revised l1 generators. Bottom: oa_npair_slot (closed ring, its north side the tap strip of the NMOS band). Middle
-# band: the triode pair and the vbr gate line (MC10, MS2, SKS, MS3) in one substrate region on that ring; the PMOS
-# singles (P8C, P2C, P0C, SVPG) and pmos_oa_core_mirror in one n-well, one ring (the singles lean on the mirror's west
-# side; its east side stays open on the block's east edge for the P1 joint with bias_dist_pd). Top: the start-up
-# l2s_su_oa, unchanged, in the same n-well. Rings of abutted cells joined by stretto_oa.join (post step); vss / vdd
-# pins that the rings join are "_" nets (not routed). Ports on the west edge, on Metal2.
+# particular geometric constraints except compactness. Try not to get above metal2"; then "rework oa_core_pd further
+# first, close the empty space"): built by stretto_oa.py from the revised l1 generators (floorplan in its place()).
+# Bottom: oa_npair_slot (closed ring; its north side the tap of the NMOS cells above). Middle: the triode pair (east
+# ring side kept), the two vbr lines MS2 / MC10 with SKS and MS3 lying (leaning on the triode), the PMOS singles above
+# them (north side open), a routing channel, pmos_oa_core_mirror (east side open on the block's east edge: P1 joint
+# with bias_dist_pd). Top: the start-up row (l2s_su_oa unchanged) on the mirror, its south ring side shared by the
+# mirror and the singles: one NMOS ring, one PMOS ring, one n-well. Rings of abutted cells joined by stretto_oa.join
+# (post step); vss / vdd pins that the rings join are "_" nets (not routed). Ports on the west edge, on Metal2 (the
+# window is clipped to the block).
 import stretto_oa as SO  # noqa: E402
 
 

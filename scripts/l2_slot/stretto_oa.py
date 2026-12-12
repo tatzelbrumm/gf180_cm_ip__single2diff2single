@@ -36,7 +36,7 @@ import p3prims as P  # noqa: E402
 ROOT = P.ROOT
 GEN = {"n": "eb731a63", "p": "2fb8efe9"}
 SRC = os.path.join(HERE, ".cache", "stretto")
-CELLS = ("oas_npair", "oas_triode", "oas_nvbr", "oas_psing", "oas_mirror")
+CELLS = ("oas_npair", "oas_triode", "oas_nvbr", "oas_psing", "oas_mirror", "oas_su")
 
 
 def gen_src(kind):
@@ -81,24 +81,28 @@ def _spec(NA, LA, name, lines, w, l, ring, ring_net="vss", opts=None):
 
 
 def specs():
+    """rework (owner 12 Dec, "close the empty space"): the triode keeps its east ring side, which the shorter cells
+    beside it lean on; MS2 and MC10 on two vbr lines (one bus channel between them), SKS / MS3 lying above; the PMOS
+    singles unrotated with their north side open under the start-up row's south ring side"""
     NA, LA = _nmos()
     out = {}
     s = NA.oa_npair_slot_line()
     s.name = "oas_npair"
     out["oas_npair"] = s
-    s = NA.oa_triode_slot_line(ring=dict(N=True, S=False, E=False, W=True))
+    s = NA.oa_triode_slot_line(ring=dict(N=True, S=False, E=True, W=True))
     s.name = "oas_triode"
     out["oas_triode"] = s
-    out["oas_nvbr"] = _spec(NA, LA, "oas_nvbr", [dict(
-        gate="vbr", l=1.0, islands=[_isl("MC10", 10.0, "d10", "vpc"), _isl("MS2", 10.0, "vss", "ks")],
-        lying=[dict(dev="SKS", w=1.0, l=1.0, s="vss", d="ks", g="en_b", side="s"),
-               dict(dev="MS3", w=0.5, l=2.0, s="vss", d="vpc", g="ks", side="s")])], 10.0, 1.0,
-        ring_rot(S=False), opts=dict(rotate=90))
+    out["oas_nvbr"] = _spec(NA, LA, "oas_nvbr", [
+        dict(gate="vbr", l=1.0, islands=[_isl("MS2", 10.0, "vss", "ks")]),
+        dict(gate="vbr", l=1.0, islands=[_isl("MC10", 10.0, "d10", "vpc")],
+             lying=[dict(dev="SKS", w=1.0, l=1.0, s="vss", d="ks", g="en_b", side="s"),
+                    dict(dev="MS3", w=0.5, l=2.0, s="vss", d="vpc", g="ks", side="s")])], 10.0, 1.0,
+        dict(N=True, S=False, E=True, W=False))
     out["oas_psing"] = _spec(NA, LA, "oas_psing", [dict(
         gate="vpc", l=1.0, islands=[_isl("P8C", 4.0, "c8", "vnc"), _isl("P8C", 4.0, "c8", "vnc"),
                                     _isl("P2C", 2.0, "c2", "vbr"), _isl("P0C", 1.0, "vpg", "vpc")],
-        lying=[dict(dev="SVPG", w=1.0, l=1.0, s="vdd", d="vpg", g="en", side="d")])], 4.0, 1.0,
-        ring_rot(E=False), ring_net="vdd", opts=dict(rotate=90))
+        lying=[dict(dev="SVPG", w=1.0, l=1.0, s="vdd", d="vpg", g="en", side="s")])], 4.0, 1.0,
+        dict(N=False, S=True, E=True, W=True), ring_net="vdd")
     return out
 
 
@@ -162,6 +166,43 @@ def mirror():
     return dict(size=[round(b.width(), 3), round(b.height(), 3)], ports=["vpg_oa", "c2", "c8", "vdd"])
 
 
+# Outline trimming (rework): the generators' outlines carry margins for abutting any neighbour (0.85 um beyond a
+# PMOS cell's n-well: half of NW.2b_MV; 0.40 um beyond an NMOS ring). Inside this block the neighbours are known, so
+# the outline (PR boundary, layer 0/0) of a side is moved to the n-well edge (PMOS: DF.17_MV n-well to p+ tap 0.16,
+# DF.16_MV n-well to n+ device COMP 0.60; the NMOS neighbours' outlines are their p+ implant edges, 0.40 um beyond
+# their tap bars, which keeps a PMOS ring bar 0.16 um inside its n-well clear of them). Geometry unchanged.
+TRIM_N = 0.20
+
+
+def trim(name, sides, src=None, new=None):
+    """move the outline of `sides` ("N", "S", "E", "W") onto the n-well (PMOS) or tap bar + TRIM_N (NMOS)"""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(P.path(src or name))
+    top = ly.top_cell()
+    if new:
+        top.name = new
+    li = ly.layer(0, 0)
+    pr = db.Region(top.shapes(li)).bbox()
+    nw = db.Region(top.begin_shapes_rec(ly.layer(21, 0))).bbox()
+    if nw.empty():
+        tap = (db.Region(top.begin_shapes_rec(ly.layer(22, 0))) & db.Region(top.begin_shapes_rec(ly.layer(31, 0))))
+        f = tap.bbox().enlarged(int(TRIM_N * 1000), int(TRIM_N * 1000))
+    else:
+        f = nw
+    l, b, r, t = pr.left, pr.bottom, pr.right, pr.top
+    l, b = (f.left if "W" in sides else l), (f.bottom if "S" in sides else b)
+    r, t = (f.right if "E" in sides else r), (f.top if "N" in sides else t)
+    top.shapes(li).clear()
+    top.shapes(li).insert(db.Box(l, b, r, t))
+    ly.write(P.path(new or name))
+    if new:
+        txt = open(P.path(src, "net")).read().replace(src, new)
+        with open(P.path(new, "net"), "w") as fh:
+            fh.write(txt)
+    return [round((r - l) / 1000, 3), round((t - b) / 1000, 3)]
+
+
 def generate():
     NA, LA = _nmos()
     rep = {}
@@ -172,10 +213,17 @@ def generate():
         arr = LA.LineArray(s)
         rep[name] = write(name, arr, pmos=(name == "oas_psing"))
         rep[name]["generator"] = f"claude/l1-nmos-arrays {GEN['n']} scripts/primitives/nmos/line_array.py"
+    # outlines onto the wells / bars where the neighbour is known (geometry unchanged)
+    rep["oas_mirror"]["size"] = trim("oas_mirror", "NSW")
+    if not os.path.exists(P.path("l2s_su_oa")):
+        P.fetch(["l2s_su_oa"])
+    rep["oas_su"] = dict(size=trim("oas_su", "S", src="l2s_su_oa", new="oas_su"), ports=["ks", "ms1", "en_b", "vdd"],
+                         generator="l2-slot b7ad4fa8 l2s_su_oa (unchanged), outline on its n-well at the south side")
     pf = os.path.join(P.CACHE, "provenance.json")
     prov = json.load(open(pf)) if os.path.exists(pf) else {}
     for name, r in rep.items():
-        prov[name] = dict(commit=GEN["p" if name == "oas_mirror" else "n"], gds="generated by scripts/l2_slot/stretto_oa.py", netlist="-",
+        prov[name] = dict(commit={"oas_mirror": GEN["p"], "oas_su": "b7ad4fa8"}.get(name, GEN["n"]),
+                          gds="generated by scripts/l2_slot/stretto_oa.py", netlist="-",
                           generator=r["generator"], size=r["size"])
     with open(pf, "w") as f:
         json.dump(prov, f, indent=1)
@@ -184,19 +232,20 @@ def generate():
 
 # ---- placement ------------------------------------------------------------------------------------------------------
 # Abutment: a generator cell with a ring side left off runs its neighbouring ring bars to 0.16 um inside its outline;
-# a closed side's bar lies 0.40 um inside (NMOS gate-line cells) or 1.01 um inside (PMOS cells: n-well 0.85 inside
-# the outline, ring 0.16 inside the well). The cells abut (the router keeps outlines apart), which keeps every cell's
-# contents at its designed distance from the neighbour's bar; join() then closes the short gaps between the bar ends
-# and the neighbour's bar (tap COMP, implant and Metal1), so that each region has one continuous ring.
-OV_N = 0.0
-OV_P = 0.0
-GAP_NP = 0.50        # NMOS outline to PMOS outline across the well edge (P+ bar to n-well 0.90 um)
+# a closed side's bar lies 0.40 um inside an NMOS gate-line cell's outline, TRIM_N inside a trimmed one, and 0.16 um
+# inside a PMOS cell's n-well (= its trimmed outline). The cells abut (the router keeps outlines apart); join() closes
+# the short gaps between bar ends and bars, and between the parallel bars of the mirror and the start-up row (tap
+# COMP, implant and Metal1), so that each region has one continuous ring.
+#
+#   start-up oas_su (one row, its south ring side shared by the mirror below and the PMOS singles)
+#   oas_triode | oas_psing (N open) over oas_nvbr (W open) | channel | oas_mirror (E open: P1 joint)
+#   oas_npair (closed ring; its north side the tap of the NMOS cells above)
 
 
 def sizes():
     import klayout.db as db
     out = {}
-    for c in CELLS + ("l2s_su_oa",):
+    for c in CELLS:
         ly = db.Layout()
         ly.read(P.path(c))
         t = ly.top_cell()
@@ -214,22 +263,16 @@ def place():
     wv, hv = S["oas_nvbr"]
     wp, hp = S["oas_psing"]
     wm, hm = S["oas_mirror"]
-    ws, hs = S["l2s_su_oa"]
-    yb = round(hn - OV_N, 3)                         # the band stands on oas_npair's north ring side
-    xv = round(wt - OV_N, 3)                         # oas_nvbr leans on the triode's open east side
-    natural = (xv + wv + GAP_NP + wp - OV_P + wm)    # band width with the minimum well gap
-    W = round(max(wn, natural, ws), 3)
-    # the mirror's open east side on the block's east edge (P1 joint with bias_dist_pd); the spare width goes into
-    # the well gap, which is the vertical routing channel between the NMOS band and the PMOS singles
-    xp = round(xv + wv + GAP_NP + (W - natural), 3)
-    xm = round(xp + wp - OV_P, 3)
-    ym = yb
-    yp = round(ym + 0.70, 3)                         # singles' south bar on the mirror's west bar (starts 1.01 up)
-    ys = round(max(yb + hv, ym + hm, yb + ht), 3)    # start-up row on top
+    ws, hs = S["oas_su"]
+    W = round(max(wn, ws, wt + max(wv, wp) + wm), 3)
+    yb = hn                                          # NMOS cells and the mirror stand on oas_npair's north side
+    ys = round(yb + max(hm, ht), 3)                  # start-up row on the mirror
+    yp = round(ys - hp, 3)                           # PMOS singles under the start-up row's south side
+    assert yp >= yb + hv - 1e-6, ("PMOS singles overlap oas_nvbr", yp, yb + hv)
     H = round(ys + hs, 3)
-    return [("NP", "oas_npair", 0.0, 0.0), ("TR", "oas_triode", 0.0, yb), ("NV", "oas_nvbr", xv, yb),
-            ("PS", "oas_psing", xp, yp), ("PM", "oas_mirror", xm, ym),
-            ("SU", "l2s_su_oa", round(W - ws, 3), ys)], (W, H)
+    return [("NP", "oas_npair", 0.0, 0.0), ("TR", "oas_triode", 0.0, yb), ("NV", "oas_nvbr", wt, yb),
+            ("PS", "oas_psing", wt, yp), ("PM", "oas_mirror", round(W - wm, 3), yb),
+            ("SU", "oas_su", round(W - ws, 3), ys)], (W, H)
 
 
 def assemble(gds, name="oas_place"):
@@ -244,7 +287,9 @@ def assemble(gds, name="oas_place"):
         src.read(P.path(cell))
         c = ly.create_cell(cell) if not ly.has_cell(cell) else ly.cell(cell)
         c.copy_tree(src.top_cell())
-        top.insert(db.CellInstArray(c.cell_index(), db.Trans(int(round(x * 1000)), int(round(y * 1000)))))
+        pr = db.Region(c.shapes(ly.layer(0, 0))).bbox()          # (x, y) is the outline's lower left, as in the router
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(int(round(x * 1000)) - pr.left,
+                                                             int(round(y * 1000)) - pr.bottom)))
     top.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, int(W * 1000), int(H * 1000)))
     ly.write(gds)
     join(gds, name)
