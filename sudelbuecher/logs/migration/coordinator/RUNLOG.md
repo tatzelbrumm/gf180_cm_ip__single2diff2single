@@ -706,3 +706,9 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   xschem/xschemrc on migration (c6b9f34f), s16_ctrl template. 8 sheets netlist from their folders, 0 missing.
   Pre-existing xschem errors left: vcm_rb label gh on rvcm_18; bypass_rb.sym pin directions vcm / vref.
 - Owner: add the four xschemrc files to claude/l2-slot too: pushed as 4cf82c89 (identical to migration c6b9f34f; 8 sheets netlist, 0 missing); l2-slot told.
+- Owner asked what vcm_rb does and why the long poly: answered (vcm = I_BG x RVCM, resistor ratio times bandgap
+  voltage, 26 x 1 x 7.9 um = about 224 kOhm at 5 uA; replaced the IHP replica on 1 Dec, owner kept it 3 Dec).
+- l2-slot oa_core_pd rework a491129f: 56.92 x 45.55 um (-5.3 % vs 8a72c26b, -25.5 % vs 8 Dec). Coordinator rerun:
+  all checks pass, XOR 0. A mostly empty column (about 7 x 23 um) remains between the middle cells and the mirror
+  (the session calls it the routing channel). Further shrink needs owner options (a) narrower pair, (b) mirror
+  turned 90 deg (loses the P1 joint), (c) start-up gates folded (circuit change). Render sent; bg_core_pd on hold.
