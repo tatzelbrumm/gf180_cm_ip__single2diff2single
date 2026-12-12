@@ -6,9 +6,9 @@ S {}
 F {}
 E {}
 T {s16_ls5 (gf180mcuD): one 3.3 V -> vdd_5v0 enable bit with true and complementary outputs.} 60 -1100 0 0 0.3 0.3 {}
-T {level_shift_5v (harness cell, R. T. Edwards) wired inverted: in_p = NOT bit, in_n = bit, so the latch's power-up state means 'bit off'.} 60 -1094 0 0 0.3 0.3 {}
-T {OPEN OWNER DECISION: with vdd_3v3 off the latch node floats (held 'on' after 3.3 V loss; mid-supply or 'on' after some power-ups;} 60 -1068 0 0 0.3 0.3 {}
-T {up to 4 mA at -40 C; SUMMARY section 8). Proposed: a weak keeper (4 x pfet_06v0 0.5/50 um in series from vdd5 to the latch's} 60 -1042 0 0 0.3 0.3 {}
+T {level_shift_5v (harness cell, R. T. Edwards) wired inverted: in_p = NOT bit, in_n = bit, so the latch's power-up state means 'bit off'.} 60 -1074 0 0 0.3 0.3 {}
+T {OPEN OWNER DECISION: with vdd_3v3 off the latch node floats (held 'on' after 3.3 V loss; mid-supply or 'on' after some power-ups;} 60 -1048 0 0 0.3 0.3 {}
+T {up to 4 mA at -40 C; SUMMARY section 8). Proposed: a weak keeper (4 x pfet_06v0 0.5/50 um in series from vdd5 to the latch's} 60 -1022 0 0 0.3 0.3 {}
 T {S1_N node, 50 .. 578 nA per on-bit; not drawn) or ls_up_fs. Decision pending.} 60 -996 0 0 0.3 0.3 {}
 N 100 -760 120 -760 {lab=in}
 N 530 -940 530 -920 {lab=vdd5}
