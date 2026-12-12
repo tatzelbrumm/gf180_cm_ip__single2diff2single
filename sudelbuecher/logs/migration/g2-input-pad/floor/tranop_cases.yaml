@@ -1,0 +1,101 @@
+- id: op_ss_125
+  group: tran_params
+  why: Vcm_dev at vcm 1.12 vref 0.65, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    temp: 125
+    cload: 0.001
+    v_cm: 1.12
+    v_ref: 0.65
+- id: op_ss_27
+  group: tran_params
+  why: Vcm_dev at vcm 1.12 vref 0.65, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    temp: 27
+    cload: 0.001
+    v_cm: 1.12
+    v_ref: 0.65
+- id: op_ss_m40
+  group: tran_params
+  why: Vcm_dev at vcm 1.12 vref 0.65, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    temp: -40
+    cload: 0.001
+    v_cm: 1.12
+    v_ref: 0.65
+- id: op_typical_125
+  group: tran_params
+  why: Vcm_dev at vcm 1.12 vref 0.65, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: typical
+    temp: 125
+    cload: 0.001
+    v_cm: 1.12
+    v_ref: 0.65
+- id: op_typical_27
+  group: tran_params
+  why: Vcm_dev at vcm 1.12 vref 0.65, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: typical
+    temp: 27
+    cload: 0.001
+    v_cm: 1.12
+    v_ref: 0.65
+- id: deck_ss_125
+  group: tran_params
+  why: Vcm_dev at vcm 1.2 vref 1.2, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    temp: 125
+    cload: 0.001
+    v_cm: 1.2
+    v_ref: 1.2
+- id: deck_ss_27
+  group: tran_params
+  why: Vcm_dev at vcm 1.2 vref 1.2, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    temp: 27
+    cload: 0.001
+    v_cm: 1.2
+    v_ref: 1.2
+- id: deck_ss_m40
+  group: tran_params
+  why: Vcm_dev at vcm 1.2 vref 1.2, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: ss
+    temp: -40
+    cload: 0.001
+    v_cm: 1.2
+    v_ref: 1.2
+- id: deck_typical_125
+  group: tran_params
+  why: Vcm_dev at vcm 1.2 vref 1.2, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: typical
+    temp: 125
+    cload: 0.001
+    v_cm: 1.2
+    v_ref: 1.2
+- id: deck_typical_27
+  group: tran_params
+  why: Vcm_dev at vcm 1.2 vref 1.2, 3.0 V, no load
+  conditions:
+    vdd: 3.0
+    corner_mos: typical
+    temp: 27
+    cload: 0.001
+    v_cm: 1.2
+    v_ref: 1.2
+

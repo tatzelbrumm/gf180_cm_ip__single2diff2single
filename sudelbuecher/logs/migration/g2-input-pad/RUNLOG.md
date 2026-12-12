@@ -171,3 +171,13 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   4.83 mV at 3.0 V); loop PM dm >= 86.2, cm >= 58.8 deg, DC >= 55.8 dB; MC200 offset sigma 6.8, -19.8..+14.4 mV
   (all inside +-20); stress <= 5.50 V; vref lower end at 125 C 0.14 V (was 0.35). checks 10/10, 1/1, split 90 dev 0 mism.
   Sheet picture floor/bias_diodes_bnk.png. Full deck on lincap: floor/v7/deck_lincap.log.
+- v7 full deck (lincap, all 19 groups, models fixed to the unsplit amplifier): 90 pass, 2 fail: INL +-0.35 V at 3.0 V
+  ss -40 (dc_3v3 at default v_ref 1.2 V, above the INL band 1.14 V; same in v5) and Vcm_dev 56.1 mV (3.0 V, no load,
+  vcm = vref = 1.2 V; measured against vcm, includes the static CM error, v7 -24 mV there). tranop_cases.yaml: 47.6 mV
+  at vcm 1.12 / vref 0.65. trim_test.txt: CM about 8 mV per 1 % sink current; BN 12.6u +42 mV; BN 12.15u centres it
+  (-3.5..+10.7 mV at 1.12; -11 mV at 1.2/3.0 ss). Applied (v8, BN fingers 6.075u). Trim commit pushed before the v8 run.
+- v8 battery (run_v8.sh, v8/, incl. deck): window 3.0 -0.42..+0.45, 3.3 -0.65..+0.67, 5.0/5.5 -0.65..+0.66; accept
+  gain >= 1.992, CM -4.0..+19.6 mV, BW >= 1.34 MHz, ten <= 1.67 us; PM dm 86.0 cm 58.2; DC 56.6 dB; MC offset
+  sigma 6.8 (-19.7..+14.3), CM mean +0.7 (-37.7..+41.2); stress 5.50 V; vref band low end 125 C 0.14 V.
+  Deck lincap: 91 pass, 1 fail (the v_ref 1.2 INL row). tranop: Vcm_dev <= 38.0 (op) / <= 46.4 mV (1.2/1.2).
+  Pushed 3510adf9 (SUMMARY sec. 9, DEVICES v6, deck results).
