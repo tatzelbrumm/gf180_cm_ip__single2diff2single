@@ -42,8 +42,8 @@ def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detai
           port_layer=2, access_m3=True, drop=()):
     """place may be a function returning (place list, W, H) (blocks built from generated cells, stretto_oa.py); gen:
     a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs; drop:
-    instances of the block's own sheet that the layout does not draw (left out of both references, listed in
-    BACKANNOTATION.md)"""
+    instances that the layout does not draw ("inst" of the block's own sheet, "sheet.inst" of a sub-sheet), left out of
+    both references and listed in BACKANNOTATION.md"""
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
                         join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
@@ -248,32 +248,39 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
       detail=(0.0, 14.0, 24.0, 42.0))
 
 
-# pad_ref_rb (parent of the four sub-blocks above), task R (8 Dec): one row above one horizontal channel, so that it
-# fits above the input pad's band (slot R5; the 2 x 2 form, 136.44 x 98.79, was taller than any gap between the two
-# pad bands). West to east: vref_s2d_rb, bias_tree_rb mirrored (MY: its NMOS column faces vref_s2d_rb, ni / vbnc
-# short; its PMOS mirror faces vcm_rb, vbp short and ready for l1-pmos-arrays' P2), vcm_rb, bypass_rb (vcm short).
-# Every sub-block's ports face the channel; the block's ports leave on the bottom edge at its east end (toward the
-# input pad's corridor). Nets from the sheet. Phase 3's 2 x 2 form: git history before task R.
-_PCH = 7.0                       # channel height (10 tracks; stretto: was 8.4)
-# Stretto (owner 8 Dec 18:20, "compact", no outline constraint): 2 x 2 around one horizontal channel again.
-# Bottom row, both mirrored (MX, ports facing up): bias_tree_rb | vcm_rb, abutted for the P2 joint (the pair mirrored as a
-# whole; the tree mirror's row is 1.4 above its block's bottom, the tail's 3.5 above vcm_rb's, so bias_tree_rb sits
-# 2.1 higher). Top row (ports facing down): vref_s2d_rb over bias_tree_rb (ni / vbnc short), bypass_rb over vcm_rb
-# (vcm short). Ports on the west edge of the channel, as in phase 3.
-_pyb = 1.0
-_VH = round(_vyb + 22.52 + 1.4, 2)       # vcm_rb height; MX puts its tail 1.4 above its bottom, as the tree mirror
-_pxv = round(_G + _tW, 2)                # vcm_rb, abutting bias_tree_rb
-_pyc0 = round(_pyb + _VH, 2)             # channel bottom = top of vcm_rb
-_pyt = round(_pyc0 + _PCH, 2)            # top row
-_pxb = round(_G + 46.68 + _G, 2)         # bypass_rb
-block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
-      round(max(_pxv + 71.66, _pxb + 73.78) + 1.4, 2), round(_pyt + 42.16 + 1.0, 2), [
-    ("Xt", "bias_tree_rb", _G, _pyb, "MX", None),
-    ("Xc", "vcm_rb", _pxv, _pyb, "MX", None),
-    ("Xr", "vref_s2d_rb", _G, _pyt, None, None),
-    ("Xb", "bypass_rb", _pxb, _pyt, None, None),
-], {n: ("left", 2.0, round(_pyt + 18.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
-    detail=(0.0, 0.0, 60.0, _pyt + 20.0))
+# pad_ref_rb, stretto (owner 12 Dec, directly: "start pad_ref_rb"), in the style of oa_core_pd / bg_core_pd: one flat
+# block built by stretto_rb.py from the revised l1 cells (floorplan in its place()); the four sub-sheets are not
+# separate layout cells any more (their block definitions above stay for the record; pad_ref_rb does not use them).
+# Bottom row: pmos_tree_mirror | pmos_vcm_tail (P2 joint inside the block: one gate line vbp, one n-well, one ring),
+# pmos_rb_tubs (its own n-well on bt, TGP above it in the tail's n-well), l2s_rvcm with nfold_rb_slot above it. Top
+# row: capb_vref, SF (ringless), nmirror_bd_slot under capb_vcm, then nmirror_tree_rb, BNC and the switches
+# (ringless) and capb_cb. nfold's north ring side is the south side of BD and the tree: one NMOS ring. The caps and the
+# resistor have almost no Metal2: routes cross them. Ports on the bottom edge (Metal2). Phase 3 / task R parent
+# (four sub-blocks around a channel, 126.06 x 93.98): git history.
+import stretto_rb as SR  # noqa: E402
+
+
+def _rb_place():
+    pl, (W, H) = SR.place()
+    nets = {"TM": dict(vbp="vbp", vbnc="vbnc", vdd="vdd"),
+            "TL": dict(bt="bt", vbp="vbp", vdd="_vdd_tl"),               # one ring with TM (P2 joint)
+            "TU": dict(bt="bt", BA_d="bd", BA_g="ivcm", BB_d="vcm"),
+            "RV": dict(ivcm="ivcm", vssv="vss", sub="vss"),
+            "FO": dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss"),
+            "BD": dict(bd="bd", vcm="vcm", vss="_vss_bd"),                 # ring joined to FO's
+            "TR": dict(ni="ni", vbp="vbp", vss="_vss_tr"),                 # ring joined to FO's and BD's
+            "CA": dict(vref="vref", vss="vss"), "CB": dict(vcm="vcm", vss="vss"), "CC": dict(vcm="vcm", vss="vss"),
+            "SF": None, "SW": None, "BN": None, "TG": None}
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in SR.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb", None, None, _rb_place,
+      {n: ("bottom", 2.0, 84.0) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SR.join, gen=SR.generate, port_layer=1,
+      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(24.0, 0.0, 70.0, 36.0))
 
 
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------
@@ -484,7 +491,7 @@ def write_refs(sheets, blk, d):
             for n in names:
                 fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n))}\n")
                 for iname, ins in subs[n]["insts"].items():
-                    if n == name and iname in blk.get("drop", ()):
+                    if (n == name and iname in blk.get("drop", ())) or f"{n}.{iname}" in blk.get("drop", ()):
                         continue
                     c = card(blk, subs, iname, ins, pre)
                     if c:
