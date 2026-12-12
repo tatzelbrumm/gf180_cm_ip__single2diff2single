@@ -1580,3 +1580,22 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Not merged: the branch adds the layout-forced port vref to `s2d_slot` (6a58a8c0). It must land together with
   slot_16's XS2D edit, otherwise the slot netlist has 11 nodes for 12 ports. It waits for the slot step, which the
   owner holds.
+
+## Owner's 12 Dec schematic hand edits, from claude/l1-logic-macros 4f7b3489 + 40d7537e (checked 12 Dec; merged by file)
+
+- Owner's request (12 Dec): propagate 4f7b3489 plus 40d7537e to migration. Nine files, taken together from 40d7537e:
+  - symbols `xgate.sym`, `std_inv_2.sym`, `std_nand2_2.sym`, `std_nor2_2.sym`, `s16_mode.sym`;
+  - sheets `level_shift_5v.sch`, `s16_ls5.sch`, `s16_mode.sch`, `s16_ctrl.sch`.
+- 40d7537e only deletes the duplicate label l51 (rc5_b, on top of l49) from `s16_ctrl.sch`, on the owner's request.
+- Rerun in two scratch worktrees of migration 2f44e8b7, without and with the set. xschem netlists of 14 sheets:
+  - level_shift_5v, s16_ls5, s16_ctrl, s16_ctrl_tb, slot_16, project top: same circuit. The only new lines are the
+    comments `*.iopin vss` and `*.iopin vdd` inside `.subckt level_shift_5v`; the `.subckt` lines are unchanged.
+  - s16_mode, d2s_slot and the six output-pad sheets in `xschem_draft`: identical.
+  - 0 missing symbols in all of them.
+  - Deleting l51 left the s16_ctrl netlist identical.
+- xschem messages:
+  - Gone: "Net shorted: en - bd" and "ld - oa" in `s16_ctrl.sch`; "overlapped instance l51 -> l49".
+  - New: `level_shift_5v.sym` "schematic pin vdd / vss not in symbol". The sheet draws the supplies as pins, while
+    the symbol passes them through `extra="vdd vss"`. Netlist not affected.
+- Applied with `git checkout 40d7537e -- <9 files>`, not as a merge. The rest of claude/l1-logic-macros is not on
+  migration.
