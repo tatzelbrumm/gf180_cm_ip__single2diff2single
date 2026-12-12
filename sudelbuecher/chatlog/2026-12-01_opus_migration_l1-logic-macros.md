@@ -8,7 +8,7 @@ Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-12 07:00; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-12 23:34; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -9028,12 +9028,1638 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 
 </details>
 
-*[Export the chat log to a scratch file and inspect it (in the cloud container).]*
+*[Export the chat log to a scratch file and inspect it (in the cloud container; 17 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl /var/tmp/claude-0/R/chat_new.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -3; head -12 /var/tmp/claude-0/R/chat_new.md | cut -c1-220; wc -l /var/tmp/claude-0/R/chat_new.md /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md
+```
+
+</details>
+
+*[Post-process the log and check for model identifiers (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && python3 - <<'EOF'
+import re
+src = "/var/tmp/claude-0/R/chat_new.md"
+s = open(src).read()
+s = s.replace("Claude (configured model `unnamed`; the serving model may differ).",
+              "Claude (model not named: no model identifiers in repository files).", 1)
+s = s.replace("The internal reasoning trace is not included.\n",
+              "The internal reasoning trace is not included. Redacted: model identifiers.\n", 1)
+n1 = len(re.findall(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?", s))
+s = re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?", "[model]", s)
+n2 = len(re.findall(r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) \d+(\.\d+)?\b", s))
+s = re.sub(r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) \d+(\.\d+)?\b", "[model]", s)
+open("2026-12-01_opus_migration_l1-logic-macros.md", "w").write(s)
+print("redacted:", n1, "model IDs,", n2, "model names")
+left = re.findall(r"(?i)(claude-(opus|sonnet|haiku|fable)|\b(opus|sonnet|haiku|fable) \d)", s)
+print("left over:", len(left))
+EOF
+sed -n '7,12p' 2026-12-01_opus_migration_l1-logic-macros.md | cut -c1-160; cd /home/user/sudel && git diff --stat | tail -2
+```
+
+</details>
+
+The new log is a pure extension of the old one: 3072 lines added, and the only 2 lines changed are in the header. Adding a RUNLOG entry, then committing and pushing both to `sudel_buecher`:
+
+*[Commit and push the chat log and RUNLOG (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Owner: "explore whether Tim's level shifter arrays mirror some of the macros".** Read
+  `gf180mcu_ocd_ip__biasgen` 96a93f8 from its Magic sources (converted to GDS).
+  - **Delivered bias generator** (`be0p` x3, `ben1um` x3, `ben250nm`, `fe`) and `voltgen`: shifters upright in one
+    orientation (r180), not mirrored; rings overlap 0.84 um at pitch 8.91 um.
+  - **`be0n` / `be1n` / `be1p`:** not instantiated anywhere; from the first IHP port. Shifters lie on their side,
+    alternately r270 / m135 (mirror images); vdd5 sides 0.14 um apart, vss sides overlapping 0.64 um.
+  - **Standard cells** are mirrored per bit group; `hv_inv_1` all m90.
+  - **Both rows checked with our copy** (4 shifters): KLayout DRC 0, LVS match, negative test fails.
+    - Upright: 36.48 x 16.31 um.
+    - Mirrored: 64.86 x 9.75 um; its seams need Metal1 / Metal2 / n-well / Dualgate joins on the vdd5 side and only
+      a Dualgate fill on the vss side.
+  - **Two test artefacts on the way, found and fixed:**
+    - glue cells must be flattened in the KLayout reference (the substrate becomes a sixth pin);
+    - a generic join across the vss overlap breaks LVS.
+  - README section 7, `scripts/array_mirror_test.py` (dbf65a56).
+- **Chat log re-exported** through the record stamped 2026-12-12 07:00 Berlin (33 turns). Header line without a
+  model name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in, as the owner asked
+  on 4 Dec.
+EOF
+git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros: chat log re-exported through 12 Dec 07:00; RUNLOG: Tim's mirroring, both shifter rows checked
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/sudel_buecher)"; git status --short | head -3; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
+```
+
+</details>
+
+Both are done.
+
+**Does Tim mirror the shifters?** Yes, but only in cells his delivered layout doesn't use. I read his bias generator repository (commit 96a93f8) from its Magic sources:
+
+| Tim's cells | Used in his delivered layout? | Shifters | How neighbours meet |
+|---|---|---|---|
+| `be0p` ×3, `ben1um` ×3, `ben250nm`, `fe`, and `voltgen` | yes | upright, all in one orientation, **not mirrored** | at an 8.91 µm pitch their tap rings overlap by 0.84 µm (a few cells use small gaps instead) |
+| `be0n`, `be1n`, `be1p` | **no**: not used anywhere; left over from his first port from IHP | lying on their side, **alternately mirrored** | the vdd5 sides face each other 0.14 µm apart; the vss sides overlap by 0.64 µm |
+
+Two other cell types are mirrored in his rows:
+- **Standard cells:** mirrored in both schemes, per bit group (`diode_2` + `inv_2` + `fillcap_4`), so each group sits over its own shifter's input.
+- **`hv_inv_1`:** all mirrored the same way, overlapping by 0.49 µm.
+
+**Both shifter rows work with our copy of `level_shift_5v`** (4 shifters each, unrouted). Each passes KLayout DRC with 0 errors, matches LVS, and fails a negative test as it should:
+
+| Row | Size | Per shifter |
+|---|---|---|
+| upright, one orientation | 36.48 × 16.31 µm | 149 µm² |
+| mirrored, lying | 64.86 × 9.75 µm | 158 µm² |
+
+- **Joins the parent block must draw:**
+  - mirrored row, where the vdd5 sides face each other: join Metal1, Metal2, the n-well and the Dualgate across the gap;
+  - mirrored row, where the vss sides overlap: fill only the Dualgate seam. Joining anything more there breaks LVS;
+  - upright row: only a Metal2 bridge between neighbours' vdd5 plates.
+- **Recommendation:** the upright row is denser and is the scheme in Tim's delivered layout. The mirrored row suits a long, narrow band, since it is 9.75 µm high instead of 16.3 µm.
+
+Two first LVS failures were faults in my test, not in the layout, and I fixed both. Glue cells must be flattened in the LVS reference, and my first, generic join across the vss overlap was wrong.
+
+Everything is in section 7 of `macros/glue/README.md`, with the new test script `macros/glue/scripts/array_mirror_test.py` and a picture in `macros/glue/arrays/`. Pushed to `claude/l1-logic-macros` at dbf65a56.
+
+**Chat log:** re-exported to `sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md` (33 turns, through 07:00 Berlin today), with a RUNLOG entry; pushed to `sudel_buecher` at 826fb391. It was processed as before: no model name in the header, model identifiers redacted (none left), your e-mail left in. The earlier part of the log is unchanged except the header.
+
+## Turn 34 — 2026-12-12 07:01
+
+**User:**
+
+Also, is the xschem symbol for xgate your responsibility, or Someone Else's Problem (cf. HHGttG), e.g., g2-slot's ?
+
+**Assistant:**
+
+Checking who owns and who has touched `xgate.sym`, across all branches:
+
+*[Trace xgate.sym history and ownership (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin 2>&1 | tail -1; echo "== commits touching any xgate.sym, all branches:"; git log --all --format="%h %ad %an | %s" --date=short -- '*xgate.sym' | cut -c1-150; echo "== xgate.sym paths on remote branches:"; for b in $(git branch -r --format='%(refname:short)' | grep -v HEAD); do git ls-tree -r --name-only $b 2>/dev/null | grep -E "xgate\.sym$" | sed "s|^|$b: |"; done | sort -u | head; echo "== ownership in the L1 brief:"; git show origin/migration:docs/launch/L1_logic_macros_TASK.md | grep -n -i -E "macros/glue|symbol|xschem|owner|deliver" | head -12
+```
+
+</details>
+
+*[Compare the xgate.sym blob across branches (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for b in $(git branch -r --format='%(refname:short)' | grep -v HEAD); do git rev-parse --short "$b:macros/glue/xgate/schematic/xschem/xgate.sym" 2>/dev/null; done | sort | uniq -c; git rev-parse --short eb83fc11:macros/glue/xgate/schematic/xschem/xgate.sym
+```
+
+</details>
+
+`xgate.sym` is my responsibility, not g2-slot's. It is not Someone Else's Problem, unless the problem is Tim's drawing itself, which I took over unchanged.
+
+- **The brief assigns it to me.** `docs/launch/L1_logic_macros_TASK.md` gives `macros/glue/` to this session, with "for each cell: schematic and symbol (xschem), layout …". The symbol lives at `macros/glue/xgate/schematic/xschem/xgate.sym`.
+- **Only my import ever touched it.** Exactly one commit has ever changed it, on any branch: my import of 1 Dec (eb83fc11). All 16 remote branches that carry it hold that same file unchanged.
+- **g2-slot only uses it.** It places the symbol ten times in `s16_ctrl.sch` (XT1–XT10), which is now the sheet you are redesigning. It never drew or edited the symbol.
+- **Tim drew it.** It comes from `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` (`xschem/xgate.sym`, commit 96a93f8), imported unchanged with its checksum recorded in `PROVENANCE.md`. That is also why its pin order (`ena_b vdd in out vss ena`) and its look are his.
+
+If something about it bothers you (pin order, pin placement, the drawing), tell me and I'll change it here. Since that departs from "taken unchanged from the harness", I'd record it in `PROVENANCE.md`. I'd also check `s16_ctrl.sch` and the LVS netlists that depend on the pin order.
+
+## Turn 35 — 2026-12-12 09:56
+
+**User:**
+
+I changed xgate.sym and pushed the change to l1-logic-macros branch. Sanity check please.
+
+**Assistant:**
+
+*[Fetch and show the owner's new commit (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git log --format="%h %ad %an | %s" --date=iso HEAD..origin/claude/l1-logic-macros | cut -c1-160; git diff --stat HEAD origin/claude/l1-logic-macros | tail -5
+```
+
+</details>
+
+*[Compare old and new symbol pins with the schematic (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --ff-only origin/claude/l1-logic-macros && git log --oneline -1; echo "== OLD pins (B 5):"; git show eb83fc11:macros/glue/xgate/schematic/xschem/xgate.sym | grep -E "^B 5|^K|format|template" ; echo "== NEW full file:"; cat macros/glue/xgate/schematic/xschem/xgate.sym; echo "== schematic xgate.sch pins:"; grep -E "ipin|opin|iopin" macros/glue/xgate/schematic/xschem/xgate.sch | sed -E 's/.*\{(.*)\}.*\{name=([^ ]*) lab=([^ }]*).*/\1 \3/'
+```
+
+</details>
+
+*[Find sheets using xgate.sym; check out the old state (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+echo "== sheets instantiating xgate.sym:"; grep -rl --include=*.sch "xgate/schematic/xschem/xgate.sym\|{xgate.sym}" . | grep -v "/simulations/" ; P=$(git rev-parse --short 3d12c397~1); echo "== before = $P"; W=/var/tmp/claude-0/R/xg_old; rm -rf $W; git worktree prune; git worktree add -q --detach $W $P && echo worktree ok
+```
+
+</details>
+
+The parent of your commit predates the sheets' xschemrc, so I'll compare like for like instead: today's tree twice, once with the old symbol restored in a scratch checkout.
+
+*[Netlist s16_ctrl with the old and new symbol and compare (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/R/xg_old; git worktree remove --force $W; git worktree add -q --detach $W HEAD && git -C $W show a932541e:macros/glue/xgate/schematic/xschem/xgate.sym > $W/macros/glue/xgate/schematic/xschem/xgate.sym && source .designinit >/dev/null 2>&1; for t in old new; do R=$([ $t = old ] && echo $W || echo $PWD); mkdir -p /var/tmp/claude-0/R/xg_$t.net; (cd $R/macros/s16_ctrl/schematic/xschem && timeout 120 xschem -q -x -n -o /var/tmp/claude-0/R/xg_$t.net -N s16_ctrl.spice s16_ctrl.sch > /var/tmp/claude-0/R/xg_$t.log 2>&1); echo "$t: $(grep -ciE 'not found|missing|error' /var/tmp/claude-0/R/xg_$t.log) problems"; done; diff <(grep -E "^x?XT[0-9]+ " -i /var/tmp/claude-0/R/xg_old.net/s16_ctrl.spice | sort) <(grep -E "^x?XT[0-9]+ " -i /var/tmp/claude-0/R/xg_new.net/s16_ctrl.spice | sort) && echo "XT1..XT10 lines identical" ; grep -iE "^x?XT1 " /var/tmp/claude-0/R/xg_new.net/s16_ctrl.spice
+```
+
+</details>
+
+*[Export the old and new symbol as SVG (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/xgate/schematic/xschem && source ../../../../../.designinit >/dev/null 2>&1; O=/var/tmp/claude-0/R/xgsym; mkdir -p $O; timeout 60 xschem -q -x --svg --plotfile $O/xgate_new.svg xgate.sym >/dev/null 2>&1; (cd /var/tmp/claude-0/R/xg_old/macros/glue/xgate/schematic/xschem && timeout 60 xschem -q -x --svg --plotfile $O/xgate_old.svg xgate.sym >/dev/null 2>&1); ls -la $O; which rsvg-convert inkscape convert 2>/dev/null | head -2; python3 -c "import cairosvg" 2>&1 | head -1
+```
+
+</details>
+
+*[Check whether the SVG export contains the drawing (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -c "<path\|<line\|<polyline\|<rect\|<circle\|<text" /var/tmp/claude-0/R/xgsym/xgate_new.svg; head -c 600 /var/tmp/claude-0/R/xgsym/xgate_new.svg
+```
+
+</details>
+
+*[Retry the SVG export with zoom-full (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/xgate/schematic/xschem && source ../../../../../.designinit >/dev/null 2>&1; O=/var/tmp/claude-0/R/xgsym; timeout 60 xschem -z -q -x --svg --plotfile $O/new.svg xgate.sym >/dev/null 2>&1; grep -c "<path\|<line\|<polyline\|<rect\|<circle\|<text\|<polygon" $O/new.svg
+```
+
+</details>
+
+xschem's batch SVG export draws nothing here, so I'll draw the two symbols from their primitives with a short script and compare them side by side:
+
+*[Draw old and new symbols side by side (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/R/xgsym/sym2svg.py <<'EOF'
+import re, sys, math
+def parse(path):
+    items = []
+    for line in open(path):
+        t = line.split()
+        if not t: continue
+        if t[0] in ("L", "B") and len(t) >= 6:
+            items.append((t[0], int(t[1]), [float(v) for v in t[2:6]], line))
+        elif t[0] == "P":
+            n = int(t[2]); items.append(("P", int(t[1]), [float(v) for v in t[3:3 + 2 * n]], line))
+        elif t[0] == "A":
+            items.append(("A", int(t[1]), [float(v) for v in t[2:7]], line))
+        elif t[0] == "T":
+            m = re.match(r"T \{(.*?)\} (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)", line)
+            if m: items.append(("T", 0, [m.group(1)] + [float(m.group(i)) for i in range(2, 8)], line))
+    return items
+def svg(items, ox, title):
+    out = [f'<g transform="translate({ox},0)"><text x="-60" y="-75" font-size="11" fill="#333">{title}</text>']
+    for k, lay, v, _ in items:
+        col = "#a00000" if lay == 5 else "#202080"
+        if k == "L": out.append(f'<line x1="{v[0]}" y1="{v[1]}" x2="{v[2]}" y2="{v[3]}" stroke="{col}" stroke-width="1.5"/>')
+        if k == "B":
+            out.append(f'<rect x="{v[0]}" y="{v[1]}" width="{v[2]-v[0]}" height="{v[3]-v[1]}" fill="{col}"/>')
+            name = re.search(r"name=(\S+?)[ }]", _).group(1)
+            out.append(f'<text x="{(v[0]+v[2])/2+4}" y="{(v[1]+v[3])/2-4}" font-size="6" fill="#a00000">{name}</text>')
+        if k == "P":
+            pts = " ".join(f"{v[i]},{v[i+1]}" for i in range(0, len(v), 2))
+            out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="1.5"/>')
+        if k == "A":
+            x, y, r, a0, da = v
+            if da >= 360: out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{col}" stroke-width="1.5"/>')
+            else:
+                a1 = math.radians(a0); a2 = math.radians(a0 + da)
+                x1, y1, x2, y2 = x + r*math.cos(a1), y - r*math.sin(a1), x + r*math.cos(a2), y - r*math.sin(a2)
+                out.append(f'<path d="M {x1} {y1} A {r} {r} 0 {1 if da > 180 else 0} 0 {x2} {y2}" fill="none" stroke="{col}" stroke-width="1.5"/>')
+        if k == "T":
+            txt, x, y, rot, flip, sx, sy = v
+            anchor = "end" if flip == 1 else "start"
+            out.append(f'<text x="{x}" y="{y + 9*sy*2}" font-size="{30*sy}" text-anchor="{anchor}" fill="#555">{txt}</text>')
+    out.append("</g>")
+    return "\n".join(out)
+old, new, png = sys.argv[1:4]
+body = svg(parse(old), 0, "before (Tim's)") + svg(parse(new), 220, "after (owner, 3d12c397)")
+open(png[:-4] + ".svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="-110 -100 420 210"><rect x="-110" y="-100" width="420" height="210" fill="white"/>{body}</svg>')
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 /var/tmp/claude-0/R/xgsym/sym2svg.py /var/tmp/claude-0/R/xg_old/macros/glue/xgate/schematic/xschem/xgate.sym macros/glue/xgate/schematic/xschem/xgate.sym /var/tmp/claude-0/R/xgsym/compare.png && convert -density 150 /var/tmp/claude-0/R/xgsym/compare.svg /var/tmp/claude-0/R/xgsym/compare.png 2>&1 | head -2; ls -la /var/tmp/claude-0/R/xgsym/compare.png | awk '{print $5}'
+```
+
+</details>
+
+Rasterising with the preinstalled Chromium instead:
+
+*[Render the comparison SVG with Chromium (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/xgsym && node -e "
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({viewport:{width:900,height:420}, deviceScaleFactor:1});
+await p.goto('file:///var/tmp/claude-0/R/xgsym/compare.svg'); await p.screenshot({path:'/var/tmp/claude-0/R/xgsym/compare.png'}); await b.close(); })();" && ls -la compare.png | awk '{print $5}'
+```
+
+</details>
+
+*[Read compare.png (in the cloud container; image shown to the assistant).]*
+
+*[Compare the xgate subckt port order old and new (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -i "^\.subckt xgate" /var/tmp/claude-0/R/xg_old.net/s16_ctrl.spice /var/tmp/claude-0/R/xg_new.net/s16_ctrl.spice | sed 's|/var/tmp/claude-0/R/||'; grep -i "^\.subckt xgate" macros/glue/xgate/netlist/schematic/*.spice macros/glue/xgate/netlist/schematic/*.cdl 2>/dev/null | head -3; git worktree remove --force /var/tmp/claude-0/R/xg_old; git status -sb | head -1
+```
+
+</details>
+
+**User (sent at 09:58 while the assistant was working):**
+
+do you have testbench schematics in your domain? that would be the first to fix.
+
+*[Find testbench schematics using xgate.sym (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+echo "== any .sch mentioning xgate.sym (any path):"; grep -rl --include=*.sch "xgate\.sym" . | grep -v /simulations/; echo "== glue testbench folders and their contents:"; for d in macros/glue/*/testbenches; do echo "$d: $(find $d -maxdepth 2 -type f \( -name '*.sch' -o -name '*.spice' -o -name '*.cir' -o -name '*.py' \) | sed "s|$d/||" | tr '\n' ' ' | cut -c1-150)"; done; echo "== .sch files anywhere under macros/glue:"; find macros/glue -name "*.sch" | grep -v "/schematic/xschem/" | head
+```
+
+</details>
+
+*[Check what the xgate testbench instantiates (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/glue/xgate/testbenches/spice/run_switch.py | head -20; grep -n "xgate\|netlist\|\.spice\|include" macros/glue/scripts/tb_switch.py | head -12
+```
+
+</details>
+
+**User (sent at 09:58 while the assistant was working):**
+
+don't bother with SVG for now.
+
+Your symbol itself is sound. The one thing it broke is the switch matrix in `s16_ctrl.sch`, and no testbench schematic of mine needs fixing, because I don't have any. I've stopped on the pictures, as you asked.
+
+**Your new `xgate.sym`:**
+- Pin names, their order and their directions are unchanged, and they match the six pins of `xgate.sch`. They all sit on xschem's 10-unit grid.
+- The cell's definition still netlists as `.subckt xgate ena_b vdd in out vss ena`, the same order as the glue library's LVS netlists (Magic and KLayout). So every SPICE and LVS flow built on the cell is unaffected.
+- It loads and netlists in xschem here without errors.
+- Two cosmetic details, from reading the file: the `ena_b` gate line runs through the inversion bubble (it would end at x = −20 rather than −10). And `@symname`, placed at (−40.5, −6), may overlap the transmission-gate drawing. Worth a glance in xschem.
+
+**What it broke:** all ten `xgate` instances in `s16_ctrl.sch` (XT1–XT10) are now completely unconnected. The pins moved, but the wires still end at the old pin positions. Each of the 60 pins now goes to an anonymous net (`net1`–`net60`) instead of `ld5`, `outp`, `vinp`, `vdd5`, `vss` and so on. xschem raises no error or warning for this. Through `s16_ctrl`, the testbench `s16_ctrl_tb.sch` silently simulates a switch matrix with every switch disconnected. If this reaches `migration` as is, `s16_ctrl` breaks there too.
+
+**My testbenches:** all of the glue library's testbenches are Python scripts that write SPICE decks. They include the cell's netlist (`netlist/schematic/<cell>_magic.spice`) and instantiate it with the port order spelled out (`X1 enab vdd in out 0 ena xgate`). They never read the symbol, so none of them changed. The only schematic anywhere that uses `xgate.sym` is `s16_ctrl.sch`, and the only testbench affected is `s16_ctrl_tb.sch` through it. Both are in `macros/s16_ctrl`, your sheets.
+
+The fix is mechanical: reconnect XT1–XT10 to the new pin positions, by moving the wire ends or by putting net labels on the new pins. Afterwards the ten instance lines must read exactly as before (for example `XT1 ld5_b vdd5 outp vinp vss ld5 xgate`), which I can check the same way as above. You are redesigning that sheet, though, and editing it by hand.
+
+Should I reconnect the ten xgate instances in `s16_ctrl.sch` on `claude/l1-logic-macros` and confirm the netlist is unchanged, or will you redo them in your redesign?
+
+## Turn 36 — 2026-12-12 10:02
+
+**User:**
+
+push your updates to the higher up agents that need it, conversely, get the updated s16_ctrl.sch from l2-slot. tell the higher up agents to update schematics that use symbols that have changed.
+
+**Assistant:**
+
+Three jobs: find which sheets use the symbols you changed (and whether their connections broke), fetch l2-slot's `s16_ctrl.sch`, then tell the agents above me. Starting with what changed and where those symbols are used:
+
+*[List changed symbols and the sheets that use them (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin 2>&1 | tail -1; echo "== symbol files changed by the owner's commits:"; for c in a932541e 3d12c397; do git show --stat --format="-- %h %s" $c | grep -E "^--|\.sym|\.sch" | cut -c1-120; done; echo "== sheets (any branch: migration) using each changed symbol:"; for s in xgate std_inv_2 std_nand2_2 std_nor2_2; do echo "$s.sym: $(git grep -l "$s\.sym" origin/migration -- '*.sch' | sed 's|origin/migration:||' | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Look for an updated s16_ctrl.sch on l2-slot's branch (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for b in origin/claude/l2-slot origin/migration origin/claude/g2-slot; do echo "== $b: $(git log -1 --format='%h %ad' --date=short $b)"; git log --format="   %h %ad %an | %s" --date=short -3 $b -- macros/s16_ctrl/schematic/xschem/s16_ctrl.sch | cut -c1-150; echo "   blob: $(git rev-parse --short $b:macros/s16_ctrl/schematic/xschem/s16_ctrl.sch 2>/dev/null)"; done; echo "== mine: $(git rev-parse --short HEAD:macros/s16_ctrl/schematic/xschem/s16_ctrl.sch)"; git log --format="%h %ad %an | %s" --date=short origin/claude/l2-slot -6 | cut -c1-150
+```
+
+</details>
+
+The owner — you — also hand-edited `s16_ctrl.sch` and `s16_mode.sym` today, and pushed them to l2-slot's branch (06ea285f). Taking just those two files into my branch, not l2-slot's whole branch:
+
+*[Take the owner's s16_ctrl.sch and s16_mode.sym from l2-slot (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat --format="%h %ad %an | %s" --date=iso 06ea285f | cut -c1-140; git checkout origin/claude/l2-slot -- macros/s16_ctrl/schematic/xschem/s16_ctrl.sch macros/s16_ctrl/schematic/xschem/s16_mode.sym && git status --short
+```
+
+</details>
+
+*[Build the before tree with the old symbols and sheets (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/R/before; git worktree remove --force $W 2>/dev/null; git worktree prune; git worktree add -q --detach $W HEAD && B=a932541e~1 && for f in macros/glue/std_inv_2/schematic/xschem/std_inv_2.sym macros/glue/std_nand2_2/schematic/xschem/std_nand2_2.sym macros/glue/std_nor2_2/schematic/xschem/std_nor2_2.sym macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch macros/s16_ctrl/schematic/xschem/s16_ls5.sch macros/s16_ctrl/schematic/xschem/s16_mode.sch macros/s16_ctrl/schematic/xschem/s16_mode.sym macros/glue/xgate/schematic/xschem/xgate.sym; do git -C $W show $B:$f > $W/$f; done; git -C $W show origin/migration:macros/s16_ctrl/schematic/xschem/s16_ctrl.sch > $W/macros/s16_ctrl/schematic/xschem/s16_ctrl.sch; cp macros/s16_ctrl/schematic/xschem/s16_ctrl.sch /var/tmp/claude-0/R/s16_ctrl_owner.sch; git -C $W status --short | wc -l; echo "before-tree prepared"
+```
+
+</details>
+
+*[Netlist every affected sheet in both trees (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; cat > /var/tmp/claude-0/R/sheets.txt <<'EOF'
+macros/s16_ctrl/schematic/xschem s16_ctrl
+macros/s16_ctrl/schematic/xschem s16_mode
+macros/s16_ctrl/schematic/xschem s16_ls5
+macros/s16_ctrl/testbenches/xschem s16_ctrl_tb
+macros/glue/level_shift_5v/schematic/xschem level_shift_5v
+macros/gf180mcu_IOPadDiff2Single/schematic/xschem d2s_slot
+macros/gf180mcu_IOPadDiff2Single/schematic/xschem_draft gf180mcu_IOPadDiff2Single
+macros/gf180mcu_IOPadDiff2Single/schematic/xschem_unsplit gf180mcu_IOPadDiff2Single
+macros/slot_16/schematic/xschem slot_16
+schematic/xschem gf180_cm_ip__single2diff2single
+EOF
+for t in before after; do R=$([ $t = before ] && echo /var/tmp/claude-0/R/before || echo $PWD); O=/var/tmp/claude-0/R/net_$t; rm -rf $O; mkdir -p $O; while read d s; do [ -f $R/$d/$s.sch ] || { echo "$t: missing $d/$s.sch"; continue; }; (cd $R/$d && timeout 300 xschem -q -x -n -o $O -N "$(echo $d | tr / _)__$s.spice" $s.sch > $O/$s.log 2>&1); done < /var/tmp/claude-0/R/sheets.txt; done; ls /var/tmp/claude-0/R/net_after | grep -c spice; ls /var/tmp/claude-0/R/net_before | grep -c spice
+```
+
+</details>
+
+*[Compare before and after netlists per sheet (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R && python3 - <<'EOF'
+import re, os
+def load(p):
+    L = [l for l in open(p).read().replace("\n+", " ").splitlines() if l.strip() and not l.startswith("*") and not l.startswith("**")]
+    return L
+GLUE = r"(xgate|std_inv_2|std_nand2_2|std_nor2_2|level_shift_5v|hv_inv_1|s16_ls5|s16_mode)$"
+for f in sorted(os.listdir("net_after")):
+    if not f.endswith(".spice"): continue
+    a, b = load(f"net_before/{f}"), load(f"net_after/{f}")
+    same = a == b
+    # glue-cell instance lines with anonymous nets in the after netlist
+    anon = [l for l in b if l[:1] in "xX" and re.search(GLUE, l.split()[-1]) and re.search(r"\bnet\d+\b", l)]
+    sb, sa = set(a), set(b)
+    print(f"{f.split('__')[-1]:38s} {'identical' if same else f'differs: {len(sa - sb)} lines new, {len(sb - sa)} lines gone'};"
+          f" glue instances with anonymous nets: {len(anon)}")
+    for l in anon[:3]: print("      ", l[:120])
+EOF
+```
+
+</details>
+
+*[Show the netlist differences of unedited sheets (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R && for f in macros_gf180mcu_IOPadDiff2Single_schematic_xschem__d2s_slot.spice macros_glue_level_shift_5v_schematic_xschem__level_shift_5v.spice macros_s16_ctrl_schematic_xschem__s16_ls5.spice; do echo "=== $f"; diff <(grep -v '^\*' net_before/$f | sed 's/\s*$//') <(grep -v '^\*' net_after/$f | sed 's/\s*$//') | cut -c1-170; done
+```
+
+</details>
+
+*[Check the level_shift_5v supply net after the edit (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R && f=net_after/macros_glue_level_shift_5v_schematic_xschem__level_shift_5v.spice; grep -v '^\*' $f | grep -iE "^\.subckt|^x|^\.ends" | awk '{printf "%s", $1; for(i=2;i<=6&&i<=NF;i++) printf " %s", $i; print ""}'; echo "== nets 'vdd' and 'vdd5' in the cell:"; grep -v '^\*' $f | grep -ow "vdd5\|vdd" | sort | uniq -c; cd /home/user/gf180_cm_ip__single2diff2single && echo "== pins and labels in level_shift_5v.sch (after):"; grep -oE "\{devices/(ipin|opin|iopin|lab_pin|lab_wire)\.sym\}[^}]*lab=[^ }]+" macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch | sed -E 's/\{devices\/([a-z_]+)\.sym\}.*lab=/\1 /' | sort | uniq -c
+```
+
+</details>
+
+*[Compare level_shift_5v.sch components before and after (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for r in a932541e~1 HEAD; do echo "== $r"; git show $r:macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch | grep "^C " | grep -v "pfet\|nfet" | sed -E 's/^C \{([^}]*)\} ([^ ]+ [^ ]+ [^ ]+ [^ ]+) \{(.*)/\1 | \3/' | cut -c1-110; done; echo "== level_shift_5v.sym pins (unchanged?):"; git log --format="%h %ad %s" --date=short -2 -- macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sym | cut -c1-100; grep "^B 5" macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sym
+```
+
+</details>
+
+*[Check how level_shift_5v gets its supply ports (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^K {/,/^}/p' macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sym; for t in before after; do echo "== $t, s16_ls5 netlist:"; grep -v '^\*' /var/tmp/claude-0/R/net_$t/macros_s16_ctrl_schematic_xschem__s16_ls5.spice | grep -iE "^\.subckt level_shift_5v|^XL |^\.subckt s16_ls5" ; done
+```
+
+</details>
+
+*[Show the remaining s16_mode and s16_ctrl differences (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R && for f in macros_s16_ctrl_schematic_xschem__s16_mode.spice macros_s16_ctrl_schematic_xschem__s16_ctrl.spice; do echo "=== $f"; diff <(grep -v '^\*' net_before/$f | grep -v "level_shift_5v\|pfet_05v0 L=0.5u W=[12].0u" | sed 's/\s*$//' | sort) <(grep -v '^\*' net_after/$f | grep -v "level_shift_5v\|pfet_05v0 L=0.5u W=[12].0u" | sed 's/\s*$//' | sort) | cut -c1-140; done
+```
+
+</details>
+
+*[Look for the cause of the valid-to-vss short (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -iE "short|warn|valid" /var/tmp/claude-0/R/net_after/s16_mode.log | head -5; echo "(log lines: $(wc -l < /var/tmp/claude-0/R/net_after/s16_mode.log))"; echo "== 'valid' labels in s16_mode.sch, before vs after:"; for r in a932541e~1 HEAD; do echo "-- $r: $(git show $r:macros/s16_ctrl/schematic/xschem/s16_mode.sch | grep -c 'lab=valid')"; done; git show HEAD:macros/s16_ctrl/schematic/xschem/s16_mode.sch | grep -n "lab=valid" | cut -c1-120; echo "== std_nand2_2 / std_nor2_2 pin order before -> after:"; for s in std_nand2_2 std_nor2_2; do echo "$s: $(git show a932541e~1:macros/glue/$s/schematic/xschem/$s.sym | grep '^B 5' | grep -o 'name=[A-Za-z0-9_]*' | tr '\n' ' ') -> $(grep '^B 5' macros/glue/$s/schematic/xschem/$s.sym | grep -o 'name=[A-Za-z0-9_]*' | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Commit the owner's sheets from l2-slot and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -F - <<'EOF'
+macros/s16_ctrl/schematic/xschem/s16_ctrl.sch, s16_mode.sym : the owner's hand edit from claude/l2-slot 06ea285f
+
+Taken as files from claude/l2-slot (owner, 12 Dec 09:53), not the whole branch.
+With the owner's new xgate.sym (3d12c397), s16_ctrl.sch connects XT1..XT10
+exactly as before (netlists compared).
+
+Two breaks remain in sheets the owner edited on 12 Dec (a932541e); xschem
+reports neither:
+- level_shift_5v.sch: the PMOS supply is now the pin vdd5, but the symbol
+  passes the supply as the implicit port vdd (extra="vdd vss"), so the
+  subcircuit's PMOS supply floats in every hierarchical netlist (s16_ls5,
+  s16_ctrl, s16_ctrl_tb, slot_16, project top).
+- s16_mode.sch: the net valid (XNV output, B input of XAB XAF XAM XAS XAX)
+  is merged into vss.
+Not fixed here; they wait for the owner's word.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros; git merge -q --no-edit origin/claude/l1-logic-macros 2>&1 | tail -1; for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"; git worktree remove --force /var/tmp/claude-0/R/before; git status --short | head -3
+```
+
+</details>
+
+Pushed (0fbdf22e). Now the messages to the agents above me: the coordinator, l2-slot (`s16_ctrl` and its sub-sheets) and l2-output-pad (`d2s_slot.sch` uses `std_inv_2.sym`):
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Adding the RUNLOG entry:
+
+*[Append RUNLOG entry and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Owner's new `xgate.sym`** (3d12c397). Pins and order are unchanged; the pins moved. It disconnected all ten xgates
+  of the then-current `s16_ctrl.sch` (every pin on netN), without an xschem warning.
+- **No testbench schematics in this library.** All glue testbenches are SPICE decks written by Python; they include
+  the cell netlist and never read the symbol.
+- **Owner's instruction: push updates up, get `s16_ctrl.sch` from l2-slot, tell the agents above to update their
+  sheets.**
+  - Took the owner's `s16_ctrl.sch` and `s16_mode.sym` from `claude/l2-slot` 06ea285f into this branch (0fbdf22e).
+  - Netlisted every sheet using a changed symbol, old against new:
+    - same as before: `s16_ctrl` XT1-XT10, `d2s_slot`, both output-pad drafts;
+    - break: `level_shift_5v.sch`, PMOS supply pin renamed `vdd5` while the symbol's implicit port is `vdd`, so the
+      supply floats in every hierarchical netlist;
+    - break: `s16_mode.sch`, net `valid` merged into `vss`.
+  - Both breaks reported to the owner, not fixed.
+  - Messages to the coordinator, l2-slot and l2-output-pad.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros RUNLOG: changed symbols checked, two breaks reported (12 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+All three jobs are done, but the check turned up two broken connections in sheets you edited this morning, and xschem warns about neither.
+
+**From l2-slot:** I took your hand-edited `s16_ctrl.sch` and `s16_mode.sym` from `claude/l2-slot` (06ea285f) into my branch as files, not as a branch merge. Pushed as 0fbdf22e.
+
+**The check.** I netlisted every sheet that uses one of today's changed symbols, once with the old symbols and once with yours, and compared every instance line:
+- **Unchanged connectivity:**
+  - your new `s16_ctrl.sch`: all ten xgates (XT1–XT10) connect exactly as before;
+  - `d2s_slot.sch` and the two output-pad drafts;
+  - the `std_inv_2` in `s16_ls5`.
+- **Break 1, `level_shift_5v.sch`:** the four PMOS now connect to a pin named `vdd5`. The symbol passes the supply as a hidden port named `vdd`, so `vdd5` is just an internal net and the shifter's PMOS supply floats. That affects every netlist containing the shifter: `s16_ls5`, `s16_ctrl`, `s16_ctrl_tb`, `slot_16` and the project top.
+- **Break 2, `s16_mode.sch`:** the net `valid` has merged into `vss`. The output of the NOR `XNV` is shorted to ground, and the B input of the five NANDs (`XAB`, `XAF`, `XAM`, `XAS`, `XAX`) sits at 0 V. The sheet had 8 `valid` labels before your edit and has 1 now.
+
+**Messages sent:**
+- **Coordinator:** the changed symbols, the sheets that use each, the check results, my recent commits, and a request to route the update to every session that uses these symbols.
+- **l2-slot:** the same, with a request not to regenerate block references or simulate from the `s16` sheets until both breaks are fixed.
+- **l2-output-pad:** its sheets are still connected correctly, and how to check after tidying wires.
+
+The RUNLOG entry is on `sudel_buecher` (d3fe32d6).
+
+**The two fixes:**
+- **`level_shift_5v.sch`** is my cell, and the smallest fix is renaming its supply pin from `vdd5` back to `vdd`, to match the symbol. Keeping the name `vdd5` would instead mean changing the symbol and every parent sheet's instance properties.
+- **`s16_mode.sch`** is your sheet: the `valid` net needs its own wire again, apart from `vss`.
+
+Should I rename the supply pin in `level_shift_5v.sch` from `vdd5` back to `vdd`, and push it with a netlist check?
+
+## Turn 37 — 2026-12-12 10:14
+
+**User:**
+
+i fixed s16_mode.sch in your l1-logic-macros branch, check for correctness. If correct, propagate my latest hand edit (I hope I fixed the short of valid to vss) to the higher-ups, not vice versa.
+
+**Assistant:**
+
+*[Fetch the owner's s16_mode.sch fix (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git log --format="%h %ad %an | %s" --date=iso HEAD..origin/claude/l1-logic-macros | cut -c1-150; git diff --stat HEAD origin/claude/l1-logic-macros | tail -4; git merge -q --ff-only origin/claude/l1-logic-macros && git log --oneline -1
+```
+
+</details>
+
+*[Compare all affected netlists with the fixed s16_mode.sch (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/R/before; git worktree remove --force $W 2>/dev/null; git worktree prune; git worktree add -q --detach $W HEAD && B=a932541e~1 && for f in macros/glue/std_inv_2/schematic/xschem/std_inv_2.sym macros/glue/std_nand2_2/schematic/xschem/std_nand2_2.sym macros/glue/std_nor2_2/schematic/xschem/std_nor2_2.sym macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch macros/s16_ctrl/schematic/xschem/s16_ls5.sch macros/s16_ctrl/schematic/xschem/s16_mode.sch macros/s16_ctrl/schematic/xschem/s16_mode.sym macros/glue/xgate/schematic/xschem/xgate.sym; do git -C $W show $B:$f > $W/$f; done; git -C $W show origin/migration:macros/s16_ctrl/schematic/xschem/s16_ctrl.sch > $W/macros/s16_ctrl/schematic/xschem/s16_ctrl.sch; source .designinit >/dev/null 2>&1; for t in before after; do R=$([ $t = before ] && echo $W || echo $PWD); O=/var/tmp/claude-0/R/net2_$t; rm -rf $O; mkdir -p $O; while read d s; do (cd $R/$d && timeout 300 xschem -q -x -n -o $O -N "$(echo $d | tr / _)__$s.spice" $s.sch > $O/$s.log 2>&1); done < /var/tmp/claude-0/R/sheets.txt; done; cd /var/tmp/claude-0/R && python3 - <<'EOF'
+import re, os
+norm = lambda p: sorted(l.rstrip() for l in open(p).read().replace("\n+", " ").splitlines()
+                        if l.strip() and not l.startswith("*") and not l.startswith(".include"))
+LS = re.compile(r"^XM(10|2|9|4) .* (vdd|vdd5) (vdd|vdd5) pfet_05v0")
+for f in sorted(os.listdir("net2_after")):
+    if not f.endswith(".spice"): continue
+    a, b = norm(f"net2_before/{f}"), norm(f"net2_after/{f}")
+    sa, sb = set(a), set(b)
+    new, gone = sorted(sb - sa), sorted(sa - sb)
+    other_new = [l for l in new if not LS.match(l)]; other_gone = [l for l in gone if not LS.match(l)]
+    anon = [l for l in b if l[:1] in "xX" and re.search(r"\bnet\d+\b", l) and not l.split()[0].startswith("XM")]
+    print(f"{f.split('__')[-1]:38s} lines {len(a)}/{len(b)}; level_shift_5v supply lines changed: {len(new) - len(other_new)}; "
+          f"other differences: {len(other_new)} new / {len(other_gone)} gone; glue instances on netN: {len(anon)}")
+    for l in (other_gone + other_new)[:6]: print("     ", l[:130])
+EOF
+```
+
+</details>
+
+*[Identify the pre-existing anonymous-net instances in slot_16 (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R && grep -v '^\*' net2_after/macros_slot_16_schematic_xschem__slot_16.spice | grep -E "^[xX]" | grep -E "\bnet[0-9]+\b" | grep -v "^XM" | awk '{print $NF}' | sort | uniq -c; grep -v '^\*' net2_after/macros_slot_16_schematic_xschem__slot_16.spice | grep -E "^[xX]" | grep -E "\bnet[0-9]+\b" | grep -v "^XM" | head -2 | cut -c1-140
+```
+
+</details>
+
+*[Compare s16 and glue sheet versions across branches (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin 2>&1|tail -1; mine=$(git rev-parse --short HEAD:macros/s16_ctrl/schematic/xschem/s16_mode.sch); echo "mine (fixed): $mine"; for b in origin/claude/l2-slot origin/migration; do for f in s16_mode.sch s16_ls5.sch s16_ctrl.sch s16_mode.sym; do echo "$b $f: $(git rev-parse --short $b:macros/s16_ctrl/schematic/xschem/$f 2>/dev/null) (mine $(git rev-parse --short HEAD:macros/s16_ctrl/schematic/xschem/$f))"; done; for f in glue/xgate/schematic/xschem/xgate.sym glue/std_inv_2/schematic/xschem/std_inv_2.sym glue/level_shift_5v/schematic/xschem/level_shift_5v.sch; do echo "$b $(basename $f): $(git rev-parse --short $b:macros/$f 2>/dev/null) (mine $(git rev-parse --short HEAD:macros/$f))"; done; done
+```
+
+</details>
+
+*[Test propagating the set versus the sheets alone (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SET="macros/glue/xgate/schematic/xschem/xgate.sym macros/glue/std_inv_2/schematic/xschem/std_inv_2.sym macros/glue/std_nand2_2/schematic/xschem/std_nand2_2.sym macros/glue/std_nor2_2/schematic/xschem/std_nor2_2.sym macros/s16_ctrl/schematic/xschem/s16_ls5.sch macros/s16_ctrl/schematic/xschem/s16_mode.sch macros/s16_ctrl/schematic/xschem/s16_ctrl.sch macros/s16_ctrl/schematic/xschem/s16_mode.sym"; echo "$SET" > /var/tmp/claude-0/R/propagate_set.txt; for v in mig setonly sheetsonly; do W=/var/tmp/claude-0/R/wt_$v; git worktree remove --force $W 2>/dev/null; git worktree add -q --detach $W origin/migration; done; for f in $SET; do git show HEAD:$f > /var/tmp/claude-0/R/wt_setonly/$f; case $f in *.sch|*s16_mode.sym) git show HEAD:$f > /var/tmp/claude-0/R/wt_sheetsonly/$f;; esac; done; source .designinit >/dev/null 2>&1; for v in mig setonly sheetsonly; do R=/var/tmp/claude-0/R/wt_$v; O=/var/tmp/claude-0/R/net3_$v; rm -rf $O; mkdir -p $O; while read d s; do (cd $R/$d && timeout 300 xschem -q -x -n -o $O -N "$(echo $d | tr / _)__$s.spice" $s.sch > $O/$s.log 2>&1); done < /var/tmp/claude-0/R/sheets.txt; done; cd /var/tmp/claude-0/R && python3 - <<'EOF'
+import re, os
+norm = lambda p: sorted(l.rstrip() for l in open(p).read().replace("\n+", " ").splitlines()
+                        if l.strip() and not l.startswith("*") and not l.startswith(".include"))
+GLUE = re.compile(r"\s(xgate|std_inv_2|std_nand2_2|std_nor2_2|level_shift_5v|hv_inv_1|s16_ls5|s16_mode)$")
+for v in ("setonly", "sheetsonly"):
+    print(f"== migration + {'the whole set (symbols and sheets)' if v == 'setonly' else 'the sheets only, old symbols'}:")
+    for f in sorted(os.listdir("net3_mig")):
+        if not f.endswith(".spice"): continue
+        a, b = norm(f"net3_mig/{f}"), norm(f"net3_{v}/{f}")
+        d = len(set(b) - set(a))
+        anon = [l for l in b if GLUE.search(l) and re.search(r"\bnet\d+\b", l)]
+        print(f"   {f.split('__')[-1]:36s} {'identical' if a == b else f'{d} lines differ'}; glue pins on netN: {sum(len(re.findall(chr(92)+'bnet'+chr(92)+'d+'+chr(92)+'b', l)) for l in anon)}")
+EOF
+```
+
+</details>
+
+*[Remove scratch worktrees and confirm branch state (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for v in mig setonly sheetsonly; do git worktree remove --force /var/tmp/claude-0/R/wt_$v; done; git worktree remove --force /var/tmp/claude-0/R/before 2>/dev/null; git worktree prune; git worktree list | head; git log --oneline -1; git status -sb | head -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG entry and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Owner fixed the `valid`/`vss` short in `s16_mode.sch`** (ed7c6998). Checked: `s16_mode` netlists exactly as before
+  the owner's edits. Every other affected sheet is unchanged too, apart from the still-open `level_shift_5v` supply.
+- **Propagated upward ("not vice versa").** The 8-file set (4 symbols, `s16_ls5.sch`, `s16_mode.sch`, `s16_ctrl.sch`,
+  `s16_mode.sym`) from c84dccc9 went to the coordinator and l2-slot.
+  - Tested on migration 2f44e8b7: all netlists are identical, up to the project top.
+  - The sheets without their symbols would leave 101 glue pins dangling.
+  - `level_shift_5v.sch` is held back: its supply break waits for the owner.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros RUNLOG: s16_mode fix checked, 8-file set propagated (12 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Your fix is correct: `valid` is its own net again. `s16_mode` now netlists exactly as it did before your edits (35 lines, no difference). Through it, `s16_ctrl`, `s16_ctrl_tb`, `slot_16` and the project top are back to their old connections too, apart from the open `level_shift_5v` supply.
+
+**I propagated it upward, together with the symbols it needs.** I sent the coordinator and l2-slot a set of 8 files to take from `claude/l1-logic-macros` at c84dccc9, with the exact command:
+- your symbols: `xgate.sym`, `std_inv_2.sym`, `std_nand2_2.sym`, `std_nor2_2.sym`;
+- your sheets: `s16_ls5.sch`, the fixed `s16_mode.sch`, `s16_ctrl.sch` and `s16_mode.sym`.
+
+Both are told explicitly not to copy their older versions back over yours. I pushed nothing to their branches, since I may push only to my own.
+
+**Why it has to be the whole set:** your sheets were redrawn for the new symbol pin positions.
+- **With the set:** every netlist on top of today's `migration` is identical to now, from `s16_mode` up to the project top. The change is graphics only.
+- **Your sheets with the old symbols:** 101 glue-cell pins would dangle.
+- **l2-slot's branch right now:** it has your new `s16_ctrl.sch` but the old `xgate.sym`, so the switch matrix is disconnected there until it takes the set.
+
+**Held back: `level_shift_5v.sch`.** Your version still floats the shifter's PMOS supply: the pin is named `vdd5`, but the symbol's implicit supply port is `vdd`. The set doesn't depend on it, and the correct older version stays on `migration` until you decide.
+
+The RUNLOG entry is on `sudel_buecher` (2985a190).
+
+Should I rename the supply pin in `level_shift_5v.sch` from `vdd5` back to `vdd`, check the netlists, and then propagate that file as well?
+
+## Turn 38 — 2026-12-12 10:26
+
+**User:**
+
+check that i renamed vdd5 back to vdd, check netlists and propagate.
+
+**Assistant:**
+
+*[Fetch the owner's level_shift_5v fix and list its pins (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git log --format="%h %ad %an | %s" --date=iso HEAD..origin/claude/l1-logic-macros | cut -c1-150; git diff --stat HEAD origin/claude/l1-logic-macros | tail -4; git merge -q --ff-only origin/claude/l1-logic-macros && git log --oneline -1; echo "== supply pins in level_shift_5v.sch now:"; grep "^C " macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch | grep -E "pin\.sym|lab_wire|lab_pin" | sed -E 's/^C \{([^}]*)\} ([^ ]+ [^ ]+ [^ ]+ [^ ]+) \{(.*)/\1 | \3/' | cut -c1-90; grep -c "vdd5" macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch
+```
+
+</details>
+
+*[Netlist the 9-file set and my branch against migration (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration; echo "migration: $(git rev-parse --short origin/migration)"; SET="$(cat /var/tmp/claude-0/R/propagate_set.txt) macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch"; echo "$SET" | tr ' ' '\n' > /var/tmp/claude-0/R/propagate_set9.txt; for v in mig set9; do W=/var/tmp/claude-0/R/wt_$v; git worktree remove --force $W 2>/dev/null; git worktree prune; git worktree add -q --detach $W origin/migration; done; for f in $SET; do git show HEAD:$f > /var/tmp/claude-0/R/wt_set9/$f; done; source .designinit >/dev/null 2>&1; for v in mig set9 branch; do R=$([ $v = branch ] && echo $PWD || echo /var/tmp/claude-0/R/wt_$v); O=/var/tmp/claude-0/R/net4_$v; rm -rf $O; mkdir -p $O; while read d s; do (cd $R/$d && timeout 300 xschem -q -x -n -o $O -N "$(echo $d | tr / _)__$s.spice" $s.sch > $O/$s.log 2>&1); done < /var/tmp/claude-0/R/sheets.txt; done; cd /var/tmp/claude-0/R && python3 - <<'EOF'
+import re, os
+norm = lambda p: sorted(l.rstrip() for l in open(p).read().replace("\n+", " ").splitlines()
+                        if l.strip() and not l.startswith("*") and not l.startswith(".include"))
+for v, title in (("set9", "migration + the 9-file set"), ("branch", "claude/l1-logic-macros as it stands")):
+    print(f"== {title}, against migration today:")
+    for f in sorted(os.listdir("net4_mig")):
+        if not f.endswith(".spice"): continue
+        a, b = norm(f"net4_mig/{f}"), norm(f"net4_{v}/{f}")
+        print(f"   {f.split('__')[-1]:36s} {'identical' if a == b else str(len(set(b) - set(a))) + ' lines differ'} ({len(b)} lines)")
+EOF
+```
+
+</details>
+
+*[Clean up and list the last commit of each file in the set (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for v in mig set9; do git worktree remove --force /var/tmp/claude-0/R/wt_$v; done; git worktree prune; git rev-parse --short HEAD; git status -sb | head -1; for f in $(cat /var/tmp/claude-0/R/propagate_set9.txt); do echo "$f: $(git log -1 --format=%h -- $f)"; done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG entry and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Owner renamed the `level_shift_5v.sch` supply pin back to `vdd`** (d813bcd7) and realigned a text in `s16_ls5.sch`
+  (4f7b3489). Checked: no `vdd5` left.
+  - The 9-file set (the 8 files plus `level_shift_5v.sch`) on migration 2f44e8b7 gives netlists identical to
+    migration's: the cell, `s16_ls5`, `s16_mode`, `s16_ctrl`, `s16_ctrl_tb`, `slot_16`, the project top, `d2s_slot`
+    and the output-pad drafts. The branch as it stands is identical too.
+  - Propagated to the coordinator and l2-slot, replacing the 8-file message.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros RUNLOG: level_shift_5v supply fixed, 9-file set propagated (12 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Your rename is correct, the netlists are clean, and I've sent the set up to the coordinator and l2-slot.
+
+**The rename.** `level_shift_5v.sch` has its supply pin named `vdd` again, and no `vdd5` is left in the file (d813bcd7). The four PMOS are back on the symbol's `vdd` port. I also picked up your text fix in `s16_ls5.sch` (4f7b3489).
+
+**The netlists.** I applied the full set of your 12 Dec edits to today's `migration` and netlisted every affected sheet, as well as my branch as it stands. Every netlist is identical to `migration`'s today:
+- the `level_shift_5v` cell;
+- `s16_ls5`, `s16_mode`, `s16_ctrl` and the testbench `s16_ctrl_tb`;
+- `slot_16` and the project top;
+- `d2s_slot` and the two output-pad drafts.
+
+So your edits are graphics only: nothing dangles, nothing is shorted, no connection changed.
+
+**Propagation.** The coordinator and l2-slot each have the 9 files to take together from my branch at 4f7b3489, with the exact command. The message replaces the earlier 8-file one, and says not to copy older versions back over yours.
+
+| Files | Your commits |
+|---|---|
+| `xgate.sym` | 3d12c397 |
+| `std_inv_2.sym`, `std_nand2_2.sym`, `std_nor2_2.sym` | a932541e |
+| `level_shift_5v.sch` | d813bcd7 |
+| `s16_ls5.sch` | 4f7b3489 |
+| `s16_mode.sch` | ed7c6998 |
+| `s16_ctrl.sch`, `s16_mode.sym` | 06ea285f, taken from l2-slot |
+
+l2-slot's branch stays inconsistent until it takes the set: it has your new `s16_ctrl.sch` but the old `xgate.sym`, so its switch matrix is disconnected there.
+
+The RUNLOG entry is on `sudel_buecher` (34120917).
+
+## Turn 39 — 2026-12-12 10:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fast-forward to the coordinator's fix and verify the netlist (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git log --format="%h %an | %s" HEAD..origin/claude/l1-logic-macros | cut -c1-130; git diff --stat HEAD origin/claude/l1-logic-macros | tail -2; git merge -q --ff-only origin/claude/l1-logic-macros && git log --oneline -1; source .designinit >/dev/null 2>&1; O=/var/tmp/claude-0/R/net5; rm -rf $O; mkdir -p $O; (cd macros/s16_ctrl/schematic/xschem && timeout 300 xschem -q -x -n -o $O -N s16_ctrl.spice s16_ctrl.sch >/dev/null 2>&1); diff <(grep -v '^\*' /var/tmp/claude-0/R/net4_branch/macros_s16_ctrl_schematic_xschem__s16_ctrl.spice | grep -v '^\.include' | sort) <(grep -v '^\*' $O/s16_ctrl.spice | grep -v '^\.include' | sort) >/dev/null && echo "s16_ctrl netlist unchanged by 40d7537e"; grep -c "rc5_b" macros/s16_ctrl/schematic/xschem/s16_ctrl.sch
+```
+
+</details>
+
+The coordinator's removal of the duplicate label is in, and the `s16_ctrl` netlist is unchanged by it.
+
+- **What changed:** the coordinator deleted a duplicate `rc5_b` label from `s16_ctrl.sch`, at your request, and pushed it directly to my branch as 40d7537e.
+- **My check:** I moved my local branch up to that commit, so my next push can't bring the label back. The netlist is the same as before the deletion, so the comparison against `migration` still holds.
+- **The set for `migration`:** it is now 4f7b3489 plus 40d7537e. In other words, the same nine files, with `s16_ctrl.sch` taken from 40d7537e.
+- **Not on `migration` yet:** the coordinator says nothing is merged there and you haven't decided whether to merge.
+
+## Turn 40 — 2026-12-12 20:44
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fast-forward and verify the S1_P rename only (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros migration && git log --format="%h %an | %s" HEAD..origin/claude/l1-logic-macros | cut -c1-130; git diff --stat HEAD origin/claude/l1-logic-macros | tail -2; git merge -q --ff-only origin/claude/l1-logic-macros && git log --oneline -1; source .designinit >/dev/null 2>&1; O=/var/tmp/claude-0/R/net6; rm -rf $O; mkdir -p $O; (cd macros/glue/level_shift_5v/schematic/xschem && timeout 120 xschem -q -x -n -o $O -N ls.spice level_shift_5v.sch >/dev/null 2>&1); (cd macros/s16_ctrl/schematic/xschem && timeout 300 xschem -q -x -n -o $O -N s16_ctrl.spice s16_ctrl.sch >/dev/null 2>&1); for p in "macros_glue_level_shift_5v_schematic_xschem__level_shift_5v.spice ls.spice" "macros_s16_ctrl_schematic_xschem__s16_ctrl.spice s16_ctrl.spice"; do set -- $p; echo "== $2: lines differing from before (net1 renamed to S1_P undone): $(diff <(grep -v '^\*' /var/tmp/claude-0/R/net4_branch/$1 | grep -v '^\.include' | sort) <(grep -v '^\*' $O/$2 | grep -v '^\.include' | sed 's/\bS1_P\b/net1/g' | sort) | grep -c '^[<>]')"; done; grep -c "S1_P" $O/ls.spice; git status -sb | head -1
+```
+
+</details>
+
+Your naming of the last unnamed net in `level_shift_5v.sch` (now `S1_P`) is in my branch, and nothing else changed with it.
+
+- **The commit:** the coordinator pushed it to my branch (671dcb79), from your fix on `migration` (3be9a908). My local branch now matches the remote, so my next push can't undo it.
+- **My check:** I put the old name back in the new netlists and compared them with yesterday's. Neither the cell's own netlist nor `s16_ctrl`'s differs on any line.
+- **On `migration`:** the coordinator reports that `migration` now carries the nine-file set plus this fix. The coordinator asked for no action from me, so none is pending.
+
+## Turn 41 — 2026-12-12 22:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fast-forward to the label flip and verify the netlist (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git log --format="%h %an | %s" HEAD..origin/claude/l1-logic-macros | cut -c1-130; git diff --stat HEAD origin/claude/l1-logic-macros | tail -2; git merge -q --ff-only origin/claude/l1-logic-macros && git log --oneline -1; source .designinit >/dev/null 2>&1; O=/var/tmp/claude-0/R/net7; rm -rf $O; mkdir -p $O; (cd macros/s16_ctrl/schematic/xschem && timeout 300 xschem -q -x -n -o $O -N s16_ctrl.spice s16_ctrl.sch >/dev/null 2>&1); diff <(grep -v '^\*' /var/tmp/claude-0/R/net6/s16_ctrl.spice | grep -v '^\.include' | sort) <(grep -v '^\*' $O/s16_ctrl.spice | grep -v '^\.include' | sort) >/dev/null && echo "s16_ctrl netlist unchanged by 490927f8"; git status -sb | head -1
+```
+
+</details>
+
+Your latest edit to `s16_ctrl.sch` is in my branch, and the netlist is unchanged.
+
+- **What the coordinator pushed:** your label flip in `s16_ctrl.sch` (the labels no longer overlap), copied from `migration` (a73e21f5). It went onto `claude/l1-logic-macros` as 490927f8, with no new task for me.
+- **My check:** I brought my local branch up to that commit, so my next push won't undo your flip, and netlisted `s16_ctrl` again. It is the same as before the edit.
+
+## Turn 42 — 2026-12-12 23:19
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (36 lines of output).]*
+
+*[Fetch migration and read the switch matrix document (in the cloud container; 141 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration sudel_buecher && git log --oneline -1 origin/migration && git show origin/migration:docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | wc -l && git show origin/migration:docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | sed -n '1,140p'
+```
+
+</details>
+
+*[Created task "Draw s16_switch_matrix.sch (proposal from S16_SWITCH_MATRIX_MODES.md)".]*
+
+*[Read the rest of the switch matrix document (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | sed -n '140,208p'
+```
+
+</details>
+
+Now the drawing rules. The task points to the project's xschem skill on `sudel_buecher`, and I also have a matching skill installed, so I'm loading both:
+
+*[Loaded skill "anthropic-skills:xschem-analog-schematic".]*
+
+Loaded. Now the project's own copy on `sudel_buecher`, its "Digital control and switch sheets" section, and the `sch_lint` checker the task asks for:
+
+*[Read the project skill's switch-sheet section (in the cloud container; 123 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/sudel_buecher sudelbuecher/skills/xschem-analog-schematic/ | head -20; echo "== section:"; git show origin/sudel_buecher:sudelbuecher/skills/xschem-analog-schematic/SKILL.md | sed -n '/^## Digital control and switch sheets/,/^## [A-Z]/p' | head -120
+```
+
+</details>
+
+*[Read the rest of the label rules and sch_lint header (in the cloud container; 140 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/sudel_buecher:sudelbuecher/skills/xschem-analog-schematic/SKILL.md | sed -n '/^\*\*Labels: every net/,$p' | sed -n '40,140p'; mkdir -p /var/tmp/claude-0/R/sw && git show origin/sudel_buecher:sudelbuecher/skills/xschem-analog-schematic/sch_lint.py > /var/tmp/claude-0/R/sw/sch_lint.py && head -40 /var/tmp/claude-0/R/sw/sch_lint.py
+```
+
+</details>
+
+*[Inspect the instances and style of s16_ctrl.sch (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/s16_ctrl/schematic/xschem/s16_ctrl.sch; head -8 $f | cut -c1-200; echo "..."; grep -E "^C \{" $f | sed -E 's/^C \{([^}]*)\} ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) \{(.{0,70}).*/\1 @(\2,\3) r\4 f\5 | \6/' | sort | head -70
+```
+
+</details>
+
+*[Show the main instances and line formats (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/s16_ctrl/schematic/xschem/s16_ctrl.sch; grep -E "^C \{" $f | grep -v "lab_pin\|pin.sym" | sed -E 's/^C \{([^}]*)\} ([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) \{(.{0,60}).*/\1 @(\2,\3) r\4 f\5 | \6/'; echo "== a few full lines:"; grep -m2 "lab_pin.sym" $f; grep -m1 "lab_wire" $f; grep -m1 "xgate.sym" $f; grep -m1 "iopin" $f; grep -E "^T " $f | head -4 | cut -c1-160; grep -c "^N " $f
+```
+
+</details>
+
+*[Show label, pin and wire formats; check render tools (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/s16_ctrl/schematic/xschem/s16_ctrl.sch; grep -n -A2 "lab_pin.sym} 180 -1040" $f; grep -n -A2 "lab_wire.sym} 320 -980" $f; grep -n -A2 "iopin.sym} 60 -1120" $f; grep -n -A3 "title.sym" $f; grep -E "^N 14[0-9]0 " $f | head -8; echo; ls macros/s16_ctrl/schematic/xschem/render/ 2>/dev/null; which xvfb-run; python3 -c "import cairosvg; print('cairosvg ok')" 2>&1 | tail -1
+```
+
+</details>
+
+*[Check XRB resistors, pull-downs and nfet symbols (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n -E "XPDV|XPDR" origin/migration -- '*.sch' '*.spice' | cut -c1-180 | head -6; echo "== XRB in slot_16.sch:"; grep -n -A3 "name=XRB0" macros/slot_16/schematic/xschem/slot_16.sch | head -6; grep -B1 "name=XRB" macros/slot_16/schematic/xschem/slot_16.sch | grep "^C " | head -4; echo "== nfet symbols used in project sheets:"; git grep -h -o -E "\{[a-z_/]*nfet_0[356]v0[a-z_]*\.sym\}" origin/migration -- '*.sch' | sort | uniq -c | head -4; ls $PDK_ROOT/gf180mcuD/libs.tech/xschem/symbols 2>/dev/null | grep -E "^nfet_0[56]v0|^ppolyf_u_1k" | head
+```
+
+</details>
+
+*[Set task 9 to in_progress.]*
+
+*[Find the bus resistors and pull-downs in slot_16 (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "XRB\|rbus\|50k\|ppolyf" macros/slot_16/schematic/xschem/slot_16.sch | head -8; grep -rn "XRB0" macros/slot_16/netlist/source/slot_16.spice | head -3; grep -n -A4 "XPDV" macros/slot_16/cells/l2s_pd/netlist/l2s_pd.spice | head -6; ls macros/slot_16/schematic/xschem/ | head -20
+```
+
+</details>
+
+*[Read the resistor and pull-down instances in slot_16.sch (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '125,175p' macros/slot_16/schematic/xschem/slot_16.sch; grep -n "XRB\|RB2\|RB3" macros/slot_16/netlist/source/slot_16.spice | head -6; grep -n -A6 "name=XPDV\|name=PDV" macros/slot_16/schematic/xschem/slot_16.sch | head -10
+```
+
+</details>
+
+*[Read pin geometry of the symbols to be placed (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '91,105p' macros/slot_16/schematic/xschem/slot_16.sch; python3 - <<'EOF'
+import re, os
+def sym_info(path):
+    s = open(path).read()
+    k = re.search(r'^K \{(.*?)\n\}', s, re.M | re.S) or re.search(r'^K \{(.*?)\}', s, re.M | re.S)
+    kb = k.group(1) if k else ''
+    fmt = re.search(r'\bformat="([^"]*)"', kb); tpl = re.search(r'\btemplate="([^"]*)"', kb, re.S); typ = re.search(r'type=(\S+)', kb)
+    pins = [(dict(re.findall(r'(\w+)=(\S+)', m.group(5))).get('name'), (float(m.group(1))+float(m.group(3)))/2, (float(m.group(2))+float(m.group(4)))/2)
+            for m in re.finditer(r'^B 5 ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) \{([^}]*)\}', s, re.M)]
+    return typ and typ.group(1), fmt and fmt.group(1), (tpl.group(1)[:120] if tpl else None), pins
+P = os.environ.get("PDK_ROOT", "/foss/pdks") + "/gf180mcuD/libs.tech/xschem/symbols/"
+for p in (P + "ppolyf_u_1k_6p0.sym", P + "nfet_06v0.sym", "macros/glue/xgate/schematic/xschem/xgate.sym"):
+    print(os.path.basename(p), sym_info(p))
+EOF
+```
+
+</details>
+
+The bus resistor's pins run in the order M (0, 30), P (0, −30), B (−20, 0), so its bulk B goes to vss. The nfet's are D, G, S, B in the usual places. Now the block-symbol test:
+
+*[Test netlisting a block symbol without schematic (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/R/blk && cd /var/tmp/claude-0/R/blk && cat > blk.sym <<'EOF'
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+P 4 5 -60 -60 60 -60 60 60 -60 60 -60 -60 {}
+B 5 -62.5 -42.5 -57.5 -37.5 {name=dig_in[3:0] dir=in}
+B 5 57.5 -22.5 62.5 -17.5 {name=y dir=out}
+T {@symname} -40 -10 0 0 0.3 0.3 {}
+EOF
+cat > t.sch <<'EOF'
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {}
+V {}
+S {}
+E {}
+C {blk.sym} 300 0 0 0 {name=XB}
+C {devices/ipin.sym} 200 -40 0 0 {name=p1 lab=dig_in[3:0]}
+N 200 -40 240 -40 {lab=dig_in[3:0]}
+C {devices/opin.sym} 420 -20 0 0 {name=p2 lab=y}
+N 360 -20 420 -20 {lab=y}
+EOF
+cp /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem/xschemrc ./xschemrc_proj; printf 'source /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem/xschemrc\nappend XSCHEM_LIBRARY_PATH :/var/tmp/claude-0/R/blk\n' > xschemrc; cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; cd /var/tmp/claude-0/R/blk && rm -f t.spice; PWD=/var/tmp/claude-0/R/blk timeout 60 xschem --rcfile /var/tmp/claude-0/R/blk/xschemrc -n -s -q -x --no_x -o /var/tmp/claude-0/R/blk -N t.spice /var/tmp/claude-0/R/blk/t.sch 2>&1 | tail -5; echo "rc=$?"; cat t.spice
+```
+
+</details>
+
+*[Wrote gen_s16_switch_matrix.py (in the cloud container; 1 lines of output).]*
+
+That draft left two dead lines in the trunk loop, and the pull-downs' expected names lack the `X` that xschem prefixes. Fixing both:
+
+*[Edited gen_s16_switch_matrix.py (in the cloud container; 1 lines of output).  
+Edited gen_s16_switch_matrix.py (in the cloud container; 1 lines of output).  
+Edited gen_s16_switch_matrix.py (in the cloud container; 1 lines of output).]*
+
+Generating, then netlisting with xschem: I'm searching for "IS MISSING", for unnamed `net<N>` nets, and comparing every instance's pins with the intended map:
+
+*[Generate the sheet, netlist it and check every pin (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 macros/glue/scripts/gen_s16_switch_matrix.py /var/tmp/claude-0/R/sw && source .designinit >/dev/null 2>&1 && D=$PWD/macros/s16_ctrl/schematic/xschem && N=/var/tmp/claude-0/R/sw/net && rm -rf $N && mkdir -p $N && (cd $D && PWD=$D timeout 120 xschem --rcfile $D/xschemrc -n -s -q -x --no_x -o $N -N s16_switch_matrix.spice $D/s16_switch_matrix.sch > $N/log 2>&1; echo "xschem status $?"); echo "IS MISSING: $(grep -c 'IS MISSING' $N/s16_switch_matrix.spice)"; echo "unnamed net<N> in the top: $(sed -n '1,/^\*\*\.ends/p' $N/s16_switch_matrix.spice | grep -oE '\bnet[0-9]+\b' | sort -u | tr '\n' ' ')"; cat $N/log | head -5; cat > /var/tmp/claude-0/R/sw/check.py <<'EOF'
+import json, re, sys
+net, exp, syms = sys.argv[1], json.load(open(sys.argv[2])), sys.argv[3]
+order = {"xgate": ["ena_b", "vdd", "in", "out", "vss", "ena"], "s16_bias_rx": ["en", "iin", "iout", "vdd", "vss"],
+         "nfet_06v0": ["D", "G", "S", "B"], "ppolyf_u_1k_6p0": ["M", "P", "B"]}
+dec = [m.group(1) for m in re.finditer(r"^B 5 \S+ \S+ \S+ \S+ \{name=(\S+)", open(syms + "/s16_sm_decoder.sym").read(), re.M)]
+def expand(n):
+    m = re.fullmatch(r"(\w+)\[(\d+):(\d+)\]", n)
+    return [f"{m.group(1)}[{i}]" for i in range(int(m.group(2)), int(m.group(3)) - 1, -1)] if m else [n]
+top = open(net).read().split("**.ends")[0].replace("\n+", " ")
+bad = 0; seen = set()
+for line in top.splitlines():
+    t = line.split()
+    if not t or t[0][0] not in "xX": continue
+    name = t[0]; seen.add(name)
+    if name == "XDEC":
+        pins = [p for n in dec for p in expand(n)]; model = "s16_sm_decoder"; nets = t[1:1 + len(pins)]
+        want = [p for n in dec for p in expand(exp["XDEC"][n])]
+    else:
+        model = next(m for m in order if m in t)
+        k = t.index(model); nets = t[1:k]; pins = order[model]
+        want = [exp[name][p] for p in pins]
+    for p, a, b in zip(pins, nets, want):
+        if a != b:
+            bad += 1; print(f"MISMATCH {name}.{p}: netlist {a}, intended {b}")
+missing = set(exp) - seen
+print(f"instances checked {len(seen)}, intended {len(exp)}, not in netlist {sorted(missing)}, pin mismatches {bad}")
+sys.exit(1 if bad or missing else 0)
+EOF
+python3 /var/tmp/claude-0/R/sw/check.py $N/s16_switch_matrix.spice /var/tmp/claude-0/R/sw/s16_switch_matrix.expect $D
+```
+
+</details>
+
+First netlist check passes: 0 "IS MISSING", no unnamed nets, and all 44 instances connect exactly as intended, pin for pin. Now `sch_lint` with `-v`, to list every place a pin sits inside a wire:
+
+*[Run sch_lint on the new sheet (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; D=$PWD/macros/s16_ctrl/schematic/xschem; python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib $D --lib $PWD/macros $D/s16_switch_matrix.sch > /var/tmp/claude-0/R/sw/lint.txt 2>&1; echo "exit $?"; grep -c "SHORT" /var/tmp/claude-0/R/sw/lint.txt; grep -E "^(SHORT|THROUGH|CROSSING|  )" /var/tmp/claude-0/R/sw/lint.txt | awk '{print $1}' | sort | uniq -c; grep -iE "not found|missing" /var/tmp/claude-0/R/sw/lint.txt | head -3; grep "THROUGH" /var/tmp/claude-0/R/sw/lint.txt | sed -E 's/\(.*//' | sort | uniq -c | head; head -5 /var/tmp/claude-0/R/sw/lint.txt
+```
+
+</details>
+
+*[List THROUGH hits other than the column supply trunks (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/sw && grep "THROUGH" lint.txt | grep -v -E "\.(vdd|vss) at \((1280|1320)," ; echo "---- other THROUGH (not xgate/rx supply pins on the column trunks): $(grep THROUGH lint.txt | grep -v -cE '\.(vdd|vss) at \((1280|1320),')"; grep -A3 "CROSSING" lint.txt | head -8; grep -c "CROSSING" lint.txt
+```
+
+</details>
+
+*[Render the sheet to SVG, PNG and PDF (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; D=$PWD/macros/s16_ctrl/schematic/xschem; R=/var/tmp/claude-0/R/sw/render; mkdir -p $R; rm -f $R/*; (cd $D && PWD=$D timeout 180 xvfb-run -a xschem -q --rcfile $D/xschemrc --command "xschem zoom_full; xschem print svg $R/s16_switch_matrix.svg; xschem exit closewindow force" $D/s16_switch_matrix.sch > $R/log 2>&1); ls -la $R | awk '{print $5, $9}'; grep -c "<text\|<path\|<line\|<polyline" $R/s16_switch_matrix.svg 2>/dev/null; python3 -c "
+import cairosvg
+cairosvg.svg2png(url='$R/s16_switch_matrix.svg', write_to='$R/s16_switch_matrix.png', output_width=1600)
+cairosvg.svg2pdf(url='$R/s16_switch_matrix.svg', write_to='$R/s16_switch_matrix.pdf')
+print('ok')"; ls -la $R | awk '{print $5, $9}'
+```
+
+</details>
+
+*[Check render size and make a high-resolution copy (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/sw/render && python3 -c "
+from PIL import Image
+im = Image.open('s16_switch_matrix.png'); print(im.size)" 2>/dev/null || file s16_switch_matrix.png; python3 -c "
+import cairosvg
+cairosvg.svg2png(url='s16_switch_matrix.svg', write_to='full_hi.png', output_width=3200)
+print('hi ok')"
+```
+
+</details>
+
+*[Read s16_switch_matrix.png (in the cloud container; image shown to the assistant).]*
+
+*[Inspect existing renders and the tool that made them (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+from PIL import Image
+for f in ('s16_ctrl.png','s16_mode.png'):
+    im = Image.open('macros/s16_ctrl/schematic/xschem/render/'+f); print(f, im.size, im.getpixel((5,5)))"; git log --format="%h %an %s" -2 -- macros/s16_ctrl/schematic/xschem/render/s16_ctrl.png | cut -c1-120; grep -rn "print svg\|print png\|dark_colorscheme\|svg2png" scripts/g2slot/*.py scripts/*.py 2>/dev/null | head -5
+```
+
+</details>
+
+*[Find the project's existing xschem render recipe (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n -E "print svg|print png|dark_colorscheme|svg2png|light" origin/migration -- 'scripts/*.py' 'scripts/*.sh' 'scripts/*/*.py' 'scripts/*/*.sh' | grep -i -E "xschem|svg|colorscheme" | head -8
+```
+
+</details>
+
+*[Render with the light scheme in a tall window (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; D=$PWD/macros/s16_ctrl/schematic/xschem; R=/var/tmp/claude-0/R/sw/render; rm -f $R/*; printf 'source %s/xschemrc\nset initial_geometry {1100x2200}\n' "$D" > $R/rc_tall; (cd $D && PWD=$D timeout 180 xvfb-run -a -s "-screen 0 1400x2400x24" xschem -q --rcfile $R/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $R/s16_switch_matrix.svg; xschem exit closewindow force" $D/s16_switch_matrix.sch > $R/log 2>&1); head -c 300 $R/s16_switch_matrix.svg | grep -o 'width="[0-9.]*" height="[0-9.]*"'; python3 -c "
+import cairosvg
+R='$R'
+cairosvg.svg2png(url=R+'/s16_switch_matrix.svg', write_to=R+'/s16_switch_matrix.png', output_width=1400, background_color='white')
+from PIL import Image; print(Image.open(R+'/s16_switch_matrix.png').size)"
+```
+
+</details>
+
+*[Read s16_switch_matrix.png (in the cloud container; image shown to the assistant).]*
+
+*[Render at high resolution and crop band 1 (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/sw/render && python3 -c "
+import cairosvg
+from PIL import Image
+cairosvg.svg2png(url='s16_switch_matrix.svg', write_to='hi.png', output_width=4400, background_color='white')
+im = Image.open('hi.png'); print(im.size)
+w, h = im.size
+im.crop((int(0.10*w), int(0.08*h), int(0.62*w), int(0.235*h))).save('crop_b1.png')
+print('ok')"
+```
+
+</details>
+
+*[Read crop_b1.png (in the cloud container; image shown to the assistant).]*
+
+*[Patch the generator: labels, resistor row, texts, open markers (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "macros/glue/scripts/gen_s16_switch_matrix.py"
+s = open(p).read()
+# 1. control labels further from the decoder edge, staggered
+s = s.replace("lab_wire(X_DEC + DEC_HW + 20, yy - 20, ctrl)\n            lab_wire(X_DEC + DEC_HW + 140, yy + 20, ctrl + \"_b\")",
+              "lab_wire(X_DEC + DEC_HW + 60, yy - 20, ctrl)\n            lab_wire(X_DEC + DEC_HW + 220, yy + 20, ctrl + \"_b\")")
+s = s.replace("lab_wire(X_DEC + DEC_HW + 20, yy, ctrl)", "lab_wire(X_DEC + DEC_HW + 60, yy, ctrl)")
+s = s.replace("lab_wire(X_DEC + DEC_HW + 20, yy - 20, ctrl)\n        tap(a", "lab_wire(X_DEC + DEC_HW + 60, yy - 20, ctrl)\n        tap(a")
+# 2. resistor row: bus1 on its last tap row (spreads RB0 / RB1 apart)
+s = s.replace("        r = port_row[net]\n        rn = RES_ON[net]", "        r = max(rows) if net == \"bus1\" else port_row[net]\n        rn = RES_ON[net]")
+# 3. texts: bigger, in the right column; bit assignment moved there
+s = s.replace("OPEN 5: read-back of the decoded state on dig_out (12 bits free).\nOutputs: x / x_b drive xgate ena / ena_b; en_* are single.\"\"\", X_PL, Y_DIG + 80, 0.2, True)",
+              "OPEN 5: read-back of the decoded state on dig_out (12 bits free).\nOutputs: x / x_b drive xgate ena / ena_b; en_* are single.\"\"\", X_TXT, Y_DEC_TOP - 40, 0.4, True)")
+s = s.replace("alternative: the output-pad side (bd).\"\"\", X_TXT, B1 - 20, 0.22, True)",
+              "alternative: the output-pad side (bd).\"\"\", X_TXT, B1 + 360, 0.4, True)")
+s = s.replace("(name, who builds it) is open.\"\"\", X_TXT, B2 - 20, 0.22, True)",
+              "(name, who builds it) is open.\"\"\", X_TXT, B2 - 20, 0.4, True)")
+s = s.replace("OPEN 4: bus 2 / bus 3 conflicts, see band 2.\"\"\", X_TXT, B3 - 20, 0.22, True)",
+              "OPEN 4: bus 2 / bus 3 conflicts, see band 2.\"\"\", X_TXT, B3 - 20, 0.4, True)")
+# 4. shorter author in the title block
+s = s.replace("author=\"l1-logic-macros (proposal from the coordinator\\'s draft, for the owner\\'s review)\"",
+              "author=\"l1-logic-macros\"")
+# 5. red OPEN markers next to the parts they concern
+s = s.replace("comp(\"devices/title.sym\"", '''def mark(s, x, yy):
+    s = s.replace("{", "(").replace("}", ")")
+    lines.append(f"T {{{s}}} {x} {yy} 0 0 0.3 0.3 {{layer=5}}")
+
+
+yof = {e[2]: e[7] for e in placed}
+mark("OPEN 1, 5: bit assignment, KEY guard, isolation codes;\\nread-back on dig_out (text column, top)", X_DEC - DEC_HW, Y_DEC_TOP - 110)
+mark("OPEN 2: E / F tap the bus on the input-pad side\\n(sb, drawn) or the output-pad side (bd)", X_SW + 60, yof["XSB1"] - 110)
+mark("OPEN 4: bus 2 / bus 3 conflicts\\n(test script or decoder priority)", X_RES - 160, yof["XVC3"] - 130)
+mark("OPEN 6: vcm_rb / vref_rb from pad_ref_rb;\\nReplicaBias macro (name, who builds it)", X_TR0 + 40, yof["XVC1"] - 100)
+mark("OPEN 3: ibias0 to the pads, ibias1 to the replica\\n(drawn), or one line for all", X_SW + 60, yof["XRX0"] - 90)
+
+
+comp("devices/title.sym"''')
+open(p, "w").write(s)
+print("patched")
+EOF
+grep -n "def mark\|OPEN 3: ibias0 to the pads, ibias1\|max(rows) if net\|0.4, True" macros/glue/scripts/gen_s16_switch_matrix.py | cut -c1-110
+```
+
+</details>
+
+Regenerating, then re-running the netlist check, the lint and the render:
+
+*[Regenerate, check netlist and lint, and render again (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 macros/glue/scripts/gen_s16_switch_matrix.py /var/tmp/claude-0/R/sw && source .designinit >/dev/null 2>&1 && D=$PWD/macros/s16_ctrl/schematic/xschem && N=/var/tmp/claude-0/R/sw/net && rm -rf $N && mkdir -p $N && (cd $D && PWD=$D timeout 120 xschem --rcfile $D/xschemrc -n -s -q -x --no_x -o $N -N s16_switch_matrix.spice $D/s16_switch_matrix.sch > $N/log 2>&1); echo "IS MISSING: $(grep -c 'IS MISSING' $N/s16_switch_matrix.spice); unnamed: [$(sed -n '1,/^\*\*\.ends/p' $N/s16_switch_matrix.spice | grep -oE '\bnet[0-9]+\b' | sort -u | tr '\n' ' ')]"; python3 /var/tmp/claude-0/R/sw/check.py $N/s16_switch_matrix.spice /var/tmp/claude-0/R/sw/s16_switch_matrix.expect $D | tail -1; python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib $D --lib $PWD/macros $D/s16_switch_matrix.sch > /var/tmp/claude-0/R/sw/lint.txt 2>&1; echo "lint exit $?: SHORT $(grep -c SHORT /var/tmp/claude-0/R/sw/lint.txt), THROUGH $(grep -c THROUGH /var/tmp/claude-0/R/sw/lint.txt) (non-supply: $(grep THROUGH /var/tmp/claude-0/R/sw/lint.txt | grep -v -cE '\.(vdd|vss) at \((1280|1320),')), $(grep -o 'CROSSING [0-9]* unconnected' /var/tmp/claude-0/R/sw/lint.txt)"; R=/var/tmp/claude-0/R/sw/render; rm -f $R/*.svg $R/*.png; printf 'source %s/xschemrc\nset initial_geometry {1300x2200}\n' "$D" > $R/rc_tall; (cd $D && PWD=$D timeout 180 xvfb-run -a -s "-screen 0 1600x2400x24" xschem -q --rcfile $R/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $R/s16_switch_matrix.svg; xschem exit closewindow force" $D/s16_switch_matrix.sch > $R/log 2>&1); python3 -c "
+import cairosvg; R='$R'
+cairosvg.svg2png(url=R+'/s16_switch_matrix.svg', write_to=R+'/s16_switch_matrix.png', output_width=1500, background_color='white')
+cairosvg.svg2png(url=R+'/s16_switch_matrix.svg', write_to=R+'/hi.png', output_width=4800, background_color='white')
+from PIL import Image; print(Image.open(R+'/s16_switch_matrix.png').size)"
+```
+
+</details>
+
+*[Read s16_switch_matrix.png (in the cloud container; image shown to the assistant).]*
+
+*[Crop band 2, the receivers and the decoder top (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/sw/render && python3 -c "
+from PIL import Image
+im = Image.open('hi.png'); w, h = im.size; print(w, h)
+def c(name, x0, y0, x1, y1): im.crop((int(x0*w), int(y0*h), int(x1*w), int(y1*h))).save(name)
+c('crop_b2.png', 0.27, 0.255, 0.50, 0.345)
+c('crop_rx.png', 0.12, 0.855, 0.50, 0.965)
+c('crop_top.png', 0.0, 0.04, 0.32, 0.11)
+"
+```
+
+</details>
+
+*[Read crop_b2.png (in the cloud container).  
+Read crop_rx.png (in the cloud container; image shown to the assistant).]*
+
+Two placement problems:
+- **OPEN 4** overlaps RB2's vertical property text.
+- **OPEN 2, 3 and 6** sit over trunk wires.
+
+Before moving them, a look at the top of the sheet:
+
+*[Read crop_top.png (in the cloud container; image shown to the assistant).]*
+
+*[Move the open-point markers and drop duplicate pin names (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "macros/glue/scripts/gen_s16_switch_matrix.py"
+s = open(p).read()
+s = s.replace("""for name, dx, yy, d in dec_pins:
+    sym.append(f"B 5 {dx - 2.5} {yy - 2.5} {dx + 2.5} {yy + 2.5} {{name={name} dir={d}}}")
+    if dx > 0:""", """for name, dx, yy, d in dec_pins:
+    sym.append(f"B 5 {dx - 2.5} {yy - 2.5} {dx + 2.5} {yy + 2.5} {{name={name} dir={d}}}")
+    if name in ("vdd3", "vdd5", "vss"):
+        continue
+    if dx > 0:""")
+s = s.replace('''def mark(s, x, yy):
+    s = s.replace("{", "(").replace("}", ")")
+    lines.append(f"T {{{s}}} {x} {yy} 0 0 0.3 0.3 {{layer=5}}")''', '''def mark(s, x, yy, size=0.3):
+    s = s.replace("{", "(").replace("}", ")")
+    lines.append(f"T {{{s}}} {x} {yy} 0 0 {size} {size} {{layer=5}}")''')
+old_start = s.index('mark("OPEN 1, 5')
+old_end = s.index('comp("devices/title.sym"')
+X_CA = 'X_DEC + DEC_HW + 60'
+s = s[:old_start] + f'''mark("OPEN 1, 5:\\nbit assignment, KEY guard,\\nisolation codes; read-back\\non dig_out (text, right)", X_PL, Y_DIG + 60, 0.25)
+mark("OPEN 2: E / F tap the bus on the input-pad side (sb, drawn)\\nor on the output-pad side (bd)", {X_CA}, yof["XSB1"] - 95)
+mark("OPEN 4: bus 2 / bus 3 have several users (VCM / VREF ext, MCM / MREF,\\nOAB / BGB, external bias): test script or decoder priority", {X_CA}, yof["XMCM"] - 95)
+mark("OPEN 6: vcm_rb / vref_rb come from pad_ref_rb;\\nReplicaBias macro: name, and who builds it", {X_CA}, B2 - 110)
+mark("OPEN 3: ibias0 to the pads and ibias1 to the replica (drawn),\\nor one harness line for all", {X_CA}, yof["XRX0"] - 95)
+
+
+''' + s[old_end:]
+open(p, "w").write(s)
+print("patched")
+EOF
+grep -n 'mark("OPEN' macros/glue/scripts/gen_s16_switch_matrix.py | cut -c1-90
+```
+
+</details>
+
+*[Regenerate, check, render and crop the marker spots (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 macros/glue/scripts/gen_s16_switch_matrix.py /var/tmp/claude-0/R/sw && source .designinit >/dev/null 2>&1 && D=$PWD/macros/s16_ctrl/schematic/xschem && N=/var/tmp/claude-0/R/sw/net && rm -rf $N && mkdir -p $N && (cd $D && PWD=$D timeout 120 xschem --rcfile $D/xschemrc -n -s -q -x --no_x -o $N -N s16_switch_matrix.spice $D/s16_switch_matrix.sch > $N/log 2>&1); echo "IS MISSING: $(grep -c 'IS MISSING' $N/s16_switch_matrix.spice); unnamed: [$(sed -n '1,/^\*\*\.ends/p' $N/s16_switch_matrix.spice | grep -oE '\bnet[0-9]+\b' | sort -u | tr '\n' ' ')]"; python3 /var/tmp/claude-0/R/sw/check.py $N/s16_switch_matrix.spice /var/tmp/claude-0/R/sw/s16_switch_matrix.expect $D | tail -1; python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib $D --lib $PWD/macros $D/s16_switch_matrix.sch > /var/tmp/claude-0/R/sw/lint.txt 2>&1; echo "lint exit $?: SHORT $(grep -c SHORT /var/tmp/claude-0/R/sw/lint.txt), THROUGH $(grep -c THROUGH /var/tmp/claude-0/R/sw/lint.txt) (non-supply: $(grep THROUGH /var/tmp/claude-0/R/sw/lint.txt | grep -v -cE '\.(vdd|vss) at \((1280|1320),'))"; R=/var/tmp/claude-0/R/sw/render; rm -f $R/*.svg $R/*.png; (cd $D && PWD=$D timeout 180 xvfb-run -a -s "-screen 0 1600x2400x24" xschem -q --rcfile $R/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $R/s16_switch_matrix.svg; xschem exit closewindow force" $D/s16_switch_matrix.sch > $R/log 2>&1); python3 -c "
+import cairosvg; from PIL import Image; R='$R'
+cairosvg.svg2png(url=R+'/s16_switch_matrix.svg', write_to=R+'/hi.png', output_width=4800, background_color='white')
+im = Image.open(R+'/hi.png'); w, h = im.size
+def c(n, a, b, cc, d): im.crop((int(a*w), int(b*h), int(cc*w), int(d*h))).save(R+'/'+n)
+c('k_top.png', 0.0, 0.04, 0.32, 0.12); c('k_b2.png', 0.10, 0.24, 0.36, 0.30); c('k_mcm.png', 0.10, 0.42, 0.36, 0.47); c('k_rx.png', 0.10, 0.865, 0.36, 0.905); c('k_sb.png', 0.10, 0.155, 0.36, 0.19)
+print(w, h)"
+```
+
+</details>
+
+*[Stack the crops into one review image (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/sw/render && python3 -c "
+from PIL import Image
+ims = [Image.open(f) for f in ('k_top.png','k_sb.png','k_b2.png','k_mcm.png','k_rx.png')]
+W = max(i.size[0] for i in ims); H = sum(i.size[1] for i in ims) + 10*len(ims)
+out = Image.new('RGB', (W, H), 'white'); y = 0
+for i in ims: out.paste(i, (0, y)); y += i.size[1] + 10
+out.thumbnail((1400, 4000)); out.save('k_all.png'); print(out.size)"
+```
+
+</details>
+
+*[Read k_all.png (in the cloud container; image shown to the assistant).]*
+
+Every marker now sits in free space next to its part, and nothing overlaps. Writing the final PNG and PDF into `render/`, and saving the netlist check as a repository script, so anyone can re-run it:
+
+*[Write final renders and the repository check script (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/claude-0/R/sw/render; O=macros/s16_ctrl/schematic/xschem/render; python3 -c "
+import cairosvg; from PIL import Image
+cairosvg.svg2png(url='$R/s16_switch_matrix.svg', write_to='$O/s16_switch_matrix.png', output_width=2400, background_color='white')
+cairosvg.svg2pdf(url='$R/s16_switch_matrix.svg', write_to='$O/s16_switch_matrix.pdf', background_color='white')
+print(Image.open('$O/s16_switch_matrix.png').size)"; ls -la $O/s16_switch_matrix.* | awk '{print $5, $9}'; cat > macros/glue/scripts/check_s16_switch_matrix.py <<'EOF'
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Check macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch against its generator's intent: netlist with xschem
+(sheet's own xschemrc), then report "IS MISSING", unnamed net<N> in the top level, and every instance pin whose net
+differs from the pin -> net map that gen_s16_switch_matrix.py writes. Exit 1 on any finding.
+
+    python3 macros/glue/scripts/gen_s16_switch_matrix.py <dir>       # writes <dir>/s16_switch_matrix.expect
+    python3 macros/glue/scripts/check_s16_switch_matrix.py <dir>
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+D = os.path.join(ROOT, "macros", "s16_ctrl", "schematic", "xschem")
+work = os.path.abspath(sys.argv[1])
+net = os.path.join(work, "s16_switch_matrix.spice")
+if os.path.exists(net):
+    os.remove(net)
+r = subprocess.run(["xschem", "--rcfile", os.path.join(D, "xschemrc"), "-n", "-s", "-q", "-x", "--no_x", "-o", work,
+                    "-N", "s16_switch_matrix.spice", os.path.join(D, "s16_switch_matrix.sch")],
+                   cwd=D, env=dict(os.environ, PWD=D), capture_output=True, text=True)
+print(f"xschem status {r.returncode}")
+text = open(net).read()
+top = text.split("**.ends")[0].replace("\n+", " ")
+missing = text.count("IS MISSING")
+unnamed = sorted(set(re.findall(r"\bnet\d+\b", top)))
+exp = json.load(open(os.path.join(work, "s16_switch_matrix.expect")))
+order = {"xgate": ["ena_b", "vdd", "in", "out", "vss", "ena"], "s16_bias_rx": ["en", "iin", "iout", "vdd", "vss"],
+         "nfet_06v0": ["D", "G", "S", "B"], "ppolyf_u_1k_6p0": ["M", "P", "B"]}
+dec = re.findall(r"^B 5 \S+ \S+ \S+ \S+ \{name=(\S+)", open(os.path.join(D, "s16_sm_decoder.sym")).read(), re.M)
+
+
+def expand(n):
+    m = re.fullmatch(r"(\w+)\[(\d+):(\d+)\]", n)
+    return [f"{m.group(1)}[{i}]" for i in range(int(m.group(2)), int(m.group(3)) - 1, -1)] if m else [n]
+
+
+bad, seen = 0, set()
+for line in top.splitlines():
+    t = line.split()
+    if not t or t[0][0] not in "xX":
+        continue
+    seen.add(t[0])
+    if t[0] == "XDEC":
+        pins = [p for n in dec for p in expand(n)]
+        nets = t[1:1 + len(pins)]
+        want = [p for n in dec for p in expand(exp["XDEC"][n])]
+    else:
+        model = next(m for m in order if m in t)
+        nets, pins = t[1:t.index(model)], order[model]
+        want = [exp[t[0]][p] for p in pins]
+    for p, a, b in zip(pins, nets, want):
+        if a != b:
+            bad += 1
+            print(f"MISMATCH {t[0]}.{p}: netlist {a}, intended {b}")
+gone = sorted(set(exp) - seen)
+print(f"IS MISSING: {missing}; unnamed nets in the top: {unnamed or 'none'}; instances {len(seen)} of {len(exp)} "
+      f"intended, absent {gone or 'none'}; pin mismatches {bad}")
+sys.exit(1 if missing or unnamed or bad or gone else 0)
+EOF
+source .designinit >/dev/null 2>&1; python3 macros/glue/scripts/check_s16_switch_matrix.py /var/tmp/claude-0/R/sw; echo "exit $?"; git status --short
+```
+
+</details>
+
+Only new files; no existing file changed. Committing and pushing, after fetching first as the coordinator asked:
+
+*[Commit and push the switch matrix sheet (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git add macros/glue/scripts/gen_s16_switch_matrix.py macros/glue/scripts/check_s16_switch_matrix.py macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sym macros/s16_ctrl/schematic/xschem/s16_bias_rx.sym macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.png macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.pdf && git commit -q -F - <<'EOF'
+macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch : proposed slot 16 switch matrix, functional sheet (draft for the owner)
+
+Drawn from docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md (migration
+c6b9f34f), on the owner's request via the coordinator (12 Dec). Functional
+level: one decoder block (3.3 V decode plus level shifters, not drawn) and one
+column of xgates in three bands:
+1. signal crossbar: ld, lx, sb, bd; bus0 / bus1 behind RB0 / RB1;
+2. pad bias voltages: vcm from vcm_rb / vbias / bus2 / off (PDV); vref from
+   vref_rb / vbias / bus3 / off (PDR); monitors mcm, mref; bus2 / bus3 behind
+   RB2 / RB3;
+3. bias currents as a crossbar: i_oa, i_bg, the harness receivers XRX0
+   (ibias0) / XRX1 (ibias1), the external receiver XRXE (bus2 or bus3 by
+   ext_bus2 / ext_bus3) to s2d_iref, d2s_iref, irb; OA / BG to bus2 / bus3.
+   A note says the real selection is by cascode gate (selbg scheme, 1 of 4).
+Truth tables (sections 2 to 6) and the open points of section 10 are on the
+sheet (OPEN 1 to 6, red, next to the parts they concern).
+
+Style of the owner's 12 Dec edits of s16_ctrl / s16_mode. Every decoder output
+pair sits at its switch's height (straight wires); analog nets are trunks
+right of the column; every net is named. New placeholder symbols:
+s16_sm_decoder.sym, s16_bias_rx.sym. No existing file changed.
+
+Checks: xschem netlist with 0 "IS MISSING" and no net<N>; all 44 instances
+connect as intended (scripts/check_s16_switch_matrix.py). sch_lint: no SHORT;
+72 intended "pin inside a wire" (the xgate / receiver supply pins on the
+vdd5 / vss column trunks). Render: render/s16_switch_matrix.png and .pdf.
+No simulation. Generator: macros/glue/scripts/gen_s16_switch_matrix.py.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"; git status --short | head -3
+```
+
+</details>
+
+Pushed (f6a040a8). Reporting to the coordinator:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the running log and the chat log on `sudel_buecher`:
+
+*[Update RUNLOG, re-export the chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Owner's corrections, relayed by the coordinator, all fetched and checked:**
+  - duplicate label `l51` deleted in `s16_ctrl.sch` (40d7537e);
+  - `S1_P` named in `level_shift_5v.sch` (671dcb79);
+  - label flip in `s16_ctrl.sch` (490927f8).
+
+  Every netlist is unchanged.
+- **Task from the coordinator (owner's request, 12 Dec): a human-readable xschem sheet of the proposed switch matrix**
+  (`docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, migration c6b9f34f).
+  - **Delivered** as f6a040a8:
+    - `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`;
+    - placeholder blocks `s16_sm_decoder.sym` and `s16_bias_rx.sym`;
+    - `render/s16_switch_matrix.png` and `.pdf`;
+    - generator `scripts/gen_s16_switch_matrix.py` and check `scripts/check_s16_switch_matrix.py`.
+  - **Content:** decoder block, then one xgate column in three bands (signal crossbar; pad voltages and monitors;
+    bias-current crossbar with receivers), then trunks. Each control is a straight wire from its decoder pin. Truth
+    tables, and OPEN 1-6 in red.
+  - **Checks:**
+    - 0 IS MISSING, no `net<N>`;
+    - 44 of 44 instances pin-exact;
+    - `sch_lint`: no SHORT, 72 intended THROUGH (supply pins on the column trunks).
+  - **Fixed on the way, after reading the render:**
+    - truth tables moved to a right column, in a larger font;
+    - markers moved out of wire areas;
+    - duplicate decoder pin names removed.
+  - Reported to the coordinator; waiting.
+EOF
+cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl /var/tmp/claude-0/R/chat_new2.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -1; python3 - <<'EOF'
+import re
+s = open("/var/tmp/claude-0/R/chat_new2.md").read()
+s = s.replace("Claude (configured model `unnamed`; the serving model may differ).",
+              "Claude (model not named: no model identifiers in repository files).", 1)
+s = s.replace("The internal reasoning trace is not included.\n",
+              "The internal reasoning trace is not included. Redacted: model identifiers.\n", 1)
+s = re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?", "[model]", s)
+s = re.sub(r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) \d+(\.\d+)?\b", "[model]", s)
+left = re.findall(r"(?i)(claude-(opus|sonnet|haiku|fable)|\b(opus|sonnet|haiku|fable) \d)", s)
+open("2026-12-01_opus_migration_l1-logic-macros.md", "w").write(s)
+print("model identifiers left:", len(left)); print([l for l in s.splitlines() if l.startswith("Times are")][0])
+EOF
+cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros: switch matrix sheet (RUNLOG); chat log re-exported through 12 Dec
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/sudel_buecher)"
 ```
 
 </details>
