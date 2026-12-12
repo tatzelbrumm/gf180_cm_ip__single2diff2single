@@ -146,3 +146,4 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   header names no model; model identifiers and the email fragment redacted; no reasoning trace. State: split
   (98cbd21c) accepted, merge into migration waits for the deck's DUT switch to s2d_sys; owner kept today's design
   for the input range (limit INL <= 2 mV over +-0.35 V). Nothing open.
+- 12 Dec: the owner confirmed directly in this session that his e-mail address may be published; chat log re-exported with the address left in (model identifiers stay redacted).
