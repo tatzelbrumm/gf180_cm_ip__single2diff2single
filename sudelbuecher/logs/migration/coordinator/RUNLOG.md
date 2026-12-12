@@ -713,3 +713,7 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   (the session calls it the routing channel). Further shrink needs owner options (a) narrower pair, (b) mirror
   turned 90 deg (loses the P1 joint), (c) start-up gates folded (circuit change). Render sent; bg_core_pd on hold.
 - Owner: close the empty column in oa_core_pd first (options a-c not chosen). Sent to l2-slot; bg_core_pd on hold.
+- Owner instructed l2-slot directly ("break up the middle cells; the small transistors don't belong into the guard
+  ring"): b64a59f5, 56.92 x 45.55 um unchanged, single devices as ringless gate lines, NMOS 1 ring, PMOS 1 ring.
+  Coordinator rerun: KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok (LU.7 n-well 8.6 %,
+  substrate 4.8 %), XOR 0. Render sent. Also on l2-slot: docs/pad_diff_range/PAD_DIFF_RANGE.md (5f132f50).
