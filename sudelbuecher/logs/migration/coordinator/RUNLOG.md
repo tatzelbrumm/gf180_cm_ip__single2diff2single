@@ -719,3 +719,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   substrate 4.8 %), XOR 0. Render sent. Also on l2-slot: docs/pad_diff_range/PAD_DIFF_RANGE.md (5f132f50).
 - Owner question relayed by l2-slot (input pad differential range; "what's the problem?"): hand-off to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg) blocked by the permission check (request came via another session); asking the owner to confirm.
 - Owner: "Go with bg_core_pd." Sent to l2-slot (stretto in the oa_core_pd style: small transistors ringless, one ring per well, Metal1/2, report and wait).
+- Owner confirmed directly: input pad differential-range analysis (items 1-3) sent to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg); analysis only, no new runs; answer to docs/migration/g2-input-pad/DIFF_RANGE_ANALYSIS.md on claude/g2-input-pad.
