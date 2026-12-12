@@ -8,7 +8,7 @@ Session `session_01XU3KH7CNTL6zGpgZqFcbwB`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:14; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-12 01:16; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -4467,7 +4467,7 @@ python3 -I -c "import ast; ast.parse(open('redact_chatlog.py').read()); print('o
 
 </details>
 
-*[Update README and RUNLOG, re-export with address kept (in the cloud container).]*
+*[Update README and RUNLOG, re-export with address kept (in the cloud container; 14 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4497,6 +4497,2701 @@ model identifiers redacted. `tools/redact_chatlog.py` got `--keep-address` (mode
 pieces in `61004be` / `d984ad4` is moot under this correction.
 EOF
 cd sudelbuecher/chatlog && J=$(ls ~/.claude/projects/*/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl) && cp $J /var/tmp/claude-0/chat/session.jsonl && python3 -I export_chatlog.py /var/tmp/claude-0/chat/session.jsonl 2026-12-01_opus_migration_l1-passives.md "Migration session l1-passives: matched passive primitives (resistors, MOS capacitors, PNP array)" session_01XU3KH7CNTL6zGpgZqFcbwB "none" && python3 -I ../logs/migration/l1-passives/tools/redact_chatlog.py 2026-12-01_opus_migration_l1-passives.md --keep-address && sed -n 7,10p 2026-12-01_opus_migration_l1-passives.md && f=2026-12-01_opus_migration_l1-passives.md; for p in "[model]" "[model]" "[model]" "[model]" "[model]" "configured model \`claude"; do printf "%-24s %s\n" "$p" "$(grep -c -i -- "$p" $f)"; done
+```
+
+</details>
+
+*[Commit and push the corrected export (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md sudelbuecher/chatlog/README.md sudelbuecher/logs/migration/l1-passives/RUNLOG.md sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py && git commit -q -m "logs/migration/l1-passives : chatlog re-exported with the owner's e-mail address left in (owner's correction), model identifiers still redacted (redact_chatlog.py --keep-address); README, RUNLOG
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git status -sb | head -1; git log --oneline -3 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I re-exported my chat log as the owner corrected: the e-mail address is left in, only model identifiers are redacted. It is pushed to `sudel_buecher` as commit `3c64c24`, and I sent the commit to the coordinator.
+
+- **Chat log:** `sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md` now runs through 4 December 16:15 (Berlin) and still leaves out the reasoning trace. Its header names no model and now reads "Redacted: model identifiers."
+- **The address in the log:** it never contained your full address. It only has pieces of it inside my own check commands, and those now stay as written.
+- **Redaction script:** it gained a `--keep-address` option, which redacts only model identifiers; that is what this export used.
+- **README and running log:** both say the address was left in at your correction. My earlier warning about address pieces in the 1 December commits `61004be` and `d984ad4` no longer matters, so nothing needs removing from history.
+
+The design branch is unchanged at `a242703`.
+
+## Turn 10 — 2026-12-08 17:54
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Read the rejoin/stretto brief, check tools (in the cloud container; 123 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -2 && git fetch -q origin migration && git log --oneline -1 FETCH_HEAD && git show FETCH_HEAD:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '1,/^## Step 2/p' | head -150; which klayout magic netgen | head -3
+```
+
+</details>
+
+Tools are still installed. Checking what happened to my cells on `migration` since 4 Dec (owner or l2 changes), and reading the referenced relayout rules and TODO for anything about the passives.
+
+*[Check changes to passives on migration and read relayout task (in the cloud container; 78 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline FETCH_HEAD -- macros/passives scripts/primitives/passives docs/migration/l1-passives | head -15; echo ---; git diff --stat HEAD FETCH_HEAD -- macros/passives scripts/primitives/passives docs/migration/l1-passives | tail -5; echo ---; git show FETCH_HEAD:docs/launch/PRIMITIVE_RELAYOUT_TASK.md | head -80
+```
+
+</details>
+
+*[Find which passive cells the blocks reference (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin 2>/dev/null; for b in migration claude/l2-input-pad claude/l2-output-pad claude/l2-slot; do echo "== $b $(git rev-parse --short origin/$b 2>/dev/null)"; for c in deg_r6_ab deg_r4_ab deg_r6 deg_r4 deg_r3 deg_r2 capl_pair capm_pair capb_vref capb_vcm capb_cb rser_pair rtie_pair pnp8 bg_res rvcm; do n=$(git grep -l -w "$c" origin/$b -- 'macros/*.py' 'scripts/*.py' 'macros/*/scripts/*' 'docs/migration/l2-*' 2>/dev/null | grep -v "macros/passives\|scripts/primitives/passives\|l1-passives" | wc -l); [ "$n" -gt 0 ] && printf "%s(%s) " $c $n; done; echo; done
+```
+
+</details>
+
+*[List block files referencing passive cells (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -l -w -E "deg_r6_ab|deg_r4_ab|deg_r6|deg_r4|capl_pair|capm_pair|capb_vref|capb_vcm|capb_cb|rser_pair|rtie_pair|pnp8|bg_res|rvcm" origin/migration -- 'macros/*.py' 'macros/*/scripts/*' 'scripts/*.py' 'docs/migration/l2-*' | grep -v "macros/passives\|scripts/primitives/passives\|l1-passives" | sed 's/origin\/migration://' | head -40
+```
+
+</details>
+
+*[Read how the blocks use each passive cell (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in docs/migration/l2-input-pad/SUMMARY.md docs/migration/l2-output-pad/SUMMARY.md docs/migration/l2-slot/SUMMARY.md docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md docs/migration/l2-input-pad/SPLIT_PROPOSAL.md docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md; do echo "=== $f"; git show origin/migration:$f | grep -n -w -E "deg_r6_ab|deg_r4_ab|deg_r6|deg_r4|deg_r3|deg_r2|capl_pair|capm_pair|capb_vref|capb_vcm|capb_cb|rser_pair|rtie_pair|pnp8|bg_res|rvcm" | cut -c1-260 | head -12; done
+```
+
+</details>
+
+*[Read l2-slot notes on capb_cb and latch-up (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md | sed -n 79,110p; git show origin/migration:docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md | sed -n 180,195p
+```
+
+</details>
+
+*[Read slot and input pad usage of passives (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/l2-slot/SUMMARY.md | grep -n -i "rvcm\|pnp8\|bg_res\|capb\|passive" | cut -c1-260 | head -20; echo ===; git show origin/migration:docs/migration/l2-input-pad/SUMMARY.md | sed -n 1,60p | grep -n -i "deg_r\|capl\|rtie\|unit\|array\|slot part\|pad part" | cut -c1-240 | head -20
+```
+
+</details>
+
+*[Find passive cell usage in pad build scripts (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad75.py macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_slot.py macros/gf180mcu_IOPadSingle2Diff/scripts/layout/gen_prims.py; do echo "== $f"; git show origin/migration:$f | grep -n -w -E "deg_r[0-9_a-z]*|capl_pair|rtie_pair|capm_pair|rser_pair|passives" | cut -c1-200 | head -10; done; git grep -l -w -E "capm_pair|rser_pair|deg_r4_ab" origin/migration -- 'macros/gf180mcu_IOPadDiff2Single/*' | head;
+```
+
+</details>
+
+*[Find passive usage in all Python block builders (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n -w -E "capm_pair|rser_pair|deg_r4_ab|pnp8|bg_res|capb_vref|capb_vcm|capb_cb" origin/migration -- '*.py' | grep -v "scripts/primitives/passives" | sed 's/origin\/migration://' | cut -c1-200 | head -30
+```
+
+</details>
+
+*[Check output pad and slot passive generation (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:scripts/l2_output_pad/cells.py | sed -n 1,20p | cut -c1-180; git show origin/migration:scripts/l2_output_pad/cells.py | grep -n "def \|moscap\|rpair\|passives\|capm\|rser\|20 x 20\|2 x 4" | cut -c1-180 | head -20; git show origin/migration:scripts/l2_slot/prims.py 2>/dev/null | grep -n "passives\|pnp8\|bg_res\|capb\|rvcm\|moscap\|pnp_array" | cut -c1-180 | head -20
+```
+
+</details>
+
+*[Find latch-up and tap distance rules in the deck (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks; grep -rn "LU\.\|Latchup\|latchup" $K/*.rb | grep -i "rule\|output" | cut -c1-220 | head -20; grep -n "DF.13_MV\|DF.14_MV" $K/comp.rb | head -4
+```
+
+</details>
+
+*[Copy generators to a scratch prototype package (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; mkdir -p $S/proto && rm -rf $S/proto/passives && cp -r /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives $S/proto/ && rm -rf $S/proto/passives/__pycache__ && ls $S/proto/passives; grep -n "def p_ring" -A 12 $S/proto/passives/geom.py | head -16
+```
+
+</details>
+
+*[Add strip mode to prototype resistor generators (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives; python3 - "$S" <<'EOF'
+import sys
+P=sys.argv[1]
+# ---------- rstripes: strip mode
+p=P+'/rstripes.py'; s=open(p).read()
+s=s.replace('''          ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True, margin=0.5,
+          crossings=None):''','''          ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True, margin=0.5,
+          crossings=None, strip=False):''')
+old='''    rx1, rx2 = xl - ring_gap_x, xr + ring_gap_x
+    ry1, ry2 = -chan_extent["bottom"][0], L + chan_extent["top"][0]
+    outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides=ring_sides)
+    # dualgate over everything for the 6 V variant
+    marg = margin        # PPlus of the ring (0.2) + space
+    ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg'''
+new='''    rx1, rx2 = xl - ring_gap_x, xr + ring_gap_x
+    ry1, ry2 = -chan_extent["bottom"][0], L + chan_extent["top"][0]
+    if strip:
+        # tap strip on the bottom side only; the dummies' head bars are joined to it by Metal1 at both ends of the
+        # row; the block supplies any further substrate tie
+        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides="b")
+        for xa in (rx1, rx2 - 0.4):
+            c.box(Ly.METAL1, xa, ry1, xa + 0.4, L + Ly.HEAD_M1[1])
+        # open sides: 0.3 beyond the RESISTOR layer (HRES.6 to a neighbour's COMP), at least the connectors + 0.1
+        ex1 = min(xl - Ly.HRES_RES_ENC - 0.3, rx1 - 0.1)
+        ex2 = max(xr + Ly.HRES_RES_ENC + 0.3, rx2 + 0.1)
+        top = max(L + Ly.HEAD + Ly.HRES_RES_ENC + 0.3, L + chan_extent["top"][2] + 0.3)
+        ox1, oy1, ox2, oy2 = ex1, outer[1] - 0.3, ex2, top
+    else:
+        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides=ring_sides)
+        marg = margin        # PPlus of the ring (0.2) + space
+        ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg'''
+assert old in s; s=s.replace(old,new)
+old='''    c.label(Ly.METAL1_LABEL, sub, snap(rx1 - ring_w / 2), snap((ry1 + ry2) / 2))
+    info["pins"][sub] = ("Metal1", round(snap(rx1 - ring_w / 2), 3), round(snap((ry1 + ry2) / 2), 3))'''
+new='''    if strip:
+        lx, lyy = snap((rx1 + rx2) / 2), snap(ry1 - ring_w / 2)
+    else:
+        lx, lyy = snap(rx1 - ring_w / 2), snap((ry1 + ry2) / 2)
+    c.label(Ly.METAL1_LABEL, sub, lx, lyy)
+    info["pins"][sub] = ("Metal1", round(lx, 3), round(lyy, 3))'''
+assert old in s; s=s.replace(old,new)
+# chan_extent: top tuple holds (u_ring, pinned, u_out); u_out used above as [2]
+open(p,'w').write(s)
+# ---------- deg_r / bg_res: pass strip through
+p=P+'/deg_r.py'; s=open(p).read()
+s=s.replace('''def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None,
+             ab=False):''','''def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None,
+             ab=False, strip=False):''')
+s=s.replace('''                                 ring_min_gap_y=1.45, margin=0.3, crossings=crossings)''','''                                 ring_min_gap_y=1.45, margin=0.3, crossings=crossings, strip=strip)''')
+s=s.replace('''        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt")''','''        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt",
+                                 ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6, strip=strip)''')
+s=s.replace('''    ap.add_argument("--ab", action="store_true", help="a pins on the top edge, b pins on the bottom edge")''','''    ap.add_argument("--ab", action="store_true", help="a pins on the top edge, b pins on the bottom edge")
+    ap.add_argument("--strip", action="store_true", help="bottom tap strip only, no ring")''')
+s=s.replace('''a.l, a.ab)''','''a.l, a.ab, a.strip)''')
+open(p,'w').write(s)
+p=P+'/bg_res.py'; s=open(p).read()
+s=s.replace('''def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub"):''','''def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub", strip=False):''')
+s=s.replace('''    c, info = rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub)''','''    c, info = rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub, strip=strip,
+                             ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6)''')
+s=s.replace('''    ap.add_argument("--lv", action="store_true")''','''    ap.add_argument("--lv", action="store_true")
+    ap.add_argument("--strip", action="store_true")''',1)
+s=s.replace('''m = generate(res, a.unit_l, a.out, a.name, a.w, a.dummies, not a.lv)''','''m = generate(res, a.unit_l, a.out, a.name, a.w, a.dummies, not a.lv, strip=a.strip)''')
+open(p,'w').write(s)
+print("ok")
+EOF
+grep -n "strip" $S/bg_res.py | head; grep -n "chan_extent\[side\] = " $S/rstripes.py
+```
+
+</details>
+
+*[Prototype deg_r4_ab with tap strip and one dummy, check it (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null && export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; export PYTHONPATH=$S/proto:$PWD/scripts/primitives; O=$S/out; rm -rf $O; chk(){ python3 -m passives.checks $O/layout/gds/$1.gds $1 $O/netlist/source/$1.spice $O/v/$1 > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$O/v/$1/summary.json'));m=json.load(open('$O/layout/gds/$1.json'))
+print('$1', m['size_um'], m['area_um2'], '| mDRC', s['magic_drc_total'], s['magic_drc_rules'], '| netgen', s['lvs_final'], '| kDRC', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('DCF.1b','DCF.1d','M1.4','M2.4','M3.4','M4.4','M5.4','MT.3','PL.8')}, '| kLVS', s['klayout_lvs_result'], '| flow', s.get('flow_pass'))"; }; python3 -m passives.deg_r --units 4 --l 36.3 --ab --strip --dummies 1 --out $O --name deg_r4_ab > /dev/null && chk deg_r4_ab
+```
+
+</details>
+
+Prototype `deg_r4_ab` with a bottom tap strip and one dummy per end: 31.00 × 44.09 → 26.80 × 43.10 µm (−15.5 %), all checks pass. Running the other resistor arrays the same way.
+
+*[Prototype remaining resistor arrays and check (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null && export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; export PYTHONPATH=$S/proto:$PWD/scripts/primitives; O=$S/out; chk(){ python3 -m passives.checks $O/layout/gds/$1.gds $1 $O/netlist/source/$1.spice $O/v/$1 > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$O/v/$1/summary.json'));m=json.load(open('$O/layout/gds/$1.json'))
+print('$1', m['size_um'], m['area_um2'], '| mDRC', s['magic_drc_total'], s['magic_drc_rules'], '| netgen', s['lvs_final'], '| kDRC', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('DCF.1b','DCF.1d','M1.4','M2.4','M3.4','M4.4','M5.4','MT.3','PL.8')}, '| kLVS', s['klayout_lvs_result'], '| flow', s.get('flow_pass'))"; }
+# baseline of l2-input-pad's deg_r2_ab (their command), then the strip versions
+python3 -m passives.deg_r --units 2 --l 36.3 --ab --dummies 1 --out $O --name deg_r2_ab_now > /dev/null; python3 -c "import json;m=json.load(open('$O/layout/gds/deg_r2_ab_now.json'));print('deg_r2_ab (l2-input-pad, now)', m['size_um'], m['area_um2'])"
+python3 -m passives.deg_r --units 2 --l 36.3 --ab --strip --dummies 1 --out $O --name deg_r2_ab > /dev/null && chk deg_r2_ab
+python3 -m passives.deg_r --units 6 --l 36.3 --ab --strip --dummies 1 --out $O --name deg_r6_ab > /dev/null && chk deg_r6_ab
+python3 -m passives.bg_res --unit-l 7.90 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:3,RC:vpc:vpg:9 --strip --dummies 1 --out $O --name bg_res > /dev/null && chk bg_res
+```
+
+</details>
+
+*[Locate ring code in prototype moscap and rpair (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives; grep -n "rx1, rx2 = xl - RING_GAP\|top_in = \|bot_in = \|outer = p_ring\|marg = 0.5\|ox1, oy1, ox2, oy2 =\|c.box(Ly.METAL1, rx1, ybar\[0\], rx2, ybar\[1\])\|c.label(Ly.METAL1_LABEL, sub\|info\[\"pins\"\]\[sub\]\|def build\|def generate\|ap.add_argument(\"--sub\"\|m = generate(a.kind" $S/moscap.py; grep -n "def generate\|rstripes.build\|ap.add_argument(\"--lv\"\|m = generate" $S/rpair.py
+```
+
+</details>
+
+*[Add strip mode to prototype moscap, rpair, pnp8 (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives; python3 - "$S" <<'EOF'
+import sys
+P=sys.argv[1]
+p=P+'/moscap.py'; s=open(p).read()
+rep=[
+('''def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6):''','''def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6, strip=False):'''),
+('''    rx1, rx2 = xl - RING_GAP, xr + RING_GAP''','''    gapx = 0.6 if strip else RING_GAP
+    rx1, rx2 = xl - gapx, xr + gapx'''),
+('''    bot_in = ybar[0] - (1.2 if bottom_pins else 0.6)
+    outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w)
+    marg = 0.5
+    ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg''','''    bot_in = ybar[0] - (1.2 if bottom_pins else 0.6)
+    if strip:
+        # tap strip on the bottom only; the substrate-plate bar reaches down to it; the block supplies any further tie
+        if not bottom_pins:
+            bot_in = ybar[0]
+        outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w, sides="b")
+        bb = c.cell.bbox()
+        ox1, oy1 = bb.left * 0.001 - 0.3, outer[1] - 0.3
+        ox2, oy2 = bb.right * 0.001 + 0.3, W + ENDCAP + 0.3 + 0.1
+    else:
+        outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w)
+        marg = 0.5
+        ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg'''),
+('''    c.label(Ly.METAL1_LABEL, sub, snap(rx1 - ring_w / 2), snap((bot_in + top_in) / 2))
+    info["pins"][sub] = ("Metal1", round(snap(rx1 - ring_w / 2), 3), round(snap((bot_in + top_in) / 2), 3))''','''    if strip:
+        lx, lyy = snap((rx1 + rx2) / 2), snap(bot_in - ring_w / 2)
+    else:
+        lx, lyy = snap(rx1 - ring_w / 2), snap((bot_in + top_in) / 2)
+    c.label(Ly.METAL1_LABEL, sub, lx, lyy)
+    info["pins"][sub] = ("Metal1", round(lx, 3), round(lyy, 3))'''),
+('''def generate(kind, W, L, caps, out, name, sub="vss"):''','''def generate(kind, W, L, caps, out, name, sub="vss", strip=False):'''),
+('''    c, info = build(ly, name, caps, kind, W, L, sub=sub)''','''    c, info = build(ly, name, caps, kind, W, L, sub=sub, strip=strip)'''),
+('''    ap.add_argument("--sub", default="vss")''','''    ap.add_argument("--sub", default="vss")
+    ap.add_argument("--strip", action="store_true")'''),
+('''    m = generate(a.kind, a.w, a.l, caps, a.out, a.name, a.sub)''','''    m = generate(a.kind, a.w, a.l, caps, a.out, a.name, a.sub, a.strip)'''),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+p=P+'/rpair.py'; s=open(p).read()
+rep=[('''def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss"):''','''def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss", strip=False):'''),
+('''    c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub)''','''    c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub, strip=strip,
+                             ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6)'''),
+('''    ap.add_argument("--lv", action="store_true")''','''    ap.add_argument("--lv", action="store_true")
+    ap.add_argument("--strip", action="store_true")'''),
+('''    m = generate(a.w, a.l, res, a.out, a.name, a.dummies, not a.lv)''','''    m = generate(a.w, a.l, res, a.out, a.name, a.dummies, not a.lv, strip=a.strip)''')]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+p=P+'/pnp_array.py'; s=open(p).read()
+old='''    lx, lyy = snap(ax1 - gap - 0.3), snap((ay1 + ay2) / 2)'''
+new='''    if ring:
+        lx, lyy = snap(ax1 - gap - 0.3), snap((ay1 + ay2) / 2)
+    else:
+        # no outer ring: the label goes on the collector grid (left edge of the array, middle)
+        lx, lyy = snap(um(col_box[0]) + 0.2), snap((ay1 + ay2) / 2)
+        # boundary 0.2 beyond the PPlus of the cells (PP.2 with a neighbour's 0.2)
+        ox1, oy1, ox2, oy2 = ax1 - 0.2, ay1 - 0.2, ax2 + 0.2, ay2 + 0.2
+        c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+print('ok')
+EOF
+grep -n "c.box(Ly.PR_BNDRY" $S/pnp_array.py
+```
+
+</details>
+
+*[Fix pnp8 boundary, prototype and check pnp8, rtie, capl, capb_cb (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives; python3 - "$S" <<'EOF'
+import sys
+p=sys.argv[1]+'/pnp_array.py'; s=open(p).read()
+old='''    else:
+        ox1, oy1, ox2, oy2 = ax1, ay1, ax2, ay2'''
+new='''    else:
+        # no outer ring: boundary 0.2 beyond the PPlus of the cells (PP.2 with a neighbour's 0.2)
+        ox1, oy1, ox2, oy2 = ax1 - 0.2, ay1 - 0.2, ax2 + 0.2, ay2 + 0.2'''
+assert old in s; s=s.replace(old,new)
+old2='''        lx, lyy = snap(um(col_box[0]) + 0.2), snap((ay1 + ay2) / 2)
+        # boundary 0.2 beyond the PPlus of the cells (PP.2 with a neighbour's 0.2)
+        ox1, oy1, ox2, oy2 = ax1 - 0.2, ay1 - 0.2, ax2 + 0.2, ay2 + 0.2
+        c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)'''
+new2='''        lx, lyy = snap(um(col_box[0]) + 0.2), snap((ay1 + ay2) / 2)'''
+assert old2 in s; s=s.replace(old2,new2)
+open(p,'w').write(s); print('ok')
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null && export USER=root; S2=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; export PYTHONPATH=$S2/proto:$PWD/scripts/primitives; O=$S2/out; chk(){ python3 -m passives.checks $O/layout/gds/$1.gds $1 $O/netlist/source/$1.spice $O/v/$1 > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$O/v/$1/summary.json'));m=json.load(open('$O/layout/gds/$1.json'))
+print('$1', m['size_um'], m['area_um2'], '| mDRC', s['magic_drc_total'], s['magic_drc_rules'], '| netgen', s['lvs_final'], '| kDRC', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('DCF.1b','DCF.1d','M1.4','M2.4','M3.4','M4.4','M5.4','MT.3','PL.8')}, '| kLVS', s['klayout_lvs_result'], '| flow', s.get('flow_pass'))"; }
+python3 -m passives.pnp_array --no-ring --out $O --name pnp8 > /dev/null && chk pnp8
+python3 -m passives.rpair --w 1 --l 5 --res ng:dvss,pg:dvdd --strip --out $O --name rtie_pair > /dev/null && chk rtie_pair
+python3 -m passives.moscap --kind n --w 10 --l 10 --caps voutp:vss,voutn:vss --strip --out $O --name capl_pair > /dev/null && chk capl_pair
+python3 -m passives.moscap --kind nb --w 12 --l 12 --caps vcm:vss --strip --out $O --name capb_cb > /dev/null && chk capb_cb
+```
+
+</details>
+
+*[Prototype bypass caps and output-pad caps and resistors (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null && export USER=root; S2=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; export PYTHONPATH=$S2/proto:$PWD/scripts/primitives; O=$S2/out; chk(){ python3 -m passives.checks $O/layout/gds/$1.gds $1 $O/netlist/source/$1.spice $O/v/$1 > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$O/v/$1/summary.json'));m=json.load(open('$O/layout/gds/$1.json'))
+print('$1', m['size_um'], m['area_um2'], '| mDRC', s['magic_drc_total'], s['magic_drc_rules'], '| netgen', s['lvs_final'], '| kDRC', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('DCF.1b','DCF.1d','M1.4','M2.4','M3.4','M4.4','M5.4','MT.3','PL.8')}, '| kLVS', s['klayout_lvs_result'], '| flow', s.get('flow_pass'))"; }
+for x in "capb_vref nb 36 36 vref:vss" "capb_vcm nb 24 24 vcm:vss" "d2s_cma nb 20 20 a:pa" "capm_pair nb 20 20 a:pa,pb:b"; do set -- $x; python3 -m passives.moscap --kind $2 --w $3 --l $4 --caps $5 --out $O --name ${1}_now > /dev/null; python3 -m passives.moscap --kind $2 --w $3 --l $4 --caps $5 --strip --out $O --name $1 > /dev/null && chk $1; python3 -c "import json;m=json.load(open('$O/layout/gds/${1}_now.json'));print('   now:', m['size_um'], m['area_um2'])"; done
+python3 -m passives.rpair --w 2 --l 4 --res pa:pad_a --dummies 0 --out $O --name d2s_rsa_now > /dev/null; python3 -m passives.rpair --w 2 --l 4 --res pa:pad_a --dummies 0 --strip --out $O --name d2s_rsa > /dev/null && chk d2s_rsa; python3 -c "import json;m=json.load(open('$O/layout/gds/d2s_rsa_now.json'));print('   now:', m['size_um'], m['area_um2'])"
+```
+
+</details>
+
+All prototypes pass every check. Writing the step-1 report as a document on my branch (no cell or generator changes), then sending the coordinator a summary.
+
+*[Wrote STEP1_REPORT.md (in the cloud container; 1 lines of output).]*
+
+Fixing a garbled totals sentence in the report before committing.
+
+*[Edited STEP1_REPORT.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push the step-1 report (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l1-passives/STEP1_REPORT.md && git commit -q -m "docs/migration/l1-passives/STEP1_REPORT.md : task R step 1, state of the passives and proposed compaction (tap strip instead of ring, one dummy per end, pnp8 without outer ring), sizes measured on a prototype; no cell changed
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Report sent. Appending the RUNLOG entry on `sudel_buecher` and saving the prototype diff there, so the confirmed changes can be applied from it.
+
+*[Append RUNLOG, save prototype diff, push notes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; D=sudelbuecher/logs/migration/l1-passives; mkdir -p $D/tool_logs/step1_prototype; diff -ru /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives $S/proto/passives -x __pycache__ > $D/tool_logs/step1_prototype/generators.diff; wc -l $D/tool_logs/step1_prototype/generators.diff; for c in deg_r4_ab deg_r2_ab deg_r6_ab rtie_pair capl_pair d2s_cma d2s_rsa capm_pair pnp8 bg_res capb_cb capb_vcm capb_vref; do cp $S/out/v/$c/summary.json $D/tool_logs/step1_prototype/${c}_summary.json 2>/dev/null; done; ls $D/tool_logs/step1_prototype | wc -l; cat >> $D/RUNLOG.md <<'EOF'
+
+## 2026-12-08
+
+**17:00-17:55 UTC, task R step 1** (coordinator's message; brief `docs/launch/L2_REJOIN_STRETTO_TASK.md`, `migration`
+`e269f33a`). Report `docs/migration/l1-passives/STEP1_REPORT.md` (design branch `4e570e0f`), no cell changed.
+- State: no passive cell changed since 1 Dec; the owner's 3 Dec remark on `capb_cb` (aspect ratio) went to l2-slot.
+  Placed cells found in the blocks' build scripts on `migration`: `deg_r4_ab`, `rtie_pair` (input pad part),
+  `deg_r2_ab` and `capl_pair` (input slot part; `deg_r2_ab` made by l2-input-pad with my generator), `deg_r4_ab`,
+  `d2s_cma/cmb`, `d2s_rsa/rsb` (output pad; the last four made by l2-output-pad with `moscap.py` / `rpair.py`), `pnp8`,
+  `bg_res`, `capb_cb`, `capb_vcm`, `capb_vref` (slot; l2-slot uses its own `l2s_rvcm`).
+- Prototype in a scratch copy of the generators (diff: `tool_logs/step1_prototype/generators.diff`): bottom tap strip
+  instead of the ring (`strip`), one dummy per end, `pnp8 --no-ring` with the label on the collector grid. Every
+  prototype cell through all checks: all pass (`tool_logs/step1_prototype/<cell>_summary.json`). Savings 10 to 50 %
+  per cell, totals input pad 2604 -> 2182, output pad 2885 -> 2403, slot 5922 -> 5045 um2.
+- Waiting for the coordinator's confirmation before changing cells (brief: changes due 9 Dec 20:00 UTC).
+EOF
+git add $D && git commit -q -m "logs/migration/l1-passives : RUNLOG 8 Dec (task R step 1 report), prototype diff and check summaries
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git status -sb | head -1
+```
+
+</details>
+
+I've sent the step-1 report to the coordinator, well before the 9 Dec 10:00 UTC deadline, and changed no cells; I'm waiting for their go-ahead. The report is `docs/migration/l1-passives/STEP1_REPORT.md` on `claude/l1-passives` (commit `4e570e0f`).
+
+**Current state:** no passive cell has changed since 1 Dec, either on my branch or on `migration`. The only owner remark on a passive (3 Dec, `capb_cb` aspect ratio) was assigned to the slot session, which tried variants in its own folder; my `capb_cb` is untouched. All my rings are already one contact row wide, so there are no double rings to drop.
+
+**What I proposed:**
+- **Tap strip instead of ring:** every cell keeps one tap strip on its bottom edge, which carries the substrate pin, and drops the other three sides of its ring.
+- **One dummy per end** on `deg_r4_ab` and `bg_res`. For `bg_res` the slot schematic's dummies go from 4 to 2.
+- **`pnp8` without its outer ring:** the PDK's own PNP cells already have collector and base rings that act as taps.
+- **One 6-unit resistor array for the rejoined input pad:** 1683 µm² instead of today's two arrays (2096 µm²), with all six units in one common-centroid row. This is the pad session's call.
+
+I measured every "after" size on prototypes built from a scratch copy of my generators. Each prototype passed Magic DRC, netgen LVS, the PDK's KLayout DRC deck, KLayout LVS and the shared check flow.
+
+| Cell | Now (µm) | Proposed (µm) | Change |
+| --- | --- | --- | --- |
+| `deg_r4_ab` | 31.00 × 44.09 | 26.80 × 43.10 | −15.5 % |
+| `deg_r2_ab` | 17.00 × 42.89 | 15.60 × 41.90 | −10 % |
+| `rtie_pair` | 9.80 × 10.40 | 7.20 × 8.73 | −38 % |
+| `capl_pair` | 25.76 × 15.77 | 23.76 × 13.06 | −24 % |
+| Miller caps (`d2s_cma` / `d2s_cmb`) | 26.44 × 26.37 | 24.44 × 24.26 | −15 % |
+| 2 kΩ resistors (`d2s_rsa` / `d2s_rsb`) | 6.60 × 9.40 | 4.00 × 7.73 | −50 % |
+| `pnp8` | 29.84 × 29.84 | 26.04 × 26.04 | −24 % |
+| `bg_res` | 112.00 × 18.08 | 106.60 × 16.59 | −13 % |
+| `capb_cb` | 18.44 × 17.77 | 16.44 × 15.06 | −24 % |
+| `capb_vcm` | 30.44 × 29.77 | 28.44 × 27.06 | −15 % |
+| `capb_vref` | 42.44 × 41.77 | 40.44 × 39.06 | −11 % |
+
+Across the cells placed today, that is −16 % in the input pad, −17 % in the output pad and −15 % in the slot.
+
+**What the surrounding layout must supply:**
+- **Resistor arrays:** nothing, since they have no diffusion that latch-up rules cover.
+- **The 10 × 10 load caps:** nothing; the bottom strip is within about 12 µm of all their diffusion, inside the 15 µm limit.
+- **Caps built in an n-well:** keep other n-wells at least 1.4 µm beyond their outline.
+- **`pnp8`:** nothing.
+
+The run log and the prototype diff are on `sudel_buecher`, so the confirmed changes can be applied directly from it.
+
+## Turn 11 — 2026-12-08 18:07
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator has received my step-1 report and says to change nothing yet. They will take all four layout sessions' reports to you together after 9 Dec 10:00 UTC. They will then tell me which of my five proposals (P1–P5) you chose before I build anything.
+
+The cells on `claude/l1-passives` stay as they are until then. The prototype changes are saved on `sudel_buecher`, so the chosen proposals can be applied quickly once your choice comes through.
+
+## Turn 12 — 2026-12-08 18:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the owner's decisions section (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -1 FETCH_HEAD | cat && git show FETCH_HEAD:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '/^## Decisions/,/^## [A-Z]/p' | head -80
+```
+
+</details>
+
+*[Port prototype generator changes to the repository (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives; R=/home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives; diff -rq $R $S -x __pycache__; for f in rstripes.py deg_r.py bg_res.py rpair.py moscap.py pnp_array.py; do cp $S/$f $R/$f; done; cd /home/user/gf180_cm_ip__single2diff2single && git diff --stat | cat
+```
+
+</details>
+
+*[Save before-outlines of the cells to change (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json
+out={}
+for c in ('deg_r4_ab','rtie_pair','capl_pair','pnp8','bg_res','capb_cb','capb_vcm','capb_vref'):
+    m=json.load(open(f'macros/passives/layout/gds/{c}.json')); out[c]=(m['size_um'], m['area_um2'], {k:(v[1],v[2]) for k,v in m['pins'].items()})
+json.dump(out, open('/var/tmp/claude-0/before_step1.json','w'), indent=1); print(json.dumps({k:v[:2] for k,v in out.items()}))"
+```
+
+</details>
+
+*[Wrote negtest.py (in the cloud container; 1 lines of output).]*
+
+Updating `run_all.sh`: the eight placed cells get `--strip` / `--no-ring`, and each changed cell also runs its negative test.
+
+*[Update run_all for P1/P3 and test one cell end to end (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/run_all.sh'
+s=open(p).read()
+rep=[
+('sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab',
+ 'sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab --strip && neg deg_r4_ab'),
+('sel capl_pair && gen capl_pair moscap --kind n --w 10 --l 10 --caps voutp:vss,voutn:vss',
+ 'sel capl_pair && gen capl_pair moscap --kind n --w 10 --l 10 --caps voutp:vss,voutn:vss --strip && neg capl_pair'),
+('sel capb_vref && gen capb_vref moscap --kind nb --w 36 --l 36 --caps vref:vss',
+ 'sel capb_vref && gen capb_vref moscap --kind nb --w 36 --l 36 --caps vref:vss --strip && neg capb_vref'),
+('sel capb_vcm && gen capb_vcm moscap --kind nb --w 24 --l 24 --caps vcm:vss',
+ 'sel capb_vcm && gen capb_vcm moscap --kind nb --w 24 --l 24 --caps vcm:vss --strip && neg capb_vcm'),
+('sel capb_cb && gen capb_cb moscap --kind nb --w 12 --l 12 --caps vcm:vss',
+ 'sel capb_cb && gen capb_cb moscap --kind nb --w 12 --l 12 --caps vcm:vss --strip && neg capb_cb'),
+('sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd',
+ 'sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd --strip && neg rtie_pair'),
+('sel pnp8 && gen pnp8 pnp_array', 'sel pnp8 && gen pnp8 pnp_array --no-ring && neg pnp8'),
+('sel bg_res && gen bg_res bg_res --unit-l 7.90 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:3,RC:vpc:vpg:9',
+ 'sel bg_res && gen bg_res bg_res --unit-l 7.90 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:3,RC:vpc:vpg:9 --strip && neg bg_res'),
+]
+for a,b in rep:
+    assert a in s, a; s=s.replace(a,b)
+old='''CELLS=("$@")'''
+new='''neg() {   # negative test of a changed cell: one device marker deleted, both comparisons must fail
+  python3 -m passives.negtest $OUT/layout/gds/$1.gds $1 $OUT/netlist/source/$1.spice $OUT/verification/$1/negative \\
+      > /dev/null 2>&1
+  python3 -c "import json; r=json.load(open('$OUT/verification/$1/negative/negative.json')); \\
+print('  negative test:', 'PASS' if r['negative_test_passed'] else 'FAIL', '| removed', r['removed'], '| netgen', r['netgen'], \\
+'| klayout', r['klayout_lvs'])"
+}
+
+CELLS=("$@")'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''# Task R step 1''','''# Task R step 1''')
+open(p,'w').write(s)
+EOF
+grep -n "strip\|no-ring\|neg " scripts/primitives/passives/run_all.sh | cut -c1-150; source .designinit >/dev/null && export USER=root; time bash scripts/primitives/passives/run_all.sh capb_cb 2>&1 | grep -v '^{'
+```
+
+</details>
+
+*[Check netgen properties for MOS capacitors (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "cap_nmos\|c_width\|c_length\|lappend devices cap" /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl | head -20
+```
+
+</details>
+
+*[Change capacitor negative test to shorten a gate (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/negtest.py'
+s=open(p).read()
+old='''        sh = min(shapes, key=lambda s: s.bbox().center().distance(centre))
+        removed = {"layer": f"{ld[0]}/{ld[1]}", "box_um": str(sh.bbox().to_dtype(ly.dbu))}
+        top.shapes(li).erase(sh)
+        break'''
+new='''        sh = min(shapes, key=lambda s: s.bbox().center().distance(centre))
+        if ld == (166, 5):
+            # capacitor: shorten its gate (Poly2 over this marker) by 1 um at both ends of L; the device's c_length
+            # changes (netgen compares c_width / c_length, 1 %), so does its area for KLayout
+            lp = ly.find_layer(30, 0)
+            mb = sh.bbox()
+            g = [q for q in top.shapes(lp).each() if q.bbox().overlaps(mb)][0]
+            gb = g.bbox()
+            d1 = int(round(1.0 / ly.dbu))
+            top.shapes(lp).replace(g, kdb.Box(gb.left + d1, gb.bottom, gb.right - d1, gb.top))
+            removed = {"change": "gate L shortened by 2 um", "gate_box_um": str(gb.to_dtype(ly.dbu))}
+        else:
+            removed = {"change": f"marker {ld[0]}/{ld[1]} deleted", "box_um": str(sh.bbox().to_dtype(ly.dbu))}
+            top.shapes(li).erase(sh)
+        break'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''The changed device: the device-recognition marker nearest to the cell's centre is deleted, so that one device is
+no longer the device of the reference netlist:
+  - resistors: one RES_MK (110/5) stripe marker (the stripe then extracts as plain Poly2, its resistor is missing);
+  - MOS capacitors: one MOS_CAP_MK (166/5) (the gate then extracts as a transistor, not as a capacitor);
+  - PNP: one LVS_BJT (118/5) emitter marker (the device is missing).''','''The changed device is the one nearest to the cell's centre:
+  - resistors: its RES_MK (110/5) stripe marker is deleted (the stripe extracts as plain Poly2, the resistor is gone);
+  - MOS capacitors: its gate is shortened by 2 um in L (c_length changes; Magic recognises the n-well varactor
+    without MOS_CAP_MK, so deleting the marker is not a change both tools see);
+  - PNP: its LVS_BJT (118/5) emitter marker is deleted (the device is gone).''')
+open(p,'w').write(s)
+EOF
+source .designinit >/dev/null && export USER=root PYTHONPATH=scripts/primitives; for c in capb_cb; do python3 -m passives.negtest macros/passives/layout/gds/$c.gds $c macros/passives/netlist/source/$c.spice macros/passives/verification/$c/negative 2>/dev/null | tail -1; done
+```
+
+</details>
+
+Negative test now fails both comparisons for the capacitor (netgen property error on `c_length`, KLayout mismatch). Running all eight changed cells with checks, negative tests and renders.
+
+*[Regenerate and check the eight changed cells (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null && export USER=root; time bash scripts/primitives/passives/run_all.sh deg_r4_ab rtie_pair capl_pair pnp8 bg_res capb_cb capb_vcm capb_vref 2>&1 | grep -v '^{\|^R1A\|shared flow'
+```
+
+</details>
+
+*[Commit and push the eight changed cells, list outlines (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/primitives/passives macros/passives docs/migration/l1-passives/img && git commit -q -m "l1-passives task R step 1: P1 bottom tap strip instead of the ring (deg_r4_ab, rtie_pair, capl_pair, bg_res, capb_cb, capb_vcm, capb_vref), P3 pnp8 without the outer ring; names, ports, dummies unchanged
+
+All eight: Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean (shared flow). Negative test
+(passives/negtest.py) passes for seven; pnp8's follows. Generators: --strip (rstripes, deg_r, bg_res, rpair,
+moscap), pnp_array --no-ring; defaults unchanged.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1 | cut -c1-12; python3 -c "
+import json
+b=json.load(open('/var/tmp/claude-0/before_step1.json'))
+for c in b:
+    m=json.load(open(f'macros/passives/layout/gds/{c}.json'))
+    print(c, b[c][0], '->', m['size_um'], b[c][1], '->', m['area_um2'], {k:(v[1],v[2]) for k,v in m['pins'].items()})"
+```
+
+</details>
+
+Pushed as `1387a28a`. Telling the coordinator now, then the `pnp8` negative test.
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Find the l2 sessions' ids (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/coordinator/STATUS.md | grep -E "l2-input-pad|l2-output-pad|l2-slot" | grep -o "session_[A-Za-z0-9]*" | sort -u; git show origin/migration:docs/migration/coordinator/STATUS.md | grep -E "\| .l2-(input-pad|output-pad|slot). " | head -5
+```
+
+</details>
+
+*[Map l2 session ids to names (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/coordinator/STATUS.md | grep -n "session_01XU3KH7nU4Eg7tuD35SU8t5\|session_01XU3KH8goWzmPrLvQxZr794\|session_01XU3KH93H4vzCmnYLeojCq2\|session_01XU3KH9Y3CqVN3kg7ddedhE" | cut -c1-200
+```
+
+</details>
+
+*[Extract l2 session names and ids (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/coordinator/STATUS.md | sed -n 24p | grep -o "\`l2-[a-z-]*\` (\`session_[A-Za-z0-9]*\`)"
+```
+
+</details>
+
+*[Find l2-slot session id (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/coordinator/STATUS.md | grep -o "\`l2-slot\`[^)]*session_[A-Za-z0-9]*" | head -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l2 sessions informed. Now the `pnp8` negative test: Magic recognises the PNP by either BJT marker, so the test deletes both markers of the centre device.
+
+*[Fix PNP negative test and rerun it (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/negtest.py'
+s=open(p).read()
+old='''        else:
+            removed = {"change": f"marker {ld[0]}/{ld[1]} deleted", "box_um": str(sh.bbox().to_dtype(ly.dbu))}
+            top.shapes(li).erase(sh)'''
+new='''        else:
+            removed = {"change": f"marker {ld[0]}/{ld[1]} deleted", "box_um": str(sh.bbox().to_dtype(ly.dbu))}
+            top.shapes(li).erase(sh)
+            if ld == (118, 5):
+                # Magic takes a PNP from LVS_BJT or DRC_BJT (gf180mcuD-cifin.tech: "and BJTDEF,BJTDRC"): delete the
+                # device's DRC_BJT (127/5) too
+                l2 = ly.find_layer(127, 5)
+                if l2 is not None:
+                    q = min(top.shapes(l2).each(), key=lambda s: s.bbox().center().distance(centre))
+                    top.shapes(l2).erase(q)
+                    removed["change"] += " and its DRC_BJT 127/5"'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''  - PNP: its LVS_BJT (118/5) emitter marker is deleted (the device is gone).''','''  - PNP: its LVS_BJT (118/5) and DRC_BJT (127/5) markers are deleted (the device is gone; Magic accepts either).''')
+open(p,'w').write(s)
+EOF
+source .designinit >/dev/null && export USER=root PYTHONPATH=scripts/primitives; rm -rf macros/passives/verification/pnp8/negative; python3 -m passives.negtest macros/passives/layout/gds/pnp8.gds pnp8 macros/passives/netlist/source/pnp8.spice macros/passives/verification/pnp8/negative 2>/dev/null | tail -1
+```
+
+</details>
+
+`pnp8` negative test passes now (netgen "Netlists do not match.", KLayout mismatch). Pushing and telling the coordinator.
+
+*[Commit and push the pnp8 negative test fix (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/primitives/passives macros/passives && git commit -q -m "l1-passives: pnp8 negative test passes (LVS_BJT and DRC_BJT of the centre PNP deleted; Magic takes either marker): all eight changed cells now pass their negative tests
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1 | cut -c1-10; grep -h '"negative_test_passed"' macros/passives/verification/*/negative/negative.json | sort | uniq -c
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Documenting the built state: a results section in STEP1_REPORT.md, a current-outline section in PRIMITIVES.md, and a note in SUMMARY.md.
+
+*[Write built results into the docs (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+b=json.load(open('/var/tmp/claude-0/before_step1.json'))
+rows=[]
+for c in ('deg_r4_ab','rtie_pair','capl_pair','pnp8','bg_res','capb_cb','capb_vcm','capb_vref'):
+    m=json.load(open(f'macros/passives/layout/gds/{c}.json'))
+    s=json.load(open(f'macros/passives/verification/{c}/summary.json'))
+    n=json.load(open(f'macros/passives/verification/{c}/negative/negative.json'))
+    (bw,bh),ba=b[c][0],b[c][1]; w,h=m['size_um']; a=m['area_um2']
+    pins='; '.join(f"{k} ({v[1]}, {v[2]})" for k,v in m['pins'].items())
+    rows.append((c, f"{bw:.2f} x {bh:.2f}", f"{w:.2f} x {h:.2f}", f"{ba:.0f} -> {a:.0f}", f"{100*(a/ba-1):+.0f} %",
+                 s['magic_drc_total'], s['lvs_final'], 'clean' if s['klayout_drc_pass'] else 'FAIL', s['klayout_lvs_result'],
+                 'PASS' if n['negative_test_passed'] else 'FAIL', pins))
+tab="| Cell | Before (um) | After (um) | Area (um2) | Change | Magic DRC | netgen | KLayout DRC | KLayout LVS | Negative test |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
+tab+="\n".join(f"| `{r[0]}` | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {r[8]} | {r[9]} |" for r in rows)
+pins="| Cell | Pins after (x, y in um; origin lower left) |\n| --- | --- |\n"+"\n".join(f"| `{r[0]}` | {r[10]} |" for r in rows)
+sec=f'''
+
+## 5. Built (owner's decision 8 Dec 17:20 UTC: P1, P3, P5; not P2, P4)
+
+Design branch `claude/l1-passives`: cells `1387a28a`, `pnp8` negative test `e7ccfe2d`. P1: ring -> one p+ tap strip on the
+bottom edge (`--strip`), dummies unchanged (P2 not built); P3: `pnp8 --no-ring`; P5 needs no change (any orientation).
+Unchanged: the cells not placed by any block. Rerun: `source .designinit && bash scripts/primitives/passives/run_all.sh
+deg_r4_ab rtie_pair capl_pair pnp8 bg_res capb_cb capb_vcm capb_vref`. Results from
+`macros/passives/verification/<cell>/summary.json` and `.../negative/negative.json`; renders
+`docs/migration/l1-passives/img/<cell>.png`. **[V]**
+
+{tab}
+
+`deg_r4_ab` and `bg_res` keep two dummies per end (P2 not built), so they are 2.8 um wider than the prototype of
+section 2. KLayout DRC "clean": nothing beyond the die-coverage rules; the shared flow (FLOW.md) passes for all eight.
+Negative test (`scripts/primitives/passives/negtest.py`): the device nearest the centre is changed (resistor: RES_MK
+deleted; capacitor: gate shortened by 2 um; PNP: LVS_BJT and DRC_BJT deleted) and both netgen and KLayout LVS must
+fail.
+
+{pins}
+
+Cells the pads generate themselves: `deg_r2_ab` (l2-input-pad): add `--strip`; `d2s_cma` / `d2s_cmb`, `d2s_rsa` /
+`d2s_rsb` (l2-output-pad): `strip=True` in the `moscap.generate` / `rpair.generate` calls. Sent to l2-input-pad,
+l2-output-pad and l2-slot with the outlines on 8 Dec.
+'''
+p='docs/migration/l1-passives/STEP1_REPORT.md'
+s=open(p).read(); s+=sec; open(p,'w').write(s)
+p='docs/migration/l1-passives/PRIMITIVES.md'
+s=open(p).read()
+note='''
+> **Task R step 1 (8 Dec 2026):** `deg_r4_ab`, `rtie_pair`, `capl_pair`, `bg_res`, `capb_cb`, `capb_vcm`, `capb_vref`
+> now have one p+ tap strip on the bottom edge instead of the ring, and `pnp8` has no outer ring. Their current
+> outlines and pins are in `STEP1_REPORT.md` section 5 and `macros/passives/layout/gds/<cell>.json`; where the
+> sections below give other sizes for these cells, they describe the ring versions. The other cells are unchanged.
+'''
+i=s.index("\n## 1.")
+s=s[:i]+"\n"+note+s[i:]
+open(p,'w').write(s)
+p='docs/migration/l1-passives/SUMMARY.md'
+s=open(p).read()
+i=s.index("\n## Assumptions made")
+s=s[:i]+'''
+
+**Task R step 1 (8 Dec 2026):** the eight cells placed by the blocks were rebuilt on the owner's decision (P1 bottom
+tap strip, P3 `pnp8` without outer ring): all pass Magic DRC, netgen, KLayout DRC and LVS and a negative test; sizes
+-6 to -38 %. Details: `STEP1_REPORT.md` section 5.
+'''+s[i:]
+open(p,'w').write(s)
+print("ok")
+EOF
+sed -n '/^## 5. Built/,$p' docs/migration/l1-passives/STEP1_REPORT.md | sed -n 9,20p
+```
+
+</details>
+
+*[Push docs and update the run log on sudel_buecher (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/ -6 to -38 %\. Details/ -7 to -38 % in area. Details/' docs/migration/l1-passives/SUMMARY.md && grep -c "\-7 to -38" docs/migration/l1-passives/SUMMARY.md && git add docs/migration/l1-passives && git commit -q -m "docs/migration/l1-passives : task R step 1 built (STEP1_REPORT.md section 5: outlines, checks, negative tests, pins); notes in PRIMITIVES.md and SUMMARY.md
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1 | cut -c1-10; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; D=sudelbuecher/logs/migration/l1-passives; R=/home/user/gf180_cm_ip__single2diff2single/macros/passives/verification; for c in deg_r4_ab rtie_pair capl_pair pnp8 bg_res capb_cb capb_vcm capb_vref; do mkdir -p $D/tool_logs/step1_built/$c; cp $R/$c/*.log $D/tool_logs/step1_built/$c/ 2>/dev/null; cp $R/$c/negative/negative.json $D/tool_logs/step1_built/$c/; done; cat >> $D/RUNLOG.md <<'EOF'
+
+**17:20-18:05 UTC, task R step 1 built** (owner's decision 8 Dec 17:20 via the coordinator: P1, P3, P5; not P2, P4;
+"make it faster"). Prototype options ported to the generators (`--strip`, `pnp_array --no-ring`; defaults unchanged).
+Eight placed cells regenerated with P1 / P3, dummies unchanged. New `negtest.py`: first version deleted the device
+marker nearest the centre; for the n-well capacitor Magic still found the varactor without MOS_CAP_MK (netgen
+matched), so capacitors now get their gate shortened by 2 um (netgen property error on c_length); for `pnp8` Magic
+takes either BJT marker, so both are deleted. All eight: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS
+match, negative test PASS (`tool_logs/step1_built/<cell>/`). Pushed `1387a28a` (cells), `e7ccfe2d` (pnp8 negative),
+docs; outlines sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
+EOF
+git add $D && git commit -q -m "logs/migration/l1-passives : RUNLOG task R step 1 built, tool logs and negative tests
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git status -sb | head -1
+```
+
+</details>
+
+The SUMMARY wording fix didn't match, so the docs commit was skipped (the run log went through). Checking the sentence and committing the docs.
+
+*[Show the summary's task R paragraph (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "Task R step 1" -A 3 docs/migration/l1-passives/SUMMARY.md | head -6
+```
+
+</details>
+
+*[Fix the summary sentence, commit and push docs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i '14s/^-6 to -38 %\. Details/-7 to -38 % in area. Details/' docs/migration/l1-passives/SUMMARY.md && sed -n 14p docs/migration/l1-passives/SUMMARY.md && git add docs/migration/l1-passives && git commit -q -m "docs/migration/l1-passives : task R step 1 built (STEP1_REPORT.md section 5: outlines, checks, negative tests, pins); notes in PRIMITIVES.md and SUMMARY.md
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1 | cut -c1-10; git status -sb | head -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+All eight passive cells that the pads and the slot place are rebuilt as the owner chose, and the last push (`4423668d`) went out about 18:05 UTC, inside the 18:15 target.
+
+- **P1, bottom tap strip:** seven cells lost their ring in favour of one tap strip along the bottom edge. Names, ports and dummy counts are unchanged.
+- **P3, `pnp8` without its outer ring:** the PNP array keeps only the rings that come with the PDK's own transistor cells.
+- **P5, any orientation:** this needed no change to the cells.
+
+| Cell | Before (µm) | After (µm) | Area |
+| --- | --- | --- | --- |
+| `deg_r4_ab` | 31.00 × 44.09 | 29.60 × 43.10 | −7 % (dummies kept, since P2 was not chosen) |
+| `rtie_pair` | 9.80 × 10.40 | 7.20 × 8.73 | −38 % |
+| `capl_pair` | 25.76 × 15.77 | 23.76 × 13.06 | −24 % |
+| `pnp8` | 29.84 × 29.84 | 26.04 × 26.04 | −24 % |
+| `bg_res` | 112.00 × 18.08 | 109.40 × 16.59 | −10 % |
+| `capb_cb` | 18.44 × 17.77 | 16.44 × 15.06 | −24 % |
+| `capb_vcm` | 30.44 × 29.77 | 28.44 × 27.06 | −15 % |
+| `capb_vref` | 42.44 × 41.77 | 40.44 × 39.06 | −11 % |
+
+Each cell passes Magic DRC (0 errors), netgen LVS, the PDK's KLayout DRC deck and KLayout LVS. Each also passed a negative test: I altered one device in the cell, and both comparisons failed as they should.
+
+Two of the negative tests needed fixing first. The capacitor and `pnp8` versions changed a device in a way Magic still accepted, so netgen didn't fail. They now shorten a capacitor's gate by 2 µm and remove both of the PNP's recognition markers. With that, both tools catch the change.
+
+The coordinator has the commits; the three pad and slot layout sessions have the new outlines and pins. Four cells are generated by the two pad sessions themselves: the input pad's 2-unit resistor array, and the output pad's Miller capacitors and 2 kΩ resistors. Those sessions only need to add the new strip flag when they regenerate them; I sent them the exact call. The unplaced cells are unchanged.
+
+The before/after table, checks and pins are in section 5 of `docs/migration/l1-passives/STEP1_REPORT.md`. The run log and tool logs are on `sudel_buecher`.
+
+## Turn 13 — 2026-12-08 18:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator has accepted the rebuilt cells: they reran every check on all 16 cells, all came back clean, and they merged them into `migration` as `c49b2ca7`.
+
+They then asked for the `pnp8` negative-test fix, which I had already pushed (our messages crossed), so I sent the commit numbers again. The fix is `e7ccfe2d` and the documentation is `4423668d`, both on `claude/l1-passives`.
+
+No cell has changed since the accepted commit. That is all the coordinator needs from me this round, so I'm waiting in case a pad or slot layout session asks for something.
+
+## Turn 14 — 2026-12-09 17:25
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+*[Read the shared skill file from l1-nmos-arrays (in the cloud container; 120 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-nmos-arrays claude/l1-pmos-arrays migration && git show origin/claude/l1-nmos-arrays:.claude/skills/gate-line-mos-primitives/SKILL.md | head -120
+```
+
+</details>
+
+*[Count single vias and edge-pin lines in placed cells (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l1-pmos-arrays:scripts/primitives/multivia.py 2>/dev/null | sed -n 1,30p | grep -v "^import\|^from" | head -20; python3 - <<'EOF'
+import klayout.db as kdb, json
+for c in ('deg_r4_ab','rtie_pair','capl_pair','pnp8','bg_res','capb_cb','capb_vcm','capb_vref'):
+    ly=kdb.Layout(); ly.read(f'macros/passives/layout/gds/{c}.gds'); t=ly.top_cell()
+    v=kdb.Region(t.begin_shapes_rec(ly.layer(35,0)))
+    # group vias that are within 0.6 um of each other: a cluster = one connection
+    cl=v.sized(170).merged()   # 0.17 um grow joins vias at <=0.34 spacing
+    sizes=[ (v & kdb.Region(p)).count() for p in cl.each()]
+    lone=sum(1 for s in sizes if s==1)
+    m=json.load(open(f'macros/passives/layout/gds/{c}.json'))
+    W,H=m['size_um']
+    # Metal2 pin stubs: M2 shapes touching the top or bottom boundary, length
+    m2=kdb.Region(t.begin_shapes_rec(ly.layer(36,0))).merged()
+    pl=[p.bbox().height()/1000 for p in m2.each() if p.bbox().top>=int(H*1000)-5 or p.bbox().bottom<=5]
+    print(f"{c}: Via1 connections {len(sizes)}, single-via {lone}; M2 shapes reaching the edge {len(pl)}, longest {max(pl) if pl else 0:.2f} um")
+EOF
+```
+
+</details>
+
+*[Fetch multivia.py into scratch and view its API (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; mkdir -p $S/mv/lib $S/mv/out && cd /home/user/gf180_cm_ip__single2diff2single && git show origin/claude/l1-pmos-arrays:scripts/primitives/multivia.py > $S/mv/lib/multivia.py && grep -n "^def \|argv\|__main__" $S/mv/lib/multivia.py | head -12
+```
+
+</details>
+
+*[Read add_vias signature and return value (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; sed -n 25,40p $S/mv/lib/multivia.py; grep -n "return" $S/mv/lib/multivia.py | tail -3
+```
+
+</details>
+
+*[Run the multi-via pass on resistor cells and check (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null && export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; for c in deg_r4_ab rtie_pair bg_res; do python3 - "$S" "$c" <<'EOF'
+import sys, json, klayout.db as kdb
+S, c = sys.argv[1], sys.argv[2]
+sys.path.insert(0, S + '/mv/lib')
+import multivia
+ly = kdb.Layout(); ly.read(f'macros/passives/layout/gds/{c}.gds'); t = ly.top_cell()
+m = json.load(open(f'macros/passives/layout/gds/{c}.json'))
+x1, y1, x2, y2 = m['outline_um']
+st = multivia.add_vias(ly, t, kdb.DBox(x1, y1, x2, y2), keep_in=0.0)
+ly.write(f'{S}/mv/out/{c}.gds'); print(c, st)
+EOF
+done; export PYTHONPATH=$PWD/scripts/primitives; for c in deg_r4_ab rtie_pair bg_res; do python3 -m passives.checks $S/mv/out/$c.gds $c macros/passives/netlist/source/$c.spice $S/mv/v/$c > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/mv/v/$c/summary.json'));print('$c', s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('DCF.1b','DCF.1d','M1.4','M2.4','M3.4','M4.4','M5.4','MT.3','PL.8')}, '|', s['klayout_lvs_result'])"; done
+```
+
+</details>
+
+*[Look at the PMOS companion file format (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l1-pmos-arrays:.claude/skills/gate-line-mos-primitives/pmos_gf180mcuD.md | head -30; git ls-tree -r --name-only origin/claude/l1-nmos-arrays -- .claude/skills/ | head
+```
+
+</details>
+
+*[Wrote passives_gf180mcuD.md (in the cloud container).]*
+
+*[Commit and push the passives companion skill file (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md && git commit -q -m ".claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md : passives companion to the shared skill (owner, 9 Dec: share rules among the l1 sessions); rules P1-P10, what R2 / R10 / R14 mean for the passive cells (proposed, not applied)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1 | cut -c1-10
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append the run log entry and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; D=sudelbuecher/logs/migration/l1-passives; cat >> $D/RUNLOG.md <<'EOF'
+
+## 2026-12-09
+
+**16:25-17:00 UTC.** l1-pmos-arrays relayed the owner's word of 9 Dec ("coordinate with the other l1 agents ... a common
+set of rules and skills") and the shared skill `.claude/skills/gate-line-mos-primitives/` (SKILL.md R1-R9 on
+`claude/l1-nmos-arrays`, `pmos_gf180mcuD.md` R10-R14 on `claude/l1-pmos-arrays`). Wrote the passives companion
+`passives_gf180mcuD.md` (P1-P10), pushed `ab852b3c`. Measured my placed cells against R2 / R10: single Via1 in every
+connection of the resistor arrays (`deg_r4_ab` 16, `bg_res` 78, `rtie_pair` 4); long Metal2 pin lines in `deg_r4_ab`
+(39.8 um) and `pnp8` (22.3 um). `multivia.py` on scratch copies: DRC / LVS clean, grows `bg_res` 12 / 78, `deg_r4_ab`
+10 / 16, `rtie_pair` 4 / 4. Proposed a generator fix (two vias along each track) and R10 labels to the coordinator;
+no cell changed, waiting for the word.
+EOF
+git add $D && git commit -q -m "logs/migration/l1-passives : RUNLOG 9 Dec (shared skill companion, R2 / R10 proposal)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git status -sb | head -1
+```
+
+</details>
+
+I wrote a passives rules file for the shared layout skill the other layout sessions started, which l1-pmos-arrays asked for after your request of 9 Dec. Two of your review rules for the transistor cells also apply to my accepted cells; I've proposed fixes to the coordinator but changed no cell.
+
+**Shared rules:** `.claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md`, on `claude/l1-passives` as commit `ab852b3c`. It sits next to the transistor sessions' rules and adds ten lessons from the resistors, capacitors and PNP array. The two most useful to others:
+- **A capacitor vanishing from KLayout LVS:** one of the MOS capacitor types is only recognised by KLayout's LVS if an extra well layer is drawn over it. Without it the capacitor silently drops out of the comparison.
+- **Negative tests that pass falsely:** deleting a device's marker layer isn't always enough, because Magic still recognises some capacitors and PNPs without it.
+
+The rest covers building matched resistors from one unit stripe, common-centroid patterns, contact placement Magic accepts, how short stripes shift a resistor's temperature drift, and the tap strip in place of a ring.
+
+**Where my cells fall short of your rules:**
+- **One via per connection:** every connection in my resistor arrays uses a single via: 16 in `deg_r4_ab`, 78 in `bg_res`, 4 in `rtie_pair`. The capacitors and `pnp8` already have rows of vias. I tried the other session's via tool on copies. DRC and LVS stayed clean, but it could add vias to only some connections (12 of 78 in `bg_res`), because the routing tracks are too narrow. A change in my generator would cover all of them without making any cell larger.
+- **Metal lines run only to reach a cell edge:** `deg_r4_ab` has 39.8 µm of such lines and `pnp8` has 22.3 µm. Under the rule they become pin labels where the net already is, and the pad layout sessions route from there.
+
+Both fixes would change cells the pad and slot sessions are placing now, so I'm waiting for the coordinator's or your go-ahead. I estimate 1–2 hours including checks and negative tests. The run log on `sudel_buecher` is updated.
+
+## Turn 15 — 2026-12-09 17:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l1-pmos-arrays acknowledged my rules file. It will sit alongside theirs and those of l1-nmos-arrays and l1-logic-macros in the shared skill folder once the coordinator merges it.
+
+They also agree that adding vias to every resistor-array connection belongs in my generator rather than their via tool.
+
+They have removed the empty channel in their PMOS unit arrays that my `deg_r4_ab` / `deg_r6_ab` resistors were shaped to fit. Their new pair and tail cells have no gap, and the pad and slot layout sessions now place the degeneration resistors themselves. That makes the variant with `a` pins on top and `b` pins on the bottom less important. It strengthens the case for the proposal I sent the coordinator: pin labels on the plain resistor arrays instead of metal lines to the cell edge.
+
+Nothing changes on my side until the coordinator replies to that proposal.
+
+## Turn 16 — 2026-12-09 20:58
+
+**User:**
+
+Inspecting ...
+deg_r4_ab.gds : get rid of the long metal2 lines routing b0...b3 to the bottom. Makes more sense to have them at the top, like a0...a3 and let l2 make the routing decisions from there. Also, only one dummy each side, not two.
+Same for deg_r6_ab.gds, b0...b5
+Generally: one dummy resistor at each side is sufficient, not two (e.g., deg_r4, deg_r6)
+pnp8.gds : if it's legal to merge the pplus outer guard rings so that adjacent pnp transistors share them, do so.
+Generally: use more than 1 via where space allows.
+
+**Assistant:**
+
+You want four things:
+- **`deg_r4_ab` / `deg_r6_ab`:** all `b` pins on the top edge like the `a` pins; the long Metal2 lines to the bottom go.
+- **One dummy per side** on every resistor array.
+- **`pnp8`:** adjacent transistors share their p+ collector rings, if that is legal.
+- **More than one via** per connection wherever there is space.
+
+I'll build these in the generators and recheck every changed cell. Starting with the via pairs and the dummy count in the resistor-stripe engine.
+
+*[Locate via and stub code in the stripe engine (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -2 && grep -n "via1(c, xc\[i\], Y(uc))\|via1(c, xc\[i\], Y(u_out))\|x1 = xc\[idx\[0\]\] - Ly.V1_SIZE\|x2 = xc\[idx\[-1\]\] + Ly.V1_SIZE\|stub_top\[i\] = max\|c.box(Ly.METAL1, xc\[i\] - STUB_W\|c.box(Ly.METAL2, xc\[i\] - PIN_W\|PIN_W = \|STUB_W = " scripts/primitives/passives/rstripes.py
+```
+
+</details>
+
+*[Add via pairs, one-dummy default and shared PNP rings (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/rstripes.py'
+s=open(p).read()
+rep=[
+('''PIN_W = 0.38        # Metal2 pin stub across the ring''','''PIN_W = 0.38        # Metal2 pin stub across the ring
+VP_H = Ly.V1_SIZE / 2 + Ly.V1_SPACE / 2    # via pair: two Via1 side by side along x, centres at xc -/+ 0.26
+PAD_H = Ly.V1_SIZE / 2 + VP_H + Ly.V1_ENC_EOL   # half width of the Metal1 / Metal2 pad of a via pair (0.45)
+
+
+def via_pair(c, x, y):
+    """Two Via1 side by side along x (owner, 9 Dec: more than one via where space allows), with 0.90 x 0.38 um Metal1
+    and Metal2 pads; fits the 1.40 um stripe pitch (0.50 um to a neighbour's pad)."""
+    from .geom import via1
+    for dx in (-VP_H, VP_H):
+        via1(c, x + dx, y)
+    h = Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL
+    c.box(Ly.METAL1, x - PAD_H, y - h, x + PAD_H, y + h)
+    c.box(Ly.METAL2, x - PAD_H, y - h, x + PAD_H, y + h)'''),
+('''                stub_top[i] = max(stub_top.get(i, 0), uc + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
+                via1(c, xc[i], Y(uc))
+            x1 = xc[idx[0]] - Ly.V1_SIZE / 2 - Ly.V1_ENC_EOL
+            x2 = xc[idx[-1]] + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL''','''                stub_top[i] = max(stub_top.get(i, 0), uc + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
+                via_pair(c, xc[i], Y(uc))
+            x1 = xc[idx[0]] - PAD_H
+            x2 = xc[idx[-1]] + PAD_H'''),
+('''            stub_top[i] = max(stub_top.get(i, 0), u_out + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
+            via1(c, xc[i], Y(u_out))''','''            stub_top[i] = max(stub_top.get(i, 0), u_out + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
+            via_pair(c, xc[i], Y(u_out))'''),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+
+p='scripts/primitives/passives/deg_r.py'
+s=open(p).read()
+rep=[('''def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2,''','''def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=1,'''),
+     ('''    ap.add_argument("--dummies", type=int, default=2)''','''    ap.add_argument("--dummies", type=int, default=1, help="dummy stripes per end (owner, 9 Dec: one is enough)")'''),
+     ('''def pattern(U, S, n_dummy=2, sub="vss", ab=False):''','''def pattern(U, S, n_dummy=1, sub="vss", ab=False):''')]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+
+p='scripts/primitives/passives/bg_res.py'
+s=open(p).read()
+rep=[('''def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub", strip=False):''','''def generate(res, unit_l, out, name, W=1.0, n_dummy=1, hv=True, sub="sub", strip=False):'''),
+     ('''    ap.add_argument("--dummies", type=int, default=2)''','''    ap.add_argument("--dummies", type=int, default=1, help="dummy stripes per end (owner, 9 Dec: one is enough)")''')]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+
+p='scripts/primitives/passives/pnp_array.py'
+s=open(p).read()
+old='''    P = snap(size + 0.40)'''
+new='''    # shared collector rings (owner, 9 Dec): neighbours overlap so that the right collector-ring segment of one device
+    # is the left segment of the next (pitch = hole edge - ring outer edge); share=False keeps PP.2 between cells
+    P = snap((col_hole[2] - col_box[0]) * 0.001) if share else snap(size + 0.40)'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", ring=True):''','''def generate(out, name, device="pnp_05p00x05p00", sub="vss", e1="ea", e2="e2", ring=True, share=True):''')
+s=s.replace('''    ap.add_argument("--no-ring", action="store_true")''','''    ap.add_argument("--no-ring", action="store_true")
+    ap.add_argument("--no-share", action="store_true", help="separate collector rings (pitch = cell + 0.40 um)")''')
+s=s.replace('''    m = generate(a.out, a.name, a.device, ring=not a.no_ring)''','''    m = generate(a.out, a.name, a.device, ring=not a.no_ring, share=not a.no_share)''')
+open(p,'w').write(s)
+print('ok')
+EOF
+grep -n "share" scripts/primitives/passives/pnp_array.py | head; grep -n "def generate" scripts/primitives/passives/pnp_array.py
+```
+
+</details>
+
+Testing `pnp8` with shared collector rings first, since its legality is the open question.
+
+*[Build and check pnp8 with shared collector rings (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null && export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t9; rm -rf $S; python3 -m passives.pnp_array --no-ring --out $S --name pnp8 && python3 -m passives.checks $S/layout/gds/pnp8.gds pnp8 $S/netlist/source/pnp8.spice $S/v > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/v/summary.json'));print(s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', s['klayout_drc_rules'], '|', s['klayout_lvs_result'], '|', s.get('flow_summary','').replace(chr(10),'; ')[:200])"
+```
+
+</details>
+
+*[Inspect KLayout extraction of the shared-ring PNP array (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t9; grep -v "^\*" $S/v/klayout_lvs/pnp8.cir | head -12; grep -i "mismatch\|error\|warn" $S/v/klayout_lvs.log | head -5
+```
+
+</details>
+
+KLayout merged all three nets (`e2|ea|vss`) once the device markers overlap. Checking how the PDK deck derives the PNP terminals.
+
+*[Read PNP derivations and connections in the LVS deck (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/rule_decks; grep -n "pnp" $L/bjt_derivations.lvs | head -20; grep -n "pnp_05p00x05p00" -B2 -A6 $L/bjt_extraction.lvs | head -30; grep -n "connect" $L/bjt_connections.lvs | head
+```
+
+</details>
+
+*[Locate the per-cell layer copy loop (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "for ld, r in regs.items():" -A 4 scripts/primitives/passives/pnp_array.py | head -8
+```
+
+</details>
+
+*[Split DRC_BJT per device, dedupe contacts, recheck pnp8 (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/pnp_array.py'
+s=open(p).read()
+old='''            for ld, r in regs.items():
+                if ld == (34, 0):
+                    continue
+                c.cell.shapes(ly.layer(*ld)).insert(r.transformed(t))'''
+new='''            for ld, r in regs.items():
+                if ld == (34, 0) or (share and ld in ((33, 0), (127, 5))):
+                    continue
+                c.cell.shapes(ly.layer(*ld)).insert(r.transformed(t))
+            if share:
+                # contacts: a shared collector-ring segment keeps the contacts of the cell to its left / below only
+                for q in regs[(33, 0)].each():
+                    b = q.bbox()
+                    cxl, cyl = b.center().x, b.center().y
+                    if (i > 0 and cxl < col_hole[0]) or (j > 0 and cyl < col_hole[1]):
+                        continue
+                    c.cell.shapes(ly.layer(33, 0)).insert(b.moved(ox, oy))
+                # DRC_BJT per device, cut at the centre line of each shared ring segment with a 0.02 um gap: the
+                # PDK LVS deck takes the collector terminal from the extents of p+ COMP inside DRC_BJT
+                # (bjt_derivations.lvs:84, 94); one merged marker would give all nine devices one collector region
+                g = 10
+                cl, cr = (col_box[0] + col_hole[0]) // 2, (col_hole[2] + col_box[2]) // 2
+                cb, ct = (col_box[1] + col_hole[1]) // 2, (col_hole[3] + col_box[3]) // 2
+                full = int(round(size / 0.001))
+                x1 = 0 if i == 0 else cl + g
+                x2 = full if i == 2 else cr - g
+                y1 = 0 if j == 0 else cb + g
+                y2 = full if j == 2 else ct - g
+                c.cell.shapes(ly.layer(127, 5)).insert(kdb.Box(ox + x1, oy + y1, ox + x2, oy + y2))'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s); print('ok')
+EOF
+source .designinit >/dev/null && export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t9; rm -rf $S; python3 -m passives.pnp_array --no-ring --out $S --name pnp8 && python3 -m passives.checks $S/layout/gds/pnp8.gds pnp8 $S/netlist/source/pnp8.spice $S/v > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/v/summary.json'));print(s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('PL.8','M2.4','M3.4','M4.4','M5.4','MT.3','M1.4','DCF.1b','DCF.1d')}, '|', s['klayout_lvs_result'], '|', s.get('flow_summary','').replace(chr(10),'; ')[:160])"; grep -v "^\*" $S/v/klayout_lvs/pnp8.cir | head -3
+```
+
+</details>
+
+## Turn 17 — 2026-12-09 21:03
+
+**Assistant:**
+
+*[The context was compacted automatically at 21:03. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Look up BJT.2 and DF.3c_LV rules in the PDK deck (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$(find $PDK_ROOT/gf180mcuD/libs.tech/klayout -name "*.drc" -path "*rule_decks*" 2>/dev/null | head -50); grep -n -B2 -A8 '"BJT.2"\|BJT.2 :' $D | head -40; grep -n -A10 'DF.3c_LV' $D | head -40
+```
+
+</details>
+
+*[Find rule decks that define BJT.2 and DF.3c_LV (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null; grep -rln 'BJT.2' $PDK_ROOT/gf180mcuD/libs.tech/klayout/ 2>/dev/null | head; grep -rn 'BJT.2\b' $PDK_ROOT/gf180mcuD/libs.tech/klayout/ 2>/dev/null | head -5; grep -rn 'DF.3c_LV' $PDK_ROOT/gf180mcuD/libs.tech/klayout/ 2>/dev/null | head -5
+```
+
+</details>
+
+*[Show BJT.2 and DF.3c_LV rule code (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/; sed -n 30,45p drc_bjt.rb; sed -n 170,190p comp.rb
+```
+
+</details>
+
+*[Check pitch rationale in pnp_array.py (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "0.40\|share\|col_box\|col_hole" scripts/primitives/passives/pnp_array.py | head -30; git diff --stat
+```
+
+</details>
+
+*[Locate BJT.2 and DF.3c_LV markers in the KLayout report (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null; export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t9; ls $S/v/; ls $S/v/klayout_drc 2>/dev/null | head; python3 - <<EOF
+import klayout.db as kdb, glob
+f=glob.glob("$S/v/klayout_drc/*.lyrdb")
+print(f)
+db=kdb.ReportDatabase(''); db.load(f[0])
+for c in db.each_category():
+    if c.name() in ('BJT.2','DF.3c_LV'):
+        n=0
+        for it in db.each_item_per_category(c.rdb_id()):
+            for v in it.each_value():
+                if n<4: print(c.name(), v.to_s()[:120])
+                n+=1
+EOF
+```
+
+</details>
+
+*[Print sample BJT.2 and DF.3c_LV marker geometry (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t9/v && python3 - <<'EOF'
+import xml.etree.ElementTree as ET
+r=ET.parse('klayout_drc.lyrdb').getroot()
+n={}
+for it in r.iter('item'):
+    cat=it.findtext('category').strip("'")
+    if cat in ('BJT.2','DF.3c_LV'):
+        n[cat]=n.get(cat,0)+1
+        if n[cat]<=3: print(cat, it.find('values')[0].text[:140])
+print(n)
+EOF
+```
+
+</details>
+
+*[Make shared rings opt-in with documented reason (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/pnp_array.py'
+s=open(p).read()
+reps=[
+('ring=True, share=True):','ring=True, share=False):'),
+('''    # shared collector rings (owner, 9 Dec): neighbours overlap so that the right collector-ring segment of one device
+    # is the left segment of the next (pitch = hole edge - ring outer edge); share=False keeps PP.2 between cells''',
+'''    # shared collector rings (owner request, 9 Dec; opt-in, NOT legal under the PDK KLayout deck): neighbours overlap so
+    # that the right collector-ring segment of one device is the left segment of the next (pitch = hole edge - ring
+    # outer edge). Magic DRC and netgen accept it. The KLayout deck does not: BJT.2 (drc_bjt.rb:41) wants each DRC_BJT
+    # to cover all p+ COMP in psub it touches, i.e. the whole shared collector grid, while the LVS deck takes the
+    # collector terminal from the extents of p+ inside DRC_BJT (bjt_derivations.lvs), so merged markers short e1/e2/sub.
+    # Cut markers give BJT.2 x9 and DF.3c_LV x28 (COMP cut at the marker gap). Default: separate rings, PP.2 between.'''),
+('''    ap.add_argument("--no-share", action="store_true", help="separate collector rings (pitch = cell + 0.40 um)")''',
+'''    ap.add_argument("--share", action="store_true",
+                    help="shared collector rings (fails PDK KLayout DRC BJT.2/DF.3c_LV; Magic/netgen pass)")'''),
+('share=not a.no_share)','share=a.share)'),
+]
+for a,b in reps:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+sed -n 1,12p scripts/primitives/passives/pnp_array.py
+```
+
+</details>
+
+*[Read deg_r.py and run_all.sh (in the cloud container; 207 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/primitives/passives/deg_r.py; cat scripts/primitives/passives/run_all.sh
+```
+
+</details>
+
+*[Find where deg_r*_ab cells are described; check migration updates (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "deg_r4_ab\|deg_r6_ab" -r docs/migration/l1-passives/*.md .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md | head -30; git log --oneline -8; git fetch -q origin migration && git log --oneline HEAD..origin/migration | head
+```
+
+</details>
+
+*[Find users of the deg_r*_ab cells on migration (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -l "deg_r2_ab\|deg_r4_ab\|deg_r6_ab" origin/migration -- | head -20; sed -n 100,125p docs/migration/l1-passives/PRIMITIVES.md
+```
+
+</details>
+
+*[Find single-via call sites across generators (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "via1(\|via_pair\|def build\|strip\b\|margin" scripts/primitives/passives/*.py | grep -v "^.*#" | head -40; grep -n "def build" -A6 scripts/primitives/passives/rstripes.py
+```
+
+</details>
+
+*[Check via usage in moscap and pnp_array (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "VIA1\|V1_\|via" scripts/primitives/passives/moscap.py scripts/primitives/passives/pnp_array.py scripts/primitives/passives/geom.py | head -30
+```
+
+</details>
+
+*[Merge migration, update run_all.sh cell definitions (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git stash -q && git merge --no-edit -q origin/migration && git stash pop -q && git status --short | head; python3 - <<'EOF'
+p='scripts/primitives/passives/run_all.sh'
+s=open(p).read()
+old='''# the same with a_u on the top edge and b_u on the bottom edge (b drops in the gap between the unit's last two
+# stripes), compact ring; for the channel of l1-pmos-arrays' pmos_unit_array6 / 4 (45.46 / 31.58 um wide, 45.3 high)
+sel deg_r6_ab && gen deg_r6_ab deg_r --units 6 --l 36.3 --ab
+sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab --strip && neg deg_r4_ab'''
+new='''# the same with the bottom tap strip instead of the ring (P1), for the channel of l1-pmos-arrays' pmos_unit_array6 / 4.
+# The names are historical: until 9 Dec the b pins dropped to the bottom edge (--ab); the owner (9 Dec) wants a and b
+# on the top edge and the routing left to l2. One dummy per end (owner, 9 Dec), via pairs at every pin and track.
+sel deg_r6_ab && gen deg_r6_ab deg_r --units 6 --l 36.3 --strip && neg deg_r6_ab
+sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --strip && neg deg_r4_ab'''
+assert old in s; s=s.replace(old,new)
+# negative tests for every regenerated resistor cell
+for c in ['deg_r6 deg_r --units 6 --l 36.3','deg_r4 deg_r --units 4 --l 36.3','deg_r3 deg_r --units 3 --l 36.3','deg_r2 deg_r --units 2 --l 36.3','rvcm bg_res --unit-l 7.90 --res RVCM:ivcm:vssv:27']:
+    cell=c.split()[0]
+    a=f'gen {c}\n'; assert a in s, a; s=s.replace(a, f'gen {c} && neg {cell}\n')
+open(p,'w').write(s)
+EOF
+sed -i 's/help="a pins on the top edge, b pins on the bottom edge")/help="b pins dropped to the bottom edge (superseded 9 Dec: owner wants a and b on the top edge)")/' scripts/primitives/passives/deg_r.py; grep -n "neg\b\|&& neg" scripts/primitives/passives/run_all.sh | tail -16
+```
+
+</details>
+
+**User (sent at 21:05 while the assistant was working):**
+
+Can you just move the BJTs on top of each other? maybe overlapping guard rings? does this hurt DRC?
+
+*[Inspect layers of the PDK PNP fixed cell (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null; python3 - <<'EOF'
+import klayout.db as kdb, glob
+f=glob.glob('/foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/klayout_api_cells/bjt/pnp_05p00x05p00.gds')[0]
+ly=kdb.Layout(); ly.read(f); t=ly.top_cell()
+for li in ly.layer_indexes():
+    info=ly.get_info(li); r=kdb.Region(t.begin_shapes_rec(li)); r.merge()
+    if r.is_empty(): continue
+    print(info, r.bbox(), r.count(), [ (p.bbox()) for p in list(r.each())[:3]] if r.count()<4 else '')
+EOF
+sed -n 60,80p scripts/primitives/passives/pnp_array.py
+```
+
+</details>
+
+*[Read the rest of pnp_array generate and BJT rules (in the cloud container; 129 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 80,200p scripts/primitives/passives/pnp_array.py; grep -n "BJT.3\|BJT.4\|DRC_BJT" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/drc_bjt.rb | head
+```
+
+</details>
+
+*[Pack separate PNP rings at 0.34 um gap, recheck (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/pnp_array.py'
+s=open(p).read()
+reps=[
+('ring=True, share=False):','ring=True, share=False, gap=0.34):'),
+('''    P = snap((col_hole[2] - col_box[0]) * 0.001) if share else snap(size + 0.40)''',
+'''    # separate rings (default): collector-ring COMP gap `gap` between neighbours. 0.34 um (owner, 9 Dec: as close as
+    # legal): DF.3c_LV wants 0.32 um COMP space inside DRC_BJT; the PDK's DRC_BJT sits 0.16 um beyond the collector
+    # COMP, so 0.34 keeps the neighbours' markers 0.02 um apart (separate collector terminals for the LVS deck) and
+    # 0.18 um from the other device's COMP (BJT.3, 0.1). The p+ implant is filled across the gap (else PP.2, 0.40).
+    # Until 9 Dec the pitch was cell + 0.40 um (PPlus 0.40 apart), i.e. gap 0.72.
+    P = snap((col_hole[2] - col_box[0]) * 0.001) if share else snap((col_box[2] - col_box[0]) * 0.001 + gap)'''),
+('''    m1 = (m1 + grid).merged()''',
+'''    m1 = (m1 + grid).merged()
+    if not share:
+        # p+ implant filled across the gaps between the cells (one implant region; PPlus 0.02 um apart otherwise)
+        pp = regs[(31, 0)].bbox()
+        outer = kdb.Region()
+        for i in range(3):
+            for j in range(3):
+                outer += kdb.Region(pp.moved(d(i * P), d(j * P)))
+        fill = kdb.Region(outer.bbox()) - outer
+        c.cell.shapes(ly.layer(31, 0)).insert(fill)'''),
+('''    ap.add_argument("--share", action="store_true",''',
+'''    ap.add_argument("--gap", type=float, default=0.34, help="collector-ring COMP gap between neighbours (um)")
+    ap.add_argument("--share", action="store_true",'''),
+('share=a.share)','share=a.share, gap=a.gap)'),
+('labels, at a pitch of cell + 0.40 um (PPlus 0.40 apart, PP.2).','labels, collector rings 0.34 um apart (DF.3c_LV 0.32 inside DRC_BJT), p+ implant filled across the gaps.'),
+]
+for a,b in reps:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "def d\b\|^d = \|d = lambda" scripts/primitives/passives/pnp_array.py | head -3
+source .designinit >/dev/null; export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t10; rm -rf $S; python3 -m passives.pnp_array --no-ring --out $S --name pnp8 && python3 -m passives.checks $S/layout/gds/pnp8.gds pnp8 $S/netlist/source/pnp8.spice $S/v > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/v/summary.json'));print(s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('PL.8','M2.4','M3.4','M4.4','M5.4','MT.3','M1.4','DCF.1b','DCF.1d')}, '|', s['klayout_lvs_result'], '|', s.get('flow_summary','').replace(chr(10),'; ')[:200])"
+```
+
+</details>
+
+*[Record old sizes, regenerate and check all changed cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3 deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm; do python3 -c "
+import json;m=json.load(open('macros/passives/layout/gds/$c.json'));print('$c', m['size_um'], m.get('area_um2'), m.get('dummies_per_end',''))"; done > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/before.txt; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/before.txt; source .designinit >/dev/null; bash scripts/primitives/passives/run_all.sh deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3 deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm 2>&1 | tail -40
+```
+
+</details>
+
+*[Survey PRIMITIVES.md structure for doc updates (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^#\|pnp8\|dumm" docs/migration/l1-passives/PRIMITIVES.md | head -60; wc -l docs/migration/l1-passives/*.md
+```
+
+</details>
+
+*[Read doc sections to be updated (in the cloud container; 91 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 30,40p docs/migration/l1-passives/PRIMITIVES.md; sed -n 200,232p docs/migration/l1-passives/PRIMITIVES.md; sed -n 110,156p docs/migration/l1-passives/STEP1_REPORT.md
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Created task "Owner review 9 Dec: regenerate, check, document, push, notify".]*
+
+*[Check interim run_all output (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/b9vvqgs85.output
+```
+
+</details>
+
+*[Find l2 scripts that call the passives generators (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n "deg_r2_ab\|passives.deg_r\|deg_r.generate\|rpair.generate\|moscap.generate" origin/migration -- 'scripts/*' 'macros/*' '*.sh' '*.py' | grep -v "^origin/migration:scripts/primitives/passives/" | head -20
+```
+
+</details>
+
+The full regeneration is running: 11 cells, each through Magic DRC/LVS, both KLayout decks, the shared flow and a negative test. I'm drafting the doc updates while it runs.
+
+*[Check run_all progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/b9vvqgs85.output | tail -n +12
+```
+
+</details>
+
+*[Read SUMMARY.md head and skill R2/R10 notes (in the cloud container; 96 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p docs/migration/l1-passives/SUMMARY.md; sed -n 60,95p .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md
+```
+
+</details>
+
+*[Update skill notes R2 and R10 as applied (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='.claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md'
+s=open(p).read()
+old_r2_start = s.index('- **R2, two to four vias.**')
+old_r10_end = s.index('- **R14, no gap without a job.**')
+new='''- **R2, two to four vias.** Applied in the generator (owner, 9 Dec: "use more than 1 via where space allows"): every
+  channel-track and pin connection of the resistor arrays (`rstripes.py`) is a pair of Via1 side by side along the
+  track, centres 0.26 um either side of the stripe centre, on a 0.90 x 0.38 um Metal1 and Metal2 pad (inside the
+  1.40 um stripe pitch). The capacitors and `pnp8` already had via rows. The `--ab` crossing via (superseded) is single.
+- **R10, no pin lines.** Applied to `deg_r6_ab` / `deg_r4_ab` (owner, 9 Dec): the b lines down the stripe gaps are gone,
+  a and b pins are both on the top edge and the routing is left to l2. `pnp8`'s `ea` line (22.3 um of Metal2 down to
+  the bottom edge) still exists; under R10 it would become a label on the centre emitter pad (not asked yet).
+'''
+s = s[:old_r2_start] + new + s[old_r10_end:]
+open(p,'w').write(s)
+EOF
+git diff --stat
+```
+
+</details>
+
+*[Inspect deg_r6 check results (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json;s=json.load(open('macros/passives/verification/deg_r6/summary.json'));print(s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', s['klayout_drc_rules'], '|', s['klayout_lvs_result'], '|', s.get('flow_summary','').replace(chr(10),'; ')[:300])"; cat macros/passives/verification/deg_r6/magic_drc.txt | head
+```
+
+</details>
+
+*[Locate the new M1/M2 spacing violations in deg_r6 (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/deg_r6 && python3 - <<'EOF'
+import xml.etree.ElementTree as ET
+r=ET.parse('klayout_drc.lyrdb').getroot()
+for it in r.iter('item'):
+    cat=it.findtext('category').strip("'")
+    if cat in ('M1.2a','M2.2a'):
+        print(cat, it.find('values')[0].text[:140])
+EOF
+python3 -c "
+import json;m=json.load(open('../../layout/gds/deg_r6.json'));print(m['stripe_x_um']); print(m['tracks_top']); print(m['pins'])"
+```
+
+</details>
+
+*[Read rstripes via/track/pin code and layer constants (in the cloud container; 122 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 20,54p scripts/primitives/passives/rstripes.py; sed -n 120,200p scripts/primitives/passives/rstripes.py; grep -n "V1_\|M2_W\|M1_S\|M2_S\|TRACK" scripts/primitives/passives/layers.py
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Called TaskStop (1 lines of output).  
+Set task 6 to in_progress.]*
+
+*[Shrink via-pair pads to track width, recheck two cells (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "passives.checks" ; pkill -f "run_all.sh"; python3 - <<'EOF'
+p='scripts/primitives/passives/rstripes.py'
+s=open(p).read()
+old='''    """Two Via1 side by side along x (owner, 9 Dec: more than one via where space allows), with 0.90 x 0.38 um Metal1
+    and Metal2 pads; fits the 1.40 um stripe pitch (0.50 um to a neighbour's pad)."""
+    from .geom import via1
+    for dx in (-VP_H, VP_H):
+        via1(c, x + dx, y)
+    h = Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL'''
+new='''    """Two Via1 side by side along x (owner, 9 Dec: more than one via where space allows), with 0.90 x 0.30 um Metal1
+    and Metal2 pads: 0.06 um enclosure at the ends (V1.3c / V1.4b), 0.02 um at the sides as on a 0.30 um track, so
+    the pad keeps 0.30 um to the next track (M2.2a 0.28) and 0.25 um to the head pads (M1.2a 0.23); fits the 1.40 um
+    stripe pitch (0.50 um to a neighbour's pad)."""
+    for dx in (-VP_H, VP_H):
+        via1(c, x + dx, y)
+    h = TRK_W / 2'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+source .designinit >/dev/null; export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t11; rm -rf $S; for c in "deg_r6 --units 6" "deg_r4_ab --units 4 --strip"; do set -- $c; n=$1; shift; python3 -m passives.deg_r --out $S --name $n --l 36.3 "$@" >/dev/null && python3 -m passives.checks $S/layout/gds/$n.gds $n $S/netlist/source/$n.spice $S/v_$n > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/v_$n/summary.json'));print('$n', s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('PL.8','M2.4','M3.4','M4.4','M5.4','MT.3','M1.4','DCF.1b','DCF.1d')}, '|', s['klayout_lvs_result'], '|', s.get('flow_summary','').replace(chr(10),'; ')[:120])"; done
+```
+
+</details>
+
+Both cells are clean now. Running the full regeneration again.
+
+*[Regenerate and check all changed cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null; bash scripts/primitives/passives/run_all.sh deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3 deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm 2>&1 | grep -v "^{"
+```
+
+</details>
+
+*[Check notes worktree state and RUNLOG tail (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; git log --oneline -3; tail -30 sudelbuecher/logs/migration/l1-passives/RUNLOG.md
+```
+
+</details>
+
+*[Wait and check run progress (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 240; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/beeps233z.output
+```
+
+</details>
+
+*[Read beeps233z.output (in the cloud container; 1 lines of output).  
+Read PRIMITIVES.md (in the cloud container; 100 lines of output).]*
+
+*[See which cells the run has finished (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -t /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/ | head -5; ls -la --time-style=+%T /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/*/summary.json | awk '{print $6, $7}' | sort | tail -5
+```
+
+</details>
+
+The rerun is on its second of 11 cells, roughly two minutes each including the negative tests. I'll wait for it to finish, then write the docs from the measured numbers.
+
+*[Called ToolSearch (0 lines of output).]*
+
+*[Wait for the regeneration run to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -n "$(ps aux | grep -v grep | grep 'run_all.sh deg_r6')" ] && false || [ -z "$(ps aux | grep -v grep | grep 'run_all.sh deg_r6')" ]; do sleep 10; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/beeps233z.output
+```
+
+</details>
+
+*[Edited PRIMITIVES.md (in the cloud container; 1 lines of output).  
+Edited PRIMITIVES.md (in the cloud container; 1 lines of output).  
+Edited PRIMITIVES.md (in the cloud container; 1 lines of output).  
+Called Monitor (1 lines of output).  
+Wrote tables.py (in the cloud container; 1 lines of output).]*
+
+*[Check which cells are done (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -la --time-style=+%T /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/*/summary.json | awk '{print $6, $7}' | sort | tail -6
+```
+
+</details>
+
+*[Check current time and running steps (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date +%T; pgrep -af "passives\." | cut -c1-150 | head
+```
+
+</details>
+
+*[Update SUMMARY.md for the owner review changes (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-passives/SUMMARY.md'
+s=open(p).read()
+reps=[
+('''-7 to -38 % in area. Details: `STEP1_REPORT.md` section 5.''',
+'''-7 to -38 % in area. Details: `STEP1_REPORT.md` section 5.
+
+**Owner review (9 Dec 2026):** one dummy per end on every resistor array, two Via1 per channel-track and pin
+connection, `deg_r6_ab` / `deg_r4_ab` with their b pins on the top edge (routing left to l2), `pnp8` collector rings
+0.34 um apart (pitch 8.30 um). Shared collector rings pass Magic and netgen but not the PDK KLayout deck (BJT.2,
+DF.3c_LV, or a collector short in LVS), so they are not used. Eleven cells regenerated, all checks and negative tests
+pass: `STEP1_REPORT.md` section 6.'''),
+('''value; 150.3 kOhm typical by the model's formula), two dummy stripes per end.''',
+'''value; 150.3 kOhm typical by the model's formula), one dummy stripe per end (two until 9 Dec).'''),
+('''9. **`deg_r6_ab` / `deg_r4_ab`** (a pins top, b pins bottom) exist for the channel of l1-pmos-arrays' unit arrays,''',
+'''9. **`deg_r6_ab` / `deg_r4_ab`** (bottom tap strip; until 9 Dec with the b pins on the bottom edge, now all pins on
+   the top edge) exist for the channel of l1-pmos-arrays' unit arrays,'''),
+]
+for a,b in reps:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "2026-12-01\|read from those" docs/migration/l1-passives/SUMMARY.md
+```
+
+</details>
+
+*[Note re-verification date in SUMMARY.md (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i '51s/read from those files on 2026-12-01./read from those files on 2026-12-01; the eleven resistor and PNP cells again on 2026-12-09 after the owner review (`STEP1_REPORT.md` section 6)./' docs/migration/l1-passives/SUMMARY.md && sed -n 49,52p docs/migration/l1-passives/SUMMARY.md
+```
+
+</details>
+
+*[Rewrap the long SUMMARY.md line (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-passives/SUMMARY.md'
+s=open(p).read()
+a="`klayout_lvs_result`, `flow_summary`). **[V]** all rows, read from those files on 2026-12-01; the eleven resistor and PNP cells again on 2026-12-09 after the owner review (`STEP1_REPORT.md` section 6)."
+b="`klayout_lvs_result`, `flow_summary`). **[V]** all rows, read from those files on 2026-12-01; the eleven resistor and\nPNP cells again on 2026-12-09 after the owner review (`STEP1_REPORT.md` section 6)."
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+```
+
+</details>
+
+Where things stand while the regeneration finishes (about 15 more minutes):
+
+**Your PNP question:** overlapping guard rings are not legal under the PDK's KLayout rule deck, though Magic and netgen accept them. Moving the BJTs closer with separate rings is legal and is now the default:
+- **Shared rings** (23.76 × 23.76 µm): KLayout rejects them whichever way the BJT marker layer (DRC_BJT) is drawn.
+  - One marker over the whole array: KLayout LVS shorts ea, e2 and vss.
+  - One marker per device, cut on the shared ring: DRC rule BJT.2 fires ×9 and DF.3c_LV ×28.
+  - I kept this as an opt-in `--share` flag in case you want to raise it with the PDK maintainers.
+- **Closer separate rings** (25.28 × 25.28 µm, was 26.04): the collector rings sit 0.34 µm apart, the minimum spacing rule allows, with the p+ implant filled across the gaps. This passes Magic DRC, netgen, KLayout DRC and KLayout LVS.
+
+**Resistor arrays** (`deg_r6`, `deg_r4`, `deg_r6_ab`, `deg_r4_ab`, `deg_r3`, `deg_r2`, `bg_res`, `rvcm`, `rser_pair`, `rtie_pair`):
+- One dummy per end.
+- Two vias at every track and pin connection. My first version of the via pairs caused 14 Metal1/Metal2 spacing errors in `deg_r6`; trimming the via pads to the track width fixed that.
+- `deg_r6_ab` and `deg_r4_ab` now have all a and b pins on the top edge, with no long Metal2 lines. I kept the cell names so the pad sessions' build scripts don't need a rename.
+
+`deg_r6` and `deg_r4_ab` already pass every check with the fixed via pairs. When the run ends I'll fill in the before/after table, commit, push, and send the new outlines to the coordinator and the pad and slot sessions.
+
+*[Check regeneration progress (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date +%T; pgrep -af "passives\." | cut -c1-120 | head -3
+```
+
+</details>
+
+I haven't committed yet. The regeneration is still running (on `deg_r6_ab`, 4th of 11 cells), and a commit now would capture half-regenerated cells and verification files. I'll commit and push to `claude/l1-passives` as soon as the run finishes and the results are checked; the monitor will tell me when it ends.
+
+## Turn 18 — 2026-12-09 21:16
+
+**User:**
+
+<task-notification>
+<task-id>beeps233z</task-id>
+<tool-use-id>toolu_01JbU2FiyBLiZEYDvFA6i5oD</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/beeps233z.output</output-file>
+<status>completed</status>
+<summary>Background command "Regenerate and check all changed cells" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show run results and build before/after tables (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/beeps233z.output; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; python3 $S/tables.py $S/before.txt "deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3 deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm" > $S/tables.md; cat $S/tables.md
+```
+
+</details>
+
+*[Inspect negative test pass criteria and the old result (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "passed\|def \|110\|RES_MK" scripts/primitives/passives/negtest.py | head -30; git show HEAD:macros/passives/verification/deg_r4_ab/negative/negative.json 2>/dev/null | head -20
+```
+
+</details>
+
+*[Confirm netgen fails on property errors in negative test (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/passives/verification/deg_r6/negative/negative.json; grep -rl "Property errors" macros/passives/verification/deg_r6/negative/ | head -3; grep -h -m3 -B2 "Property errors\|value\|mismatch" macros/passives/verification/deg_r6/negative/*netgen* 2>/dev/null | head -12
+```
+
+</details>
+
+*[Show netgen property error detail (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -B3 -A3 "Property errors" macros/passives/verification/deg_r6/negative/chk/netgen_lvs.out | head -20; grep -n "u0_n\|vs\." macros/passives/verification/deg_r6/negative/chk/netgen_lvs.out | head -5
+```
+
+</details>
+
+*[Append section 6 with tables to STEP1_REPORT.md (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; python3 - "$S/tables.md" <<'EOF'
+import sys
+t = open(sys.argv[1]).read()
+main, pins = t.split("\n\n", 1)
+rows = main.splitlines()
+chg = {
+ "deg_r6": "D, V", "deg_r4": "D, V", "deg_r6_ab": "B, D, V", "deg_r4_ab": "B, D, V", "deg_r3": "D, V", "deg_r2": "D, V",
+ "rser_pair": "V", "rtie_pair": "V", "pnp8": "P", "bg_res": "D, V", "rvcm": "D, V",
+}
+out = rows[:2]
+for r in rows[2:]:
+    c = r.split("`")[1]
+    out.append(r.replace(f"| `{c}` | |", f"| `{c}` | {chg[c]} |", 1))
+sec = f"""
+
+## 6. Owner review (9 Dec 2026)
+
+The owner's word, 9 Dec, after looking at the GDS: `deg_r4_ab` / `deg_r6_ab` without the long Metal2 lines that take
+b0..b3 (b0..b5) to the bottom; b at the top like a, l2 decides the routing; one dummy at each end of every resistor
+array, not two; `pnp8`: share the p+ outer guard rings of adjacent PNPs if that is legal; generally more than one via
+where space allows.
+
+What changed in the generators (`scripts/primitives/passives/`):
+
+- **B** `deg_r6_ab` / `deg_r4_ab`: built without `--ab`, so every a and b pin is a Metal2 stub on the top edge (as
+  in `deg_r6` / `deg_r4`); bottom tap strip (`--strip`, P1) as before. Names kept so that the blocks' scripts need no
+  rename. `deg_r.py --ab` still exists and is not used.
+- **D** one dummy stripe per end: new default of `deg_r.py` and `bg_res.py` (`--dummies`; `rpair.py` had one
+  already). -2.8 um width per array.
+- **V** via pairs (`rstripes.via_pair`): every channel-track and pin connection of the resistor arrays has two Via1
+  side by side along the track (centres 0.26 um either side of the stripe centre) on a 0.90 x 0.30 um Metal1 and
+  Metal2 pad: 0.06 um enclosure at the ends, 0.02 um at the sides as on a 0.30 um track. A first try with
+  0.38 um tall pads gave M2.2a x10 and M1.2a x4 on `deg_r6` (0.26 um to the next track, 0.21 um notch above the
+  heads) and was corrected before this run. The capacitors and `pnp8` had via rows already.
+- **P** `pnp8`: shared collector rings are **not legal under the PDK KLayout deck** (built and checked, PRIMITIVES.md
+  section 5, "Packing"): with one DRC_BJT over the array KLayout LVS joins the nine collector terminals (extents of the
+  p+ inside DRC_BJT) and shorts `ea`, `e2`, `vss`; with one DRC_BJT per device, cut on the shared ring, BJT.2 fires
+  x9 and DF.3c_LV x28. Magic DRC and netgen accept both (opt-in `pnp_array.py --share`, 23.76 x 23.76 um). Built
+  instead: separate rings 0.34 um apart (DF.3c_LV 0.32 um), p+ implant filled across the gaps, pitch 8.30 um (was
+  8.68).
+
+Rerun: `source .designinit && bash scripts/primitives/passives/run_all.sh deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3
+deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm`. Results from `macros/passives/verification/<cell>/summary.json` and
+`.../negative/negative.json`; renders `docs/migration/l1-passives/img/<cell>.png`. "Before" is the state of
+`claude/l1-passives` at `ab852b3c`. **[V]**
+
+{chr(10).join(out)}
+
+KLayout DRC "clean": nothing beyond the die-coverage rules; "Shared flow": FLOW.md DRC 743 rules no violation, LVS
+match, sak-drc COUNT 0, sak-lvs pass. Negative test as in section 5 (`rser_pair` is placed by no block and has none).
+In the resistor negative tests netgen prints "Circuits match uniquely." followed by "Property errors were found."
+(the stripe without RES_MK changes the merged resistance), which `negtest.py` counts as a failure, as P10 asks;
+KLayout reports "Netlists don't match". **[V]**
+
+{pins}
+
+`bg_res` with one dummy per end: the dummies DR0..DR3 of g2-slot's sheet become two (one each end); l2-slot and g2-slot
+should back-annotate that. Cells the pads generate themselves with these generators (`deg_r2_ab` of l2-input-pad;
+`d2s_rsa` / `d2s_rsb` of l2-output-pad) pick up one dummy and the via pairs on their next run; `deg_r2_ab` drops `--ab`
+to have its b pins on the top edge too.
+"""
+p = "docs/migration/l1-passives/STEP1_REPORT.md"
+s = open(p).read().rstrip("\n") + sec
+open(p, "w").write(s)
+EOF
+tail -c 1500 docs/migration/l1-passives/STEP1_REPORT.md
+```
+
+</details>
+
+*[Fix docstring, review working tree before commit (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^Pattern (U = 6, S = 4, d = dummy):   d d | A B C D E F | F E D C B A | d d$/Pattern (U = 6, S = 4, d = dummy, one per end since 9 Dec):   d | A B C D E F | F E D C B A | d/' scripts/primitives/passives/deg_r.py && sed -n 4p scripts/primitives/passives/deg_r.py; git status --short | grep -v "^ M" | head -20; git status --short | wc -l; git diff --shortstat; du -sh macros/passives/verification
+```
+
+</details>
+
+*[Verify docstring edit and negative dir tracking (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "Pattern (U" scripts/primitives/passives/deg_r.py; ls macros/passives/verification/deg_r4_ab/negative/ | head; git ls-files macros/passives/verification/deg_r4_ab/negative | head -3
+```
+
+</details>
+
+*[Commit owner-review changes and push the branch (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -3 && git add -A scripts/primitives/passives macros/passives docs/migration/l1-passives .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md && git status --short | grep -v "^[AM] " | head; git commit -q -F - <<'EOF'
+l1-passives: owner review 9 Dec - b pins on top, one dummy per end, via pairs, pnp8 rings 0.34 um apart
+
+- deg_r6_ab / deg_r4_ab: built without --ab, all a and b pins on the top edge (no Metal2 lines down to the bottom),
+  tap strip; names kept
+- one dummy per end on every resistor array (deg_r.py, bg_res.py default)
+- rstripes: two Via1 per channel-track and pin connection on a 0.90 x 0.30 um pad
+- pnp8: shared collector rings fail the PDK KLayout deck (BJT.2 / DF.3c_LV, or a collector short in LVS with one
+  merged DRC_BJT); kept as opt-in --share. Default now separate rings 0.34 um apart, p+ filled, pitch 8.30 um
+- 11 cells regenerated: Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean, shared flow pass, negative
+  tests pass; STEP1_REPORT.md section 6 (sizes before / after, pins)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB
+EOF
+git log --oneline -2; for i in 1 2 3 4; do git push -u origin claude/l1-passives && break || sleep $((2**i)); done 2>&1 | tail -3
+```
+
+</details>
+
+Pushed as `3843234e`. Next: the run log on `sudel_buecher`, then notes to the coordinator and the pad and slot sessions.
+
+*[Find the coordinator session id in the transcript (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -o 'coordinator[^"]\{0,80\}session_[0-9A-Za-z]\{20,\}\|session_[0-9A-Za-z]\{20,\}[^"]\{0,60\}coordinator' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl | sort | uniq -c | sort -rn | head -5; grep -o '"session_id": *"session_[0-9A-Za-z]*"' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl | sort | uniq -c | head
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__get_session (4 lines of output).  
+Called mcp__claude-code-remote__get_session (4 lines of output).]*
+
+*[Append RUNLOG entry and push notes branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -2; cat >> sudelbuecher/logs/migration/l1-passives/RUNLOG.md <<'EOF'
+
+**~19:00-20:40 UTC, owner review (direct from the owner, 9 Dec).** Requests: `deg_r4_ab` / `deg_r6_ab` without the long
+Metal2 lines taking b to the bottom (b at the top like a, l2 routes); one dummy per end on every resistor array; `pnp8`:
+share the p+ outer guard rings if legal; more than one via where space allows. Mid-turn question from the owner: "move
+the BJTs on top of each other? maybe overlapping guard rings? does this hurt DRC?"
+- `pnp8` shared rings (pitch 7.54, 23.76 um square): Magic DRC 0, netgen match, KLayout LVS shorts `ea|e2|vss` with one
+  merged DRC_BJT (collector terminal = extents of p+ in DRC_BJT). DRC_BJT per device cut on the shared segment (0.02 um
+  gap) with contacts drawn once: KLayout LVS match, but KLayout DRC BJT.2 x9 (DRC_BJT must cover all PCOM in psub it
+  touches, `drc_bjt.rb:41`) and DF.3c_LV x28 (0.32 COMP space inside DRC_BJT, broken at the cut). Verdict: not legal
+  under the KLayout deck; kept as opt-in `--share`.
+- Instead: separate rings 0.34 um apart (DF.3c_LV 0.32; PDK DRC_BJT 0.16 beyond COMP -> markers 0.02 apart, BJT.3 0.18),
+  p+ filled across the gaps (PP.2), pitch 8.30 (was 8.68): all checks pass, 26.04 -> 25.28 um square.
+- Via pairs in `rstripes`: first version with 0.38 um tall pads gave M2.2a x10 / M1.2a x4 on `deg_r6` (0.26 to the
+  next track, 0.21 notch over the heads); pads cut to the 0.30 um track width, clean.
+- Eleven cells regenerated (`deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3 deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm`):
+  Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean beyond die rules, shared flow pass, negative tests pass
+  (resistors: netgen "match uniquely" + "Property errors were found" = fail, KLayout "Netlists don't match").
+  Areas -3 to -13 % (rser_pair / rtie_pair unchanged size, via pairs only). Pushed `3843234e` on `claude/l1-passives`
+  (after merging `migration` at `7e6b9e7b`); STEP1_REPORT.md section 6 has sizes and pins.
+EOF
+git add sudelbuecher/logs/migration/l1-passives/RUNLOG.md && git commit -q -m "logs/migration/l1-passives : RUNLOG 9 Dec owner review (one dummy, via pairs, b pins on top, pnp8 rings 0.34 um; shared rings not legal under the KLayout deck)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 6 to completed.]*
+
+*[Confirm clean tree and pushed head (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git log origin/claude/l1-passives --oneline -1
+```
+
+</details>
+
+All your 9 Dec requests are built and pushed to `claude/l1-passives` (`3843234e`). The 11 regenerated cells pass every check, including the negative tests.
+
+**Your BJT question: overlapping guard rings break the PDK's KLayout rules, so I packed the PNPs closer with separate rings instead.**
+- **Shared rings:** I built them (23.76 µm square). Magic DRC and netgen accept them, but the KLayout deck fails them whichever way the BJT marker is drawn:
+  - one marker over the whole array: KLayout LVS merges all nine collectors and shorts `ea`, `e2` and `vss`;
+  - one marker per device: DRC rule BJT.2 fires 9 times and DF.3c_LV 28 times.
+
+  This is left as an opt-in `--share` option, in case you want to ask the PDK maintainers about it.
+- **What `pnp8` uses now:** separate rings 0.34 µm apart, the minimum the rules allow, with the p+ implant filled across the gaps. The pitch drops from 8.68 to 8.30 µm and the cell from 26.04 to 25.28 µm square. All checks pass.
+
+**Resistor arrays:**
+- **`deg_r4_ab` / `deg_r6_ab`:** the long Metal2 lines to the bottom are gone. All a and b pins are on the top edge and the routing is left to l2. I kept the names so the pad sessions' build scripts still work.
+- **Dummies:** one per end on every array, 2.8 µm narrower each.
+- **Vias:** two per track and pin connection. My first version had pads too tall and caused 14 spacing errors on `deg_r6`; I cut the pads to the track width before the final run.
+
+| Cell | Before (µm) | After (µm) | Area |
+| --- | --- | --- | --- |
+| `deg_r6` | 43.40 × 45.29 | 40.60 × 45.29 | −6 % |
+| `deg_r4` | 32.20 × 44.09 | 29.40 × 44.09 | −9 % |
+| `deg_r6_ab` | 42.20 × 45.29 | 38.00 × 43.65 | −13 % |
+| `deg_r4_ab` | 29.60 × 43.10 | 26.80 × 42.45 | −11 % |
+| `deg_r3` / `deg_r2` | 26.60 / 21.00 wide | 23.80 / 18.20 wide | −11 / −13 % |
+| `pnp8` | 26.04 square | 25.28 square | −6 % |
+| `bg_res` / `rvcm` | 109.40 / 47.60 wide | 106.60 / 44.80 wide | −3 / −6 % |
+| `rser_pair` / `rtie_pair` | unchanged | unchanged | via pairs only |
+
+The new outlines and pins are in `docs/migration/l1-passives/STEP1_REPORT.md` section 6, and the run log is on `sudel_buecher`. I sent the new pins to the coordinator and the input-pad, output-pad and slot sessions.
+
+Things others need to act on:
+- **`bg_res` schematic:** its dummies go from four to two. The slot schematic (g2-slot / l2-slot) needs to be updated to match.
+- **`deg_r2_ab`:** l2-input-pad builds this cell with my generator. It should drop `--ab` so its b pins also move to the top.
+- **`pnp8` pins:** its `ea` pin still reaches the bottom edge on a 22.3 µm Metal2 line. You didn't ask about it, so I left it; under the same "let l2 route" idea it would become a label on the centre emitter. Tell me if you want that.
+
+## Turn 19 — 2026-12-12 00:53
+
+**User:**
+
+yes, make the pnp8 ea pin a label on the emitter
+and then release your primitives for your higher-ups (l2 and coordinator) in the migration posse.
+
+**Assistant:**
+
+*[Called MarkChapter (1 lines of output).]*
+
+*[Check repo state, new migration commits, tools (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git branch --show-current; git log --oneline -2; git fetch -q origin migration claude/l1-passives && git log --oneline HEAD..origin/migration | head -30; git log --oneline HEAD..origin/claude/l1-passives | head; which magic netgen klayout | head -3; ls /foss/pdks/gf180mcuD >/dev/null && echo pdk-ok
+```
+
+</details>
+
+*[Find what releasing primitives means in the launch rules (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n -i "release" origin/migration -- docs/launch docs/migration/coordinator | grep -v "\.out:" | head -40
+```
+
+</details>
+
+*[Read the release acceptance pattern and passives status (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/coordinator/ACCEPTANCE.md | sed -n 1415,1445p; git show origin/migration:docs/migration/coordinator/STATUS.md | grep -n -i "passives\|l1-passives" | tail -15
+```
+
+</details>
+
+Release here means what it did for `l2s_su_bg`: you give the word, the coordinator reruns from a clean worktree, XOR-checks the GDS and merges into `migration`. First the `ea` pin.
+
+*[Read pnp_array.py (in the cloud container; 20 lines of output).  
+Read pnp_array.py (in the cloud container; 50 lines of output).]*
+
+*[Make ea a label on a centre-emitter pad, drop the pin line (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/pnp_array.py'
+s=open(p).read()
+reps=[
+('''labels, collector rings 0.34 um apart (DF.3c_LV 0.32 inside DRC_BJT), p+ implant filled across the gaps. Base = collector = vss, as in the Banba core
+(`XQ1 vss vss ea pnp_05p00x05p00`)''',
+'''labels, collector rings 0.34 um apart (DF.3c_LV 0.32 inside DRC_BJT), p+ implant filled across the gaps.
+Base = collector = vss, as in the Banba core (`XQ1 vss vss ea pnp_05p00x05p00`)'''),
+('''open between the bottom-left and bottom-centre device; ea leaves the centre emitter downwards through that opening.
+Pins: e2 on the top edge, ea on the bottom edge (Metal2), vss on the ring (Metal1 label).''',
+'''open between the bottom-left and bottom-centre device. ea is a Metal2 pad with a Via1 array on the centre emitter
+and its pin is a label there (owner, 11 Dec: no pin line; l2 routes to it, in Metal2 through the opening of the C
+or from above). Pins: e2 on the top edge (Metal2), ea on the centre emitter (Metal2), vss on the collector grid
+(Metal1 label).'''),
+('''    pad(xb + 0.4, yb - h, xb + 0.4 + 2 * h, yb + h)        # bottom-centre Q2: pad right of the ea strip
+    xq, yq = centers[(1, 1)]
+    ea_x = (xq - 2.0, xq - 0.8)                            # ea strip, inside the emitter of Q1 and of the device below
+    pad(ea_x[0], yq - h, ea_x[1], yq + h)''',
+'''    pad(xb + 0.4, yb - h, xb + 0.4 + 2 * h, yb + h)        # bottom-centre Q2: pad right of the ea channel
+    xq, yq = centers[(1, 1)]
+    ea_x = (xq - 2.0, xq - 0.8)                            # free Metal2 channel from the bottom edge up to the ea pad
+    he = 1.2                                               # ea pad 2.4 x 2.4 um on the centre emitter, 4 x 4 Via1
+    pad(xq - he, yq - he, xq + he, yq + he)'''),
+('''    c.box(Ly.METAL2, ea_x[0], oy1, ea_x[1], yq + h)
+    c.label(Ly.METAL2_LABEL, e1, (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2)''',
+'''    c.label(Ly.METAL2_LABEL, e1, xq, yq)                   # ea: label on its emitter pad, no pin line'''),
+('''e1: ("Metal2", (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2), sub''','''e1: ("Metal2", xq, yq), sub'''),
+]
+for a,b in reps:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n '"ports": \[e1' scripts/primitives/passives/pnp_array.py; sed -n '/meta = {/,/}/p' scripts/primitives/passives/pnp_array.py
+```
+
+</details>
+
+*[Regenerate and check pnp8 with the ea label (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/pnp_array.py'
+s=open(p).read()
+a='''            "roles": {f"{i},{j}": r for (i, j), r in roles.items()},'''
+b='''            "roles": {f"{i},{j}": r for (i, j), r in roles.items()},
+            "ea_channel_x_um": (r3(ea_x[0] + dx), r3(ea_x[1] + dx)),'''
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+source .designinit >/dev/null; bash scripts/primitives/passives/run_all.sh pnp8 2>&1 | grep -v "^{"; python3 -c "
+import json;m=json.load(open('macros/passives/layout/gds/pnp8.json'));print(m['size_um'], m['pins'], m['ea_channel_x_um'], m['emitter_centres_um']['1,1'])"
+```
+
+</details>
+
+**User (sent at 00:54 while the assistant was working):**
+
+tell the higher ups that data is available, but they should not act on it until I tell them to.
+
+*[Find doc spots describing the pnp8 ea line (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "ea\b.*line\|ea. line\|Pins: .e2. Metal2" docs/migration/l1-passives/PRIMITIVES.md .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md | head
+```
+
+</details>
+
+*[Read the pnp8 pin text and R10 note (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 230,242p docs/migration/l1-passives/PRIMITIVES.md; sed -n 76,82p .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md
+```
+
+</details>
+
+*[Update skill notes for via pad size and pnp8 ea label (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='.claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md'
+s=open(p).read()
+reps=[('on a 0.90 x 0.38 um Metal1 and Metal2 pad (inside the\n  1.40 um stripe pitch).',
+       'on a 0.90 x 0.30 um Metal1 and Metal2 pad (inside the\n  1.40 um stripe pitch; a 0.38 um tall pad breaks M2.2a to the next track and M1.2a above the heads).'),
+('''`pnp8`'s `ea` line (22.3 um of Metal2 down to
+  the bottom edge) still exists; under R10 it would become a label on the centre emitter pad (not asked yet).''',
+'''Applied to `pnp8` (owner, 11 Dec): the
+  `ea` line to the bottom edge is gone, `ea` is a label on a 2.4 um Metal2 pad (4 x 4 Via1) on the centre emitter.''')]
+for a,b in reps:
+    assert a in s, a[:40]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+sed -n 72,82p .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md | awk '{ if (length($0)>120) print "LONG: " $0; else print }'
+```
+
+</details>
+
+*[Rewrap long line and update section heading (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='.claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md'
+s=open(p).read()
+a='''  1.40 um stripe pitch; a 0.38 um tall pad breaks M2.2a to the next track and M1.2a above the heads). The capacitors and `pnp8` already had via rows. The `--ab` crossing via (superseded) is single.'''
+b='''  1.40 um stripe pitch; a 0.38 um tall pad breaks M2.2a to the next track and M1.2a above the heads). The
+  capacitors and `pnp8` already had via rows. The `--ab` crossing via (superseded) is single.'''
+s=s.replace(a,b)
+s=s.replace("## What the MOS reviews (R1-R14) mean for the passive cells (proposed, not yet applied)","## What the MOS reviews (R1-R14) mean for the passive cells (R2 and R10 applied 9 / 11 Dec)")
+open(p,'w').write(s)
+EOF
+grep -n "R2 and R10 applied" .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md
+```
+
+</details>
+
+*[Check pnp8 run status (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/bl6czy7gf.output; pgrep -af "passives\." | cut -c1-100 | head -2
+```
+
+</details>
+
+*[Wait for pnp8 check to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until ! pgrep -f "run_all.sh pnp8" >/dev/null; do sleep 5; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/bl6czy7gf.output
+```
+
+</details>
+
+The `pnp8` negative test is the last step still running. Meanwhile I'm writing the release section: all 16 cells with outlines, pins and check results, marked as on hold until you say otherwise.
+
+*[Wrote release.py (in the cloud container; 1 lines of output).]*
+
+*[Show pnp8 results and release table of all 16 cells (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/bl6czy7gf.output; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/release.py
+```
+
+</details>
+
+*[Regenerate all 16 cells in scratch and XOR against committed GDS (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PYTHONPATH=scripts/primitives; source .designinit >/dev/null; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/xor; rm -rf $S; mkdir -p $S; grep -E "^sel [a-z0-9_]+ && gen " scripts/primitives/passives/run_all.sh | sed -E 's/^sel ([a-z0-9_]+) && gen ([a-z0-9_]+) ([a-z0-9_]+) (.*?)( && neg .*)?$/\2|\3|\4/' | sed -E 's/ && neg [a-z0-9_]+$//' | while IFS='|' read cell mod args; do python3 -m passives.$mod --out $S --name $cell $args > /dev/null || echo "GEN FAIL $cell"; done; python3 - $S <<'EOF'
+import sys, glob, os
+import klayout.db as kdb
+S = sys.argv[1]
+for f in sorted(glob.glob("macros/passives/layout/gds/*.gds")):
+    c = os.path.basename(f)[:-4]
+    g = f"{S}/layout/gds/{c}.gds"
+    if not os.path.exists(g):
+        print(c, "not regenerated"); continue
+    a, b = kdb.Layout(), kdb.Layout(); a.read(f); b.read(g)
+    n = 0
+    lays = {(i.layer, i.datatype) for l in (a, b) for i in (l.get_info(x) for x in l.layer_indexes())}
+    for ld in lays:
+        ra = kdb.Region(a.top_cell().begin_shapes_rec(a.layer(*ld))); rb = kdb.Region(b.top_cell().begin_shapes_rec(b.layer(*ld)))
+        n += (ra ^ rb).count()
+    ta = {(t.string) for t in kdb.Texts(a.top_cell().begin_shapes_rec(a.layer(*next(iter(lays)))))}
+    print(f"{c}: XOR {n} shapes over {len(lays)} layers")
+EOF
+```
+
+</details>
+
+All 16 cells regenerate to an XOR of 0 shapes against the committed GDS. Now the docs and the release section.
+
+*[Document the pnp8 ea label and add the on-hold release section (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+H=$(git rev-parse --short=8 HEAD) && python3 - "$H" <<'EOF'
+import sys, subprocess
+p='docs/migration/l1-passives/PRIMITIVES.md'
+s=open(p).read()
+a='''Metal2: `e2` as a "C" through the eight outer emitters, open between the bottom-left and bottom-centre devices; `ea`
+leaves the centre emitter downwards through that opening (over the bottom-centre emitter, no via there).'''
+b='''Metal2: `e2` as a "C" through the eight outer emitters, open between the bottom-left and bottom-centre devices; `ea`
+leaves the centre emitter downwards through that opening (over the bottom-centre emitter, no via there).
+**Since 11 Dec (owner): no `ea` line.** `ea` is a 2.4 x 2.4 um Metal2 pad with 4 x 4 Via1 on the centre emitter, its pin
+a Metal2 label at the emitter centre, (12.64, 12.64) in the 25.28 x 25.28 um cell. l2 routes to it: in Metal2 through
+the opening of the C (free channel x 10.64 to 11.84 um, where the line ran; `ea_channel_x_um` in `pnp8.json`), or
+from above.'''
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='docs/migration/l1-passives/STEP1_REPORT.md'
+s=open(p).read()
+a='| `pnp8` | e2 (12.64, 25.08); ea (11.24, 0.2); vss (0.56, 12.64) |'
+b='| `pnp8` | e2 (12.64, 25.08); ea (12.64, 12.64), label on the centre emitter pad since 11 Dec (was (11.24, 0.2) on a pin line); vss (0.56, 12.64) |'
+assert a in s; s=s.replace(a,b)
+tbl = subprocess.run(["python3", "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/release.py"], capture_output=True, text=True).stdout
+tbl = tbl.split("\n\nNOT OK")[0].rstrip()
+s = s.rstrip("\n") + f"""
+
+## 7. Release of the passives (11 Dec 2026): data available, ON HOLD
+
+Owner, 11 Dec: "release your primitives for your higher-ups (l2 and coordinator) in the migration posse" and "tell
+the higher ups that data is available, but they should not act on it until I tell them to." **The cells below are
+available on `claude/l1-passives`; neither the coordinator nor the l2 sessions act on them (no merge, no placement,
+no rerun of their blocks) until the owner says so.**
+
+Last change before the release (owner, 11 Dec, "make the pnp8 ea pin a label on the emitter"): `pnp8` has no `ea` pin
+line; `ea` is a label on a 2.4 x 2.4 um Metal2 pad (4 x 4 Via1) on the centre emitter at (12.64, 12.64). Outline
+unchanged. All checks and the negative test pass.
+
+Released: all 16 cells of `run_all.sh`, from the commit that adds this section (parent {sys.argv[1]}). Outlines, ports and checks
+(from `macros/passives/verification/<cell>/summary.json` and `.../negative/negative.json`; pins in
+`macros/passives/layout/gds/<cell>.json`, current positions in section 6 for the eleven cells changed on 9 Dec and in
+section 5 for the rest): **[V]**
+
+{tbl}
+
+Reproduction: all 16 cells regenerated from the generators into a scratch directory, KLayout XOR against the committed
+GDS: 0 shapes for every cell. Rerun for acceptance (when the owner releases it): `source .designinit && bash
+scripts/primitives/passives/run_all.sh` from a clean worktree (about 25 minutes with the negative tests). The
+capacitors are unchanged since 8 Dec. `capm_pair` and `rser_pair` are placed by no block and have no negative test.
+
+Pending sheet changes (for g2 / l2 when released): `bg_res` dummies DR0..DR3 become two, one per end; `deg_r2_ab`
+(generated by l2-input-pad) drops `--ab`.
+"""
+open(p,'w').write(s)
+EOF
+tail -n 12 docs/migration/l1-passives/STEP1_REPORT.md
+```
+
+</details>
+
+*[Rewrap release paragraph, add release note to SUMMARY.md (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-passives/STEP1_REPORT.md'
+s=open(p).read()
+i=s.index("Released: all 16 cells of `run_all.sh`")
+j=s.index("**[V]**", i)
+para=" ".join(s[i:j].split())
+import textwrap
+s=s[:i]+"\n".join(textwrap.wrap(para+" **[V]**", 118, break_on_hyphens=False))+s[j+len("**[V]**"):]
+open(p,'w').write(s)
+p='docs/migration/l1-passives/SUMMARY.md'
+s=open(p).read()
+a="pass: `STEP1_REPORT.md` section 6."
+b="""pass: `STEP1_REPORT.md` section 6.
+
+**Release (11 Dec 2026), on hold:** `pnp8`'s `ea` is now a label on its emitter pad (no pin line). All 16 cells are
+available to l2 and the coordinator, who are told not to act on them until the owner says so (`STEP1_REPORT.md`
+section 7)."""
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+awk 'length($0)>120 {print FILENAME": "FNR": "length($0)}' docs/migration/l1-passives/STEP1_REPORT.md docs/migration/l1-passives/SUMMARY.md | grep -v "| " | head; sed -n '/^Released: all 16/,/\*\*\[V\]\*\*/p' docs/migration/l1-passives/STEP1_REPORT.md
+```
+
+</details>
+
+*[Commit pnp8 change and release notes, push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/primitives/passives macros/passives docs/migration/l1-passives .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md && git status --short | grep -v "^[AM] " | head -3; git commit -q -F - <<'EOF'
+l1-passives: pnp8 ea pin as a label on the centre emitter (owner, 11 Dec); release of the 16 passives, on hold
+
+- pnp8: no ea pin line to the bottom edge; ea is a 2.4 x 2.4 um Metal2 pad with 4 x 4 Via1 on the centre emitter,
+  label at (12.64, 12.64); outline unchanged 25.28 x 25.28; free Metal2 channel x 10.64-11.84 kept (pnp8.json)
+- pnp8: Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean, shared flow pass, negative test pass
+- all 16 cells regenerated in scratch: KLayout XOR 0 shapes against the committed GDS
+- STEP1_REPORT.md section 7: release table (outlines, ports, checks); owner: data available, nobody acts on it
+  until the owner says so
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB
+EOF
+for i in 1 2 3 4; do git push -u origin claude/l1-passives && break || sleep $((2**i)); done 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Pushed as `ecd95c71`. Sending the hold notice to the coordinator and the three l2 sessions.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append 11 Dec RUNLOG entry and push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -2; cat >> sudelbuecher/logs/migration/l1-passives/RUNLOG.md <<'EOF'
+
+## 2026-12-11
+
+**Owner: "yes, make the pnp8 ea pin a label on the emitter and then release your primitives for your higher-ups (l2
+and coordinator)"; mid-turn: "tell the higher ups that data is available, but they should not act on it until I tell
+them to."**
+- `pnp_array.py`: no `ea` line to the bottom edge; `ea` is a 2.4 x 2.4 um Metal2 pad (4 x 4 Via1) on the centre
+  emitter with its label at (12.64, 12.64); the Metal2 channel x 10.64-11.84 stays free (`ea_channel_x_um` in
+  `pnp8.json`). `run_all.sh pnp8`: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS match, shared flow pass,
+  negative test PASS (netgen "Netlists do not match.", KLayout "Netlists don't match"). Outline unchanged.
+- All 16 cells regenerated into scratch from `run_all.sh`'s own lines: KLayout XOR 0 shapes against the committed GDS.
+- STEP1_REPORT.md section 7 (release table, on hold), SUMMARY.md and the skill companion (R2, R10 applied) updated.
+  Pushed `ecd95c71`. Hold notice with the owner's words sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
+EOF
+git add sudelbuecher/logs/migration/l1-passives/RUNLOG.md && git commit -q -m "logs/migration/l1-passives : RUNLOG 11 Dec (pnp8 ea label, release of the passives on hold)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__get_session (1 lines of output).]*
+
+`pnp8`'s `ea` pin is now a label on its emitter, and all 16 passive cells are on `claude/l1-passives` (`ecd95c71`). The coordinator and the three l2 sessions were told the data is available and that they must not act on it until you tell them.
+
+**`pnp8` `ea` pin:**
+- The Metal2 line to the bottom edge is gone. `ea` is now a 2.4 × 2.4 µm Metal2 pad with 16 vias on the centre emitter, labelled at (12.64, 12.64).
+- The cell is still 25.28 × 25.28 µm.
+- I left the gap in the `e2` metal ring open, so l2 can reach `ea` in Metal2 from the bottom edge. The gap's position is recorded in `pnp8.json`.
+- Magic DRC is 0, netgen and KLayout LVS match, KLayout DRC is clean, and the negative test passes.
+
+**Release (on hold):**
+- All 16 cells pass every check. Negative tests pass on 14 of them; `capm_pair` and `rser_pair` have none because no block places them.
+- Regenerating all 16 from scratch gives GDS identical to the committed files (XOR 0 shapes). That is the coordinator's acceptance check, so their rerun should go through cleanly.
+- The coordinator got your exact words, the commit, the check results and the rerun command. l2-input-pad, l2-output-pad and l2-slot got your words plus their own cells' outlines and pins.
+- The outlines, ports and results of all 16 cells are in `docs/migration/l1-passives/STEP1_REPORT.md` section 7, marked on hold. The run log on `sudel_buecher` is updated.
+
+When you release it, two schematic changes go with it: `bg_res` drops from four dummies to two, and l2-input-pad's own `deg_r2_ab` drops `--ab` so its b pins also move to the top.
+
+## Turn 20 — 2026-12-12 01:16
+
+**User:**
+
+export the chat log to sudel_buecher
+
+**Assistant:**
+
+*[Locate chat log tools and the existing export (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -3; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; ls tools/ | head -20; ls -la sudelbuecher/chatlog/ | grep -i "l1-passives"; find / -name "export_chatlog.py" -not -path "*/proc/*" 2>/dev/null | head -3
+```
+
+</details>
+
+*[Read the export script usage and earlier export steps (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && find . -name "redact_chatlog.py" -not -path "./.git/*" | head; sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py; grep -n "export_chatlog\|redact" /home/user/sudel/sudelbuecher/logs/migration/l1-passives/RUNLOG.md | head
+```
+
+</details>
+
+*[Read export history, redaction script and current log header (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 105,130p sudelbuecher/logs/migration/l1-passives/RUNLOG.md; head -30 sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py; head -20 sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md; grep -c "^## Turn\|^### " sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md; grep -n "^## \|^### Turn" sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md | tail -3
+```
+
+</details>
+
+*[Trial export of the full transcript to scratch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl; ls -la $J; python3 -I /home/user/sudel/sudelbuecher/chatlog/export_chatlog.py $J $S/chat_full.md "Migration session l1-passives: matched passive primitives (resistors, MOS capacitors, PNP array)" session_01XU3KH7CNTL6zGpgZqFcbwB "model" 2>&1 | tail -3; grep -n "^## Turn" $S/chat_full.md | head -40; wc -c $S/chat_full.md
 ```
 
 </details>

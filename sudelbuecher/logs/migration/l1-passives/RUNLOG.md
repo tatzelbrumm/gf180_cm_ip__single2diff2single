@@ -189,3 +189,11 @@ them to."**
 - All 16 cells regenerated into scratch from `run_all.sh`'s own lines: KLayout XOR 0 shapes against the committed GDS.
 - STEP1_REPORT.md section 7 (release table, on hold), SUMMARY.md and the skill companion (R2, R10 applied) updated.
   Pushed `ecd95c71`. Hold notice with the owner's words sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
+
+## 2026-12-12
+
+**Owner: "export the chat log to sudel_buecher".** `export_chatlog.py` on the whole transcript (it follows the chain
+across the compaction; 20 turns, 1 to 12 December, the compaction summary not exported), then
+`tools/redact_chatlog.py --keep-address` (header names no model, model identifiers -> `[model]`: 4 identifiers and
+41 names; no identifier left, only regex patterns of earlier redaction commands). Written over
+`sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md`; README entry extended to 12 December.
