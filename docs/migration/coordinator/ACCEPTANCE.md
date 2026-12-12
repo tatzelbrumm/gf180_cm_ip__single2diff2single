@@ -1619,3 +1619,15 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Merged with `--no-ff` onto migration a73e21f5: nmos 67c060f4, pmos da85b71b, passives d0dc8e23.
 - Not included: the other commits of claude/l1-logic-macros. The l2 layout sessions still use their own copies
   of these cells; claude/l2-slot is told.
+
+## bias_dist_pd and pad_ref_rb sheets from claude/l2-slot ff9ae96d (owner's request, 12 Dec; merged by file)
+
+- Owner (12 Dec): "merge claude/l2-slot's bias_dist_pd and pad_ref_rb sheets into migration".
+- ff9ae96d is the only l2-slot commit that touches these sheets and their source netlists. Taken with
+  `git checkout ff9ae96d -- <5 files>`, sheet and source netlist together, so that they agree on migration:
+  `bias_dist_pd.sch`, `bias_dist_pd.spice`, `vcm_rb.sch`, `vref_s2d_rb.sch`, `pad_ref_rb.spice`.
+- Changes: XDPOL removed; XMDM W 3 -> 2 um; XF nf 4 -> 1 (W 40 um, L 2 um unchanged).
+- Rerun on migration: `scripts/g2slot/check_sheets.py`, 13 sheets, TOTAL MISMATCHES 0. `sch_lint`: bias_dist_pd and
+  vref_s2d_rb clean; vcm_rb reports label `gh` on the node `rvcm_18` (two names, one node), as before on migration.
+- Commit 5158271c. Layouts not taken: migration's bias_dist_pd / pad_ref_rb layouts (3 Dec) still carry the old
+  dummies, so their LVS against these netlists is expected to report them (not run).
