@@ -360,10 +360,12 @@ def bridge_boxes():
     return [p.bbox().to_dtype(ly.dbu) for p in db.Region(top.shapes(ly.layer(34, 0))).merged().each()]
 
 
-def join(gds, top_name):
+def join(gds, top_name, exclude=None):
     """block post step: (1) close the gaps between ring bars of abutted cells (NMOS: p+ substrate taps outside the
     n-well; PMOS: n+ well taps inside it) with tap COMP, its implant and Metal1; (2) merge the n-wells of the PMOS
-    cells (gaps below 1.8 um, NW.2b_MV 1.7 between separate wells); (3) one Dualgate over the whole block."""
+    cells (gaps below 1.8 um, NW.2b_MV 1.7 between separate wells); (3) one Dualgate over the whole block.
+    exclude: {"tap": [(x1, y1, x2, y2) um], "nwell": [...], "dualgate": [...]}: no fill / no Dualgate there (pnp8:
+    its units keep their own n-wells, and it is a 3.3 V structure outside Dualgate)."""
     import klayout.db as db
     ly = db.Layout()
     ly.read(gds)
@@ -378,6 +380,8 @@ def join(gds, top_name):
         tap = (tap - reg["nw"]) if kind == "n" else (tap & reg["nw"])
         tap.merge()
         fill = (tap.sized(um(d)).sized(-um(d)) - tap).merged()
+        for b in (exclude or {}).get("tap", []):
+            fill -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
         if fill.is_empty():
             continue
         top.shapes(L["comp"]).insert(fill)
@@ -386,10 +390,14 @@ def join(gds, top_name):
         added[kind] = fill.count()
     nw = reg["nw"]
     nwf = (nw.sized(um(JOIN_NW)).sized(-um(JOIN_NW)) - nw).merged()
+    for b in (exclude or {}).get("nwell", []):
+        nwf -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
     top.shapes(L["nw"]).insert(nwf)
     added["nwell"] = nwf.count()
-    pr = reg["pr"].bbox()
-    top.shapes(L["dg"]).insert(pr)
+    dgr = db.Region(reg["pr"].bbox())
+    for b in (exclude or {}).get("dualgate", []):        # e.g. pnp8: a 3.3 V structure without Dualgate
+        dgr -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
+    top.shapes(L["dg"]).insert(dgr)
     ly.write(gds)
     return added
 

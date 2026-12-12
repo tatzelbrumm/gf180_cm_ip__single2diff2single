@@ -10,8 +10,8 @@ geometric constraints except compactness. ... Try not to get above metal2, metal
 substantially larger otherwise. backannotate in due time." On the 8 Dec blocks: "The current layouts are not stretto
 at all. Hardly modified primitives wired together with much space in between."
 
-This is `oa_core_pd` only. `bg_core_pd` waits for the coordinator's go; `pad_ref_rb`, `bias_dist_pd` and `slot_16` are
-not part of this step.
+This is `oa_core_pd` only. `bg_core_pd` followed on the owner's go (`STRETTO_BG.md`); `pad_ref_rb`, `bias_dist_pd` and
+`slot_16` are not part of this step.
 
 Rework (owner, 12 Dec, after seeing 8a72c26b): "rework oa_core_pd further first, close the empty space". Then, after
 a491129f, owner directly: "BREAK UP THE MIDDLE CELLS. THE SMALL TRANSISTORS DON'T BELONG INTO THE GUARD RING." and

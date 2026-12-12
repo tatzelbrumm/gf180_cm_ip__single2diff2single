@@ -39,11 +39,13 @@ BLOCKS = {}
 
 
 def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None, gen=None,
-          port_layer=2, access_m3=True):
+          port_layer=2, access_m3=True, drop=()):
     """place may be a function returning (place list, W, H) (blocks built from generated cells, stretto_oa.py); gen:
-    a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs"""
+    a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs; drop:
+    instances of the block's own sheet that the layout does not draw (left out of both references, listed in
+    BACKANNOTATION.md)"""
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
-                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3,
+                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -96,36 +98,39 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
     detail=(80.0, 0.0, 150.0, round(_YD + 26.20 + 2.8, 2)))
 
 
-# bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the
-# bottom edge, the others facing up). Second row: pnp8, bg_npair_slot (l2s_su_bg above it), pmos_bg_mirror,
-# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG. Stretto (owner 8 Dec 18:20, "compact"): l2s_su_bg (34.42 x 6.92,
-# the owner's relaid cell) sits in the second row above bg_npair_slot (pnp8, 26.04, sets the row height), so the third
-# row goes; the mirror, cascodes and singles move right by 6.14. 2.1 um between cells; 3.5 um below (ports on the
-# bottom edge), 2.1 um on top (S1's en_b pin).
-_ya = 2.1                        # stretto: 2.1 below (was 3.5; the ports' stubs)
-_yb = _ya + 16.59 + _G          # task R: bg_res 109.40 x 16.59 (bottom tap strip), pnp8 26.04 (no outer ring),
-_xp = 1.4                        # bg_npair_slot 28.28 (1 um end dummies); stretto: 1.4 um side margins
-_xn = _xp + 26.04 + _G
-_ys1 = round(_yb + 17.32 + _G, 2)   # S1 above bg_npair_slot
-_xm = _xn + 34.42 + _G               # clear of S1 (it overlaps the mirror's y range)
-_xk = _xm + 24.96 + _G
-_xs = _xk + 6.94 + _G
-block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd",
-      round(1.4 + 109.4 + 1.4, 2), round(max(_yb + 26.04, _ys1 + 6.92) + _G, 2), [
-    ("R", "bg_res", 1.4, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
-    ("Q", "pnp8", _xp, _yb, None, dict(ea="ea", e2="e2", vss="vss")),
-    ("N", "bg_npair_slot", _xn, _yb, None, dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss")),
-    ("S1", "l2s_su_bg", _xn, _ys1, None, dict(en_b="en_b", ms1m="ms1m", ks="ks", vdd="vdd")),
-    ("M", "pmos_bg_mirror", _xm, _yb, None, dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd")),
-    ("K", "pmos_bg_cascodes", _xk, _yb, None, dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="vdd")),
-    ("MS2", "l2s_n_w10l1", _xs, _yb, None, dict(d="ks", g="g", s="vss", vss="vss")),
-    ("SKS", "l2s_n_w1l1", _xs, _yb + 12.68, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
-    ("MS3", "l2s_n_w0p5l2", _xs, _yb + 12.68 + 3.68, None, dict(d="vpg", g="ks", s="vss", vss="vss")),
-    ("SPG", "l2s_p_w1l1", _xs, _yb + 12.68 + 3.68 + 3.18, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
-], {
-    "vss": ("bottom", 2, 50), "vpc": ("bottom", 10, 50), "vpg": ("bottom", 50, 70), "en_b": ("bottom", 60, 112),
-    "en": ("bottom", 90, 112), "vdd": ("bottom", 70, 112),
-}, detail=(70.0, 20.0, 116.2, 59.7))
+# bg_core_pd, stretto (owner 12 Dec, via the coordinator: "Go with bg_core_pd", in the style settled for oa_core_pd):
+# built by stretto_bg.py from the revised l1 cells (floorplan in its place()). Bottom row: bg_res (l1-passives
+# ecd95c71, 106.60 wide: it sets the block's width). Second row: pnp8 (outside the block's Dualgate, rings of its own),
+# bg_npair_slot (closed ring), MS2 / MS3 / SKS on three ringless lines, pmos_bg_mirror | pmos_bg_cascodes | SPG
+# (ringless, in the cascodes' n-well): one n-well, the mirror's and the cascodes' rings joined; l2s_su_bg on the pair's
+# north ring side, its east end on the mirror's n-well (bridged). bg_res's Metal2 bus (y 12.4, x 5.3 to 104.2) leaves
+# Metal2 crossings only at its two ends: eb / vpg (its bottom edge) go east over the resistor bodies and up the free
+# east column (x 98.3 to 106.6 in the second row). Ports on the TOP edge (the second row's side), on Metal2; the old
+# block had them on the bottom edge, so in the slot XBG goes from MX to R0 to keep them facing the output corridor
+# (slot-level work, not done here). The sheet's four dummy resistors XDR0..3: bg_res draws two (one per end), XDR2 /
+# XDR3 are left out of the references (BACKANNOTATION.md section 7). Phase-3 block (112.2 x 49.2): git history.
+import stretto_bg as SB  # noqa: E402
+
+
+def _bg_place():
+    pl, (W, H) = SB.place()
+    nets = {"R": dict(ea="ea", vssr="vss", eb="eb", e2="e2", vpc="vpc", vpg="vpg", sub="vss"),
+            "Q": dict(e2="e2", ea="ea", vss="vss"),
+            "N": dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss"),
+            "N3": None, "G": None,
+            "M": dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd"),
+            "K": dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="_vdd_k"),     # ring joined to M's
+            "SU": dict(en_b="en_b", ms1m="_ms1m", ks="ks", vdd="_vdd_su")}                   # bridged to M's ring
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in SB.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd", None, None, _bg_place,
+      {n: ("top", 66.0, 106.0) for n in ("vdd", "vss", "vpg", "vpc", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SB.join, gen=SB.generate, port_layer=1,
+      access_m3=False, drop=("XDR2", "XDR3"), detail=(40.0, 0.0, 106.6, 41.87))
 
 
 # bias_tree_rb (pad_ref_rb sub-sheet): PMOS mirror on the left; right column: nmirror_tree_rb, BNC above it, then
@@ -468,7 +473,8 @@ def write_refs(sheets, blk, d):
     names = needed(subs, name)
     leaves = leaf_cells(subs, names)
     hdr = (f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
-           + (f"\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else ""))
+           + (f"\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else "")
+           + (f"\n* not drawn, left out (BACKANNOTATION.md): {' '.join(blk['drop'])}" if blk.get("drop") else ""))
     os.makedirs(d, exist_ok=True)
     out = {}
     for kind, pre in (("cdl", "M"), ("spice", "X")):
@@ -478,6 +484,8 @@ def write_refs(sheets, blk, d):
             for n in names:
                 fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n))}\n")
                 for iname, ins in subs[n]["insts"].items():
+                    if n == name and iname in blk.get("drop", ()):
+                        continue
                     c = card(blk, subs, iname, ins, pre)
                     if c:
                         fh.write(c + "\n")

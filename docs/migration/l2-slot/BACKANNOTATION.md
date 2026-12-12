@@ -99,3 +99,19 @@ areas from the extraction).
 | XM10, XM11 | nf 18 / nf 9 | 18 / 9 islands (l1's `oa_npair_slot`, unchanged) | nf -> m (l1-nmos-arrays BACKANNOTATION, "Rework") |
 | XP2C, XP0C, XMC10, XMS2, XSVPG, XSKS, XMS3 | nf 1 | one island each on a gate line of their own gate net, no guard ring (owner 12 Dec: the small transistors do not belong into a guard ring) | none |
 | XDN, XDT, XDMPL, XDP0 | dummies | as the l1 cells draw them (6 x 1 um on `vnc`, 2 x 1 um on `vbr`, the mirror's) | none |
+
+## 7. `bg_core_pd` stretto (owner 12 Dec, via the coordinator): layout-forced changes, for the sheets later
+
+Not yet in the schematics (coordinator: do not edit them now). W, L and the nets are as in
+`macros/bg_core_pd/netlist/source/bg_core_pd.spice`. Two dummy resistors are not drawn; no active device is added or
+removed. Note: `docs/migration/l2-slot/STRETTO_BG.md`.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XDR2, XDR3 | dummy resistors (vss vss vss), `bg_core_pd.spice:118-119` | not drawn: l1-passives' `bg_res` (ecd95c71) has one dummy stripe per end, 75 stripes = 73 + 2. Left out of both LVS references (`p3block` `drop`); XDR0 / XDR1 match the two drawn ones | remove XDR2, XDR3 |
+| XNA, XNB | W 10 u, L 10 u, nf 2 each | two separate 5 um islands each (l1's `bg_npair_slot_line()`, unchanged) | nf 2 -> m 2 (l1-nmos-arrays' rework rule) |
+| XMS2, XMS3, XSKS | nf 1 | one island each on a gate line of its own gate net (`bgs_n3`), no guard ring | none |
+| XSPG | nf 1 | one island on its own gate line in the cascodes' n-well (`bgs_spg`), no guard ring | none |
+| XPA, XPB, XPAC, XPBC, XDPL, XDPR | as on the sheet | l1-pmos-arrays' `pmos_bg_mirror` / `pmos_bg_cascodes` (2fb8efe9), unchanged | none from this block (see l1-pmos-arrays' notes) |
+| XDNP | W 2 u, nf 2 (section 5) | two 1 um end dummies of the pair | none |
+| XMS1A, XMS1B, XQ1, XQ2, resistor chains | as on the sheet | `l2s_su_bg`, `pnp8`, `bg_res`, unchanged | none |
