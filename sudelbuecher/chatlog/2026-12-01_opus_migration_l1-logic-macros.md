@@ -8,7 +8,7 @@ Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:11; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-12 07:00; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -5947,7 +5947,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 *[Called ReadNotifications (16 lines of output).]*
 
-*[Re-export with model redaction only (in the cloud container).]*
+*[Re-export with model redaction only (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -5964,6 +5964,3076 @@ s = re.sub(r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) \d+(\.\d+)?\b", "[model]", s)
 open(p, "w").write(s)
 EOF
 grep -c "\[model\]" $F; grep -n -i -E "claude-(opus|sonnet|haiku|fable)-[0-9]|\b(Opus|Sonnet|Haiku|Fable) [0-9]" $F | grep -v "re.sub\|grep -n" | head -3; grep -c "\[e-mail redacted\]\|\[redacted\]" $F; grep -c -o "cm\.hardware" $F; sed -n 9,10p $F; grep -m1 "Exported through" $F
+```
+
+</details>
+
+*[Update README and RUNLOG, commit, push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && sed -i 's/exported through 4 Dec 16:10 Berlin (22 turns; model not named, the owner.s e-mail address and model identifiers redacted)/exported through 4 Dec 16:11 Berlin (23 turns; model not named, model identifiers redacted)/' chatlog/README.md && grep -c "16:11 Berlin (23 turns" chatlog/README.md && cat >> logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- 4 Dec 15:10 UTC, owner's correction via the coordinator: leave the owner's e-mail address in, redact model
+  identifiers only. Re-exported (23 turns, through 16:11 Berlin) with the model redaction alone (41 identifiers); the
+  full address never appears in the displayed conversation, only fragments in this session's own commands, which
+  now stay as written.
+EOF
+git add chatlog/2026-12-01_opus_migration_l1-logic-macros.md chatlog/README.md logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "chatlog, logs/migration/l1-logic-macros : re-export through 4 Dec 16:11, model identifiers redacted only (owner's correction)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && C=$(git rev-parse --short HEAD) && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge --no-edit -q origin/sudel_buecher 2>&1 | tail -1; if git push origin HEAD:sudel_buecher 2>&1 | grep -q "\->"; then echo "pushed try $i, content commit $C, head $(git rev-parse --short HEAD)"; break; fi; sleep $((i*3)); done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I re-exported the chat log with only model identifiers redacted, following the owner's correction. It is pushed to `sudel_buecher` (my commit `4ed69e9`, branch head now `3245a27`), and the coordinator has the commit.
+
+- **Chat log**: covers 23 turns through 4 Dec 16:11 Berlin time. All 41 model identifiers are replaced by `[model]`, and the header names no model.
+- **E-mail**: nothing is redacted for it any more. The owner's full address never appeared in this session's visible conversation; only fragments of it appear inside my own earlier commands, and those are now left as written.
+- **README entry and running log**: updated to match.
+
+The design branch `claude/l1-logic-macros` is unchanged at `e67fee0`. I'm standing by.
+
+## Turn 24 — 2026-12-08 17:54
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Fetch migration and read task R step 1 (in the cloud container; 119 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git log --oneline -1 origin/migration && git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '1,/^## Step 2/p' | head -120
+```
+
+</details>
+
+*[Find glue changes since 4 Dec and users of glue cells (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline --since="2026-12-04" origin/migration -- macros/glue | head -20; echo ===; git log --format="%h %ad %s" --date=short origin/migration -- macros/glue | head -5; echo ===; git ls-tree -r --name-only origin/migration | grep -v "^macros/glue/" | xargs -I{} sh -c 'true' 2>/dev/null; git grep -l -E "lvlshift_up|level_shift_5v|hv_inv_1|std_inv_2|std_nand2_2|std_nor2_2|std_tie[hl]_4|xgate|analog_switch_small|gate_drive_3v3|sw_lvl_shift|ls_up_fs|en_delay|s16_ctrl" origin/migration -- ':!macros/glue' ':!docs' '*.spice' '*.sch' '*.py' '*.cdl' '*.json' | sed 's/^origin\/migration://' | head -40
+```
+
+</details>
+
+*[List netlists of slot parts and control blocks (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P='lvlshift_up|level_shift_5v|hv_inv_1|std_inv_2|std_nand2_2|std_nor2_2|std_tie[hl]_4|xgate|analog_switch_small|analog_switch_med|analog_pswitch_small|gate_drive_3v3|sw_lvl_shift|ls_up_fs|gf180mcu_as_sc_mcu7t3v3__[a-z0-9_]+'; git ls-tree -r --name-only origin/migration | grep -i -E "s16_ctrl|en_delay|s2d_slot|d2s_slot" | grep -E "\.(spice|cdl|json)$" | head -20
+```
+
+</details>
+
+*[Count subcell instances in pad, slot-part and ctrl netlists (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_slot.spice macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice macros/s16_ctrl/netlist/source/s16_ctrl.spice; do echo "== $f"; git show origin/migration:$f | grep -i -E "^\.subckt|^x" | awk '{print $1, $NF}' | grep -v "^\.subckt" | awk '{print $2}' | sort | uniq -c | sort -rn | head -14; git show origin/migration:$f | grep -i "^\.subckt" | awk '{print "  subckt:", $2}' | head -8; done 2>&1 | head -80
+```
+
+</details>
+
+*[Show en_delay, s16_ls5, s2d_en contents (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice | sed -n '/^\.subckt en_delay/,/^\.ends/p' | grep -v "^+" | cut -c1-120; echo ===; git show origin/migration:macros/s16_ctrl/netlist/source/s16_ctrl.spice | sed -n '/^\.subckt s16_ls5/,/^\.ends/p' | cut -c1-120; echo ===; git grep -n "subckt s2d_en" origin/migration -- 'macros/gf180mcu_IOPadSingle2Diff/*.spice' | head -2; f=$(git grep -l "subckt s2d_en" origin/migration -- 'macros/gf180mcu_IOPadSingle2Diff/netlist/source/*.spice' | head -1 | sed 's/^origin\/migration://'); git show origin/migration:$f | sed -n '/^\.subckt s2d_en/,/^\.ends/p' | grep -v "^+" | cut -c1-120
+```
+
+</details>
+
+*[Find block layouts using glue cells (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration | grep -E "^macros/(s16_ctrl|gf180mcu_IOPadDiff2Single|gf180mcu_IOPadSingle2Diff)/layout/.*\.gds$" | head; mkdir -p /var/tmp/claude-0/R && for f in macros/s16_ctrl/layout/s16_ctrl.gds; do git show origin/migration:$f > /var/tmp/claude-0/R/$(basename $f) 2>/dev/null; done; ls -la /var/tmp/claude-0/R
+```
+
+</details>
+
+*[List glue cell instances in s16_ctrl layout (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/R/inst.py <<'EOF'
+import sys, klayout.db as db
+from collections import defaultdict
+l = db.Layout(); l.read(sys.argv[1]); top = l.cell(sys.argv[2]) if len(sys.argv) > 2 else l.top_cell()
+print("top", top.name, "bbox um", top.dbbox())
+glue = ("xgate", "std_", "hv_inv_1", "level_shift_5v", "lvlshift_up", "gf180mcu_as_sc", "s16_ls5", "s16_mode", "analog_switch", "gate_drive")
+agg = defaultdict(list)
+def walk(c, t, depth):
+    for inst in c.each_inst():
+        cc = inst.cell; tt = t * inst.dcplx_trans
+        if any(cc.name.startswith(g) for g in glue):
+            agg[cc.name].append(cc.dbbox().transformed(tt))
+            if depth < 1 and cc.name.startswith("s16_"): walk(cc, tt, depth + 1)
+        elif depth < 1: walk(cc, tt, depth + 1)
+walk(top, db.DCplxTrans(), 0)
+for n, bs in sorted(agg.items()):
+    w = bs[0].width(); h = bs[0].height()
+    print(f"{n}: {len(bs)} x, {w:.2f} x {h:.2f} um; first at ({bs[0].left:.2f},{bs[0].bottom:.2f})")
+EOF
+python3 /var/tmp/claude-0/R/inst.py /var/tmp/claude-0/R/s16_ctrl.gds 2>&1 | head -30
+```
+
+</details>
+
+*[Measure guard structures inside glue cells (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/R/guards.py <<'EOF'
+import sys, os, klayout.db as db
+G = "/home/user/gf180_cm_ip__single2diff2single/macros/glue"
+def R(l, c, n, d=0):
+    i = l.find_layer(n, d); return db.Region(c.begin_shapes_rec(i)).merged() if i is not None else db.Region()
+for cell in sys.argv[1:]:
+    gds = f"{G}/{cell}/layout/{cell}.gds"
+    l = db.Layout(); l.read(gds); c = l.top_cell(); u = l.dbu
+    comp, nw, npl, ppl, poly, m1 = (R(l, c, 22), R(l, c, 21), R(l, c, 32), R(l, c, 31), R(l, c, 30), R(l, c, 34))
+    ntap = comp & npl & nw; ptap = (comp & ppl) - nw
+    dev = comp - ntap - ptap
+    gate = dev & poly
+    bb = c.bbox(); a = bb.area() * u * u
+    def um2(r): return r.area() * u * u
+    def ext(r): b = r.bbox(); return f"({b.left*u:.2f},{b.bottom*u:.2f})-({b.right*u:.2f},{b.top*u:.2f})" if not r.is_empty() else "-"
+    pg = gate & nw
+    def ring_like(t):
+        if t.is_empty(): return "none"
+        tb = t.bbox(); db_ = dev.bbox()
+        sides = sum([tb.left < db_.left, tb.right > db_.right, tb.bottom < db_.bottom, tb.top > db_.top])
+        return f"{t.count()} pieces, {um2(t):.2f} um2, spans {ext(t)}, surrounds devices on {sides} sides"
+    print(f"== {cell}: {bb.width()*u:.2f} x {bb.height()*u:.2f} = {a:.1f} um2; nwell {ext(nw)}; devices {ext(dev)} ({um2(dev):.1f} um2 COMP)")
+    print(f"   n-tap: {ring_like(ntap)}")
+    print(f"   p-tap: {ring_like(ptap)}")
+    print(f"   PMOS gate area {um2(pg):.2f} um2, n-tap/PMOS gate {um2(ntap)/max(um2(pg),1e-9)*100:.0f} %; device COMP / cell area {um2(dev)/a*100:.0f} %")
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && python3 /var/tmp/claude-0/R/guards.py xgate hv_inv_1 level_shift_5v std_inv_2 std_nand2_2 std_nor2_2 lvlshift_up 2>&1
+```
+
+</details>
+
+*[Find latch-up and tap distance rules in PDK deck (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/ && grep -l -i "LU\.\|latch" *.rb | head; grep -rn -h "Rule LU\|Rule DF.13\|Rule DF.14\|Rule DF.15" *.rb | cut -c1-170 | head -20
+```
+
+</details>
+
+*[Check history of en_delay, s2d_en, s16_ctrl layouts (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for p in "macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_ed*" "macros/gf180mcu_IOPadSingle2Diff/layout/*en*" "macros/s16_ctrl/layout"; do echo "== $p"; git log --format="%h %ad %s" --date=short origin/migration -- "$p" | head -4 | cut -c1-150; done; git ls-tree -r --name-only origin/migration | grep -i -E "nen_s2d|s2d_en" | grep -v -E "\.(log|txt)$" | head -5
+```
+
+</details>
+
+## Turn 25 — 2026-12-08 17:58
+
+**Assistant:**
+
+*[The context was compacted automatically at 17:58. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check branch state and glue history (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -3 && git fetch -q origin migration claude/l1-logic-macros 2>&1 | tail -2; git log --oneline -1 origin/migration; git log --oneline -1 HEAD; git merge-base --is-ancestor HEAD origin/migration && echo "HEAD in migration"; git log --format="%h %ad %an %s" --date=iso origin/migration -3 -- macros/glue | cut -c1-140; ls /var/tmp/claude-0/R/ 2>/dev/null
+```
+
+</details>
+
+*[Re-read the relevant lines of the task brief (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '1,200p' | grep -n -i -E "step 1|LU|latch|ring|tap|l1-logic|glue|stretto|contact row|PRIMITIVE_RELAYOUT|75|en_delay|s16" | head -60
+```
+
+</details>
+
+*[Read the target, step 1 and stretto rules sections (in the cloud container; 74 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '26,100p'
+```
+
+</details>
+
+*[Find where the LU rules are quoted in the repo (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n -E "LU\.[0-9]|LU\.\*|3 ?%" origin/migration -- docs '*.md' | cut -c1-260 | head -25
+```
+
+</details>
+
+*[Read LU rule quotes and the lu7 README (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/chipalooza3_as_delivered/DIGEST.md | sed -n '412p;440,447p' | cut -c1-900; echo ====; git show origin/migration:macros/slot_16/verification/lu7/README.md | head -60; git ls-tree -r --name-only origin/migration | grep -E "lu_check|lu7" | head
+```
+
+</details>
+
+Gathering the last numbers for the re-layout report (latch-up LU.7 contact ratios per glue cell), then I'll write and send it.
+
+*[Read the slot latch-up check script header (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:scripts/l2_slot/lu_check.py | head -80
+```
+
+</details>
+
+Good: there's a project latch-up script. I'll run it on each glue cell used in the slot/pads to get LU.3/LU.4 distances and LU.7 contact ratios.
+
+*[Run latch-up check on glue cells and s16_ctrl (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/R/lu && git show origin/migration:scripts/l2_slot/lu_check.py > /var/tmp/claude-0/R/lu/lu_check.py && source .designinit >/dev/null 2>&1; G=macros/glue; for c in xgate hv_inv_1 level_shift_5v std_inv_2 std_nand2_2 std_nor2_2 lvlshift_up; do echo "$G/$c/layout/$c.gds"; done > /var/tmp/claude-0/R/lu/list; python3 /var/tmp/claude-0/R/lu/lu_check.py $(cat /var/tmp/claude-0/R/lu/list) 2>&1 | tail -15; echo; python3 /var/tmp/claude-0/R/lu/lu_check.py --per-well macros/s16_ctrl/layout/gds/s16_ctrl.gds 2>/dev/null | tail -12 || ls macros/s16_ctrl/layout
+```
+
+</details>
+
+All glue cells meet LU.3/LU.4 and LU.7 by a wide margin. Now checking how s16_ctrl and s16_ls5 place them, to size the proposals.
+
+*[Inspect instance-walk script and cell usage (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/R/inst.py | head -30; echo ===; git grep -l -E "lvlshift_up|ls_up_fs" origin/migration -- 'macros/*.spice' 'macros/*.sch' | grep -v "macros/glue" | head; echo ===; git ls-tree -r --name-only origin/migration macros/s16_ls5 macros/s16_ctrl | grep -E "gds$|spice$|md$" | head
+```
+
+</details>
+
+*[List instances in s16_ls5 and s16_mode (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n -E "lvlshift_up|ls_up_fs" origin/migration -- macros/s16_ctrl/netlist/source/s16_ctrl.spice macros/s16_ctrl/schematic/xschem/s16_ls5.sch | cut -c1-200 | head; echo ===; D=/var/tmp/claude-0/R; for f in s16_ls5/layout/s16_ls5.gds s16_mode/layout/s16_mode.gds; do git show origin/migration:macros/s16_ctrl/$f > $D/$(basename $f); done; cat > $D/inst1.py <<'EOF'
+import sys, klayout.db as db
+l = db.Layout(); l.read(sys.argv[1]); top = l.top_cell()
+print("top", top.name, "bbox", top.dbbox())
+for inst in top.each_inst():
+    print(f"  {inst.cell.name:30s} {str(inst.dcplx_trans):40s} bbox {inst.dbbox()}")
+EOF
+python3 $D/inst1.py $D/s16_ls5.gds; python3 $D/inst1.py $D/s16_mode.gds
+```
+
+</details>
+
+*[Print tap, well and device extents per harness cell (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/R; cat > $D/taps.py <<'EOF'
+import sys, klayout.db as db
+def R(ly, top, l, d=0):
+    li = ly.find_layer(l, d); return db.Region(top.begin_shapes_rec(li)).merged() if li is not None else db.Region()
+for g in sys.argv[1:]:
+    ly = db.Layout(); ly.read(g); top = ly.top_cell(); u = ly.dbu
+    comp, nw, pp, npl, poly, dv = R(ly,top,22), R(ly,top,21), R(ly,top,31), R(ly,top,32), R(ly,top,30), R(ly,top,55)
+    ntap = comp & npl & nw; ptap = (comp & pp) - nw
+    dev = (comp - ntap - ptap)
+    print(f"== {top.name} bbox {top.dbbox()}  dualgate {[str(p.bbox().to_dtype(u)) for p in dv.each()]}")
+    print("  nwell:", [str(p.bbox().to_dtype(u)) for p in nw.each()])
+    print("  ntap :", [str(p.bbox().to_dtype(u)) for p in ntap.each()])
+    print("  ptap :", [str(p.bbox().to_dtype(u)) for p in ptap.each()])
+    print("  dev COMP bbox:", dev.bbox().to_dtype(u), " poly bbox", poly.bbox().to_dtype(u))
+EOF
+python3 $D/taps.py macros/glue/{xgate,hv_inv_1,level_shift_5v}/layout/*.gds 2>&1 | grep -v "^$"
+```
+
+</details>
+
+*[Look for existing layout renders (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/glue/*/layout/*.png macros/glue/*/*.png docs/migration/l1-logic-macros/ 2>/dev/null | head -30
+```
+
+</details>
+
+*[Render PNGs of the glue cells and s16_ls5 (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/R; mkdir -p $D/png; cat > $D/render.py <<'EOF'
+import sys, klayout.db as db, klayout.lay as lay
+# render: COMP, Nwell, Poly2, Nplus, Pplus, Contact, Metal1, Metal2, Dualgate
+LAYERS = [((21,0),"#40a040",3,"nwell"),((55,0),"#a0a0a0",0,"dv"),((22,0),"#d08000",1,"comp"),((32,0),"#ff4040",2,"np"),
+          ((31,0),"#4040ff",2,"pp"),((30,0),"#ff0000",1,"poly"),((33,0),"#000000",0,"cont"),((34,0),"#2060ff",1,"m1"),((36,0),"#c000c0",1,"m2")]
+gds, png = sys.argv[1], sys.argv[2]
+v = lay.LayoutView(); v.load_layout(gds, True); v.max_hier()
+v.clear_layers()
+for (l, d), col, dith, name in LAYERS:
+    p = lay.LayerPropertiesNode(); p.source = f"{l}/{d}@1"; p.fill_color = int(col[1:], 16); p.frame_color = int(col[1:], 16)
+    p.dither_pattern = {0:1,1:5,2:9,3:13}[dith]; p.transparent = False; p.name = name
+    v.insert_layer(v.end_layers(), p)
+v.set_config("background-color", "#ffffff"); v.set_config("grid-visible", "false"); v.set_config("text-visible", "true")
+v.zoom_fit()
+v.save_image(png, 900, 900)
+print(png)
+EOF
+for c in xgate hv_inv_1 level_shift_5v std_inv_2; do python3 $D/render.py macros/glue/$c/layout/$c.gds $D/png/$c.png; done; python3 $D/render.py $D/s16_ls5.gds $D/png/s16_ls5.png
+```
+
+</details>
+
+*[Read s16_ls5.png (in the cloud container; image shown to the assistant).  
+Read xgate.png (in the cloud container; image shown to the assistant).]*
+
+*[List top-level instances of s16_ctrl (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/R; python3 $D/inst1.py $D/s16_ctrl.gds | awk '{print $1, $2, $3, $4, $5, $6, $7}' | sort | uniq -c | sort -k2 | head -60
+```
+
+</details>
+
+*[Locate en_delay and s2d_en layouts and instances (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration | grep -E "(d2s_ed|en_delay|s2d_en|nen_s2d)[^/]*\.(gds|json)$"; echo ===; git grep -n -i -E "^\s*x\S*\s.*\b(en_delay|s2d_en)\b|^\.subckt (en_delay|s2d_en)" origin/migration -- 'macros/gf180mcu_IOPad*/netlist/source/*.spice' | cut -c1-220 | head
+```
+
+</details>
+
+*[Created task "Task R step 1: relayout proposal report for glue macros (due 9 Dec 10:00 UTC)".]*
+
+Measuring the pad sessions' enable cells (en_delay parts, s2d_en) and the std-cell internals, then writing the report.
+
+*[Measure en_delay/s2d_en parts and std cell internals (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/R; for f in macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_ed{c,n3,p}.gds macros/nmos_primitives/layout/gds/nen_s2d_pad.gds; do git show origin/migration:$f > $D/$(basename $f); python3 -c "
+import klayout.db as db,sys; l=db.Layout(); l.read('$D/$(basename $f)'); t=l.top_cell(); b=t.dbbox(); print(t.name, f'{b.width():.2f} x {b.height():.2f}')"; git log -1 --format="   last change %h %ad %s" --date=short origin/migration -- $f | cut -c1-150; done; echo ===; git grep -n -E "s2d_en|en_delay" origin/migration -- 'macros/gf180mcu_IOPad*/layout/*.json' 'macros/gf180mcu_IOPad*/layout/klayout/*.py' 'macros/gf180mcu_IOPad*/layout/klayout/*/*.py' | cut -c1-200 | head -8; echo ===; python3 $D/inst1.py macros/glue/std_inv_2/layout/std_inv_2.gds; python3 $D/inst1.py macros/glue/std_nand2_2/layout/std_nand2_2.gds
+```
+
+</details>
+
+*[Read s2d_en and en_delay subcircuits (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice | sed -n '/^.subckt s2d_en/,/^.ends/p'; git show origin/migration:macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice | sed -n '/^.subckt en_delay/,/^.ends/p'; git grep -l -E "s2d_en|XMen|Xe " origin/migration -- 'macros/gf180mcu_IOPadSingle2Diff/layout' | head -5; git grep -n -E "std_inv_2" origin/migration -- macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_slot.spice | cut -c1-160
+```
+
+</details>
+
+*[See what the d2s_slot std_inv_2 pair drives (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_slot.spice | grep -n -E "ls_in|en_3v3|vdd3" | cut -c1-200 | head; git ls-tree -r --name-only origin/migration macros/gf180mcu_IOPadDiff2Single | grep -E "d2s_slot.*\.gds$|split/slot" | head -5
+```
+
+</details>
+
+*[Grep PDK DRC deck for well, dualgate and tap rules (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; R=$(find $PDK_ROOT/gf180mcuD/libs.tech/klayout -path "*drc*" -name "*.drc" | head -40); grep -h -E "^\s*# Rule (NW\.2|DV\.[0-9]|DF\.1[34]|LU)" $R 2>/dev/null | sort -u | head -30; grep -l -E "Rule DF.13" $R | head -3
+```
+
+</details>
+
+*[Find deck rule descriptions for well and tap rules (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; echo $PDK_ROOT; D=$PDK_ROOT/gf180mcuD/libs.tech/klayout; ls $D; grep -rhoE "(NW\.2[ab]|DV\.[0-9]+|DF\.1[345][ab]?(_MV|_LV)?)[^\"]{0,4}\s*:[^\"]{0,160}" $D 2>/dev/null | sort -u | head -30
+```
+
+</details>
+
+*[Get the n-well spacing values (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout; grep -rhoE "NW\.2[ab]_(LV|MV)[^\n]{0,200}" $D 2>/dev/null | grep -E "µm|um" | sort -u | head; grep -rhoE "NW\.2a_(LV|MV)[^\n]{0,40}\n?[^\n]{0,120}" $D | head -4; grep -rh -A2 "NW.2a_MV : Min" $D | head -6
+```
+
+</details>
+
+*[Extract NW.2a/b values for LV and MV (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout; grep -rh -A1 -E "'NW\.2[ab]_(LV|MV) : " $D | grep -oE "(NW\.2[ab]_(LV|MV)|[0-9.]+µm)" | paste - - | sort -u
+```
+
+</details>
+
+Checking the xgate's horizontal Metal2 stripes (nets and positions) to see whether mirrored stacking can share a rail without changing the cell.
+
+*[List xgate M2 stripes and pin labels (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+for c in ("xgate","hv_inv_1","level_shift_5v"):
+    l=db.Layout(); l.read(f"macros/glue/{c}/layout/{c}.gds"); t=l.top_cell(); u=l.dbu
+    m2=db.Region(t.begin_shapes_rec(l.find_layer(36,0))).merged()
+    print("==",c, t.dbbox())
+    for p in sorted(m2.each(), key=lambda p:-p.bbox().top):
+        b=p.bbox().to_dtype(u)
+        if b.width()>2: print(f"  M2 y {b.bottom:.3f}..{b.top:.3f} x {b.left:.2f}..{b.right:.2f}")
+    for li in l.layer_indexes():
+        it=t.begin_shapes_rec(li)
+        while not it.at_end():
+            s=it.shape()
+            if s.is_text() and it.cell_index()==t.cell_index(): print("   label",s.text.string, l.get_info(li), s.text.trans.disp.to_dtype(u) if hasattr(s.text.trans.disp,'to_dtype') else s.dtext.position())
+            it.next()
+EOF
+```
+
+</details>
+
+*[Check time, lvlshift_up decision, changes since 4 Dec (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u; cd /home/user/gf180_cm_ip__single2diff2single && grep -n -A8 "^## 2b" docs/migration/l1-logic-macros/SUMMARY.md | cut -c1-300; git log --since=2026-12-04 --format="%h %ad %s" --date=short origin/migration -- macros/s16_ctrl macros/glue macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_ed* macros/nmos_primitives/layout/gds/nen_s2d_pad.gds | head
+```
+
+</details>
+
+*[Find the owner's lvlshift_up decision in SUMMARY (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i -B2 -A6 "owner's decision" docs/migration/l1-logic-macros/SUMMARY.md | cut -c1-300 | head -30
+```
+
+</details>
+
+Data is complete. Checking that no other glue cell is used outside `macros/glue`, then writing the report.
+
+*[Find which glue cells are used outside the glue library (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in xgate level_shift_5v hv_inv_1 sw_lvl_shift analog_switch_small analog_switch_med analog_pswitch_small gate_drive_3v3 std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4 ls_up_fs lvlshift_up; do n=$(git grep -l -w "$c" origin/migration -- 'macros/*.spice' | grep -v "^origin/migration:macros/glue/" | sed 's/origin\/migration://' | tr '\n' ' '); echo "$c: $n"; done
+```
+
+</details>
+
+*[Check analog_switch_small and tie cells usage (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n -w -E "analog_switch_small|std_tie[lh]_4|ls_up_fs" origin/migration -- macros/slot_16/netlist/source/slot_16.spice macros/s16_ctrl/netlist/source/s16_ctrl.spice | cut -c1-220; git grep -n -w "level_shift_5v" origin/migration -- macros/gf180mcu_IOPadDiff2Single/netlist/split/d2s_frontend.spice | cut -c1-200 | head -3; git log -1 --format="%h %ad" --date=short origin/migration -- macros/gf180mcu_IOPadDiff2Single/netlist/split/d2s_frontend.spice; D=/var/tmp/claude-0/R; git show origin/migration:macros/slot_16/layout/gds/slot_16.gds > $D/slot_16.gds 2>/dev/null || git ls-tree -r --name-only origin/migration macros/slot_16 | grep gds$ | head -3
+```
+
+</details>
+
+Writing the report now.
+
+*[Fast-forward my branch to migration (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --ff-only origin/migration 2>&1 | tail -1 && git log --oneline -1
+```
+
+</details>
+
+*[Count tap contacts and gate areas in std cells (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+def R(l,t,a): 
+    li=l.find_layer(a,0); return db.Region(t.begin_shapes_rec(li)).merged() if li is not None else db.Region()
+for c in ("std_inv_2","std_nand2_2","std_nor2_2"):
+    l=db.Layout(); l.read(f"macros/glue/{c}/layout/{c}.gds"); t=l.top_cell(); u=l.dbu
+    comp,nw,pp,npl,poly,cont=[R(l,t,x) for x in (22,21,31,32,30,33)]
+    ntap=comp&npl&nw; ptap=(comp&pp)-nw; gate=comp&poly
+    nc=db.Region(t.begin_shapes_rec(l.find_layer(33,0))).interacting(ntap).count()
+    pc=db.Region(t.begin_shapes_rec(l.find_layer(33,0))).interacting(ptap).count()
+    print(c, "n-tap contacts", nc, "p-tap contacts", pc, f"PMOS gate {(gate&nw).area()*u*u:.3f} NMOS gate {(gate-nw).area()*u*u:.3f} um2")
+EOF
+```
+
+</details>
+
+*[Get last layout change per cell (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in xgate level_shift_5v hv_inv_1 std_inv_2 std_nand2_2 std_nor2_2; do git log -1 --format="$c %h %ad %s" --date=short -- macros/glue/$c/layout | cut -c1-140; done; for f in macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds macros/s16_ctrl/s16_mode/layout/s16_mode.gds macros/s16_ctrl/layout/s16_ctrl.gds; do git log -1 --format="$(basename $f) %h %ad %s" --date=short -- $f | cut -c1-140; done
+```
+
+</details>
+
+*[Wrote RELAYOUT_PROPOSAL.md (in the cloud container; 1 lines of output).]*
+
+Fixing two numbers in the P1 placement description before committing (the std_inv_2 offset is 1.35 µm below the n-well, not 4.7; abutting pitch 19.1 µm).
+
+*[Edited RELAYOUT_PROPOSAL.md (in the cloud container; 1 lines of output).  
+Edited RELAYOUT_PROPOSAL.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push the step-1 report (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i -E "opus|sonnet|haiku|fable|claude-" docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md; git add docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md && git commit -q -F - <<'EOF'
+docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md : task R step 1 report (no cell changed)
+
+Glue cells used in the pads and the slot: xgate, level_shift_5v, hv_inv_1,
+std_inv_2, std_nand2_2, std_nor2_2. None has changed since 4 Dec; none has a
+double ring; all meet LU.3 / LU.4 and LU.7 per cell. Proposals with sizes
+before / after:
+- P1: repack s16_ls5 (l2-slot's cell), 632 -> about 370 um2, about 2100 um2
+  saved over eight;
+- P2: mirrored xgate stacking in s16_ctrl, 78 um2;
+- P3: tapless std row cells plus std_tap_2 for s16_mode, 69 to 88 um2
+  (LU.7 sets 2 taps per row);
+- P4: pads, nothing to change.
+Latch-up and spacing rules quoted.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git status -sb | head -1
+```
+
+</details>
+
+Pushed b7d405f5. Now sending the summary to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the RUNLOG entry on sudel_buecher.
+
+*[Update notes worktree and view RUNLOG tail (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status -sb | head -2 && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; tail -5 sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md | cut -c1-200
+```
+
+</details>
+
+*[Append RUNLOG entry and push to sudel_buecher (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+
+## 8 Dec 2026: task R step 1 (re-join and stretto round), report
+
+- 16:54 UTC, coordinator (owner, 8 Dec): report by 9 Dec 10:00 UTC, for each logic / glue macro used in the pads or the
+  slot: its outline, its changes since 4 Dec, compactness proposals with sizes before / after, and what the block
+  must supply. No cell change until the coordinator confirms.
+- Measured:
+  - `scripts/l2_slot/lu_check.py` on the six glue cells in use: LU.3 / LU.4 worst 4.14 um, LU.7 lowest 8.6 %, no
+    double ring.
+  - Tap contacts per `tap_2`: 3 n-tap, 2 p-tap.
+  - Instance positions in `s16_ctrl`, `s16_ls5` and `s16_mode` (migration e269f33a): `s16_ls5` is 32 % filled and
+    takes 52 % of `s16_ctrl`.
+- 17:30 UTC: `docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md`, `claude/l1-logic-macros` b7d405f5 (fast-forwarded
+  to migration e269f33a first). Proposals:
+  - P1: `s16_ls5` repack, 632 -> about 370 um2.
+  - P2: mirrored xgate stacking, 78 um2.
+  - P3: tapless std row cells plus `std_tap_2`, 69 to 88 um2.
+  - P4: pads unchanged.
+
+  Sent to the coordinator; waiting for confirmation. Changes are due 9 Dec 20:00.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros RUNLOG: task R step 1 report (8 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1; git status -sb | head -1
+```
+
+</details>
+
+*[Set task 7 to completed.  
+Called ReadNotifications (16 lines of output).]*
+
+The task R step 1 report is done and the coordinator has received it. They asked me to change nothing yet and not to take over `s16_ls5`. They will send all four l1 reports to the owner together and come back with the owner's choice among P1–P3, and with who builds `s16_ls5`.
+
+**What I delivered:**
+- The report, `docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md`, committed as b7d405f5 on `claude/l1-logic-macros`. Before committing I fast-forwarded the branch to `migration` e269f33a.
+- A summary message to the coordinator.
+- A log entry on `sudel_buecher` (4010a841).
+
+**Findings:**
+- **Cells in use:** only six glue cells appear in the pads or the slot: `xgate`, `level_shift_5v`, `hv_inv_1`, `std_inv_2`, `std_nand2_2` and `std_nor2_2`.
+- **No changes since 4 Dec:** none of them has changed. The last glue commit (2 Dec) added only simulation results. The owner's decisions of 2 and 3 Dec (`ls_up_fs` and `lvlshift_up` not used, no keepers) changed no cell.
+- **Latch-up:** none of the six has a double guard ring, so the stretto rule finds nothing to drop. All six meet the latch-up distance rules LU.3/LU.4 (worst 4.14 µm against a 15 µm limit) and the LU.7 guideline (lowest 8.6 % against 3 %).
+- **Where the space goes:** in `s16_ctrl` (9781 µm²), the eight `s16_ls5` instances take 52 % of the area, but each is only 32 % filled. About 38 % of the block is channels and empty space.
+
+**Proposals, by area saved:**
+
+| | What | Before → after | Who changes it |
+|---|---|---|---|
+| P1 | Repack `s16_ls5`, cells unchanged, gaps down to the spacing rules | 632 → about 370 µm² each (an estimate, not yet laid out); about 2100 µm² over eight, 21 % of `s16_ctrl` | l2-slot, or me if assigned |
+| P2 | Stack the ten `xgate`s mirrored in `s16_ctrl` | row pitch 5.98 → 4.90 µm; 615 → 537 µm² | l2-slot (block only) |
+| P3 | New tapless row cells plus `std_tap_2` for `s16_mode`; the 3 % guideline sets 2 taps per row | 605 → 536 µm² (about 517 if the rows are rebalanced) | me |
+| P4 | Pads: the two `std_inv_2` in `d2s_slot` already fit the 75 µm strip | no change | — |
+
+**Not proposed:** variants of the harness cells without their tap rings. Each would save only about 1 % of `s16_ctrl` and would mean departing from Tim's layouts.
+
+For each proposal, the report also says what the block must supply and quotes the rules behind it (the PDK deck rules, and the Design Manual's LU.3, LU.4 and LU.7\* as quoted in project files). Once the coordinator confirms, any cell I change gets the full checks by 9 Dec 20:00: KLayout DRC and LVS, Magic DRC, netgen, a negative test, size before and after, and a PNG.
+
+## Turn 26 — 2026-12-08 18:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the Decisions section of the task brief (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -1 origin/migration && git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '/^## Decisions/,/^## [A-Z]/p' | head -80
+```
+
+</details>
+
+*[Created task "Task R P1: repack s16_ls5 (due 9 Dec 20:00 UTC)".]*
+
+*[Fast-forward and list s16_ctrl files (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --ff-only origin/migration && git log --oneline -1 && git ls-tree -r --name-only HEAD macros/s16_ctrl | head -50; git log --format="%h %ad %s" --date=short -- macros/s16_ctrl/s16_ls5 | head -5 | cut -c1-150
+```
+
+</details>
+
+*[Merge migration and list s16_ctrl files (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration && git log --oneline -2 && git ls-tree -r --name-only HEAD macros/s16_ctrl | grep -v -E "results/|\.png$" | head -60
+```
+
+</details>
+
+*[Read s16_ls5 route spec and results (in the cloud container; 160 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/s16_ctrl/s16_ls5/layout/s16_ls5_route.json | head -120; echo; cat macros/s16_ctrl/s16_ls5/verification/layout/RESULTS.json | head -60
+```
+
+</details>
+
+The owner confirmed P1: I'm assigned to repack `s16_ls5`. Finding the generator l2-slot used for it.
+
+*[Find the s16_ls5 generator scripts (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -l -E "s16_ls5|_route\.json" -- 'scripts/*' 'macros/slot_16/*.py' 'macros/s16_ctrl/*.py' | head; ls scripts/l2_slot/ | head -50
+```
+
+</details>
+
+*[Locate s16_ls5 in l2_slot block generator (in the cloud container; 75 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -E "s16_ls5|ls5" scripts/l2_slot/*.py | head -20; sed -n '1,60p' scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read the s16_ls5 block definition (in the cloud container; 96 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '205,300p' scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read p3block.py build and check functions (in the cloud container; 221 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '300,520p' scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read p3block.py check and main (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '520,760p' scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read p3prims.py fetch logic (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -a scripts/l2_slot/ | grep -i cache; sed -n '1,80p' scripts/l2_slot/p3prims.py
+```
+
+</details>
+
+*[Set task 8 to in_progress.]*
+
+*[Read rest of fetch and check-tool source (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '80,140p' scripts/l2_slot/p3prims.py; grep -n "src_pmos_abut" -r scripts/l2_slot/*.py | head -5
+```
+
+</details>
+
+Setting up l2-slot's block flow (primitive cache, check library, sheets checkout) so the repacked `s16_ls5` goes through the same router and checks as before.
+
+*[Check relayout_prims fetch and commit availability (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '1,60p' scripts/l2_slot/relayout_prims.py | grep -v "^$" | head -45; for c in 2475ada6 fd5d2c48 b7ad4fa8; do git cat-file -t $c 2>&1 | head -1; done
+```
+
+</details>
+
+*[Read s16_ls5 netlist and std_inv_2 pins (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -12 macros/s16_ctrl/s16_ls5/netlist/lvs/s16_ls5.spice; python3 - <<'EOF'
+import klayout.db as db
+l=db.Layout(); l.read("macros/glue/std_inv_2/layout/std_inv_2.gds"); t=l.top_cell()
+li=l.find_layer(0,0); print("std_inv_2 PR boundary", db.Region(t.begin_shapes_rec(li)).bbox().to_dtype(l.dbu) if li is not None else None)
+for li in l.layer_indexes():
+    it=t.begin_shapes_rec(li)
+    while not it.at_end():
+        s=it.shape()
+        if s.is_text() and it.cell_index()==t.cell_index(): print("  label", s.text.string, l.get_info(li), s.text.x*l.dbu, s.text.y*l.dbu)
+        it.next()
+EOF
+```
+
+</details>
+
+*[Fetch l2-slot primitive cache and sheets checkout (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/p3prims.py fetch 2>&1 | tail -2; git worktree add -q --detach /var/tmp/claude-0/R/sheets fd5d2c48 2>&1 | tail -1; ls /var/tmp/claude-0/R/sheets/scripts/g2slot/xs.py && git -C /var/tmp/claude-0/R/sheets log --oneline -1
+```
+
+</details>
+
+*[Reproduce the current s16_ls5 build and XOR it (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/R/ls5 && cat > /var/tmp/claude-0/R/ls5/drive.py <<'EOF'
+"""Scratch driver: build (and optionally check) s16_ls5 with l2-slot's p3block flow into a scratch directory,
+with an optional placement override from a JSON file."""
+import json, os, sys
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot")
+import p3block as PB
+sheets, out = sys.argv[1], sys.argv[2]
+what = sys.argv[3] if len(sys.argv) > 3 else "build"
+over = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else None
+blk = PB.BLOCKS["s16_ls5"]
+if over:
+    blk["W"], blk["H"] = over["W"], over["H"]
+    blk["place"] = [tuple(p) for p in over["place"]]
+    blk["ports"] = {k: tuple(v) for k, v in over["ports"].items()}
+os.makedirs(out, exist_ok=True)
+refs = PB.write_refs(sheets, blk, os.path.join(out, "netlist"))
+gds, r = PB.build(blk, out, refs["subs"])
+print("failed:", r["failed"])
+if what == "check":
+    PB.check(blk, gds, refs, os.path.join(out, "verification"), os.path.join(out, "render"))
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; timeout 600 python3 /var/tmp/claude-0/R/ls5/drive.py /var/tmp/claude-0/R/sheets /var/tmp/claude-0/R/ls5/repro build 2>&1 | tail -5; python3 - <<'EOF'
+import klayout.db as db
+a=db.Layout(); a.read("/home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds")
+b=db.Layout(); b.read("/var/tmp/claude-0/R/ls5/repro/s16_ls5.gds")
+x=0
+for li in a.layer_indexes():
+    info=a.get_info(li); lb=b.find_layer(info)
+    ra=db.Region(a.top_cell().begin_shapes_rec(li)); rb=db.Region(b.top_cell().begin_shapes_rec(lb)) if lb is not None else db.Region()
+    d=(ra^rb).count(); x+=d
+    if d: print("diff", info, d)
+print("xor total", x)
+EOF
+```
+
+</details>
+
+The l2-slot flow reproduces today's `s16_ls5` exactly (XOR 0). Now measuring well extents to set the new placement.
+
+*[Measure well and layer extents relative to outlines (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+C="scripts/l2_slot/.cache/p3/"
+for c in ("std_inv_2","level_shift_5v","hv_inv_1"):
+    l=db.Layout(); l.read(C+c+".gds"); t=l.top_cell(); u=l.dbu
+    li=l.find_layer(0,0); b=db.Region(t.begin_shapes_rec(li)).bbox() if li is not None else db.Box()
+    o=(t.bbox() if b.empty() else b).to_dtype(u)
+    def rel(r): 
+        bb=r.bbox().to_dtype(u); return f"({bb.left-o.left:.3f},{bb.bottom-o.bottom:.3f};{bb.right-o.left:.3f},{bb.top-o.bottom:.3f})"
+    R=lambda n:db.Region(t.begin_shapes_rec(l.find_layer(n,0))).merged() if l.find_layer(n,0) is not None else db.Region()
+    print(c, "outline", o, "w h", round(o.width(),3), round(o.height(),3))
+    for n,name in ((21,"nwell"),(55,"dualgate"),(22,"comp"),(34,"m1"),(36,"m2"),(42,"m3")):
+        r=R(n)
+        if not r.is_empty(): print("   ", name, rel(r), [rel(db.Region(p)) for p in r.each()][:4] if name in("nwell","m3") else "")
+EOF
+```
+
+</details>
+
+*[Route the repacked s16_ls5 placement (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/ls5 && cat > p1.json <<'EOF'
+{"W": 18.7, "H": 19.45,
+ "place": [["XI", "std_inv_2", 0.78, 4.8, null, null],
+           ["XL", "level_shift_5v", 4.95, 2.8, null, null],
+           ["XO", "hv_inv_1", 15.14, 8.0, null, null]],
+ "ports": {"vdd3": ["bottom", 0.7, 4.2], "in": ["bottom", 0.7, 4.9], "vss": ["bottom", 0.7, 18.0],
+           "vdd5": ["bottom", 10.0, 18.0], "out_b": ["bottom", 10.0, 18.0], "out": ["bottom", 12.0, 18.0]}}
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; timeout 900 python3 /var/tmp/claude-0/R/ls5/drive.py /var/tmp/claude-0/R/sheets /var/tmp/claude-0/R/ls5/p1 build /var/tmp/claude-0/R/ls5/p1.json 2>&1 | tail -6
+```
+
+</details>
+
+Routed. Rendering it, then running the full check set.
+
+*[Render the repacked s16_ls5 (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 /var/tmp/claude-0/R/render.py /var/tmp/claude-0/R/ls5/p1/s16_ls5.gds /var/tmp/claude-0/R/png/s16_ls5_p1.png >/dev/null && echo ok
+```
+
+</details>
+
+*[Read s16_ls5_p1.png (in the cloud container; image shown to the assistant).]*
+
+*[Run DRC, LVS, negative, Magic, netgen, latch-up checks (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; time timeout 1800 python3 /var/tmp/claude-0/R/ls5/drive.py /var/tmp/claude-0/R/sheets /var/tmp/claude-0/R/ls5/p1 check /var/tmp/claude-0/R/ls5/p1.json 2>&1 | tail -12
+```
+
+</details>
+
+*[Try bottom channels of 2.1 and 1.4 um (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/ls5 && python3 - <<'EOF'
+import json
+p=json.load(open("p1.json"))
+for dy,name in ((0.7,"p2"),(1.4,"p3")):
+    q=json.loads(json.dumps(p)); q["H"]=round(p["H"]-dy,2)
+    for e in q["place"]: e[3]=round(e[3]-dy,2)
+    json.dump(q,open(name+".json","w"))
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; for v in p2 p3; do echo "== $v"; timeout 900 python3 /var/tmp/claude-0/R/ls5/drive.py /var/tmp/claude-0/R/sheets /var/tmp/claude-0/R/ls5/$v check /var/tmp/claude-0/R/ls5/$v.json 2>&1 | grep -E "attempt|KLayout DRC|failed:|Verdict" | tail -5; done
+```
+
+</details>
+
+Both pass; the 1.4 µm channel gives 18.7 × 18.05 µm. Trying 0.7 µm.
+
+*[Try bottom channels of 0.7 and 0.35 um (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/ls5 && python3 - <<'EOF'
+import json
+p=json.load(open("p1.json"))
+for dy,name in ((2.1,"p4"),(2.45,"p5")):
+    q=json.loads(json.dumps(p)); q["H"]=round(p["H"]-dy,2)
+    for e in q["place"]: e[3]=round(e[3]-dy,2)
+    json.dump(q,open(name+".json","w"))
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; for v in p4 p5; do echo "== $v"; timeout 900 python3 /var/tmp/claude-0/R/ls5/drive.py /var/tmp/claude-0/R/sheets /var/tmp/claude-0/R/ls5/$v check /var/tmp/claude-0/R/ls5/$v.json 2>&1 | grep -E "attempt|KLayout DRC|failed:|Verdict|Error|rror" | tail -5; done
+```
+
+</details>
+
+The 0.35 µm bottom margin also passes all checks: 18.7 × 17.0 µm (318 µm², −50 %). Looking at where the ports landed:
+
+*[Render p5 and print its port positions (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 /var/tmp/claude-0/R/render.py /var/tmp/claude-0/R/ls5/p5/s16_ls5.gds /var/tmp/claude-0/R/png/s16_ls5_p5.png >/dev/null; python3 -c "
+import json; r=json.load(open('/var/tmp/claude-0/R/ls5/p5/s16_ls5_route.json')); print(r['ports']); print(r['instances'])"
+```
+
+</details>
+
+*[Read s16_ls5_p5.png (in the cloud container; image shown to the assistant).]*
+
+*[List top-level labels and boundary of new s16_ls5 (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+l=db.Layout(); l.read("/var/tmp/claude-0/R/ls5/p5/s16_ls5.gds"); t=l.top_cell()
+print(t.name, t.dbbox())
+for li in l.layer_indexes():
+    for s in t.shapes(li).each():
+        if s.is_text(): print("  ", s.text.string, l.get_info(li), round(s.text.x*l.dbu,3), round(s.text.y*l.dbu,3))
+li=l.find_layer(0,0); print("boundary 0/0:", db.Region(t.shapes(li)).bbox().to_dtype(l.dbu) if li is not None else None)
+print("subcells:", sorted({c.name for c in t.each_child_cell() for c in [l.cell(c)]}))
+EOF
+```
+
+</details>
+
+*[Find shapes outside the cell boundary (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+for f in ("/var/tmp/claude-0/R/ls5/p5/s16_ls5.gds","macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds"):
+    l=db.Layout(); l.read(f); t=l.top_cell(); u=l.dbu
+    bnd=db.Region(t.shapes(l.find_layer(0,0))).bbox()
+    print(f, "boundary", bnd.to_dtype(u), "bbox", t.dbbox())
+    for li in l.layer_indexes():
+        r=db.Region(t.begin_shapes_rec(li))
+        out=r - db.Region(bnd)
+        if not out.is_empty(): print("   outside:", l.get_info(li), [str(p.bbox().to_dtype(u)) for p in out.each()][:3])
+EOF
+```
+
+</details>
+
+*[Rebuild with W 18.9 and check bbox against boundary (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/ls5 && python3 -c "
+import json; q=json.load(open('p5.json')); q['W']=18.9; q['ports']['vss'][2]=18.2; q['ports']['vdd5'][2]=18.2; q['ports']['out_b'][2]=18.2; q['ports']['out'][2]=18.2; json.dump(q,open('p6.json','w')); print(q)"
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; timeout 900 python3 /var/tmp/claude-0/R/ls5/drive.py /var/tmp/claude-0/R/sheets /var/tmp/claude-0/R/ls5/p6 check /var/tmp/claude-0/R/ls5/p6.json 2>&1 | grep -E "attempt|KLayout DRC|failed:|Verdict" | tail -5; python3 - <<'EOF'
+import klayout.db as db, json
+l=db.Layout(); l.read("/var/tmp/claude-0/R/ls5/p6/s16_ls5.gds"); t=l.top_cell()
+bnd=db.Region(t.shapes(l.find_layer(0,0))).bbox(); print("boundary", bnd.to_dtype(l.dbu), "bbox", t.dbbox())
+print(json.load(open('/var/tmp/claude-0/R/ls5/p6/s16_ls5_route.json'))['ports'])
+EOF
+```
+
+</details>
+
+18.9 × 17.0 µm (321 µm², −49 %), bbox equal to the boundary, all checks pass. Now the abutment tests: neighbouring instances side by side, mirrored both ways, and top to top.
+
+*[DRC-test abutted and mirrored instance pairs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/ls5 && cat > abut.py <<'EOF'
+import sys, klayout.db as db
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import l1_checks
+src = sys.argv[1]
+W, H = 18.9, 17.0
+cases = {   # name: list of (DCplxTrans) for instances
+ "row_r0_r0": [db.DCplxTrans(0, 0), db.DCplxTrans(W, 0)],
+ "row_r0_my": [db.DCplxTrans(0, 0), db.DCplxTrans(1, 180, True, 2 * W, 0)],     # hv faces hv
+ "row_my_r0": [db.DCplxTrans(1, 180, True, W, 0), db.DCplxTrans(W, 0)],         # std faces std
+ "top_r0_mx": [db.DCplxTrans(0, 0), db.DCplxTrans(1, 0, True, 0, 2 * H)],       # top edges touch
+}
+for name, trs in cases.items():
+    ly = db.Layout(); ly.read(src)
+    cell = ly.cell("s16_ls5"); top = ly.create_cell(name)
+    for t in trs:
+        top.insert(db.DCellInstArray(cell.cell_index(), t))
+    bb = top.dbbox()
+    out = f"/var/tmp/claude-0/R/ls5/abut/{name}.gds"
+    import os; os.makedirs(os.path.dirname(out), exist_ok=True)
+    opt = db.SaveLayoutOptions(); opt.add_cell(top.cell_index())
+    ly.write(out, opt)
+    n, per, rep = l1_checks.drc(out, name, f"/var/tmp/claude-0/R/ls5/abut/drc_{name}")
+    print(f"{name}: bbox {bb}  KLayout DRC {n} {per or ''}", flush=True)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; timeout 1500 python3 /var/tmp/claude-0/R/ls5/abut.py /var/tmp/claude-0/R/ls5/p6/s16_ls5.gds 2>&1 | tail -6
+```
+
+</details>
+
+The owner wants this pushed by 18:15 UTC. Installing the repack into l2-slot's block definition and rebuilding in place.
+
+*[Edited p3block.py (in the cloud container; 1 lines of output).]*
+
+*[Rebuild and check s16_ls5 in place with the new placement (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M && cp macros/s16_ctrl/s16_ls5/layout/render/s16_ls5.png /var/tmp/claude-0/R/png/s16_ls5_before_l2.png 2>/dev/null; source .designinit >/dev/null 2>&1; timeout 1200 python3 scripts/l2_slot/p3block.py /var/tmp/claude-0/R/sheets s16_ls5 all 2>&1 | grep -E "attempt|KLayout DRC|Verdict|rror" ; git status --short | head -20
+```
+
+</details>
+
+All checks pass in place. Recording the outcome and committing.
+
+*[XOR check and rerun abutment test from repo script (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+a=db.Layout(); a.read("macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds"); b=db.Layout(); b.read("/var/tmp/claude-0/R/ls5/p6/s16_ls5.gds")
+x=sum((db.Region(a.top_cell().begin_shapes_rec(li)) ^ db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes())
+print("xor vs scratch p6:", x)
+EOF
+sed -e 's#/var/tmp/claude-0/R/ls5/abut/#" + OUT + "/#g' /var/tmp/claude-0/R/ls5/abut.py > /dev/null; python3 - <<'EOF'
+src=open("/var/tmp/claude-0/R/ls5/abut.py").read()
+src=src.replace('import sys, klayout.db as db\n', '"""Abutment test of s16_ls5 (task R P1): two instances side by side (r0 r0, r0 MY, MY r0) and top to top (r0 MX),\neach checked with the PDK KLayout DRC deck (l1_checks.drc, the check library of scripts/l2_slot).\n\n    python3 macros/glue/scripts/s16_ls5_abut.py macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds <out_dir>\n"""\nimport os, sys, klayout.db as db\n')
+src=src.replace('sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")',
+ 'ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))\nsys.path.insert(0, os.path.join(ROOT, "scripts", "l2_slot", ".cache", "src_pmos_abut", "scripts", "primitives"))')
+src=src.replace('src = sys.argv[1]', 'src, OUT = sys.argv[1], sys.argv[2]')
+src=src.replace('f"/var/tmp/claude-0/R/ls5/abut/{name}.gds"', 'os.path.join(OUT, name + ".gds")')
+src=src.replace('    import os; os.makedirs(os.path.dirname(out), exist_ok=True)\n', '    os.makedirs(OUT, exist_ok=True)\n')
+src=src.replace('f"/var/tmp/claude-0/R/ls5/abut/drc_{name}"', 'os.path.join(OUT, "drc_" + name)')
+open("macros/glue/scripts/s16_ls5_abut.py","w").write(src)
+EOF
+grep -n "claude-0\|/var/tmp" macros/glue/scripts/s16_ls5_abut.py; source .designinit >/dev/null 2>&1; timeout 900 python3 macros/glue/scripts/s16_ls5_abut.py macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds /var/tmp/claude-0/R/ls5/abut2 2>&1 | tail -4; date -u +%H:%M
+```
+
+</details>
+
+*[Document outcome, commit and push the repack (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md <<'EOF'
+
+## 8. Outcome: P1 built (owner, 8 Dec 17:20 UTC; s16_ls5 assigned to l1-logic-macros)
+
+The owner confirmed P1 and assigned `s16_ls5` to this session. P3 is not in this round; l2-slot does P2 and
+l2-output-pad does P4.
+
+**What was built.** `s16_ls5` was rebuilt with l2-slot's block flow. Only its `block()` entry in
+`scripts/l2_slot/p3block.py` changed: the outline, the three placements and the port ranges.
+- The router, the reference netlists (sheet at fd5d2c48) and the checks are l2-slot's.
+- The flow first reproduced the old cell exactly (XOR 0).
+- Cell name and ports are unchanged: `vdd3 vdd5 vss in out out_b`, on Metal3 at the bottom edge.
+- The three glue cells inside are unchanged (`std_inv_2`, `level_shift_5v`, `hv_inv_1`, migration 2475ada6).
+
+| | before | after |
+| --- | --- | --- |
+| outline | 27.13 x 23.30 um = 632.1 um2 | **18.90 x 17.00 um = 321.3 um2 (−49 %)** |
+| eight instances | 5057 um2 | 2570 um2 (2487 um2 saved, 25 % of today's `s16_ctrl`) |
+| placements (lower left) | XI (2.1, 9.5), XL (9.1, 3.5), XO (21.85, 7.5) | XI (0.78, 2.35), XL (4.95, 0.35), XO (15.14, 5.55) |
+| port x on the bottom edge | vdd3 2.45, in 4.55, vss 21.35, out 24.15, out_b 24.85, vdd5 25.55 | vdd3 1.05, in 1.75, vss 7.35, out_b 16.45, out 17.15, vdd5 17.85 |
+
+**Grid alignment.** The width is 27 grid steps. The ports lie on the 0.7 um grid (x = 0.35 + 0.7 k), so a cell
+placed at a multiple of 0.7 keeps its ports on the router's grid.
+
+**Spacing chosen** (rule distances; section 6):
+- **XI:** its 3.3 V n-well top is 1.735 um below the vdd5 n-well of XL (NW.2b_MV 1.7 um).
+- **XO:** 0.44 um right of XL's Dualgate (DV.2). The n-wells are then 0.775 um apart (NW.2a_MV 0.74 um). XO's A pin
+  is level with XL's out.
+- **Margins:** 0.35 um. The bbox equals the boundary: no shape lies outside it.
+
+**Checks, all passed** (`python3 scripts/l2_slot/p3block.py <sheets at fd5d2c48> s16_ls5 all`; results in
+`macros/s16_ctrl/s16_ls5/verification/layout/RESULTS.json`):
+- KLayout DRC: 0.
+- KLayout LVS: match.
+- Negative test: `MXI_x1__M0` with W doubled fails, as it should.
+- Magic DRC: 0.
+- netgen: match.
+- lu_check: LU.3 / LU.4 at most 3.12 um; LU.7 at least 18.8 %.
+- PNG: `macros/s16_ctrl/s16_ls5/layout/render/s16_ls5.png`.
+
+**Abutment test** (`python3 macros/glue/scripts/s16_ls5_abut.py`, KLayout DRC with the PDK deck): two instances,
+outlines touching. KLayout DRC is 0 in all four cases:
+- side by side, r0 next to r0;
+- side by side, r0 next to MY (XO faces XO);
+- side by side, MY next to r0 (XI faces XI);
+- top edge to top edge, r0 under MX.
+
+**For l2-slot.** `s16_ctrl` still uses the old outline:
+- `_CP = 29.4` and the row heights of 23.3 in `p3block.py`;
+- `macros/s16_ctrl/layout/s16_ctrl.gds`.
+
+l2-slot re-places and re-routes the block in its stretto with the new outline (18.9 x 17.0) and the new port
+positions. This session did not touch the `s16_ctrl` entry.
+EOF
+git add scripts/l2_slot/p3block.py macros/s16_ctrl/s16_ls5 macros/glue/scripts/s16_ls5_abut.py docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md && git commit -q -F - <<'EOF'
+s16_ls5: repacked 27.13 x 23.30 -> 18.90 x 17.00 um (task R P1, owner 8 Dec 17:20)
+
+Built with l2-slot's block flow (p3block.py: only the s16_ls5 entry changed;
+the flow reproduced the old cell with XOR 0 first). Cell name, ports and the
+three glue cells inside are unchanged. The gaps are down to the rule distances:
+NW.2b_MV 1.7 um (vdd3 to vdd5 n-well), DV.2 0.44 um, 0.35 um margins; the
+ports are on the 0.7 um grid.
+
+Checks: KLayout DRC 0, KLayout LVS match, negative test fails as expected,
+Magic DRC 0, netgen match, lu_check LU.3 / LU.4 / LU.7 ok, PNG. Abutment test
+(r0 r0, r0 MY, MY r0, r0 MX top to top): KLayout DRC 0. 632.1 -> 321.3 um2
+per instance, 2487 um2 over eight. s16_ctrl is not touched: l2-slot re-places
+it.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git status -sb | head -1; date -u +%H:%M
+```
+
+</details>
+
+Pushed 2117c819. Finding l2-slot's session to send it the outline.
+
+*[Called mcp__claude-code-remote__send_message (error).  
+Called mcp__claude-code-remote__list_sessions (4 lines of output).]*
+
+The l2-slot session is `session_01XU3KH7nU4Eg7tuD35SU8t5`. Sending the commit and outline to it and to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both delivered. Adding the RUNLOG entry.
+
+*[Append RUNLOG entry and push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- 17:07 UTC, coordinator: report received; change nothing until the owner decides.
+- 17:17 UTC, coordinator, task R step 1 GO (owner, 8 Dec 17:20; migration 2ee0ed12, section "Decisions"): build P1.
+  `s16_ls5` is assigned to this session. P2 goes to l2-slot, P4 to l2-output-pad; P3 is not in this round.
+- 17:25 UTC, owner via the coordinator: "Make it faster if you can"; target 18:15 UTC.
+- 17:26 UTC: `s16_ls5` repacked, `claude/l1-logic-macros` 2117c819.
+  - Built with l2-slot's flow: `scripts/l2_slot/p3block.py`, with only the s16_ls5 entry changed; it reproduced the
+    old cell first (XOR 0).
+  - Size: 27.13 x 23.30 -> 18.90 x 17.00 um (632.1 -> 321.3 um2).
+  - Checks: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, lu_check ok, PNG.
+  - Abutment test (`macros/glue/scripts/s16_ls5_abut.py`: r0 r0, r0 MY, MY r0, r0 MX): KLayout DRC 0 in each case.
+  - The bottom channel went 3.5 -> 0.35 um. The router managed with every trial channel: 2.8, 2.1, 1.4, 0.7 and
+    0.35 um.
+  - W 18.7 -> 18.9: an outer-track Metal2 wire stuck out 0.05 um past the boundary.
+  - Commit and outline sent to the coordinator and l2-slot. l2-slot re-places `s16_ctrl`.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros RUNLOG: s16_ls5 repacked (task R P1)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1; date -u +%H:%M
+```
+
+</details>
+
+*[Set task 8 to completed.]*
+
+The repacked `s16_ls5` passes every check and was pushed at 17:26 UTC, ahead of the 18:15 target. It is commit 2117c819 on `claude/l1-logic-macros`. The coordinator and l2-slot both have the commit and the new outline.
+
+| | Before | After |
+|---|---|---|
+| Outline | 27.13 × 23.30 µm (632 µm²) | **18.90 × 17.00 µm (321 µm², −49 %)** |
+| Eight instances | 5057 µm² | 2570 µm², about 2487 µm² saved (25 % of today's `s16_ctrl`) |
+
+- **What changed:** only the positions and spacing. The cell name, its ports and the three glue cells inside it are unchanged. The gaps are now at the minimum spacing the design rules allow. The ports stay on the bottom edge and on the 0.7 µm routing grid, at new x positions.
+- **How it was built:** with l2-slot's own build-and-check flow. Before changing anything I rebuilt the old cell from that flow, and it came out identical to the committed layout. Then I changed only the `s16_ls5` entry in `scripts/l2_slot/p3block.py`.
+- **Checks:**
+  - KLayout DRC: 0 errors.
+  - KLayout LVS: match.
+  - Negative test: one device size altered, and LVS fails as it should.
+  - Magic DRC: 0 errors.
+  - netgen: match.
+  - Latch-up script: all rules and the 3 % tap guideline met.
+  - PNG render: updated.
+- **Abutment test:** I also checked two instances with touching outlines: side by side as is, side by side mirrored either way, and stacked top edge to top edge. KLayout DRC is 0 in every case, so l2-slot can place the instances at an 18.9 µm pitch with no gap.
+
+**Still open (l2-slot's job):** `s16_ctrl` still uses the old outline and pitch, both in its block definition and in `macros/s16_ctrl/layout/s16_ctrl.gds`. It has to be re-placed and re-routed around the new cell before its own checks pass again; I left that block alone.
+
+The details are in section 8 of `docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md`. The abutment test script is `macros/glue/scripts/s16_ls5_abut.py`, and the RUNLOG entry is on `sudel_buecher` (0d46eb0d).
+
+## Turn 27 — 2026-12-09 17:25
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+A peer session (l1-pmos-arrays) relays an owner request to share rules across the l1 sessions. Reading the shared skill files before deciding what applies here.
+
+*[Fetch peer branches and read the shared skill (in the cloud container; 132 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-nmos-arrays claude/l1-pmos-arrays migration 2>&1 | tail -2; git show d187346c:.claude/skills/gate-line-mos-primitives/SKILL.md 2>/dev/null | head -150; echo ====; git show d5504423 --stat 2>/dev/null | head -12
+```
+
+</details>
+
+*[Read multivia tool and count lone vias in s16_ls5 (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show d5504423:scripts/primitives/multivia.py > /var/tmp/claude-0/R/multivia.py 2>/dev/null; head -40 /var/tmp/claude-0/R/multivia.py; python3 - <<'EOF'
+import klayout.db as db
+l=db.Layout(); l.read("macros/s16_ctrl/s16_ls5/layout/s16_ls5.gds"); t=l.top_cell(); u=l.dbu
+for n,name in ((35,"Via1"),(38,"Via2")):
+    li=l.find_layer(n,0)
+    if li is None: continue
+    cuts=db.Region(t.shapes(li))          # top-level routing only
+    groups=cuts.sized(int(0.3/u)).merged()  # cuts within 0.6 um of each other form one connection
+    lone=sum(1 for g in groups.each() if cuts.interacting(db.Region(g)).count()==1)
+    print(f"{name}: top-level cuts {cuts.count()}, connections {groups.count()}, single-cut {lone}")
+EOF
+```
+
+</details>
+
+*[Wrote logic_gf180mcuD.md (in the cloud container).]*
+
+*[Commit and push the companion lessons file (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git status -sb | head -1 && git add .claude/skills/gate-line-mos-primitives/logic_gf180mcuD.md && git commit -q -F - <<'EOF'
+.claude/skills/gate-line-mos-primitives/logic_gf180mcuD.md : lessons of the logic / glue macros
+
+Companion to the shared gate-line-mos-primitives skill (SKILL.md on
+claude/l1-nmos-arrays d187346c; PMOS companion on claude/l1-pmos-arrays
+d5504423), as the owner asked on 9 Dec. Documentation only; no cell changed.
+L1-L9: proven cells unchanged; std-cell bbox vs pitch; LVS of Avalon macros;
+LU.7 limits tap sharing; mixed 3.3 V / 5 V spacing (NW.2b_MV 1.7, DV.2 0.44);
+repacking a routed block in its own flow (reproduce first, abutment test);
+the router's outer track; harness pins; R2 in routed blocks (s16_ls5: 6 of 7
+Via1 and 11 of 15 Via2 connections are single cuts).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git status -sb | head -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG entry and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+
+## 9 Dec 2026
+
+- 16:25 UTC, l1-pmos-arrays relayed the owner's request of 9 Dec: the l1 agents share one set of rules and skills.
+  The shared skill is `.claude/skills/gate-line-mos-primitives/`: SKILL.md R1-R9 from l1-nmos-arrays, PMOS companion
+  R10-R14.
+  - Added `logic_gf180mcuD.md` (lessons L1-L9), `claude/l1-logic-macros` deac4706. Documentation only.
+  - R2 (more than one via per connection) on `s16_ls5`: its routing, from l2-slot's router, has 6 of 7 Via1 and 11 of
+    15 Via2 connections on a single cut.
+  - Asked the coordinator: fix it in `s16_ls5` (option a) or in l2-slot's router (option b). No cell changed.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros RUNLOG: shared skill companion, R2 question (9 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+The l1-pmos-arrays session passed on the owner's request that the l1 sessions share a common set of layout rules. I added my part as a lessons file and changed no cell. Applying one of the new rules to `s16_ls5` needs the coordinator's answer first.
+
+- **Lessons file:** `.claude/skills/gate-line-mos-primitives/logic_gf180mcuD.md`, commit deac4706 on `claude/l1-logic-macros`. It covers cells reused unchanged from the harness and the 3.3 V standard-cell library, mixed 3.3 V / 5 V spacing, and how to repack a block built by l2-slot's router. It sits next to the shared rule set from l1-nmos-arrays and the PMOS notes from l1-pmos-arrays.
+- **More than one via per connection (R2):** the routing inside `s16_ls5` (yesterday's repack, built with l2-slot's router) does not meet it. 6 of 7 Metal1–Metal2 connections and 11 of 15 Metal2–Metal3 connections use a single via. l1-pmos-arrays' via tool can't fix this as it stands: it handles only Metal1–Metal2 vias and doesn't see the metal inside sub-cells.
+- **Question to the coordinator:** should I add the vias to `s16_ls5` myself, keeping its outline and ports and rerunning all checks? Or should l2-slot add them in its router, which would also cover `s16_mode` and `s16_ctrl`? Until they answer I won't touch `s16_ls5`, which l2-slot is already placing.
+- **Pin lines to cell edges (R10):** this rule doesn't apply inside my reused harness cells, whose pins stay as they are. It applies only to the routing the blocks add.
+
+I replied to l1-pmos-arrays and added an entry to the notes log (bbf15b95).
+
+## Turn 28 — 2026-12-09 17:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l1-pmos-arrays has seen the lessons file and won't copy it. When the coordinator merges into `migration`, the three rule files (theirs, l1-nmos-arrays' and mine) end up together in the shared skill folder.
+
+They also agree with me on two points:
+- **Vias in routed blocks:** their via tool only handles flat cells, so the routed blocks (`s16_ls5`, `s16_mode`, `s16_ctrl`) need the more-than-one-via fix in l2-slot's router.
+- **Harness cells:** they keep their pins unchanged.
+
+I'm still waiting for the coordinator to decide whether I add the vias to `s16_ls5` myself or l2-slot adds them in its router. Nothing changes in `s16_ls5` until then.
+
+## Turn 29 — 2026-12-12 02:59
+
+**User:**
+
+gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem need an xschemrc. do the higher up levels have an appropriate xschemrc you could import from there?
+
+**Assistant:**
+
+*[Called MarkChapter (1 lines of output).]*
+
+*[List xschemrc files and s16_ctrl schematic folder (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/l1-logic-macros 2>&1 | tail -2; git status -sb | head -2; git log --oneline -1 origin/migration; echo "== xschemrc files on migration:"; git ls-tree -r --name-only origin/migration | grep -E "(^|/)xschemrc$"; echo "== s16_ctrl schematic dir:"; git ls-tree --name-only origin/migration macros/s16_ctrl/schematic/xschem/
+```
+
+</details>
+
+*[Check who added the s16_ctrl xschemrc and when (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format="%h %ad %an %s" --date=iso origin/migration -3 -- macros/s16_ctrl/schematic/xschem/xschemrc | cut -c1-200; echo; git show --stat 2f44e8b7 | head -20; echo "== on my branch?"; git ls-tree --name-only HEAD macros/s16_ctrl/schematic/xschem/ | grep xschemrc || echo "not on claude/l1-logic-macros"
+```
+
+</details>
+
+*[Show the s16_ctrl xschemrc on migration (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/s16_ctrl/schematic/xschem/xschemrc
+```
+
+</details>
+
+*[Netlist s16_ctrl sheets with the migration xschemrc (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; which xschem; W=/var/tmp/claude-0/R/mig; rm -rf $W; git worktree prune; git worktree add -q --detach $W origin/migration && cd $W/macros/s16_ctrl/schematic/xschem && for s in s16_ls5 s16_mode s16_ctrl; do out=$(timeout 120 xschem -q -x -n -o /var/tmp/claude-0/R/xnet -N $s.spice $s.sch 2>&1); miss=$(echo "$out" | grep -ci "not found\|missing\|cannot open"); echo "$s: messages mentioning missing/not found: $miss; netlist lines: $(wc -l < /var/tmp/claude-0/R/xnet/$s.spice 2>/dev/null)"; echo "$out" | grep -i "not found\|missing\|error" | head -3; done
+```
+
+</details>
+
+*[Check the netlist resolves the glue subcircuits (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -c "^\.subckt" /var/tmp/claude-0/R/xnet/s16_ctrl.spice; grep "^\.subckt" /var/tmp/claude-0/R/xnet/s16_ctrl.spice | awk '{print $2}' | tr '\n' ' '; echo; grep -ciE "^x.* (std_inv_2|level_shift_5v|hv_inv_1|xgate|std_nand2_2|std_nor2_2)( |$)" /var/tmp/claude-0/R/xnet/s16_ctrl.spice
+```
+
+</details>
+
+All three sheets netlist with 0 missing symbols, and every glue subcircuit resolves. My branch `claude/l1-logic-macros` predates that commit, so I'll merge `migration` in to bring the file over:
+
+*[Merge migration into my branch and push (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git worktree remove --force /var/tmp/claude-0/R/mig; git merge-base --is-ancestor HEAD origin/migration && echo "my branch already contained in migration"; git merge --no-edit origin/migration 2>&1 | tail -3; git status -sb | head -2; ls macros/s16_ctrl/schematic/xschem/xschemrc && for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Confirm the push reached the remote (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git status -sb | head -1 && git rev-parse --short HEAD origin/claude/l1-logic-macros
+```
+
+</details>
+
+*[Compare local and remote branch heads (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git rev-parse --short HEAD; git rev-parse --short origin/claude/l1-logic-macros
+```
+
+</details>
+
+Yes. There was no need to import one: the coordinator session had already added `macros/s16_ctrl/schematic/xschem/xschemrc` on `migration` on 11 Dec (commit 2f44e8b7). It is built from the same template as the project's top-level `schematic/xschem/xschemrc`:
+- It loads the PDK default and sources the PDK's xschemrc once, which gives the GF180mcu menu and the model paths.
+- It adds this folder and `../../testbenches/xschem` to the library path.
+- It chains in `macros/slot_16/schematic/xschem/xschemrc`, which is where the glue cells are found.
+- It sends netlists to the testbenches' `simulations` folder.
+
+I checked it in a scratch checkout of `migration`. All three sheets (`s16_ls5`, `s16_mode`, `s16_ctrl`) netlist with 0 missing symbols. In `s16_ctrl` every glue subcircuit resolves: `std_inv_2`, `std_nand2_2`, `std_nor2_2`, `level_shift_5v`, `hv_inv_1` and `xgate`.
+
+If you don't see the file, your checkout predates that commit. My branch `claude/l1-logic-macros` did too, so I merged `migration` into it and pushed (98655e80). A pull of `migration`, or of my branch, brings the file in.
+
+## Turn 30 — 2026-12-12 06:08
+
+**User:**
+
+the testbenches folder need one, too
+
+**Assistant:**
+
+*[Inspect the s16_ctrl testbenches folder and its xschemrc (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration; git log --oneline -1 origin/migration; ls macros/s16_ctrl/testbenches/xschem/; echo "== history:"; git log --format="%h %ad %s" --date=short origin/migration -- macros/s16_ctrl/testbenches/xschem/xschemrc | cut -c1-150; echo "== content:"; cat macros/s16_ctrl/testbenches/xschem/xschemrc
+```
+
+</details>
+
+A testbenches xschemrc already exists, from g2-slot on 3 Dec, but it is a shorter, older form than the schematic one. Testing whether the three testbenches actually netlist with it:
+
+*[Netlist the s16_ctrl testbenches with the existing xschemrc (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/testbenches/xschem && source ../../../../.designinit >/dev/null 2>&1; mkdir -p /var/tmp/claude-0/R/xtb; for s in s16_ls5_tb s16_mode_tb s16_ctrl_tb; do out=$(timeout 120 xschem -q -x -n -o /var/tmp/claude-0/R/xtb -N $s.spice $s.sch 2>&1); echo "$s: $(echo "$out" | grep -ciE 'not found|missing|cannot|error') problem lines; $(grep -c '^\.subckt' /var/tmp/claude-0/R/xtb/$s.spice) subckts; $(wc -l < /var/tmp/claude-0/R/xtb/$s.spice) lines"; echo "$out" | grep -iE 'not found|missing|cannot|error' | head -3; done; grep -n "s16_ctrl\|append" ../../../slot_16/schematic/xschem/xschemrc | head
+```
+
+</details>
+
+*[Read top testbench rc and how run scripts invoke xschem (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && cat testbenches/xschem/xschemrc; echo "== run scripts call xschem:"; grep -n -E "xschem|rcfile|netlist" macros/s16_ctrl/testbenches/xschem/run_s16_ls5_tb.py | head -12; grep -rn "def .*netlist\|xschem\b.*-n\|--rcfile" scripts/g2slot/block_tb.py 2>/dev/null | head -8; ls scripts/g2slot/ | grep -i tb
+```
+
+</details>
+
+*[Read the run script's netlist step; check other testbench rcs (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '185,205p' macros/s16_ctrl/testbenches/xschem/run_s16_ls5_tb.py; grep -rn "load_file_postprocess\|pin_netlist_dir" --include=xschemrc macros/*/testbenches/xschem/ | cut -c1-140 | head
+```
+
+</details>
+
+**User (sent at 06:09 while the assistant was working):**
+
+where does xgate.sym come from? who created the symbol?
+
+Two threads now: finishing the testbenches rc, and your question about `xgate.sym`. Starting with where `xgate.sym` comes from:
+
+*[Find xgate.sym files, their use and history (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+echo "== xgate.sym files in the repo:"; git ls-tree -r --name-only HEAD | grep -E "(^|/)xgate\.sym$"; echo "== how s16_ctrl.sch references it:"; grep -n "xgate" macros/s16_ctrl/schematic/xschem/s16_ctrl.sch | head -3; echo "== history of each:"; for f in $(git ls-tree -r --name-only HEAD | grep -E "(^|/)xgate\.sym$"); do echo "-- $f"; git log --follow --format="%h %ad %an | %s" --date=short -- $f | cut -c1-170; done
+```
+
+</details>
+
+The only `xgate.sym` is `macros/glue/xgate/schematic/xschem/xgate.sym`, and this session committed it on 1 Dec (eb83fc11). Checking whether I copied it from the harness repository or generated it:
+
+*[Read the commit message, symbol header and README notes (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show -s --format=%B eb83fc11 | head -30; echo "== sym header:"; head -12 macros/glue/xgate/schematic/xschem/xgate.sym; echo "== README mentions:"; grep -n -i "xgate\.sym\|symbol\|\.sym\|spice2sch\|import_cell" macros/glue/README.md | head -12
+```
+
+</details>
+
+*[Read the xgate provenance record (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/glue/xgate/; cat macros/glue/xgate/PROVENANCE.md 2>/dev/null | head -30
+```
+
+</details>
+
+*[Confirm xgate.sym still matches its recorded checksum (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sha256sum macros/glue/xgate/schematic/xschem/xgate.sym | cut -c1-64
+```
+
+</details>
+
+*[Wrote xschemrc (in the cloud container; 1 lines of output).]*
+
+*[Verify testbench netlists unchanged with the new rc (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/testbenches/xschem && source ../../../../.designinit >/dev/null 2>&1; A=/var/tmp/claude-0/R/xtb_new; B=/var/tmp/claude-0/R/xtb_run; rm -rf $A $B simulations.check; mkdir -p $A $B
+echo "== 1. interactive-style netlist (cwd = testbenches, rc picked up from cwd), -o given:"
+for s in s16_ls5_tb s16_mode_tb s16_ctrl_tb; do out=$(timeout 120 xschem -q -x -n -o $A -N $s.spice $s.sch 2>&1); echo "$s: $(echo "$out" | grep -ciE 'not found|missing|cannot|error') problems; same as before: $(diff <(grep -v '^\*\*' /var/tmp/claude-0/R/xtb/$s.spice) <(grep -v '^\*\*' $A/$s.spice 2>/dev/null) >/dev/null && echo yes || echo NO)"; done
+echo "== 2. as the run scripts call it (--rcfile, -o, from the repo root):"
+cd /home/user/gf180_cm_ip__single2diff2single && for s in s16_ls5_tb s16_mode_tb s16_ctrl_tb; do timeout 120 xschem -n -s -q -x --no_x --rcfile macros/s16_ctrl/testbenches/xschem/xschemrc -o $B macros/s16_ctrl/testbenches/xschem/$s.sch >/dev/null 2>&1; echo "$s: netlist in -o dir: $(ls $B/$s.spice >/dev/null 2>&1 && echo yes || echo NO); same as before: $(diff <(grep -v '^\*\*' /var/tmp/claude-0/R/xtb/$s.spice) <(grep -v '^\*\*' $B/$s.spice 2>/dev/null) >/dev/null && echo yes || echo NO)"; done
+ls macros/s16_ctrl/testbenches/xschem/simulations 2>/dev/null | head -3; git status --short macros/s16_ctrl | head
+```
+
+</details>
+
+*[Check the default netlist folder, then clean up (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/testbenches/xschem && source ../../../../.designinit >/dev/null 2>&1; existed=$(test -d simulations && echo yes || echo no); timeout 120 xschem -q -x -n s16_ls5_tb.sch >/dev/null 2>&1; ls simulations/s16_ls5_tb.spice 2>/dev/null && echo "pinned to simulations/: yes"; git check-ignore -q simulations/s16_ls5_tb.spice && echo "simulations/ is git-ignored"; [ "$existed" = no ] && rm -rf simulations
+```
+
+</details>
+
+*[Commit and push the testbench xschemrc (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/s16_ctrl/testbenches/xschem/xschemrc && git commit -q -F - <<'EOF'
+macros/s16_ctrl/testbenches/xschem/xschemrc : on the project testbench template
+
+Same template as testbenches/xschem/xschemrc: PDK defaults (with a PDK_ROOT
+search), the PDK's xschemrc once, then the sheets' rc
+../../schematic/xschem/xschemrc (this folder, the s16_ctrl sheets, the
+slot_16 rc), and the netlist folder pinned to simulations/ (git-ignored).
+The earlier rc (g2-slot, 3 Dec) sourced the slot_16 rc directly and left the
+netlist folder unset.
+
+Checked: s16_ls5_tb, s16_mode_tb, s16_ctrl_tb netlist with 0 missing
+symbols; the netlists are identical to the earlier rc's, both from the
+testbench folder and as block_tb.py calls xschem (--rcfile, -o: the -o folder
+is kept).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"
+```
+
+</details>
+
+The push was rejected: the remote `claude/l1-logic-macros` has a commit I don't have. Looking at it before merging:
+
+*[Show remote commits missing locally (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format="%h %ad %an | %s" --date=iso HEAD..origin/claude/l1-logic-macros | cut -c1-200; git diff --stat HEAD...origin/claude/l1-logic-macros | tail -5
+```
+
+</details>
+
+*[Merge the owner's commit and push (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit origin/claude/l1-logic-macros 2>&1 | tail -2 && for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"; git show -s --format=%B a932541e | head -12
+```
+
+</details>
+
+Merged and pushed (9ef62a41). Your hand edits changed the sheets, so I'm re-running the netlist check against the edited files, with both rcs:
+
+*[Netlist the edited sheets and testbenches (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; O=/var/tmp/claude-0/R/xchk; rm -rf $O; mkdir -p $O; for d in schematic testbenches; do for s in $( [ $d = schematic ] && echo "s16_ls5 s16_mode s16_ctrl" || echo "s16_ls5_tb s16_mode_tb s16_ctrl_tb"); do out=$(cd macros/s16_ctrl/$d/xschem && timeout 120 xschem -q -x -n -o $O -N $s.spice $s.sch 2>&1); echo "$d/$s: $(echo "$out" | grep -ciE 'not found|missing|cannot|error') problems, $(grep -c '^\.subckt' $O/$s.spice) subckts"; echo "$out" | grep -iE 'not found|missing|cannot|error' | head -2; done; done
+```
+
+</details>
+
+**Testbenches rc.** `macros/s16_ctrl/testbenches/xschem/xschemrc` now follows the project's top-level `testbenches/xschem/xschemrc` template and imports the sibling `../../schematic/xschem/xschemrc`, which brings in the `slot_16` rc and the glue cells. The folder already had an older rc from g2-slot (3 Dec); this one replaces it.
+- All three testbenches give exactly the same netlists as with the old rc, both from xschem in that folder and the way the run scripts call it, which still write into their own output folder.
+- New: without an output folder given, netlists go to `simulations/` (git-ignored), as in the other macros.
+- After your edits, all three sheets and all three testbenches still netlist with 0 missing symbols.
+
+**`xgate.sym`.** It comes from Tim Edwards's harness repository `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` (file `xschem/xgate.sym`, commit 96a93f8, Apache-2.0; copyright Open Circuit Design). This session imported it unchanged on 1 Dec (commit eb83fc11), together with Tim's schematic and Magic layout. `macros/glue/xgate/PROVENANCE.md` records the source path and a sha256, and the file still matches it. I did not draw it. I also haven't looked at the upstream repository's history, so I can't say who drew it within Tim's project. The sheets refer to it as `glue/xgate/schematic/xschem/xgate.sym`.
+
+**Your commit on my branch.** You had pushed your hand edits to `claude/l1-logic-macros` this morning (a932541e: the `s16_*` sheets, `level_shift_5v.sch`, the `std_*_2` symbols). My first push was rejected because of it. I merged it, without changing your edits, and pushed: the branch is at 9ef62a41.
+
+## Turn 31 — 2026-12-12 06:28
+
+**User:**
+
+looking at the precedent of `https://github.com/RTimothyEdwards/gf180mcu_ocd_ip__biasgen`, can you break up the s16_ls5 macro into its constituent blocks, so that they can laid out as in Tim's bias generator block?
+Or should I ask an agent further up in the design hierarchy?
+
+**Assistant:**
+
+Looking at how Tim's bias generator lays out these cells before answering. First, checking for a local clone and the current state of `s16_ctrl`:
+
+*[Look for a biasgen clone and recent s16_ctrl changes (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -d /var/tmp/claude-0/*/ ~/src/* /home/user/src/* 2>/dev/null | head; find / -maxdepth 5 -type d -name "gf180mcu_ocd_ip__biasgen*" 2>/dev/null | head -3; cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin migration && git log --oneline -1 origin/migration && git log --format="%h %ad %s" --date=short origin/migration -4 -- macros/s16_ctrl | cut -c1-150
+```
+
+</details>
+
+*[List the biasgen clone's contents (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen && git log --oneline -1; ls; ls mag magic xschem 2>/dev/null | head -60
+```
+
+</details>
+
+*[Find biasgen cells using the shifters and their placements (in the cloud container; 235 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen/magic && grep -l -E "^use (level_shift_5v|level_shift|hv_inv_1|xgate) " *.mag; for f in $(grep -l -E "^use (level_shift_5v|level_shift|hv_inv_1|xgate) " *.mag); do echo "== $f"; grep -c "^use " $f; awk '/^use /{c=$2; n=$3} /^array/{a=$0} /^transform/{if(c~/level_shift|hv_inv|xgate|gf180mcu_as_sc|gf180mcu_fd_sc/) print c, n, $0, a; a=""}' $f | head -40; done
+```
+
+</details>
+
+*[List biasgen GDS files and magic scale (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen && ls gds; head -3 magic/bias_generator_be1n.mag
+```
+
+</details>
+
+*[Measure Tim's shifter rows in bias_generator cells (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, gzip, shutil
+src="/var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen/gds/gf180mcu_ocd_ip__biasgen.gds.gz"
+l=db.Layout(); l.read(src)
+for cn in ("bias_generator_be1n","bias_generator_be0p"):
+    c=l.cell(cn); print("==", cn, "bbox", c.dbbox())
+    rows={}
+    for i in c.each_inst():
+        n=i.cell.name
+        if n.startswith(("level_shift","gf180mcu_as_sc","hv_inv")):
+            b=i.dbbox(); rows.setdefault(n.replace("gf180mcu_as_sc_mcu7t3v3__",""),[]).append(b)
+    for n,bs in rows.items():
+        bs.sort(key=lambda b:b.left)
+        xs=[round(b.left,2) for b in bs]
+        print(f"  {n:16s} x{len(bs)}  size {bs[0].width():.2f} x {bs[0].height():.2f}  y {bs[0].bottom:.2f}..{bs[0].top:.2f}  left x {xs}")
+EOF
+```
+
+</details>
+
+*[List relevant cell names in Tim's GDS files (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+for g in ("biasgen","voltgen"):
+    l=db.Layout(); l.read(f"/var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen/gds/gf180mcu_ocd_ip__{g}.gds.gz")
+    names=[c.name for c in l.each_cell() if "bias_generator" in c.name or "voltgen" in c.name or "level_shift" in c.name or "hv_inv" in c.name]
+    print(g, "top", l.top_cell().name, names[:20])
+EOF
+```
+
+</details>
+
+*[Measure shifter and std-cell rows in Tim's cells (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+def show(gds, cn):
+    l=db.Layout(); l.read(gds); c=l.cell(cn); print("==", cn, "bbox", c.dbbox())
+    rows={}
+    for i in c.each_inst():
+        n=i.cell.name
+        if n.startswith(("level_shift","gf180mcu_as_sc","hv_inv")):
+            for k in range(i.size()) if i.is_regular_array() else [0]:
+                pass
+            if i.is_regular_array():
+                for a in range(i.na):
+                    for b in range(i.nb):
+                        t=db.DCplxTrans(i.da*a+i.db*b)*i.dcplx_trans
+                        rows.setdefault(n.replace("gf180mcu_as_sc_mcu7t3v3__",""),[]).append(i.cell.dbbox().transformed(t))
+            else:
+                rows.setdefault(n.replace("gf180mcu_as_sc_mcu7t3v3__",""),[]).append(i.dbbox())
+    for n,bs in rows.items():
+        bs.sort(key=lambda b:b.left)
+        xs=[round(b.left,2) for b in bs]
+        print(f"  {n:16s} x{len(bs)}  size {bs[0].width():.2f} x {bs[0].height():.2f}  y {bs[0].bottom:.2f}..{bs[0].top:.2f}  left x {xs[:9]}")
+B="/var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen/gds/"
+show(B+"gf180mcu_ocd_ip__biasgen.gds.gz","bias_generator_be0p")
+show(B+"gf180mcu_ocd_ip__biasgen.gds.gz","bias_generator_ben1um")
+show(B+"gf180mcu_ocd_ip__voltgen.gds.gz","gf180mcu_ocd_ip__voltgen")
+EOF
+```
+
+</details>
+
+*[Inspect the owner's edit and s16_ls5 instance list (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat a932541e~1 a932541e; git diff a932541e~1 a932541e -- macros/s16_ctrl/schematic/xschem/s16_ls5.sch | grep -E "^[-+]C " | head -12; echo "== s16_ls5 instances in s16_ctrl.sch:"; grep -n "s16_ls5.sym" macros/s16_ctrl/schematic/xschem/s16_ctrl.sch | sed -E 's/.*\{name=([A-Za-z0-9_]+).*/\1/' | tr '\n' ' '
+```
+
+</details>
+
+I can build it. Two parts of the change sit above my cells, though, and need you or the coordinator:
+
+**What Tim does.** His shifters are banks, not one macro per bit:
+- one row of `level_shift_5v`, all in the same orientation, at a pitch of 8.91 µm. The cells are 9.75 µm wide, so neighbours overlap by 0.84 µm and share their tap-ring edges;
+- one 3.3 V standard-cell row on the same bit pitch, 2.6 µm from the shifters: an `inv_2` per bit, plus a `tap_2` and a `fillcap_4`, and a `diode_2` antenna diode on each input;
+- the `hv_inv_1` cells as a separate row (`voltgen`: 9 cells at 2.68 µm pitch, also overlapping).
+
+**What it would bring here.** For a bank of 4 I estimate about 37.5 × 33 µm, roughly 300 µm² per bit. Yesterday's repacked `s16_ls5` is 321 µm² per bit. So the area gain is small, about 7 %, because the repack already removed the empty space. The real gains are structural:
+- neighbouring shifters share their tap rings;
+- the eight separate 3.3 V n-well islands become one row with shared taps;
+- the bits sit on a regular pitch, so the routing is regular;
+- the layout follows Tim's proven precedent.
+
+The bank also has a different shape: a row of 4 today is 75.6 × 17 µm; a bank of 4 would be about 37.5 × 33 µm.
+
+**What I can do:**
+- **the bank as a new block** (for example `s16_ls_bank`), with its own sheet, symbol and layout, built from the same unchanged cells I own. Checks as for `s16_ls5`: KLayout DRC and LVS, the negative test, Magic DRC, netgen, latch-up, an abutment test and a PNG. I'd add Tim's antenna diodes only if the antenna check asks for them.
+
+**What sits above me:**
+- **the `s16_ctrl` sheet.** Your rule "layout follows sheets" (3 Dec) means the bank needs its own sheet, and `s16_ctrl.sch` must swap its eight `s16_ls5` instances (XLLD, XLLX, XLSB, XLBD, XLRC, XLE, XLO, XLS) for the bank. You hand-edited that sheet this morning.
+- **the `s16_ctrl` layout.** l2-slot is re-placing `s16_ctrl` in its current round, with today's `s16_ls5`. The coordinator should tell it to use the bank, so the two don't collide.
+
+My recommendation: I build the bank and swap it into `s16_ctrl.sch`, and you or I tell the coordinator, so l2-slot places the bank instead of eight `s16_ls5`. One design choice is yours: `s16_ctrl` places today's eight in two rows of four by function. The switch enables (XLLD, XLLX, XLSB, XLBD) form one row and XLRC, XLE, XLO, XLS the other. That makes two banks of 4 the natural match; a single bank of 8 is the alternative.
+
+Should I build two 4-bit banks (sheet, symbol, layout, all checks), swap them into `s16_ctrl.sch` in place of the eight `s16_ls5`, and tell the coordinator so l2-slot uses them?
+
+## Turn 32 — 2026-12-12 06:39
+
+**User:**
+
+i want to redesign the switch matrix and the control logic, so that there may be more level shifters and transmission gates. so it's probably best to retire s16_ls5 as layout primitive and let the l2 layouters build arrays of std_inv2, hv_inv1, and level_shift_5v macros.
+
+**Assistant:**
+
+Understood: `s16_ls5` retires as a layout cell, and the l2 layouters build arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1` themselves. The most useful thing I can give them is the array pitches for these three cells, proven DRC-clean, taken from Tim's layout. Testing his pitches on our copies of the cells:
+
+*[DRC-test Tim's array pitches with our glue cells (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/R/arr && cat > /var/tmp/claude-0/R/arr/arr.py <<'EOF'
+"""Array test of the glue cells (Tim's biasgen pattern): N level_shift_5v in a row (one orientation, pitch P_LS, rings
+overlapping), a 3.3 V row of std_inv_2 above (one per bit, gap G_STD to the shifters), a row of hv_inv_1 below (pitch
+P_HV, gap G_HV). Orientation as in Tim's ben1um: shifters R180 (vdd5 n-well at the bottom, NMOS half up)."""
+import os, sys, json, klayout.db as db
+R = "/home/user/gf180_cm_ip__single2diff2single"
+sys.path.insert(0, R + "/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import l1_checks
+cfg = json.loads(sys.argv[1]); out = sys.argv[2]
+N, P_LS, G_STD, P_HV, G_HV = cfg["N"], cfg["P_LS"], cfg["G_STD"], cfg["P_HV"], cfg["G_HV"]
+ly = db.Layout(); ly.dbu = 0.001
+def load(c):
+    t = db.Layout(); t.read(f"{R}/macros/glue/{c}/layout/{c}.gds")
+    ci = ly.create_cell(c); ly.cell(ci).copy_tree(t.top_cell()); return ly.cell(ci)
+LS, HV, INV = load("level_shift_5v"), load("hv_inv_1"), load("std_inv_2")
+top = ly.create_cell("arr")
+def put(cell, rot, mirror, x, y):    # place so that the transformed bbox's lower left lands at (x, y)
+    t = db.DCplxTrans(1, rot, mirror, 0, 0); b = cell.dbbox().transformed(t)
+    top.insert(db.DCellInstArray(cell.cell_index(), db.DCplxTrans(x - b.left, y - b.bottom) * t))
+    return cell.dbbox().transformed(t).height()
+h_hv = 0
+if P_HV:
+    for k in range(N): h_hv = put(HV, 0, False, k * P_HV, 0)
+y_ls = h_hv + G_HV if P_HV else 0
+for k in range(N): h_ls = put(LS, cfg.get("LS_ROT", 180), False, k * P_LS, y_ls)
+if G_STD is not None:
+    # std_inv_2 placed by its bbox (0.43 um overhang); one per bit
+    for k in range(N): put(INV, 0, False, k * P_LS, y_ls + h_ls + G_STD)
+os.makedirs(out, exist_ok=True); g = f"{out}/arr.gds"
+ly.write(g, db.SaveLayoutOptions())
+n, per, rep = l1_checks.drc(g, "arr", f"{out}/drc")
+print(json.dumps(cfg), "bbox", top.dbbox(), "KLayout DRC", n, per or "")
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; i=0; for c in '{"N":4,"P_LS":8.91,"G_STD":2.6,"P_HV":2.68,"G_HV":1.0}' '{"N":4,"P_LS":8.91,"G_STD":0.5,"P_HV":2.68,"G_HV":0.0}' '{"N":4,"P_LS":8.91,"G_STD":0.0,"P_HV":2.68,"G_HV":-0.3}'; do i=$((i+1)); timeout 600 python3 /var/tmp/claude-0/R/arr/arr.py "$c" /var/tmp/claude-0/R/arr/t$i 2>&1 | tail -1; done
+```
+
+</details>
+
+*[Show the error of the array test (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; timeout 600 python3 /var/tmp/claude-0/R/arr/arr.py '{"N":4,"P_LS":8.91,"G_STD":2.6,"P_HV":2.68,"G_HV":1.0}' /var/tmp/claude-0/R/arr/t1 2>&1 | tail -8
+```
+
+</details>
+
+*[Rerun the array DRC tests (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    ci = ly.create_cell(c); ly.cell(ci).copy_tree(t.top_cell()); return ly.cell(ci)/    cc = ly.create_cell(c); cc.copy_tree(t.top_cell()); return cc/' /var/tmp/claude-0/R/arr/arr.py && source .designinit >/dev/null 2>&1; i=0; for c in '{"N":4,"P_LS":8.91,"G_STD":2.6,"P_HV":2.68,"G_HV":1.0}' '{"N":4,"P_LS":8.91,"G_STD":0.5,"P_HV":2.68,"G_HV":0.0}' '{"N":4,"P_LS":8.91,"G_STD":0.0,"P_HV":2.68,"G_HV":-0.3}'; do i=$((i+1)); timeout 600 python3 /var/tmp/claude-0/R/arr/arr.py "$c" /var/tmp/claude-0/R/arr/t$i 2>&1 | tail -1; done
+```
+
+</details>
+
+*[Locate the DRC errors of the array test (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=$(find /var/tmp/claude-0/R/arr/t1/drc -name "*.lyrdb" | head -1); python3 - "$f" <<'EOF'
+import sys, re, xml.etree.ElementTree as ET
+t = ET.parse(sys.argv[1]).getroot()
+for it in t.iter("item"):
+    cat = it.findtext("category").strip("'")
+    for v in it.iter("value"):
+        nums = [float(x) for x in re.findall(r"-?\d+\.?\d*", v.text or "")]
+        xs, ys = nums[0::2], nums[1::2]
+        if xs: print(f"{cat:10s} x {min(xs):.3f}..{max(xs):.3f}  y {min(ys):.3f}..{max(ys):.3f}")
+EOF
+```
+
+</details>
+
+*[Rerun the array test with parent-level joins (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="/var/tmp/claude-0/R/arr/arr.py"; s=open(p).read()
+s=s.replace('os.makedirs(out, exist_ok=True); g = f"{out}/arr.gds"',
+'''if cfg.get("JOIN"):   # what the parent block draws: vdd5 Metal2 joins between shifters, one vdd5 n-well under hv row + shifters
+    m2, nw = ly.layer(36, 0), ly.layer(21, 0)
+    for k in range(1, N):
+        top.shapes(m2).insert(db.DBox(k * P_LS + 0.40, y_ls, k * P_LS + 0.80, y_ls + 0.97))
+    if P_HV:
+        top.shapes(nw).insert(db.DBox(0.03, h_hv - 0.2, (N - 1) * P_HV + 3.14, y_ls + 0.4))
+os.makedirs(out, exist_ok=True); g = f"{out}/arr.gds"''')
+open(p,"w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; i=3; for c in '{"N":4,"P_LS":8.91,"G_STD":0.5,"P_HV":2.68,"G_HV":1.0,"JOIN":1}' '{"N":4,"P_LS":8.91,"G_STD":0.5,"P_HV":2.68,"G_HV":0.5,"JOIN":1}'; do i=$((i+1)); timeout 600 python3 /var/tmp/claude-0/R/arr/arr.py "$c" /var/tmp/claude-0/R/arr/t$i 2>&1 | tail -1; done
+```
+
+</details>
+
+*[Save the array test script, GDS and render (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+s=open("/var/tmp/claude-0/R/arr/arr.py").read()
+s=s.replace('"""Array test of the glue cells', '''# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Array test of the glue cells''')
+s=s.replace('Orientation as in Tim\'s ben1um: shifters R180 (vdd5 n-well at the bottom, NMOS half up)."""',
+'''Orientation as in Tim's ben1um: shifters R180 (vdd5 n-well at the bottom, NMOS half up).
+JOIN adds what a parent block draws anyway: a vdd5 Metal2 bridge between neighbouring shifters (their vdd5 plates are
+0.25 um apart at pitch 8.91) and one vdd5 n-well under the hv_inv_1 row and the shifters. Unrouted: a placement and
+DRC check of the pitches, not a block.
+
+    python3 macros/glue/scripts/array_test.py '{"N":4,"P_LS":8.91,"G_STD":0.5,"P_HV":2.68,"G_HV":0.5,"JOIN":1}' <out_dir>
+"""''')
+s=s.replace('R = "/home/user/gf180_cm_ip__single2diff2single"', 'R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))')
+open("macros/glue/scripts/array_test.py","w").write(s)
+EOF
+grep -n "/home/user\|claude-0" macros/glue/scripts/array_test.py; source .designinit >/dev/null 2>&1; timeout 600 python3 macros/glue/scripts/array_test.py '{"N":4,"P_LS":8.91,"G_STD":0.5,"P_HV":2.68,"G_HV":0.5,"JOIN":1}' /var/tmp/claude-0/R/arr/repo 2>&1 | tail -1; mkdir -p macros/glue/arrays && cp /var/tmp/claude-0/R/arr/repo/arr.gds macros/glue/arrays/array4_test.gds && python3 scripts/l2_slot/relayout_prims.py 2>/dev/null | head -0; python3 - <<'EOF'
+import sys; sys.path.insert(0,"/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot")
+import relayout_prims as RP
+RP.draw("/home/user/gf180_cm_ip__single2diff2single/macros/glue/arrays/array4_test.gds", "/home/user/gf180_cm_ip__single2diff2single/macros/glue/arrays/array4_test.png", top_labels_only=True)
+print("png ok")
+EOF
+```
+
+</details>
+
+*[Read array4_test.png (in the cloud container; image shown to the assistant).]*
+
+The render's title takes the size from the standard cells' boundaries, so it is wrong (it reads 30.09 × 3.92 µm). Re-rendering without it:
+
+*[Re-render the array and look at README structure (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 /var/tmp/claude-0/R/render.py macros/glue/arrays/array4_test.gds macros/glue/arrays/array4_test.png >/dev/null && echo ok; sed -n '1,30p' macros/glue/README.md | head -30; grep -n "^## " macros/glue/README.md
+```
+
+</details>
+
+*[Read the README's row placer section (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '213,260p' macros/glue/README.md
+```
+
+</details>
+
+Adding the array section to the glue README and noting the retirement in my report:
+
+*[Document arrays and retirement, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> macros/glue/README.md <<'EOF'
+
+## 7. Arrays of level shifters, after Tim Edwards's bias generator (owner, 12 Dec)
+
+**`s16_ls5` is retired as a layout primitive (owner, 12 Dec 2026).**
+- The owner is redesigning the switch matrix and the control logic, and there may be more level shifters and
+  transmission gates.
+- The l2 layouters build arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1` directly, as Tim's
+  `gf180mcu_ocd_ip__biasgen` does.
+- The `s16_ls5` sheet and its 18.9 x 17.0 um layout (2117c819) stay in the repository until the new `s16_ctrl` sheet
+  replaces them.
+
+### Tim's pattern
+
+Measured from his GDS at `96a93f8`, cells `bias_generator_ben1um`, `bias_generator_be0p` and `gf180mcu_ocd_ip__voltgen`:
+
+| row | cells | pitch | how neighbours meet |
+| --- | --- | --- | --- |
+| shifters | `level_shift_5v`, one orientation (R180 in `ben1um`: vdd5 n-well down, NMOS half up) | 8.91 um (`ben1um`, `voltgen`); 10.38 um in `be0p` | at 8.91 um the 9.75 um cells overlap by 0.84 um and share their tap-ring edges |
+| 3.3 V row | per bit: `inv_2` + `tap_2` (= our `std_inv_2`), plus `fillcap_4` and an antenna `diode_2` | the shifter pitch | Avalon row, continuous rails; 2.6 um from the shifters in Tim's cells |
+| 5 V inverters | `hv_inv_1` | 2.68 um (`voltgen`: 9 in a row) | the 3.175 um cells overlap by 0.49 um |
+
+### Check with our copies
+
+`scripts/array_test.py`: 4 bits, unrouted. `arrays/array4_test.gds` and `.png` hold the `G_HV` 0.5 case.
+
+| case | size (um) | KLayout DRC |
+| --- | --- | --- |
+| pitches as above; 3.3 V row 0.5 um above the shifters; `hv_inv_1` row 0.5 to 1.0 um below | 36.48 x 29.2 (266 um2 per bit) | **0** with the two joins below |
+| the same, without the joins | 36.48 x 28.7 | 3 x M2.2a, 1 x NW.2b_LV |
+| 3.3 V row abutting the shifters, `hv_inv_1` row overlapping them by 0.3 um | 36.48 x 27.9 | DV.2, M1.2a: too close |
+
+**What the parent block must draw.** These are the two joins; both nets are vdd5.
+- **A vdd5 Metal2 bridge between neighbouring shifters.** At 8.91 um their vdd5 Metal2 plates are 0.25 um apart
+  (M2.2a needs 0.28 um), so join them. Tim's parent does the same.
+- **One vdd5 n-well** across the `hv_inv_1` row and the shifters' n-wells. They are 1.27 um apart. Unjoined,
+  the deck treats them as different potentials (NW.2b).
+
+**Notes:**
+- The 3.3 V row needs no join. It sits over the shifters' NMOS half, so its n-well (vdd3) is far from their
+  vdd5 n-well.
+- **Rails along the 3.3 V row.** Our `std_inv_2` placed at the 8.91 um bit pitch leaves 4.69 um gaps. Close them as
+  Tim does: Avalon `fillcap_4`, `fill_*` or `tap_2` from the PDK library, or extra cells such as more inverters for
+  a redesigned logic.
+- **Antenna diodes.** Tim adds a `diode_2` per input; we add them only where the antenna check asks.
+- **Latch-up.** Every cell keeps its own taps, so LU.3 / LU.4 / LU.7 hold per cell (section 4). Shared ring edges
+  and fill cells only add taps.
+EOF
+cat >> docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md <<'EOF'
+
+## 9. `s16_ls5` retired as a layout primitive (owner, 12 Dec)
+
+The owner is redesigning the switch matrix and the control logic, and there may be more level shifters and
+transmission gates. `s16_ls5` is therefore retired as a layout primitive. The l2 layouters build arrays of
+`std_inv_2`, `level_shift_5v` and `hv_inv_1` after Tim Edwards's bias generator.
+
+**Measured array pitches for them:** `macros/glue/README.md`, section 7.
+- A 4-bit array at Tim's pitches is 36.48 x 29.2 um unrouted, 266 um2 per bit.
+- KLayout DRC is 0 once the parent joins the vdd5 Metal2 plates between neighbouring shifters and merges the vdd5
+  n-wells.
+
+The repacked `s16_ls5` (section 8, 2117c819) stays in the repository until the new `s16_ctrl` sheet replaces it.
+EOF
+git add macros/glue/README.md macros/glue/scripts/array_test.py macros/glue/arrays docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md && git commit -q -F - <<'EOF'
+macros/glue : arrays of level shifters after Tim's bias generator; s16_ls5 retired as a layout primitive (owner, 12 Dec)
+
+The owner redesigns the switch matrix and the control logic; the l2 layouters
+build arrays of std_inv_2, level_shift_5v and hv_inv_1 directly.
+README section 7: Tim's pitches, measured from gf180mcu_ocd_ip__biasgen
+96a93f8. Shifters in one orientation at 8.91 um (rings overlapping 0.84 um);
+one 3.3 V row on the bit pitch; hv_inv_1 at 2.68 um.
+scripts/array_test.py checks them with our copies (4 bits, unrouted). With the
+two joins the parent draws anyway (vdd5 Metal2 between neighbouring shifters,
+one vdd5 n-well under the hv_inv_1 row and the shifters), KLayout DRC is 0 at
+36.48 x 29.2 um (266 um2 per bit). Without them: 3 x M2.2a, 1 x NW.2b_LV.
+arrays/array4_test.gds and .png hold the test case. No cell changed.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros; git merge -q --no-edit origin/claude/l1-logic-macros 2>&1 | tail -1; for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"
+```
+
+</details>
+
+Pushed (a32e2081). Telling the coordinator and l2-slot, which may be placing `s16_ls5` right now:
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG entry and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+
+## 12 Dec 2026 (owner, directly in this session)
+
+- **xschemrc.** `macros/s16_ctrl/schematic/xschem/xschemrc` was already on `migration` (coordinator, 2f44e8b7). Merged
+  it into this branch: the three sheets netlist with 0 missing symbols.
+  - Testbenches rc: put on the project template, importing `../../schematic/xschem/xschemrc` (1d58eb04). The netlists
+    are identical, and the run scripts' `-o` folder is kept.
+  - A push was rejected because the owner had pushed hand edits of the s16 sheets to this branch this morning
+    (a932541e). Merged them (9ef62a41); the sheets still netlist with 0 missing symbols.
+- **`xgate.sym`.** Imported unchanged on 1 Dec from `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` 96a93f8 (eb83fc11).
+  Its sha256 still matches `PROVENANCE.md`.
+- **Owner's decision: retire `s16_ls5` as a layout primitive.** The owner is redesigning the switch matrix and the
+  control logic; the l2 layouters build arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1`.
+  - Measured Tim's pitches from his GDS: shifters at 8.91 um with overlapping rings, the 3.3 V row on the bit pitch,
+    `hv_inv_1` at 2.68 um.
+  - `scripts/array_test.py`, 4 bits: KLayout DRC 0 at 36.48 x 29.2 um, with a vdd5 Metal2 bridge between shifters and
+    one vdd5 n-well.
+  - README section 7 (a32e2081). Sent to the coordinator and l2-slot.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros RUNLOG: xschemrc, xgate.sym provenance, s16_ls5 retired, array recipe (12 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+I agree, and I've done my part: `s16_ls5` is marked retired, and the l2 layouters have a tested recipe for building the arrays themselves.
+
+**The recipe** is section 7 of `macros/glue/README.md` (commit a32e2081 on `claude/l1-logic-macros`). It follows Tim's bias generator, measured from his GDS:
+- the `level_shift_5v` cells sit in one row, all the same way round, at an 8.91 µm pitch, so neighbours overlap by 0.84 µm and share their tap-ring edges;
+- one 3.3 V row of `std_inv_2` (Tim's `inv_2` + `tap_2` per bit) runs on the same bit pitch, 0.5 µm from the shifters;
+- the `hv_inv_1` cells sit in a row at a 2.68 µm pitch.
+
+**The check:** I built a 4-bit array (unrouted) from our copies of the cells. It measures 36.48 × 29.2 µm, 266 µm² per bit, against 321 µm² for the repacked `s16_ls5`. KLayout DRC is 0 once the parent block draws two vdd5 joins:
+- a Metal2 bridge between the vdd5 plates of neighbouring shifters, which come 0.25 µm apart;
+- one n-well spanning the `hv_inv_1` row and the shifters.
+
+Without those joins DRC reports 4 errors, all between neighbours on the same net. Tim's parent cell draws the same joins. The test is `macros/glue/scripts/array_test.py`; the layout and a picture are in `macros/glue/arrays/array4_test.{gds,png}`.
+
+**`s16_ls5` itself:** it is marked retired in the README and in my report, but its sheet and layout stay in the repository. Your current `s16_ctrl.sch` still uses it, so removing it now would break `s16_ctrl`'s netlist and LVS. It goes when your new `s16_ctrl` sheet replaces it.
+
+I've told the coordinator and l2-slot (which may be placing `s16_ls5` at this moment), and added a log entry (f31cc7e9). The question of multi-cut vias inside `s16_ls5` no longer arises, since the cell is retired.
+
+*[Show uncommitted changes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -20; git status -sb | head -1
+```
+
+</details>
+
+*[Check what the no-argument call did to l2s_su_oa (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^if __name__/,$p' scripts/l2_slot/relayout_prims.py | head -15; python3 - <<'EOF'
+import klayout.db as db, subprocess
+old = subprocess.run(["git","show","HEAD:macros/l2_slot_primitives/layout/l2s_su_oa.gds"],capture_output=True).stdout
+open("/var/tmp/claude-0/R/l2s_su_oa_head.gds","wb").write(old)
+a=db.Layout(); a.read("/var/tmp/claude-0/R/l2s_su_oa_head.gds"); b=db.Layout(); b.read("macros/l2_slot_primitives/layout/l2s_su_oa.gds")
+x=0
+for li in a.layer_indexes():
+    lb=b.find_layer(a.get_info(li)); rb=db.Region(b.top_cell().begin_shapes_rec(lb)) if lb is not None else db.Region()
+    x+=(db.Region(a.top_cell().begin_shapes_rec(li))^rb).count()
+print("geometry XOR vs committed:", x)
+EOF
+```
+
+</details>
+
+*[Restore l2-slot's files and confirm a clean tree (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git restore macros/l2_slot_primitives/layout/l2s_su_oa.gds macros/l2_slot_primitives/verification/l2s_su_oa && git status --short | head; git status -sb | head -1; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"
+```
+
+</details>
+
+I restored the five uncommitted files rather than committing them. The tree is now clean, and `claude/l1-logic-macros` matches the remote at a32e2081.
+
+The files were l2-slot's `l2s_su_oa` layout and its LVS outputs. I changed them by accident while making the array picture: I ran l2-slot's `relayout_prims.py` with no arguments, which rebuilds all of its cells. Only `l2s_su_oa` came out different, and its layout was identical to the committed one; only the files themselves differed. So there was nothing worth committing, and committing would have put churn into another session's files on my branch.
+
+## Turn 33 — 2026-12-12 06:49
+
+**User:**
+
+export the chat log to sudel_buecher, 
+and explore whether Tim's level shifter arrays mirror some of the macros when abutting them in a row.
+
+**Assistant:**
+
+Starting with the exploration, so the chat log I export afterwards includes it. Tim's GDS holds only the cells his top level uses, so I'll convert all his `bias_generator_*` and `voltgen` cells from Magic to GDS, then read off the orientation of every shifter, inverter and standard cell, and how neighbours meet. Checking how my importer ran Magic:
+
+*[Read how import_cell.py runs Magic (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -A12 "def .*magic\|magic -\|magicrc" macros/glue/scripts/import_cell.py | head -40
+```
+
+</details>
+
+*[Convert Tim's bias generator cells from Magic to GDS (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export PDKPATH=${PDKPATH:-$PDK_ROOT/$PDK}; O=/var/tmp/claude-0/R/tim; mkdir -p $O; M=/var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen/magic; CELLS="bias_generator_be0n bias_generator_be0p bias_generator_be1n bias_generator_be1p bias_generator_ben1um bias_generator_ben250nm bias_generator_fe gf180mcu_ocd_ip__voltgen"; tcl=""; for c in $CELLS; do tcl="$tcl
+load $c
+select top cell
+expand
+gds write $O/$c.gds"; done; echo "$tcl
+quit -noprompt" | (cd $M && timeout 900 magic -dnull -noconsole -rcfile $PDKPATH/libs.tech/magic/$PDK.magicrc > $O/magic.log 2>&1); ls -la $O/*.gds | awk '{print $5, $9}'; grep -i -E "error|cannot" $O/magic.log | head -5; git -C /var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen status --short | head -3
+```
+
+</details>
+
+*[List neighbour orientations and gaps per row (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/R/tim/orient.py <<'EOF'
+import sys, glob, os, klayout.db as db
+from collections import defaultdict
+KEEP = ("level_shift", "hv_inv_1", "gf180mcu_as_sc")
+for g in sorted(glob.glob("/var/tmp/claude-0/R/tim/*.gds")):
+    l = db.Layout(); l.read(g); top = l.cell(os.path.basename(g)[:-4])
+    insts = []
+    for i in top.each_inst():
+        n = i.cell.name
+        if not n.startswith(KEEP): continue
+        n = n.replace("gf180mcu_as_sc_mcu7t3v3__", "").replace("gf180mcu_as_sc_mcu7t3v3_", "")
+        reps = [db.DVector()] if not i.is_regular_array() else [i.da * a + i.db * b for a in range(i.na) for b in range(i.nb)]
+        for v in reps:
+            t = db.DCplxTrans(v) * i.dcplx_trans
+            code = db.Trans(t.s_trans().to_itype(l.dbu) if False else db.Trans(t.rot() if hasattr(t,'rot') else 0)).to_s() if False else None
+            insts.append((n, str(db.DTrans(t.angle // 90 if t.angle >= 0 else 0, t.is_mirror(), 0, 0)).split()[0], i.cell.dbbox().transformed(t)))
+    print(f"== {top.name}")
+    rows = defaultdict(list)
+    for n, o, b in insts:
+        key = ("LS" if n.startswith("level") else "HV" if n.startswith("hv") else "SC", round(b.bottom, 1))
+        rows[key].append((b.left, n, o, b))
+    for key in sorted(rows, key=lambda k: (-k[1])):
+        r = sorted(rows[key])
+        seq = []
+        for k, (x, n, o, b) in enumerate(r):
+            gap = "" if k == 0 else f" [{b.left - r[k-1][3].right:+.2f}] "
+            seq.append(f"{gap}{n}:{o}")
+        print(f"  {key[0]} row y {key[1]:.1f}: " + "".join(s if s.startswith(" [") else " " + s for s in seq))
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 /var/tmp/claude-0/R/tim/orient.py 2>&1 | cut -c1-400
+```
+
+</details>
+
+*[DRC-test Tim's mirrored lying shifter row (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/R/tim/schemeB.py <<'EOF'
+"""Scheme B of Tim's be0n/be1n/be1p: level_shift_5v lying (r270 / m135 alternating, mirror images), facing gaps as Tim's."""
+import sys, os, json, klayout.db as db
+R = "/home/user/gf180_cm_ip__single2diff2single"
+sys.path.insert(0, R + "/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import l1_checks
+N, G_SAME, G_OTHER, JOIN = 4, float(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]); out = sys.argv[4]
+ly = db.Layout(); ly.dbu = 0.001
+t = db.Layout(); t.read(f"{R}/macros/glue/level_shift_5v/layout/level_shift_5v.gds")
+LS = ly.create_cell("level_shift_5v"); LS.copy_tree(t.top_cell())
+top = ly.create_cell("rowB")
+x = 0.0; info = []
+for k in range(N):
+    tr = db.DCplxTrans(1, 270, False, 0, 0) if k % 2 == 0 else db.DCplxTrans(1, 270, True, 0, 0)   # r270 / m135
+    b = LS.dbbox().transformed(tr)
+    if k: x += (G_OTHER if k % 2 else G_SAME)
+    top.insert(db.DCellInstArray(LS.cell_index(), db.DCplxTrans(x - b.left, -b.bottom) * tr))
+    # which original side lies left / right: original top (vdd) maps where?
+    top_pt = db.DPoint(0, LS.dbbox().top).__class__(0, LS.dbbox().top)
+    side_vdd = "right" if tr * db.DPoint(LS.dbbox().center().x, LS.dbbox().top) > tr * db.DPoint(LS.dbbox().center().x, LS.dbbox().bottom) else "?"
+    pv = (tr * db.DPoint(LS.dbbox().center().x, LS.dbbox().top)).x; pg = (tr * db.DPoint(LS.dbbox().center().x, LS.dbbox().bottom)).x
+    info.append(("r270" if k % 2 == 0 else "m135", "vdd5 side " + ("right" if pv > pg else "left")))
+    x += b.width()
+if JOIN:   # join the vdd5 sides that face each other: n-well and Metal2 in the gap (as a parent would)
+    pass
+os.makedirs(out, exist_ok=True); g = f"{out}/rowB.gds"; ly.write(g)
+n, per, rep = l1_checks.drc(g, "rowB", f"{out}/drc")
+print(info, "bbox", top.dbbox(), "KLayout DRC", n, per or "")
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; timeout 600 python3 /var/tmp/claude-0/R/tim/schemeB.py 0.14 -0.64 0 /var/tmp/claude-0/R/tim/B1 2>&1 | tail -1
+```
+
+</details>
+
+I had the two gaps the wrong way round: in Tim's row the vdd5 sides face each other 0.14 µm apart, and the vss sides overlap by 0.64 µm. Re-running in that order:
+
+*[Rerun scheme B with Tim's gap order and locate errors (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; timeout 600 python3 /var/tmp/claude-0/R/tim/schemeB.py -0.64 0.14 0 /var/tmp/claude-0/R/tim/B2 2>&1 | tail -1; f=$(find /var/tmp/claude-0/R/tim/B2/drc -name "*.lyrdb" | head -1); python3 - "$f" <<'EOF'
+import sys, re, xml.etree.ElementTree as ET
+from collections import Counter
+t = ET.parse(sys.argv[1]).getroot(); c = Counter()
+for it in t.iter("item"):
+    cat = it.findtext("category").strip("'")
+    for v in it.iter("value"):
+        nums = [float(x) for x in re.findall(r"-?\d+\.?\d*", v.text or "")]
+        if nums: c[(cat, round(min(nums[0::2]), 1))] += 1
+for k, n in sorted(c.items()): print(k, n)
+EOF
+```
+
+</details>
+
+*[Print exact DRC error coordinates (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=$(find /var/tmp/claude-0/R/tim/B2/drc -name "*.lyrdb" | head -1); python3 - "$f" <<'EOF'
+import sys, re, xml.etree.ElementTree as ET
+t = ET.parse(sys.argv[1]).getroot()
+for it in t.iter("item"):
+    cat = it.findtext("category").strip("'")
+    for v in it.iter("value"): print(cat, (v.text or "")[:160])
+EOF
+```
+
+</details>
+
+*[Rerun scheme B with seam joins (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="/var/tmp/claude-0/R/tim/schemeB.py"; s=open(p).read()
+s=s.replace('''if JOIN:   # join the vdd5 sides that face each other: n-well and Metal2 in the gap (as a parent would)
+    pass''','''if JOIN:   # what a parent draws in each seam: same-net Metal1 / Metal2 plates and Dualgate / n-well joined across it
+    dbu = ly.dbu
+    bx = sorted((inst.dbbox() for inst in top.each_inst()), key=lambda b: b.left)
+    for a, b in zip(bx, bx[1:]):
+        x0, x1 = min(a.right, b.left), max(a.right, b.left)
+        for lay in ((34, 0), (36, 0), (55, 0), (21, 0)):
+            li = ly.layer(*lay)
+            reg = db.Region(top.begin_shapes_rec(li)).merged()
+            L = reg & db.Region(db.DBox(x0 - 0.7, -1, x0, 20).to_itype(dbu))
+            Rr = reg & db.Region(db.DBox(x1, -1, x1 + 0.7, 20).to_itype(dbu))
+            for pl in L.each():
+                bl = pl.bbox().to_dtype(dbu)
+                if abs(bl.right - x0) > 0.75: continue
+                for pr in Rr.each():
+                    br = pr.bbox().to_dtype(dbu)
+                    if abs(br.left - x1) > 0.75: continue
+                    y0, y1 = max(bl.bottom, br.bottom), min(bl.top, br.top)
+                    if y1 - y0 > 0.3:
+                        top.shapes(li).insert(db.DBox(bl.right, y0, br.left, y1))''')
+open(p,"w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; timeout 600 python3 /var/tmp/claude-0/R/tim/schemeB.py -0.64 0.14 1 /var/tmp/claude-0/R/tim/B3 2>&1 | tail -1
+```
+
+</details>
+
+*[Check the seam joins short nothing (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+from collections import defaultdict
+ly = db.Layout(); ly.read("/var/tmp/claude-0/R/tim/B3/rowB.gds"); top = ly.cell("rowB")
+l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+L = {n: l2n.make_layer(ly.layer(*n), str(n)) for n in [(34,0),(35,0),(36,0),(38,0),(42,0)]}
+T = {n: l2n.make_text_layer(ly.layer(*n), "t"+str(n)) for n in [(34,10),(36,10),(42,10)]}
+for a,v,b in [((34,0),(35,0),(36,0)),((36,0),(38,0),(42,0))]:
+    l2n.connect(L[a]); l2n.connect(L[v]); l2n.connect(L[b]); l2n.connect(L[a],L[v]); l2n.connect(L[v],L[b])
+for t,m in [((34,10),(34,0)),((36,10),(36,0)),((42,10),(42,0))]: l2n.connect(L[m], T[t])
+l2n.extract_netlist()
+nl = l2n.netlist(); c = nl.circuit_by_name("rowB")
+# per top-level net: the labels of the 4 instances it carries
+labels = defaultdict(set)
+for net in c.each_net():
+    for sp in net.each_subcircuit_pin():
+        labels[net.cluster_id].add((sp.subcircuit().name, sp.pin().name()))
+merged = 0
+for nid, s in labels.items():
+    names = {p for _, p in s}
+    if len(names) > 1: print("SHORT: one net carries", sorted(names)); merged += 1
+    elif len(s) > 1: print("joined net:", sorted(names)[0], "across", len(s), "instances")
+print("nets carrying more than one pin name:", merged)
+EOF
+```
+
+</details>
+
+*[Add top-level pin labels to the joined row (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -i "^\.subckt level_shift_5v" macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl; python3 - <<'EOF'
+import klayout.db as db
+src="/var/tmp/claude-0/R/tim/B3/rowB.gds"
+ly=db.Layout(); ly.read(src); top=ly.cell("rowB"); LS=ly.cell("level_shift_5v")
+pins=[]
+for li in ly.layer_indexes():
+    for s in LS.shapes(li).each():
+        if s.is_text(): pins.append((li, s.text.string, s.dtext.position()))
+insts=sorted(top.each_inst(), key=lambda i: i.dbbox().left)
+for k,i in enumerate(insts):
+    for li,name,pos in pins:
+        nm = name if name in ("vdd","vss") else f"{name}{k}"
+        top.shapes(li).insert(db.DText(nm, db.DTrans(i.dcplx_trans * pos)))
+ly.write("/var/tmp/claude-0/R/tim/B3/rowB_lab.gds")
+print("labelled", len(insts), "instances,", len(pins), "pins each")
+EOF
+```
+
+</details>
+
+*[LVS the joined mirrored row, with a negative test (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/R/tim/B3; { cat macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl; echo ".subckt rowB vdd vss in_n0 in_p0 out0 in_n1 in_p1 out1 in_n2 in_p2 out2 in_n3 in_p3 out3"; for k in 0 1 2 3; do echo "X$k in_n$k in_p$k out$k vdd vss level_shift_5v"; done; echo ".ends rowB"; } > $D/rowB.cdl; sed 's/X3 in_n3 in_p3 out3/X3 in_n3 in_p2 out3/' $D/rowB.cdl > $D/rowB_neg.cdl; source .designinit >/dev/null 2>&1; python3 - <<'EOF'
+import sys
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import l1_checks
+D="/var/tmp/claude-0/R/tim/B3"
+ok, log = l1_checks.lvs(f"{D}/rowB_lab.gds", "rowB", f"{D}/rowB.cdl", f"{D}/lvs")
+nok, nlog = l1_checks.lvs(f"{D}/rowB_lab.gds", "rowB", f"{D}/rowB_neg.cdl", f"{D}/lvs_neg")
+print("KLayout LVS:", "match" if ok else "MISMATCH", "| negative (in_p3 tied to in_p2 in the reference):", "fails as expected" if not nok else "DID NOT FAIL")
+EOF
+```
+
+</details>
+
+LVS reports a mismatch. Before blaming the joins I need to separate them from my test setup, so I'm running the same LVS on the row without joins and reading the log:
+
+*[LVS the unjoined row and read the joined row's log (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/R/tim; python3 - <<'EOF'
+import klayout.db as db
+for v in ("B2",):
+    src=f"/var/tmp/claude-0/R/tim/{v}/rowB.gds"
+    ly=db.Layout(); ly.read(src); top=ly.cell("rowB"); LS=ly.cell("level_shift_5v")
+    pins=[(li,s.text.string,s.dtext.position()) for li in ly.layer_indexes() for s in LS.shapes(li).each() if s.is_text()]
+    for k,i in enumerate(sorted(top.each_inst(), key=lambda i: i.dbbox().left)):
+        for li,name,pos in pins:
+            top.shapes(li).insert(db.DText(name if name in ("vdd","vss") else f"{name}{k}", db.DTrans(i.dcplx_trans*pos)))
+    ly.write(f"/var/tmp/claude-0/R/tim/{v}/rowB_lab.gds")
+EOF
+source .designinit >/dev/null 2>&1; python3 - <<'EOF'
+import sys, glob
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import l1_checks
+D="/var/tmp/claude-0/R/tim"
+ok, log = l1_checks.lvs(f"{D}/B2/rowB_lab.gds", "rowB", f"{D}/B3/rowB.cdl", f"{D}/B2/lvs")
+print("unjoined row LVS:", "match" if ok else "MISMATCH", log)
+print("joined row log:", glob.glob(f"{D}/B3/lvs/*"))
+EOF
+tail -25 $(ls /var/tmp/claude-0/R/tim/B3/lvs/*.log 2>/dev/null | head -1) 2>/dev/null | cut -c1-200
+```
+
+</details>
+
+*[LVS the rows with the vdd5 nets split per pair (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/R/tim; python3 - <<'EOF'
+import klayout.db as db
+for v in ("B2","B3"):
+    ly=db.Layout(); ly.read(f"/var/tmp/claude-0/R/tim/{v}/rowB.gds"); top=ly.cell("rowB"); LS=ly.cell("level_shift_5v")
+    pins=[(li,s.text.string,s.dtext.position()) for li in ly.layer_indexes() for s in LS.shapes(li).each() if s.is_text()]
+    for k,i in enumerate(sorted(top.each_inst(), key=lambda i: i.dbbox().left)):
+        for li,name,pos in pins:
+            nm = {"vdd": "vdd01" if k < 2 else "vdd23", "vss": "vss"}.get(name, f"{name}{k}")
+            top.shapes(li).insert(db.DText(nm, db.DTrans(i.dcplx_trans*pos)))
+    ly.write(f"/var/tmp/claude-0/R/tim/{v}/rowB_lab2.gds")
+EOF
+{ cat macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl; echo ".subckt rowB vdd01 vdd23 vss in_n0 in_p0 out0 in_n1 in_p1 out1 in_n2 in_p2 out2 in_n3 in_p3 out3"; for k in 0 1 2 3; do v=$([ $k -lt 2 ] && echo vdd01 || echo vdd23); echo "X$k in_n$k in_p$k out$k $v vss level_shift_5v"; done; echo ".ends rowB"; } > $D/B3/rowB2.cdl; sed 's/X3 in_n3 in_p3 out3/X3 in_n3 in_p2 out3/' $D/B3/rowB2.cdl > $D/B3/rowB2_neg.cdl
+source .designinit >/dev/null 2>&1; python3 - <<'EOF'
+import sys
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import l1_checks
+D="/var/tmp/claude-0/R/tim"
+for v, cdl, tag in (("B3","rowB2.cdl","joined row"),("B3","rowB2_neg.cdl","joined row, negative (in_p3 tied to in_p2)"),("B2","rowB2.cdl","unjoined row")):
+    src = f"{D}/{v}/rowB_lab2.gds"
+    ok, log = l1_checks.lvs(src, "rowB", f"{D}/B3/{cdl}", f"{D}/{v}/lvs_{cdl[:-4]}")
+    print(f"{tag}: KLayout LVS {'match' if ok else 'MISMATCH'}")
+EOF
+```
+
+</details>
+
+Still a mismatch, so let me read the LVS cross-reference instead of guessing:
+
+*[Read the LVS cross-reference of the joined row (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, glob
+f = glob.glob("/var/tmp/claude-0/R/tim/B3/lvs_rowB2/*.lvsdb")[0]
+lvs = db.LayoutVsSchematic(); lvs.read(f)
+xref = lvs.xref
+for cp in xref.each_circuit_pair():
+    a, b = cp.first(), cp.second()
+    print("circuit", a.name if a else None, "<->", b.name if b else None, "status", cp.status())
+    for np in xref.each_net_pair(cp):
+        if np.status() != db.NetlistCrossReference.Match:
+            print("   net", np.first().expanded_name() if np.first() else None, "<->", np.second().expanded_name() if np.second() else None, np.status())
+    for dp in xref.each_device_pair(cp):
+        if dp.status() != db.NetlistCrossReference.Match:
+            print("   dev", dp.first().expanded_name() if dp.first() else None, "<->", dp.second().expanded_name() if dp.second() else None, dp.status())
+    for sp in xref.each_subcircuit_pair(cp):
+        if sp.status() != db.NetlistCrossReference.Match:
+            print("   sub", sp.first().expanded_name() if sp.first() else None, "<->", sp.second().expanded_name() if sp.second() else None, sp.status())
+EOF
+```
+
+</details>
+
+*[Read the LVS cross-reference of the joined row (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, glob
+f = glob.glob("/var/tmp/claude-0/R/tim/B3/lvs_rowB2/*.lvsdb")[0]
+lvs = db.LayoutVsSchematic(); lvs.read(f)
+xref = lvs.xref()
+M = db.NetlistCrossReference.Match
+for cp in xref.each_circuit_pair():
+    a, b = cp.first(), cp.second()
+    print("circuit", a.name if a else None, "<->", b.name if b else None, cp.status())
+    for np in xref.each_net_pair(cp):
+        if np.status() != M:
+            print("   net", np.first().expanded_name() if np.first() else None, "<->", np.second().expanded_name() if np.second() else None, np.status())
+    for dp in xref.each_device_pair(cp):
+        if dp.status() != M:
+            print("   dev", dp.first().expanded_name() if dp.first() else None, "<->", dp.second().expanded_name() if dp.second() else None, dp.status())
+    for sp in xref.each_subcircuit_pair(cp):
+        if sp.status() != M:
+            print("   sub", sp.first().expanded_name() if sp.first() else None, "<->", sp.second().expanded_name() if sp.second() else None, sp.status())
+EOF
+```
+
+</details>
+
+The mismatch is inside `level_shift_5v` itself, not in the row: the cell fails on its own in this LVS setup. Looking at which devices or nets differ:
+
+*[Show the level_shift_5v mismatch details and LVS options (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, glob
+f = glob.glob("/var/tmp/claude-0/R/tim/B3/lvs_rowB2/*.lvsdb")[0]
+lvs = db.LayoutVsSchematic(); lvs.read(f); xref = lvs.xref(); M = db.NetlistCrossReference.Match
+for cp in xref.each_circuit_pair():
+    if cp.first() and cp.first().name == "level_shift_5v":
+        a,b = cp.first(), cp.second()
+        print("layout pins:", [p.name() for p in a.each_pin()], "schematic pins:", [p.name() for p in b.each_pin()])
+        print("layout devices:", a.device_count(), "schematic devices:", b.device_count())
+        for dp in xref.each_device_pair(cp):
+            d1,d2=dp.first(),dp.second()
+            if dp.status()!=M: print("  dev", d1.expanded_name() if d1 else None, d1.device_class().name if d1 else "", "<->", d2.expanded_name() if d2 else None, d2.device_class().name if d2 else "", dp.status())
+        for np in xref.each_net_pair(cp):
+            if np.status()!=M: print("  net", np.first().expanded_name() if np.first() else None, "<->", np.second().expanded_name() if np.second() else None, np.status())
+EOF
+grep -n "def lvs" -A25 scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives/l1_checks.py | grep -E "klayout|-rd|combine|flat|run_mode|check_ports|lvs_sub|schematic" | head -12
+```
+
+</details>
+
+*[LVS against a flattened reference (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; python3 - <<'EOF'
+import sys
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot")
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import p3block as PB, l1_checks
+D = "/var/tmp/claude-0/R/tim"
+lib = open("/home/user/gf180_cm_ip__single2diff2single/macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl").read()
+for cdl in ("rowB2", "rowB2_neg"):
+    txt = open(f"{D}/B3/{cdl}.cdl").read()
+    top = txt[txt.index(".subckt rowB"):]
+    open(f"{D}/B3/{cdl}_flat.cdl", "w").write(PB.flatten_glue(top, lib))
+for v, cdl, tag in (("B3", "rowB2_flat", "joined row (Tim's seams joined)"), ("B3", "rowB2_neg_flat", "joined row, negative: in_p3 tied to in_p2"), ("B2", "rowB2_flat", "unjoined row")):
+    ok, log = l1_checks.lvs(f"{D}/{v}/rowB_lab2.gds", "rowB", f"{D}/B3/{cdl}.cdl", f"{D}/{v}/lvs_{cdl}")
+    print(f"{tag}: KLayout LVS {'match' if ok else 'MISMATCH'}")
+EOF
+head -4 /var/tmp/claude-0/R/tim/B3/rowB2_flat.cdl | cut -c1-150
+```
+
+</details>
+
+*[Inspect the flattened LVS mismatch (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, glob
+for v in ("B3",):
+    f = glob.glob(f"/var/tmp/claude-0/R/tim/{v}/lvs_rowB2_flat/*.lvsdb")[0]
+    lvs = db.LayoutVsSchematic(); lvs.read(f); xref = lvs.xref(); M = db.NetlistCrossReference.Match
+    for cp in xref.each_circuit_pair():
+        a,b = cp.first(), cp.second()
+        print("circuit", a.name if a else None, "<->", b.name if b else None, cp.status())
+        if a: print("  layout pins:", [p.name() for p in a.each_pin()])
+        if b: print("  schematic pins:", [p.name() for p in b.each_pin()])
+        bad = [np for np in xref.each_net_pair(cp) if np.status() != M]
+        for np in bad[:12]:
+            print("   net", np.first().expanded_name() if np.first() else None, "<->", np.second().expanded_name() if np.second() else None, np.status())
+        badd = [dp for dp in xref.each_device_pair(cp) if dp.status() != M]
+        print("   devices not matched:", len(badd), [ (dp.first().expanded_name() if dp.first() else None, dp.second().expanded_name() if dp.second() else None) for dp in badd[:6]])
+EOF
+```
+
+</details>
+
+*[List the shifter's shapes along its vss edge (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+l=db.Layout(); l.read("macros/glue/level_shift_5v/layout/level_shift_5v.gds"); t=l.top_cell(); u=l.dbu
+bb=t.dbbox(); band=db.DBox(bb.left, bb.bottom, bb.right, bb.bottom+0.64)
+names={22:"COMP",30:"Poly2",33:"Contact",34:"Metal1",35:"Via1",36:"Metal2",21:"Nwell",31:"Pplus",32:"Nplus",55:"Dualgate",42:"Metal3"}
+for li in l.layer_indexes():
+    inf=l.get_info(li)
+    if inf.datatype!=0 or inf.layer not in names: continue
+    r=db.Region(t.begin_shapes_rec(li)).merged() & db.Region(band.to_itype(u))
+    if not r.is_empty(): print(f"{names[inf.layer]:9s}", [str(p.bbox().to_dtype(u)) for p in r.each()][:6])
+print("bbox", bb, "band", band)
+EOF
+```
+
+</details>
+
+*[Test two-shifter seams with DRC and LVS (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/R/tim/pair.py <<'EOF'
+import sys, os, klayout.db as db
+R = "/home/user/gf180_cm_ip__single2diff2single"
+sys.path.insert(0, R + "/scripts/l2_slot"); sys.path.insert(0, R + "/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import p3block as PB, l1_checks
+lib = open(f"{R}/macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl").read()
+def run(tag, orients, gap, join):
+    out = f"/var/tmp/claude-0/R/tim/pair_{tag}"; os.makedirs(out, exist_ok=True)
+    ly = db.Layout(); ly.dbu = 0.001; t = db.Layout(); t.read(f"{R}/macros/glue/level_shift_5v/layout/level_shift_5v.gds")
+    LS = ly.create_cell("level_shift_5v"); LS.copy_tree(t.top_cell()); top = ly.create_cell("pair")
+    x = 0.0
+    for k, o in enumerate(orients):
+        tr = db.DCplxTrans(1, 270, o == "m135", 0, 0); b = LS.dbbox().transformed(tr)
+        if k: x += gap
+        top.insert(db.DCellInstArray(LS.cell_index(), db.DCplxTrans(x - b.left, -b.bottom) * tr)); x += b.width()
+    if join:
+        insts = sorted(top.each_inst(), key=lambda i: i.dbbox().left); a, b = insts[0].dbbox(), insts[1].dbbox()
+        x0, x1 = min(a.right, b.left), max(a.right, b.left)
+        for lay in ((34, 0), (36, 0), (55, 0), (21, 0)):
+            li = ly.layer(*lay); reg = db.Region(top.begin_shapes_rec(li)).merged()
+            L = reg & db.Region(db.DBox(x0 - 0.7, -1, x0, 20).to_itype(ly.dbu)); Rr = reg & db.Region(db.DBox(x1, -1, x1 + 0.7, 20).to_itype(ly.dbu))
+            for pl in L.each():
+                bl = pl.bbox().to_dtype(ly.dbu)
+                for pr in Rr.each():
+                    br = pr.bbox().to_dtype(ly.dbu); y0, y1 = max(bl.bottom, br.bottom), min(bl.top, br.top)
+                    if abs(bl.right - x0) < 0.75 and abs(br.left - x1) < 0.75 and y1 - y0 > 0.3:
+                        top.shapes(li).insert(db.DBox(bl.right, y0, br.left, y1))
+    pins = [(li, s.text.string, s.dtext.position()) for li in ly.layer_indexes() for s in LS.shapes(li).each() if s.is_text()]
+    for k, i in enumerate(sorted(top.each_inst(), key=lambda i: i.dbbox().left)):
+        for li, name, pos in pins:
+            top.shapes(li).insert(db.DText(name if name in ("vdd", "vss") else f"{name}{k}", db.DTrans(i.dcplx_trans * pos)))
+    g = f"{out}/pair.gds"; ly.write(g)
+    ref = ".subckt pair vdd vss in_n0 in_p0 out0 in_n1 in_p1 out1\nX0 in_n0 in_p0 out0 vdd vss level_shift_5v\nX1 in_n1 in_p1 out1 vdd vss level_shift_5v\n.ends pair\n"
+    open(f"{out}/pair.cdl", "w").write(PB.flatten_glue(ref, lib))
+    n, per, rep = l1_checks.drc(g, "pair", f"{out}/drc")
+    ok, log = l1_checks.lvs(g, "pair", f"{out}/pair.cdl", f"{out}/lvs")
+    print(f"{tag:34s} DRC {n} {per or ''} | KLayout LVS {'match' if ok else 'MISMATCH'}", flush=True)
+run("vdd_facing_+0.14_joined", ["r270", "m135"], 0.14, True)
+run("vss_overlap_-0.64", ["m135", "r270"], -0.64, False)
+run("vss_touching_0.00", ["m135", "r270"], 0.0, False)
+run("vss_overlap_-0.64_joined", ["m135", "r270"], -0.64, True)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; timeout 1500 python3 /var/tmp/claude-0/R/tim/pair.py 2>&1 | grep -E "DRC|rror" | head
+```
+
+</details>
+
+The vdd5-facing seam, joined, passes both: DRC 0 and LVS match. Every vss-side seam fails LVS, even with the cells merely touching. Reading the cross-reference of the joined vss case:
+
+*[Inspect the vss-seam LVS mismatch (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, glob
+for tag in ("vss_overlap_-0.64_joined", "vss_touching_0.00"):
+    f = glob.glob(f"/var/tmp/claude-0/R/tim/pair_{tag}/lvs/*.lvsdb")[0]
+    lvs = db.LayoutVsSchematic(); lvs.read(f); xref = lvs.xref(); M = db.NetlistCrossReference.Match
+    print("==", tag)
+    for cp in xref.each_circuit_pair():
+        bad = [np for np in xref.each_net_pair(cp) if np.status() != M]
+        for np in bad[:10]: print("   net", np.first().expanded_name() if np.first() else None, "<->", np.second().expanded_name() if np.second() else None, np.status())
+        badd = [dp for dp in xref.each_device_pair(cp) if dp.status() != M]
+        for dp in badd[:8]:
+            d1, d2 = dp.first(), dp.second()
+            print("   dev", (d1.expanded_name(), d1.device_class().name) if d1 else None, "<->", (d2.expanded_name(), d2.device_class().name) if d2 else None, dp.status())
+    nl = lvs.netlist(); c = nl.circuit_by_name("pair")
+    from collections import Counter
+    print("   layout device classes:", Counter(d.device_class().name for d in c.each_device()))
+    sc = lvs.reference.circuit_by_name("PAIR")
+    print("   schematic device classes:", Counter(d.device_class().name for d in sc.each_device()))
+EOF
+```
+
+</details>
+
+*[Rerun the vss-seam pairs with separate vdd nets (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="/var/tmp/claude-0/R/tim/pair.py"; s=open(p).read()
+s=s.replace('top.shapes(li).insert(db.DText(name if name in ("vdd", "vss") else f"{name}{k}", db.DTrans(i.dcplx_trans * pos)))',
+            'top.shapes(li).insert(db.DText(("vdd" if SHARED_VDD else f"vdd{k}") if name == "vdd" else "vss" if name == "vss" else f"{name}{k}", db.DTrans(i.dcplx_trans * pos)))')
+s=s.replace('ref = ".subckt pair vdd vss in_n0 in_p0 out0 in_n1 in_p1 out1\\nX0 in_n0 in_p0 out0 vdd vss level_shift_5v\\nX1 in_n1 in_p1 out1 vdd vss level_shift_5v\\n.ends pair\\n"',
+            'v0, v1 = ("vdd", "vdd") if SHARED_VDD else ("vdd0", "vdd1")\n    ref = f".subckt pair {\' \'.join(dict.fromkeys([v0, v1]))} vss in_n0 in_p0 out0 in_n1 in_p1 out1\\nX0 in_n0 in_p0 out0 {v0} vss level_shift_5v\\nX1 in_n1 in_p1 out1 {v1} vss level_shift_5v\\n.ends pair\\n"')
+s=s.replace('def run(tag, orients, gap, join):', 'def run(tag, orients, gap, join, shared=True):\n    global SHARED_VDD; SHARED_VDD = shared')
+s=s[:s.index('run("vdd_facing')] + '''run("vss_overlap_-0.64_joined_vddsplit", ["m135", "r270"], -0.64, True, False)
+run("vss_overlap_-0.64_vddsplit", ["m135", "r270"], -0.64, False, False)
+'''
+open(p,"w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; timeout 1500 python3 /var/tmp/claude-0/R/tim/pair.py 2>&1 | grep -E "DRC|rror|Trace" | head
+```
+
+</details>
+
+*[Restrict the vss-seam join to Dualgate (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="/var/tmp/claude-0/R/tim/schemeB.py"; s=open(p).read()
+s=s.replace('''    for a, b in zip(bx, bx[1:]):
+        x0, x1 = min(a.right, b.left), max(a.right, b.left)
+        for lay in ((34, 0), (36, 0), (55, 0), (21, 0)):''','''    for a, b in zip(bx, bx[1:]):
+        x0, x1 = min(a.right, b.left), max(a.right, b.left)
+        if b.left < a.right:      # vss sides overlapping: only the Dualgate seam is filled
+            top.shapes(ly.layer(55, 0)).insert(db.DBox(x0 - 0.5, 0.355, x1 + 0.5, 9.395))
+            continue
+        for lay in ((34, 0), (36, 0), (55, 0), (21, 0)):''')
+open(p,"w").write(s)
+EOF
+grep -n "0.355\|9.395" /var/tmp/claude-0/R/tim/schemeB.py | head -2; python3 -c "
+import klayout.db as db; l=db.Layout(); l.read('macros/glue/level_shift_5v/layout/level_shift_5v.gds'); t=l.top_cell()
+r=db.Region(t.begin_shapes_rec(l.find_layer(55,0))).bbox().to_dtype(l.dbu); b=t.dbbox(); print('DV in cell x', r.left-b.left, r.right-b.left, '(becomes y after r270/m135)')"
+```
+
+</details>
+
+*[DRC, LVS and negative test of the 4-bit mirrored row (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/db.DBox(x0 - 0.5, 0.355, x1 + 0.5, 9.395)/db.DBox(x0 - 0.5, 0.0, x1 + 0.5, 9.75)/' /var/tmp/claude-0/R/tim/schemeB.py && source .designinit >/dev/null 2>&1; timeout 600 python3 /var/tmp/claude-0/R/tim/schemeB.py -0.64 0.14 1 /var/tmp/claude-0/R/tim/B4 2>&1 | tail -1; python3 - <<'EOF'
+import sys, klayout.db as db
+R="/home/user/gf180_cm_ip__single2diff2single"
+sys.path.insert(0, R+"/scripts/l2_slot"); sys.path.insert(0, R+"/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import p3block as PB, l1_checks
+D="/var/tmp/claude-0/R/tim"
+ly=db.Layout(); ly.read(f"{D}/B4/rowB.gds"); top=ly.cell("rowB"); LS=ly.cell("level_shift_5v")
+pins=[(li,s.text.string,s.dtext.position()) for li in ly.layer_indexes() for s in LS.shapes(li).each() if s.is_text()]
+for k,i in enumerate(sorted(top.each_inst(), key=lambda i: i.dbbox().left)):
+    for li,name,pos in pins:
+        top.shapes(li).insert(db.DText({"vdd": "vdd01" if k < 2 else "vdd23", "vss": "vss"}.get(name, f"{name}{k}"), db.DTrans(i.dcplx_trans*pos)))
+ly.write(f"{D}/B4/rowB_lab.gds")
+ok, _ = l1_checks.lvs(f"{D}/B4/rowB_lab.gds", "rowB", f"{D}/B3/rowB2_flat.cdl", f"{D}/B4/lvs")
+nok, _ = l1_checks.lvs(f"{D}/B4/rowB_lab.gds", "rowB", f"{D}/B3/rowB2_neg_flat.cdl", f"{D}/B4/lvs_neg")
+print("4-bit mirrored row, Tim's seams: KLayout LVS", "match" if ok else "MISMATCH", "| negative (in_p3 tied to in_p2):", "fails as expected" if not nok else "DID NOT FAIL")
+EOF
+```
+
+</details>
+
+*[LVS-check the upright one-orientation row (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; timeout 600 python3 macros/glue/scripts/array_test.py '{"N":4,"P_LS":8.91,"G_STD":null,"P_HV":0,"G_HV":0,"JOIN":1}' /var/tmp/claude-0/R/tim/A1 2>&1 | tail -1; python3 - <<'EOF'
+import sys, klayout.db as db
+R="/home/user/gf180_cm_ip__single2diff2single"
+sys.path.insert(0, R+"/scripts/l2_slot"); sys.path.insert(0, R+"/scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives")
+import p3block as PB, l1_checks
+D="/var/tmp/claude-0/R/tim/A1"
+ly=db.Layout(); ly.read(f"{D}/arr.gds"); top=ly.cell("arr"); LS=ly.cell("level_shift_5v")
+pins=[(li,s.text.string,s.dtext.position()) for li in ly.layer_indexes() for s in LS.shapes(li).each() if s.is_text()]
+for k,i in enumerate(sorted(top.each_inst(), key=lambda i: i.dbbox().left)):
+    for li,name,pos in pins:
+        top.shapes(li).insert(db.DText(name if name in ("vdd","vss") else f"{name}{k}", db.DTrans(i.dcplx_trans*pos)))
+ly.write(f"{D}/arr_lab.gds")
+lib=open(R+"/macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl").read()
+ref=".subckt arr vdd vss "+" ".join(f"in_n{k} in_p{k} out{k}" for k in range(4))+"\n"+"".join(f"X{k} in_n{k} in_p{k} out{k} vdd vss level_shift_5v\n" for k in range(4))+".ends arr\n"
+open(f"{D}/arr.cdl","w").write(PB.flatten_glue(ref, lib)); open(f"{D}/arr_neg.cdl","w").write(PB.flatten_glue(ref.replace("X3 in_n3 in_p3","X3 in_n3 in_p2"), lib))
+ok,_=l1_checks.lvs(f"{D}/arr_lab.gds","arr",f"{D}/arr.cdl",f"{D}/lvs"); nok,_=l1_checks.lvs(f"{D}/arr_lab.gds","arr",f"{D}/arr_neg.cdl",f"{D}/lvs_neg")
+print("4-bit upright row (r180, pitch 8.91, vdd5 Metal2 bridges): KLayout LVS", "match" if ok else "MISMATCH", "| negative:", "fails as expected" if not nok else "DID NOT FAIL")
+EOF
+```
+
+</details>
+
+Both schemes now pass DRC, LVS and the negative test with our copy. One more fact matters for the recommendation: which of Tim's cells his delivered bias generator actually uses.
+
+*[Check which bias_generator cells Tim's top uses (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/src/gf180mcu_ocd_ip__biasgen && grep -h "^use bias_generator" magic/*.mag | sort | uniq -c; grep -l "bias_generator_be0n\|bias_generator_be1n\|bias_generator_be1p" magic/*.mag xschem/*.sch 2>/dev/null | head; git log --format="%h %ad %s" --date=short -3 -- magic/bias_generator_be0n.mag magic/bias_generator_be1n.mag | cut -c1-120
+```
+
+</details>
+
+*[Wrote array_mirror_test.py (in the cloud container; 1 lines of output).]*
+
+*[Run the repo mirrored-row test and save GDS and render (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; timeout 900 python3 macros/glue/scripts/array_mirror_test.py 4 /var/tmp/claude-0/R/tim/repo4 2>&1 | tail -1; mkdir -p macros/glue/arrays && cp /var/tmp/claude-0/R/tim/repo4/ls_row_mirrored.gds macros/glue/arrays/ls_row_mirrored4_test.gds && python3 /var/tmp/claude-0/R/render.py macros/glue/arrays/ls_row_mirrored4_test.gds macros/glue/arrays/ls_row_mirrored4_test.png >/dev/null && echo png ok
+```
+
+</details>
+
+*[Read ls_row_mirrored4_test.png (in the cloud container; image shown to the assistant).]*
+
+The square render is hard to read for a 6.6:1 row. Re-rendering it wide:
+
+*[Re-render the mirrored row at a wide aspect (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed 's/v.save_image(png, 900, 900)/v.save_image(png, int(sys.argv[3]), int(sys.argv[4]))/' /var/tmp/claude-0/R/render.py > /var/tmp/claude-0/R/render_wh.py && python3 /var/tmp/claude-0/R/render_wh.py macros/glue/arrays/ls_row_mirrored4_test.gds macros/glue/arrays/ls_row_mirrored4_test.png 2000 340 >/dev/null && echo ok
+```
+
+</details>
+
+*[Read ls_row_mirrored4_test.png (in the cloud container; image shown to the assistant).]*
+
+*[Document the mirroring findings, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> macros/glue/README.md <<'EOF'
+
+### Does Tim mirror neighbours? (owner's question, 12 Dec)
+
+Tim does both, in different cells. Read from his Magic sources at `96a93f8`, converted to GDS with Magic 8.3.706.
+
+| Tim's cells | used by his delivered bias generator? | `level_shift_5v` | neighbours meet |
+| --- | --- | --- | --- |
+| `be0p`, `ben1um`, `ben250nm`, `fe`, `voltgen` | **yes**: `be0p` x3, `ben1um` x3, `ben250nm`, `fe` | upright, **one orientation (r180), none mirrored** | rings overlap 0.84 um (pitch 8.91 um), or a gap of +0.16 / +0.63 um |
+| `be0n`, `be1n`, `be1p` | **no**: not instantiated anywhere; from his first port from IHP (fc746b3, 9 Oct) | lying on its side, **alternately r270 and m135 (mirror images)** | vdd5 side to vdd5 side, 0.14 um apart; vss side to vss side, overlapping by 0.64 um |
+
+**Standard cells.** Tim mirrors these in both schemes, so that each group of `diode_2` + `inv_2` + `fillcap_4` sits
+over its own shifter's input:
+- in `be0n` / `be1n` / `be1p` the groups alternate between r0 and m90;
+- in `ben1um`, `ben250nm` and `fe` the group is m90 next to an r0 `tap_2`.
+
+**`hv_inv_1`** (`voltgen`): all m90, so one mirrored orientation for all, overlapping by 0.49 um.
+
+**Both shifter rows check out with our copy.** The checks are KLayout DRC, KLayout LVS against N `level_shift_5v`
+(flattened into devices), and a negative test (one input tied to its neighbour's in the reference).
+
+| row | test | size, 4 shifters (um) | per shifter (um2) | DRC | LVS | negative test |
+| --- | --- | --- | --- | --- | --- | --- |
+| upright, r180, pitch 8.91 | `array_test.py`, `G_STD` null, `P_HV` 0 | 36.48 x 16.31 | 149 | 0 | match | fails as it should |
+| mirrored, lying (r270 / m135) | `array_mirror_test.py 4` (`arrays/ls_row_mirrored4_test.*`) | 64.86 x 9.75 | 158 | 0 | match | fails as it should |
+
+**Joins the parent draws in the mirrored row:**
+- **Where the vdd5 sides face each other (0.14 um apart):** join Metal1, Metal2, the n-well and the Dualgate across
+  the gap. Unjoined, M1.2a and M2.2a fire.
+- **Where the vss sides overlap (0.64 um):** fill only the Dualgate seam. The two Dualgate edges end up 0.07 um
+  apart (DV.2). Joining anything more there bridges shapes of both cells and breaks LVS; that was found and fixed
+  while testing.
+- **vdd5:** one net per facing pair, so a rail must join the pairs.
+
+**The upright row** needs only the vdd5 Metal2 bridges between neighbours. The n-well join is needed only when an
+`hv_inv_1` row sits next to it.
+
+**Which to use:**
+- **Upright, one orientation:** the denser row (149 against 158 um2 per shifter), and the scheme in Tim's
+  delivered layout.
+- **Mirrored, lying:** a row 9.75 um high instead of 16.3 um, for a long narrow band. Its seams need more fill.
+
+**LVS of glue cells inside a parent.** The substrate becomes a sixth pin of `level_shift_5v`, so hierarchical KLayout
+LVS reports the cell as NoMatch. Flatten the glue cells in the reference, as `scripts/l2_slot/p3block.py`
+(`flatten_glue`) does.
+EOF
+git add macros/glue/README.md macros/glue/scripts/array_mirror_test.py macros/glue/arrays/ls_row_mirrored4_test.gds macros/glue/arrays/ls_row_mirrored4_test.png && git commit -q -F - <<'EOF'
+macros/glue : does Tim mirror neighbouring level shifters? Both schemes checked (owner's question, 12 Dec)
+
+Read from gf180mcu_ocd_ip__biasgen 96a93f8 (Magic sources converted to GDS).
+- Delivered bias generator (be0p x3, ben1um x3, ben250nm, fe) and voltgen:
+  level_shift_5v upright in one orientation (r180), not mirrored; rings
+  overlap 0.84 um at pitch 8.91 um.
+- be0n / be1n / be1p (not instantiated anywhere; from the first IHP port):
+  shifters lying, alternately r270 / m135 (mirror images); vdd5 sides
+  0.14 um apart, vss sides overlapping 0.64 um.
+- Standard cells mirrored per bit group in both; hv_inv_1 all m90.
+
+Both rows with our copy, 4 shifters:
+- upright 36.48 x 16.31 um: KLayout DRC 0, LVS match, negative test fails;
+- mirrored 64.86 x 9.75 um: the same.
+The mirrored row needs Metal1 / Metal2 / n-well / Dualgate joins where the
+vdd5 sides face, and only a Dualgate fill where the vss sides overlap.
+scripts/array_mirror_test.py builds and checks it; README section 7.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros; git merge -q --no-edit origin/claude/l1-logic-macros 2>&1 | tail -1; for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"; git status --short | head -3
+```
+
+</details>
+
+Pushed (dbf65a56), tree clean. Now the chat log export. Finding the exporter and the existing log in the notes worktree:
+
+*[Locate the exporter, existing log and transcript (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status -sb | head -1; find . -name "export_chatlog.py" -not -path "./.git/*" | head; ls sudelbuecher/chatlog/ | grep -i "l1-logic" ; ls -la /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl | awk '{print $5}'
+```
+
+</details>
+
+*[Read the current log header and exporter usage (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md | cut -c1-200; sed -n '1,40p' sudelbuecher/chatlog/export_chatlog.py | grep -E "argv|usage|Usage|def main" | head
+```
+
+</details>
+
+*[Export the chat log to a scratch file and inspect it (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl /var/tmp/claude-0/R/chat_new.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -3; head -12 /var/tmp/claude-0/R/chat_new.md | cut -c1-220; wc -l /var/tmp/claude-0/R/chat_new.md /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md
 ```
 
 </details>

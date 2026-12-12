@@ -233,3 +233,21 @@ Times UTC, 2026-12-01.
   - `scripts/array_test.py`, 4 bits: KLayout DRC 0 at 36.48 x 29.2 um, with a vdd5 Metal2 bridge between shifters and
     one vdd5 n-well.
   - README section 7 (a32e2081). Sent to the coordinator and l2-slot.
+- **Owner: "explore whether Tim's level shifter arrays mirror some of the macros".** Read
+  `gf180mcu_ocd_ip__biasgen` 96a93f8 from its Magic sources (converted to GDS).
+  - **Delivered bias generator** (`be0p` x3, `ben1um` x3, `ben250nm`, `fe`) and `voltgen`: shifters upright in one
+    orientation (r180), not mirrored; rings overlap 0.84 um at pitch 8.91 um.
+  - **`be0n` / `be1n` / `be1p`:** not instantiated anywhere; from the first IHP port. Shifters lie on their side,
+    alternately r270 / m135 (mirror images); vdd5 sides 0.14 um apart, vss sides overlapping 0.64 um.
+  - **Standard cells** are mirrored per bit group; `hv_inv_1` all m90.
+  - **Both rows checked with our copy** (4 shifters): KLayout DRC 0, LVS match, negative test fails.
+    - Upright: 36.48 x 16.31 um.
+    - Mirrored: 64.86 x 9.75 um; its seams need Metal1 / Metal2 / n-well / Dualgate joins on the vdd5 side and only
+      a Dualgate fill on the vss side.
+  - **Two test artefacts on the way, found and fixed:**
+    - glue cells must be flattened in the KLayout reference (the substrate becomes a sixth pin);
+    - a generic join across the vss overlap breaks LVS.
+  - README section 7, `scripts/array_mirror_test.py` (dbf65a56).
+- **Chat log re-exported** through the record stamped 2026-12-12 07:00 Berlin (33 turns). Header line without a
+  model name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in, as the owner asked
+  on 4 Dec.
