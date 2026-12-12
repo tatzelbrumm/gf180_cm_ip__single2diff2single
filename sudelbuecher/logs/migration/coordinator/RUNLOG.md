@@ -712,3 +712,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   all checks pass, XOR 0. A mostly empty column (about 7 x 23 um) remains between the middle cells and the mirror
   (the session calls it the routing channel). Further shrink needs owner options (a) narrower pair, (b) mirror
   turned 90 deg (loses the P1 joint), (c) start-up gates folded (circuit change). Render sent; bg_core_pd on hold.
+- Owner: close the empty column in oa_core_pd first (options a-c not chosen). Sent to l2-slot; bg_core_pd on hold.
