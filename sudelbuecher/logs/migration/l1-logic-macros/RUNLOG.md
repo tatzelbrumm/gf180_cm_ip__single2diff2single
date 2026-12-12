@@ -215,3 +215,21 @@ Times UTC, 2026-12-01.
   - R2 (more than one via per connection) on `s16_ls5`: its routing, from l2-slot's router, has 6 of 7 Via1 and 11 of
     15 Via2 connections on a single cut.
   - Asked the coordinator: fix it in `s16_ls5` (option a) or in l2-slot's router (option b). No cell changed.
+
+## 12 Dec 2026 (owner, directly in this session)
+
+- **xschemrc.** `macros/s16_ctrl/schematic/xschem/xschemrc` was already on `migration` (coordinator, 2f44e8b7). Merged
+  it into this branch: the three sheets netlist with 0 missing symbols.
+  - Testbenches rc: put on the project template, importing `../../schematic/xschem/xschemrc` (1d58eb04). The netlists
+    are identical, and the run scripts' `-o` folder is kept.
+  - A push was rejected because the owner had pushed hand edits of the s16 sheets to this branch this morning
+    (a932541e). Merged them (9ef62a41); the sheets still netlist with 0 missing symbols.
+- **`xgate.sym`.** Imported unchanged on 1 Dec from `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` 96a93f8 (eb83fc11).
+  Its sha256 still matches `PROVENANCE.md`.
+- **Owner's decision: retire `s16_ls5` as a layout primitive.** The owner is redesigning the switch matrix and the
+  control logic; the l2 layouters build arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1`.
+  - Measured Tim's pitches from his GDS: shifters at 8.91 um with overlapping rings, the 3.3 V row on the bit pitch,
+    `hv_inv_1` at 2.68 um.
+  - `scripts/array_test.py`, 4 bits: KLayout DRC 0 at 36.48 x 29.2 um, with a vdd5 Metal2 bridge between shifters and
+    one vdd5 n-well.
+  - README section 7 (a32e2081). Sent to the coordinator and l2-slot.
