@@ -54,3 +54,64 @@ which carries these items:
 | `pad_ref_rb.sch` (`vcm_rb`) | none | `l2s_rvcm`: 4 dummy stripes 1 x 7.90 on `vss` | add |
 | `bg_core_pd.sch` | XMS1 2 x 0.36 / 30 in series (v4) | `l2s_su_bg`, the same | none |
 | `pad_ref_rb.sch` (`vcm_rb`) | RVCM 26 stripes (v4) | `l2s_rvcm`, 26 stripes (l1-passives' `rvcm` at `a242703` has 27; regenerated here with their generator) | none |
+
+## 5. Task R step 3 (8 Dec): dummies changed by the confirmed l1 cells
+
+The l1 changes the owner confirmed on 8 Dec (migration 163a80d9) change the size of some dummies. Layout decides
+(stretto rule 7). Each block's KLayout LVS against today's sheet shows only these devices as "MatchWithWarning"
+(parameter W). Their nets and all other devices match, and netgen matches every block.
+
+| Sheet (netlist) | Device | Sheet today | Drawn | Cause |
+| --- | --- | --- | --- | --- |
+| `bg_core_pd` (`bg_core_pd.spice:115`) | XDNP | W = {wn} (10 um total), L {lnp} = 10, nf 2 | W 2 (two 1 um end dummies) | l1-nmos-arrays: narrow end dummies in `bg_npair_slot` |
+| `oa_core_pd` (`oa_core_pd.spice:37`) | XDN | W 9.99 um, L 2, nf 6 | W 6 | l1-nmos-arrays: narrow end dummies in `oa_npair_slot` |
+| `oa_core_pd` (`oa_core_pd.spice:34`) | XDMPL | W = {wpu} (8 um total), L 4, nf 4 | W 4 | l1-pmos-arrays P1: the end dummies at the joint with `pmos_dist_oa_mirror` go |
+| `bias_dist_pd` (`bias_dist_pd.spice:41`) | XDPOL | W = {wpu} (8 um total), L 4, nf 4 | W 4 | P1, the same joint, other side |
+| `pad_ref_rb` / `vcm_rb` (`pad_ref_rb.spice:80`) | XMDM | W 3 um, L 6, nf 2 | W 2 | l1-nmos-arrays: narrow end dummies in `nmirror_bd_slot` |
+| `pad_ref_rb` / `vref_s2d_rb` | XF (fold) | nf 4 | nf 1 (one 40 um island) | l1-nmos-arrays: `nfold_rb_slot` F as one island. KLayout combines the fingers and matches; for the sheet's record |
+| `pad_ref_rb` / `vcm_rb` | XBA, XBB | sources BA_s, BB_s | one node bt (one n-well) | l1-pmos-arrays P7: `pmos_rb_tubs` ports BA_g BA_d BB_d bt. The same net on the sheet, so no change |
+
+**Done (8 Dec, coordinator: "edit the five dummy W values (and the vref_s2d_rb XF nf 4 -> 1) yourself, in both the
+netlists and the .sch, in one commit"):**
+- XDNP W 2u; XDN W 6u; XMDM W 2u; XF nf 1.
+- XDMPR removed from `oa_core_pd` and XDPOL from `bias_dist_pd`: the joint-side dummy of each mirror, which P1 removed.
+  The sheets drew two dummies per mirror, W 4 each, which LVS combined to 8.
+- The comment texts on the sheets are updated.
+- `scripts/g2slot/check_sheets.py` (xschem netlists every sheet and compares it with its source netlist, device by
+  device, sizes included): TOTAL MISMATCHES 0 before and after. `oa_core_pd` has 21 devices (was 22),
+  `bias_dist_pd` 23 (was 24).
+
+LU.7 in the blocks alone: `vcm_rb` n-well 3 (`pmos_vcm_tail`, its west ring side open for the P2 joint) is at 2.78 %.
+In `pad_ref_rb`, where the joint closes it with `pmos_tree_mirror`, no well is below 3 %. The P1 pair
+(`oa_core_pd` | `bias_dist_pd`) is joined in `slot_16`; the slot's per-well check covers it.
+
+## 6. `oa_core_pd` stretto (owner 12 Dec, via the coordinator): layout-forced changes, for the sheets later
+
+Not yet in the schematics (owner: "backannotate in due time"; coordinator: do not edit them now). No device is added
+or removed; W, L and the nets are as in `macros/oa_core_pd/netlist/source/oa_core_pd.spice`. The gate-line form
+draws every finger as its own COMP island (l1-nmos-arrays' rework rule: a device of n fingers becomes `m = n`, junction
+areas from the extraction).
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XP8C | W 8 u, L 1 u, nf 2 | two separate 4 um islands on the `vpc` gate line (`oas_pvpc`, no ring) | nf 2 -> m 2 |
+| XMCS, XMCL | W 2 u, L 17.5 u, nf 2 each | two 1 um islands each (l1's `oa_triode_slot`, unchanged) | nf 2 -> m 2 |
+| XM10, XM11 | nf 18 / nf 9 | 18 / 9 islands (l1's `oa_npair_slot`, unchanged) | nf -> m (l1-nmos-arrays BACKANNOTATION, "Rework") |
+| XP2C, XP0C, XMC10, XMS2, XSVPG, XSKS, XMS3 | nf 1 | one island each on a gate line of their own gate net, no guard ring (owner 12 Dec: the small transistors do not belong into a guard ring) | none |
+| XDN, XDT, XDMPL, XDP0 | dummies | as the l1 cells draw them (6 x 1 um on `vnc`, 2 x 1 um on `vbr`, the mirror's) | none |
+
+## 7. `bg_core_pd` stretto (owner 12 Dec, via the coordinator): layout-forced changes, for the sheets later
+
+Not yet in the schematics (coordinator: do not edit them now). W, L and the nets are as in
+`macros/bg_core_pd/netlist/source/bg_core_pd.spice`. Two dummy resistors are not drawn; no active device is added or
+removed. Note: `docs/migration/l2-slot/STRETTO_BG.md`.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XDR2, XDR3 | dummy resistors (vss vss vss), `bg_core_pd.spice:118-119` | not drawn: l1-passives' `bg_res` (ecd95c71) has one dummy stripe per end, 75 stripes = 73 + 2. Left out of both LVS references (`p3block` `drop`); XDR0 / XDR1 match the two drawn ones | remove XDR2, XDR3 |
+| XNA, XNB | W 10 u, L 10 u, nf 2 each | two separate 5 um islands each (l1's `bg_npair_slot_line()`, unchanged) | nf 2 -> m 2 (l1-nmos-arrays' rework rule) |
+| XMS2, XMS3, XSKS | nf 1 | one island each on a gate line of its own gate net (`bgs_n3`), no guard ring | none |
+| XSPG | nf 1 | one island on its own gate line in the cascodes' n-well (`bgs_spg`), no guard ring | none |
+| XPA, XPB, XPAC, XPBC, XDPL, XDPR | as on the sheet | l1-pmos-arrays' `pmos_bg_mirror` / `pmos_bg_cascodes` (2fb8efe9), unchanged | none from this block (see l1-pmos-arrays' notes) |
+| XDNP | W 2 u, nf 2 (section 5) | two 1 um end dummies of the pair | none |
+| XMS1A, XMS1B, XQ1, XQ2, resistor chains | as on the sheet | `l2s_su_bg`, `pnp8`, `bg_res`, unchanged | none |

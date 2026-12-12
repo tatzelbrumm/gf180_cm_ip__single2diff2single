@@ -38,9 +38,14 @@ CHECKS = os.path.join(HERE, ".cache", "src_pmos_abut", "scripts", "primitives")
 BLOCKS = {}
 
 
-def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None):
+def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None, gen=None,
+          port_layer=2, access_m3=True, drop=()):
+    """place may be a function returning (place list, W, H) (blocks built from generated cells, stretto_oa.py); gen:
+    a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs; drop:
+    instances of the block's own sheet that the layout does not draw (left out of both references, listed in
+    BACKANNOTATION.md)"""
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
-                        join=join or {},
+                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -48,95 +53,124 @@ def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detai
 # cascodes, BG mirror (rotated by 180 degrees: its cb pins face the cascodes), then the single transistors in two abutted columns;
 # 2.1 um (3 tracks) between cells, 3.5 um margins (ports on the bottom edge).
 _Y, _G = 3.5, 2.1
-_xa = _G
-_xc = _xa + 95.46 + _G     # mirrors with the second contact row (fddad169): 95.46 x 25.46, 42.56 x 26.08
-_xd = _xc + 11.50 + _G
-_xb = _xd + 6.94 + _G
-_x1 = _xb + 42.56 + _G
+# Task R (P1, l1-pmos-arrays 163a80d9): pmos_dist_oa_mirror 90.60 x 25.46 with its west side open sits on the block's
+# west edge (x 0) and continues pmos_oa_core_mirror (east side open, on oa_core_pd's east edge): one gate line, one
+# n-well, one ring across the two blocks. The row sits at 3.7 so that the joint keeps both blocks on the 0.7 grid
+# (bias_dist_pd y = oa_core_pd y + 31.0 - 3.7 = + 27.3).
+_YD = 2.3                        # stretto: 2.3 (was 3.7); P1 offset oa y + 28.9 - 2.3 = + 26.6, on the 0.7 grid
+_xa = 0.0
+# Stretto P9 (l1-pmos-arrays 1bdf9f4d): A | C | D | Bm abutted with shared ring sides, one n-well; the row is 144.96
+# long (was 157.90 with 2.1 um gaps) and 26.20 high (the BG cascodes)
+_xc = _xa + 89.16
+_xd = _xc + 9.62
+_xb = _xd + 5.06
+_x1 = round(_xb + 41.12 + _G, 2)
 _x2 = _x1 + 6.30 + _G
 block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "bias_dist_pd",
-      round(_x2 + 4.78 + _G, 2), round(_Y + 26.08 + 3.5, 2), [
-    ("A", "pmos_dist_oa_mirror", _xa, _Y, None, dict(vpg_oa="vpg_oa", co0="co0", co1="co1", co2="co2", vdd="vdd")),
-    ("C", "pmos_oa_cascodes", _xc, _Y, None, dict(co0="co0", co1="co1", co2="co2", d0="d0", d1="d1", d2="d2",
+      round(_x2 + 4.78 + _G, 2), round(_YD + 26.20 + 2.8, 2), [      # stretto: 2.8 um on top (co / d nets)
+    ("A", "pmos_dist_oa_mirror", _xa, _YD, None, dict(vpg_oa="vpg_oa", co0="co0", co1="co1", co2="co2", vdd="vdd")),
+    ("C", "pmos_oa_cascodes", _xc, _YD, None, dict(co0="co0", co1="co1", co2="co2", d0="d0", d1="d1", d2="d2",
                                                    vpc_oa="vpc_oa", vdd="vdd")),
-    ("D", "pmos_dist_bg_cascodes", _xd, _Y, None, dict(cb0="cb0", cb1="cb1", cb2="cb2", d0="d0", d1="d1", d2="d2",
+    ("D", "pmos_dist_bg_cascodes", _xd, _YD, None, dict(cb0="cb0", cb1="cb1", cb2="cb2", d0="d0", d1="d1", d2="d2",
                                                         vpcl="vpcl", vdd="vdd")),
-    ("Bm", "pmos_dist_bg_mirror", _xb, _Y, "R180", dict(vpg_bg="vpg_bg", cb0="cb0", cb1="cb1", cb2="cb2", cbv="cbv",
+    ("Bm", "pmos_dist_bg_mirror", _xb, _YD, "R180", dict(vpg_bg="vpg_bg", cb0="cb0", cb1="cb1", cb2="cb2", cbv="cbv",
                                                        vdd="vdd")),
-    ("PBCV", "l2s_p_w12l1nf2", _x1, _Y, None, dict(d="ivcm", g="vpc_bg", s="cbv", vdd="vdd")),
-    ("PS0", "l2s_p_w4l1", _x1, _Y + 9.98, None, dict(d="iout0", g="en0_b", s="d0", vdd="vdd")),
-    ("PS1", "l2s_p_w4l1", _x1, _Y + 9.98 + 7.48, None, dict(d="iout1", g="en1_b", s="d1", vdd="vdd")),
-    ("PS2", "l2s_p_w4l1", _x2, _Y, None, dict(d="iout2", g="en2_b", s="d2", vdd="vdd")),
-    ("TSP", "l2s_p_w1l1", _x2, _Y + 7.48, None, dict(d="vpc_bg", g="selbg_b", s="vpcl", vdd="vdd")),
-    ("SPU", "l2s_p_w1l1", _x2, _Y + 7.48 + 4.48, None, dict(d="vpcl", g="selbg", s="vdd", vdd="vdd")),
-    ("TSN", "l2s_tsn", _x2, _Y + 7.48 + 2 * 4.48, None, dict(vpc_bg="vpc_bg", vpcl="vpcl", selbg="selbg", vss="vss")),
+    ("PBCV", "l2s_p_w12l1nf2", _x1, _YD, None, dict(d="ivcm", g="vpc_bg", s="cbv", vdd="vdd")),
+    ("PS0", "l2s_p_w4l1", _x1, _YD + 9.98, None, dict(d="iout0", g="en0_b", s="d0", vdd="vdd")),
+    ("PS1", "l2s_p_w4l1", _x1, _YD + 9.98 + 7.48, None, dict(d="iout1", g="en1_b", s="d1", vdd="vdd")),
+    ("PS2", "l2s_p_w4l1", _x2, _YD, None, dict(d="iout2", g="en2_b", s="d2", vdd="vdd")),
+    ("TSP", "l2s_p_w1l1", _x2, _YD + 7.48, None, dict(d="vpc_bg", g="selbg_b", s="vpcl", vdd="vdd")),
+    ("SPU", "l2s_p_w1l1", _x2, _YD + 7.48 + 4.48, None, dict(d="vpcl", g="selbg", s="vdd", vdd="vdd")),
+    ("TSN", "l2s_tsn", _x2, _YD + 7.48 + 2 * 4.48, None, dict(vpc_bg="vpc_bg", vpcl="vpcl", selbg="selbg", vss="vss")),
 ], {
-    "vpg_oa": ("bottom", 2, 40), "vdd": ("bottom", 40, 95), "vpc_oa": ("bottom", 96, 112),
-    "vpg_bg": ("bottom", 120, 165), "vpc_bg": ("bottom", 160, 180), "ivcm": ("bottom", 160, 180),
-    "iout0": ("bottom", 160, 180), "iout1": ("bottom", 160, 180), "iout2": ("bottom", 160, 180),
-    "en0_b": ("bottom", 160, 180), "en1_b": ("bottom", 160, 180), "en2_b": ("bottom", 160, 180),
-    "selbg": ("bottom", 160, 180), "selbg_b": ("bottom", 160, 180), "vss": ("bottom", 160, 180),
-}, detail=(140.0, 0.0, 182.24, 33.08))
+    "vpg_oa": ("bottom", 5, 40), "vdd": ("bottom", 40, 88), "vpc_oa": ("bottom", 86, 100),     # P9 row: windows
+    "vpg_bg": ("bottom", 100, 146), "vpc_bg": ("bottom", 130, 161), "ivcm": ("bottom", 130, 161),  # follow the
+    "iout0": ("bottom", 130, 161), "iout1": ("bottom", 130, 161), "iout2": ("bottom", 130, 161),   # shorter row
+    "en0_b": ("bottom", 130, 161), "en1_b": ("bottom", 130, 161), "en2_b": ("bottom", 130, 161),
+    "selbg": ("bottom", 130, 161), "selbg_b": ("bottom", 130, 161), "vss": ("bottom", 130, 161),
+}, keepout=[(k, 0.0, 0.0, 1.0, round(_YD - 0.1, 2)) for k in range(3)]       # the P1 joint: the router stays off
+    + [(k, 0.0, round(_YD + 25.46 + 0.1, 2), 1.0, round(_YD + 26.20 + 2.8, 2)) for k in range(3)]   # beside A
+    # P9: where a shared ring side stands above a shorter neighbour (ring 0.43, n-well 0.59, Dualgate 0.67 past the
+    # outline), no router Metal1 (l1-pmos-arrays): above the OA cascodes on both sides, above the BG mirror at D
+    + [(0, round(_xc - 0.3, 2), round(_YD + 20.1, 2), round(_xc + 0.8, 2), round(_YD + 26.4, 2)),
+       (0, round(_xd - 0.8, 2), round(_YD + 20.1, 2), round(_xd + 0.3, 2), round(_YD + 26.4, 2)),
+       (0, round(_xb - 0.3, 2), round(_YD + 25.9, 2), round(_xb + 0.8, 2), round(_YD + 26.4, 2))],
+    detail=(80.0, 0.0, 150.0, round(_YD + 26.20 + 2.8, 2)))
 
 
-# bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the
-# bottom edge, the others facing up). Second row: pnp8, bg_npair_slot (l2s_su_bg above it), pmos_bg_mirror,
-# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG; l2s_su_bg (67.3 um) in a third row above them. 2.1 um between cells, 3.5 um margins, ports on the bottom edge.
-_ya = 3.5
-_yb = _ya + 18.08 + _G
-_xp = _G
-_xn = _xp + 29.84 + _G
-_xm = _xn + 36.28 + _G
-_xk = _xm + 24.96 + _G
-_xs = _xk + 6.94 + _G
-block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd",
-      round(_G + 112.0 + _G, 2), round(_yb + 23.84 + _G + 6.58 + 3.5, 2), [
-    ("R", "bg_res", _G, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
-    ("Q", "pnp8", _xp, _yb, None, dict(ea="ea", e2="e2", vss="vss")),
-    ("N", "bg_npair_slot", _xn, _yb, None, dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss")),
-    ("S1", "l2s_su_bg", _xn, _yb + 23.84 + _G, None, dict(en_b="en_b", ms1m="ms1m", ks="ks", vdd="vdd")),
-    ("M", "pmos_bg_mirror", _xm, _yb, None, dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd")),
-    ("K", "pmos_bg_cascodes", _xk, _yb, None, dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="vdd")),
-    ("MS2", "l2s_n_w10l1", _xs, _yb, None, dict(d="ks", g="g", s="vss", vss="vss")),
-    ("SKS", "l2s_n_w1l1", _xs, _yb + 12.68, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
-    ("MS3", "l2s_n_w0p5l2", _xs, _yb + 12.68 + 3.68, None, dict(d="vpg", g="ks", s="vss", vss="vss")),
-    ("SPG", "l2s_p_w1l1", _xs, _yb + 12.68 + 3.68 + 3.18, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
-], {
-    "vss": ("bottom", 2, 50), "vpc": ("bottom", 10, 50), "vpg": ("bottom", 50, 70), "en_b": ("bottom", 60, 116),
-    "en": ("bottom", 90, 116), "vdd": ("bottom", 70, 116),
-}, detail=(70.0, 20.0, 116.2, 59.7))
+# bg_core_pd, stretto (owner 12 Dec, via the coordinator: "Go with bg_core_pd", in the style settled for oa_core_pd):
+# built by stretto_bg.py from the revised l1 cells (floorplan in its place()). Bottom row: bg_res (l1-passives
+# ecd95c71, 106.60 wide: it sets the block's width). Second row: pnp8 (outside the block's Dualgate, rings of its own),
+# bg_npair_slot (closed ring), MS2 / MS3 / SKS on three ringless lines, pmos_bg_mirror | pmos_bg_cascodes | SPG
+# (ringless, in the cascodes' n-well): one n-well, the mirror's and the cascodes' rings joined; l2s_su_bg on the pair's
+# north ring side, its east end on the mirror's n-well (bridged). bg_res's Metal2 bus (y 12.4, x 5.3 to 104.2) leaves
+# Metal2 crossings only at its two ends: eb / vpg (its bottom edge) go east over the resistor bodies and up the free
+# east column (x 98.3 to 106.6 in the second row). Ports on the TOP edge (the second row's side), on Metal2; the old
+# block had them on the bottom edge, so in the slot XBG goes from MX to R0 to keep them facing the output corridor
+# (slot-level work, not done here). The sheet's four dummy resistors XDR0..3: bg_res draws two (one per end), XDR2 /
+# XDR3 are left out of the references (BACKANNOTATION.md section 7). Phase-3 block (112.2 x 49.2): git history.
+import stretto_bg as SB  # noqa: E402
+
+
+def _bg_place():
+    pl, (W, H) = SB.place()
+    nets = {"R": dict(ea="ea", vssr="vss", eb="eb", e2="e2", vpc="vpc", vpg="vpg", sub="vss"),
+            "Q": dict(e2="e2", ea="ea", vss="vss"),
+            "N": dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss"),
+            "N3": None, "G": None,
+            "M": dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd"),
+            "K": dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="_vdd_k"),     # ring joined to M's
+            "SU": dict(en_b="en_b", ms1m="_ms1m", ks="ks", vdd="_vdd_su")}                   # bridged to M's ring
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in SB.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd", None, None, _bg_place,
+      {n: ("top", 66.0, 106.0) for n in ("vdd", "vss", "vpg", "vpc", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SB.join, gen=SB.generate, port_layer=1,
+      access_m3=False, drop=("XDR2", "XDR3"), detail=(40.0, 0.0, 106.6, 41.87))
 
 
 # bias_tree_rb (pad_ref_rb sub-sheet): PMOS mirror on the left; right column: nmirror_tree_rb, BNC above it, then
 # TGN, TDN, TGP abutted in a row on top. Ports on the bottom edge.
-_tx = _G + 13.72 + _G
-_ty1 = _Y + 10.53 + 1.4
+# Task R (P2, l1-pmos-arrays 163a80d9): the column on the west, the PMOS mirror pmos_tree_mirror (11.96 x 22.52, its
+# east side open) on the block's east edge: it continues pmos_vcm_tail (west side open) on vcm_rb's west edge in
+# pad_ref_rb (one gate line vbp, one n-well).
+_tx = _G
+_YT = 2.1                                     # stretto: 2.1 below (the ports), 1.4 on top
+_ty1 = _YT + 10.53 + 1.4
 _ty2 = _ty1 + 3.68 + 1.4
+_tW = round(_G + 20.28 + _G + 11.96, 2)       # 36.44
+_tH = round(_YT + 22.52 + 1.4, 2)             # 26.02
 block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bias_tree_rb",
-      round(_tx + 20.28 + _G, 2), round(_Y + 22.52 + 3.5, 2), [
-    ("P", "pmos_tree_mirror", _G, _Y, None, dict(vbp="vbp", vbnc="vbnc", vdd="vdd")),
-    ("N", "nmirror_tree_rb", _tx, _Y, None, dict(ni="ni", vbp="vbp", vss="vss")),
+      _tW, _tH, [
+    ("P", "pmos_tree_mirror", round(_tW - 11.96, 2), _YT, None, dict(vbp="vbp", vbnc="vbnc", vdd="vdd")),
+    ("N", "nmirror_tree_rb", _tx, _YT, None, dict(ni="ni", vbp="vbp", vss="vss")),
     ("BNC", "l2s_n_w1l15", _tx, _ty1, None, dict(d="vbnc", g="vbnc", s="vss", vss="vss")),
     ("TGN", "l2s_n_w1l1", _tx, _ty2, None, dict(d="iref", g="en", s="ni", vss="vss")),
     ("TDN", "l2s_n_w1l1", _tx + 3.5, _ty2, None, dict(d="ni", g="en_b", s="vss", vss="vss")),
     ("TGP", "l2s_tgp", _tx + 7.0, _ty2, None, dict(en_b="en_b", ni="ni", iref="iref", vdd="vdd")),
 ], {
-    "vdd": ("bottom", 2, 16), "vbp": ("bottom", 2, 20), "vbnc": ("bottom", 10, 25), "vss": ("bottom", 18, 40),
-    "ni": ("bottom", 18, 40), "iref": ("bottom", 18, 40), "en": ("bottom", 18, 40), "en_b": ("bottom", 18, 40),
-}, detail=(15.0, 10.0, 40.3, 29.52))
+    "vdd": ("bottom", 20, 34), "vbp": ("bottom", 2, 34), "vbnc": ("bottom", 2, 34), "vss": ("bottom", 2, 22),
+    "ni": ("bottom", 2, 22), "iref": ("bottom", 2, 22), "en": ("bottom", 2, 22), "en_b": ("bottom", 2, 22),
+}, keepout=[(k, round(_tW - 1.0, 2), 0.0, _tW, round(_YT - 0.1, 2)) for k in range(3)]       # the P2 joint
+    + [(k, round(_tW - 1.0, 2), round(_YT + 22.52 + 0.1, 2), _tW, _tH) for k in range(3)],
+    detail=(0.0, 0.0, _tW, _tH))
 
 
 # vref_s2d_rb (pad_ref_rb sub-sheet): F (nfold_rb_slot) in a row, SF (next to NI at slot level, decision 3) and SPD
 # above it. Ports on the bottom edge.
 _vy = _Y + 6.84 + 1.4
 block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vref_s2d_rb",
-      round(_G + 44.96 + _G, 2), round(_vy + 3.68 + 3.5, 2), [
-    ("F", "nfold_rb_slot", _G, _Y, None, dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss")),
-    ("SF", "l2s_n_w2l6nf2", _G, _vy, None, dict(d="vref", g="ni", vss="vss")),
-    ("SPD", "l2s_n_w1l1", _G + 15.02 + _G, _vy, None, dict(d="vref", g="en_b", s="vss", vss="vss")),
+      round(1.4 + 43.88 + 1.4, 2), round(_vy + 3.68 + 3.5, 2), [       # stretto: 1.4 um side margins
+    ("F", "nfold_rb_slot", 1.4, _Y, None, dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss")),
+    ("SF", "l2s_n_w2l6nf2", 1.4, _vy, None, dict(d="vref", g="ni", vss="vss")),
+    ("SPD", "l2s_n_w1l1", 1.4 + 15.02 + _G, _vy, None, dict(d="vref", g="en_b", s="vss", vss="vss")),
 ], {
-    "vdd": ("bottom", 2, 25), "vbnc": ("bottom", 2, 25), "vref": ("bottom", 20, 47), "vss": ("bottom", 20, 47),
-    "ni": ("bottom", 2, 47), "en_b": ("bottom", 20, 47),
+    "vdd": ("bottom", 2, 25), "vbnc": ("bottom", 2, 25), "vref": ("bottom", 20, 45), "vss": ("bottom", 20, 45),
+    "ni": ("bottom", 2, 45), "en_b": ("bottom", 20, 45),
 }, detail=(0.0, 0.0, 25.0, 18.92))
 
 
@@ -144,72 +178,102 @@ block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_r
 # plate pins face the ports on the bottom edge (rebuilt 2026-12-03 with the true MX; the first build had R0, see
 # s16_core.ORIENT).
 block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bypass_rb",
-      round(_G + 42.44 + _G + 30.44 + _G, 2), round(_Y + 41.77 + 1.0, 2), [
-    ("CBR", "capb_vref", _G, _Y, "MX", dict(vref="vref", vss="vss")),
-    ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, "MX", dict(vcm="vcm", vss="vss")),
-], {"vref": ("bottom", 2, 45), "vss": ("bottom", 2, 77), "vcm": ("bottom", 45, 77)},
+      round(1.4 + 40.44 + _G + 28.44 + 1.4, 2), round(2.1 + 39.06 + 1.0, 2), [    # stretto: 2.1 below, 1.4 sides
+    ("CBR", "capb_vref", 1.4, 2.1, "MX", dict(vref="vref", vss="vss")),
+    ("CBM", "capb_vcm", 1.4 + 40.44 + _G, 2.1, "MX", dict(vcm="vcm", vss="vss")),
+], {"vref": ("bottom", 2, 41), "vss": ("bottom", 2, 72), "vcm": ("bottom", 41, 72)},
     detail=(30.0, 0.0, 60.0, 15.0))
 
 
 # vcm_rb (pad_ref_rb sub-sheet): bottom row RVCM (l2s_rvcm, with the four end stripes), BD / BM / MDM
 # (nmirror_bd_slot), SPD; second row the tail (pmos_vcm_tail), the pair (pmos_rb_tubs, its own n-well on bt), CB
 # (capb_cb 12 x 12; the stretto stage may change its aspect ratio). Ports on the bottom edge.
+# Task R: pmos_vcm_tail (14.96 x 22.52, west side open) on the block's west edge (P2 joint with bias_tree_rb's
+# pmos_tree_mirror); pmos_rb_tubs as one n-well on bt (P7: ports BA_g BA_d BB_d bt), 9.98 x 14.74; nmirror_bd_slot 21.88;
+# capb_cb 16.44 x 15.06 (bottom tap strip). Stretto (owner 8 Dec 18:20, "compact"): BD / BM / MDM (nmirror_bd_slot) and
+# SPD move up into the second row's free width (after the pair and CB; SPD above BD), so the first row holds RVCM
+# only: 79.98 -> 71.66 wide.
 _vyb = _Y + 13.30 + _G
-_vxu = _G + 16.72 + _G
+_vxu = 14.96 + _G
+_vxb = round(_vxu + 9.98 + _G + 16.44 + _G, 2)     # BDM
 block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vcm_rb",
-      round(_G + 46.2 + _G + 22.88 + _G + 3.5 + _G, 2), round(_vyb + 22.52 + 3.5, 2), [
+      round(_vxb + 21.88 + _G, 2), round(_vyb + 22.52 + 1.4, 2), [    # stretto: 1.4 um on top
     ("RV", "l2s_rvcm", _G, _Y, None, dict(ivcm="ivcm", vssv="vss", sub="vss")),
-    ("BDM", "nmirror_bd_slot", _G + 46.2 + _G, _Y, None, dict(bd="bd", vcm="vcm", vss="vss")),
-    ("SPD", "l2s_n_w1l1", _G + 46.2 + _G + 22.88 + _G, _Y, None, dict(d="vcm", g="en_b", s="vss", vss="vss")),
-    ("BT", "pmos_vcm_tail", _G, _vyb, None, dict(bt="bt", vbp="vbp", vdd="vdd")),
-    ("BAB", "pmos_rb_tubs", _vxu, _vyb, None, dict(BA_g="ivcm", BA_d="bd", BA_s="bt", BB_d="vcm", BB_s="bt")),
-    ("CB", "capb_cb", _vxu + 13.88 + _G, _vyb, None, dict(vcm="vcm", vss="vss")),
-], {"ivcm": ("bottom", 2, 45), "vss": ("bottom", 2, 80), "vdd": ("bottom", 2, 45), "vbp": ("bottom", 2, 45),
-    "vcm": ("bottom", 45, 80), "en_b": ("bottom", 60, 80)}, detail=(0.0, 15.0, 40.0, 44.92))
+    ("BDM", "nmirror_bd_slot", _vxb, _vyb, None, dict(bd="bd", vcm="vcm", vss="vss")),
+    ("SPD", "l2s_n_w1l1", _vxb, round(_vyb + 11.74 + 1.4, 2), None, dict(d="vcm", g="en_b", s="vss", vss="vss")),
+    ("BT", "pmos_vcm_tail", 0.0, _vyb, None, dict(bt="bt", vbp="vbp", vdd="vdd")),
+    ("BAB", "pmos_rb_tubs", _vxu, _vyb, None, dict(BA_g="ivcm", BA_d="bd", BB_d="vcm", bt="bt")),
+    ("CB", "capb_cb", _vxu + 9.98 + _G, _vyb, None, dict(vcm="vcm", vss="vss")),
+], {"ivcm": ("bottom", 2, 45), "vss": ("bottom", 2, 70), "vdd": ("bottom", 2, 45), "vbp": ("bottom", 2, 45),
+    "vcm": ("bottom", 30, 70), "en_b": ("bottom", 40, 70)},
+    keepout=[(k, 0.0, 0.0, 1.0, round(_vyb - 0.1, 2)) for k in range(3)]          # the P2 joint
+    + [(k, 0.0, round(_vyb + 22.52 + 0.1, 2), 1.0, round(_vyb + 22.52 + 1.4, 2)) for k in range(3)],
+    detail=(0.0, 15.0, 40.0, 44.92))
 
 
-# oa_core_pd: the Oguey-Aebischer core. Bottom row: the NMOS pair (oa_npair_slot), the start-up (l2s_su_oa) above it;
-# upper row: the PMOS mirror (pmos_oa_core_mirror, fddad169), a column of PMOS single transistors (P8C, P2C, P0C, SVPG),
-# two columns of NMOS ones (MC10 / MS2; SKS / MS3), the triode pair (oa_triode_slot). Ports on the top edge.
-_oyb = _Y + 16.10 + _G + 7.20 + _G
-_oxp = _G + 27.56 + _G
-_oxn1 = _oxp + 6.30 + _G
-_oxn2 = _oxn1 + 3.50 + _G
-_oxt = _oxn2 + 4.50 + _G
-block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd",
-      round(_oxt + 12.28 + _G, 2), round(_oyb + 25.46 + 3.5, 2), [
-    ("NP", "oa_npair_slot", _G, _Y, None, dict(d10="d10", vnc="vnc", vres="vres", vss="vss")),
-    ("SU", "l2s_su_oa", _G, _Y + 16.10 + _G, None, dict(ks="ks", ms1="ms1", en_b="en_b", vdd="vdd")),
-    ("PM", "pmos_oa_core_mirror", _G, _oyb, None, dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd")),
-    ("P8C", "l2s_p_w8l1nf2", _oxp, _oyb, None, dict(d="vnc", g="vpc", s="c8", vdd="vdd")),
-    ("P2C", "l2s_p_w2l1", _oxp, _oyb + 7.48, None, dict(d="vbr", g="vpc", s="c2", vdd="vdd")),
-    ("P0C", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48, None, dict(d="vpc", g="vpc", s="vpg", vdd="vdd")),
-    ("SVPG", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48 + 4.48, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
-    ("MC10", "l2s_n_w10l1", _oxn1, _oyb, None, dict(d="vpc", g="vbr", s="d10", vss="vss")),
-    ("MS2", "l2s_n_w10l1", _oxn1, _oyb + 12.68, None, dict(d="ks", g="vbr", s="vss", vss="vss")),
-    ("SKS", "l2s_n_w1l1", _oxn2, _oyb, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
-    ("MS3", "l2s_n_w0p5l2", _oxn2, _oyb + 3.68, None, dict(d="vpc", g="ks", s="vss", vss="vss")),
-    ("TR", "oa_triode_slot", _oxt, _oyb, None, dict(vbr="vbr", vres="vres", vss="vss")),
-], {"vpg": ("top", 2, 30), "vdd": ("top", 2, 30), "vpc": ("top", 30, 66), "en": ("top", 30, 45),
-    "en_b": ("top", 2, 66), "vss": ("top", 40, 66)}, detail=(28.0, 28.0, 66.74, 59.96))
+# oa_core_pd, stretto (owner 12 Dec, via the coordinator: "redesign the block layouts of oa_core_pd and bg_core_pd. No
+# particular geometric constraints except compactness. Try not to get above metal2"; then "rework oa_core_pd further
+# first, close the empty space"): built by stretto_oa.py from the revised l1 generators (floorplan in its place()).
+# Bottom: oa_npair_slot (closed ring; its north side the tap of the NMOS above). Middle: the triode pair (east ring
+# side kept), the single devices loose, without rings (owner 12 Dec: "BREAK UP THE MIDDLE CELLS. THE SMALL TRANSISTORS
+# DON'T BELONG INTO THE GUARD RING", "move them wherever they fit"): MS2, MC10 (vbr), MS3, SKS on four lines on the
+# pair's tap; P8C / P2C / P0C (one vpc line) and SVPG under the start-up row against the mirror, in its n-well;
+# pmos_oa_core_mirror (east side open on the block's east edge: P1 joint with bias_dist_pd). Top: the start-up row
+# (l2s_su_oa unchanged) on the mirror, its south ring side bridged to the mirror's north side: one NMOS ring, one
+# PMOS ring, one n-well. Rings of abutted cells joined by stretto_oa.join
+# (post step); vss / vdd pins that the rings join are "_" nets (not routed). Ports on the west edge, on Metal2 (the
+# window is clipped to the block).
+import stretto_oa as SO  # noqa: E402
 
 
-# pad_ref_rb (parent of the four sub-blocks above): 2 x 2 around one horizontal channel. Top row (ports facing down):
-# bias_tree_rb, vcm_rb; bottom row mirrored (MX, ports facing up): vref_s2d_rb under bias_tree_rb (ni / vbnc short),
-# bypass_rb under vcm_rb (vcm short). The block's ports leave on the left edge of the channel (iref / en / en_b come
-# from the left column; the slot-level side is chosen at assembly). Nets from the sheet.
-_PCH = 5.6                       # channel height (8 tracks)
-_pyc0 = 1.0 + 46.27              # channel bottom = top of bypass_rb
-_pyc1 = _pyc0 + _PCH             # channel top = bottom of the upper row
-_pxr = _G + 49.16 + _G           # right column
+def _oa_place():
+    pl, (W, H) = SO.place()
+    nets = {"NP": dict(vss="vss", d10="d10", vnc="vnc", vres="vres"),
+            "TR": dict(vss="_vss_tr", vbr="vbr", vres="vres"),
+            # loose single devices (no ring of their own): every pin piece routed, vss / vdd included (net@k: a
+            # separate piece of net, stretto_oa.split_pins)
+            "NV": None, "PV": None, "PG": None,
+            "PM": dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd"),
+            "SU": dict(ks="ks", ms1="_ms1", en_b="en_b", vdd="vdd")}
+    # the tap bridges that the post step draws (Metal1): blocked for routing on Metal1, with the Metal1 space around
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in SO.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd", None, None, _oa_place,
+      {n: ("left", 15.6, 47.6) for n in ("vdd", "vss", "vpg", "vpc", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SO.join, gen=SO.generate, port_layer=1, access_m3=False,
+      detail=(0.0, 14.0, 24.0, 42.0))
+
+
+# pad_ref_rb (parent of the four sub-blocks above), task R (8 Dec): one row above one horizontal channel, so that it
+# fits above the input pad's band (slot R5; the 2 x 2 form, 136.44 x 98.79, was taller than any gap between the two
+# pad bands). West to east: vref_s2d_rb, bias_tree_rb mirrored (MY: its NMOS column faces vref_s2d_rb, ni / vbnc
+# short; its PMOS mirror faces vcm_rb, vbp short and ready for l1-pmos-arrays' P2), vcm_rb, bypass_rb (vcm short).
+# Every sub-block's ports face the channel; the block's ports leave on the bottom edge at its east end (toward the
+# input pad's corridor). Nets from the sheet. Phase 3's 2 x 2 form: git history before task R.
+_PCH = 7.0                       # channel height (10 tracks; stretto: was 8.4)
+# Stretto (owner 8 Dec 18:20, "compact", no outline constraint): 2 x 2 around one horizontal channel again.
+# Bottom row, both mirrored (MX, ports facing up): bias_tree_rb | vcm_rb, abutted for the P2 joint (the pair mirrored as a
+# whole; the tree mirror's row is 1.4 above its block's bottom, the tail's 3.5 above vcm_rb's, so bias_tree_rb sits
+# 2.1 higher). Top row (ports facing down): vref_s2d_rb over bias_tree_rb (ni / vbnc short), bypass_rb over vcm_rb
+# (vcm short). Ports on the west edge of the channel, as in phase 3.
+_pyb = 1.0
+_VH = round(_vyb + 22.52 + 1.4, 2)       # vcm_rb height; MX puts its tail 1.4 above its bottom, as the tree mirror
+_pxv = round(_G + _tW, 2)                # vcm_rb, abutting bias_tree_rb
+_pyc0 = round(_pyb + _VH, 2)             # channel bottom = top of vcm_rb
+_pyt = round(_pyc0 + _PCH, 2)            # top row
+_pxb = round(_G + 46.68 + _G, 2)         # bypass_rb
 block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
-      round(_pxr + 80.98 + _G, 2), round(_pyc1 + 44.92 + 1.0, 2), [
-    ("Xt", "bias_tree_rb", _G, _pyc1, None, None),
-    ("Xc", "vcm_rb", _pxr, _pyc1, None, None),
-    ("Xr", "vref_s2d_rb", _G, round(_pyc0 - 18.92, 2), "MX", None),
-    ("Xb", "bypass_rb", _pxr, 1.0, "MX", None),
-], {n: ("left", 2.0, round(_pyc1 + 44.92 - 1.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
-    detail=(0.0, _pyc0 - 12.0, 60.0, _pyc1 + 12.0))
+      round(max(_pxv + 71.66, _pxb + 73.78) + 1.4, 2), round(_pyt + 42.16 + 1.0, 2), [
+    ("Xt", "bias_tree_rb", _G, _pyb, "MX", None),
+    ("Xc", "vcm_rb", _pxv, _pyb, "MX", None),
+    ("Xr", "vref_s2d_rb", _G, _pyt, None, None),
+    ("Xb", "bypass_rb", _pxb, _pyt, None, None),
+], {n: ("left", 2.0, round(_pyt + 18.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+    detail=(0.0, 0.0, 60.0, _pyt + 20.0))
 
 
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------
@@ -270,33 +334,43 @@ block("s16_mode", _CTRL, "s16_ctrl/s16_mode", round(_G + 25.2 + _G, 2), round(_M
 # s16_ls5 is placed as built: no keepers (owner, 3 Dec 11:35). Ports (slot floorplan, p3slot.py): the pad nets
 # on the west edge (the pads' pins and s2d_slot), everything else on the east edge (pad_ref_rb, the cores, the
 # harness pins and the bus resistors).
-_CCH = 14.0                      # channel height (20 tracks)
-_cyb = 0.5                       # bottom row (MX): stub ends at 0.5 + 23.3 - 0.35 = 23.45 = 0.35 + 0.7 * 33
-_cy0 = _cyb + 23.3               # channel bottom
-_cy1 = round(_cy0 + _CCH, 2)     # top row y = 37.8 = 0.7 * 54
-_CP = 29.4                       # shifter pitch (27.13 + 2.27, a multiple of 0.7)
+# Task R (8 Dec): s16_ls5 repacked by l1-logic-macros to 18.9 x 17.0 (abutment-tested r0|r0, r0|MY, MX top to top):
+# the shifters abut at an 18.9 um pitch (27 grid steps); the bottom row is 21.0 high so that the en_3v3 drivers fit
+# under the two-high xgate columns and vss reaches the cluster from below; width 157.5 -> 121.8, height 62.1 -> 57.98.
+_LSW, _LSH = 18.9, 17.0          # s16_ls5 outline
+_CCH = 15.4                      # channel height (22 tracks)
+_cy0 = 19.6                      # channel bottom (28 grid steps; P2 stacking frees the cluster's bottom)
+_cyb = round(_cy0 - _LSH, 2)     # bottom row shifters (MX): stub ends at 19.6 - 0.35 = 19.25 = 0.35 + 0.7 * 27
+_cy1 = round(_cy0 + _CCH, 2)     # top row y = 35.0 = 0.7 * 50
+_CP = _LSW                       # shifter pitch: abutted
 _cplace = []
 for _k, _n in enumerate(("XLLD", "XLLX", "XLSB", "XLBD")):
     _cplace.append((_n, "s16_ls5", round(_G + _k * _CP, 2), _cy1, None, None))
-_CW = 157.5                      # 225 grid steps
+_XS = 44.1                       # bottom row shifters from here: 6.44 um of room east of the cluster (was 2.24)
+_CW = round(_XS + 4 * _LSW + _G, 2)   # 121.8 = 174 grid steps
 _cplace.append(("XM", "s16_mode", round(_CW - _G - 29.4, 2), _cy1, None, None))
 _cxc = (_G, 12.04, 21.98, 31.92)  # cluster columns (5.74 wide, 4.2 apart)
-_cyt = round(_cy0 - 0.3 - 0.505 - 3.88, 2)   # top xgate of a column (its Metal2 bars 0.3 below the channel edge)
+_cyt = round(_cy0 - 0.3 - 0.505 - 3.88, 3)   # top xgate of a column (its Metal2 bars 0.3 below the channel edge)
+# logic-macros P2 (owner 8 Dec): the xgates of a column stacked mirrored (R0, MX, R0), abutted at their bounding boxes
+# (the vdd / vss Metal2 rails merge; outline 3.885 high, bbox 0.51 below / 0.505 above it in R0): pitch 4.905 / 4.895
+# instead of 5.98; the n-well and Dualgate seams are filled by seam_fill() after routing
+_XG_OFF = (0.0, 4.905, 9.8)
 for _col, _names in enumerate((("XT1", "XT2", "XT3"), ("XT4", "XT5", "XT6"), ("XT7", "XT8"), ("XT9", "XT10"))):
     for _r, _n in enumerate(_names):
-        _cplace.append((_n, "xgate", _cxc[_col], round(_cyt - _r * (3.88 + 2.1), 2), None, None))
-_cplace += [("XH1", "hv_inv_1", 21.98, 1.0, None, None), ("XH2", "hv_inv_1", 31.92, 1.0, None, None)]
+        _cplace.append((_n, "xgate", _cxc[_col], round(_cyt - _XG_OFF[_r], 3), "MX" if _r % 2 else None, None))
+_cplace += [("XH1", "hv_inv_1", 21.98, 0.5, None, None), ("XH2", "hv_inv_1", 31.92, 0.5, None, None)]
 for _k, _n in enumerate(("XLRC", "XLE", "XLO", "XLS")):
-    _cplace.append((_n, "s16_ls5", round(39.9 + _k * _CP, 2), _cyb, "MX", None))
-assert 39.9 + 3 * _CP + 27.13 <= _CW - _G
-_CH_ = round(_cy1 + 23.3 + 1.0, 2)
+    _cplace.append((_n, "s16_ls5", round(_XS + _k * _CP, 2), _cyb, "MX", None))
+assert _XS + 3 * _CP + _LSW <= _CW - _G + 1e-9
+_CH_ = round(_cy1 + max(_LSH, _MY0 + 4 * 3.92 + 1.4) + 1.0, 2)      # the top row: shifters 17.0, s16_mode 20.58
 block("s16_ctrl", _CTRL, "s16_ctrl", _CW, _CH_, _cplace, dict(
     {n: ("left", 2.0, round(_CH_ - 2.0, 2)) for n in
      ("outp", "outn", "vinp", "vinn", "vcm_pad", "vref_pad", "en_3v3", "en_3v3_b")},
     **{n: ("right", 2.0, round(_CH_ - 2.0, 2)) for n in
        ("vcm_rb", "vref_rb", "en5", "en5_b", "oa5", "oa5_b", "bs5", "bs5_b", "bus0", "bus1", "vdd5", "vss", "vdd3",
         "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6")}),
-    join={"bg5": "en5", "bg5_b": "en5_b"}, detail=(0.0, 0.0, 40.0, _cy1 + 6.0))
+    join={"bg5": "en5", "bg5_b": "en5_b"}, detail=(0.0, 0.0, 40.0, _cy1 + 6.0),
+    post=lambda gds, top: seam_fill("xgate")(gds, top))       # seam_fill is defined further down
 
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def load_sheet(sheets, blk):
@@ -399,7 +473,8 @@ def write_refs(sheets, blk, d):
     names = needed(subs, name)
     leaves = leaf_cells(subs, names)
     hdr = (f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
-           + (f"\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else ""))
+           + (f"\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else "")
+           + (f"\n* not drawn, left out (BACKANNOTATION.md): {' '.join(blk['drop'])}" if blk.get("drop") else ""))
     os.makedirs(d, exist_ok=True)
     out = {}
     for kind, pre in (("cdl", "M"), ("spice", "X")):
@@ -409,6 +484,8 @@ def write_refs(sheets, blk, d):
             for n in names:
                 fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n))}\n")
                 for iname, ins in subs[n]["insts"].items():
+                    if n == name and iname in blk.get("drop", ()):
+                        continue
                     c = card(blk, subs, iname, ins, pre)
                     if c:
                         fh.write(c + "\n")
@@ -473,6 +550,8 @@ def build(blk, out_dir, subs=None):
     B.BOX_W, B.BOX_H, B.CELL = blk["W"], blk["H"], blk["name"]
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = blk["ports"], "vss", None, True
     B.GLUE_COST, B.KEEPOUT, B.PORT_EDGE = blk["cost"], blk["keepout"], "bottom"
+    B.PORT_LAYER = blk.get("port_layer", 2)
+    B.ACCESS_M3 = blk.get("access_m3", True)
     B.prim_gds = block_gds
     B.prims = P
     B.M2_PIN_JOG = True
@@ -489,7 +568,47 @@ def build(blk, out_dir, subs=None):
     r["deduped"] = dedupe(gds)
     if r["deduped"]:
         print(f"{blk['name']}: merged identical copies {r['deduped']}", flush=True)
+    if blk.get("post"):                  # a block's own finishing step (e.g. well / Dualgate seam fill)
+        r["post"] = blk["post"](gds, blk["name"])
+        print(f"{blk['name']}: post {r['post']}", flush=True)
     return gds, r
+
+
+def seam_fill(cell_name, layers=((21, 0, 0.25), (55, 0, 0.15), (32, 0, 0.19), (31, 0, 0.19))):
+    """post step: fill the gaps between abutted, mirrored instances of cell_name in a block (layer, datatype, closing
+    half-width): per column of instances (same x), the union of their shapes on the layer is closed; what the closing
+    adds is drawn in the block's top cell. logic-macros P2: xgate n-wells 0.33 / 0.35 um apart (NW.2a_MV 0.74 merge),
+    Dualgates 0.17 / 0.18 um apart (DV.2 0.44 merge) and Nplus / Pplus 0.33 .. 0.35 um apart (NP.2 / PP.2 0.4; mirrored,
+    so the same implant faces itself) across each seam; the closing half-widths stay below half of every gap inside a
+    cell that the rules already allow (0.4 um implant spaces stay open)"""
+    def post(gds, top_name):
+        import klayout.db as db
+        ly = db.Layout()
+        ly.read(gds)
+        top = ly.cell(top_name)
+        cols = {}
+        for inst in top.each_inst():
+            if ly.cell(inst.cell_index).name == cell_name:
+                cols.setdefault(inst.trans.disp.x, []).append(inst)
+        added = {}
+        for x, insts in cols.items():
+            if len(insts) < 2:
+                continue
+            for lay, dt, d in layers:
+                li = ly.find_layer(lay, dt)
+                if li is None:
+                    continue
+                reg = db.Region()
+                for inst in insts:
+                    reg += db.Region(ly.cell(inst.cell_index).begin_shapes_rec(li)).transformed(inst.cplx_trans)
+                reg.merge()
+                dd = int(round(d / ly.dbu))
+                fill = (reg.sized(dd).sized(-dd) - reg).merged()
+                top.shapes(li).insert(fill)
+                added[f"{lay}/{dt}"] = added.get(f"{lay}/{dt}", 0) + fill.count()
+        ly.write(gds)
+        return added
+    return post
 
 
 def dedupe(gds):
@@ -570,6 +689,12 @@ def main():
     sheets, name = sys.argv[1], sys.argv[2]
     what = sys.argv[3] if len(sys.argv) > 3 else "all"
     blk = BLOCKS[name]
+    if blk.get("gen") and what in ("build", "all"):
+        print(f"{name}: generated {blk['gen']()}", flush=True)
+    if callable(blk["place"]):
+        r = blk["place"]()
+        blk["place"], blk["W"], blk["H"] = r[:3]
+        blk["keepout"] = list(blk["keepout"]) + list(r[3] if len(r) > 3 else [])
     base = os.path.join(ROOT, "macros", blk["macro"])
     out_dir = os.path.join(base, "layout")
     refs = write_refs(sheets, blk, os.path.join(base, "netlist", "lvs"))
