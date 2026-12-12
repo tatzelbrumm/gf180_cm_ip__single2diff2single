@@ -699,3 +699,6 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - l2-slot reported the oa_core_pd stretto (claude/l2-slot 8a72c26b): 56.92 x 48.10 um, -21 % area. Coordinator
   rerun in a clean worktree (STRETTO_OA.md section 5): KLayout DRC 0, LVS match, negative fails, Magic DRC 0,
   netgen match, LU.3 / LU.4 / LU.7 ok, XOR 0. Render sent to the owner; bg_core_pd waits for the owner's go.
+- Owner: "rework oa_core_pd further first, close the empty space". Sent to l2-slot (shared ring sides, move the
+  PMOS singles and vbr / triode lines into the empty region, fold or shorten the start-up strip, outline-first
+  floorplan; same metal rules; report against 8a72c26b). bg_core_pd on hold.
