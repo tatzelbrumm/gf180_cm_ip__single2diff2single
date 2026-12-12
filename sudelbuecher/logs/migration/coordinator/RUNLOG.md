@@ -723,3 +723,8 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Owner: human-readable schematic of the switch matrix, by l1-logic-macros (session_01XU3KH6qFhyAEUE5BXxRsEe), wires between instances where possible; sheet macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch on claude/l1-logic-macros; task sent.
 - g2-input-pad filed DIFF_RANGE_ANALYSIS.md (claude/g2-input-pad 50ab1c75): ceiling = PMOS feedback-unit |Vgs| (~4/5 of the loss vs IHP), floor = fold node + NMOS cascode; ESD load irrelevant; levers listed, none run. Passed to the owner.
 - l1-logic-macros: switch-matrix sheet f6a040a8 (claude/l1-logic-macros, macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch + 2 placeholder symbols, generator, check). Coordinator check: regenerated identical; check_s16_switch_matrix.py 44/44 instances, 0 pin mismatches, 0 missing, no net<N>; lint no short. PDF sent to the owner.
+- l2-slot bg_core_pd stretto 560aa272: 106.60 x 41.87 um (-19.2 % vs 112.20 x 49.23), rings 8 -> 2, Metal3 7.2 um2.
+  Coordinator rerun in a clean worktree: all checks pass, XOR 0. (First attempt: the worktree add failed on a stale
+  registration and the build ran in the migration checkout; only bg_core_pd build outputs changed, restored with
+  git checkout, nothing committed; worktree pruned and the rerun repeated.) Render sent. Slot needs later: XBG MX -> R0
+  (ports moved to the top edge); sheet dummies XDR2 / XDR3 listed for removal.
