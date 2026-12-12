@@ -690,3 +690,7 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   checks PASS, XOR 0) and merged --no-ff into migration: 67c060f4, da85b71b, d0dc8e23; ACCEPTANCE 65c012ce.
   l2-slot told to take the primitives from migration.
 - Owner a73e21f5 (s16_ctrl.sch labels flipped): netlist identical, no xschem messages; not propagated yet.
+- Owner: propagate a73e21f5 to both. s16_ctrl.sch from migration a73e21f5 applied to claude/l1-logic-macros
+  (490927f8) and claude/l2-slot (a79855dc); both branches had the parent version, so no other change.
+- Owner: update chat logs and logs every now and then while work runs. Coordinator chat log re-exported through
+  12 Dec 22:17 Berlin (874 turns, model identifiers redacted).
