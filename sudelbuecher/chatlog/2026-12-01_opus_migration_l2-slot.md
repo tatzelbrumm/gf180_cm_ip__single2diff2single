@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-12 22:33; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-12 22:45; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -38048,7 +38048,7 @@ cd /home/user/sudel && f=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.
 
 </details>
 
-*[Export the chat log and apply the redactions (in the cloud container).]*
+*[Export the chat log and apply the redactions (in the cloud container; 28 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -38066,6 +38066,819 @@ s = s.replace(addr + "@gmail.com", "[address]").replace(addr, "[address]")
 open(sys.argv[2], "w").write(s)
 EOF
 python3 $S/redact.py $S/chat_raw.md $S/chat_red.md && grep -n "configured model\|MODELX" $S/chat_red.md | head -3; grep -oiE "[a-z0-9_./-]*(opus|sonnet|haiku|fable)[a-z0-9_./-]*" $S/chat_red.md | sort | uniq -c | sort -rn | head -12; grep -ci "elsewhere\|gmail" $S/chat_red.md; grep -c "^## Turn" $S/chat_red.md; grep "^## Turn" $S/chat_red.md | tail -2; sed -n 5,12p $S/chat_red.md
+```
+
+</details>
+
+*[Inspect the remaining address and model-name matches (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -noiE ".{40}(gmail|elsewhere).{30}" $S/chat_red.md | head -8; echo ----; grep -noE ".{50}([model id]|claude-opus|Opus\b|Sonnet\b|claude-sonnet|claude-fable).{30}" $S/chat_red.md | head -14
+```
+
+</details>
+
+*[Redact address fragments and partial model IDs, recheck (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cat >> $S/redact.py <<'EOF'
+s = open(sys.argv[2]).read()
+s = re.sub(r"cm\\?\.hardware(\\?\.software)?(\\?\.elsewhere)?", "[address]", s)
+s = re.sub(r"(opus|sonnet|haiku|fable)-[0-9][\w\[\]*.-]*", "[model id]", s, flags=re.I)
+s = s.replace("The internal reasoning trace is not included.\n",
+              "The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.\n", 1)
+open(sys.argv[2], "w").write(s)
+EOF
+python3 $S/redact.py $S/chat_raw.md $S/chat_red.md && grep -ci "[address]\|cm\\\\.hardware" $S/chat_red.md; grep -noE ".{30}\b(Opus|Sonnet|Haiku|Fable)\b.{30}" $S/chat_red.md | head -8; sed -n 9,11p $S/chat_red.md
+```
+
+</details>
+
+Chat log export is clean: 137 turns, through 12 Dec 22:33 Berlin. The only remaining matches are regex text inside the redaction commands themselves. Writing the RUNLOG entries since 4 Dec.
+
+*[Write the chat log and RUNLOG to sudel_buecher, commit and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cd /home/user/sudel && cp $S/chat_red.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-05 to 2026-12-08 (Europe/Berlin) task V, task R, stretto R (summary; details in the repository)
+
+- Task V rows 4 / 5 (rcx netlist of slot_16, LU.7 question) answered.
+- Task R (owner, 8 Dec): pads re-joined as pad cell + 75 um strip; slot floorplan and vdd_5v0 network proposal
+  (docs/migration/l2-slot/FLOORPLAN_R.md, scripts/l2_slot/plan_r.py: input path 2.47 ohm, was 27.07); blocks re-placed
+  out of the bands; strip mode in the slot scripts, off by default; slot route stopped on the owner's word (18:20).
+- Stretto of the reference blocks (owner 8 Dec 18:20, "compact"): bg_core_pd, oa_core_pd, bias_dist_pd, pad_ref_rb
+  and its four sub-blocks, s16_ctrl (logic-macros P2); the four together -14.8 %; all checks pass
+  (docs/migration/l2-slot/STRETTO_R.md). Sheet back-annotation of the dummies (ff9ae96d, BACKANNOTATION.md section 5).
+- Owner, 8 Dec 23:35: stop proactive higher-level layout; claude/l2-slot at 9b52d605, nothing half-pushed.
+
+## 2026-12-09 to 2026-12-11 (Europe/Berlin) l1 reworks: data only, layout on hold
+
+- Owner via l1-nmos-arrays / l1-pmos-arrays: "update their data but not to start their layout". Notes on claude/l2-slot:
+  NMOS_REWORK_9DEC.md (e26ee530, 520b954c: pins stop short of the cell edges, nmirror_tree_rb narrower, MDTN6 off the
+  sheet; oa_nsmall_slot / nsw_rb_slot retired), PMOS_REWORK_9DEC.md (5f3052ea: mirrors narrower with Metal1 pins,
+  pmos_bg_cascodes redrawn, P1 pair 109.13, P9 row 139.98).
+- l1-passives (11 Dec): data available, owner: do not act until told. Nothing done.
+
+## 2026-12-12 (Europe/Berlin) owner's s16 sheet edits; oa_core_pd stretto
+
+- Owner asked for a sanity check of the hand edit 06ea285f (s16_ctrl.sch, s16_mode.sym): drawn for l1-logic-macros'
+  new xgate symbol, which claude/l2-slot did not have (s16_ctrl 10 mismatches). On the owner's word: the nine files of
+  claude/l1-logic-macros 4f7b3489 (four glue symbols, level_shift_5v.sch, s16_ls5 / s16_mode / s16_ctrl sheets,
+  s16_mode.sym) taken as 36b6276c: check_sheets 0 mismatches on all 13 sheets. The coordinator's 9f7c425d (duplicate
+  label), c08a771c (S1_P), a79855dc (label flip) merged; 0 mismatches each time.
+- oa_core_pd stretto (owner via the coordinator, 21:15 UTC): scripts/l2_slot/stretto_oa.py builds the block from the
+  revised l1 generators (nmos eb731a63, pmos 2fb8efe9; the same blobs as migration 65c012ce): one NMOS substrate region
+  with one ring, one n-well, singles on gate lines, ring gaps bridged by a post step. 56.92 x 48.10 um (was 61.60 x
+  56.46, -21.3 %), gate area 24.8 % (was 19.5 %); KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match,
+  LU ok, XOR 0, also from a clean worktree. Metal3 9.0 um2 of forced crossings. 3e969249, merged 8a72c26b; reported
+  to the coordinator; bg_core_pd waits for its go (docs/migration/l2-slot/STRETTO_OA.md).
+- Chat log re-exported in full with export_chatlog.py (137 turns, through 12 Dec 22:33 Berlin); header names no model;
+  model identifiers ("Claude [model]", "[model]", "[model id]") and fragments of the owner's address ("[address]")
+  redacted; the internal reasoning trace is not included.
+EOF
+git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -m "l2-slot: chat log re-exported through 12 Dec 22:33 Berlin (137 turns, model identifiers redacted); RUNLOG 5-12 Dec (task R, stretto, l1 data, s16 sheets, oa_core_pd stretto)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Merge the newer notes-branch commits and push again (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git log --oneline HEAD..FETCH_HEAD | head -5 && git merge --no-edit -q FETCH_HEAD 2>&1 | tail -2; git status --short | head -3; for i in 1 2 3 4; do git push origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I took care of the two coordinator messages that arrived while I was finishing oa_core_pd. Nothing else is pending; bg_core_pd still waits for the coordinator's go-ahead.
+
+- **Where the cell libraries came from:** the coordinator asked me to build from the l1 libraries merged into migration (65c012ce) and to say which commit I used. I built oa_core_pd from l1-nmos-arrays eb731a63 and l1-pmos-arrays 2fb8efe9. The files I used are byte-identical to the ones on migration, so the result is the same either way. I've told the coordinator.
+- **Owner's label flip in `s16_ctrl.sch`:** the coordinator pushed it to claude/l2-slot as a79855dc, and I merged it before my push.
+- **Logs, as you asked ("update chatlogs and logs every now and then"):**
+  - I re-exported the chat log in full: 137 turns, through 12 Dec 22:33 Berlin. As before, model names and IDs and every fragment of your e-mail address are redacted, and my internal reasoning isn't included.
+  - The running log had nothing after 4 Dec. I added entries for 5–12 Dec: the pad re-join and stretto work of 8 Dec, the data-only updates on the reworked l1 cells, today's `s16` sheet fixes, and the oa_core_pd compaction.
+
+  Both are on `sudel_buecher` as 2960c3e8. From now on I'll update the running log and the chat log with each report to the coordinator.
+
+## Turn 138 — 2026-12-12 22:34
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (28 lines of output).]*
+
+*[Look up the n-well to COMP spacing rules in the PDK deck (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$(ls -d /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks 2>/dev/null || find / -path "*gf180mcuD/libs.tech/klayout*rule_decks" -type d 2>/dev/null | head -1); echo $D; grep -h -n "DF.16\|DF.17\|DF.18\|DF.15\|NW.4\|NW.5\|NW.6\|NW.7\|DF.4d\|DF.4c" $D/*.drc 2>/dev/null | grep -i "logger.info\|rule\|space\|_MV\|_LV" | head -30
+```
+
+</details>
+
+*[Find the COMP/well rule deck and the relevant rules (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks; ls $D | head -30; grep -l "DF.16" $D/* | head; grep -h "DF\.1[5-9]\|DF\.4[cd]\|DF\.3a" $D/comp.drc 2>/dev/null | grep "logger\|output\|rule" | head -20
+```
+
+</details>
+
+*[Read the MV COMP to n-well spacing rules (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks; grep -n "logger.info(\"Executing rule DF\.\(1[0-9]\|4[cd]\|3a\)_MV\|df_1[0-9][a-z]*_mv.*separation\|df_4[cd]_mv.*enclos" $D/comp.rb | head -20; grep -n "Executing rule DF.16\|Executing rule DF.18\|Executing rule DF.17\|Executing rule DF.15\|Executing rule DF.9\|Executing rule DF.10" $D/comp.rb | head
+```
+
+</details>
+
+*[Read rules DF.16_MV and DF.17_MV (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks; sed -n 695,770p $D/comp.rb | grep -v "^\s*$" | head -50
+```
+
+</details>
+
+*[Created task "oa_core_pd rework: close the empty space (owner 12 Dec)".]*
+
+*[Re-read the cell spec section of the stretto module (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 60,110p scripts/l2_slot/stretto_oa.py
+```
+
+</details>
+
+*[Trial-build the two-line NMOS singles cell and the unrotated PMOS singles (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st2; mkdir -p $S && cat > $S/try.py <<'EOF'
+import sys, os
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO
+NA, LA = SO._nmos()
+out = sys.argv[1]
+I = SO._isl
+def mk(s):
+    try:
+        a = LA.LineArray(s)
+    except AssertionError as e:
+        print(f"{s.name:14s} FAIL {str(e)[:90]}"); return None
+    a.ly.write(os.path.join(out, s.name + ".gds"))
+    print(f"{s.name:14s} {a.info['width']:.2f} x {a.info['height']:.2f}")
+    return a
+SKS = dict(dev="SKS", w=1.0, l=1.0, s="vss", d="ks", g="en_b")
+MS3 = dict(dev="MS3", w=0.5, l=2.0, s="vss", d="vpc", g="ks")
+for side in ("s", "d"):
+    for name, lyline in (("a", 0), ("b", 1)):
+        lines = [dict(gate="vbr", l=1.0, islands=[I("MS2", 10.0, "vss", "ks")]),
+                 dict(gate="vbr", l=1.0, islands=[I("MC10", 10.0, "d10", "vpc")])]
+        lines[lyline]["lying"] = [dict(SKS, side=side), dict(MS3, side=side)]
+        mk(SO._spec(NA, LA, f"nv2_{name}{side}", lines, 10.0, 1.0, dict(N=True, S=False, E=True, W=False)))
+# one line, lying beside it on the N side (S off)
+mk(SO._spec(NA, LA, "nv1_d", [dict(gate="vbr", l=1.0, islands=[I("MC10", 10.0, "d10", "vpc"), I("MS2", 10.0, "vss", "ks")],
+            lying=[dict(SKS, side="d"), dict(MS3, side="d")])], 10.0, 1.0, dict(N=True, S=False, E=True, W=False)))
+ps = lambda nm, ring, lyside: SO._spec(NA, LA, nm, [dict(gate="vpc", l=1.0, islands=[I("P8C", 4.0, "c8", "vnc"), I("P8C", 4.0, "c8", "vnc"),
+       I("P2C", 2.0, "c2", "vbr"), I("P0C", 1.0, "vpg", "vpc")],
+       lying=[dict(dev="SVPG", w=1.0, l=1.0, s="vdd", d="vpg", g="en", side=lyside)])], 4.0, 1.0, ring, ring_net="vdd")
+mk(ps("ps_Noff_s", dict(N=False, S=True, E=True, W=True), "s"))
+mk(ps("ps_Noff_d", dict(N=False, S=True, E=True, W=True), "d"))
+EOF
+python3 $S/try.py $S 2>&1 | tail -12
+```
+
+</details>
+
+*[Re-read the generation and placement code before editing (in the cloud container; 131 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 110,240p scripts/l2_slot/stretto_oa.py
+```
+
+</details>
+
+Rewriting the cell specs, adding outline trimming, and replacing the placement with the new floorplan.
+
+*[Implement the trimmed outlines and the new floorplan, then assemble (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_oa.py"
+s = open(p).read()
+# ---- specs
+a = s.index("def specs():")
+b = s.index("def to_pmos(ly, top):")
+s = s[:a] + '''def specs():
+    """rework (owner 12 Dec, "close the empty space"): the triode keeps its east ring side, which the shorter cells
+    beside it lean on; MS2 and MC10 on two vbr lines (one bus channel between them), SKS / MS3 lying above; the PMOS
+    singles unrotated with their north side open under the start-up row's south ring side"""
+    NA, LA = _nmos()
+    out = {}
+    s = NA.oa_npair_slot_line()
+    s.name = "oas_npair"
+    out["oas_npair"] = s
+    s = NA.oa_triode_slot_line(ring=dict(N=True, S=False, E=True, W=True))
+    s.name = "oas_triode"
+    out["oas_triode"] = s
+    out["oas_nvbr"] = _spec(NA, LA, "oas_nvbr", [
+        dict(gate="vbr", l=1.0, islands=[_isl("MS2", 10.0, "vss", "ks")]),
+        dict(gate="vbr", l=1.0, islands=[_isl("MC10", 10.0, "d10", "vpc")],
+             lying=[dict(dev="SKS", w=1.0, l=1.0, s="vss", d="ks", g="en_b", side="s"),
+                    dict(dev="MS3", w=0.5, l=2.0, s="vss", d="vpc", g="ks", side="s")])], 10.0, 1.0,
+        dict(N=True, S=False, E=True, W=False))
+    out["oas_psing"] = _spec(NA, LA, "oas_psing", [dict(
+        gate="vpc", l=1.0, islands=[_isl("P8C", 4.0, "c8", "vnc"), _isl("P8C", 4.0, "c8", "vnc"),
+                                    _isl("P2C", 2.0, "c2", "vbr"), _isl("P0C", 1.0, "vpg", "vpc")],
+        lying=[dict(dev="SVPG", w=1.0, l=1.0, s="vdd", d="vpg", g="en", side="s")])], 4.0, 1.0,
+        dict(N=False, S=True, E=True, W=True), ring_net="vdd")
+    return out
+
+
+''' + s[b:]
+# ---- trimming helper + start-up copy, before generate()
+a = s.index("def generate():")
+s = s[:a] + '''# Outline trimming (rework): the generators' outlines carry margins for abutting any neighbour (0.85 um beyond a
+# PMOS cell's n-well: half of NW.2b_MV; 0.40 um beyond an NMOS ring). Inside this block the neighbours are known, so
+# the outline (PR boundary, layer 0/0) of a side is moved to: the n-well edge (PMOS: DF.17_MV n-well to p+ tap 0.16,
+# DF.16_MV n-well to n+ device COMP 0.60, the neighbour's own margins keep both), or the tap bar plus TRIM_N (NMOS:
+# 0.20, so that a PMOS ring bar 0.16 inside its n-well stays DF.3a_MV 0.36 away). Geometry unchanged.
+TRIM_N = 0.20
+
+
+def trim(name, sides, src=None, new=None):
+    """move the outline of `sides` ("N", "S", "E", "W") onto the n-well (PMOS) or tap bar + TRIM_N (NMOS)"""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(P.path(src or name))
+    top = ly.top_cell()
+    if new:
+        top.name = new
+    li = ly.layer(0, 0)
+    pr = db.Region(top.shapes(li)).bbox()
+    nw = db.Region(top.begin_shapes_rec(ly.layer(21, 0))).bbox()
+    if nw.empty():
+        tap = (db.Region(top.begin_shapes_rec(ly.layer(22, 0))) & db.Region(top.begin_shapes_rec(ly.layer(31, 0))))
+        f = tap.bbox().enlarged(int(TRIM_N * 1000), int(TRIM_N * 1000))
+    else:
+        f = nw
+    l, b, r, t = pr.left, pr.bottom, pr.right, pr.top
+    l, b = (f.left if "W" in sides else l), (f.bottom if "S" in sides else b)
+    r, t = (f.right if "E" in sides else r), (f.top if "N" in sides else t)
+    top.shapes(li).clear()
+    top.shapes(li).insert(db.Box(l, b, r, t))
+    ly.write(P.path(new or name))
+    if new:
+        txt = open(P.path(src, "net")).read().replace(src, new)
+        with open(P.path(new, "net"), "w") as fh:
+            fh.write(txt)
+    return [round((r - l) / 1000, 3), round((t - b) / 1000, 3)]
+
+
+''' + s[a:]
+# generate(): pmos only for psing (unchanged); add trims
+old = """    for name, s in specs().items():
+        arr = LA.LineArray(s)
+        rep[name] = write(name, arr, pmos=(name == "oas_psing"))
+        rep[name]["generator"] = f"claude/l1-nmos-arrays {GEN['n']} scripts/primitives/nmos/line_array.py"
+"""
+new = """    for name, s in specs().items():
+        arr = LA.LineArray(s)
+        rep[name] = write(name, arr, pmos=(name == "oas_psing"))
+        rep[name]["generator"] = f"claude/l1-nmos-arrays {GEN['n']} scripts/primitives/nmos/line_array.py"
+    # outlines onto the wells / bars where the neighbour is known (geometry unchanged)
+    rep["oas_npair"]["size"] = trim("oas_npair", "N")
+    rep["oas_mirror"]["size"] = trim("oas_mirror", "NSW")
+    if not os.path.exists(P.path("l2s_su_oa")):
+        P.fetch(["l2s_su_oa"])
+    rep["oas_su"] = dict(size=trim("oas_su", "S", src="l2s_su_oa", new="oas_su"), ports=["ks", "ms1", "en_b", "vdd"],
+                         generator="l2-slot b7ad4fa8 l2s_su_oa (unchanged), outline on its n-well at the south side")
+"""
+assert old in s; s = s.replace(old, new)
+s = s.replace('''        prov[name] = dict(commit=GEN["p" if name == "oas_mirror" else "n"], gds="generated by scripts/l2_slot/stretto_oa.py", netlist="-",''',
+              '''        prov[name] = dict(commit={"oas_mirror": GEN["p"], "oas_su": "b7ad4fa8"}.get(name, GEN["n"]),
+                          gds="generated by scripts/l2_slot/stretto_oa.py", netlist="-",''')
+s = s.replace('CELLS = ("oas_npair", "oas_triode", "oas_nvbr", "oas_psing", "oas_mirror")',
+              'CELLS = ("oas_npair", "oas_triode", "oas_nvbr", "oas_psing", "oas_mirror", "oas_su")')
+s = s.replace('    for c in CELLS + ("l2s_su_oa",):', '    for c in CELLS:')
+# ---- placement
+a = s.index("# ---- placement ---")
+b = s.index("def assemble(")
+s = s[:a] + '''# ---- placement ------------------------------------------------------------------------------------------------------
+# Abutment: a generator cell with a ring side left off runs its neighbouring ring bars to 0.16 um inside its outline;
+# a closed side's bar lies 0.40 um inside an NMOS gate-line cell's outline, TRIM_N inside a trimmed one, and 0.16 um
+# inside a PMOS cell's n-well (= its trimmed outline). The cells abut (the router keeps outlines apart); join() closes
+# the short gaps between bar ends and bars, and between the parallel bars of the mirror and the start-up row (tap
+# COMP, implant and Metal1), so that each region has one continuous ring.
+#
+#   start-up oas_su (one row, its south ring side shared by the mirror below and the PMOS singles)
+#   oas_triode | oas_psing (N open) over oas_nvbr (W open) | channel | oas_mirror (E open: P1 joint)
+#   oas_npair (closed ring; its north side the tap of the NMOS cells above)
+
+
+def sizes():
+    import klayout.db as db
+    out = {}
+    for c in CELLS:
+        ly = db.Layout()
+        ly.read(P.path(c))
+        t = ly.top_cell()
+        pr = db.Region(t.begin_shapes_rec(ly.layer(0, 0))).bbox()
+        b = (t.bbox() if pr.empty() else pr).to_dtype(ly.dbu)
+        out[c] = (round(b.width(), 3), round(b.height(), 3))
+    return out
+
+
+def place():
+    """[(instance, cell, x, y)] (lower left of the outline) and the block size"""
+    S = sizes()
+    wn, hn = S["oas_npair"]
+    wt, ht = S["oas_triode"]
+    wv, hv = S["oas_nvbr"]
+    wp, hp = S["oas_psing"]
+    wm, hm = S["oas_mirror"]
+    ws, hs = S["oas_su"]
+    W = round(max(wn, ws, wt + max(wv, wp) + wm), 3)
+    yb = hn                                          # NMOS cells and the mirror stand on oas_npair's north side
+    ys = round(yb + max(hm, ht), 3)                  # start-up row on the mirror
+    yp = round(ys - hp, 3)                           # PMOS singles under the start-up row's south side
+    assert yp >= yb + hv - 1e-6, ("PMOS singles overlap oas_nvbr", yp, yb + hv)
+    H = round(ys + hs, 3)
+    return [("NP", "oas_npair", 0.0, 0.0), ("TR", "oas_triode", 0.0, yb), ("NV", "oas_nvbr", wt, yb),
+            ("PS", "oas_psing", wt, yp), ("PM", "oas_mirror", round(W - wm, 3), yb),
+            ("SU", "oas_su", round(W - ws, 3), ys)], (W, H)
+
+
+''' + s[b:]
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st2; python3 scripts/l2_slot/stretto_oa.py $S/oas_place.gds 2>&1 | tail -10
+```
+
+</details>
+
+Floorplan assembles at 56.92 × 45.35 µm. Running DRC on the placement with the ring bridges before routing.
+
+*[DRC the new placement and check ring and well continuity (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st2; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives'); sys.path.insert(0,'scripts/l2_slot')
+import l1_checks, relayout_prims as RP
+n, per, rep = l1_checks.drc('$S/oas_place.gds', 'oas_place', '$S/drc')
+print('DRC', n, per)
+RP.draw('$S/oas_place.gds', '$S/oas_place.png')
+" 2>&1 | tail -1; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st/drcloc.py $S/drc/oas_place.klayout.drc/oas_place.lyrdb 2>/dev/null | head -20; python3 - $S <<'EOF'
+import sys, klayout.db as db
+S = sys.argv[1]
+ly = db.Layout(); ly.read(f"{S}/oas_place.gds"); t = ly.top_cell()
+R = lambda a, b: db.Region(t.begin_shapes_rec(ly.layer(a, b))).merged()
+comp, nw, np_, pp = R(22, 0), R(21, 0), R(32, 0), R(31, 0)
+ntap = ((comp & pp) - nw).merged(); ptap = (comp & np_ & nw).merged()
+big = lambda r: [p.bbox().to_dtype(ly.dbu) for p in r.each() if p.bbox().width() > 3000 or p.bbox().height() > 3000]
+print("NMOS tap pieces:", big(ntap)); print("PMOS tap pieces:", big(ptap)); print("n-wells:", [p.bbox().to_dtype(ly.dbu) for p in nw.each()])
+EOF
+```
+
+</details>
+
+Placement DRC is 0. The NMOS taps form one ring, the PMOS taps (start-up, mirror and singles) another, and there is one n-well. Viewing it.
+
+*[Read oas_place.png (in the cloud container; image shown to the assistant).]*
+
+*[Locate the block's net map and port window (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '"PS": dict\|"SU": dict\|"NV": dict\|ports\b.*left' scripts/l2_slot/p3block.py | head; grep -n '("left", 15.6, 47.6)' scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Route the reworked block and run the full checks (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+a = s.index("# oa_core_pd, stretto (owner 12 Dec, via the coordinator)")
+b = s.index("import stretto_oa as SO")
+s = s[:a] + '''# oa_core_pd, stretto (owner 12 Dec, via the coordinator: "redesign the block layouts of oa_core_pd and bg_core_pd. No
+# particular geometric constraints except compactness. Try not to get above metal2"; then "rework oa_core_pd further
+# first, close the empty space"): built by stretto_oa.py from the revised l1 generators. Bottom: oa_npair_slot (closed
+# ring; its north side the tap of the NMOS cells above). Middle: the triode pair (east ring side kept), the two vbr
+# lines MS2 / MC10 with SKS and MS3 lying (leaning on the triode's east side) and above them the PMOS singles (P8C,
+# P2C, P0C, SVPG lying; north side open), a routing channel, pmos_oa_core_mirror (east side open on the block's east
+# edge: P1 joint with bias_dist_pd). Top: the start-up row (l2s_su_oa unchanged) on the mirror; its south ring side
+# is shared by the mirror and the PMOS singles. Outlines trimmed onto the wells / bars where the neighbour is known.
+# Ring gaps joined by stretto_oa.join (post step); vss / vdd pins that the rings join are "_" nets (not routed). Ports
+# on the west edge, on Metal2.
+''' + s[b:]
+s = s.replace('{n: ("left", 15.6, 47.6) for n in ("vdd", "vss", "vpg", "vpc", "en", "en_b")},',
+              '{n: ("left", 15.6, 44.8) for n in ("vdd", "vss", "vpg", "vpc", "en", "en_b")},')
+s = s.replace("      detail=(0.0, 14.0, 24.0, 42.0))", "      detail=(10.0, 14.0, 38.0, 42.0))")
+open(p, "w").write(s)
+EOF
+timeout 900 python3 scripts/l2_slot/p3block.py . oa_core_pd build 2>&1 | grep -v "generated" | tail -3 && python3 -c "
+import json; rt=json.load(open('macros/oa_core_pd/layout/oa_core_pd_route.json'))
+print({k: v.get('M3') for k, v in rt['metal_um2'].items() if 'M3' in v}, rt.get('m3_access'), round(sum(v.get('M2',0) for v in rt['metal_um2'].values()),1))" && timeout 1500 python3 scripts/l2_slot/p3block.py . oa_core_pd check 2>&1 | grep -v generated | tail -6
+```
+
+</details>
+
+The routing and latch-up passed, but my comment edit to the block file didn't apply (text mismatch). Checking the DRC/LVS results first, then fixing the edit.
+
+*[Read the check summary and find the block comment (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; r=json.load(open('macros/oa_core_pd/verification/layout/RESULTS.json'))
+print('DRC', r['drc'], r['drc_per'], 'LVS', r['lvs'], 'neg fails', r['negative']['fails'], 'magic', r['magic_drc'], 'netgen', r['netgen'], 'size', r['size'], 'M3', len(r['metal3']))"; grep -n "^# oa_core_pd, stretto" scripts/l2_slot/p3block.py; sed -n 205,215p scripts/l2_slot/p3block.py
+```
+
+</details>
+
+KLayout DRC now reports 25 implant and diffusion markers, although the unrouted placement was clean and Magic DRC is 0. Locating them.
+
+*[List the DRC marker locations of the routed block (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st/drcloc.py macros/oa_core_pd/verification/layout/drc/oa_core_pd.klayout.drc/oa_core_pd.lyrdb 2>/dev/null | head -26
+```
+
+</details>
+
+*[Look up the meaning of rule DF.3b (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks; grep -n "DF.3b\b\|DF.3b :\|'DF.3b'" $D/comp.rb | head -5; grep -n -B2 -A12 "Executing rule DF.3b'" $D/comp.rb | head -30
+```
+
+</details>
+
+*[Place by outline in the check, drop the pair trim, rerun placement DRC (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_oa.py"
+s = open(p).read()
+old = """        c = ly.create_cell(cell) if not ly.has_cell(cell) else ly.cell(cell)
+        c.copy_tree(src.top_cell())
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(int(round(x * 1000)), int(round(y * 1000)))))"""
+new = """        c = ly.create_cell(cell) if not ly.has_cell(cell) else ly.cell(cell)
+        c.copy_tree(src.top_cell())
+        pr = db.Region(c.shapes(ly.layer(0, 0))).bbox()          # (x, y) is the outline's lower left, as in the router
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(int(round(x * 1000)) - pr.left,
+                                                             int(round(y * 1000)) - pr.bottom)))"""
+assert old in s; s = s.replace(old, new)
+old = """    rep["oas_npair"]["size"] = trim("oas_npair", "N")
+"""
+assert old in s; s = s.replace(old, "")
+s = s.replace("""# the outline (PR boundary, layer 0/0) of a side is moved to: the n-well edge (PMOS: DF.17_MV n-well to p+ tap 0.16,
+# DF.16_MV n-well to n+ device COMP 0.60, the neighbour's own margins keep both), or the tap bar plus TRIM_N (NMOS:
+# 0.20, so that a PMOS ring bar 0.16 inside its n-well stays DF.3a_MV 0.36 away). Geometry unchanged.""",
+"""# the outline (PR boundary, layer 0/0) of a side is moved to the n-well edge (PMOS: DF.17_MV n-well to p+ tap 0.16,
+# DF.16_MV n-well to n+ device COMP 0.60; the NMOS neighbours' outlines are their p+ implant edges, 0.40 um beyond
+# their tap bars, which keeps a PMOS ring bar 0.16 um inside its n-well clear of them). Geometry unchanged.""")
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st2; python3 scripts/l2_slot/stretto_oa.py $S/oas_place.gds 2>&1 | tail -2 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/oas_place.gds', 'oas_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st/drcloc.py $S/drc/oas_place.klayout.drc/oas_place.lyrdb 2>/dev/null | head -12
+```
+
+</details>
+
+Placement DRC is 0 with the corrected semantics: 56.92 × 45.55 µm. Routing and running the full checks again.
+
+*[Route and check the reworked oa_core_pd (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 900 python3 scripts/l2_slot/p3block.py . oa_core_pd build 2>&1 | grep -v "generated" | tail -2 && python3 -c "
+import json; rt=json.load(open('macros/oa_core_pd/layout/oa_core_pd_route.json'))
+print({k: v.get('M3') for k, v in rt['metal_um2'].items() if 'M3' in v}, rt.get('m3_access'), 'M2', round(sum(v.get('M2',0) for v in rt['metal_um2'].values()),1), 'M3', round(sum(v.get('M3',0) for v in rt['metal_um2'].values()),2))" && timeout 1500 python3 scripts/l2_slot/p3block.py . oa_core_pd check 2>&1 | grep -v generated | tail -6
+```
+
+</details>
+
+*[Read the reworked block's check results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; r=json.load(open('macros/oa_core_pd/verification/layout/RESULTS.json'))
+print('DRC', r['drc'], r['drc_per'], 'LVS', r['lvs'], 'neg fails', r['negative']['fails'], 'magic', r['magic_drc'], 'netgen', r['netgen'], 'size', r['size'], 'M3', len(r['metal3']))"
+```
+
+</details>
+
+All checks pass on the rework: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, latch-up OK. The block is 56.92 × 45.55 µm. Viewing the render.
+
+*[Read oa_core_pd.png (in the cloud container; image shown to the assistant).]*
+
+*[Rebuild, XOR against the first build and compute the summary numbers (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st2; cp macros/oa_core_pd/layout/oa_core_pd.gds $S/oa_run1.gds && timeout 900 python3 scripts/l2_slot/p3block.py . oa_core_pd build 2>&1 | grep -v generated | tail -1 && python3 scripts/l2_slot/xor_gds.py $S/oa_run1.gds macros/oa_core_pd/layout/oa_core_pd.gds oa_core_pd && python3 - <<'EOF'
+import json
+rt = json.load(open("macros/oa_core_pd/layout/oa_core_pd_route.json"))
+r = json.load(open("macros/oa_core_pd/verification/layout/RESULTS.json"))
+W, H = r["size"]; print("area", round(W * H, 1), "gate share", round(100 * 679.0 / (W * H), 1), "vs 8a72c26b", round(100 * (W * H / 2737.9 - 1), 1), "% vs 8 Dec", round(100 * (W * H / 3477.9 - 1), 1))
+print({k: v["M3"] for k, v in rt["metal_um2"].items() if "M3" in v}, rt.get("m3_access"))
+print(r["metal3"])
+EOF
+```
+
+</details>
+
+*[Confirm one tap network per well type and one n-well (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read("macros/oa_core_pd/layout/oa_core_pd.gds"); t = ly.cell("oa_core_pd")
+R = lambda a, b: db.Region(t.begin_shapes_rec(ly.layer(a, b))).merged()
+comp, nw, np_, pp = R(22, 0), R(21, 0), R(32, 0), R(31, 0)
+ntap = ((comp & pp) - nw).merged(); ptap = (comp & np_ & nw).merged()
+big = lambda r: [str(p.bbox().to_dtype(ly.dbu)) for p in r.each() if p.bbox().width() > 3000 or p.bbox().height() > 3000]
+print("NMOS tap networks:", big(ntap)); print("PMOS tap networks:", big(ptap)); print("n-wells:", [str(p.bbox().to_dtype(ly.dbu)) for p in nw.each()])
+EOF
+```
+
+</details>
+
+One NMOS tap network, one PMOS tap network, one n-well. Updating the write-up for the rework.
+
+*[Rewrite the stretto note for the reworked block (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/STRETTO_OA.md"
+s = open(p).read()
+a = s.index("This is `oa_core_pd` only.")
+b = s.index("## 5. Commands")
+new = '''This is `oa_core_pd` only. `bg_core_pd` waits for the coordinator's go; `pad_ref_rb`, `bias_dist_pd` and `slot_16` are
+not part of this step.
+
+Rework (owner, 12 Dec, after seeing 8a72c26b): "rework oa_core_pd further first, close the empty space". This note
+describes the reworked block; 8a72c26b is the first version (git history).
+
+## 1. Result
+
+| | 8 Dec (stretto R) | 8a72c26b (first stretto) | **now (rework)** |
+| --- | ---: | ---: | ---: |
+| outline | 61.60 x 56.46 um | 56.92 x 48.10 um | **56.92 x 45.55 um** |
+| area | 3477.9 um2 | 2737.9 um2 | **2592.7 um2** (-5.3 % against 8a72c26b, -25.5 % against 8 Dec) |
+| gate area (21 devices incl. dummies, sum of W x L: 679.0 um2) / block area | 19.5 % | 24.8 % | **26.2 %** |
+| tap rings | 12 | NMOS 1; PMOS 2 (mirror + singles, start-up) | **NMOS 1, PMOS 1** (one connected tap each) |
+| n-wells | 7 | 1 | **1** |
+| routed Metal2 / Metal3 | | 221.3 / 9.0 um2 | 265.4 / 11.2 um2 (section 4) |
+
+Checks (`macros/oa_core_pd/verification/layout/RESULTS.json`): KLayout DRC (PDK deck) **0**; KLayout LVS **match**
+(against the back-annotated sheet, `macros/oa_core_pd/netlist/lvs/oa_core_pd.cdl`); negative test (MP0's W doubled in
+the reference) **fails as it must**; Magic DRC **0**; Magic extraction + netgen **match**; rebuild **XOR 0**.
+
+| region | rule | max distance to its tap (MV <= 15 um) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well (3.4, 15.4; 53.6 x 29.3 um) | LU.4 | 9.80 um (ok) | 9.8 % (ok) |
+| substrate | LU.3 | 6.27 um (ok) | 5.4 % (ok) |
+
+Renders: `macros/oa_core_pd/layout/render/oa_core_pd.png`, `oa_core_pd_detail.png`.
+
+## 2. Floorplan
+
+```
+ y 45.55 +-----------------------------------------------------------------+
+         |  oas_su: l2s_su_oa (MS1A / MS1B, one 50 um gate), unchanged      |  PMOS, one n-well,
+ y 39.20 +------------+-----------------+---------+--------------------------+  one ring: the start-up's
+         | oas_triode | oas_psing       | channel | oas_mirror               |  south side is shared by
+         | MCS MCL    | P8C P2C P0C     |         | (pmos_oa_core_mirror:    |  the mirror and the singles
+         | (vbr line, | (vpc line; SVPG |         |  P0 P2 P8 + dummies),    |
+         |  L 17.5)   |  lying; N open) |         |  east side open: P1 joint|
+         |            +-----------------+         |                          |
+         | east side  | oas_nvbr: MS2,  |         |                          |  NMOS, one substrate
+         | kept       | MC10 (two vbr   |         |                          |  region, one ring
+         |            | lines), SKS MS3 |         |                          |
+ y 15.44 +------------+-----------------+---------+--------------------------+
+         |  oas_npair: M10 / M11, three vnc gate lines (l1 cell, closed ring) |
+ y 0     +-----------------------------------------------------------------+
+         x 0      12.28            28.24     35.66                      56.92
+```
+
+What changed against 8a72c26b:
+- Outlines trimmed where the neighbour is known: the PMOS cells' outlines carried 0.85 um beyond their n-well (half of
+  NW.2b_MV, for abutting any neighbour); the mirror (N, S, W) and the start-up row (S) now end on their n-well. The
+  rules that matter at those edges are DF.17_MV (n-well to p+ tap, 0.16 um) and DF.16_MV (n-well to n+ device COMP,
+  0.60 um); the NMOS neighbours' outlines are their p+ implant edges, 0.40 um beyond their tap bars.
+- The start-up row sits directly on the mirror; its south ring side and the mirror's north side are bridged into one
+  bar, and the PMOS singles (north side open) hang from it: one PMOS ring, one n-well.
+- The triode pair keeps its east ring side; `oas_nvbr` (two vbr lines: MS2, MC10; SKS and MS3 lying) leans on it with
+  its west side open, the PMOS singles (unrotated) above it. Middle row height = the mirror's n-well (23.76 um).
+
+What sets the outline now: the width is the l1 pair `oa_npair_slot` (56.92 um; its 27 matched islands of 5 um on three
+lines), with the start-up's 50 um gate next (54.42 um). The height is pair 15.44 + mirror 23.76 + start-up row 6.35
+(n-well 5.50, 0.85 um margin at the block's top edge). The middle row's cells add up to 49.5 um, so 7.4 um of it are
+left: they are the routing channel between the NMOS cells and the mirror (all of `c2 c8 vpg vnc vbr vpc` between the
+groups run there on Metal1 / Metal2). Smaller only with an owner decision:
+- a narrower pair from l1-nmos-arrays (another line count; the matched pattern changes): the start-up then limits the
+  width to about 54 um, about 2460 um2;
+- the mirror turned by 90 degrees: gives up the P1 joint with `bias_dist_pd`;
+- the start-up's 50 um gates folded into series pieces: a circuit change ("leave the start-up circuits as they are").
+
+## 3. Cells
+
+All from the revised l1 libraries, unchanged generators, pinned by commit (`scripts/l2_slot/stretto_oa.py`):
+
+| Cell | From | Size (um) | Notes |
+| --- | --- | --- | --- |
+| `oas_npair` | l1-nmos-arrays eb731a63 `oa_npair_slot_line()` | 56.92 x 15.44 | identical to the released `oa_npair_slot` |
+| `oas_triode` | eb731a63 `oa_triode_slot_line(ring S off)` | 12.28 x 22.94 | |
+| `oas_nvbr` | eb731a63 `LineArray`: two `vbr` lines (MS2; MC10), SKS and MS3 lying, ring S and W off | 14.76 x 12.59 | single devices, no dummies |
+| `oas_psing` | eb731a63 `LineArray`: one `vpc` line (P8C 2 x 4 um, P2C, P0C), SVPG lying, ring N off, made PMOS | 15.96 x 9.95 | the NMOS gate-line generator has no PMOS option (it ignores `polarity`); `to_pmos()` swaps the implants and puts an n-well over the outline, the ring becoming the n+ well tap on `vdd`. The PMOS library's `gate_lines()` always adds end dummies, which singles do not have |
+| `oas_mirror` | l1-pmos-arrays 2fb8efe9 `pmos_oa_core_mirror.gds` | 21.26 x 23.76 | geometry unchanged; one Metal2 label `vpg_oa` on the gate strap beside the gate head (the Metal1 head label has no via room; owner: pins are suggestions); outline on the n-well at N, S, W |
+| `oas_su` | l2-slot b7ad4fa8 `l2s_su_oa` | 54.42 x 6.35 | geometry unchanged; outline on the n-well at S |
+
+The post step `stretto_oa.join()` closes the gaps between abutted cells' ring bars (tap COMP, implant, Metal1: 4 NMOS
+and 3 PMOS bridges, one of them the start-up / mirror bar) and draws one Dualgate over the block; the router gets the
+bridges as Metal1 keep-outs.
+
+## 4. Metal3
+
+Ports end on Metal2 at the west edge (`vdd vss vpg vpc en en_b`). The router weighs Metal3 at 300 times Metal2 and
+offers Metal3 pin accesses only to pins that have no Metal1 / Metal2 access, so what remains is forced: 12 short
+pieces, 11.2 um2 in all (Metal2: 265.4 um2).
+
+| Net | Metal3 (um2) | Why |
+| --- | ---: | --- |
+| `d10`, `vnc`, `vres` | 0.68, 1.46, 2.70 | leaving `oas_npair` northwards across its full-width Metal2 bus stack (the cell's Metal1 stubs fill the gaps); `d10`'s pin has no Metal1 / Metal2 access at all |
+| `vbr`, `c2` | 0.70, 0.64 | `oas_psing`'s pins boxed in by the cell's own Metal2 (Metal3 access) |
+| `vss` | 2.13 | along the east end of `oas_npair` and across its buses to the port |
+| `c8`, `en`, `ks`, `vpc` | 0.62, 0.62, 1.04, 0.62 | crossings where Metal1 and Metal2 are both taken |
+
+Staying on Metal2 would need channels across the pair's bus stack, i.e. a taller block.
+
+'''
+s = s[:a] + new + s[b:]
+a = s.index("## 6. Not done here / open")
+s = s[:a] + '''## 6. Not done here / open
+
+- `slot_16` still places the 8 Dec `oa_core_pd` outline (on hold). The P1 offset changes: the mirror's n-well now
+  starts 15.44 um above the block's bottom (8 Dec: 28.9 um to the mirror's outline), so the slot pass places
+  `bias_dist_pd` against it anew.
+- Back-annotation: `BACKANNOTATION.md` section 6 (finger islands; no device change). The schematics are not edited.
+- Router changes, default off for every other block: `s16_core.PORT_LAYER` (ports on Metal2) and
+  `s16_core.ACCESS_M3` (Metal3 pin access only as a fallback).
+'''
+open(p, "w").write(s)
+EOF
+grep -n "^## " docs/migration/l2-slot/STRETTO_OA.md; sed -n '/## 5. Commands/,/## 6/p' docs/migration/l2-slot/STRETTO_OA.md | head -20
+~~~~
+
+</details>
+
+*[Fix the expected size in the commands section and check the branch state (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/netgen match; 56.92 x 48.1 um`) and the latch-up table/netgen match; 56.92 x 45.55 um`) and the latch-up table/' docs/migration/l2-slot/STRETTO_OA.md && grep -n "45.55 um\`" docs/migration/l2-slot/STRETTO_OA.md && git fetch -q origin claude/l2-slot && git log --oneline HEAD..FETCH_HEAD | head -3; git status --short | head -30
+```
+
+</details>
+
+The block comment in `p3block.py` still describes the first version (my earlier scripted edit didn't apply). Updating it; the code values stay as built.
+
+*[Read p3block.py (in the cloud container; 32 lines of output).  
+Edited p3block.py (in the cloud container; 1 lines of output).]*
+
+*[Commit the rework, merge the remote xschemrc commit and push (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "import ast; ast.parse(open('scripts/l2_slot/p3block.py').read())" && git add docs/migration/l2-slot/STRETTO_OA.md scripts/l2_slot/stretto_oa.py scripts/l2_slot/p3block.py macros/oa_core_pd && git commit -q -m "l2-slot: oa_core_pd rework (owner 12 Dec, \"close the empty space\"): 56.92 x 45.55 um, one NMOS ring, one PMOS ring
+
+Outlines trimmed onto the n-wells where the neighbour is known (the PMOS
+cells carried 0.85 um beyond their wells; DF.17_MV / DF.16_MV are what
+matter there). The start-up row sits on the mirror, its south ring side
+bridged to the mirror's north side; the PMOS singles (unrotated, north side
+open) hang from it: one PMOS ring, one n-well. The triode keeps its east
+ring side; MS2 / MC10 on two vbr lines (SKS, MS3 lying) lean on it, the PMOS
+singles above them. The placement check now places by outline, as the
+router does.
+
+2592.7 um2 (8a72c26b: 2737.9, -5.3 %; 8 Dec: 3477.9, -25.5 %), gate area
+26.2 %. KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match,
+LU.4 9.80 um / 9.8 %, LU.3 6.27 um / 5.4 %, rebuild XOR 0. Metal3 11.2 um2
+(listed). Width set by the l1 pair (56.92), height by pair + mirror +
+start-up row; the 7.4 um left in the middle row is the routing channel.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git merge --no-edit -q FETCH_HEAD && for i in 1 2 3 4; do git push origin claude/l2-slot 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -3
+```
+
+</details>
+
+Pushed as a491129f. Running the acceptance commands in a clean worktree of that commit.
+
+*[Rerun the acceptance commands in a clean worktree and XOR (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single && git worktree add -q --detach $S/acc_oa2 a491129f && cd $S/acc_oa2 && python3 scripts/l2_slot/p3prims.py fetch 2>&1 | tail -1 | cut -c1-60 && git show HEAD:macros/oa_core_pd/layout/oa_core_pd.gds > $S/oa_ref2.gds && timeout 2400 python3 scripts/l2_slot/p3block.py . oa_core_pd all 2>&1 | grep -v "generated" | tail -7 && python3 scripts/l2_slot/xor_gds.py $S/oa_ref2.gds macros/oa_core_pd/layout/oa_core_pd.gds oa_core_pd; cd /home/user/gf180_cm_ip__single2diff2single && git worktree remove --force $S/acc_oa2
+```
+
+</details>
+
+The clean-worktree rerun of a491129f reproduces it: all checks pass and the rebuild gives XOR 0. Updating the chat log and running log, then reporting.
+
+*[Re-export the chat log, append the RUNLOG entry, commit and push to the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --ff-only FETCH_HEAD 2>&1 | tail -1; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -1 && python3 $S/redact.py $S/chat_raw.md $S/chat_red.md && grep -ci "[address]\|cm\\\\.hardware\|MODELX" $S/chat_red.md; grep -oE "claude-(opus|sonnet|haiku|fable)-[0-9]|(Opus|Sonnet|Haiku|Fable) [0-9]\.[0-9]" $S/chat_red.md | head -3; sed -n 9,11p $S/chat_red.md; cp $S/chat_red.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-12 late (Europe/Berlin) oa_core_pd rework: "close the empty space"
+
+- Coordinator's rerun of 8a72c26b identical (XOR 0); owner: "rework oa_core_pd further first, close the empty space";
+  bg_core_pd on hold.
+- Rework (f8d9c024, merged a491129f): PMOS outlines trimmed onto their n-wells (DF.17_MV 0.16 / DF.16_MV 0.60 matter
+  there, not the generators' 0.85 um margins); start-up row on the mirror with its south ring side bridged to the
+  mirror's north side, PMOS singles (unrotated, N open) hanging from it: one PMOS ring, one n-well; triode keeps its
+  E side, MS2 / MC10 on two vbr lines (SKS, MS3 lying) lean on it. The placement DRC check now places by outline, as
+  the router does (with trimmed outlines the two differ; the first routed try had 25 implant markers from that).
+- 56.92 x 45.55 um = 2592.7 um2 (8a72c26b 2737.9, -5.3 %; 8 Dec 3477.9, -25.5 %), gate area 26.2 %; KLayout DRC 0,
+  LVS match, negative fails, Magic DRC 0, netgen match, LU.4 9.80 um / 9.8 %, LU.3 6.27 um / 5.4 %, XOR 0, also from
+  a clean worktree. Metal3 11.2 um2 (listed in STRETTO_OA.md). Width = the l1 pair (56.92), height = pair + mirror +
+  start-up row; the 7.4 um left in the middle row is the routing channel. Further only by owner decisions (narrower
+  pair from l1, mirror turned (P1 joint lost), start-up gates folded (circuit change)). Reported; waiting for the go.
+EOF
+git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -m "l2-slot: RUNLOG oa_core_pd rework; chat log re-exported (model identifiers redacted)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ```
 
 </details>

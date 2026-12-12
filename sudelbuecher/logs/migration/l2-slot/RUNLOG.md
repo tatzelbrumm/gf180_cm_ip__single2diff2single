@@ -444,3 +444,18 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
 - Chat log re-exported in full with export_chatlog.py (137 turns, through 12 Dec 22:33 Berlin); header names no model;
   model identifiers ("Claude [model]", "[model]", "[model id]") and fragments of the owner's address ("[address]")
   redacted; the internal reasoning trace is not included.
+
+## 2026-12-12 late (Europe/Berlin) oa_core_pd rework: "close the empty space"
+
+- Coordinator's rerun of 8a72c26b identical (XOR 0); owner: "rework oa_core_pd further first, close the empty space";
+  bg_core_pd on hold.
+- Rework (f8d9c024, merged a491129f): PMOS outlines trimmed onto their n-wells (DF.17_MV 0.16 / DF.16_MV 0.60 matter
+  there, not the generators' 0.85 um margins); start-up row on the mirror with its south ring side bridged to the
+  mirror's north side, PMOS singles (unrotated, N open) hanging from it: one PMOS ring, one n-well; triode keeps its
+  E side, MS2 / MC10 on two vbr lines (SKS, MS3 lying) lean on it. The placement DRC check now places by outline, as
+  the router does (with trimmed outlines the two differ; the first routed try had 25 implant markers from that).
+- 56.92 x 45.55 um = 2592.7 um2 (8a72c26b 2737.9, -5.3 %; 8 Dec 3477.9, -25.5 %), gate area 26.2 %; KLayout DRC 0,
+  LVS match, negative fails, Magic DRC 0, netgen match, LU.4 9.80 um / 9.8 %, LU.3 6.27 um / 5.4 %, XOR 0, also from
+  a clean worktree. Metal3 11.2 um2 (listed in STRETTO_OA.md). Width = the l1 pair (56.92), height = pair + mirror +
+  start-up row; the 7.4 um left in the middle row is the routing channel. Further only by owner decisions (narrower
+  pair from l1, mirror turned (P1 joint lost), start-up gates folded (circuit change)). Reported; waiting for the go.
