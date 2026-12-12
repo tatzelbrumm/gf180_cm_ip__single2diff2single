@@ -459,3 +459,20 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   a clean worktree. Metal3 11.2 um2 (listed in STRETTO_OA.md). Width = the l1 pair (56.92), height = pair + mirror +
   start-up row; the 7.4 um left in the middle row is the routing channel. Further only by owner decisions (narrower
   pair from l1, mirror turned (P1 joint lost), start-up gates folded (circuit change)). Reported; waiting for the go.
+
+## 2026-12-12 night (Europe/Berlin) oa_core_pd: middle cells broken up; pad range data sheet
+
+- Coordinator relayed "close the empty column"; l2-slot showed the outline is bound by the pair (width), mirror +
+  start-up row (height): 221 um2 of the middle row stay free in any arrangement. Owner directly: "BREAK UP THE MIDDLE
+  CELLS. THE SMALL TRANSISTORS DON'T BELONG INTO THE GUARD RING." / "move them wherever they fit".
+- b64a59f5: the single devices are ringless gate lines (MS2, MC10, MS3, SKS on four lines on the pair's tap; P8C /
+  P2C / P0C and SVPG under the start-up row in the mirror's n-well); split_pins() names every separate pin piece so
+  the router joins them (a first build left SKS / MS3's vss and ks open; LVS caught it). 56.92 x 45.55 um unchanged;
+  KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.3 7.25 um / 4.8 %, LU.4 9.80 um / 8.6 %,
+  XOR 0, also from a clean worktree; Metal3 10.8 um2.
+- Owner: "get me a data sheet of input and output pads that shows the problem of insufficient differential voltage
+  range": docs/pad_diff_range/PAD_DIFF_RANGE.md + figure (5f132f50), compiled from migration's summaries (research by
+  a sub-agent, key numbers re-checked against the sources): input pad vd about -0.8 .. +0.9 V at every supply, output
+  pad about +-1.4 V (3.0 V) / +-2 V (3.3 / 5 V); cause: input pad output floor 0.75 V / ceiling vdd - 1.55 V around
+  vcm 1.12 V. Owner asked which agent can give the pad data sheet: d-docs (documentation), g2-input-pad /
+  g2-output-pad (circuits and simulations), g1-test-decks (decks).
