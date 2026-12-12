@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-12 23:07; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-12 23:33; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -38065,7 +38065,7 @@ addr = "[address]"
 s = s.replace(addr + "@gmail.com", "[address]").replace(addr, "[address]")
 open(sys.argv[2], "w").write(s)
 EOF
-python3 $S/redact.py $S/chat_raw.md $S/chat_red.md && grep -n "configured model\|MODELX" $S/chat_red.md | head -3; grep -oiE "[a-z0-9_./-]*(opus|sonnet|haiku|fable)[a-z0-9_./-]*" $S/chat_red.md | sort | uniq -c | sort -rn | head -12; grep -ci "elsewhere\|gmail" $S/chat_red.md; grep -c "^## Turn" $S/chat_red.md; grep "^## Turn" $S/chat_red.md | tail -2; sed -n 5,12p $S/chat_red.md
+python3 $S/redact.py $S/chat_raw.md $S/chat_red.md && grep -n "configured model\|MODELX" $S/chat_red.md | head -3; grep -oiE "[a-z0-9_./-]*(opus|sonnet|haiku|fable)[a-z0-9_./-]*" $S/chat_red.md | sort | uniq -c | sort -rn | head -12; grep -ci "[…]\|[…]" $S/chat_red.md; grep -c "^## Turn" $S/chat_red.md; grep "^## Turn" $S/chat_red.md | tail -2; sed -n 5,12p $S/chat_red.md
 ```
 
 </details>
@@ -38075,7 +38075,7 @@ python3 $S/redact.py $S/chat_raw.md $S/chat_red.md && grep -n "configured model\
 <details><summary>command</summary>
 
 ```sh
-S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -noiE ".{40}(gmail|elsewhere).{30}" $S/chat_red.md | head -8; echo ----; grep -noE ".{50}([model id]|claude-opus|Opus\b|Sonnet\b|claude-sonnet|claude-fable).{30}" $S/chat_red.md | head -14
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -noiE ".{40}([…]|[…]).{30}" $S/chat_red.md | head -8; echo ----; grep -noE ".{50}([model id]|claude-opus|Opus\b|Sonnet\b|claude-sonnet|claude-fable).{30}" $S/chat_red.md | head -14
 ```
 
 </details>
@@ -38087,7 +38087,7 @@ S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cb
 ```sh
 S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cat >> $S/redact.py <<'EOF'
 s = open(sys.argv[2]).read()
-s = re.sub(r"cm\\?\.hardware(\\?\.software)?(\\?\.elsewhere)?", "[address]", s)
+s = re.sub(r"cm\\?\.[…](\\?\.[…])?(\\?\.[…])?", "[address]", s)
 s = re.sub(r"(opus|sonnet|haiku|fable)-[0-9][\w\[\]*.-]*", "[model id]", s, flags=re.I)
 s = s.replace("The internal reasoning trace is not included.\n",
               "The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.\n", 1)
@@ -39874,7 +39874,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git 
 
 Data sheet pushed as 5f132f50. Updating the running log and chat log, then reporting the break-up to the coordinator.
 
-*[Append the RUNLOG entry, re-export the chat log and push the notes branch (in the cloud container).]*
+*[Append the RUNLOG entry, re-export the chat log and push the notes branch (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -39902,6 +39902,1433 @@ python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-u
 
 Co-Authored-By: Claude [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+**User (sent at 23:07 while the assistant was working):**
+
+Is oa_core_pd abutting to another macro? There seems to be half an array on the right.
+
+Before your question: the redaction check flagged a possible address fragment (`[address]`) in the chat log I just pushed. Checking it.
+
+*[Show the context of the flagged match (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; sed -n 39901p $S/chat_red.md | grep -o ".\{80\}[address].\{40\}"
+```
+
+</details>
+
+The match is my own grep pattern in the export command, but `[address]` is still a fragment of your address. Redacting it and pushing a fixed export.
+
+*[Redact the remaining address fragment and push the fixed chat log (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cat >> $S/redact.py <<'EOF'
+s = open(sys.argv[2]).read()
+s = re.sub(r"elsewhere\\?@", "[address]", s)
+open(sys.argv[2], "w").write(s)
+EOF
+python3 $S/redact.py $S/chat_raw.md $S/chat_red.md && grep -ciE "[address]|[address]" $S/chat_red.md; cd /home/user/sudel && cp $S/chat_red.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: chat log: one more address fragment redacted
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 30 to completed.  
+Called SendUserFile (4 lines of output).]*
+
+I've broken up the middle cells and written the pad data sheet; both are pushed to claude/l2-slot, and I've reported to the coordinator.
+
+**oa_core_pd** (b64a59f5)
+- The small transistors are bare gate lines now, with no guard ring of their own:
+  - MS2, MC10, MS3 and SKS sit on the NMOS pair's tap;
+  - P8C, P2C, P0C and SVPG sit under the start-up row, inside the mirror's n-well.
+- What's left: one NMOS ring (pair + triode), one PMOS ring (mirror + start-up row), one n-well.
+- Every check passes: DRC 0, LVS match, negative test fails as it should, Magic DRC 0, netgen match, latch-up within limits. A clean rebuild gives an identical layout.
+- The size is unchanged at 56.92 × 45.55 µm. The width is set by the NMOS pair and the height by pair + mirror + start-up row, so breaking the cells up couldn't shrink it.
+
+**Pad data sheet** (5f132f50, `docs/pad_diff_range/PAD_DIFF_RANGE.md` with its figure). It is compiled from the existing simulation summaries; nothing new was simulated, and I checked the key numbers against their source files.
+- The input pad delivers only about −0.8 to +0.9 V differential, at every supply.
+- The output pad accepts about ±1.4 V at 3.0 V and about ±2 V at 3.3 and 5 V.
+- The cause is the input pad's output nodes, which are squeezed between about 0.75 V and `vdd − 1.55 V` around a fixed 1.12 V common mode.
+- So the 3.3 V IHP input window and the scaled 5 V window are both missed. On 3 Dec you chose to keep the design as it is; the options you declined are listed in the sheet.
+
+**Chat log** (`sudel_buecher`): the export I pushed as 68bafc19 still contained `[address]`, a fragment of your e-mail address inside one of my search commands. The current version (34704696) has it redacted. The earlier commit stays in the branch history, because removing it would mean rewriting a shared branch; I can do that only if you ask.
+
+I've sent you the data sheet, its figure and the new oa_core_pd render.
+
+## Turn 142 — 2026-12-12 23:08
+
+**User:**
+
+What could be done to increase the differential range of the input pad? The output stage should be much less problematic because it doesn't have to drive ESD transistors. What's the problem?
+
+**Assistant:**
+
+Let me look at the input pad's actual circuit before answering, so the explanation is grounded in the design rather than generic.
+
+*[Read the input pad design summary (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-input-pad/SUMMARY.md | sed -n 1,60p | cut -c1-400
+```
+
+</details>
+
+*[Find the input pad netlists and topology notes (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree --name-only origin/migration macros/gf180mcu_IOPadSingle2Diff/netlist/source/ | head; git show origin/migration:docs/migration/g2-input-pad/SUMMARY.md | grep -n -i "topolog\|A1\b\|A2\b\|follower\|unit_r2\|feedback\|inverting\|fold" | head -20 | cut -c1-300
+```
+
+</details>
+
+*[Read the input pad's unit, amplifier and top netlists (in the cloud container; 98 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in s2d_units s2d_mpdda gf180mcu_IOPadSingle2Diff s2d_core; do echo "=== $f"; git show origin/migration:macros/gf180mcu_IOPadSingle2Diff/netlist/source/$f.spice | grep -v "^\*\*\|^$" | grep -v "^\.param" | head -40 | cut -c1-150; done 2>&1 | head -120
+```
+
+</details>
+
+*[Request interrupted by user]*
+
+## Turn 143 — 2026-12-12 23:09
+
+**User:**
+
+Sorry, question to the wrong agent. Forward to the coordinator so it can hand it off
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I've forwarded your question to the coordinator word for word, so it can hand it to the right session (most likely g2-input-pad). I haven't answered it myself.
+
+I attached the context I'd already gathered, so the receiving session starts from the data:
+- **Data sheet:** the pad data sheet I gave you.
+- **Stated limits:** g2-input-pad's stated limits for the input pad: an output floor around 0.75 V, and a ceiling around `vdd − 1.55 V` around the fixed 1.12 V common mode.
+- **Netlist reading:** the two outputs feed back onto the gates of PMOS input pairs. That would put the ceiling at the input stage's headroom rather than at the output stage's drive.
+
+## Turn 144 — 2026-12-12 23:13
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (27 lines of output).]*
+
+The owner gave the go for bg_core_pd, in the same style as oa_core_pd: small transistors as bare gate lines, shared rings, no free columns. Starting with the current block and its schematic.
+
+*[Created task "bg_core_pd stretto (owner's go, 12 Dec)".]*
+
+*[Read the bg_core_pd sheet netlist and find its block definition (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^\*" macros/bg_core_pd/netlist/source/bg_core_pd.spice | head -70; grep -n "^block(\"bg_core_pd\"" scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read the rest of the bg_core_pd sheet and its current block definition (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^\*" macros/bg_core_pd/netlist/source/bg_core_pd.spice | grep -v "^XR1A_\|^XR1B_\|^XR0_\|^XRC_" | sed -n 1,60p; grep -c "^XR" macros/bg_core_pd/netlist/source/bg_core_pd.spice; sed -n 95,145p scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Check the released passive cell paths and the current locks (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-passives && for c in pnp8 bg_res; do git ls-tree --name-only ecd95c71 macros/passives/layout/gds/ | grep "/$c\.\(gds\|json\)"; git ls-tree --name-only ecd95c71 macros/passives/netlist/source/ | grep "/$c\.spice"; done; grep -n '"pnp8"\|"bg_res"\|PASS_R =\|"pmos_bg_mirror"\|"pmos_bg_cascodes"\|"bg_npair_slot"\|"l2s_su_bg"' scripts/l2_slot/p3prims.py | head
+```
+
+</details>
+
+*[Fetch the released bandgap cells, list sizes and pins, render them (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; mkdir -p $S && for c in pnp8 bg_res; do git show ecd95c71:macros/passives/layout/gds/$c.gds > $S/$c.gds; done; for c in pmos_bg_mirror pmos_bg_cascodes; do git show 2fb8efe9:macros/l1_pmos_primitives/layout/$c.gds > $S/$c.gds; done; git show a5f9c000:macros/l1_pmos_primitives/layout/l2s_su_bg.gds > $S/l2s_su_bg.gds; python3 - $S <<'EOF'
+import sys, klayout.db as db
+sys.path.insert(0, 'scripts/l2_slot'); sys.path.insert(0, 'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import relayout_prims as RP
+S = sys.argv[1]
+for c in ["pnp8", "bg_res", "pmos_bg_mirror", "pmos_bg_cascodes", "l2s_su_bg"]:
+    ly = db.Layout(); ly.read(f"{S}/{c}.gds"); t = ly.top_cell()
+    pr = db.Region(t.begin_shapes_rec(ly.layer(0, 0))).bbox(); b = (t.bbox() if pr.empty() else pr).to_dtype(ly.dbu)
+    nw = db.Region(t.begin_shapes_rec(ly.layer(21, 0))).bbox().to_dtype(ly.dbu)
+    labs = sorted({(sh.text.string) for li in (ly.find_layer(34,10), ly.find_layer(36,10)) if li is not None for sh in t.shapes(li).each() if sh.is_text()})
+    print(f"{c:18s} {b.width():.2f} x {b.height():.2f}  nwell {nw if not nw.empty() else '-'}  pins {labs}")
+    RP.draw(f"{S}/{c}.gds", f"{S}/{c}.png", top_labels_only=True)
+EOF
+```
+
+</details>
+
+*[Read bg_res.png (in the cloud container).  
+Read pnp8.png (in the cloud container; image shown to the assistant).]*
+
+*[Compare the released bg_res netlist with the bg_core_pd sheet (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show ecd95c71:macros/passives/netlist/source/bg_res.spice | grep -v "^\*" | awk '{print $1, $2, $3}' | sed 's/_[0-9]*//' | awk '{print $1}' | sort | uniq -c; git show ecd95c71:macros/passives/netlist/source/bg_res.spice | grep -i "^\.subckt\|vss vss" | head -5; grep -c "^XR1B" macros/bg_core_pd/netlist/source/bg_core_pd.spice; grep -c "^XR1A\|^XR0\|^XRC" macros/bg_core_pd/netlist/source/bg_core_pd.spice
+```
+
+</details>
+
+*[Trial-build the bandgap pair and the ringless single-device cells (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; cat > $S/try.py <<'EOF'
+import sys, os
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO
+NA, LA = SO._nmos()
+out = sys.argv[1]; I = SO._isl
+def mk(s):
+    try:
+        a = LA.LineArray(s)
+    except AssertionError as e:
+        print(f"{s.name:12s} FAIL {str(e)[:90]}"); return
+    a.ly.write(os.path.join(out, s.name + ".gds")); print(f"{s.name:12s} {a.info['width']:.2f} x {a.info['height']:.2f}")
+s = NA.bg_npair_slot_line(); s.name = "np_full"; mk(s)
+s = NA.bg_npair_slot_line(ring=dict(N=True, S=True, E=True, W=False)); s.name = "np_Woff"; mk(s)
+mk(SO._spec(NA, LA, "n3", [dict(gate="g", l=1.0, islands=[I("MS2", 10.0, "vss", "ks")]),
+                            dict(gate="ks", l=2.0, islands=[I("MS3", 0.5, "vss", "vpg")]),
+                            dict(gate="en_b", l=1.0, islands=[I("SKS", 1.0, "vss", "ks")])], 10.0, 1.0, dict(SO.OFF)))
+mk(SO._spec(NA, LA, "spg", [dict(gate="en", l=1.0, islands=[I("SPG", 1.0, "vdd", "vpg")])], 1.0, 1.0, dict(SO.OFF), ring_net="vdd"))
+EOF
+python3 $S/try.py $S 2>&1 | tail -4
+```
+
+</details>
+
+*[Wrote stretto_bg.py (in the cloud container; 1 lines of output).]*
+
+*[Generate the bandgap cells, assemble the placement and DRC it (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 scripts/l2_slot/stretto_bg.py $S/bgs_place.gds 2>&1 | tail -11 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives'); sys.path.insert(0,'scripts/l2_slot')
+import l1_checks, relayout_prims as RP
+n, per, rep = l1_checks.drc('$S/bgs_place.gds', 'bgs_place', '$S/drc')
+print('DRC', n, per)
+RP.draw('$S/bgs_place.gds', '$S/bgs_place.png')
+" 2>&1 | tail -1; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st/drcloc.py $S/drc/bgs_place.klayout.drc/bgs_place.lyrdb 2>/dev/null | head -16
+```
+
+</details>
+
+*[Keep the join step out of pnp8 and rerun the placement DRC (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_oa.py"
+s = open(p).read()
+old = '''def join(gds, top_name):
+    """block post step: (1) close the gaps between ring bars of abutted cells (NMOS: p+ substrate taps outside the
+    n-well; PMOS: n+ well taps inside it) with tap COMP, its implant and Metal1; (2) merge the n-wells of the PMOS
+    cells (gaps below 1.8 um, NW.2b_MV 1.7 between separate wells); (3) one Dualgate over the whole block."""
+    import klayout.db as db'''
+new = '''def join(gds, top_name, exclude=None):
+    """block post step: (1) close the gaps between ring bars of abutted cells (NMOS: p+ substrate taps outside the
+    n-well; PMOS: n+ well taps inside it) with tap COMP, its implant and Metal1; (2) merge the n-wells of the PMOS
+    cells (gaps below 1.8 um, NW.2b_MV 1.7 between separate wells); (3) one Dualgate over the whole block.
+    exclude: {"tap": [(x1, y1, x2, y2) um], "nwell": [...]}: no fill there (e.g. inside pnp8, whose units keep their
+    own n-wells)."""
+    import klayout.db as db'''
+assert old in s; s = s.replace(old, new)
+old = '''        fill = (tap.sized(um(d)).sized(-um(d)) - tap).merged()
+        if fill.is_empty():'''
+new = '''        fill = (tap.sized(um(d)).sized(-um(d)) - tap).merged()
+        for b in (exclude or {}).get("tap", []):
+            fill -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
+        if fill.is_empty():'''
+assert old in s; s = s.replace(old, new)
+old = '''    nwf = (nw.sized(um(JOIN_NW)).sized(-um(JOIN_NW)) - nw).merged()'''
+new = '''    nwf = (nw.sized(um(JOIN_NW)).sized(-um(JOIN_NW)) - nw).merged()
+    for b in (exclude or {}).get("nwell", []):
+        nwf -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+
+p = "scripts/l2_slot/stretto_bg.py"
+s = open(p).read()
+old = '''def assemble(gds, name="bgs_place"):'''
+new = '''def exclude():
+    """join() keeps out of pnp8: its units have separate n-wells (bases) and collector rings of their own; only its east
+    edge, where the pair's open west side joins its collector ring, may get a tap bridge"""
+    pl, _ = place()
+    S = sizes()
+    x, y = [(p[2], p[3]) for p in pl if p[0] == "Q"][0]
+    w, h = S["bgs_pnp"]
+    return {"tap": [(x - 1.0, y - 1.0, x + w - 0.5, y + h + 1.0)], "nwell": [(x - 2.0, y - 2.0, x + w + 2.0, y + h + 2.0)]}
+
+
+def join(gds, top_name):
+    return SO.join(gds, top_name, exclude=exclude())
+
+
+def assemble(gds, name="bgs_place"):'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''    ly.write(gds)
+    SO.join(gds, name)
+    return W, H''', '''    ly.write(gds)
+    join(gds, name)
+    return W, H''')
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 scripts/l2_slot/stretto_bg.py $S/bgs_place.gds 2>&1 | tail -1 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/bgs_place.gds', 'bgs_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st/drcloc.py $S/drc/bgs_place.klayout.drc/bgs_place.lyrdb 2>/dev/null | head -12
+```
+
+</details>
+
+*[Check which bandgap cells carry their own Dualgate (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys; sys.path.insert(0, "scripts/l2_slot"); import p3prims as P
+import klayout.db as db
+for c in ["bgs_pnp", "bgs_res", "bgs_npair", "bgs_mirror", "bgs_su"]:
+    ly = db.Layout(); ly.read(P.path(c)); t = ly.top_cell()
+    dg = db.Region(t.begin_shapes_rec(ly.layer(55, 0))).merged()
+    pr = db.Region(t.shapes(ly.layer(0, 0))).bbox().to_dtype(ly.dbu)
+    print(c, "PR", pr, "dualgate", [str(p.bbox().to_dtype(ly.dbu)) for p in dg.each()][:3])
+EOF
+```
+
+</details>
+
+*[Exclude pnp8 from the block Dualgate, close the pair's ring, recheck (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_oa.py"
+s = open(p).read()
+old = '''    pr = reg["pr"].bbox()
+    top.shapes(L["dg"]).insert(pr)'''
+new = '''    dgr = db.Region(reg["pr"].bbox())
+    for b in (exclude or {}).get("dualgate", []):        # e.g. pnp8: a 3.3 V structure without Dualgate
+        dgr -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
+    top.shapes(L["dg"]).insert(dgr)'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''    exclude: {"tap": [(x1, y1, x2, y2) um], "nwell": [...]}: no fill there (e.g. inside pnp8, whose units keep their
+    own n-wells)."""''', '''    exclude: {"tap": [(x1, y1, x2, y2) um], "nwell": [...], "dualgate": [...]}: no fill / no Dualgate there (pnp8:
+    its units keep their own n-wells, and it is a 3.3 V structure outside Dualgate)."""''')
+open(p, "w").write(s)
+p = "scripts/l2_slot/stretto_bg.py"
+s = open(p).read()
+old = '''    s = NA.bg_npair_slot_line(ring=dict(N=True, S=True, E=True, W=False))     # W side joins pnp8's collector ring'''
+new = '''    s = NA.bg_npair_slot_line()                     # closed ring: pnp8 beside it is outside Dualgate (no shared tap)'''
+assert old in s; s = s.replace(old, new)
+old = '''def exclude():
+    """join() keeps out of pnp8: its units have separate n-wells (bases) and collector rings of their own; only its east
+    edge, where the pair's open west side joins its collector ring, may get a tap bridge"""
+    pl, _ = place()
+    S = sizes()
+    x, y = [(p[2], p[3]) for p in pl if p[0] == "Q"][0]
+    w, h = S["bgs_pnp"]
+    return {"tap": [(x - 1.0, y - 1.0, x + w - 0.5, y + h + 1.0)], "nwell": [(x - 2.0, y - 2.0, x + w + 2.0, y + h + 2.0)]}'''
+new = '''def exclude():
+    """join() keeps out of pnp8: its units have separate n-wells (bases) and collector rings of their own, and it is a
+    3.3 V structure: the block's Dualgate leaves its outline out"""
+    pl, _ = place()
+    S = sizes()
+    x, y = [(p[2], p[3]) for p in pl if p[0] == "Q"][0]
+    w, h = S["bgs_pnp"]
+    return {"tap": [(x - 1.0, y - 1.0, x + w + 1.0, y + h + 1.0)],
+            "nwell": [(x - 2.0, y - 2.0, x + w + 2.0, y + h + 2.0)], "dualgate": [(x, y, x + w, y + h)]}'''
+assert old in s; s = s.replace(old, new)
+s = s.replace("    bgs_npair   bg_npair_slot_line(ring W off)  l1-nmos-arrays eb731a63 (NA / NB, matched, as l1 builds them)",
+              "    bgs_npair   bg_npair_slot_line()  l1-nmos-arrays eb731a63 (NA / NB, matched, as l1 builds them)")
+s = s.replace("#   row 2:  pnp8 | NA / NB pair (W open: joins pnp8's collector ring) | MS2 MS3 SKS (no ring) | mirror | cascodes | SPG",
+              "#   row 2:  pnp8 (outside Dualgate) | NA / NB pair | MS2 MS3 SKS (no ring) | mirror | cascodes | SPG")
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 scripts/l2_slot/stretto_bg.py $S/bgs_place.gds 2>&1 | tail -2 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/bgs_place.gds', 'bgs_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st/drcloc.py $S/drc/bgs_place.klayout.drc/bgs_place.lyrdb 2>/dev/null | head -12
+```
+
+</details>
+
+*[Space the pair from pnp8 and locate the remaining marker's cell (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_bg.py"
+s = open(p).read()
+old = '''    y0 = hr
+    x3 = round(wq + wn, 3)'''
+new = '''    y0 = hr
+    xn = round(wq + GAP_Q, 3)
+    x3 = round(xn + wn, 3)'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''    return [("R", "bgs_res", 0.0, 0.0), ("Q", "bgs_pnp", 0.0, y0), ("N", "bgs_npair", wq, y0),''',
+              '''    return [("R", "bgs_res", 0.0, 0.0), ("Q", "bgs_pnp", 0.0, y0), ("N", "bgs_npair", xn, y0),''')
+s = s.replace('''def place():
+    S = sizes()''', '''GAP_Q = 0.20        # pnp8's p+ implant ends 0.20 um inside its outline, the pair's at its outline: PP.2 0.40
+
+
+def place():
+    S = sizes()''')
+s = s.replace('''    assert xs >= wq - 1e-6, ("start-up row runs into pnp8", xs, wq)''', '''    assert xs >= wq + GAP_Q - 1e-6, ("start-up row runs into pnp8", xs, wq)''')
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 scripts/l2_slot/stretto_bg.py $S/bgs_place.gds 2>&1 | tail -1 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/bgs_place.gds', 'bgs_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/st/drcloc.py $S/drc/bgs_place.klayout.drc/bgs_place.lyrdb 2>/dev/null | head; python3 - $S <<'EOF'
+import sys, klayout.rdb as rdb
+db = rdb.ReportDatabase(""); db.load(sys.argv[1] + "/drc/bgs_place.klayout.drc/bgs_place.lyrdb")
+for c in db.each_category():
+    if c.num_items() == 0: continue
+    for it in db.each_item_per_category(c.rdb_id()):
+        print(c.name(), "cell:", db.cell_by_id(it.cell_id()).name())
+EOF
+```
+
+</details>
+
+## Turn 145 — 2026-12-12 23:19
+
+**Assistant:**
+
+*[The context was compacted automatically at 23:19. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Show the bgs_n3 spec in the generator (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "bgs_n3\|def specs\|MS2\|MS3\|SKS\|SPG" scripts/l2_slot/stretto_bg.py | head -40; sed -n '/def specs/,/^def [a-z_]*(/p' scripts/l2_slot/stretto_bg.py | head -60
+```
+
+</details>
+
+*[Inspect implant and active layers of bgs_n3 (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; ls $S; python3 - $S <<'EOF'
+import sys, klayout.db as db, glob
+S=sys.argv[1]
+ly=db.Layout(); ly.read(S+"/bgs_place.gds")
+c=ly.cell("bgs_n3")
+for li in ly.layer_indexes():
+    inf=ly.get_info(li)
+    r=db.Region(c.begin_shapes_rec(li)).merged()
+    if r.is_empty(): continue
+    if inf.layer in (31,32,22,30,5):
+        print(inf, [str(p.bbox()) for p in r.each()][:8])
+EOF
+```
+
+</details>
+
+*[Show the write step of the bg generator (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^def write/,/^def [a-z_]*(/p' scripts/l2_slot/stretto_bg.py; grep -n "def split_pins\|def to_pmos\|def write" scripts/l2_slot/stretto_oa.py
+```
+
+</details>
+
+*[Close implant seams in ringless cells and rerun placement DRC (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_bg.py"
+s = open(p).read()
+old = '''    if loose:
+        SO.split_pins(ly, top)
+    os.makedirs(P.CACHE, exist_ok=True)'''
+new = '''    if loose:
+        SO.split_pins(ly, top)
+        close_implants(ly, top)
+    os.makedirs(P.CACHE, exist_ok=True)'''
+assert old in s; s = s.replace(old, new)
+old = '''def write(name, arr, pmos=False, loose=False):'''
+new = '''IMP_CLOSE = 0.21     # NP.2 / PP.2 implant space 0.40: islands of different width stacked 0.22 apart get a seam
+
+
+def close_implants(ly, top):
+    """Close implant gaps below the implant space rule between stacked ringless islands (one implant per cell)."""
+    for layer in (31, 32):
+        li = ly.find_layer(layer, 0)
+        if li is None:
+            continue
+        d = int(round(IMP_CLOSE / ly.dbu))
+        r = db.Region(top.shapes(li)).merged()
+        if r.is_empty():
+            continue
+        top.shapes(li).clear()
+        top.shapes(li).insert(r.sized(d).sized(-d).merged())
+
+
+def write(name, arr, pmos=False, loose=False):'''
+assert old in s; s = s.replace(old, new)
+if "import klayout.db as db" not in s:
+    s = s.replace("import os\n", "import os\nimport klayout.db as db\n", 1)
+open(p, "w").write(s)
+EOF
+grep -n "^import\|^from" scripts/l2_slot/stretto_bg.py
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 scripts/l2_slot/stretto_bg.py $S/bgs_place.gds 2>&1 | tail -1 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/bgs_place.gds', 'bgs_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+*[Add the klayout import and rerun placement DRC (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "klayout" scripts/l2_slot/stretto_bg.py | head; sed -i '19a import klayout.db as db' scripts/l2_slot/stretto_bg.py; sed -n 17,28p scripts/l2_slot/stretto_bg.py
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 scripts/l2_slot/stretto_bg.py $S/bgs_place.gds 2>&1 | tail -1 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/bgs_place.gds', 'bgs_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+The bg_core_pd placement now passes KLayout DRC with 0 errors at 106.6 × 41.87 µm. Next I'm hooking it into the block router and running the full checks.
+
+*[Read the block definitions in p3block.py (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,140p scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read the rest of p3block.py (in the cloud container; 281 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 140,420p scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Read write_refs and the bg_core_pd sheet netlist (in the cloud container; 161 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 420,520p scripts/l2_slot/p3block.py; grep -n "XDR\|^\.subckt\|^X\|^M" macros/bg_core_pd/netlist/source/bg_core_pd.spice | head -60
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Set task 31 to in_progress.]*
+
+*[Find the dummy and single devices in the bg_core_pd netlist (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "XDR\|XDN\|XDP\|XD[0-9]\|dummy\|\.ends\|^XS\|^XM\|^XSKS\|^XSPG\|^XMS" macros/bg_core_pd/netlist/source/bg_core_pd.spice | head -30; sed -n 1,22p macros/bg_core_pd/netlist/source/bg_core_pd.spice
+```
+
+</details>
+
+*[Read the rest of the bg stretto generator (in the cloud container; 183 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/l2_slot/stretto_bg.py; sed -n '/^def generate/,$p' scripts/l2_slot/stretto_bg.py
+```
+
+</details>
+
+*[Find where the slot places bg_core_pd (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "bg_core_pd\|oa_core_pd" scripts/l2_slot/p3slot.py | head -20
+```
+
+</details>
+
+Placement is DRC-clean; now deciding where bg_core_pd's ports go (the slot mounts it mirrored with ports facing up), then routing.
+
+*[List pin labels and metal layers of each stretto cell (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+for c in ("bgs_res", "bgs_pnp", "bgs_npair", "bgs_mirror", "bgs_casc", "bgs_su", "bgs_n3", "bgs_spg"):
+    ly = db.Layout(); ly.read(P.path(c)); t = ly.top_cell()
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    labs = {}
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li)
+        for sh in t.shapes(li).each():
+            if sh.is_text():
+                p = sh.text.trans.disp
+                labs.setdefault(sh.text.string, []).append((inf.layer, round(p.x*ly.dbu - pr.left,2), round(p.y*ly.dbu - pr.bottom,2)))
+    mets = sorted({ly.get_info(li).layer for li in ly.layer_indexes() if ly.get_info(li).layer in (34,36,42,35,38) and not db.Region(t.begin_shapes_rec(li)).is_empty()})
+    print(c, pr.width(), pr.height(), "metals", mets)
+    for k, v in labs.items(): print("   ", k, v[:4])
+EOF
+```
+
+</details>
+
+*[Measure Metal1 and Metal2 coverage over bg_res (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+ly = db.Layout(); ly.read(P.path("bgs_res")); t = ly.top_cell()
+pr = db.Region(t.shapes(ly.layer(0,0))).bbox()
+for L in (34, 36):
+    r = db.Region(t.begin_shapes_rec(ly.layer(L,0))).merged()
+    print(L, "area", round(r.area()*1e-6,1), "n", r.count())
+    # coverage per horizontal band
+    for y0 in range(0, 17, 1):
+        band = db.Region(db.Box(pr.left, pr.bottom + y0*1000, pr.right, pr.bottom + (y0+1)*1000))
+        a = (r & band).area()*1e-6
+        print(f"  y {y0:2d}-{y0+1:2d}: {a/ (pr.width()*1e-3):.2f}", end="")
+    print()
+r2 = db.Region(t.begin_shapes_rec(ly.layer(36,0))).merged()
+for p in list(r2.each())[:30]:
+    b = p.bbox().to_dtype(ly.dbu); print(" M2", round(b.left-pr.left*0.001,2), round(b.bottom - pr.bottom*0.001,2), round(b.width(),2), round(b.height(),2))
+EOF
+```
+
+</details>
+
+*[Find vertical columns free of Metal1 or Metal2 across bg_res (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+ly = db.Layout(); ly.read(P.path("bgs_res")); t = ly.top_cell()
+pr = db.Region(t.shapes(ly.layer(0,0))).bbox()
+for L in (34, 36):
+    r = db.Region(t.begin_shapes_rec(ly.layer(L,0))).merged().sized(280)   # spacing for a 0.28-wide wire
+    proj = db.Region(db.Box(pr.left, 0, pr.right, 1)) - db.Region([db.Box(b.left, 0, b.right, 1) for b in (p.bbox() for p in r.each())])
+    print(L, [(round((p.bbox().left-pr.left)/1000,2), round((p.bbox().right-pr.left)/1000,2)) for p in proj.merged().each()])
+EOF
+```
+
+</details>
+
+*[Check which port sides the router supports (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '"top"\|"bottom"\|"left"\|"right"' scripts/l2_slot/s16_core.py | head -20; grep -n "def glue_ports\|def port_stub\|side ==" scripts/l2_slot/s16_core.py | head
+```
+
+</details>
+
+*[Add a drop list for undrawn sheet instances to the block references (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+# 1. drop option
+old = '''          port_layer=2, access_m3=True):'''
+new = '''          port_layer=2, access_m3=True, drop=()):'''
+assert old in s; s = s.replace(old, new)
+old = '''    a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs"""'''
+new = '''    a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs; drop:
+    instances of the block's own sheet that the layout does not draw (left out of both references, listed in
+    BACKANNOTATION.md)"""'''
+assert old in s; s = s.replace(old, new)
+old = '''                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3,'''
+new = '''                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),'''
+assert old in s; s = s.replace(old, new)
+old = '''                for iname, ins in subs[n]["insts"].items():
+                    c = card(blk, subs, iname, ins, pre)'''
+new = '''                for iname, ins in subs[n]["insts"].items():
+                    if n == name and iname in blk.get("drop", ()):
+                        continue
+                    c = card(blk, subs, iname, ins, pre)'''
+assert old in s; s = s.replace(old, new)
+old = '''    hdr = (f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
+           + (f"\\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else ""))'''
+new = '''    hdr = (f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
+           + (f"\\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else "")
+           + (f"\\n* not drawn, left out (BACKANNOTATION.md): {' '.join(blk['drop'])}" if blk.get("drop") else ""))'''
+assert old in s, "hdr"; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+grep -n "drop" scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Check whether the old bg block variables are used elsewhere (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "\b_ya\b\|\b_yb\b\|\b_xp\b\|\b_xn\b\|\b_ys1\b\|\b_xm\b\|\b_xk\b\|\b_xs\b" scripts/l2_slot/*.py | grep -v "^scripts/l2_slot/p3block.py:1[0-3][0-9]:" | head
+```
+
+</details>
+
+*[Replace the bg_core_pd block with the stretto definition (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+a = s.index("# bg_core_pd: the bandgap core (s16_bg retired")
+b = s.index("detail=(70.0, 20.0, 116.2, 59.7))") + len("detail=(70.0, 20.0, 116.2, 59.7))")
+new = '''# bg_core_pd, stretto (owner 12 Dec, via the coordinator: "Go with bg_core_pd", in the style settled for oa_core_pd):
+# built by stretto_bg.py from the revised l1 cells (floorplan in its place()). Bottom row: bg_res (l1-passives
+# ecd95c71, 106.60 wide: it sets the block's width). Second row: pnp8 (outside the block's Dualgate, rings of its own),
+# bg_npair_slot (closed ring), MS2 / MS3 / SKS on three ringless lines, pmos_bg_mirror | pmos_bg_cascodes | SPG
+# (ringless, in the cascodes' n-well): one n-well, the mirror's and the cascodes' rings joined; l2s_su_bg on the pair's
+# north ring side, its east end on the mirror's n-well (bridged). bg_res's Metal2 bus (y 12.4, x 5.3 to 104.2) leaves
+# Metal2 crossings only at its two ends: eb / vpg (its bottom edge) go east over the resistor bodies and up the free
+# east column (x 98.3 to 106.6 in the second row). Ports on the TOP edge (the second row's side), on Metal2; the old
+# block had them on the bottom edge, so in the slot XBG goes from MX to R0 to keep them facing the output corridor
+# (slot-level work, not done here). The sheet's four dummy resistors XDR0..3: bg_res draws two (one per end), XDR2 /
+# XDR3 are left out of the references (BACKANNOTATION.md section 7). Phase-3 block (112.2 x 49.2): git history.
+import stretto_bg as SB  # noqa: E402
+
+
+def _bg_place():
+    pl, (W, H) = SB.place()
+    nets = {"R": dict(ea="ea", vssr="vss", eb="eb", e2="e2", vpc="vpc", vpg="vpg", sub="vss"),
+            "Q": dict(e2="e2", ea="ea", vss="vss"),
+            "N": dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss"),
+            "N3": None, "G": None,
+            "M": dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd"),
+            "K": dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="_vdd_k"),     # ring joined to M's
+            "SU": dict(en_b="en_b", ms1m="_ms1m", ks="ks", vdd="_vdd_su")}                   # bridged to M's ring
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in SB.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd", None, None, _bg_place,
+      {n: ("top", 66.0, 106.0) for n in ("vdd", "vss", "vpg", "vpc", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SB.join, gen=SB.generate, port_layer=1,
+      access_m3=False, drop=("XDR2", "XDR3"), detail=(40.0, 0.0, 106.6, 41.87))'''
+s = s[:a] + new + s[b:]
+open(p, "w").write(s)
+EOF
+grep -n "def main\|def build\|lazy\|callable" scripts/l2_slot/p3block.py | head
+```
+
+</details>
+
+*[Read the rerun commands used for oa_core_pd (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/## 5/,/## 6/p' docs/migration/l2-slot/STRETTO_OA.md
+```
+
+</details>
+
+*[Save the old layout and build the stretto bg_core_pd (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cp macros/bg_core_pd/layout/bg_core_pd.gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg/bg_core_pd_phase3.gds 2>/dev/null; ls macros/bg_core_pd/ macros/bg_core_pd/layout; timeout 3000 python3 scripts/l2_slot/p3block.py . bg_core_pd build 2>&1 | tail -30
+```
+
+</details>
+
+*[Read how the oa mirror got its Metal2 gate label (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^def mirror/,/^def [a-z_]*(/p' scripts/l2_slot/stretto_oa.py
+```
+
+</details>
+
+*[Check the bg mirror's gate head for a Metal2 strap (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+ly = db.Layout(); ly.read(P.path("bgs_mirror")); top = ly.top_cell()
+m1 = db.Region(top.begin_shapes_rec(ly.layer(34, 0))).merged()
+m2 = db.Region(top.begin_shapes_rec(ly.layer(36, 0))).merged()
+lab = [sh.text for sh in top.shapes(ly.layer(34, 10)).each() if sh.is_text() and sh.text.string == "vpg_bg"][0]
+head = [q for q in m1.each() if q.inside(db.Point(lab.x, lab.y))][0]
+print("head", head.bbox().to_dtype(0.001))
+print("m2 on head", [p.bbox().to_dtype(0.001) for p in (m2 & db.Region(head)).each()])
+v1 = db.Region(top.begin_shapes_rec(ly.layer(35, 0))) & db.Region(head)
+print("via1 on head", v1.count())
+EOF
+```
+
+</details>
+
+*[Label the mirror gate strap on Metal2 and rebuild (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_bg.py"
+s = open(p).read()
+old = '''def generate():
+    NA, LA = SO._nmos()'''
+new = '''def m2_label(name, net):
+    """the gate pin of pmos_bg_mirror is a Metal1 label on its west gate head, where the Metal2 strap of the same net
+    (7 Via1 on the head) leaves no via room: one Metal2 label of the same net on the strap (as oas_mirror)"""
+    ly = db.Layout()
+    ly.read(P.path(name))
+    top = ly.top_cell()
+    m1 = db.Region(top.begin_shapes_rec(ly.layer(34, 0))).merged()
+    m2 = db.Region(top.begin_shapes_rec(ly.layer(36, 0))).merged()
+    lab = [sh.text for sh in top.shapes(ly.layer(34, 10)).each() if sh.is_text() and sh.text.string == net][0]
+    head = [q for q in m1.each() if q.inside(db.Point(lab.x, lab.y))][0]
+    c = (m2 & db.Region(head)).bbox().center()
+    top.shapes(ly.layer(36, 10)).insert(db.Text(net, db.Trans(c.x, c.y)))
+    ly.write(P.path(name))
+
+
+def generate():
+    NA, LA = SO._nmos()'''
+assert old in s; s = s.replace(old, new)
+old = '''    for name, sides in TRIM.items():
+        SO.trim(name, sides)'''
+new = '''    m2_label("bgs_mirror", "vpg_bg")
+    for name, sides in TRIM.items():
+        SO.trim(name, sides)'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''    bgs_mirror  pmos_bg_mirror      l1-pmos-arrays 2fb8efe9, outline on its n-well at E (the cascodes' side)''',
+'''    bgs_mirror  pmos_bg_mirror      l1-pmos-arrays 2fb8efe9, outline on its n-well at E (the cascodes' side), plus
+                                    a Metal2 label vpg_bg on its gate strap''')
+open(p, "w").write(s)
+EOF
+timeout 3000 python3 scripts/l2_slot/p3block.py . bg_core_pd build 2>&1 | tail -15 | cut -c1-600
+```
+
+</details>
+
+The first route went through; checking what the router's "failed []" note means before running the checks.
+
+*[Find the attempt logic in build() (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "attempt" scripts/l2_slot/p3block.py | head; sed -n '/def build(blk/,/^def /p' scripts/l2_slot/p3block.py | grep -n "failed\|attempt\|ok\b" | head -20
+```
+
+</details>
+
+*[Read the attempt loop and the route report (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 555,600p scripts/l2_slot/p3block.py; python3 -c "
+import json; r=json.load(open('macros/bg_core_pd/layout/bg_core_pd_route.json'))
+print({k:(v if not isinstance(v,(list,dict)) or len(str(v))<300 else str(v)[:300]) for k,v in r.items()})"
+```
+
+</details>
+
+*[Run every check on the routed bg_core_pd (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 3000 python3 scripts/l2_slot/p3block.py . bg_core_pd check 2>&1 | tail -30 | cut -c1-400
+```
+
+</details>
+
+*[List Metal3 shapes, metal totals and the outputs (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+r = json.load(open('macros/bg_core_pd/layout/bg_core_pd_route.json'))
+tot = {}
+for n, d in r["metal_um2"].items():
+    for k, v in d.items(): tot[k] = tot.get(k, 0) + v
+print({k: round(v,1) for k, v in tot.items()})
+print({n: d.get("M3") for n, d in r["metal_um2"].items() if d.get("M3")})
+print("m3_access", r.get("m3_access"))
+ly = db.Layout(); ly.read("macros/bg_core_pd/layout/bg_core_pd.gds"); t = ly.cell("bg_core_pd")
+m3 = db.Region(t.shapes(ly.layer(42, 0))).merged()
+for p in m3.each(): print(" M3", p.bbox().to_dtype(0.001))
+EOF
+ls macros/bg_core_pd/layout/render macros/bg_core_pd/verification 2>/dev/null | head -30
+```
+
+</details>
+
+*[Read bg_core_pd.png (in the cloud container; image shown to the assistant).]*
+
+*[See how the oa note listed the Metal3 pieces (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; r=json.load(open('macros/bg_core_pd/layout/bg_core_pd_route.json'))
+print(list(r.keys()))
+n=r['nets']['eb']; print(list(n.keys()) if isinstance(n, dict) else n)
+"; grep -n "Metal3\|M3" docs/migration/l2-slot/STRETTO_OA.md | head -20
+```
+
+</details>
+
+*[Read the oa stretto note as the template (in the cloud container; 131 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/migration/l2-slot/STRETTO_OA.md
+```
+
+</details>
+
+*[Show changed files and the check results file (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -30; cat macros/bg_core_pd/verification/layout/RESULTS.json 2>/dev/null | head -40
+```
+
+</details>
+
+*[Show the changes to the shared oa stretto helpers (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff scripts/l2_slot/stretto_oa.py
+```
+
+</details>
+
+Checking that both blocks rebuild identically: bg_core_pd from scratch, and oa_core_pd too, since I touched the helper it shares.
+
+*[Rebuild both blocks and XOR them against the earlier layouts (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; cp macros/bg_core_pd/layout/bg_core_pd.gds $S/bg_core_pd_run1.gds; git show HEAD:macros/oa_core_pd/layout/oa_core_pd.gds > $S/oa_core_pd_ref.gds; (timeout 1500 python3 scripts/l2_slot/p3block.py . bg_core_pd all 2>&1 | grep -v "^|" | tail -4 | cut -c1-300; python3 scripts/l2_slot/xor_gds.py $S/bg_core_pd_run1.gds macros/bg_core_pd/layout/bg_core_pd.gds bg_core_pd; timeout 1500 python3 scripts/l2_slot/p3block.py . oa_core_pd all 2>&1 | grep -v "^|" | tail -3 | cut -c1-300; python3 scripts/l2_slot/xor_gds.py $S/oa_core_pd_ref.gds macros/oa_core_pd/layout/oa_core_pd.gds oa_core_pd) 2>&1 | tail -12
+```
+
+</details>
+
+*[Check which oa_core_pd files the rerun touched (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v bg_core_pd; git diff --stat -- macros/oa_core_pd | tail -3
+```
+
+</details>
+
+*[Inspect then restore the oa_core_pd byproducts (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff macros/oa_core_pd/layout/oa_core_pd_route.json | head -12; git checkout -- macros/oa_core_pd && git status --short | grep -c oa_core_pd
+```
+
+</details>
+
+*[Compare old and new block stats and name each Metal3 piece's net (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; git show HEAD:macros/bg_core_pd/layout/bg_core_pd.gds > $S/bg_core_pd_old.gds; git show HEAD:macros/bg_core_pd/layout/bg_core_pd_route.json > $S/old_route.json; python3 - $S <<'EOF'
+import sys, json, klayout.db as db
+S = sys.argv[1]
+def stats(gds, cell):
+    ly = db.Layout(); ly.read(gds); t = ly.cell(cell)
+    R = lambda l, d=0: db.Region(t.begin_shapes_rec(ly.layer(l, d))).merged()
+    poly, comp, nw, dg = R(30), R(22), R(21), R(55)
+    gate = (poly & comp)
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    m3 = db.Region(t.begin_shapes_rec(ly.layer(42,0))).merged()
+    print(gds.split('/')[-1], f"{pr.width():.2f} x {pr.height():.2f} = {pr.width()*pr.height():.1f}",
+          "gate", round(gate.area()*1e-6,1), "nwells", nw.count(), "M3", round(m3.area()*1e-6,2), m3.count())
+    return ly, t
+stats(S + "/bg_core_pd_old.gds", "bg_core_pd")
+ly, t = stats("macros/bg_core_pd/layout/bg_core_pd.gds", "bg_core_pd")
+old = json.load(open(S + "/old_route.json"))
+tot = {}
+for n, d in old["metal_um2"].items():
+    for k, v in d.items(): tot[k] = tot.get(k, 0) + v
+print("old metal", {k: round(v,1) for k, v in tot.items()}, "M3 nets", {n: d["M3"] for n, d in old["metal_um2"].items() if d.get("M3")})
+# net of each M3 shape (flat connectivity with labels)
+l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, t, []))
+lay = {}
+for nm, (l, d) in dict(m1=(34,0), v1=(35,0), m2=(36,0), v2=(38,0), m3=(42,0)).items():
+    lay[nm] = l2n.make_polygon_layer(ly.layer(l, d), nm)
+for nm, (l, d) in dict(t1=(34,10), t2=(36,10), t3=(42,10)).items():
+    lay[nm] = l2n.make_text_layer(ly.layer(l, d), nm)
+for a, b in (("m1","v1"),("v1","m2"),("m2","v2"),("v2","m3")):
+    l2n.connect(lay[a], lay[b])
+for m in ("m1","m2","m3"): l2n.connect(lay[m])
+l2n.connect(lay["m1"], lay["t1"]); l2n.connect(lay["m2"], lay["t2"]); l2n.connect(lay["m3"], lay["t3"])
+l2n.extract_netlist()
+m3 = db.Region(t.shapes(ly.layer(42,0))).merged()
+for p in m3.each():
+    c = p.bbox().center()
+    net = l2n.probe_net(lay["m3"], db.DPoint(c.x*ly.dbu, c.y*ly.dbu))
+    b = p.bbox().to_dtype(ly.dbu)
+    print(f"  M3 {b.left:.2f},{b.bottom:.2f} {b.width():.2f} x {b.height():.2f} area {p.area()*1e-6:.2f}", net.expanded_name() if net else None)
+EOF
+```
+
+</details>
+
+*[Name each Metal3 piece's net by probing inside it (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read("macros/bg_core_pd/layout/bg_core_pd.gds"); t = ly.cell("bg_core_pd")
+l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, t, []))
+L = {}
+for nm, (l, d) in dict(m1=(34,0), v1=(35,0), m2=(36,0), v2=(38,0), m3=(42,0)).items():
+    L[nm] = l2n.make_polygon_layer(ly.layer(l, d), nm)
+for nm, (l, d) in dict(t1=(34,10), t2=(36,10), t3=(42,10)).items():
+    L[nm] = l2n.make_text_layer(ly.layer(l, d), nm)
+for a, b in (("m1","v1"),("v1","m2"),("m2","v2"),("v2","m3")):
+    l2n.connect(L[a], L[b])
+for m in ("m1","m2","m3"): l2n.connect(L[m])
+l2n.connect(L["m1"], L["t1"]); l2n.connect(L["m2"], L["t2"]); l2n.connect(L["m3"], L["t3"])
+l2n.extract_netlist()
+nl = l2n.netlist()
+for p in db.Region(t.shapes(ly.layer(42,0))).merged().each():
+    b = p.bbox()
+    pt = None
+    for i in range(1, 40):
+        for j in range(1, 40):
+            q = db.Point(b.left + b.width()*i//40, b.bottom + b.height()*j//40)
+            if p.inside(q): pt = q; break
+        if pt: break
+    net = l2n.probe_net(L["m3"], db.DPoint(pt.x*ly.dbu, pt.y*ly.dbu))
+    names = set()
+    if net:
+        # names of all labels on that net (subcircuit pins)
+        for sc_pin in net.each_subcircuit_pin():
+            names.add(sc_pin.pin().name())
+        names.add(net.expanded_name())
+    bb = b.to_dtype(ly.dbu)
+    print(f"M3 {bb.left:.2f},{bb.bottom:.2f} {bb.width():.2f}x{bb.height():.2f} {p.area()*1e-6:.2f}", sorted(names))
+EOF
+```
+
+</details>
+
+*[Turn the mirror 180 degrees, rebuild and recheck (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_bg.py"
+s = open(p).read()
+old = '''    ly.top_cell().name = name
+    ly.write(P.path(name))'''
+new = '''    ly.top_cell().name = name
+    if name in TURN:                       # turned by 180 degrees (shapes, labels and instances; geometry otherwise unchanged)
+        ly.top_cell().transform(db.Trans(db.Trans.R180))
+    ly.write(P.path(name))'''
+assert old in s; s = s.replace(old, new)
+old = '''TRIM = {"bgs_mirror": "E", "bgs_casc": "WE", "bgs_su": "SE"}'''
+new = '''TRIM = {"bgs_mirror": "E", "bgs_casc": "WE", "bgs_su": "SE"}
+TURN = ("bgs_mirror",)   # R180: its ca / cb / vpg_bg pins (west side as released) face the cascodes (as in bias_dist_pd)'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''    bgs_mirror  pmos_bg_mirror      l1-pmos-arrays 2fb8efe9, outline on its n-well at E (the cascodes' side), plus
+                                    a Metal2 label vpg_bg on its gate strap''', '''    bgs_mirror  pmos_bg_mirror      l1-pmos-arrays 2fb8efe9, turned by 180 degrees (its pins face the cascodes),
+                                    outline on its n-well at E (the cascodes' side), plus a Metal2 label vpg_bg on
+                                    its gate strap''')
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; cp macros/bg_core_pd/layout/bg_core_pd.gds $S/bg_core_pd_v1.gds; cp macros/bg_core_pd/layout/render/bg_core_pd.png $S/bg_core_pd_v1.png; timeout 1500 python3 scripts/l2_slot/p3block.py . bg_core_pd all 2>&1 | grep -v "^|" | grep -v "generated" | tail -8 | cut -c1-300; python3 -c "
+import json; r=json.load(open('macros/bg_core_pd/layout/bg_core_pd_route.json'))
+tot={}
+for n,d in r['metal_um2'].items():
+    for k,v in d.items(): tot[k]=tot.get(k,0)+v
+print({k:round(v,1) for k,v in tot.items()}, {n:d['M3'] for n,d in r['metal_um2'].items() if d.get('M3')}, r['m3_access'], r['ports'])"
+```
+
+</details>
+
+*[Read bg_core_pd.png (in the cloud container; image shown to the assistant).]*
+
+*[Revert the turn, rebuild and XOR against the first version (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_bg.py"
+s = open(p).read()
+s = s.replace('''    if name in TURN:                       # turned by 180 degrees (shapes, labels and instances; geometry otherwise unchanged)
+        ly.top_cell().transform(db.Trans(db.Trans.R180))
+''', '')
+s = s.replace('''TRIM = {"bgs_mirror": "E", "bgs_casc": "WE", "bgs_su": "SE"}
+TURN = ("bgs_mirror",)   # R180: its ca / cb / vpg_bg pins (west side as released) face the cascodes (as in bias_dist_pd)''',
+'''TRIM = {"bgs_mirror": "E", "bgs_casc": "WE", "bgs_su": "SE"}''')
+s = s.replace('''    bgs_mirror  pmos_bg_mirror      l1-pmos-arrays 2fb8efe9, turned by 180 degrees (its pins face the cascodes),
+                                    outline on its n-well at E (the cascodes' side), plus a Metal2 label vpg_bg on
+                                    its gate strap''', '''    bgs_mirror  pmos_bg_mirror      l1-pmos-arrays 2fb8efe9, outline on its n-well at E (the cascodes' side), plus
+                                    a Metal2 label vpg_bg on its gate strap (turned by 180 degrees it needed more
+                                    Metal3: 7.8 um2 in 11 pieces against 6.9 in 10)''')
+assert "TURN" not in s
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; timeout 1500 python3 scripts/l2_slot/p3block.py . bg_core_pd all 2>&1 | grep -v "^|" | grep -v generated | tail -4 | cut -c1-300; python3 scripts/l2_slot/xor_gds.py $S/bg_core_pd_v1.gds macros/bg_core_pd/layout/bg_core_pd.gds bg_core_pd
+```
+
+</details>
+
+*[Compare Dualgate over pnp8 in old and new blocks (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 - $S <<'EOF'
+import sys, klayout.db as db
+for g, x0, y0 in ((sys.argv[1] + "/bg_core_pd_old.gds", 1.4, 20.79), ("macros/bg_core_pd/layout/bg_core_pd.gds", 0, 16.59)):
+    ly = db.Layout(); ly.read(g); t = ly.cell("bg_core_pd")
+    dg = db.Region(t.begin_shapes_rec(ly.layer(55, 0))).merged()
+    q = db.Region(db.Box(int(x0*1000), int(y0*1000), int((x0+25)*1000), int((y0+25)*1000)))
+    print(g.split("/")[-1], "dualgate over pnp8 area:", round((dg & q).area()*1e-6, 1), "dg total", round(dg.area()*1e-6,1))
+EOF
+grep -n "^## \|^### " docs/migration/l2-slot/BACKANNOTATION.md | tail -8
+```
+
+</details>
+
+*[Read sections 5 and 6 of BACKANNOTATION.md (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '58,200p' docs/migration/l2-slot/BACKANNOTATION.md
+```
+
+</details>
+
+*[Inspect the extracted devices of the new layout (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/bg_core_pd/verification/layout/lvs/bg_core_pd_extracted.cir; grep -c "ppolyf" $f; grep -i "ppolyf" $f | awk '{print $2,$3,$4}' | sort | uniq -c | sort -rn | head -5; grep -iE "^M|^X|^Q" $f | grep -iv ppolyf | head -40
+```
+
+</details>
+
+*[Count device islands and gates in each cell (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+for c in ("bgs_npair", "bgs_mirror", "bgs_casc", "bgs_n3", "bgs_spg", "bgs_res"):
+    ly = db.Layout(); ly.read(P.path(c)); t = ly.top_cell()
+    R = lambda l: db.Region(t.begin_shapes_rec(ly.layer(l, 0))).merged()
+    comp, poly = R(22), R(30)
+    gates = comp & poly
+    dev = comp.interacting(poly)
+    print(c, "COMP islands with a gate:", dev.count(), " gate shapes:", gates.count(), " poly shapes:", poly.count())
+    if c == "bgs_res":
+        print("   resistor bodies (poly not over COMP):", (poly - comp).count())
+EOF
+```
+
+</details>
+
+*[Read bg_core_pd_detail.png (in the cloud container; image shown to the assistant).]*
+
+Status: the stretto bg_core_pd is final at 106.60 × 41.87 µm (4463 µm², down 19.2 % from 5524). All checks pass and it rebuilds with XOR 0. Writing the note and the back-annotation now.
+
+*[Collect metal and port figures for the note (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/bg; python3 - $S <<'EOF'
+import sys, json, klayout.db as db
+S = sys.argv[1]
+for g in (S + "/bg_core_pd_old.gds", "macros/bg_core_pd/layout/bg_core_pd.gds"):
+    ly = db.Layout(); ly.read(g); t = ly.cell("bg_core_pd")
+    m2 = db.Region(t.shapes(ly.layer(36, 0))).merged()   # top-level (routing) Metal2 only
+    m3 = db.Region(t.shapes(ly.layer(42, 0))).merged()
+    print(g.split("/")[-1], "top-level M2", round(m2.area()*1e-6, 1), "M3", round(m3.area()*1e-6, 2), m3.count())
+r = json.load(open("macros/bg_core_pd/layout/bg_core_pd_route.json"))
+print(r["ports"])
+o = json.load(open(S + "/old_route.json")); print("old ports", o.get("ports"))
+EOF
+git log --oneline -1 -- macros/bg_core_pd/layout/bg_core_pd.gds
+```
+
+</details>
+
+*[Wrote STRETTO_BG.md (in the cloud container; 1 lines of output).]*
+
+*[Append section 7 to BACKANNOTATION.md and point the oa note to the bg note (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l2-slot/BACKANNOTATION.md <<'EOF'
+
+## 7. `bg_core_pd` stretto (owner 12 Dec, via the coordinator): layout-forced changes, for the sheets later
+
+Not yet in the schematics (coordinator: do not edit them now). W, L and the nets are as in
+`macros/bg_core_pd/netlist/source/bg_core_pd.spice`. Two dummy resistors are not drawn; no active device is added or
+removed. Note: `docs/migration/l2-slot/STRETTO_BG.md`.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XDR2, XDR3 | dummy resistors (vss vss vss), `bg_core_pd.spice:118-119` | not drawn: l1-passives' `bg_res` (ecd95c71) has one dummy stripe per end, 75 stripes = 73 + 2. Left out of both LVS references (`p3block` `drop`); XDR0 / XDR1 match the two drawn ones | remove XDR2, XDR3 |
+| XNA, XNB | W 10 u, L 10 u, nf 2 each | two separate 5 um islands each (l1's `bg_npair_slot_line()`, unchanged) | nf 2 -> m 2 (l1-nmos-arrays' rework rule) |
+| XMS2, XMS3, XSKS | nf 1 | one island each on a gate line of its own gate net (`bgs_n3`), no guard ring | none |
+| XSPG | nf 1 | one island on its own gate line in the cascodes' n-well (`bgs_spg`), no guard ring | none |
+| XPA, XPB, XPAC, XPBC, XDPL, XDPR | as on the sheet | l1-pmos-arrays' `pmos_bg_mirror` / `pmos_bg_cascodes` (2fb8efe9), unchanged | none from this block (see l1-pmos-arrays' notes) |
+| XDNP | W 2 u, nf 2 (section 5) | two 1 um end dummies of the pair | none |
+| XMS1A, XMS1B, XQ1, XQ2, resistor chains | as on the sheet | `l2s_su_bg`, `pnp8`, `bg_res`, unchanged | none |
+EOF
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/STRETTO_OA.md"
+s = open(p).read()
+old = "This is `oa_core_pd` only. `bg_core_pd` waits for the coordinator's go; `pad_ref_rb`, `bias_dist_pd` and `slot_16` are\nnot part of this step."
+new = "This is `oa_core_pd` only. `bg_core_pd` followed on the owner's go (`STRETTO_BG.md`); `pad_ref_rb`, `bias_dist_pd` and\n`slot_16` are not part of this step."
+assert old in s; s = s.replace(old, new); open(p, "w").write(s)
+EOF
+git diff --stat
+```
+
+</details>
+
+*[Confirm the dropped dummies and switch the Metal3 table to drawn areas (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -4 macros/bg_core_pd/netlist/lvs/bg_core_pd.cdl; grep -c "DR[0-9]" macros/bg_core_pd/netlist/lvs/bg_core_pd.cdl; grep "DR[0-9]" macros/bg_core_pd/netlist/lvs/bg_core_pd.spice; python3 - <<'EOF'
+p = "docs/migration/l2-slot/STRETTO_BG.md"
+s = open(p).read()
+rep = [
+("| routed Metal2 / Metal3 (um2) | 268.0 / 46.5 (59 pieces) | **324.2 / 6.9** (10 pieces, section 4) |",
+ "| routed Metal2 / Metal3 (um2, drawn) | 268.7 / 47.7 (59 pieces) | **325.6 / 7.2** (10 pieces, section 4) |"),
+("access. What remains is 10 short pieces, 6.9 um2 in all (Metal2 324.2 um2; phase 3: 46.5 um2 in 59 pieces).",
+ "access. What remains is 10 short pieces, 7.2 um2 in all (drawn, via enclosures included; Metal2 325.6 um2; phase 3:\n47.7 um2 in 59 pieces)."),
+("| `en_b`, `ks`, `vpg`, `g` | 0.52, 0.69, 0.50, 0.90 |", "| `en_b`, `ks`, `vpg`, `g` | 0.55, 0.69, 0.55, 0.95 |"),
+("| `vpg` | 0.89 |", "| `vpg` | 0.96 |"),
+("| `g` | 0.68 |", "| `g` | 0.72 |"),
+("| `eb` | 0.87 |", "| `eb` | 0.90 |"),
+("(Per-net totals from the router report; the drawn shapes with their via enclosures are 7.2 um2.)\n",
+ "(The router's per-net report counts 6.9 um2, without the via enclosures.)\n"),
+]
+for a, b in rep:
+    assert a in s, a; s = s.replace(a, b)
+open(p, "w").write(s)
+EOF
+```
+
+</details>
+
+*[Commit the bg_core_pd stretto and push (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/stretto_bg.py scripts/l2_slot/p3block.py scripts/l2_slot/stretto_oa.py macros/bg_core_pd docs/migration/l2-slot/STRETTO_BG.md docs/migration/l2-slot/STRETTO_OA.md docs/migration/l2-slot/BACKANNOTATION.md && git status --short | head && git commit -q -F - <<'EOF'
+l2-slot: bg_core_pd as a stretto (owner 12 Dec, "Go with bg_core_pd")
+
+106.60 x 41.87 um (4463.3 um2) against 112.20 x 49.23 (5523.6 um2), -19.2 %. Built by scripts/l2_slot/stretto_bg.py
+from the revised l1 cells (nmos eb731a63, pmos 2fb8efe9, passives ecd95c71): bg_res across the bottom (sets the
+width); pnp8 (outside Dualgate), the NA / NB pair (closed ring), MS2 / MS3 / SKS as ringless gate lines, mirror |
+cascodes | SPG (ringless) in one n-well with joined rings, the start-up row on the pair's north side bridged to the
+mirror. Ports on the top edge, Metal2. Metal3 7.2 um2 in 10 pieces (was 47.7 in 59), listed in STRETTO_BG.md.
+
+KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.3 / LU.4 / LU.7 ok, rebuild XOR 0.
+bg_res draws two dummy resistors, the sheet four: XDR2 / XDR3 left out of the references (p3block drop list),
+BACKANNOTATION.md section 7. stretto_oa.join() gained keep-outs (oa_core_pd rebuilds with XOR 0).
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -u origin claude/l2-slot 2>&1 | tail -2 && break; sleep $((2**i)); done
+```
+
+</details>
+
+Pushed as 560aa272. Now the clean-worktree rerun, done exactly as the note's commands say.
+
+*[Rerun bg_core_pd from a clean worktree of the pushed commit and XOR (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; rm -rf $S/wt_bg; git worktree add -q $S/wt_bg 560aa272 && cd $S/wt_bg && (timeout 1200 python3 scripts/l2_slot/p3prims.py fetch 2>&1 | tail -1; git show HEAD:macros/bg_core_pd/layout/bg_core_pd.gds > $S/bg_core_pd_ref.gds; timeout 1500 python3 scripts/l2_slot/p3block.py . bg_core_pd all 2>&1 | grep -v "^|" | grep -v generated | tail -3 | cut -c1-300; python3 scripts/l2_slot/xor_gds.py $S/bg_core_pd_ref.gds macros/bg_core_pd/layout/bg_core_pd.gds bg_core_pd)
+```
+
+</details>
+
+*[Locate the run log and the chat-log export tools (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git worktree remove --force /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/wt_bg; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; ls $S/*.py $S/*.sh 2>/dev/null; cd /home/user/sudel && git status --short | head -5; git log --oneline -3; grep -rn "export_chatlog\|redact" $S/*.sh 2>/dev/null | head; ls sudelbuecher/chatlog | tail -5; tail -30 sudelbuecher/logs/*/RUNLOG.md 2>/dev/null | head -5; find . -name RUNLOG.md | head
+```
+
+</details>
+
+*[Read the last notes commit, RUNLOG tail and the redaction script (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git show --stat HEAD~1 | head -20; tail -25 sudelbuecher/logs/migration/l2-slot/RUNLOG.md; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/redact.py | head -40
+```
+
+</details>
+
+*[Check how the chat-log exporter is called (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 1,30p sudelbuecher/chatlog/export_chatlog.py | grep -v "^import" ; grep -n "argv\|argparse\|add_argument" sudelbuecher/chatlog/export_chatlog.py | head; ls -la sudelbuecher/chatlog/ | grep l2-slot; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/*.jsonl
+```
+
+</details>
+
+*[Read the chat-log header to reuse its export parameters (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -c "^## Turn\|^### Turn" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -n "^## \|^### " sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | tail -3
+```
+
+</details>
+
+*[Re-export the chat log and redact it in the scratchpad (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -3; python3 $S/redact.py $S/chat_raw.md $S/chat_red.md; head -12 $S/chat_red.md | tail -6; grep -c "^## Turn\|^### Turn" $S/chat_red.md; grep -n "^### Turn\|^## Turn" $S/chat_red.md | tail -3; grep -n "^### Turn\|^## Turn" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | tail -2; grep -ciE "elsewhere|opus 5|claude-opus|[address]" $S/chat_red.md
 ```
 
 </details>
