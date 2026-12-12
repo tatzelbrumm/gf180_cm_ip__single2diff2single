@@ -713,3 +713,12 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   (the session calls it the routing channel). Further shrink needs owner options (a) narrower pair, (b) mirror
   turned 90 deg (loses the P1 joint), (c) start-up gates folded (circuit change). Render sent; bg_core_pd on hold.
 - Owner: close the empty column in oa_core_pd first (options a-c not chosen). Sent to l2-slot; bg_core_pd on hold.
+- Owner instructed l2-slot directly ("break up the middle cells; the small transistors don't belong into the guard
+  ring"): b64a59f5, 56.92 x 45.55 um unchanged, single devices as ringless gate lines, NMOS 1 ring, PMOS 1 ring.
+  Coordinator rerun: KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok (LU.7 n-well 8.6 %,
+  substrate 4.8 %), XOR 0. Render sent. Also on l2-slot: docs/pad_diff_range/PAD_DIFF_RANGE.md (5f132f50).
+- Owner question relayed by l2-slot (input pad differential range; "what's the problem?"): hand-off to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg) blocked by the permission check (request came via another session); asking the owner to confirm.
+- Owner: "Go with bg_core_pd." Sent to l2-slot (stretto in the oa_core_pd style: small transistors ringless, one ring per well, Metal1/2, report and wait).
+- Owner confirmed directly: input pad differential-range analysis (items 1-3) sent to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg); analysis only, no new runs; answer to docs/migration/g2-input-pad/DIFF_RANGE_ANALYSIS.md on claude/g2-input-pad.
+- Owner: human-readable schematic of the switch matrix, by l1-logic-macros (session_01XU3KH6qFhyAEUE5BXxRsEe), wires between instances where possible; sheet macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch on claude/l1-logic-macros; task sent.
+- g2-input-pad filed DIFF_RANGE_ANALYSIS.md (claude/g2-input-pad 50ab1c75): ceiling = PMOS feedback-unit |Vgs| (~4/5 of the loss vs IHP), floor = fold node + NMOS cascode; ESD load irrelevant; levers listed, none run. Passed to the owner.

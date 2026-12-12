@@ -278,3 +278,28 @@ Times UTC, 2026-12-01.
     migration's: the cell, `s16_ls5`, `s16_mode`, `s16_ctrl`, `s16_ctrl_tb`, `slot_16`, the project top, `d2s_slot`
     and the output-pad drafts. The branch as it stands is identical too.
   - Propagated to the coordinator and l2-slot, replacing the 8-file message.
+- **Owner's corrections, relayed by the coordinator, all fetched and checked:**
+  - duplicate label `l51` deleted in `s16_ctrl.sch` (40d7537e);
+  - `S1_P` named in `level_shift_5v.sch` (671dcb79);
+  - label flip in `s16_ctrl.sch` (490927f8).
+
+  Every netlist is unchanged.
+- **Task from the coordinator (owner's request, 12 Dec): a human-readable xschem sheet of the proposed switch matrix**
+  (`docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, migration c6b9f34f).
+  - **Delivered** as f6a040a8:
+    - `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`;
+    - placeholder blocks `s16_sm_decoder.sym` and `s16_bias_rx.sym`;
+    - `render/s16_switch_matrix.png` and `.pdf`;
+    - generator `scripts/gen_s16_switch_matrix.py` and check `scripts/check_s16_switch_matrix.py`.
+  - **Content:** decoder block, then one xgate column in three bands (signal crossbar; pad voltages and monitors;
+    bias-current crossbar with receivers), then trunks. Each control is a straight wire from its decoder pin. Truth
+    tables, and OPEN 1-6 in red.
+  - **Checks:**
+    - 0 IS MISSING, no `net<N>`;
+    - 44 of 44 instances pin-exact;
+    - `sch_lint`: no SHORT, 72 intended THROUGH (supply pins on the column trunks).
+  - **Fixed on the way, after reading the render:**
+    - truth tables moved to a right column, in a larger font;
+    - markers moved out of wire areas;
+    - duplicate decoder pin names removed.
+  - Reported to the coordinator; waiting.

@@ -146,3 +146,14 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   header names no model; model identifiers and the email fragment redacted; no reasoning trace. State: split
   (98cbd21c) accepted, merge into migration waits for the deck's DUT switch to s2d_sys; owner kept today's design
   for the input range (limit INL <= 2 mV over +-0.35 V). Nothing open.
+- 12 Dec: the owner confirmed directly in this session that his e-mail address may be published; chat log re-exported with the address left in (model identifiers stay redacted).
+
+## 2026-12-12
+
+- Owner (via coordinator, then directly): why did the input pad's differential range shrink from IHP to gf180?
+  Analysis only. IHP results read from tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single claude/c5-slot7-schematics
+  (window_params.csv, README). One op-point check (diff_range/why_range.py, ~1 min): at 3.3 V tt 27 C vref = vcm =
+  1.2 V gf180 u -0.62..+0.655 (1 mV) vs IHP -0.72..+0.74; same deck at 3.0 V ss: gf180 u -0.31..+0.34 vs IHP
+  -0.48..+0.56. Cause: ceiling (outputs = gates of PMOS F units) about 0.25 V lower, 6 V PMOS |Vgs| 0.99 (tt) .. 1.20 V
+  (ss -40) at 5 uA; floor 0.05..0.1 V higher (CX W/L 5 vs 10). DIFF_RANGE_ANALYSIS.md, commit 50ab1c75.
+- 12 Dec, owner: stab at NMOS-input feedback units. diff_range/nmos_unit_headroom.py: an NMOS input (W20 L1 nf2, bulk vss, source 0.35 V) needs Vg 1.01 .. 1.44 V at 5 uA (ss -40 C worst), above vcm 1.12 V: incompatible with the fixed vcm and with the output pad's input-CM window; only the floor lever helps at fixed vcm. Estimate sent.
