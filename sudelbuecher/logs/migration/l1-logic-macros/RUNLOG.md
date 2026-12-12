@@ -272,3 +272,9 @@ Times UTC, 2026-12-01.
   - Tested on migration 2f44e8b7: all netlists are identical, up to the project top.
   - The sheets without their symbols would leave 101 glue pins dangling.
   - `level_shift_5v.sch` is held back: its supply break waits for the owner.
+- **Owner renamed the `level_shift_5v.sch` supply pin back to `vdd`** (d813bcd7) and realigned a text in `s16_ls5.sch`
+  (4f7b3489). Checked: no `vdd5` left.
+  - The 9-file set (the 8 files plus `level_shift_5v.sch`) on migration 2f44e8b7 gives netlists identical to
+    migration's: the cell, `s16_ls5`, `s16_mode`, `s16_ctrl`, `s16_ctrl_tb`, `slot_16`, the project top, `d2s_slot`
+    and the output-pad drafts. The branch as it stands is identical too.
+  - Propagated to the coordinator and l2-slot, replacing the 8-file message.
