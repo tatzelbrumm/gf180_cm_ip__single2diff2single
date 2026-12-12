@@ -1,0 +1,44 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class pmos_dist_bg_mirror (0):  Merged 19 parallel devices.
+Class pmos_dist_bg_mirror (1):  Merged 5 parallel devices.
+Subcircuit summary:
+Circuit 1: pmos_dist_bg_mirror             |Circuit 2: pmos_dist_bg_mirror             
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (24->5)                          |pfet_06v0 (10->5)                          
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_dist_bg_mirror             |Circuit 2: pmos_dist_bg_mirror             
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vpg_bg                                     |vpg_bg                                     
+cb1                                        |cb1                                        
+cb2                                        |cb2                                        
+cb0                                        |cb0                                        
+cbv                                        |cbv                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_dist_bg_mirror and pmos_dist_bg_mirror are equivalent.
+
+Final result: Circuits match uniquely.
+.

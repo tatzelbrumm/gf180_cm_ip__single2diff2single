@@ -156,3 +156,14 @@ Consequences:
 2. l2-input-pad builds the pad part and the slot part; l2-slot reserves room for the slot part right behind the
    pad in the slot_16 floorplan and instantiates it there (slot_16.sch gets the instance: g2-slot).
 3. "for now": the choice may be revisited; keep the split reversible (the whole amplifier netlist unchanged).
+
+## Owner, 2026-12-03 ~02:35 UTC: LU.7 below 3 %, second contact row
+
+Asked about bias_dist_pd (claude/l2-slot eea9710f): three PMOS wells below the LU.7 guideline (OA mirror 2.2 %, BG
+mirror 2.9 %, PBCV 2.8 %), LU.3 / LU.4 pass. Owner: **"Second contact row"** on those rings.
+
+- l1-pmos-arrays: second contact row on the ring of pmos_dist_oa_mirror and pmos_dist_bg_mirror.
+- l2-slot: second contact row on l2s_p_w12l1nf2 (PBCV); rebuild bias_dist_pd.
+- Coordinator, following this answer: the same applies to any well of an assembled block whose LU.7 stays below 3 %
+  (block-level lu_check --per-well); the cell's generator adds the second row. This replaces item 3 of the
+  "compactness first" section (7d7948c7) for LU.7.

@@ -1,0 +1,86 @@
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
+save v(outp) v(outn)
+* ---- differential: closed-loop gain, -3 dB, equivalent phase margin from H = 2 L/(1 + L)
+alter @Vu[acmag] = 1
+ac dec 50 10 1G
+let H = v(outp) - v(outn)
+let A = mag(H)
+meas ac a1k find A at=1k
+meas ac a100k find A at=100k
+let a3 = a1k/sqrt(2)
+let f3dB = 0
+meas ac f3dB when A=a3 fall=1
+let Acl_dB = 20*log10(a1k)
+let L = H/(2 - H)
+let Lm = mag(L)
+let Lp = 180/pi*cph(L)
+let fc = 0
+meas ac fc when Lm=1 fall=1
+let lpc = -180
+meas ac lpc find Lp at=fc
+let PM_eq = 180 + lpc
+set s_a1k = $&a1k
+set s_a100k = $&a100k
+set s_f3 = $&f3dB
+set s_acl = $&Acl_dB
+set s_pm = $&PM_eq
+* ---- common mode: vcm -> (outp + outn)/2, equivalent phase margin from Hc = L/(1 + L)
+alter @Vu[acmag] = 0
+alter @Vcm[acmag] = 1
+ac dec 50 10 1G
+let Hc = (v(outp) + v(outn))/2
+let Lc = Hc/(1 - Hc)
+let Lcm = mag(Lc)
+let Lcp = 180/pi*cph(Lc)
+let fcc = 0
+meas ac fcc when Lcm=1 fall=1
+let lpcc = -180
+meas ac lpcc find Lcp at=fcc
+let PMcm_eq = 180 + lpcc
+set s_pmc = $&PMcm_eq
+* ---- ring supply DVDD: differential (input-referred) and common mode
+alter @Vcm[acmag] = 0
+alter @VDVDD[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(outp) - v(outn))
+let C = mag((v(outp) + v(outn))/2)
+meas ac p1k find A at=1k
+meas ac p100k find A at=100k
+meas ac c1k find C at=1k
+set s_pp1k = $&p1k
+set s_pp100k = $&p100k
+set s_cvdd = $&c1k
+* ---- ring ground DVSS
+alter @VDVDD[acmag] = 0
+alter @VDVSS[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(outp) - v(outn))
+meas ac n1k find A at=1k
+meas ac n100k find A at=100k
+set s_pn1k = $&n1k
+set s_pn100k = $&n100k
+* ---- common mode at the input: pad and vref together (Ein follows vref)
+alter @VDVSS[acmag] = 0
+alter @Vref[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(outp) - v(outn))
+meas ac m1k find A at=1k
+let Acl_dB = $s_acl
+let f3dB = $s_f3
+let PM_eq = $s_pm
+let PMcm_eq = $s_pmc
+let PSRRp_1k = 20*log10($s_a1k/$s_pp1k)
+let PSRRp_100k = 20*log10($s_a100k/$s_pp100k)
+let PSRRn_1k = 20*log10($s_a1k/$s_pn1k)
+let PSRRn_100k = 20*log10($s_a100k/$s_pn100k)
+let CMRR_1k = 20*log10($s_a1k/m1k)
+let CMvdd_1k = 20*log10($s_cvdd)
+echo $&Acl_dB $&f3dB $&PM_eq $&PMcm_eq $&PSRRp_1k $&PSRRp_100k $&PSRRn_1k $&PSRRn_100k $&CMRR_1k $&CMvdd_1k > CACE{filename}_CACE{N}.data
+.endc

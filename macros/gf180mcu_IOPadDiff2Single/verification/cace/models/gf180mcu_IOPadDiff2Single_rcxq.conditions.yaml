@@ -1,0 +1,5 @@
+# output-device probes of the model rcxq (make_v_deck.py); rcx: one finger x the finger count (finger currents within 0.1 % of each other)
+probe_ip: '@m.xdut.xpad.x2.m0[id]'
+probe_kp: 10
+probe_in: '@m.xdut.xpad.x20.m0[id]'
+probe_kn: 6

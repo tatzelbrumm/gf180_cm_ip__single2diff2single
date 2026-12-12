@@ -104,11 +104,22 @@ XR1B_25 r1b_25 r1b_26 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XR1B_26 r1b_26 r1b_27 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XR1B_27 r1b_27 r1b_28 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XR1B_28 r1b_28 vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-XMS1 ks en_b vdd vdd pfet_06v0 W=0.3u L=50u nf=1
+* MS1: l1-pmos-arrays drew W 0.36 L 60 um (pmos_slot_misc, 7ce5933; a 0.3 um COMP takes no contact). The PDK model has
+* no bin above L 50 um, so it is two devices in series of W 0.36 L 30 um (same W/L; layout asked to match, 2026-12-01).
+XMS1A ms1m en_b vdd vdd pfet_06v0 W=0.36u L=30u nf=1
+XMS1B ks en_b ms1m vdd pfet_06v0 W=0.36u L=30u nf=1
 XMS2 ks g vss vss nfet_06v0 W=10u L=1u nf=1
 XMS3 vpg ks vss vss nfet_06v0 W=0.5u L=2u nf=1
 XSPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
 XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
+* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
+XDPL vdd vpg vdd vdd pfet_06v0 W=4u L={lpm} nf=4
+XDPR vdd vpg vdd vdd pfet_06v0 W=4u L={lpm} nf=4
+XDNP vss g vss vss nfet_06v0 W={wn} L={lnp} nf=2
+XDR0 vss vss vss ppolyf_u_1k_6p0 r_width={rw} r_length=7.9u
+XDR1 vss vss vss ppolyf_u_1k_6p0 r_width={rw} r_length=7.9u
+XDR2 vss vss vss ppolyf_u_1k_6p0 r_width={rw} r_length=7.9u
+XDR3 vss vss vss ppolyf_u_1k_6p0 r_width={rw} r_length=7.9u
 .ends bg_core_pd
 
 * SPDX-FileCopyrightText: 2026 Christoph Maier
@@ -144,8 +155,8 @@ XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
 XMDPBN vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
-XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=1
-XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=2
+XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=2
 .ends bias_tree_rb
 
 * vcm_rb (g2-slot 2026-12-01 18:40, replaces the IHP band-centre detector): the coordinator set vcm as an interface
@@ -190,8 +201,12 @@ XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
 XSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
-XMDM1 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
-XMDM0 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
+XMDM vss bd vss vss nfet_06v0 W=3u L=6u nf=2
+* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
+XDRV0 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV1 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV2 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 .ends vcm_rb
 
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.

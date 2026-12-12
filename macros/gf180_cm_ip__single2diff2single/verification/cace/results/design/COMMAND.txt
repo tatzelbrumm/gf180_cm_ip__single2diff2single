@@ -1,0 +1,4 @@
+python3 scripts/acceptance/run_deck.py macros/gf180_cm_ip__single2diff2single/verification/cace/gf180_cm_ip__single2diff2single.yaml --model design
+started 2026-12-04T19:00:35+00:00, CACE exit code 0
+every ngspice run limited to 300 s (killed runs write no data: not run); the exit code of a finished ngspice run is passed to CACE as 0 (each run is judged by its data line)
+DUT: schematic gf180_cm_ip__single2diff2single.sch (netlist renamed to gf180_cm_ip__single2diff2single), see run_deck.py --design-top

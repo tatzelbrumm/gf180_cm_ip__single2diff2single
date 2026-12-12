@@ -1,0 +1,4 @@
+* d2s_pps: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_pps ag a en_bdp vdd
+X0 a en_bdp ag vdd pfet_06v0 L=0.7u W=40u nf=5
+.ends d2s_pps

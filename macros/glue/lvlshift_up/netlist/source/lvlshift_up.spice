@@ -1,0 +1,11 @@
+* lvlshift_up: the 6 V latch core of the PDK pad library's level shifter (gf180mcu_ocd_io, open_pdks e7a6777),
+* taken unchanged. Devices and sizes from subckt io_lvlshft in libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice
+* (XM1, XM3, XM5, XM6); io_lvlshft's 3.3 V inverter XM2/XM4 (IN -> INB) is not in the layout cell lvlshift_up and
+* not here: the user supplies INB. Net names as in io_lvlshft (net1 internal).
+*   IN high -> XM1 pulls net1 low -> XM3 pulls OUT to DVDD; INB high -> XM5 pulls OUT low -> XM6 pulls net1 high.
+.subckt lvlshift_up DVDD DVSS IN INB OUT
+XM1 net1 IN DVSS DVSS nfet_06v0 W=1.5u L=0.7u nf=1
+XM3 OUT net1 DVDD DVDD pfet_06v0 W=1.5u L=0.7u nf=1
+XM5 OUT INB DVSS DVSS nfet_06v0 W=1.5u L=0.7u nf=1
+XM6 net1 OUT DVDD DVDD pfet_06v0 W=1.5u L=0.7u nf=1
+.ends lvlshift_up

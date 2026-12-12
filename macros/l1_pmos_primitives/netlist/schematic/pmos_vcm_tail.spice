@@ -1,0 +1,6 @@
+* pmos_vcm_tail: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_vcm_tail bt vbp vdd
+XBT_0 bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=4
+XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=4
+.ends

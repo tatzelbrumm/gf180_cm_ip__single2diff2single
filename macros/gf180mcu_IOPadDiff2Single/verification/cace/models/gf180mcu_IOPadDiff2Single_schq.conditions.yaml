@@ -1,0 +1,5 @@
+# output-device probes of the model schq (make_v_deck.py)
+probe_ip: '@m.xdut.xpad.xpad.xmp0.m0[id]'
+probe_in: '@m.xdut.xpad.xpad.xmn0.m0[id]'
+probe_kp: 10
+probe_kn: 6

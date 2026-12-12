@@ -1,0 +1,7 @@
+* nsw_rb_slot: reference netlist written by scripts/l2_slot/relayout_prims.py
+.subckt nsw_rb_slot iref ni vcm vref en en_b vss
+MTGN iref en ni vss nfet_06v0 W=1u L=1u nf=1
+MTDN ni en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MSPDC vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MSPDR vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
+.ends

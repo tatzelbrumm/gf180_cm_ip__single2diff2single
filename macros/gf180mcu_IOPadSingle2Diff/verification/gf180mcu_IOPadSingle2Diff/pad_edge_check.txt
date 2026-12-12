@@ -1,6 +1,6 @@
-# python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff  (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm @ fed8813)
-core-edge pins: [('vref', -2.96), ('en_3v3_b', 75.69), ('outn', 76.35000000000001), ('outp', 77.01), ('en_3v3', 78.33), ('vcm', 79.65), ('iref', 80.97)]
-cell gf180mcu_IOPadSingle2Diff bbox (-40.16,0;115.16,350) core-edge Metal2 [(-3.15, -2.77), (75.5, 75.88), (76.16, 76.54), (76.82, 77.2), (78.14, 78.52), (79.46, 79.84), (80.78, 81.16)]
-EDGE_WARN side W layer 36/0 absent at the wide edge (as in gf180mcu_padframe_fill10_rails): PDK [(246.0, 253.0), (318.0, 325.0)]
-EDGE_WARN side E layer 36/0 absent at the wide edge (as in gf180mcu_padframe_fill10_rails): PDK [(246.0, 253.0), (318.0, 325.0)]
+# python3 -I custom_pads/tools/pad_edge_check.py --pins gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff  (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm @ ba94c12)
+core-edge pins: [('outn', 20.0), ('outp', 25.0), ('vref', 30.0), ('vbp', 36.97), ('vcm', 39.800000000000004), ('x', 45.0), ('y', 50.0)]
+cell gf180mcu_IOPadSingle2Diff bbox (-0.16,0;75.16,350) core-edge Metal2 [(19.81, 20.19), (24.81, 25.19), (29.81, 30.19), (36.78, 37.16), (39.61, 39.99), (44.81, 45.19), (49.81, 50.19)]
+EDGE_WARN side W layer 36/0 shifted but overlapping: [(245.85, 252.85), (317.85, 324.85)] vs PDK [(246.0, 253.0), (318.0, 325.0)]
+EDGE_WARN side E layer 36/0 shifted but overlapping: [(245.85, 252.85), (317.85, 324.85)] vs PDK [(246.0, 253.0), (318.0, 325.0)]
 EDGE_SUMMARY gf180mcu_IOPadSingle2Diff ok

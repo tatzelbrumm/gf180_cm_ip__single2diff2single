@@ -1,0 +1,6 @@
+# The unsplit reference is the design: the deck's own output-stage probes (model_conditions.yaml sets the ideal
+# model's sources for every model run; this file restores the design values for this model).
+probe_ip: "@m.xdut.xpad.xmp0.m0[id]"
+probe_in: "@m.xdut.xpad.xmn0.m0[id]"
+probe_kp: 10
+probe_kn: 6

@@ -1,0 +1,18 @@
+{
+ "cell": "nsw_rb_slot",
+ "drc": 0,
+ "drc_per": {},
+ "drc_report": "macros/l2_slot_primitives/verification/nsw_rb_slot/drc/nsw_rb_slot.klayout.drc/nsw_rb_slot.lyrdb",
+ "lvs": true,
+ "lvs_log": "macros/l2_slot_primitives/verification/nsw_rb_slot/lvs/nsw_rb_slot.lvs.log",
+ "neg": true,
+ "neg_pair": [
+  "en",
+  "en_b"
+ ],
+ "neg_log": "macros/l2_slot_primitives/verification/nsw_rb_slot/lvs_negative/nsw_rb_slot.lvs.log",
+ "magic_drc": 0,
+ "netgen": true,
+ "magic_report": "macros/l2_slot_primitives/verification/nsw_rb_slot/magic/nsw_rb_slot.magic.drc/nsw_rb_slot.magic.drc.rpt",
+ "netgen_report": "macros/l2_slot_primitives/verification/nsw_rb_slot/magic/nsw_rb_slot.magic.lvs/nsw_rb_slot.lvs.out"
+}

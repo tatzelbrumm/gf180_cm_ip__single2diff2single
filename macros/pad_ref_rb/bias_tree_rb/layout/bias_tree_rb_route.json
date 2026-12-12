@@ -1,0 +1,128 @@
+{
+ "nets": {
+  "en_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "en": {
+   "terminals": 1,
+   "ok": true
+  },
+  "iref": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vss": {
+   "terminals": 6,
+   "ok": true
+  },
+  "ni": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vbnc": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vbp": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vdd": {
+   "terminals": 2,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "en_b",
+  "en",
+  "iref",
+  "vss",
+  "ni",
+  "vbnc",
+  "vbp",
+  "vdd"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "en_b": 18.55,
+  "en": 19.95,
+  "iref": 21.35,
+  "vss": 25.55,
+  "ni": 26.95,
+  "vbnc": 15.75,
+  "vbp": 10.85,
+  "vdd": 10.15
+ },
+ "metal_um2": {
+  "en": {
+   "M2": 5.86,
+   "M3": 2.29
+  },
+  "en_b": {
+   "M2": 12.36,
+   "M3": 1.59
+  },
+  "iref": {
+   "M2": 7.95,
+   "M3": 2.7
+  },
+  "ni": {
+   "M2": 9.91,
+   "M3": 5.07
+  },
+  "vbnc": {
+   "M1": 3.35,
+   "M2": 9.5,
+   "M3": 2.42
+  },
+  "vbp": {
+   "M2": 4.27,
+   "M3": 3.76
+  },
+  "vdd": {
+   "M2": 16.61,
+   "M3": 2.27
+  },
+  "vss": {
+   "M1": 1.5,
+   "M2": 8.03,
+   "M3": 3.99
+  }
+ },
+ "time_s": 7.1,
+ "instances": {
+  "P": {
+   "cell": "pmos_tree_mirror",
+   "x": 2.1,
+   "y": 3.5
+  },
+  "N": {
+   "cell": "nmirror_tree_rb",
+   "x": 17.92,
+   "y": 3.5
+  },
+  "BNC": {
+   "cell": "l2s_n_w1l15",
+   "x": 17.92,
+   "y": 15.43
+  },
+  "TGN": {
+   "cell": "l2s_n_w1l1",
+   "x": 17.92,
+   "y": 20.509999999999998
+  },
+  "TDN": {
+   "cell": "l2s_n_w1l1",
+   "x": 21.42,
+   "y": 20.509999999999998
+  },
+  "TGP": {
+   "cell": "l2s_tgp",
+   "x": 24.92,
+   "y": 20.509999999999998
+  }
+ }
+}

@@ -5,7 +5,9 @@ merged up to `160eb85`). Task: `docs/launch/L1_logic_macros_TASK.md`. Deliverabl
 `macros/glue/README.md`. Log: `sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md` on `sudel_buecher`.
 Labels: [V] verified by a run whose output is named, [I] inferred, [U] unverified.
 
-**One cell designed here (the authorized exception): `ls_up_fs`**, the fail-safe 3.3 V -> `vdd_5v0` shifter for the
+**Owner's decision of 2026-12-02 12:30 UTC:** the glue logic uses the infrastructure's level shifters, not `ls_up_fs`;
+the PDK pad library's `lvlshift_up` was imported and characterized (section 2b); `ls_up_fs` stays in the library,
+marked not used. **One cell designed here (the authorized exception): `ls_up_fs`**, the fail-safe 3.3 V -> `vdd_5v0` shifter for the
 slot's control, a port of the IHP cell with three changes, each from a failing simulation, and a **second input
 `in_b`** (agreed with the coordinator and g2-slot on 2026-12-02); section 2a. **No departure from the shared unit
 cell** (this session has none). **Departure from "low interconnect layers":**
@@ -69,6 +71,23 @@ fail-safe cases; slot 3.3 V switched off while enabled: `out` low <= 1.68 us aft
 1.58 .. 2.02 V; enable <= 7.59 ns, disable <= 4.11 ns; `vddh` current enabled <= 581 nA at 5.5 V, 143 nA at 3.0 V,
 disabled <= 0.12 nA. Magic DRC `COUNT: 0`, KLayout DRC `SUCCESS (0 violations)`, netgen `Circuits match uniquely`,
 KLayout `Netlists match` (`ls_up_fs/verification/`). `in` and `in_b` both high is not a valid input.
+
+### 2b. `lvlshift_up` (PDK pad library) and the comparison
+
+Imported unchanged from `libs.ref/gf180mcu_ocd_io` (mag and the GDS cell; netlist from `io_lvlshft`): the 4-device 6 V
+latch, `DVDD DVSS IN INB OUT`, 5.54 x 12.91 um, Metal1. The delivered cell has no pin labels; `lvlshift_up_glue` wraps it
+with labels (`macros/glue/lvlshift_up/PROVENANCE.md`).
+
+| check | command | output | result |
+| --- | --- | --- | --- |
+| `lvlshift_up` as delivered | `make magic-drc klayout-drc magic-lvs klayout-lvs CELL=lvlshift_up` in `macros/glue/lvlshift_up` | `verification/` | DRC: `COUNT: 0`, `SUCCESS (0 violations)`; LVS: topology matches (netgen `Netlists match uniquely with port and property errors`), **fails on pins: the cell has none** [V] |
+| `lvlshift_up_glue` | the same with `CELL=lvlshift_up_glue` | `verification/` | all four pass [V] |
+| function and fail-safe | `python3 macros/glue/lvlshift_up/testbenches/spice/run_levelshift.py` | `lvlshift_up/testbenches/spice/results/` | threshold 1.17 .. 1.57 V; latch flips at `IN` >= 2.38 V (0.6 V margin to 3.0 V); delay <= 1.59 ns; static <= 0.35 nA; slot 3.3 V off: powers up low (<= 0.77 V, floating), **latches high** if switched off while high (30/30) [V] |
+| `level_shift_5v` fail-safe rerun (power-up peaks) | `python3 macros/glue/level_shift_5v/testbenches/spice/run_levelshift.py failsafe` | `level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md` | slot 3.3 V off: powers up **high** (30/30); latches high if switched off while high (30/30) [V] |
+
+Comparison table of `level_shift_5v`, `lvlshift_up`, `ls_up_fs`: `macros/glue/README.md` section 3. Consequence: with the
+infrastructure's shifters the slot's control is not fail-safe against its 3.3 V being switched off while a bit is
+high; `lvlshift_up` is the better of the two at power-up.
 ## 3. The three first criteria
 
 1. **Headroom at 3.0 V** [V]: every cell works at 3.0 V at all corners and temperatures. Switches lose most:
@@ -113,7 +132,7 @@ pip install --break-system-packages docopt-ng
 bash scripts/env/repair_setup.sh          # only in a container whose setup hit the apt 503 of 2026-12-01
 cd macros/glue
 for c in xgate level_shift_5v hv_inv_1 sw_lvl_shift analog_switch_small analog_switch_med analog_pswitch_small \
-         gate_drive_3v3 std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4 ls_up_fs; do
+         gate_drive_3v3 std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4 ls_up_fs lvlshift_up; do
   (cd $c && make magic-drc magic-lvs klayout-drc klayout-lvs && for t in testbenches/spice/run_*.py; do python3 $t; done)
 done
 python3 scripts/row_placer.py rows/demo_row/demo_row.json && scripts/check_cell.sh rows/demo_row glue_demo_row

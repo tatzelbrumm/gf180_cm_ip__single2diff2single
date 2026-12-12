@@ -200,6 +200,10 @@ N 1180 -460 1220 -460 {lab=PAD}
 N 1380 -460 1420 -460 {lab=PAD}
 N 1580 -460 1620 -460 {lab=PAD}
 N 1780 -460 1820 -460 {lab=PAD}
+N 2600 -440 2600 -380 {lab=DVDD}
+N 2600 -500 2600 -440 {lab=DVDD}
+N 2600 -560 2600 -500 {lab=DVDD}
+N 2600 -900 2600 -560 {lab=DVDD}
 C {devices/iopin.sym} 60 -460 0 1 {name=p1 lab=PAD}
 C {devices/iopin.sym} 3020 -440 0 0 {name=p2 lab=ana}
 C {devices/iopin.sym} 60 -240 0 1 {name=p3 lab=ng0}

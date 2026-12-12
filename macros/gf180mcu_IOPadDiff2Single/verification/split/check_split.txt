@@ -1,0 +1,17 @@
+DRC gf180mcu_IOPadDiff2Single.klayout.lyrdb {'DCF.1a': 1, 'PL.8': 1}
+DRC gf180mcu_IOPadDiff2Single.antenna.lyrdb {}
+MAGIC DRC gf180mcu_IOPadDiff2Single 8 drc(fast) drc(full) drc(routing) empty {'MV P-Diffusion overlap of contact < 0.065um (CO.4)': 16}
+LVS gf180mcu_IOPadDiff2Single vs gf180mcu_IOPadDiff2Single: MATCH (macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_struct/gf180mcu_IOPadDiff2Single.lvs.out)
+DRC d2s_slot.klayout.lyrdb {'DCF.1a': 2, 'DCF.1b': 1, 'M1.4': 1, 'M2.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+DRC d2s_slot.antenna.lyrdb {}
+MAGIC DRC d2s_slot 6 drc(fast) drc(full) drc(routing) empty {'MV Diffusion contact width < 0.23um (CO.1 + 2 * CO.6)': 15}
+LVS d2s_slot vs d2s_slot: MATCH (macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_struct/d2s_slot.lvs.out)
+LVS pad: Circuits match uniquely. MATCH -> macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single.lvs.out
+LVS slot: Circuits match uniquely. MATCH -> macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/d2s_slot.lvs.out
+LVS sys: Circuits match uniquely. MATCH -> macros/gf180mcu_IOPadDiff2Single/verification/split/sys/d2s_sys.lvs.out
+LU pad | view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS | COMP under Latchup_MK (um2) |
+LU pad | block | 7.16 (ok) | 3.68 (ok) | 777.7 % (ok) | 734.6 % (ok) | 4851 |
+LU pad | pad | 0.84 (ok) | 0.84 (ok) | - | - | 4851 |
+LU pad | amplifier | 7.16 (ok) | 3.68 (ok) | 73.6 % (ok) | 43.1 % (ok) | 0 |
+LU slot | `d2s_slot` | 12.78 (ok) | 9.53 (ok) | 7.1 % (ok) | 5.2 % (ok) |
+d2s_slot precheck: PASS

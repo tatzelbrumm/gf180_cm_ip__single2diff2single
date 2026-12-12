@@ -1,0 +1,78 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+Flattening unmatched subcell std_inv_2 in circuit s16_mode (1)(7 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2[[0]] in circuit s16_mode (1)(7 instances)
+Flattening unmatched subcell std_nor2_2 in circuit s16_mode (1)(7 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nor2_2[[1]] in circuit s16_mode (1)(7 instances)
+Flattening unmatched subcell std_nand2_2 in circuit s16_mode (1)(8 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nand2_2[[0]] in circuit s16_mode (1)(8 instances)
+
+Class s16_mode (0):  Merged 74 parallel devices.
+Class s16_mode (1):  Merged 74 parallel devices.
+Subcircuit summary:
+Circuit 1: s16_mode                        |Circuit 2: s16_mode                        
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (74->37)                         |nfet_03v3 (74->37)                         
+pfet_03v3 (74->37)                         |pfet_03v3 (74->37)                         
+Number of devices: 74                      |Number of devices: 74                      
+Number of nets: 47                         |Number of nets: 47                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: s16_mode                        |Circuit 2: s16_mode                        
+-------------------------------------------|-------------------------------------------
+lx                                         |lx                                         
+ld                                         |ld                                         
+sb                                         |sb                                         
+bd                                         |bd                                         
+rc                                         |rc                                         
+oa                                         |oa                                         
+vdd3                                       |vdd3                                       
+d3                                         |d3                                         
+enable                                     |enable                                     
+en                                         |en                                         
+d4                                         |d4                                         
+d0                                         |d0                                         
+d2                                         |d2                                         
+d1                                         |d1                                         
+d5                                         |d5                                         
+d6                                         |d6                                         
+vss                                        |vss                                        
+bs                                         |bs                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes s16_mode and s16_mode are equivalent.
+
+Final result: Circuits match uniquely.
+.

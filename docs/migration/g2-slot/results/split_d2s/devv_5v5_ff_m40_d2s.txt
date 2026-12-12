@@ -1,0 +1,14 @@
+# devv after the output pad split (option (c), XPS 40u nf 5, XPDH L 30), default case, ring 5.5 V, ff, -40 C, no KLU, rshunt 1e9 in devv (pins s2d_en's keeper midpoint kpm, which has no junction areas: 139 V with 1e12). cd scripts/g2slot; G2_TIMEOUT=1200 python3 devv.py 5.5 ff -40 default
+## default, ring 5.5 V, ff, -40 C: 644 devices (0 without node data)
+  5.500 V  xs.xr.xr.xf  nfet_06v0  vgs=0.85 vgd=4.14 vds=4.98 vbs=0.52 vbd=5.50
+  5.500 V  xs.xs2d.xcyc  nfet_06v0  vgs=0.94 vgd=4.14 vds=5.08 vbs=0.42 vbd=5.50
+  5.500 V  xs.xs2d.xe.xip  pfet_06v0  vgs=5.50 vgd=0.01 vds=5.49 vbs=0.00 vbd=5.49
+  5.500 V  xs.xd2s.xm10  pfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xd2s.xm9  pfet_06v0  vgs=0.00 vgd=5.50 vds=5.50 vbs=0.00 vbd=5.50
+  5.500 V  xs.xd2s.xm4  pfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xc.xle.xl.xm10  pfet_05v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xc.xle.xl.xm9  pfet_05v0  vgs=0.00 vgd=5.50 vds=5.50 vbs=0.00 vbd=5.50
+  5.500 V  xs.xc.xle.xl.xm4  pfet_05v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xc.xlld.xl.xm10  pfet_05v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xc.xlld.xl.xm9  pfet_05v0  vgs=0.00 vgd=5.50 vds=5.50 vbs=0.00 vbd=5.50
+  5.500 V  xs.xc.xlld.xl.xm4  pfet_05v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00

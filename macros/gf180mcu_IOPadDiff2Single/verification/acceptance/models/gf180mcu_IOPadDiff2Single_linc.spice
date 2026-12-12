@@ -10,6 +10,8 @@
 *@include macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_mpdda_pd.spice
 *@include macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
 *@include macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice
+* UNSPLIT reference (before the split of 3 Dec; the split: ../gf180mcu_IOPadDiff2Single.spice, ../d2s_slot.spice,
+* ../d2s_sys.spice; scripts/check_split.py compares them). Do not include together with ../gf180mcu_IOPadDiff2Single.spice.
 * gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.
 * Port of IHP sg13cmos5l_IOPadDiff2Single (branch claude/c4-replica-bias) into the gutted pad gf180_cm_io__asig_out
 * (layout/klayout/custom_pads/, scripts/pad_gut/README.md): pad - vref = (vinp - vinn) / 2.

@@ -1,0 +1,323 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+
+Circuit 1 cell cap_nmos_06v0 and Circuit 2 cell cap_nmos_06v0 are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0                   |Circuit 2: cap_nmos_06v0                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0 and cap_nmos_06v0 are equivalent.
+
+Circuit 1 cell pnp_05p00x05p00 and Circuit 2 cell pnp_05p00x05p00 are black boxes.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pnp_05p00x05p00                 |Circuit 2: pnp_05p00x05p00                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pnp_05p00x05p00 and pnp_05p00x05p00 are equivalent.
+Flattening unmatched subcell s16_ctrl in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell s16_mode in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell std_inv_2 in circuit slot_16 (1)(7 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2[[0]] in circuit slot_16 (1)(7 instances)
+Flattening unmatched subcell std_nor2_2 in circuit slot_16 (1)(7 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nor2_2[[1]] in circuit slot_16 (1)(7 instances)
+Flattening unmatched subcell std_nand2_2 in circuit slot_16 (1)(8 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nand2_2[[0]] in circuit slot_16 (1)(8 instances)
+Flattening unmatched subcell s16_ls5 in circuit slot_16 (1)(8 instances)
+Flattening unmatched subcell std_inv_2 in circuit slot_16 (1)(8 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2[[0]] in circuit slot_16 (1)(8 instances)
+Flattening unmatched subcell level_shift_5v in circuit slot_16 (1)(8 instances)
+Flattening unmatched subcell hv_inv_1 in circuit slot_16 (1)(10 instances)
+Flattening unmatched subcell xgate in circuit slot_16 (1)(10 instances)
+Flattening unmatched subcell oa_core_pd in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell bg_core_pd in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell bias_dist_pd in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell pad_ref_rb in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell bias_tree_rb in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell vcm_rb in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell vref_s2d_rb in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell bypass_rb in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell s2d_slot in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell pmos_unit_array2_g50 in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell deg_r2_ab in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell nsink_s2d_pad in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell capl_pair in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell ncasc_s2d_pad in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell nmirror_tree_s2d_pad in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell nsw_s2d_pad in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell nen_s2d_pad in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell pmos_s2d_loads in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell pmos_s2d_load_cascodes in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell pmos_s2d_bias_tails in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell pmos_s2d_pd_switches in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell pmos_s2d_ip in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell d2s_slot in circuit slot_16 (1)(1 instance)
+
+Cell slot_16 (0) disconnected node: vbias
+Cell slot_16 (0) disconnected node: ibias0
+Cell slot_16 (0) disconnected node: ibias1
+Cell slot_16 (0) disconnected node: dig_in[7]
+Cell slot_16 (0) disconnected node: dig_in[8]
+Cell slot_16 (0) disconnected node: dig_in[9]
+Cell slot_16 (0) disconnected node: dig_in[10]
+Cell slot_16 (0) disconnected node: dig_in[11]
+Cell slot_16 (0) disconnected node: dig_in[12]
+Cell slot_16 (0) disconnected node: dig_in[13]
+Cell slot_16 (0) disconnected node: dig_in[14]
+Cell slot_16 (0) disconnected node: dig_in[15]
+Cell slot_16 (0) disconnected node: dig_in[16]
+Cell slot_16 (0) disconnected node: dig_in[17]
+Cell slot_16 (0) disconnected node: dig_in[18]
+Cell slot_16 (0) disconnected node: dig_in[19]
+Cell slot_16 (0) disconnected node: dig_in[20]
+Cell slot_16 (0) disconnected node: dig_in[21]
+Cell slot_16 (0) disconnected node: dig_in[22]
+Cell slot_16 (0) disconnected node: dig_in[23]
+Cell slot_16 (0) disconnected node: reset
+Cell slot_16 (0) disconnected node: clk
+Class slot_16 (0):  Merged 691 parallel devices.
+Class slot_16 (0):  Merged 112 series devices.
+Class slot_16 (1):  Merged 144 parallel devices.
+Class slot_16 (1):  Merged 112 series devices.
+Cell slot_16 (0) disconnected node: vbias
+Cell slot_16 (0) disconnected node: ibias0
+Cell slot_16 (0) disconnected node: ibias1
+Cell slot_16 (0) disconnected node: dig_in[7]
+Cell slot_16 (0) disconnected node: dig_in[8]
+Cell slot_16 (0) disconnected node: dig_in[9]
+Cell slot_16 (0) disconnected node: dig_in[10]
+Cell slot_16 (0) disconnected node: dig_in[11]
+Cell slot_16 (0) disconnected node: dig_in[12]
+Cell slot_16 (0) disconnected node: dig_in[13]
+Cell slot_16 (0) disconnected node: dig_in[14]
+Cell slot_16 (0) disconnected node: dig_in[15]
+Cell slot_16 (0) disconnected node: dig_in[16]
+Cell slot_16 (0) disconnected node: dig_in[17]
+Cell slot_16 (0) disconnected node: dig_in[18]
+Cell slot_16 (0) disconnected node: dig_in[19]
+Cell slot_16 (0) disconnected node: dig_in[20]
+Cell slot_16 (0) disconnected node: dig_in[21]
+Cell slot_16 (0) disconnected node: dig_in[22]
+Cell slot_16 (0) disconnected node: dig_in[23]
+Cell slot_16 (0) disconnected node: reset
+Cell slot_16 (0) disconnected node: clk
+Subcircuit summary:
+Circuit 1: slot_16                         |Circuit 2: slot_16                         
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (258->99)                        |nfet_06v0 (101->99)                        
+nfet_03v3 (94->47)                         |nfet_03v3 (94->47)                         
+pfet_06v0 (422->105)                       |pfet_06v0 (135->105)                       
+pfet_03v3 (94->47)                         |pfet_03v3 (94->47)                         
+nfet_05v0 (100->52)                        |nfet_05v0 (100->52)                        
+pfet_05v0 (100->52)                        |pfet_05v0 (100->52)                        
+ppolyf_u_1k_6p0 (145->16)                  |ppolyf_u_1k_6p0 (145->16)                  
+cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
+pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
+cap_nmos_06v0 (2)                          |cap_nmos_06v0 (2)                          
+Number of devices: 424                     |Number of devices: 424                     
+Number of nets: 223                        |Number of nets: 223                        
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 7 symmetries.
+
+Subcircuit pins:
+Circuit 1: slot_16                         |Circuit 2: slot_16                         
+-------------------------------------------|-------------------------------------------
+s16_an_1_a                                 |s16_an_1_a                                 
+s16_an_1_b                                 |s16_an_1_b                                 
+analog_bus1                                |analog_bus1                                
+analog_bus0                                |analog_bus0                                
+analog_bus2                                |analog_bus2                                
+analog_bus3                                |analog_bus3                                
+dig_out[3]                                 |dig_out[3]                                 
+dig_out[11]                                |dig_out[11]                                
+dig_out[5]                                 |dig_out[5]                                 
+dig_out[8]                                 |dig_out[8]                                 
+dig_out[6]                                 |dig_out[6]                                 
+dig_out[2]                                 |dig_out[2]                                 
+dig_out[0]                                 |dig_out[0]                                 
+dig_out[7]                                 |dig_out[7]                                 
+dig_out[1]                                 |dig_out[1]                                 
+dig_out[10]                                |dig_out[10]                                
+dig_out[4]                                 |dig_out[4]                                 
+dig_out[9]                                 |dig_out[9]                                 
+s16_an_0_vcm                               |s16_an_0_vcm                               
+s16_an_0_vref                              |s16_an_0_vref                              
+s16_an_1_vcn2                              |s16_an_1_vcn2                              
+vdd_3v3                                    |vdd_3v3                                    
+s16_an_0_outp                              |s16_an_0_outp                              
+s16_an_0_outn                              |s16_an_0_outn                              
+enable                                     |enable                                     
+dig_in[0]                                  |dig_in[0]                                  
+dig_in[2]                                  |dig_in[2]                                  
+dig_in[3]                                  |dig_in[3]                                  
+dig_in[4]                                  |dig_in[4]                                  
+dig_in[1]                                  |dig_in[1]                                  
+dig_in[5]                                  |dig_in[5]                                  
+dig_in[6]                                  |dig_in[6]                                  
+s16_an_0_x                                 |s16_an_0_x                                 
+s16_an_0_y                                 |s16_an_0_y                                 
+s16_an_1_en_hvd                            |s16_an_1_en_hvd                            
+s16_an_1_vfb                               |s16_an_1_vfb                               
+s16_an_1_vabp                              |s16_an_1_vabp                              
+s16_an_1_vabn                              |s16_an_1_vabn                              
+vdd_5v0                                    |vdd_5v0                                    
+vss_5v0                                    |vss_5v0                                    
+s16_an_0_vbp                               |s16_an_0_vbp                               
+vbias                                      |(no matching pin)                          
+ibias0                                     |(no matching pin)                          
+ibias1                                     |(no matching pin)                          
+dig_in[7]                                  |(no matching pin)                          
+dig_in[8]                                  |(no matching pin)                          
+dig_in[9]                                  |(no matching pin)                          
+dig_in[10]                                 |(no matching pin)                          
+dig_in[11]                                 |(no matching pin)                          
+dig_in[12]                                 |(no matching pin)                          
+dig_in[13]                                 |(no matching pin)                          
+dig_in[14]                                 |(no matching pin)                          
+dig_in[15]                                 |(no matching pin)                          
+dig_in[16]                                 |(no matching pin)                          
+dig_in[17]                                 |(no matching pin)                          
+dig_in[18]                                 |(no matching pin)                          
+dig_in[19]                                 |(no matching pin)                          
+dig_in[20]                                 |(no matching pin)                          
+dig_in[21]                                 |(no matching pin)                          
+dig_in[22]                                 |(no matching pin)                          
+dig_in[23]                                 |(no matching pin)                          
+reset                                      |(no matching pin)                          
+clk                                        |(no matching pin)                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes slot_16 and slot_16 are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -1,0 +1,10 @@
+{
+ "test": "layout capb_cb_w8l18 against the unchanged 12 x 12 reference (capb_cb_w12l12.spice, renamed)",
+ "expect": "fail",
+ "klayout_lvs": "ERROR : Netlists don't match",
+ "klayout_lvs_pass": false,
+ "netgen": "Circuits match uniquely.",
+ "netgen_property_errors": true,
+ "netgen_pass": false,
+ "verdict": "fails as expected"
+}

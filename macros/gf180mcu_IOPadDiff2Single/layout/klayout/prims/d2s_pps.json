@@ -1,0 +1,182 @@
+{
+ "name": "d2s_pps",
+ "pins": [
+  {
+   "net": "ag",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.53,
+   "width": 0.5
+  },
+  {
+   "net": "ag",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.48,
+   "y": 2.53,
+   "width": 0.5
+  },
+  {
+   "net": "a",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "a",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.48,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "en_bdp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 11.98,
+   "width": 0.5
+  },
+  {
+   "net": "en_bdp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.48,
+   "y": 11.98,
+   "width": 0.5
+  },
+  {
+   "net": "vdd",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 4.81,
+   "y": 0.59,
+   "width": 0.38
+  },
+  {
+   "net": "vdd",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 4.81,
+   "y": 13.02,
+   "width": 0.38
+  },
+  {
+   "net": "vdd",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.59,
+   "y": 6.805,
+   "width": 0.38
+  },
+  {
+   "net": "vdd",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 9.03,
+   "y": 6.805,
+   "width": 0.38
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en_bdp",
+   "a": "ag",
+   "b": "a",
+   "x": 2.21,
+   "w": 8.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_bdp",
+   "a": "a",
+   "b": "ag",
+   "x": 3.51,
+   "w": 8.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_bdp",
+   "a": "ag",
+   "b": "a",
+   "x": 4.81,
+   "w": 8.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_bdp",
+   "a": "a",
+   "b": "ag",
+   "x": 6.11,
+   "w": 8.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_bdp",
+   "a": "ag",
+   "b": "a",
+   "x": 7.41,
+   "w": 8.0,
+   "l": 0.7
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    3.4,
+    11.4
+   ],
+   "sd_buses": {
+    "ag": 2.53,
+    "a": 1.63
+   },
+   "gate_buses": {
+    "en_bdp": 11.98
+   },
+   "length": 6.86,
+   "comp_x": [
+    1.38,
+    8.24
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  9.62,
+  13.61
+ ],
+ "width": 9.62,
+ "height": 13.61,
+ "area": 130.93,
+ "straps": [],
+ "w": 8.0,
+ "l": 0.7,
+ "model": "pfet_06v0",
+ "ring_net": "vdd",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "tap_strips": [],
+ "merged_channels": {}
+}

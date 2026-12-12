@@ -2,329 +2,244 @@
  "name": "nsw_s2d_pad",
  "pins": [
   {
-   "net": "iref",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 6.59,
-   "width": 0.5
-  },
-  {
-   "net": "iref",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 29.04,
-   "y": 6.59,
-   "width": 0.5
-  },
-  {
    "net": "ni",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
-   "y": 5.69,
-   "width": 0.5
-  },
-  {
-   "net": "ni",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 29.04,
-   "y": 5.69,
-   "width": 0.5
-  },
-  {
-   "net": "voutp",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 4.79,
-   "width": 0.5
-  },
-  {
-   "net": "voutp",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 29.04,
-   "y": 4.79,
-   "width": 0.5
+   "x": 1.66,
+   "y": 4.55,
+   "width": 0.38,
+   "x0": 1.17,
+   "x1": 2.15
   },
   {
    "net": "vcm",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
-   "y": 3.89,
-   "width": 0.5
+   "x": 2.73,
+   "y": 5.21,
+   "width": 0.38,
+   "x0": 2.53,
+   "x1": 4.87
   },
   {
    "net": "vcm",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 29.04,
-   "y": 3.89,
-   "width": 0.5
-  },
-  {
-   "net": "voutn",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 2.99,
-   "width": 0.5
-  },
-  {
-   "net": "voutn",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 29.04,
-   "y": 2.99,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 2.09,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 29.04,
-   "y": 2.09,
-   "width": 0.5
-  },
-  {
-   "net": "en_3v3",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 10.04,
-   "width": 0.5
-  },
-  {
-   "net": "en_3v3",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 29.04,
-   "y": 10.04,
-   "width": 0.5
+   "x": 4.67,
+   "y": 5.21,
+   "width": 0.38,
+   "x0": 2.53,
+   "x1": 4.87
   },
   {
    "net": "en_3v3_b",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
-   "y": 10.94,
-   "width": 0.5
+   "x": 0.59,
+   "y": 5.87,
+   "width": 0.38,
+   "x0": 0.39,
+   "x1": 5.65
   },
   {
    "net": "en_3v3_b",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 29.04,
-   "y": 10.94,
-   "width": 0.5
+   "x": 5.45,
+   "y": 5.87,
+   "width": 0.38,
+   "x0": 0.39,
+   "x1": 5.65
   },
   {
-   "net": "vbnc",
+   "net": "vss",
    "layer": "Metal2",
    "side": "W",
    "row": 0,
-   "x": 0.14,
-   "y": 11.84,
-   "width": 0.5
+   "x": 1.66,
+   "y": 1.91,
+   "width": 0.38,
+   "x0": 1.17,
+   "x1": 2.15
   },
   {
-   "net": "vbnc",
+   "net": "voutp",
    "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 29.04,
-   "y": 11.84,
-   "width": 0.5
-  },
-  {
-   "net": "vss",
-   "layer": "Metal1 ring",
-   "side": "S",
-   "x": 14.59,
-   "y": 0.82,
-   "width": 0.84
-  },
-  {
-   "net": "vss",
-   "layer": "Metal1 ring",
-   "side": "N",
-   "x": 14.59,
-   "y": 13.11,
-   "width": 0.84
-  },
-  {
-   "net": "vss",
-   "layer": "Metal1 ring",
    "side": "W",
-   "x": 0.82,
-   "y": 6.965,
-   "width": 0.84
+   "row": 0,
+   "x": 3.02,
+   "y": 1.25,
+   "width": 0.38,
+   "x0": 2.53,
+   "x1": 3.51
   },
   {
-   "net": "vss",
-   "layer": "Metal1 ring",
-   "side": "E",
-   "x": 28.36,
-   "y": 6.965,
-   "width": 0.84
+   "net": "voutn",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 4.38,
+   "y": 0.59,
+   "width": 0.38,
+   "x0": 3.89,
+   "x1": 4.87
   }
  ],
  "fingers": [
   {
    "row": 0,
-   "g": "en_3v3",
-   "a": "iref",
-   "b": "ni",
-   "x": 2.82,
-   "w": 2.0,
-   "l": 1.0
-  },
-  {
-   "row": 0,
    "g": "en_3v3_b",
-   "a": "ni",
-   "b": "vss",
-   "x": 5.14,
+   "a": "vss",
+   "b": "ni",
+   "x": 1.66,
+   "y": 3.23,
    "w": 1.0,
-   "l": 1.0
+   "l": 1.0,
+   "dev": "TDN"
   },
   {
    "row": 0,
    "g": "en_3v3_b",
    "a": "voutp",
    "b": "vcm",
-   "x": 7.46,
+   "x": 3.02,
+   "y": 3.23,
    "w": 1.0,
-   "l": 1.0
+   "l": 1.0,
+   "dev": "TPN"
   },
   {
    "row": 0,
    "g": "en_3v3_b",
-   "a": "vcm",
-   "b": "voutn",
-   "x": 9.06,
+   "a": "voutn",
+   "b": "vcm",
+   "x": 4.38,
+   "y": 3.23,
    "w": 1.0,
-   "l": 1.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vss",
-   "b": "vbnc",
-   "x": 18.38,
-   "w": 1.0,
-   "l": 15.0
+   "l": 1.0,
+   "dev": "TNN"
   }
  ],
  "rows": [
   {
    "row": 0,
-   "orient": "up",
+   "orient": "up, gate en_3v3_b",
    "comp_y": [
-    7.46,
-    9.46
+    2.25,
+    4.21
+   ],
+   "comp_x": [
+    1.16,
+    4.88
    ],
    "sd_buses": {
-    "iref": 6.59,
-    "ni": 5.69,
-    "voutp": 4.79,
-    "vcm": 3.89,
-    "voutn": 2.99,
-    "vbnc": 2.09
+    "vss": 1.91,
+    "voutp": 1.25,
+    "voutn": 0.59,
+    "ni": 4.55,
+    "vcm": 5.21
    },
    "gate_buses": {
-    "en_3v3": 10.04,
-    "en_3v3_b": 10.94,
-    "vbnc": 11.84
+    "en_3v3_b": 5.87
    },
-   "length": 24.52,
-   "comp_x": [
-    1.84,
-    26.36
-   ]
+   "length": 5.24
   }
  ],
+ "gate_vias": [
+  3,
+  3
+ ],
+ "vias_per_stub": [
+  [
+   "ni",
+   2
+  ],
+  [
+   "vcm",
+   4
+  ],
+  [
+   "voutn",
+   2
+  ],
+  [
+   "voutp",
+   2
+  ],
+  [
+   "vss",
+   2
+  ]
+ ],
+ "stubs_reduced": [],
+ "stubs_moved": 0,
+ "pad_bridges": 2,
  "outline": [
-  0.0,
-  0.0,
-  29.18,
-  13.93
+  0,
+  0,
+  6.04,
+  6.46
  ],
- "width": 29.18,
- "height": 13.93,
- "area": 406.48,
- "straps": [
-  "vbnc"
- ],
+ "width": 6.04,
+ "height": 6.46,
+ "area": 39.02,
+ "straps": [],
  "w": 1.0,
  "l": 1.0,
  "model": "nfet_06v0",
  "ring_net": "vss",
  "ring": {
-  "N": true,
-  "S": true,
-  "E": true,
-  "W": true
+  "N": false,
+  "S": false,
+  "E": false,
+  "W": false
  },
+ "dummy_straps": true,
+ "tap_strips": [],
+ "shared_gaps": {},
+ "abutment": [
+  {
+   "line": 0,
+   "gate": "en_3v3_b",
+   "l": 1.0,
+   "islands": 3
+  }
+ ],
  "meta": {
-  "kind": "strips",
+  "kind": "gate lines",
   "pattern": [
-   "TGN | TDN | TPN TNN | BNC"
-  ],
-  "legend": {}
+   "TDN TPN TNN"
+  ]
  },
  "centroids": {
-  "iref en_3v3 ni": {
+  "TDN": {
    "fingers": 1,
-   "dx_um": -5.752,
-   "drow": 0.0
+   "dx_um": -1.36,
+   "dy_um": 0.0,
+   "drow": 0
   },
-  "ni en_3v3_b vss": {
+  "TNN": {
    "fingers": 1,
-   "dx_um": -3.432,
-   "drow": 0.0
+   "dx_um": 1.36,
+   "dy_um": 0.0,
+   "drow": 0
   },
-  "vcm en_3v3_b voutp": {
+  "TPN": {
    "fingers": 1,
-   "dx_um": -1.112,
-   "drow": 0.0
-  },
-  "vcm en_3v3_b voutn": {
-   "fingers": 1,
-   "dx_um": 0.488,
-   "drow": 0.0
-  },
-  "vbnc vbnc vss": {
-   "fingers": 1,
-   "dx_um": 9.808,
-   "drow": 0.0
+   "dx_um": 0.0,
+   "dy_um": 0.0,
+   "drow": 0
   }
+ },
+ "fixture": {
+  "name": "nsw_s2d_pad_fixture",
+  "w": 8.2,
+  "h": 8.62,
+  "bare_ok": true
  }
 }

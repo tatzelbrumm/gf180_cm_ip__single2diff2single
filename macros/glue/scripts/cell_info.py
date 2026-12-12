@@ -41,11 +41,13 @@ def info(gds):
                 pins={k: sorted(v) for k, v in sorted(pins.items())})
 
 
-cells = sys.argv[1:] or sorted(os.path.basename(os.path.dirname(os.path.dirname(p)))
-                               for p in glob.glob(os.path.join(GLUE, "*", "layout", "*.gds")))
+# (macro folder, cell) for every layout/<cell>.gds; a folder may hold more than one cell (lvlshift_up, its wrapper)
+cells = [(c, c) for c in sys.argv[1:]] or sorted((os.path.basename(os.path.dirname(os.path.dirname(p))),
+                                                  os.path.splitext(os.path.basename(p))[0])
+                                                 for p in glob.glob(os.path.join(GLUE, "*", "layout", "*.gds")))
 L = ["| cell | width x height (um) | metals and vias used | pins (label layer) |", "| --- | --- | --- | --- |"]
-for c in cells:
-    i = info(os.path.join(GLUE, c, "layout", c + ".gds"))
+for d, c in cells:
+    i = info(os.path.join(GLUE, d, "layout", c + ".gds"))
     pins = ", ".join(f"`{k}` ({'; '.join(v)})" for k, v in i["pins"].items())
     L.append(f"| `{i['cell']}` | {i['w']:.2f} x {i['h']:.2f} | {', '.join(i['layers'])} | {pins} |")
 out = "\n".join(L) + "\n"

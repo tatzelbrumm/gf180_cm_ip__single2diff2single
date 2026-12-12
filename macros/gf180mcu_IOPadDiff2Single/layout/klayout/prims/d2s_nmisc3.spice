@@ -1,0 +1,14 @@
+* d2s_nmisc3: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_nmisc3 iref ni vabn en_hv vbnc dc1 dc2 vcn2 en_b en_bd pde en_3v3 vss
+X0 dc1 dc1 vss vss nfet_06v0 L=2u W=2u nf=1
+X1 dc1 dc2 dc2 vss nfet_06v0 L=2u W=2u nf=1
+X2 dc2 vcn2 vcn2 vss nfet_06v0 L=2u W=2u nf=1
+X3 en_3v3 en_3v3 pde vss nfet_06v0 L=50u W=0.5u nf=1
+X4 en_hv en_b vss vss nfet_06v0 L=0.7u W=4u nf=4
+X5 iref en_b vss vss nfet_06v0 L=0.7u W=1u nf=1
+X6 iref en_hv ni vss nfet_06v0 L=0.7u W=2u nf=1
+X7 ni en_b vss vss nfet_06v0 L=0.7u W=1u nf=1
+X8 pde en_3v3 vss vss nfet_06v0 L=50u W=0.5u nf=1
+X9 vabn en_bd vss vss nfet_06v0 L=0.7u W=1u nf=1
+X10 vbnc vbnc vss vss nfet_06v0 L=12u W=1u nf=1
+.ends d2s_nmisc3

@@ -40,7 +40,7 @@ NW_SPACE = 2.00     # between n-wells of different nets (NW.2b_MV 1.7)
 RING_GAP = 1.00     # p+ ring inner edge to n-well / COMP / Metal1
 
 
-def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6):
+def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6, strip=False):
     """caps: list of (gate net, plate net). Returns (Cell, info)."""
     c = Cell(layout, name)
     dev = "cap_nmos_06v0" if kind == "n" else "cap_nmos_06v0_b"
@@ -100,7 +100,8 @@ def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6):
     xl, xr = min(xs_all), max(xs_all)
     if kind == "nb":
         xl, xr = xl - NW_ENC, xr + NW_ENC
-    rx1, rx2 = xl - RING_GAP, xr + RING_GAP
+    gapx = 0.6 if strip else RING_GAP
+    rx1, rx2 = xl - gapx, xr + gapx
     nets = {}
     for (xa, xb, net) in col_x:
         nets.setdefault(net, []).append((xa, xb))
@@ -119,9 +120,18 @@ def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6):
     # ring and boundary
     top_in = W + 0.47 + 1.2
     bot_in = ybar[0] - (1.2 if bottom_pins else 0.6)
-    outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w)
-    marg = 0.5
-    ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
+    if strip:
+        # tap strip on the bottom only; the substrate-plate bar reaches down to it; the block supplies any further tie
+        if not bottom_pins:
+            bot_in = ybar[0]
+        outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w, sides="b")
+        bb = c.cell.bbox()
+        ox1, oy1 = bb.left * 0.001 - 0.3, outer[1] - 0.3
+        ox2, oy2 = bb.right * 0.001 + 0.3, W + ENDCAP + 0.3 + 0.1
+    else:
+        outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w)
+        marg = 0.5
+        ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
     c.box(Ly.DUALGATE, ox1, oy1, ox2, oy2)
     c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)
     # gate pins: Metal2 bar over the head with Via1 row, stub to the top edge
@@ -140,8 +150,12 @@ def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6):
         c.box(Ly.METAL2, xm - 0.19, oy1, xm + 0.19, ybar[1])
         c.label(Ly.METAL2_LABEL, net, xm, oy1 + 0.2)
         info["pins"][net] = ("Metal2", round(xm, 3), round(snap(oy1 + 0.2), 3))
-    c.label(Ly.METAL1_LABEL, sub, snap(rx1 - ring_w / 2), snap((bot_in + top_in) / 2))
-    info["pins"][sub] = ("Metal1", round(snap(rx1 - ring_w / 2), 3), round(snap((bot_in + top_in) / 2), 3))
+    if strip:
+        lx, lyy = snap((rx1 + rx2) / 2), snap(bot_in - ring_w / 2)
+    else:
+        lx, lyy = snap(rx1 - ring_w / 2), snap((bot_in + top_in) / 2)
+    c.label(Ly.METAL1_LABEL, sub, lx, lyy)
+    info["pins"][sub] = ("Metal1", round(lx, 3), round(lyy, 3))
     info["outline"] = tuple(round(snap(v), 3) for v in (ox1, oy1, ox2, oy2))
     # origin at the lower-left corner of the outline
     dx, dy = -info["outline"][0], -info["outline"][1]
@@ -166,10 +180,10 @@ def spice(name, info, ports):
     return "\n".join(lines) + "\n"
 
 
-def generate(kind, W, L, caps, out, name, sub="vss"):
+def generate(kind, W, L, caps, out, name, sub="vss", strip=False):
     ly = kdb.Layout()
     ly.dbu = 0.001
-    c, info = build(ly, name, caps, kind, W, L, sub=sub)
+    c, info = build(ly, name, caps, kind, W, L, sub=sub, strip=strip)
     ports = []
     for g, p in caps:
         for n in (g, p):
@@ -202,9 +216,10 @@ if __name__ == "__main__":
     ap.add_argument("--l", type=float, required=True)
     ap.add_argument("--caps", required=True, help="gate:plate,gate:plate,...")
     ap.add_argument("--sub", default="vss")
+    ap.add_argument("--strip", action="store_true")
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", required=True)
     a = ap.parse_args()
     caps = [tuple(x.split(":")) for x in a.caps.split(",")]
-    m = generate(a.kind, a.w, a.l, caps, a.out, a.name, a.sub)
+    m = generate(a.kind, a.w, a.l, caps, a.out, a.name, a.sub, a.strip)
     print(json.dumps({k: m[k] for k in ("cell", "device", "W_um", "L_um", "size_um", "area_um2")}))

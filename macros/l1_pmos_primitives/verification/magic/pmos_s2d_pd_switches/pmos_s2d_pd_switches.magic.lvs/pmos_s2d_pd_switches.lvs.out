@@ -1,0 +1,42 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Subcircuit summary:
+Circuit 1: pmos_s2d_pd_switches            |Circuit 2: pmos_s2d_pd_switches            
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (3)                              |pfet_06v0 (3)                              
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_s2d_pd_switches            |Circuit 2: pmos_s2d_pd_switches            
+-------------------------------------------|-------------------------------------------
+voutn                                      |voutn                                      
+voutp                                      |voutp                                      
+vdd                                        |vdd                                        
+en_3v3                                     |en_3v3                                     
+vcm                                        |vcm                                        
+vbpc                                       |vbpc                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_s2d_pd_switches and pmos_s2d_pd_switches are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -1,0 +1,3 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design --tag mc -p ac_mm_params mm_params
+started 2026-12-03T09:03:35+00:00, CACE exit code 0
+Note (2026-12-03): run as --model sysbodytie; that model is deleted (g1-test-decks 0fd0d8cb). Its netlist is identical to --model design's after the owner's R1..R4 body fix (g1-test-decks 0fd0d8cb), so the rerun command is the one above; results kept under this folder name.

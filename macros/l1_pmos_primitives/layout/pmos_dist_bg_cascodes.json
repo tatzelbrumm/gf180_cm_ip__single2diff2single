@@ -1,0 +1,152 @@
+{
+ "cell": "pmos_dist_bg_cascodes",
+ "kind": "gate_stack",
+ "rows_spec": [
+  [
+   "PBC0",
+   6.0,
+   "cb0",
+   "d0"
+  ],
+  [
+   "PBC1",
+   6.0,
+   "cb1",
+   "d1"
+  ],
+  [
+   "PBC2",
+   6.0,
+   "cb2",
+   "d2"
+  ]
+ ],
+ "nf": 2,
+ "l": 1.0,
+ "ns_pins": true,
+ "src_edge": "S",
+ "tracks": [
+  0,
+  1,
+  2
+ ],
+ "gate_x": 0.94,
+ "gap": 1.45,
+ "ring_rows_lr": 2,
+ "bbox": [
+  0.0,
+  0.0,
+  5.06,
+  26.2
+ ],
+ "size": [
+  5.06,
+  26.2
+ ],
+ "pins": [
+  {
+   "name": "cb0",
+   "layer": "m2",
+   "x": 1.01,
+   "y": 0.34,
+   "edge": "S"
+  },
+  {
+   "name": "d0",
+   "layer": "m2",
+   "x": 1.01,
+   "y": 25.86,
+   "edge": "N"
+  },
+  {
+   "name": "cb1",
+   "layer": "m2",
+   "x": 2.53,
+   "y": 0.34,
+   "edge": "S"
+  },
+  {
+   "name": "d1",
+   "layer": "m2",
+   "x": 2.53,
+   "y": 25.86,
+   "edge": "N"
+  },
+  {
+   "name": "cb2",
+   "layer": "m2",
+   "x": 4.05,
+   "y": 0.34,
+   "edge": "S"
+  },
+  {
+   "name": "d2",
+   "layer": "m2",
+   "x": 4.05,
+   "y": 25.86,
+   "edge": "N"
+  },
+  {
+   "name": "vpcl",
+   "layer": "m2",
+   "x": 1.77,
+   "y": 25.86,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 2.53,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "PBC0",
+   "d0",
+   "vpcl",
+   "cb0",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ],
+  [
+   "PBC1",
+   "d1",
+   "vpcl",
+   "cb1",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ],
+  [
+   "PBC2",
+   "d2",
+   "vpcl",
+   "cb2",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ]
+ ],
+ "detail": [
+  -0.59,
+  8.73,
+  5.65,
+  26.06
+ ],
+ "shared": [
+  "W",
+  "E"
+ ],
+ "vias": {
+  "single": 7,
+  "grown": 6,
+  "cuts_added": 12,
+  "left_single": 1
+ },
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

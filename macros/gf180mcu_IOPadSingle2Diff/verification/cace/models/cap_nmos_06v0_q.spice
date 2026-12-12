@@ -1,0 +1,11 @@
+* cap_nmos_06v0_q: the GF180MCU PDK's cap_nmos_06v0 (sm141064.ngspice) written as its charge, for ngspice
+* transients (session l2-input-pad, scripts/sim_l2/make_qcap_models.py). Same constants and corner factor:
+* d/dV of Q is the PDK's c = cap_nmos_06v0_corner * L * W * (cvar1 + cvar2 * tanh(cvar3 * V + cvar4)).
+* Include after the PDK libraries (the moscap_* section defines cap_nmos_06v0_corner).
+.subckt cap_nmos_06v0_q 1 2 c_length=l c_width=w dtemp=0
+.param cvar1=0.001107
+.param cvar2=0.00107
+.param cvar3=6.25
+.param cvar4=-4.1875
+C_moscap 1 2 Q='cap_nmos_06v0_corner*c_length*c_width*(cvar1*v(1,2)+cvar2/cvar3*ln(cosh(cvar3*v(1,2)+cvar4)))'
+.ends cap_nmos_06v0_q

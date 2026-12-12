@@ -1,0 +1,21 @@
+{
+  "_case": "VI: V + untested [I] estimates (l1-nmos-arrays gate-line form of the tree and the sink; P5 applied to pmos_d2s_bias_tails by analogy)",
+  "_sources": {
+    "d2s_units4": "l1-pmos-arrays @ 1c453f38, P8 [V] (required)",
+    "pmos_d2s_loads": "l1-pmos-arrays @ 1c453f38, P3 [V]",
+    "pmos_d2s_load_cascodes": "l1-pmos-arrays @ 1c453f38, P4 [V]",
+    "d2s_ptails2": "l1-pmos-arrays @ 1c453f38, P5 [V]",
+    "deg_r4_ab": "l1-passives @ 4e570e0f, P1 + P2 [V]",
+    "nmirror_tree_pad": "l1-nmos-arrays STEP1_REPORT.md @ a669b798, proposal 3 [estimate, not DRC/LVS-checked]: gate-line form 59.24 x 27.16 -> 19.84 x 45.71",
+    "nsink_d2s_pad": "l1-nmos-arrays @ a669b798, proposal 3 [estimate]: gate-line form 37.84 x 28.45, + 1 um for the tap strip LU.7 needs (2.4 %)",
+    "pmos_d2s_bias_tails": "[I] by analogy: P5 for pmos_s2d_bias_tails (same 26.48 x 22.52 tail_row) gives 22.72 x 22.52; pmos_d2s_bias_tails is not in the l1-pmos-arrays report"
+  },
+  "d2s_units4": [36.72, 126.08],
+  "pmos_d2s_loads": [24.96, 23.84],
+  "pmos_d2s_load_cascodes": [14.46, 26.20],
+  "d2s_ptails2": [21.72, 22.52],
+  "deg_r4_ab": [26.80, 43.10],
+  "nmirror_tree_pad": [19.84, 45.71],
+  "nsink_d2s_pad": [37.84, 29.45],
+  "pmos_d2s_bias_tails": [22.72, 22.52]
+}

@@ -1,0 +1,7 @@
+* pmos_tree_mirror: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_tree_mirror vbnc vbp vdd
+XBP_0 vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+XPBNC_1 vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+XMDPBN_0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XMDPBN_1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

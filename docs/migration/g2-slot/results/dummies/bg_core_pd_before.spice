@@ -1,0 +1,103 @@
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/bg_core_pd/schematic/xschem/bg_core_pd.sch
+.subckt bg_core_pd vdd vss vpg vpc en en_b
+*.PININFO vdd:B vss:B vpg:O vpc:O en:I en_b:I
+XMS2 ks g vss vss nfet_06v0 L=1u W=10u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMS3 vpg ks vss vss nfet_06v0 L=2u W=0.5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPB cb vpg vdd vdd pfet_06v0 L=4u W=24u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPBC vpg vpc cb vdd pfet_06v0 L=1u W=12u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XNB vpc g eb vss nfet_06v0 L=10u W=10u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XQ2 vss vss e2 pnp_05p00x05p00 m=8 par=8
+XPA ca vpg vdd vdd pfet_06v0 L=4u W=24u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XPAC g vpc ca vdd pfet_06v0 L=1u W=12u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XNA g g ea vss nfet_06v0 L=10u W=10u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XQ1 vss vss ea pnp_05p00x05p00 m=1 par=1
+XSKS ks en_b vss vss nfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XSPG vpg en vdd vdd pfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XR1B[0] eb r1b[1] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[1] r1b[1] r1b[2] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[2] r1b[2] r1b[3] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[3] r1b[3] r1b[4] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[4] r1b[4] r1b[5] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[5] r1b[5] r1b[6] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[6] r1b[6] r1b[7] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[7] r1b[7] r1b[8] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[8] r1b[8] r1b[9] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[9] r1b[9] r1b[10] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[10] r1b[10] r1b[11] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[11] r1b[11] r1b[12] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[12] r1b[12] r1b[13] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[13] r1b[13] r1b[14] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[14] r1b[14] r1b[15] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[15] r1b[15] r1b[16] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[16] r1b[16] r1b[17] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[17] r1b[17] r1b[18] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[18] r1b[18] r1b[19] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[19] r1b[19] r1b[20] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[20] r1b[20] r1b[21] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[21] r1b[21] r1b[22] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[22] r1b[22] r1b[23] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[23] r1b[23] r1b[24] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[24] r1b[24] r1b[25] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[25] r1b[25] r1b[26] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[26] r1b[26] r1b[27] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[27] r1b[27] r1b[28] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1B[28] r1b[28] vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR0[0] eb r0[1] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR0[1] r0[1] r0[2] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR0[2] r0[2] e2 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[0] ea r1a[1] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[1] r1a[1] r1a[2] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[2] r1a[2] r1a[3] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[3] r1a[3] r1a[4] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[4] r1a[4] r1a[5] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[5] r1a[5] r1a[6] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[6] r1a[6] r1a[7] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[7] r1a[7] r1a[8] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[8] r1a[8] r1a[9] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[9] r1a[9] r1a[10] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[10] r1a[10] r1a[11] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[11] r1a[11] r1a[12] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[12] r1a[12] r1a[13] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[13] r1a[13] r1a[14] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[14] r1a[14] r1a[15] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[15] r1a[15] r1a[16] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[16] r1a[16] r1a[17] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[17] r1a[17] r1a[18] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[18] r1a[18] r1a[19] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[19] r1a[19] r1a[20] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[20] r1a[20] r1a[21] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[21] r1a[21] r1a[22] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[22] r1a[22] r1a[23] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[23] r1a[23] r1a[24] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[24] r1a[24] r1a[25] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[25] r1a[25] r1a[26] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[26] r1a[26] r1a[27] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[27] r1a[27] r1a[28] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[28] r1a[28] r1a[29] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[29] r1a[29] r1a[30] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[30] r1a[30] r1a[31] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XR1A[31] r1a[31] vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XMS1A ms1m en_b vdd vdd pfet_06v0 L=30u W=0.36u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMS1B ks en_b ms1m vdd pfet_06v0 L=30u W=0.36u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XRC[0] vpg rc[1] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[1] rc[1] rc[2] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[2] rc[2] rc[3] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[3] rc[3] rc[4] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[4] rc[4] rc[5] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[5] rc[5] rc[6] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[6] rc[6] rc[7] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[7] rc[7] rc[8] vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRC[8] rc[8] vpc vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+.ends

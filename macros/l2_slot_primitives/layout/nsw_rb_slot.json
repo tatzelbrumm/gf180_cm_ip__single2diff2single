@@ -1,0 +1,108 @@
+{
+ "cell": "nsw_rb_slot",
+ "size": [
+  6.54,
+  5.28
+ ],
+ "pins": [
+  {
+   "name": "iref",
+   "layer": "m2",
+   "x": 0.99,
+   "y": 3.59,
+   "edge": "W"
+  },
+  {
+   "name": "en",
+   "layer": "m2",
+   "x": 1.75,
+   "y": 2.59,
+   "edge": "W"
+  },
+  {
+   "name": "vcm",
+   "layer": "m2",
+   "x": 5.55,
+   "y": 3.59,
+   "edge": "E"
+  },
+  {
+   "name": "vref",
+   "layer": "m2",
+   "x": 5.55,
+   "y": 1.99,
+   "edge": "E"
+  },
+  {
+   "name": "ni",
+   "layer": "m2",
+   "x": 2.51,
+   "y": 3.59,
+   "edge": "N"
+  },
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 4.03,
+   "y": 4.59,
+   "edge": "N"
+  },
+  {
+   "name": "vss",
+   "layer": "m1",
+   "x": 3.27,
+   "y": 0.79,
+   "edge": "-"
+  }
+ ],
+ "devices": [
+  [
+   "TGN",
+   "iref",
+   "en",
+   "ni",
+   "vss",
+   "nfet_06v0",
+   1,
+   1,
+   1
+  ],
+  [
+   "TDN",
+   "ni",
+   "en_b",
+   "vss",
+   "vss",
+   "nfet_06v0",
+   1,
+   1,
+   1
+  ],
+  [
+   "SPDC",
+   "vcm",
+   "en_b",
+   "vss",
+   "vss",
+   "nfet_06v0",
+   1,
+   1,
+   1
+  ],
+  [
+   "SPDR",
+   "vref",
+   "en_b",
+   "vss",
+   "vss",
+   "nfet_06v0",
+   1,
+   1,
+   1
+  ]
+ ],
+ "before": [
+  11.16,
+  10.23
+ ]
+}

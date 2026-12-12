@@ -1,0 +1,591 @@
+{
+ "name": "d2s_nmisc4",
+ "pins": [
+  {
+   "net": "iref",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 7.03,
+   "width": 0.5
+  },
+  {
+   "net": "iref",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 7.03,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 6.13,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 6.13,
+   "width": 0.5
+  },
+  {
+   "net": "en_hv",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.23,
+   "width": 0.5
+  },
+  {
+   "net": "en_hv",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 5.23,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 4.33,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 4.33,
+   "width": 0.5
+  },
+  {
+   "net": "dc1",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 3.43,
+   "width": 0.5
+  },
+  {
+   "net": "dc1",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 3.43,
+   "width": 0.5
+  },
+  {
+   "net": "dc2",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.53,
+   "width": 0.5
+  },
+  {
+   "net": "dc2",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 2.53,
+   "width": 0.5
+  },
+  {
+   "net": "vcn2",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "vcn2",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 1.63,
+   "width": 0.5
+  },
+  {
+   "net": "en_hv",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 10.48,
+   "width": 0.5
+  },
+  {
+   "net": "en_hv",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 10.48,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 11.38,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 11.38,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 12.28,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 12.28,
+   "width": 0.5
+  },
+  {
+   "net": "dc1",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 13.18,
+   "width": 0.5
+  },
+  {
+   "net": "dc1",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 13.18,
+   "width": 0.5
+  },
+  {
+   "net": "dc2",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 14.08,
+   "width": 0.5
+  },
+  {
+   "net": "dc2",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 14.08,
+   "width": 0.5
+  },
+  {
+   "net": "vcn2",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 14.98,
+   "width": 0.5
+  },
+  {
+   "net": "vcn2",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 58.46,
+   "y": 14.98,
+   "width": 0.5
+  },
+  {
+   "net": "pde",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 18.93,
+   "width": 0.5
+  },
+  {
+   "net": "pde",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 58.46,
+   "y": 18.93,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 18.03,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 58.46,
+   "y": 18.03,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 16.08,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 58.46,
+   "y": 16.08,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 2,
+   "x": 0.14,
+   "y": 19.83,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 2,
+   "x": 58.46,
+   "y": 19.83,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 2,
+   "x": 0.14,
+   "y": 21.78,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 2,
+   "x": 58.46,
+   "y": 21.78,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 29.3,
+   "y": 0.59,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 29.3,
+   "y": 22.82,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.59,
+   "y": 11.705,
+   "width": 0.38
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 58.01,
+   "y": 11.705,
+   "width": 0.38
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en_hv",
+   "a": "iref",
+   "b": "ni",
+   "x": 2.21,
+   "w": 2.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "iref",
+   "b": "vss",
+   "x": 4.23,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vss",
+   "b": "ni",
+   "x": 5.53,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "en_hv",
+   "b": "vss",
+   "x": 7.55,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vss",
+   "b": "en_hv",
+   "x": 8.85,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "en_hv",
+   "b": "vss",
+   "x": 10.15,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vss",
+   "b": "en_hv",
+   "x": 11.45,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vss",
+   "b": "vbnc",
+   "x": 19.12,
+   "w": 1.0,
+   "l": 12.0
+  },
+  {
+   "row": 0,
+   "g": "dc1",
+   "a": "vss",
+   "b": "dc1",
+   "x": 27.44,
+   "w": 2.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "dc2",
+   "a": "dc1",
+   "b": "dc2",
+   "x": 30.04,
+   "w": 2.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vcn2",
+   "a": "dc2",
+   "b": "vcn2",
+   "x": 32.64,
+   "w": 2.0,
+   "l": 2.0
+  },
+  {
+   "row": 1,
+   "g": "en_3v3",
+   "a": "pde",
+   "b": "en_3v3",
+   "x": 26.86,
+   "w": 0.5,
+   "l": 50.0
+  },
+  {
+   "row": 2,
+   "g": "en_3v3",
+   "a": "vss",
+   "b": "pde",
+   "x": 26.86,
+   "w": 0.5,
+   "l": 50.0
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    7.9,
+    9.9
+   ],
+   "sd_buses": {
+    "iref": 7.03,
+    "ni": 6.13,
+    "en_hv": 5.23,
+    "vbnc": 4.33,
+    "dc1": 3.43,
+    "dc2": 2.53,
+    "vcn2": 1.63
+   },
+   "gate_buses": {
+    "en_hv": 10.48,
+    "en_b": 11.38,
+    "vbnc": 12.28,
+    "dc1": 13.18,
+    "dc2": 14.08,
+    "vcn2": 14.98
+   },
+   "length": 32.74,
+   "comp_x": [
+    1.38,
+    34.12
+   ]
+  },
+  {
+   "row": 1,
+   "orient": "down",
+   "comp_y": [
+    16.66,
+    17.16
+   ],
+   "sd_buses": {
+    "pde": 18.93,
+    "en_3v3": 18.03
+   },
+   "gate_buses": {
+    "en_3v3": 16.08
+   },
+   "length": 50.96,
+   "comp_x": [
+    1.38,
+    52.34
+   ]
+  },
+  {
+   "row": 2,
+   "orient": "up",
+   "comp_y": [
+    20.7,
+    21.2
+   ],
+   "sd_buses": {
+    "vss": 19.83,
+    "pde": 18.93
+   },
+   "gate_buses": {
+    "en_3v3": 21.78
+   },
+   "length": 50.96,
+   "comp_x": [
+    1.38,
+    52.34
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  58.6,
+  23.41
+ ],
+ "width": 58.6,
+ "height": 23.41,
+ "area": 1371.83,
+ "straps": [
+  "en_hv",
+  "vbnc",
+  "dc1",
+  "dc2",
+  "vcn2",
+  "en_3v3"
+ ],
+ "w": 1.0,
+ "l": 0.7,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "tap_strips": [],
+ "merged_channels": {
+  "1": {
+   "tracks": [
+    "en_3v3",
+    "pde",
+    "vss"
+   ],
+   "split": false,
+   "strip": null
+  }
+ }
+}

@@ -1,0 +1,4 @@
+* l2s_tsn: reference netlist written by scripts/l2_slot/relayout_prims.py
+.subckt l2s_tsn vpc_bg vpcl selbg vss
+XTSN vpc_bg selbg vpcl vss nfet_06v0 W=1u L=1u nf=1
+.ends

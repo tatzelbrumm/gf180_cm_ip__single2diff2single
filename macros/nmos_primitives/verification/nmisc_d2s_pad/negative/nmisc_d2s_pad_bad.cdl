@@ -1,0 +1,5 @@
+* reference netlist of nmisc_d2s_pad for KLayout LVS (gf180prim)
+.SUBCKT nmisc_d2s_pad en_3v3 vss
+M0 en_3v3 en_3v3 pde vss nfet_06v0 W=0.375u L=50u
+M1 pde en_3v3 vss vss nfet_06v0 W=0.5u L=50u
+.ENDS nmisc_d2s_pad

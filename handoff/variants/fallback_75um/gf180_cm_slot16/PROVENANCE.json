@@ -1,0 +1,129 @@
+{
+ "files": {
+  "final/gds/slot_16.gds": {
+   "how": "byte copy",
+   "made_from": {
+    "blocks": [],
+    "slot_src": {
+     "blob_at_commit": "a17433f89b6fdc7314229e005e98f4ad4aaf14e6",
+     "commit": "0033b252f692557745f122a4a7292470979a73c6",
+     "path": "final/gds/slot_16.gds",
+     "repo": "https://github.com/tatzelbrumm/gf180_cm_slot16",
+     "sha256": "fd2faa82e1756649dea371d83730ab52364ce8569015558f4a7af319d3bbc334",
+     "uncommitted_changes": false
+    }
+   },
+   "sha256": "fd2faa82e1756649dea371d83730ab52364ce8569015558f4a7af319d3bbc334"
+  },
+  "pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.gds.gz": {
+   "how": "gzip -9, mtime 0, no name",
+   "made_from": {
+    "blob_at_commit": "d6da4f13afdbadcc795dc718675e92675df43926",
+    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "path": "macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_in.gds",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "6fd102e09253ecfca1ca4827adb5150dd46e41b31d61ec774b6020ff49a2cc48",
+    "uncommitted_changes": false
+   },
+   "sha256": "d1c8ef1dcbe9c731ff74c28ce71af1ce801ba929747cb9d1b1bb139742eb5f2c"
+  },
+  "pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.lef": {
+   "how": "byte copy",
+   "made_from": {
+    "blob_at_commit": "caa7f47d83be78df1133c43053de0b99621fd7e8",
+    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "path": "macros/gf180_cm_io/harness/gf180_cm_io/lef/gf180_cm_io__asig_in.lef",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "a2468dda6a5ab6b5e960c38f60eed32114d38de4ea9753b8f4c033ffbe14e316",
+    "uncommitted_changes": false
+   },
+   "sha256": "a2468dda6a5ab6b5e960c38f60eed32114d38de4ea9753b8f4c033ffbe14e316"
+  },
+  "pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.spice": {
+   "how": "header comment lines + .subckt gf180_cm_io__asig_in block",
+   "made_from": {
+    "blob_at_commit": "9092b9382b34a1dcbd0046b43fb2c0b74d00b054",
+    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "path": "macros/gf180_cm_io/harness/gf180_cm_io/spice/gf180_cm_io.spice",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "ad32fc2ad944e3355a38cb657aca8a2dd99579feeb88da3cf258b89284fd6410",
+    "uncommitted_changes": false
+   },
+   "sha256": "a3873ea5dc307cb0e1d2ac9b374398708af55b5133a078afc751181bf7ee324a"
+  },
+  "pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.gds.gz": {
+   "how": "gzip -9, mtime 0, no name",
+   "made_from": {
+    "blob_at_commit": "8af885eb4e34e5b09dfe1d5ab9766f63150ed09e",
+    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "path": "macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_out.gds",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "0e39707574365aaee7f9bf9dddb648edd55b93be315c011ae5878540c380f08f",
+    "uncommitted_changes": false
+   },
+   "sha256": "9914f922228a31303e17e81cea7d17b8a56d945111b5839d48e00780454eb128"
+  },
+  "pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.lef": {
+   "how": "byte copy",
+   "made_from": {
+    "blob_at_commit": "11472e616a6463ffd85794f673df4a418523ea13",
+    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "path": "macros/gf180_cm_io/harness/gf180_cm_io/lef/gf180_cm_io__asig_out.lef",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "4c837d861e359aae742791210d1b42cca1531491dc48ea429338a9bf53cd8c1a",
+    "uncommitted_changes": false
+   },
+   "sha256": "4c837d861e359aae742791210d1b42cca1531491dc48ea429338a9bf53cd8c1a"
+  },
+  "pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.spice": {
+   "how": "header comment lines + .subckt gf180_cm_io__asig_out block",
+   "made_from": {
+    "blob_at_commit": "9092b9382b34a1dcbd0046b43fb2c0b74d00b054",
+    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "path": "macros/gf180_cm_io/harness/gf180_cm_io/spice/gf180_cm_io.spice",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "ad32fc2ad944e3355a38cb657aca8a2dd99579feeb88da3cf258b89284fd6410",
+    "uncommitted_changes": false
+   },
+   "sha256": "edc795c3fda8494ae1f780981412d2ac7202345dece33ef7dc4e205f9d14032e"
+  },
+  "pads/pads.txt": {
+   "how": "port order of the verilog modules, checked against .spice and .lef",
+   "made_from": {
+    "blob_at_commit": "696d0a34103714c2a9b3bc0e75209b37ba847a21",
+    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "path": "macros/gf180_cm_io/harness/gf180_cm_io/verilog/gf180_cm_io.v",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "a2f888fc67491bf6a2f8d25f04da73eeba23fecad98d5033996a4e1d82148f40",
+    "uncommitted_changes": false
+   },
+   "sha256": "4806660d1d8be88c794b6c358ecd35fa970bc312071b9a2d4b8263a4433911d5"
+  }
+ },
+ "inputs": {
+  "blocks": {
+   "blob_at_commit": "624afd6645490f97cf3c08c0d23a847b406e7927",
+   "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+   "file": "handoff/slot_blocks.json",
+   "path": "handoff/slot_blocks.json",
+   "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+   "sha256": "1bb18af0dd8d5eae6d6ba9a75e46872253292e95cc363401eb7b58047d049bd2",
+   "uncommitted_changes": false
+  }
+ },
+ "pad_pin_checks": "ok: core pins of spice = verilog = lef order",
+ "slot_checks": {
+  "lines": [
+   "CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)",
+   "CHECK pins       PASS  63 labels in slot_16, 63 in source, missing [], extra []",
+   "CHECK art        PASS  papst_text at 232,187.7: XOR 0, texts same; aloisius_art at 70,103.2: XOR 0, texts same",
+   "CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0",
+   "CHECK inside     PASS  no blocks",
+   "CHECK papst_m45  PASS  no blocks",
+   "CHECK papst_m3   PASS  no blocks",
+   "CHECK aloisius   PASS  no blocks",
+   "CHECK upper      PASS  no blocks"
+  ],
+  "ok": true
+ }
+}

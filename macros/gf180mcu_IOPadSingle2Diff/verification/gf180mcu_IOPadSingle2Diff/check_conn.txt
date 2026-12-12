@@ -1,3 +1,0 @@
-opens (intended net on several extracted nets):
-shorts (extracted net with several intended names):
-CONN: 0 opens, 0 shorts

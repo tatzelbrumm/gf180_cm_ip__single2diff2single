@@ -1,0 +1,91 @@
+{
+ "nets": {
+  "vss": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vref": {
+   "terminals": 3,
+   "ok": true
+  },
+  "en_b": {
+   "terminals": 1,
+   "ok": true
+  },
+  "ni": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vbnc": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vdd": {
+   "terminals": 1,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "vss",
+  "vref",
+  "en_b",
+  "ni",
+  "vbnc",
+  "vdd"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "vss": 22.05,
+  "vref": 23.45,
+  "en_b": 20.65,
+  "ni": 2.45,
+  "vbnc": 21.35,
+  "vdd": 19.25
+ },
+ "metal_um2": {
+  "en_b": {
+   "M2": 1.5,
+   "M3": 4.2
+  },
+  "ni": {
+   "M2": 7.08,
+   "M3": 0.69
+  },
+  "vbnc": {
+   "M2": 1.25,
+   "M3": 2.31
+  },
+  "vdd": {
+   "M2": 1.87,
+   "M3": 3.32
+  },
+  "vref": {
+   "M2": 4.37,
+   "M3": 4.66
+  },
+  "vss": {
+   "M2": 8.39,
+   "M3": 3.62
+  }
+ },
+ "time_s": 2.4,
+ "instances": {
+  "F": {
+   "cell": "nfold_rb_slot",
+   "x": 2.1,
+   "y": 3.5
+  },
+  "SF": {
+   "cell": "l2s_n_w2l6nf2",
+   "x": 2.1,
+   "y": 11.74
+  },
+  "SPD": {
+   "cell": "l2s_n_w1l1",
+   "x": 19.220000000000002,
+   "y": 11.74
+  }
+ }
+}

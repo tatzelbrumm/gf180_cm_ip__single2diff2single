@@ -1,0 +1,973 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck, task V row 8 (docs/launch/V_gaps_TASK.md): ESD of the delivered pad gf180mcu_IOPadSingle2Diff.
+# REPRESENTATIVE SUBSET, owner 4 Dec ("a few dozen, not 6000+"): 24 cases per pad. HBM +-2 kV pad-DVSS, pad-DVDD,
+# pad-VSS and field-induced CDM +-500 V; typical corner on both views (schematic, C-only extracted 'pexc'), the
+# clamp's worst corner (mos ss, res_ff = shortest RC trigger, 125 C) on the schematic view only.
+# HBM (pad against a ring, +-vstress) and field-induced CDM (+-vcdm), transient, with the pad
+# library's protection devices: the pad's own salicide-blocked output fingers and resistor-and-diode block, and the
+# rail clamp of a gf180mcu_ocd_io power pad (scripts/esd/gf180mcu_ocd_io__dvss_folded.spice) behind the ring.
+# docs/SPEC.md has no ESD limits: every value is reported without a limit; the ratings and the comparison are in
+# docs/migration/g1-pad-devices/ESD_V8.md. Device stresses per device: scripts/esd/esd_probes.py, run by ngspice.
+# What the models cannot show (no snapback, no thermal failure, no oxide breakdown): see ESD_V8.md.
+# Views: condition 'view' selects the DUT netlist cace/netlist_esd/<view>/<name>.spice: 'schematic' is the one CACE
+# netlists from the migration sheets (run with -s schematic); 'pexc' is the l2 sessions' C-only extraction of the
+# delivered pad GDS (scripts/esd/prep_pexc.py; provenance in its header). CACE's own rcx source would re-extract
+# with full R, which joins DVSS and VSS in these pads (l2-output-pad, 4 Dec).
+# Templates: cace/templates_esd (drawn with scripts/esd/make_esd_sheets.py; the sheets are the source).
+#--------------------------------------------------------------
+
+name:           gf180mcu_IOPadSingle2Diff
+description:    "Analog input pad (single-ended to differential) as delivered: ESD (HBM, CDM) of the pad part"
+PDK:            gf180mcuD
+
+cace_format:    5.2
+
+authorship:
+  designer:         Christoph Maier
+  creation_date:    December 4, 2026
+  license:          Apache-2.0
+
+paths:
+  root:             ..
+  schematic:        ../schematic/xschem
+  netlist:          cace/netlist_esd
+  documentation:    cace/_docs_esd
+  runs:             cace/_runs_esd
+  templates:        cace/templates_esd
+
+pins:
+  DVDD:
+    description: 5 V pad ring supply
+    type: power
+    direction: inout
+  DVSS:
+    description: 5 V pad ring ground
+    type: ground
+    direction: inout
+  VDD:
+    description: 3.3 V ring supply (no device in this pad)
+    type: power
+    direction: inout
+  VSS:
+    description: 3.3 V ring ground
+    type: ground
+    direction: inout
+  pad:
+    description: Bond pad (s16_an[0])
+    type: signal
+    direction: inout
+  outn:
+    description: to the slot
+    type: signal
+    direction: input
+  outp:
+    description: to the slot
+    type: signal
+    direction: input
+  vref:
+    description: to the slot
+    type: signal
+    direction: input
+  vbp:
+    description: to the slot
+    type: signal
+    direction: input
+  vcm:
+    description: to the slot
+    type: signal
+    direction: input
+  x:
+    description: to the slot
+    type: signal
+    direction: output
+  y:
+    description: to the slot
+    type: signal
+    direction: output
+
+default_conditions:
+  corner_mos:
+    description: Process corner MOSFET (sm141064.ngspice section)
+    display: Corner MOSFET
+    typical: typical
+  corner_res:
+    description: Process corner resistors (sm141064.ngspice section)
+    display: Corner resistor
+    typical: res_typical
+  temp:
+    description: Ambient temperature (the chip is unpowered)
+    display: Temperature
+    unit: °C
+    typical: 27
+  vstress:
+    description: HBM pre-charge voltage of C_hbm (library target 2000 V, OCD docs/specs/16_ESD_Protection.csv)
+    display: V_HBM
+    unit: V
+    typical: 2000
+  vcdm:
+    description: CDM charge voltage of the chip against the field plate (library target 500 V)
+    display: V_CDM
+    unit: V
+    typical: 500
+  c_hbm:
+    description: HBM capacitor (JS-001 network)
+    display: C_hbm
+    unit: F
+    typical: 100e-12
+  r_hbm:
+    description: HBM series resistor
+    display: R_hbm
+    unit: Ohm
+    typical: 1500
+  l_hbm:
+    description: HBM series inductance (rise about 5 ns)
+    display: L_hbm
+    unit: H
+    typical: 7.5e-6
+  r_cdm:
+    description: CDM discharge resistance (assumption; with l_cdm 6 nH and 6.8 pF at 500 V into a short, peak 6.15 A, 10-90 % rise 0.115 ns, about 1 ns long)
+    display: R_cdm
+    unit: Ohm
+    typical: 60
+  l_cdm:
+    description: CDM discharge inductance (assumption)
+    display: L_cdm
+    unit: H
+    typical: 6e-9
+  c_b_dvss:
+    description: Body capacitance DVSS ring to the field plate (assumption; the four c_b_* add up to 6.8 pF)
+    display: Cb DVSS
+    unit: F
+    typical: 4e-12
+  c_b_dvdd:
+    description: Body capacitance DVDD ring to the field plate (assumption)
+    display: Cb DVDD
+    unit: F
+    typical: 2e-12
+  c_b_vss:
+    description: Body capacitance VSS ring to the field plate (assumption)
+    display: Cb VSS
+    unit: F
+    typical: 0.5e-12
+  c_b_vdd:
+    description: Body capacitance VDD ring to the field plate (assumption)
+    display: Cb VDD
+    unit: F
+    typical: 0.3e-12
+  c_ring:
+    description: DVDD-DVSS decoupling of the pad ring at the clamp (lower bound, assumption) - the MOS capacitors of two stock gf180mcu_ocd_io__asig_5p0 cells, 17.6 pF each (PDK netlist XC1 36 x 15 x 15 um); the frame has more
+    display: C ring
+    unit: F
+    typical: 35e-12
+  r_ring_dvdd:
+    description: DVDD ring from the pad to the nearest power-pad clamp, 510 um (estimate from the Metal3/4/5 bands, 90/90/40 mOhm/sq)
+    display: R ring DVDD
+    unit: Ohm
+    typical: 0.18
+  r_ring_dvss:
+    description: DVSS ring from the pad to the nearest power-pad clamp, 510 um (estimate, as r_ring_dvdd)
+    display: R ring DVSS
+    unit: Ohm
+    typical: 0.26
+  r_gnd_dvss:
+    description: Tester ground connection at the DVSS ring node (1 mOhm = grounded, 1 GOhm = open)
+    display: Rgnd DVSS
+    unit: Ohm
+    typical: 1e-3
+  r_gnd_dvdd:
+    description: Tester ground connection at the DVDD ring node (1 mOhm = grounded, 1 GOhm = open)
+    display: Rgnd DVDD
+    unit: Ohm
+    typical: 1e9
+  c_core:
+    description: Load of each slot-side pin to DVSS (the slot is not simulated; assumption)
+    display: C core pin
+    unit: F
+    typical: 1e-12
+  r_core:
+    description: Resistance of each slot-side pin to DVSS (assumption)
+    display: R core pin
+    unit: Ohm
+    typical: 1e7
+  r_sub:
+    description: VSS to DVSS through the shared substrate (output pad bench only; the input pad sheet has its own 1 Ohm Rsub)
+    display: R sub
+    unit: Ohm
+    typical: 1
+  view:
+    description: DUT netlist, cace/netlist_esd/<view>/<name>.spice (schematic or pexc)
+    display: View
+    typical: schematic
+  r_gnd_vss:
+    description: Tester ground connection at the VSS ring node (1 mOhm = grounded, 1 GOhm = open)
+    display: Rgnd VSS
+    unit: Ohm
+    typical: 1e9
+
+parameters:
+  hbm_dvss:
+    description: 'HBM, pad against DVSS (tester ground on the DVSS ring node, DVDD and VSS open); typical corner, schematic and C-only extracted views'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-7; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-7}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_hbm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vstress:
+        enumerate: [2000, -2000]
+      r_gnd_dvss:
+        typical: 1e-3
+      r_gnd_dvdd:
+        typical: 1e9
+      r_gnd_vss:
+        typical: 1e9
+      view:
+        enumerate: [schematic, pexc]
+      corner_mos:
+        typical: typical
+      corner_res:
+        typical: res_typical
+      temp:
+        typical: 27
+
+  hbm_dvss_wc:
+    description: 'HBM, pad against DVSS (tester ground on the DVSS ring node, DVDD and VSS open); worst corner for the rail clamp (mos ss, res_ff, 125 C), schematic view'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-7; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-7}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_hbm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vstress:
+        enumerate: [2000, -2000]
+      r_gnd_dvss:
+        typical: 1e-3
+      r_gnd_dvdd:
+        typical: 1e9
+      r_gnd_vss:
+        typical: 1e9
+      view:
+        typical: schematic
+      corner_mos:
+        typical: ss
+      corner_res:
+        typical: res_ff
+      temp:
+        typical: 125
+
+  hbm_dvdd:
+    description: 'HBM, pad against DVDD (tester ground on the DVDD ring node, DVSS and VSS open); typical corner, schematic and C-only extracted views'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-7; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-7}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_hbm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vstress:
+        enumerate: [2000, -2000]
+      r_gnd_dvss:
+        typical: 1e9
+      r_gnd_dvdd:
+        typical: 1e-3
+      r_gnd_vss:
+        typical: 1e9
+      view:
+        enumerate: [schematic, pexc]
+      corner_mos:
+        typical: typical
+      corner_res:
+        typical: res_typical
+      temp:
+        typical: 27
+
+  hbm_dvdd_wc:
+    description: 'HBM, pad against DVDD (tester ground on the DVDD ring node, DVSS and VSS open); worst corner for the rail clamp (mos ss, res_ff, 125 C), schematic view'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-7; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-7}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_hbm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vstress:
+        enumerate: [2000, -2000]
+      r_gnd_dvss:
+        typical: 1e9
+      r_gnd_dvdd:
+        typical: 1e-3
+      r_gnd_vss:
+        typical: 1e9
+      view:
+        typical: schematic
+      corner_mos:
+        typical: ss
+      corner_res:
+        typical: res_ff
+      temp:
+        typical: 125
+
+  hbm_vss:
+    description: 'HBM, pad against VSS (tester ground on the VSS ring node, DVSS and DVDD open); typical corner, schematic and C-only extracted views'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-7; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-7}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_hbm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vstress:
+        enumerate: [2000, -2000]
+      r_gnd_dvss:
+        typical: 1e9
+      r_gnd_dvdd:
+        typical: 1e9
+      r_gnd_vss:
+        typical: 1e-3
+      view:
+        enumerate: [schematic, pexc]
+      corner_mos:
+        typical: typical
+      corner_res:
+        typical: res_typical
+      temp:
+        typical: 27
+
+  hbm_vss_wc:
+    description: 'HBM, pad against VSS (tester ground on the VSS ring node, DVSS and DVDD open); worst corner for the rail clamp (mos ss, res_ff, 125 C), schematic view'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-7; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-7}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_hbm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vstress:
+        enumerate: [2000, -2000]
+      r_gnd_dvss:
+        typical: 1e9
+      r_gnd_dvdd:
+        typical: 1e9
+      r_gnd_vss:
+        typical: 1e-3
+      view:
+        typical: schematic
+      corner_mos:
+        typical: ss
+      corner_res:
+        typical: res_ff
+      temp:
+        typical: 125
+
+  cdm:
+    description: 'Field-induced CDM, chip charged to +-vcdm, discharged through the pad; typical corner, schematic and C-only extracted views'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-9; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-9}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_cdm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vcdm:
+        enumerate: [500, -500]
+      view:
+        enumerate: [schematic, pexc]
+      corner_mos:
+        typical: typical
+      corner_res:
+        typical: res_typical
+      temp:
+        typical: 27
+
+  cdm_wc:
+    description: 'Field-induced CDM, chip charged to +-vcdm, discharged through the pad; worst corner for the rail clamp (mos ss, res_ff, 125 C), schematic view'
+    spec:
+      tend:
+        display: Simulated time reached
+        description: 'Completion check of the transient (not a design limit): the simulation must reach 2.99e-9; a lower value means ngspice stopped early (timestep too small) and the case is not valid'
+        unit: s
+        minimum: {value: 2.99e-9}
+        typical: {value: any}
+        maximum: {value: any}
+      vpk:
+        display: Peak pad voltage
+        description: 'Peak |V(pad) - V(DVSS)| at the pad pin'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      ipk:
+        display: Peak stress current
+        description: 'Peak |I| of the HBM (L_hbm) or CDM (L_cdm) branch'
+        unit: 'A'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vrail:
+        display: Peak rail voltage
+        description: 'Peak |V(DVDD) - V(DVSS)| at the pad'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_core:
+        display: Peak oxide voltage, circuit MOSFETs
+        description: 'Max over the non-_dss MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|) at the inner device; rating 6 V DC (DRM 14.1.4.2)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_esd:
+        display: Peak oxide voltage, _dss MOSFETs
+        description: 'Max over the salicide-blocked (_dss) MOSFETs of the peak max(|Vgs|, |Vgd|, |Vgb|), inner drain / source nodes'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vox_cap:
+        display: Peak MOS capacitor voltage
+        description: 'Max over cap_nmos_* of the peak |V1 - V2| (0 when the pad has none)'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      vds_esd:
+        display: Peak |Vds| of the _dss MOSFETs
+        description: 'Compare with the ggNMOS / ggPMOS trigger voltages Vt1 ~10.7 / ~9.7 V (DRM 14.5.5, 14.5.6); the models have no snapback'
+        unit: 'V'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_esd:
+        display: Peak current per um, _dss MOSFETs
+        description: 'Peak drain-terminal current (SAB resistor + its drain junction + channel) over w*nf*m; It2 ~7 / ~5.3 mA/um (DRM 14.5.5, 14.5.6)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      jd_dio:
+        display: Peak current per um, diodes
+        description: 'Peak diode current over the finger length; It2 ~30 / ~31 mA/um (DRM 14.5.7, 14.5.8)'
+        unit: 'mA/um'
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: gf180mcu_IOPadSingle2Diff_tb_esd_cdm.sch
+        format: ascii
+        suffix: .data
+        variables: [tend, vpk, ipk, vrail, vox_core, vox_esd, vox_cap, vds_esd, jd_esd, jd_dio]
+    conditions:
+      vcdm:
+        enumerate: [500, -500]
+      view:
+        typical: schematic
+      corner_mos:
+        typical: ss
+      corner_res:
+        typical: res_ff
+      temp:
+        typical: 125
+

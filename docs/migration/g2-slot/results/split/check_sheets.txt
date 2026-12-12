@@ -1,0 +1,14 @@
+oa_core_pd      22 devices  MISMATCHES 0  macros/oa_core_pd/schematic/xschem/oa_core_pd.sch
+bg_core_pd      94 devices  MISMATCHES 0  macros/bg_core_pd/schematic/xschem/bg_core_pd.sch
+bias_dist_pd    24 devices  MISMATCHES 0  macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch
+bias_tree_rb    11 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/bias_tree_rb.sch
+vcm_rb          40 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/vcm_rb.sch
+vref_s2d_rb      3 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/vref_s2d_rb.sch
+bypass_rb        2 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/bypass_rb.sch
+pad_ref_rb       4 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/pad_ref_rb.sch
+s16_ls5          3 devices  MISMATCHES 0  macros/s16_ctrl/schematic/xschem/s16_ls5.sch
+s16_mode        22 devices  MISMATCHES 0  macros/s16_ctrl/schematic/xschem/s16_mode.sch
+s16_ctrl        23 devices  MISMATCHES 0  macros/s16_ctrl/schematic/xschem/s16_ctrl.sch
+slot_16         33 devices  MISMATCHES 0  macros/slot_16/schematic/xschem/slot_16.sch
+gf180_cm_ip__single2diff2single   3 devices  MISMATCHES 0  schematic/xschem/gf180_cm_ip__single2diff2single.sch
+TOTAL MISMATCHES 0

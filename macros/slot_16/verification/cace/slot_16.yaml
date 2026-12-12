@@ -1,0 +1,1799 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck slot_16 (task V row 6, g2-slot): the slot's references vcm / vref with the MOS and the resistor corner
+# varied independently, and the whole-slot supply currents per mode, at a REPRESENTATIVE SUBSET of 39 cases
+# (owner, 4 Dec: "choose representative subsets (a few dozen, not 6000+)"); the subset and the reason for each
+# case: README.md next to this file. Written by scripts/g2slot/cace_slot16.py with its template; edit the generator.
+# Analysis: DC operating point (the transient stalls, see the template's notes). Limits: docs/SPEC.md only, per
+# case; outputs without a SPEC limit are reported ('any'). Views: -s schematic, -s rcx (netlist/rcx/slot_16.spice =
+# the extracted delivered slot_16 of claude/l2-slot). MOS-cap, BJT and diode corners are typical in every case.
+#--------------------------------------------------------------
+
+name: slot_16
+description: Slot 16 as delivered - references (vcm, vref) and supply currents per mode, representative subset
+PDK: gf180mcuD
+cace_format: 5.2
+
+authorship:
+  designer: Christoph Maier
+  creation_date: December 4, 2026
+  license: Apache-2.0
+
+paths:
+  root: ../..
+  schematic: schematic/xschem
+  netlist: verification/cace/netlist
+  templates: verification/cace/templates
+  documentation: verification/cace/_docs
+  runs: verification/cace/runs
+  layout: ../../handoff/gf180_cm_slot16/final/gds
+
+pins:
+  vdd_3v3:
+    description: Slot 3.3 V supply
+    type: power
+    direction: inout
+  vss_3v3:
+    description: Slot 3.3 V ground
+    type: ground
+    direction: inout
+  vdd_5v0:
+    description: Slot 5 V supply (the ring behind its switch)
+    type: power
+    direction: inout
+  vss_5v0:
+    description: Slot 5 V ground
+    type: ground
+    direction: inout
+  enable:
+    description: Harness enable, 3.3 V
+    type: digital
+    direction: input
+
+default_conditions:
+  vdd3:
+    description: Slot vdd_3v3 (and the pads' VDD)
+    display: vdd_3v3
+    unit: V
+    typical: 3.3
+  vdd5:
+    description: Slot vdd_5v0 (and the ring)
+    display: vdd_5v0
+    unit: V
+    typical: 5.0
+  mode:
+    description: 0 default (OA reference) 1 bandgap 2 swap 3 mon 4 feed 5 ext 6 disabled
+    display: Mode
+    typical: 0
+  corner_mos:
+    description: MOS corner (sm141064.ngspice)
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner (sm141064.ngspice res_*), independent of the MOS corner
+    display: Corner R
+    typical: typical
+  temp:
+    description: Temperature
+    display: Temperature
+    unit: °C
+    typical: 27
+
+parameters:
+  A_typical_typical_27C_3v3_5v0_mode01:
+    description: "[A] nominal: MOS typical, R typical, 27 C, vdd_3v3 3.3 V, vdd_5v0 5.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 27 C"
+        unit: V
+        minimum: {value: 0.13}
+        typical: {value: any}
+        maximum: {value: 1.2}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.0
+      corner_mos:
+        typical: typical
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+  A_typical_typical_27C_3v3_5v0_mode2345:
+    description: "[A] nominal, the other modes: MOS typical, R typical, 27 C, vdd_3v3 3.3 V, vdd_5v0 5.0 V, modes swap, mon, feed, ext"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [2, 3, 4, 5]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.0
+      corner_mos:
+        typical: typical
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+  A_typical_typical_27C_3v3_5v0_mode6:
+    description: "[A] nominal, disabled: MOS typical, R typical, 27 C, vdd_3v3 3.3 V, vdd_5v0 5.0 V, modes disabled"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; limit: SPEC en_ctrl static current, slot disabled, vdd_3v3 <= vdd_5v0: 240 nA (owner 4 Dec)"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 240}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [6]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.0
+      corner_mos:
+        typical: typical
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+  A_typical_typical_27C_3v3_3v3_mode01:
+    description: "[A] nominal at the 3.3 V ring: MOS typical, R typical, 27 C, vdd_3v3 3.3 V, vdd_5v0 3.3 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.3 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 27 C"
+        unit: V
+        minimum: {value: 0.13}
+        typical: {value: any}
+        maximum: {value: 1.2}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 3.3
+      corner_mos:
+        typical: typical
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+  B_ss_ff_m40C_3v3_3v0_mode01:
+    description: "[B] mixed MOS x R (the resistor-tied corners never ran these): MOS ss, R ff, -40 C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at -40 C"
+        unit: V
+        minimum: {value: 0.1}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ff
+      temp:
+        typical: -40
+  B_ss_ff_27C_3v3_3v0_mode01:
+    description: "[B] mixed MOS x R (the resistor-tied corners never ran these): MOS ss, R ff, 27 C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 27 C"
+        unit: V
+        minimum: {value: 0.13}
+        typical: {value: any}
+        maximum: {value: 1.2}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ff
+      temp:
+        typical: 27
+  B_ss_ff_125C_3v3_3v0_mode01:
+    description: "[B] mixed MOS x R (the resistor-tied corners never ran these): MOS ss, R ff, 125 C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 125 C"
+        unit: V
+        minimum: {value: 0.37}
+        typical: {value: any}
+        maximum: {value: 1.28}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ff
+      temp:
+        typical: 125
+  B_ff_ss_m40C_3v3_3v0_mode01:
+    description: "[B] mixed MOS x R (the resistor-tied corners never ran these): MOS ff, R ss, -40 C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at -40 C"
+        unit: V
+        minimum: {value: 0.1}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ss
+      temp:
+        typical: -40
+  B_ff_ss_27C_3v3_3v0_mode01:
+    description: "[B] mixed MOS x R (the resistor-tied corners never ran these): MOS ff, R ss, 27 C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 27 C"
+        unit: V
+        minimum: {value: 0.13}
+        typical: {value: any}
+        maximum: {value: 1.2}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ss
+      temp:
+        typical: 27
+  B_ff_ss_125C_3v3_3v0_mode01:
+    description: "[B] mixed MOS x R (the resistor-tied corners never ran these): MOS ff, R ss, 125 C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 125 C"
+        unit: V
+        minimum: {value: 0.37}
+        typical: {value: any}
+        maximum: {value: 1.28}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ss
+      temp:
+        typical: 125
+  B_ss_ff_m40C_3v3_5v5_mode01:
+    description: "[B] mixed MOS x R at the highest supply: MOS ss, R ff, -40 C, vdd_3v3 3.3 V, vdd_5v0 5.5 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.5 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at -40 C"
+        unit: V
+        minimum: {value: 0.1}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.5
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ff
+      temp:
+        typical: -40
+  B_ss_ff_125C_3v3_5v5_mode01:
+    description: "[B] mixed MOS x R at the highest supply: MOS ss, R ff, 125 C, vdd_3v3 3.3 V, vdd_5v0 5.5 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.5 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 125 C"
+        unit: V
+        minimum: {value: 0.37}
+        typical: {value: any}
+        maximum: {value: 1.28}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.5
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ff
+      temp:
+        typical: 125
+  B_ff_ss_m40C_3v3_5v5_mode01:
+    description: "[B] mixed MOS x R at the highest supply: MOS ff, R ss, -40 C, vdd_3v3 3.3 V, vdd_5v0 5.5 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.5 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at -40 C"
+        unit: V
+        minimum: {value: 0.1}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.5
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ss
+      temp:
+        typical: -40
+  B_ff_ss_125C_3v3_5v5_mode01:
+    description: "[B] mixed MOS x R at the highest supply: MOS ff, R ss, 125 C, vdd_3v3 3.3 V, vdd_5v0 5.5 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.5 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 125 C"
+        unit: V
+        minimum: {value: 0.37}
+        typical: {value: any}
+        maximum: {value: 1.28}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.5
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ss
+      temp:
+        typical: 125
+  C_ss_ss_125C_3v0_3v0_mode01:
+    description: "[C] slow extreme, lowest supplies (currents, vref): MOS ss, R ss, 125 C, vdd_3v3 3.0 V, vdd_5v0 3.0 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 3.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 125 C"
+        unit: V
+        minimum: {value: 0.37}
+        typical: {value: any}
+        maximum: {value: 1.28}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.0
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ss
+      temp:
+        typical: 125
+  C_ff_ff_m40C_3v6_5v5_mode01:
+    description: "[C] fast extreme, highest supplies, cold (currents): MOS ff, R ff, -40 C, vdd_3v3 3.6 V, vdd_5v0 5.5 V, modes OA, bandgap"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.5 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at -40 C"
+        unit: V
+        minimum: {value: 0.1}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0, 1]
+      vdd3:
+        typical: 3.6
+      vdd5:
+        typical: 5.5
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ff
+      temp:
+        typical: -40
+  C_ff_ff_125C_3v6_5v5_mode0:
+    description: "[C] fast extreme, highest supplies, hot (currents): MOS ff, R ff, 125 C, vdd_3v3 3.6 V, vdd_5v0 5.5 V, modes OA"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.5 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 125 C"
+        unit: V
+        minimum: {value: 0.37}
+        typical: {value: any}
+        maximum: {value: 1.28}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0]
+      vdd3:
+        typical: 3.6
+      vdd5:
+        typical: 5.5
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ff
+      temp:
+        typical: 125
+  D_sf_typical_27C_3v3_5v0_mode0:
+    description: "[D] skewed MOS corner sf once: MOS sf, R typical, 27 C, vdd_3v3 3.3 V, vdd_5v0 5.0 V, modes OA"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 27 C"
+        unit: V
+        minimum: {value: 0.13}
+        typical: {value: any}
+        maximum: {value: 1.2}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.0
+      corner_mos:
+        typical: sf
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+  D_fs_typical_27C_3v3_5v0_mode0:
+    description: "[D] skewed MOS corner fs once: MOS fs, R typical, 27 C, vdd_3v3 3.3 V, vdd_5v0 5.0 V, modes OA"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; limit: SPEC pad_ref_rb vcm band at vdd_5v0 5.0 V"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; limit: SPEC pad_ref_rb vref band at 27 C"
+        unit: V
+        minimum: {value: 0.13}
+        typical: {value: any}
+        maximum: {value: 1.2}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; no SPEC limit"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [0]
+      vdd3:
+        typical: 3.3
+      vdd5:
+        typical: 5.0
+      corner_mos:
+        typical: fs
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+  E_ff_ff_125C_3v6_3v0_mode6:
+    description: "[E] en_ctrl static current, vdd_3v3 > vdd_5v0 (limit 2 uA): MOS ff, R ff, 125 C, vdd_3v3 3.6 V, vdd_5v0 3.0 V, modes disabled"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; limit: SPEC en_ctrl static current, slot disabled, vdd_3v3 > vdd_5v0: 2000 nA (owner 4 Dec)"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 2000}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [6]
+      vdd3:
+        typical: 3.6
+      vdd5:
+        typical: 3.0
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ff
+      temp:
+        typical: 125
+  E_ff_ff_125C_3v6_5v5_mode6:
+    description: "[E] en_ctrl static current, vdd_3v3 <= vdd_5v0 (limit 240 nA): MOS ff, R ff, 125 C, vdd_3v3 3.6 V, vdd_5v0 5.5 V, modes disabled"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; limit: SPEC en_ctrl static current, slot disabled, vdd_3v3 <= vdd_5v0: 240 nA (owner 4 Dec)"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 240}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [6]
+      vdd3:
+        typical: 3.6
+      vdd5:
+        typical: 5.5
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ff
+      temp:
+        typical: 125
+  E_ff_ff_125C_3v6_3v3_mode6:
+    description: "[E] en_ctrl static current, vdd_3v3 > vdd_5v0 at the 3.3 V ring (limit 2 uA): MOS ff, R ff, 125 C, vdd_3v3 3.6 V, vdd_5v0 3.3 V, modes disabled"
+    spec:
+      Vcm:
+        display: "Vcm"
+        description: "s16_an_0_vcm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "Vref"
+        description: "s16_an_0_vref; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ven_hvd:
+        display: "Output pad enable"
+        description: "s16_an_1_en_hvd; high = the output stage is on; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd5:
+        display: "Slot vdd_5v0 current"
+        description: "whole slot, from vdd_5v0; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivdd3:
+        display: "Slot vdd_3v3 current"
+        description: "whole slot, from vdd_3v3; limit: SPEC en_ctrl static current, slot disabled, vdd_3v3 > vdd_5v0: 2000 nA (owner 4 Dec)"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 2000}
+      Iring:
+        display: "Pad ring current"
+        description: "both pad parts' DVDD (the pads' current, not the slot's; includes 1 kOhm load); no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ivddd:
+        display: "Pad VDD current"
+        description: "the pads' 3.3 V VDD; no SPEC limit"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpadout:
+        display: "Output pad voltage"
+        description: "pad_out into 1 kOhm; no SPEC limit"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: slot_16_tb_modes.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ven_hvd, Ivdd5, Ivdd3, Iring, Ivddd, Vpadout]
+    conditions:
+      mode:
+        enumerate: [6]
+      vdd3:
+        typical: 3.6
+      vdd5:
+        typical: 3.3
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ff
+      temp:
+        typical: 125

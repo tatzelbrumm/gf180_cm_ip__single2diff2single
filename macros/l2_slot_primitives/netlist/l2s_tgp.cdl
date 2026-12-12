@@ -1,0 +1,4 @@
+* l2s_tgp: reference netlist written by scripts/l2_slot/relayout_prims.py
+.subckt l2s_tgp en_b ni iref vdd
+MTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1
+.ends

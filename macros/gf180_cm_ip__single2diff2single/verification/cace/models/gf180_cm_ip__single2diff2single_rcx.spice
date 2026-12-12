@@ -1,0 +1,16 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* Round-trip deck, rcx view (task V row 7; g1-test-decks): the top cell gf180_cm_ip__single2diff2single with the delivered
+* extractions in place of the schematic cells (coordinator's choice, 4 Dec): the slot_16 rcx of l2-slot (holds s2d_slot,
+* d2s_slot and the real top-level wiring) and the two pad-part extractions; s2d_slot / d2s_slot are not added a second time
+* and no estimated wiring is used. Top-level instances as in schematic/xschem/gf180_cm_ip__single2diff2single.sch.
+* Output pad: full-RC pex; its DVSS and VSS are one net (Magic ignores ISOSUB): harmless here, the bench ties both to 0 V.
+*@include macros/slot_16/netlist/rcx/slot_16.spice
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/delivered/rcx_pad/gf180mcu_IOPadSingle2Diff_rcx.spice
+*@include macros/gf180mcu_IOPadDiff2Single/netlist/rcx/gf180mcu_IOPadDiff2Single.pex.spice
+.subckt gf180_cm_ip__single2diff2single vdd5v0 vss5v0 vddd vss3v3 vdd_3v3 vss_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2  dig_in3 dig_in4 dig_in5 dig_in6 analog_bus0 analog_bus1 analog_bus2 analog_bus3 s16_an_0 s16_an_1 dig_out0 dig_out1 dig_out2 dig_out3  dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10 dig_out11
+XS vdd_3v3 vss_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6 analog_bus0 analog_bus1  analog_bus2 analog_bus3 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_1_en_hvd  s16_an_1_vfb s16_an_1_vabp s16_an_1_a s16_an_1_vcn2 s16_an_1_b s16_an_1_vabn dig_out0 dig_out1 dig_out2 dig_out3 dig_out4 dig_out5 dig_out6  dig_out7 dig_out8 dig_out9 dig_out10 dig_out11 slot_16
+XP0 vdd5v0 vss5v0 vddd vss3v3 s16_an_0 s16_an_0_outn s16_an_0_outp s16_an_0_vref s16_an_0_vbp s16_an_0_vcm s16_an_0_x s16_an_0_y  gf180mcu_IOPadSingle2Diff
+* output pad pex pin order: pad en_hvd vfb vabp a vcn2 b vabn DVDD DVSS VDD VSS
+XP1 s16_an_1 s16_an_1_en_hvd s16_an_1_vfb s16_an_1_vabp s16_an_1_a s16_an_1_vcn2 s16_an_1_b s16_an_1_vabn vdd5v0 vss5v0 vddd vss3v3 gf180mcu_IOPadDiff2Single
+.ends

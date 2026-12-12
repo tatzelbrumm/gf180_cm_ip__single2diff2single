@@ -1,0 +1,23 @@
+* d2s_units4: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_units4 u2_gp u2_y u2_sa u2_gn u2_x u2_sb u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa u3_gn u3_x u3_sb u3_gp u3_y u3_sa vdd vbp
+MMa_u2 u2_y u2_gp u2_sa u2_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u2 u2_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u2 u2_x u2_gn u2_sb u2_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u2 u2_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMa_u0 u0_y u0_gp u0_sa u0_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u0 u0_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u0 u0_x u0_gn u0_sb u0_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u0 u0_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u1 u1_x u1_gn u1_sb u1_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u1 u1_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMa_u1 u1_y u1_gp u1_sa u1_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u1 u1_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u3 u3_x u3_gn u3_sb u3_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u3 u3_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMa_u3 u3_y u3_gp u3_sa u3_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u3 u3_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD3 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

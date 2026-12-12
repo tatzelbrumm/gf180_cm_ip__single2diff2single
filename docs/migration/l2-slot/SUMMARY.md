@@ -121,6 +121,7 @@ ground through the shield stacks. Not done: merging rings / dummies between neig
 the box needs (38 % is free), so it was left for after the supply and control wiring.
 | 16 | The LVS references are the design: `slot_16.cdl` and `s16_ctrl.cdl` (written by `slot16_top.py` / `s16_ctrl.py`) against migration's `macros/slot_16/netlist/source/slot_16.spice` with g2-slot's block netlists (`oa_core_pd`, `bg_core_pd`, `bias_dist_pd`, `pad_ref_rb`, `s16_ctrl`) and the glue cells' CDL, both flattened to devices with the same listed reductions (0 V joins as shorts, substrate join vss_3v3 = vss_5v0, dummies D = S, off devices G = B = one diffusion, series resistor segments, parallel fingers), netgen; plus the pins joined to one net: source's 0 V joins = the reference's `JOINED` table = the layout's merged pins | `lvs_equiv_all.sh` (`lvs_equiv_slot.py`) | `macros/slot_16/verification/lvs_equiv/RESULTS.txt`, `slot/report.txt`, `ctrl/report.txt`, `negative/` | PASS: slot and ctrl "EQUIV: MATCH" (netgen "Circuits match uniquely", 360 / 266 devices after reduction, joined pins SAME); five negative tests MISMATCH as they must (the old JOINED table; the earlier layout b6599cd with its reference; one XDO dropped; XPDV W 1 -> 2 um (property); one control device dropped). Evidence chain: layout = `slot_16.cdl` (row 15, KLayout LVS) and `slot_16.cdl` = g2-slot's netlist (this row). `s16_core` / `s16_bg` are cut differently from g2-slot's blocks (one OA / BG / replica split per the art box): their union is inside the slot case; the one reduction that is not a plain dummy is the drawn off device DOAP0 (BACKANNOTATION 1) [V] |
 | 17 | Pad pins of `slot_16` against the harness wrapper (h-harness `c35f07d`, `handoff/gf180_cm_slot16/final/gds/slot_16.gds`): label name / layer / position equal, each slot pin rectangle inside the wrapper's (input pad rule y = 332.355 - x since 2026-12-02 10:50) | `check_pad_pins.py` | `macros/slot_16/verification/pad_pins/check_pad_pins.txt` | PASS: 13 of 13 pins (7 `s16_an_0`, 6 `s16_an_1`); rebuilt slot: DRC 0, box PASS, LVS comparison Match, `lvs_equiv_all` unchanged [V] |
+| 19 | Primitive re-layout to the owner's remarks: `l2s_su_oa`, `nsw_rb_slot`, `l2s_tgp`, `l2s_tsn`, `bg_nsmall_slot` drawn again (-42 .. -70 % area); `oa_nsmall_slot` / `pmos_slot_switches` broken up into five generic simple transistors (+ group previews); `capb_cb` aspect variants (proposal, sheet unchanged). Blocks not rebuilt yet | `relayout_prims.py`, `passives.moscap`, `passives.checks` | `macros/l2_slot_primitives/`, [PRIMITIVE_RELAYOUT.md](PRIMITIVE_RELAYOUT.md) | KLayout DRC 0, KLayout LVS match, negative test fails, Magic DRC 0, netgen match, per cell |
 
 ## 3. Layout facts
 
@@ -215,6 +216,9 @@ python3 scripts/l2_slot/tb_mc.py macros/s16_core/netlist/source/s16_core.spice \
   macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/mc_reference.json reference 200
 python3 scripts/l2_slot/idd_split.py corners macros/slot_16/verification/sim/idd_split_corners.json \
   macros/slot_16/verification/sim/corners_extracted.json
+# Retired 3 Dec (coordinator): the flat control row scripts/l2_slot/s16_ctrl.py and its build
+# macros/s16_ctrl/layout/klayout/s16_ctrl.gds / s16_ctrl_route.json were removed (git history keeps them); the next three
+# lines and slot16_top.py no longer run. The phase 3 s16_ctrl and slot_16: BLOCKS.md, SLOT_16.md.
 python3 scripts/l2_slot/s16_ctrl.py                    # control row (git show of migration 2475ada6; glue cells: prims.py fetch)
 bash scripts/l2_slot/drc.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/verification/drc
 bash scripts/l2_slot/lvs.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/netlist/lvs/s16_ctrl.cdl macros/s16_ctrl/verification/lvs
@@ -227,3 +231,13 @@ bash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration'
 git show c35f07d:handoff/gf180_cm_slot16/final/gds/slot_16.gds > /tmp/hh_slot_16.gds   # (git fetch origin claude/h-harness)
 python3 scripts/l2_slot/check_pad_pins.py macros/slot_16/layout/klayout/slot_16.gds /tmp/hh_slot_16.gds
 ```
+
+## 7. Task V: verification gaps of slot 16 as delivered (4 Dec)
+
+Brief: `docs/launch/V_gaps_TASK.md` on `migration` @ bbf79174. Layout = the delivered `slot_16.gds`
+(`tatzelbrumm/gf180_cm_slot16` `main` @ `914eea3`, md5 `05e0f3ab…`, the same bytes as `handoff/gf180_cm_slot16/final/gds/`).
+
+| row | gap | view | result | where |
+| --- | --- | --- | --- | --- |
+| 5 | extracted netlist of the delivered slot_16, for rows 6-8 | rcx, pex | done: rcx full RC (1227 devices, 4809 R, 4491 C), pex C with coupling (1227 devices, 2395 C); wrapper with the sheet's pins; ngspice operating point converges in both (I(vdd_5v0) 29.05 / 29.06 uA disabled) | `macros/slot_16/netlist/rcx/` (README), `netlist/pex/`; `scripts/l2_slot/rcx_slot16.py` |
+| 4 | LU.7: 2.9 % in n-wells 50 and 58 against "LU ok" | layout | DM 14.3.1 LU.7* is a guideline ("This is a guideline only"), not a rule, so not a rule violation. Per well, n-wells 50 / 58 (inside d2s_slot) show 2.94 % (5 contacts short of 3 %); d2s_slot 5.2 %, slot 7.1 %. It falls short of the project's own practice (second contact rows where LU.7 < 3 %, owner 3 Dec). Earlier "LU ok" summaries were wrong for LU.7. Fix only as a proposal | `macros/slot_16/verification/lu7/` (README, per-well table) |

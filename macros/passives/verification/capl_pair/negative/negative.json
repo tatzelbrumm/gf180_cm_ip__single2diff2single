@@ -1,0 +1,12 @@
+{
+ "cell": "capl_pair",
+ "removed": {
+  "change": "gate L shortened by 2 um",
+  "gate_box_um": "(1.62,1.74;11.62,12.66)"
+ },
+ "netgen": "Top level cell failed pin matching.",
+ "netgen_pass": false,
+ "klayout_lvs": "ERROR : Netlists don't match",
+ "klayout_lvs_pass": false,
+ "negative_test_passed": true
+}

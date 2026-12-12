@@ -1,0 +1,6 @@
+* d2s_nsw_pad: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_nsw_pad b vabn en_bdp en_hvd vss
+X0 b en_bdp vss vss nfet_06v0 L=0.7u W=2u nf=1
+X1 en_bdp en_hvd vss vss nfet_06v0 L=0.7u W=1u nf=1
+X2 vabn en_bdp vss vss nfet_06v0 L=0.7u W=1u nf=1
+.ends d2s_nsw_pad

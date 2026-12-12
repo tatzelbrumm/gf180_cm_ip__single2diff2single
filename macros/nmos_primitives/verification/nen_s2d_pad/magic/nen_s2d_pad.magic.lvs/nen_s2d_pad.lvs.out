@@ -27,9 +27,9 @@ Subcircuit pins:
 Circuit 1: nen_s2d_pad                     |Circuit 2: nen_s2d_pad                     
 -------------------------------------------|-------------------------------------------
 vss                                        |vss                                        
+en_b                                       |en_b                                       
 en_3v3                                     |en_3v3                                     
 kpm                                        |kpm                                        
-en_b                                       |en_b                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nen_s2d_pad and nen_s2d_pad are equivalent.

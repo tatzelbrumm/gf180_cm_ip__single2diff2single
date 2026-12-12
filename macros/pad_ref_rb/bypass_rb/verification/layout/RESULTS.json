@@ -1,0 +1,285 @@
+{
+ "block": "bypass_rb",
+ "sheets_commit": "fd5d2c48",
+ "drc": 0,
+ "drc_per": {},
+ "drc_report": "macros/pad_ref_rb/bypass_rb/verification/layout/drc/bypass_rb.klayout.drc/bypass_rb.lyrdb",
+ "lvs": true,
+ "lvs_log": "macros/pad_ref_rb/bypass_rb/verification/layout/lvs/bypass_rb.lvs.log",
+ "negative": {
+  "changed": "CCBR",
+  "fails": true,
+  "log": "macros/pad_ref_rb/bypass_rb/verification/layout/lvs_negative/bypass_rb.lvs.log"
+ },
+ "magic_drc": 0,
+ "netgen": true,
+ "magic_report": "macros/pad_ref_rb/bypass_rb/verification/layout/magic/bypass_rb.magic.drc/bypass_rb.magic.drc.rpt",
+ "netgen_report": "macros/pad_ref_rb/bypass_rb/verification/layout/magic/bypass_rb.magic.lvs/bypass_rb.lvs.out",
+ "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |",
+ "size": [
+  79.18,
+  46.27
+ ],
+ "metal3": [
+  [
+   23.95,
+   0.0,
+   24.35,
+   0.55
+  ],
+  [
+   44.95,
+   0.0,
+   45.35,
+   0.55
+  ],
+  [
+   62.45,
+   0.0,
+   62.85,
+   0.55
+  ],
+  [
+   61.66,
+   3.65,
+   62.85,
+   4.05
+  ],
+  [
+   23.25,
+   5.05,
+   24.35,
+   6.19
+  ],
+  [
+   43.54,
+   14.15,
+   43.95,
+   14.55
+  ],
+  [
+   47.05,
+   14.15,
+   47.64,
+   14.55
+  ]
+ ],
+ "primitives": {
+  "pmos_oa_core_mirror": {
+   "commit": "fddad169",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_oa_core_mirror.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_oa_core_mirror.cdl"
+  },
+  "pmos_dist_oa_mirror": {
+   "commit": "fddad169",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_dist_oa_mirror.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_dist_oa_mirror.cdl"
+  },
+  "pmos_oa_cascodes": {
+   "commit": "f1a75251",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_oa_cascodes.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_oa_cascodes.cdl"
+  },
+  "pmos_dist_bg_mirror": {
+   "commit": "fddad169",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_dist_bg_mirror.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_dist_bg_mirror.cdl"
+  },
+  "pmos_dist_bg_cascodes": {
+   "commit": "f1a75251",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_dist_bg_cascodes.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_dist_bg_cascodes.cdl"
+  },
+  "pmos_bg_mirror": {
+   "commit": "f1a75251",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_bg_mirror.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_bg_mirror.cdl"
+  },
+  "pmos_bg_cascodes": {
+   "commit": "f1a75251",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_bg_cascodes.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_bg_cascodes.cdl"
+  },
+  "pmos_tree_mirror": {
+   "commit": "f1a75251",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_tree_mirror.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_tree_mirror.cdl"
+  },
+  "pmos_vcm_tail": {
+   "commit": "f1a75251",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_vcm_tail.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_vcm_tail.cdl"
+  },
+  "pmos_rb_tubs": {
+   "commit": "f1a75251",
+   "gds": "macros/l1_pmos_primitives/layout/pmos_rb_tubs.gds",
+   "netlist": "macros/l1_pmos_primitives/netlist/schematic/pmos_rb_tubs.cdl"
+  },
+  "oa_npair_slot": {
+   "commit": "89ed17e7",
+   "gds": "macros/nmos_primitives/layout/gds/oa_npair_slot.gds",
+   "netlist": "macros/nmos_primitives/netlist/schematic/oa_npair_slot_klayout.cdl"
+  },
+  "oa_triode_slot": {
+   "commit": "89ed17e7",
+   "gds": "macros/nmos_primitives/layout/gds/oa_triode_slot.gds",
+   "netlist": "macros/nmos_primitives/netlist/schematic/oa_triode_slot_klayout.cdl"
+  },
+  "bg_npair_slot": {
+   "commit": "89ed17e7",
+   "gds": "macros/nmos_primitives/layout/gds/bg_npair_slot.gds",
+   "netlist": "macros/nmos_primitives/netlist/schematic/bg_npair_slot_klayout.cdl"
+  },
+  "nmirror_bd_slot": {
+   "commit": "89ed17e7",
+   "gds": "macros/nmos_primitives/layout/gds/nmirror_bd_slot.gds",
+   "netlist": "macros/nmos_primitives/netlist/schematic/nmirror_bd_slot_klayout.cdl"
+  },
+  "nfold_rb_slot": {
+   "commit": "89ed17e7",
+   "gds": "macros/nmos_primitives/layout/gds/nfold_rb_slot.gds",
+   "netlist": "macros/nmos_primitives/netlist/schematic/nfold_rb_slot_klayout.cdl"
+  },
+  "nmirror_tree_rb": {
+   "commit": "6a567e6a",
+   "gds": "macros/nmos_primitives/layout/gds/nmirror_tree_rb.gds",
+   "netlist": "macros/nmos_primitives/netlist/schematic/nmirror_tree_rb_klayout.cdl"
+  },
+  "capb_cb": {
+   "commit": "a242703",
+   "gds": "macros/passives/layout/gds/capb_cb.gds",
+   "netlist": "macros/passives/netlist/source/capb_cb.spice"
+  },
+  "capb_vcm": {
+   "commit": "a242703",
+   "gds": "macros/passives/layout/gds/capb_vcm.gds",
+   "netlist": "macros/passives/netlist/source/capb_vcm.spice"
+  },
+  "capb_vref": {
+   "commit": "a242703",
+   "gds": "macros/passives/layout/gds/capb_vref.gds",
+   "netlist": "macros/passives/netlist/source/capb_vref.spice"
+  },
+  "pnp8": {
+   "commit": "a242703",
+   "gds": "macros/passives/layout/gds/pnp8.gds",
+   "netlist": "macros/passives/netlist/source/pnp8.spice"
+  },
+  "bg_res": {
+   "commit": "a242703",
+   "gds": "macros/passives/layout/gds/bg_res.gds",
+   "netlist": "macros/passives/netlist/source/bg_res.spice"
+  },
+  "l2s_n_w10l1": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_n_w10l1.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_n_w10l1.cdl"
+  },
+  "l2s_n_w1l1": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_n_w1l1.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_n_w1l1.cdl"
+  },
+  "l2s_n_w0p5l2": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_n_w0p5l2.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_n_w0p5l2.cdl"
+  },
+  "l2s_n_w1l15": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_n_w1l15.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_n_w1l15.cdl"
+  },
+  "l2s_p_w4l1": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_p_w4l1.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w4l1.cdl"
+  },
+  "l2s_p_w1l1": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_p_w1l1.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w1l1.cdl"
+  },
+  "l2s_p_w2l1": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_p_w2l1.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w2l1.cdl"
+  },
+  "l2s_p_w8l1nf2": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_p_w8l1nf2.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w8l1nf2.cdl"
+  },
+  "l2s_p_w12l1nf2": {
+   "commit": "797633ce",
+   "gds": "macros/l2_slot_primitives/layout/l2s_p_w12l1nf2.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w12l1nf2.cdl"
+  },
+  "l2s_n_w2l6nf2": {
+   "commit": "75230c7b",
+   "gds": "macros/l2_slot_primitives/layout/l2s_n_w2l6nf2.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_n_w2l6nf2.cdl"
+  },
+  "l2s_su_oa": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_su_oa.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_su_oa.cdl"
+  },
+  "l2s_tgp": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_tgp.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_tgp.cdl"
+  },
+  "l2s_tsn": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/l2_slot_primitives/layout/l2s_tsn.gds",
+   "netlist": "macros/l2_slot_primitives/netlist/l2s_tsn.cdl"
+  },
+  "l2s_su_bg": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/s16_core/layout/klayout/prims/l2s_su_bg.gds",
+   "netlist": "macros/s16_core/layout/klayout/prims/l2s_su_bg.cdl"
+  },
+  "l2s_rvcm": {
+   "commit": "b7ad4fa8",
+   "gds": "macros/s16_core/layout/klayout/prims/l2s_rvcm.gds",
+   "netlist": "macros/s16_core/layout/klayout/prims/l2s_rvcm.cdl"
+  },
+  "std_inv_2": {
+   "commit": "2475ada6",
+   "gds": "macros/glue/std_inv_2/layout/std_inv_2.gds",
+   "netlist": "macros/glue/std_inv_2/netlist/schematic/std_inv_2_klayout.cdl",
+   "netgen": "macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice"
+  },
+  "std_nand2_2": {
+   "commit": "2475ada6",
+   "gds": "macros/glue/std_nand2_2/layout/std_nand2_2.gds",
+   "netlist": "macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl",
+   "netgen": "macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_magic.spice"
+  },
+  "std_nor2_2": {
+   "commit": "2475ada6",
+   "gds": "macros/glue/std_nor2_2/layout/std_nor2_2.gds",
+   "netlist": "macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_klayout.cdl",
+   "netgen": "macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_magic.spice"
+  },
+  "level_shift_5v": {
+   "commit": "2475ada6",
+   "gds": "macros/glue/level_shift_5v/layout/level_shift_5v.gds",
+   "netlist": "macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl",
+   "netgen": "macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_magic.spice"
+  },
+  "hv_inv_1": {
+   "commit": "2475ada6",
+   "gds": "macros/glue/hv_inv_1/layout/hv_inv_1.gds",
+   "netlist": "macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_klayout.cdl",
+   "netgen": "macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice"
+  },
+  "xgate": {
+   "commit": "2475ada6",
+   "gds": "macros/glue/xgate/layout/xgate.gds",
+   "netlist": "macros/glue/xgate/netlist/schematic/xgate_klayout.cdl",
+   "netgen": "macros/glue/xgate/netlist/schematic/xgate_magic.spice"
+  }
+ }
+}

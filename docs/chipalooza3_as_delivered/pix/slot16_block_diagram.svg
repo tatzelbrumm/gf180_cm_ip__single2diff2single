@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" font-family="DejaVu Sans, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs>
+<marker id="m1f5fbf" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5fbf"/></marker>
+<marker id="mc25e00" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c25e00"/></marker>
+<marker id="m7b3fa0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7b3fa0"/></marker>
+<marker id="m666666" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#666666"/></marker>
+</defs>
+<rect x="10" y="30" width="250" height="590" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="16" y="46" font-size="13" fill="#555" text-anchor="start" font-style="italic">pad frame (pad ring DVDD = vdd5v0)</text>
+<rect x="280" y="30" width="890" height="590" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="286" y="46" font-size="13" fill="#555" text-anchor="start" font-style="italic">slot_16, 1274.27 x 412.71 um (vdd_5v0, vdd_3v3)</text>
+<rect x="25" y="70" width="220" height="200" rx="5" fill="#e8f0fb" stroke="#444" stroke-width="1.4"/>
+<text x="33" y="89" font-size="14" font-weight="bold" fill="#222222">input pad part</text>
+<text x="33" y="106" font-size="13" font-weight="normal" fill="#222222">gf180mcu_IOPadSingle2Diff</text>
+<text x="33" y="123" font-size="13" font-weight="normal" fill="#222222">75 x 350 um, at s16_an[0]</text>
+<text x="33" y="140" font-size="13" font-weight="normal" fill="#222222">pad cell, CDM block,</text>
+<text x="33" y="157" font-size="13" font-weight="normal" fill="#222222">input pairs (4 PMOS units)</text>
+<text x="33" y="174" font-size="13" font-weight="normal" fill="#222222">degeneration resistors</text>
+<text x="33" y="191" font-size="13" font-weight="normal" fill="#222222">edge: outn outp vref vbp</text>
+<text x="33" y="208" font-size="13" font-weight="normal" fill="#222222">vcm x y</text>
+<rect x="25" y="380" width="220" height="200" rx="5" fill="#e8f0fb" stroke="#444" stroke-width="1.4"/>
+<text x="33" y="399" font-size="14" font-weight="bold" fill="#222222">output pad part</text>
+<text x="33" y="416" font-size="13" font-weight="normal" fill="#222222">gf180mcu_IOPadDiff2Single</text>
+<text x="33" y="433" font-size="13" font-weight="normal" fill="#222222">75 x 350 um, at s16_an[1]</text>
+<text x="33" y="450" font-size="13" font-weight="normal" fill="#222222">pad cell output devices,</text>
+<text x="33" y="467" font-size="13" font-weight="normal" fill="#222222">Miller caps, class-AB stage,</text>
+<text x="33" y="484" font-size="13" font-weight="normal" fill="#222222">clamps, pass switch XPS</text>
+<text x="33" y="501" font-size="13" font-weight="normal" fill="#222222">edge: en_hvd vfb vabp a</text>
+<text x="33" y="518" font-size="13" font-weight="normal" fill="#222222">vcn2 b vabn</text>
+<text x="135" y="290" font-size="12" fill="#1f5fbf" text-anchor="middle" font-style="normal">pad s16_an[0]: single-ended in</text>
+<text x="135" y="600" font-size="12" fill="#1f5fbf" text-anchor="middle" font-style="normal">pad s16_an[1]: single-ended out</text>
+<rect x="300" y="70" width="210" height="120" rx="5" fill="#eef6ee" stroke="#444" stroke-width="1.4"/>
+<text x="308" y="89" font-size="14" font-weight="bold" fill="#222222">s2d_slot (112 x 133 um)</text>
+<text x="308" y="106" font-size="13" font-weight="normal" fill="#222222">folded-cascode sinks,</text>
+<text x="308" y="123" font-size="13" font-weight="normal" fill="#222222">loads, CMFB, enable</text>
+<text x="308" y="140" font-size="13" font-weight="normal" fill="#222222">gain 2: outp - outn =</text>
+<text x="308" y="157" font-size="13" font-weight="normal" fill="#222222">2 (pad - vref)</text>
+<rect x="300" y="400" width="210" height="140" rx="5" fill="#eef6ee" stroke="#444" stroke-width="1.4"/>
+<text x="308" y="419" font-size="14" font-weight="bold" fill="#222222">d2s_slot (155 x 135 um)</text>
+<text x="308" y="436" font-size="13" font-weight="normal" fill="#222222">matched-pair front end,</text>
+<text x="308" y="453" font-size="13" font-weight="normal" fill="#222222">folded cascode, bias tree,</text>
+<text x="308" y="470" font-size="13" font-weight="normal" fill="#222222">en_delay</text>
+<text x="308" y="487" font-size="13" font-weight="normal" fill="#222222">gain 1/2: pad = vcm +</text>
+<text x="308" y="504" font-size="13" font-weight="normal" fill="#222222">(vinp - vinn) / 2</text>
+<rect x="560" y="230" width="200" height="120" rx="5" fill="#f2f2f2" stroke="#444" stroke-width="1.4"/>
+<text x="568" y="249" font-size="14" font-weight="bold" fill="#222222">switch matrix</text>
+<text x="568" y="266" font-size="13" font-weight="normal" fill="#222222">10 transmission gates</text>
+<text x="568" y="283" font-size="13" font-weight="normal" fill="#222222">direct / swap / mon / feed</text>
+<text x="568" y="300" font-size="13" font-weight="normal" fill="#222222">analog_bus0/1 via 50 kOhm</text>
+<rect x="820" y="70" width="160" height="90" rx="5" fill="#fff1e0" stroke="#444" stroke-width="1.4"/>
+<text x="828" y="89" font-size="14" font-weight="bold" fill="#222222">Oguey-Aebischer</text>
+<text x="828" y="106" font-size="13" font-weight="normal" fill="#222222">reference (primary)</text>
+<text x="828" y="123" font-size="13" font-weight="normal" fill="#222222">about 5 uA</text>
+<rect x="1000" y="70" width="150" height="90" rx="5" fill="#fff1e0" stroke="#444" stroke-width="1.4"/>
+<text x="1008" y="89" font-size="14" font-weight="bold" fill="#222222">bandgap core</text>
+<text x="1008" y="106" font-size="13" font-weight="normal" fill="#222222">(fallback; also</text>
+<text x="1008" y="123" font-size="13" font-weight="normal" fill="#222222">sets vcm)</text>
+<rect x="820" y="210" width="330" height="80" rx="5" fill="#fff1e0" stroke="#444" stroke-width="1.4"/>
+<text x="828" y="229" font-size="14" font-weight="bold" fill="#222222">bias distribution bias_dist_pd</text>
+<text x="828" y="246" font-size="13" font-weight="normal" fill="#222222">5 uA legs: s2d_slot, d2s_slot, replica</text>
+<rect x="820" y="340" width="330" height="90" rx="5" fill="#fff1e0" stroke="#444" stroke-width="1.4"/>
+<text x="828" y="359" font-size="14" font-weight="bold" fill="#222222">replica bias pad_ref_rb</text>
+<text x="828" y="376" font-size="13" font-weight="normal" fill="#222222">vref = replica of the S2D fold node</text>
+<text x="828" y="393" font-size="13" font-weight="normal" fill="#222222">vcm = I_BG x R, buffered (about 1.10 V)</text>
+<rect x="820" y="470" width="330" height="110" rx="5" fill="#f3eaf8" stroke="#444" stroke-width="1.4"/>
+<text x="828" y="489" font-size="14" font-weight="bold" fill="#222222">control s16_ctrl / s16_mode</text>
+<text x="828" y="506" font-size="13" font-weight="normal" fill="#222222">enable, key dig_in[3]=1 / dig_in[4]=0,</text>
+<text x="828" y="523" font-size="13" font-weight="normal" fill="#222222">mode bits dig_in[0,1,2,5],</text>
+<text x="828" y="540" font-size="13" font-weight="normal" fill="#222222">reference select dig_in[6]; 3.3 V logic,</text>
+<text x="828" y="557" font-size="13" font-weight="normal" fill="#222222">5 V level shifters (level_shift_5v)</text>
+<path d="M245,120 L300,120" fill="none" stroke="#1f5fbf" stroke-width="2.0" marker-end="url(#m1f5fbf)"/>
+<text x="252" y="112" font-size="11" fill="#1f5fbf" text-anchor="start" font-style="normal">x, y</text>
+<path d="M300,160 L245,160" fill="none" stroke="#1f5fbf" stroke-width="2.0" marker-end="url(#m1f5fbf)"/>
+<text x="250" y="175" font-size="11" fill="#1f5fbf" text-anchor="start" font-style="normal">3 nets</text>
+<path d="M510,130 L650,130 L650,230" fill="none" stroke="#1f5fbf" stroke-width="2.0" marker-end="url(#m1f5fbf)"/>
+<text x="520" y="122" font-size="11" fill="#1f5fbf" text-anchor="start" font-style="normal">outp, outn</text>
+<path d="M650,350 L650,470 L510,470" fill="none" stroke="#1f5fbf" stroke-width="2.0" marker-end="url(#m1f5fbf)"/>
+<text x="520" y="462" font-size="11" fill="#1f5fbf" text-anchor="start" font-style="normal">vinp, vinn</text>
+<path d="M300,450 L245,450" fill="none" stroke="#1f5fbf" stroke-width="2.0" marker-end="url(#m1f5fbf)"/>
+<text x="250" y="442" font-size="11" fill="#1f5fbf" text-anchor="start" font-style="normal">6 nets</text>
+<path d="M245,520 L300,520" fill="none" stroke="#1f5fbf" stroke-width="2.0" marker-end="url(#m1f5fbf)"/>
+<text x="250" y="512" font-size="11" fill="#1f5fbf" text-anchor="start" font-style="normal">vfb</text>
+<path d="M900,160 L900,210" fill="none" stroke="#c25e00" stroke-width="2.0" marker-end="url(#mc25e00)"/>
+<path d="M1075,160 L1075,210" fill="none" stroke="#c25e00" stroke-width="2.0" marker-end="url(#mc25e00)"/>
+<path d="M985,290 L985,340" fill="none" stroke="#c25e00" stroke-width="2.0" marker-end="url(#mc25e00)"/>
+<path d="M820,250 L560,200 L510,175" fill="none" stroke="#c25e00" stroke-width="2.0" stroke-dasharray="5 3" marker-end="url(#mc25e00)"/>
+<path d="M820,270 L600,380 L510,420" fill="none" stroke="#c25e00" stroke-width="2.0" stroke-dasharray="5 3" marker-end="url(#mc25e00)"/>
+<text x="690" y="196" font-size="11" fill="#c25e00" text-anchor="start" font-style="normal">iref legs (5 uA)</text>
+<path d="M820,390 L780,390 L780,600 L265,600 L265,200 L245,200" fill="none" stroke="#c25e00" stroke-width="2.0" marker-end="url(#mc25e00)"/>
+<text x="612" y="595" font-size="11" fill="#c25e00" text-anchor="start" font-style="normal">vcm, vref to the input pad; vcm also to d2s_slot</text>
+<path d="M820,525 L560,525 L510,525" fill="none" stroke="#7b3fa0" stroke-width="2.0" stroke-dasharray="3 3" marker-end="url(#m7b3fa0)"/>
+<text x="600" y="518" font-size="11" fill="#7b3fa0" text-anchor="start" font-style="normal">en_3v3, en_hvd</text>
+<path d="M820,500 L700,380 L700,350" fill="none" stroke="#7b3fa0" stroke-width="2.0" stroke-dasharray="3 3" marker-end="url(#m7b3fa0)"/>
+<text x="706" y="410" font-size="11" fill="#7b3fa0" text-anchor="start" font-style="normal">mode</text>
+<text x="560" y="372" font-size="11" fill="#666666" text-anchor="start" font-style="normal">analog_bus0/1</text>
+<text x="662" y="386" font-size="11" fill="#666666" text-anchor="start" font-style="normal">mon / feed</text>
+<text x="1000" y="620" font-size="11" fill="#666666" text-anchor="middle" font-style="normal">analog_bus2 = vcm, analog_bus3 = vref (via 50 kOhm)</text>
+<text x="10" y="20" font-size="13" fill="#222222" text-anchor="start" font-style="normal">Slot 16 as delivered: blue signal, orange bias, violet control (blocks and nets per INTERFACE.md, slot_16.spice)</text>
+</svg>

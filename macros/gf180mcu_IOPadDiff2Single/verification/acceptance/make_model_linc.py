@@ -28,7 +28,8 @@ PAD = "macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice"
 cm = json.load(open(os.path.join(MAC, "verification", "sim", "results", "cmiller.json")))["3.3"]
 ca, cb = cm["cma_q_pF"], cm["cmb_q_pF"]
 
-top = open(os.path.join(SRC, "gf180mcu_IOPadDiff2Single.spice")).read()
+# the unsplit pad (the main file is the split's pad part)
+top = open(os.path.join(SRC, "unsplit", "gf180mcu_IOPadDiff2Single.spice")).read()
 n = 0
 for inst, val in (("XCMA", ca), ("XCMB", cb)):
     pat = rf"^{inst} (\S+) (\S+) cap_nmos_06v0_b[^\n]*$"

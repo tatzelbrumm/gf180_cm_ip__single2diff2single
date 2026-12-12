@@ -1,0 +1,52 @@
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- power-down states (pdstate), ring up at vdd, pad held by a source at vpad_rel * vdd:
+*   0  en_3v3 low, en_3v3_b high (slot powered, pad disabled); vcm, vref held at their values
+*   1  slot vdd_3v3 off: en_3v3 = en_3v3_b = 0 (undriven, 1 MOhm to ground); vcm, vref held
+*   2  slot vdd_5v0 off: en_3v3 low, en_3v3_b high, vcm = vref = 0 (replica unpowered), iref leg off
+*   3  both slot supplies off: en_3v3 = en_3v3_b = 0 undriven, vcm = vref = 0
+* iref is 0 in every state (the slot switches its legs off with the enable; g2-slot INTERFACE.md section 3)
+.param pds=CACE{pdstate=0} vio=CACE{vddio=3.3}
+VDVDD dvdd 0 dc CACE{vdd}
+VDVSS dvss 0 dc 0
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Ven en0 0 dc 0
+Ren en0 en 1e6
+Venb enb0 0 dc {((pds == 0) || (pds == 2)) ? vio : 0}
+Renb enb0 enb 1e6
+Vref vref 0 dc {(pds < 2) ? CACE{v_ref=1.2} : 0}
+Vcm vcm 0 dc {(pds < 2) ? CACE{v_cm=1.2} : 0}
+Rir iref 0 1e12
+Vpad pad 0 dc CACE[CACE{vpad_rel=0.5}*CACE{vdd}]
+Cp outp 0 CACE{cload=0.5e-12}
+Cn outn 0 CACE{cload=0.5e-12}
+XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+* rshunt 1e12 (was 1e14): with 1e14 states of the real output pad had no operating point (g2-output-pad, 2026-12-02);
+* 1 pA/V per node against nA ... mA results
+.options savecurrents method=gear reltol=1e-4 rshunt=1e12
+.option warn=1
+.control
+save all
+op
+* op aid (coordinator 2026-12-03): only if this op failed (no vectors), retry once with itl1 1000 (default 100). With the
+* s2d_sys / reordered netlist 2 of 96 pd_3v3 points (typical, ring 3.0 V, pad at the ring) need it. Points that converge
+* on the first op never reach the retry, so their numbers are unchanged (an unconditional itl1 changed the solver path).
+set opaid_ok = 0
+if length(v(outp)) > 0
+  set opaid_ok = 1
+end
+if $opaid_ok eq 0
+  echo op aid: first op failed, retry with itl1=1000
+  option itl1=1000
+  op
+end
+let Iio_pd = -i(VDVDD)
+let Icore_pd = -i(VVDD)
+let Ipad_pd = -i(Vpad)
+let Vod_pd = v(outp) - v(outn)
+let Voc_pd = (v(outp) + v(outn))/2 - v(vcm)
+echo $&Iio_pd $&Icore_pd $&Ipad_pd $&Vod_pd $&Voc_pd > CACE{filename}_CACE{N}.data
+.endc

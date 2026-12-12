@@ -1,0 +1,47 @@
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn
+X0 XM1_sa vbp vdd vdd pfet_06v0 w=20u l=4u nf=4
+X1 XM1_sb vbp vdd vdd pfet_06v0 w=20u l=4u nf=4
+X2 XM1_sa XM1_sb vss ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
+X3 yc outp XM1_sa XM1_sa pfet_06v0 w=20u l=1u nf=2
+X4 xc vcm XM1_sb XM1_sb pfet_06v0 w=20u l=1u nf=2
+X5 XM2_sa vbp vdd vdd pfet_06v0 w=20u l=4u nf=4
+X6 XM2_sb vbp vdd vdd pfet_06v0 w=20u l=4u nf=4
+X7 XM2_sa XM2_sb vss ppolyf_u_1k_6p0 r_width=1u r_length=0.0001452
+X8 yc outn XM2_sa XM2_sa pfet_06v0 w=20u l=1u nf=2
+X9 xc vcm XM2_sb XM2_sb pfet_06v0 w=20u l=1u nf=2
+X10 x vbn vss vss nfet_06v0 w=30u l=6u nf=5
+X11 y vbn vss vss nfet_06v0 w=30u l=6u nf=5
+X12 outp vbnc x vss nfet_06v0 w=10u l=2u nf=1
+X13 outn vbnc y vss nfet_06v0 w=10u l=2u nf=1
+X14 lp vcmfb vdd vdd pfet_06v0 w=24u l=4u nf=4
+X15 ln vcmfb vdd vdd pfet_06v0 w=24u l=4u nf=4
+X16 outp vbpc lp vdd pfet_06v0 w=10u l=2u nf=1
+X17 outn vbpc ln vdd pfet_06v0 w=10u l=2u nf=1
+X18 xc vbn vss vss nfet_06v0 w=18u l=6u nf=3
+X19 yc vbn vss vss nfet_06v0 w=18u l=6u nf=3
+X20 vcmfb vbnc xc vss nfet_06v0 w=10u l=2u nf=1
+X21 vdd vbnc yc vss nfet_06v0 w=10u l=2u nf=1
+X22 dd vcmfb vdd vdd pfet_06v0 w=24u l=4u nf=4
+X23 vcmfb vbpc dd vdd pfet_06v0 w=10u l=2u nf=1
+X24 outp vss cap_nmos_06v0 c_width=10u c_length=10u
+X25 outn vss cap_nmos_06v0 c_width=10u c_length=10u
+X26 outp en_b vcm vss nfet_06v0 w=1u l=1u nf=1
+X27 outp en_3v3 vcm vdd pfet_06v0 w=1u l=1u nf=1
+X28 outn en_b vcm vss nfet_06v0 w=1u l=1u nf=1
+X29 outn en_3v3 vcm vdd pfet_06v0 w=1u l=1u nf=1
+X30 en_b en_3v3 vss vss nfet_06v0 w=2u l=1u nf=1
+X31 en_b vss vdd vdd pfet_06v0 w=1u l=50u nf=1
+X32 en_3v3 en_b Xe_kpm vss nfet_06v0 w=1u l=25u nf=1
+X33 Xe_kpm en_b vss vss nfet_06v0 w=1u l=25u nf=1
+X34 iref en_3v3 Xt_ni vss nfet_06v0 w=2u l=1u nf=1
+X35 Xt_ni en_b vss vss nfet_06v0 w=1u l=1u nf=1
+X36 Xt_ni Xt_ni vss vss nfet_06v0 w=6u l=6u nf=1
+X37 vbp Xt_ni vss vss nfet_06v0 w=6u l=6u nf=1
+X38 vbpc Xt_ni vss vss nfet_06v0 w=2.4u l=6u nf=1
+X39 vbn vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
+X40 vbnc vbp vdd vdd pfet_06v0 w=8u l=4u nf=1
+X41 vbp vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
+X42 vbn vbn vss vss nfet_06v0 w=6u l=6u nf=1
+X43 vbnc vbnc vss vss nfet_06v0 w=1u l=15u nf=1
+X44 vbpc vbpc vdd vdd pfet_06v0 w=2u l=6u nf=1
+.ends s2d_slot

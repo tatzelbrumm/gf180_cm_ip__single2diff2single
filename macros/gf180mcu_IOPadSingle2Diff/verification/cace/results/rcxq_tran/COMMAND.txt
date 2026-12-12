@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml --model rcxq --tag tran -p tran_params__S27 tran_params__S28 tran_params__S29 enable_params__S30 enable_params__S31 enable_params__S32
+started 2026-12-04T16:19:36+00:00, CACE exit code 0

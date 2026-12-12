@@ -1,0 +1,25 @@
+{
+ "cell": "l2s_rbus",
+ "source": "b7ad4fa8",
+ "sheets_commit": "6d458b1e",
+ "size": [
+  15.4,
+  55.4
+ ],
+ "drc": 0,
+ "drc_per": {},
+ "drc_report": "macros/slot_16/cells/l2s_rbus/verification/drc/l2s_rbus.klayout.drc/l2s_rbus.lyrdb",
+ "lvs": true,
+ "lvs_log": "macros/slot_16/cells/l2s_rbus/verification/lvs/l2s_rbus.lvs.log",
+ "negative": {
+  "changed": "RRB0",
+  "fails": true,
+  "log": "macros/slot_16/cells/l2s_rbus/verification/lvs_negative/l2s_rbus.lvs.log"
+ },
+ "magic_drc": 0,
+ "netgen": true,
+ "magic_report": "macros/slot_16/cells/l2s_rbus/verification/magic/l2s_rbus.magic.drc/l2s_rbus.magic.drc.rpt",
+ "netgen_report": "macros/slot_16/cells/l2s_rbus/verification/magic/l2s_rbus.magic.lvs/l2s_rbus.lvs.out",
+ "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |",
+ "dummies_not_on_sheet": []
+}

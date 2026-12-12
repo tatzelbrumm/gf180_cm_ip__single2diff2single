@@ -1,0 +1,110 @@
+{
+ "cell": "d2s_psw3",
+ "kind": "switch_row",
+ "devices_spec": [
+  [
+   "XSA",
+   2.0,
+   0.7,
+   "vdd",
+   "a",
+   "en_hvd"
+  ],
+  [
+   "XSABP",
+   1.0,
+   0.7,
+   "vdd",
+   "vabp",
+   "en_hvd"
+  ],
+  [
+   "XBPC",
+   1.0,
+   4.0,
+   "vdd",
+   "vbpc",
+   "vbpc"
+  ]
+ ],
+ "bbox": [
+  -1.82,
+  -2.12,
+  12.26,
+  6.25
+ ],
+ "size": [
+  14.08,
+  8.37
+ ],
+ "pins": [
+  {
+   "name": "en_hvd",
+   "layer": "m2",
+   "x": 0.7,
+   "y": 3.86
+  },
+  {
+   "name": "a",
+   "layer": "m2",
+   "x": 1.4,
+   "y": 3.86
+  },
+  {
+   "name": "vabp",
+   "layer": "m2",
+   "x": 4.18,
+   "y": 3.86
+  },
+  {
+   "name": "vbpc",
+   "layer": "m2",
+   "x": 8.0,
+   "y": 3.86
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 5.22,
+   "y": -1.28
+  }
+ ],
+ "devices": [
+  [
+   "XSA",
+   "a",
+   "en_hvd",
+   "vdd",
+   "vdd",
+   2.0,
+   0.7,
+   1
+  ],
+  [
+   "XSABP",
+   "vabp",
+   "en_hvd",
+   "vdd",
+   "vdd",
+   1.0,
+   0.7,
+   1
+  ],
+  [
+   "XBPC",
+   "vbpc",
+   "vbpc",
+   "vdd",
+   "vdd",
+   1.0,
+   4.0,
+   1
+  ]
+ ],
+ "detail": [
+  -1.82,
+  -2.12,
+  12.26,
+  6.25
+ ]
+}

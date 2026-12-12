@@ -1,0 +1,6 @@
+* l2s_pd: reference from g2-slot's slot_16 sheet (macros/slot_16/netlist/source/slot_16.spice at fd5d2c48), instances XPDV, XPDR, nets mapped to the cell's ports; layout-only dummies of the cell added: none
+* written by scripts/l2_slot/p3slotcells.py
+.subckt l2s_pd vcm vref en_b vss
+XPDV vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
+XPDR vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
+.ends l2s_pd

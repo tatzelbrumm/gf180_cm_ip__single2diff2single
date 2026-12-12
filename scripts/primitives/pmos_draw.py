@@ -192,38 +192,74 @@ def fingers(g, x0, y0, wf, l, nf, pol="p", orient="v", sd_m1=True, implant=True)
     )
 
 
-def tap_ring(g, x1, y1, x2, y2, pol="p", w=None, m1=True, implant=True, well=True):
+def tap_ring(g, x1, y1, x2, y2, pol="p", w=None, m1=True, implant=True, well=True, rows=1, open_=None, rows_lr=None):
     """Closed tap ring whose inner edge is the box (x1,y1)-(x2,y2).
+
+    rows: contact rows across the ring (owner, 2026-12-03: a second row where LU.7 stays below 3 %); the default
+    width is then ring_w + (rows - 1) * co_pitch (0.36 um for one row, 0.86 um for two).
 
     pol 'p' (ring around PMOS): n+ COMP in n-well, the well covering the ring by nw_enc_n (the n-well of the
     devices inside is drawn by this call too if `well`). pol 'n' (ring around NMOS): p+ substrate tap.
     Contacts along every side at co_pitch, Metal1 over the full ring. Returns the outer box.
+
+    open_: {side: edge} with side "W" or "E" (task R, owner 8 Dec: two cells whose gate bars continue across their
+    common edge). That ring side is left out; the bottom and top sides' Metal1, their implant and the n-well run to
+    the x coordinate `edge` (the cell's outline there), their COMP and contacts stop 0.18 um short of it (n-well
+    enclosure DF.4d 0.16 in the cell alone; 0.36 between the two cells' COMP ends, DF.3a, when abutted), so that the
+    neighbour's open side closes the ring in Metal1.
     """
-    w = R["ring_w"] if w is None else w
-    X1, Y1, X2, Y2 = x1 - w, y1 - w, x2 + w, y2 + w
-    sides = [(X1, Y1, X2, y1), (X1, y2, X2, Y2), (X1, y1, x1, y2), (x2, y1, X2, y2)]
+    w = (R["ring_w"] + (rows - 1) * R["co_pitch"]) if w is None else w
+    rows_lr = rows if rows_lr is None else rows_lr             # P8b (owner, 8 Dec): rows on the left / right sides
+    wl = R["ring_w"] + (rows_lr - 1) * R["co_pitch"] if rows_lr != rows else w
+    open_ = dict(open_ or {})
+    assert set(open_) <= {"W", "E"}, open_
+    X1, Y1, X2, Y2 = x1 - wl, y1 - w, x2 + wl, y2 + w
+    XL, XR = open_.get("W", X1), open_.get("E", X2)            # extent of the bottom / top sides (Metal1)
+    CL = round(XL + 0.18, 3) if "W" in open_ else X1           # extent of their COMP
+    CR = round(XR - 0.18, 3) if "E" in open_ else X2
+    for (a, b, c, d) in [(XL, Y1, XR, y1), (XL, y2, XR, Y2)]:
+        g.box("comp", CL, b, CR, d)
+        if m1:
+            g.box("m1", a, b, c, d)
+    sides = []
+    if "W" not in open_:
+        sides.append((X1, y1, x1, y2))
+    if "E" not in open_:
+        sides.append((x2, y1, X2, y2))
     for s in sides:
         g.box("comp", *s)
         if m1:
             g.box("m1", *s)
     # contacts: full rows on the bottom and top sides, columns on the left and right sides between them
     co, p, e = R["co"], R["co_pitch"], R["co_enc"]
+    off = [(w - co) / 2] if rows == 1 else [e + r * p for r in range(rows)]   # contact offsets across the ring
+    off_lr = [(wl - co) / 2] if rows_lr == 1 else [e + r * p for r in range(rows_lr)]
     for yy in (Y1, y2):
-        for xx in positions(X1, X2, co, p, e):
-            g.box("contact", xx, yy + (w - co) / 2, xx + co, yy + (w + co) / 2)
-    for xx in (X1, x2):
-        for yy in positions(Y1 + w + 0.21 - e, Y2 - w - 0.21 + e, co, p, e):
-            g.box("contact", xx + (w - co) / 2, yy, xx + (w + co) / 2, yy + co)
+        for o in off:
+            for xx in positions(CL, CR, co, p, e):
+                g.box("contact", xx, yy + o, xx + co, yy + o + co)
+    for xx, side in ((X1, "W"), (x2, "E")):
+        if side in open_:
+            continue
+        for o in off_lr:
+            for yy in positions(Y1 + w + 0.21 - e, Y2 - w - 0.21 + e, co, p, e):
+                g.box("contact", xx + o, yy, xx + o + co, yy + co)
     if implant:
         imp = "nplus" if pol == "p" else "pplus"
         ie = R["imp_enc"]
-        for (a, b, c, d) in [(X1 - ie, Y1 - ie, X2 + ie, y1 + ie), (X1 - ie, y2 - ie, X2 + ie, Y2 + ie),
-                             (X1 - ie, y1 + ie, x1 + ie, y2 - ie), (x2 - ie, y1 + ie, X2 + ie, y2 - ie)]:
-            g.box(imp, a, b, c, d)
+        il = XL if "W" in open_ else X1 - ie
+        ir = XR if "E" in open_ else X2 + ie
+        boxes = [(il, Y1 - ie, ir, y1 + ie), (il, y2 - ie, ir, Y2 + ie)]
+        if "W" not in open_:
+            boxes.append((X1 - ie, y1 + ie, x1 + ie, y2 - ie))
+        if "E" not in open_:
+            boxes.append((x2 - ie, y1 + ie, X2 + ie, y2 - ie))
+        for b in boxes:
+            g.box(imp, *b)
     if well and pol == "p":
         ne = R["nw_enc_n"]
-        g.box("nwell", X1 - ne, Y1 - ne, X2 + ne, Y2 + ne)
-    return (X1, Y1, X2, Y2)
+        g.box("nwell", XL if "W" in open_ else X1 - ne, Y1 - ne, XR if "E" in open_ else X2 + ne, Y2 + ne)
+    return (XL, Y1, XR, Y2)
 
 
 def new_layout():

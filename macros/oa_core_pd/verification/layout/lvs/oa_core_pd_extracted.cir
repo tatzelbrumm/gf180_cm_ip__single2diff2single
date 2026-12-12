@@ -1,0 +1,27 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 04:10
+
+.SUBCKT oa_core_pd en en_b vdd vpc vpg vss
+M$1 vss \$12 vss vss nfet_06v0 L=17.5U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$2 \$1 \$12 vss vss nfet_06v0 L=17.5U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$4 \$12 \$12 vss vss nfet_06v0 L=17.5U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$7 vpc \$4 vss vss nfet_06v0 L=2U W=0.5U AS=0.22P AD=0.22P PS=1.88U PD=1.88U
+M$8 \$4 en_b vss vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$9 vpc \$12 \$2 vss nfet_06v0 L=1U W=10U AS=4.4P AD=4.4P PS=20.88U PD=20.88U
+M$10 \$4 \$12 vss vss nfet_06v0 L=1U W=10U AS=4.4P AD=4.4P PS=20.88U PD=20.88U
+M$11 vpc vpc vpg vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$12 vpg en vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$13 \$12 vpc \$11 vdd pfet_06v0 L=1U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$14 \$3 vpc \$9 vdd pfet_06v0 L=1U W=8U AS=2.8P AD=2.8P PS=13.4U PD=13.4U
+M$16 \$11 vpg vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=13.4U PD=13.4U
+M$18 vdd vpg vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
+M$20 \$9 vpg vdd vdd pfet_06v0 L=4U W=32U AS=11.2P AD=11.2P PS=53.6U PD=53.6U
+M$32 vpg vpg vpg vdd pfet_06v0 L=4U W=4U AS=1.76P AD=1.04P PS=8.88U PD=4.52U
+M$33 vdd vpg vpg vdd pfet_06v0 L=4U W=4U AS=1.04P AD=1.76P PS=4.52U PD=8.88U
+M$36 \$6 en_b \$4 vdd pfet_06v0 L=50U W=0.5U AS=0.22P AD=0.22P PS=1.88U PD=1.88U
+M$37 \$6 en_b vdd vdd pfet_06v0 L=50U W=0.5U AS=0.22P AD=0.22P PS=1.88U PD=1.88U
+M$38 vss \$3 vss vss nfet_06v0 L=2U W=9.99U AS=4.7952P AD=4.7952P PS=25.74U
++ PD=25.74U
+M$39 \$2 \$3 \$1 vss nfet_06v0 L=2U W=90U AS=43.2P AD=43.2P PS=197.28U
++ PD=197.28U
+M$40 \$3 \$3 vss vss nfet_06v0 L=2U W=45U AS=21.6P AD=21.6P PS=98.64U PD=98.64U
+.ENDS oa_core_pd

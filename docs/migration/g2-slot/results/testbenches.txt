@@ -1,3 +1,31 @@
+2026-12-03, after the input pad split (s2d_slot in slot_16; SUMMARY section 12). Same command, same sheets, new top hierarchy
+(33 subckts, no duplicates, nothing missing); each sheet 21 instances, 0 mismatches.
+
+tran
+  RESULT gain 0.997001 offset_to_vcm -0.000358 V vcm 1.10373 V I_vdd_5v0 98.1858 uA I_vdd_3v3 1.25539 uA
+  (before the split: gain 0.997011, offset -0.000345 V, I_vdd_5v0 43.7546 uA. The S2D core now runs on vdd_5v0; slot 5 V + ring
+   current 434.021 uA vs 434.022 uA before: results/split/ring_check.txt)
+
+mode
+  default   (20-29 us)   out-vcm +0.0989  d2s_in +0.198  bus0 0.001  bus1 0.001  en_3v3 3.29  I(vdd_5v0) 98.34 uA
+  mon       (40-49 us)   out-vcm +0.0994  d2s_in +0.199  bus0 1.204  bus1 1.006  en_3v3 3.29  I(vdd_5v0) 98.22 uA
+  swap      (60-69 us)   out-vcm -0.0994  d2s_in -0.199  bus0 0.001  bus1 0.001  en_3v3 3.29  I(vdd_5v0) 98.20 uA
+  bg_select (80-89 us)   out-vcm +0.0856  d2s_in +0.171  en_3v3 3.29  I(vdd_5v0) 99.16 uA
+  disabled  (100-109 us) en_3v3 0.00, I(vdd_5v0) 0.25 uA (0.20 before)
+  (en_3v3 is now read on s16_an_1_en_3v3, the same net; s16_an_0_en_3v3 is no longer a top-level net)
+
+powerup (now without KLU: with KLU the run stops at 6.6 us in the vdd_5v0 ramp, "timestep too small" reported in the D2S pad's
+         ESD diode, and the 140 us run did not finish in 30 min; the default sparse solver runs the deck in 6 s)
+  vdd_5v0 on, vdd_3v3 off (30-39 us): I(vdd_5v0) 0.033 uA (0.014 before), vcm 0.000 V, en_3v3 0.00   -> power-up means off
+  peak I(vdd_5v0) while vdd_3v3 is off: 8.48 uA (0.91 before) at 9.8 us, inside the vdd_5v0 ramp (5-10 us): charging current,
+         23 pC over 4-12 us (about 7 pF at 3.3 V; s2d_slot's capacitors now hang on vdd_5v0); after the ramp <= 0.43 uA
+  all on, enabled         (85-94 us): I(vdd_5v0) 98.20 uA (43.75 before; the S2D core), I(vdd_3v3) 1.26 uA, vcm 1.104 V,
+         s16_an_1 1.203 V (1.20318 before)
+  after the vdd_3v3 drop (125-134 us): I(vdd_5v0) 38.89 uA (38.87 before), vcm 1.103 V, en_3v3 0.00: the S2D core is off with
+         en_3v3, the latches hold 'on' as before
+
+---------------------------------------------------------------------------------------------------------------------
+Before the split (2026-12-02):
 Project-top testbenches (testbenches/xschem/), typical corner, 27 C, all supplies 3.3 V. 2026-12-02, after merging migration
 (the output pad's unit_r2 -> d2s_unit_r2 and its pad cell symbol from macros/gf180_cm_io; no name clashes left: the top netlists
 with 34 subckts, no duplicates, nothing missing; both pads' subckts in it are identical to each pad netlisted alone).
@@ -28,7 +56,7 @@ powerup (ring and vddd on; vdd_5v0 ramps 5-10 us with vdd_3v3 off; vdd_3v3 40-45
   peak I(vdd_5v0) while vdd_3v3 is off: 0.91 uA
   all on, enabled         (85-94 us): I(vdd_5v0) 43.75 uA, I(vdd_3v3) 1.26 uA, vcm 1.104 V, s16_an_1 1.203 V (= vcm + 0.1 V)
   after the vdd_3v3 drop (125-134 us): I(vdd_5v0) 38.87 uA, vcm 1.103 V, en_3v3 0.00, output pad off -> the latches hold 'on'
-  (open owner decision: keeper, see SUMMARY section 9; no keeper added)
+  (owner decision 2026-12-03: no keeper; the power-sequencing rule of SUMMARY section 8 / INTERFACE.md section 3 applies)
   Cross-check at the DEFAULT tolerances (same netlist, 60 min run): every window agrees to 4 digits (0.0137 / 43.7548 / 38.8708 uA,
   vcm 1.10373 / 1.10339 V, s16_an_1 1.20318 V); the peak while vdd_3v3 is off is 1.20 uA there (0.91 uA relaxed):
   it is a short spike during the vdd_5v0 ramp, and its height depends on the time step.

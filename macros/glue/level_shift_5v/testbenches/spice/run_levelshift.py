@@ -15,5 +15,6 @@ def dut(vh):
 
 T = ("Differential-input latch level shifter (cross-coupled pfet_05v0 1 um / 0.5 um x2, pull-down nfet_05v0 4 um / 0.6 um x2) "
      "with two inverter stages to out; supply vdd only, no low-voltage supply.")
-levelshift_tb("level_shift_5v", dut, T)
+if "failsafe" not in sys.argv[1:]:     # `run_levelshift.py failsafe`: the fail-safe part only
+    levelshift_tb("level_shift_5v", dut, T)
 failsafe("level_shift_5v", dut, T)

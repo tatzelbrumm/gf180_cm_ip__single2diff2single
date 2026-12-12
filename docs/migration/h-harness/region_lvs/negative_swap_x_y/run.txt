@@ -1,0 +1,2 @@
+seconds=114
+REGION_LVS FAIL: Number of devices: 3 |Number of devices: 3 ; Number of nets: 49 |Number of nets: 49 ; Final result: Netlists do not match.; final result is not 'Circuits match uniquely'; 3 d_sab/s_sab exchange report(s) in 1 block(s); exchanged exactly: True; orientation check (40 layout / 40 reference _dss devices): PASS

@@ -1,0 +1,25 @@
+ring_check.py, typical, 27 C, all supplies 3.3 V (on) / ring 5.5 V, slot supplies 0 V or floating (off). Old = commit fd5d2c48 (before the split), new = this commit.
+== old
+RESULT_ON I_vdd_5v0 -4.37559E-05 I_ring -0.000390266 I_vddd -2.12628E-11 I_vdd_3v3 -1.2554E-06 slot5V+ring_uA 434.022
+RESULT_OFF_shorted I_ring_uA 0.00212178 I_vdd_5v0_uA -1.2894E-07
+v(x1.xp0.vbp) = 5.040470e+00
+v(x1.s16_an_0_outp) = 1.732874e-02
+v(vdd_5v0) = 0.000000e+00
+RESULT_OFF_floating I_ring_uA 0.00212068 I_vdd_5v0_uA -1.28898E-07
+v(x1.xp0.vbp) = 5.040483e+00
+v(x1.s16_an_0_outp) = 1.732681e-02
+v(vdd_5v0) = 1.288983e-07
+== new
+RESULT_ON I_vdd_5v0 -9.81858E-05 I_ring -0.000335836 I_vddd -2.12628E-11 I_vdd_3v3 -1.25539E-06 slot5V+ring_uA 434.021
+RESULT_OFF_shorted I_ring_uA 0.00180301 I_vdd_5v0_uA -1.25764E-08
+v(x1.s16_an_0_vbp) = 3.951030e-97
+v(x1.s16_an_0_x) = 5.500000e+00
+v(x1.s16_an_0_y) = 5.500000e+00
+v(x1.s16_an_0_outp) = 1.196334e-03
+v(vdd_5v0) = 0.000000e+00
+RESULT_OFF_floating I_ring_uA 0.00180285 I_vdd_5v0_uA -1.25881E-08
+v(x1.s16_an_0_vbp) = 2.417687e-09
+v(x1.s16_an_0_x) = 5.500000e+00
+v(x1.s16_an_0_y) = 5.500000e+00
+v(x1.s16_an_0_outp) = 1.196366e-03
+v(vdd_5v0) = 1.258805e-08

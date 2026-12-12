@@ -1,4 +1,4 @@
 drc        PASS  743 rules, violations none
 lvs        PASS  match
 magic_drc  PASS  COUNT 0
-magic_lvs  PASS  verification/nsw_s2d_pad/magic/nsw_s2d_pad.magic_lvs.out
+magic_lvs  PASS  verification/nsw_s2d_pad/magic/nsw_s2d_pad_fixture.magic_lvs.out

@@ -1,77 +1,171 @@
 {
  "cell": "pmos_d2s_load_cascodes",
- "kind": "device_row",
- "devices_spec": [
+ "kind": "gate_lines",
+ "lines_spec": [
+  {
+   "gate": "vbpc",
+   "l": 3.0,
+   "orient": 1,
+   "islands": [
+    {
+     "dev": "PCL",
+     "w": 15.0,
+     "s": "pl",
+     "d": "l2"
+    },
+    {
+     "dev": "PCR",
+     "w": 15.0,
+     "s": "pr",
+     "d": "a",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "gate": "vbpc",
+   "l": 3.0,
+   "orient": -1,
+   "islands": [
+    {
+     "dev": "PCL",
+     "w": 15.0,
+     "s": "pl",
+     "d": "l2"
+    },
+    {
+     "dev": "PCR",
+     "w": 15.0,
+     "s": "pr",
+     "d": "a",
+     "flip": true
+    }
+   ]
+  }
+ ],
+ "w_dum": 1.0,
+ "gate_at": "mid",
+ "vias_per_stub": [
+  [
+   "gate head",
+   "vbpc",
+   4
+  ],
   [
    "PCL",
-   15.0,
-   2,
    "pl",
-   "l2"
+   4
+  ],
+  [
+   "PCL",
+   "l2",
+   4
   ],
   [
    "PCR",
-   15.0,
-   2,
    "pr",
-   "a"
+   4
+  ],
+  [
+   "PCR",
+   "a",
+   4
+  ],
+  [
+   "gate head",
+   "vbpc",
+   4
+  ],
+  [
+   "PCL",
+   "l2",
+   4
+  ],
+  [
+   "PCL",
+   "pl",
+   4
+  ],
+  [
+   "PCR",
+   "a",
+   4
+  ],
+  [
+   "PCR",
+   "pr",
+   4
   ]
  ],
- "l": 3.0,
  "bbox": [
   0.0,
   0.0,
-  20.34,
-  20.62
+  39.18,
+  13.1
  ],
  "size": [
-  20.34,
-  20.62
+  39.18,
+  13.1
  ],
  "pins": [
   {
-   "name": "l2",
+   "name": "vbpc",
    "layer": "m2",
-   "x": 5.87,
-   "y": 20.01,
-   "edge": "N"
+   "x": 19.59,
+   "y": 6.55
   },
   {
    "name": "pl",
    "layer": "m2",
-   "x": 2.35,
-   "y": 0.61,
-   "edge": "S"
-  },
-  {
-   "name": "a",
-   "layer": "m2",
-   "x": 14.47,
-   "y": 20.01,
-   "edge": "N"
+   "x": 1.85,
+   "y": 1.79
   },
   {
    "name": "pr",
    "layer": "m2",
-   "x": 10.95,
-   "y": 0.61,
-   "edge": "S"
+   "x": 20.34,
+   "y": 1.79
   },
   {
-   "name": "vbpc",
+   "name": "l2",
    "layer": "m2",
-   "x": 2.91,
-   "y": 20.01,
-   "edge": "N"
+   "x": 4.34,
+   "y": 6.55
+  },
+  {
+   "name": "a",
+   "layer": "m2",
+   "x": 20.34,
+   "y": 6.55
   },
   {
    "name": "vdd",
    "layer": "m1",
-   "x": 10.17,
+   "x": 19.59,
    "y": 1.19
   }
  ],
  "devices": [
+  [
+   "DUM0",
+   "vdd",
+   "vbpc",
+   "vdd",
+   "vdd",
+   2.0,
+   3.0,
+   2
+  ],
+  [
+   "DUM1",
+   "vdd",
+   "vbpc",
+   "vdd",
+   "vdd",
+   2.0,
+   3.0,
+   2
+  ],
   [
    "PCL",
    "l2",
@@ -94,10 +188,16 @@
   ]
  ],
  "detail": [
-  0.35,
-  -0.09,
-  25.35,
-  20.71
+  0.85,
+  0.85,
+  14.85,
+  12.25
  ],
+ "vias": {
+  "single": 0,
+  "grown": 0,
+  "cuts_added": 0,
+  "left_single": 0
+ },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

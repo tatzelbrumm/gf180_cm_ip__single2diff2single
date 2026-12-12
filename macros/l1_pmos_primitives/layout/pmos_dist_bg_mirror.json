@@ -1,0 +1,210 @@
+{
+ "cell": "pmos_dist_bg_mirror",
+ "kind": "rot_mirror",
+ "devices_spec": [
+  [
+   "PB0",
+   "cb0",
+   4
+  ],
+  [
+   "PB1",
+   "cb1",
+   4
+  ],
+  [
+   "PB2",
+   "cb2",
+   4
+  ],
+  [
+   "PBV",
+   "cbv",
+   4
+  ]
+ ],
+ "w": 6.0,
+ "l": 4.0,
+ "ncols": 4,
+ "placement": [
+  [
+   "PB2",
+   "PB0",
+   "PB1",
+   "PBV"
+  ],
+  [
+   "PBV",
+   "PB1",
+   "PB0",
+   "PB2"
+  ]
+ ],
+ "outline_fix": {},
+ "bbox": [
+  0.0,
+  0.0,
+  38.28,
+  26.08
+ ],
+ "size": [
+  38.28,
+  26.08
+ ],
+ "pins": [
+  {
+   "name": "vpg_bg",
+   "layer": "m1",
+   "x": 2.45,
+   "y": 21.37
+  },
+  {
+   "name": "cb2",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 12.11
+  },
+  {
+   "name": "cb0",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 12.73
+  },
+  {
+   "name": "cb1",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 13.35
+  },
+  {
+   "name": "cbv",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 13.97
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 19.86,
+   "y": 1.44
+  }
+ ],
+ "devices": [
+  [
+   "PB2_r0c0",
+   "cb2",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PBV_r1c0",
+   "cbv",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PB0_r0c1",
+   "cb0",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PB1_r1c1",
+   "cb1",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PB1_r0c2",
+   "cb1",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PB0_r1c2",
+   "cb0",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PBV_r0c3",
+   "cbv",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PB2_r1c3",
+   "cb2",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "DEL",
+   "vdd",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ],
+  [
+   "DER",
+   "vdd",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ]
+ ],
+ "detail": [
+  0.85,
+  0.85,
+  28.26,
+  25.23
+ ],
+ "shared": [
+  "E"
+ ],
+ "vias": {
+  "single": 24,
+  "grown": 24,
+  "cuts_added": 71,
+  "left_single": 0
+ },
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

@@ -35,6 +35,13 @@ def wrap_pex(pex):
     t = re.sub(r"(^\.ends\s+)%s\b" % name, r"\1pex_top", t, flags=re.M)
     alias = {"PAD": "pad"}
     conn = " ".join(alias.get(p, p) for p in ports)
+    # nodes Magic marks **FLOATING (metal islands without a device or port: the pad cell's 36/10 pin boxes at the core
+    # edge) have no DC path; each gets 1 TOhm to ground, so the operating point is not singular (no electrical effect)
+    floating = sorted(set(re.findall(r"^C\S*\s+(\S+)\s+\S+\s+\S+\s*;\s*\*\*FLOATING", t, re.M)
+                          + re.findall(r"^C\S*\s+\S+\s+(\S+)\s+\S+\s*;\s*\*\*FLOATING", t, re.M)) - set(ports))
+    if floating:
+        ties = "\n".join(f"Rfloat{k} {n} 0 1e12" for k, n in enumerate(floating))
+        t = re.sub(r"(^\.ends\b)", lambda m: ties + "\n" + m.group(1), t, count=1, flags=re.M)   # the first .ends: pex_top
     out = os.path.join(os.path.dirname(pex), "pex_wrapped.spice")
     with open(out, "w") as f:
         f.write(t + f"\n.subckt gf180mcu_IOPadDiff2Single {PORTS}\nXe {conn} pex_top\n.ends gf180mcu_IOPadDiff2Single\n")

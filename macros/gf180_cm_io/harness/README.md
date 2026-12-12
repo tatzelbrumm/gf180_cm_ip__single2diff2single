@@ -31,6 +31,13 @@ These views keep `GDS_FILE`; the patch's `make_wide_pad.py` would drop it for th
 Regenerated after the rail straps (`docs/ROOM_AND_LAYERS.md` section 7), with the rectangle-label fix of h-harness
 (`aeab8ef`) in `scripts/make_harness_views.py`.
 
+Regenerated 2026-12-03 from `migration` `a1e5727e`, after the orphaned digital-pin 36/10 boxes were removed from the
+pad layouts (`36276de7`, `docs/ROOM_AND_LAYERS.md` section 9). Flat XOR against the previous views: only 36/10 differs,
+3 boxes (1.305 um2) per input pad and 8 (2.934 um2) per output pad, all removed; labels identical. The top cells' `.mag`
+files lose those Metal2 rectangles, and the core-pin port indices shift down by 3 or 8; the number of ports is unchanged.
+The LEF Metal2 obstructions at the core edge now end at y 348.39 (before: 349.85 / 349.76). Base cells, replica block,
+spice and verilog are unchanged. Magic round trip identical; LVS (plain extraction) match, reports unchanged.
+
 ## Checks (2026-12-01)
 
 | Check | Result |

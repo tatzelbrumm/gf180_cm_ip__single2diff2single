@@ -1,0 +1,21 @@
+{
+ "cell": "ps_select_switches_preview",
+ "drc": 0,
+ "drc_per": {},
+ "drc_report": "macros/l2_slot_primitives/verification/ps_select_switches_preview/drc/ps_select_switches_preview.klayout.drc/ps_select_switches_preview.lyrdb",
+ "size": [
+  9.56,
+  4.48
+ ],
+ "before": "2 of the 7 devices of pmos_slot_switches 24.70 x 9.32 (bias_dist_pd, vpcl select)",
+ "devices": [
+  [
+   "TSP",
+   "l2s_p_w1l1"
+  ],
+  [
+   "SPU",
+   "l2s_p_w1l1"
+  ]
+ ]
+}

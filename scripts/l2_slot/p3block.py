@@ -1,0 +1,586 @@
+#!/usr/bin/env python3
+"""Phase 3 (session l2-slot): per-sheet layout blocks. The owner (2026-12-03): "layout follows sheets"; every layout
+cell above the primitives has a sheet of the same name and lives in macros/<block>/layout/ (pad_ref_rb's sub-blocks
+under macros/pad_ref_rb/). Each block is built only from accepted primitives (p3prims.py, pinned by commit) plus
+routing, with the router of s16_core.py (scripts/l2_slot/router.py, Metal1 to Metal3 on a 0.70 um grid; glue mode:
+cell outlines, pins from each cell's top-level labels, the cells' metal as exact obstacles).
+
+Rules (PRIMITIVE_RELAYOUT.md section 5, stretto rules 1-9): compactness first; blocks in Metal1-Metal3; current bias
+and replica bias routed in Metal1 / Metal2, Metal3 only where needed (each Metal3 segment listed in the report).
+
+Reference: the block's sheet netlist at g2-slot's accepted commit (11839d6e, with the dummies), parameters
+resolved, written as CDL (M cards, KLayout LVS) and SPICE (X cards, netgen). Checks per block: KLayout DRC (PDK
+deck), KLayout LVS (combine, check_ports), negative LVS (one device's W changed in the reference must fail), Magic DRC,
+Magic extraction + netgen, latch-up (lu_check.py: LU.3 / LU.4 / LU.7 on the flattened block), renders.
+
+    python3 scripts/l2_slot/p3prims.py fetch
+    python3 scripts/l2_slot/p3block.py <sheets checkout at fd5d2c48> <block> [build|check|all]
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import p3prims as P  # noqa: E402
+import s16_core as B  # noqa: E402
+
+ROOT = B.ROOT
+SHEETS_COMMIT = "fd5d2c48"   # g2-slot sheets with the NMOS dummies (coordinator 02:50)
+CHECKS = os.path.join(HERE, ".cache", "src_pmos_abut", "scripts", "primitives")
+
+
+# ---- block definitions ---------------------------------------------------------------------------------------------
+# place: (instance, cell, x, y, orient, {cell pin: block net}); (x, y) = lower left of the cell's outline after orient
+BLOCKS = {}
+
+
+def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None):
+    BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
+                        join=join or {},
+                        cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
+
+
+# bias_dist_pd: the slot's reference legs (20 devices + 4 dummies). One row 26.08 um high: OA mirror, OA cascodes, BG
+# cascodes, BG mirror (rotated by 180 degrees: its cb pins face the cascodes), then the single transistors in two abutted columns;
+# 2.1 um (3 tracks) between cells, 3.5 um margins (ports on the bottom edge).
+_Y, _G = 3.5, 2.1
+_xa = _G
+_xc = _xa + 95.46 + _G     # mirrors with the second contact row (fddad169): 95.46 x 25.46, 42.56 x 26.08
+_xd = _xc + 11.50 + _G
+_xb = _xd + 6.94 + _G
+_x1 = _xb + 42.56 + _G
+_x2 = _x1 + 6.30 + _G
+block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "bias_dist_pd",
+      round(_x2 + 4.78 + _G, 2), round(_Y + 26.08 + 3.5, 2), [
+    ("A", "pmos_dist_oa_mirror", _xa, _Y, None, dict(vpg_oa="vpg_oa", co0="co0", co1="co1", co2="co2", vdd="vdd")),
+    ("C", "pmos_oa_cascodes", _xc, _Y, None, dict(co0="co0", co1="co1", co2="co2", d0="d0", d1="d1", d2="d2",
+                                                   vpc_oa="vpc_oa", vdd="vdd")),
+    ("D", "pmos_dist_bg_cascodes", _xd, _Y, None, dict(cb0="cb0", cb1="cb1", cb2="cb2", d0="d0", d1="d1", d2="d2",
+                                                        vpcl="vpcl", vdd="vdd")),
+    ("Bm", "pmos_dist_bg_mirror", _xb, _Y, "R180", dict(vpg_bg="vpg_bg", cb0="cb0", cb1="cb1", cb2="cb2", cbv="cbv",
+                                                       vdd="vdd")),
+    ("PBCV", "l2s_p_w12l1nf2", _x1, _Y, None, dict(d="ivcm", g="vpc_bg", s="cbv", vdd="vdd")),
+    ("PS0", "l2s_p_w4l1", _x1, _Y + 9.98, None, dict(d="iout0", g="en0_b", s="d0", vdd="vdd")),
+    ("PS1", "l2s_p_w4l1", _x1, _Y + 9.98 + 7.48, None, dict(d="iout1", g="en1_b", s="d1", vdd="vdd")),
+    ("PS2", "l2s_p_w4l1", _x2, _Y, None, dict(d="iout2", g="en2_b", s="d2", vdd="vdd")),
+    ("TSP", "l2s_p_w1l1", _x2, _Y + 7.48, None, dict(d="vpc_bg", g="selbg_b", s="vpcl", vdd="vdd")),
+    ("SPU", "l2s_p_w1l1", _x2, _Y + 7.48 + 4.48, None, dict(d="vpcl", g="selbg", s="vdd", vdd="vdd")),
+    ("TSN", "l2s_tsn", _x2, _Y + 7.48 + 2 * 4.48, None, dict(vpc_bg="vpc_bg", vpcl="vpcl", selbg="selbg", vss="vss")),
+], {
+    "vpg_oa": ("bottom", 2, 40), "vdd": ("bottom", 40, 95), "vpc_oa": ("bottom", 96, 112),
+    "vpg_bg": ("bottom", 120, 165), "vpc_bg": ("bottom", 160, 180), "ivcm": ("bottom", 160, 180),
+    "iout0": ("bottom", 160, 180), "iout1": ("bottom", 160, 180), "iout2": ("bottom", 160, 180),
+    "en0_b": ("bottom", 160, 180), "en1_b": ("bottom", 160, 180), "en2_b": ("bottom", 160, 180),
+    "selbg": ("bottom", 160, 180), "selbg_b": ("bottom", 160, 180), "vss": ("bottom", 160, 180),
+}, detail=(140.0, 0.0, 182.24, 33.08))
+
+
+# bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the
+# bottom edge, the others facing up). Second row: pnp8, bg_npair_slot (l2s_su_bg above it), pmos_bg_mirror,
+# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG; l2s_su_bg (67.3 um) in a third row above them. 2.1 um between cells, 3.5 um margins, ports on the bottom edge.
+_ya = 3.5
+_yb = _ya + 18.08 + _G
+_xp = _G
+_xn = _xp + 29.84 + _G
+_xm = _xn + 36.28 + _G
+_xk = _xm + 24.96 + _G
+_xs = _xk + 6.94 + _G
+block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd",
+      round(_G + 112.0 + _G, 2), round(_yb + 23.84 + _G + 6.58 + 3.5, 2), [
+    ("R", "bg_res", _G, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
+    ("Q", "pnp8", _xp, _yb, None, dict(ea="ea", e2="e2", vss="vss")),
+    ("N", "bg_npair_slot", _xn, _yb, None, dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss")),
+    ("S1", "l2s_su_bg", _xn, _yb + 23.84 + _G, None, dict(en_b="en_b", ms1m="ms1m", ks="ks", vdd="vdd")),
+    ("M", "pmos_bg_mirror", _xm, _yb, None, dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd")),
+    ("K", "pmos_bg_cascodes", _xk, _yb, None, dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="vdd")),
+    ("MS2", "l2s_n_w10l1", _xs, _yb, None, dict(d="ks", g="g", s="vss", vss="vss")),
+    ("SKS", "l2s_n_w1l1", _xs, _yb + 12.68, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
+    ("MS3", "l2s_n_w0p5l2", _xs, _yb + 12.68 + 3.68, None, dict(d="vpg", g="ks", s="vss", vss="vss")),
+    ("SPG", "l2s_p_w1l1", _xs, _yb + 12.68 + 3.68 + 3.18, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
+], {
+    "vss": ("bottom", 2, 50), "vpc": ("bottom", 10, 50), "vpg": ("bottom", 50, 70), "en_b": ("bottom", 60, 116),
+    "en": ("bottom", 90, 116), "vdd": ("bottom", 70, 116),
+}, detail=(70.0, 20.0, 116.2, 59.7))
+
+
+# bias_tree_rb (pad_ref_rb sub-sheet): PMOS mirror on the left; right column: nmirror_tree_rb, BNC above it, then
+# TGN, TDN, TGP abutted in a row on top. Ports on the bottom edge.
+_tx = _G + 13.72 + _G
+_ty1 = _Y + 10.53 + 1.4
+_ty2 = _ty1 + 3.68 + 1.4
+block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bias_tree_rb",
+      round(_tx + 20.28 + _G, 2), round(_Y + 22.52 + 3.5, 2), [
+    ("P", "pmos_tree_mirror", _G, _Y, None, dict(vbp="vbp", vbnc="vbnc", vdd="vdd")),
+    ("N", "nmirror_tree_rb", _tx, _Y, None, dict(ni="ni", vbp="vbp", vss="vss")),
+    ("BNC", "l2s_n_w1l15", _tx, _ty1, None, dict(d="vbnc", g="vbnc", s="vss", vss="vss")),
+    ("TGN", "l2s_n_w1l1", _tx, _ty2, None, dict(d="iref", g="en", s="ni", vss="vss")),
+    ("TDN", "l2s_n_w1l1", _tx + 3.5, _ty2, None, dict(d="ni", g="en_b", s="vss", vss="vss")),
+    ("TGP", "l2s_tgp", _tx + 7.0, _ty2, None, dict(en_b="en_b", ni="ni", iref="iref", vdd="vdd")),
+], {
+    "vdd": ("bottom", 2, 16), "vbp": ("bottom", 2, 20), "vbnc": ("bottom", 10, 25), "vss": ("bottom", 18, 40),
+    "ni": ("bottom", 18, 40), "iref": ("bottom", 18, 40), "en": ("bottom", 18, 40), "en_b": ("bottom", 18, 40),
+}, detail=(15.0, 10.0, 40.3, 29.52))
+
+
+# vref_s2d_rb (pad_ref_rb sub-sheet): F (nfold_rb_slot) in a row, SF (next to NI at slot level, decision 3) and SPD
+# above it. Ports on the bottom edge.
+_vy = _Y + 6.84 + 1.4
+block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vref_s2d_rb",
+      round(_G + 44.96 + _G, 2), round(_vy + 3.68 + 3.5, 2), [
+    ("F", "nfold_rb_slot", _G, _Y, None, dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss")),
+    ("SF", "l2s_n_w2l6nf2", _G, _vy, None, dict(d="vref", g="ni", vss="vss")),
+    ("SPD", "l2s_n_w1l1", _G + 15.02 + _G, _vy, None, dict(d="vref", g="en_b", s="vss", vss="vss")),
+], {
+    "vdd": ("bottom", 2, 25), "vbnc": ("bottom", 2, 25), "vref": ("bottom", 20, 47), "vss": ("bottom", 20, 47),
+    "ni": ("bottom", 2, 47), "en_b": ("bottom", 20, 47),
+}, detail=(0.0, 0.0, 25.0, 18.92))
+
+
+# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, mirrored (MX) so that their top
+# plate pins face the ports on the bottom edge (rebuilt 2026-12-03 with the true MX; the first build had R0, see
+# s16_core.ORIENT).
+block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bypass_rb",
+      round(_G + 42.44 + _G + 30.44 + _G, 2), round(_Y + 41.77 + 1.0, 2), [
+    ("CBR", "capb_vref", _G, _Y, "MX", dict(vref="vref", vss="vss")),
+    ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, "MX", dict(vcm="vcm", vss="vss")),
+], {"vref": ("bottom", 2, 45), "vss": ("bottom", 2, 77), "vcm": ("bottom", 45, 77)},
+    detail=(30.0, 0.0, 60.0, 15.0))
+
+
+# vcm_rb (pad_ref_rb sub-sheet): bottom row RVCM (l2s_rvcm, with the four end stripes), BD / BM / MDM
+# (nmirror_bd_slot), SPD; second row the tail (pmos_vcm_tail), the pair (pmos_rb_tubs, its own n-well on bt), CB
+# (capb_cb 12 x 12; the stretto stage may change its aspect ratio). Ports on the bottom edge.
+_vyb = _Y + 13.30 + _G
+_vxu = _G + 16.72 + _G
+block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vcm_rb",
+      round(_G + 46.2 + _G + 22.88 + _G + 3.5 + _G, 2), round(_vyb + 22.52 + 3.5, 2), [
+    ("RV", "l2s_rvcm", _G, _Y, None, dict(ivcm="ivcm", vssv="vss", sub="vss")),
+    ("BDM", "nmirror_bd_slot", _G + 46.2 + _G, _Y, None, dict(bd="bd", vcm="vcm", vss="vss")),
+    ("SPD", "l2s_n_w1l1", _G + 46.2 + _G + 22.88 + _G, _Y, None, dict(d="vcm", g="en_b", s="vss", vss="vss")),
+    ("BT", "pmos_vcm_tail", _G, _vyb, None, dict(bt="bt", vbp="vbp", vdd="vdd")),
+    ("BAB", "pmos_rb_tubs", _vxu, _vyb, None, dict(BA_g="ivcm", BA_d="bd", BA_s="bt", BB_d="vcm", BB_s="bt")),
+    ("CB", "capb_cb", _vxu + 13.88 + _G, _vyb, None, dict(vcm="vcm", vss="vss")),
+], {"ivcm": ("bottom", 2, 45), "vss": ("bottom", 2, 80), "vdd": ("bottom", 2, 45), "vbp": ("bottom", 2, 45),
+    "vcm": ("bottom", 45, 80), "en_b": ("bottom", 60, 80)}, detail=(0.0, 15.0, 40.0, 44.92))
+
+
+# oa_core_pd: the Oguey-Aebischer core. Bottom row: the NMOS pair (oa_npair_slot), the start-up (l2s_su_oa) above it;
+# upper row: the PMOS mirror (pmos_oa_core_mirror, fddad169), a column of PMOS single transistors (P8C, P2C, P0C, SVPG),
+# two columns of NMOS ones (MC10 / MS2; SKS / MS3), the triode pair (oa_triode_slot). Ports on the top edge.
+_oyb = _Y + 16.10 + _G + 7.20 + _G
+_oxp = _G + 27.56 + _G
+_oxn1 = _oxp + 6.30 + _G
+_oxn2 = _oxn1 + 3.50 + _G
+_oxt = _oxn2 + 4.50 + _G
+block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd",
+      round(_oxt + 12.28 + _G, 2), round(_oyb + 25.46 + 3.5, 2), [
+    ("NP", "oa_npair_slot", _G, _Y, None, dict(d10="d10", vnc="vnc", vres="vres", vss="vss")),
+    ("SU", "l2s_su_oa", _G, _Y + 16.10 + _G, None, dict(ks="ks", ms1="ms1", en_b="en_b", vdd="vdd")),
+    ("PM", "pmos_oa_core_mirror", _G, _oyb, None, dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd")),
+    ("P8C", "l2s_p_w8l1nf2", _oxp, _oyb, None, dict(d="vnc", g="vpc", s="c8", vdd="vdd")),
+    ("P2C", "l2s_p_w2l1", _oxp, _oyb + 7.48, None, dict(d="vbr", g="vpc", s="c2", vdd="vdd")),
+    ("P0C", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48, None, dict(d="vpc", g="vpc", s="vpg", vdd="vdd")),
+    ("SVPG", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48 + 4.48, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
+    ("MC10", "l2s_n_w10l1", _oxn1, _oyb, None, dict(d="vpc", g="vbr", s="d10", vss="vss")),
+    ("MS2", "l2s_n_w10l1", _oxn1, _oyb + 12.68, None, dict(d="ks", g="vbr", s="vss", vss="vss")),
+    ("SKS", "l2s_n_w1l1", _oxn2, _oyb, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
+    ("MS3", "l2s_n_w0p5l2", _oxn2, _oyb + 3.68, None, dict(d="vpc", g="ks", s="vss", vss="vss")),
+    ("TR", "oa_triode_slot", _oxt, _oyb, None, dict(vbr="vbr", vres="vres", vss="vss")),
+], {"vpg": ("top", 2, 30), "vdd": ("top", 2, 30), "vpc": ("top", 30, 66), "en": ("top", 30, 45),
+    "en_b": ("top", 2, 66), "vss": ("top", 40, 66)}, detail=(28.0, 28.0, 66.74, 59.96))
+
+
+# pad_ref_rb (parent of the four sub-blocks above): 2 x 2 around one horizontal channel. Top row (ports facing down):
+# bias_tree_rb, vcm_rb; bottom row mirrored (MX, ports facing up): vref_s2d_rb under bias_tree_rb (ni / vbnc short),
+# bypass_rb under vcm_rb (vcm short). The block's ports leave on the left edge of the channel (iref / en / en_b come
+# from the left column; the slot-level side is chosen at assembly). Nets from the sheet.
+_PCH = 5.6                       # channel height (8 tracks)
+_pyc0 = 1.0 + 46.27              # channel bottom = top of bypass_rb
+_pyc1 = _pyc0 + _PCH             # channel top = bottom of the upper row
+_pxr = _G + 49.16 + _G           # right column
+block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
+      round(_pxr + 80.98 + _G, 2), round(_pyc1 + 44.92 + 1.0, 2), [
+    ("Xt", "bias_tree_rb", _G, _pyc1, None, None),
+    ("Xc", "vcm_rb", _pxr, _pyc1, None, None),
+    ("Xr", "vref_s2d_rb", _G, round(_pyc0 - 18.92, 2), "MX", None),
+    ("Xb", "bypass_rb", _pxr, 1.0, "MX", None),
+], {n: ("left", 2.0, round(_pyc1 + 44.92 - 1.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+    detail=(0.0, _pyc0 - 12.0, 60.0, _pyc1 + 12.0))
+
+
+# ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------
+_CTRL = "macros/s16_ctrl/netlist/source/s16_ctrl.spice"
+# s16_ls5: input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat
+# s16_ctrl before; no keepers (owner, 3 Dec 11:35). Nets from the sheet.
+# Task R P1 (owner, 8 Dec 17:20; built by l1-logic-macros): repacked from 27.13 x 23.3 to 18.9 x 17.0, the gaps down to
+# the rule distances, the three cells unchanged. XI beside XL's NMOS half: its 3.3 V n-well top 1.735 um below XL's
+# vdd5 n-well (NW.2b_MV 1.7 um); XO 0.44 um right of XL (DV.2), its A pin level with XL's out; 0.35 um margins (abutted,
+# MY- or MX-mirrored neighbours are DRC-clean); W = 27 grid steps, ports on the 0.7 um grid (x = 0.35 + 0.7 k).
+block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 18.9, 17.0, [
+    ("XI", "std_inv_2", 0.78, 2.35, None, None),
+    ("XL", "level_shift_5v", 4.95, 0.35, None, None),
+    ("XO", "hv_inv_1", 15.14, 5.55, None, None),
+], {"vdd3": ("bottom", 0.7, 4.2), "in": ("bottom", 0.7, 4.9), "vss": ("bottom", 0.7, 18.2),
+    "vdd5": ("bottom", 10.0, 18.2), "out_b": ("bottom", 10.0, 18.2), "out": ("bottom", 12.0, 18.2)})
+
+
+
+# s16_mode: the mode decoder, 22 standard cells (PR 3.92 um) in four abutted rows, alternately mirrored (MX) so that
+# neighbouring rows share a rail: VSS at rows 0 / 1-2 / 3 top, VDD at rows 0-1 / 2-3. Cells abut within a row (rails
+# continuous). One supply pin per rail is routed (the row's first cell); the others are joined by abutment ("_" nets,
+# not routed). Bottom row the output gates (next to the ports), top row the input decoding. Routing on Metal2 /
+# Metal3 over the cells. Ports on the bottom edge.
+_MROWS = [["XOLD", "XOLX", "XOSB", "XOBD", "XOOA"],
+          ["XORC", "XIE", "XIE2", "XIB", "XT1", "XT2"],
+          ["XT3", "XIS", "XIM", "XIX", "XAX", "XAB"],
+          ["XI3", "XNV", "XAS", "XAM", "XAF"]]
+_MW = {"XI3": 3.36, "XIE": 3.36, "XIE2": 3.36, "XIS": 3.36, "XIM": 3.36, "XIX": 3.36, "XIB": 3.36}
+_MY0 = 3.5
+_mplace = []
+for _r, _row in enumerate(_MROWS):
+    _x = _G
+    for _k, _n in enumerate(_row):
+        _rep = {0: ("VSS", "VDD"), 1: ("VSS",), 2: ("VDD",), 3: ("VSS",)}[_r] if _k == 0 else ()
+        _ov = {"*": 1}
+        _ov.update({p: ("_" + _n + "_" + p) for p in ("VDD", "VSS") if p not in _rep})
+        _mplace.append((_n, {"XI": "std_inv_2", "XN": "std_nor2_2", "XA": "std_nand2_2", "XT": "std_nand2_2",
+                             "XO": "std_nor2_2"}[_n[:2]] if _n not in _MW else "std_inv_2",
+                        round(_x, 2), round(_MY0 + 3.92 * _r, 2), "MX" if _r % 2 else None, _ov))
+        _x += _MW.get(_n, 5.04)
+block("s16_mode", _CTRL, "s16_ctrl/s16_mode", round(_G + 25.2 + _G, 2), round(_MY0 + 4 * 3.92 + 1.4, 2), _mplace,
+      {n: ("bottom", 1.0, round(_G + 25.2 + _G - 1.0, 2)) for n in
+       ("vdd3", "vss", "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "en", "ld", "lx", "sb", "bd", "rc", "oa",
+        "bs")})
+
+
+# s16_ctrl (parent): two rows around one horizontal channel. Top row (ports facing down): the four switch-enable
+# shifters XLLD, XLLX, XLSB, XLBD and the decoder XM (east end, next to the digital inputs). Bottom row: the switch
+# cluster (west end, pad side), then XLRC, XLE, XLO, XLS mirrored (MX, ports facing up). Every sub-block sits on the
+# 0.70 um routing grid (x a multiple of 0.7; y such that its port stubs end on grid nodes), so that adjacent stubs
+# (s16_ls5: out, out_b, vdd5 0.3 um apart) are reached on grid. The cluster: ten xgates in four columns, at most
+# three high (a fourth one below the channel was not reachable), grouped by shared nets so that one Metal3 vertical
+# serves a column: T1..T3 (ld5 / lx5, outp / outn / vinp / vinn), T4..T6 (lx5 / sb5), T7 / T8 (bd5, bus0 / bus1),
+# T9 / T10 (rc5, the rb and pad nets); the en_3v3 drivers XH1 / XH2 below the two short columns. The
+# xgates' Metal2 bars stand 0.35 to 0.51 um outside their outline: 2.1 um between xgates in a column (one Metal2 track
+# between the bars), 4.2 um between columns (six Metal3 tracks). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins).
+# s16_ls5 is placed as built: no keepers (owner, 3 Dec 11:35). Ports (slot floorplan, p3slot.py): the pad nets
+# on the west edge (the pads' pins and s2d_slot), everything else on the east edge (pad_ref_rb, the cores, the
+# harness pins and the bus resistors).
+_CCH = 14.0                      # channel height (20 tracks)
+_cyb = 0.5                       # bottom row (MX): stub ends at 0.5 + 23.3 - 0.35 = 23.45 = 0.35 + 0.7 * 33
+_cy0 = _cyb + 23.3               # channel bottom
+_cy1 = round(_cy0 + _CCH, 2)     # top row y = 37.8 = 0.7 * 54
+_CP = 29.4                       # shifter pitch (27.13 + 2.27, a multiple of 0.7)
+_cplace = []
+for _k, _n in enumerate(("XLLD", "XLLX", "XLSB", "XLBD")):
+    _cplace.append((_n, "s16_ls5", round(_G + _k * _CP, 2), _cy1, None, None))
+_CW = 157.5                      # 225 grid steps
+_cplace.append(("XM", "s16_mode", round(_CW - _G - 29.4, 2), _cy1, None, None))
+_cxc = (_G, 12.04, 21.98, 31.92)  # cluster columns (5.74 wide, 4.2 apart)
+_cyt = round(_cy0 - 0.3 - 0.505 - 3.88, 2)   # top xgate of a column (its Metal2 bars 0.3 below the channel edge)
+for _col, _names in enumerate((("XT1", "XT2", "XT3"), ("XT4", "XT5", "XT6"), ("XT7", "XT8"), ("XT9", "XT10"))):
+    for _r, _n in enumerate(_names):
+        _cplace.append((_n, "xgate", _cxc[_col], round(_cyt - _r * (3.88 + 2.1), 2), None, None))
+_cplace += [("XH1", "hv_inv_1", 21.98, 1.0, None, None), ("XH2", "hv_inv_1", 31.92, 1.0, None, None)]
+for _k, _n in enumerate(("XLRC", "XLE", "XLO", "XLS")):
+    _cplace.append((_n, "s16_ls5", round(39.9 + _k * _CP, 2), _cyb, "MX", None))
+assert 39.9 + 3 * _CP + 27.13 <= _CW - _G
+_CH_ = round(_cy1 + 23.3 + 1.0, 2)
+block("s16_ctrl", _CTRL, "s16_ctrl", _CW, _CH_, _cplace, dict(
+    {n: ("left", 2.0, round(_CH_ - 2.0, 2)) for n in
+     ("outp", "outn", "vinp", "vinn", "vcm_pad", "vref_pad", "en_3v3", "en_3v3_b")},
+    **{n: ("right", 2.0, round(_CH_ - 2.0, 2)) for n in
+       ("vcm_rb", "vref_rb", "en5", "en5_b", "oa5", "oa5_b", "bs5", "bs5_b", "bus0", "bus1", "vdd5", "vss", "vdd3",
+        "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6")}),
+    join={"bg5": "en5", "bg5_b": "en5_b"}, detail=(0.0, 0.0, 40.0, _cy1 + 6.0))
+
+# ---- reference netlists from the sheet ------------------------------------------------------------------------------
+def load_sheet(sheets, blk):
+    sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
+    import xs
+    subs = xs.read_spice(os.path.join(sheets, blk["netlist"]))
+    rev = subprocess.run(["git", "-C", sheets, "rev-parse", "--short=8", "HEAD"], capture_output=True,
+                         text=True).stdout.strip()
+    return subs, rev
+
+
+def fmt_um(v):
+    return f"{v * 1e6:.6g}u"
+
+
+def jn(blk, n):
+    return blk.get("join", {}).get(n, n)
+
+
+def sub_ports(blk, subs, name):
+    return list(dict.fromkeys(jn(blk, p) for p in subs[name]["ports"]))
+
+
+def needed(subs, name, out=None):
+    """the sheet subcircuits a block uses, children first"""
+    out = [] if out is None else out
+    for ins in subs[name]["insts"].values():
+        if ins["cell"] in subs and ins["cell"] not in out:
+            needed(subs, ins["cell"], out)
+    if name not in out:
+        out.append(name)
+    return out
+
+
+def leaf_cells(subs, names):
+    return sorted({ins["cell"] for n in names for ins in subs[n]["insts"].values()
+                   if ins["cell"] not in subs and ins["cell"] in P.LOCK and P.LOCK[ins["cell"]] is P.GLUE})
+
+
+def card(blk, subs, iname, ins, pre):
+    p, model = ins["params"], ins["cell"]
+    nodes = [jn(blk, n) for n in ins["nodes"]]
+    base = iname[1:] if iname[0] in "Xx" else iname
+    if model == "vsource":                   # 0 V joins: one net (blk["join"])
+        return None
+    if "fet" in model:
+        return f"{pre}{base} {' '.join(nodes)} {model} W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
+    if "ppolyf" in model:
+        return f"X{base} {' '.join(nodes)} {model} r_width={fmt_um(p['r_width'])} r_length={fmt_um(p['r_length'])}"
+    if "cap" in model:
+        return f"X{base} {' '.join(nodes)} {model} c_width={fmt_um(p['c_width'])} c_length={fmt_um(p['c_length'])}"
+    kv = " ".join(f"{k}={int(v) if isinstance(v, float) and v.is_integer() else v}" for k, v in p.items())
+    return f"X{base} {' '.join(nodes)} {model}{' ' + kv if kv else ''}"
+
+
+def flatten_glue(text, lib):
+    """expand the X calls of the subcircuits defined in `lib` (glue cells, recursively) into their devices"""
+    subs, cur = {}, None
+    for line in lib.splitlines():
+        t = line.split()
+        if not t or t[0].startswith("*"):
+            continue
+        if t[0].lower() == ".subckt":
+            cur = t[1]
+            subs[cur] = ([x for x in t[2:] if "=" not in x], [])
+        elif t[0].lower().startswith(".ends"):
+            cur = None
+        elif cur:
+            subs[cur][1].append(t)
+
+    def split(t):
+        k = next((i for i in range(1, len(t)) if "=" in t[i]), len(t))     # nets + model / subckt, then params
+        return t[1:k - 1], t[k - 1], t[k:]
+
+    def expand(t, prefix, nmap):
+        nets, model, prm = split(t)
+        m = [nmap.get(n, prefix + n) for n in nets]
+        if t[0][0] in "Xx" and model in subs:
+            pins, body = subs[model]
+            res = []
+            for u in body:
+                res += expand(u, prefix + t[0] + "_", dict(zip(pins, m)))
+            return res
+        return [" ".join([t[0][0] + prefix + t[0][1:]] + m + [model] + prm)]
+    out = []
+    for line in text.splitlines():
+        t = line.split()
+        if t and t[0][0] in "Xx" and len(t) > 2 and split(t)[1] in subs:
+            out += expand(t, "", {})
+        else:
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def write_refs(sheets, blk, d):
+    """CDL (KLayout dialect, the PDK converter's output plus the glue cells' KLayout CDL) and SPICE (xschem dialect
+    plus the glue cells' Magic netlists, for netgen) of the block and every sub-sheet it instantiates"""
+    subs, rev = load_sheet(sheets, blk)
+    name = blk["name"]
+    names = needed(subs, name)
+    leaves = leaf_cells(subs, names)
+    hdr = (f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
+           + (f"\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else ""))
+    os.makedirs(d, exist_ok=True)
+    out = {}
+    for kind, pre in (("cdl", "M"), ("spice", "X")):
+        f = os.path.join(d, f"{name}.{kind}")
+        with open(f, "w") as fh:
+            fh.write(hdr + "\n")
+            for n in names:
+                fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n))}\n")
+                for iname, ins in subs[n]["insts"].items():
+                    c = card(blk, subs, iname, ins, pre)
+                    if c:
+                        fh.write(c + "\n")
+                fh.write(f".ends {n}\n")
+        out[kind] = f
+    # KLayout's reference: the SPICE (X cards, xschem dialect) through the PDK's converter, as passives' checks do
+    # (resistors and PNPs are only read as devices in KLayout's dialect); then the glue cells' KLayout CDL
+    conv = os.path.join(os.environ.get("PDK_ROOT", "/foss/pdks"), os.environ.get("PDK", "gf180mcuD"), "libs.tech",
+                        "klayout", "tech", "lvs", "gf180_xschem_klayout_spice_convert.py")
+    subprocess.run([sys.executable, conv, "-o", out["cdl"], out["spice"]], check=True, capture_output=True)
+    # the converter drops the X of subcircuit calls (a sub-sheet or a glue cell): put it back
+    calls = set(names) | set(leaves)
+    fixed = []
+    for line in open(out["cdl"]).read().splitlines():
+        t = line.split()
+        if t and not t[0].startswith(("*", ".", "X", "x")) and t[-1] in calls:
+            line = "X" + line
+        fixed.append(line)
+    with open(out["cdl"], "w") as fh:
+        fh.write("\n".join(fixed) + "\n")
+    # glue cells: KLayout cannot match a standard cell on its own (its NMOS bulk is the substrate, not its VSS pin), so
+    # in the KLayout reference they are flattened into their devices (KLayout then flattens the layout's glue cells,
+    # which have no schematic counterpart); the netgen reference keeps them as subcircuits (their Magic netlists)
+    if leaves:
+        lib = "\n".join(open(P.path(c, "net")).read() for c in leaves)
+        flat = flatten_glue(open(out["cdl"]).read(), lib)
+        with open(out["cdl"], "w") as fh:
+            fh.write(flat)
+        with open(out["spice"], "a") as fh:
+            for c in leaves:
+                fh.write(f"* {c} ({P.LOCK[c][0]})\n" + open(P.path(c, "mspice")).read().rstrip() + "\n")
+    # negative: the first MOS device's W doubled must make LVS fail
+    neg = os.path.join(d, f"{name}_negative.cdl")
+    txt = open(out["cdl"]).read()
+    m = (re.search(r"^([MX]\S+ .*fet\S* .*?W=)([0-9.e+-]+)(u|e-6)", txt, re.M | re.I)      # first MOS, else
+         or re.search(r"^([A-Z]\S+ .*?\bW=)([0-9.e+-]+)(u|e-6)", txt, re.M | re.I))       # first device with a W
+    with open(neg, "w") as fh:
+        fh.write(txt[:m.start(2)] + f"{float(m.group(2)) * 2:g}" + txt[m.end(2):])
+    out["neg"], out["neg_dev"] = neg, m.group(1).split()[0]
+    out["rev"], out["ports"] = rev, sub_ports(blk, subs, name)
+    out["subs"] = subs
+    return out
+
+
+# ---- build --------------------------------------------------------------------------------------------------------
+def block_gds(c):
+    return os.path.join(ROOT, "macros", BLOCKS[c]["macro"], "layout", c + ".gds") if c in BLOCKS else P.path(c)
+
+
+def cell_ports(c, subs):
+    return subs[c]["ports"] if c in subs else P.subckt_ports(c)
+
+
+def build(blk, out_dir, subs=None):
+    B.I.clear()
+    for inst, cell, x, y, orient, nets in blk["place"]:
+        if nets is None or "*" in nets:   # from the sheet (the instance's nodes on the cell's ports, in order), with
+            ins = subs[blk["name"]]["insts"][inst]       # the overrides of a dict holding "*" (e.g. rails joined by abutment)
+            over = {k: v for k, v in (nets or {}).items() if k != "*"}
+            nets = {p: over.get(p, jn(blk, n)) for p, n in zip(cell_ports(cell, subs), ins["nodes"])}
+        B.place(inst, cell, x, y, nets, orient)
+    B.BOX_W, B.BOX_H, B.CELL = blk["W"], blk["H"], blk["name"]
+    B.PORTS, B.GROUND, B.SHIELD, B.GLUE = blk["ports"], "vss", None, True
+    B.GLUE_COST, B.KEEPOUT, B.PORT_EDGE = blk["cost"], blk["keepout"], "bottom"
+    B.prim_gds = block_gds
+    B.prims = P
+    B.M2_PIN_JOG = True
+    B.WIDTH_FIX = True
+    gds = os.path.join(out_dir, blk["name"] + ".gds")
+    first = []
+    for attempt in range(10):
+        r = B.build(gds, os.path.join(out_dir, blk["name"] + "_route.json"), first)
+        bad = [f.split(":")[0] for f in r["failed"]]
+        print(f"{blk['name']}: attempt {attempt}: failed {r['failed']}", flush=True)
+        if not bad:
+            break
+        first = list(dict.fromkeys(bad + first))
+    r["deduped"] = dedupe(gds)
+    if r["deduped"]:
+        print(f"{blk['name']}: merged identical copies {r['deduped']}", flush=True)
+    return gds, r
+
+
+def dedupe(gds):
+    """A parent block copies each sub-block's tree, so a primitive used in two sub-blocks arrives twice (KLayout names
+    the copy `cell$1`). Each copy whose geometry equals the original (XOR of every layer empty, same labels) is
+    replaced by the original, so every primitive appears once. Returns the merged names."""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(gds)
+    merged = []
+    for c in list(ly.each_cell()):
+        m = re.fullmatch(r"(.+)\$\d+", c.name)
+        if not m or not ly.has_cell(m.group(1)):
+            continue
+        a = ly.cell(m.group(1))
+        same = a.bbox() == c.bbox()
+        for li in ly.layer_indexes():
+            if not same:
+                break
+            ra, rc = db.Region(a.begin_shapes_rec(li)), db.Region(c.begin_shapes_rec(li))
+            ta = sorted((t.string, t.x, t.y) for t in db.Texts(a.begin_shapes_rec(li)).each())
+            tc = sorted((t.string, t.x, t.y) for t in db.Texts(c.begin_shapes_rec(li)).each())
+            same = (ra ^ rc).is_empty() and ta == tc
+        if not same:
+            continue
+        name = c.name
+        for pc in {pi.parent_cell_index() for pi in c.each_parent_inst()}:
+            for inst in ly.cell(pc).each_inst():
+                if inst.cell_index == c.cell_index():
+                    inst.cell_index = a.cell_index()
+        c.prune_cell()
+        merged.append(name)
+    ly.write(gds)
+    return merged
+
+
+def metal3_segments(gds, cell):
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.cell(cell)
+    reg = db.Region(top.shapes(ly.layer(42, 0))).merged()
+    return [(round(p.bbox().left * ly.dbu, 2), round(p.bbox().bottom * ly.dbu, 2), round(p.bbox().right * ly.dbu, 2),
+             round(p.bbox().top * ly.dbu, 2)) for p in reg.each()]
+
+
+def check(blk, gds, refs, vdir, render_dir):
+    sys.path.insert(0, CHECKS)
+    import l1_checks
+    import relayout_prims as RP
+    name = blk["name"]
+    shutil.rmtree(vdir, ignore_errors=True)
+    n, per, rep = l1_checks.drc(gds, name, os.path.join(vdir, "drc"))
+    ok, log = l1_checks.lvs(gds, name, refs["cdl"], os.path.join(vdir, "lvs"))
+    nok, nlog = l1_checks.lvs(gds, name, refs["neg"], os.path.join(vdir, "lvs_negative"))
+    mn, mok, mrpt, mout = l1_checks.magic_netgen(gds, name, refs["spice"], os.path.join(vdir, "magic"))
+    lu = subprocess.run([sys.executable, os.path.join(HERE, "lu_check.py"), "--per-well", gds], capture_output=True,
+                        text=True).stdout.strip()
+    os.makedirs(render_dir, exist_ok=True)
+    RP.draw(gds, os.path.join(render_dir, name + ".png"), top_labels_only=True)
+    if blk.get("detail"):
+        RP.draw(gds, os.path.join(render_dir, name + "_detail.png"), list(blk["detail"]))
+    rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
+    res = dict(block=name, sheets_commit=refs["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok, lvs_log=rel(log),
+               negative=dict(changed=refs["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn, netgen=mok,
+               magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, size=[blk["W"], blk["H"]],
+               metal3=metal3_segments(gds, name), primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
+    with open(os.path.join(vdir, "RESULTS.json"), "w") as f:
+        json.dump(res, f, indent=1)
+    print(f"{name}: KLayout DRC {n} {per or ''}; LVS {'match' if ok else 'MISMATCH'}; negative "
+          f"{'fails as expected' if not nok else 'DID NOT FAIL'}; Magic DRC {mn}; netgen {'match' if mok else 'MISMATCH'};"
+          f" {blk['W']} x {blk['H']} um; Metal3 shapes {len(res['metal3'])}", flush=True)
+    print(lu, flush=True)
+    return res
+
+
+def main():
+    sheets, name = sys.argv[1], sys.argv[2]
+    what = sys.argv[3] if len(sys.argv) > 3 else "all"
+    blk = BLOCKS[name]
+    base = os.path.join(ROOT, "macros", blk["macro"])
+    out_dir = os.path.join(base, "layout")
+    refs = write_refs(sheets, blk, os.path.join(base, "netlist", "lvs"))
+    gds = os.path.join(out_dir, name + ".gds")
+    if what in ("build", "all"):
+        gds, r = build(blk, out_dir, refs["subs"])
+        if r["failed"]:
+            raise SystemExit(f"{name}: routing failed: {r['failed']}")
+    if what in ("check", "all"):
+        check(blk, gds, refs, os.path.join(base, "verification", "layout"), os.path.join(base, "layout", "render"))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,88 @@
+{
+ "cell": "l2s_su_oa",
+ "kind": "gate_stack",
+ "rows_spec": [
+  [
+   "MS1A",
+   0.5,
+   "vdd",
+   "ms1"
+  ],
+  [
+   "MS1B",
+   0.5,
+   "ks",
+   "ms1"
+  ]
+ ],
+ "nf": 1,
+ "l": 50.0,
+ "bbox": [
+  0.0,
+  0.0,
+  54.42,
+  7.2
+ ],
+ "size": [
+  54.42,
+  7.2
+ ],
+ "pins": [
+  {
+   "name": "ks",
+   "layer": "m2",
+   "x": 0.34,
+   "y": 3.93,
+   "edge": "W"
+  },
+  {
+   "name": "ms1",
+   "layer": "m2",
+   "x": 54.08,
+   "y": 2.53,
+   "edge": "E"
+  },
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 1.95,
+   "y": 6.86,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 27.21,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "MS1A",
+   "ms1",
+   "en_b",
+   "vdd",
+   "vdd",
+   0.5,
+   50.0,
+   1
+  ],
+  [
+   "MS1B",
+   "ms1",
+   "en_b",
+   "ks",
+   "vdd",
+   0.5,
+   50.0,
+   1
+  ]
+ ],
+ "detail": [
+  0.14,
+  0.85,
+  54.28,
+  7.06
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

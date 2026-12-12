@@ -1,0 +1,8 @@
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/lvlshift_up/schematic/xschem/lvlshift_up_glue.sch
+.subckt lvlshift_up_glue DVDD DVSS IN INB OUT
+*.PININFO DVDD:B DVSS:B IN:I INB:I OUT:O
+MM1 net1 IN DVSS DVSS nfet_06v0 L=0.7u W=1.5u nf=1
+MM3 OUT net1 DVDD DVDD pfet_06v0 L=0.7u W=1.5u nf=1
+MM5 OUT INB DVSS DVSS nfet_06v0 L=0.7u W=1.5u nf=1
+MM6 net1 OUT DVDD DVDD pfet_06v0 L=0.7u W=1.5u nf=1
+.ends

@@ -1,0 +1,1 @@
+300 seconds per ngspice run (run_deck.py --sim-timeout); cases that converge take 2 ... 90 s. With it, a finished ngspice run returns 0 to CACE: the deck writes a failing placeholder for every failed measure and OPok for the operating point

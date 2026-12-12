@@ -46,6 +46,10 @@ layout. Two of the four `g1-test-decks` decks run on the design (section 2, item
 | vref replica | all | 0.475 .. 0.792 V at 3.0 V |
 | slot, behavioural pads | ss, 27 C, 3.0 V ring | every mode correct |
 
+**Correction 2026-12-03:** these two files did NOT cover every device: devv skipped the glue cells (level shifters, `hv_inv_1`,
+switches: 136 transistors) and the standard cells. With the fixed `devv.py`, ff -40 C after the input pad split: 555
+devices, none above its supply, ff -40 C and ss 125 C (`results/slot_modes_split/devv_README.txt`); the two files below are superseded.
+
 **(2) Device voltages at 5.5 V** (`devv_5v5_ff_m40.txt`, `devv_5v5_ss_125.txt`: every device of `slot_16`, all terminal
 pairs, OA selected, BG selected, disabled, slot 3.3 V off)
 
@@ -278,6 +282,27 @@ With enable high 4 of the 8 bits are on (en, oa or bs, ld or lx, rc; 5 in mon), 
 enable = 0, slot vdd_3v3 (register 0x51 bit 2) before vdd_5v0 (bit 1), so the latch inputs are defined when vdd_5v0
 rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable = 0 every latch holds 'off'. The rule
 does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does.
+
+**Decided (owner, 2026-12-03 11:35 UTC): no keepers on `s16_ls5`. The operating rule is the protection.** The keeper item
+is closed. (A "vdd_5v0 on whenever the ring is up" rule, owner 13:42, was dropped again at about 14:10 UTC: h-harness found
+in the RTL that register 0x51's power bits reach only the slot selected in 0x50 and reset to off, so it cannot be met.)
+- **Switch on:** `enable` = 0; slot `vdd_3v3` on (register 0x51 bit 2) **before** slot `vdd_5v0` (bit 1); then `enable` = 1.
+- **Switch off:** `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
+- **Why it is required:** with `vdd_3v3` off and `vdd_5v0` on the `level_shift_5v` latches have no driven input. After a
+  `vdd_3v3` loss while enabled they hold 'on' (`v3_drop_def` / `v3_drop_mon`: slot stays on, 34 uA, `vcm` / `vref` driven
+  onto the pads' nets, in `mon` also `analog_bus0` / `1` at about 1.1 V); held by leakage only they drift to
+  cross-conduction, **up to 4.1 mA from `vdd_5v0` at -40 C** (`en_ctrl` case 4: 63 uA .. 4.1 mA over the corners at -40 C,
+  165 uA sf 125 C); and 2 of 20 in-slot `vdd_5v0` ramps came up wrong (`ramp_glitch_lsv`). The cell alone (l1-logic-macros,
+  `macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md`, merged at 0678f878) powers up **high
+  in 30 / 30** runs with the slot's 3.3 V off; in `s16_ls5` the shifter is wired inverted (latch `out` = NOT bit), so 'high'
+  is the **'bit off'** state: favourable, and not by itself the reason for the rule.
+- **Harness facts and firmware requirements:** see `docs/OPERATING_LIMITS.md` section 1.1 on `migration` (h-harness,
+  019060b5, merged; RTL line references there). In short: 0x51's power bits act only on the slot selected in 0x50 and
+  reset to off; firmware powers slot 16 up in two writes (bit 2, then bit 1) and powers it down in the reverse order
+  before changing 0x50. They are not restated here.
+- **Not covered:** a reset or software fault that drops `vdd_3v3` while `vdd_5v0` stays on; then the states above apply.
+- The sheet notes on `s16_ls5` / `s16_ctrl` that call the keeper an open decision are left as they are (no sheet change,
+  coordinator); this section is the decided state.
 Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's
 internal node), 9 min per case instead of seconds; the cell alone converges normally.
 
@@ -295,7 +320,7 @@ IHP style (outline, pin stubs; `make_syms.py`). These are starting points for ma
 | `macros/bg_core_pd/schematic/xschem/bg_core_pd.sch` | IHP sheet ported | resistor strings as vector instances with bus labels (as IHP); PB / PBC rewired as self-biased cascode with RC[0:8] |
 | `macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch` | new, IHP style | IHP's bias_dist_pd is another circuit |
 | `macros/pad_ref_rb/schematic/xschem/{pad_ref_rb,bias_tree_rb,vcm_rb,vref_s2d_rb,bypass_rb}.sch` | IHP sheets ported (bypass_rb redrawn) | vcm_rb: IHP OTA kept, RVCM serpentine in place of the IHP replica stage |
-| `macros/s16_ctrl/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch` | `draw_logic.py` (columns, neighbour nets wired, long nets labelled) | keeper noted on s16_ls5 / s16_ctrl as an open owner decision |
+| `macros/s16_ctrl/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch` | `draw_logic.py` (columns, neighbour nets wired, long nets labelled) | keeper noted on s16_ls5 / s16_ctrl as an open owner decision (decided 2026-12-03: no keeper, operating rule; section 8) |
 | `macros/slot_16/schematic/xschem/slot_16.sch` | `draw_logic.py` | block structure as IHP slot_7 |
 
 ## 10. Project top sheet and testbenches (coordinator 2026-12-02 ~19:15)
@@ -323,3 +348,180 @@ IHP style (outline, pin stubs; `make_syms.py`). These are starting points for ma
   at reltol 3e-3 (the default crawls for more than 25 min at the enable after the 3.3 V ramp).
 - `macros/slot_16` xschemrc now sets `env(PDK)` / `PDK_ROOT` defaults and keeps the caller's library-path proc, so the
   standard-cell symbols inside the glue gates resolve when the rc is used alone, too.
+
+## 11. Layout dummies on the sheets (owner decision 4, 2026-12-03)
+
+Lists: `S16_CORE_PARTITION.md` section 4 (`claude/l2-slot` @ e8299413) and, as the coordinator added, l2-slot's
+`BACKANNOTATION.md` (resistor stripes) and l1-nmos-arrays' rebuilt `bg_npair_slot`. Goal: each cell's LVS reference
+is the sheet alone. Gate-line end dummies take the gate net (owner); PMOS rules from l1-pmos-arrays via the
+coordinator (continuous gate bar). Added by `scripts/g2slot/add_dummies.py` to each sheet as it was (a dashed frame
+"[D] layout dummies" in free space, nothing else redrawn) and to the source netlist. Sheet vs source 0 mismatches
+each; xschem netlists before / after in `results/dummies/` (`netlist_diff.txt`; the NMOS fix of the existing sheet dummies in `nmosfix_netlist_diff.txt`).
+
+| sheet | dummies | connection | source |
+| --- | --- | --- | --- |
+| `oa_core_pd` | DMPL, DMPR pfet W 4 L 4 nf 4 (mirror end dummies) | D = S = B = vdd, G = vpg | `pmos_oa_core_mirror` XDEL / XDER (claude/l1-pmos-arrays c33b0ab6) |
+| `oa_core_pd` | DP0 pfet W 4 L 4 nf 1 (P0's partner finger) | D = G = S = vpg, B = vdd | `pmos_oa_core_mirror` XDP0_c1 |
+| `oa_core_pd` | DN nfet W 9.99 L 2 nf 6 (the cell's end fingers, merged) | D = S = B = vss, G = vnc | `oa_npair_slot` XM2 (claude/l1-nmos-arrays 89ed17e7) |
+| `oa_core_pd` | DT nfet W 2 L 17.5 nf 2 | D = S = B = vss, G = vbr | `oa_triode_slot` XM2 (89ed17e7) |
+| `vcm_rb` | MDM (was MDM[1:0], 2 x W 2 nf 1) nfet W 3 L 6 nf 2 | D = S = B = vss, G = bd | `nmirror_bd_slot` XM2 (89ed17e7) |
+| `bias_tree_rb` | MDTN6 / MDTN7 nf 1 -> nf 2 (W 2 / 2.4 unchanged) | D = S = B = vss, G = ni | `nmirror_tree_rb` XM2 (W 4.4 nf 4; claude/l1-nmos-arrays 6a567e6a) |
+| `bias_dist_pd` | DPOL, DPOR pfet W 4 L 4 nf 4 | D = S = B = vdd, G = vpg_oa | `pmos_dist_oa_mirror` XDEL / XDER (c33b0ab6) |
+| `bias_dist_pd` | DPBL, DPBR pfet W 4 L 4 nf 4 | D = S = B = vdd, G = vpg_bg | `pmos_dist_bg_mirror` XDEL / XDER (c33b0ab6) |
+| `bg_core_pd` | DPL, DPR pfet W 4 L 4 nf 4 | D = S = B = vdd, G = vpg | `pmos_bg_mirror` XDEL / XDER (c33b0ab6) |
+| `bg_core_pd` | DNP nfet W 10 L 10 nf 2 (NA / NB pair end fingers) | D = S = B = vss, G = g | `bg_npair_slot` XM2 (claude/l1-nmos-arrays 89ed17e7) |
+| `bg_core_pd` | DR0..3 ppolyf_u_1k_6p0 1 x 7.90 um (bg_res dummy stripes) | all terminals vss | `bg_res` (4 stripes on sub) |
+| `vcm_rb` | DRV0..3 ppolyf_u_1k_6p0 1 x 7.90 um (l2s_rvcm dummy stripes) | all terminals vss | `l2s_rvcm` (4 stripes on sub) |
+
+Not added: the F row ends of `vref_s2d_rb` (DFLD; removed by the owner). The PMOS dummies are copied from
+l1-pmos-arrays' committed netlists (c33b0ab6): each mirror has exactly two end dummies W 4 L 4 nf 4 (1 um fingers).
+Testbenches after the change: round trip gain 0.997; mode and power-up windows within 0.5 mV / 0.01 uA of before.
+P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is l2-slot's single transistor `l2s_p_w8l1nf2`
+(W 8 L 1 nf 2), as on the sheet.
+
+## 12. s2d_slot in slot_16: the input pad split (coordinator 2026-12-03, "go for s2d_slot in slot_16")
+
+- **Merge:** `claude/g2-input-pad` @ 98cbd21c (merge commit 9755f0bf). None of g2-input-pad's files were edited.
+- **Net plan (coordinator):** `XS2D` (`s2d_slot`) in `slot_16` on `vdd_5v0` / `vss_5v0`; `iref` = the `bias_dist_pd` leg `iout1`
+  that fed the pad (internal net `s2d_iref`, no new leg); `en_3v3` / `en_3v3_b` / `vcm` = the slot's nets; `outp` / `outn` =
+  `s16_an_0_outp` / `_outn` (`s16_ctrl` keeps them); new slot pins `s16_an_0_vbp`, `s16_an_0_x`, `s16_an_0_y`. The input pad's
+  7 pins are now `outn outp vref vbp vcm x y`; `s16_an_0_iref`, `s16_an_0_en_3v3`, `s16_an_0_en_3v3_b` are gone (with the joins
+  `Vse0` / `Vseb0`). D2S pins and `vref_s2d_rb` / `pad_ref_rb` are unchanged. Interface: `INTERFACE.md` section 2.
+- **Changed:** `macros/slot_16/netlist/source/slot_16.spice`, `netlist/source/gf180_cm_ip__single2diff2single.spice`,
+  `slot_16.sym` (`make_syms.py`), the `slot_16` and top sheets (`draw_logic.py`; on the top sheet the pad part's core-edge nets
+  are on labels, because its pins are on the right of its symbol), `macros/slot_16/schematic/xschem/xschemrc` (adds the input
+  pad's sheet directory; no symbol name clashes), probe names in `tb_sheets.py` (`en_3v3` is read on `s16_an_1_en_3v3`).
+- **Identity proof** (`scripts/g2slot/check_slot_split.py`, the method of g2-input-pad's `check_split.py`, imported, not
+  edited): old top + old `slot_16` + unsplit pad (`netlist/source/unsplit/`) against new top + new `slot_16` + pad part +
+  `s2d_slot`, both flattened to primitives, devices mapped by `check_split.ref_path`, 0 V joins merged.
+  `python3 -I scripts/g2slot/check_slot_split.py docs/migration/g2-slot/results/split/gf180_cm_ip__single2diff2single_before_split.spice docs/migration/g2-slot/results/split/slot_16_before_split.spice`
+  -> **PASS: 362 devices, 274 nets, 0 mismatches**; the one declared difference, the supply move (`s2d_slot` on `vdd_5v0` /
+  `vss_5v0` instead of the ring), is applied to and counted on 49 devices. Negative test (x / y swapped at `XS2D`): FAIL, 8
+  mismatches, exit 1. Logs: `results/split/`. The drawn sheets follow from their sources: `check_sheets.py` (0 mismatches, all
+  sheets incl. `slot_16` and the top) and g2-input-pad's `check_split.py --sheet` (s2d_sys sheet: 89 devices, 0 mismatches). The
+  top sheet netlists with 33 subckts, no duplicates, nothing missing.
+- **Testbenches with the new top** (`python3 scripts/g2slot/tb_sheets.py tran mode powerup`, `results/testbenches.txt`): every
+  signal number as before (gain 0.997, offset -0.36 mV, mode windows within 0.3 mV); `I(vdd_5v0)` 43.75 -> 98.2 uA because the
+  S2D core now draws from the slot's 5 V. **Total slot 5 V + ring current unchanged: 434.021 uA vs 434.022 uA before**
+  (`results/split/ring_check.txt`, old tree = fd5d2c48).
+- **Power-up** (`results/testbenches.txt`): off with `vdd_3v3` off 0.033 uA (0.014 before); on 98.20 uA; after the 3.3 V drop
+  38.89 uA (38.87; the S2D core goes off with `en_3v3`). Peak during the `vdd_5v0` ramp 8.48 uA (0.91 before): charging
+  current, 23 pC (about 7 pF now on `vdd_5v0`). The deck now runs **without KLU**: with KLU it stopped at 6.6 us in the ramp
+  ("timestep too small") and the full run did not finish in 30 min; without, 6 s.
+- **New state to note (INTERFACE N6):** with the slot's 5 V off and the ring up, `vbp` is undriven (0 V), so the pad part's
+  tails are on; `x` / `y` see only NMOS in the slot and rise to the ring: 1.8 nA ring current (2.1 nA before), no device above 5.5 V.
+- **Out of date (coordinator: g1-test-decks updates them, not g2-slot):** the behavioural-pad slot decks (`slot_modes.py`,
+  `pads_behavioural` `s2d_beh`) still model the old input pad pins (`iref`, `en_3v3`, `en_3v3_b`; no `vbp` / `x` / `y`).
+- Status: 0c4561a9 and e6ac9bcf accepted by the coordinator (rerun). Merge into `migration` waits for g1-test-decks' deck DUT
+  switch (same hold as g2-input-pad's split).
+
+## 13. Primitive frames [P] from l2-slot's list (coordinator 2026-12-03 04:24 / 05:26)
+
+l2-slot's list `claude/l2-slot` 7c94103e (`docs/migration/l2-slot/frames/<sheet>.frames`, `frames.json`; made on the sheets of
+fd5d2c48; supersedes 56ed83e6), accepted by the coordinator, is drawn on 8 sheets by `scripts/g2slot/draw_frames.py` (reads
+l2-slot's files from git, edits none of them): 74 rectangles (`P` layer 10, dash 6, text `[P] cell (k/n)` at 0.25), appended to
+each sheet, nothing else changed. Log: `results/frames.txt`.
+- Per frame the script finds the instances it enclosed on the fd5d2c48 sheet and requires the same set inside it on the
+  current sheet. 7 sheets are unchanged since fd5d2c48: their lines are l2-slot's, verbatim. On `slot_16` (redrawn for
+  `s2d_slot`) two frames move with their instances: `l2s_do` by (560, 30) (XDO0..11), `l2s_rbus` by (560, -210) (XRB0..3);
+  `l2s_pd` (XPDV, XPDR) stays. 0 errors.
+- Each sheet netlisted with xschem before and after: identical (8 of 8). `check_sheets.py`: TOTAL MISMATCHES 0. The script is
+  idempotent (it removes its own [P] frames before appending). Renders: `render/<cell>.png` next to each sheet.
+- Edge crossings with frames already on the sheets (reported to l2-slot; not changed): small-device [P] rectangles over the
+  slightly smaller function frames `[E] enable` (oa_core_pd XSVPG, XSKS; bg_core_pd two), the `[L] legs` frame of bias_dist_pd
+  (three `l2s_p_w4l1`), bias_tree_rb (`nmirror_tree_rb (1/2)`, `pmos_tree_mirror` over the dummy area `[3]`), vcm_rb
+  (`pmos_vcm_tail` over `[DM] layout dummies`), vref_s2d_rb (`[1]`, `[2] disable`). Text: on oa_core_pd the `[P]` titles of XSVPG
+  and XSKS overlap the `[E] enable` titles, and the cascode row's `[P]` titles sit on the lower edge of
+  `pmos_oa_core_mirror (1/2)`.
+- **l2s_rbus dummies (coordinator 05:45, owner decision 4):** `XRR0`, `XRR1`, `XRR6`, `XRR7` added to `slot_16` (source netlist and
+  sheet, in stripe order RR0 RR1 | RB0..3 | RR6 RR7 in the RB column), `ppolyf_u_1k_6p0` W 1 L 50 um, every terminal on
+  `vss_5v0` (= `sub` of l2-slot's reference `claude/l2-slot` a6b25a33 `macros/slot_16/cells/l2s_rbus/netlist/l2s_rbus.spice`).
+  `check_sheets` 0 mismatches; tran / mode results identical to the last digit; `check_slot_split.py` PASS (362 / 274 / 0) with
+  the four listed as later additions (checked: all terminals on `vss_5v0`; not compared). The `[P] l2s_rbus` frame of
+  7c94103e still holds RB0..3 only (moved with them by (560, 30)); **l2-slot asked for a new rectangle** enclosing RR0..RR7:
+  x 3117.5 .. 3187.5, y -202.5 .. 742.5 on the current sheet (`Vsr0` at y -270 stays outside).
+- **Frame list 0ac80fac** (l2-slot's rerun of 7c94103e on 6d458b1e): `[P] l2s_rbus` now encloses RR0 RR1 RB0..3 RR6 RR7
+  (x 3117.5 .. 3187.5, y -202.5 .. 742.5); the other frames are unchanged. `draw_frames.py` now reads 0ac80fac: 74 frames, 0 errors,
+  netlists identical, nothing moved; `check_sheets` 0 mismatches.
+
+## 14. d2s_slot in slot_16: the output pad split, option (c) (coordinator's go 2026-12-03 14:10)
+
+- **What:** `XD2S` (`d2s_slot`, g2-output-pad; `migration` 7b459279, `XPDH` at L 30 since 446c6090) in `slot_16` on
+  `vdd_5v0` / `vss_5v0` / `vdd_3v3`. Inputs: `d2s_vinp` / `d2s_vinn` (switch-matrix outputs, before the split the pad
+  pins `s16_an_1_vinp` / `_vinn`), `vref` = `vcm`, `iref` = `d2s_iref` (`bias_dist_pd` leg `iout2`), `en_3v3` /
+  `en_3v3_b`. Slot pins `s16_an_1_{en_hvd,vfb,vabp,a,vcn2,b,vabn}` (l2-slot `p3slot.py` `PAD1_NETS` c) replace
+  `s16_an_1_{vinp,vinn,vref,iref,en_3v3,en_3v3_b}`; the joins `Vse1` / `Vseb1` / `Vsv1` are gone. Project top: `XP1` is the
+  12-pin pad part. `slot_16`'s xschemrc puts the output pad's sheet folder before the glue paths (two `std_inv_2.sym`
+  with different pin positions).
+- **Identity proof** (`scripts/g2slot/check_slot_split_d2s.py`, imports g2-output-pad's `check_split.py` read / flatten /
+  MAP / ADDED / IDENT, unedited): **PASS 466 devices, 331 nets, 0 mismatches**; declared: its five ADDED pad-part devices,
+  its two identifications (`ag` = `a`, `en_bdp` = `en_bd`), the supply move of `d2s_slot` (`vdd_5v0`->`vdd5v0` 51,
+  `vss_5v0`->`vss5v0` 69, `vdd_3v3`->`vddd` 2). Negative test (`a` / `b` swapped at `XD2S`): FAIL 4.
+- **Sheet-level check** (`scripts/g2slot/check_d2s_sheet.py`): `d2s_slot`'s five subcircuits netlist identically from the
+  `slot_16` sheet, the project top and the top testbench as from the pad's own sheet; with the glue folder first (negative
+  test) `XI1` / `XI2` lose all connections (`net1` .. `net8`): FAIL.
+- `check_sheets.py` 0 mismatches; frames 74 / 0 errors (`l2s_rbus` moved with its 8 instances); crossings 0; the input-split
+  proof still PASS (362 / 274 / 0) against the state before this split (`check_slot_split.py`, arguments 3-4).
+- **Top testbenches** (`tb_sheets.py tran mode powerup`, `results/split_d2s/tb_sheets.txt`, on the merged tree): every
+  signal number as before (gain 0.997001, offset -0.353 mV; mode windows within 0.05 mV); `I(vdd_5v0)` 98.2 -> 184.1 uA
+  (`d2s_slot` now draws from the slot's 5 V; +0.82 uA of that from `XPDH` at L 30). Power-up: 0.033 uA with `vdd_3v3` off,
+  peak 8.59 uA. **New: after the `vdd_3v3` drop `I(vdd_5v0)` is 124.8 uA (38.9 before) and the output pad stays enabled,
+  driving `s16_an_1` to 1.103 V (= `vcm`)**: `d2s_slot`'s own level shifter now has its input inverters `XI1` / `XI2` on the
+  slot's `vdd_3v3` (before: the pad's always-on `VDD`), so its latch holds 'on' like `s16_ls5`. The sequencing rule
+  (section 8) excludes that state; the coordinator takes it into the owner report.
+- **Slot benches** (real pad part instead of `d2s_beh`; on the merged tree: `XPS` w 40u nf 5, `XPDH` L 30):
+  - **The slot decks now run without KLU.** With KLU they crawled after the output stage's enable delay (about 30 us: one
+    `slot_modes` deck > 3000 s, run lost); without it the 14 cases take 23 s with the same values.
+  - `slot_modes` 3.3 V typical (`results/split_d2s/slot_modes_3v3_d2s.txt`): 14 / 14; signals as before; `I5` 184.09 uA,
+    `I3` 1.26 uA (`d2s_slot`'s `XI1` / `XI2` on `vdd_3v3`); `v3_drop_*`: output pad stays on (`pad_out` - `vcm` 0.000 V),
+    `I5` 124.79 uA.
+  - Output pad core-edge levels at 3.0 / 3.3 / 5.0 / 5.5 V: INTERFACE.md section 2 (`results/split_d2s/d2s_edge_levels.txt`).
+  - `crit3` (`results/split_d2s/crit3_d2s.txt`, 76 decks, 51 s): slot unpowered, a new net forced to 5.5 V through 1 kOhm:
+    `vabn` 0.84 mA, `a` 0.47 mA, `en_hvd` 0.33 mA, `vcn2` 0.23 mA into the dead `vdd_5v0` (PMOS drains of the bias
+    tree, `XPCR`, `en_delay`); `vfb`, `vabp`, `b` about 0. In the circuit the pad part holds these nets with the slot off
+    (`en_hvd` pulled down, `vabn` clamped low by `XSABN`, `vabp` high by `XSABP` onto NMOS only, `a` isolated by `XPS`), so
+    the currents need a fault. Powered: forcing `en_hvd` to -0.5 V draws 0.33 mA (I5 526 uA).
+  - `devv` default, 5.5 V ff -40 C (`results/split_d2s/devv_5v5_ff_m40_d2s.txt`): 644 devices, 0 without node data, worst
+    5.50 V (the ring). devv now uses `rshunt` 1e9: `s2d_en`'s keeper midpoint `kpm` (two series 25 um NMOS without junction
+    areas) is held by gmin only and drifted to 139 V without KLU; reported to g2-input-pad's owner via the coordinator.
+
+## 15. Task V row 6: slot references and supply currents, CACE deck (owner 4 Dec, `docs/launch/V_gaps_TASK.md`)
+
+**Representative subset, owner 4 Dec** ("Hold off on the full deck, choose representative subsets (a few dozen, not
+6000+)"): 39 cases, the same on schematic and rcx. The list and the reason for each case are in
+`macros/slot_16/verification/cace/README.md`. No full-grid results exist.
+
+- **Deck:** `macros/slot_16/verification/cace/slot_16.yaml`, one drawn testbench sheet `templates/slot_16_tb_modes.sch`.
+  - The sheet has slot_16, the input and output pad parts as loads on the core-edge pins, supplies, enable / dig_in,
+    and the bus loads and drives. Sources sit in one row on one GND bus.
+  - The generator is `scripts/g2slot/cace_slot16.py`. Its `--check` mode regenerates the files and compares them. It also
+    netlists the sheet as CACE does and checks all 66 pins of x1 / XP0 / XP1 and the 26 sources / resistors by name.
+    Negative test: the first draft's overlap (bus drives on their resistors) FAILs.
+  - The table and the view comparison come from `scripts/g2slot/cace_slot16_table.py`.
+- **Analysis:** DC operating point.
+  - The power-up transient stalls at about 20 µs (`cap_nmos_06v0_b`).
+  - At typical / 27 °C / 5.0 V the operating point equals the slot_modes transient within 0.1 mV / 0.07 µA.
+  - Start-up and the en_ctrl transients are not covered (the cap_nmos_06v0_b stall). For a later run: l2-output-pad's
+    charge-form model `cap_nmos_06v0_bq.spice` (claude/l2-output-pad f9467aae).
+- **Limits:** from SPEC only.
+  - pad_ref_rb vcm / vref bands in modes 0 / 1.
+  - en_ctrl static current on vdd_3v3, slot disabled: 240 nA while vdd_3v3 ≤ vdd_5v0, 2 µA while vdd_3v3 > vdd_5v0
+    (owner 4 Dec).
+  - Everything else is reported without a limit.
+- **Rerun** (from `macros/slot_16/verification/cace/`):
+  - `cace slot_16.yaml -s schematic -j 4 --no-plot`
+  - `touch netlist/rcx/slot_16.spice && cace slot_16.yaml -s rcx -j 4 --no-plot`
+  - Then `scripts/g2slot/cace_slot16_table.py <RUN> <view> results/<view>`.
+
+| Deck | View | Cases | Pass / fail / not run | Worst case (conditions) |
+| --- | --- | ---: | --- | --- |
+| slot_16 | schematic | 39 | 39 / 0 / 0 | vcm 1.0882 V (ss/ss 125 °C 3.0/3.0 V, bandgap; band 1.03..1.15); vref 0.4198 V (ff/ss −40 °C 3.0 V, bandgap; band 0.10..1.15) and 0.9577 V (ss/ff 125 °C 5.5 V; band ..1.28); I(vdd_3v3) disabled 65.8 nA (ff/ff 125 °C 3.6 V; limit 240 nA / 2 µA) |
+| slot_16 | rcx (delivered slot_16, l2-slot 1cb9d2af, GDS md5 05e0f3ab…) | 39 | 39 / 0 / 0 | vcm 1.087 V; vref 0.4207 / 0.9588 V; I(vdd_3v3) disabled 66.5 nA (same cases); rcx − schematic ≤ 3.4 mV vcm, 2.5 mV vref, 3.8 µA I(vdd_5v0) |
+
+- **Supply currents, reported without a limit:**
+  - enabled: I(vdd_5v0) 145..273 µA; I(vdd_3v3) 0.57..2.65 µA;
+  - disabled: I(vdd_5v0) ≤ 0.105 µA.
+- **Mixed MOS × R corners:** they widen vref to 0.420..0.958 V. The resistor-tied corners gave 0.461..0.852 V. vcm is
+  unchanged.
+- **Results:** `macros/slot_16/verification/cace/results/` (`README.md`, per view `cases.md` / `cases.csv` /
+  `cace_summary.md` / console output `cace_console.txt`, `compare_schematic_rcx.md`).

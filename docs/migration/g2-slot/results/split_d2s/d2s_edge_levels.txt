@@ -1,0 +1,6 @@
+output pad core-edge levels: slot_modes deck, default mode (pad input vref + 0.1 V), typical, 27 C, slot supplies = ring,
+real pad part (XPS 40u nf 5, XPDH L 30), average 50..60 us; padout = output pad's pad node (1 kOhm load), vcm_s = vcm
+ring 3.0 V: en_hvd1=2.988 vfb1=1.198 vabp1=0.913 a1=1.843 vcn21=2.990 b1=0.724 vabn1=1.922 padout=1.198 vcm_s=1.099
+ring 3.3 V: en_hvd1=3.286 vfb1=1.204 vabp1=1.212 a1=2.140 vcn21=3.265 b1=0.727 vabn1=1.924 padout=1.204 vcm_s=1.104
+ring 5.0 V: en_hvd1=4.977 vfb1=1.231 vabp1=2.906 a1=3.841 vcn21=3.722 b1=0.733 vabn1=1.932 padout=1.231 vcm_s=1.131
+ring 5.5 V: en_hvd1=5.474 vfb1=1.239 vabp1=3.404 a1=4.341 vcn21=3.730 b1=0.735 vabn1=1.935 padout=1.239 vcm_s=1.139

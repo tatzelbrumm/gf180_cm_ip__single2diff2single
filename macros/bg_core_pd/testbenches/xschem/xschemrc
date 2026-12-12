@@ -1,0 +1,10 @@
+# testbench rc (g2-slot block_tb.py): the PDK's rc (sets 180MCU_MODELS for the MODEL block), the slot's rc (glue
+# cells, every slot block), then this folder
+if { ![info exists env(PDK_ROOT)] } { set ::env(PDK_ROOT) /foss/pdks }
+if { ![info exists env(PDK)] } { set ::env(PDK) gf180mcuD }
+if {![info exists PDK]} {
+    source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+    set PDK $env(PDK)
+}
+source [file normalize [file join [file dirname [info script]] ../../../slot_16/schematic/xschem/xschemrc]]
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]]

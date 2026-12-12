@@ -16,7 +16,14 @@ RES = enum("typical", "ff", "ss")
 TEMP = enum(-40, 27, 125)
 V33 = enum(3.0, 3.3)
 V50 = enum(5.0, 5.5)
-S = 5.0 / 3.3  # supply scaling of voltage ranges and supply currents at 5.0 V (proposed)
+S = 5.0 / 3.3  # supply scaling of supply currents at 5.0 V (proposed)
+# Input range (owner 2026-12-03 ~12:15 UTC, "keep today's design"; docs/migration/coordinator/LIMIT_CHANGES.md on
+# migration): INL <= 2 mV over u = +-0.35 V at every supply. Replaces the IHP 3.3 V window (pad 0.1 .. 1.0 V at
+# vref 0.5 V, u = -0.4 .. +0.5 V) and the scaled 5.0 V window (u = +-0.758 V).
+U_RANGE = 0.35
+# Operating point of the dc and window rows (coordinator 2026-12-03 12:22): v_cm = 1.12 V at every supply, the
+# interface value (LIMIT_CHANGES 2026-12-01 17:25) at which the owner's known input range is stated.
+VCM_OP = 1.12
 
 HEADER = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
@@ -93,7 +100,7 @@ def deck():
             "mismatch": cond("Local mismatch on (sw_stat_mismatch)", "Mismatch", 0),
             "u0": cond("DC input u = pad - vref", "u0", 0, "V"),
             "vstep": cond("Input step (tran)", "Vstep", 0, "V"),
-            "umax": cond("Half width of the DC sweep", "umax", 0.5, "V"),
+            "umax": cond("Half width of the DC sweep (INL window)", "umax", U_RANGE, "V"),
             "ven": cond("en_3v3 level", "en", 3.3, "V"),
             "ven0": cond("en_3v3 before 1 us", "en0", 3.3, "V"),
             "venb": cond("en_3v3_b level", "enb", 0, "V"),
@@ -108,25 +115,26 @@ def deck():
         return {
             "Gain": spec("Gain", None, 1.99, 2, 2.01, "d(outp - outn)/d(pad - vref) from u = +-0.1 V (ideal 2)"),
             "Vos_in": spec("Input offset (systematic)", "mV", -1, 0, 1, "vd(u = 0) / Gain"),
-            "INL": spec("Integral nonlinearity", "mV", ANY, ANY, 2,
-                        "Max deviation from the small-signal line over u = +-umax, input-referred"),
+            "INL": spec("Integral nonlinearity over u = +-0.35 V", "mV", ANY, ANY, 2,
+                        "Max deviation from the small-signal line over u = +-umax, input-referred (known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md)"),
             "Vcm_err": spec("Output common-mode error", "mV", -30, ANY, 30, "(outp + outn)/2 - vcm at u = 0"),
             "Iio": spec("Ring current" + tag, "uA", ANY, ANY, iio_max, "From DVDD at u = 0"),
             "Icore": spec("Pad 3.3 V supply current", "uA", ANY, ANY, ANY, "From VDD at u = 0 (report)"),
         }
 
     P["dc_3v3_params"] = param("tb_dc.sch", dc_vars, dc_specs(135, ""),
-                               {"vdd": V33, "corner_mos": MOS, "corner_r": RES, "temp": TEMP},
+                               {"vdd": V33, "v_cm": typ(VCM_OP), "corner_mos": MOS, "corner_r": RES, "temp": TEMP},
                                plot={"INL_vs_temp": xy("temp", "INL"), "Iio_vs_corner_mos": xy("corner_mos", "Iio")})
     P["dc_5v0_params"] = param("tb_dc.sch", dc_vars, dc_specs(round(135 * S), " (PROPOSED 135 uA x 5.0/3.3)"),
-                               {"vdd": V50, "umax": typ(round(0.5 * S, 3)), "corner_mos": MOS, "corner_r": RES,
+                               {"vdd": V50, "v_cm": typ(VCM_OP), "corner_mos": MOS, "corner_r": RES,
                                 "temp": TEMP})
     P["dc_iref_params"] = param(
         "tb_dc.sch", dc_vars,
         {"Gain": spec("Gain vs iref", None, 1.99, 2, 2.01), "Vos_in": spec("Input offset vs iref", "mV", -1, 0, 1),
          "INL": spec("INL vs iref", "mV"), "Vcm_err": spec("Output CM error vs iref", "mV", -30, ANY, 30),
          "Iio": spec("Ring current vs iref", "uA"), "Icore": spec("VDD current vs iref", "uA")},
-        {"i_ref": enum(3e-06, 4e-06, 5e-06, 6e-06, 7e-06), "vdd": enum(3.3, 5.0), "corner_mos": MOS3},
+        {"i_ref": enum(3e-06, 4e-06, 5e-06, 6e-06, 7e-06), "vdd": enum(3.3, 5.0), "v_cm": typ(VCM_OP),
+         "corner_mos": MOS3},
         plot={"Iio_vs_i_ref": xy("i_ref", "Iio")})
     P["range_params"] = param(
         "tb_dc.sch", ["Gain", None, "INL", "Vcm_err", None, None],
@@ -138,16 +146,20 @@ def deck():
         plot={"INL_vs_v_cm": xy("v_cm", "INL"), "Gain_vs_v_ref": xy("v_ref", "Gain")})
     P["window_3v3_params"] = param(
         "tb_range.sch", ["Vin_min", "Vin_max"],
-        {"Vin_min": spec("Input range, low end", "V", ANY, ANY, 0.1,
-                         "Low end of the range around pad = vref linear to 1 mV input-referred (0 = sweep start)"),
-         "Vin_max": spec("Input range, high end", "V", 1.0, ANY, ANY, "High end of that range")},
-        {"v_ref": typ(0.5), "vdd": V33, "corner_mos": MOS3, "temp": TEMP},
+        {"Vin_min": spec("Input range, low end (vref - 0.35 V)", "V", ANY, ANY, round(0.5 - U_RANGE, 3),
+                         "Low end of the range around pad = vref linear to 1 mV input-referred (0 = sweep start); "
+                         "known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md"),
+         "Vin_max": spec("Input range, high end (vref + 0.35 V)", "V", round(0.5 + U_RANGE, 3), ANY, ANY,
+                         "High end of that range; known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md")},
+        {"v_ref": typ(0.5), "v_cm": typ(VCM_OP), "vdd": V33, "corner_mos": MOS3, "temp": TEMP},
         plot={"Vin_min_vs_temp": xy("temp", "Vin_min")})
     P["window_5v0_params"] = param(
         "tb_range.sch", ["Vin_min", "Vin_max"],
-        {"Vin_min": spec("Input range, low end (PROPOSED 0.1 V x 5.0/3.3)", "V", ANY, ANY, round(0.1 * S, 3)),
-         "Vin_max": spec("Input range, high end (PROPOSED 1.0 V x 5.0/3.3)", "V", round(1.0 * S, 3), ANY, ANY)},
-        {"v_ref": typ(round(0.5 * S, 3)), "vdd": V50, "corner_mos": MOS3, "temp": TEMP})
+        {"Vin_min": spec("Input range, low end (vref - 0.35 V)", "V", ANY, ANY, round(0.5 * S - U_RANGE, 3),
+                         "known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md"),
+         "Vin_max": spec("Input range, high end (vref + 0.35 V)", "V", round(0.5 * S + U_RANGE, 3), ANY, ANY,
+                         "known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md")},
+        {"v_ref": typ(round(0.5 * S, 3)), "v_cm": typ(VCM_OP), "vdd": V50, "corner_mos": MOS3, "temp": TEMP})
     ac_vars = ["Acl_dB", "f3dB", "PM_eq", "PMcm_eq", "PSRRp_1k", "PSRRp_100k", "PSRRn_1k", "PSRRn_100k", "CMRR_1k",
                "CMvdd_1k"]
     P["ac_params"] = param(

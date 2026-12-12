@@ -1,0 +1,19 @@
+slot_16: 3 frames, 0 error(s)
+    [P] l2s_rbus moved by (0, -360) with its instances ['RB0', 'RB1', 'RB2', 'RB3', 'RR0', 'RR1', 'RR6', 'RR7']
+    netlist before / after the frames: IDENTICAL
+oa_core_pd: 15 frames, 0 error(s)
+    [P] l2s_su_oa moved by (-940, 200) with its instances ['MS1A', 'MS1B']
+    netlist before / after the frames: IDENTICAL
+bg_core_pd: 15 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+bias_dist_pd: 21 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+bias_tree_rb: 7 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+vcm_rb: 8 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+vref_s2d_rb: 3 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+bypass_rb: 2 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+frames from claude/l2-slot 0ac80fac (sheets_commit 6d458b1e): 74 frames, 0 error(s)

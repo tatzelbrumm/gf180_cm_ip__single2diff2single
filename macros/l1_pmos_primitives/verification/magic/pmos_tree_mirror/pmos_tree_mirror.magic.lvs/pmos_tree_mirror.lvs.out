@@ -1,0 +1,39 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class pmos_tree_mirror (0):  Merged 13 parallel devices.
+Class pmos_tree_mirror (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: pmos_tree_mirror                |Circuit 2: pmos_tree_mirror                
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (16->3)                          |pfet_06v0 (4->3)                           
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_tree_mirror                |Circuit 2: pmos_tree_mirror                
+-------------------------------------------|-------------------------------------------
+vbnc                                       |vbnc                                       
+vbp                                        |vbp                                        
+vdd                                        |vdd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_tree_mirror and pmos_tree_mirror are equivalent.
+
+Final result: Circuits match uniquely.
+.

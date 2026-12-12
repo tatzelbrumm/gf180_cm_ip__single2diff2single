@@ -1,7 +1,5 @@
 * reference netlist of oa_nsmall_slot for Magic + netgen LVS (gf180prim)
-.subckt oa_nsmall_slot d10 vpc ks vbr en_b vss
+.subckt oa_nsmall_slot vpc ks vbr d10 vss
 XM0 d10 vbr vpc vss nfet_06v0 L=1u W=10u nf=1 m=1
-XM1 ks en_b vss vss nfet_06v0 L=1u W=1u nf=1 m=1
-XM2 ks vbr vss vss nfet_06v0 L=1u W=10u nf=1 m=1
-XM3 vpc ks vss vss nfet_06v0 L=2u W=0.5u nf=1 m=1
+XM1 ks vbr vss vss nfet_06v0 L=1u W=10u nf=1 m=1
 .ends

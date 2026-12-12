@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""slot_16 with the art and the slot circuits (session l2-slot).
+"""RETIRED 3 Dec 2026 (coordinator): the flat slot assembly of 1..2 Dec (art box, s16_core / s16_bg, the flat control
+row). The phase 3 flow is p3slot.py (floorplan) and p3slotroute.py (assembly, routing, checks); see
+docs/migration/l2-slot/SUMMARY.md and SLOT_16.md. build() stops at once; the module stays only as history (its
+constants and helpers are not used by the phase 3 flow; the slot frame's path is in slot_frame.py).
+
+slot_16 with the art and the slot circuits (session l2-slot).
 
 Starts from `final/gds/slot_16.gds` of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (art cells and the 63 wrapper pins; read
 only, path in SLOT16_GDS or the default below), adds
@@ -25,7 +30,7 @@ import router as R  # noqa: E402
 from router import um, DBU  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-SLOT16 = os.environ.get("SLOT16_GDS", "/home/user/ext/gf180_cm_slot16/final/gds/slot_16.gds")
+from slot_frame import SLOT16  # noqa: E402,F401  (the frame's path, shared with the phase 3 flow)
 OUT = os.path.join(ROOT, "macros", "slot_16", "layout", "klayout")
 BOX = (232.0, 187.7, 687.25, 225.05)
 CORE = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout")
@@ -303,7 +308,12 @@ def load(path, ly):
     return c
 
 
+RETIRED = ("retired 3 Dec: flat slot assembly; phase 3 flow is p3slot.py / p3slotroute.py, "
+           "see docs/migration/l2-slot/SUMMARY.md")
+
+
 def build(first=()):
+    raise SystemExit(RETIRED)
     ly = db.Layout()
     ly.read(SLOT16)
     top = ly.top_cell()
@@ -440,6 +450,7 @@ def build(first=()):
 
 
 if __name__ == "__main__":
+    raise SystemExit(RETIRED)        # before write_ref(), which would overwrite the phase 3 slot_16 reference
     write_ref()
     # optional: the routing order of a previous successful run (its failed nets, latest first), saves the retries
     first = [n for n in os.environ.get("SLOT_FIRST", "").split(",") if n]

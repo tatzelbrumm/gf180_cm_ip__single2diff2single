@@ -1,0 +1,52 @@
+{
+ "cell": "l2s_p_w4l1",
+ "size": [
+  4.78,
+  7.48
+ ],
+ "pins": [
+  {
+   "name": "s",
+   "layer": "m2",
+   "x": 1.63,
+   "y": 3.89,
+   "edge": "W"
+  },
+  {
+   "name": "d",
+   "layer": "m2",
+   "x": 3.15,
+   "y": 3.89,
+   "edge": "E"
+  },
+  {
+   "name": "g",
+   "layer": "m2",
+   "x": 2.39,
+   "y": 6.39,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 2.39,
+   "y": 1.19,
+   "edge": "-"
+  }
+ ],
+ "devices": [
+  [
+   "M0",
+   "d",
+   "g",
+   "s",
+   "vdd",
+   "pfet_06v0",
+   4.0,
+   1.0,
+   1
+  ]
+ ],
+ "before": null,
+ "kind": "simple transistor"
+}

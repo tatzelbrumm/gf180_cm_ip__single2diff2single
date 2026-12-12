@@ -1,0 +1,35 @@
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+* itl1 / itl2 500 (default 100 / 50): the shorted-pad sink sweep at -40 C fell to gmin stepping at every point and took
+* over 25 min per run (ss 5 V); with 500 it takes 2 s (g2-output-pad, 2026-12-02)
+.options itl1=500 itl2=500
+.option warn=1
+.control
+* ---- output range into rload to vterm at vd = +-vdbig, then the pad shorted to vterm (Rf = 1 mOhm)
+save v(pad) i(Vforce)
+* sweeps OUTWARD from vd = 0 (was one step from -vdbig to +vdbig: the solver could settle on a spurious
+* saturated state, e.g. pad 0.06 V at vd = +vdbig; g2-output-pad, 2026-12-02), 30 steps; read at 0.999 vdbig so
+* that the end point is inside the sweep (a sweep that stops early fails the measure instead of reading a wrong point). dc1 / dc3: positive, dc2 / dc4: negative
+dc Vd 0 CACE{vdbig=3} CACE[CACE{vdbig=3}/30]
+meas dc Vout_max find v(pad) at=CACE[0.999*CACE{vdbig=3}]
+set s_vmax = $&Vout_max
+dc Vd 0 -CACE{vdbig=3} -CACE[CACE{vdbig=3}/30]
+meas dc Vout_min find v(pad) at=-CACE[0.999*CACE{vdbig=3}]
+set s_vmin = $&Vout_min
+alter @Rf[resistance]=1m
+dc Vd 0 CACE{vdbig=3} CACE[CACE{vdbig=3}/30]
+let isc = i(Vforce)
+meas dc Isc_src find isc at=CACE[0.999*CACE{vdbig=3}]
+set s_isrc = $&Isc_src
+dc Vd 0 -CACE{vdbig=3} -CACE[CACE{vdbig=3}/30]
+let isc = i(Vforce)
+meas dc isnk find isc at=-CACE[0.999*CACE{vdbig=3}]
+let Isc_src = $s_isrc
+let Isc_snk = -isnk
+let Vout_max = $s_vmax
+let Vout_min = $s_vmin
+echo $&Vout_max $&Vout_min $&Isc_src $&Isc_snk > CACE{filename}_CACE{N}.data
+.endc

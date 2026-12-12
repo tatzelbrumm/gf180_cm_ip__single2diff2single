@@ -1,0 +1,1 @@
+bare cell (no substrate tap, the block supplies it): 743 rules, violations {'DF.14_MV': 3}; allowed: DF.14_MV only -> PASS

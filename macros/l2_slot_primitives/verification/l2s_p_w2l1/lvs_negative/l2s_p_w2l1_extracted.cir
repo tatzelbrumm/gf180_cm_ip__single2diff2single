@@ -1,0 +1,5 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:27
+
+.SUBCKT l2s_p_w2l1 d g s vdd
+M$1 g d s vdd pfet_06v0 L=1U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+.ENDS l2s_p_w2l1

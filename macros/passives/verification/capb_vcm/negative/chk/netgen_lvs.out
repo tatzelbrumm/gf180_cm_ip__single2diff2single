@@ -1,0 +1,39 @@
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+
+Subcircuit summary:
+Circuit 1: capb_vcm                        |Circuit 2: capb_vcm                        
+-------------------------------------------|-------------------------------------------
+cap_nmos_06v0_b (1)                        |cap_nmos_06v0_b (1)                        
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 2                          |Number of nets: 2                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely with property errors.
+cap_nmos_06v0_b:0 vs. cap_nmos_06v0_b:C0:
+ c_length circuit1: 2.2e-05   circuit2: 2.4e-05   (delta=8.7%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: capb_vcm                        |Circuit 2: capb_vcm                        
+-------------------------------------------|-------------------------------------------
+vcm                                        |vcm                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes capb_vcm and capb_vcm are equivalent.
+
+Final result: Circuits match uniquely.
+Property errors were found.
+
+The following cells had property errors:
+ capb_vcm

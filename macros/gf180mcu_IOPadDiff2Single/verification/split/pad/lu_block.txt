@@ -1,0 +1,10 @@
+Diffusion under Latchup_MK (137/5: the pad's output devices, ESD diodes) is left out of LU.3 / LU.4 / LU.7 (lu_check.py 1e76e21b: I/O latch-up rules IO.1-IO.4, not checked here); its COMP area is the last column.
+
+| view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS | COMP under Latchup_MK (um2) |
+| --- | --- | --- | --- | --- | --- |
+| block | 7.16 (ok) | 3.68 (ok) | 777.7 % (ok) | 734.6 % (ok) | 4851 |
+| pad | 0.84 (ok) | 0.84 (ok) | - | - | 4851 |
+| amplifier | 7.16 (ok) | 3.68 (ok) | 73.6 % (ok) | 43.1 % (ok) | 0 |
+
+
+(top-cell coordinates; the pad cell is placed at the origin)

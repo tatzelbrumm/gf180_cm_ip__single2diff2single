@@ -1,0 +1,56 @@
+{
+ "cell": "d2s_pbpc",
+ "kind": "switch_row",
+ "devices_spec": [
+  [
+   "XBPC",
+   1.0,
+   4.0,
+   "vdd",
+   "vbpc",
+   "vbpc"
+  ]
+ ],
+ "bbox": [
+  -1.82,
+  -2.12,
+  6.7,
+  4.35
+ ],
+ "size": [
+  8.52,
+  6.47
+ ],
+ "pins": [
+  {
+   "name": "vbpc",
+   "layer": "m2",
+   "x": 2.44,
+   "y": 2.86
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 2.44,
+   "y": -1.28
+  }
+ ],
+ "devices": [
+  [
+   "XBPC",
+   "vbpc",
+   "vbpc",
+   "vdd",
+   "vdd",
+   1.0,
+   4.0,
+   1
+  ]
+ ],
+ "detail": [
+  -1.82,
+  -2.12,
+  6.7,
+  4.35
+ ]
+}

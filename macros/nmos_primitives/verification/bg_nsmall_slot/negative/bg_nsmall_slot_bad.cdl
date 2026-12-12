@@ -1,0 +1,6 @@
+* reference netlist of bg_nsmall_slot for KLayout LVS (gf180prim)
+.SUBCKT bg_nsmall_slot ks vpg g en_b vss
+M0 ks en_b vss vss nfet_06v0 W=0.75u L=1u
+M1 ks g vss vss nfet_06v0 W=10u L=1u
+M2 vpg ks vss vss nfet_06v0 W=0.5u L=2u
+.ENDS bg_nsmall_slot

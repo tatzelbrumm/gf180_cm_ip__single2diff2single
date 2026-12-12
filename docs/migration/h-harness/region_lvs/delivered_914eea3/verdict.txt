@@ -1,0 +1,1 @@
+LVS_VERDICT PASS | 3 d_sab/s_sab exchange report(s) in 1 block(s); exchanged exactly: True; orientation check (40 layout / 40 reference _dss devices): PASS

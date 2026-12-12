@@ -1,0 +1,58 @@
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class oa_core_pd (0):  Merged 49 parallel devices.
+Class oa_core_pd (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: oa_core_pd                      |Circuit 2: oa_core_pd                      
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (43->10)                         |nfet_06v0 (10)                             
+pfet_06v0 (27->11)                         |pfet_06v0 (12->11)                         
+Number of devices: 21                      |Number of devices: 21                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: oa_core_pd                      |Circuit 2: oa_core_pd                      
+-------------------------------------------|-------------------------------------------
+en                                         |en                                         
+en_b                                       |en_b                                       
+vpc                                        |vpc                                        
+vdd                                        |vdd                                        
+vpg                                        |vpg                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes oa_core_pd and oa_core_pd are equivalent.
+
+Final result: Circuits match uniquely.
+.

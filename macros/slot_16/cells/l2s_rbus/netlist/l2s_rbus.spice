@@ -1,0 +1,12 @@
+* l2s_rbus: reference from g2-slot's slot_16 sheet (macros/slot_16/netlist/source/slot_16.spice at 6d458b1e), instances XRB0, XRB1, XRB2, XRB3, XRR0, XRR1, XRR6, XRR7, nets mapped to the cell's ports; layout-only dummies of the cell added: none
+* written by scripts/l2_slot/p3slotcells.py
+.subckt l2s_rbus analog_bus0 bus0_i analog_bus1 bus1_i analog_bus2 vcm analog_bus3 vref sub
+XRB0 analog_bus0 bus0_i sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRB1 analog_bus1 bus1_i sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRB2 analog_bus2 vcm sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRB3 analog_bus3 vref sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRR0 sub sub sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRR1 sub sub sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRR6 sub sub sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRR7 sub sub sub ppolyf_u_1k_6p0 r_width=1u r_length=50u
+.ends l2s_rbus

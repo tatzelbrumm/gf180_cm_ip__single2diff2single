@@ -89,7 +89,7 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 | 3 | all corners and temperatures | | 180 joint runs, 0 errors | done | corners.csv |
 | 3 | mismatch Monte Carlo | gain, offset, I_Q | 60 + 60 runs: gain sigma 0.0003, **offset sigma 8.0 .. 8.2 mV** (IHP about 5), I_Q sigma 15 uA | reported | mc.csv |
 | 4 | tracking comparison, three references | report | at 3.3 V over 45 joint corners: **slot OA reference (oa_core_pd + bias_dist_pd) I_Q 169 .. 252 uA, ring 252 .. 367 uA**; resistor stand-in 146 .. 302 / 219 .. 434 uA; ideal 5 uA 197 .. 212 / 293 .. 310 uA. Gain / BW the same with all three | **pass with the OA reference**; the stand-in exceeds at extreme corners (open problem 3) | track_oa.csv, track.csv |
-| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: 113 / 114 rows pass; **mm Vos_out fails** (max 21.3 mV, limit 20 mV) since the level shifter went in: 30 mismatch samples, sigma 8.6 mV; the circuit's offset spread (sigma 8.2 mV over 120 runs, mc.csv, open problem 2) puts +-20 mV at about 2.4 sigma, so 30 samples pass or fail by chance | **fail** (1 row) | verification/acceptance/results/design/summary.md |
+| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: 113 / 114 rows pass; **mm Vos_out fails** (max 21.3 mV, limit 20 mV; known deviation, owner 3 Dec, open problem 2) since the level shifter went in: 30 mismatch samples, sigma 8.6 mV; the circuit's offset spread (sigma 8.2 mV over 120 runs, mc.csv, open problem 2) puts +-20 mV at about 2.4 sigma, so 30 samples pass or fail by chance | **fail** (1 row) | verification/acceptance/results/design/summary.md |
 | - | enable transient (deck) | t_on <= 5 us, glitch within +-400 mV | t_on 1.04 .. 1.40 us, glitch -255 .. +150 mV with en_delay (was -450 mV without) | pass | results/linc_dly |
 | - | Miller capacitance over the output swing | state | CMA 0.71 .. 0.86 pF; CMB 0.17 .. 0.85 pF (drops when the pad falls below `b` ~ 0.8 V); PM at 100 pF stays >= 77 deg over the swing (tt) | reported | cmiller.json |
 | - | known weak points | numbers | 3.0 V range: above; 1 nF: PM 34 .. 41 deg; **PSRR at 100 kHz 24.7 .. 25.5 dB** (IHP 31 dB), 61 .. 65.5 dB at 1 kHz | reported | loads.csv, psrr.csv |
@@ -98,7 +98,9 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 ## Open problems
 
 1. **Area:** about 12900 um2 against about 7960 um2 free (DEVICES.md, AREA_OPTIONS.md); owner decision pending.
-2. **Offset:** mismatch sigma 8 mV at the output (the PMOS pairs 20/1 in 6 V oxide). Larger pairs cost area.
+2. **Offset: known deviation, owner 3 Dec; see docs/migration/coordinator/LIMIT_CHANGES.md (f34e774f).** Mismatch sigma
+   8 mV at the output (the PMOS pairs 20/1 in 6 V oxide); the 30-sample deck row (mm Vos_out, limit +-20 mV, kept) passes
+   or fails by the draw. No circuit or layout change.
 3. **Tracking (resolved with the slot's reference):** with the slot's OA reference the I_Q and ring limits hold at
    every joint corner (169 .. 252 uA, ring <= 367 uA at 3.3 V; `track_oa.csv`). What follows is the stand-in case.
    With iref following the unit resistor, I_Q spreads 139 .. 302 uA (outside 150 .. 300 uA in 10 of 90

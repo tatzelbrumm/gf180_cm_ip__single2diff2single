@@ -1,0 +1,58 @@
+{
+ "nets": {
+  "vss": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vref": {
+   "terminals": 1,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "vss",
+  "vcm",
+  "vref"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "vss": 45.15,
+  "vcm": 62.65,
+  "vref": 24.15
+ },
+ "metal_um2": {
+  "vcm": {
+   "M2": 1.25,
+   "M3": 0.67
+  },
+  "vref": {
+   "M2": 1.67,
+   "M3": 0.9
+  },
+  "vss": {
+   "M2": 5.6,
+   "M3": 0.62
+  }
+ },
+ "time_s": 7.0,
+ "instances": {
+  "CBR": {
+   "cell": "capb_vref",
+   "x": 2.1,
+   "y": 3.5,
+   "orient": "MX"
+  },
+  "CBM": {
+   "cell": "capb_vcm",
+   "x": 46.64,
+   "y": 3.5,
+   "orient": "MX"
+  }
+ }
+}

@@ -23,6 +23,20 @@ STUB_W = 0.38       # Metal1 stub from a head to its track; via enclosure 0.06 o
 TRK_W = 0.30        # Metal2 track
 TRK_P = 0.60        # Metal2 track pitch (0.30 space)
 PIN_W = 0.38        # Metal2 pin stub across the ring
+VP_H = Ly.V1_SIZE / 2 + Ly.V1_SPACE / 2    # via pair: two Via1 side by side along x, centres at xc -/+ 0.26
+PAD_H = Ly.V1_SIZE / 2 + VP_H + Ly.V1_ENC_EOL   # half width of the Metal1 / Metal2 pad of a via pair (0.45)
+
+
+def via_pair(c, x, y):
+    """Two Via1 side by side along x (owner, 9 Dec: more than one via where space allows), with 0.90 x 0.30 um Metal1
+    and Metal2 pads: 0.06 um enclosure at the ends (V1.3c / V1.4b), 0.02 um at the sides as on a 0.30 um track, so
+    the pad keeps 0.30 um to the next track (M2.2a 0.28) and 0.25 um to the head pads (M1.2a 0.23); fits the 1.40 um
+    stripe pitch (0.50 um to a neighbour's pad)."""
+    for dx in (-VP_H, VP_H):
+        via1(c, x + dx, y)
+    h = TRK_W / 2
+    c.box(Ly.METAL1, x - PAD_H, y - h, x + PAD_H, y + h)
+    c.box(Ly.METAL2, x - PAD_H, y - h, x + PAD_H, y + h)
 
 
 def r_seg(W, L, rsh=Ly.RSH_1K):
@@ -41,7 +55,7 @@ def l_for_r(R, W, rsh=Ly.RSH_1K):
 
 def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True,
           ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True, margin=0.5,
-          crossings=None):
+          crossings=None, strip=False):
     """Draw the array. stripes: list of (bottom net, top net); pins: {net: 'top' | 'bottom'}.
 
     origin_ll: move the cell so that the lower-left corner of its outline (PR boundary) is at (0, 0).
@@ -159,16 +173,16 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
             uc = u0 + assign[net] * TRK_P
             for i in idx:
                 stub_top[i] = max(stub_top.get(i, 0), uc + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
-                via1(c, xc[i], Y(uc))
-            x1 = xc[idx[0]] - Ly.V1_SIZE / 2 - Ly.V1_ENC_EOL
-            x2 = xc[idx[-1]] + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL
+                via_pair(c, xc[i], Y(uc))
+            x1 = xc[idx[0]] - PAD_H
+            x2 = xc[idx[-1]] + PAD_H
             c.box(Ly.METAL2, x1, Y(uc - TRK_W / 2), x2, Y(uc + TRK_W / 2))
             info["tracks"][side][net] = (round(snap(Y(uc)), 3), idx)
         # pin vias beyond the last track: 0.7 keeps the pin's Metal2 0.36 from that track (M2.2a 0.28)
         u_out = u0 + (len(rows) - 1) * TRK_P + 0.7 if rows else u0
         for net, i in pinned:
             stub_top[i] = max(stub_top.get(i, 0), u_out + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
-            via1(c, xc[i], Y(u_out))
+            via_pair(c, xc[i], Y(u_out))
         for i, ut in stub_top.items():
             c.box(Ly.METAL1, xc[i] - STUB_W / 2, Y(Ly.HEAD_M1[0]), xc[i] + STUB_W / 2, Y(ut))
         # ring inner edge beyond the channel
@@ -178,10 +192,21 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
     # ---- guard ring (p+ substrate), inner box around the array and its channels
     rx1, rx2 = xl - ring_gap_x, xr + ring_gap_x
     ry1, ry2 = -chan_extent["bottom"][0], L + chan_extent["top"][0]
-    outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides=ring_sides)
-    # dualgate over everything for the 6 V variant
-    marg = margin        # PPlus of the ring (0.2) + space
-    ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
+    if strip:
+        # tap strip on the bottom side only; the dummies' head bars are joined to it by Metal1 at both ends of the
+        # row; the block supplies any further substrate tie
+        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides="b")
+        for xa in (rx1, rx2 - 0.4):
+            c.box(Ly.METAL1, xa, ry1, xa + 0.4, L + Ly.HEAD_M1[1])
+        # open sides: 0.3 beyond the RESISTOR layer (HRES.6 to a neighbour's COMP), at least the connectors + 0.1
+        ex1 = min(xl - Ly.HRES_RES_ENC - 0.3, rx1 - 0.1)
+        ex2 = max(xr + Ly.HRES_RES_ENC + 0.3, rx2 + 0.1)
+        top = max(L + Ly.HEAD + Ly.HRES_RES_ENC + 0.3, L + chan_extent["top"][2] + 0.3)
+        ox1, oy1, ox2, oy2 = ex1, outer[1] - 0.3, ex2, top
+    else:
+        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides=ring_sides)
+        marg = margin        # PPlus of the ring (0.2) + space
+        ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
     if hv:
         c.box(Ly.DUALGATE, ox1, oy1, ox2, oy2)
     c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)
@@ -199,8 +224,12 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
         c.label(Ly.METAL2_LABEL, net, gx, oy1 + 0.2)
         info["pins"][net] = ("Metal2", round(gx, 3), round(snap(oy1 + 0.2), 3))
     # substrate pin label on the ring (left side, middle)
-    c.label(Ly.METAL1_LABEL, sub, snap(rx1 - ring_w / 2), snap((ry1 + ry2) / 2))
-    info["pins"][sub] = ("Metal1", round(snap(rx1 - ring_w / 2), 3), round(snap((ry1 + ry2) / 2), 3))
+    if strip:
+        lx, lyy = snap((rx1 + rx2) / 2), snap(ry1 - ring_w / 2)
+    else:
+        lx, lyy = snap(rx1 - ring_w / 2), snap((ry1 + ry2) / 2)
+    c.label(Ly.METAL1_LABEL, sub, lx, lyy)
+    info["pins"][sub] = ("Metal1", round(lx, 3), round(lyy, 3))
     info["outline"] = tuple(round(snap(v), 3) for v in (ox1, oy1, ox2, oy2))
     info["W"], info["L"], info["pitch"] = W, L, round(pitch, 3)
     if origin_ll:

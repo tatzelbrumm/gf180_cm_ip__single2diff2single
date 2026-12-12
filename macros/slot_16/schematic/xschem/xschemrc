@@ -1,6 +1,13 @@
 # xschemrc of the slot_16 top sheet (g2-slot)
 if {![info exists ::env(PDK_ROOT)]} { set ::env(PDK_ROOT) /foss/pdks }
 set PDK_ROOT $env(PDK_ROOT)
+if {![info exists ::env(PDK)]} { set ::env(PDK) gf180mcuD }
+# the PDK's own xschemrc (model paths, GF180mcu menu), once: as in schematic/xschem/xschemrc, which sets PDK after it,
+# because re-sourcing it resets XSCHEM_LIBRARY_PATH
+if {![info exists PDK]} {
+    source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+    set PDK $env(PDK)
+}
 # xschem's own generic symbols (devices/lab_pin.sym, ipin, opin, title, ...)
 append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
 append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library
@@ -19,6 +26,11 @@ if {![info exists ::env(PDK)]} { set ::env(PDK) gf180mcuD }
 if {![llength [info commands append_xschem_library_path_unique]]} {
   proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :[file normalize $p]}
 }
+# the output pad's sheets (d2s_slot, XD2S) BEFORE the glue paths: both have a std_inv_2.sym with different pin positions;
+# the pad's sheets use the bare name and need theirs, the slot's own sheets reference glue/std_inv_2/... by full path
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../../gf180mcu_IOPadDiff2Single/schematic/xschem]
 source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl
 # full-path symbol references below macros/ (glue/<cell>/schematic/xschem/<cell>.sym)
 append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../..]
+# the slot part of the split input pad (s2d_slot and its sub-cells; g2-input-pad's folder, 2026-12-03)
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../../gf180mcu_IOPadSingle2Diff/schematic/xschem]

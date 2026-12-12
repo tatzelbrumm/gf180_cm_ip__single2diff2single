@@ -4,13 +4,19 @@
 """Netlist each sheet of schematic/xschem with xschem (as a .subckt) and compare with netlist/source, device by
 device: model, terminal nets, W / L / nf (MOS), r_width / r_length (resistors), c_width / c_length (capacitors),
 area / pj / m (diodes), port order. Exit 1 on any difference.
-Run: python3 check_sheets.py [cell ...]; SHEETS=<folder> checks the sheets there instead of schematic/xschem."""
+Run: python3 check_sheets.py [cell ...]; SHEETS=<folder> checks the sheets there instead of schematic/xschem.
+--unsplit: check the unsplit pad sheet (schematic/xschem_unsplit) against netlist/source/unsplit/ (split of 2026-12-03)."""
 import os, re, sys, subprocess, shutil
 import gen_sheets as G
 
 OUT = '/home/user/work/xnet'
 # sheets to check: the drawn sheets in schematic/xschem (default) or another folder (SHEETS=..., e.g. the drafts)
 SCHDIR = os.environ.get('SHEETS', G.SCH)
+UNSPLIT = '--unsplit' in sys.argv
+if UNSPLIT:
+    sys.argv.remove('--unsplit')
+    SCHDIR = os.path.join(G.MAC, 'schematic', 'xschem_unsplit')
+    G.CELLS = [('unsplit/gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', {})]
 
 
 def xnet(sub):

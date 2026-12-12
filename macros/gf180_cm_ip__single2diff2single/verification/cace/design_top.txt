@@ -1,0 +1,1 @@
+gf180_cm_ip__single2diff2single rcfile=xschemrc

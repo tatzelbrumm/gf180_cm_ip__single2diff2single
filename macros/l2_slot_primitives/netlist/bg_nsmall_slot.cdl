@@ -1,0 +1,6 @@
+* bg_nsmall_slot: reference netlist written by scripts/l2_slot/relayout_prims.py
+.subckt bg_nsmall_slot ks vpg g en_b vss
+MMS2 ks g vss vss nfet_06v0 W=10u L=1u nf=1
+MSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MMS3 vpg ks vss vss nfet_06v0 W=0.5u L=2u nf=1
+.ends

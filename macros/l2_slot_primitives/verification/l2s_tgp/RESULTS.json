@@ -1,0 +1,18 @@
+{
+ "cell": "l2s_tgp",
+ "drc": 0,
+ "drc_per": {},
+ "drc_report": "macros/l2_slot_primitives/verification/l2s_tgp/drc/l2s_tgp.klayout.drc/l2s_tgp.lyrdb",
+ "lvs": true,
+ "lvs_log": "macros/l2_slot_primitives/verification/l2s_tgp/lvs/l2s_tgp.lvs.log",
+ "neg": true,
+ "neg_pair": [
+  "en_b",
+  "ni"
+ ],
+ "neg_log": "macros/l2_slot_primitives/verification/l2s_tgp/lvs_negative/l2s_tgp.lvs.log",
+ "magic_drc": 0,
+ "netgen": true,
+ "magic_report": "macros/l2_slot_primitives/verification/l2s_tgp/magic/l2s_tgp.magic.drc/l2s_tgp.magic.drc.rpt",
+ "netgen_report": "macros/l2_slot_primitives/verification/l2s_tgp/magic/l2s_tgp.magic.lvs/l2s_tgp.lvs.out"
+}

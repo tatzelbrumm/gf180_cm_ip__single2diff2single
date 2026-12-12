@@ -1,0 +1,26 @@
+reference: macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice
+source: macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice at origin/claude/g2-input-pad
+ref: dummy MOS Xa2/XTD0 (pfet_06v0 D=S=vdd G=vbp W=4u L=4u)
+ref: dummy MOS Xa2/XTD1 (pfet_06v0 D=S=vdd G=vbp W=4u L=4u)
+ref: dummy MOS Xa2/XTD2 (pfet_06v0 D=S=vdd G=vbp W=4u L=4u)
+ref: dummy MOS Xa2/XTD3 (pfet_06v0 D=S=vdd G=vbp W=4u L=4u)
+ref: dummy resistor Xra2/XR0 (ppolyf_u_1k_6p0 both ends vss)
+ref: dummy resistor Xra2/XR9 (ppolyf_u_1k_6p0 both ends vss)
+ref: dummy MOS Xsink/XM1 (nfet_06v0 D=S=vss G=vbn W=42u L=6u)
+ref: dummy MOS Xncasc/XM4 (nfet_06v0 D=S=vss G=vbnc W=20u L=2u)
+ref: dummy MOS Xtree/XM3 (nfet_06v0 D=S=vss G=ni W=12u L=6u)
+ref: dummy MOS Xloads/XDE0_r0 (pfet_06v0 D=S=vdd G=vdd W=6u L=4u)
+ref: dummy MOS Xloads/XDE7_r0 (pfet_06v0 D=S=vdd G=vdd W=6u L=4u)
+ref: dummy MOS Xloads/XDE0_r1 (pfet_06v0 D=S=vdd G=vdd W=6u L=4u)
+ref: dummy MOS Xloads/XDE7_r1 (pfet_06v0 D=S=vdd G=vdd W=6u L=4u)
+ref: dummy MOS Xtails/XTD0 (pfet_06v0 D=S=vdd G=vbp W=4u L=4u)
+ref: dummy MOS Xtails/XTD1 (pfet_06v0 D=S=vdd G=vbp W=4u L=4u)
+ref: merged 2 parallel pfet_06v0 (lp vcmfb vdd) -> W=2.4e-05 nf=4
+ref: merged 2 parallel pfet_06v0 (dd vcmfb vdd) -> W=2.4e-05 nf=4
+ref: merged 2 parallel pfet_06v0 (ln vcmfb vdd) -> W=2.4e-05 nf=4
+ref: 69 devices flat, 45 after reduction; by type {'pfet_06v0': 21, 'ppolyf_u_1k_6p0': 2, 'nfet_06v0': 20, 'cap_nmos_06v0': 2}
+src: dummy MOS XMDS1 (nfet_06v0 D=S=vss G=vbn W=60u L=6u)
+src: dummy MOS XMDS2 (nfet_06v0 D=S=vss G=vbn W=54u L=6u)
+src: 53 devices flat, 45 after reduction; by type {'pfet_06v0': 21, 'ppolyf_u_1k_6p0': 2, 'nfet_06v0': 20, 'cap_nmos_06v0': 2}
+netgen: Final result: Circuits match uniquely.
+EQUIV: MATCH

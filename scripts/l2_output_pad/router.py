@@ -68,6 +68,7 @@ class Router:
         self.obst = {k: v.dup() for k, v in obstacles.items()}
         self.wires = {"m1": db.Region(), "m2": db.Region(), "via1": db.Region()}
         self.netshapes = {}     # net -> {'m1': Region, 'm2': Region}
+        self.reserve = {}       # net -> {'m1': Region, 'm2': Region}: access lanes, foreign metal for every other net
         self.log = []
 
     @staticmethod
@@ -154,6 +155,9 @@ class Router:
         blocked, vblock = {}, {}
         for lay in ("m1", "m2"):
             foreign = (self.obst[lay] - own[lay]) + (self.wires[lay] - self.netshapes.get(net, {}).get(lay, db.Region()))
+            for other, rs in self.reserve.items():
+                if other != net and lay in rs:
+                    foreign += rs[lay]
             blocked[lay] = self.g.raster(foreign.sized(int(BLOAT_W[lay] / DBU)))
             vblock[lay] = self.g.raster(foreign.sized(int(BLOAT[lay] / DBU)))
         self._vblock = vblock

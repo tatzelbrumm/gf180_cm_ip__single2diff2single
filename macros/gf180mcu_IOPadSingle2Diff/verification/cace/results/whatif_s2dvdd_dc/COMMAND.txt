@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml --model whatif_s2dvdd --tag dc -p dc_3v3_params__S01 dc_3v3_params__S02 dc_3v3_params__S03 dc_3v3_params__S04 dc_3v3_params__S05 dc_5v0_params__S06 dc_5v0_params__S07 dc_5v0_params__S08 dc_5v0_params__S09 dc_iref_params__S10
+started 2026-12-04T16:58:22+00:00, CACE exit code 0

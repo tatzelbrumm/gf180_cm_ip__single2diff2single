@@ -40,11 +40,12 @@ STUB_LABELS = {f"ng{i}" for i in range(8)} | {f"pg{i}" for i in range(8)}
 RTIE_AT = (11.0, 214.0)
 
 
-def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_riser=True, drop=()):
+def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_riser=True, drop=(), rtie_at=RTIE_AT):
     """Draw s2d_pad_in into Builder b (its cell is the top). Returns a dict of key coordinates.
     pad_gds / pad_cell: the gutted pad (also the wide pad `..._w4_4`, whose 75 um part has the same coordinates);
     ana_riser: the Metal2 riser of `ana` to the core edge (only for the stand-alone s2d_pad_in); drop: further
-    labels of the pad's top cell not to lift into this top cell (internal nets of the wide pad).
+    labels of the pad's top cell not to lift into this top cell (internal nets of the wide pad); rtie_at: lower-left
+    corner of rtie_pair (the pg bar is lengthened to reach its pg pin where needed).
     defect (negative tests only): "open_pg" leaves out the Via1 that joins RP to the pg bar; "short" joins the ng and
     pg bars with a Metal1 strip."""
     pad = L.load_cell(b, pad_gds, pad_cell, strip_labels=False)
@@ -60,7 +61,7 @@ def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_
             sh.erase(s)
     L.place(b, pad, 0.0, 0.0)
     rt = L.load_cell(b, RTIE_GDS, "rtie_pair")
-    ox, oy = RTIE_AT
+    ox, oy = rtie_at
     L.place(b, rt, ox, oy)
 
     # --- ng: two Metal2 combs over the stub tops, Via1, one Metal1 bar
@@ -72,7 +73,7 @@ def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_
 
     # --- pg: one Metal1 bar over the tops of the PMOS stub straps (Metal1 to y 209.405)
     pg_bar_y = (209.2, 210.6)
-    L.m_box(b, "m1", 11.54, pg_bar_y[0], 63.485, pg_bar_y[1])
+    L.m_box(b, "m1", min(11.54, ox + 5.6 - 0.19), pg_bar_y[0], max(63.485, ox + 5.6 + 0.19), pg_bar_y[1])
 
     # --- rtie_pair pins (cell coordinates from macros/passives/layout/gds/rtie_pair.json), Metal2 0.38 wide
     hw = 0.19
@@ -99,7 +100,7 @@ def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_
     if ana_riser:
         L.m_box(b, "m2", 36.975, 309.0, 37.975, 350.0)
         L.label(b, "m2", 37.475, 349.6, "ana")
-    return {"rtie": RTIE_AT, "pad": pad}
+    return {"rtie": rtie_at, "pad": pad}
 
 
 def main():

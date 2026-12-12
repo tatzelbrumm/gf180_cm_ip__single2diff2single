@@ -1,0 +1,17 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* Linear stand-ins for the PDK MOS capacitors, for the ESD decks of task V row 8 only.
+* The PDK models (sm141064.ngspice, .lib moscap_typical: cap_nmos_06v0, cap_nmos_06v0_b) are behavioural capacitors
+*   c = corner * c_length * c_width * (cvar1 + cvar2 * tanh(cvar3 * V + cvar4))
+* that ngspice-47 cannot integrate under ESD edges (timestep too small at the capacitor's current probe, at t ~ 0 to
+* 10 ps). Here each is a linear capacitor at the model's maximum, (cvar1 + cvar2) per area, corner factor 1:
+*   cap_nmos_06v0   : cvar1 0.001107 + cvar2 0.00107   = 2.177e-3 F/m2 (inversion; the minimum, 0.037e-3, is at 0 V)
+*   cap_nmos_06v0_b : cvar1 0.001293 + cvar2 0.000863  = 2.156e-3 F/m2 (the minimum is 0.430e-3)
+* Effect: the rail clamp's decoupling and RC timer capacitance and the output pad's Miller capacitors are at their
+* largest value for every voltage. The deck states this as a model limit.
+.subckt cap_nmos_06v0 1 2 c_length=1e-6 c_width=1e-6 dtemp=0
+C0 1 2 {c_length*c_width*2.177e-3}
+.ends cap_nmos_06v0
+.subckt cap_nmos_06v0_b 1 2 c_length=1e-6 c_width=1e-6 dtemp=0
+C0 1 2 {c_length*c_width*2.156e-3}
+.ends cap_nmos_06v0_b

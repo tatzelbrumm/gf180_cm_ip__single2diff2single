@@ -1,24 +1,23 @@
 * Behavioural pads (g2-slot, 2026-12-01) with the pin lists of layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/
 * pads.txt, until the sessions g2-input-pad / g2-output-pad publish their netlists. Ideal amplifiers on the ring:
-*   S2D: outp - outn = 2 (pad - vref), output common mode vcm, 1 kOhm output resistance; disabled (en_3v3 low):
-*        outputs tied to vcm (IHP pad behaviour). iref sunk by an nfet_06v0 diode 10u / 4u, gate to DVSS when disabled.
+*   S2D: see the S2D block below (pad part of the split pad since 2026-12-03; before: ideal amplifier outp - outn = 2 (pad - vref)).
 *   D2S: pad = vref + (vinp - vinn) / 2, 0.1 Ohm output resistance; disabled: 1 GOhm (open). iref as S2D.
 * Gate loads: 0.2 pF on vcm / vref / vinp / vinn. Enable rule of INTERFACE.md: on only with en_3v3 > VDD / 2 (en_3v3_b unused);
 * weak pull-down on en_3v3 (10 MOhm).
-.subckt s2d_beh DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
-Rpd en_3v3 VSS 10Meg
-Bon on DVSS V = { 0.5*(1 + tanh(20*(v(en_3v3,VSS) - 0.5*v(VDD,VSS)))) }
-Bp op DVSS V = { v(vcm,DVSS) + v(on,DVSS)*(v(pad,DVSS) - v(vref,DVSS)) }
-Bn on2 DVSS V = { v(vcm,DVSS) - v(on,DVSS)*(v(pad,DVSS) - v(vref,DVSS)) }
-Rop op outp 1k
-Ron on2 outn 1k
-Cvc vcm DVSS 0.2p
-Cvr vref DVSS 0.2p
-Sdi iref ig on DVSS swon
-Sdo ig DVSS on DVSS swoff
-XNI iref ig DVSS DVSS nfet_06v0 W=10u L=4u nf=1
-.model swon sw vt=0.5 vh=0.1 ron=1k roff=1e12
-.model swoff sw vt=0.5 vh=-0.1 ron=1e12 roff=1k
+* S2D (2026-12-03, g1-test-decks, after the input-pad split 98cbd21c / slot_16 0c4561a9): the PAD PART only, with the pins
+*        of gf180mcu_IOPadSingle2Diff.sym (DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y). The amplifier core, bias,
+*        enable and iref are in slot_16 (s2d_slot), so the closed loop needs the pad part's four signal units: they are
+*        the real unit_r2 (s2d_units.spice, the shared unit cell; tails on DVDD, gate vbp from the slot). Behavioural is
+*        only the pad cell: s2d_pad_in (gf180_cm_io__asig_in, clamps) is a wire pad -> ana. Rsub DVSS-VSS 1 Ohm as in
+*        the pad part. Disabled behaviour comes from the slot (vbp, power-down switches), as in the real split.
+*        Needs .include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice (slot_16's s2d_slot needs it too).
+.subckt s2d_beh DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
+Rpad pad ana 1m
+XA1 x y ana vref DVDD DVSS vbp unit_r2
+XA2 x y ana vref DVDD DVSS vbp unit_r2
+XF1 x y vcm outp DVDD DVSS vbp unit_r2
+XF2 x y outn vcm DVDD DVSS vbp unit_r2
+Rsub DVSS VSS 1
 .ends s2d_beh
 .subckt d2s_beh DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
 Rpd en_3v3 VSS 10Meg

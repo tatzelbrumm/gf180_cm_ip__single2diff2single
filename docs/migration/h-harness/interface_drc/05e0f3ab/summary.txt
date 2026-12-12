@@ -1,0 +1,24 @@
+total violations: 30 items (as KLayout counts them, per cell) in 9 rules; 30 placements in the chip
+
+## design rules: 0 items in 0 rules
+
+## fill / density rules: 30 items in 9 rules
+     22 (    22 placed)  DCF.1a               slot_16 19; pad s16_an[1] (D2S) 3; pad s16_an[0] (S2D) 4   (DCF.1a : All area between active polygons (COMP) (with spacing greater)
+      1 (     1 placed)  DCF.1b               slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (DCF.1b : Global density for active layers (COMP+ Dummy COMP) shall be )
+      1 (     1 placed)  PL.8                 slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (PL.8 : Poly2 coverage over the entire die shall be 14%.
+              )
+      1 (     1 placed)  M1.4                 slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (M1.4 : Metal1 coverage over the entire die shall be >30%
+             )
+      1 (     1 placed)  M2.4                 slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (M2.4 : Metal2 coverage over the entire die shall be >30%
+             )
+      1 (     1 placed)  M3.4                 slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (M3.4 : metal3 coverage over the entire die shall be >30%
+             )
+      1 (     1 placed)  M4.4                 slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (M4.4 : metal4 coverage over the entire die shall be >30%
+             )
+      1 (     1 placed)  M5.4                 slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (M5.4 : metal5 coverage over the entire die shall be >30%
+             )
+      1 (     1 placed)  MT.3                 slot_16 1; pad s16_an[1] (D2S) 1; pad s16_an[0] (S2D) 1   (MT.3 : MetalTop coverage over the entire die shall be >30%
+           )
+
+items by cell (top 15):
+     30  slot16_interface

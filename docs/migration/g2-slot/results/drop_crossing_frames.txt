@@ -1,0 +1,33 @@
+oa_core_pd: 3 crossing frame(s)
+    removed P 125,-465 .. 215,-355  title '[E] enable' kept as a note; note block (1 line(s)) moved by (0, -10)
+    removed P 260,-965 .. 344,-875  title '[E] enable' kept as a note; note block (1 line(s)) moved by (0, -35)
+    removed P 160,-800 .. 270,-640  title '[S1] start-up MS1 (MS1A, MS1B)' kept as a note; note block (3 line(s)) moved by (-180, -25)
+    netlist before / after: IDENTICAL
+bg_core_pd: 2 crossing frame(s)
+    removed P 165,-255 .. 255,-135  title '[E] enable' kept as a note; note block (1 line(s)) moved by (-85, 0)
+    removed P 780,-965 .. 854,-875  title '[E] enable' kept as a note; note block (1 line(s)) moved by (0, -35)
+    netlist before / after: IDENTICAL
+bias_dist_pd: 1 crossing frame(s)
+    removed P 320,-1040 .. 2000,-590  title '[L] legs 0..2: OA mirror PO / POC (gates vpg_oa / vpc_oa) or bandgap PB / PBC (vpg_bg / vpcl), merged at d_k, switch PS_k' kept as a note
+    netlist before / after: IDENTICAL
+bias_tree_rb: 3 crossing frame(s)
+    removed P 485,-950 .. 875,-140  title '[2] lines' kept as a note
+    removed P 130,-760 .. 470,-140  title '[1] reference input' kept as a note
+    removed P 372,-950 .. 476,-830  title '[3] layout dummy' kept as a note; note block (1 line(s)) moved by (0, -55)
+    netlist before / after: IDENTICAL
+vcm_rb: 2 crossing frame(s)
+    removed P 1060,-1190 .. 1405,-120  title '[4] unity-gain buffer' kept as a note; note block (1 line(s)) moved by (30, 0)
+    removed P 1680,-1190 .. 2000,-380  title '[DM] layout dummies' kept as a note
+    netlist before / after: IDENTICAL
+vref_s2d_rb: 2 crossing frame(s)
+    removed P 450,-270 .. 570,-140  title '[1]' kept as a note; note block (1 line(s)) moved by (0, -30)
+    removed P 165,-270 .. 440,-140  title '[2] disable' kept as a note
+    netlist before / after: IDENTICAL
+bypass_rb: 0 crossing frame(s)
+pad_ref_rb: 0 crossing frame(s)
+s16_ls5: 0 crossing frame(s)
+s16_mode: 0 crossing frame(s)
+s16_ctrl: 0 crossing frame(s)
+slot_16: 0 crossing frame(s)
+gf180_cm_ip__single2diff2single: 0 crossing frame(s)
+drop_crossing_frames: 13 crossing(s) handled / problem(s) over 13 sheets
