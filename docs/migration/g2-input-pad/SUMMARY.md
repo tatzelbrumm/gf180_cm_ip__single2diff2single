@@ -389,6 +389,11 @@ sinks run at a lower Vds); crossover 1.34 .. 2.11 MHz at 0.5 pF, as v5 (1.38 .. 
 The doubled sinks (the lever named in section 2) bring every seed inside the IHP offset limit +-20 mV (v4: sigma 7.5
 mV, -23.5 .. +21.0 mV). CM error inside +-60 mV.
 
+**vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V** (`vrefscan_inl.py 1.12 0.10 1.60 0.02`,
+`v7/vrefscan_inl_vcm1p12.txt`; as section 4, step 20 mV): lower end at 125 C now 0.14 V at every supply (v5: 0.35 ..
+0.37 V), at -40 / 27 C below the scan's 0.10 V; upper end unchanged (3.0 V: 1.14 / 1.18 / 1.26 V, 3.3 V: 1.42 / 1.48 /
+1.56 V at -40 / 27 / 125 C, 5.0 and 5.5 V beyond 1.60 V). The slot's vref bands (0.47 .. 0.80 V) sit in the middle.
+
 **Device voltages** (`stress.py 5.5`, `crit3_own.py`; `v7/stress_5v5.txt`, `crit3_own_devices.txt`): no FET above
 5.50 V, as v4; criterion 3 unchanged (the pad side is not touched).
 

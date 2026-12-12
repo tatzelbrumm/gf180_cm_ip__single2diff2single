@@ -11,7 +11,7 @@ at schematic level; see `SUMMARY.md`), not final. Layout wins: tell this session
 layout choice departs from this table, and the schematic is back-annotated.
 
 Operating point: ring `DVDD` = 3.3 V, typical, 27 C, `vcm` = 1.2 V, `vref` = 1.0 V, pad = `vref`, `iref` = 5 uA
-(command: `python3 devtable.py` in the session's work folder, which is copied to
+(v6 currents: `LOG/floor/v7/devtable.txt`; BN and the sinks both at Vds 0.29 V, Vdsat 0.20 V; command: `python3 devtable.py` in the session's work folder, which is copied to
 `macros/gf180mcu_IOPadSingle2Diff/scripts/`). Currents in uA. W is the total width over all fingers (`nf`), as the
 PDK symbols use it; finger width = W / nf.
 
@@ -42,15 +42,15 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | F2 | unit_r2 | | | | 10 | x y vfbn vcm | U |
 | M1 | unit_r2 | | | | 10 | xc yc vfbp vcm | U |
 | M2 | unit_r2 | | | | 10 | xc yc vfbn vcm | U |
-| SX, SY | nfet_06v0 | 60u | 6u | 10 | 25.4 | x / y, vbn, vss, vss | S (unit finger 6u x 6u, = a BN finger) |
-| SXC, SYC | nfet_06v0 | 36u | 6u | 6 | 15.2 | xc / yc, vbn, vss, vss | S |
-| CX, CY | nfet_06v0 | 30u | 3u | 2 | 5.1 | voutp / voutn, vbnc, x / y, vss | CN |
-| CXC | nfet_06v0 | 30u | 3u | 2 | 5.1 | vcmfb, vbnc, xc, vss | CN |
-| CYC | nfet_06v0 | 30u | 3u | 2 | 5.1 | vdd, vbnc, yc, vss | CN |
-| LP, LN | pfet_06v0 | 24u | 4u | 4 | 5.1 | lp / ln, vcmfb, vdd, vdd | L |
-| D | pfet_06v0 | 24u | 4u | 4 | 5.1 | dd, vcmfb, vdd, vdd | L (CMFB diode, a replica of a load) |
-| LPC, LNC | pfet_06v0 | 10u | 2u | 1 | 5.1 | voutp / voutn, vbpc, lp / ln, vdd | CP |
-| DC | pfet_06v0 | 10u | 2u | 1 | 5.1 | vcmfb, vbpc, dd, vdd | CP |
+| SX, SY | nfet_06v0 | 60u | 6u | 10 | 25.7 | x / y, vbn, vss, vss | S (unit finger 6u x 6u, = a BN finger) |
+| SXC, SYC | nfet_06v0 | 36u | 6u | 6 | 15.4 | xc / yc, vbn, vss, vss | S |
+| CX, CY | nfet_06v0 | 30u | 3u | 2 | 5.4 | voutp / voutn, vbnc, x / y, vss | CN |
+| CXC | nfet_06v0 | 30u | 3u | 2 | 5.4 | vcmfb, vbnc, xc, vss | CN |
+| CYC | nfet_06v0 | 30u | 3u | 2 | 5.2 | vdd, vbnc, yc, vss | CN |
+| LP, LN | pfet_06v0 | 24u | 4u | 4 | 5.4 | lp / ln, vcmfb, vdd, vdd | L |
+| D | pfet_06v0 | 24u | 4u | 4 | 5.4 | dd, vcmfb, vdd, vdd | L (CMFB diode, a replica of a load) |
+| LPC, LNC | pfet_06v0 | 10u | 2u | 1 | 5.4 | voutp / voutn, vbpc, lp / ln, vdd | CP |
+| DC | pfet_06v0 | 10u | 2u | 1 | 5.4 | vcmfb, vbpc, dd, vdd | CP |
 | MDS1, MDS2 | nfet_06v0 | 60u, 54u | 6u | 10, 9 | 0 | vss, vbn, vss, vss | S: the 19 dummy fingers of nsink_s2d_el (v5 layout; to re-derive for the v6 sinks) |
 | CLP, CLN | cap_nmos_06v0 | 10u | 10u | - | - | voutp / voutn (gate), vss | C: 0.22 pF each above 1 V |
 
