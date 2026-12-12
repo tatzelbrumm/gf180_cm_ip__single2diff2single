@@ -702,3 +702,6 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Owner: "rework oa_core_pd further first, close the empty space". Sent to l2-slot (shared ring sides, move the
   PMOS singles and vbr / triode lines into the empty region, fold or shorten the start-up strip, outline-first
   floorplan; same metal rules; report against 8a72c26b). bg_core_pd on hold.
+- Owner: missing xschemrc in pad_ref_rb etc. Added macros/{pad_ref_rb,bias_dist_pd,oa_core_pd,bg_core_pd}/schematic/
+  xschem/xschemrc on migration (c6b9f34f), s16_ctrl template. 8 sheets netlist from their folders, 0 missing.
+  Pre-existing xschem errors left: vcm_rb label gh on rvcm_18; bypass_rb.sym pin directions vcm / vref.
