@@ -265,3 +265,10 @@ Times UTC, 2026-12-01.
     - break: `s16_mode.sch`, net `valid` merged into `vss`.
   - Both breaks reported to the owner, not fixed.
   - Messages to the coordinator, l2-slot and l2-output-pad.
+- **Owner fixed the `valid`/`vss` short in `s16_mode.sch`** (ed7c6998). Checked: `s16_mode` netlists exactly as before
+  the owner's edits. Every other affected sheet is unchanged too, apart from the still-open `level_shift_5v` supply.
+- **Propagated upward ("not vice versa").** The 8-file set (4 symbols, `s16_ls5.sch`, `s16_mode.sch`, `s16_ctrl.sch`,
+  `s16_mode.sym`) from c84dccc9 went to the coordinator and l2-slot.
+  - Tested on migration 2f44e8b7: all netlists are identical, up to the project top.
+  - The sheets without their symbols would leave 101 glue pins dangling.
+  - `level_shift_5v.sch` is held back: its supply break waits for the owner.
