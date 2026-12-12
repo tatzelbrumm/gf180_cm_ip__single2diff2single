@@ -64,10 +64,13 @@ PMOS_P9 = ("1bdf9f4d", PMOS[1], PMOS[2])
 NMOS_R = (R1, NMOS[1], NMOS[2])
 PASS_R = (R1, PASS[1], PASS[2])
 SUBG = ("a5f9c000", "macros/l1_pmos_primitives/layout/{c}.gds", "macros/l1_pmos_primitives/netlist/schematic/{c}.cdl")
+# oa_core_pd stretto (owner 12 Dec, via the coordinator): the revised PMOS library, claude/l1-pmos-arrays 2fb8efe9
+# (pmos_oa_core_mirror 22.11 x 25.46, E side open for the P1 joint; drains / gate as Metal1 labels)
+PMOS_S = ("2fb8efe9", PMOS[1], PMOS[2])
 
 LOCK = {
     # PMOS (decisions 1-3)
-    "pmos_oa_core_mirror": PMOS_R, "pmos_dist_oa_mirror": PMOS_P9, "pmos_oa_cascodes": PMOS_P9,
+    "pmos_oa_core_mirror": PMOS_S, "pmos_dist_oa_mirror": PMOS_P9, "pmos_oa_cascodes": PMOS_P9,
     "pmos_dist_bg_mirror": PMOS_P9, "pmos_dist_bg_cascodes": PMOS_P9, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS_R,
     "pmos_vcm_tail": PMOS_R, "pmos_rb_tubs": PMOS_R,
     # NMOS

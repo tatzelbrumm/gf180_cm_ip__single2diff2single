@@ -44,11 +44,11 @@ Subcircuit pins:
 Circuit 1: oa_core_pd                      |Circuit 2: oa_core_pd                      
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
-vpc                                        |vpc                                        
-en_b                                       |en_b                                       
 vpg                                        |vpg                                        
 vdd                                        |vdd                                        
+vpc                                        |vpc                                        
 vss                                        |vss                                        
+en_b                                       |en_b                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes oa_core_pd and oa_core_pd are equivalent.

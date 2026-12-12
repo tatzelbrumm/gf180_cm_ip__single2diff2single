@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Stretto of oa_core_pd (owner, 12 Dec, via the coordinator): one substrate region for the NMOS, one n-well for the
+PMOS, one shared tap ring per region, single devices on gate lines instead of cells in rings, matched groups as the
+l1 cells build them. The sub-cells come from the revised l1 generators, unchanged, pinned by commit:
+
+    NMOS gate lines   claude/l1-nmos-arrays eb731a63  scripts/primitives/nmos (line_array.py, nmos_arrays.py)
+    PMOS mirror       claude/l1-pmos-arrays 2fb8efe9  macros/l1_pmos_primitives/layout/pmos_oa_core_mirror.gds
+    start-up          l2s_su_oa (l2-slot b7ad4fa8, unchanged: "leave the start-up circuits as they are")
+
+Sub-cells (written into p3prims' cache, so that p3block places and routes them like any primitive):
+
+    oas_npair    oa_npair_slot as l1-nmos-arrays builds it (three vnc gate lines, M10 : M11, closed ring)
+    oas_triode   oa_triode_slot (dummy MCS MCL MCL MCS dummy on one vbr line, L 17.5), ring S and E sides left
+                 off: it stands on oas_npair's north ring side and leans on oas_nvbr's west side
+    oas_nvbr     one vbr gate line, L 1: MC10 and MS2 (10 um islands, no dummies: single devices), SKS and MS3 lying
+                 beside it; turned by 90 degrees, ring S side off (stands on oas_npair's ring)
+    oas_psing    one vpc gate line, L 1: P8C (2 x 4 um), P2C, P0C, and SVPG lying beside it; drawn with the NMOS
+                 gate-line generator (it has no PMOS option) and turned into PMOS here: implants swapped, the n-well
+                 over the whole outline, the ring an n+ well tap on vdd; turned by 90 degrees, ring E side off (leans
+                 on the mirror's west ring side)
+    oas_mirror   pmos_oa_core_mirror as released, plus a Metal2 label on its gate strap (see mirror())
+    l2s_su_oa    the released start-up cell
+
+    python3 scripts/l2_slot/stretto_oa.py      # (re)generate the sub-cells into scripts/l2_slot/.cache/p3
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import p3prims as P  # noqa: E402
+
+ROOT = P.ROOT
+GEN = {"n": "eb731a63", "p": "2fb8efe9"}
+SRC = os.path.join(HERE, ".cache", "stretto")
+CELLS = ("oas_npair", "oas_triode", "oas_nvbr", "oas_psing", "oas_mirror")
+
+
+def gen_src(kind):
+    """the l1 generator sources at their pinned commit (git archive into the git-ignored cache)"""
+    d = os.path.join(SRC, kind)
+    mark = os.path.join(d, "COMMIT")
+    if not (os.path.exists(mark) and open(mark).read().strip() == GEN[kind]):
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d)
+        tar = subprocess.run(["git", "-C", ROOT, "archive", GEN[kind], "scripts/primitives"], capture_output=True,
+                             check=True).stdout
+        subprocess.run(["tar", "-x", "-C", d], input=tar, check=True)
+        with open(mark, "w") as f:
+            f.write(GEN[kind] + "\n")
+    return os.path.join(d, "scripts", "primitives")
+
+
+def _nmos():
+    p = os.path.join(gen_src("n"), "nmos")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import nmos_arrays as NA
+    import line_array as LA
+    return NA, LA
+
+
+# rotate=90 turns the cell counter-clockwise: the ring side named in the generator's frame ends up on
+# S -> E, E -> N, N -> W, W -> S. ring_rot() takes the sides wanted after the turn.
+def ring_rot(N=True, S=True, E=True, W=True):
+    return dict(S=E, E=N, N=W, W=S)
+
+
+def _isl(dev, w, s, d):
+    return dict(dev=dev, w=w, s=s, d=d)
+
+
+def _spec(NA, LA, name, lines, w, l, ring, ring_net="vss", opts=None):
+    s = LA.LineSpec(name=name, rows=[], w=w, l=l, polarity="n", ring_net=ring_net, ring=ring, ring_w=0.38, **NA.CKW)
+    s.lines = lines
+    s.line_opts = dict(NA.COMPACT, **(opts or {}))
+    return s
+
+
+def specs():
+    NA, LA = _nmos()
+    out = {}
+    s = NA.oa_npair_slot_line()
+    s.name = "oas_npair"
+    out["oas_npair"] = s
+    s = NA.oa_triode_slot_line(ring=dict(N=True, S=False, E=False, W=True))
+    s.name = "oas_triode"
+    out["oas_triode"] = s
+    out["oas_nvbr"] = _spec(NA, LA, "oas_nvbr", [dict(
+        gate="vbr", l=1.0, islands=[_isl("MC10", 10.0, "d10", "vpc"), _isl("MS2", 10.0, "vss", "ks")],
+        lying=[dict(dev="SKS", w=1.0, l=1.0, s="vss", d="ks", g="en_b", side="s"),
+               dict(dev="MS3", w=0.5, l=2.0, s="vss", d="vpc", g="ks", side="s")])], 10.0, 1.0,
+        ring_rot(S=False), opts=dict(rotate=90))
+    out["oas_psing"] = _spec(NA, LA, "oas_psing", [dict(
+        gate="vpc", l=1.0, islands=[_isl("P8C", 4.0, "c8", "vnc"), _isl("P8C", 4.0, "c8", "vnc"),
+                                    _isl("P2C", 2.0, "c2", "vbr"), _isl("P0C", 1.0, "vpg", "vpc")],
+        lying=[dict(dev="SVPG", w=1.0, l=1.0, s="vdd", d="vpg", g="en", side="d")])], 4.0, 1.0,
+        ring_rot(E=False), ring_net="vdd", opts=dict(rotate=90))
+    return out
+
+
+def to_pmos(ly, top):
+    """the NMOS gate-line cell as PMOS: device implant n+ -> p+, tap implant p+ -> n+, n-well over the outline"""
+    import klayout.db as db
+    top.flatten(True)
+    nplus, pplus, nw = ly.layer(32, 0), ly.layer(31, 0), ly.layer(21, 0)
+    a, b = db.Region(top.shapes(nplus)), db.Region(top.shapes(pplus))
+    top.shapes(nplus).clear()
+    top.shapes(pplus).clear()
+    top.shapes(pplus).insert(a)
+    top.shapes(nplus).insert(b)
+    pr = db.Region(top.shapes(ly.layer(0, 0))).bbox()
+    top.shapes(nw).insert(pr)
+
+
+def write(name, arr, pmos=False):
+    import klayout.db as db
+    ly = arr.ly
+    top = ly.top_cell()
+    if pmos:
+        to_pmos(ly, top)
+    os.makedirs(P.CACHE, exist_ok=True)
+    gds = P.path(name)
+    ly.write(gds)
+    ports = []
+    for li in (ly.find_layer(34, 10), ly.find_layer(36, 10)):
+        if li is None:
+            continue
+        for sh in top.shapes(li).each():
+            if sh.is_text() and sh.text.string not in ports:
+                ports.append(sh.text.string)
+    with open(P.path(name, "net"), "w") as f:
+        f.write(f"* {name}: generated by scripts/l2_slot/stretto_oa.py\n.subckt {name} {' '.join(ports)}\n.ends\n")
+    i = arr.info
+    return dict(size=[round(i["width"], 3), round(i["height"], 3)], ports=ports)
+
+
+def mirror():
+    """oas_mirror: pmos_oa_core_mirror (claude/l1-pmos-arrays 2fb8efe9) unchanged, plus one label: its gate pin is a
+    Metal1 label on the west gate head, which the Metal2 strap of the same net beside it leaves no via room on; the
+    strap (7 Via1 on the head) gets a Metal2 label vpg_oa (owner: pins are suggestions, move them freely)"""
+    import klayout.db as db
+    P.fetch(["pmos_oa_core_mirror"]) if not os.path.exists(P.path("pmos_oa_core_mirror")) else None
+    ly = db.Layout()
+    ly.read(P.path("pmos_oa_core_mirror"))
+    top = ly.top_cell()
+    top.name = "oas_mirror"
+    m1 = db.Region(top.begin_shapes_rec(ly.layer(34, 0))).merged()
+    m2 = db.Region(top.begin_shapes_rec(ly.layer(36, 0))).merged()
+    lab = [sh.text for sh in top.shapes(ly.layer(34, 10)).each() if sh.is_text() and sh.text.string == "vpg_oa"][0]
+    head = [q for q in m1.each() if q.inside(db.Point(lab.x, lab.y))][0]
+    c = (m2 & db.Region(head)).bbox().center()
+    top.shapes(ly.layer(36, 10)).insert(db.Text("vpg_oa", db.Trans(c.x, c.y)))
+    ly.write(P.path("oas_mirror"))
+    with open(P.path("oas_mirror", "net"), "w") as f:
+        f.write("* oas_mirror: pmos_oa_core_mirror (2fb8efe9) plus a Metal2 label vpg_oa\n"
+                ".subckt oas_mirror vpg_oa c2 c8 vdd\n.ends\n")
+    b = db.Region(top.shapes(ly.layer(0, 0))).bbox().to_dtype(ly.dbu)
+    return dict(size=[round(b.width(), 3), round(b.height(), 3)], ports=["vpg_oa", "c2", "c8", "vdd"])
+
+
+def generate():
+    NA, LA = _nmos()
+    rep = {}
+    rep["oas_mirror"] = mirror()
+    rep["oas_mirror"]["generator"] = f"claude/l1-pmos-arrays {GEN['p']} pmos_oa_core_mirror.gds plus a label"
+
+    for name, s in specs().items():
+        arr = LA.LineArray(s)
+        rep[name] = write(name, arr, pmos=(name == "oas_psing"))
+        rep[name]["generator"] = f"claude/l1-nmos-arrays {GEN['n']} scripts/primitives/nmos/line_array.py"
+    pf = os.path.join(P.CACHE, "provenance.json")
+    prov = json.load(open(pf)) if os.path.exists(pf) else {}
+    for name, r in rep.items():
+        prov[name] = dict(commit=GEN["p" if name == "oas_mirror" else "n"], gds="generated by scripts/l2_slot/stretto_oa.py", netlist="-",
+                          generator=r["generator"], size=r["size"])
+    with open(pf, "w") as f:
+        json.dump(prov, f, indent=1)
+    return rep
+
+
+# ---- placement ------------------------------------------------------------------------------------------------------
+# Abutment: a generator cell with a ring side left off runs its neighbouring ring bars to 0.16 um inside its outline;
+# a closed side's bar lies 0.40 um inside (NMOS gate-line cells) or 1.01 um inside (PMOS cells: n-well 0.85 inside
+# the outline, ring 0.16 inside the well). The cells abut (the router keeps outlines apart), which keeps every cell's
+# contents at its designed distance from the neighbour's bar; join() then closes the short gaps between the bar ends
+# and the neighbour's bar (tap COMP, implant and Metal1), so that each region has one continuous ring.
+OV_N = 0.0
+OV_P = 0.0
+GAP_NP = 0.50        # NMOS outline to PMOS outline across the well edge (P+ bar to n-well 0.90 um)
+
+
+def sizes():
+    import klayout.db as db
+    out = {}
+    for c in CELLS + ("l2s_su_oa",):
+        ly = db.Layout()
+        ly.read(P.path(c))
+        t = ly.top_cell()
+        pr = db.Region(t.begin_shapes_rec(ly.layer(0, 0))).bbox()
+        b = (t.bbox() if pr.empty() else pr).to_dtype(ly.dbu)
+        out[c] = (round(b.width(), 3), round(b.height(), 3))
+    return out
+
+
+def place():
+    """[(instance, cell, x, y)] (lower left of the outline) and the block size"""
+    S = sizes()
+    wn, hn = S["oas_npair"]
+    wt, ht = S["oas_triode"]
+    wv, hv = S["oas_nvbr"]
+    wp, hp = S["oas_psing"]
+    wm, hm = S["oas_mirror"]
+    ws, hs = S["l2s_su_oa"]
+    yb = round(hn - OV_N, 3)                         # the band stands on oas_npair's north ring side
+    xv = round(wt - OV_N, 3)                         # oas_nvbr leans on the triode's open east side
+    natural = (xv + wv + GAP_NP + wp - OV_P + wm)    # band width with the minimum well gap
+    W = round(max(wn, natural, ws), 3)
+    # the mirror's open east side on the block's east edge (P1 joint with bias_dist_pd); the spare width goes into
+    # the well gap, which is the vertical routing channel between the NMOS band and the PMOS singles
+    xp = round(xv + wv + GAP_NP + (W - natural), 3)
+    xm = round(xp + wp - OV_P, 3)
+    ym = yb
+    yp = round(ym + 0.70, 3)                         # singles' south bar on the mirror's west bar (starts 1.01 up)
+    ys = round(max(yb + hv, ym + hm, yb + ht), 3)    # start-up row on top
+    H = round(ys + hs, 3)
+    return [("NP", "oas_npair", 0.0, 0.0), ("TR", "oas_triode", 0.0, yb), ("NV", "oas_nvbr", xv, yb),
+            ("PS", "oas_psing", xp, yp), ("PM", "oas_mirror", xm, ym),
+            ("SU", "l2s_su_oa", round(W - ws, 3), ys)], (W, H)
+
+
+def assemble(gds, name="oas_place"):
+    """placement only (no routing): for the abutment DRC"""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell(name)
+    pl, (W, H) = place()
+    for inst, cell, x, y in pl:
+        src = db.Layout()
+        src.read(P.path(cell))
+        c = ly.create_cell(cell) if not ly.has_cell(cell) else ly.cell(cell)
+        c.copy_tree(src.top_cell())
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(int(round(x * 1000)), int(round(y * 1000)))))
+    top.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, int(W * 1000), int(H * 1000)))
+    ly.write(gds)
+    join(gds, name)
+    return W, H
+
+
+JOIN_N, JOIN_P, JOIN_NW = 0.32, 0.62, 0.90     # closing half-widths: tap gaps below 0.64 / 1.24 um, wells below 1.8
+
+
+def bridge_boxes():
+    """the Metal1 that join() will add (tap bridges between abutted rings), in the block frame: the router gets them
+    as keep-outs, so that no route passes through a gap that the post step closes"""
+    import klayout.db as db
+    tmp = os.path.join(P.CACHE, "oas_place.gds")
+    assemble(tmp)
+    ly = db.Layout()
+    ly.read(tmp)
+    top = ly.cell("oas_place")
+    return [p.bbox().to_dtype(ly.dbu) for p in db.Region(top.shapes(ly.layer(34, 0))).merged().each()]
+
+
+def join(gds, top_name):
+    """block post step: (1) close the gaps between ring bars of abutted cells (NMOS: p+ substrate taps outside the
+    n-well; PMOS: n+ well taps inside it) with tap COMP, its implant and Metal1; (2) merge the n-wells of the PMOS
+    cells (gaps below 1.8 um, NW.2b_MV 1.7 between separate wells); (3) one Dualgate over the whole block."""
+    import klayout.db as db
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.cell(top_name)
+    L = {k: ly.layer(*v) for k, v in dict(comp=(22, 0), nw=(21, 0), np=(32, 0), pp=(31, 0), m1=(34, 0),
+                                           dg=(55, 0), pr=(0, 0)).items()}
+    reg = {k: db.Region(top.begin_shapes_rec(li)).merged() for k, li in L.items()}
+    um = lambda v: int(round(v * 1000))  # noqa: E731
+    added = {}
+    for kind, d, imp in (("n", JOIN_N, "pp"), ("p", JOIN_P, "np")):
+        tap = (reg["comp"] & reg[imp])
+        tap = (tap - reg["nw"]) if kind == "n" else (tap & reg["nw"])
+        tap.merge()
+        fill = (tap.sized(um(d)).sized(-um(d)) - tap).merged()
+        if fill.is_empty():
+            continue
+        top.shapes(L["comp"]).insert(fill)
+        top.shapes(L["m1"]).insert(fill)
+        top.shapes(L[imp]).insert(fill.sized(um(0.16)) - reg[{"pp": "np", "np": "pp"}[imp]])
+        added[kind] = fill.count()
+    nw = reg["nw"]
+    nwf = (nw.sized(um(JOIN_NW)).sized(-um(JOIN_NW)) - nw).merged()
+    top.shapes(L["nw"]).insert(nwf)
+    added["nwell"] = nwf.count()
+    pr = reg["pr"].bbox()
+    top.shapes(L["dg"]).insert(pr)
+    ly.write(gds)
+    return added
+
+
+
+
+
+if __name__ == "__main__":
+    for k, v in generate().items():
+        print(f"{k:12s} {v['size'][0]:7.2f} x {v['size'][1]:6.2f}  ports {v['ports']}")
+    if len(sys.argv) > 1:
+        print(place())
+        print("assembled", assemble(sys.argv[1]))

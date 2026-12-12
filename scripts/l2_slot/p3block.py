@@ -38,9 +38,12 @@ CHECKS = os.path.join(HERE, ".cache", "src_pmos_abut", "scripts", "primitives")
 BLOCKS = {}
 
 
-def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None):
+def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None, gen=None,
+          port_layer=2, access_m3=True):
+    """place may be a function returning (place list, W, H) (blocks built from generated cells, stretto_oa.py); gen:
+    a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs"""
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
-                        join=join or {}, post=post,
+                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3,
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -203,40 +206,35 @@ block("vcm_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb
     detail=(0.0, 15.0, 40.0, 44.92))
 
 
-# oa_core_pd: the Oguey-Aebischer core. Bottom row: the NMOS pair (oa_npair_slot), the start-up (l2s_su_oa) above it;
-# upper row: the PMOS mirror (pmos_oa_core_mirror, fddad169), a column of PMOS single transistors (P8C, P2C, P0C, SVPG),
-# two columns of NMOS ones (MC10 / MS2; SKS / MS3), the triode pair (oa_triode_slot). Ports on the top edge.
-_YO = 1.4                                    # stretto: 1.4 um below (the ports are on the top edge)
-_oyb = round(_YO + 16.10 + _G + 7.20 + _G, 2)   # 28.9: the P1 joint puts bias_dist_pd at oa y + 28.9 - 3.7 = + 25.2
-# Task R (P1, l1-pmos-arrays 163a80d9): the upper row runs the other way: triode pair west, then the NMOS and PMOS single
-# columns, and pmos_oa_core_mirror (23.55 x 25.46, its east side open) on the block's east edge, where bias_dist_pd's
-# pmos_dist_oa_mirror continues it (one gate line vpg_oa). Width 61.6 (88 grid steps; the bottom row needs 61.12).
-_OW = 61.6
-_opm = round(_OW - 23.55, 2)                 # PM
-_oxp = round(_opm - _G - 6.30, 2)            # P8C / P2C / P0C / SVPG
-_oxn1 = round(_oxp - _G - 3.50, 2)           # MC10 / MS2
-_oxn2 = round(_oxn1 - _G - 4.50, 2)          # SKS / MS3
-_oxt = round(_oxn2 - _G - 12.28, 2)          # TR
-assert _oxt >= _G - 1e-9
-block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd",
-      _OW, round(_oyb + 25.46 + 2.1, 2), [         # stretto: 2.1 um on top (the ports)
-    ("NP", "oa_npair_slot", _G, _YO, None, dict(d10="d10", vnc="vnc", vres="vres", vss="vss")),
-    ("SU", "l2s_su_oa", _G, round(_YO + 16.10 + _G, 2), None, dict(ks="ks", ms1="ms1", en_b="en_b", vdd="vdd")),
-    ("PM", "pmos_oa_core_mirror", _opm, _oyb, None, dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd")),
-    ("P8C", "l2s_p_w8l1nf2", _oxp, _oyb, None, dict(d="vnc", g="vpc", s="c8", vdd="vdd")),
-    ("P2C", "l2s_p_w2l1", _oxp, _oyb + 7.48, None, dict(d="vbr", g="vpc", s="c2", vdd="vdd")),
-    ("P0C", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48, None, dict(d="vpc", g="vpc", s="vpg", vdd="vdd")),
-    ("SVPG", "l2s_p_w1l1", _oxp, _oyb + 7.48 + 5.48 + 4.48, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
-    ("MC10", "l2s_n_w10l1", _oxn1, _oyb, None, dict(d="vpc", g="vbr", s="d10", vss="vss")),
-    ("MS2", "l2s_n_w10l1", _oxn1, _oyb + 12.68, None, dict(d="ks", g="vbr", s="vss", vss="vss")),
-    ("SKS", "l2s_n_w1l1", _oxn2, _oyb, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
-    ("MS3", "l2s_n_w0p5l2", _oxn2, _oyb + 3.68, None, dict(d="vpc", g="ks", s="vss", vss="vss")),
-    ("TR", "oa_triode_slot", _oxt, _oyb, None, dict(vbr="vbr", vres="vres", vss="vss")),
-], {"vpg": ("top", 33, 58), "vdd": ("top", 30, 58), "vpc": ("top", 15, 40), "en": ("top", 25, 40),
-    "en_b": ("top", 2, 58), "vss": ("top", 2, 30)},
-    keepout=[(k, round(_OW - 1.0, 2), 0.0, _OW, round(_oyb - 0.1, 2)) for k in range(3)]       # the P1 joint
-    + [(k, round(_OW - 1.0, 2), round(_oyb + 25.46 + 0.1, 2), _OW, round(_oyb + 25.46 + 2.1, 2)) for k in range(3)],
-    detail=(0.0, 26.0, _OW, round(_oyb + 25.46 + 2.1, 2)))
+# oa_core_pd, stretto (owner 12 Dec, via the coordinator: "redesign the block layouts of oa_core_pd and bg_core_pd. No
+# particular geometric constraints except compactness. Try not to get above metal2"): built by stretto_oa.py from the
+# revised l1 generators. Bottom: oa_npair_slot (closed ring, its north side the tap strip of the NMOS band). Middle
+# band: the triode pair and the vbr gate line (MC10, MS2, SKS, MS3) in one substrate region on that ring; the PMOS
+# singles (P8C, P2C, P0C, SVPG) and pmos_oa_core_mirror in one n-well, one ring (the singles lean on the mirror's west
+# side; its east side stays open on the block's east edge for the P1 joint with bias_dist_pd). Top: the start-up
+# l2s_su_oa, unchanged, in the same n-well. Rings of abutted cells joined by stretto_oa.join (post step); vss / vdd
+# pins that the rings join are "_" nets (not routed). Ports on the west edge, on Metal2.
+import stretto_oa as SO  # noqa: E402
+
+
+def _oa_place():
+    pl, (W, H) = SO.place()
+    nets = {"NP": dict(vss="vss", d10="d10", vnc="vnc", vres="vres"),
+            "TR": dict(vss="_vss_tr", vbr="vbr", vres="vres"),
+            "NV": dict(vss="_vss_nv", vpc="vpc", ks="ks", vbr="vbr", d10="d10", en_b="en_b"),
+            "PS": dict(vdd="_vdd_ps", vnc="vnc", vbr="vbr", vpc="vpc", vpg="vpg", en="en", c8="c8", c2="c2"),
+            "PM": dict(vpg_oa="vpg", c2="c2", c8="c8", vdd="vdd"),
+            "SU": dict(ks="ks", ms1="_ms1", en_b="en_b", vdd="vdd")}
+    # the tap bridges that the post step draws (Metal1): blocked for routing on Metal1, with the Metal1 space around
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in SO.bridge_boxes()]
+    return [(i, c, x, y, None, nets[i]) for i, c, x, y in pl], W, H, keep
+
+
+block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_core_pd", None, None, _oa_place,
+      {n: ("left", 15.6, 47.6) for n in ("vdd", "vss", "vpg", "vpc", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SO.join, gen=SO.generate, port_layer=1, access_m3=False,
+      detail=(0.0, 14.0, 24.0, 42.0))
 
 
 # pad_ref_rb (parent of the four sub-blocks above), task R (8 Dec): one row above one horizontal channel, so that it
@@ -538,6 +536,8 @@ def build(blk, out_dir, subs=None):
     B.BOX_W, B.BOX_H, B.CELL = blk["W"], blk["H"], blk["name"]
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = blk["ports"], "vss", None, True
     B.GLUE_COST, B.KEEPOUT, B.PORT_EDGE = blk["cost"], blk["keepout"], "bottom"
+    B.PORT_LAYER = blk.get("port_layer", 2)
+    B.ACCESS_M3 = blk.get("access_m3", True)
     B.prim_gds = block_gds
     B.prims = P
     B.M2_PIN_JOG = True
@@ -675,6 +675,12 @@ def main():
     sheets, name = sys.argv[1], sys.argv[2]
     what = sys.argv[3] if len(sys.argv) > 3 else "all"
     blk = BLOCKS[name]
+    if blk.get("gen") and what in ("build", "all"):
+        print(f"{name}: generated {blk['gen']()}", flush=True)
+    if callable(blk["place"]):
+        r = blk["place"]()
+        blk["place"], blk["W"], blk["H"] = r[:3]
+        blk["keepout"] = list(blk["keepout"]) + list(r[3] if len(r) > 3 else [])
     base = os.path.join(ROOT, "macros", blk["macro"])
     out_dir = os.path.join(base, "layout")
     refs = write_refs(sheets, blk, os.path.join(base, "netlist", "lvs"))

@@ -84,3 +84,19 @@ netlists and the .sch, in one commit"):**
 LU.7 in the blocks alone: `vcm_rb` n-well 3 (`pmos_vcm_tail`, its west ring side open for the P2 joint) is at 2.78 %.
 In `pad_ref_rb`, where the joint closes it with `pmos_tree_mirror`, no well is below 3 %. The P1 pair
 (`oa_core_pd` | `bias_dist_pd`) is joined in `slot_16`; the slot's per-well check covers it.
+
+## 6. `oa_core_pd` stretto (owner 12 Dec, via the coordinator): layout-forced changes, for the sheets later
+
+Not yet in the schematics (owner: "backannotate in due time"; coordinator: do not edit them now). No device is added
+or removed; W, L and the nets are as in `macros/oa_core_pd/netlist/source/oa_core_pd.spice`. The gate-line form
+draws every finger as its own COMP island (l1-nmos-arrays' rework rule: a device of n fingers becomes `m = n`, junction
+areas from the extraction).
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XP8C | W 8 u, L 1 u, nf 2 | two separate 4 um islands on the `vpc` gate line (`oas_psing`) | nf 2 -> m 2 |
+| XMCS, XMCL | W 2 u, L 17.5 u, nf 2 each | two 1 um islands each (l1's `oa_triode_slot`, unchanged) | nf 2 -> m 2 |
+| XM10, XM11 | nf 18 / nf 9 | 18 / 9 islands (l1's `oa_npair_slot`, unchanged) | nf -> m (l1-nmos-arrays BACKANNOTATION, "Rework") |
+| XP2C, XP0C, XMC10, XMS2 | nf 1 | one island each on a gate line | none |
+| XSVPG, XSKS, XMS3 | nf 1 | one island each, lying beside a gate line (gate along x) | none |
+| XDN, XDT, XDMPL, XDP0 | dummies | as the l1 cells draw them (6 x 1 um on `vnc`, 2 x 1 um on `vbr`, the mirror's) | none |
