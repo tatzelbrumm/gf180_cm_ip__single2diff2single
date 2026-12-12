@@ -1599,3 +1599,23 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
     the symbol passes them through `extra="vdd vss"`. Netlist not affected.
 - Applied with `git checkout 40d7537e -- <9 files>`, not as a merge. The rest of claude/l1-logic-macros is not on
   migration.
+
+## Revised l1 primitives: claude/l1-nmos-arrays, claude/l1-pmos-arrays, claude/l1-passives (accepted and merged 12 Dec)
+
+- Owner's request (12 Dec): "propagate up the revised l1 primitives". This also releases the passives that
+  claude/l1-passives ecd95c71 held back ("nobody acts on it until the owner says so").
+- Rerun in detached scratch worktrees, one per branch, run in parallel:
+
+| Branch @ commit | Command | Result |
+| --- | --- | --- |
+| `claude/l1-nmos-arrays` @ eb731a63 | `python3 scripts/primitives/nmos/run_nmos.py all --out <tmp>` | rc 0; 18 cells: KLayout DRC, KLayout LVS, Magic DRC, netgen, negative test PASS |
+| `claude/l1-pmos-arrays` @ 2fb8efe9 | `python3 scripts/primitives/pmos_build.py`, then `... --magic` | rc 0; 24 cells: DRC clean, LVS match, negative test fails as expected; Magic DRC 0, netgen match |
+| `claude/l1-passives` @ ecd95c71 | `bash scripts/primitives/passives/run_all.sh` | rc 0; 16 cells: KLayout DRC (743 rules) and LVS PASS, Magic DRC 0, netgen match; negative tests PASS for 14 (`capm_pair`, `rser_pair` have none) |
+
+- Rebuilt GDS against the committed GDS, every layer, merged shapes: XOR 0 for all cells of the three branches.
+- Passives negative tests: where a marker layer is deleted, netgen still matches and only KLayout LVS catches it
+  (known: netgen does not see the marker). Accepted as before.
+- `git merge-tree` against migration: clean for each, checked again before each of the three merges.
+- Merged with `--no-ff` onto migration a73e21f5: nmos 67c060f4, pmos da85b71b, passives d0dc8e23.
+- Not included: the other commits of claude/l1-logic-macros. The l2 layout sessions still use their own copies
+  of these cells; claude/l2-slot is told.
