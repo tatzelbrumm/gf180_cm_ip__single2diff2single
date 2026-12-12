@@ -1,6 +1,6 @@
 * gf180mcu_IOPadSingle2Diff: the source netlist of g2-input-pad (netlist/source), for comparison with the extracted
 * layout at the same corner (session l2-input-pad).
-*@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice
+*@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/unsplit/gf180mcu_IOPadSingle2Diff.spice
 *@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice
 *@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice
 *@include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice

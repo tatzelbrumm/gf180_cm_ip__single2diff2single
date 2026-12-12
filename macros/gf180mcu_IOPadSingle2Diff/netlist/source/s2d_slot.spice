@@ -8,20 +8,21 @@
 * Includes: s2d_units.spice s2d_pd.spice
 .subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn
 * --- CMFB units (same polarity), sinks, cascodes, loads, CMFB diode (s2d_mpdda)
+*     sizes after the floor redesign (12 Dec): see s2d_mpdda.spice
 XM1 xc yc outp vcm vdd vss vbp unit_r2
 XM2 xc yc outn vcm vdd vss vbp unit_r2
-XSX x vbn vss vss nfet_06v0 W=30u L=6u nf=5
-XSY y vbn vss vss nfet_06v0 W=30u L=6u nf=5
-XCX outp vbnc x vss nfet_06v0 W=10u L=2u nf=1
-XCY outn vbnc y vss nfet_06v0 W=10u L=2u nf=1
+XSX x vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XSY y vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XCX outp vbnc x vss nfet_06v0 W=30u L=3u nf=2
+XCY outn vbnc y vss nfet_06v0 W=30u L=3u nf=2
 XLP lp vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
 XLN ln vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
 XLPC outp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
 XLNC outn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
-XSXC xc vbn vss vss nfet_06v0 W=18u L=6u nf=3
-XSYC yc vbn vss vss nfet_06v0 W=18u L=6u nf=3
-XCXC vcmfb vbnc xc vss nfet_06v0 W=10u L=2u nf=1
-XCYC vdd vbnc yc vss nfet_06v0 W=10u L=2u nf=1
+XSXC xc vbn vss vss nfet_06v0 W=36u L=6u nf=6
+XSYC yc vbn vss vss nfet_06v0 W=36u L=6u nf=6
+XCXC vcmfb vbnc xc vss nfet_06v0 W=30u L=3u nf=2
+XCYC vdd vbnc yc vss nfet_06v0 W=30u L=3u nf=2
 XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
 XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
 XCLP outp vss cap_nmos_06v0 c_width=10u c_length=10u
