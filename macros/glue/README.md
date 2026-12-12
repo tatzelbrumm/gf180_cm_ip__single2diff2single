@@ -294,3 +294,47 @@ Measured from his GDS at `96a93f8`, cells `bias_generator_ben1um`, `bias_generat
 - **Antenna diodes.** Tim adds a `diode_2` per input; we add them only where the antenna check asks.
 - **Latch-up.** Every cell keeps its own taps, so LU.3 / LU.4 / LU.7 hold per cell (section 4). Shared ring edges
   and fill cells only add taps.
+
+### Does Tim mirror neighbours? (owner's question, 12 Dec)
+
+Tim does both, in different cells. Read from his Magic sources at `96a93f8`, converted to GDS with Magic 8.3.706.
+
+| Tim's cells | used by his delivered bias generator? | `level_shift_5v` | neighbours meet |
+| --- | --- | --- | --- |
+| `be0p`, `ben1um`, `ben250nm`, `fe`, `voltgen` | **yes**: `be0p` x3, `ben1um` x3, `ben250nm`, `fe` | upright, **one orientation (r180), none mirrored** | rings overlap 0.84 um (pitch 8.91 um), or a gap of +0.16 / +0.63 um |
+| `be0n`, `be1n`, `be1p` | **no**: not instantiated anywhere; from his first port from IHP (fc746b3, 9 Oct) | lying on its side, **alternately r270 and m135 (mirror images)** | vdd5 side to vdd5 side, 0.14 um apart; vss side to vss side, overlapping by 0.64 um |
+
+**Standard cells.** Tim mirrors these in both schemes, so that each group of `diode_2` + `inv_2` + `fillcap_4` sits
+over its own shifter's input:
+- in `be0n` / `be1n` / `be1p` the groups alternate between r0 and m90;
+- in `ben1um`, `ben250nm` and `fe` the group is m90 next to an r0 `tap_2`.
+
+**`hv_inv_1`** (`voltgen`): all m90, so one mirrored orientation for all, overlapping by 0.49 um.
+
+**Both shifter rows check out with our copy.** The checks are KLayout DRC, KLayout LVS against N `level_shift_5v`
+(flattened into devices), and a negative test (one input tied to its neighbour's in the reference).
+
+| row | test | size, 4 shifters (um) | per shifter (um2) | DRC | LVS | negative test |
+| --- | --- | --- | --- | --- | --- | --- |
+| upright, r180, pitch 8.91 | `array_test.py`, `G_STD` null, `P_HV` 0 | 36.48 x 16.31 | 149 | 0 | match | fails as it should |
+| mirrored, lying (r270 / m135) | `array_mirror_test.py 4` (`arrays/ls_row_mirrored4_test.*`) | 64.86 x 9.75 | 158 | 0 | match | fails as it should |
+
+**Joins the parent draws in the mirrored row:**
+- **Where the vdd5 sides face each other (0.14 um apart):** join Metal1, Metal2, the n-well and the Dualgate across
+  the gap. Unjoined, M1.2a and M2.2a fire.
+- **Where the vss sides overlap (0.64 um):** fill only the Dualgate seam. The two Dualgate edges end up 0.07 um
+  apart (DV.2). Joining anything more there bridges shapes of both cells and breaks LVS; that was found and fixed
+  while testing.
+- **vdd5:** one net per facing pair, so a rail must join the pairs.
+
+**The upright row** needs only the vdd5 Metal2 bridges between neighbours. The n-well join is needed only when an
+`hv_inv_1` row sits next to it.
+
+**Which to use:**
+- **Upright, one orientation:** the denser row (149 against 158 um2 per shifter), and the scheme in Tim's
+  delivered layout.
+- **Mirrored, lying:** a row 9.75 um high instead of 16.3 um, for a long narrow band. Its seams need more fill.
+
+**LVS of glue cells inside a parent.** The substrate becomes a sixth pin of `level_shift_5v`, so hierarchical KLayout
+LVS reports the cell as NoMatch. Flatten the glue cells in the reference, as `scripts/l2_slot/p3block.py`
+(`flatten_glue`) does.
