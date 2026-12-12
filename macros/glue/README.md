@@ -248,3 +248,93 @@ Demo rows (both pass all four checks, reports in `rows/*/verification/`):
 python3 macros/glue/scripts/row_placer.py macros/glue/rows/two_domain_row/two_domain_row.json
 macros/glue/scripts/check_cell.sh macros/glue/rows/two_domain_row glue_two_domain_row
 ```
+
+## 7. Arrays of level shifters, after Tim Edwards's bias generator (owner, 12 Dec)
+
+**`s16_ls5` is retired as a layout primitive (owner, 12 Dec 2026).**
+- The owner is redesigning the switch matrix and the control logic, and there may be more level shifters and
+  transmission gates.
+- The l2 layouters build arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1` directly, as Tim's
+  `gf180mcu_ocd_ip__biasgen` does.
+- The `s16_ls5` sheet and its 18.9 x 17.0 um layout (2117c819) stay in the repository until the new `s16_ctrl` sheet
+  replaces them.
+
+### Tim's pattern
+
+Measured from his GDS at `96a93f8`, cells `bias_generator_ben1um`, `bias_generator_be0p` and `gf180mcu_ocd_ip__voltgen`:
+
+| row | cells | pitch | how neighbours meet |
+| --- | --- | --- | --- |
+| shifters | `level_shift_5v`, one orientation (R180 in `ben1um`: vdd5 n-well down, NMOS half up) | 8.91 um (`ben1um`, `voltgen`); 10.38 um in `be0p` | at 8.91 um the 9.75 um cells overlap by 0.84 um and share their tap-ring edges |
+| 3.3 V row | per bit: `inv_2` + `tap_2` (= our `std_inv_2`), plus `fillcap_4` and an antenna `diode_2` | the shifter pitch | Avalon row, continuous rails; 2.6 um from the shifters in Tim's cells |
+| 5 V inverters | `hv_inv_1` | 2.68 um (`voltgen`: 9 in a row) | the 3.175 um cells overlap by 0.49 um |
+
+### Check with our copies
+
+`scripts/array_test.py`: 4 bits, unrouted. `arrays/array4_test.gds` and `.png` hold the `G_HV` 0.5 case.
+
+| case | size (um) | KLayout DRC |
+| --- | --- | --- |
+| pitches as above; 3.3 V row 0.5 um above the shifters; `hv_inv_1` row 0.5 to 1.0 um below | 36.48 x 29.2 (266 um2 per bit) | **0** with the two joins below |
+| the same, without the joins | 36.48 x 28.7 | 3 x M2.2a, 1 x NW.2b_LV |
+| 3.3 V row abutting the shifters, `hv_inv_1` row overlapping them by 0.3 um | 36.48 x 27.9 | DV.2, M1.2a: too close |
+
+**What the parent block must draw.** These are the two joins; both nets are vdd5.
+- **A vdd5 Metal2 bridge between neighbouring shifters.** At 8.91 um their vdd5 Metal2 plates are 0.25 um apart
+  (M2.2a needs 0.28 um), so join them. Tim's parent does the same.
+- **One vdd5 n-well** across the `hv_inv_1` row and the shifters' n-wells. They are 1.27 um apart. Unjoined,
+  the deck treats them as different potentials (NW.2b).
+
+**Notes:**
+- The 3.3 V row needs no join. It sits over the shifters' NMOS half, so its n-well (vdd3) is far from their
+  vdd5 n-well.
+- **Rails along the 3.3 V row.** Our `std_inv_2` placed at the 8.91 um bit pitch leaves 4.69 um gaps. Close them as
+  Tim does: Avalon `fillcap_4`, `fill_*` or `tap_2` from the PDK library, or extra cells such as more inverters for
+  a redesigned logic.
+- **Antenna diodes.** Tim adds a `diode_2` per input; we add them only where the antenna check asks.
+- **Latch-up.** Every cell keeps its own taps, so LU.3 / LU.4 / LU.7 hold per cell (section 4). Shared ring edges
+  and fill cells only add taps.
+
+### Does Tim mirror neighbours? (owner's question, 12 Dec)
+
+Tim does both, in different cells. Read from his Magic sources at `96a93f8`, converted to GDS with Magic 8.3.706.
+
+| Tim's cells | used by his delivered bias generator? | `level_shift_5v` | neighbours meet |
+| --- | --- | --- | --- |
+| `be0p`, `ben1um`, `ben250nm`, `fe`, `voltgen` | **yes**: `be0p` x3, `ben1um` x3, `ben250nm`, `fe` | upright, **one orientation (r180), none mirrored** | rings overlap 0.84 um (pitch 8.91 um), or a gap of +0.16 / +0.63 um |
+| `be0n`, `be1n`, `be1p` | **no**: not instantiated anywhere; from his first port from IHP (fc746b3, 9 Oct) | lying on its side, **alternately r270 and m135 (mirror images)** | vdd5 side to vdd5 side, 0.14 um apart; vss side to vss side, overlapping by 0.64 um |
+
+**Standard cells.** Tim mirrors these in both schemes, so that each group of `diode_2` + `inv_2` + `fillcap_4` sits
+over its own shifter's input:
+- in `be0n` / `be1n` / `be1p` the groups alternate between r0 and m90;
+- in `ben1um`, `ben250nm` and `fe` the group is m90 next to an r0 `tap_2`.
+
+**`hv_inv_1`** (`voltgen`): all m90, so one mirrored orientation for all, overlapping by 0.49 um.
+
+**Both shifter rows check out with our copy.** The checks are KLayout DRC, KLayout LVS against N `level_shift_5v`
+(flattened into devices), and a negative test (one input tied to its neighbour's in the reference).
+
+| row | test | size, 4 shifters (um) | per shifter (um2) | DRC | LVS | negative test |
+| --- | --- | --- | --- | --- | --- | --- |
+| upright, r180, pitch 8.91 | `array_test.py`, `G_STD` null, `P_HV` 0 | 36.48 x 16.31 | 149 | 0 | match | fails as it should |
+| mirrored, lying (r270 / m135) | `array_mirror_test.py 4` (`arrays/ls_row_mirrored4_test.*`) | 64.86 x 9.75 | 158 | 0 | match | fails as it should |
+
+**Joins the parent draws in the mirrored row:**
+- **Where the vdd5 sides face each other (0.14 um apart):** join Metal1, Metal2, the n-well and the Dualgate across
+  the gap. Unjoined, M1.2a and M2.2a fire.
+- **Where the vss sides overlap (0.64 um):** fill only the Dualgate seam. The two Dualgate edges end up 0.07 um
+  apart (DV.2). Joining anything more there bridges shapes of both cells and breaks LVS; that was found and fixed
+  while testing.
+- **vdd5:** one net per facing pair, so a rail must join the pairs.
+
+**The upright row** needs only the vdd5 Metal2 bridges between neighbours. The n-well join is needed only when an
+`hv_inv_1` row sits next to it.
+
+**Which to use:**
+- **Upright, one orientation:** the denser row (149 against 158 um2 per shifter), and the scheme in Tim's
+  delivered layout.
+- **Mirrored, lying:** a row 9.75 um high instead of 16.3 um, for a long narrow band. Its seams need more fill.
+
+**LVS of glue cells inside a parent.** The substrate becomes a sixth pin of `level_shift_5v`, so hierarchical KLayout
+LVS reports the cell as NoMatch. Flatten the glue cells in the reference, as `scripts/l2_slot/p3block.py`
+(`flatten_glue`) does.
