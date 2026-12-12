@@ -717,3 +717,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   ring"): b64a59f5, 56.92 x 45.55 um unchanged, single devices as ringless gate lines, NMOS 1 ring, PMOS 1 ring.
   Coordinator rerun: KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok (LU.7 n-well 8.6 %,
   substrate 4.8 %), XOR 0. Render sent. Also on l2-slot: docs/pad_diff_range/PAD_DIFF_RANGE.md (5f132f50).
+- Owner question via l2-slot (input pad differential range; 'what's the problem?') handed to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg) as analysis only, no new runs without owner go; answer to docs/migration/g2-input-pad/DIFF_RANGE_ANALYSIS.md on claude/g2-input-pad.
