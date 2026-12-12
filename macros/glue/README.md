@@ -248,3 +248,49 @@ Demo rows (both pass all four checks, reports in `rows/*/verification/`):
 python3 macros/glue/scripts/row_placer.py macros/glue/rows/two_domain_row/two_domain_row.json
 macros/glue/scripts/check_cell.sh macros/glue/rows/two_domain_row glue_two_domain_row
 ```
+
+## 7. Arrays of level shifters, after Tim Edwards's bias generator (owner, 12 Dec)
+
+**`s16_ls5` is retired as a layout primitive (owner, 12 Dec 2026).**
+- The owner is redesigning the switch matrix and the control logic, and there may be more level shifters and
+  transmission gates.
+- The l2 layouters build arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1` directly, as Tim's
+  `gf180mcu_ocd_ip__biasgen` does.
+- The `s16_ls5` sheet and its 18.9 x 17.0 um layout (2117c819) stay in the repository until the new `s16_ctrl` sheet
+  replaces them.
+
+### Tim's pattern
+
+Measured from his GDS at `96a93f8`, cells `bias_generator_ben1um`, `bias_generator_be0p` and `gf180mcu_ocd_ip__voltgen`:
+
+| row | cells | pitch | how neighbours meet |
+| --- | --- | --- | --- |
+| shifters | `level_shift_5v`, one orientation (R180 in `ben1um`: vdd5 n-well down, NMOS half up) | 8.91 um (`ben1um`, `voltgen`); 10.38 um in `be0p` | at 8.91 um the 9.75 um cells overlap by 0.84 um and share their tap-ring edges |
+| 3.3 V row | per bit: `inv_2` + `tap_2` (= our `std_inv_2`), plus `fillcap_4` and an antenna `diode_2` | the shifter pitch | Avalon row, continuous rails; 2.6 um from the shifters in Tim's cells |
+| 5 V inverters | `hv_inv_1` | 2.68 um (`voltgen`: 9 in a row) | the 3.175 um cells overlap by 0.49 um |
+
+### Check with our copies
+
+`scripts/array_test.py`: 4 bits, unrouted. `arrays/array4_test.gds` and `.png` hold the `G_HV` 0.5 case.
+
+| case | size (um) | KLayout DRC |
+| --- | --- | --- |
+| pitches as above; 3.3 V row 0.5 um above the shifters; `hv_inv_1` row 0.5 to 1.0 um below | 36.48 x 29.2 (266 um2 per bit) | **0** with the two joins below |
+| the same, without the joins | 36.48 x 28.7 | 3 x M2.2a, 1 x NW.2b_LV |
+| 3.3 V row abutting the shifters, `hv_inv_1` row overlapping them by 0.3 um | 36.48 x 27.9 | DV.2, M1.2a: too close |
+
+**What the parent block must draw.** These are the two joins; both nets are vdd5.
+- **A vdd5 Metal2 bridge between neighbouring shifters.** At 8.91 um their vdd5 Metal2 plates are 0.25 um apart
+  (M2.2a needs 0.28 um), so join them. Tim's parent does the same.
+- **One vdd5 n-well** across the `hv_inv_1` row and the shifters' n-wells. They are 1.27 um apart. Unjoined,
+  the deck treats them as different potentials (NW.2b).
+
+**Notes:**
+- The 3.3 V row needs no join. It sits over the shifters' NMOS half, so its n-well (vdd3) is far from their
+  vdd5 n-well.
+- **Rails along the 3.3 V row.** Our `std_inv_2` placed at the 8.91 um bit pitch leaves 4.69 um gaps. Close them as
+  Tim does: Avalon `fillcap_4`, `fill_*` or `tap_2` from the PDK library, or extra cells such as more inverters for
+  a redesigned logic.
+- **Antenna diodes.** Tim adds a `diode_2` per input; we add them only where the antenna check asks.
+- **Latch-up.** Every cell keeps its own taps, so LU.3 / LU.4 / LU.7 hold per cell (section 4). Shared ring edges
+  and fill cells only add taps.
