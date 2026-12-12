@@ -544,3 +544,53 @@ simulation runs are started. Byte order mark removed from both xschemrc files (o
 **8 Dec, owner:** "Release l2s_su_bg." Accepted by a clean rerun (KLayout DRC/LVS, negative test, Magic DRC, netgen,
 XOR against the committed GDS) and merged into `migration` (a5f9c000), 34.42 x 6.92 um. Not yet in the slot or the
 package; l2-slot places it in the task R floorplan.
+
+**8 Dec 17:20 UTC, owner:** "For the pad layouts: pad layouts plus strips in the slot. Assume that all other slot
+content will get moved out of the way as necessary. Go." Task R is running.
+- Delivery form: pad cell unchanged plus a strip cell in the slot.
+- Confirmed l1 changes: `L2_REJOIN_STRETTO_TASK.md`, section "Decisions" (2ee0ed12).
+- All seven sessions have their go.
+
+**8 Dec 18:25 UTC: task R state**
+- Merged into `migration`:
+  - every confirmed l1 change;
+  - the output strip `d2s_slot`, 240 x 75 um (0a6e1678, builder fix e3e58f48).
+- Not merged:
+  - `claude/l2-slot` @ ff9ae96d holds the back-annotation (five dummy W, XF nf 1; check_sheets 0 mismatches) and the
+    rebuilt blocks;
+  - it also replaces `macros/slot_16/layout/slot_16.gds` with an interim, strip-less re-placement. The owner holds
+    the global placement, so the branch waits.
+  - It is merged after the reference stretto, once the slot state is the owner's choice.
+- Running:
+  - l2-slot: stretto on the reference blocks, compact, no aspect-ratio constraint;
+  - l2-input-pad: input strip, L 195 um.
+
+**8 Dec 18:40 UTC: reference stretto finished on `claude/l2-slot` (head c25a6bc1). The coordinator has not yet
+rerun the later passes or merged them.**
+
+| Block | Delivered (um2) | Now (um2) | Change |
+| --- | --- | --- | --- |
+| bg_core_pd | 6937 | 5524 | -20 % |
+| oa_core_pd | 4002 | 3478 | -13 % |
+| bias_dist_pd | 6029 | 5081 | -16 % |
+| pad_ref_rb | 13479 | 11847 | -12 % |
+| **Four reference blocks** | **30446** | **25930** | **-14.8 %** |
+| s16_ctrl (logic-macros P1 + P2) | 9781 | 6891 | -30 % |
+
+- bias_dist_pd needs l1-pmos-arrays 1bdf9f4d (P9 cells), which is not on `migration` yet; it must be merged together
+  with the l2-slot branch.
+- The input strip is WIP at `claude/l2-input-pad` d89745b3: 195 x 75 um, 2 terminals unrouted, no checks yet.
+- Global placement on hold (owner).
+
+**9 Dec, owner to l1-nmos-arrays directly:** accepting the NMOS step-1 work was "completely premature". The owner wants
+a rework of nearly all NMOS primitives:
+- wider source / drain connections for 3–4 vias;
+- finger-row cells rotated 90 degrees, with poly connected by abutment;
+- nen / nmisc gates abutted;
+- duplicate Metal2 lines removed;
+- oa_nsmall_slot broken up.
+
+"without the rework, l2 layout, verification, and schematic backannotation steps make no sense."
+- The NMOS cells merged on `migration` (a2e2233c) are therefore provisional.
+- The l2 strips and blocks built on them, and their back-annotation, wait for the rework.
+- l1-nmos-arrays reports per cell. The coordinator accepts nothing further on NMOS until the owner has reviewed it.

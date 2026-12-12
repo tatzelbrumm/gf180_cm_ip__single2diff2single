@@ -1433,3 +1433,150 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   trial script `scripts/primitives/taskR_trials.py`; no other cell changed.
 - Not yet in the slot or the package: l2-slot places it in the task R floorplan.
 - Merged as a5f9c000.
+
+## l1-passives 1387a28a: task R step 1, P1 and P3 (accepted 8 Dec 17:40 UTC)
+
+- Rerun from a clean detached worktree: `source .designinit; bash scripts/primitives/passives/run_all.sh`, exit 0.
+- All 16 cells: Magic DRC 0, netgen "Circuits match uniquely", KLayout DRC beyond the die rules 0, KLayout LVS match;
+  shared flow 743 rules, no violations.
+- Rebuilt GDS against the pushed ones: KLayout XOR 0 shapes for all 16.
+- New outlines (um): deg_r4_ab 29.60 x 43.10, rtie_pair 7.20 x 8.73, capl_pair 23.76 x 13.06, pnp8 26.04 x 26.04,
+  bg_res 109.40 x 16.59, capb_cb 16.44 x 15.06, capb_vcm 28.44 x 27.06, capb_vref 40.44 x 39.06.
+- Negative tests: 7 PASS. pnp8's negative test is not yet effective: netgen still matches after the marker deletion,
+  while KLayout catches it. The session says so and is replacing it with a device change.
+- Merged as c49b2ca7.
+
+## l1-logic-macros 2117c819: s16_ls5 repacked, task R logic P1 (accepted 8 Dec 17:50 UTC)
+
+- Rerun from a clean detached worktree, sheets at fd5d2c48:
+  `p3prims.py fetch`, then `p3block.py <sheets> s16_ls5 all`: "KLayout DRC 0; LVS match; negative fails as
+  expected; Magic DRC 0; netgen match; 18.9 x 17.0 um". lu_check: LU.3 / LU.4 at most 3.12 um, LU.7 at least 18.8 %.
+- Rebuilt GDS against the pushed one: XOR 0.
+- Abutment, `s16_ls5_abut.py`: r0/r0, r0/MY, MY/r0, r0 under MX, KLayout DRC 0 each.
+- 632.1 -> 321.3 um2 per instance (-49 %), eight instances. Cell name, ports and the glue cells inside are unchanged.
+  s16_ctrl still carries the old outline; l2-slot re-places it.
+- Merged as 6f7a8d4a.
+
+## l1-passives 4423668d: pnp8 negative test, docs (accepted 8 Dec 17:40 UTC)
+
+- Rerun from a clean detached worktree: `run_all.sh deg_r4_ab rtie_pair capl_pair pnp8 bg_res capb_cb capb_vcm
+  capb_vref`, exit 0. All eight cells clean in both flows.
+- Negative tests: 8/8 PASS.
+  - pnp8: both markers of the centre PNP deleted; netgen and KLayout both mismatch.
+  - In several cells only KLayout catches the defect while netgen still matches: the capacitor cells (gate L
+    shortened) and the resistor cells (marker deleted). The script counts that as a pass. One tool catching it is
+    accepted for this round.
+- No cell changed after 1387a28a.
+- Merged as 3aea2bca.
+
+## l1-pmos-arrays 8fc69261: task R P8b, P1, P2, P5, P7 (accepted 8 Dec 17:55 UTC)
+
+- Rerun from a clean detached worktree: `pmos_build.py` and `pmos_build.py --magic` on the nine changed cells:
+  d2s_ptails2, d2s_units4, pmos_d2s_bias_tails, pmos_dist_oa_mirror, pmos_oa_core_mirror, pmos_rb_tubs,
+  pmos_s2d_bias_tails, pmos_tree_mirror, pmos_vcm_tail.
+  - Each: "DRC clean; LVS match; negative LVS test fails as expected"; "Magic DRC 0; netgen match".
+  - Rebuilt GDS against the pushed ones: XOR 0 for all nine.
+- Abutted pairs, `pair_check.py`:
+  - pmos_oa_core_mirror + pmos_dist_oa_mirror: 114.15 x 25.46 um, DRC 0, LVS match.
+  - pmos_tree_mirror + pmos_vcm_tail: 26.92 x 22.52 um, DRC 0, LVS match.
+  - The open-sided cells are for abutted use only.
+- P8b: d2s_units4 tail wells LU.7 4.0 %, +1.00 um across the strip.
+- Port change: pmos_rb_tubs BA_s and BB_s merged into one port, bt (the sheet already ties both to bt).
+- P9 not yet included.
+- Merged as aa9c34d2.
+
+## l1-nmos-arrays a2e2233c: task R step 1 (accepted 8 Dec 18:00 UTC)
+
+- Rerun from a clean detached worktree: `run_nmos.py all --out <dir>`, exit 0.
+  - All 22 cells: KLayout DRC, KLayout LVS, Magic DRC, netgen and the negative test PASS.
+  - Rebuilt GDS against the committed ones: XOR 0 for all 25 files, including the two fixtures.
+- Changed cells:
+
+  | Cell | Before (um) | After (um) | Change |
+  | --- | --- | --- | --- |
+  | oa_npair_slot | 58.25 x 16.10 | 56.92 x 16.10 | narrow end dummies |
+  | nmirror_bd_slot | 22.88 x 11.74 | 21.88 x 11.74 | narrow end dummies |
+  | ncasc_d2s_pad | 44.84 x 15.12 | 39.34 x 15.12 | narrow end dummies |
+  | ncasc_s2d_pad | 34.96 x 14.44 | 26.96 x 14.44 | narrow end dummies |
+  | bg_npair_slot | 36.28 x 17.32 | 28.28 x 17.32 | narrow end dummies |
+  | nab_d2s_pad | 32.54 x 12.44 | 27.29 x 12.44 | narrow end dummies |
+  | nfold_rb_slot | 44.96 x 6.84 | 43.88 x 6.84 | F as one island, nf 4 -> 1 |
+  | nsw_s2d_pad | 28.26 x 13.01 | 26.73 x 12.15 | no ring, checked on a fixture |
+  | nen_s2d_pad | 30.48 x 14.51 | 28.95 x 13.65 | no ring, checked on a fixture |
+  | nmirror_tree_s2d_pad | 30.50 x 22.61 | 29.85 x 22.61 | west ring side open |
+
+- Back-annotation, listed in `BACKANNOTATION.md` (netlist edits only; no simulation this round):
+  - nfold F nf 4 -> 1;
+  - dummy widths, where a sheet carries the dummies.
+- Merged as 0ef1b7aa.
+
+## l1-pmos-arrays 58d7c86c and 2cb13549: task R P9 (accepted 8 Dec 18:05 UTC)
+
+- 58d7c86c: P9 `shared=` option in the generator.
+  - Rerun at 58d7c86c: full `pmos_build.py`, exit 0. All 33 cells "DRC clean; LVS match; negative LVS test
+    fails as expected".
+  - XOR 0 against the committed GDS for all 33: the option changes no existing cell.
+- 2cb13549: P9 applied for l2-input-pad.
+
+  | Cell | Before (um) | After (um) | Shared side |
+  | --- | --- | --- | --- |
+  | pmos_s2d_load_cascodes | 15.38 x 15.62 | 14.19 x 15.62 | E |
+  | pmos_s2d_pd_switches | 17.38 x 8.60 | 16.19 x 9.00 | E |
+  | pmos_s2d_loads | 44.02 x 24.12 | 42.83 x 24.12 | W |
+
+  - pmos_s2d_pd_switches is 0.40 um taller: pad_ns fixes the M2.2a flaw at its N/S edges.
+  - Rerun of the three cells: KLayout DRC/LVS, negative test, Magic DRC, netgen all pass; XOR 0.
+- Latent flaw, not fixed: the other switch_row cells (pmos_d2s_switches, pmos_slot_switches, pmos_slot_misc,
+  d2s_psw_pad, d2s_pbpc) need 0.20 um to an N/S neighbour. l2-slot and l2-output-pad are told.
+- Merged as 0606d060.
+
+## l2-output-pad 0a6e1678: task R output strip d2s_slot, 240 x 75 um (accepted 8 Dec 18:15 UTC)
+
+- Rerun from a clean detached worktree: `bash scripts/l2_output_pad/check_strip.sh` (build and check), exit 0.
+  - Build: 20 instances, every net routed after rip-up.
+  - Rebuilt GDS against the pushed one: XOR 0. Outline (0,0;240,75).
+- KLayout DRC: only the die-coverage rules M1.4 / M2.4 / M4.4 / M5.4 / MT.3, one each. Antenna: none.
+- Magic DRC: 11 "MV Diffusion contact width (CO.1 + 2 CO.6)". This is the known class at the corners of the
+  unchanged l1 cell pmos_d2s_loads; KLayout is clean there. The accepted split layout had 15.
+- LVS, all three "Circuits match uniquely":
+  - structural, strip against itself;
+  - strip against the design netlist d2s_slot;
+  - pad part (unchanged) plus strip against d2s_sys.
+- Negative test: a Metal2 bar shorting vinp / vinn gives MISMATCH.
+- Latch-up: LU.3 12.78 um, LU.4 9.53 um; LU.7 NMOS 6.5 %, PMOS 5.5 %.
+- Cells: P8b units, P5 tails, passives P1, NMOS ncasc_d2s_pad with narrow dummies (in BACKANNOTATION.md).
+- Not yet in slot_16: l2-slot places it.
+- Merged as 69782342.
+
+## l2-output-pad e3e58f48: ring-tap fix in the shared builder (accepted 8 Dec 18:20 UTC)
+
+- Rerun: `check_strip.sh` from a clean detached worktree, exit 0.
+- Rebuilt strip byte-identical to the accepted one (md5 28198c2f). DRC, LVS and the negative test as in the 0a6e1678 record.
+- The delivered split d2s_slot is not rebuilt. With the fix, a rebuild would differ only in its supply taps:
+  6 off-ring tap Via2 dropped, 2 others placed on the rings.
+- Merged as 1eba8e35.
+
+## l2-slot fe562ace: reference stretto, blocks only (checked 8 Dec 18:40 UTC; NOT merged)
+
+- Rerun from a clean detached worktree: `p3prims.py fetch`, then `p3block.py <worktree> <block> all` for
+  bias_tree_rb, vcm_rb, vref_s2d_rb, bypass_rb, pad_ref_rb, bg_core_pd, oa_core_pd and bias_dist_pd.
+  - Each block: KLayout DRC 0, KLayout LVS match, negative test fails as expected, Magic DRC 0, netgen match.
+  - LU.3 / LU.4 clean. LU.7 above 3 % in every well of the top blocks. vcm_rb alone has 2.78 %; the P2 joint inside
+    pad_ref_rb closes it.
+  - Rebuilt GDS against the pushed ones: XOR 0 for all eight.
+- Area of the four top blocks: 30446 -> 27715 um2 (-9 %).
+- Not merged: the branch also replaces `macros/slot_16/layout/slot_16.gds` with the interim, strip-less
+  re-placement. The owner holds the global placement (8 Dec 18:20).
+
+## l2-input-pad 87e73f13: task R input strip s2d_slot, 195 x 75 um (checked 8 Dec 23:45 UTC; NOT merged)
+
+- Rerun from a clean detached worktree:
+  - `build_strip.py layout/klayout/s2d_slot_strip.gds.gz --length 195`: every net routed, box 195 x 75.
+  - `run_checks.sh`: KLayout DRC, all decks except density / antenna, 743 rules, 0 items. With all decks, only the
+    chip-level density rules (M1.4 .. M5.4, MT.3), one each.
+  - Magic + netgen LVS: MATCH.
+  - Rebuilt GDS against the pushed one: XOR 0. Outline (0,0;195,75).
+- Negative test and LU: the session's results (swapped drains -> MISMATCH; LU.7 >= 3.2 %), not rerun.
+- Not merged: the branch adds the layout-forced port vref to `s2d_slot` (6a58a8c0). It must land together with
+  slot_16's XS2D edit, otherwise the slot netlist has 11 nodes for 12 ports. It waits for the slot step, which the
+  owner holds.

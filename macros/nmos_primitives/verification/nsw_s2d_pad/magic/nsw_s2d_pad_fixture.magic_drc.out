@@ -1,0 +1,17 @@
+[INFO] Running DRC of </home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/nsw_s2d_pad_fixture.gds>.
+[INFO] Results are put into </home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/nsw_s2d_pad/magic>.
+[INFO] Launching Magic DRC...
+---
+[INFO] Magic DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <nsw_s2d_pad_fixture> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!

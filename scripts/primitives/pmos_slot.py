@@ -341,7 +341,7 @@ def device_row(devices, gate="vpc", bulk="vdd", l=1.0, gap=1.20, cell_name="pmos
 
 
 def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94, cell_name="pmos_tail_row",
-             dummy_names=("TD0", "TD1")):
+             dummy_names=("TD0", "TD1"), open_=()):
     """A row of PMOS current sources drawn exactly like the tails of the unit array (pmos_arrays.unit_array):
     horizontal gates, nf fingers stacked in y, one continuous poly bar per finger across the row (= gate net),
     the source strips as Metal1 buses to the n+ ring (= source net = bulk), a narrow dummy at both ends.
@@ -352,6 +352,10 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     Put diodes first (leftmost): their jumper below the ring crosses no other drain line.
     dummy_names: names of the left / right end dummies (nf fingers of w_dum each, drain = source = src): the sheet's
     dummies where it has them (2026-12-03 repartition: MDPBN as two halves, MDT0 / MDT1).
+    open_: ("E",) or ("W",) (task R P2, owner 8 Dec): on that side no gate head, no gate line and no ring side (the
+    end dummy stays); the gate bars, n-well, source buses and the ring's bottom / top run to the outline, 0.60 um past
+    the end dummy, so that a neighbour with the opposite side open (same gate net, same row height) continues them.
+    Open W moves the gate pin to the east gate line.
     """
     ly = new_layout()
     top = ly.create_cell(cell_name)
@@ -365,19 +369,28 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     for name, wf, dn in positions_:
         xs.append(round(x, 3))
         x = round(x + wf + gap, 3)
+    open_ = tuple(open_ or ())
+    assert len(open_) <= 1 and set(open_) <= {"W", "E"}, open_
+    has_w, has_e = "W" not in open_, "E" not in open_
     xdl = round(-gap - w_dum, 3)
     xdr = round(xs[-1] + positions_[-1][1] + gap, 3)
     xdr2 = round(xdr + w_dum, 3)
-    bar1, bar2 = round(xdl - 0.59, 3), round(xdr2 + 0.59, 3)
-    rx1, rx2 = round(bar1 - 0.40, 3), round(bar2 + 0.40, 3)
+    edge_w, edge_e = round(xdl - 0.60, 3), round(xdr2 + 0.60, 3)      # outline on an open side
+    bar1 = round(xdl - 0.59, 3) if has_w else edge_w
+    bar2 = round(xdr2 + 0.59, 3) if has_e else edge_e
+    rx1 = round(bar1 - 0.40, 3) if has_w else edge_w
+    rx2 = round(bar2 + 0.40, 3) if has_e else edge_e
     fs = [fingers(g, xs[k], cy, wf, l, nf, "p", "h", implant=False) for k, (_, wf, _) in enumerate(positions_)]
     dl = fingers(g, xdl, cy, w_dum, l, nf, "p", "h", implant=False)
     dr = fingers(g, xdr, cy, w_dum, l, nf, "p", "h", implant=False)
     f0 = fs[0]
-    vg = (round(xdl - 0.41, 3), round(xdr2 + 0.41, 3))
+    vg = (round(xdl - 0.41, 3) if has_w else None, round(xdr2 + 0.41, 3) if has_e else None)
+    vgp = vg[0] if has_w else vg[1]                                    # the gate pin's line
     for (ga, gb) in f0["gates"]:
         g.box("poly", bar1, ga, bar2, gb)
-        for (h1, h2) in ((xdl - 0.61, xdl - 0.21), (xdr2 + 0.21, xdr2 + 0.61)):
+        for (h1, h2), present in (((xdl - 0.61, xdl - 0.21), has_w), ((xdr2 + 0.21, xdr2 + 0.61), has_e)):
+            if not present:
+                continue
             g.box("m1", h1, ga + 0.22, h2, gb - 0.22)
             cx = snap((h1 + h2) / 2 - R["co"] / 2)
             for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
@@ -412,9 +425,10 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
                 g.box("m2", xm - 0.19, min(c, cs) - 0.19, xm + 0.19, max(c, cs) + 0.19)
     # gate lines over the heads, from below the ring to the top edge
     for xv in vg:
-        g.box("m2", xv - 0.19, ybot, xv + 0.19, ytop)
+        if xv is not None:
+            g.box("m2", xv - 0.19, ybot, xv + 0.19, ytop)
     g.box("pplus", rx1 + 0.20, ry1 + 0.20, rx2 - 0.20, ry2 - 0.20)
-    ring = tap_ring(g, rx1, ry1, rx2, ry2, "p")
+    ring = tap_ring(g, rx1, ry1, rx2, ry2, "p", open_={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_})
     pins, devs, seen = [], [], {}
 
     def pin(lay, name, xx, yy):
@@ -430,7 +444,7 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
         dn = lst[0][0]
         xsl = [xl for _, xl in lst]
         if dn == gate:
-            xsl.append(vg[0])
+            xsl.append(vgp)
         if len(xsl) > 1:
             for xl in xsl:
                 g.box("m2", xl - 0.19, yj - 0.19, xl + 0.19, ybot + 0.1)
@@ -441,7 +455,7 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
         devs.append((f"{name}_{len(devs)}", dn, gate, src, src, wf * nf, l, nf))
     for i in range(2):
         devs.append((dummy_names[i], src, gate, src, src, w_dum * nf, l, nf))
-    pin("m2", gate, vg[0], ytop - 0.2)
+    pin("m2", gate, vgp, ytop - 0.2)
     pin("m1", src, (ring[0] + ring[2]) / 2, ring[3] - rw / 2)
     g.box("dualgate", ring[0] - ne - 0.5, yj - 0.69, ring[2] + ne + 0.5, ytop + 0.5)
     ports = list(dict.fromkeys(p["name"] for p in pins))
@@ -449,6 +463,7 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     # the outline always reaches the diode jumper level, so that tail rows with and without a diode have the same
     # height and their gate bars at the same y (pmos_tree_mirror next to pmos_vcm_tail)
     info = dict(cell=cell_name, kind="tail_row", positions=positions_, l=l, nf=nf,
+                outline_fix={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_},
                 outline_min=[round(ring[0], 3), round(yj - 0.19, 3), round(ring[2], 3), round(ring[3], 3)],
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
@@ -537,6 +552,90 @@ def tub_row(devices, cell_name="pmos_tub_row"):
 # (diode on vcm) = the unit's input device (W 20 L 1, 2 fingers), each in its own n-well, bulk = source (bt).
 # v1/v2 had also MR, SU, SL1, SL2 (dropped in v3).
 RB_TUBS = [("BA", 20.0, 1.0, 2, False), ("BB", 20.0, 1.0, 2, True)]
+
+
+def pair_tub(cell_name="pmos_rb_tubs", wf=10.0, l=1.0, a=("BA", "BA_g", "BA_d"), b=("BB", "BB_d"), src="bt"):
+    """Task R P7 (owner, 8 Dec): two PMOS of 2 fingers each in ONE n-well whose n+ ring is their common source = bulk
+    (`src`), instead of a well each (tub_row). Both devices: W = 2 * wf, L = l. Device b is a diode (gate = drain).
+    One COMP, fingers in common-centroid order A B B A, vertical gates:
+        strip:  Da | A | S | B | Db | B | S | A | Da
+    Sources (strips 1, 3) go to the ring sides by a Metal2 line across the device; the two Da strips are joined by a
+    Metal2 line above it; A's two outer fingers have their own poly heads above the COMP, joined by a Metal1 bridge;
+    B's two inner fingers share a poly strap below the COMP, which Db's Metal1 joins (diode). Pins: a's gate and
+    drain on the N edge, b's drain on the S edge, `src` on the ring (Metal1).
+    """
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
+    co, cp, ce = R["co"], R["co_pitch"], R["co_enc"]
+    f = fingers(g, 0.0, 0.0, wf, l, 4, "p", "v", implant=False)
+    lu, sx, gx = f["lu"], f["sd_c"], f["gates"]
+    ys1, ys2 = -0.70, -0.30                                   # B strap below the COMP (field poly 0.30 from COMP)
+    yh1, yh2 = wf + 0.30, wf + 0.70                            # A heads above it
+    # B: fingers 1, 2 down to the strap, the strap, contacts, Metal1; Db's strip joins it (diode)
+    for i in (1, 2):
+        g.box("poly", gx[i][0], ys1, gx[i][1], -R["endcap"])
+    g.box("poly", gx[1][0], ys1, gx[2][1], ys2)
+    xs_c = positions(gx[1][0], gx[2][1], co, cp, ce)
+    for xx in xs_c:
+        g.box("contact", xx, (ys1 + ys2) / 2 - co / 2, xx + co, (ys1 + ys2) / 2 + co / 2)
+    g.box("m1", xs_c[0] - 0.06, ys1, xs_c[-1] + co + 0.06, ys2)
+    g.box("m1", sx[2] - 0.19, ys1, sx[2] + 0.19, 0.0)
+    # A: fingers 0, 3 up to their heads, a contact on each, a Metal1 bridge
+    hx = []
+    for i in (0, 3):
+        g.box("poly", gx[i][0], wf + R["endcap"], gx[i][1], yh2)
+        cx = snap((gx[i][0] + gx[i][1]) / 2 - co / 2)
+        g.box("contact", cx, (yh1 + yh2) / 2 - co / 2, cx + co, (yh1 + yh2) / 2 + co / 2)
+        hx.append(cx)
+    g.box("m1", hx[0] - 0.07, yh1, hx[1] + co + 0.07, yh2)
+    # ring (= src), implant
+    rin = (-rg, ys1 - 0.30, round(lu + rg, 3), yh2 + 0.30)
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    y_n = round(ring[3] + ne + 0.85 - 0.14, 3)
+    y_s = round(ring[1] - ne - 0.85 + 0.14, 3)
+    # sources: Metal2 across at mid height, Via1 on strips 1, 3 and on both ring sides
+    ym = round(wf / 2, 3)
+    xl_r, xr_r = round(rin[0] - rw / 2, 3), round(rin[2] + rw / 2, 3)
+    for xx in (sx[1], sx[3]):
+        g.via_at(xx, ym, m1=False, m2=False)
+    for xx in (xl_r, xr_r):
+        g.via_at(xx, ym, m1=True, m2=False)
+    g.box("m2", xl_r - 0.19, ym - 0.19, xr_r + 0.19, ym + 0.19)
+    # Da: the two outer strips joined above the source line; a's drain pin up from strip 0
+    yd = round(wf - 2.0, 3)
+    for xx in (sx[0], sx[4]):
+        g.via_at(xx, yd, m1=False, m2=False)
+    g.box("m2", sx[0] - 0.19, yd - 0.19, sx[4] + 0.19, yd + 0.19)
+    g.box("m2", sx[0] - 0.19, yd - 0.19, sx[0] + 0.19, y_n)
+    # a's gate pin from the bridge (over Db's strip)
+    yg = round((yh1 + yh2) / 2, 3)
+    g.via_at(sx[2], yg, m1=False, m2=False)
+    g.box("m2", sx[2] - 0.19, yg - 0.19, sx[2] + 0.19, y_n)
+    # b's drain pin down from Db's strip
+    yb = 2.0
+    g.via_at(sx[2], yb, m1=False, m2=False)
+    g.box("m2", sx[2] - 0.19, y_s, sx[2] + 0.19, yb + 0.19)
+    pins = []
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    pin("m2", a[2], sx[0], y_n - 0.2)
+    pin("m2", a[1], sx[2], y_n - 0.2)
+    pin("m2", b[1], sx[2], y_s + 0.2)
+    pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
+    devs = [(a[0], a[2], a[1], src, src, 2 * wf, l, 2), (b[0], b[1], b[1], src, src, 2 * wf, l, 2)]
+    ports = [a[1], a[2], b[1], src]
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="pair_tub", order="A B B A",
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)])
+    return ly, top, info, ports
 
 
 def switch_row(devices, bulk="vdd", gap=1.20, cell_name="pmos_switch_row"):
@@ -767,7 +866,7 @@ def _sym_assign(rows, cols, need, pre=None):
 
 
 def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94, ncols=19,
-               cell_name="pmos_oa_mirror", ring_rows=1):
+               cell_name="pmos_oa_mirror", ring_rows=1, open_=()):
     """PMOS mirror with the transistors rotated so that their gates connect by abutment (owner, 2026-12-03), sources
     on the outside on the well tap, drain wiring in the middle of the array (owner, second remark, 2026-12-03).
 
@@ -784,6 +883,12 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     pair (drain on src) at the outermost positions fills the grid. Without a diode device (2026-12-03 repartition:
     PO0..2, PA / PB, PB0..2 / PBV) every column is a normal one and the channel has no gate track.
     ring_rows: contact rows of the n+ ring (2 where LU.7 stays below 3 %, owner 2026-12-03).
+    open_: ("E",) or ("W",) (task R P1, owner 8 Dec): that side has no end dummy, no gate head, no gate line and no
+    ring side; the gate bars, the n-well, the source buses and the ring's bottom / top run to the outline there, so
+    that a neighbour with the opposite side open (same gate net, rows at the same y) continues them: the gates of the
+    two cells connect by abutment. Open E: the outline is 1.45 um east of the last column (its drain lines fit), the
+    drain pin lines move to the west end. Open W: the outline is 0.60 um west of the first column (n-well enclosure),
+    the gate pin moves to the east gate line.
     """
     diode = [d for d in devices if d[1] == gate]
     assert len(diode) <= 1, "at most one diode device"
@@ -831,29 +936,46 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     xs = [round(k * (w + gap), 3) for k in range(ncols)]
     xl = [round(x + w + gap / 2, 3) for x in xs]             # centre of the gap right of each column
     x_st = ([round(x - 0.34, 3) for x in xl], [round(x + 0.34, 3) for x in xl])   # drain lines: lower, upper row
+    open_ = tuple(open_ or ())
+    assert len(open_) <= 1 and set(open_) <= {"W", "E"}, open_
+    has_w, has_e = "W" not in open_, "E" not in open_
+    assert has_w or not diode, "the diode's gate track starts at the west gate line"
     xdl = round(-gap - w_dum, 3)
     xdr = round(xs[-1] + w + gap, 3)
     xdr2 = round(xdr + w_dum, 3)
-    bar1, bar2 = round(xdl - 0.59, 3), round(xdr2 + 0.59, 3)
-    vg = (round(xdl - 0.41, 3), round(xdr2 + 0.41, 3))       # gate lines over the heads
-    x_net = [round(xdr2 + 0.41 + 0.70 * (i + 1), 3) for i in range(len(all_nets))]
-    rx1, rx2 = round(bar1 - 0.40, 3), round(x_net[-1] + 0.19 + 0.23 + 0.20, 3)
+    edge_w, edge_e = round(xs[0] - 0.60, 3), round(xs[-1] + w + 1.45, 3)   # outline on an open side
+    bar1 = round(xdl - 0.59, 3) if has_w else edge_w
+    bar2 = round(xdr2 + 0.59, 3) if has_e else edge_e
+    vg = (round(xdl - 0.41, 3) if has_w else None, round(xdr2 + 0.41, 3) if has_e else None)   # gate lines
+    pins_west = not has_e                                    # drain pin lines at the west end when E is open
+    if pins_west:
+        x_net = [round(vg[0] - 0.70 * (i + 1), 3) for i in range(len(all_nets))]
+        rx1 = round(x_net[-1] - 0.19 - 0.23 - 0.20, 3)
+        rx2 = edge_e
+    else:
+        x_net = [round(vg[1] + 0.70 * (i + 1), 3) for i in range(len(all_nets))]
+        rx1 = round(bar1 - 0.40, 3) if has_w else edge_w
+        rx2 = round(x_net[-1] + 0.19 + 0.23 + 0.20, 3)
     rin = (rx1, 0.0, rx2, ry2)
     fs = [[fingers(g, xs[k], cy[r], w, l, nf, "p", "h", implant=False) for k in range(ncols)] for r in (0, 1)]
-    dums = [[fingers(g, x1, cy[r], w_dum, l, nf, "p", "h", implant=False) for x1 in (xdl, xdr)] for r in (0, 1)]
+    ends = [(side, x1) for side, x1, present in (("L", xdl, has_w), ("R", xdr, has_e)) if present]
+    dums = [[fingers(g, x1, cy[r], w_dum, l, nf, "p", "h", implant=False) for _, x1 in ends] for r in (0, 1)]
     sd = [fs[r][0]["sd_c"] for r in (0, 1)]                  # y of the S/D strips (0..2) of each row
     gates = fs[0][0]["gates"] + fs[1][0]["gates"]
     # gate bars through everything, heads with contacts at both ends, gate lines (Metal2) over the heads
     for (ga, gb) in gates:
         g.box("poly", bar1, ga, bar2, gb)
-        for (h1, h2) in ((xdl - 0.61, xdl - 0.21), (xdr2 + 0.21, xdr2 + 0.61)):
+        for (h1, h2), present in (((xdl - 0.61, xdl - 0.21), has_w), ((xdr2 + 0.21, xdr2 + 0.61), has_e)):
+            if not present:
+                continue
             g.box("m1", h1, ga + 0.22, h2, gb - 0.22)
             cxx = snap((h1 + h2) / 2 - R["co"] / 2)
             for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
                 g.box("contact", cxx, yy, cxx + R["co"], yy + R["co"])
             g.vias(h1, ga + 0.22, h2, gb - 0.22, enc=0.07, enc_y=0.06, max_x=1, max_y=None)
     for xv in vg:
-        g.box("m2", xv - 0.19, gates[0][0] + 0.22, xv + 0.19, gates[-1][1] - 0.22)
+        if xv is not None:
+            g.box("m2", xv - 0.19, gates[0][0] + 0.22, xv + 0.19, gates[-1][1] - 0.22)
     # outer sources: Metal1 from the strip onto the ring, the whole row long; inner sources: buses to the ring
     # sides (the upper one cut at the centre column, whose inner source is the gate net)
     g.box("m1", rx1, 0.0, rx2, sd[0][0] + 0.19)
@@ -912,9 +1034,16 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
         g.via_at(x_st[1][k], c, m1=False, m2=False)
         devs.append((f"{diode[0][0]}_c{k}", gate, gate, src, src, w, l, 1))
         devs.append((f"D{diode[0][0]}_c{k}", gate, gate, gate, src, w, l, 1))
+        if not has_e and k + 1 < ncols:
+            # E open: the piece of the upper inner source bus east of the cut has no ring side to reach; tie it to
+            # the outer source strip (on the ring) by Metal2 inside the next column
+            xm = snap(xs[k + 1] + 0.5 * w)
+            g.via_at(xm, sd[1][0], m1=False, m2=False)
+            g.via_at(xm, sd[1][2], m1=False, m2=False)
+            g.box("m2", xm - 0.19, sd[1][0] - 0.19, xm + 0.19, sd[1][2] + 0.19)
         grid[0][k], grid[1][k] = centre_lo[0], diode[0][0] + "+d"
     # end dummies: all strips on src
-    for side, x1 in (("L", xdl), ("R", xdr)):
+    for side, x1 in ends:
         for r in (0, 1):
             jumper(x1, w_dum, r)
         devs.append((f"DE{side}", src, gate, src, src, 2 * nf * w_dum, l, 2 * nf))
@@ -925,13 +1054,18 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
             g.via_at(vg[0], ty + TRACK_W / 2, m1=False, m2=False)
         else:
             xn = x_net[all_nets.index(net)]
-            g.box("m1", x_st[0][0] - 0.25, ty, xn + 0.19, ty + TRACK_W)
+            if pins_west:
+                g.box("m1", xn - 0.19, ty, x_st[1][-1] + 0.25, ty + TRACK_W)
+            else:
+                g.box("m1", x_st[0][0] - 0.25, ty, xn + 0.19, ty + TRACK_W)
             g.via_at(xn, ty + TRACK_W / 2, m1=False, m2=False)
     g.box("pplus", rx1 + 0.20, 0.20, rx2 - 0.20, ry2 - 0.20)
-    ring = tap_ring(g, *rin, "p", rows=ring_rows)
-    rw = round(ring[2] - rin[2], 3)                          # ring width (one or two contact rows)
+    ring = tap_ring(g, *rin, "p", rows=ring_rows,
+                    open_={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_})
+    rw = round(rin[1] - ring[1], 3)                          # ring width (one or two contact rows)
     y_pin = round(ring[3] + ne + 0.85 - 0.14, 3)
-    g.box("m2", vg[0] - 0.19, gates[0][0] + 0.22, vg[0] + 0.19, y_pin)       # heads, gate track, pin: one line
+    vgp = vg[0] if has_w else vg[1]                          # the gate pin's line
+    g.box("m2", vgp - 0.19, gates[0][0] + 0.22, vgp + 0.19, y_pin)          # heads, gate track, pin: one line
     for net, xn in zip(all_nets, x_net):
         g.box("m2", xn - 0.19, track_y(net) - 0.19, xn + 0.19, y_pin)
 
@@ -939,13 +1073,14 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
         g.label(lay + "_label", name, xx, yy)
         pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
 
-    pin("m2", gate, vg[0], y_pin - 0.2)
+    pin("m2", gate, vgp, y_pin - 0.2)
     for net, xn in zip(all_nets, x_net):
         pin("m2", net, xn, y_pin - 0.2)
     pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
     ports = list(dict.fromkeys(p["name"] for p in pins))
     bb = top.dbbox()
     info = dict(cell=cell_name, kind="rot_mirror", devices_spec=devices, w=w, l=l, ncols=ncols, placement=grid,
+                outline_fix={s_: (edge_w if s_ == "W" else edge_e) for s_ in open_},
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
                 detail=[round(bb.left, 3), round(bb.bottom, 3), round(xs[min(2, ncols - 1)] + w + gap, 3), round(bb.top, 3)])

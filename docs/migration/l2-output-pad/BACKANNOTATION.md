@@ -67,3 +67,16 @@ XM5  en_b    ls_s2n DVSS DVSS nfet_06v0 W=4u L=0.7u nf=4
 XIEP en_hv   en_b   DVDD DVDD pfet_06v0 W=8u L=0.55u nf=4
 XIEN en_hv   en_b   DVSS DVSS nfet_06v0 W=4u L=0.7u nf=4
 ```
+
+## Task R strip cell (8 Dec): layout-forced changes against the split d2s_slot
+
+Strip `d2s_slot` (`scripts/l2_output_pad/build_strip.py`, floorplan `FLOORPLAN_REJOIN.md`). Devices of the sheet are
+unchanged; only dummies change:
+
+| block | before (split d2s_slot) | strip | sheet change |
+| --- | --- | --- | --- |
+| fold cascodes CX / CY | `d2s_ncasc2` (finger rows): dummies `X2 vss vss vss vss nfet_06v0 L=3u W=30u nf=4` (gate on vss) | l1-nmos-arrays' `ncasc_d2s_pad` with 1 um end dummies (e171c992): dummies `XM2 vss vbnc vss vss nfet_06v0 L=3u W=4u nf=4` (gate on vbnc) | dummies only, if the sheet carries them (owner: dummy gate "whatever is more compact"); LVS takes the dummies from the structural reference |
+| units | `d2s_units4` 35.72 x 124.08 | P8b `d2s_units4` 37.42 x 124.78 (l1-pmos-arrays ce2ee98f): a second tap contact row on the tail rings' left / right sides | none |
+| tails | `d2s_ptails2`, `pmos_d2s_bias_tails` | P5, 1.0 um column gap (l1-pmos-arrays 0e6b5012) | none |
+| degeneration | `deg_r4_ab` with its ring | P1, bottom tap strip only (l1-passives 1387a28a); dummies unchanged | none |
+| inverters | XI1 / XI2 apart | abutted, pitch 3.36 um (l1-logic-macros P4) | none |

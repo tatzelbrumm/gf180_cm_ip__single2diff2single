@@ -1,0 +1,15 @@
+{
+  "_case": "V: base + the tested [V] step-1 proposals that touch the strip's cells",
+  "_sources": {
+    "d2s_units4": "l1-pmos-arrays @ 1c453f38, P8 [V] (required)",
+    "pmos_d2s_loads": "l1-pmos-arrays @ 1c453f38, P3 [V]: rot_mirror, 34.28 x 22.88 -> 24.96 x 23.84",
+    "pmos_d2s_load_cascodes": "l1-pmos-arrays @ 1c453f38, P4 [V]: gate_stack, 20.34 x 20.62 -> 14.46 x 26.20 (finger split nf 3 x 10 um)",
+    "d2s_ptails2": "l1-pmos-arrays @ 1c453f38, P5 [V]: tail_row column gap 1.0 um, 23.84 x 23.27 -> 21.72 x 22.52",
+    "deg_r4_ab": "l1-passives STEP1_REPORT.md @ 4e570e0f, P1 + P2 [V]: 31.00 x 44.09 -> 26.80 x 43.10 (inside the units' channel; no effect on the strip)"
+  },
+  "d2s_units4": [36.72, 126.08],
+  "pmos_d2s_loads": [24.96, 23.84],
+  "pmos_d2s_load_cascodes": [14.46, 26.20],
+  "d2s_ptails2": [21.72, 22.52],
+  "deg_r4_ab": [26.80, 43.10]
+}

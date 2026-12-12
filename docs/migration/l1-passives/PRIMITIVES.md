@@ -31,6 +31,12 @@ Conventions common to all cells:
 
 ---
 
+
+> **Task R step 1 (8 Dec 2026):** `deg_r4_ab`, `rtie_pair`, `capl_pair`, `bg_res`, `capb_cb`, `capb_vcm`, `capb_vref`
+> now have one p+ tap strip on the bottom edge instead of the ring, and `pnp8` has no outer ring. Their current
+> outlines and pins are in `STEP1_REPORT.md` section 5 and `macros/passives/layout/gds/<cell>.json`; where the
+> sections below give other sizes for these cells, they describe the ring versions. The other cells are unchanged.
+
 ## 1. `deg_r6`, `deg_r4`: degeneration resistors of the unit cell
 
 The 150 kOhm resistor between the split-tail sources of the unit cell (IHP `unit_r2`, `units.spice` of

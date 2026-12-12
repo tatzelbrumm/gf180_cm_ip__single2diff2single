@@ -1,0 +1,9 @@
+.subckt pmos_tree_mirror__pmos_vcm_tail vbnc vbp vdd bt
+MBP_0_pmos_tree_mirror vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+MPBNC_1_pmos_tree_mirror vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+MMDPBN_0_pmos_tree_mirror vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MMDPBN_1_pmos_tree_mirror vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MBT_0_pmos_vcm_tail bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMDT0_pmos_vcm_tail vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=4
+MMDT1_pmos_vcm_tail vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=4
+.ends

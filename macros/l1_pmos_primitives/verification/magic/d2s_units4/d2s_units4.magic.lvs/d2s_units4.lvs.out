@@ -1,0 +1,64 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class d2s_units4 (0):  Merged 47 parallel devices.
+Class d2s_units4 (1):  Merged 3 parallel devices.
+Subcircuit summary:
+Circuit 1: d2s_units4                      |Circuit 2: d2s_units4                      
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (64->17)                         |pfet_06v0 (20->17)                         
+Number of devices: 17                      |Number of devices: 17                      
+Number of nets: 26                         |Number of nets: 26                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: d2s_units4                      |Circuit 2: d2s_units4                      
+-------------------------------------------|-------------------------------------------
+vbp                                        |vbp                                        
+vdd                                        |vdd                                        
+u3_sb                                      |u3_sb                                      
+u2_sa                                      |u2_sa                                      
+u3_sa                                      |u3_sa                                      
+u0_sb                                      |u0_sb                                      
+u2_sb                                      |u2_sb                                      
+u1_sa                                      |u1_sa                                      
+u1_sb                                      |u1_sb                                      
+u0_sa                                      |u0_sa                                      
+u2_y                                       |u2_y                                       
+u1_y                                       |u1_y                                       
+u3_x                                       |u3_x                                       
+u3_y                                       |u3_y                                       
+u0_x                                       |u0_x                                       
+u2_x                                       |u2_x                                       
+u1_x                                       |u1_x                                       
+u0_y                                       |u0_y                                       
+u2_gp                                      |u2_gp                                      
+u1_gp                                      |u1_gp                                      
+u3_gn                                      |u3_gn                                      
+u3_gp                                      |u3_gp                                      
+u0_gn                                      |u0_gn                                      
+u2_gn                                      |u2_gn                                      
+u1_gn                                      |u1_gn                                      
+u0_gp                                      |u0_gp                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes d2s_units4 and d2s_units4 are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -312,6 +312,10 @@ class SlotBuild(B.Build):
                     if snet != net or k >= 6:
                         continue
                     win = pr & db.Region(db.Box(um(0), um(y0 + 0.3), um(BOX[0]), um(y1 - 0.3)))
+                    # no slivers: a ring side touching the window by a few nm joined two sides into one U-shaped piece,
+                    # whose bounding box was then taken for one wide side (task R: a vdd tap across d2s_edp's interior
+                    # landed on en_bd's Metal1)
+                    win = win.sized(-um(0.13)).sized(um(0.13))
                     for piece in win.each():
                         bb = piece.bbox()
                         if bb.width() < um(0.26) or bb.height() < um(0.26):
@@ -328,6 +332,9 @@ class SlotBuild(B.Build):
                             if done >= 2:
                                 break
                             pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))
+                            if not (db.Region(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+                                    - pr).is_empty():
+                                continue                    # the cut must sit on the ring's own Metal1
                             if not (m2 & db.Region(pad.enlarged(um(0.29), um(0.29)))).is_empty():
                                 continue
                             if not (db.Region(pad.enlarged(um(0.01), um(0.01))) - m3).is_empty():

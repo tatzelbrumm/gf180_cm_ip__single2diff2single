@@ -30,11 +30,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pmos_s2d_loads                  |Circuit 2: pmos_s2d_loads                  
 -------------------------------------------|-------------------------------------------
-vdd                                        |vdd                                        
 vcmfb                                      |vcmfb                                      
-lp                                         |lp                                         
-dd                                         |dd                                         
 ln                                         |ln                                         
+dd                                         |dd                                         
+lp                                         |lp                                         
+vdd                                        |vdd                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_s2d_loads and pmos_s2d_loads are equivalent.

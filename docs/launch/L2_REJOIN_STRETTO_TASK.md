@@ -72,7 +72,7 @@ of the way as necessary. Go."
   | Session | Build | Not in this round |
   | --- | --- | --- |
   | l1-nmos-arrays | 1 narrow end dummies; 2 `nfold_rb_slot` one island for F. Ringless variants (proposal 4) and neighbour end dummies (proposal 5) when an l2 session asks | 3 gate-line form of the 6 um arrays |
-  | l1-pmos-arrays | P1, P2 (merged gate lines), P5 (tail gap 1.0), P7 (`pmos_rb_tubs` one well), **P8** (`d2s_units4` two-row tail rings, required), P9 (`open=` option) | P3, P4, P6 (they change the schematics) |
+  | l1-pmos-arrays | P1, P2 (merged gate lines), P5 (tail gap 1.0), P7 (`pmos_rb_tubs` one well), **P8b** (`d2s_units4`: second contact row on the tail rings' left and right sides only, about 4.0 %; owner 8 Dec, instead of full P8), P9 (`open=` option) | P3, P4, P6 (they change the schematics) |
   | l1-passives | P1 (bottom tap strip), P3 (`pnp8` without the outer ring), P5 (any orientation) | P2 (`bg_res` dummies), P4 (`deg_r6_ab`) |
   | l1-logic-macros | P1: repack `s16_ls5` (assigned to l1-logic-macros; cell names and ports kept; l2-slot places it) | P3 (tapless cells) |
   | l2-slot | logic-macros P2 (xgates stacked mirrored in `s16_ctrl`) in the stretto | |
@@ -81,6 +81,26 @@ of the way as necessary. Go."
   The "not in this round" items change the schematic or the pad cell, or are new layouts close to the freeze. They can
   come back only on the owner's word.
 - `l2s_su_bg` is released (34.42 x 6.92 um, `migration` a5f9c000); l2-slot uses it.
+
+**Pace, owner 8 Dec 17:25 UTC:** "Make it faster if you can, in particular for the next 90 minutes."
+
+The dates above are upper limits only. New targets (UTC, 8 Dec):
+
+| What | Target |
+| --- | --- |
+| l1 confirmed cells, checked and pushed, each one as soon as it is ready | 18:15 |
+| final strip lengths, pins and Metal3, agreed between l2-slot and the pad sessions | 18:15 |
+| stretto layout of the strips and the slot re-placement | starts as soon as the cells a block needs are pushed |
+
+The coordinator accepts each push as it arrives.
+
+**Owner, 8 Dec 18:20 UTC:** "hold off on the global placement. when you're done with pad layout, do stretto on the
+references to compactify layouts. no aspect ratio constraints, just 'compact'."
+- l2-slot does not place the strips into `slot_16` and does not route the slot until the owner says so.
+- The pad sessions finish their strips (output strip accepted, 0a6e1678; input strip in progress).
+- l2-slot then runs stretto on the reference and bias blocks, each as compact as possible with no aspect-ratio or
+  outline constraint: `bg_core_pd`, `oa_core_pd` + `bias_dist_pd`, `bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`,
+  `bypass_rb`, `pad_ref_rb`. Checks per block as in step 1, plus area before / after.
 
 ## Step 1: what the l1 sessions report
 

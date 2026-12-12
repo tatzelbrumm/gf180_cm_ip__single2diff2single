@@ -113,6 +113,76 @@ def render_legible(gds, info, png, png_zoom, width=1800):
     return "ok"
 
 
+def has_ptap(arr):
+    """True if the cell has a P+ substrate tap of its own (ring side or tap strip)."""
+    import klayout.db as db
+    ly, c = arr.ly, arr.cell
+    comp = db.Region(c.begin_shapes_rec(ly.layer(22, 0)))
+    pp = db.Region(c.begin_shapes_rec(ly.layer(31, 0)))
+    return not (comp & pp).is_empty()
+
+
+def build_fixture(arr, name, gds_path):
+    """Test fixture of a cell without its own substrate tap (owner, task R step 1, proposal 4: "the block supplies
+    the tap"): the cell inside a one-row P+ ring 0.30 um outside its outline, the ring tied to the cell's ring-net
+    Metal2 pins on W and E by Metal2 + Via1, as the block will. Flattened, so that the cell's labels are the
+    fixture's ports. Returns the fixture's cell name."""
+    import klayout.db as db
+    from mos_array import R
+    ly, li = arr.ly, arr.li
+    s = arr.s
+    W, H = round(arr.info["width"] * 1000), round(arr.info["height"] * 1000)
+    G, RW, RM = 300, 380, 400
+    off = G + RW + RM
+    co, sp, e, iq = R["co"], R["co_sp"], R["comp_enc_co"], R["imp_to_comp"]
+    v1 = R["v1"]; land = v1 + 2 * R["mx_enc_v1"]
+    fx = ly.create_cell(f"{name}_fixture")
+    fx.insert(db.CellInstArray(arr.cell.cell_index(), db.Trans(off, off)))
+    box = lambda layer, x0, y0, x1, y1: fx.shapes(li[layer]).insert(db.Box(x0, y0, x1, y1))
+    x0i, y0i, x1i, y1i = off - G, off - G, off + W + G, off + H + G
+    sides = dict(S=(x0i - RW, y0i - RW, x1i + RW, y0i), N=(x0i - RW, y1i, x1i + RW, y1i + RW),
+                 W=(x0i - RW, y0i, x0i, y1i), E=(x1i, y0i, x1i + RW, y1i))
+    ties = [p for p in arr.info["pins"] if p["net"] == s.ring_net and p["layer"] == "Metal2"]
+    tie_y = sorted({round(off + p["y"] * 1000) for p in ties})
+    for k, (a, b, c, d) in sides.items():
+        box("comp", a, b, c, d); box("m1", a, b, c, d)
+        box("pplus", a - iq, b - iq, c + iq, d + iq)
+        if k in "SN":
+            n = (c - a - 2 * e + sp) // (co + sp)
+            xs = a + ((c - a) - (n * co + (n - 1) * sp)) // 2
+            yc = (b + d) // 2
+            for i in range(n):
+                box("contact", xs + i * (co + sp), yc - co // 2, xs + i * (co + sp) + co, yc + co // 2)
+        else:
+            xc = (a + c) // 2
+            segs = [(b + 350, d - 350)]
+            for ty in tie_y:
+                sa, sb = segs.pop()
+                segs += [(sa, ty - 400), (ty + 400, sb)]
+            for (sa, sb) in segs:
+                if sb - sa < co:
+                    continue
+                n = (sb - sa + sp) // (co + sp)
+                ys = sa + ((sb - sa) - (n * co + (n - 1) * sp)) // 2
+                for i in range(n):
+                    box("contact", xc - co // 2, ys + i * (co + sp), xc + co // 2, ys + i * (co + sp) + co)
+    for p in ties:
+        y = round(off + p["y"] * 1000); bw = round(p["width"] * 1000)
+        if p["side"] == "W":
+            xr = x0i - RW // 2
+            box("m2", xr - land // 2, y - bw // 2, off + 400, y + bw // 2)
+        else:
+            xr = x1i + RW // 2
+            box("m2", off + W - 400, y - bw // 2, xr + land // 2, y + bw // 2)
+        fx.shapes(li["via1"]).insert(db.Box(xr - v1 // 2, y - v1 // 2, xr + v1 // 2, y + v1 // 2))
+    FW, FH = W + 2 * off, H + 2 * off
+    box("dualgate", 0, 0, FW, FH); box("prbnd", 0, 0, FW, FH)
+    fx.flatten(-1, True)
+    opt = db.SaveLayoutOptions(); opt.select_cell(fx.cell_index())
+    ly.write(gds_path, opt)
+    return fx.name, FW / 1000, FH / 1000
+
+
 def netlist(arr):
     s = arr.s
     nl = Netlist(s.name, arr.pin_nets())
@@ -144,8 +214,33 @@ def one(name, out, ports=False):
     info["centroids"] = arr.centroids()
     with open(os.path.join(out, "layout", f"{name}.json"), "w") as fh:
         json.dump(info, fh, indent=1, default=str)
-    r = checks.run_all(gds, name, cdl=cdl, spice=spi, workdir=os.path.join(d["verification"], name),
+    fixture = None
+    if not has_ptap(arr):
+        # no substrate tap in the cell (the block supplies it): the bare cell's DRC may show DF.14_MV only (tap
+        # distance, the block's job); all checks and the negative test run on the fixture (cell + one-row ring)
+        os.makedirs(os.path.join(d["verification"], name, "bare_drc"), exist_ok=True)
+        bare = checks.drc(gds, name, os.path.join(d["verification"], name, "bare_drc"))
+        extra = set(bare["violations"]) - {"DF.14_MV"}
+        with open(os.path.join(d["verification"], name, "bare_drc", "result.txt"), "w") as fh:
+            fh.write(f"bare cell (no substrate tap, the block supplies it): {bare['rules_executed']} rules, violations "
+                     f"{bare['violations'] or 'none'}; allowed: DF.14_MV only -> {'PASS' if not extra else 'FAIL'}\n")
+        fx_gds = os.path.join(d["layout/gds"], f"{name}_fixture.gds")
+        fx_name, fw, fh_ = build_fixture(arr, name, fx_gds)
+        nl = netlist(arr); nl.name = fx_name
+        cdl = os.path.join(d["netlist/schematic"], f"{name}_fixture_klayout.cdl")
+        spi = os.path.join(d["netlist/schematic"], f"{name}_fixture_magic.spice")
+        nl.write(cdl, spi)
+        fixture = dict(name=fx_name, w=fw, h=fh_, bare_ok=not extra)
+        gds_chk, name_chk = fx_gds, fx_name
+    else:
+        gds_chk, name_chk = gds, name
+    r = checks.run_all(gds_chk, name_chk, cdl=cdl, spice=spi, workdir=os.path.join(d["verification"], name),
                        only=["drc", "lvs", "magic_drc", "magic_lvs"])
+    if fixture:
+        r["pass"] = r["pass"] and fixture["bare_ok"]
+        info["fixture"] = fixture
+        with open(os.path.join(out, "layout", f"{name}.json"), "w") as fh:
+            json.dump(info, fh, indent=1, default=str)
     with open(os.path.join(d["verification"], name, "summary.txt"), "w") as fh:
         fh.write(r["summary"].replace(os.path.abspath(out) + "/", "") + "\n")
     row = dict(name=name, w=info["width"], h=info["height"], area=info["area"],
@@ -173,7 +268,7 @@ def one(name, out, ports=False):
     i0, i1 = m.span(1)
     bad = os.path.join(neg, f"{name}_bad.cdl")
     open(bad, "w").write(txt[:i0] + f"{float(m.group(1)) * 0.75:g}" + txt[i1:])
-    rn = checks.lvs(gds, name, bad, neg)
+    rn = checks.lvs(gds_chk, name_chk, bad, neg)
     row["neg"] = "PASS" if not rn["pass"] else "FAIL"
     with open(os.path.join(neg, "result.txt"), "w") as fh:
         fh.write(f"reference with the first device's W x 0.75 ({os.path.basename(bad)}): PDK KLayout LVS "

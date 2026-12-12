@@ -60,26 +60,26 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | --- | --- | --- | --- | --- | --- | --- |
 | `nmirror_tree_slot` | 164.00 x 10.71 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_pad` | 59.24 x 27.16 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `oa_npair_slot` (gate lines, compact) | 58.25 x 16.10 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_npair_slot` (gate lines, compact) | 56.92 x 16.10 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_triode_slot` (gate lines) | 12.28 x 23.24 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_d2s_pad` | 58.46 x 24.91 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `ncasc_d2s_pad` (gate lines, compact) | 44.84 x 15.12 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_d2s_pad` (gate lines, compact) | 39.34 x 15.12 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_rb_slot` (retired 2026-12-03) | 21.08 x 12.64 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_rb` (gate lines, compact; new) | 20.28 x 10.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_bd_slot` (gate lines) | 22.88 x 11.74 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nfold_rb_slot` (gate lines, compact) | 44.96 x 6.84 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_bd_slot` (gate lines) | 21.88 x 11.74 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nfold_rb_slot` (gate lines, compact) | 43.88 x 6.84 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_nsmall_slot` | 13.66 x 18.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_rb_slot` | 10.24 x 9.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_pad` | 62.18 x 35.79 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_narrow` | 41.66 x 64.10 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_el` | 33.86 x 88.45 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `ncasc_s2d_pad` (gate lines, compact) | 34.96 x 14.44 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_s2d_pad` | 30.50 x 22.61 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsw_s2d_pad` | 28.26 x 13.01 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nen_s2d_pad` | 30.48 x 14.51 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nab_d2s_pad` (gate lines, compact) | 32.54 x 12.44 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_s2d_pad` (gate lines, compact) | 26.96 x 14.44 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_s2d_pad` | 29.85 x 22.61 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_s2d_pad` | 26.73 x 12.15 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nen_s2d_pad` | 28.95 x 13.65 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nab_d2s_pad` (gate lines, compact) | 27.29 x 12.44 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmisc_d2s_pad` | 58.60 x 24.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `bg_npair_slot` (gate lines) | 36.28 x 17.32 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_npair_slot` (gate lines) | 28.28 x 17.32 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `bg_nsmall_slot` | 11.34 x 17.41 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,
@@ -87,6 +87,24 @@ All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 
 `verification/<name>/magic/<name>.magic.lvs/<name>.lvs.out`), not from exit codes. The LVS deck
 also rejects broken versions of `oa_npair_slot`: a Metal2 short, a cut gate and a missing via
 (`macros/nmos_primitives/verification/negative_pdk_lvs.txt`).
+
+## Task R step 1 (owner decisions 8 Dec; `docs/launch/L2_REJOIN_STRETTO_TASK.md`, "Decisions")
+
+- **Narrow end dummies (1 um)** in the gate-line cells:
+  - `bg_npair_slot` 28.28 x 17.32 um;
+  - `oa_npair_slot` 56.92 x 16.10;
+  - `nmirror_bd_slot` 21.88 x 11.74;
+  - `ncasc_d2s_pad` 39.34 x 15.12;
+  - `ncasc_s2d_pad` 26.96 x 14.44;
+  - `nab_d2s_pad` 27.29 x 12.44.
+- **`nfold_rb_slot`:** F as one 40 um island, 43.88 x 6.84.
+- **Ringless `nsw_s2d_pad` and `nen_s2d_pad`** (l2-input-pad request): the block supplies the substrate tap.
+  - The bare cells show only `DF.14_MV`: the deck's coded 15 um tap distance, the same limit as LU.3.
+  - All checks run on a test fixture: the cell plus a one-row P+ ring tied to its `vss` pins,
+    `layout/gds/<cell>_fixture.gds`.
+- **`nmirror_tree_s2d_pad` without its west ring side**, abutting `nsink_s2d_pad`'s east ring.
+- The report with all proposals and the block's latch-up figures: `STEP1_REPORT.md`. Back-annotation:
+  `BACKANNOTATION.md`.
 
 ## The three first criteria
 
