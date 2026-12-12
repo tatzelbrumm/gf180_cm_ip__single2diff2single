@@ -729,3 +729,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   git checkout, nothing committed; worktree pruned and the rerun repeated.) Render sent. Slot needs later: XBG MX -> R0
   (ports moved to the top edge); sheet dummies XDR2 / XDR3 listed for removal.
 - Owner: merge oa_core_pd and bg_core_pd into migration first. Taken by path from claude/l2-slot 560aa272 as migration fa89fda1 (blocks, scripts/l2_slot, notes); clean rerun on migration: both blocks all checks pass, XOR 0; check_sheets 0. ACCEPTANCE recorded. Owner: no need to mention the e-mail address.
+- l1-logic-macros (owner's direct request): sheet explanation docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md and macros/s16_ctrl/schematic/xschem/README.md on claude/l1-logic-macros 29ee47de. Raised: pull-downs when the word is not valid (vcm_off = VCM=11 OR NOT valid?), and renaming XRB_* replica switches (clash with bus resistors XRB0..3). Passed to the owner.
