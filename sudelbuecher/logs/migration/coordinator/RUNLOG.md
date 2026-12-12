@@ -676,3 +676,17 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   drain node.
 - Owner: switch-matrix modes, bit budget and truth tables: docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
   (migration e3d1d6a4). 22 of 24 latched dig_in bits used. Six decisions open; no session asked to build anything.
+
+## 12 Dec (later), coordinator: S1_P fix propagated, stretto task, l1 primitives merged
+
+- Owner fixed level_shift_5v.sch on migration (3be9a908, net S1_P); propagated to claude/l1-logic-macros 671dcb79
+  and claude/l2-slot c08a771c. Netlists of 6 sheets change only XM8 / XM9 / XM10 (net1 -> S1_P); lint clean.
+- Owner: start-up circuits stay as they are for this tapeout.
+- Owner: l2-slot redesigns oa_core_pd, then bg_core_pd, as a stretto (Metal1 / Metal2, Metal3 only if needed);
+  task sent to session_01XU3KH7nU4Eg7tuD35SU8t5; oa_core_pd first, report, wait for go.
+- Owner asked where the newest replica-bias / distribution sheets are: bias_dist_pd.sch, vcm_rb.sch,
+  vref_s2d_rb.sch newest on claude/l2-slot ff9ae96d (8 Dec, dummy back-annotation); migration has 3 Dec versions.
+- l1 primitives accepted by rerun (nmos eb731a63 18 cells, pmos 2fb8efe9 24 cells, passives ecd95c71 16 cells; all
+  checks PASS, XOR 0) and merged --no-ff into migration: 67c060f4, da85b71b, d0dc8e23; ACCEPTANCE 65c012ce.
+  l2-slot told to take the primitives from migration.
+- Owner a73e21f5 (s16_ctrl.sch labels flipped): netlist identical, no xschem messages; not propagated yet.
