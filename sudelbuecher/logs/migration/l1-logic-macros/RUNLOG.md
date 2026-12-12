@@ -251,3 +251,17 @@ Times UTC, 2026-12-01.
 - **Chat log re-exported** through the record stamped 2026-12-12 07:00 Berlin (33 turns). Header line without a
   model name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in, as the owner asked
   on 4 Dec.
+- **Owner's new `xgate.sym`** (3d12c397). Pins and order are unchanged; the pins moved. It disconnected all ten xgates
+  of the then-current `s16_ctrl.sch` (every pin on netN), without an xschem warning.
+- **No testbench schematics in this library.** All glue testbenches are SPICE decks written by Python; they include
+  the cell netlist and never read the symbol.
+- **Owner's instruction: push updates up, get `s16_ctrl.sch` from l2-slot, tell the agents above to update their
+  sheets.**
+  - Took the owner's `s16_ctrl.sch` and `s16_mode.sym` from `claude/l2-slot` 06ea285f into this branch (0fbdf22e).
+  - Netlisted every sheet using a changed symbol, old against new:
+    - same as before: `s16_ctrl` XT1-XT10, `d2s_slot`, both output-pad drafts;
+    - break: `level_shift_5v.sch`, PMOS supply pin renamed `vdd5` while the symbol's implicit port is `vdd`, so the
+      supply floats in every hierarchical netlist;
+    - break: `s16_mode.sch`, net `valid` merged into `vss`.
+  - Both breaks reported to the owner, not fixed.
+  - Messages to the coordinator, l2-slot and l2-output-pad.
