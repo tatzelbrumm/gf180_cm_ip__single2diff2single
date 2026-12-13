@@ -858,3 +858,11 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Slot rerun (claude/l2-slot 29a7e536, frame gf180_cm_slot16 0033b25): DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok, XOR 0, md5 7ea98b99. Package rerun passed earlier.
 - Merged into `migration` (--no-ff): claude/l2-slot 29a7e536, claude/g2-slot bdadd2a1, claude/l1-logic-macros dba6c16b; README conflict resolved. ACCEPTANCE 6dd4f05a, pushed.
 - Open: push of `handoff/gf180_cm_slot16/` to `tatzelbrumm/gf180_cm_slot16` main awaits the owner's go.
+
+## 13 Dec: handoff with Aloisius and WIR SIND PAPST
+
+- Owner: "Add Aloisius"; then papst_text in band A with a vss_5v0 Metal4 plate. Placed by p3slotroute.py (claude/coordinator-aloisius 9a3c866d..15336b31). First full check: MSLOT4.1 (plate 43 um > 30 um without slots); plate split into two strips with a west bar.
+- Clean rerun at 15336b31: DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok, XOR 0 (md5 ab2b286b), package ok.
+- Pushed: tatzelbrumm/gf180_cm_slot16 main a3e981e; migration 280abaf1 (merge + ACCEPTANCE); freeze branch handoff/slot16-2026-12-13 = 280abaf1 (branch, no tag push).
+- Owner's go for the rework (06:15): l2-slot (bias_dist_pd absorbs s16_bias_rx, OA / Banba floorplans, slot placement), g2-slot (sheets, wires not labels), l1-logic-macros (switch matrix / decoder cleanup). l2-slot floorplan proposal 1ecd8d81. Owner (via l1-logic-macros, 06:20): art with nothing underneath; all placements movable except pads and pad layouts in the slot.
+- Harness: fork main 092d981 already has Tim's main cce0874; slot 16 pinned via config.txt s16_version + make projects-update SLOTS=16.
