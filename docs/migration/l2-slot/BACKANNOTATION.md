@@ -206,7 +206,11 @@ Requested 13 Dec ~07:05 UTC. Specs sent to the two l1 sessions (sheet: g2-slot `
 | `bd_rxh0_pmos` | l1-pmos-arrays | MPR_h0 + PM_s2d_iref_hb + PM_d2s_iref_hb (24/4 nf 4, 4 units each, common centroid); MPRC_h0 + PC_s2d_iref_hb + PC_d2s_iref_hb (12/1 nf 2) | the end dummies (W / L / nf from l1) |
 | `bd_rxh1_pmos` | l1-pmos-arrays | MPR_h1 + PM_irb_hb + PM_ivcm_hb; MPRC_h1 + PC_irb_hb + PC_ivcm_hb | end dummies |
 | `bd_rxe_pmos` | l1-pmos-arrays | MPR_e + PM_{irb,ivcm,s2d_iref,d2s_iref}_ext; MPRC_e + PC_{irb,ivcm,s2d_iref,d2s_iref}_ext | end dummies |
-| `bd_rx_nmos` | l1-nmos-arrays | MN1_x / MN2_x (6/6) of the three receivers on three gate lines, MSN_x (1/1) at the line ends if it fits | end dummies |
+| `bd_rx_nmos_sw` (delivered: claude/l1-nmos-arrays 9556729f, `macros/nmos_primitives/`), one receiver per cell, placed three times (h0, h1, e) | l1-nmos-arrays | MN1 / MN2 6/6 as a common-centroid gate line (dummy MN1 MN2 MN2 MN1 dummy, 3 um islands): **MN1 and MN2 nf 2 each** (sheet: W 6u L 6u nf 2, or m 2 of 3/6); MSN 1/1 on its own en line at the east end, n2 internal. Ports iin vpc en vss | MN1_x / MN2_x nf 1 -> nf 2; add 2 dummies per receiver: `nfet_06v0` W 1u L 6u nf 1, D = S = B = `vss`, G = `iin_x` |
+
+Cell chosen: `bd_rx_nmos_sw` (MSN inside; 19.68 x 14.04 um) over `bd_rx_nmos` (19.68 x 10.60, MSN outside): the
+3.44 um it adds is less area than MSN as a separate ringed transistor plus its n2 route. The PMOS cells: l1-pmos-arrays
+ETA about 3 h (from 07:04 UTC); their dummy list follows.
 
 The layout's reference today adds these dummies that are on no sheet yet (`scripts/l2_slot/p3block.py` `_BD3_DUM`):
 the mirror end dummies `XDUM_<vpg_*>_{l,r}` (`pfet_06v0` 4/4 nf 4, D = S = B = `vdd`, G = the line's gate, for vpg_oa,
