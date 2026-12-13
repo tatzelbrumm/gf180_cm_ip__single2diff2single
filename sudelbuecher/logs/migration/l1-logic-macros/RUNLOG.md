@@ -303,3 +303,33 @@ Times UTC, 2026-12-01.
     - markers moved out of wire areas;
     - duplicate decoder pin names removed.
   - Reported to the coordinator; waiting.
+- **Owner, 12-13 Dec: the full document and the sheet in the same branch.**
+  - 29ee47de: `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md` and a README next to the sheet.
+  - e2df6b18: the coordinator's draft `S16_SWITCH_MATRIX_MODES.md`, taken from migration onto this branch.
+- **Owner, 13 Dec: switch matrix revision 2.** The owner's instructions:
+  - use the existing sb switches;
+  - one bus line each for the external current, the external voltage and the monitor;
+  - smaller resistors ("why were they 50 kOhms?");
+  - `pad_ref_rb`, `oa_core_pd` and `bg_core_pd` become full macros;
+  - decisions 1-6;
+  - separate switch columns for signals and for bias.
+- **Delivered as 17a7e3e4:**
+  - **Sheet:** two columns.
+    - West, group A: signals, bus 0/1.
+    - East: group B1, voltages on bus 2 (VCM / VREF external, MON); group B2, currents on bus 3 (BIN / BOUT / BRB
+      external, IREF).
+    - Decoder in the middle, with pins on both sides and `dig_out[11:0]`.
+    - XBL, `XMRF`, `XOA2/3`, `XBG2/3` and `XEX2/3` are gone; new are `XMVR`, `XIOA`, `XIBG` and `XEXT`.
+    - `XRB_*` renamed `XIRB_*`.
+    - TO CONFIRM 1-5 in red.
+  - **Docs:** MODES rewritten as revision 2, with decisions, bit map, read-back map, priority, resistor rationale and
+    the macros section; SHEET doc and README rewritten.
+  - **Resistors:** RB0/RB1 5 k, RB2/RB3 2 k.
+    - Why 50 k: g2-slot's criterion 3 of 1 Dec, protection against an unpowered slot, based on analog_switch_small's
+      ~7 mA.
+    - Why it is moot: the harness bus switch, and the xgate's ~0.26 mA unpowered.
+    - At 10-50 µA of bias current, 50 k would drop 0.5-2.3 V.
+  - **Checks:** 0 IS MISSING, no `net<N>`, 41 of 41 instances pin-exact; `sch_lint` no SHORT, 64 THROUGH (supply pins
+    only).
+  - **Messaged:** the coordinator (take MODES rev 2 onto migration; assign the macro builder) and l2-slot (macro
+    request; resistor change pending).
