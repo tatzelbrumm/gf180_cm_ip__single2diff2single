@@ -1817,3 +1817,31 @@ Clean rerun in a detached worktree at 29a7e536, with the frame from `tatzelbrumm
 Merged into `migration` with `--no-ff`, together with `claude/g2-slot` bdadd2a1 (sheets and smoke checks) and
 `claude/l1-logic-macros` dba6c16b. One conflict, `macros/s16_ctrl/schematic/xschem/README.md`: l1-logic-macros' row
 for `s16_switch_matrix.sch` taken (it describes g2-slot's sheet, which is the one now on `migration`).
+
+## 13 Dec: slot_16 with aloisius_art and papst_text, handed over (`claude/coordinator-aloisius` 15336b31)
+
+Owner 13 Dec: "Add Aloisius"; "add papst_text in band A with the vss_5v0 plate". Both are placed by
+`scripts/l2_slot/p3slotroute.py` (`ART_*`, `PAPST_*`): `aloisius_art` at (1003.9, 164.1) in `ART_WINDOW`;
+`papst_text` at (340, 29.8) in band A (x 326..1268, y 23..73, no Metal4 / Metal5 / Via3 / Via4 there), over a Metal4
+plate (two strips with a 1 um gap and a west bar, because MSLOT4.1 allows 30 um without slots) tied to `vss_5v0`
+by a Metal4 strap and Via4 under the `vss_5v0` spine. Both art cells are copied from the slot frame
+(`tatzelbrumm/gf180_cm_slot16` @ 0033b25), identical to `art/aloisius_art.gds` of branch `art/aloisius-qsl`.
+
+Clean rerun in a detached worktree at 15336b31 (`p3prims.py fetch`, `bd_prims.py fetch`, `p3slotroute.py . route`,
+`supplies`, `check`, `make_package.sh`), frame from `tatzelbrumm/gf180_cm_slot16` @ 0033b25 as `SLOT16_GDS`:
+
+| Check | Result |
+| --- | --- |
+| KLayout DRC / LVS / ports / negative LVS | 0 / match / ok / fails, as it must |
+| Pad rails, harness strips, strip probe | clean, clean, match |
+| Art window / papst check | art placed, no other shapes / text placed, plate with Via4, no foreign shapes |
+| Magic DRC / netgen | 0 / match |
+| Latch-up LU.3 / LU.4 / LU.7 | 0 over / 0 without tap / 0 below 3 % |
+| Rebuild vs committed `macros/slot_16/layout/slot_16.gds` | XOR 0, md5 ab2b286b0e5321d226328e9eb2acd8ab (byte-identical) |
+| Package | MAKE_PACKAGE ok, view LVS PASS both pads, design rules 0 items |
+
+`PROVENANCE.json` and `README.md` of `handoff/gf180_cm_slot16/` taken from the rerun (they record 15336b3 without
+uncommitted changes).
+
+**Handed over:** `tatzelbrumm/gf180_cm_slot16` main @ a3e981e0a7794307a14b239b655cecf02bee4001, `final/gds/slot_16.gds`
+(top cell `slot_16`, md5 ab2b286b...). Frozen in this repository as branch `handoff/slot16-2026-12-13` (this commit).
