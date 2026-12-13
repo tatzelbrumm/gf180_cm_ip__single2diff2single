@@ -1237,4 +1237,6 @@ def bd_rx_nmos_sw(**k):
                       meta=dict(pattern=["* MN1 MN2 MN2 MN1 *", "MSN (east)"]), **{**CKW, **k})
 
 
-PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos, "bd_rx_nmos_sw": bd_rx_nmos_sw})
+PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos})
+# bd_rx_nmos_sw retired at once (owner, 13 Dec: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE
+# IN THE GUARD RING"); the function stays for reference.

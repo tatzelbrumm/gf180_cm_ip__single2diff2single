@@ -5,6 +5,7 @@ Files of these cells stay here for reference. The generator no longer builds the
 
 | Cell | Retired | Replaced by | Why |
 | --- | --- | --- | --- |
+| `bd_rx_nmos_sw` | 2026-12-13 (owner: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING") | MSN_x as single transistors outside any matched array (l2-slot) | a switch does not belong inside a matched array's guard ring. Built and checked once at 9556729f (19.68 x 14.04 um) |
 | `oa_nsmall_slot` | 2026-12-09 (owner) | single transistors placed by l2-slot | l2-slot places MC10, MS2, SKS and MS3 as its own single transistors; no user left. Last checked state: d1847cd2, MC10 + MS2 on one `vbr` line, 24.24 x 6.64 um, all checks PASS |
 | `nsw_rb_slot` | 2026-12-09 (owner) | single transistors placed by l2-slot | l2-slot places TGN, TDN and SPD as its own single transistors; no user left. Last checked state: d1847cd2, 7.60 x 10.36 um, all checks PASS |
 | `nsink_s2d_el` | 2026-12-09 (owner) | `nsink_s2d_pad` | its 9 x 2 form served the 35 um side strip EL of the old wide input pad build, which is gone; the current input design (`s2d_slot`) uses only `nsink_s2d_pad` (l2-input-pad). Last checked state: d1847cd2, 22.96 x 82.20 um, all checks PASS |
