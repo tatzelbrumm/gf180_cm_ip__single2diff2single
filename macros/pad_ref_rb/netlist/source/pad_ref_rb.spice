@@ -8,7 +8,8 @@
 * floor redesign v8 (DEVICES v6, claude/g2-input-pad 3510adf9, owner 13 Dec "Update the replica"):
 *   unit tail pfet_06v0 20u/4u nf 2 (5 uA)      -> TR, BT, dummies MDT
 *   unit input pfet_06v0 20u/1u nf 2, own well  -> MR, BA, BB
-*   fold cascode CX nfet_06v0 30u/3u nf 2 (5 uA) -> F = 4 x CX = 120u/3u nf 8 at 1/3 of the current (was 40u/2u: CX 10u/2u)
+*   fold cascode CX nfet_06v0 30u/3u nf 2 (5 uA) -> F = 4 x CX = 30u/3u nf 2 m 4 at 1/3 of the current (was 40u/2u: CX 10u/2u;
+*                                                one 120u device has no model bin)
 *   sink finger nfet_06v0 6u/6u (5 uA)          -> SF;  tree NI 6u/6u, NBP / NBPC ratio 0.4 = 2.4u/6u
 *   tree BP 20u/4u nf 2 at 5 uA                 -> replica BP 8u/4u at 2 uA (same density, = the pad's PBNC)
 *   tree BNC 1u/6u at 2 uA (was 1u/15u)         -> BNC 1u/6u
@@ -16,7 +17,7 @@
 *   sinks; vbnc is set by BNC alone and BNK's gate draws no current. The sinks' doubled W does not enter the replica
 *   (vref copies the cascode CX, not the sinks).
 * Finger splits back-annotated from l1-nmos-arrays / l2-slot (NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; total W, L
-* unchanged). F's nf 8 is the copy of 4 x CX (15u fingers); the layout may back-annotate another split.
+* unchanged). F is 4 copies of CX (m 4, 15u fingers); the layout may back-annotate another split.
 * Bypass capacitors of vcm / vref: no longer in this cell (owner 13 Dec: "split off as separate macros"); slot_16
 * instantiates macros/bypass_cap on vcm_rb / vref_rb. The vcm buffer's compensation CB stays in vcm_rb.
 * Re-sync when the pads change (the replica is only as good as the copy).
@@ -93,7 +94,7 @@ XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
-XF vdd vbnc vref vss nfet_06v0 W=120u L=3u nf=8
+XF vdd vbnc vref vss nfet_06v0 W=30u L=3u nf=2 m=4
 XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2
 XSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends vref_s2d_rb

@@ -1,0 +1,184 @@
+typical  R typical   -40 C 3.0 V  vcm 1.0967  vref 0.3197  I(rb)  10.06 uA  iref 4.677 uA  vref 0.3197 outside 0.47..0.81
+typical  R typical   -40 C 3.3 V  vcm 1.1021  vref 0.3221  I(rb)  10.17 uA  iref 4.700 uA  vref 0.3221 outside 0.47..0.81
+typical  R typical   -40 C 5.0 V  vcm 1.1284  vref 0.3350  I(rb)  10.81 uA  iref 4.812 uA  vref 0.3350 outside 0.47..0.81
+typical  R typical   -40 C 5.5 V  vcm 1.1366  vref 0.3397  I(rb)  11.11 uA  iref 4.846 uA  vref 0.3397 outside 0.47..0.81
+typical  R typical    27 C 3.0 V  vcm 1.0986  vref 0.3940  I(rb)  10.96 uA  iref 5.095 uA  vref 0.3940 outside 0.47..0.81
+typical  R typical    27 C 3.3 V  vcm 1.1040  vref 0.3967  I(rb)  11.07 uA  iref 5.120 uA  vref 0.3967 outside 0.47..0.81
+typical  R typical    27 C 5.0 V  vcm 1.1307  vref 0.4112  I(rb)  11.71 uA  iref 5.243 uA  vref 0.4112 outside 0.47..0.81
+typical  R typical    27 C 5.5 V  vcm 1.1391  vref 0.4167  I(rb)  12.01 uA  iref 5.281 uA  vref 0.4167 outside 0.47..0.81
+typical  R typical   125 C 3.0 V  vcm 1.0970  vref 0.4950  I(rb)  11.83 uA  iref 5.490 uA  pass
+typical  R typical   125 C 3.3 V  vcm 1.1024  vref 0.4981  I(rb)  11.94 uA  iref 5.516 uA  pass
+typical  R typical   125 C 5.0 V  vcm 1.1292  vref 0.5149  I(rb)  12.57 uA  iref 5.651 uA  pass
+typical  R typical   125 C 5.5 V  vcm 1.1383  vref 0.5213  I(rb)  12.87 uA  iref 5.695 uA  pass
+typical  R ff        -40 C 3.0 V  vcm 1.0990  vref 0.3502  I(rb)  12.47 uA  iref 5.810 uA  vref 0.3502 outside 0.47..0.81
+typical  R ff        -40 C 3.3 V  vcm 1.1050  vref 0.3529  I(rb)  12.61 uA  iref 5.842 uA  vref 0.3529 outside 0.47..0.81
+typical  R ff        -40 C 5.0 V  vcm 1.1319  vref 0.3666  I(rb)  13.38 uA  iref 5.984 uA  vref 0.3666 outside 0.47..0.81
+typical  R ff        -40 C 5.5 V  vcm 1.1401  vref 0.3716  I(rb)  13.73 uA  iref 6.025 uA  vref 0.3716 outside 0.47..0.81
+typical  R ff         27 C 3.0 V  vcm 1.1020  vref 0.4337  I(rb)  13.64 uA  iref 6.354 uA  vref 0.4337 outside 0.47..0.81
+typical  R ff         27 C 3.3 V  vcm 1.1079  vref 0.4367  I(rb)  13.79 uA  iref 6.388 uA  vref 0.4367 outside 0.47..0.81
+typical  R ff         27 C 5.0 V  vcm 1.1354  vref 0.4523  I(rb)  14.56 uA  iref 6.547 uA  vref 0.4523 outside 0.47..0.81
+typical  R ff         27 C 5.5 V  vcm 1.1438  vref 0.4580  I(rb)  14.91 uA  iref 6.593 uA  vref 0.4580 outside 0.47..0.81
+typical  R ff        125 C 3.0 V  vcm 1.1022  vref 0.5473  I(rb)  14.77 uA  iref 6.868 uA  pass
+typical  R ff        125 C 3.3 V  vcm 1.1082  vref 0.5508  I(rb)  14.91 uA  iref 6.905 uA  pass
+typical  R ff        125 C 5.0 V  vcm 1.1363  vref 0.5692  I(rb)  15.69 uA  iref 7.081 uA  pass
+typical  R ff        125 C 5.5 V  vcm 1.1452  vref 0.5759  I(rb)  16.03 uA  iref 7.136 uA  pass
+typical  R ss        -40 C 3.0 V  vcm 1.0944  vref 0.2975  I(rb)   8.43 uA  iref 3.911 uA  vref 0.2975 outside 0.47..0.81
+typical  R ss        -40 C 3.3 V  vcm 1.0996  vref 0.2997  I(rb)   8.52 uA  iref 3.930 uA  vref 0.2997 outside 0.47..0.81
+typical  R ss        -40 C 5.0 V  vcm 1.1256  vref 0.3120  I(rb)   9.07 uA  iref 4.022 uA  vref 0.3120 outside 0.47..0.81
+typical  R ss        -40 C 5.5 V  vcm 1.1338  vref 0.3166  I(rb)   9.33 uA  iref 4.050 uA  vref 0.3166 outside 0.47..0.81
+typical  R ss         27 C 3.0 V  vcm 1.0956  vref 0.3653  I(rb)   9.16 uA  iref 4.249 uA  vref 0.3653 outside 0.47..0.81
+typical  R ss         27 C 3.3 V  vcm 1.1007  vref 0.3678  I(rb)   9.25 uA  iref 4.269 uA  vref 0.3678 outside 0.47..0.81
+typical  R ss         27 C 5.0 V  vcm 1.1268  vref 0.3815  I(rb)   9.80 uA  iref 4.370 uA  vref 0.3815 outside 0.47..0.81
+typical  R ss         27 C 5.5 V  vcm 1.1353  vref 0.3868  I(rb)  10.06 uA  iref 4.401 uA  vref 0.3868 outside 0.47..0.81
+typical  R ss        125 C 3.0 V  vcm 1.0925  vref 0.4575  I(rb)   9.86 uA  iref 4.567 uA  vref 0.4575 outside 0.47..0.81
+typical  R ss        125 C 3.3 V  vcm 1.0975  vref 0.4603  I(rb)   9.95 uA  iref 4.588 uA  vref 0.4603 outside 0.47..0.81
+typical  R ss        125 C 5.0 V  vcm 1.1235  vref 0.4759  I(rb)  10.48 uA  iref 4.697 uA  pass
+typical  R ss        125 C 5.5 V  vcm 1.1328  vref 0.4822  I(rb)  10.75 uA  iref 4.735 uA  pass
+ff       R typical   -40 C 3.0 V  vcm 1.1010  vref 0.3040  I(rb)  10.18 uA  iref 4.698 uA  vref 0.3040 outside 0.47..0.81
+ff       R typical   -40 C 3.3 V  vcm 1.1061  vref 0.3063  I(rb)  10.29 uA  iref 4.719 uA  vref 0.3063 outside 0.47..0.81
+ff       R typical   -40 C 5.0 V  vcm 1.1321  vref 0.3188  I(rb)  10.95 uA  iref 4.830 uA  vref 0.3188 outside 0.47..0.81
+ff       R typical   -40 C 5.5 V  vcm 1.1405  vref 0.3238  I(rb)  11.28 uA  iref 4.865 uA  vref 0.3238 outside 0.47..0.81
+ff       R typical    27 C 3.0 V  vcm 1.1031  vref 0.3735  I(rb)  11.09 uA  iref 5.118 uA  vref 0.3735 outside 0.47..0.81
+ff       R typical    27 C 3.3 V  vcm 1.1081  vref 0.3761  I(rb)  11.20 uA  iref 5.141 uA  vref 0.3761 outside 0.47..0.81
+ff       R typical    27 C 5.0 V  vcm 1.1343  vref 0.3901  I(rb)  11.85 uA  iref 5.263 uA  vref 0.3901 outside 0.47..0.81
+ff       R typical    27 C 5.5 V  vcm 1.1432  vref 0.3959  I(rb)  12.19 uA  iref 5.303 uA  vref 0.3959 outside 0.47..0.81
+ff       R typical   125 C 3.0 V  vcm 1.1015  vref 0.4676  I(rb)  11.96 uA  iref 5.516 uA  vref 0.4676 outside 0.47..0.81
+ff       R typical   125 C 3.3 V  vcm 1.1065  vref 0.4704  I(rb)  12.07 uA  iref 5.541 uA  pass
+ff       R typical   125 C 5.0 V  vcm 1.1328  vref 0.4865  I(rb)  12.71 uA  iref 5.673 uA  pass
+ff       R typical   125 C 5.5 V  vcm 1.1427  vref 0.4935  I(rb)  13.06 uA  iref 5.721 uA  pass
+ff       R ff        -40 C 3.0 V  vcm 1.1038  vref 0.3325  I(rb)  12.62 uA  iref 5.839 uA  vref 0.3325 outside 0.47..0.81
+ff       R ff        -40 C 3.3 V  vcm 1.1091  vref 0.3350  I(rb)  12.75 uA  iref 5.866 uA  vref 0.3350 outside 0.47..0.81
+ff       R ff        -40 C 5.0 V  vcm 1.1356  vref 0.3482  I(rb)  13.54 uA  iref 6.006 uA  vref 0.3482 outside 0.47..0.81
+ff       R ff        -40 C 5.5 V  vcm 1.1440  vref 0.3534  I(rb)  13.93 uA  iref 6.049 uA  vref 0.3534 outside 0.47..0.81
+ff       R ff         27 C 3.0 V  vcm 1.1069  vref 0.4105  I(rb)  13.80 uA  iref 6.386 uA  vref 0.4105 outside 0.47..0.81
+ff       R ff         27 C 3.3 V  vcm 1.1122  vref 0.4133  I(rb)  13.94 uA  iref 6.417 uA  vref 0.4133 outside 0.47..0.81
+ff       R ff         27 C 5.0 V  vcm 1.1391  vref 0.4283  I(rb)  14.73 uA  iref 6.572 uA  vref 0.4283 outside 0.47..0.81
+ff       R ff         27 C 5.5 V  vcm 1.1478  vref 0.4343  I(rb)  15.12 uA  iref 6.620 uA  vref 0.4343 outside 0.47..0.81
+ff       R ff        125 C 3.0 V  vcm 1.1072  vref 0.5161  I(rb)  14.93 uA  iref 6.905 uA  pass
+ff       R ff        125 C 3.3 V  vcm 1.1126  vref 0.5194  I(rb)  15.07 uA  iref 6.938 uA  pass
+ff       R ff        125 C 5.0 V  vcm 1.1399  vref 0.5368  I(rb)  15.86 uA  iref 7.109 uA  pass
+ff       R ff        125 C 5.5 V  vcm 1.1495  vref 0.5440  I(rb)  16.25 uA  iref 7.167 uA  pass
+ff       R ss        -40 C 3.0 V  vcm 1.0986  vref 0.2833  I(rb)   8.53 uA  iref 3.928 uA  vref 0.2833 outside 0.47..0.81
+ff       R ss        -40 C 3.3 V  vcm 1.1035  vref 0.2854  I(rb)   8.62 uA  iref 3.945 uA  vref 0.2854 outside 0.47..0.81
+ff       R ss        -40 C 5.0 V  vcm 1.1291  vref 0.2973  I(rb)   9.19 uA  iref 4.037 uA  vref 0.2973 outside 0.47..0.81
+ff       R ss        -40 C 5.5 V  vcm 1.1376  vref 0.3022  I(rb)   9.48 uA  iref 4.066 uA  vref 0.3022 outside 0.47..0.81
+ff       R ss         27 C 3.0 V  vcm 1.0997  vref 0.3468  I(rb)   9.26 uA  iref 4.267 uA  vref 0.3468 outside 0.47..0.81
+ff       R ss         27 C 3.3 V  vcm 1.1046  vref 0.3492  I(rb)   9.35 uA  iref 4.286 uA  vref 0.3492 outside 0.47..0.81
+ff       R ss         27 C 5.0 V  vcm 1.1304  vref 0.3624  I(rb)   9.92 uA  iref 4.386 uA  vref 0.3624 outside 0.47..0.81
+ff       R ss         27 C 5.5 V  vcm 1.1394  vref 0.3681  I(rb)  10.22 uA  iref 4.420 uA  vref 0.3681 outside 0.47..0.81
+ff       R ss        125 C 3.0 V  vcm 1.0966  vref 0.4327  I(rb)   9.97 uA  iref 4.588 uA  vref 0.4327 outside 0.47..0.81
+ff       R ss        125 C 3.3 V  vcm 1.1014  vref 0.4354  I(rb)  10.06 uA  iref 4.608 uA  vref 0.4354 outside 0.47..0.81
+ff       R ss        125 C 5.0 V  vcm 1.1271  vref 0.4505  I(rb)  10.61 uA  iref 4.715 uA  vref 0.4505 outside 0.47..0.81
+ff       R ss        125 C 5.5 V  vcm 1.1374  vref 0.4573  I(rb)  10.92 uA  iref 4.757 uA  vref 0.4573 outside 0.47..0.81
+ss       R typical   -40 C 3.0 V  vcm 1.0916  vref 0.3367  I(rb)   9.94 uA  iref 4.653 uA  vref 0.3367 outside 0.47..0.81
+ss       R typical   -40 C 3.3 V  vcm 1.0981  vref 0.3394  I(rb)  10.06 uA  iref 4.681 uA  vref 0.3394 outside 0.47..0.81
+ss       R typical   -40 C 5.0 V  vcm 1.1249  vref 0.3528  I(rb)  10.68 uA  iref 4.795 uA  vref 0.3528 outside 0.47..0.81
+ss       R typical   -40 C 5.5 V  vcm 1.1330  vref 0.3574  I(rb)  10.95 uA  iref 4.828 uA  vref 0.3574 outside 0.47..0.81
+ss       R typical    27 C 3.0 V  vcm 1.0937  vref 0.4163  I(rb)  10.84 uA  iref 5.069 uA  vref 0.4163 outside 0.47..0.81
+ss       R typical    27 C 3.3 V  vcm 1.0999  vref 0.4193  I(rb)  10.96 uA  iref 5.098 uA  vref 0.4193 outside 0.47..0.81
+ss       R typical    27 C 5.0 V  vcm 1.1271  vref 0.4344  I(rb)  11.58 uA  iref 5.224 uA  vref 0.4344 outside 0.47..0.81
+ss       R typical    27 C 5.5 V  vcm 1.1353  vref 0.4396  I(rb)  11.85 uA  iref 5.261 uA  vref 0.4396 outside 0.47..0.81
+ss       R typical   125 C 3.0 V  vcm 1.0923  vref 0.5251  I(rb)  11.70 uA  iref 5.462 uA  pass
+ss       R typical   125 C 3.3 V  vcm 1.0982  vref 0.5285  I(rb)  11.82 uA  iref 5.492 uA  pass
+ss       R typical   125 C 5.0 V  vcm 1.1259  vref 0.5462  I(rb)  12.44 uA  iref 5.631 uA  pass
+ss       R typical   125 C 5.5 V  vcm 1.1344  vref 0.5523  I(rb)  12.70 uA  iref 5.672 uA  pass
+ss       R ff        -40 C 3.0 V  vcm 1.0926  vref 0.3693  I(rb)  12.31 uA  iref 5.773 uA  vref 0.3693 outside 0.47..0.81
+ss       R ff        -40 C 3.3 V  vcm 1.1007  vref 0.3725  I(rb)  12.48 uA  iref 5.816 uA  vref 0.3725 outside 0.47..0.81
+ss       R ff        -40 C 5.0 V  vcm 1.1283  vref 0.3868  I(rb)  13.23 uA  iref 5.962 uA  vref 0.3868 outside 0.47..0.81
+ss       R ff        -40 C 5.5 V  vcm 1.1364  vref 0.3916  I(rb)  13.54 uA  iref 6.003 uA  vref 0.3916 outside 0.47..0.81
+ss       R ff         27 C 3.0 V  vcm 1.0960  vref 0.4587  I(rb)  13.48 uA  iref 6.316 uA  vref 0.4587 outside 0.47..0.81
+ss       R ff         27 C 3.3 V  vcm 1.1035  vref 0.4623  I(rb)  13.64 uA  iref 6.359 uA  vref 0.4623 outside 0.47..0.81
+ss       R ff         27 C 5.0 V  vcm 1.1318  vref 0.4787  I(rb)  14.40 uA  iref 6.522 uA  pass
+ss       R ff         27 C 5.5 V  vcm 1.1400  vref 0.4842  I(rb)  14.72 uA  iref 6.568 uA  pass
+ss       R ff        125 C 3.0 V  vcm 1.0965  vref 0.5813  I(rb)  14.60 uA  iref 6.827 uA  pass
+ss       R ff        125 C 3.3 V  vcm 1.1036  vref 0.5854  I(rb)  14.76 uA  iref 6.871 uA  pass
+ss       R ff        125 C 5.0 V  vcm 1.1331  vref 0.6050  I(rb)  15.53 uA  iref 7.056 uA  pass
+ss       R ff        125 C 5.5 V  vcm 1.1417  vref 0.6115  I(rb)  15.84 uA  iref 7.109 uA  pass
+ss       R ss        -40 C 3.0 V  vcm 1.0899  vref 0.3129  I(rb)   8.33 uA  iref 3.893 uA  vref 0.3129 outside 0.47..0.81
+ss       R ss        -40 C 3.3 V  vcm 1.0958  vref 0.3154  I(rb)   8.43 uA  iref 3.914 uA  vref 0.3154 outside 0.47..0.81
+ss       R ss        -40 C 5.0 V  vcm 1.1221  vref 0.3280  I(rb)   8.96 uA  iref 4.008 uA  vref 0.3280 outside 0.47..0.81
+ss       R ss        -40 C 5.5 V  vcm 1.1301  vref 0.3324  I(rb)   9.20 uA  iref 4.036 uA  vref 0.3324 outside 0.47..0.81
+ss       R ss         27 C 3.0 V  vcm 1.0912  vref 0.3854  I(rb)   9.06 uA  iref 4.229 uA  vref 0.3854 outside 0.47..0.81
+ss       R ss         27 C 3.3 V  vcm 1.0968  vref 0.3882  I(rb)   9.16 uA  iref 4.251 uA  vref 0.3882 outside 0.47..0.81
+ss       R ss         27 C 5.0 V  vcm 1.1233  vref 0.4024  I(rb)   9.69 uA  iref 4.354 uA  vref 0.4024 outside 0.47..0.81
+ss       R ss         27 C 5.5 V  vcm 1.1315  vref 0.4074  I(rb)   9.93 uA  iref 4.385 uA  vref 0.4074 outside 0.47..0.81
+ss       R ss        125 C 3.0 V  vcm 1.0882  vref 0.4845  I(rb)   9.76 uA  iref 4.546 uA  pass
+ss       R ss        125 C 3.3 V  vcm 1.0936  vref 0.4876  I(rb)   9.85 uA  iref 4.569 uA  pass
+ss       R ss        125 C 5.0 V  vcm 1.1202  vref 0.5040  I(rb)  10.37 uA  iref 4.680 uA  pass
+ss       R ss        125 C 5.5 V  vcm 1.1288  vref 0.5099  I(rb)  10.61 uA  iref 4.715 uA  pass
+sf       R typical   -40 C 3.0 V  vcm 1.0971  vref 0.3330  I(rb)  10.05 uA  iref 4.678 uA  vref 0.3330 outside 0.47..0.81
+sf       R typical   -40 C 3.3 V  vcm 1.1024  vref 0.3355  I(rb)  10.16 uA  iref 4.700 uA  vref 0.3355 outside 0.47..0.81
+sf       R typical   -40 C 5.0 V  vcm 1.1287  vref 0.3488  I(rb)  10.79 uA  iref 4.812 uA  vref 0.3488 outside 0.47..0.81
+sf       R typical   -40 C 5.5 V  vcm 1.1370  vref 0.3540  I(rb)  11.10 uA  iref 4.846 uA  vref 0.3540 outside 0.47..0.81
+sf       R typical    27 C 3.0 V  vcm 1.0991  vref 0.4112  I(rb)  10.96 uA  iref 5.095 uA  vref 0.4112 outside 0.47..0.81
+sf       R typical    27 C 3.3 V  vcm 1.1043  vref 0.4140  I(rb)  11.06 uA  iref 5.119 uA  vref 0.4140 outside 0.47..0.81
+sf       R typical    27 C 5.0 V  vcm 1.1309  vref 0.4291  I(rb)  11.70 uA  iref 5.243 uA  vref 0.4291 outside 0.47..0.81
+sf       R typical    27 C 5.5 V  vcm 1.1396  vref 0.4351  I(rb)  12.01 uA  iref 5.282 uA  vref 0.4351 outside 0.47..0.81
+sf       R typical   125 C 3.0 V  vcm 1.0974  vref 0.5180  I(rb)  11.82 uA  iref 5.490 uA  pass
+sf       R typical   125 C 3.3 V  vcm 1.1026  vref 0.5213  I(rb)  11.93 uA  iref 5.516 uA  pass
+sf       R typical   125 C 5.0 V  vcm 1.1295  vref 0.5388  I(rb)  12.55 uA  iref 5.650 uA  pass
+sf       R typical   125 C 5.5 V  vcm 1.1390  vref 0.5459  I(rb)  12.86 uA  iref 5.697 uA  pass
+sf       R ff        -40 C 3.0 V  vcm 1.0997  vref 0.3653  I(rb)  12.47 uA  iref 5.812 uA  vref 0.3653 outside 0.47..0.81
+sf       R ff        -40 C 3.3 V  vcm 1.1053  vref 0.3680  I(rb)  12.60 uA  iref 5.842 uA  vref 0.3680 outside 0.47..0.81
+sf       R ff        -40 C 5.0 V  vcm 1.1321  vref 0.3822  I(rb)  13.36 uA  iref 5.984 uA  vref 0.3822 outside 0.47..0.81
+sf       R ff        -40 C 5.5 V  vcm 1.1404  vref 0.3876  I(rb)  13.71 uA  iref 6.026 uA  vref 0.3876 outside 0.47..0.81
+sf       R ff         27 C 3.0 V  vcm 1.1026  vref 0.4532  I(rb)  13.64 uA  iref 6.355 uA  vref 0.4532 outside 0.47..0.81
+sf       R ff         27 C 3.3 V  vcm 1.1083  vref 0.4563  I(rb)  13.78 uA  iref 6.388 uA  vref 0.4563 outside 0.47..0.81
+sf       R ff         27 C 5.0 V  vcm 1.1356  vref 0.4726  I(rb)  14.54 uA  iref 6.546 uA  pass
+sf       R ff         27 C 5.5 V  vcm 1.1442  vref 0.4788  I(rb)  14.90 uA  iref 6.594 uA  pass
+sf       R ff        125 C 3.0 V  vcm 1.1027  vref 0.5735  I(rb)  14.76 uA  iref 6.869 uA  pass
+sf       R ff        125 C 3.3 V  vcm 1.1084  vref 0.5772  I(rb)  14.90 uA  iref 6.905 uA  pass
+sf       R ff        125 C 5.0 V  vcm 1.1364  vref 0.5964  I(rb)  15.66 uA  iref 7.080 uA  pass
+sf       R ff        125 C 5.5 V  vcm 1.1457  vref 0.6038  I(rb)  16.02 uA  iref 7.136 uA  pass
+sf       R ss        -40 C 3.0 V  vcm 1.0948  vref 0.3095  I(rb)   8.42 uA  iref 3.912 uA  vref 0.3095 outside 0.47..0.81
+sf       R ss        -40 C 3.3 V  vcm 1.0999  vref 0.3118  I(rb)   8.51 uA  iref 3.930 uA  vref 0.3118 outside 0.47..0.81
+sf       R ss        -40 C 5.0 V  vcm 1.1258  vref 0.3245  I(rb)   9.06 uA  iref 4.022 uA  vref 0.3245 outside 0.47..0.81
+sf       R ss        -40 C 5.5 V  vcm 1.1342  vref 0.3295  I(rb)   9.33 uA  iref 4.051 uA  vref 0.3295 outside 0.47..0.81
+sf       R ss         27 C 3.0 V  vcm 1.0959  vref 0.3808  I(rb)   9.15 uA  iref 4.249 uA  vref 0.3808 outside 0.47..0.81
+sf       R ss         27 C 3.3 V  vcm 1.1010  vref 0.3834  I(rb)   9.24 uA  iref 4.268 uA  vref 0.3834 outside 0.47..0.81
+sf       R ss         27 C 5.0 V  vcm 1.1271  vref 0.3977  I(rb)   9.78 uA  iref 4.370 uA  vref 0.3977 outside 0.47..0.81
+sf       R ss         27 C 5.5 V  vcm 1.1359  vref 0.4034  I(rb)  10.06 uA  iref 4.402 uA  vref 0.4034 outside 0.47..0.81
+sf       R ss        125 C 3.0 V  vcm 1.0928  vref 0.4782  I(rb)   9.85 uA  iref 4.567 uA  pass
+sf       R ss        125 C 3.3 V  vcm 1.0977  vref 0.4811  I(rb)   9.94 uA  iref 4.588 uA  pass
+sf       R ss        125 C 5.0 V  vcm 1.1238  vref 0.4975  I(rb)  10.47 uA  iref 4.697 uA  pass
+sf       R ss        125 C 5.5 V  vcm 1.1337  vref 0.5044  I(rb)  10.75 uA  iref 4.737 uA  pass
+fs       R typical   -40 C 3.0 V  vcm 1.0961  vref 0.3073  I(rb)  10.06 uA  iref 4.676 uA  vref 0.3073 outside 0.47..0.81
+fs       R typical   -40 C 3.3 V  vcm 1.1019  vref 0.3096  I(rb)  10.18 uA  iref 4.701 uA  vref 0.3096 outside 0.47..0.81
+fs       R typical   -40 C 5.0 V  vcm 1.1283  vref 0.3221  I(rb)  10.83 uA  iref 4.813 uA  vref 0.3221 outside 0.47..0.81
+fs       R typical   -40 C 5.5 V  vcm 1.1363  vref 0.3265  I(rb)  11.12 uA  iref 4.846 uA  vref 0.3265 outside 0.47..0.81
+fs       R typical    27 C 3.0 V  vcm 1.0982  vref 0.3779  I(rb)  10.97 uA  iref 5.094 uA  vref 0.3779 outside 0.47..0.81
+fs       R typical    27 C 3.3 V  vcm 1.1038  vref 0.3805  I(rb)  11.09 uA  iref 5.120 uA  vref 0.3805 outside 0.47..0.81
+fs       R typical    27 C 5.0 V  vcm 1.1305  vref 0.3945  I(rb)  11.73 uA  iref 5.244 uA  vref 0.3945 outside 0.47..0.81
+fs       R typical    27 C 5.5 V  vcm 1.1387  vref 0.3995  I(rb)  12.02 uA  iref 5.281 uA  vref 0.3995 outside 0.47..0.81
+fs       R typical   125 C 3.0 V  vcm 1.0968  vref 0.4735  I(rb)  11.84 uA  iref 5.490 uA  pass
+fs       R typical   125 C 3.3 V  vcm 1.1023  vref 0.4765  I(rb)  11.95 uA  iref 5.518 uA  pass
+fs       R typical   125 C 5.0 V  vcm 1.1292  vref 0.4926  I(rb)  12.59 uA  iref 5.653 uA  pass
+fs       R typical   125 C 5.5 V  vcm 1.1379  vref 0.4985  I(rb)  12.88 uA  iref 5.695 uA  pass
+fs       R ff        -40 C 3.0 V  vcm 1.0981  vref 0.3361  I(rb)  12.47 uA  iref 5.807 uA  vref 0.3361 outside 0.47..0.81
+fs       R ff        -40 C 3.3 V  vcm 1.1047  vref 0.3388  I(rb)  12.62 uA  iref 5.842 uA  vref 0.3388 outside 0.47..0.81
+fs       R ff        -40 C 5.0 V  vcm 1.1317  vref 0.3520  I(rb)  13.40 uA  iref 5.985 uA  vref 0.3520 outside 0.47..0.81
+fs       R ff        -40 C 5.5 V  vcm 1.1398  vref 0.3566  I(rb)  13.74 uA  iref 6.026 uA  vref 0.3566 outside 0.47..0.81
+fs       R ff         27 C 3.0 V  vcm 1.1013  vref 0.4154  I(rb)  13.65 uA  iref 6.352 uA  vref 0.4154 outside 0.47..0.81
+fs       R ff         27 C 3.3 V  vcm 1.1077  vref 0.4184  I(rb)  13.80 uA  iref 6.389 uA  vref 0.4184 outside 0.47..0.81
+fs       R ff         27 C 5.0 V  vcm 1.1353  vref 0.4334  I(rb)  14.58 uA  iref 6.548 uA  vref 0.4334 outside 0.47..0.81
+fs       R ff         27 C 5.5 V  vcm 1.1435  vref 0.4386  I(rb)  14.93 uA  iref 6.594 uA  vref 0.4386 outside 0.47..0.81
+fs       R ff        125 C 3.0 V  vcm 1.1018  vref 0.5228  I(rb)  14.78 uA  iref 6.868 uA  pass
+fs       R ff        125 C 3.3 V  vcm 1.1080  vref 0.5263  I(rb)  14.93 uA  iref 6.907 uA  pass
+fs       R ff        125 C 5.0 V  vcm 1.1365  vref 0.5439  I(rb)  15.71 uA  iref 7.084 uA  pass
+fs       R ff        125 C 5.5 V  vcm 1.1451  vref 0.5500  I(rb)  16.05 uA  iref 7.137 uA  pass
+fs       R ss        -40 C 3.0 V  vcm 1.0940  vref 0.2862  I(rb)   8.43 uA  iref 3.911 uA  vref 0.2862 outside 0.47..0.81
+fs       R ss        -40 C 3.3 V  vcm 1.0994  vref 0.2884  I(rb)   8.53 uA  iref 3.930 uA  vref 0.2884 outside 0.47..0.81
+fs       R ss        -40 C 5.0 V  vcm 1.1254  vref 0.3003  I(rb)   9.09 uA  iref 4.023 uA  vref 0.3003 outside 0.47..0.81
+fs       R ss        -40 C 5.5 V  vcm 1.1335  vref 0.3046  I(rb)   9.34 uA  iref 4.050 uA  vref 0.3046 outside 0.47..0.81
+fs       R ss         27 C 3.0 V  vcm 1.0953  vref 0.3507  I(rb)   9.17 uA  iref 4.249 uA  vref 0.3507 outside 0.47..0.81
+fs       R ss         27 C 3.3 V  vcm 1.1005  vref 0.3532  I(rb)   9.26 uA  iref 4.269 uA  vref 0.3532 outside 0.47..0.81
+fs       R ss         27 C 5.0 V  vcm 1.1266  vref 0.3663  I(rb)   9.81 uA  iref 4.370 uA  vref 0.3663 outside 0.47..0.81
+fs       R ss         27 C 5.5 V  vcm 1.1348  vref 0.3712  I(rb)  10.07 uA  iref 4.401 uA  vref 0.3712 outside 0.47..0.81
+fs       R ss        125 C 3.0 V  vcm 1.0923  vref 0.4381  I(rb)   9.87 uA  iref 4.568 uA  vref 0.4381 outside 0.47..0.81
+fs       R ss        125 C 3.3 V  vcm 1.0974  vref 0.4409  I(rb)   9.96 uA  iref 4.589 uA  vref 0.4409 outside 0.47..0.81
+fs       R ss        125 C 5.0 V  vcm 1.1234  vref 0.4558  I(rb)  10.50 uA  iref 4.698 uA  vref 0.4558 outside 0.47..0.81
+fs       R ss        125 C 5.5 V  vcm 1.1322  vref 0.4615  I(rb)  10.76 uA  iref 4.734 uA  vref 0.4615 outside 0.47..0.81
+vcm: min 1.0882 (ss/ss 125 C 3.0 V)  max 1.1495 (ff/ff 125 C 5.5 V)
+vref: min 0.2833 (ff/ss -40 C 3.0 V)  max 0.6115 (ss/ff 125 C 5.5 V)
+ib: min 8.3278 (ss/ss -40 C 3.0 V)  max 16.2542 (ff/ff 125 C 5.5 V)
+180 runs, 53 pass, 127 fail
