@@ -12,7 +12,9 @@
 *                                                one 120u device has no model bin)
 *   sink finger nfet_06v0 6u/6u (5 uA)          -> SF;  tree NI 6u/6u, NBP / NBPC ratio 0.4 = 2.4u/6u
 *   tree BP 20u/4u nf 2 at 5 uA                 -> replica BP 8u/4u at 2 uA (same density, = the pad's PBNC)
-*   tree BNC 1u/6u at 2 uA (was 1u/15u)         -> BNC 1u/6u
+*   tree BNC 1u/6u at 2 uA (was 1u/15u)         -> replica BNC stays 1u/15u: DELIBERATELY NOT A COPY (owner 13 Dec,
+*     option (b)). With the copy (1u/6u) vref fell to 0.28 .. 0.61 V, below the 0.47 .. 0.81 V band the pad was verified in;
+*     the longer BNC keeps the replica's vbnc about 0.24 V above the pad's.
 *   The pad's new BNK (cascode of BN, gate on vbnc, net bnx) has no counterpart: the replica has no BN and no fold
 *   sinks; vbnc is set by BNC alone and BNK's gate draws no current. The sinks' doubled W does not enter the replica
 *   (vref copies the cascode CX, not the sinks).
@@ -36,7 +38,7 @@ XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=5
 XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=2
 XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
-XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=6u nf=1
+XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
 XMDPBN vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=2
 XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=2

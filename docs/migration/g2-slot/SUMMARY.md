@@ -561,3 +561,13 @@ floor redesign v8; not yet on migration).
   higher than the copy. No design change was made beyond the copy.
 - At slot level (slot_modes default, typical, 5.0 V; behavioural input pad) vref is 0.399 V and the round trip still
   closes.
+
+**Owner decision (13 Dec, via the coordinator), option (b):** the replica keeps BNC 1u/15u. This deliberately differs
+from the pad's 1u/6u; the replica header and `macros/pad_ref_rb/README.md` say so. XF stays 30u/3u nf 2 m 4. No other
+change. Rerun of check_sheets (0 mismatches) and rb_v6 (`macros/pad_ref_rb/verification/v6/README.md`):
+
+| Check | OA | Bandgap |
+| --- | --- | --- |
+| vref vs 0.47 .. 0.81 V | 0.492 .. 0.841 V: 144 / 180 pass; 36 above 0.81 V at 125 C | 0.443 .. 0.994 V: 141 / 180 pass; 31 above 0.81 V at 125 C, 8 below 0.47 V at -40 C |
+| vcm, replica current | pass (<= 13.7 uA) | pass (<= 16.2 uA) |
+| start-up | <= 1.28 us | not run |
