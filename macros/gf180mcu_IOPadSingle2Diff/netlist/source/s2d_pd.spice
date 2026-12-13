@@ -24,7 +24,11 @@ XTNP voutn en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
 
 * --- bias tree (IHP bias_tree_noab_pd), iref sourced into the pad (5 uA) -> NMOS diode NI
 *     NI mirrors into the PMOS diodes BP (vbp, 5 uA) and BPC (vbpc, 2 uA); BP mirrors into the NMOS diodes
-*     BN (vbn, 5 uA) and BNC (vbnc, 2 uA). BP = unit tail, BN = 1/6 of a fold sink.
+*     BN (vbn, 5 uA) and BNC (vbnc, 2 uA). BP = unit tail, BN = 1/5 of a fold sink SX.
+*     BN is a cascoded diode: BNK (gate vbnc, = one fold cascode CX) puts BN's drain at the fold sinks' drain voltage,
+*     so the sink current does not depend on vbnc (floor redesign 12 Dec: vbnc lowered by BNC L 15 -> 6 um).
+*     BN W 12.15 um (fingers 6.075 um, 1.25 % wider than a sink finger): trims the systematic output CM error to the
+*     middle (-3.5 .. +10.7 mV over the corners at vcm 1.12 V instead of -14.2 .. -0.6 mV; about 8 mV per 1 % sink current).
 .subckt s2d_bias_tree vdd vss iref vbp vbn vbpc vbnc en_3v3 en_3v3_b
 XTGN iref en_3v3 ni vss nfet_06v0 W=2u L=1u nf=1
 XTDN ni en_3v3_b vss vss nfet_06v0 W=1u L=1u nf=1
@@ -38,8 +42,9 @@ Xd vdd vss vbp vbn vbpc vbnc s2d_bias_diodes
 
 .subckt s2d_bias_diodes vdd vss vbp vbn vbpc vbnc
 XBP vbp vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
-XBN vbn vbn vss vss nfet_06v0 W=6u L=6u nf=1
-XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
+XBN bnx vbn vss vss nfet_06v0 W=12.15u L=6u nf=2
+XBNK vbn vbnc bnx vss nfet_06v0 W=30u L=3u nf=2
+XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=6u nf=1
 XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
 .ends s2d_bias_diodes
 

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Degeneration resistor array of the unit cell (IHP unit_r2): U units of R_unit each, every unit a chain of S stripes.
 
-Pattern (U = 6, S = 4, d = dummy):   d d | A B C D E F | F E D C B A | d d
+Pattern (U = 6, S = 4, d = dummy, one per end since 9 Dec):   d | A B C D E F | F E D C B A | d
 Each letter is a pair of adjacent stripes of one unit (segments 2k and 2k+1, joined by a Metal1 bar at the bottom);
 pair blocks alternate ascending and descending, so every unit has its centroid at the centre of the row (common
 centroid in x) and the same number of stripes with current up and down. Within a descending block the pair is
@@ -27,7 +27,7 @@ from . import rstripes
 from . import layers as Ly
 
 
-def pattern(U, S, n_dummy=2, sub="vss", ab=False):
+def pattern(U, S, n_dummy=1, sub="vss", ab=False):
     if S % 2:
         raise ValueError("S must be even")
     P = S // 2
@@ -62,7 +62,7 @@ def pattern(U, S, n_dummy=2, sub="vss", ab=False):
     return stripes, owner, pins, crossings
 
 
-def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None,
+def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=1, hv=True, out="macros/passives", name=None, L=None,
              ab=False, strip=False):
     """L (um) given: use it (the device tables of the pad sessions say 36.3); else from r_unit by the model."""
     L = L if L else rstripes.l_for_r(r_unit / segs, W)
@@ -114,11 +114,11 @@ if __name__ == "__main__":
     ap.add_argument("--r-unit", type=float, default=150e3)
     ap.add_argument("--w", type=float, default=1.0)
     ap.add_argument("--l", type=float, default=None, help="stripe body length (um); default: from --r-unit")
-    ap.add_argument("--dummies", type=int, default=2)
+    ap.add_argument("--dummies", type=int, default=1, help="dummy stripes per end (owner, 9 Dec: one is enough)")
     ap.add_argument("--lv", action="store_true", help="3.3 V variant ppolyf_u_1k (no Dualgate)")
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", default=None)
-    ap.add_argument("--ab", action="store_true", help="a pins on the top edge, b pins on the bottom edge")
+    ap.add_argument("--ab", action="store_true", help="b pins dropped to the bottom edge (superseded 9 Dec: owner wants a and b on the top edge)")
     ap.add_argument("--strip", action="store_true", help="bottom tap strip only, no ring")
     a = ap.parse_args()
     m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab, a.strip)

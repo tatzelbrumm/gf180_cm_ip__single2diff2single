@@ -1,5 +1,5 @@
 * reference netlist of nab_d2s_pad for KLayout LVS (gf180prim)
-.SUBCKT nab_d2s_pad l2 a vcn2 vss ndl nda vabn l1 b dabn
+.SUBCKT nab_d2s_pad l2 a vcn2 vss nda ndl vabn l1 b dabn
 M0 a vcn2 nda vss nfet_06v0 W=6u L=1u
 M1 b vabn nda vss nfet_06v0 W=4u L=1u
 M2 dabn vabn vabn vss nfet_06v0 W=3.25u L=1u

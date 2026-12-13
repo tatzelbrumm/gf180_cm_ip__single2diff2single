@@ -259,3 +259,22 @@ identical at -3 .. +6 V, moscap typical / ss / ff; a driven ramp within 0.083 %)
 Not in the subset: `mm_params`, `fault_params`, `track_*` (schematic results on the acceptance deck). Every case,
 schematic vs rcx: `verification/cace/results/SUBSET_RESULTS.md` (492 measure values, 1 outside the limits).
 Rerun: `bash scripts/l2_output_pad/run_v_subset.sh` then `python3 scripts/l2_output_pad/v_subset_summary.py`.
+
+## Task R: re-joined output pad (8 Dec)
+
+Brief `docs/launch/L2_REJOIN_STRETTO_TASK.md`. The owner chose (8 Dec 17:20) the unchanged pad cell plus a 75 um-wide strip
+cell in the slot.
+
+- **Step 2, floorplan:** `FLOORPLAN_REJOIN.md`.
+  - Script `scripts/l2_output_pad/plan_rejoin.py`: a template search with free orientations, size cases in
+    `rejoin_sizes/`.
+  - Final c9e07ee0: 226 um planned from this round's l1 cells.
+- **Step 3, strip layout:** `STRIP.md`.
+  - `d2s_slot`, **240.0 x 75 um**, at slot (0, 87.355); the router needed channels at the west end.
+  - DRC: die coverage only (Magic: the known CO class).
+  - LVS: match (structural, design netlist, pad + strip against d2s_sys).
+  - LU ok; the negative test mismatches.
+  - Builder `scripts/l2_output_pad/build_strip.py`, checks `scripts/l2_output_pad/check_strip.sh`.
+- **Interface:** as l2-slot decided. East-edge pins and Metal2 + Metal3 landings; the 7 pad nets at the unchanged west
+  pins.
+- **Back-annotation:** fold-cascode dummies (`ncasc_d2s_pad` replaces `d2s_ncasc2`).

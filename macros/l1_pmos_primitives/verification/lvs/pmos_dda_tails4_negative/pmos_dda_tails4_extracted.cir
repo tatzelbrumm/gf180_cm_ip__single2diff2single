@@ -1,0 +1,18 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 16:28
+
+.SUBCKT pmos_dda_tails4 u0_sa u0_sb u1_sa u1_sb u2_sa u2_sb u3_sa u3_sb vbp vdd
+M$1 vdd u0_sa vdd vdd pfet_06v0 L=4U W=16U AS=4.88P AD=4.88P PS=29.76U PD=29.76U
+M$5 u1_sa u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$9 u0_sb u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$13 u3_sa u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U
++ PD=27.44U
+M$17 u2_sb u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U
++ PD=27.44U
+M$29 vbp u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$33 u2_sa u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U
++ PD=27.44U
+M$37 u3_sb u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U
++ PD=27.44U
+M$45 u1_sb u0_sa vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U
++ PD=27.44U
+.ENDS pmos_dda_tails4

@@ -46,16 +46,17 @@ sel() { [ ${#CELLS[@]} -eq 0 ] && return 0; for c in "${CELLS[@]}"; do [ "$c" = 
 
 # degeneration resistors of the unit cell: 6 units (input pad), 4 units (output pad); 150 kOhm in 4 stripes each,
 # stripe 1 x 36.3 um as in docs/migration/g2-input-pad/DEVICES.md v2 and g2-output-pad/DEVICES.md
-sel deg_r6 && gen deg_r6 deg_r --units 6 --l 36.3
-sel deg_r4 && gen deg_r4 deg_r --units 4 --l 36.3
-# the same with a_u on the top edge and b_u on the bottom edge (b drops in the gap between the unit's last two
-# stripes), compact ring; for the channel of l1-pmos-arrays' pmos_unit_array6 / 4 (45.46 / 31.58 um wide, 45.3 high)
-sel deg_r6_ab && gen deg_r6_ab deg_r --units 6 --l 36.3 --ab
-sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab --strip && neg deg_r4_ab
+sel deg_r6 && gen deg_r6 deg_r --units 6 --l 36.3 && neg deg_r6
+sel deg_r4 && gen deg_r4 deg_r --units 4 --l 36.3 && neg deg_r4
+# the same with the bottom tap strip instead of the ring (P1), for the channel of l1-pmos-arrays' pmos_unit_array6 / 4.
+# The names are historical: until 9 Dec the b pins dropped to the bottom edge (--ab); the owner (9 Dec) wants a and b
+# on the top edge and the routing left to l2. One dummy per end (owner, 9 Dec), via pairs at every pin and track.
+sel deg_r6_ab && gen deg_r6_ab deg_r --units 6 --l 36.3 --strip && neg deg_r6_ab
+sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --strip && neg deg_r4_ab
 # one-sided blocks of 3 and 2 units for l1-pmos-arrays' pmos_unit_stack6 / 4 (a block above and one below the stack,
 # pins facing it; the block above is this cell mirrored in y)
-sel deg_r3 && gen deg_r3 deg_r --units 3 --l 36.3
-sel deg_r2 && gen deg_r2 deg_r --units 2 --l 36.3
+sel deg_r3 && gen deg_r3 deg_r --units 3 --l 36.3 && neg deg_r3
+sel deg_r2 && gen deg_r2 deg_r --units 2 --l 36.3 && neg deg_r2
 # MOS capacitors. Input pad load CLP / CLN: cap_nmos_06v0 10 x 10 (g2-input-pad DEVICES.md v4; was 15 x 15)
 sel capl_pair && gen capl_pair moscap --kind n --w 10 --l 10 --caps voutp:vss,voutn:vss --strip && neg capl_pair
 # Output pad Miller CMA (gate a, well pa) / CMB (gate pb, well b): cap_nmos_06v0_b 20 x 20 (g2-output-pad DEVICES.md)
@@ -78,5 +79,5 @@ sel pnp8 && gen pnp8 pnp_array --no-ring && neg pnp8
 # ratio error over R1A / R1B / R0 / RVCM (all within 0.8 %; RC -3.4 %, compensation only). Odd chains end on the bottom
 # edge: eb (R1B, R0), vpg; RVCM's vss end vssv. bg_res under the art, rvcm outside the box (DEVICES.md v3).
 sel bg_res && gen bg_res bg_res --unit-l 7.90 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:3,RC:vpc:vpg:9 --strip && neg bg_res
-sel rvcm && gen rvcm bg_res --unit-l 7.90 --res RVCM:ivcm:vssv:27
+sel rvcm && gen rvcm bg_res --unit-l 7.90 --res RVCM:ivcm:vssv:27 && neg rvcm
 exit 0

@@ -1,0 +1,5 @@
+{
+  "_case": "base: today's cells (delivered d2s_slot, 914eea3) + P8, required (coordinator 8 Dec)",
+  "_sources": {"d2s_units4": "l1-pmos-arrays TASK_R_STEP1.md @ 1c453f38, P8 [V]: tail_ring_rows=2, +1.00 x +2.00 um"},
+  "d2s_units4": [36.72, 126.08]
+}

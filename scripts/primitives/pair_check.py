@@ -5,7 +5,9 @@ buses and ring continuing across the common edge). Places <east> on <west>'s eas
 runs KLayout DRC and LVS against the two reference netlists merged (shared nets by name); the latch-up check per well
 is left to scripts/l2_slot/lu_check.py --per-well on the written GDS.
 
-usage: python3 -I scripts/primitives/pair_check.py <west cell> <east cell> <outdir>
+usage: python3 -I scripts/primitives/pair_check.py <west cell> <east cell> <outdir> [--ns] [--lib DIR]
+  --ns   stack instead: the second cell on the first one's north edge (P9, shared ring sides N / S)
+  --lib  library folder with layout/<cell>.gds and netlist/schematic/<cell>.cdl (default macros/l1_pmos_primitives)
 """
 import os
 import re
@@ -19,7 +21,7 @@ import l1_checks  # noqa: E402
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../macros/l1_pmos_primitives")
 
 
-def main(west, east, out):
+def main(west, east, out, ns=False, lib=LIB):
     os.makedirs(out, exist_ok=True)
     name = f"{west}__{east}"
     ly = kdb.Layout()
@@ -28,13 +30,13 @@ def main(west, east, out):
     xw = 0.0
     for c in (west, east):
         src = kdb.Layout()
-        src.read(os.path.join(LIB, "layout", c + ".gds"))
+        src.read(os.path.join(lib, "layout", c + ".gds"))
         st = src.top_cell()
-        w = st.dbbox_per_layer(src.layer(0, 0)).width()           # the outline (PR_bndry)
+        ob = st.dbbox_per_layer(src.layer(0, 0))                  # the outline (PR_bndry)
         tc = ly.create_cell(c)
         tc.copy_tree(st)
-        top.insert(kdb.DCellInstArray(tc.cell_index(), kdb.DTrans(xw, 0.0)))
-        xw += w
+        top.insert(kdb.DCellInstArray(tc.cell_index(), kdb.DTrans(0.0, xw) if ns else kdb.DTrans(xw, 0.0)))
+        xw += ob.height() if ns else ob.width()
     top.flatten(True)
     # one PR_bndry box over the pair (the two outlines abut)
     pr = ly.layer(0, 0)
@@ -46,7 +48,7 @@ def main(west, east, out):
     # merged reference: devices of both, ports = union
     devs, ports = [], []
     for c in (west, east):
-        txt = open(os.path.join(LIB, "netlist", "schematic", c + ".cdl")).read()
+        txt = open(os.path.join(lib, "netlist", "schematic", c + ".cdl")).read()
         m = re.search(r"^\.subckt\s+\S+\s+(.*)$", txt, re.M | re.I)
         for p_ in m.group(1).split():
             if p_ not in ports:
@@ -63,4 +65,6 @@ def main(west, east, out):
 
 
 if __name__ == "__main__":
-    sys.exit(0 if main(*sys.argv[1:4]) else 1)
+    a = sys.argv[1:]
+    lib = a[a.index("--lib") + 1] if "--lib" in a else LIB
+    sys.exit(0 if main(a[0], a[1], a[2], "--ns" in a, lib) else 1)

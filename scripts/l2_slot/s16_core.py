@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """s16_core: the slot circuits under the `papst_text` art (session l2-slot).
 
+RETIRED as a cell (task R, 8 Dec 2026; macros/s16_core/RETIRED.md): phase 3's per-sheet blocks replaced it. This
+module stays in use as the router library (glue mode: build, place, KEEPOUT, FIXED_M3) of p3block / p3slotroute.
+
 Contents (coordinator's split, docs/migration/coordinator/STATUS.md 2026-12-01 18:08): the Oguey-Aebischer core
 (`oa_core_pd`) with the OA legs of the distribution (`bias_dist_pd`: PO / POC, the output switches PS0..2, the select
 switches TSN / TSP / SPU, SPG), the replica bias cores (`pad_ref_rb`: `bias_tree_rb`, `vcm_rb` without RVCM,
@@ -103,6 +106,10 @@ FIXED_M3 = []     # glue mode: (x1, y1, x2, y2) in the box frame, foreign Metal3
 WIDTH_FIX = False    # per-net Euclidean width patch (PDK deck M1.1 / M2.1 / M3.1); phase 3 blocks set it
 MIN_W = {0: 0.23, 1: 0.28, 2: 0.28}
 M2_PIN_JOG = False   # glue mode: also offer a Metal2 pin an access on Metal2 (no Via2 / Metal3); phase 3 blocks set it
+PORT_LAYER = 2       # router layer (0..2) on which the ports end at the block edge; 2 (Metal3) for every block until the
+#                      oa_core_pd stretto (owner 12 Dec: "try not to get above metal2"), which sets 1
+ACCESS_M3 = True     # glue mode: offer Metal1 / Metal2 pins a Via2 + Metal3 jog access too; the oa_core_pd stretto turns it
+#                      off (Metal1 / Metal2 accesses only)
 
 
 def span(lo, hi, org, n):
@@ -371,9 +378,11 @@ def build(out_gds, report, first=()):
             out.append(dict(x=x, y=y, node=(2, i, j), m3=m3, m2=db.Region(sq(x, y)), vias=[("V1", x, y), ("V2", x, y)]))
         return out
 
-    def glue_accesses(net, lay, poly):
+    def glue_accesses(net, lay, poly, m3=None):
         """Pin access in glue mode, any pin layer: Via1 + Metal2 pad + Via2 (Metal1 pin), Via2 (Metal2 pin) or
-        nothing (Metal3 pin), then a Metal3 jog to the nearest grid node; each checked against the cells' metal."""
+        nothing (Metal3 pin), then a Metal3 jog to the nearest grid node; each checked against the cells' metal.
+        m3: offer the Metal3 jogs of Metal1 / Metal2 pins (default ACCESS_M3)."""
+        m3 = ACCESS_M3 if m3 is None else m3
         out = []
         reg = db.Region(poly)
         k = nid[net]
@@ -424,7 +433,7 @@ def build(out_gds, report, first=()):
                 no("fit")
                 continue
             i0, j0 = g.ci(x), g.cj(y)
-            for di, dj in JOGS:
+            for di, dj in (JOGS if (m3 or lay == (42, 0)) else ()):
                 i, j = i0 + di, j0 + dj
                 if not (0 <= i < nx and 0 <= j < ny) or g.node[2, i, j] not in (0, k):
                     no("node")
@@ -543,6 +552,9 @@ def build(out_gds, report, first=()):
     if GLUE:       # most constrained pin first: fewest candidate accesses
         for net, inst, d in reqs:
             pre[(net, inst)] = [a for lay, poly in d for a in glue_accesses(net, lay, poly)]
+            if not pre[(net, inst)] and not ACCESS_M3:     # no Metal1 / Metal2 access: allow the Metal3 jog here
+                pre[(net, inst)] = [a for lay, poly in d for a in glue_accesses(net, lay, poly, m3=True)]
+                rep.setdefault("m3_access", []).append(f"{inst}.{net}")
         reqs.sort(key=lambda r: (r[0] not in first, len(pre[(r[0], r[1])])))   # failed nets of a previous attempt first
     for net in names:
         if not (net == GROUND and SHIELD):
@@ -637,10 +649,10 @@ def build(out_gds, report, first=()):
             edge, xa, xb = port_spec(net)
             if edge in ("bottom", "top"):
                 jp = 0 if edge == "bottom" else ny - 1
-                tgt = {(2, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[2, i, jp] in (0, k)}
+                tgt = {(PORT_LAYER, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[PORT_LAYER, i, jp] in (0, k)}
             else:
                 ip = 0 if edge == "left" else nx - 1
-                tgt = {(2, ip, j) for j in range(ny) if xa <= g.y(j) <= xb and g.node[2, ip, j] in (0, k)}
+                tgt = {(PORT_LAYER, ip, j) for j in range(ny) if xa <= g.y(j) <= xb and g.node[PORT_LAYER, ip, j] in (0, k)}
             p = g.route(k, tree, tgt, cost=GLUE_COST if GLUE else None)
             if p is None:
                 rep["failed"].append(f"{net}: no path to its port window {PORTS[net]}")
@@ -662,8 +674,8 @@ def build(out_gds, report, first=()):
                     stub = db.Region(db.Box(0, um(y - hp), um(g.x(0) + hp), um(y + hp)))
                 else:
                     stub = db.Region(db.Box(um(g.x(nx - 1) - hp), um(y - hp), um(BOX_W), um(y + hp)))
-                g.commit(2, k, stub)
-                metal[2] += stub
+                g.commit(PORT_LAYER, k, stub)
+                metal[PORT_LAYER] += stub
                 port_at[net] = round(x, 3) if edge in ("bottom", "top") else (edge, round(y, 3))
         rep["nets"][net] = dict(terminals=len(tl), ok=okn)
 
@@ -721,10 +733,10 @@ def build(out_gds, report, first=()):
     for net, x in port_at.items():
         if isinstance(x, tuple):
             e, y = x
-            top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(0.2 if e == "left" else BOX_W - 0.2), um(y))))
+            top.shapes(lab["M%d" % (PORT_LAYER + 1)]).insert(db.Text(net, db.Trans(um(0.2 if e == "left" else BOX_W - 0.2), um(y))))
             continue
         e = port_spec(net)[0]
-        top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(x), um(0.2 if e == "bottom" else BOX_H - 0.2))))
+        top.shapes(lab["M%d" % (PORT_LAYER + 1)]).insert(db.Text(net, db.Trans(um(x), um(0.2 if e == "bottom" else BOX_H - 0.2))))
     top.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, um(BOX_W), um(BOX_H)))
     os.makedirs(os.path.dirname(out_gds), exist_ok=True)
     ly.write(out_gds)
