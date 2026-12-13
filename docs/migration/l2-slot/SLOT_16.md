@@ -37,6 +37,12 @@ nothing under it". Sketch with the analog-line plan: `render/slot_plan_v2.png` (
 | latch-up (`verification/layout/lu/slot_16_lu.md`) | LU.3 12.78 um, LU.4 14.02 um, LU.7 7.7 / 7.6 % |
 | art window / papst / pad rails / harness strips / strip probe | clean / clean / clean / clean / match |
 | rcx / pex (`scripts/l2_slot/rcx_slot16.py --source`) | 3205 devices, 12362 R, 17998 C / 11854 C (`netlist/rcx/`, `netlist/pex/`) |
+| determinism | route + supplies rerun in a clean worktree at 531e8834: byte-identical (md5 984e4e9a), XOR 0 |
+| package (`scripts/harness/make_package.sh`, f49be722) | MAKE_PACKAGE ok; view LVS PASS on both pads; interface DRC 0 design-rule items (46 fill / density items) |
+
+**Next:** `bias_dist_pd` from l1 arrays (l1-pmos-arrays' `bd_rxh0/h1/e_pmos`, 3fec6251; built and checked at
+1648bc01, not yet in the slot); l1-nmos-arrays' combined MN1 / MN2 array (awaiting the owner); band S with
+l1-logic-macros' cleaned-up matrix.
 
 ## Slot pass with the switch matrix (13 Dec 2026, owner's option B "go for the new block", 03:50 UTC)
 
