@@ -1,26 +1,53 @@
-total violations: 1326 items (as KLayout counts them, per cell) in 10 rules; 1326 placements in the chip
+total violations: 4900 items (as KLayout counts them, per cell) in 26 rules; 4900 placements in the chip
 
-## design rules: 1326 items in 10 rules
+## design rules: 4558 items in 25 rules
+   2186 (  2186 placed)  CO.2a                none in slot 16 / our pads   (CO.2a : min. contact spacing : 0.25µm)
    1190 (  1190 placed)  V1.2a                none in slot 16 / our pads   (V1.2a : min. via1 spacing : 0.26µm)
+    854 (   854 placed)  MIMTM.1              none in slot 16 / our pads   (MIMTM.1 : Minimum MiM bottom plate spacing to the bottom plate metal
+ )
+     47 (    47 placed)  DF.18                none in slot 16 / our pads   (DF.18 : Min. DNWELL space to (PCOMP outside Nwell and DNWELL). : 2.5µm)
+     39 (    39 placed)  NP.5di               none in slot 16 / our pads   (NP.5di : Extension beyond COMP: For Outside DNWELL, inside Nwell:
+    )
      33 (    33 placed)  M3.2a                none in slot 16 / our pads   (M3.2a : min. metal3 spacing : 0.28µm)
      31 (    31 placed)  ANT.16_i_ANT.2       none in slot 16 / our pads   (ANT.16_i_ANT.2: Maximum ratio of Metal1 perimeter area to related thin)
      26 (    26 placed)  V2.2a                none in slot 16 / our pads   (V2.2a : min. via2 spacing : 0.26µm)
      18 (    18 placed)  ANT.16_i_ANT.4       none in slot 16 / our pads   (ANT.16_i_ANT.4: Maximum ratio of Metal3 perimeter area to related thin)
+     16 (    16 placed)  CO.11                none in slot 16 / our pads   (CO.11 : Contact on field oxide is forbidden)
+     16 (    16 placed)  SB.2                 none in slot 16 / our pads   (SB.2 : min. sab spacing : 0.42µm)
+     14 (    14 placed)  metal5_OFFGRID       none in slot 16 / our pads   (OFFGRID : OFFGRID vertex on metal5)
+     13 (    13 placed)  HRES.1               none in slot 16 / our pads   (HRES.1 : Minimum space: 0.4µm. Note: Merge if the spacing is less than)
+     13 (    13 placed)  PP.5di               none in slot 16 / our pads   (PP.5di : Extension beyond COMP: For Outside DNWELL
+                   )
+     12 (    12 placed)  NP.2                 none in slot 16 / our pads   (NP.2 : min. nplus spacing : 0.4µm)
      10 (    10 placed)  V1.3c                none in slot 16 / our pads   (V1.3c : metal1 (< 0.34um) end-of-line overlap of via1: 0.06µm)
+     10 (    10 placed)  PP.3a                none in slot 16 / our pads   (PP.3a : Space to NCOMP for NCOMP (1) inside LVPWELL (2) outside NWELL )
       9 (     9 placed)  V2.4a                none in slot 16 / our pads   (V2.4a : metal3 overlap of via2 >= 0.01 upper_metal)
+      7 (     7 placed)  PP.3bii              none in slot 16 / our pads   (PP.3bii : Space to NCOMP: For Inside DNWELL.
+                      (ii)
       5 (     5 placed)  ANT.16_i_ANT.3       none in slot 16 / our pads   (ANT.16_i_ANT.3: Maximum ratio of Metal2 perimeter area to related gate)
       2 (     2 placed)  MSLOT1.1             none in slot 16 / our pads   (MSLOT1.1 : Maximum metal width without slotting: 30µm)
       2 (     2 placed)  MSLOT5.1             slot_16 1   (MSLOT5.1 : Maximum metal width without slotting: 30µm)
+      2 (     2 placed)  NP.5dii              none in slot 16 / our pads   (NP.5dii : Extension beyond COMP: For Outside DNWELL, inside Nwell:
+   )
+      2 (     2 placed)  PL.4_LV              none in slot 16 / our pads   (PL.4_LV : Extension beyond COMP to form Poly2 end cap. : 0.22µm)
+      1 (     1 placed)  MIMTM.11             none in slot 16 / our pads   (MIMTM.11 : Bottom plate of multiple MIM caps can be shared (for common)
 
-## fill / density rules: 0 items in 0 rules
+## fill / density rules: 342 items in 1 rules
+    342 (   342 placed)  DPF.1                none in slot 16 / our pads   (DPF.1 : Dummy Poly2 is generated on top of dummy COMP.)
 
 items by cell (top 15):
    1068  Y1_ring_osc
-    105  Y1_gf180mcu_tjd_ip__rofncppll
-     64  slot_14
-     49  Y1_integrator16
-     20  gf180mcu_ocd_chipalooza
-     10  EF_pll_cp_pmirror
-      7  slot_3
-      2  Y1_ring_osc_dly_p
-      1  Y1_mash_1_1_dsm
+    723  Y1_loop_filter
+    342  POLY2_FILL
+    332  Y1_ring_osc_rep_bias_p
+    208  Y1_pfd_cmos
+    153  Y1_gf180mcu_tjd_ip__rofncppll
+    148  Y1_ring_osc_dly_p:m90
+    148  Y1_ring_osc_dly_p:r0
+    148  Y1_ring_osc_dly_p:m0
+    148  Y1_ring_osc_dly_p:r180
+    120  Y1_div23:r0
+    120  Y1_div23:m90
+     81  Y1_charge_pump_adv
+     80  Y1_imux2:r180
+     80  Y1_imux2:m90
