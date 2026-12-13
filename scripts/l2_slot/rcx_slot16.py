@@ -16,6 +16,10 @@ pins: metal with R and C only) gets one 1 TOhm resistor to ground, so the DC ope
 no effect on AC / transient results.
 
     python3 scripts/l2_slot/rcx_slot16.py [<slot_16.gds>]      # default: handoff/gf180_cm_slot16/final/gds/slot_16.gds
+    python3 scripts/l2_slot/rcx_slot16.py <slot_16.gds> --source "<repo> @ <commit> <path>"
+
+Without --source the GDS must be the delivered one (md5 check). With --source it is a candidate not yet delivered (e.g.
+a slot pass before the owner accepts it); the label goes into the header as its provenance.
 """
 import collections
 import hashlib
@@ -77,7 +81,7 @@ def floating_groups(body, used):
     return [sorted(g)[0] for r, g in groups.items() if r not in anch]
 
 
-def wrap(raw, mode, gds, md5):
+def wrap(raw, mode, gds, md5, prov):
     text = open(raw).read()
     inner = f"slot_16_{mode}"
     lports = subckt_ports(text, "slot_16")
@@ -96,7 +100,7 @@ def wrap(raw, mode, gds, md5):
     body = re.sub(rf"^\.ends\s+{inner}\b", extra + f".ends {inner}", body, count=1, flags=re.M)
     cnt = collections.Counter(l[0] for l in text.replace("\n+", " ").splitlines() if l and l[0] in "XMRCDQ")
     head = (f"* slot_16, extracted ({mode}): {MODES[mode][1]}\n"
-            f"* layout: {DELIVERED[0]} @ {DELIVERED[1]} {DELIVERED[2]} (md5 {md5}); extracted from {gds}\n"
+            f"* layout: {prov} (md5 {md5}); extracted from {gds}\n"
             f"* written by scripts/l2_slot/rcx_slot16.py (session l2-slot, task V row 5)\n"
             f"* devices {cnt.get('X', 0) + cnt.get('M', 0)}, resistors {cnt.get('R', 0)}, capacitors {cnt.get('C', 0)}; "
             f"{len(flo)} floating groups tied to 0 by 1 TOhm (Rfloat*)"
@@ -111,10 +115,18 @@ def wrap(raw, mode, gds, md5):
 
 
 def main():
-    gds = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else
+    args, src = sys.argv[1:], None
+    if "--source" in args:
+        i = args.index("--source")
+        src, args = args[i + 1], args[:i] + args[i + 2:]
+    gds = os.path.abspath(args[0] if args else
                           os.path.join(ROOT, "handoff", "gf180_cm_slot16", "final", "gds", "slot_16.gds"))
     md5 = hashlib.md5(open(gds, "rb").read()).hexdigest()
-    assert md5 == DELIVERED[3], f"{gds}: md5 {md5}, the delivered slot_16.gds is {DELIVERED[3]}"
+    if src is None:
+        assert md5 == DELIVERED[3], f"{gds}: md5 {md5}, the delivered slot_16.gds is {DELIVERED[3]} (a candidate: --source)"
+        prov = f"{DELIVERED[0]} @ {DELIVERED[1]} {DELIVERED[2]}"
+    else:
+        prov = f"{src} (candidate, not yet delivered)"
     work = tempfile.mkdtemp()
     shutil.copy(gds, os.path.join(work, "slot_16.gds"))    # sak-pex.sh: the file must be named like its top cell
     for mode, (m, _) in MODES.items():
@@ -123,7 +135,7 @@ def main():
                            capture_output=True, text=True)
         raw = os.path.join(wd, "slot_16.pex.spice")
         assert r.returncode == 0 and os.path.exists(raw), (mode, r.stdout[-2000:], r.stderr[-2000:])
-        out, cnt, nflo = wrap(raw, mode, os.path.relpath(gds, ROOT) if gds.startswith(ROOT) else gds, md5)
+        out, cnt, nflo = wrap(raw, mode, os.path.relpath(gds, ROOT) if gds.startswith(ROOT) else gds, md5, prov)
         d = os.path.join(ROOT, "macros", "slot_16", "netlist", mode)
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "slot_16.spice"), "w").write(out)
