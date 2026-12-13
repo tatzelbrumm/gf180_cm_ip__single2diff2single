@@ -69,6 +69,14 @@ P10. **A negative test must change something both tools see.** Deleting a recogn
      uniquely." / "... correctly." without "Property errors were found" is a pass. netgen merges series and parallel
      resistors and parallel capacitors, so a dummy or a series segment can hide in a merge: change an active device.
 
+P11. **Resistor dummies can be thin floating poly, 0.7 um away** (owner, 13 Dec: narrower dummies where they save
+     space). A dummy with RES_MK is a `ppolyf_u_1k` device and needs W >= 1 um (HRES.2). Without RES_MK, contacts and
+     Metal1 it is plain Poly2: 0.2 um wide (PL.1_MV) is legal, and it needs no tie, so the tie bars beside the row go
+     too. Spacing: the KLayout deck exempts poly under SAB from HRES.5, so 0.4 um passes there, but Magic's deck wants
+     hi-R poly 0.7 um from any other poly ("HRES.6 + HRES.4", plus PRES/LRES.4 0.6 um) and flags 0.4 um. Use 0.7 um.
+     The dummy then gives the outer stripe a poly edge at 0.7 um instead of 0.4 um: a weaker dummy, kept for space.
+     The source netlist has no dummy devices; schematic sheets that list dummies must drop them.
+
 ## What the MOS reviews (R1-R14) mean for the passive cells (R2 and R10 applied 9 / 11 Dec)
 
 - **R2, two to four vias.** Applied in the generator (owner, 9 Dec: "use more than 1 via where space allows"): every

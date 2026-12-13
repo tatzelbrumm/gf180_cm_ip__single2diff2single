@@ -2,7 +2,7 @@
  "cell": "rtie_pair",
  "removed": {
   "change": "marker 110/5 deleted",
-  "box_um": "(2.4,2.39;3.4,7.39)"
+  "box_um": "(1.4,2.39;2.4,7.39)"
  },
  "netgen": "Netlists do not match.",
  "netgen_pass": false,

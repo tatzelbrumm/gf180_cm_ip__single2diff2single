@@ -55,7 +55,7 @@ def l_for_r(R, W, rsh=Ly.RSH_1K):
 
 def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True,
           ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True, margin=0.5,
-          crossings=None, strip=False, narrow=False):
+          crossings=None, strip=False, narrow=False, dummy_w=None):
     """Draw the array. stripes: list of (bottom net, top net); pins: {net: 'top' | 'bottom'}.
 
     origin_ll: move the cell so that the lower-left corner of its outline (PR boundary) is at (0, 0).
@@ -66,18 +66,36 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
     Metal1 straight over their own stripe (no tie bars beside the row), the tap strip ends ring_gap_x beyond the
     poly, and the open sides end 0.1 um beyond the RESISTOR layer (0.5 um beyond the poly; a neighbour's COMP keeps
     its own 0.3 um to RESISTOR, HRES.6). Width = stripes + 1.0 um.
+    dummy_w (13 Dec, owner: narrower dummies where they save space): the dummy stripes (sub, sub) become plain Poly2
+    lines of this width, 0.70 um from their neighbour, with the stripes' length and heads but no RES_MK, contact or
+    Metal1: floating, not a device (HRES.2's 1 um applies to RES_MK poly only; PL.1_MV 0.2 um; HRES.5 skips poly under
+    SAB). They need no tie, so with strip the sides are drawn as with narrow.
     Returns (Cell, info) with info = {'pins': {net: (layer, x, y)}, 'outline': (x1, y1, x2, y2), 'tracks': {...},
     'devices': [(name, a, b, sub, W, L)], 'stripe_x': [...]}.
     """
     c = Cell(layout, name)
     n = len(stripes)
     pitch = snap(W + space)
-    xs = [round(snap(i * pitch), 3) for i in range(n)]
-    xc = [round(snap(x + W / 2), 3) for x in xs]
+    light = [bool(dummy_w) and stripes[i] == (sub, sub) for i in range(n)]       # poly-only dummies
+    ws = [dummy_w if light[i] else W for i in range(n)]
+    # a poly-only dummy keeps 0.7 um from the resistor poly: Magic's gf180mcuD deck wants hi-R poly 0.7 um from any
+    # other poly (HRES.4 + HRES.5) and does not exempt poly under SAB as the KLayout deck does (at 0.4 um: 2 + 4 errors)
+    DSP = 0.7
+    xs = [0.0]
+    for i in range(1, n):
+        gap = DSP if (light[i - 1] or light[i]) else space
+        xs.append(round(snap(xs[-1] + ws[i - 1] + gap), 3))
+    xc = [round(snap(x + w / 2), 3) for x, w in zip(xs, ws)]
+    if dummy_w and strip:
+        narrow = True
+        ring_gap_x = min(ring_gap_x, 0.3)        # tap strip 0.3 um beyond the poly, inside the narrow outline
     info = {"pins": {}, "tracks": {"top": {}, "bottom": {}}, "devices": [], "stripe_x": xs}
 
     # ---- stripes: poly, markers, heads
     for i, x in enumerate(xs):
+        if light[i]:
+            c.box(Ly.POLY2, x, -Ly.HEAD, x + ws[i], L + Ly.HEAD)
+            continue
         c.box(Ly.POLY2, x, -Ly.HEAD, x + W, L + Ly.HEAD)
         c.box(Ly.RES_MK, x, 0, x + W, L)
         for (ya, yb) in ((-Ly.HEAD_M1[1], -Ly.HEAD_M1[0]), (L + Ly.HEAD_M1[0], L + Ly.HEAD_M1[1])):
@@ -86,7 +104,7 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
             cut_row(c, Ly.CONTACT, x, ya, x + W, yb, Ly.CO_SIZE, Ly.CO_SPACE, Ly.CO_POLY_ENC + 0.085, 0.0)
         a, b = stripes[i]
         info["devices"].append((f"R{i}", a, b, sub, W, L))
-    xl, xr = xs[0], xs[-1] + W
+    xl, xr = xs[0], xs[-1] + ws[-1]
     # merged implants and markers over the whole row
     c.box(Ly.PPLUS, xl - Ly.HEAD_PP_EXT, -Ly.HEAD - Ly.HEAD_PP_EXT, xr + Ly.HEAD_PP_EXT, 0)
     c.box(Ly.PPLUS, xl - Ly.HEAD_PP_EXT, L, xr + Ly.HEAD_PP_EXT, L + Ly.HEAD + Ly.HEAD_PP_EXT)
@@ -102,7 +120,8 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
     for side, (k, Y) in ends.items():
         nets = {}
         for i, s in enumerate(stripes):
-            nets.setdefault(s[k], []).append(i)
+            if not light[i]:
+                nets.setdefault(s[k], []).append(i)
         bars, tracked, pinned = [], [], []
         for net, idx in nets.items():
             idx.sort()
@@ -140,7 +159,7 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
         hy = (Y(Ly.HEAD_M1[0]), Y(Ly.HEAD_M1[1]))
         for net, idx, toring in bars:
             x1 = xs[idx[0]]
-            x2 = xs[idx[-1]] + W
+            x2 = xs[idx[-1]] + ws[idx[-1]]
             if toring == "left" and not narrow:
                 x1 = xl - ring_gap_x
             elif toring == "right" and not narrow:
@@ -205,7 +224,8 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
             for i in (0, n - 1):
                 if stripes[i] != (sub, sub):
                     raise ValueError("narrow needs a dummy at both ends of the row")
-                c.box(Ly.METAL1, xc[i] - 0.3, ry1 - ring_w / 2, xc[i] + 0.3, L + Ly.HEAD_M1[1])
+                if not light[i]:
+                    c.box(Ly.METAL1, xc[i] - 0.3, ry1 - ring_w / 2, xc[i] + 0.3, L + Ly.HEAD_M1[1])
             ex1 = xl - Ly.HRES_RES_ENC - 0.1
             ex2 = xr + Ly.HRES_RES_ENC + 0.1
         else:

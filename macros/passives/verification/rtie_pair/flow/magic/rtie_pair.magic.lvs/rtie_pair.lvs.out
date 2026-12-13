@@ -13,13 +13,11 @@ Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
 
-Class rtie_pair (0):  Merged 1 parallel devices.
-Class rtie_pair (1):  Merged 1 parallel devices.
 Subcircuit summary:
 Circuit 1: rtie_pair                       |Circuit 2: rtie_pair                       
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (4->3)                     |ppolyf_u_1k_6p0 (4->3)                     
-Number of devices: 3                       |Number of devices: 3                       
+ppolyf_u_1k_6p0 (2)                        |ppolyf_u_1k_6p0 (2)                        
+Number of devices: 2                       |Number of devices: 2                       
 Number of nets: 5                          |Number of nets: 5                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
@@ -29,11 +27,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: rtie_pair                       |Circuit 2: rtie_pair                       
 -------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
 ng                                         |ng                                         
 dvss                                       |dvss                                       
 pg                                         |pg                                         
 dvdd                                       |dvdd                                       
-vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes rtie_pair and rtie_pair are equivalent.

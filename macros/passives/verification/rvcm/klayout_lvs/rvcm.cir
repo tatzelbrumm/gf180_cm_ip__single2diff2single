@@ -1,33 +1,31 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 20:16
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 01:47
 
 .SUBCKT rvcm ivcm sub vssv
-R$1 sub sub sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$2 \$14 \$29 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$1 \$15 \$23 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$2 \$15 \$29 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
 R$3 \$13 \$28 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$4 \$11 \$25 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$5 \$10 \$25 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$6 \$15 \$29 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$7 \$10 \$24 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$8 \$9 \$22 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$9 \$12 \$26 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$10 \$7 \$22 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$11 \$7 \$21 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$12 \$11 \$26 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$13 \$6 \$21 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$14 \$4 \$19 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$15 \$4 \$18 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$16 \$9 \$24 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$17 \$3 \$18 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$18 \$2 \$17 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$19 \$5 \$20 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$20 sub sub sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$21 \$2 ivcm sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$22 \$14 \$28 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$23 \$6 \$20 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$24 \$5 \$19 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$25 \$3 \$17 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$26 \$12 \$27 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$27 vssv \$23 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$28 \$13 \$27 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
-R$29 \$15 \$23 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$4 \$13 \$27 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$5 \$11 \$26 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$6 \$11 \$25 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$7 vssv \$23 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$8 \$12 \$26 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$9 \$7 \$22 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$10 \$6 \$21 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$11 \$5 \$20 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$12 \$5 \$19 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$13 \$4 \$19 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$14 \$4 \$18 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$15 \$3 \$18 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$16 \$10 \$24 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$17 \$2 \$17 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$18 \$2 ivcm sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$19 \$14 \$29 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$20 \$6 \$20 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$21 \$7 \$21 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$22 \$10 \$25 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$23 \$9 \$22 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$24 \$3 \$17 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$25 \$14 \$28 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$26 \$9 \$24 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
+R$27 \$12 \$27 sub 7900 ppolyf_u_1k_6p0 L=7.9U W=1U
 .ENDS rvcm

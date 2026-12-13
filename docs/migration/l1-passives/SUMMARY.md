@@ -27,6 +27,11 @@ section 7).
 owner): 37.00 x 43.65 um, same circuit and pins, dummies tied over themselves; all checks and the negative test
 pass (`PRIMITIVES.md`, section 1). The released cells are unchanged (regenerated: XOR 0).
 
+**Thin poly dummies (13 Dec 2026, owner):** all 11 resistor arrays have floating 0.2 um poly dummies 0.7 um from the
+outer stripe instead of 1 um dummy resistors: widths -1.0 / -2.0 um (`rtie_pair` -28 %, `rser_pair` -22 %), heights
+unchanged; `deg_r6_slim` 36.00 x 43.65 (= `deg_r6_ab`). All checks and negative tests pass (`STEP1_REPORT.md`
+section 8). Assumption 2 now reads: one dummy per end, a floating poly line, not a device.
+
 ## Assumptions made
 
 1. **6 V variants everywhere:** every resistor is `ppolyf_u_1k_6p0` (Dualgate over the cell), every capacitor a 6 V

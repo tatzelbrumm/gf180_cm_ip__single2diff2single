@@ -44,6 +44,10 @@ Conventions common to all cells:
 > and `macros/passives/layout/gds/<cell>.json`. Sizes, pin positions and dummy counts in the sections below are
 > those of the earlier versions. The capacitors are unchanged.
 
+> **Thin poly dummies (13 Dec 2026):** every resistor array's dummies are floating 0.2 um Poly2 lines 0.7 um from the
+> outer stripe (not devices, not tied); strip cells lost their tie bars. Widths -1.0 um (ring cells) or -2.0 um (strip
+> cells), heights unchanged. Current outlines and pins: `STEP1_REPORT.md` section 8.
+
 ## 1. `deg_r6`, `deg_r4`: degeneration resistors of the unit cell
 
 The 150 kOhm resistor between the split-tail sources of the unit cell (IHP `unit_r2`, `units.spice` of
@@ -138,6 +142,9 @@ boundary and another cell's p+ implant, PP.2).
 ![deg_r6_ab](img/deg_r6_ab.png)
 
 ### `deg_r6_slim`: `deg_r6_ab` narrowed to 37.0 um (13 Dec)
+
+> **Later on 13 Dec:** with the thin poly dummies (`STEP1_REPORT.md` section 8) `deg_r6_slim` is 36.00 x 43.65 um,
+> pins 0.5 um further left (a0 1.9 ... b0 32.7), and identical to `deg_r6_ab`. The text below is the 37.00 um version.
 
 For the input pad's free left column (x 2.5 to 39.75 in pad coordinates, 37.25 um device keep-out, about 131 um high
 for `pmos_dda_pairs6` + `pmos_dda_tails6` + this cell; coordinator for the owner, 13 Dec). A new cell beside the

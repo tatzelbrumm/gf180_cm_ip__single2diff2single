@@ -13,37 +13,35 @@ Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
 
-Class deg_r2 (0):  Merged 1 parallel devices.
 Class deg_r2 (0):  Merged 5 series devices.
-Class deg_r2 (1):  Merged 1 parallel devices.
 Class deg_r2 (1):  Merged 6 series devices.
 Subcircuit summary:
 Circuit 1: deg_r2                          |Circuit 2: deg_r2                          
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (9->3)                     |ppolyf_u_1k_6p0 (10->3)                    
-Number of devices: 3                       |Number of devices: 3                       
+ppolyf_u_1k_6p0 (7->2)                     |ppolyf_u_1k_6p0 (8->2)                     
+Number of devices: 2                       |Number of devices: 2                       
 Number of nets: 5                          |Number of nets: 5                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
-Netlists match uniquely with property errors.
-ppolyf_u_1k_6p0:2 vs. ppolyf_u_1k_6p0:R5:
+Resolving symmetries by net name.
+Netlists match with 2 symmetries with property errors.
+ppolyf_u_1k_6p0:3 vs. ppolyf_u_1k_6p0:R7:
  r_length circuit1: 0.0001089   circuit2: 0.0001452   (delta=28.6%, cutoff=1%)
 
 Subcircuit pins:
 Circuit 1: deg_r2                          |Circuit 2: deg_r2                          
 -------------------------------------------|-------------------------------------------
 vss                                        |vss                                        
-a1                                         |a1                                         
-b1                                         |b1                                         
-a0                                         |a0                                         
-b0                                         |b0                                         
+a1                                         |b0 **Mismatch**                            
+b1                                         |a0 **Mismatch**                            
+b0                                         |b1 **Mismatch**                            
+a0                                         |a1 **Mismatch**                            
 ---------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
+Cell pin lists for deg_r2 and deg_r2 altered to match.
 Device classes deg_r2 and deg_r2 are equivalent.
 
-Final result: Circuits match uniquely.
-Property errors were found.
+Final result: Top level cell failed pin matching.
 
 The following cells had property errors:
  deg_r2

@@ -13,15 +13,13 @@ Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
 
-Class deg_r2 (0):  Merged 1 parallel devices.
 Class deg_r2 (0):  Merged 6 series devices.
-Class deg_r2 (1):  Merged 1 parallel devices.
 Class deg_r2 (1):  Merged 6 series devices.
 Subcircuit summary:
 Circuit 1: deg_r2                          |Circuit 2: deg_r2                          
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (10->3)                    |ppolyf_u_1k_6p0 (10->3)                    
-Number of devices: 3                       |Number of devices: 3                       
+ppolyf_u_1k_6p0 (8->2)                     |ppolyf_u_1k_6p0 (8->2)                     
+Number of devices: 2                       |Number of devices: 2                       
 Number of nets: 5                          |Number of nets: 5                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.

@@ -2,9 +2,9 @@
  "cell": "deg_r3",
  "removed": {
   "change": "marker 110/5 deleted",
-  "box_um": "(10.7,2.7;11.7,39)"
+  "box_um": "(10.2,2.7;11.2,39)"
  },
- "netgen": "Circuits match uniquely.",
+ "netgen": "Top level cell failed pin matching.",
  "netgen_pass": false,
  "klayout_lvs": "ERROR : Netlists don't match",
  "klayout_lvs_pass": false,
