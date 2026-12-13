@@ -178,3 +178,43 @@ W, L and the nets of every active device are as on the sheets; the reference mat
 | Rsub | DVSS - VSS (`lvs_ignore`, the substrate) | not drawn. DVSS and VSS are separate nets in the layout (ISOSUB over `deg_r6_slim`, the pad's own DVSS devices in ISOSUB) | none (simulation only) |
 | the pad's CDM diodes DN1 / DN2 / DP1 / DP2 | in the pad netlist | drawn (pad, unchanged) | none (the reference writes them as cards, the sheet reader skips D cards) |
 | RN / RP (clamp gate ties) | `s2d_pad_in` | `rtie_pair` (b8244125) right of the PAD riser, body VSS | none |
+
+## 11. Slot floorplan v2 and `bias_dist_pd` from l1 arrays (owner 13 Dec 07:00, via the coordinator): for g2-slot
+
+Owner, 13 Dec: "you can move around pins and outlines if that gives a more compact layout and can be reasonably
+backannotated into schematics ... which should become human readable, with actual, labeled wires between instances and
+pins." Every pin, edge or outline change the slot layout makes goes into this section.
+
+### 11.1 Floorplan v2 placement (`claude/l2-slot` f4b13563): no netlist change
+
+| Sheet | Item | Layout | Sheet action |
+| --- | --- | --- | --- |
+| `slot_16.sch` | XOA `oa_core_pd` | between the two pad strips, turned R270 (its port edge faces north, toward `bias_dist_pd`) | none; for a readable sheet, draw XOA below `bias_dist_pd` with its ports up |
+| `slot_16.sch` | XBG `bg_core_pd` | beside XOA, ports north | as XOA |
+| `slot_16.sch` | XCBR / XCBM (`bypass_cap` area 1296 / 576) | moved from beside `pad_ref_rb` to east of the cores, still on `vref_rb` / `vcm_rb` | none |
+| `slot_16.sch` | XD `bias_dist_pd` | east of the input strip, all ports on its bottom edge | none |
+| `slot_16.sch` | XSM `s16_switch_matrix` | east of `bias_dist_pd`; its pin edges are being agreed with l1-logic-macros (analog west, digital east, select lines top) | none yet; pin-side changes come with its clean-up |
+| `slot_16.sch` | XIS / XID `std_inv_2` | east of the output strip | none |
+| — | `papst_text` | northeast next to `aloisius_art`, nothing under it; vss_5v0 Metal4 plate with no-fill markers | not on any sheet (artwork) |
+
+### 11.2 `bias_dist_pd` rebuilt from l1 matched arrays (owner: "bias_dist_pd is INSUFFICIENT. The s16_bias_rx must get absorbed into matched transistor arrays on l1 level"): coming
+
+Requested 13 Dec ~07:05 UTC. Specs sent to the two l1 sessions (sheet: g2-slot `bias_dist_pd` 1c3f2489):
+
+| l1 cell (requested) | From | Devices | Sheet action expected |
+| --- | --- | --- | --- |
+| `bd_rxh0_pmos` | l1-pmos-arrays | MPR_h0 + PM_s2d_iref_hb + PM_d2s_iref_hb (24/4 nf 4, 4 units each, common centroid); MPRC_h0 + PC_s2d_iref_hb + PC_d2s_iref_hb (12/1 nf 2) | the end dummies (W / L / nf from l1) |
+| `bd_rxh1_pmos` | l1-pmos-arrays | MPR_h1 + PM_irb_hb + PM_ivcm_hb; MPRC_h1 + PC_irb_hb + PC_ivcm_hb | end dummies |
+| `bd_rxe_pmos` | l1-pmos-arrays | MPR_e + PM_{irb,ivcm,s2d_iref,d2s_iref}_ext; MPRC_e + PC_{irb,ivcm,s2d_iref,d2s_iref}_ext | end dummies |
+| `bd_rx_nmos_sw` (delivered: claude/l1-nmos-arrays 9556729f, `macros/nmos_primitives/`), one receiver per cell, placed three times (h0, h1, e) | l1-nmos-arrays | MN1 / MN2 6/6 as a common-centroid gate line (dummy MN1 MN2 MN2 MN1 dummy, 3 um islands): **MN1 and MN2 nf 2 each** (sheet: W 6u L 6u nf 2, or m 2 of 3/6); MSN 1/1 on its own en line at the east end, n2 internal. Ports iin vpc en vss | MN1_x / MN2_x nf 1 -> nf 2; add 2 dummies per receiver: `nfet_06v0` W 1u L 6u nf 1, D = S = B = `vss`, G = `iin_x` |
+
+Cell chosen: `bd_rx_nmos_sw` (MSN inside; 19.68 x 14.04 um) over `bd_rx_nmos` (19.68 x 10.60, MSN outside): the
+3.44 um it adds is less area than MSN as a separate ringed transistor plus its n2 route. The PMOS cells: l1-pmos-arrays
+ETA about 3 h (from 07:04 UTC); their dummy list follows.
+
+The layout's reference today adds these dummies that are on no sheet yet (`scripts/l2_slot/p3block.py` `_BD3_DUM`):
+the mirror end dummies `XDUM_<vpg_*>_{l,r}` (`pfet_06v0` 4/4 nf 4, D = S = B = `vdd`, G = the line's gate, for vpg_oa,
+vpg_bg, vpg_e, vpg_h1, vpg_h0) and `XDUM_MN_<x>_{l,r}` (`nfet_06v0` 1/6, D = S = B = `vss`, G = `iin_<x>`). They change
+with the l1 cells; the final list goes here when the cells are in.
+
+`bias_dist_pd`'s bottom pin order will follow the switch matrix's top select-line order (stretto: pins may move).

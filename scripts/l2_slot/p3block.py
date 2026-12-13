@@ -448,12 +448,20 @@ def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, group
     # groups (owner 13 Dec, "I want common centroid"): matched array cells (bd_prims.py) placed as they are, in rows
     # above the simple devices: (inst, cell, sheet devices it holds, {cell pin: net} where the pin is not the net)
     covered = {d for g in groups for d in g[2]}
-    glock = lambda c: P.BD if os.path.exists(os.path.join(ROOT, P.BD[1].format(c=c))) else P.BDN  # noqa: E731
+    glock = lambda c: (P.BD if os.path.exists(os.path.join(ROOT, P.BD[1].format(c=c))) else  # noqa: E731
+                       P.BDN if os.path.exists(os.path.join(ROOT, P.BDN[1].format(c=c))) else P.WORKTREE)
 
     def ggds(c):
         import klayout.db as kdb
+        lk = P.LOCK.get(c)
+        if lk is not None and lk[0] is not None:      # a cell pinned to another session's commit: the fetched copy
+            if not os.path.exists(P.path(c)):
+                P.fetch([c])
+            f = P.path(c)
+        else:
+            f = os.path.join(ROOT, glock(c)[1].format(c=c))
         ly = kdb.Layout()
-        ly.read(os.path.join(ROOT, glock(c)[1].format(c=c)))
+        ly.read(f)
         return ly, ly.top_cell()
 
     def gpins(c):
@@ -505,11 +513,29 @@ def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, group
                 xmax, rh, top = max(xmax, x + w), max(rh, h), max(top, y + h)
                 x = snap(x + w + 2.1)
             y = snap(y + rh + 3.5)
-        x, rh = 2.1, 0.0
-        for gi, gc, _, gmap in groups:                 # the matched arrays, rows wrapped at max_w
-            w, h = gsize(gc)
-            if x + w > max_w and x > 2.1:
+        x, rh, gx = 2.1, 0.0, {}
+        gy, gw, gh = {}, {}, {}
+        for g in groups:                               # the matched arrays, rows wrapped at max_w; options (5th item):
+            gi, gc, _, gmap = g[:4]                    # "row": start a new row; "at": x of an earlier group;
+            opt = g[4] if len(g) > 4 else {}           # "above" / "beside": stacked on / next to an earlier group of
+            w, h = gsize(gc)                           # the same row (small cells in a tall row, no row of their own)
+            if opt.get("above") or opt.get("beside"):
+                ref = opt.get("above") or opt.get("beside")
+                if opt.get("above"):
+                    gx[gi], gy[gi] = gx[ref], snap(gy[ref] + gh[ref] + 2.8)
+                else:
+                    gx[gi], gy[gi] = snap(gx[ref] + gw[ref] + 2.1), gy[ref]
+                gw[gi], gh[gi] = w, h
+                out.append((gi, gc, gx[gi], gy[gi], None, {pn: gmap.get(pn, pn) for pn in gpins(gc)}))
+                xmax, top = max(xmax, gx[gi] + w), max(top, gy[gi] + h)
+                rh = max(rh, gy[gi] + h - y)
+                x = max(x, snap(gx[gi] + w + 2.1))
+                continue
+            if opt.get("row") or (x + w > max_w and x > 2.1):
                 y, x, rh = snap(y + rh + 2.8), 2.1, 0.0
+            if opt.get("at"):
+                x = max(x, gx[opt["at"]])
+            gx[gi], gy[gi], gw[gi], gh[gi] = x, y, w, h
             out.append((gi, gc, x, y, None, {pn: gmap.get(pn, pn) for pn in gpins(gc)}))
             xmax, rh, top = max(xmax, x + w), max(rh, h), max(top, y + h)
             x = snap(x + w + 2.1)
@@ -568,8 +594,50 @@ _BD_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "ivcm
               ("AH0", "bd_h0_mirror", ("XPM_s2d_iref_hb", "XPM_d2s_iref_hb"), {})]
 _BD_DUM = [f"XDUM_{g}_{e} vdd {g} vdd vdd pfet_06v0 W=4u L=4u nf=4" for g in ("vpg_oa", "vpg_bg", "vpg_e", "vpg_h1", "vpg_h0")
            for e in ("l", "r")]
-auto_block("bias_dist_pd", _BD2_SRC, "bias_dist_pd", "bias_dist_pd", max_w=float(os.environ.get("BD_MAX_W", "200")),
-           groups=_BD_GROUPS, add={"bias_dist_pd": _BD_DUM})
+# owner 13 Dec 06:15 ("Make the abomination of s16_bias_rx COMPLETELY go away by absorbing the circuit into properly
+# stretto laid out bias_dist_pd"): the three receivers inside, interim sheet scripts/l2_slot/sheets/bias_dist_pd_rx.spice
+# (bd_rx_sheet.py: 169c15ca + s16_bias_rx flattened, ports iin_* / en_* in place of vpg_* / vpc_* of h0, h1, e) until
+# g2-slot's sheet lands. Each receiver's MPR is one more unit in its legs' array (bd_*rx_mirror), its MPRC a gate line
+# beside it (rx_mprc_*), MN1 / MN2 one NMOS gate line (rx_mn), MSN / MSP simple. Rows: OA mirror + cascode pairs;
+# BG mirror, then EXT, H1, H0 each with its MPRC; the three NMOS lines
+_BD3_SRC = os.environ.get("BD_SHEET", "2ccae785:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice")   # g2-slot, = the interim sheet (compared device by device)
+# g2-slot 2ccae785 (owner 13 Dec: vcm from the bandgap only): no ivcm leg from OA, H1 or EXT; PC_ivcm_bg on vpc_bg, so
+# the OA / BG cascode pair cells (shared select gate) are gone: PC_irb_oa, PC_irb_bg, PC_ivcm_bg are simple cells
+# rows (2ccae785 + the combined NMOS array): row 1 the OA mirror, bd_rxh0_pmos and l1-nmos-arrays' bd_nmos (MN1 / MN2
+# of all three receivers on three gate lines, one ring; owner: MN1 / MN2 absorbed into one matched NMOS array); row 2
+# the BG mirror, bd_rxe_pmos, bd_rxh1_pmos, then the six receiver switches MSN / MSP stacked two high (simple cells with
+# a tap strip, no ring; owner: MSN has "ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING"). The receivers' PMOS are l1
+# matched arrays (l1-pmos-arrays 537fa1d4): MPR + legs (2-D common centroid), MPRC + the legs' cascodes
+_BD3_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "s2d_iref", "d2s_iref", "iref"))
+                + ("XDOA_l", "XDOA_r"), {}),
+               ("RH0", "bd_rxh0_pmos", ("XPM_s2d_iref_hb", "XPM_d2s_iref_hb", "XMPR_h0", "XPC_s2d_iref_hb",
+                                        "XPC_d2s_iref_hb", "XMPRC_h0", "XDM_h0", "XDCW_h0", "XDCE_h0"), {}),
+               ("NRX", "bd_nmos", tuple(f"X{d}_{x}" for x in ("h0", "h1", "e") for d in ("MN1", "MN2", "MDA", "MDB")), {}),
+               ("ABG", "bd_bg_mirror", tuple(f"XPM_{c}_bg" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref"))
+                + ("XDBG_l", "XDBG_r"), {}, {"row": True}),
+               ("RXE", "bd_rxe_pmos", tuple(f"XPM_{c}_ext" for c in ("irb", "s2d_iref", "d2s_iref")) + ("XMPR_e",)
+                + tuple(f"XPC_{c}_ext" for c in ("irb", "s2d_iref", "d2s_iref")) + ("XMPRC_e", "XDM_e", "XDCW_e", "XDCE_e"), {}),
+               ("RH1", "bd_rxh1_pmos", ("XPM_irb_hb", "XMPR_h1", "XPC_irb_hb", "XMPRC_h1",
+                                        "XDM_h1", "XDCW_h1", "XDCE_h1"), {}),
+               ("SNE", "l2s_n_w1l1", ("XMSN_e",), {"d": "vpc_e", "g": "en_e", "s": "n2_e"}),
+               ("SPE", "l2s_p_w1l1", ("XMSP_e",), {"d": "vpg_e", "g": "en_e", "s": "vdd"}, {"above": "SNE"}),
+               ("SN1", "l2s_n_w1l1", ("XMSN_h1",), {"d": "vpc_h1", "g": "en_h1", "s": "n2_h1"}, {"beside": "SNE"}),
+               ("SP1", "l2s_p_w1l1", ("XMSP_h1",), {"d": "vpg_h1", "g": "en_h1", "s": "vdd"}, {"above": "SN1"}),
+               ("SN0", "l2s_n_w1l1", ("XMSN_h0",), {"d": "vpc_h0", "g": "en_h0", "s": "n2_h0"}, {"beside": "SN1"}),
+               ("SP0", "l2s_p_w1l1", ("XMSP_h0",), {"d": "vpg_h0", "g": "en_h0", "s": "vdd"}, {"above": "SN0"})]
+# the dummies, now on g2-slot's sheet (d86fbc7b, BACKANNOTATION 11.2: XDOA / XDBG, XDM / XDCW / XDCE, XMDA / XMDB) and
+# covered by their groups above; the cards below are kept for reference only (no longer added). Were: the OA / BG mirrors' end dummies; per receiver PMOS array its DM
+# (four 1 um islands, G vpg_x, W 4 nf 4), DCW (G the first cascode gate) and DCE (G vpc_x), 1/1 (l1-pmos-arrays
+# 3fec6251); the interim NMOS lines' end dummies 1/6
+_RX_CW = {"h0": "vpcl_s2d_hb", "h1": "vpcl_irb_hb", "e": "vpcl_irb_ext"}
+_BD3_DUM = ([f"XDUM_{g}_{e} vdd {g} vdd vdd pfet_06v0 W=4u L=4u nf=4" for g in ("vpg_oa", "vpg_bg") for e in ("l", "r")]
+            + [d for x in ("h0", "h1", "e") for d in (
+                f"XDUM_RX_{x}_M vdd vpg_{x} vdd vdd pfet_06v0 W=4u L=4u nf=4",
+                f"XDUM_RX_{x}_CW vdd {_RX_CW[x]} vdd vdd pfet_06v0 W=1u L=1u nf=1",
+                f"XDUM_RX_{x}_CE vdd vpc_{x} vdd vdd pfet_06v0 W=1u L=1u nf=1")]
+            + [f"XDUM_MN_{x}_{e} vss iin_{x} vss vss nfet_06v0 W=1u L=6u nf=1" for x in ("h0", "h1", "e") for e in ("l", "r")])
+auto_block("bias_dist_pd", _BD3_SRC, "bias_dist_pd", "bias_dist_pd", max_w=float(os.environ.get("BD_MAX_W", "206")),
+           groups=_BD3_GROUPS)
 
 # s16_mode: the mode decoder, 22 standard cells (PR 3.92 um) in four abutted rows, alternately mirrored (MX) so that
 # neighbouring rows share a rail: VSS at rows 0 / 1-2 / 3 top, VDD at rows 0-1 / 2-3. Cells abut within a row (rails

@@ -30,9 +30,16 @@ WORKTREE = (None, MINE[1], MINE[2])
 BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primitives/bd/netlist/schematic/{c}.cdl")
 # l1-logic-macros' s16_switch_matrix (17 xgates, against g2-slot 169c15ca; ACCEPTANCE bb20468f on migration): GDS and its
 # hierarchical netgen reference; the KLayout reference is its flattened .cdl (p3slotroute.SM_CDL)
-SM = ("dba6c16b", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
+# the clean-up of 13 Dec (owner: "clean up the HORRIFIC switch matrix layout"; pin edges agreed with l2-slot: analog
+# west, harness digital east, select lines and vdd5 / vss top-west, vdd3 bottom): 272.3 x 162.8 um, claude/l1-logic-macros
+# cba81ac7 (was dba6c16b, 578.2 x 210.14); 3c636399: decoder logic en_bg = valid (g2-slot 5957df7b), same outline and pins
+SM = ("3c636399", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
 BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
        "macros/l2_slot_primitives/bd_n/netlist/schematic/{c}_klayout.cdl")       # NMOS gate lines (rx_mn)    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+# l1-pmos-arrays' receiver arrays of bias_dist_pd (owner 13 Dec 07:00: "The s16_bias_rx must get absorbed into matched
+# transistor arrays on l1 level"): bd_rxh0_pmos / bd_rxh1_pmos / bd_rxe_pmos, each MPR + its legs (2-D common
+# centroid) and MPRC + the legs' cascodes, checked at claude/l1-pmos-arrays 3fec6251
+PMOS_RX = ("537fa1d4", PMOS[1], PMOS[2])     # 537fa1d4: h1 / e without the ivcm leg (g2-slot 2ccae785); h0 unchanged
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
@@ -101,6 +108,11 @@ LOCK = {
     "xgate": GLUE,
     "s16_switch_matrix": SM,
 }
+LOCK.update({c: PMOS_RX for c in ("bd_rxh0_pmos", "bd_rxh1_pmos", "bd_rxe_pmos")})
+# l1-nmos-arrays' combined receiver NMOS array (owner OK 13 Dec ~09:38): MN1 / MN2 of h0, h1, e on three gate lines, one
+# ring, end dummies 2 x 1/6 per line (d7110607)
+NMOS_RX = ("d7110607", NMOS[1], NMOS[2])
+LOCK["bd_nmos"] = NMOS_RX
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
 
 

@@ -8,11 +8,6 @@
    20
   ],
   [
-   "PM_ivcm_oa",
-   "c_ivcm_oa",
-   20
-  ],
-  [
    "PM_s2d_iref_oa",
    "c_s2d_iref_oa",
    20
@@ -30,60 +25,50 @@
  ],
  "w": 4.0,
  "l": 4.0,
- "ncols": 25,
+ "ncols": 20,
  "placement": [
   [
    "PM_d2s_iref_oa",
-   "PM_ivcm_oa",
-   "PM_iref_oa",
-   "PM_s2d_iref_oa",
    "PM_irb_oa",
    "PM_d2s_iref_oa",
-   "PM_ivcm_oa",
-   "PM_iref_oa",
-   "PM_s2d_iref_oa",
    "PM_irb_oa",
    "PM_d2s_iref_oa",
-   "PM_ivcm_oa",
    "PM_irb_oa",
-   "PM_s2d_iref_oa",
-   "PM_iref_oa",
-   "PM_ivcm_oa",
+   "PM_d2s_iref_oa",
+   "PM_irb_oa",
    "PM_d2s_iref_oa",
    "PM_irb_oa",
    "PM_s2d_iref_oa",
    "PM_iref_oa",
-   "PM_ivcm_oa",
-   "PM_d2s_iref_oa",
-   "PM_irb_oa",
+   "PM_s2d_iref_oa",
+   "PM_iref_oa",
+   "PM_s2d_iref_oa",
+   "PM_iref_oa",
+   "PM_s2d_iref_oa",
+   "PM_iref_oa",
    "PM_s2d_iref_oa",
    "PM_iref_oa"
   ],
   [
    "PM_iref_oa",
    "PM_s2d_iref_oa",
-   "PM_irb_oa",
-   "PM_d2s_iref_oa",
-   "PM_ivcm_oa",
+   "PM_iref_oa",
+   "PM_s2d_iref_oa",
+   "PM_iref_oa",
+   "PM_s2d_iref_oa",
+   "PM_iref_oa",
+   "PM_s2d_iref_oa",
    "PM_iref_oa",
    "PM_s2d_iref_oa",
    "PM_irb_oa",
    "PM_d2s_iref_oa",
-   "PM_ivcm_oa",
-   "PM_iref_oa",
-   "PM_s2d_iref_oa",
    "PM_irb_oa",
-   "PM_ivcm_oa",
    "PM_d2s_iref_oa",
    "PM_irb_oa",
-   "PM_s2d_iref_oa",
-   "PM_iref_oa",
-   "PM_ivcm_oa",
    "PM_d2s_iref_oa",
    "PM_irb_oa",
-   "PM_s2d_iref_oa",
-   "PM_iref_oa",
-   "PM_ivcm_oa",
+   "PM_d2s_iref_oa",
+   "PM_irb_oa",
    "PM_d2s_iref_oa"
   ]
  ],
@@ -91,19 +76,19 @@
  "bbox": [
   0.0,
   0.0,
-  149.32,
-  26.7
+  121.32,
+  26.08
  ],
  "size": [
-  149.32,
-  26.7
+  121.32,
+  26.08
  ],
  "pins": [
   {
    "name": "vpg_oa",
    "layer": "m1",
    "x": 2.45,
-   "y": 21.99
+   "y": 21.37
   },
   {
    "name": "c_d2s_iref_oa",
@@ -112,33 +97,27 @@
    "y": 12.11
   },
   {
-   "name": "c_ivcm_oa",
+   "name": "c_irb_oa",
    "layer": "m1",
    "x": 2.4,
    "y": 12.73
   },
   {
-   "name": "c_iref_oa",
+   "name": "c_s2d_iref_oa",
    "layer": "m1",
    "x": 2.4,
    "y": 13.35
   },
   {
-   "name": "c_s2d_iref_oa",
+   "name": "c_iref_oa",
    "layer": "m1",
    "x": 2.4,
    "y": 13.97
   },
   {
-   "name": "c_irb_oa",
-   "layer": "m1",
-   "x": 2.4,
-   "y": 14.59
-  },
-  {
    "name": "vdd",
    "layer": "m1",
-   "x": 74.66,
+   "x": 60.66,
    "y": 1.44
   }
  ],
@@ -164,8 +143,8 @@
    2
   ],
   [
-   "PM_ivcm_oa_r0c1",
-   "c_ivcm_oa",
+   "PM_irb_oa_r0c1",
+   "c_irb_oa",
    "vpg_oa",
    "vdd",
    "vdd",
@@ -184,37 +163,7 @@
    2
   ],
   [
-   "PM_iref_oa_r0c2",
-   "c_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_irb_oa_r1c2",
-   "c_irb_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_s2d_iref_oa_r0c3",
-   "c_s2d_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_d2s_iref_oa_r1c3",
+   "PM_d2s_iref_oa_r0c2",
    "c_d2s_iref_oa",
    "vpg_oa",
    "vdd",
@@ -224,37 +173,7 @@
    2
   ],
   [
-   "PM_irb_oa_r0c4",
-   "c_irb_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_ivcm_oa_r1c4",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_d2s_iref_oa_r0c5",
-   "c_d2s_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_iref_oa_r1c5",
+   "PM_iref_oa_r1c2",
    "c_iref_oa",
    "vpg_oa",
    "vdd",
@@ -264,37 +183,7 @@
    2
   ],
   [
-   "PM_ivcm_oa_r0c6",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_s2d_iref_oa_r1c6",
-   "c_s2d_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_iref_oa_r0c7",
-   "c_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_irb_oa_r1c7",
+   "PM_irb_oa_r0c3",
    "c_irb_oa",
    "vpg_oa",
    "vdd",
@@ -304,7 +193,7 @@
    2
   ],
   [
-   "PM_s2d_iref_oa_r0c8",
+   "PM_s2d_iref_oa_r1c3",
    "c_s2d_iref_oa",
    "vpg_oa",
    "vdd",
@@ -314,8 +203,98 @@
    2
   ],
   [
-   "PM_d2s_iref_oa_r1c8",
+   "PM_d2s_iref_oa_r0c4",
    "c_d2s_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_iref_oa_r1c4",
+   "c_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_irb_oa_r0c5",
+   "c_irb_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_s2d_iref_oa_r1c5",
+   "c_s2d_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_d2s_iref_oa_r0c6",
+   "c_d2s_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_iref_oa_r1c6",
+   "c_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_irb_oa_r0c7",
+   "c_irb_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_s2d_iref_oa_r1c7",
+   "c_s2d_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_d2s_iref_oa_r0c8",
+   "c_d2s_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_iref_oa_r1c8",
+   "c_iref_oa",
    "vpg_oa",
    "vdd",
    "vdd",
@@ -334,47 +313,7 @@
    2
   ],
   [
-   "PM_ivcm_oa_r1c9",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_d2s_iref_oa_r0c10",
-   "c_d2s_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_iref_oa_r1c10",
-   "c_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_ivcm_oa_r0c11",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_s2d_iref_oa_r1c11",
+   "PM_s2d_iref_oa_r1c9",
    "c_s2d_iref_oa",
    "vpg_oa",
    "vdd",
@@ -384,8 +323,48 @@
    2
   ],
   [
-   "PM_irb_oa_r0c12",
+   "PM_s2d_iref_oa_r0c10",
+   "c_s2d_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_irb_oa_r1c10",
    "c_irb_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_iref_oa_r0c11",
+   "c_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_d2s_iref_oa_r1c11",
+   "c_d2s_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_s2d_iref_oa_r0c12",
+   "c_s2d_iref_oa",
    "vpg_oa",
    "vdd",
    "vdd",
@@ -404,27 +383,7 @@
    2
   ],
   [
-   "PM_s2d_iref_oa_r0c13",
-   "c_s2d_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_ivcm_oa_r1c13",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_iref_oa_r0c14",
+   "PM_iref_oa_r0c13",
    "c_iref_oa",
    "vpg_oa",
    "vdd",
@@ -434,7 +393,7 @@
    2
   ],
   [
-   "PM_d2s_iref_oa_r1c14",
+   "PM_d2s_iref_oa_r1c13",
    "c_d2s_iref_oa",
    "vpg_oa",
    "vdd",
@@ -444,37 +403,7 @@
    2
   ],
   [
-   "PM_ivcm_oa_r0c15",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_irb_oa_r1c15",
-   "c_irb_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_d2s_iref_oa_r0c16",
-   "c_d2s_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_s2d_iref_oa_r1c16",
+   "PM_s2d_iref_oa_r0c14",
    "c_s2d_iref_oa",
    "vpg_oa",
    "vdd",
@@ -484,7 +413,7 @@
    2
   ],
   [
-   "PM_irb_oa_r0c17",
+   "PM_irb_oa_r1c14",
    "c_irb_oa",
    "vpg_oa",
    "vdd",
@@ -494,8 +423,58 @@
    2
   ],
   [
-   "PM_iref_oa_r1c17",
+   "PM_iref_oa_r0c15",
    "c_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_d2s_iref_oa_r1c15",
+   "c_d2s_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_s2d_iref_oa_r0c16",
+   "c_s2d_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_irb_oa_r1c16",
+   "c_irb_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_iref_oa_r0c17",
+   "c_iref_oa",
+   "vpg_oa",
+   "vdd",
+   "vdd",
+   8.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_d2s_iref_oa_r1c17",
+   "c_d2s_iref_oa",
    "vpg_oa",
    "vdd",
    "vdd",
@@ -514,8 +493,8 @@
    2
   ],
   [
-   "PM_ivcm_oa_r1c18",
-   "c_ivcm_oa",
+   "PM_irb_oa_r1c18",
+   "c_irb_oa",
    "vpg_oa",
    "vdd",
    "vdd",
@@ -535,106 +514,6 @@
   ],
   [
    "PM_d2s_iref_oa_r1c19",
-   "c_d2s_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_ivcm_oa_r0c20",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_irb_oa_r1c20",
-   "c_irb_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_d2s_iref_oa_r0c21",
-   "c_d2s_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_s2d_iref_oa_r1c21",
-   "c_s2d_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_irb_oa_r0c22",
-   "c_irb_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_iref_oa_r1c22",
-   "c_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_s2d_iref_oa_r0c23",
-   "c_s2d_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_ivcm_oa_r1c23",
-   "c_ivcm_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_iref_oa_r0c24",
-   "c_iref_oa",
-   "vpg_oa",
-   "vdd",
-   "vdd",
-   8.0,
-   4.0,
-   2
-  ],
-  [
-   "PM_d2s_iref_oa_r1c24",
    "c_d2s_iref_oa",
    "vpg_oa",
    "vdd",
@@ -668,12 +547,12 @@
   0.85,
   0.85,
   22.26,
-  25.85
+  25.23
  ],
  "vias": {
-  "single": 108,
-  "grown": 108,
-  "cuts_added": 323,
+  "single": 88,
+  "grown": 88,
+  "cuts_added": 263,
   "left_single": 0
  },
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"

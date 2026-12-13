@@ -1,0 +1,11 @@
+* bd_h0rx_mirror: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt bd_h0rx_mirror vpg_h0 c_d2s_iref_hb c_s2d_iref_hb vpg_h0_d vdd
+XPM_d2s_iref_hb_r0c0 c_d2s_iref_hb vpg_h0 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XMPR_h0_r1c0 vpg_h0_d vpg_h0 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_s2d_iref_hb_r0c1 c_s2d_iref_hb vpg_h0 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_s2d_iref_hb_r1c1 c_s2d_iref_hb vpg_h0 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XMPR_h0_r0c2 vpg_h0_d vpg_h0 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_d2s_iref_hb_r1c2 c_d2s_iref_hb vpg_h0 vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDEL vdd vpg_h0 vdd vdd pfet_06v0 W=4u L=4u nf=4
+XDER vdd vpg_h0 vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

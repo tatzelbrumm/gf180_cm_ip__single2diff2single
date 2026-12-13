@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 04:48
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 06:22
 
 .SUBCKT bd_ext_mirror c_d2s_iref_ext c_irb_ext c_ivcm_ext c_s2d_iref_ext vdd
 + vpg_e

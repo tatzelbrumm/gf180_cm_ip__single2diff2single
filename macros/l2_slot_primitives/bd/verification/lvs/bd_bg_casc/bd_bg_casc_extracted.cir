@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 04:46
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 06:26
 
 .SUBCKT bd_bg_casc c_irb_bg c_ivcm_bg d_irb ivcm vdd vpcl_irb_bg
 M$1 ivcm vpcl_irb_bg c_ivcm_bg vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P

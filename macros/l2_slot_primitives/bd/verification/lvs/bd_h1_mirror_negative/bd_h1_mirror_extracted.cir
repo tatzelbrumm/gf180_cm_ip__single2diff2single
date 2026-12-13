@@ -1,9 +1,9 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 04:46
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 06:23
 
 .SUBCKT bd_h1_mirror c_irb_hb c_ivcm_hb vdd vpg_h1
 M$1 vdd c_irb_hb vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
-M$3 vpg_h1 c_irb_hb vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U
+M$3 c_ivcm_hb c_irb_hb vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U
 + PD=38.8U
-M$11 c_ivcm_hb c_irb_hb vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U
+M$7 vpg_h1 c_irb_hb vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U
 + PD=38.8U
 .ENDS bd_h1_mirror

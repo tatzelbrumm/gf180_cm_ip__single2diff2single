@@ -1,0 +1,4 @@
+* rx_mprc_h0: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt rx_mprc_h0 vpg_h0 vpc_h0_d vpc_h0 vdd
+MMPRC_h0 vpc_h0_d vpc_h0 vpg_h0 vdd pfet_06v0 W=12u L=1u nf=2
+.ends

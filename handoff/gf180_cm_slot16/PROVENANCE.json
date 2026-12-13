@@ -6,15 +6,15 @@
    "made_from": {
     "blocks": [],
     "slot_src": {
-     "blob_at_commit": "cf36a0b97e83c996189c292ac4f5570433416cae",
-     "commit": "15336b318c23e9cf87588630c40e886777e54ceb",
+     "blob_at_commit": "0f3560f391841dabd747b5acae5a690642caae66",
+     "commit": "912c4d919dbad697af803e9b19e0c0af4908e15d",
      "path": "macros/slot_16/layout/slot_16.gds",
      "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
-     "sha256": "3ac0981745193b7ce5d533c9720a6a83ec1302d5cc13f739c0a2f87ce6fdd8c3",
+     "sha256": "6007f91e81fe640ac208b427c581e007dfd382144381d9e548e84792c5ee98e3",
      "uncommitted_changes": false
     }
    },
-   "sha256": "3ac0981745193b7ce5d533c9720a6a83ec1302d5cc13f739c0a2f87ce6fdd8c3"
+   "sha256": "6007f91e81fe640ac208b427c581e007dfd382144381d9e548e84792c5ee98e3"
   },
   "pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz": {
    "how": "gzip -9, mtime 0, no name",
@@ -252,8 +252,8 @@
   "lines": [
    "CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)",
    "CHECK pins       PASS  70 labels in slot_16, 70 in source, missing [], extra []",
-   "CHECK art        PASS  papst_text at 340,29.8: XOR 0, texts same; aloisius_art at 1003.9,164.1: XOR 0, texts same",
-   "CHECK shield     SKIP  Metal4 of slot_16 in the papst_text box: 0.00 um2 (shield absent, not checked)",
+   "CHECK art        PASS  papst_text at 539.7,334.6: XOR 0, texts same; aloisius_art at 1003.9,164.1: XOR 0, texts same",
+   "CHECK shield     PASS  Metal4 of slot_16 in the papst_text box: 1015.06 um2",
    "CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0",
    "CHECK inside     PASS  no blocks",
    "CHECK papst_m45  PASS  no blocks",

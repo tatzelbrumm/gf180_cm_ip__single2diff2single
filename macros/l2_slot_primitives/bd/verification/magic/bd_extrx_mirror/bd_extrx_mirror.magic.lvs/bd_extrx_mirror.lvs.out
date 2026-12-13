@@ -1,0 +1,45 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class bd_extrx_mirror (0):  Merged 22 parallel devices.
+Class bd_extrx_mirror (1):  Merged 6 parallel devices.
+Subcircuit summary:
+Circuit 1: bd_extrx_mirror                 |Circuit 2: bd_extrx_mirror                 
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (28->6)                          |pfet_06v0 (12->6)                          
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bd_extrx_mirror                 |Circuit 2: bd_extrx_mirror                 
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vpg_e                                      |vpg_e                                      
+c_ivcm_ext                                 |c_ivcm_ext                                 
+vpg_e_d                                    |vpg_e_d                                    
+c_irb_ext                                  |c_irb_ext                                  
+c_d2s_iref_ext                             |c_d2s_iref_ext                             
+c_s2d_iref_ext                             |c_s2d_iref_ext                             
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bd_extrx_mirror and bd_extrx_mirror are equivalent.
+
+Final result: Circuits match uniquely.
+.
