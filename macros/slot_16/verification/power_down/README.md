@@ -113,3 +113,47 @@ Sequence:
   - with the rail floating, `vbias` lifts `vdd_5v0` to 0.63 V.
 - **`vdd_3v3` off, `vdd_5v0` on.** This state is safe: the slot cannot be enabled and the pad enables stay off. It costs up to 559 nA on `vdd_5v0` at ff 125 C, against 91 nA with both rails on.
 - **Power-up order.** 5 V first, then 3.3 V: no enable glitch.
+
+## Owner decisions (13 Dec 2026)
+
+- `vbias`: no design change. Firmware rule: open slot 16's `vbias` switch (harness register 0x52 bit 2) before the slot's
+  `vdd_5v0` is switched off. The harness opens it by itself after reset and when another slot is selected.
+- 559 nA on `vdd_5v0` with `vdd_3v3` off: accepted. The documented order (3.3 V on first, off last) never holds this state.
+
+## Reproduce
+
+Runs on any Linux machine with these tools; nothing from our cloud setup is needed:
+
+| Tool | Version used here |
+| --- | --- |
+| Python 3 (standard library only) | 3.12 |
+| xschem | 3.4.8RC |
+| ngspice | 47 |
+| gf180mcuD PDK (open_pdks, installed with ciel), including `libs.ref/gf180mcu_as_sc_mcu7t3v3` | `e7a6777d157a9d94c7ac757457b9e4309e9e9000` |
+
+`PDK_ROOT` must point at the directory that holds `gf180mcuD/` (the IIC-OSIC-TOOLS container sets it to `/foss/pdks`).
+All other paths come from the checkout. About 5 minutes on 4 cores. The slot netlist is generated, not committed, so
+step 1 makes it.
+
+```bash
+git clone https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single
+cd gf180_cm_ip__single2diff2single
+git checkout claude/coordinator-powerdown
+export PDK_ROOT=/path/to/pdks      # the directory that holds gf180mcuD/
+source .designinit
+# 1. netlist the slot schematic (the same netlist CACE writes, apart from comment lines)
+mkdir -p macros/slot_16/verification/cace/netlist/schematic
+(cd macros/slot_16/schematic/xschem && xschem --rcfile xschemrc -n -s -q -x --no_x --tcl 'set top_is_subckt 1' \
+   -o ../../verification/cace/netlist/schematic slot_16.sch)
+# 2. run the 112 points of cases 1 to 3; writes cases.csv here and decks / logs to runs/
+python3 scripts/g2slot/pd_cases.py --jobs 4
+git diff --stat macros/slot_16/verification/power_down/cases.csv
+```
+
+One case only: `python3 scripts/g2slot/pd_cases.py --only case1` (or `case2`, `case3`). Each point's ngspice deck is
+`macros/slot_16/verification/power_down/runs/<point>.spice`, so a single point can be rerun with `ngspice -b` on it.
+
+**Checked by a clean rerun** (coordinator, 13 Dec 2026, fresh checkout of e52bb2ad): all 112 points reproduce. Largest
+differences against the committed `cases.csv`: I(`vdd_5v0`) 0.3 nA, I(`vbias`) 31 nA of 48.6 mA, floating `vdd_5v0`
+10 mV, peak I(`vdd_5v0`) 1.6 uA of 110 uA, peak `en_hvd` 1.6 mV of 44 mV (transient time steps). The floating `analog_bus3`
+in one case-1 point differs by 0.24 V; that node sits on 100 MOhm only and is not a result.
