@@ -82,6 +82,10 @@ PLACE = [
     ("XCBM", "bypass_cap_576", 128.1, 338.8, None),  # R5: vcm_rb's bypass cap
     ("XDO", "l2s_do", 1225.0, 120.0, None),         # XDO0..11: dig_out0..11 held low, next to their pins
     ("XRB", "l2s_rbus", 1199.6, 192.0, "R270"),     # RB0..3 next to the analog_bus pins
+    # switch-matrix mode (owner 13 Dec, option B): l1-logic-macros' s16_switch_matrix in the former art reserve (box
+    # agreed with the coordinator: lower left fixed, east edge x <= 1180, top y <= 372); it replaces XC, XDO and XRB,
+    # which p3slotroute places only while the sheet has them; XSM only when the sheet has an s16_switch_matrix
+    ("XSM", "s16_switch_matrix", 384.3, 21.0, None),
 ]
 CAP_CELL = {"XCBR": "bypass_cap_1296", "XCBM": "bypass_cap_576"}   # the sheet's bypass_cap area=1296 / 576
 HALO = 5.0      # routing room counted around every block for the free area

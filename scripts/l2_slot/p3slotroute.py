@@ -61,6 +61,29 @@ SHEET = "macros/slot_16/netlist/source/slot_16.spice"
 JOIN = {"s16_an_1_en_3v3": "en_3v3", "s16_an_1_en_3v3_b": "en_3v3_b", "s16_an_0_vcm": "vcm", "s16_an_1_vref": "vcm",
         "s16_an_0_vref": "vref", "bg5": "en5", "bg5_b": "en5_b"}
 KEEPOUT = [(k, 380.0, 14.0, 1190.0, H) for k in range(3)]
+# switch-matrix mode (owner 13 Dec, option B): the sheet's s16_switch_matrix (l1-logic-macros' block: decoder, switch
+# columns, pull-downs, bus resistors) replaces s16_ctrl, l2s_do (dig_out pull-downs) and l2s_rbus (bus resistors); it is
+# placed as XSM in the former art reserve (p3slot.PLACE), so the keep-out goes, and every harness pin of the east run
+# is used. On by itself when the slot sheet instantiates it (S16_SM=0 / 1 forces it).
+SM_CELL = "s16_switch_matrix"
+
+
+def _sm_mode():
+    env = os.environ.get("S16_SM")
+    if env is not None:
+        return env == "1"
+    try:
+        txt = open(os.path.join(ROOT, SHEET)).read().replace("\n+", " ")
+    except OSError:
+        return False
+    return any(t and t[0][:1].upper() == "X" and SM_CELL in t for t in (ln.split() for ln in txt.splitlines()))
+
+
+SM = _sm_mode()
+if SM:
+    KEEPOUT = []
+# PLACE entries that stand for sheet instances of another name: placed only while the sheet has that instance
+PRESENT = {"l2s_pd": "XPDV", "l2s_do": "XDO0", "l2s_rbus": "XRB0"}
 # the harness wrapper's Metal3 strips over the slot's west edge (slot frame, um): one net each in the chip
 STRIPS = {"s16_an[0]": (0.24, 272.695, 4.24, 317.015), "s16_an[1]": (0.24, 102.695, 4.24, 147.015)}
 STRIP_NETS = {"s16_an[0]": "s16_an_0_", "s16_an[1]": "s16_an_1_"}     # the slot labels each strip lies over
@@ -70,7 +93,8 @@ STRIP_MARGIN = 0.02    # router obstacle = strip from x 0, grown by this: the ro
 # harness run 11 full-chip DRC, M1.2a 0.125 um against slot Metal1 at x 0.15; coordinator 4 Dec 03:05 UTC): slot frame
 RAILS = {"s16_an[0]": (-1.0, 257.195, 0.025, 332.515), "s16_an[1]": (-1.0, 87.195, 0.025, 162.515)}
 M1_SPACE = 0.23        # PDK deck metal.rb, Metal1 min_space (M1.2a): slot Metal1 at x >= 0.255 along the rails
-EAST_USED = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(7)] + ["enable"]
+EAST_USED = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(24 if SM else 7)] + ["enable"]
+BUS_USED = [f"analog_bus{k}" for k in range(4)] + (["vbias", "ibias0", "ibias1"] if SM else [])
 SUPPLY_PORT = {"vdd": "vdd_5v0", "vss": "vss_5v0", "vdd5": "vdd_5v0", "vdd3": "vdd_3v3", "sub": "vss_5v0"}
 # supply taps (lower left, slot frame; 1.4 x 1.4, on the 0.7 grid): instance port -> position. Task R (8 Dec): the
 # blocks between and below the pad bands (R1, R3) cannot drop straight to the top trunks (a strip lies above them), so
@@ -100,8 +124,10 @@ TAP_ROUTE = {k: ("h" if k[0] in ("XC", "XPD", "XBG", "XOA", "XD") and k[1] != "v
 
 
 def taps(pad1=None):
-    """the supply taps in use (task R: the strips are fed by via stacks, not taps)"""
-    return TAPS
+    """the supply taps in use (task R: the strips are fed by via stacks, not taps); in switch-matrix mode without those
+    of s16_ctrl, l2s_do and l2s_rbus"""
+    gone = ("XC", "XDO", "XRB") if SM else ("XSM",)
+    return {k: v for k, v in TAPS.items() if k[0] not in gone}
 
 
 def tap_net(iname, port):
@@ -207,7 +233,7 @@ def helper_cells(pins, pad1=None):
     for n, bb in pins.items():
         if bb.left > 1260 and 174.0 < bb.bottom < 210.0:
             c.shapes(L(ly, 42, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
-            if n.startswith("analog_bus"):
+            if n in BUS_USED:
                 c.shapes(L(ly, 42, 10)).insert(db.Text(n, db.Trans(um(bb.left + 1.0), um((bb.bottom + bb.top) / 2))))
     save(ly, "p3_pinbus")
     out["p3_pinbus"] = c.bbox().to_dtype(0.001)
@@ -304,7 +330,16 @@ def placements(sheets, boxes, pad1=None):
     out = []
     parts = []                      # task R: the strips are not router instances (stubs p3_sin / p3_sout, keep-outs)
     for name, cell, x, y, orient in SL.PLACE + parts:
-        if cell in PB.BLOCKS or cell in SLOT_PARTS:
+        sname = name
+        if cell == SM_CELL:                          # the sheet's instance of the switch matrix, whatever its name
+            hits = [n for n, v in inst.items() if v["cell"] == SM_CELL]
+            if not hits:
+                continue
+            sname = hits[0]
+            nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[sname]["nodes"])}
+        elif PRESENT.get(cell, name) not in inst:    # not in this sheet (switch-matrix mode: XC, XDO, XRB)
+            continue
+        elif cell in PB.BLOCKS or cell in SLOT_PARTS:
             nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[name]["nodes"])}
             if cell == "s16_ctrl":
                 nets = {p: n for p, n in nets.items() if p not in ("bg5", "bg5_b")}   # joined inside the block
@@ -339,7 +374,7 @@ def placements(sheets, boxes, pad1=None):
         elif c == "p3_fane":
             nets = {n: n.replace("[", "").replace("]", "") for n in EAST_USED}
         else:
-            nets = {f"analog_bus{k}": f"analog_bus{k}" for k in range(4)}
+            nets = {n: n for n in BUS_USED}
         out.append((c.upper(), c, bb.left, bb.bottom, None, nets))
     for (iname, port), (x, y) in taps(pad1).items():
         net = tap_net(iname, port)
@@ -680,7 +715,7 @@ def strip_probe(final, cdl, d):
 RN = {"en_3v3": "s16_an_1_en_3v3", "en_3v3_b": "s16_an_1_en_3v3_b", "vcm": "s16_an_0_vcm", "s16_an_1_vref": "s16_an_0_vcm",
       "vref": "s16_an_0_vref", "bg5": "en5", "bg5_b": "en5_b", "vss_3v3": "vss_5v0",
       # the harness pins' names in the wrapper (dig_out[k], dig_in[k]); the sheet writes dig_outk, dig_ink
-      **{f"dig_out{k}": f"dig_out[{k}]" for k in range(12)}, **{f"dig_in{k}": f"dig_in[{k}]" for k in range(7)}}
+      **{f"dig_out{k}": f"dig_out[{k}]" for k in range(12)}, **{f"dig_in{k}": f"dig_in[{k}]" for k in range(24)}}
 FLAT_PARTS = {"d2s_slot"}     # pad slot parts whose LVS reference is flattened (flat GDS; std cells shared with s16_ctrl)
 
 
