@@ -48,6 +48,7 @@ import p3block as PB  # noqa: E402
 import p3prims as P  # noqa: E402
 import p3slot as SL  # noqa: E402
 import plan_r as PR  # noqa: E402
+import band_s as BS  # noqa: E402
 import router as R  # noqa: E402
 import s16_core as B  # noqa: E402
 import slot_frame as F  # noqa: E402
@@ -282,7 +283,11 @@ TAPS_SM_ROUTE = {k: ("v" if k[1] == "VDD" else "h") for k in TAPS_SM}
 # the matrix's top supply pads (vdd5 slot x 472.85, vss 578.55 at y 230.94) would cross the papst plate on their way up
 # to the trunks: a short Metal4 stub up from each pad, then a horizontal Metal4 strap west to its spine, at these
 # centre lines (vdd5 below vss, so neither stub crosses the other strap)
-SM_TOP_STRAP = {"vdd_5v0": 186.3, "vss_5v0": 189.1}   # cleaned-up matrix (cba81ac7): top y 183.8, pads x 375.55 / 379.05
+SM_TOP_STRAP = {"vdd_5v0": 186.3, "vss_5v0": 189.1}   # cleaned-up matrix (cba81ac7 / 3c636399): top y 183.95
+# analog band S (owner 13 Dec 09:38, option (a); band_s.py): in switch-matrix mode the seven harness analog lines run
+# shielded from their pins to two exits (p3_bsi, p3_bsb); the band is a router keep-out on Metal2 / Metal3, crossings go
+# under it on Metal1. Its Metal4 plane is cut where the matrix's vdd_5v0 strap (y 186.3) crosses (band_s.PLANE_CUTS)
+BAND = SM
 # bias_dist_pd with the receivers absorbed (its pins iin_* / en_* where the sheet had vpg_* / vpc_* of h0, h1, e): the
 # slot nets of those pins while the slot sheet still has the old instance (g2-slot's new slot sheet replaces this)
 XD_RX = {"iin_h0": "ibias0", "en_h0": "sm_en_rxh0", "iin_h1": "ibias1", "en_h1": "sm_en_rxh1",
@@ -445,7 +450,7 @@ def helper_cells(pins, pad1=None):
     for n, bb in pins.items():
         if bb.left > 1260 and 174.0 < bb.bottom < 210.0:
             c.shapes(L(ly, 42, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
-            if n in BUS_USED:
+            if n in BUS_USED and not (BAND and n in BS.ORDER):     # band S: the band takes these from the pin
                 c.shapes(L(ly, 42, 10)).insert(db.Text(n, db.Trans(um(bb.left + 1.0), um((bb.bottom + bb.top) / 2))))
     save(ly, "p3_pinbus")
     out["p3_pinbus"] = c.bbox().to_dtype(0.001)
@@ -459,6 +464,8 @@ def helper_cells(pins, pad1=None):
     c.shapes(L(ly, 42, 10)).insert(db.Text("t", db.Trans(um(0.7), um(0.7))))
     save(ly, "p3_tap")
     out["p3_tap"] = c.bbox().to_dtype(0.001)
+    if BAND:                                           # band S's router terminals (ibias exits, bus / vbias ends)
+        out.update(BS.terminal_cells(new_cell, save, BS.geometry(pins)))
     return out
 
 
@@ -608,6 +615,10 @@ def placements(sheets, boxes, pad1=None):
                                       "s16_an_1_en_3v3", "s16_an_1_en_3v3_b")}
         elif c == "p3_fane":
             nets = {n: n.replace("[", "").replace("]", "") for n in EAST_USED}
+        elif c in ("p3_bsi", "p3_bsb"):                # band S terminals
+            nets = {n: n for n in BS.ORDER if (n in BS.EXITS) == (c == "p3_bsi")}
+        elif c == "p3_pinbus" and BAND:                # band S takes the pins: obstacles only
+            nets = {}
         else:
             nets = {n: n for n in BUS_USED}
         out.append((c.upper(), c, bb.left, bb.bottom, None, nets))
@@ -657,6 +668,8 @@ def route(sheets):
     B.GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}
     # the pads' Metal1 rails as fixed Metal1 (KEEPOUT blocks like metal: nodes and wires keep the Metal1 space)
     B.KEEPOUT, B.PORT_EDGE = list(KEEPOUT) + [(0, *r) for r in RAILS.values()] + strip_keepout(), "bottom"
+    if BAND:                                           # band S: Metal2 / Metal3 keep-out (routes cross on Metal1)
+        B.KEEPOUT += [(k, *b) for b in BS.geometry(pins)["keep"] for k in (1, 2)]
     B.FIXED_M3 = [(0.0, y0 - STRIP_MARGIN, x1 + STRIP_MARGIN, y1 + STRIP_MARGIN) for _, y0, x1, y1 in STRIPS.values()]
     B.prim_gds = prim_gds
     B.prims = P
@@ -773,6 +786,9 @@ def supplies(routed, final, pad1=None):
                 add(net, "M4", (sx0, min(y0, t0 + 0.5), sx1, max(y1, t1 - 0.5)))
             if lay == "M3":                            # Via3 over the pin's overlap with the strap
                 vias += [("V3", q) for q in via_array((max(x0, sx0), y0, min(x1, sx1), y1))]
+    if BAND:                                           # band S's Metal4 straps into the vss_5v0 trunk (Via4 below)
+        for b in BS.geometry(pins)["straps"]:
+            add("vss_5v0", "M4", b)
     # Via4 wherever a net's Metal4 meets its Metal5 (overlap boxes, 0.1 um inside)
     for (n, lay), r in list(by.items()):
         if lay != "M4" or (n, "M5") not in by:
@@ -823,6 +839,8 @@ def supplies(routed, final, pad1=None):
     if STRIPS_DELIVERED["out"]:                        # top-level names of the output pad's nets at its pins (x 0)
         for n, y in zip(SL.PAD1_NETS[SL.PAD1_CUT], SL.PAD1_Y):
             top.shapes(ly.layer(36, 10)).insert(db.Text("s16_an_1_" + n, db.Trans(um(0.12), um(y))))
+    if BAND:                                           # band S (signals, guards, planes, vias, exit pads)
+        top.insert(db.CellInstArray(BS.write_cell(ly, BS.geometry(pins)).cell_index(), db.Trans()))
     if SM:                                             # the art in its window
         src = db.Layout()
         src.read(F.SLOT16)

@@ -108,7 +108,9 @@ PLACE_SM.update({"XOA": (392.0, 248.5), "XBG": (392.0, 300.3), "XD": (506.8, 248
 # facing down to the cores and the matrix; the inverters XIS / XID east of the output strip; the matrix 26.6 um east
 # of bias_dist_pd (analog band S drops into that gap). Values (x, y[, orientation]), all on the 0.7 um grid
 PLACE_SM = {"XOA": (4.2, 168.0, "R270"), "XBG": (55.3, 175.0), "XCBR": (167.3, 172.2), "XCBM": (211.4, 172.2),
-            "XD": (140.0, 250.6), "XIS": (249.9, 39.9), "XID": (256.9, 39.9), "XSM": (372.4, 21.0)}
+            "XD": (140.0, 250.6), "XIS": (249.9, 39.9), "XID": (256.9, 39.9), "XSM": (379.4, 21.0)}
+# band S (13 Dec 09:38): the matrix 7 um further east (x 379.4), so the routes crossing the band on Metal1 have 12.4 um
+# between the band (east edge 366.95) and the matrix's west-edge pins to climb back to Metal2 / Metal3
 CAP_CELL = {"XCBR": "bypass_cap_1296", "XCBM": "bypass_cap_576"}   # the sheet's bypass_cap area=1296 / 576
 HALO = 5.0      # routing room counted around every block for the free area
 # the input pad's core-edge pins (Metal2, 0.38 um, reaching the pad's core edge; l2-input-pad 09789c70), slot y =
