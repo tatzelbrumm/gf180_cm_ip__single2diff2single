@@ -84,6 +84,37 @@ if SM:
     KEEPOUT = []
 # PLACE entries that stand for sheet instances of another name: placed only while the sheet has that instance
 PRESENT = {"l2s_pd": "XPDV", "l2s_do": "XDO0", "l2s_rbus": "XRB0"}
+# the switch matrix's supply pins (labels on its top or bottom edge, Metal3 or Metal4) and the slot supply each joins
+SM_SUPPLY = {"vdd3": "vdd_3v3", "vdd5": "vdd_5v0", "vss": "vss_5v0"}
+SM_SUPPLY_NETS = {"vdd_3v3", "vdd_5v0", "vss_5v0", "vss_3v3"}
+SM_EDGE = 3.0          # a supply pin within this distance of the block's bottom / top edge gets a strap to the trunk
+
+
+def sm_supply_pins(gds, at):
+    """[(slot net, layer 'M3' | 'M4', pin box in the slot frame, 'bottom' | 'top')] of the switch matrix placed R0 with
+    its lower left at <at>: every Metal3 / Metal4 shape of the top cell under a supply label, near an edge"""
+    ly = db.Layout()
+    ly.read(gds)
+    c = ly.cell(SM_CELL) or ly.top_cell()
+    bb = c.dbbox()
+    dx, dy = at[0] - bb.left, at[1] - bb.bottom
+    out = []
+    for lay, (dl, tl) in (("M3", ((42, 0), (42, 10))), ("M4", ((46, 0), (46, 10)))):
+        shapes = db.Region(c.shapes(ly.layer(*dl))).merged()
+        for t in c.shapes(ly.layer(*tl)).each():
+            if not t.is_text() or t.text.string not in SM_SUPPLY:
+                continue
+            pt = t.text.trans.disp
+            for poly in shapes.each():
+                if poly.inside(pt) or poly.bbox().contains(pt):
+                    pb = poly.bbox().to_dtype(ly.dbu)
+                    side = ("bottom" if pb.bottom - bb.bottom < SM_EDGE else
+                            "top" if bb.top - pb.top < SM_EDGE else None)
+                    if side:
+                        out.append((SM_SUPPLY[t.text.string], lay,
+                                    (pb.left + dx, pb.bottom + dy, pb.right + dx, pb.top + dy), side))
+                    break
+    return out
 # the harness wrapper's Metal3 strips over the slot's west edge (slot frame, um): one net each in the chip
 STRIPS = {"s16_an[0]": (0.24, 272.695, 4.24, 317.015), "s16_an[1]": (0.24, 102.695, 4.24, 147.015)}
 STRIP_NETS = {"s16_an[0]": "s16_an_0_", "s16_an[1]": "s16_an_1_"}     # the slot labels each strip lies over
@@ -337,6 +368,7 @@ def placements(sheets, boxes, pad1=None):
                 continue
             sname = hits[0]
             nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[sname]["nodes"])}
+            nets = {p: n for p, n in nets.items() if n not in SM_SUPPLY_NETS}     # straps, not routes (supplies())
         elif PRESENT.get(cell, name) not in inst:    # not in this sheet (switch-matrix mode: XC, XDO, XRB)
             continue
         elif cell in PB.BLOCKS or cell in SLOT_PARTS:
@@ -521,6 +553,17 @@ def supplies(routed, final, pad1=None):
         else:
             x0, x1 = SPINE[net]
             add(net, "M4", (min(x, x0), yc - BRANCH_W / 2, max(x + 1.4, x1), yc + BRANCH_W / 2))
+    if SM:                                             # the switch matrix's supply pins: Metal4 straps to the trunks
+        at = next((x, y) for n, cell, x, y, o in SL.PLACE if cell == SM_CELL)
+        pins_sm = sm_supply_pins(prim_gds(SM_CELL), at)
+        assert {n for n, *_ in pins_sm} >= {"vdd_3v3", "vdd_5v0", "vss_5v0"}, ("switch-matrix supply pins", pins_sm)
+        for net, lay, (x0, y0, x1, y1), side in pins_sm:
+            t0, t1 = TRUNK[net]
+            assert (side == "bottom") == (t1 < y0), ("supply pin on the far side from its trunk", net, side)
+            sx0, sx1 = (x0, x1) if x1 - x0 >= BRANCH_W else ((x0 + x1 - BRANCH_W) / 2, (x0 + x1 + BRANCH_W) / 2)
+            add(net, "M4", (sx0, min(y0, t0 + 0.5), sx1, max(y1, t1 - 0.5)))
+            if lay == "M3":                            # Via3 over the pin's overlap with the strap
+                vias += [("V3", q) for q in via_array((max(x0, sx0), y0, min(x1, sx1), y1))]
     # Via4 wherever a net's Metal4 meets its Metal5 (overlap boxes, 0.1 um inside)
     for (n, lay), r in list(by.items()):
         if lay != "M4" or (n, "M5") not in by:
