@@ -1,0 +1,32 @@
+{
+ "cell": "bypass_vcm",
+ "device": "cap_nmos_06v0_b",
+ "gate": "vcm",
+ "plate": "vss",
+ "units": 2,
+ "W_um": 24.0,
+ "L_um": 12.0,
+ "gate_area_um2": 576.0,
+ "area_target_um2": 576.0,
+ "c_pF": [
+  1.056,
+  1.242
+ ],
+ "size_um": [
+  27.76,
+  27.06
+ ],
+ "pins": {
+  "vcm": [
+   "Metal2",
+   20.14,
+   26.86
+  ],
+  "vss": [
+   "Metal1",
+   13.88,
+   0.6
+  ]
+ },
+ "generator": "l1-passives ecd95c71 moscap.py (kind n, strip) + n-well, by scripts/l2_slot/bypass_cap.py"
+}

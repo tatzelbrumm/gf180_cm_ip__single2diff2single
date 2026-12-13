@@ -1,0 +1,36 @@
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+
+Class bypass_vref (0):  Merged 1 parallel devices.
+Class bypass_vref (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: bypass_vref                     |Circuit 2: bypass_vref                     
+-------------------------------------------|-------------------------------------------
+cap_nmos_06v0_b (2->1)                     |cap_nmos_06v0_b (2->1)                     
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 2                          |Number of nets: 2                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bypass_vref                     |Circuit 2: bypass_vref                     
+-------------------------------------------|-------------------------------------------
+vref                                       |vref                                       
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bypass_vref and bypass_vref are equivalent.
+
+Final result: Circuits match uniquely.
+.

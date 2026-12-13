@@ -1,0 +1,39 @@
+{
+ "cell": "bypass_vcm",
+ "device": "cap_nmos_06v0_b",
+ "gate": "vcm",
+ "plate": "vss",
+ "units": 2,
+ "W_um": 24.0,
+ "L_um": 12.0,
+ "gate_area_um2": 576.0,
+ "area_target_um2": 576.0,
+ "c_pF": [
+  1.056,
+  1.242
+ ],
+ "size_um": [
+  27.76,
+  27.06
+ ],
+ "pins": {
+  "vcm": [
+   "Metal2",
+   20.14,
+   26.86
+  ],
+  "vss": [
+   "Metal1",
+   13.88,
+   0.6
+  ]
+ },
+ "generator": "l1-passives ecd95c71 moscap.py (kind n, strip) + n-well, by scripts/l2_slot/bypass_cap.py",
+ "drc": 0,
+ "drc_per": {},
+ "lvs": true,
+ "negative_fails": true,
+ "magic_drc": 0,
+ "netgen": true,
+ "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %."
+}
