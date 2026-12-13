@@ -87,8 +87,10 @@ TAPS = {
     # bias_dist_pd's below it (y 185.7 .. 186.7 vss, 187.8 .. 188.8 vdd)
     ("XOA", "vss"): (131.6, 251.3), ("XOA", "vdd"): (142.1, 253.4),
     ("XD", "vdd"): (271.6, 187.6), ("XD", "vss"): (352.1, 185.5),
-    # R5: pad_ref_rb's taps below it, vertical drops over it to the top trunks
-    ("XR", "vss"): (151.2, 333.9), ("XR", "vdd"): (153.3, 333.9),
+    # R5: pad_ref_rb's and the bypass caps' taps below them (under their supply pins), vertical drops over them to the
+    # top trunks
+    ("XR", "vdd"): (35.0, 333.9), ("XR", "vss"): (72.8, 333.9),
+    ("XCBR", "vss"): (102.9, 333.9), ("XCBM", "vss"): (141.4, 333.9),
     # east zone, as delivered
     ("XRB", "sub"): (1190.8, 196.0),
     ("XDO", "g"): (1220.1, 128.1), ("XDO", "vss"): (1242.5, 125.3),
@@ -228,10 +230,20 @@ SLOT_PARTS = {"s2d_slot": "gf180mcu_IOPadSingle2Diff", "d2s_slot": "gf180mcu_IOP
 def sheet_ports(sheets, cell):
     """port order of a sheet subcircuit (the block's own sheet netlist, or a pad's slot part: s2d_slot, d2s_slot)"""
     if cell in PB.BLOCKS:
-        f = os.path.join(sheets, PB.BLOCKS[cell]["netlist"])
+        nl = PB.BLOCKS[cell]["netlist"]
+        nl = nl[0] if isinstance(nl, (list, tuple)) else nl       # the block's own sheet comes first
+        m = __import__("re").match(r"^([0-9a-f]{7,40}):(.+)$", nl)
+        if m:                                                     # a sheet at a pinned commit (p3block)
+            import subprocess
+            f = f"{m.group(1)}:{m.group(2)}"
+            txt = subprocess.run(["git", "-C", sheets, "show", f], capture_output=True, check=True,
+                                 text=True).stdout.replace("\n+", " ")
+        else:
+            f = os.path.join(sheets, nl)
+            txt = open(f).read().replace("\n+", " ")
     else:
         f = os.path.join(sheets, "macros", SLOT_PARTS[cell], "netlist", "source", cell + ".spice")
-    txt = open(f).read().replace("\n+", " ")
+        txt = open(f).read().replace("\n+", " ")
     for line in txt.splitlines():
         t = line.split()
         if t and t[0].lower() == ".subckt" and t[1] == cell:
@@ -275,6 +287,8 @@ def d2s_pad1(sheets):
 def prim_gds(c):
     if c in PB.BLOCKS:
         return PB.block_gds(c)
+    if c.startswith("bypass_cap_"):
+        return SL.gds_of(c)
     if c.startswith("p3_"):
         return os.path.join(HELP, c + ".gds")
     return P.path(c)
@@ -298,6 +312,8 @@ def placements(sheets, boxes, pad1=None):
             nets = {"vcm": "vcm", "vref": "vref", "en_b": j(inst["XPDV"]["nodes"][1]), "vss": "vss_5v0"}
         elif cell == "l2s_do":
             nets = dict({f"do{k}": inst[f"XDO{k}"]["nodes"][0] for k in range(12)}, g="vdd_3v3", vss="vss_3v3")
+        elif cell.startswith("bypass_cap_"):           # the sheet's XCBR / XCBM: plate c, body vss
+            nets = {"c": j(inst[name]["nodes"][0]), "vss": "vss_5v0"}
         elif cell == "l2s_rbus":
             nets = {"sub": "vss_5v0"}
             for k in range(4):
@@ -413,7 +429,9 @@ STUB_PORT = {"s16_an_0_outp": "s16_an_0_outp", "s16_an_0_outn": "s16_an_0_outn",
 # task R: the pad sessions' strip cells in place of the placeholders. Off by default (the owner holds the global placement,
 # 8 Dec 18:20; the pushed slot_16 stays as it is): S16_STRIP_OUT=1 puts l2-output-pad's delivered d2s_slot (D2S_R) in,
 # S16_STRIP_IN=1 the input strip once its cell and lock exist.
-STRIPS_DELIVERED = {"in": os.environ.get("S16_STRIP_IN") == "1", "out": os.environ.get("S16_STRIP_OUT") == "1"}
+# Slot pass of 13 Dec: both strips are in (the input strip is this session's block s2d_slot, built by p3block; the
+# output strip l2-output-pad's d2s_slot, P.LOCK D2S_R); S16_STRIP_IN=0 / S16_STRIP_OUT=0 bring the placeholders back
+STRIPS_DELIVERED = {"in": os.environ.get("S16_STRIP_IN", "1") == "1", "out": os.environ.get("S16_STRIP_OUT", "1") == "1"}
 STRIP_OF = {"s2d_slot": "in", "d2s_slot": "out"}
 
 
@@ -503,7 +521,7 @@ def supplies(routed, final, pad1=None):
         if STRIPS_DELIVERED[k]:
             name = {"in": "s2d_slot", "out": "d2s_slot"}[k]
             src = db.Layout()
-            src.read(P.path(name))
+            src.read(PB.block_gds(name) if name in PB.BLOCKS else P.path(name))
             c = ly.create_cell(name)
             c.copy_tree(src.cell(name))
             bb = c.bbox().to_dtype(ly.dbu)
@@ -511,6 +529,10 @@ def supplies(routed, final, pad1=None):
         else:
             c = strip_cell(ly, k)
         top.insert(db.CellInstArray(c.cell_index(), db.Trans(0, um(SL.BANDS[k][0]))))
+    if STRIPS_DELIVERED["in"]:                         # top-level names of the input pad's nets at its pins (x 0)
+        import stretto_s2d as S2
+        for n, y in S2.WEST.items():
+            top.shapes(ly.layer(36, 10)).insert(db.Text("s16_an_0_" + n, db.Trans(um(0.12), um(SL.BANDS["in"][0] + y))))
     if STRIPS_DELIVERED["out"]:                        # top-level names of the output pad's nets at its pins (x 0)
         for n, y in zip(SL.PAD1_NETS[SL.PAD1_CUT], SL.PAD1_Y):
             top.shapes(ly.layer(36, 10)).insert(db.Text("s16_an_1_" + n, db.Trans(um(0.12), um(y))))
@@ -705,7 +727,8 @@ def rn_for(sheet):
     return {k: v for k, v in RN.items() if k in nets and (v in nets or "[" in v)}
 
 
-BLOCK_CELLS = ["s16_ctrl", "pad_ref_rb", "bias_dist_pd", "oa_core_pd", "bg_core_pd"]
+BLOCK_CELLS = ["s16_ctrl", "pad_ref_rb", "bias_dist_pd", "oa_core_pd", "bg_core_pd", "s2d_slot"]
+CAP_REF = os.path.join(ROOT, "macros", "bypass_cap", "netlist", "lvs")     # bypass_cap.py's references
 
 
 def subckt_line(f, cell):
@@ -732,7 +755,7 @@ def refs(sheets, d):
     ports = list(dict.fromkeys(rn(p) for p in subs["slot_16"]["ports"]))
     used = {ins["cell"] for ins in subs["slot_16"]["insts"].values()}
     part_refs = {c: P.path(c, "net") for c in SLOT_PARTS if c in used}      # s2d_slot, and d2s_slot after the split
-    part_refs = {c: f for c, f in part_refs.items() if STRIPS_DELIVERED[STRIP_OF[c]]}   # placeholders: left out
+    part_refs = {c: f for c, f in part_refs.items() if STRIPS_DELIVERED[STRIP_OF[c]] and c not in BLOCK_CELLS}
     os.makedirs(d, exist_ok=True)
     for c in FLAT_PARTS & set(part_refs):
         flat = os.path.join(d, c + "_flat.spice")
@@ -742,6 +765,9 @@ def refs(sheets, d):
     for iname, ins in subs["slot_16"]["insts"].items():
         cell = ins["cell"]
         if cell == "vsource" or (cell in SLOT_PARTS and not STRIPS_DELIVERED[STRIP_OF[cell]]):
+            continue
+        if iname in SL.CAP_CELL:                       # bypass_cap area=... -> the drawn cell of that area
+            lines.append(f"{iname} {' '.join(rn(n) for n in ins['nodes'])} {SL.CAP_CELL[iname]}")
             continue
         if cell in BLOCK_CELLS or cell in part_refs:
             bmap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))
@@ -771,7 +797,8 @@ def refs(sheets, d):
                 line = "X" + line
             fixed.append(line)
         return "\n".join(fixed) + "\n"
-    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(BLOCK_CELLS) | set(part_refs))]
+    caps = sorted(set(SL.CAP_CELL.values()))
+    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(BLOCK_CELLS) | set(part_refs) | set(caps))]
     spice = [top]
     for c, ref in part_refs.items():
         calls = set(re.findall(r"^\.subckt\s+(\S+)", open(ref).read(), re.M | re.I))
@@ -781,6 +808,9 @@ def refs(sheets, d):
         base = os.path.join(ROOT, "macros", PB.BLOCKS[c]["macro"], "netlist", "lvs", c)
         cdl.insert(0, open(base + ".cdl").read())
         spice.insert(0, open(base + ".spice").read())
+    for c in caps:
+        cdl.insert(0, open(os.path.join(CAP_REF, c + ".cdl")).read())
+        spice.insert(0, open(os.path.join(CAP_REF, c + ".spice")).read())
     out = dict(cdl=os.path.join(d, "slot_16.cdl"), spice=os.path.join(d, "slot_16.spice"), rev=rev, ports=ports)
     open(out["cdl"], "w").write("\n".join(cdl))
     open(out["spice"], "w").write("\n".join(spice))
