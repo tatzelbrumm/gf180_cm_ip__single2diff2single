@@ -802,3 +802,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 
 - migration 1f1d9539, clean worktree, 31 s: 176/176 rows pass. Ivdd3 −0.92 µA in B_ss_ff_m40C_3v3_3v0 mode 0 (no limit; note for g2-slot). ACCEPTANCE entry on migration.
 - l2-slot idle (pad cell and s2d_slot done; PEX and slot pin work open). l1-logic-macros idle. Recommendation to owner: l1-logic-macros lays out decoder plus level shifters as one block.
+- Owner's go: l1-logic-macros lays out s16_sm_decoder with its 37 level shifters as one block (`macros/s16_ctrl/layout/`, branch claude/l1-logic-macros). Task sent; slot placement stays with l2-slot.
