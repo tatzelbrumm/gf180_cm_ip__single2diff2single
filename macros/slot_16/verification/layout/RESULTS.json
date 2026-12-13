@@ -1,6 +1,6 @@
 {
  "block": "slot_16",
- "sheets_commit": "a635e3bc",
+ "sheets_commit": "820dcdd1",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/slot_16/verification/layout/drc/slot_16.klayout.drc/slot_16.lyrdb",
@@ -21,7 +21,7 @@
   "ok": true,
   "missing": [],
   "reference": 63,
-  "layout_named_nets": 131,
+  "layout_named_nets": 287,
   "joined": []
  },
  "harness_strips": {
@@ -110,7 +110,35 @@
    375.0
   ],
   "ok": true,
-  "shapes": {}
+  "shapes": {},
+  "art": "aloisius_art",
+  "art_at": [
+   1003.9,
+   164.1
+  ],
+  "art_placed": true
+ },
+ "papst": {
+  "at": [
+   340.0,
+   29.8
+  ],
+  "plate": [
+   336.9,
+   26.8,
+   798.25,
+   70.15
+  ],
+  "strap": [
+   291.0,
+   45.0,
+   337.9,
+   51.0
+  ],
+  "placed": true,
+  "shield_v4": true,
+  "shapes": {},
+  "ok": true
  },
  "primitives": {
   "pmos_oa_core_mirror": {
@@ -363,66 +391,6 @@
    "gds": "macros/glue/xgate/layout/xgate.gds",
    "netlist": "macros/glue/xgate/netlist/schematic/xgate_klayout.cdl",
    "netgen": "macros/glue/xgate/netlist/schematic/xgate_magic.spice"
-  },
-  "bd_oa_mirror": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_oa_mirror.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_oa_mirror.cdl"
-  },
-  "bd_oa_casc": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_oa_casc.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_oa_casc.cdl"
-  },
-  "bd_bg_casc": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_bg_casc.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_bg_casc.cdl"
-  },
-  "bd_hb_casc": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_hb_casc.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_hb_casc.cdl"
-  },
-  "bd_ext_casc": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_ext_casc.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_ext_casc.cdl"
-  },
-  "bd_bg_mirror": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_bg_mirror.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_bg_mirror.cdl"
-  },
-  "bd_ext_mirror": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_ext_mirror.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_ext_mirror.cdl"
-  },
-  "bd_h1_mirror": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_h1_mirror.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_h1_mirror.cdl"
-  },
-  "bd_h0_mirror": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/bd_h0_mirror.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/bd_h0_mirror.cdl"
-  },
-  "l2s_p_w20l1nf5": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/layout/l2s_p_w20l1nf5.gds",
-   "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w20l1nf5.cdl"
-  },
-  "rx_mpr": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd/layout/rx_mpr.gds",
-   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/rx_mpr.cdl"
-  },
-  "rx_mn": {
-   "commit": null,
-   "gds": "macros/l2_slot_primitives/bd_n/layout/gds/rx_mn.gds",
-   "netlist": "macros/l2_slot_primitives/bd_n/netlist/schematic/rx_mn_klayout.cdl"
   },
   "s16_switch_matrix": {
    "commit": "dba6c16b",

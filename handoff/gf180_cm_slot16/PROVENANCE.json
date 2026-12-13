@@ -6,15 +6,15 @@
    "made_from": {
     "blocks": [],
     "slot_src": {
-     "blob_at_commit": "86a80dd9e3a21c4e7c4e27193525aa170079ad84",
-     "commit": "1ee7acbc987bd3a9d3e188ff6c74fae851746544",
+     "blob_at_commit": "fcf8b122692076480f2428be8ec59dc0dfb251bc",
+     "commit": "f217dd72b00d7433ce8c76a53b45269543c6ff19",
      "path": "macros/slot_16/layout/slot_16.gds",
      "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
-     "sha256": "2832475a273f575a83f63b88cefe2d5a3dbeb9d73a68b584c5f2851247316efa",
-     "uncommitted_changes": false
+     "sha256": "3ac0981745193b7ce5d533c9720a6a83ec1302d5cc13f739c0a2f87ce6fdd8c3",
+     "uncommitted_changes": true
     }
    },
-   "sha256": "2832475a273f575a83f63b88cefe2d5a3dbeb9d73a68b584c5f2851247316efa"
+   "sha256": "3ac0981745193b7ce5d533c9720a6a83ec1302d5cc13f739c0a2f87ce6fdd8c3"
   },
   "pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz": {
    "how": "gzip -9, mtime 0, no name",
@@ -131,7 +131,7 @@
     "inputs": {
      "gds": {
       "blob_at_commit": "179b6dd96293130eb36c5df87876369ccea6a0bb",
-      "commit": "8f87b826b95bf20f00d521a238cf33baf9bc1d52",
+      "commit": "dc058d3c9a78715ed50e9cde7607e245fbcb8f3b",
       "path": "macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds",
       "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
       "sha256": "435478f4102ccf28d0cf85d3131b041f874b2f254a071173e7dad9511aaaaf2f",
@@ -139,7 +139,7 @@
      },
      "spice": {
       "blob_at_commit": "27035ebbf6397967c9320bdb7efb97115aed88b7",
-      "commit": "8f87b826b95bf20f00d521a238cf33baf9bc1d52",
+      "commit": "dc058d3c9a78715ed50e9cde7607e245fbcb8f3b",
       "path": "macros/gf180mcu_IOPadSingle2Diff/pad75/netlist/lvs/gf180mcu_IOPadSingle2Diff.spice",
       "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
       "sha256": "ccbc3def17872e6a7879e7313c03665e5a218c777eb100b19263a11270d0893a",
@@ -164,7 +164,7 @@
     "inputs": {
      "gds": {
       "blob_at_commit": "179b6dd96293130eb36c5df87876369ccea6a0bb",
-      "commit": "8f87b826b95bf20f00d521a238cf33baf9bc1d52",
+      "commit": "dc058d3c9a78715ed50e9cde7607e245fbcb8f3b",
       "path": "macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds",
       "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
       "sha256": "435478f4102ccf28d0cf85d3131b041f874b2f254a071173e7dad9511aaaaf2f",
@@ -172,7 +172,7 @@
      },
      "spice": {
       "blob_at_commit": "27035ebbf6397967c9320bdb7efb97115aed88b7",
-      "commit": "8f87b826b95bf20f00d521a238cf33baf9bc1d52",
+      "commit": "dc058d3c9a78715ed50e9cde7607e245fbcb8f3b",
       "path": "macros/gf180mcu_IOPadSingle2Diff/pad75/netlist/lvs/gf180mcu_IOPadSingle2Diff.spice",
       "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
       "sha256": "ccbc3def17872e6a7879e7313c03665e5a218c777eb100b19263a11270d0893a",
@@ -197,7 +197,7 @@
     "inputs": {
      "gds": {
       "blob_at_commit": "179b6dd96293130eb36c5df87876369ccea6a0bb",
-      "commit": "8f87b826b95bf20f00d521a238cf33baf9bc1d52",
+      "commit": "dc058d3c9a78715ed50e9cde7607e245fbcb8f3b",
       "path": "macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds",
       "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
       "sha256": "435478f4102ccf28d0cf85d3131b041f874b2f254a071173e7dad9511aaaaf2f",
@@ -205,7 +205,7 @@
      },
      "spice": {
       "blob_at_commit": "27035ebbf6397967c9320bdb7efb97115aed88b7",
-      "commit": "8f87b826b95bf20f00d521a238cf33baf9bc1d52",
+      "commit": "dc058d3c9a78715ed50e9cde7607e245fbcb8f3b",
       "path": "macros/gf180mcu_IOPadSingle2Diff/pad75/netlist/lvs/gf180mcu_IOPadSingle2Diff.spice",
       "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
       "sha256": "ccbc3def17872e6a7879e7313c03665e5a218c777eb100b19263a11270d0893a",
@@ -252,13 +252,13 @@
   "lines": [
    "CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)",
    "CHECK pins       PASS  70 labels in slot_16, 70 in source, missing [], extra []",
-   "CHECK art        SKIP  papst_text: absent, not checked; aloisius_art: absent, not checked",
-   "CHECK shield     SKIP  papst_text absent: shield not checked",
+   "CHECK art        PASS  papst_text at 340,29.8: XOR 0, texts same; aloisius_art at 1003.9,164.1: XOR 0, texts same",
+   "CHECK shield     SKIP  Metal4 of slot_16 in the papst_text box: 0.00 um2 (shield absent, not checked)",
    "CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0",
    "CHECK inside     PASS  no blocks",
-   "CHECK papst_m45  SKIP  no blocks; art absent, not checked",
-   "CHECK papst_m3   SKIP  no blocks; art absent, not checked",
-   "CHECK aloisius   SKIP  no blocks; art absent, not checked",
+   "CHECK papst_m45  PASS  no blocks",
+   "CHECK papst_m3   PASS  no blocks",
+   "CHECK aloisius   PASS  no blocks",
    "CHECK upper      PASS  no blocks"
   ],
   "ok": true
