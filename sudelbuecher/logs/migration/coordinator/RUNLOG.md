@@ -797,3 +797,8 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Taken onto `migration` (commit 1f1d9539): `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md` and an ACCEPTANCE entry. Decoder sheet, `macros/glue/std_mux4_2` and checks stay on `claude/l1-logic-macros`.
 - To the owner: PDK xschem symbol pin-order fault (mux4_2 and nine more), 37 level-shifter rows for l2-slot (needs a go).
 - Still waiting: owner's answer on running the slot CACE deck schematic view myself.
+
+## 13 Dec: slot CACE deck schematic view (owner asked me to run it)
+
+- migration 1f1d9539, clean worktree, 31 s: 176/176 rows pass. Ivdd3 −0.92 µA in B_ss_ff_m40C_3v3_3v0 mode 0 (no limit; note for g2-slot). ACCEPTANCE entry on migration.
+- l2-slot idle (pad cell and s2d_slot done; PEX and slot pin work open). l1-logic-macros idle. Recommendation to owner: l1-logic-macros lays out decoder plus level shifters as one block.
