@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:40
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:52
 
 .SUBCKT slot_16
 X$2 vdd_3v3 \$27 \$4 \$5 \$6 \$7 \$9 \$10 \$8 \$12 s16_an_0_outn s16_an_0_outp
@@ -23,7 +23,7 @@ X$12 \$139 \$147 \$140 \$150 \$153 \$133 \$134 \$154 \$130 \$155 \$135 \$181
 + \$136 \$137 \$138 \$156 \$162 \$158 \$170 \$151 \$15 \$182 \$108 \$149 \$131
 + \$145 \$164 \$144 \$38 \$163 \$165 \$159 \$172 \$148 \$142 \$161 \$143 \$132
 + \$11 \$166 \$157 \$152 \$171 \$167 \$141 vdd_5v0 \$198 vss_5v0 bias_dist_pd
-X$13 \$198 \$182 \$22 \$139 \$12 vdd_5v0 \$23 vss_5v0 pad_ref_rb
+X$13 \$198 \$182 \$22 \$12 vdd_5v0 \$139 \$23 vss_5v0 pad_ref_rb
 X$14 \$171 \$168 vdd_5v0 ibias0 \$172 vss_5v0 s16_bias_rx
 X$15 \$145 \$160 vdd_5v0 \$146 \$166 vss_5v0 s16_bias_rx
 X$16 \$167 \$169 vdd_5v0 ibias1 \$170 vss_5v0 s16_bias_rx
@@ -163,15 +163,15 @@ M$10 vdd vbp vdd vdd pfet_06v0 L=4U W=8U AS=2.44P AD=2.44P PS=14.88U PD=14.88U
 M$18 \$4 vbp vdd vdd pfet_06v0 L=4U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
 M$22 \$5 vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
 M$26 \$21 \$27 \$2 vdd pfet_06v0 L=2U W=10U AS=4.4P AD=4.4P PS=21.76U PD=21.76U
-M$27 outn \$27 \$25 vdd pfet_06v0 L=2U W=10U AS=4.4P AD=4.4P PS=21.76U PD=21.76U
+M$27 outn \$27 \$24 vdd pfet_06v0 L=2U W=10U AS=4.4P AD=4.4P PS=21.76U PD=21.76U
 M$30 vdd \$27 vdd vdd pfet_06v0 L=2U W=2U AS=0.88P AD=0.88P PS=5.76U PD=5.76U
-M$31 outp \$27 \$24 vdd pfet_06v0 L=2U W=10U AS=4.4P AD=4.4P PS=21.76U PD=21.76U
+M$31 outp \$27 \$25 vdd pfet_06v0 L=2U W=10U AS=4.4P AD=4.4P PS=21.76U PD=21.76U
 M$34 vdd \$21 vdd vdd pfet_06v0 L=4U W=4U AS=1.76P AD=1.76P PS=11.52U PD=11.52U
 M$35 \$2 \$21 vdd vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
 + PD=51.52U
-M$37 \$24 \$21 vdd vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
+M$37 \$25 \$21 vdd vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
 + PD=51.52U
-M$39 \$25 \$21 vdd vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
+M$39 \$24 \$21 vdd vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
 + PD=51.52U
 M$50 \$23 vss vdd vdd pfet_06v0 L=50U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
 M$51 vss \$4 \$4 vss nfet_06v0 L=6U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
@@ -2675,32 +2675,32 @@ C$1 c vss 1.3248e-12 cap_nmos_06v0_b A=576P P=144U
 C$1 c vss 2.9808e-12 cap_nmos_06v0_b A=1296P P=216U
 .ENDS bypass_cap_1296
 
-.SUBCKT pad_ref_rb ivcm iref vcm en_b en vdd vref vss
+.SUBCKT pad_ref_rb ivcm iref vcm en vdd en_b vref vss
 R$1 ivcm vss vss 205400 ppolyf_u_1k_6p0 L=205.4U W=1U
-M$27 vdd \$8 vdd vdd pfet_06v0 L=4U W=28U AS=8.54P AD=8.54P PS=44.76U PD=44.76U
-M$31 \$8 \$8 vdd vdd pfet_06v0 L=4U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
-M$35 \$12 \$8 vdd vdd pfet_06v0 L=4U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
-M$47 \$10 \$8 vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$55 \$10 ivcm \$11 \$10 pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$56 vcm vcm \$10 \$10 pfet_06v0 L=1U W=20U AS=5.2P AD=5.2P PS=21.04U PD=21.04U
-M$59 \$15 en_b iref vdd pfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
-M$60 vdd \$12 vref vss nfet_06v0 L=3U W=120U AS=57.6P AD=57.6P PS=247.68U
+M$27 vdd \$7 vdd vdd pfet_06v0 L=4U W=28U AS=8.54P AD=8.54P PS=44.76U PD=44.76U
+M$31 \$7 \$7 vdd vdd pfet_06v0 L=4U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
+M$35 \$11 \$7 vdd vdd pfet_06v0 L=4U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
+M$47 \$9 \$7 vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$55 \$9 ivcm \$10 \$9 pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$56 vcm vcm \$9 \$9 pfet_06v0 L=1U W=20U AS=5.2P AD=5.2P PS=21.04U PD=21.04U
+M$59 \$16 en_b iref vdd pfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$60 vdd \$11 vref vss nfet_06v0 L=3U W=120U AS=57.6P AD=57.6P PS=247.68U
 + PD=247.68U
-M$68 vcm \$11 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
-M$69 \$11 \$11 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
-M$72 vss \$11 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
-M$78 vss \$15 vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U
+M$68 vcm \$10 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
+M$69 \$10 \$10 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
+M$72 vss \$10 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$78 vss \$16 vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U
 + PD=6.72U
-M$79 \$15 \$15 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=16.8U PD=16.8U
-M$80 \$8 \$15 vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U
+M$79 \$16 \$16 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=16.8U PD=16.8U
+M$80 \$7 \$16 vss vss nfet_06v0 L=6U W=2.4U AS=1.152P AD=1.152P PS=6.72U
 + PD=6.72U
-M$87 \$15 en iref vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$87 \$16 en iref vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
 M$88 vcm en_b vss vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
 M$89 vref en_b vss vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
-M$90 \$15 en_b vss vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
-M$91 vref \$15 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$90 \$16 en_b vss vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$91 vref \$16 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
 C$93 vcm vss 3.312e-13 cap_nmos_06v0_b A=144P P=48U
-M$94 \$12 \$12 vss vss nfet_06v0 L=15U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$94 \$11 \$11 vss vss nfet_06v0 L=15U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
 .ENDS pad_ref_rb
 
 .SUBCKT bias_dist_pd en_rb_b irb_oa s2d_hb_b irb_hb s2d_oa s2d_bg s2d_hb
@@ -2881,7 +2881,7 @@ R$67 \$3 vss vss 229100 ppolyf_u_1k_6p0 L=229.1U W=1U
 R$73 vss \$4 vss 252800 ppolyf_u_1k_6p0 L=252.8U W=1U
 Q$76 vss vss \$5 pnp_05p00x05p00 AE=200P PE=160U AB=41.9904P PB=25.92U
 + AC=41.9904P PC=25.92U NE=8
-Q$81 vss vss \$4 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U
+Q$83 vss vss \$4 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U
 + AC=41.9904P PC=25.92U NE=1
 M$85 \$6 \$6 \$4 vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
 M$86 vpc \$6 \$3 vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U

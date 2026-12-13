@@ -1,6 +1,6 @@
 {
  "block": "slot_16",
- "sheets_commit": "9a3c866d",
+ "sheets_commit": "820dcdd1",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/slot_16/verification/layout/drc/slot_16.klayout.drc/slot_16.lyrdb",
@@ -117,6 +117,28 @@
    164.1
   ],
   "art_placed": true
+ },
+ "papst": {
+  "at": [
+   340.0,
+   29.8
+  ],
+  "plate": [
+   336.9,
+   26.8,
+   798.25,
+   70.15
+  ],
+  "strap": [
+   291.0,
+   45.0,
+   337.9,
+   51.0
+  ],
+  "placed": true,
+  "shield_v4": true,
+  "shapes": {},
+  "ok": true
  },
  "primitives": {
   "pmos_oa_core_mirror": {

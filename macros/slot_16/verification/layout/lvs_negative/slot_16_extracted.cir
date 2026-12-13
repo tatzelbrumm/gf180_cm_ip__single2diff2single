@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:39
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:52
 
 .SUBCKT slot_16
 X$2 vdd_3v3 \$27 \$4 \$5 \$6 \$7 \$9 \$10 \$8 \$12 s16_an_0_outn s16_an_0_outp
@@ -2848,9 +2848,9 @@ M$288 vpc_bg iref_bg \$55 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 .ENDS bias_dist_pd
 
 .SUBCKT oa_core_pd en_b vpc vdd vpg en vss
-M$1 \$5 \$5 vss vss nfet_06v0 L=2U W=45U AS=21.6P AD=21.6P PS=98.64U PD=98.64U
-M$2 vss \$5 vss vss nfet_06v0 L=2U W=6U AS=2.88P AD=2.88P PS=17.76U PD=17.76U
-M$3 \$2 \$5 \$3 vss nfet_06v0 L=2U W=90U AS=43.2P AD=43.2P PS=197.28U PD=197.28U
+M$1 \$4 \$4 vss vss nfet_06v0 L=2U W=45U AS=21.6P AD=21.6P PS=98.64U PD=98.64U
+M$2 vss \$4 vss vss nfet_06v0 L=2U W=6U AS=2.88P AD=2.88P PS=17.76U PD=17.76U
+M$3 \$2 \$4 \$5 vss nfet_06v0 L=2U W=90U AS=43.2P AD=43.2P PS=197.28U PD=197.28U
 M$34 \$9 \$9 vss vss nfet_06v0 L=17.5U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
 M$36 vss \$9 vss vss nfet_06v0 L=17.5U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
 M$37 \$2 \$9 vss vss nfet_06v0 L=17.5U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
@@ -2865,11 +2865,11 @@ M$57 \$5.ms1 en_b vdd vdd pfet_06v0 L=50U W=0.5U AS=0.22P AD=0.22P PS=1.88U
 + PD=1.88U
 M$58 vss en_b \$10 vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
 M$59 vpc \$10 vss vss nfet_06v0 L=2U W=0.5U AS=0.24P AD=0.24P PS=1.96U PD=1.96U
-M$60 \$3 \$9 vpc vss nfet_06v0 L=1U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
+M$60 \$5 \$9 vpc vss nfet_06v0 L=1U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
 M$61 \$10 \$9 vss vss nfet_06v0 L=1U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
 M$62 vpc vpc vpg vdd pfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
 M$63 \$9 vpc \$13 vdd pfet_06v0 L=1U W=2U AS=0.96P AD=0.96P PS=4.96U PD=4.96U
-M$64 \$5 vpc \$12 vdd pfet_06v0 L=1U W=8U AS=3.84P AD=3.84P PS=17.92U PD=17.92U
+M$64 \$4 vpc \$12 vdd pfet_06v0 L=1U W=8U AS=3.84P AD=3.84P PS=17.92U PD=17.92U
 M$66 vpg en vdd vdd pfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
 .ENDS oa_core_pd
 
