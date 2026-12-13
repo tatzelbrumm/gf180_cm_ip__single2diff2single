@@ -327,3 +327,14 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
   cause BNC L 15 -> 6 (vbnc down about 0.24 V, as in the pad). vcm, current (<= 16.3 uA), start-up (<= 1.28 us) pass.
   Bench bug found: bandgap mode must power down the OA core (both summed: iref 10 uA); fixed in the bench.
 - Commits 88f27345, 06b82518 on claude/g2-slot. Open: window at low vref (g2-input-pad) or a replica above the copy.
+
+## 2026-12-13 (night) — option (b), dummies, three macros as CACE decks
+
+- Owner option (b): replica BNC back to 1u/15u (deliberately not a copy). 09c62bc3: OA 144/180, BG 141/180 vs 0.47..0.81 V.
+- Owner: vref band 0.85 V at 125 C (g2-input-pad 67dd4c07). rb_v6 recount: OA 180/180, BG 149/180.
+- Owner: resistor dummies out of pad_ref_rb (6bfd2a92); typical unchanged.
+- pad_ref_rb testbench = rb_v6 drawn (cace_rb.py), deck (op + start-up), 375 runs. Trouble on the way: transient stalls
+  (ad/pd expressions -> rshunt; cap_nmos_06v0_b -> op for DC values), a parser that matched lines inside subckts,
+  a dropped variable in a generator edit. Stray label gh in vcm_rb removed.
+- oa_core_pd / bg_core_pd decks from the block testbenches (cace_cores.py): all pass (OA 180, BG 540 runs).
+- Commits 45d90660, 6bfd2a92, 7a03e694, a5b63c9c. Reported to the coordinator.

@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: model identifiers only (the owner's e-mail address stays in, owner's decision of 9 Dec).
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 01:43; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:31; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -25945,7 +25945,7 @@ Set task 18 to completed.]*
 
 Last step: the running log and a chat-log re-export on `sudel_buecher`. The export script runs locally and prints almost nothing, so it costs few tokens:
 
-*[Append RUNLOG, re-export chat log, push notes (in the cloud container).]*
+*[Append RUNLOG, re-export chat log, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -25976,6 +25976,1593 @@ open(f,'w').write(t)
 print("turns", t.count("\n## Turn"), "models left", len(re.findall(r'claude-(opus|sonnet|haiku|fable)-\d|(Opus|Sonnet|Haiku|Fable) \d', t)))
 EOF
 cd /home/user/sudel && sed -i 's/1 to 9 Dec 2026, 96 turns:/1 to 13 Dec 2026:/' sudelbuecher/chatlog/README.md && git add -A sudelbuecher/logs/migration/g2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md sudelbuecher/chatlog/README.md && git commit -q -m "g2-slot: RUNLOG and chat log through 13 Dec (replica re-sync, bypass_cap macro)" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD && git push -q origin sudel_buecher && echo pushed && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+The coordinator relayed your 13 Dec decisions, four days after your hold, so I went ahead. I kept the runs to what the replica check needed: two 180-case grids and seven start-up cases, all on this container. The replica is re-synced and the bypass caps are now their own macro, but the re-synced replica fails the requested vref band at −40 °C and 27 °C.
+
+**Replica (`pad_ref_rb`), copied from the approved input-pad redesign:**
+- F is now four copies of the pad's new fold cascode CX (30u/3u nf 2, m 4); before it was 40u/2u. A single 120 µm device has no model bin.
+- BNC is now 1u/6u, as in the pad (was 1u/15u).
+- The pad's new BNK cascode has nothing to copy: the replica has no BN and no fold sinks, so vbnc still comes from BNC alone.
+
+**Bypass caps:** a new macro, `macros/bypass_cap`, specified by gate area in µm² so the layout can pick the shape and split.
+- Two instances in `slot_16.sch`: 576 µm² on `vcm_rb` and 1296 µm² on `vref_rb`, both to `vss_5v0`.
+- The old `bypass_rb` is removed from the replica; the buffer's compensation cap CB stays in `vcm_rb`.
+- All 13 sheets match their netlists, and I checked the new placement in a render.
+
+**Verification** (MOS and resistor corners varied independently, 180 runs for each reference):
+
+| Check | Limit | OA reference | Bandgap reference |
+| --- | --- | --- | --- |
+| vref | 0.47–0.81 V | 0.312–0.523 V, 60/180 pass | 0.283–0.612 V, 53/180 pass |
+| vcm | 1.03–1.25 V (1.15 at 3.0 V) | pass | pass |
+| replica current | 35 µA typical / 46 µA max | 11.2 / 13.8 µA | 12.0 / 16.3 µA |
+| start-up | none | within 1.3 µs at 7 corners | not run |
+
+Every failure is vref below 0.47 V. All OA cases fail at −40 °C and 27 °C and pass at 125 °C. The cause is the shorter BNC: it lowers vbnc by about 0.24 V, which is the pad's intended "lower the floor". The replica follows it as a copy should; the 0.47–0.81 V band was set around the old floor.
+
+**Decision for you:** I made no design change beyond the copy. There are two ways to fix it:
+- **Accept the lower vref:** g2-input-pad runs its window check at vref 0.28–0.47 V. Their INL scan is fine down to 0.14 V at 125 °C, but the lowest pad voltage would reach −0.37 V.
+- **Keep the old vref level:** the replica keeps the old BNC (1u/15u) only in its own copy. That raises vref by about 0.24 V, but the replica no longer tracks the pad's vbnc.
+
+I told the coordinator early that the device list was fixed so l2-slot could start layout, then sent the F correction (m 4 instead of one 120 µm device) with the report. The work is in commits 88f27345 and 06b82518 on `claude/g2-slot`, with results in `macros/pad_ref_rb/verification/v6/README.md` and a SUMMARY §16 section. The running log and the chat log on `sudel_buecher` are updated through today, with your e-mail address left in.
+
+## Turn 99 — 2026-12-13 01:43
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator says the input-pad redesign is now on `migration` (54a0d32e). Merging it and confirming the pad sizes match what I copied from 3510adf9:
+
+*[Merge migration, compare pad sizes, recheck sheets, push (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit -q origin/migration 2>&1 | tail -2; git log --oneline -1; git diff 3510adf9 HEAD --stat -- macros/gf180mcu_IOPadSingle2Diff/netlist/source docs/migration/g2-input-pad/DEVICES.md | tail -3; git diff --quiet 3510adf9 HEAD -- macros/gf180mcu_IOPadSingle2Diff/netlist/source && echo "pad source netlists identical to 3510adf9"; python3 scripts/g2slot/check_sheets.py 2>&1 | tail -1; git push -q origin claude/g2-slot && echo pushed
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator said the approved input-pad redesign is now on `migration`, so I merged it into `claude/g2-slot` (11bd3e73, pushed). Nothing about the replica changes. The pad netlists on `migration` are byte-identical to the 3510adf9 version I copied from. All 13 sheets still match their netlists. The device list and results I reported stand as they are, and I told the coordinator so.
+
+Your decision on the vref failure is still open: accept the lower vref and have g2-input-pad check the pad's window at vref 0.28–0.47 V, or keep the old BNC in the replica only so vref sits about 0.24 V higher. g2-slot starts nothing new until then.
+
+## Turn 100 — 2026-12-13 02:14
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+The owner chose option (b), relayed by the coordinator: the replica keeps BNC 1u/15u, the pad keeps 1u/6u. Applying that one change, then rerunning check_sheets and the three replica runs:
+
+*[Set replica BNC 1u/15u and rerun all replica checks (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def edit(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert s.count(a)==1,(p,a); s=s.replace(a,b)
+    open(p,"w").write(s)
+edit("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice",[
+ ("XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=6u nf=1","XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1"),
+ ("*   tree BNC 1u/6u at 2 uA (was 1u/15u)         -> BNC 1u/6u\n",
+  "*   tree BNC 1u/6u at 2 uA (was 1u/15u)         -> replica BNC stays 1u/15u: DELIBERATELY NOT A COPY (owner 13 Dec,\n*     option (b)). With the copy (1u/6u) vref fell to 0.28 .. 0.61 V, below the 0.47 .. 0.81 V band the pad was verified in;\n*     the longer BNC keeps the replica's vbnc about 0.24 V above the pad's.\n")])
+edit("macros/pad_ref_rb/schematic/xschem/bias_tree_rb.sch",[("{name=BNC\nL=6u\nW=1u\n","{name=BNC\nL=15u\nW=1u\n")])
+EOF
+python3 scripts/g2slot/check_sheets.py 2>&1 | grep -E "bias_tree_rb|TOTAL"; D=macros/pad_ref_rb/verification/v6; python3 scripts/g2slot/rb_v6.py startup $D/startup.json > $D/startup.txt; cat $D/startup.txt; (python3 scripts/g2slot/rb_v6.py corners $D/corners.json > $D/corners.txt; python3 scripts/g2slot/rb_v6.py corners $D/corners_bg.json bg > $D/corners_bg.txt) ; tail -4 $D/corners.txt; tail -4 $D/corners_bg.txt
+```
+
+</details>
+
+Start-up passes everywhere, but ff/ff at 125 °C and 5.5 V already gives vref 0.8175 V, just above the 0.81 V band edge, so the grids may show failures at the hot end. Waiting for both grids:
+
+*[Wait for both grids and summarize pass counts (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/pad_ref_rb/verification/v6; for i in $(seq 1 40); do grep -q "^180 runs" $D/corners_bg.txt 2>/dev/null && [ $(stat -c %Y $D/corners_bg.txt) -gt $(stat -c %Y $D/startup.txt) ] && break; sleep 15; done; python3 - <<'EOF'
+import json, collections
+for f in ("corners","corners_bg"):
+    R=json.load(open(f"macros/pad_ref_rb/verification/v6/{f}.json"))
+    print(f, "pass", sum(not r["fail"] for r in R), "of", len(R), collections.Counter(x.split()[0]+(" low" if "vref" in x and float(x.split()[1])<0.47 else (" high" if "vref" in x else "")) for r in R for x in r["fail"]))
+    for t in (-40,27,125):
+        x=[r for r in R if r["temp"]==t]; a=min(x,key=lambda r:r["vref"]); b=max(x,key=lambda r:r["vref"])
+        print(f"  {t:4d} C vref {a['vref']:.4f} ({a['mos']}/{a['res']} {a['vdd']}) .. {b['vref']:.4f} ({b['mos']}/{b['res']} {b['vdd']})  pass {sum(not r['fail'] for r in x)}/60")
+    print("  vcm", round(min(r["vcm"] for r in R),4), round(max(r["vcm"] for r in R),4), " I typ27 max", round(max(r["ib"] for r in R if r["mos"]==r["res"]=="typical" and r["temp"]==27)*1e6,2), " I max", round(max(r["ib"] for r in R)*1e6,2))
+    hi=[r for r in R if any("vref" in x and float(x.split()[1])>0.81 for x in r["fail"])]
+    for r in hi[:12]: print("   high:", r["mos"], r["res"], r["temp"], r["vdd"], round(r["vref"],4))
+EOF
+```
+
+</details>
+
+*[Update replica docs with option (b) results, commit, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="macros/pad_ref_rb/verification/v6/README.md"; s=open(p).read()
+a=s.index("| Check | Limit |")
+new="""**Current state: owner's option (b), 13 Dec** (replica BNC 1u/15u, deliberately not a copy of the pad's 1u/6u;
+F = 4 x CX = 30u/3u nf 2 m 4). The tables below are this state. The re-sync with BNC copied (1u/6u) is kept further
+down as the run that led to the decision.
+
+| Check | Limit | OA reference | Bandgap reference |
+| --- | --- | --- | --- |
+| vref, -40 C | 0.47 .. 0.81 V (g2-input-pad band at vcm 1.12 V) | 0.492 .. 0.527 V: pass 60 / 60 | 0.443 .. 0.622 V: **FAIL** 8 / 60 (below 0.47 V, ff MOS / ss R, 3.0 .. 5.5 V) |
+| vref, 27 C | same | 0.609 .. 0.652 V: pass 60 / 60 | 0.549 .. 0.778 V: pass 60 / 60 |
+| vref, 125 C | same | 0.787 .. 0.841 V: **FAIL** 36 / 60 (above 0.81 V) | 0.693 .. 0.994 V: **FAIL** 31 / 60 (above 0.81 V) |
+| vcm | SPEC 1.03 .. 1.25 V (1.15 V at 3.0 V) | 1.088 .. 1.149 V: pass | 1.088 .. 1.150 V: pass |
+| replica current, typical 27 C | SPEC <= 35 uA | <= 11.1 uA: pass | <= 12.0 uA: pass |
+| replica current, all corners | SPEC <= 46 uA | <= 13.7 uA: pass | <= 16.2 uA: pass |
+| start-up (1 % of final, after a 1 us ramp) | none | vcm <= 1.28 us, vref <= 0.68 us at 7 corners | not run |
+
+Totals: **OA 144 / 180 pass, bandgap 141 / 180 pass.** The failures are vref above 0.81 V at 125 C (both references;
+OA by up to 31 mV, bandgap by up to 0.18 V with ss or typical MOS and ff R) and, with the bandgap, below 0.47 V at -40 C
+(ff MOS with ss R, by up to 27 mV). The bandgap reference's iref follows 1 / R, so the resistor corner moves vref more
+there. No further design change was made (owner: "No other design change").
+
+### Before the decision: BNC copied (1u/6u), 06b82518
+
+"""
+b=s.index("Totals: OA 60 / 180 pass")
+s=s[:a]+new+s[a:b]+s[b:].replace("Totals: OA 60 / 180 pass, bandgap 53 / 180 pass; every failure is vref below 0.47 V.","Totals then: OA 60 / 180 pass, bandgap 53 / 180 pass; every failure was vref below 0.47 V.",1)
+s=s.replace("Files: `corners.txt` / `.json` (OA), `corners_bg.txt` / `.json` (bandgap), `startup.txt` / `.json`.",
+ "Files (current state, option (b)): `corners.txt` / `.json` (OA), `corners_bg.txt` / `.json` (bandgap), `startup.txt` /\n`.json`. The BNC-copied run's files are in git at 06b82518.")
+s=s.replace("**Not decided here** (no design change beyond the copy):","**Decided 13 Dec (owner, option (b)):** the second alternative below. Before that, the question was:")
+open(p,"w").write(s)
+p="macros/pad_ref_rb/README.md"; s=open(p).read()
+s=s.replace("  claude/g2-input-pad 3510adf9): F = 4 x CX = 30u/3u nf 2 m 4 (was 40u/2u), BNC 1u/6u (was 1u/15u). The pad's new BNK /\n  bnx has no counterpart (no BN, no fold sinks in the replica).",
+ "  claude/g2-input-pad 3510adf9, on migration as 54a0d32e): F = 4 x CX = 30u/3u nf 2 m 4 (was 40u/2u). The pad's new\n  BNK / bnx has no counterpart (no BN, no fold sinks in the replica).\n- **BNC deliberately differs from the pad's (owner 13 Dec, option (b)):** the replica keeps BNC 1u/15u, the pad has\n  1u/6u. Copied, vref fell to 0.28 .. 0.61 V (below the 0.47 .. 0.81 V band); with 1u/15u it is 0.44 .. 0.99 V.")
+s=s.replace("- **Verification:** `verification/v6/README.md` (vref now 0.28 .. 0.61 V: below the 0.47 .. 0.81 V band at -40 / 27 C;\n  vcm, current and start-up pass).",
+ "- **Verification:** `verification/v6/README.md`: OA 144 / 180, bandgap 141 / 180 pass (vref above 0.81 V at 125 C, and\n  with the bandgap below 0.47 V at -40 C); vcm, current and start-up pass.")
+open(p,"w").write(s)
+EOF
+cat >> docs/migration/g2-slot/SUMMARY.md <<'EOF'
+
+**Owner decision (13 Dec, via the coordinator), option (b):** the replica keeps BNC 1u/15u. This deliberately differs
+from the pad's 1u/6u; the replica header and `macros/pad_ref_rb/README.md` say so. XF stays 30u/3u nf 2 m 4. No other
+change. Rerun of check_sheets (0 mismatches) and rb_v6 (`macros/pad_ref_rb/verification/v6/README.md`):
+
+| Check | OA | Bandgap |
+| --- | --- | --- |
+| vref vs 0.47 .. 0.81 V | 0.492 .. 0.841 V: 144 / 180 pass; 36 above 0.81 V at 125 C | 0.443 .. 0.994 V: 141 / 180 pass; 31 above 0.81 V at 125 C, 8 below 0.47 V at -40 C |
+| vcm, replica current | pass (<= 13.7 uA) | pass (<= 16.2 uA) |
+| start-up | <= 1.28 us | not run |
+EOF
+git add -A macros/pad_ref_rb docs/migration/g2-slot/SUMMARY.md && git commit -q -m "g2-slot: replica BNC back to 1u/15u, deliberately not a copy (owner 13 Dec, option (b)); rb_v6 rerun: OA 144/180, bandgap 141/180 pass (vref above 0.81 V at 125 C; bandgap below 0.47 V at -40 C); vcm, current, start-up pass
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The owner's option (b) is in: the replica keeps BNC 1u/15u while the pad has 1u/6u. Even so, about a fifth of the corners still fall outside the 0.47–0.81 V vref band.
+
+| Reference | Pass | −40 °C | 27 °C | 125 °C |
+| --- | --- | --- | --- | --- |
+| OA | 144/180 | 60/60 | 60/60 | 24/60 (vref up to 0.841 V) |
+| bandgap | 141/180 | 52/60 (vref down to 0.443 V) | 60/60 | 29/60 (vref up to 0.994 V) |
+
+- **Hot end:** all OA failures are vref above 0.81 V at 125 °C, by up to 31 mV.
+- **Bandgap mode:** misses by more, up to 0.18 V too high at 125 °C and 27 mV too low at −40 °C. Its reference current follows the resistor corner, so that corner moves vref further.
+- **Everything else passes:** vcm is 1.088–1.150 V, the replica current is at most 12.0 µA typical and 16.2 µA across corners (limits 35/46 µA), and start-up settles within 1.3 µs. All 13 sheets still match their netlists.
+
+Per the owner's instruction I made no other design change. The two ends of the band against the pad window remain open for you and g2-input-pad: widen the window the pad is verified in, or change the replica again.
+
+The docs say the replica's BNC differs from the pad's on purpose (your decision of 13 Dec). Everything is in commit 09c62bc3 on `claude/g2-slot`, with results in `macros/pad_ref_rb/verification/v6/README.md`. I sent the coordinator the pass counts and rerun commands.
+
+## Turn 101 — 2026-12-13 02:35
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+*[Merge migration and read existing block test specs (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit -q origin/migration 2>&1|tail -1; git log --oneline -1; ls macros/oa_core_pd/testbenches/xschem macros/bg_core_pd/testbenches/xschem 2>&1 | head -20; grep -n "oa_core_pd\|bg_core_pd" -A12 scripts/g2slot/tb_specs.py | grep -i "limit\|spec\|corner\|temp\|vdd\|meas\|min\|max" | head -40
+```
+
+</details>
+
+*[Read OA core testbench results and limits (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/oa_core_pd/testbenches/xschem/results macros/bg_core_pd/testbenches/xschem/results; sed -n 1,60p macros/oa_core_pd/testbenches/xschem/results/*.md 2>/dev/null | head -70
+```
+
+</details>
+
+*[Read bandgap testbench limit rows (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep "^| BG\|conditions:" macros/bg_core_pd/testbenches/xschem/results/bg_core_pd_tb_all.md | cut -c1-260; grep "^| OA" macros/oa_core_pd/testbenches/xschem/results/oa_core_pd_tb_all.md | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Created task "M: pad_ref_rb testbench sheet (from rb_v6) + render + results".  
+Created task "M: CACE deck pad_ref_rb".  
+Created task "M: CACE decks oa_core_pd, bg_core_pd (after coordinator's Q1/Q2 answer)".]*
+
+*[Look at existing testbench structure to mirror (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/pad_ref_rb/testbenches/xschem/ macros/oa_core_pd/testbenches/xschem/render; sed -n 1,30p macros/oa_core_pd/testbenches/xschem/run_oa_core_pd_tb.py; grep -c "" macros/oa_core_pd/testbenches/xschem/oa_core_pd_tb.sch
+```
+
+</details>
+
+*[Locate the pad_ref_rb entry in tb_specs (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+s=open("scripts/g2slot/tb_specs.py").read()
+i=s.find('"pad_ref_rb"'); i=s.rfind("\n",0,s.find("pad_ref_rb_tb") if "pad_ref_rb_tb" in s else i)
+j=s.find("pad_ref_rb", i)
+# print the block that defines pad_ref_rb
+m=[x.start() for x in re.finditer(r"pad_ref_rb", s)]
+print(len(s), m[:20])
+EOF
+grep -n "^    \"pad_ref_rb\"\|^TB\[\|pad_ref_rb=\|name=\"pad_ref_rb\"\|cell=\"pad_ref_rb\"" scripts/g2slot/tb_specs.py | head; grep -n "^[A-Z_]* = \|^def \|^SPECS\|block=" scripts/g2slot/tb_specs.py | head -40
+```
+
+</details>
+
+*[Read the pad_ref_rb and bypass testbench specs (in the cloud container; 86 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 300,385p scripts/g2slot/tb_specs.py
+```
+
+</details>
+
+*[Read block symbol pins and the existing CACE results layout (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in macros/oa_core_pd/schematic/xschem/oa_core_pd.sym macros/bg_core_pd/schematic/xschem/bg_core_pd.sym macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sym macros/pad_ref_rb/schematic/xschem/pad_ref_rb.sym; do echo "== $(basename $f)"; grep "^B 5" $f | sed 's/^B 5 \(\S*\) \(\S*\) \(\S*\) \(\S*\) {name=\([^ }]*\).*/\5:\1,\2/' | awk -F'[:,]' '{printf "%s(%g,%g) ", $1, $2+2.5, $3+2.5}'; echo; done; grep "^B 5" /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym | head -4; ls macros/OgueyAebischerBias/verification/cace/results | head;
+```
+
+</details>
+
+*[Read testbench rc and an existing CACE results/template (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^#" macros/pad_ref_rb/testbenches/xschem/xschemrc | grep -i "source\|append" ; ls macros/OgueyAebischerBias/verification/cace/results/OgueyAebischerRef_06v0 | head; sed -n 1,12p macros/OgueyAebischerBias/verification/cace/templates/OgueyAebischerRef_06v0_tb_dc.sch | cut -c1-150
+```
+
+</details>
+
+The testbench xschemrc already chains the slot's rc, so it finds every block symbol, the new `bypass_cap` included. One more look: how the existing block testbenches write their model includes.
+
+*[Read model include style of existing testbenches (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "lib\|include\|tcleval\|control\|^C {devices/code" macros/oa_core_pd/testbenches/xschem/oa_core_pd_tb.sch | head -12; sed -n 1,25p scripts/g2slot/block_tb.py | head -25 | grep -n "xschem\|ngspice\|netlist"
+```
+
+</details>
+
+*[Wrote cace_rb.py (in the cloud container; 1 lines of output).]*
+
+*[Generate the pad_ref_rb testbench, template and deck (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/g2slot/cace_rb.py 2>&1 | tail -8; python3 -c "import yaml;d=yaml.safe_load(open('macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml'));print(list(d['parameters']))"
+```
+
+</details>
+
+*[Fix the connection check parser and regenerate (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+pairs=[('s.inst("symbols/nfet_06v0.sym", x, y, 0, 0, f"name={n}\\nL=4u','s.inst("symbols/nfet_06v0.sym", x, y, 0, 0, f"name={n[1:]}\\nL=4u'),
+ ('''    con = {}
+    for l in t.split("\\n"):
+        k = l.split()
+        if k and k[0] in order:''','''    con, depth = {}, 0
+    for l in t.split("\\n"):
+        k = l.split()
+        if k and k[0].lower() == ".subckt":
+            depth += 1
+        elif k and k[0].lower() == ".ends":
+            depth -= 1
+        elif k and depth == 0 and k[0] in order:''')]
+for a,b in pairs:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/cace_rb.py 2>&1 | tail -4
+```
+
+</details>
+
+The connection check passes (41 symbol pins). A quick negative test, shifting the replica by 20 units in memory, must make it fail:
+
+*[Negative test of the testbench connection check (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, shutil; sys.path.insert(0,"scripts/g2slot"); import cace_rb as c
+good=open(f"{c.TB}/pad_ref_rb_tb.sch").read()
+c.POS["XR"]=("pad_ref_rb",1580,-560); open(f"{c.TB}/pad_ref_rb_tb.sch","w").write(c.sheet(False).replace("1580 -560 0 0 {name=XR}","1560 -560 0 0 {name=XR}"))
+e=c.netcheck(); print("negative:", "FAIL as expected" if e else "PASSED (bad)", len(e), e[:2])
+open(f"{c.TB}/pad_ref_rb_tb.sch","w").write(good); c.POS["XR"]=("pad_ref_rb",1560,-560); print("restored:", "PASS" if not c.netcheck() else "FAIL")
+EOF
+```
+
+</details>
+
+*[Write the testbench run script and run typical cases (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/pad_ref_rb/testbenches/xschem && cat > run_pad_ref_rb_tb.py <<'EOF'
+#!/usr/bin/env python3
+"""Run the testbench pad_ref_rb_tb.sch (g2-slot, 13 Dec 2026): the rb_v6 bench drawn (scripts/g2slot/cace_rb.py writes
+the sheet). Typical, 27 C; options: --vdd V (default 5.0), --ref 0|1 (OA / bandgap), --dut <netlist.spice> (replace
+pad_ref_rb, e.g. by the extracted layout: same subckt name and ports). Prints vcm, vref, Ib, iref, start-up times and
+writes results/pad_ref_rb_tb_typ.md (all four supplies, both references) with --all. The corners: the CACE deck
+(../../verification/cace/pad_ref_rb.yaml)."""
+import os, re, subprocess, sys, tempfile
+here = os.path.dirname(os.path.abspath(__file__))
+a = sys.argv[1:]
+opt = lambda k, d: a[a.index(k) + 1] if k in a else d
+
+
+def run(vdd, ref, dut=None):
+    d = tempfile.mkdtemp()
+    subprocess.run(["xschem", "--rcfile", f"{here}/xschemrc", "-n", "-s", "-q", "-x", "--no_x", "-o", d, f"{here}/pad_ref_rb_tb.sch"],
+                   cwd=here, capture_output=True, text=True, env=dict(os.environ, PWD=here, PDK="gf180mcuD"), timeout=300)
+    t = open(f"{d}/pad_ref_rb_tb.spice").read().replace(".param vdd=5.0 ref=0 tr=1u", f".param vdd={vdd} ref={ref} tr=1u")
+    if dut:   # drop xschem's pad_ref_rb hierarchy, include the given netlist
+        t = re.sub(r"^\.subckt pad_ref_rb .*?^\.ends\b.*?$", "", t, flags=re.M | re.S) + f"\n.include {os.path.abspath(dut)}\n"
+    open(f"{d}/tb.spice", "w").write(t)
+    out = subprocess.run(["ngspice", "-b", "tb.spice"], cwd=d, capture_output=True, text=True, timeout=600).stdout
+    return {m.group(1): float(m.group(2)) for m in re.finditer(r"^MEAS (\S+) (\S+)", out, re.M)}
+
+
+if __name__ == "__main__":
+    cases = [(v, r) for r in (0, 1) for v in (3.0, 3.3, 5.0, 5.5)] if "--all" in a else [(float(opt("--vdd", 5.0)), int(opt("--ref", 0)))]
+    L = ["| ref | vdd (V) | vcm (V) | vref (V) | Ib (uA) | iref (uA) | start-up vcm / vref (us) |", "| --- | ---: | ---: | ---: | ---: | ---: | --- |"]
+    for v, r in cases:
+        m = run(v, r, opt("--dut", None))
+        L.append(f"| {'OA' if r == 0 else 'bandgap'} | {v} | {m['Vcm']:.4f} | {m['Vref']:.4f} | {m['Ib']*1e6:.2f} | {m['Iref']*1e6:.3f} | "
+                 f"{m['Tcm']*1e6:.2f} / {m['Tref']*1e6:.2f} |")
+        print(L[-1], flush=True)
+    if "--all" in a:
+        os.makedirs(f"{here}/results", exist_ok=True)
+        open(f"{here}/results/pad_ref_rb_tb_typ.md", "w").write(
+            "# pad_ref_rb_tb: typical, 27 C\n\nTestbench `pad_ref_rb_tb.sch` (the rb_v6 bench drawn); rerun "
+            "`python3 macros/pad_ref_rb/testbenches/xschem/run_pad_ref_rb_tb.py --all`. Limits and corners: the CACE deck "
+            "`macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml` (results `verification/cace/results/`).\n\n" + "\n".join(L) + "\n")
+EOF
+python3 run_pad_ref_rb_tb.py --all
+```
+
+</details>
+
+The third case (OA, 5.0 V) hangs; the first two match rb_v6 (vref 0.6166 / 0.6196 V). Stopping it and comparing this netlist with the rb_v6 deck:
+
+*[Stop the hang and inspect the testbench netlist (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f run_pad_ref_rb_tb.py; pkill ngspice; ps aux | grep -c "[n]gspice"; cd /home/user/gf180_cm_ip__single2diff2single/macros/pad_ref_rb/testbenches/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/tbd; rm -rf $S; mkdir -p $S; PWD=$PWD PDK=gf180mcuD xschem --rcfile xschemrc -n -s -q -x --no_x -o $S pad_ref_rb_tb.sch >/dev/null 2>&1; grep -n "^\.option\|^\.temp\|^\.param\|klu\|^V\|^\.include\|^\.lib" $S/pad_ref_rb_tb.spice | head -20
+```
+
+</details>
+
+*[Try three variants of the 5.0 V testbench run (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/tbd; cd $S && cp pad_ref_rb_tb.spice a.spice && sed 's/^\.option savecurrents=0/.option savecurrents=0 method=gear/' a.spice > b.spice && sed -E "s/ (ad|as|pd|ps)='[^']*'//g; s/ (ad|as|pd|ps)=\"[^\"]*\"//g" a.spice > c.spice; grep -c "ad=" a.spice c.spice; for f in a b c; do (s=$(date +%s); timeout 90 ngspice -b $f.spice > $f.out 2>&1; echo "$f rc=$? $(( $(date +%s)-s ))s $(grep -E '^MEAS (Vcm|Vref)' $f.out | tr '\n' ' ')") & done; wait
+```
+
+</details>
+
+*[Bisect which subcircuit's junction expressions stall (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/tbd; cd $S && python3 - <<'EOF'
+import re
+t=open("a.spice").read()
+blocks=re.findall(r"^\.subckt (\S+)",t,re.M); print(blocks)
+def strip(t, names):
+    out=[];cur=None
+    for l in t.split("\n"):
+        m=re.match(r"\.subckt (\S+)",l)
+        if m: cur=m.group(1)
+        if l.startswith(".ends"): out.append(l); cur=None; continue
+        if cur in names: l=re.sub(r" (ad|as|pd|ps)='[^']*'","",l)
+        out.append(l)
+    return "\n".join(out)
+rb=[b for b in blocks if b in ("pad_ref_rb","bias_tree_rb","vcm_rb","vref_s2d_rb")]
+other=[b for b in blocks if b not in rb]
+open("d.spice","w").write(strip(t,rb)); open("e.spice","w").write(strip(t,other))
+for b in rb: open(f"f_{b}.spice","w").write(strip(t,[b]))
+EOF
+for f in d e f_bias_tree_rb f_vcm_rb f_vref_s2d_rb; do (timeout 60 ngspice -b $f.spice > $f.out 2>&1; echo "$f rc=$? $(grep -E '^MEAS Vref' $f.out)") & done; wait
+```
+
+</details>
+
+*[Try simulator settings against the stall (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/tbd; cd $S && sed 's/^tran 0.1u 100u 0 0.2u/tran 0.1u 100u 0 0.1u/' a.spice > g1.spice; sed 's/^\.option savecurrents=0/.option savecurrents=0 reltol=1e-4/' a.spice > g2.spice; sed 's/tr=1u/tr=5u/' a.spice > g3.spice; sed 's/^\.option savecurrents=0/.option savecurrents=0 rshunt=1e12/' a.spice > g4.spice; for f in g1 g2 g3 g4; do (s=$(date +%s); timeout 90 ngspice -b $f.spice > $f.out 2>&1; echo "$f rc=$? $(( $(date +%s)-s ))s $(grep -E '^MEAS (Vcm|Vref)' $f.out | tr '\n' ' ')") & done; wait
+```
+
+</details>
+
+*[Add rshunt to both sheets and rerun typical testbench (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+a='ng = (head + ".option savecurrents=0\\n.control\\n'
+assert a in s
+s=s.replace(a,'ng = (head + "* rshunt 1 TOhm: without it the transient stalls (timestep too small) with the sheets\' ad/as/pd/ps\\n"\n          "* junction expressions; the slot benches use the same (vref differs by 0.15 mV at typical 5.0 V)\\n"\n          ".option savecurrents=0 rshunt=1e12\\n.control\\n')
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/cace_rb.py | tail -1 && timeout 580 python3 macros/pad_ref_rb/testbenches/xschem/run_pad_ref_rb_tb.py --all
+```
+
+</details>
+
+These match rb_v6; for example OA at 3.3 V gives vref 0.6197 V against 0.6196 V. Rendering the testbench into its `render/` folder, as the other testbenches do, and looking at it:
+
+*[Render the new testbench sheet (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+sh scripts/g2slot/render_sheet.sh macros/pad_ref_rb/testbenches/xschem/pad_ref_rb_tb.sch macros/pad_ref_rb/testbenches/xschem/render/pad_ref_rb_tb.png && ls -la macros/pad_ref_rb/testbenches/xschem/render/
+```
+
+</details>
+
+*[Read pad_ref_rb_tb.png (in the cloud container; image shown to the assistant).]*
+
+*[Fix the overlaps, regenerate and re-render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+pairs=[('"XL2": ("nfet", 1260, -420)','"XL2": ("nfet", 1280, -420)'), ('"XL1": ("nfet", 1180, -420)','"XL1": ("nfet", 1160, -420)'),
+ ('s.path([(vam[0] + 30, a[1]), (1340, a[1]), (1340, p("XR", "iref")[1]), p("XR", "iref")], "irr")','s.path([(vam[0] + 30, a[1]), (1400, a[1]), (1400, p("XR", "iref")[1]), p("XR", "iref")], "irr")'),
+ ('s.path([a, (1320, a[1]), (1320, b[1]), b], "ivcm")','s.path([a, (1360, a[1]), (1360, b[1]), b], "ivcm")'),
+ ('''    for i_, net in (("XC", "vdd"), ("XB", "vdd"), ("XD", "vdd")):
+        stub(p(i_, "vdd"), 0, -20, net, 1)''','''    for i_, net, dy in (("XC", "vdd", -20), ("XB", "vdd", -40), ("XD", "vdd", -20)):
+        stub(p(i_, "vdd"), 0, dy, net, 1)'''),
+ ('''    for i_ in ("XC", "XB", "XD", "XR"):
+        gnd(p(i_, "vss"))''','''    for i_ in ("XC", "XD", "XR"):
+        gnd(p(i_, "vss"))
+    q = p("XB", "vss"); s.wire(q, (q[0], q[1] + 30), "0"); gnd((q[0], q[1] + 30))''')]
+for a,b in pairs:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/cace_rb.py | tail -1 && sh scripts/g2slot/render_sheet.sh macros/pad_ref_rb/testbenches/xschem/pad_ref_rb_tb.sch macros/pad_ref_rb/testbenches/xschem/render/pad_ref_rb_tb.png && python3 -c "
+from PIL import Image; im=Image.open('macros/pad_ref_rb/testbenches/xschem/render/pad_ref_rb_tb.png'); im.crop((150,200,1250,520)).save('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/tbcrop.png')"
+```
+
+</details>
+
+*[Read tbcrop.png (in the cloud container; image shown to the assistant).]*
+
+Clean now. Running the `pad_ref_rb` CACE deck, 368 runs, in the background:
+
+*[Run the pad_ref_rb CACE deck (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/pad_ref_rb/verification/cace && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; rm -rf $S/rb_runs; (time cace pad_ref_rb.yaml -s schematic -j 4 --no-plot --no-progress-bar --run-path $S/rb_runs) > $S/rb_cace.log 2>&1; tail -4 $S/rb_cace.log
+```
+
+</details>
+
+While CACE runs: the old `pad_ref_rb` block-testbench results and the `bypass_rb` testbench are obsolete (that cell no longer exists). Checking what's there before removing anything:
+
+*[List old testbench results and generator references (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/pad_ref_rb/testbenches/xschem/results; grep -n '"pad_ref_rb"\|"bypass_rb"' scripts/g2slot/block_tb_summary.py scripts/g2slot/block_tb.py | head
+```
+
+</details>
+
+*[Remove obsolete testbench files and retire old specs (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+T=macros/pad_ref_rb/testbenches/xschem && git rm -q $T/bypass_rb_tb.sch $T/run_bypass_rb_tb.py $T/render/bypass_rb_tb.png $T/results/bypass_rb_tb_all.json $T/results/bypass_rb_tb_all.md $T/results/bypass_rb_tb_typ.json $T/results/bypass_rb_tb_typ.md $T/results/pad_ref_rb_tb_all.json $T/results/pad_ref_rb_tb_all.md $T/results/pad_ref_rb_tb_typ.json && python3 - <<'EOF'
+import re
+p="scripts/g2slot/tb_specs.py"; s=open(p).read()
+for name in ("bypass_rb","pad_ref_rb"):
+    a=s.index(f'BLOCKS["{name}"] = dict(')
+    # block ends at the first line that is exactly "    ])" after a
+    b=s.index("\n    ])\n",a)+len("\n    ])\n")
+    s=s[:a]+f'# BLOCKS["{name}"]: retired 13 Dec 2026 ({"bypass_rb removed (macros/bypass_cap)" if name=="bypass_rb" else "pad_ref_rb_tb.sch is now the rb_v6 bench, written by scripts/g2slot/cace_rb.py"})\n'+s[b:]
+open(p,"w").write(s)
+p="scripts/g2slot/block_tb_summary.py"; s=open(p).read()
+s=s.replace('"vref_s2d_rb", "bypass_rb", "pad_ref_rb",','"vref_s2d_rb",'); open(p,"w").write(s)
+EOF
+python3 -c "import sys; sys.path.insert(0,'scripts/g2slot'); import tb_specs; print(sorted(tb_specs.BLOCKS))"; grep -n "ORDER" scripts/g2slot/block_tb_summary.py | head -2
+```
+
+</details>
+
+*[Wait for the deck run and read the summary (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; for i in $(seq 1 38); do grep -q "^real" $S/rb_cace.log 2>/dev/null && break; sleep 15; done; grep "^real" $S/rb_cace.log; R=$(ls -d $S/rb_runs/RUN_* | tail -1); ls $R; grep -c "Fail" $R/summary.md; grep -E "Fail|Pass" $R/summary.md | sed 's/  */ /g' | cut -c1-200 | head -30
+```
+
+</details>
+
+The summary shows only two of the three parameter groups; `dc_hi_params` is missing. Checking the summary and the error log:
+
+*[Look for the missing dc_hi parameter group (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; R=$(ls -d $S/rb_runs/RUN_* | tail -1); grep -n "^#\|params" $R/summary.md | head; ls $R/parameters; ls $R/parameters/dc_hi_params | head -3; ls $R/parameters/dc_hi_params | wc -l; grep -v "^\s*$" $R/error.log | grep -v "Unmatched\|iopin\|----\|Sourcing\|run time" | head -10; grep -i "dc_hi\|error" $S/rb_cace.log | head -10
+```
+
+</details>
+
+*[Count deck runs without results (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; R=$(ls -d $S/rb_runs/RUN_* | tail -1); for p in dc_3v0_params dc_hi_params ib_typ_params; do n=0; f=0; for d in $R/parameters/$p/run_*; do n=$((n+1)); ls $d/*.data >/dev/null 2>&1 || { f=$((f+1)); echo "  $p $(basename $d): $(grep -h 'corner_mos\|corner_r\|^temp\|^vdd\|^ref' $d/conditions.yaml | tr '\n' ' ')"; }; done; echo "$p: $n runs, $f without data"; done 2>/dev/null | tail -12
+```
+
+</details>
+
+Every run wrote a data file, but an aborted run can still write zeros. Checking the values:
+
+*[Find dc_hi runs with zero results (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; R=$(ls -d $S/rb_runs/RUN_* | tail -1); for d in $R/parameters/dc_hi_params/run_*; do v=$(cat $d/*.data); set -- $v; awk -v a="$1" 'BEGIN{exit !(a+0<0.5)}' && echo "$(basename $d) [$v] $(grep -h 'corner_mos\|corner_r\|^temp\|^vdd\|^ref' $d/conditions.yaml | tr '\n' ' ')"; done | head; grep -c "" /dev/null; grep -A3 "dc_hi\|Summary" $S/rb_cace.log | grep -i "error\|fail\|skip" | head -5
+```
+
+</details>
+
+*[Read why CACE marked dc_hi as error (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; grep -n -B8 "Completed dc_hi_params: Error" $S/rb_cace.log | grep -v "^\s*$" | head -30; R=$(ls -d $S/rb_runs/RUN_* | tail -1); grep -l "Timestep too small" $R/parameters/dc_hi_params/run_*/ngspice_stderr.out 2>/dev/null | head;
+```
+
+</details>
+
+*[Show the one aborted run's conditions (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; d=$(ls -d $S/rb_runs/RUN_*/parameters/dc_hi_params/run_029); cat $d/conditions.yaml | grep -v "PDK\|path\|root\|templ\|simpath\|filename\|N:\|random\|DUT\|netlist\|jobs"; cat $d/*.data; grep -i "too small" $d/ngspice_stderr.out
+```
+
+</details>
+
+*[Find the gh and rvcm_18 labels in the replica sheets (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "lab=gh\|lab=rvcm_18\b" macros/pad_ref_rb/schematic/xschem/*.sch | head; git log --format="%h %an %ad %s" --date=short -3 -- macros/pad_ref_rb/schematic/xschem/vcm_rb.sch | cat
+```
+
+</details>
+
+*[Inspect the gh label and rvcm_18 in vcm_rb (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 183,190p macros/pad_ref_rb/schematic/xschem/vcm_rb.sch; sed -n 453,459p macros/pad_ref_rb/schematic/xschem/vcm_rb.sch; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/vc; rm -rf $S; mkdir -p $S; (cd macros/pad_ref_rb/schematic/xschem && PWD=$PWD PDK=gf180mcuD xschem --rcfile xschemrc -n -s -q -x --no_x --tcl "set top_is_subckt 1" -o $S vcm_rb.sch 2>&1 | grep -i "short\|undriven"); grep -n "rvcm_18\|\bgh\b" $S/vcm_rb.spice | head
+```
+
+</details>
+
+*[Check whether gh exists in the source and its origin (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "\bgh\b" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | head -3; git show 5158271c --stat | head -12; git show 5158271c -- macros/pad_ref_rb/schematic/xschem/vcm_rb.sch | grep "^[-+]" | grep -i "gh\|rvcm_18" | head
+```
+
+</details>
+
+*[Find the commit that added the gh label (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format="%h %ad %s" --date=short -S"lab=gh" -- macros/pad_ref_rb/schematic/xschem/vcm_rb.sch | cat
+```
+
+</details>
+
+*[Remove stray label, shorten transient, check and re-render (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="macros/pad_ref_rb/schematic/xschem/vcm_rb.sch"; s=open(p).read()
+for a,b in [("C {devices/lab_wire.sym} 640 -880 0 1 {name=l4\nsig_type=std_logic\nlab=gh}\n",""),
+            ("N 580 -910 580 -880 {lab=gh}","N 580 -910 580 -880 {lab=rvcm_18}"),("N 580 -880 640 -880 {lab=gh}","N 580 -880 640 -880 {lab=rvcm_18}")]:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+open(p,"w").write(s)
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+for a,b in [('tran 0.1u 100u 0 0.2u','tran 0.1u 40u 0 0.2u'),('avg {e} from=80u to=100u','avg {e} from=30u to=40u'),
+            ('values = averages over 80 .. 100 us; start-up = 99 % of the final value.','values = averages over 30 .. 40 us; start-up = 99 % of the final value.'),
+            ('One transient per case: supply and enable ramp 0 -> vdd in 1 us, 100 us; values = averages over 80 .. 100 us; start-up',
+             'One transient per case: supply and enable ramp 0 -> vdd in 1 us, 40 us (start-up <= 3 us everywhere; a longer run\nonly adds exposure to the cap_nmos_06v0_b timestep stall, seen once at 85 us); values = averages over 30 .. 40 us; start-up')]:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/check_sheets.py 2>&1 | grep -E "vcm_rb|TOTAL"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/vc; rm -rf $S; mkdir -p $S; (cd macros/pad_ref_rb/schematic/xschem && PWD=$PWD PDK=gf180mcuD xschem --rcfile xschemrc -n -s -q -x --no_x --tcl "set top_is_subckt 1" -o $S vcm_rb.sch 2>&1 | grep -ci "short"); python3 scripts/g2slot/cace_rb.py | tail -1; sh scripts/g2slot/render_sheet.sh macros/pad_ref_rb/testbenches/xschem/pad_ref_rb_tb.sch macros/pad_ref_rb/testbenches/xschem/render/pad_ref_rb_tb.png; sh scripts/g2slot/render_sheet.sh macros/pad_ref_rb/schematic/xschem/vcm_rb.sch macros/pad_ref_rb/schematic/xschem/render/vcm_rb.png; ls macros/pad_ref_rb/schematic/xschem/render/
+```
+
+</details>
+
+*[Refresh renders and start testbench plus deck reruns (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/pad_ref_rb/schematic/xschem && git rm -q $D/render/bypass_rb.png && for c in pad_ref_rb vref_s2d_rb bias_tree_rb; do sh scripts/g2slot/render_sheet.sh $D/$c.sch $D/render/$c.png; done; mkdir -p macros/bypass_cap/schematic/xschem/render && sh scripts/g2slot/render_sheet.sh macros/bypass_cap/schematic/xschem/bypass_cap.sch macros/bypass_cap/schematic/xschem/render/bypass_cap.png; sh scripts/g2slot/render_sheet.sh macros/slot_16/schematic/xschem/slot_16.sch macros/slot_16/schematic/xschem/render/slot_16.png; ls -la macros/bypass_cap/schematic/xschem/render; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; (timeout 900 python3 macros/pad_ref_rb/testbenches/xschem/run_pad_ref_rb_tb.py --all > $S/tb_all.txt 2>&1; cd macros/pad_ref_rb/verification/cace && rm -rf $S/rb_runs && (time cace pad_ref_rb.yaml -s schematic -j 4 --no-plot --no-progress-bar --run-path $S/rb_runs) > $S/rb_cace.log 2>&1) > /dev/null 2>&1 &
+echo started
+```
+
+</details>
+
+*[Read bypass_cap.png (in the cloud container; image shown to the assistant).]*
+
+The `bypass_cap` sheet renders cleanly. Waiting for the testbench and deck reruns:
+
+*[Wait for reruns and read results (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; for i in $(seq 1 38); do grep -q "^real" $S/rb_cace.log 2>/dev/null && break; sleep 15; done; cat $S/tb_all.txt; grep "^real" $S/rb_cace.log; grep "Completed" $S/rb_cace.log; R=$(ls -d $S/rb_runs/RUN_* | tail -1); grep -c "too small" $R/parameters/*/run_*/ngspice_stderr.out 2>/dev/null | grep -v ":0" | head; grep -E "Fail|Pass" $R/summary.md | sed 's/  */ /g' | cut -c1-160
+```
+
+</details>
+
+*[Add table mode and collect deck results (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+add='''
+
+def table(run, out):
+    """collect a CACE run of pad_ref_rb.yaml: cases.csv (every run, SI scaled to the deck's units, pass / fail by the
+    deck's limits), README.md (pass counts per parameter, ranges); copies CACE's summary.md"""
+    import csv, glob, yaml
+    deck = yaml.safe_load(open(f"{DECK}/pad_ref_rb.yaml"))
+    sc = {"V": 1, "uA": 1e6, "us": 1e6}
+    rows, L = [], []
+    for pn, par in deck["parameters"].items():
+        var = par["tool"]["ngspice"]["variables"]
+        nrun = nfail = 0
+        for d in sorted(glob.glob(f"{run}/parameters/{pn}/run_*")):
+            c = yaml.safe_load(open(f"{d}/conditions.yaml")); dat = glob.glob(f"{d}/*.data")
+            v = open(dat[0]).read().split() if dat else []
+            r = {"param": pn, **{k: c[k] for k in ("corner_mos", "corner_r", "temp", "vdd", "ref")}}
+            fails = []
+            for name, x in zip(var, v):
+                if name in (None, "null") or name not in par["spec"]:
+                    continue
+                sp = par["spec"][name]; x = float(x) * sc[sp["unit"]]; r[name] = round(x, 6)
+                lo, hi = sp["minimum"]["value"], sp["maximum"]["value"]
+                if (lo != "any" and x < float(lo)) or (hi != "any" and x > float(hi)):
+                    fails.append(f"{name} {x:.4g}")
+            if not v:
+                fails.append("NO RESULT")
+            r["result"] = "FAIL: " + "; ".join(fails) if fails else "pass"
+            rows.append(r); nrun += 1; nfail += bool(fails)
+        L.append(f"| {pn} | {nrun} | {nrun - nfail} | {nfail} |")
+    os.makedirs(out, exist_ok=True)
+    keys = ["param", "corner_mos", "corner_r", "temp", "vdd", "ref", "Vcm", "Vref", "Ib", "Iref", "Tcm", "Tref", "result"]
+    with open(f"{out}/cases.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, keys, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+    shutil.copy(f"{run}/summary.md", f"{out}/cace_summary.md")
+    return L, rows
+'''
+s=s.replace("\n\ndef main(check):", add+"\n\ndef main(check):")
+s=s.replace('''if __name__ == "__main__":
+    sys.exit(main("--check" in sys.argv[1:]))''','''if __name__ == "__main__":
+    if sys.argv[1:2] == ["--table"]:   # --table <CACE RUN dir> <out dir>
+        L, rows = table(sys.argv[2], sys.argv[3]); print("\\n".join(L))
+    else:
+        sys.exit(main("--check" in sys.argv[1:]))''')
+s=s.replace('Usage: python3 scripts/g2slot/cace_rb.py [--check]','Usage: python3 scripts/g2slot/cace_rb.py [--check]\n       python3 scripts/g2slot/cace_rb.py --table <CACE RUN dir> <out dir>   (cases.csv + cace_summary.md)')
+open(p,"w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; R=$(ls -d $S/rb_runs/RUN_* | tail -1); O=macros/pad_ref_rb/verification/cace/results; python3 scripts/g2slot/cace_rb.py --table $R $O; python3 - <<'EOF'
+import csv, collections
+R=list(csv.DictReader(open("macros/pad_ref_rb/verification/cace/results/cases.csv")))
+for ref in ("0","1"):
+    x=[r for r in R if r["ref"]==ref and r["param"]!="ib_typ_params"]
+    print("ref",ref,"pass",sum(r["result"]=="pass" for r in x),"of",len(x), collections.Counter((r["temp"], "low" if float(r["Vref"])<0.47 else "high") for r in x if r["result"]!="pass"))
+EOF
+```
+
+</details>
+
+*[Write deck results README, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+cat > macros/pad_ref_rb/verification/cace/results/README.md <<'EOF'
+# Results of the `pad_ref_rb` deck (schematic view), 13 Dec 2026
+
+Deck `../pad_ref_rb.yaml`, template `../templates/pad_ref_rb_tb.sch` (= the testbench
+`macros/pad_ref_rb/testbenches/xschem/pad_ref_rb_tb.sch`, the rb_v6 bench drawn; both written by
+`scripts/g2slot/cace_rb.py`). Replica state: BNC 1u/15u (owner 13 Dec, option (b)), F = 4 x CX. MOS x R independent,
+-40 / 27 / 125 C, vdd 3.0 / 3.3 / 5.0 / 5.5 V, OA (ref 0) and bandgap (ref 1). 368 runs, 65 s with 4 jobs.
+
+Rerun (from `macros/pad_ref_rb/verification/cace/`, then the table from the repository root):
+
+```
+cace pad_ref_rb.yaml -s schematic -j 4 --no-plot
+python3 scripts/g2slot/cace_rb.py --table <the CACE RUN directory> macros/pad_ref_rb/verification/cace/results
+```
+
+| Parameter | Runs | Pass | Fail |
+| --- | ---: | ---: | ---: |
+| dc_3v0_params (vdd 3.0 V) | 90 | 74 | 16 |
+| dc_hi_params (vdd 3.3 / 5.0 / 5.5 V) | 270 | 211 | 59 |
+| ib_typ_params (typical 27 C, 3.0 .. 5.5 V) | 8 | 8 | 0 |
+
+| Output | Limit (source) | Range over the runs | Result |
+| --- | --- | --- | --- |
+| Vcm | 1.03 .. 1.15 V at 3.0 V, 1.03 .. 1.25 V above (SPEC pad_ref_rb) | 1.088 .. 1.107 V; 1.094 .. 1.150 V | pass |
+| Vref | 0.47 .. 0.81 V (g2-input-pad window band at vcm 1.12 V; kept until the owner decides on the hot end) | 0.443 .. 0.994 V | **FAIL** 75 runs: OA 36 (above 0.81 V at 125 C), bandgap 31 above at 125 C + 8 below 0.47 V at -40 C |
+| Ib (replica current) | <= 46 uA all corners; <= 35 uA typical 27 C (SPEC, owner LIMIT_CHANGES 95f8bf7a) | 8.34 .. 16.20 uA; typical 10.50 .. 11.98 uA | pass |
+| Iref | reported | 3.89 .. 7.17 uA | - |
+| Start-up vcm / vref (99 %, after the 1 us ramp) | reported (v6 README: none) | <= 2.90 / 2.86 us | - |
+
+Per reference over the 180 dc runs each: **OA 144 / 180, bandgap 141 / 180 pass**, identical to
+`../../v6/README.md` (rb_v6.py).
+
+Simulation notes (no design change):
+- `.option rshunt=1e12` in the template: without it the transient stalls (timestep too small) with the sheets'
+  ad/as/pd/ps junction expressions (vref differs by 0.15 mV at typical 5.0 V).
+- 40 us transient, averages over 30 .. 40 us: a 100 us run aborted once at 85 us (fs / ss, -40 C, 5.0 V; the
+  cap_nmos_06v0_b timestep stall); start-up is <= 3 us everywhere.
+- vcm_rb.sch: a stray label `gh` on the RVCM_17 / RVCM_18 node (a leftover of the 2 Dec sheet generator; the node also
+  carries `rvcm_18`) made xschem report "Net shorted: gh - rvcm_18". Removed; connectivity unchanged, check_sheets 0.
+
+Files: `cases.csv` (every run, deck units, pass / fail), `cace_summary.md` (CACE's summary).
+EOF
+git add -A macros/pad_ref_rb macros/bypass_cap scripts/g2slot/cace_rb.py scripts/g2slot/tb_specs.py scripts/g2slot/block_tb_summary.py macros/slot_16/schematic/xschem/render/slot_16.png && git status --short | grep -v "^??" | wc -l && git commit -q -m "g2-slot: pad_ref_rb as a full macro: testbench = the rb_v6 bench drawn (sheet, render, typical results), CACE deck (schematic): OA 144/180, bandgap 141/180 pass (vref band); vcm, current pass
+
+scripts/g2slot/cace_rb.py writes testbench, CACE template, primitive neighbour symbols, deck; connection check
+(41 pins, negative test). rshunt 1e12 and a 40 us transient against the cap_nmos_06v0_b / junction-expression stalls.
+Stray label gh removed from vcm_rb.sch (connectivity unchanged). bypass_rb testbench and old pad_ref_rb block_tb
+results retired; renders refreshed (pad_ref_rb sheets, bypass_cap, slot_16).
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot && git log --oneline -1
+~~~~
+
+</details>
+
+*[Set task 19 to completed.  
+Set task 20 to completed.  
+Called ReadNotifications (28 lines of output).]*
+
+*[Find resistor dummy devices in the replica (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "ppolyf" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | grep -v "XRVCM_" ; grep -n "name=DRV\|name=XDRV" macros/pad_ref_rb/schematic/xschem/*.sch | head
+```
+
+</details>
+
+*[Show the dummy resistor region of vcm_rb (in the cloud container; 86 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 455,520p macros/pad_ref_rb/schematic/xschem/vcm_rb.sch | grep -v "^ad=\|^pd=\|^as=\|^ps=" ; python3 - <<'EOF'
+import re
+s=open("macros/pad_ref_rb/schematic/xschem/vcm_rb.sch").read()
+# wires and labels touching the dummy region x 2200..2720, y -1100..-900
+for l in s.split("\n"):
+    m=re.match(r"N (\S+) (\S+) (\S+) (\S+) ",l)
+    if m:
+        x1,y1,x2,y2=map(float,m.groups())
+        if 2200<=min(x1,x2)<=2720 and -1100<=min(y1,y2)<=-860: print(l)
+    m=re.match(r"(C \{[^}]*\}|T \{[^}]*\}|P 10 5) (\S+) (\S+)",l)
+    if m and m.group(1).startswith(("C {devices","T","P")):
+        try:
+            x,y=float(m.group(2)),float(m.group(3))
+            if 2150<=x<=2750 and -1150<=y<=-860: print(l[:120])
+        except: pass
+EOF
+```
+
+</details>
+
+*[Remove the dummy resistors from sheet and netlist, check (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p="macros/pad_ref_rb/schematic/xschem/vcm_rb.sch"; s=open(p).read()
+n0=len(s.split("\n"))
+# instance blocks DRV0..3 and the label ld1
+for nm in ("DRV0","DRV1","DRV2","DRV3"):
+    s,k=re.subn(r"C \{symbols/ppolyf_u_1k_6p0\.sym\} \S+ \S+ \S+ \S+ \{name="+nm+r"\n.*?\}\n","",s,flags=re.S); assert k==1,nm
+s,k=re.subn(r"C \{devices/lab_pin\.sym\} 2260 -920 0 0 \{name=ld1\nsig_type=std_logic\nlab=vss\}\n","",s); assert k==1
+L=s.split("\n"); out=[]
+for l in L:
+    m=re.match(r"N (\S+) (\S+) (\S+) (\S+) \{lab=vss\}$",l)
+    if m:
+        x1,y1,x2,y2=map(float,m.groups())
+        if 2250<=min(x1,x2) and max(x1,x2)<=2690 and -1045<=min(y1,y2) and max(y1,y2)<=-915: continue
+    if l.startswith("P 10 5 2160.0 -1120.0") or l.startswith("T {[D] layout dummies (owner 2026-12-03; l2-slot") or l.startswith("T {DRV0..3:") \
+       or l.startswith("P 10 5 2237.5 -1032.5") or l.startswith("T {[P] l2s_rvcm (2/2)}"): continue
+    out.append(l)
+out.insert(len(out)-1 if out[-1]=="" else len(out), "T {RVCM's dummy stripes are floating poly lines of l1-passives' thin-dummy cell, no devices (owner 13 Dec; DRV0..3 removed)} 2165 -1000 0 0 0.25 0.25 {}")
+open(p,"w").write("\n".join(out))
+print("lines", n0, "->", len("\n".join(out).split("\n")))
+p="macros/pad_ref_rb/netlist/source/pad_ref_rb.spice"; s=open(p).read()
+a=s.index("* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net\nXDRV0")
+b=s.index("XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u\n")+len("XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u\n")
+s=s[:a]+"* RVCM's dummy stripes: floating poly lines of l1-passives' thin-dummy cell (claude/l1-passives b8244125), no devices\n* (owner 13 Dec); XDRV0..3 removed.\n"+s[b:]
+open(p,"w").write(s)
+EOF
+grep -c "DRV" macros/pad_ref_rb/schematic/xschem/vcm_rb.sch macros/pad_ref_rb/netlist/source/pad_ref_rb.spice; grep -n "ppolyf.*vss vss vss\|nfet_06v0.*vss vss vss vss\|pfet.*vdd vdd vdd vdd" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | head; python3 scripts/g2slot/check_sheets.py 2>&1 | grep -E "rb |rb_|pad_ref|TOTAL"
+```
+
+</details>
+
+*[Spot-check typical replica values after dummy removal (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import sys, json; sys.path.insert(0,'scripts/g2slot'); import rb_v6
+old={(r['mos'],r['res'],r['temp'],r['vdd']):r for r in json.load(open('macros/pad_ref_rb/verification/v6/corners.json'))}
+for c in [('typical','typical',27,3.3),('typical','typical',27,5.0)]:
+    n=rb_v6.run(c+('oa',)); o=old[c]
+    print(c, 'vcm %.5f -> %.5f  vref %.5f -> %.5f  Ib %.3f -> %.3f uA' % (o['vcm'],n['vcm'],o['vref'],n['vref'],o['ib']*1e6,n['ib']*1e6))
+"
+```
+
+</details>
+
+Unchanged to the last digit, as expected (the dummies carried no current). Re-rendering `vcm_rb`, committing the dummy removal on its own, then the vref band:
+
+*[Commit dummy removal and push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+sh scripts/g2slot/render_sheet.sh macros/pad_ref_rb/schematic/xschem/vcm_rb.sch macros/pad_ref_rb/schematic/xschem/render/vcm_rb.png && git add macros/pad_ref_rb/schematic/xschem/vcm_rb.sch macros/pad_ref_rb/schematic/xschem/render/vcm_rb.png macros/pad_ref_rb/netlist/source/pad_ref_rb.spice && git commit -q -m "g2-slot: pad_ref_rb without resistor dummies (owner 13 Dec: l1-passives' thin-dummy cells, dummies are floating poly)
+
+vcm_rb: DRV0..3 removed from the sheet and the source netlist (40 -> 36 devices); check_sheets 0 mismatches;
+rb_v6 typical 27 C at 3.3 / 5.0 V unchanged to all printed digits (vcm, vref, Ib).
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot && git log --oneline -1
+```
+
+</details>
+
+*[Read the g2-input-pad source for the widened band (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-input-pad && git show 67dd4c07:docs/migration/g2-input-pad/vref125/README.md | head -30
+```
+
+</details>
+
+*[Make the vref band temperature-dependent and recount (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/rb_v6.py"; s=open(p).read()
+pairs=[("VREF_BAND, ITYP, IMAX = (0.47, 0.81), 35e-6, 46e-6",
+        "ITYP, IMAX = 35e-6, 46e-6\n# vref band: 0.47 .. 0.81 V; at 125 C 0.47 .. 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07 docs/migration/g2-input-pad/vref125/README.md:\n# vref 0.81 / 0.83 / 0.85 V at 125 C inside the verified window, no failure)\nVREF_BAND = lambda t: (0.47, 0.85) if t == 125 else (0.47, 0.81)"),
+       ("    lo, hi = VREF_BAND\n    if not lo <= row[\"vref\"] <= hi:","    lo, hi = VREF_BAND(row[\"temp\"])\n    if not lo <= row[\"vref\"] <= hi:"),
+       ('if __name__ == "__main__":\n    what, out = sys.argv[1], sys.argv[2]\n    if what == "corners":',
+        'if __name__ == "__main__":\n    what, out = sys.argv[1], sys.argv[2]\n    if what == "recount":   # re-evaluate a stored grid (json) against the current limits, no simulation\n        rows = json.load(open(out))\n        for r in rows:\n            r["fail"] = check(r)\n        for t in TEMPS:\n            x = [r for r in rows if r["temp"] == t]\n            print(f"{t:4d} C: {sum(not r[\'fail\'] for r in x)} / {len(x)} pass, vref {min(r[\'vref\'] for r in x):.4f} .. {max(r[\'vref\'] for r in x):.4f} V, band {VREF_BAND(t)}")\n        print(f"{len(rows)} runs, {sum(not r[\'fail\'] for r in rows)} pass")\n        sys.exit(0)\n    if what == "corners":'),
+       ("Usage: python3 scripts/g2slot/rb_v6.py corners <out.json> [oa|bg]","Usage: python3 scripts/g2slot/rb_v6.py recount <grid.json>         (the stored grid against the current limits)\n       python3 scripts/g2slot/rb_v6.py corners <out.json> [oa|bg]")]
+for a,b in pairs:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+s=s.replace("Limits: vref band 0.47 .. 0.81 V (g2-input-pad's window band at vcm 1.12 V, 3510adf9 section 9);","Limits: vref band 0.47 .. 0.81 V, at 125 C 0.47 .. 0.85 V (g2-input-pad 3510adf9 section 9; 67dd4c07 vref125);")
+open(p,"w").write(s)
+EOF
+for g in corners corners_bg; do echo "== $g"; python3 scripts/g2slot/rb_v6.py recount macros/pad_ref_rb/verification/v6/$g.json; done
+```
+
+</details>
+
+*[Split dc groups by temperature, rerun deck, tabulate (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+a=s.index('    vref = res("Vref", "vref",'); b=s.index('    ib = lambda hi, src:')
+s=s[:a]+'''    VSRC = ("g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; "
+            "g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window)")
+    vref = lambda t: res("Vref", "vref", f"vref band at {t} C; {VSRC}; {LIM}", "V", 0.47, 0.85 if t == 125 else 0.81)
+'''+s[b:]
+a=s.index('    corners = ('); b=s.index('    vref = lambda t:')
+s=s[:a]+'''    corners = ("      corner_mos:\\n        enumerate: [typical, ff, ss, sf, fs]\\n      corner_r:\\n        enumerate: [typical, ff, ss]\\n"
+               "      ref:\\n        enumerate: [0, 1]")
+'''+s[b:]
+a=s.index('    for name, vdds, vlo, vhi, why in'); b=s.index('    P.append("  ib_typ_params:')
+s=s[:a]+'''    for name, vdds, vlo, vhi, why in (("dc_3v0", "[3.0]", 1.03, 1.15, "3.0 V"), ("dc_hi", "[3.3, 5.0, 5.5]", 1.03, 1.25, "3.3 / 5.0 / 5.5 V")):
+        for t in (-40, 27, 125):   # one parameter per temperature: the vref band depends on it
+            tn = f"m{-t}" if t < 0 else str(t)
+            P.append(f"  {name}_{tn}C_params:\\n    description: \\"vcm, vref, replica current and start-up at vdd {why}, {t} C, MOS x R independent, "
+                     f"OA (ref 0) and bandgap (ref 1)\\"\\n    spec:\\n"
+                     + "\\n".join([res("Vcm", "vcm", f"SPEC pad_ref_rb vcm band at {why} (docs/SPEC.md; coordinator LIMIT_CHANGES.md)", "V", vlo, vhi),
+                                  vref(t), ib(46, "SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"), iref, tcm, tref])
+                     + f"\\n{tool}\\n    conditions:\\n      vdd:\\n        enumerate: {vdds}\\n      temp:\\n        typical: {t}\\n{corners}")
+'''+s[b:]
+s=s.replace("# Limits and their sources: {LIM} (vref band 0.47 .. 0.81 V; vcm SPEC;","# Limits and their sources: {LIM} (vref band 0.47 .. 0.81 V, 0.47 .. 0.85 V at 125 C; vcm SPEC;")
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/cace_rb.py | tail -1; python3 -c "import yaml;d=yaml.safe_load(open('macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml'));print([ (k, d['parameters'][k]['spec'].get('Vref',{}).get('maximum')) for k in d['parameters']])"; cd macros/pad_ref_rb/verification/cace && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; rm -rf $S/rb_runs; (time cace pad_ref_rb.yaml -s schematic -j 4 --no-plot --no-progress-bar --run-path $S/rb_runs) > $S/rb_cace.log 2>&1; grep "^real\|Completed" $S/rb_cace.log; cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/cace_rb.py --table $(ls -d $S/rb_runs/RUN_*) macros/pad_ref_rb/verification/cace/results
+```
+
+</details>
+
+*[Fix generator and find the aborted deck run (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+a='    vref = lambda t: res("Vref"'
+assert s.count(a)==1
+s=s.replace(a,'''    VSRC = ("g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; "
+            "g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window)")
+'''+a)
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/cace_rb.py | tail -1; python3 -c "import yaml;d=yaml.safe_load(open('macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml'));print([ (k, d['parameters'][k]['spec'].get('Vref',{}).get('maximum',{}).get('value')) for k in d['parameters']])"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; for f in $(grep -l "too small" $S/rb_runs/RUN_*/parameters/*/run_*/ngspice_stderr.out); do d=$(dirname $f); echo "$(basename $(dirname $d))/$(basename $d): $(grep -h 'corner_mos\|corner_r\|^temp\|^vdd\|^ref' $d/conditions.yaml | tr '\n' ' ') $(grep -o 'time = [0-9.e-]*' $f) data: $(cat $d/*.data 2>/dev/null)"; done
+```
+
+</details>
+
+*[Reproduce the stall and try solver options (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; d=$(ls -d $S/rb_runs/RUN_*/parameters/dc_hi_params/run_171); mkdir -p $S/st && cp $d/*.spice $S/st/a.spice && cp $d/.spiceinit $S/st/ 2>/dev/null; cd $S/st && sed -i 's|> slot_16_tb.*||; s|> pad_ref_rb_tb_[0-9]*\.data|> out.data|' a.spice; grep -n "^tran\|rshunt\|echo" a.spice | head -4; sed 's/rshunt=1e12/rshunt=1e12 method=gear/' a.spice > b.spice; sed 's/^tran 0.1u 40u 0 0.2u/tran 0.1u 40u 0 0.1u/' a.spice > c.spice; sed 's/rshunt=1e12/rshunt=1e12 reltol=1e-4 abstol=1e-11/' a.spice > d.spice; for f in a b c d; do (timeout 120 ngspice -b $f.spice > $f.out 2>&1; echo "$f rc=$? $(grep -o 'time = [0-9.e-]*' $f.out) $(grep -c 'too small' $f.out)") & done; wait
+```
+
+</details>
+
+A smaller maximum timestep (0.1 µs) or tighter tolerances both get past this case. Comparing their values before picking one:
+
+*[Compare values of the two working settings (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/st; cd $S && for f in c d; do sed -i "s|> out.data|> $f.data|" $f.spice; (time timeout 120 ngspice -b $f.spice > $f.out 2>&1) 2>&1 | grep real; cat $f.data; done; grep "ff ff 27\|^ff  *R ff  *27 C 5.5" /home/user/gf180_cm_ip__single2diff2single/macros/pad_ref_rb/verification/v6/corners_bg.txt | head -2
+```
+
+</details>
+
+*[Set max step, regenerate, rerun the deck (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+a='"* rshunt 1 TOhm: without it'
+s=s.replace('tran 0.1u 40u 0 0.2u','tran 0.1u 40u 0 0.1u')
+s=s.replace(a,'"* max step 0.1 us: with 0.2 us one corner (ff / ff 27 C 5.5 V, bandgap) stalled at 29 us (cap_nmos_06v0_b); same values\\n"\n          '+a,1)
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/cace_rb.py | tail -1; grep -c "0 0.1u" macros/pad_ref_rb/verification/cace/templates/pad_ref_rb_tb.sch; cd macros/pad_ref_rb/verification/cace && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; rm -rf $S/rb_runs; (time cace pad_ref_rb.yaml -s schematic -j 4 --no-plot --no-progress-bar --run-path $S/rb_runs) > $S/rb_cace.log 2>&1; grep "^real\|Completed" $S/rb_cace.log; grep -l "too small" $S/rb_runs/RUN_*/parameters/*/run_*/ngspice_stderr.out | wc -l; cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/cace_rb.py --table $(ls -d $S/rb_runs/RUN_*) macros/pad_ref_rb/verification/cace/results
+```
+
+</details>
+
+Over 10 minutes this time, against 1–3 before. Checking whether runs are hanging:
+
+*[Inspect hanging deck runs (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; ls $S/rb_runs/RUN_*/parameters/*/run_*/*.data 2>/dev/null | wc -l; ps -o pid,etime,args -C ngspice | head; for p in $(pgrep ngspice); do d=$(readlink /proc/$p/cwd); echo "$d: $(grep -h 'corner_mos\|corner_r\|^temp\|^vdd\|^ref' $d/conditions.yaml | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Test operating point on typical and stalling cases (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "cace pad_ref_rb.yaml"; sleep 1; pkill ngspice; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/st; cd $S && python3 - <<'EOF'
+import re
+t=open("a.spice").read()
+# DC values instead of ramps, op instead of tran
+t=re.sub(r"PWL\(0 0 \{tr\} (\{[^}]*\})\)", r"\1", t)
+t=t[:t.index(".control")]+""".control
+op
+print v(vcm) v(vref) -i(Vb) i(Vam)
+.endc
+.end
+"""
+open("op_tmpl.spice","w").write(t)
+EOF
+grep -n "^V" op_tmpl.spice | head -4; for cs in "typical typical 27 5.0 0" "ff ss -40 5.5 0" "ss ss -40 5.5 0" "ff ff 27 5.0 0" "sf ff 125 5.5 0" "ff ff 27 5.5 1"; do set -- $cs; f=op_$1_$2_$3_$4_$5.spice; sed -e "s/sm141064.ngspice ff$/sm141064.ngspice $1/; s/sm141064.ngspice res_ff$/sm141064.ngspice res_$2/; s/^\.temp .*/.temp $3/; s/^\.param vdd=[0-9.]* ref=[01]/.param vdd=$4 ref=$5/" op_tmpl.spice > $f; grep -q "ngspice $1$" $f || echo "corner sub failed $f"; echo "$cs: $(timeout 60 ngspice -b $f 2>&1 | grep -E '^v\(|^-i|^i\(' | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Split the deck into op and start-up templates (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)
+# sources: dc value for op, PWL for tran
+rep('"PWL(0 0 \\\\{tr\\\\} \\\\{vdd\\\\})"', '"dc \\\\{vdd\\\\} PWL(0 0 \\\\{tr\\\\} \\\\{vdd\\\\})"', 3)
+rep('"PWL(0 0 \\\\{tr\\\\} \\\\{vdd*(1-ref)\\\\})"', '"dc \\\\{vdd*(1-ref)\\\\} PWL(0 0 \\\\{tr\\\\} \\\\{vdd*(1-ref)\\\\})"', 2)
+rep('"PWL(0 0 \\\\{tr\\\\} \\\\{vdd*ref\\\\})"', '"dc \\\\{vdd*ref\\\\} PWL(0 0 \\\\{tr\\\\} \\\\{vdd*ref\\\\})"', 2)
+# sheet(cace, analysis): op (vcm / vref / currents) or tran (start-up, and the testbench)
+rep("def sheet(cace):","def sheet(cace, analysis=\"tran\"):")
+rep('out = "echo $&Vcm $&Vref $&Ib $&Iref $&Tcm $&Tref > CACE\\\\{filename\\\\}_CACE\\\\{N\\\\}.data"',
+    'out = ("echo $&Vcm $&Vref $&Ib $&Iref $&Tcm $&Tref > CACE\\\\{filename\\\\}_CACE\\\\{N\\\\}.data" if analysis == "tran"\n               else "echo $&Vcm $&Vref $&Ib $&Iref > CACE\\\\{filename\\\\}_CACE\\\\{N\\\\}.data")')
+a=s.index('    ng = (head + "* max step 0.1 us'); b=s.index('    s.inst("devices/code_shown.sym", 300, 120')
+s=s[:a]+'''    if analysis == "op":
+        ng = (head + "* DC operating point (the sources' dc values): vcm, vref, currents. A transient of this bench stalls at\\n"
+              "* random corners (cap_nmos_06v0_b, timestep too small or no progress); the op equals the transient at typical\\n"
+              "* 5.0 V within 0.05 mV. Start-up: the transient template pad_ref_rb_tb_startup.sch.\\n"
+              ".option savecurrents=0 rshunt=1e12\\n.control\\nop\\n"
+              "* SI units; CACE scales to the deck's units\\nlet Vcm = v(vcm)\\nlet Vref = v(vref)\\nlet Ib = -i(Vb)\\nlet Iref = i(Vam)\\n"
+              + out + "\\n.endc")
+    else:
+        ng = (head + "* rshunt 1 TOhm: without it the transient stalls (timestep too small) with the sheets' ad/as/pd/ps\\n"
+              "* junction expressions; the slot benches use the same (vref differs by 0.15 mV at typical 5.0 V)\\n"
+              ".option savecurrents=0 rshunt=1e12\\n.control\\ntran 0.1u 100u 0 0.2u\\n"
+              "* a_*: a meas named like a node would shadow it\\n"
+              + "".join(f"meas tran a_{n} avg {e} from=80u to=100u\\n" for n, e in (("vcm", "v(vcm)"), ("vref", "v(vref)"), ("ib", "i(Vb)"), ("iref", "i(Vam)")))
+              + "let lcm = 0.99*a_vcm\\nlet lref = 0.99*a_vref\\nmeas tran a_tcm when v(vcm)=$&lcm cross=1\\nmeas tran a_tref when v(vref)=$&lref cross=1\\n"
+              "* SI units; CACE scales to the deck's units\\nlet Vcm = a_vcm\\nlet Vref = a_vref\\nlet Ib = -a_ib\\nlet Iref = a_iref\\n"
+              "let Tcm = a_tcm - 1e-6\\nlet Tref = a_tref - 1e-6\\n" + out + "\\n.endc")
+'''+s[b:]
+# files: two templates
+rep('f = {f"{TB}/pad_ref_rb_tb.sch": sheet(False), f"{TPL}/pad_ref_rb_tb.sch": sheet(True), f"{DECK}/pad_ref_rb.yaml": deck_yaml()}',
+    'f = {f"{TB}/pad_ref_rb_tb.sch": sheet(False), f"{TPL}/pad_ref_rb_tb.sch": sheet(True, "op"),\n         f"{TPL}/pad_ref_rb_tb_startup.sch": sheet(True, "tran"), f"{DECK}/pad_ref_rb.yaml": deck_yaml()}')
+# deck: dc params with the op template, 4 variables; start-up params = the v6 start-up set
+rep('''    tool = ("    tool:\\n      ngspice:\\n        template: pad_ref_rb_tb.sch\\n        format: ascii\\n        suffix: .data\\n"
+            "        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]")''','''    tool = ("    tool:\\n      ngspice:\\n        template: pad_ref_rb_tb.sch\\n        format: ascii\\n        suffix: .data\\n"
+            "        variables: [Vcm, Vref, Ib, Iref]")
+    tool_su = tool.replace("pad_ref_rb_tb.sch", "pad_ref_rb_tb_startup.sch").replace("[Vcm, Vref, Ib, Iref]", "[Vcm, Vref, Ib, Iref, Tcm, Tref]")''')
+rep('vref(t), ib(46, "SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"), iref, tcm, tref])',
+    'vref(t), ib(46, "SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"), iref])')
+rep('''f"vcm, vref, replica current and start-up at vdd {why}, {t} C''','''f"vcm, vref and replica current (DC operating point) at vdd {why}, {t} C''')
+rep('''+ "\\n" + tool.replace("[Vcm, Vref, Ib, Iref, Tcm, Tref]", "[null, null, Ib, Iref, null, null]")''','''+ "\\n" + tool.replace("[Vcm, Vref, Ib, Iref]", "[null, null, Ib, Iref]")''')
+a=s.index('    head = f"""# SPDX')
+s=s[:a]+'''    # start-up: the seven cases of verification/v6 (rb_v6.py startup), one parameter each (CACE takes cartesian products)
+    for mos, r, t, v in (("typical", "typical", 27, 3.3), ("typical", "typical", 27, 5.0), ("ss", "ss", -40, 3.0), ("ss", "ff", -40, 3.0),
+                         ("ff", "ss", -40, 3.0), ("ff", "ff", 125, 5.5), ("ss", "ss", 125, 3.0)):
+        tn = f"m{-t}" if t < 0 else str(t)
+        P.append(f"  startup_{mos}_{r}_{tn}C_{str(v).replace('.', 'v')}_params:\\n    description: \\"start-up (transient: supply and enable "
+                 f"ramp 0 -> vdd in 1 us), OA reference, {mos} / R {r}, {t} C, {v} V (the start-up set of {LIM})\\"\\n    spec:\\n"
+                 + "\\n".join([tcm, tref, res("Vcm", "vcm", "settled vcm, 80 .. 100 us (reported here; limited in dc_*)", "V"),
+                              res("Vref", "vref", "settled vref (reported here; limited in dc_*)", "V"), res("Ib", "replica current", "reported here", "uA"), iref])
+                 + f"\\n{tool_su}\\n    conditions:\\n      vdd:\\n        typical: {v}\\n      corner_mos:\\n        typical: {mos}\\n"
+                   f"      corner_r:\\n        typical: {r}\\n      temp:\\n        typical: {t}\\n      ref:\\n        typical: 0")
+'''+s[a:]
+s=s.replace("One transient per case: supply and enable ramp 0 -> vdd in 1 us, 40 us (start-up <= 3 us everywhere; a longer run\nonly adds exposure to the cap_nmos_06v0_b timestep stall, seen once at 85 us); values = averages over 30 .. 40 us; start-up",
+            "vcm / vref / currents: DC operating point (a transient of this bench stalls at random corners, cap_nmos_06v0_b);\nstart-up: transient, supply and enable ramp 0 -> vdd in 1 us, 100 us, at the seven start-up cases of verification/v6;")
+open(p,"w").write(s)
+EOF
+grep -n "values = averages over\|averages over 30" scripts/g2slot/cace_rb.py | head; python3 scripts/g2slot/cace_rb.py | tail -1; python3 -c "import yaml;d=yaml.safe_load(open('macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml'));print(len(d['parameters']), list(d['parameters'])[-2:])"
+```
+
+</details>
+
+The patch stopped at one pattern before writing anything, so the file is unchanged. Checking that line's exact text:
+
+*[Show the exact description line (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "replica current and start-up" scripts/g2slot/cace_rb.py
+```
+
+</details>
+
+*[Apply the full op/start-up split to the generator (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/g2slot/cace_rb.py"; s=open(p).read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)
+rep('"PWL(0 0 \\\\{tr\\\\} \\\\{vdd\\\\})"', '"dc \\\\{vdd\\\\} PWL(0 0 \\\\{tr\\\\} \\\\{vdd\\\\})"', 3)
+rep('"PWL(0 0 \\\\{tr\\\\} \\\\{vdd*(1-ref)\\\\})"', '"dc \\\\{vdd*(1-ref)\\\\} PWL(0 0 \\\\{tr\\\\} \\\\{vdd*(1-ref)\\\\})"', 2)
+rep('"PWL(0 0 \\\\{tr\\\\} \\\\{vdd*ref\\\\})"', '"dc \\\\{vdd*ref\\\\} PWL(0 0 \\\\{tr\\\\} \\\\{vdd*ref\\\\})"', 2)
+rep("def sheet(cace):","def sheet(cace, analysis=\"tran\"):")
+rep('out = "echo $&Vcm $&Vref $&Ib $&Iref $&Tcm $&Tref > CACE\\\\{filename\\\\}_CACE\\\\{N\\\\}.data"',
+    'out = ("echo $&Vcm $&Vref $&Ib $&Iref $&Tcm $&Tref > CACE\\\\{filename\\\\}_CACE\\\\{N\\\\}.data" if analysis == "tran"\n               else "echo $&Vcm $&Vref $&Ib $&Iref > CACE\\\\{filename\\\\}_CACE\\\\{N\\\\}.data")')
+a=s.index('    ng = (head + "* max step 0.1 us'); b=s.index('    s.inst("devices/code_shown.sym", 300, 120')
+s=s[:a]+'''    if analysis == "op":
+        ng = (head + "* DC operating point (the sources' dc values): vcm, vref, currents. A transient of this bench stalls at\\n"
+              "* random corners (cap_nmos_06v0_b, timestep too small or no progress); the op equals the transient at typical\\n"
+              "* 5.0 V within 0.05 mV. Start-up: the transient template pad_ref_rb_tb_startup.sch.\\n"
+              ".option savecurrents=0 rshunt=1e12\\n.control\\nop\\n"
+              "* SI units; CACE scales to the deck's units\\nlet Vcm = v(vcm)\\nlet Vref = v(vref)\\nlet Ib = -i(Vb)\\nlet Iref = i(Vam)\\n"
+              + out + "\\n.endc")
+    else:
+        ng = (head + "* rshunt 1 TOhm: without it the transient stalls (timestep too small) with the sheets' ad/as/pd/ps\\n"
+              "* junction expressions; the slot benches use the same (vref differs by 0.15 mV at typical 5.0 V)\\n"
+              ".option savecurrents=0 rshunt=1e12\\n.control\\ntran 0.1u 100u 0 0.2u\\n"
+              "* a_*: a meas named like a node would shadow it\\n"
+              + "".join(f"meas tran a_{n} avg {e} from=80u to=100u\\n" for n, e in (("vcm", "v(vcm)"), ("vref", "v(vref)"), ("ib", "i(Vb)"), ("iref", "i(Vam)")))
+              + "let lcm = 0.99*a_vcm\\nlet lref = 0.99*a_vref\\nmeas tran a_tcm when v(vcm)=$&lcm cross=1\\nmeas tran a_tref when v(vref)=$&lref cross=1\\n"
+              "* SI units; CACE scales to the deck's units\\nlet Vcm = a_vcm\\nlet Vref = a_vref\\nlet Ib = -a_ib\\nlet Iref = a_iref\\n"
+              "let Tcm = a_tcm - 1e-6\\nlet Tref = a_tref - 1e-6\\n" + out + "\\n.endc")
+'''+s[b:]
+rep('f = {f"{TB}/pad_ref_rb_tb.sch": sheet(False), f"{TPL}/pad_ref_rb_tb.sch": sheet(True), f"{DECK}/pad_ref_rb.yaml": deck_yaml()}',
+    'f = {f"{TB}/pad_ref_rb_tb.sch": sheet(False), f"{TPL}/pad_ref_rb_tb.sch": sheet(True, "op"),\n         f"{TPL}/pad_ref_rb_tb_startup.sch": sheet(True, "tran"), f"{DECK}/pad_ref_rb.yaml": deck_yaml()}')
+rep('''    tool = ("    tool:\\n      ngspice:\\n        template: pad_ref_rb_tb.sch\\n        format: ascii\\n        suffix: .data\\n"
+            "        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]")''','''    tool = ("    tool:\\n      ngspice:\\n        template: pad_ref_rb_tb.sch\\n        format: ascii\\n        suffix: .data\\n"
+            "        variables: [Vcm, Vref, Ib, Iref]")
+    tool_su = tool.replace("pad_ref_rb_tb.sch", "pad_ref_rb_tb_startup.sch").replace("[Vcm, Vref, Ib, Iref]", "[Vcm, Vref, Ib, Iref, Tcm, Tref]")''')
+rep('vref(t), ib(46, "SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"), iref, tcm, tref])',
+    'vref(t), ib(46, "SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"), iref])')
+rep('vcm, vref, replica current and start-up at vdd {why}, {t} C','vcm, vref and replica current (DC operating point) at vdd {why}, {t} C')
+rep('''+ "\\n" + tool.replace("[Vcm, Vref, Ib, Iref, Tcm, Tref]", "[null, null, Ib, Iref, null, null]")''','''+ "\\n" + tool.replace("[Vcm, Vref, Ib, Iref]", "[null, null, Ib, Iref]")''')
+a=s.index('    head = f"""# SPDX')
+s=s[:a]+'''    # start-up: the seven cases of verification/v6 (rb_v6.py startup), one parameter each (CACE takes cartesian products)
+    for mos, r, t, v in (("typical", "typical", 27, 3.3), ("typical", "typical", 27, 5.0), ("ss", "ss", -40, 3.0), ("ss", "ff", -40, 3.0),
+                         ("ff", "ss", -40, 3.0), ("ff", "ff", 125, 5.5), ("ss", "ss", 125, 3.0)):
+        tn = f"m{-t}" if t < 0 else str(t)
+        P.append(f"  startup_{mos}_{r}_{tn}C_{str(v).replace('.', 'v')}_params:\\n    description: \\"start-up (transient: supply and enable "
+                 f"ramp 0 -> vdd in 1 us), OA reference, {mos} / R {r}, {t} C, {v} V (the start-up set of {LIM})\\"\\n    spec:\\n"
+                 + "\\n".join([tcm, tref, res("Vcm", "vcm", "settled vcm, 80 .. 100 us (reported here; limited in dc_*)", "V"),
+                              res("Vref", "vref", "settled vref (reported here; limited in dc_*)", "V"), res("Ib", "replica current", "reported here", "uA"), iref])
+                 + f"\\n{tool_su}\\n    conditions:\\n      vdd:\\n        typical: {v}\\n      corner_mos:\\n        typical: {mos}\\n"
+                   f"      corner_r:\\n        typical: {r}\\n      temp:\\n        typical: {t}\\n      ref:\\n        typical: 0")
+'''+s[a:]
+rep("One transient per case: supply and enable ramp 0 -> vdd in 1 us, 40 us (start-up <= 3 us everywhere; a longer run\nonly adds exposure to the cap_nmos_06v0_b timestep stall, seen once at 85 us); values = averages over 30 .. 40 us; start-up",
+    "vcm / vref / currents: DC operating point (a transient of this bench stalls at random corners, cap_nmos_06v0_b);\nstart-up: transient, supply and enable ramp 0 -> vdd in 1 us, 100 us, at the seven start-up cases of verification/v6;\nvalues = averages over 80 .. 100 us; start-up")
+rep('"Supplies and enable ramp 0 -> vdd in tr = 1 us; values = averages over 30 .. 40 us; start-up = 99 % of the final value.",',
+    '"CACE: vcm / vref / currents at the DC operating point; start-up from the transient (ramp tr = 1 us, 99 % of the 80 .. 100 us value).",')
+open(p,"w").write(s)
+EOF
+python3 scripts/g2slot/cace_rb.py | tail -1; python3 -c "import yaml;d=yaml.safe_load(open('macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml'));print(len(d['parameters']), list(d['parameters'])[-2:])"; grep -c "^op$" macros/pad_ref_rb/verification/cace/templates/pad_ref_rb_tb.sch macros/pad_ref_rb/testbenches/xschem/pad_ref_rb_tb.sch
+```
+
+</details>
+
+14 parameter groups: six DC by supply group and temperature, the typical-current group, and the seven start-up cases. Running the deck, then the typical testbench set:
+
+*[Run the reworked pad_ref_rb deck (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/pad_ref_rb/verification/cace && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; rm -rf $S/rb_runs; (time timeout 1500 cace pad_ref_rb.yaml -s schematic -j 4 --no-plot --no-progress-bar --run-path $S/rb_runs) > $S/rb_cace.log 2>&1; grep "^real\|Completed" $S/rb_cace.log; cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/cace_rb.py --table $(ls -d $S/rb_runs/RUN_*) macros/pad_ref_rb/verification/cace/results
+```
+
+</details>
+
+The whole deck ran in 39 s with no aborts. Checking that the failures are the bandgap cases and match the rb_v6 recount:
+
+*[Pass counts per reference and testbench check (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import csv, collections
+R=[r for r in csv.DictReader(open("macros/pad_ref_rb/verification/cace/results/cases.csv")) if r["param"].startswith("dc_")]
+for ref in ("0","1"):
+    x=[r for r in R if r["ref"]==ref]
+    print("ref",ref,"pass",sum(r["result"]=="pass" for r in x),"of",len(x),collections.Counter((r["temp"],"low" if float(r["Vref"])<0.47 else "high") for r in x if r["result"]!="pass"),
+          "vref %.4f..%.4f"%(min(float(r["Vref"]) for r in x),max(float(r["Vref"]) for r in x)), "Ib max %.2f"%max(float(r["Ib"]) for r in x))
+S=[r for r in csv.DictReader(open("macros/pad_ref_rb/verification/cace/results/cases.csv")) if r["param"].startswith("startup")]
+print("startup Tcm max %.2f us, Tref max %.2f us"%(max(float(r["Tcm"]) for r in S),max(float(r["Tref"]) for r in S)))
+EOF
+timeout 300 python3 macros/pad_ref_rb/testbenches/xschem/run_pad_ref_rb_tb.py --all | head -3
+```
+
+</details>
+
+*[Write results docs, commit and push the pad_ref_rb deck (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+timeout 300 python3 macros/pad_ref_rb/testbenches/xschem/run_pad_ref_rb_tb.py --all > /dev/null && tail -3 macros/pad_ref_rb/testbenches/xschem/results/pad_ref_rb_tb_typ.md && python3 - <<'EOF'
+p="macros/pad_ref_rb/verification/cace/results/README.md"
+open(p,"w").write("""# Results of the `pad_ref_rb` deck (schematic view), 13 Dec 2026
+
+Deck `../pad_ref_rb.yaml`; templates `../templates/pad_ref_rb_tb.sch` (DC operating point: vcm, vref, currents) and
+`../templates/pad_ref_rb_tb_startup.sch` (transient: start-up), both the drawing of the testbench
+`macros/pad_ref_rb/testbenches/xschem/pad_ref_rb_tb.sch` (the rb_v6 bench drawn); all written by
+`scripts/g2slot/cace_rb.py`. Replica: BNC 1u/15u (owner 13 Dec, option (b)), F = 4 x CX, no resistor dummies.
+DC: MOS x R independent, -40 / 27 / 125 C, vdd 3.0 / 3.3 / 5.0 / 5.5 V, OA (ref 0) and bandgap (ref 1); start-up: the seven
+cases of `../../v6/README.md`. 375 runs, 39 s with 4 jobs.
+
+Rerun (from `macros/pad_ref_rb/verification/cace/`, then the table from the repository root):
+
+```
+cace pad_ref_rb.yaml -s schematic -j 4 --no-plot
+python3 scripts/g2slot/cace_rb.py --table <the CACE RUN directory> macros/pad_ref_rb/verification/cace/results
+```
+
+| Parameter | Runs | Pass | Fail |
+| --- | ---: | ---: | ---: |
+| dc_3v0_m40C / 27C / 125C (vdd 3.0 V) | 30 / 30 / 30 | 27 / 30 / 26 | 3 / 0 / 4 |
+| dc_hi_m40C / 27C / 125C (vdd 3.3 / 5.0 / 5.5 V) | 90 / 90 / 90 | 85 / 90 / 71 | 5 / 0 / 19 |
+| ib_typ (typical 27 C, 3.0 .. 5.5 V) | 8 | 8 | 0 |
+| startup_* (seven cases, one parameter each) | 7 | 7 | 0 |
+
+| Output | Limit (source) | Range | Result |
+| --- | --- | --- | --- |
+| Vcm | 1.03 .. 1.15 V at 3.0 V, 1.03 .. 1.25 V above (SPEC pad_ref_rb) | 1.088 .. 1.150 V | pass |
+| Vref | 0.47 .. 0.81 V at -40 / 27 C; 0.47 .. 0.85 V at 125 C (g2-input-pad 3510adf9 section 9; at 125 C owner 13 Dec, g2-input-pad 67dd4c07 `docs/migration/g2-input-pad/vref125/README.md`) | OA 0.492 .. 0.841 V; bandgap 0.443 .. 0.994 V | OA **pass 180 / 180**; bandgap **FAIL 31 / 180** (23 above 0.85 V at 125 C, up to 0.994 V; 8 below 0.47 V at -40 C, down to 0.443 V) |
+| Ib (replica current) | <= 46 uA all corners; <= 35 uA typical 27 C (SPEC, owner LIMIT_CHANGES 95f8bf7a) | OA <= 13.7 uA, bandgap <= 16.2 uA; typical 10.50 .. 11.98 uA | pass |
+| Iref | reported | 3.89 .. 7.17 uA | - |
+| Start-up vcm / vref (99 %, after the 1 us ramp) | reported (v6 README: none) | <= 1.28 / 0.68 us | - |
+
+The bandgap reference's iref follows 1 / R, so the resistor corner moves vref more than with the OA reference. No
+design change (owner: report it).
+
+Simulation notes (no design change):
+- DC operating point for vcm / vref / currents: a 100 us (and a 40 us) transient of this bench stalled or hung at random
+  corners (`cap_nmos_06v0_b`; once at 85 us, once at 29 us, four hangs with a 0.1 us step). The op equals the transient at
+  typical 5.0 V within 0.05 mV and at the stalling corners to the printed digits.
+- `.option rshunt=1e12` in both templates (the transient stalls without it, with the sheets' ad/as/pd/ps expressions).
+- vcm_rb.sch: a stray label `gh` on the RVCM_17 / RVCM_18 node (a leftover of the 2 Dec sheet generator) made xschem
+  report "Net shorted: gh - rvcm_18". Removed; connectivity unchanged, check_sheets 0.
+
+Files: `cases.csv` (every run, deck units, pass / fail), `cace_summary.md` (CACE's summary).
+""")
+p="macros/pad_ref_rb/verification/v6/README.md"; s=open(p).read()
+a=s.index("**Current state: owner's option (b), 13 Dec**")
+s=s[:a]+"""**vref band since 13 Dec (owner, via the coordinator):** 0.47 .. 0.81 V at -40 / 27 C, **0.47 .. 0.85 V at 125 C**
+(g2-input-pad `claude/g2-input-pad` 67dd4c07, `docs/migration/g2-input-pad/vref125/README.md`: vref 0.81 / 0.83 / 0.85 V
+at 125 C inside the verified window, no failure). Re-evaluated without new simulation
+(`python3 scripts/g2slot/rb_v6.py recount macros/pad_ref_rb/verification/v6/corners.json`, `... corners_bg.json`):
+**OA 180 / 180 pass; bandgap 149 / 180** (-40 C 52 / 60: vref down to 0.443 V; 27 C 60 / 60; 125 C 37 / 60: vref up to
+0.994 V). The tables below use the band as it was when they were made (0.47 .. 0.81 V everywhere). The `pass` / `FAIL`
+column of `corners*.txt` is that older band too; the recount is the current one. Deck:
+`macros/pad_ref_rb/verification/cace/results/README.md` (same numbers).
+
+"""+s[a:]
+open(p,"w").write(s)
+p="macros/pad_ref_rb/README.md"; s=open(p).read()
+s=s.replace("- **Verification:** `verification/v6/README.md`: OA 144 / 180, bandgap 141 / 180 pass (vref above 0.81 V at 125 C, and\n  with the bandgap below 0.47 V at -40 C); vcm, current and start-up pass.",
+"""- **13 Dec, owner:** resistor dummies DRV0..3 removed (l1-passives' thin-dummy cell: floating poly, no devices).
+- **Testbench:** `testbenches/xschem/pad_ref_rb_tb.sch` = the rb_v6 bench drawn (`run_pad_ref_rb_tb.py`, results
+  `testbenches/xschem/results/pad_ref_rb_tb_typ.md`, render `testbenches/xschem/render/`).
+- **CACE deck:** `verification/cace/pad_ref_rb.yaml` (schematic): OA 180 / 180, bandgap 149 / 180 pass against the vref
+  band 0.47 .. 0.81 V (0.85 V at 125 C); vcm, current, start-up pass. `verification/cace/results/README.md`,
+  `verification/v6/README.md`.""")
+open(p,"w").write(s)
+EOF
+git add -A macros/pad_ref_rb scripts/g2slot/cace_rb.py scripts/g2slot/rb_v6.py && git commit -q -m "g2-slot: pad_ref_rb deck: vref band 0.85 V at 125 C (owner 13 Dec, g2-input-pad 67dd4c07), DC operating point + start-up transient templates; OA 180/180, bandgap 149/180 pass; v6 recount
+
+The 40 / 100 us transient stalled or hung at random corners (cap_nmos_06v0_b); vcm / vref / currents now from the op
+(equal to the transient at typical within 0.05 mV), start-up from the transient at the seven v6 cases (all pass).
+rb_v6.py: temperature-dependent band, recount mode (no new simulation).
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot && git log --oneline -1
+~~~~
+
+</details>
+
+*[Read the OA core testbench code blocks and instances (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+awk '/name=STANDIN|name=NGSPICE|name=PARAMS|name=MODEL/,/^"}/' macros/oa_core_pd/testbenches/xschem/oa_core_pd_tb.sch | head -60; grep -n "^C {" macros/oa_core_pd/testbenches/xschem/oa_core_pd_tb.sch | cut -c1-110
+```
+
+</details>
+
+*[Read source values, bandgap stand-in and run mechanics (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 12,44p macros/oa_core_pd/testbenches/xschem/oa_core_pd_tb.sch | grep -n "value=\|^N" | head -20; awk '/name=STANDIN|name=NGSPICE/,/^"}/' macros/bg_core_pd/testbenches/xschem/bg_core_pd_tb.sch | head -30; grep -n "def run\|startup\|replace(" scripts/g2slot/block_tb.py | head -20
+```
+
+</details>
+
+*[Read block_tb start-up mechanics and OA/BG check definitions (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 215,262p scripts/g2slot/block_tb.py; python3 - <<'EOF'
+import sys; sys.path.insert(0,"scripts/g2slot"); import tb_specs as T
+for b in ("oa_core_pd","bg_core_pd"):
+    B=T.BLOCKS[b]; print(b, [ (c["name"], c["analysis"], c.get("params"), c.get("let")) for c in B["cases"]])
+    print("  checks:", [(c["id"], c["what"][:60], c.get("limit"), c.get("unit")) for c in B["checks"]])
+EOF
+```
+
+</details>
+
+*[Wrote cace_cores.py (in the cloud container; 1 lines of output).]*
+
+*[Generate the OA and bandgap decks and templates (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/oa_core_pd/schematic/xschem/xschemrc macros/bg_core_pd/schematic/xschem/xschemrc && python3 scripts/g2slot/cace_cores.py | tail -2 && python3 -c "
+import yaml
+for c in ('oa_core_pd','bg_core_pd'):
+    d=yaml.safe_load(open(f'macros/{c}/verification/cace/{c}.yaml')); print(c, list(d['parameters']))" && grep -A12 "name=NGSPICE" macros/oa_core_pd/verification/cace/templates/oa_core_pd_tb_startup.sch | head -14
+```
+
+</details>
+
+*[Run both core decks and tabulate (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad; for c in oa_core_pd bg_core_pd; do (cd macros/$c/verification/cace && rm -rf $S/${c}_runs && (time timeout 1500 cace $c.yaml -s schematic -j 4 --no-plot --no-progress-bar --run-path $S/${c}_runs) > $S/${c}_cace.log 2>&1); echo "== $c"; grep "^real\|Completed" $S/${c}_cace.log; python3 scripts/g2slot/cace_cores.py --table $c $(ls -d $S/${c}_runs/RUN_*) macros/$c/verification/cace/results; done
+```
+
+</details>
+
+*[Worst cases of the limited core quantities (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import csv
+for c in ("oa_core_pd","bg_core_pd"):
+    R=list(csv.DictReader(open(f"macros/{c}/verification/cace/results/cases.csv")))
+    def mx(p,k): 
+        x=[r for r in R if r["param"]==p and r.get(k)]; r=max(x,key=lambda r:float(r[k])); return f"{float(r[k]):.4g} ({r['corner_mos']}/{r['corner_r']} {r['temp']} C {r['vdd']} V)"
+    print(c, "off Idut max", mx("off_params","Idut"), "| startup T90 max", mx("startup_params","T90"), ("| Vgap max "+mx("off_params","Vgap")) if c=="oa_core_pd" else "")
+EOF
+```
+
+</details>
+
+The bandgap's worst start-up is 0.50 µs, but the old testbench reported up to 1.37 µs. Before reporting, I'm checking that my measurement uses the same definition as theirs:
+
+*[Read the old start-up time definition (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 30,41p scripts/g2slot/tb_specs.py; grep -n "BG-R4\|OA-R4" -A3 scripts/g2slot/tb_specs.py | grep "fn=" | head -3
+```
+
+</details>
+
+*[Write core results READMEs, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+python3 - <<'EOF'
+import json
+D={"oa_core_pd":dict(n=60, corners="MOS x -40 / 27 / 125 C x vdd 3.0 / 3.3 / 5.0 / 5.5 V (resistor corner typical: the core has no resistor)", rt="10 s",
+    rows=[("on_params",60,60,0),("off_params",60,60,0),("startup_params",60,60,0)],
+    lim=[("Disabled supply current","<= 10 nA (proposed, OA-P1; owner 13 Dec)","0.015 .. 0.077 nA (max ff 125 C 5.5 V)","pass"),
+         ("Disabled vdd - vpg","<= 50 mV (proposed, OA-P2; owner 13 Dec)","<= 0.0009 mV","pass"),
+         ("Start-up, 90 % of the final unit current after the 1 us ramp","<= 2 us (owner 13 Dec)","<= 0.17 us (ss 125 C 3.0 V)","pass")],
+    rep=[("Unit current","band 0.195 .. 0.317 uA (regression)","0.2045 .. 0.3018 uA","inside the band"),
+         ("Unit current, supply 3.0 -> 5.5 V","band -2.5 .. +2.5 % (regression)","+0.43 .. +1.35 %","inside the band")],
+    note="Equal to the testbench's all-corner run (`../../../testbenches/xschem/results/oa_core_pd_tb_all.md`: unit current 0.2045 .. 0.3018 uA, supply +0.43 .. +1.35 %)."),
+ "bg_core_pd":dict(n=180, corners="MOS x R independent (5 x 3) x -40 / 27 / 125 C x vdd 3.0 / 3.3 / 5.0 / 5.5 V (owner 13 Dec, Q2 (b))", rt="39 s",
+    rows=[("on_params",180,180,0),("off_params",180,180,0),("startup_params",180,180,0)],
+    lim=[("Disabled supply current","<= 10 nA (proposed, BG-P1; owner 13 Dec)","<= 0.144 nA (ff / ff 125 C 5.5 V)","pass"),
+         ("Start-up, 90 % of the final I x R_unit after the 1 us ramp","<= 2 us (owner 13 Dec)","<= 0.50 us (ss / ff 125 C 3.0 V)","pass")],
+    rep=[("I x R_unit","band 0.73 .. 0.83 V (regression)","0.7476 .. 0.8029 V","inside the band"),
+         ("I x R_unit over temperature (-40 / 125 C vs 27 C)","band -2 .. +1.5 % (regression)","-1.54 .. +0.80 %","inside the band"),
+         ("I x R_unit, supply 3.0 -> 5.5 V","band -5 .. +5 % (regression)","+3.66 .. +4.18 %","inside the band")],
+    note="Against the testbench's resistor-tied run (`../../../testbenches/xschem/results/bg_core_pd_tb_all.md`): I x R_unit 0.7539 .. 0.8029 V there, 0.7476 .. 0.8029 V with the resistor corner free; start-up <= 1.37 us there with the MOS-cap corner tied to the MOS corner, <= 0.50 us here with MOS-cap typical (as in every deck of this branch).")}
+for c,d in D.items():
+    L=[f"# Results of the `{c}` deck (schematic view), 13 Dec 2026","",
+       f"Deck `../{c}.yaml`; templates `../templates/{c}_tb_on.sch` / `_off.sch` / `_startup.sch` = the block testbench",
+       f"`macros/{c}/testbenches/xschem/{c}_tb.sch` (drawing unchanged) with CACE model and measurement blocks, written by",
+       f"`scripts/g2slot/cace_cores.py`. Corners: {d['corners']}; MOS-cap, BJT, diode typical. {3*d['n']} runs, {d['rt']} with 4 jobs.","",
+       "Limits (owner 13 Dec, Q1 option (b)): the testbench's proposed rows and start-up are limits; the regression bands are reported only.","",
+       "Rerun (from `macros/"+c+"/verification/cace/`, then the table from the repository root):","","```",f"cace {c}.yaml -s schematic -j 4 --no-plot",
+       f"python3 scripts/g2slot/cace_cores.py --table {c} <the CACE RUN directory> macros/{c}/verification/cace/results","```","",
+       "| Parameter | Runs | Pass | Fail |","| --- | ---: | ---: | ---: |"]+[f"| {a} | {b} | {x} | {y} |" for a,b,x,y in d["rows"]]+["",
+       "| Limited quantity | Limit (source) | Worst | Result |","| --- | --- | --- | --- |"]+[f"| {a} | {b} | {x} | {y} |" for a,b,x,y in d["lim"]]+["",
+       "| Reported quantity | Band (not a limit) | Range | |","| --- | --- | --- | --- |"]+[f"| {a} | {b} | {x} | {y} |" for a,b,x,y in d["rep"]]+["",
+       d["note"], "Cross-run figures (supply, temperature) are computed by the table script from the `on_params` runs (`derived.json`).","",
+       "Files: `cases.csv` (every run, deck units, pass / fail), `derived.json`, `cace_summary.md` (CACE's summary)."]
+    open(f"macros/{c}/verification/cace/results/README.md","w").write("\n".join(L)+"\n")
+EOF
+git add -A macros/oa_core_pd/verification/cace macros/bg_core_pd/verification/cace scripts/g2slot/cace_cores.py && git status --short | grep -v "^??" | wc -l && git commit -q -m "g2-slot: CACE decks oa_core_pd and bg_core_pd (owner 13 Dec: Q1 (b) limits, Q2 (b) MOS x R for the bandgap); all runs pass (OA 180, BG 540)
+
+Templates = the block testbenches (drawing unchanged) with CACE model / measurement blocks (on, off, startup), written by
+scripts/g2slot/cace_cores.py. Limits: disabled current <= 10 nA, OA disabled vdd - vpg <= 50 mV, start-up <= 2 us;
+regression bands reported (unit current, I x R_unit, supply and temperature drift: all inside their bands).
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot && git log --oneline -1
+~~~~
+
+</details>
+
+*[Set task 21 to completed.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update RUNLOG and chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/g2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-13 (night) — option (b), dummies, three macros as CACE decks
+
+- Owner option (b): replica BNC back to 1u/15u (deliberately not a copy). 09c62bc3: OA 144/180, BG 141/180 vs 0.47..0.81 V.
+- Owner: vref band 0.85 V at 125 C (g2-input-pad 67dd4c07). rb_v6 recount: OA 180/180, BG 149/180.
+- Owner: resistor dummies out of pad_ref_rb (6bfd2a92); typical unchanged.
+- pad_ref_rb testbench = rb_v6 drawn (cace_rb.py), deck (op + start-up), 375 runs. Trouble on the way: transient stalls
+  (ad/pd expressions -> rshunt; cap_nmos_06v0_b -> op for DC values), a parser that matched lines inside subckts,
+  a dropped variable in a generator edit. Stray label gh in vcm_rb removed.
+- oa_core_pd / bg_core_pd decks from the block testbenches (cace_cores.py): all pass (OA 180, BG 540 runs).
+- Commits 45d90660, 6bfd2a92, 7a03e694, a5b63c9c. Reported to the coordinator.
+EOF
+cd sudelbuecher/chatlog && T=$(sed -n 's/^# //p' 2026-12-01_opus_migration_g2-slot.md | head -1) && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl 2026-12-01_opus_migration_g2-slot.md "$T" session_01XU3KH6pTLucUWETDmtd5F9 MODELPLACEHOLDER >/dev/null && python3 - <<'EOF'
+import re
+f='2026-12-01_opus_migration_g2-slot.md'; t=open(f).read()
+t=t.replace("Claude (model not named: no model identifiers in repository files).","Claude (model not named: no model identifiers in repository files).")
+t=t.replace("The internal reasoning trace is not included.\n","The internal reasoning trace is not included. Redacted: model identifiers only (the owner's e-mail address stays in, owner's decision of 9 Dec).\n",1)
+for p,r in [(r'claude-(opus|sonnet|haiku|fable)-\d[\w.\-]*(\[1m\])?','[model]'),(r'\bClaude (Opus|Sonnet|Haiku|Fable) \d(\.\d)?\b','Claude [model]'),(r'\b(Opus|Sonnet|Haiku|Fable) \d\.\d\b','[model]'),(r'\b(Opus|Sonnet|Haiku|Fable) 5\b','[model]')]:
+    t=re.sub(p,r,t)
+open(f,'w').write(t); print("models left", len(re.findall(r'claude-(opus|sonnet|haiku|fable)-\d|(Opus|Sonnet|Haiku|Fable) \d', t)))
+EOF
+cd /home/user/sudel && git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && git commit -q -m "g2-slot: RUNLOG and chat log through 13 Dec night (option b, dummies, three CACE decks)" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD && git push -q origin sudel_buecher && echo pushed && break; sleep $((2**i)); done
 ```
 
 </details>
