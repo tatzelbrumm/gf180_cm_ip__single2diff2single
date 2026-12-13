@@ -1649,3 +1649,19 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - `scripts/g2slot/check_sheets.py`: TOTAL MISMATCHES 0.
 - Open: slot_16's layout on migration still holds the old blocks; in the slot pass XBG goes MX -> R0 (bg_core_pd
   ports now on the top edge); sheet dummies XDR2 / XDR3 of bg_core_pd listed for removal (BACKANNOTATION section 7).
+
+## Input pad floor redesign, claude/g2-input-pad 3510adf9 (owner approved 13 Dec; merged 54a0d32e)
+
+- Owner (12 Dec, to g2-input-pad): "Lower the floor. I need a finished design in 12h." Owner (13 Dec): approved.
+- Rerun in a clean worktree of 3510adf9 (13 Dec):
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Sheets | `check_xschem.py`, `--unsplit` | 10 of 10, 1 of 1 match |
+| Split | `check_split.py --sheet` | 90 devices, 60 nets, 0 mismatches |
+| Acceptance | `scripts/sim/accept.py <vdd> 1.12 0.65`, 3.0 / 3.3 / 5.0 / 5.5 V, 45 joint corners | dc gain 1.992..1.997, BW >= 1.343 MHz, enable 1.27..1.67 us; same as the session's v8 |
+| Window | `rangecheck_v6.py` (pointed at the worktree) | 3.0 V u -0.42..+0.45; 3.3 V -0.65..+0.66; 5.0 / 5.5 V -0.64..+0.66 (2 mV, 15 corners, vref 0.47..0.81 V); 0 fails |
+
+- Not rerun: MC200, loopsweep, stress, the full lincap deck (the session's v8 results on sudel_buecher
+  `sudelbuecher/logs/migration/g2-input-pad/floor/v8/`).
+- Open: s2d_slot layout (l2-slot), replica copies in pad_ref_rb (g2-slot), deck v_ref 1.2 V cases (g1-test-decks).
