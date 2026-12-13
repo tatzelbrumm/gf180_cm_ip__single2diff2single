@@ -210,3 +210,18 @@ width <= 37.0, height <= about 46.
   when narrow. Result `deg_r6_slim` 37.00 x 43.65 um: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS match,
   shared flow pass, negative test PASS. All 16 released cells regenerated: XOR 0. Pushed `0aefceca`; cell name,
   outline, pins and commit sent to the coordinator.
+
+**Owner: "export the chat log to sudel_buecher, and if narrowing dummies helps to save desperately needed space, do
+it."**
+- A RES_MK dummy is a device (HRES.2: 1 um). Plain Poly2 dummy (no RES_MK, contacts, Metal1): new `dummy_w` in
+  `rstripes`. Prototype 0.4 um poly at 0.4 um: KLayout DRC clean (HRES.5 exempts poly under SAB), LVS match in both
+  tools, but Magic DRC 2 x "High value resistor spacing to poly < 0.7um (HRES.6 + HRES.4)" and 4 x "Poly resistor
+  spacing to unrelated poly < 0.6um (PRES/LRES.4)" per cell. With 0.7 um: clean. Chosen: 0.2 um (PL.1_MV) at 0.7 um.
+- Applied to all 11 resistor arrays (`--dummy-w 0.2`); strip cells lose their tie bars (narrow sides). Widths -1.0 um
+  (ring cells) / -2.0 um (strip cells); `deg_r6_slim` 36.00 x 43.65 = `deg_r6_ab`. All 11: Magic DRC 0, netgen and
+  KLayout LVS match, KLayout DRC clean, shared flow pass, negative tests PASS (netgen now fails on topology).
+- Noted: the binding limit in the input pad column is height, which the dummies do not touch. Matching cost: the
+  outer stripes (u0) see poly at 0.7 um instead of 0.4 um.
+- Pushed `b8244125`; coordinator, l2-slot (slim changed: 36.00 wide, pins -0.5 um), l2-input-pad, l2-output-pad told
+  (released cells still on the owner's hold). Skill companion rule P11.
+- Chat log re-exported through now (below).

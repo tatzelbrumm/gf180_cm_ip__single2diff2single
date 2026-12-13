@@ -8,7 +8,7 @@ Session `session_01XU3KH7CNTL6zGpgZqFcbwB`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-12 01:16; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 02:48; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -7186,12 +7186,985 @@ cd /home/user/sudel && sed -n 105,130p sudelbuecher/logs/migration/l1-passives/R
 
 </details>
 
-*[Trial export of the full transcript to scratch (in the cloud container).]*
+*[Trial export of the full transcript to scratch (in the cloud container; 23 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl; ls -la $J; python3 -I /home/user/sudel/sudelbuecher/chatlog/export_chatlog.py $J $S/chat_full.md "Migration session l1-passives: matched passive primitives (resistors, MOS capacitors, PNP array)" session_01XU3KH7CNTL6zGpgZqFcbwB "model" 2>&1 | tail -3; grep -n "^## Turn" $S/chat_full.md | head -40; wc -c $S/chat_full.md
+```
+
+</details>
+
+*[Redact the trial export and look for leftover model names (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; grep -c "being continued from a previous conversation" $S/chat_full.md; python3 -I /home/user/sudel/sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py $S/chat_full.md --keep-address; head -12 $S/chat_full.md; grep -n -i -o ".\{30\}\(opus\|sonnet\|haiku\|fable\|claude-[a-z]*-[0-9]\).\{30\}" $S/chat_full.md | grep -v "_opus_migration\|2026-12-01_opus" | head -20
+```
+
+</details>
+
+*[Find the chat log README entry for this session (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && ls sudelbuecher/chatlog/ | grep -i readme; grep -n "l1-passives" sudelbuecher/chatlog/README* | head -5
+```
+
+</details>
+
+*[Write the chat log, update README and RUNLOG, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad && cp $S/chat_full.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md && python3 - <<'EOF'
+p='sudelbuecher/chatlog/README.md'
+s=open(p).read()
+a="Migration session l1-passives (branch `claude/l1-passives`), 1 to 4 December:"
+b="Migration session l1-passives (branch `claude/l1-passives`), 1 to 12 December:"
+assert a in s; s=s.replace(a,b)
+a2="Exported through 4 December on the owner's request;"
+b2=("8 December, task R step 1: bottom tap strip instead of the ring, `pnp8` without outer ring. 9 December, owner review: "
+    "one dummy per end, via pairs, `deg_r6_ab` / `deg_r4_ab` with all pins on the top edge, `pnp8` collector rings 0.34 um "
+    "apart (shared rings tried, not legal under the KLayout deck). 11 December: `pnp8`'s `ea` pin as a label on its emitter, "
+    "release of all sixteen cells to l2 and the coordinator, on hold until the owner's word. "
+    "Exported through 12 December on the owner's request;")
+assert a2 in s; s=s.replace(a2,b2); open(p,'w').write(s)
+EOF
+cat >> sudelbuecher/logs/migration/l1-passives/RUNLOG.md <<'EOF'
+
+## 2026-12-12
+
+**Owner: "export the chat log to sudel_buecher".** `export_chatlog.py` on the whole transcript (it follows the chain
+across the compaction; 20 turns, 1 to 12 December, the compaction summary not exported), then
+`tools/redact_chatlog.py --keep-address` (header names no model, model identifiers -> `[model]`: 4 identifiers and
+41 names; no identifier left, only regex patterns of earlier redaction commands). Written over
+`sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md`; README entry extended to 12 December.
+EOF
+git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md sudelbuecher/chatlog/README.md sudelbuecher/logs/migration/l1-passives/RUNLOG.md && git commit -q -m "chatlog: l1-passives exported through 12 Dec (model identifiers redacted, address kept); README entry and RUNLOG
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+The chat log is exported to `sudel_buecher` (`e9e8b6cc`) as `sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md`.
+
+- **Coverage:** the whole session, 1 to 12 December, in 20 turns. The earlier turns survived the context compaction. The compaction summary itself is not in the log.
+- **Redaction:** same as on 4 December. The header names no model, model identifiers are replaced with `[model]`, and your e-mail address is left in. The only matches left for model names are search patterns inside my own earlier redaction commands, as in the 4 December export.
+- **Bookkeeping:** the README entry now runs to 12 December and lists the 8, 9 and 11 December work. The run log has a 12 December entry.
+
+## Turn 21 — 2026-12-13 02:30
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Merge migration; list layer extents of deg_r6_ab (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge -q --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1; source .designinit >/dev/null; python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('macros/passives/layout/gds/deg_r6_ab.gds'); t=ly.top_cell()
+poly=kdb.Region(t.begin_shapes_rec(ly.layer(30,0))) if ly.find_layer(30,0) is not None else None
+for li in ly.layer_indexes():
+    r=kdb.Region(t.begin_shapes_rec(li))
+    if r.is_empty(): continue
+    b=r.bbox(); print(ly.get_info(li), round(b.left*0.001,3), round(b.right*0.001,3), round(b.bottom*0.001,3), round(b.top*0.001,3))
+EOF
+```
+
+</details>
+
+*[Read rstripes build head and strip-mode ring code (in the cloud container; 138 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 55,120p scripts/primitives/passives/rstripes.py; sed -n 196,290p scripts/primitives/passives/rstripes.py
+```
+
+</details>
+
+*[Read dummy bar code, strip placement and p_ring (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 120,128p scripts/primitives/passives/rstripes.py; sed -n 186,200p scripts/primitives/passives/rstripes.py; grep -n "def p_ring" -A25 scripts/primitives/passives/geom.py | head -40; grep -n "HEAD\b\|HEAD_M1\|HEAD_PP_EXT\|HRES_RES_ENC\|HRES_SAB_W_ENC" scripts/primitives/passives/layers.py
+```
+
+</details>
+
+*[Locate the bar drawing loop (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "        for net, idx, toring in bars:" -A8 scripts/primitives/passives/rstripes.py | head -10
+```
+
+</details>
+
+*[Add narrow mode, generate deg_r6_slim in scratch, run checks (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/rstripes.py'
+s=open(p).read()
+reps=[
+('''          crossings=None, strip=False):''','''          crossings=None, strip=False, narrow=False):'''),
+('''    line (0.28 um) in the 0.40 um gap left or right of stripe i, not over any resistor body; pin on the bottom edge.''',
+'''    line (0.28 um) in the 0.40 um gap left or right of stripe i, not over any resistor body; pin on the bottom edge.
+    narrow (with strip; 13 Dec, for the 37.25 um column of the input pad): the dummies are tied to the tap strip by
+    Metal1 straight over their own stripe (no tie bars beside the row), the tap strip ends ring_gap_x beyond the
+    poly, and the open sides end 0.1 um beyond the RESISTOR layer (0.5 um beyond the poly; a neighbour's COMP keeps
+    its own 0.3 um to RESISTOR, HRES.6). Width = stripes + 1.0 um.'''),
+('''            if toring == "left":
+                x1 = xl - ring_gap_x
+            elif toring == "right":
+                x2 = xr + ring_gap_x''',
+'''            if toring == "left" and not narrow:
+                x1 = xl - ring_gap_x
+            elif toring == "right" and not narrow:
+                x2 = xr + ring_gap_x'''),
+('''        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides="b")
+        for xa in (rx1, rx2 - 0.4):
+            c.box(Ly.METAL1, xa, ry1, xa + 0.4, L + Ly.HEAD_M1[1])
+        # open sides: 0.3 beyond the RESISTOR layer (HRES.6 to a neighbour's COMP), at least the connectors + 0.1
+        ex1 = min(xl - Ly.HRES_RES_ENC - 0.3, rx1 - 0.1)
+        ex2 = max(xr + Ly.HRES_RES_ENC + 0.3, rx2 + 0.1)''',
+'''        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides="b")
+        if narrow:
+            # tie over the outermost dummy of each end, 0.6 um wide, from the strip to the top head
+            for i in (0, n - 1):
+                if stripes[i] != (sub, sub):
+                    raise ValueError("narrow needs a dummy at both ends of the row")
+                c.box(Ly.METAL1, xc[i] - 0.3, ry1 - ring_w / 2, xc[i] + 0.3, L + Ly.HEAD_M1[1])
+            ex1 = xl - Ly.HRES_RES_ENC - 0.1
+            ex2 = xr + Ly.HRES_RES_ENC + 0.1
+        else:
+            for xa in (rx1, rx2 - 0.4):
+                c.box(Ly.METAL1, xa, ry1, xa + 0.4, L + Ly.HEAD_M1[1])
+            # open sides: 0.3 beyond the RESISTOR layer (HRES.6 to a neighbour's COMP), at least the connectors + 0.1
+            ex1 = min(xl - Ly.HRES_RES_ENC - 0.3, rx1 - 0.1)
+            ex2 = max(xr + Ly.HRES_RES_ENC + 0.3, rx2 + 0.1)'''),
+]
+for a,b in reps:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+p='scripts/primitives/passives/deg_r.py'
+s=open(p).read()
+reps=[
+('''             ab=False, strip=False):''','''             ab=False, strip=False, narrow=False):'''),
+('''        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt",
+                                 ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6, strip=strip)''',
+'''        # narrow (13 Dec, input pad column 37.25 um): tap strip 0.3 um beyond the poly, dummies tied over themselves
+        gx = 0.3 if narrow else (0.9 if strip else 1.2)
+        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt", ring_gap_x=gx,
+                                 ring_min_gap_y=1.45 if strip else 1.6, strip=strip or narrow, narrow=narrow)'''),
+('''    ap.add_argument("--strip", action="store_true", help="bottom tap strip only, no ring")''',
+'''    ap.add_argument("--strip", action="store_true", help="bottom tap strip only, no ring")
+    ap.add_argument("--narrow", action="store_true",
+                    help="tap strip, dummies tied over themselves, sides 0.5 um beyond the poly (width = stripes + 1.0)")'''),
+('''a.l, a.ab, a.strip)''','''a.l, a.ab, a.strip, a.narrow)'''),
+]
+for a,b in reps:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+source .designinit >/dev/null; export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t12; rm -rf $S; python3 -m passives.deg_r --out $S --name deg_r6_slim --units 6 --l 36.3 --narrow && python3 -m passives.checks $S/layout/gds/deg_r6_slim.gds deg_r6_slim $S/netlist/source/deg_r6_slim.spice $S/v > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/v/summary.json'));print(s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('PL.8','M2.4','M3.4','M4.4','M5.4','MT.3','M1.4','DCF.1b','DCF.1d')}, '|', s['klayout_lvs_result'], '|', s.get('flow_summary','').replace(chr(10),'; ')[:110])"
+```
+
+</details>
+
+*[Compare outline, body and tracks of deg_r6_ab and slim (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t12; python3 -c "
+import json
+a=json.load(open('macros/passives/layout/gds/deg_r6_ab.json')); b=json.load(open('$S/layout/gds/deg_r6_slim.json'))
+for k in ('outline_um','body_y_um','tracks_top','stripe_x_um'):
+    print(k, a[k] if k!='stripe_x_um' else a[k][:3], '|', b[k] if k!='stripe_x_um' else b[k][:3])
+print(a['pins']); print(b['pins'])"
+```
+
+</details>
+
+Found it: `--narrow` without `--strip` picked up the ring's 1.6 µm bottom gap instead of the strip's 1.45 µm. Fixing that in `deg_r.py`.
+
+*[Fix narrow bottom gap, add cell to run_all, generate and check (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/deg_r.py'
+s=open(p).read()
+a='''    L = L if L else rstripes.l_for_r(r_unit / segs, W)'''
+b='''    L = L if L else rstripes.l_for_r(r_unit / segs, W)
+    strip = strip or narrow             # narrow is a tap-strip variant'''
+assert a in s; s=s.replace(a,b)
+s=s.replace("ring_min_gap_y=1.45 if strip else 1.6, strip=strip or narrow, narrow=narrow)","ring_min_gap_y=1.45 if strip else 1.6, strip=strip, narrow=narrow)")
+open(p,'w').write(s)
+p='scripts/primitives/passives/run_all.sh'
+s=open(p).read()
+a='''sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --strip && neg deg_r4_ab'''
+b='''sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --strip && neg deg_r4_ab
+# deg_r6_ab narrowed for the input pad's free left column (37.25 um wide; coordinator for the owner, 13 Dec): dummies
+# tied to the tap strip over themselves, tap strip and sides pulled in; same stripes, pattern, pins on the top edge
+sel deg_r6_slim && gen deg_r6_slim deg_r --units 6 --l 36.3 --narrow && neg deg_r6_slim'''
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+grep -n "strip = strip or narrow\|strip=strip, narrow" scripts/primitives/passives/deg_r.py; source .designinit >/dev/null; bash scripts/primitives/passives/run_all.sh deg_r6_slim 2>&1 | grep -v "^{"; python3 -c "
+import json;m=json.load(open('macros/passives/layout/gds/deg_r6_slim.json'));print(m['size_um'], m['area_um2'], m['body_y_um']); print(m['pins'])"
+```
+
+</details>
+
+*[XOR all cells after the rstripes change; check slim layer extents (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PYTHONPATH=scripts/primitives; source .designinit >/dev/null; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/xor2; rm -rf $S; mkdir -p $S; grep -E "^sel [a-z0-9_]+ && gen " scripts/primitives/passives/run_all.sh | sed -E 's/^sel ([a-z0-9_]+) && gen ([a-z0-9_]+) ([a-z0-9_]+) (.*)$/\2|\3|\4/' | sed -E 's/ && neg [a-z0-9_]+$//' | while IFS='|' read cell mod args; do python3 -m passives.$mod --out $S --name $cell $args > /dev/null || echo "GEN FAIL $cell"; done; python3 - $S <<'EOF'
+import sys, glob, os
+import klayout.db as kdb
+S = sys.argv[1]
+for f in sorted(glob.glob("macros/passives/layout/gds/*.gds")):
+    c = os.path.basename(f)[:-4]
+    a, b = kdb.Layout(), kdb.Layout(); a.read(f); b.read(f"{S}/layout/gds/{c}.gds")
+    lays = {(i.layer, i.datatype) for l in (a, b) for i in (l.get_info(x) for x in l.layer_indexes())}
+    n = sum((kdb.Region(a.top_cell().begin_shapes_rec(a.layer(*ld))) ^ kdb.Region(b.top_cell().begin_shapes_rec(b.layer(*ld)))).count() for ld in lays)
+    out = ""
+    if c == "deg_r6_slim":
+        bnd = kdb.Region(a.top_cell().begin_shapes_rec(a.layer(0, 0))).bbox()
+        out = " | outside the outline: " + str([str(a.get_info(li)) for li in a.layer_indexes() if not bnd.contains(kdb.Region(a.top_cell().begin_shapes_rec(li)).bbox()) and not kdb.Region(a.top_cell().begin_shapes_rec(li)).is_empty()])
+    print(f"{c}: XOR {n}{out}")
+EOF
+```
+
+</details>
+
+*[Finish XOR and outline containment check (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/xor2; python3 - $S <<'EOF'
+import sys, os
+import klayout.db as kdb
+S = sys.argv[1]
+for c in ["deg_r6_slim", "pnp8", "rser_pair", "rtie_pair", "rvcm"]:
+    f = f"macros/passives/layout/gds/{c}.gds"
+    a, b = kdb.Layout(), kdb.Layout(); a.read(f); b.read(f"{S}/layout/gds/{c}.gds")
+    lays = {(i.layer, i.datatype) for l in (a, b) for i in (l.get_info(x) for x in l.layer_indexes())}
+    n = sum((kdb.Region(a.top_cell().begin_shapes_rec(a.layer(*ld))) ^ kdb.Region(b.top_cell().begin_shapes_rec(b.layer(*ld)))).count() for ld in lays)
+    out = ""
+    if c == "deg_r6_slim":
+        bnd = kdb.Region(a.top_cell().begin_shapes_rec(a.layer(0, 0)))
+        outside = [str(a.get_info(li)) for li in a.layer_indexes()
+                   if not (kdb.Region(a.top_cell().begin_shapes_rec(li)) - bnd).is_empty()]
+        out = f" | layers reaching outside the outline: {outside}"
+    print(f"{c}: XOR {n}{out}")
+EOF
+```
+
+</details>
+
+All 17 cells reproduce (XOR 0). The 16 released ones are unchanged by the generator edit, and only the label layers sit at the edge of `deg_r6_slim`'s outline. A quick look at the render:
+
+*[Crop the left quarter of the deg_r6_slim render (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null; python3 -c "
+from PIL import Image
+im=Image.open('docs/migration/l1-passives/img/deg_r6_slim.png'); print(im.size)
+w,h=im.size; im.crop((0,0,int(w*0.25),h)).save('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/slim_left.png')"
+```
+
+</details>
+
+*[Read slim_left.png (in the cloud container; image shown to the assistant).]*
+
+The render shows the dummy tie running over the leftmost dummy from the tap strip to its top head, as intended. Writing the docs.
+
+*[Document deg_r6_slim in PRIMITIVES.md and SUMMARY.md (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+m = json.load(open('macros/passives/layout/gds/deg_r6_slim.json'))
+pins = m['pins']
+top = ", ".join(f"{k} {v[1]}" for k, v in pins.items() if k != 'vss')
+p = 'docs/migration/l1-passives/PRIMITIVES.md'
+s = open(p).read()
+anchor = "### `deg_r3`, `deg_r2`: one-sided blocks of 3 and 2 units"
+sec = f"""### `deg_r6_slim`: `deg_r6_ab` narrowed to 37.0 um (13 Dec)
+
+For the input pad's free left column (x 2.5 to 39.75 in pad coordinates, 37.25 um device keep-out, about 131 um high
+for `pmos_dda_pairs6` + `pmos_dda_tails6` + this cell; coordinator for the owner, 13 Dec). A new cell beside the
+released `deg_r6_ab`, which is unchanged. Same circuit, stripes (24 + 1 dummy per end, `ppolyf_u_1k_6p0` 1 x 36.30 um,
+150.3 kOhm per unit), pattern, channel tracks, via pairs and pins (all on the top edge) as `deg_r6_ab`.
+`deg_r.py --narrow` (`rstripes.build(..., strip=True, narrow=True)`):
+
+- the two dummies are tied to the tap strip by a 0.6 um Metal1 bar straight over their own stripe, from the strip to
+  the top head (`deg_r6_ab` has 0.4 um tie bars 0.5 um beside the row);
+- the tap strip COMP ends 0.3 um beyond the outer poly edges, its PPlus at the outline;
+- the open sides end 0.1 um beyond the RESISTOR layer, i.e. 0.5 um beyond the poly. A neighbour's COMP must keep
+  0.2 um from this outline (HRES.6: 0.3 um to RESISTOR); the Dualgate covers the whole outline.
+
+Size **37.00 x 43.65 um** (1615 um2; `deg_r6_ab` 38.00 x 43.65). Resistor bodies on y 2.35 to 38.65 um, stripe k at
+x = 0.5 + 1.4 k um (k = 0 is the left dummy). Pins (Metal2 stubs on the top edge, labels at y 43.45): {top}.
+`vss`: tap strip, Metal1 label at ({pins['vss'][1]}, {pins['vss'][2]}). Checks (`run_all.sh deg_r6_slim`): Magic DRC 0, netgen "Circuits
+match uniquely.", KLayout DRC nothing beyond the die-coverage rules, KLayout LVS "Netlists match", shared flow pass;
+negative test PASS (RES_MK of the stripe at x 17.3 deleted: netgen property errors, KLayout "Netlists don't match").
+All layers inside the outline. **[V]**
+
+![deg_r6_slim](img/deg_r6_slim.png)
+
+"""
+assert anchor in s
+s = s.replace(anchor, sec + anchor, 1)
+open(p, 'w').write(s)
+p = 'docs/migration/l1-passives/SUMMARY.md'
+s = open(p).read()
+a = "section 7)."
+b = """section 7).
+
+**`deg_r6_slim` (13 Dec 2026):** `deg_r6_ab` narrowed for the input pad's 37.25 um column (coordinator for the
+owner): 37.00 x 43.65 um, same circuit and pins, dummies tied over themselves; all checks and the negative test
+pass (`PRIMITIVES.md`, section 1). The released cells are unchanged (regenerated: XOR 0)."""
+assert a in s; s = s.replace(a, b, 1); open(p, 'w').write(s)
+EOF
+awk 'length($0)>121 {print FILENAME": "FNR": "length($0)}' docs/migration/l1-passives/PRIMITIVES.md | head
+```
+
+</details>
+
+*[Check the long lines inside the new section (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 130,136p docs/migration/l1-passives/PRIMITIVES.md; sed -n 153,157p docs/migration/l1-passives/PRIMITIVES.md | cut -c1-140
+```
+
+</details>
+
+*[Rewrap the deg_r6_slim size and pins paragraph (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import textwrap
+p='docs/migration/l1-passives/PRIMITIVES.md'
+s=open(p).read()
+i=s.index("Size **37.00 x 43.65 um**")
+j=s.index("**[V]**", i)+len("**[V]**")
+para=" ".join(s[i:j].split())
+s=s[:i]+"\n".join(textwrap.wrap(para, 118, break_on_hyphens=False, break_long_words=False))+s[j:]
+open(p,'w').write(s)
+EOF
+sed -n '/^Size \*\*37.00/,/\*\*\[V\]\*\*/p' docs/migration/l1-passives/PRIMITIVES.md
+```
+
+</details>
+
+*[Commit and push deg_r6_slim (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^Size \*\*37.00 x 43.65 um\*\* (1615 um2; `deg_r6_ab` 38.00 x 43.65). Resistor bodies on y 2.35 to 38.65 um, stripe k at x$/Size **37.00 x 43.65 um** (1615 um2; `deg_r6_ab` 38.00 x 43.65). Resistor bodies on y 2.35 to 38.65 um, stripe k at/; s/^= 0.5 + 1.4 k um (k = 0 is the left dummy)\./x = 0.5 + 1.4 k um (k = 0 is the left dummy)./' docs/migration/l1-passives/PRIMITIVES.md && git add -A scripts/primitives/passives macros/passives docs/migration/l1-passives && git status --short | grep -v "^[AM] " | head -3; git commit -q -F - <<'EOF'
+l1-passives: deg_r6_slim, deg_r6_ab narrowed to 37.00 x 43.65 um for the input pad's 37.25 um column
+
+- new cell beside the released deg_r6_ab (unchanged): same circuit, stripes, pattern, tracks, via pairs, pins on the
+  top edge; deg_r.py --narrow / rstripes narrow=True: dummies tied to the tap strip by Metal1 over themselves, tap
+  strip 0.3 um beyond the poly, sides 0.1 um beyond RESISTOR (0.5 um beyond the poly)
+- Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean beyond die rules, shared flow pass, negative test pass
+- all 16 released cells regenerated: XOR 0 against the committed GDS (generator change does not touch them)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB
+EOF
+for i in 1 2 3 4; do git push -u origin claude/l1-passives && break || sleep $((2**i)); done 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Pushed as `0aefceca`. Reporting to the coordinator and logging the work.
+
+*[Called ToolSearch (0 lines of output).  
+Called mcp__claude-code-remote__send_message.]*
+
+*[Log the deg_r6_slim work on sudel_buecher and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-passives/RUNLOG.md <<'EOF'
+
+## 2026-12-13
+
+**Coordinator, for the owner (13 Dec): narrow variant of `deg_r6_ab`** for the input pad's free left column (37.25 um
+device keep-out, about 131 um for `pmos_dda_pairs6` + `pmos_dda_tails6` + this cell); new cell, released one unchanged,
+width <= 37.0, height <= about 46.
+- `deg_r6_ab`'s 38.00 um = 36.00 um of stripes + 1.0 um per side (tie bars 0.5-0.9 um beside the row, boundary 0.1
+  beyond them). New `narrow` option in `rstripes.build` / `deg_r.py --narrow`: dummies tied to the tap strip by
+  0.6 um Metal1 over themselves, tap strip 0.3 um beyond the poly, sides 0.1 um beyond RESISTOR.
+- First run 43.80 high: `--narrow` without `--strip` took the ring's 1.6 um bottom gap; `deg_r.py` now sets strip
+  when narrow. Result `deg_r6_slim` 37.00 x 43.65 um: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS match,
+  shared flow pass, negative test PASS. All 16 released cells regenerated: XOR 0. Pushed `0aefceca`; cell name,
+  outline, pins and commit sent to the coordinator.
+EOF
+git add sudelbuecher/logs/migration/l1-passives/RUNLOG.md && git commit -q -m "logs/migration/l1-passives : RUNLOG 13 Dec (deg_r6_slim, 37.00 x 43.65 um)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+The coordinator relayed an owner-approved task: a narrower `deg_r6_ab` for the input pad's 37.25 µm left column. It's done: the new cell `deg_r6_slim` is 37.00 × 43.65 µm and passes every check. It's pushed to `claude/l1-passives` (`0aefceca`) and reported to the coordinator.
+
+- **What changed:** I narrowed the margins, not the resistors. The circuit, values, stripes, matching pattern, tracks, via pairs and top-edge pins are the same as `deg_r6_ab`.
+  - The two dummies now connect to the tap strip by Metal1 drawn over their own stripes, instead of tie bars beside the row.
+  - The tap strip and the cell's sides are pulled in to 0.5 µm beyond the poly. That gives 36.0 µm of stripes plus 1.0 µm, exactly 37.0 µm.
+- **Height:** 43.65 µm, the same as `deg_r6_ab` and under the 46 µm limit. My first try came out 0.15 µm taller because of an option mix-up in the generator; that's fixed.
+- **Checks:** Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean, the shared flow passes, and the negative test passes.
+- **Released cells untouched:** `deg_r6_ab` and the other 15 released cells regenerate to identical GDS (XOR 0) after the generator change.
+- **Placement constraint:** whoever places the cell has to keep other devices' active area 0.2 µm away from its outline, because the outline now sits only 0.1 µm outside the resistor marker. I put this in the docs and in the message to the coordinator.
+
+The coordinator's message says l2-slot will place the cell in the pad. Your 11 December hold on the released data still stands as far as I know. The coordinator has the cell name, outline, pins and commit. The docs (`PRIMITIVES.md` section 1, `SUMMARY.md`) and the run log on `sudel_buecher` are updated.
+
+## Turn 22 — 2026-12-13 02:36
+
+**User:**
+
+export the chat log to sudel_buecher, and if narrowing dummies helps to save desperately needed space, do it.
+
+**Assistant:**
+
+Two jobs: the chat log export, and narrower dummies if they're legal and actually save space. The dummies are full 1.0 µm resistor stripes today, so first I'm checking which rules bind a dummy.
+
+*[Find the high-R poly resistor rules in the KLayout deck (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/ && ls | head -40; grep -n "HRES\.\(1\|2\|3\|4\|5\|6\|7\|8\|9\|10\|11\|12\)\b" *.rb | grep -i "rule\|output" | head -30
+```
+
+</details>
+
+*[Read the hres layer derivation and width rule (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/ && sed -n 20,60p hres.rb; grep -n "poly2_res\|pres_poly\|hres_\|= poly2" ../gf180mcu.drc ../*.drc 2>/dev/null | head; grep -rn "pres_poly\s*=\|pres_poly =" . .. 2>/dev/null | head -3
+```
+
+</details>
+
+*[List every use of stripe width W in rstripes (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "W\b" scripts/primitives/passives/rstripes.py | grep -v "^\s*#" | head -40
+```
+
+</details>
+
+*[Look up poly min width and HRES.5/6 code (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/ && grep -n "Rule PL\.1\b\|Rule PL\.1:\|Rule PL\.2\|Rule PL\.3\|Rule PL\.4\b" poly2.rb | head; sed -n 60,80p hres.rb
+```
+
+</details>
+
+*[Find poly width rule and SAB rules (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/ && grep -n "PL\.1" poly2.rb | head -5; grep -n "SB\.\|Rule SB" sab.rb | grep -i "rule" | head -20
+```
+
+</details>
+
+*[Read rstripes header and stripe drawing section (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,20p scripts/primitives/passives/rstripes.py; sed -n 70,92p scripts/primitives/passives/rstripes.py; sed -n 100,112p scripts/primitives/passives/rstripes.py
+```
+
+</details>
+
+*[Implement poly-only narrow dummies in rstripes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/rstripes.py'
+s=open(p).read()
+reps=[
+('''          crossings=None, strip=False, narrow=False):''',
+'''          crossings=None, strip=False, narrow=False, dummy_w=None):'''),
+('''    its own 0.3 um to RESISTOR, HRES.6). Width = stripes + 1.0 um.''',
+'''    its own 0.3 um to RESISTOR, HRES.6). Width = stripes + 1.0 um.
+    dummy_w (13 Dec, owner: narrower dummies where they save space): the dummy stripes (sub, sub) become plain Poly2
+    lines of this width, 0.40 um from their neighbour, with the stripes' length and heads but no RES_MK, contact or
+    Metal1: floating, not a device (HRES.2's 1 um applies to RES_MK poly only; PL.1_MV 0.2 um; HRES.5 skips poly under
+    SAB). They need no tie, so with strip the sides are drawn as with narrow.'''),
+('''    pitch = snap(W + space)
+    xs = [round(snap(i * pitch), 3) for i in range(n)]
+    xc = [round(snap(x + W / 2), 3) for x in xs]''',
+'''    pitch = snap(W + space)
+    light = [bool(dummy_w) and stripes[i] == (sub, sub) for i in range(n)]       # poly-only dummies
+    ws = [dummy_w if light[i] else W for i in range(n)]
+    xs = [0.0]
+    for i in range(1, n):
+        xs.append(round(snap(xs[-1] + ws[i - 1] + space), 3))
+    xc = [round(snap(x + w / 2), 3) for x, w in zip(xs, ws)]
+    if dummy_w:
+        narrow = narrow or strip'''),
+('''    for i, x in enumerate(xs):
+        c.box(Ly.POLY2, x, -Ly.HEAD, x + W, L + Ly.HEAD)
+        c.box(Ly.RES_MK, x, 0, x + W, L)''',
+'''    for i, x in enumerate(xs):
+        if light[i]:
+            c.box(Ly.POLY2, x, -Ly.HEAD, x + ws[i], L + Ly.HEAD)
+            continue
+        c.box(Ly.POLY2, x, -Ly.HEAD, x + W, L + Ly.HEAD)
+        c.box(Ly.RES_MK, x, 0, x + W, L)'''),
+('''    xl, xr = xs[0], xs[-1] + W''','''    xl, xr = xs[0], xs[-1] + ws[-1]'''),
+('''        for i, s in enumerate(stripes):
+            nets.setdefault(s[k], []).append(i)''',
+'''        for i, s in enumerate(stripes):
+            if not light[i]:
+                nets.setdefault(s[k], []).append(i)'''),
+('''            x2 = xs[idx[-1]] + W
+''','''            x2 = xs[idx[-1]] + ws[idx[-1]]
+'''),
+('''            for i in (0, n - 1):
+                if stripes[i] != (sub, sub):
+                    raise ValueError("narrow needs a dummy at both ends of the row")
+                c.box(Ly.METAL1, xc[i] - 0.3, ry1 - ring_w / 2, xc[i] + 0.3, L + Ly.HEAD_M1[1])''',
+'''            for i in (0, n - 1):
+                if stripes[i] != (sub, sub):
+                    raise ValueError("narrow needs a dummy at both ends of the row")
+                if not light[i]:
+                    c.box(Ly.METAL1, xc[i] - 0.3, ry1 - ring_w / 2, xc[i] + 0.3, L + Ly.HEAD_M1[1])'''),
+]
+for a,b in reps:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "stripe_x\|info\[\"W\"\]" scripts/primitives/passives/rstripes.py | head
+```
+
+</details>
+
+*[Pull the strip in with poly dummies; find generator plumbing (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/rstripes.py'
+s=open(p).read()
+a='''    if dummy_w:
+        narrow = narrow or strip'''
+b='''    if dummy_w and strip:
+        narrow = True
+        ring_gap_x = min(ring_gap_x, 0.3)        # tap strip 0.3 um beyond the poly, inside the narrow outline'''
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+grep -n "def generate\|rstripes.build\|n_dummy=\|add_argument(\"--dummies\"\|generate(" scripts/primitives/passives/{deg_r,bg_res,rpair}.py
+```
+
+</details>
+
+*[Plumb dummy-w into generators; prototype two cells and check (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+H = 'help="dummies as floating Poly2 lines of this width (um, >= 0.2; 0.4 suggested), not devices; strip cells get narrow sides"'
+# deg_r
+p='scripts/primitives/passives/deg_r.py'; s=open(p).read()
+reps=[('             ab=False, strip=False, narrow=False):','             ab=False, strip=False, narrow=False, dummy_w=None):'),
+('ring_min_gap_y=1.45, margin=0.3, crossings=crossings, strip=strip)','ring_min_gap_y=1.45, margin=0.3, crossings=crossings, strip=strip, dummy_w=dummy_w)'),
+('ring_min_gap_y=1.45 if strip else 1.6, strip=strip, narrow=narrow)','ring_min_gap_y=1.45 if strip else 1.6, strip=strip, narrow=narrow,\n                                 dummy_w=dummy_w)'),
+('    ap.add_argument("--narrow", action="store_true",', f'    ap.add_argument("--dummy-w", type=float, default=None,\n                    {H})\n    ap.add_argument("--narrow", action="store_true",'),
+('a.l, a.ab, a.strip, a.narrow)','a.l, a.ab, a.strip, a.narrow,\n                 a.dummy_w)'),
+]
+for a,b in reps:
+    assert a in s, (p,a[:50]); s=s.replace(a,b)
+open(p,'w').write(s)
+# bg_res
+p='scripts/primitives/passives/bg_res.py'; s=open(p).read()
+reps=[('def generate(res, unit_l, out, name, W=1.0, n_dummy=1, hv=True, sub="sub", strip=False):','def generate(res, unit_l, out, name, W=1.0, n_dummy=1, hv=True, sub="sub", strip=False, dummy_w=None):'),
+('rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub, strip=strip,','rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub, strip=strip, dummy_w=dummy_w,'),
+('    ap.add_argument("--strip", action="store_true")', f'    ap.add_argument("--strip", action="store_true")\n    ap.add_argument("--dummy-w", type=float, default=None,\n                    {H})'),
+('strip=a.strip)','strip=a.strip, dummy_w=a.dummy_w)'),
+]
+for a,b in reps:
+    assert a in s, (p,a[:50]); s=s.replace(a,b)
+open(p,'w').write(s)
+# rpair
+p='scripts/primitives/passives/rpair.py'; s=open(p).read()
+reps=[('def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss", strip=False):','def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss", strip=False, dummy_w=None):'),
+('rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub, strip=strip,','rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub, strip=strip, dummy_w=dummy_w,'),
+('    ap.add_argument("--strip", action="store_true")', f'    ap.add_argument("--strip", action="store_true")\n    ap.add_argument("--dummy-w", type=float, default=None,\n                    {H})'),
+('strip=a.strip)','strip=a.strip, dummy_w=a.dummy_w)'),
+]
+for a,b in reps:
+    assert a in s, (p,a[:50]); s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+source .designinit >/dev/null; export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t13; rm -rf $S; python3 -m passives.deg_r --out $S --name deg_r6_slim --units 6 --l 36.3 --narrow --dummy-w 0.4 && python3 -m passives.rpair --out $S --name rtie_pair --w 1 --l 5 --res ng:dvss,pg:dvdd --strip --dummy-w 0.4 && for c in deg_r6_slim rtie_pair; do python3 -m passives.checks $S/layout/gds/$c.gds $c $S/netlist/source/$c.spice $S/v_$c > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/v_$c/summary.json'));print('$c', s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('PL.8','M2.4','M3.4','M4.4','M5.4','MT.3','M1.4','DCF.1b','DCF.1d')}, '|', s['klayout_lvs_result'], '|', s.get('flow_summary','').replace(chr(10),'; ')[:100])"; done
+```
+
+</details>
+
+*[Look for space-critical placements in coordinator status (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -8 origin/migration; git show origin/migration:docs/migration/coordinator/STATUS.md | grep -n -i "deg_r\|passiv\|131\|free zone\|does not fit\|too wide\|too tall\|bg_res\|rtie" | tail -20
+```
+
+</details>
+
+*[Space poly dummies 0.7 um, test three cells with 0.2 um dummies (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/rstripes.py'
+s=open(p).read()
+a='''    xs = [0.0]
+    for i in range(1, n):
+        xs.append(round(snap(xs[-1] + ws[i - 1] + space), 3))'''
+b='''    # a poly-only dummy keeps 0.7 um from the resistor poly: Magic's gf180mcuD deck wants hi-R poly 0.7 um from any
+    # other poly (HRES.4 + HRES.5) and does not exempt poly under SAB as the KLayout deck does (at 0.4 um: 2 + 4 errors)
+    DSP = 0.7
+    xs = [0.0]
+    for i in range(1, n):
+        gap = DSP if (light[i - 1] or light[i]) else space
+        xs.append(round(snap(xs[-1] + ws[i - 1] + gap), 3))'''
+assert a in s; s=s.replace(a,b)
+s=s.replace('''    lines of this width, 0.40 um from their neighbour, with the stripes' length and heads but no RES_MK, contact or''','''    lines of this width, 0.70 um from their neighbour, with the stripes' length and heads but no RES_MK, contact or''')
+open(p,'w').write(s)
+EOF
+source .designinit >/dev/null; export USER=root PYTHONPATH=scripts/primitives; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/t14; rm -rf $S; python3 -m passives.deg_r --out $S --name deg_r6_slim --units 6 --l 36.3 --narrow --dummy-w 0.2 >/dev/null && python3 -m passives.rpair --out $S --name rtie_pair --w 1 --l 5 --res ng:dvss,pg:dvdd --strip --dummy-w 0.2 >/dev/null && python3 -m passives.deg_r --out $S --name deg_r4_ab --units 4 --l 36.3 --strip --dummy-w 0.2 >/dev/null && for c in deg_r6_slim rtie_pair deg_r4_ab; do python3 -m passives.checks $S/layout/gds/$c.gds $c $S/netlist/source/$c.spice $S/v_$c > /dev/null 2>&1; python3 -c "
+import json;s=json.load(open('$S/v_$c/summary.json'));m=json.load(open('$S/layout/gds/$c.json'));print('$c', m['size_um'], '|', s['magic_drc_total'], s['magic_drc_rules'], '|', s['lvs_final'], '|', {k:v for k,v in s['klayout_drc_rules'].items() if k not in ('PL.8','M2.4','M3.4','M4.4','M5.4','MT.3','M1.4','DCF.1b','DCF.1d')}, '|', s['klayout_lvs_result'], '|', 'flow FAIL' if 'FAIL' in s.get('flow_summary','') else 'flow pass')"; done
+```
+
+</details>
+
+*[Record sizes, add --dummy-w 0.2 to all resistor arrays in run_all (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; for c in deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r6_slim deg_r3 deg_r2 rser_pair rtie_pair bg_res rvcm; do python3 -c "
+import json;m=json.load(open('macros/passives/layout/gds/$c.json'));print('$c', m['size_um'], m.get('area_um2'))"; done > $S/before13.txt; cat $S/before13.txt; python3 - <<'EOF'
+import re
+p='scripts/primitives/passives/run_all.sh'
+s=open(p).read()
+n=0
+lines=s.split("\n")
+for k,l in enumerate(lines):
+    m=re.match(r"^sel (\S+) && gen \S+ (deg_r|bg_res|rpair) (.*?)( && neg \S+)?$", l)
+    if m:
+        lines[k]=l.replace(m.group(3), m.group(3)+" --dummy-w 0.2", 1); n+=1
+s="\n".join(lines)
+a="# degeneration resistors of the unit cell:"
+b="""# Dummies (owner, 13 Dec: narrower dummies where they save space): every resistor array has one dummy per end drawn
+# as a floating 0.2 um Poly2 line 0.7 um from the outer stripe (--dummy-w 0.2), not a device; strip cells get narrow
+# sides (no tie bars). Was a full 1 um dummy stripe 0.4 um away, tied to vss.
+# degeneration resistors of the unit cell:"""
+assert a in s; s=s.replace(a,b,1)
+open(p,'w').write(s); print("lines changed:", n)
+EOF
+grep -n "dummy-w" scripts/primitives/passives/run_all.sh | cut -c1-150
+```
+
+</details>
+
+*[Regenerate and check the 11 resistor arrays with poly dummies (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null; bash scripts/primitives/passives/run_all.sh deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r6_slim deg_r3 deg_r2 rser_pair rtie_pair bg_res rvcm 2>&1 | grep -v "^{\|^R1A\|^RVCM"
+```
+
+</details>
+
+The regeneration is running (11 cells, about 25 minutes). Meanwhile I'm recording the dummy rule finding in the skill companion, since the other l1 sessions read it.
+
+*[Find where to add a new P-rule (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^P10\|^## What the MOS" .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md
+```
+
+</details>
+
+*[Add rule P11 on thin poly dummies to the skill companion (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='.claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md'
+s=open(p).read()
+a="## What the MOS reviews (R1-R14) mean for the passive cells"
+b="""P11. **Resistor dummies can be thin floating poly, 0.7 um away** (owner, 13 Dec: narrower dummies where they save
+     space). A dummy with RES_MK is a `ppolyf_u_1k` device and needs W >= 1 um (HRES.2). Without RES_MK, contacts and
+     Metal1 it is plain Poly2: 0.2 um wide (PL.1_MV) is legal, and it needs no tie, so the tie bars beside the row go
+     too. Spacing: the KLayout deck exempts poly under SAB from HRES.5, so 0.4 um passes there, but Magic's deck wants
+     hi-R poly 0.7 um from any other poly ("HRES.6 + HRES.4", plus PRES/LRES.4 0.6 um) and flags 0.4 um. Use 0.7 um.
+     The dummy then gives the outer stripe a poly edge at 0.7 um instead of 0.4 um: a weaker dummy, kept for space.
+     The source netlist has no dummy devices; schematic sheets that list dummies must drop them.
+
+"""
+assert a in s; s=s.replace(a, b+a, 1); open(p,'w').write(s)
+EOF
+grep -n "^P11" .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+The regeneration is still running; the monitor will tell me when it ends. After that come the results table, the docs, the commit, notes to the coordinator and the l2 sessions, and the chat log export last so it includes all of this.
+
+*[Check regeneration progress (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date +%T; pgrep -af "passives\." | cut -c1-110 | head -2; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/b3va9tc6a.output | head -5
+```
+
+</details>
+
+Not committing yet. The regeneration is on its second of 11 cells, and a commit now would push half-regenerated cells and verification files to `claude/l1-passives`. I'll commit and push once the run finishes and the results are checked; the monitor will tell me when it ends.
+
+## Turn 23 — 2026-12-13 02:47
+
+**User:**
+
+<task-notification>
+<task-id>b3va9tc6a</task-id>
+<tool-use-id>toolu_016ayvvRkULg4AJCgE1HkcSt</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/b3va9tc6a.output</output-file>
+<status>completed</status>
+<summary>Background command "Regenerate and check the 11 resistor arrays with poly dummies" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show run results and before/after tables (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -E "magic_drc|negative" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/tasks/b3va9tc6a.output | cut -c1-170; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; python3 $S/tables.py $S/before13.txt "deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r6_slim deg_r3 deg_r2 rser_pair rtie_pair bg_res rvcm" > $S/tables13.md; cat $S/tables13.md
+```
+
+</details>
+
+*[Append section 8 (thin poly dummies) to STEP1_REPORT.md (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v "^ M\|^??" | head; git status --short | grep -E "cap|pnp8" | head -3; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad; python3 - "$S/tables13.md" <<'EOF'
+import sys
+t=open(sys.argv[1]).read()
+main,pins=t.split("\n\n",1)
+rows=main.splitlines()
+chg={"deg_r6":"D","deg_r4":"D","deg_r3":"D","deg_r2":"D","rser_pair":"D","rvcm":"D",
+     "deg_r6_ab":"D, S","deg_r4_ab":"D, S","deg_r6_slim":"D","rtie_pair":"D, S","bg_res":"D, S"}
+out=rows[:2]
+for r in rows[2:]:
+    c=r.split("`")[1]
+    out.append(r.replace(f"| `{c}` | |", f"| `{c}` | {chg[c]} |",1))
+sec=f"""
+
+## 8. Thin poly dummies (13 Dec 2026)
+
+Owner, 13 Dec: "if narrowing dummies helps to save desperately needed space, do it." A dummy with RES_MK is a
+`ppolyf_u_1k` device and must be 1 um wide (HRES.2); without RES_MK, contacts and Metal1 it is plain Poly2.
+
+- **D** every resistor array: one dummy per end as a floating Poly2 line 0.2 um wide (PL.1_MV), with the stripes'
+  length and heads, under the same PPlus, SAB and RESISTOR as the stripes, 0.7 um from the outer stripe
+  (`--dummy-w 0.2`). Not a device: the source netlists have no dummy devices any more, and nothing ties the dummy.
+  Was: a 1 um dummy stripe 0.4 um away, both heads tied to `vss`.
+- **S** strip cells: with no dummy to tie, the side tie bars go and the sides are drawn as in `deg_r6_slim` (tap strip
+  0.3 um beyond the poly, outline 0.1 um beyond RESISTOR): `deg_r6_ab` is now identical to `deg_r6_slim`.
+- Spacing 0.7 um, not 0.4: at 0.4 um the KLayout deck passes (HRES.5 skips poly under SAB) but Magic's deck flags
+  "High value resistor spacing to poly < 0.7um (HRES.6 + HRES.4)" x2 and "Poly resistor spacing to unrelated poly <
+  0.6um (PRES/LRES.4)" x4 per cell. At 0.7 um both decks are clean.
+- Cost: the outer stripe of the row sees a poly edge at 0.7 um instead of 0.4 um, a weaker dummy than before (the
+  two outer stripes belong to unit u0 in the degeneration arrays). Kept for space, as the owner asked.
+- Height is unchanged: the dummies set only the width. In the input pad's column (37.25 x about 131 um) the height is
+  what is short; `deg_r6_slim` gains 1.0 um of width margin there, no height.
+
+Rerun: `source .designinit && bash scripts/primitives/passives/run_all.sh deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r6_slim
+deg_r3 deg_r2 rser_pair rtie_pair bg_res rvcm`. "Before" is `claude/l1-passives` at `0aefceca`. **[V]**
+
+{chr(10).join(out)}
+
+Negative tests: with no dummy devices, deleting RES_MK of the centre stripe now makes netgen fail on topology ("Top
+level cell failed pin matching." or "Netlists do not match."; `bg_res` and `rvcm`: property errors) and KLayout report
+"Netlists don't match". **[V]**
+
+{pins}
+
+For g2 / l2 (when the owner releases): the dummy devices disappear from the schematics (`bg_res` DR0..DR3 and any
+dummy of the degeneration and tie resistors); pins moved with the narrower dummies (table above). `pnp8` and the
+capacitors are unchanged.
+"""
+p="docs/migration/l1-passives/STEP1_REPORT.md"
+s=open(p).read().rstrip("\n")+sec
+open(p,"w").write(s)
+EOF
+tail -n 5 docs/migration/l1-passives/STEP1_REPORT.md
+```
+
+</details>
+
+*[Update doc notes, commit and push the thin dummies (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-passives/PRIMITIVES.md'
+s=open(p).read()
+a="> those of the earlier versions. The capacitors are unchanged."
+b="""> those of the earlier versions. The capacitors are unchanged.
+
+> **Thin poly dummies (13 Dec 2026):** every resistor array's dummies are floating 0.2 um Poly2 lines 0.7 um from the
+> outer stripe (not devices, not tied); strip cells lost their tie bars. Widths -1.0 um (ring cells) or -2.0 um (strip
+> cells), heights unchanged. Current outlines and pins: `STEP1_REPORT.md` section 8."""
+assert a in s; s=s.replace(a,b,1)
+a="### `deg_r6_slim`: `deg_r6_ab` narrowed to 37.0 um (13 Dec)"
+b="""### `deg_r6_slim`: `deg_r6_ab` narrowed to 37.0 um (13 Dec)
+
+> **Later on 13 Dec:** with the thin poly dummies (`STEP1_REPORT.md` section 8) `deg_r6_slim` is 36.00 x 43.65 um,
+> pins 0.5 um further left (a0 1.9 ... b0 32.7), and identical to `deg_r6_ab`. The text below is the 37.00 um version."""
+assert a in s; s=s.replace(a,b,1)
+open(p,'w').write(s)
+p='docs/migration/l1-passives/SUMMARY.md'
+s=open(p).read()
+a="pass (`PRIMITIVES.md`, section 1). The released cells are unchanged (regenerated: XOR 0)."
+b="""pass (`PRIMITIVES.md`, section 1). The released cells are unchanged (regenerated: XOR 0).
+
+**Thin poly dummies (13 Dec 2026, owner):** all 11 resistor arrays have floating 0.2 um poly dummies 0.7 um from the
+outer stripe instead of 1 um dummy resistors: widths -1.0 / -2.0 um (`rtie_pair` -28 %, `rser_pair` -22 %), heights
+unchanged; `deg_r6_slim` 36.00 x 43.65 (= `deg_r6_ab`). All checks and negative tests pass (`STEP1_REPORT.md`
+section 8). Assumption 2 now reads: one dummy per end, a floating poly line, not a device."""
+assert a in s; s=s.replace(a,b,1)
+open(p,'w').write(s)
+EOF
+git add -A scripts/primitives/passives macros/passives docs/migration/l1-passives .claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md && git status --short | grep -v "^[AMD] " | head -3; git commit -q -F - <<'EOF'
+l1-passives: thin poly dummies (owner, 13 Dec) - every resistor array 1.0 to 2.0 um narrower
+
+- rstripes dummy_w / --dummy-w 0.2: dummies are floating 0.2 um Poly2 lines (no RES_MK, contact, Metal1; not devices)
+  0.7 um from the outer stripe; Magic flags poly 0.4 um from hi-R poly (HRES.6 + HRES.4, PRES/LRES.4), KLayout does not
+- strip cells: no tie bars, sides as in narrow mode; deg_r6_ab now identical to deg_r6_slim (36.00 x 43.65)
+- 11 cells regenerated: Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean, shared flow pass, negative tests
+  pass; sizes and pins in STEP1_REPORT.md section 8; skill companion rule P11
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB
+EOF
+for i in 1 2 3 4; do git push -u origin claude/l1-passives && break || sleep $((2**i)); done 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Pushed as `b8244125`. Notifying the coordinator and the l2 sessions, with the hold repeated for the released cells.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the run log and the chat log export, in one commit to `sudel_buecher`.
+
+*[Append RUNLOG, export and redact the chat log, update README (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-passives/RUNLOG.md <<'EOF'
+
+**Owner: "export the chat log to sudel_buecher, and if narrowing dummies helps to save desperately needed space, do
+it."**
+- A RES_MK dummy is a device (HRES.2: 1 um). Plain Poly2 dummy (no RES_MK, contacts, Metal1): new `dummy_w` in
+  `rstripes`. Prototype 0.4 um poly at 0.4 um: KLayout DRC clean (HRES.5 exempts poly under SAB), LVS match in both
+  tools, but Magic DRC 2 x "High value resistor spacing to poly < 0.7um (HRES.6 + HRES.4)" and 4 x "Poly resistor
+  spacing to unrelated poly < 0.6um (PRES/LRES.4)" per cell. With 0.7 um: clean. Chosen: 0.2 um (PL.1_MV) at 0.7 um.
+- Applied to all 11 resistor arrays (`--dummy-w 0.2`); strip cells lose their tie bars (narrow sides). Widths -1.0 um
+  (ring cells) / -2.0 um (strip cells); `deg_r6_slim` 36.00 x 43.65 = `deg_r6_ab`. All 11: Magic DRC 0, netgen and
+  KLayout LVS match, KLayout DRC clean, shared flow pass, negative tests PASS (netgen now fails on topology).
+- Noted: the binding limit in the input pad column is height, which the dummies do not touch. Matching cost: the
+  outer stripes (u0) see poly at 0.7 um instead of 0.4 um.
+- Pushed `b8244125`; coordinator, l2-slot (slim changed: 36.00 wide, pins -0.5 um), l2-input-pad, l2-output-pad told
+  (released cells still on the owner's hold). Skill companion rule P11.
+- Chat log re-exported through now (below).
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl; L=sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $L "Migration session l1-passives: matched passive primitives (resistors, MOS capacitors, PNP array)" session_01XU3KH7CNTL6zGpgZqFcbwB "model" && python3 -I sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py $L --keep-address; grep -c "^## Turn" $L; sed -n 11p $L; grep -n -i -o ".\{20\}\(claude-\(opus\|sonnet\|haiku\|fable\)-[0-9]\|\(Opus\|Sonnet\|Haiku\|Fable\) [0-9]\).\{20\}" $L | head -5; sed -i "s/1 to 12 December:/1 to 13 December:/; s/Exported through 12 December on the owner's request;/13 December: \`deg_r6_slim\` (37.00 um wide for the input pad column), thin poly dummies on every resistor array. Exported through 13 December on the owner's request;/" sudelbuecher/chatlog/README.md; grep -c "Exported through 13 December" sudelbuecher/chatlog/README.md
 ```
 
 </details>
