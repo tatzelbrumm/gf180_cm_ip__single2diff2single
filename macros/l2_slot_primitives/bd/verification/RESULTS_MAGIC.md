@@ -2,7 +2,7 @@
 
 | Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) | Run |
 | --- | --- | --- | --- |
-| `bd_oa_mirror` | 0 (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_oa_mirror/bd_oa_mirror.magic.drc/bd_oa_mirror.magic.drc.rpt`) | Circuits match uniquely (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_oa_mirror/bd_oa_mirror.magic.lvs/bd_oa_mirror.lvs.out`) | 2026-12-13 06:27 UTC |
+| `bd_oa_mirror` | 0 (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_oa_mirror/bd_oa_mirror.magic.drc/bd_oa_mirror.magic.drc.rpt`) | Circuits match uniquely (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_oa_mirror/bd_oa_mirror.magic.lvs/bd_oa_mirror.lvs.out`) | 2026-12-13 09:10 UTC |
 | `bd_bg_mirror` | 0 (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_bg_mirror/bd_bg_mirror.magic.drc/bd_bg_mirror.magic.drc.rpt`) | Circuits match uniquely (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_bg_mirror/bd_bg_mirror.magic.lvs/bd_bg_mirror.lvs.out`) | 2026-12-13 06:27 UTC |
 | `bd_ext_mirror` | 0 (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_ext_mirror/bd_ext_mirror.magic.drc/bd_ext_mirror.magic.drc.rpt`) | Circuits match uniquely (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_ext_mirror/bd_ext_mirror.magic.lvs/bd_ext_mirror.lvs.out`) | 2026-12-13 06:27 UTC |
 | `bd_h1_mirror` | 0 (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_h1_mirror/bd_h1_mirror.magic.drc/bd_h1_mirror.magic.drc.rpt`) | Circuits match uniquely (`../../../../macros/l2_slot_primitives/bd/verification/magic/bd_h1_mirror/bd_h1_mirror.magic.lvs/bd_h1_mirror.lvs.out`) | 2026-12-13 06:27 UTC |

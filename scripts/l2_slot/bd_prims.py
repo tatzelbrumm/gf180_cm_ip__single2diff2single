@@ -6,7 +6,7 @@ pmos_build does them (KLayout DRC, LVS, negative test, Magic DRC + netgen), unde
 
 Mirrors (rot_mirror: two rows of 2-finger slots on one horizontal gate line per row, point-symmetric assignment =
 common centroid, end dummies on the gate line, sources on the n+ ring, drains into the middle channel):
-  bd_oa_mirror   vpg_oa  PM_{irb,ivcm,s2d_iref,d2s_iref,iref}_oa   80/4 nf 20 each (W 4 units), 25 columns
+  bd_oa_mirror   vpg_oa  PM_{irb,s2d_iref,d2s_iref,iref}_oa        80/4 nf 20 each (W 4 units), 20 columns (2ccae785)
   bd_bg_mirror   vpg_bg  PM_{irb,ivcm,s2d_iref,d2s_iref,iref}_bg   24/4 nf 4 (W 6 units), 5 columns
   bd_ext_mirror  vpg_e   PM_{irb,ivcm,s2d_iref,d2s_iref}_ext        24/4 nf 4, 4 columns
   bd_h1_mirror   vpg_h1  PM_{irb,ivcm}_hb                           24/4 nf 4, 2 columns
@@ -47,8 +47,9 @@ def cells():
     five = ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref")
     four = ("irb", "ivcm", "s2d_iref", "d2s_iref")
     out = {
-        "bd_oa_mirror": (functools.partial(rm, [leg(c, "oa", 20) for c in five]),
-                         dict(gate="vpg_oa", ncols=25, gap=1.60, ring_rows=2, cell_name="bd_oa_mirror"),
+        # g2-slot 2ccae785 (owner 13 Dec: vcm from the bandgap only): ivcm has no OA leg any more, four legs x 20
+        "bd_oa_mirror": (functools.partial(rm, [leg(c, "oa", 20) for c in ("irb", "s2d_iref", "d2s_iref", "iref")]),
+                         dict(gate="vpg_oa", ncols=20, gap=1.60, ring_rows=2, cell_name="bd_oa_mirror"),
                          ("c_irb_oa", "vpg_oa")),
         "bd_bg_mirror": (functools.partial(rm, [leg(c, "bg", 4) for c in five]),
                          dict(w=6.0, gate="vpg_bg", ncols=5, gap=1.60, ring_rows=2, cell_name="bd_bg_mirror"),

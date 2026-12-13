@@ -587,23 +587,23 @@ _BD_DUM = [f"XDUM_{g}_{e} vdd {g} vdd vdd pfet_06v0 W=4u L=4u nf=4" for g in ("v
 # g2-slot's sheet lands. Each receiver's MPR is one more unit in its legs' array (bd_*rx_mirror), its MPRC a gate line
 # beside it (rx_mprc_*), MN1 / MN2 one NMOS gate line (rx_mn), MSN / MSP simple. Rows: OA mirror + cascode pairs;
 # BG mirror, then EXT, H1, H0 each with its MPRC; the three NMOS lines
-_BD3_SRC = os.environ.get("BD_SHEET", "d86fbc7b:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice")   # g2-slot, = the interim sheet (compared device by device)
+_BD3_SRC = os.environ.get("BD_SHEET", "2ccae785:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice")   # g2-slot, = the interim sheet (compared device by device)
 # rows (first pass 1648bc01 left bd_rxh0_pmos alone in a row: ~140 x 27 um empty): row 1 the OA mirror and bd_rxh0_pmos,
 # row 2 the cascode pairs, the BG mirror, bd_rxe_pmos, bd_rxh1_pmos; row 3 the receivers' NMOS lines and switches, each
 # above its PMOS array where the row has room (h0's beside e's)
-_BD3_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref"))
+# g2-slot 2ccae785 (owner 13 Dec: vcm from the bandgap only): no ivcm leg from OA, H1 or EXT; PC_ivcm_bg on vpc_bg, so
+# the OA / BG cascode pair cells (shared select gate) are gone: PC_irb_oa, PC_irb_bg, PC_ivcm_bg are simple cells
+_BD3_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "s2d_iref", "d2s_iref", "iref"))
                 + ("XDOA_l", "XDOA_r"), {}),
                # owner 13 Dec 07:00: the receivers' PMOS in l1 matched arrays (l1-pmos-arrays 3fec6251): each holds its
                # MPR + legs (2-D common centroid) and MPRC + the legs' cascodes; pins carry the sheet's net names
                ("RH0", "bd_rxh0_pmos", ("XPM_s2d_iref_hb", "XPM_d2s_iref_hb", "XMPR_h0", "XPC_s2d_iref_hb",
                                         "XPC_d2s_iref_hb", "XMPRC_h0", "XDM_h0", "XDCW_h0", "XDCE_h0"), {}),
-               ("COA", "bd_oa_casc", ("XPC_irb_oa", "XPC_ivcm_oa"), {}),
-               ("CBG", "bd_bg_casc", ("XPC_irb_bg", "XPC_ivcm_bg"), {}),
                ("ABG", "bd_bg_mirror", tuple(f"XPM_{c}_bg" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref"))
                 + ("XDBG_l", "XDBG_r"), {}),
-               ("RXE", "bd_rxe_pmos", tuple(f"XPM_{c}_ext" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref")) + ("XMPR_e",)
-                + tuple(f"XPC_{c}_ext" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref")) + ("XMPRC_e", "XDM_e", "XDCW_e", "XDCE_e"), {}),
-               ("RH1", "bd_rxh1_pmos", ("XPM_irb_hb", "XPM_ivcm_hb", "XMPR_h1", "XPC_irb_hb", "XPC_ivcm_hb", "XMPRC_h1",
+               ("RXE", "bd_rxe_pmos", tuple(f"XPM_{c}_ext" for c in ("irb", "s2d_iref", "d2s_iref")) + ("XMPR_e",)
+                + tuple(f"XPC_{c}_ext" for c in ("irb", "s2d_iref", "d2s_iref")) + ("XMPRC_e", "XDM_e", "XDCW_e", "XDCE_e"), {}),
+               ("RH1", "bd_rxh1_pmos", ("XPM_irb_hb", "XMPR_h1", "XPC_irb_hb", "XMPRC_h1",
                                         "XDM_h1", "XDCW_h1", "XDCE_h1"), {}),
                # each receiver's NMOS line (interim rx_mn until l1-nmos-arrays' combined array is settled) and its
                # switches (simple transistors with a tap strip, no ring; owner: MSN has "ABSOLUTELY NO BUSINESS TO BE
