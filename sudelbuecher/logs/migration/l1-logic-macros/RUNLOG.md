@@ -409,3 +409,19 @@ Times UTC, 2026-12-01.
   - **Pins and outline:** sent to l2-slot at ~04:30, unchanged in the final block. Coordinator and l2-slot told.
 - **Chat log re-exported** through the record stamped 2026-12-13 05:41 Berlin (59 turns). Header line without a model
   name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in.
+- **Switch matrix rebuilt with 17 xgates** (owner via the coordinator, ~04:45: "17 gates with the new bias_dist_pd"). Seven
+  messages had queued while I built 08858cf1, so it was against the superseded rev 2.
+  - **dba6c16b, pushed ~04:52:** the sheet and symbol are g2-slot's, taken by path from `claude/g2-slot` 169c15ca, with
+    `s16_bias_rx.sch` / `.sym`. 22 cells: decoder, 17 xgates, 2 pull-downs, RB0..RB3.
+  - **Pins:**
+    - Top edge, as l2-slot / coordinator asked: the 28 select lines, en_rb_b and bch_* at x 8..50, bus3 at x 196.35,
+      en_rx* and rx_ext_in at x 219..223.
+    - West and east pins keep their 04:31 slots; supply pads and outline (578.2 × 210.14) unchanged.
+    - No pin for ibias0/1 or vpg_*/vpc_*: only the receivers touch them.
+  - **Driver changes:** top-edge Metal3 lanes; one-node supply windows; `block_pins()` drops untouched ports in the pin
+    plan and the references.
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match (1228 devices), latch-up clean,
+    rebuild XOR 0. A local .gitignore covers the check intermediates.
+  - **Docs:** the sheet doc and xschem README now say `gen_s16_switch_matrix.py` writes rev 2 and must not be run over
+    g2-slot's sheet.
+  - l2-slot (commit + pin list + the symbol difference) and the coordinator told.
