@@ -803,3 +803,10 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - migration 1f1d9539, clean worktree, 31 s: 176/176 rows pass. Ivdd3 −0.92 µA in B_ss_ff_m40C_3v3_3v0 mode 0 (no limit; note for g2-slot). ACCEPTANCE entry on migration.
 - l2-slot idle (pad cell and s2d_slot done; PEX and slot pin work open). l1-logic-macros idle. Recommendation to owner: l1-logic-macros lays out decoder plus level shifters as one block.
 - Owner's go: l1-logic-macros lays out s16_sm_decoder with its 37 level shifters as one block (`macros/s16_ctrl/layout/`, branch claude/l1-logic-macros). Task sent; slot placement stays with l2-slot.
+
+## 13 Dec: status for a layout within 6 hours; CACE docs step; Ivdd3 question
+
+- Ivdd3 question sent to g2-slot (owner's go).
+- CACE docs-step fault: CACE 2.11.0 `cace/common/common.py` get_klayout_layer_props looks for `<pdk>.lyp` (gf180mcuD.lyp), the PDK ships `gf180mcu.lyp`, so it falls back to `sg13g2.lyp`; get_klayout_techfile has the same naming fault (`gf180mcuD.lyt` vs `gf180mcu.lyt`). Upstream fossi-foundation/cace main is identical, so not fixed there. Needs an upstream fix; not patched locally.
+- Delivered layout: tatzelbrumm/gf180_cm_slot16 main 25f1f517, slot_16.gds md5 05e0f3ab (4 Dec, old blocks).
+- Refresh not started: slot pass by l2-slot (idle) needs the owner's go.
