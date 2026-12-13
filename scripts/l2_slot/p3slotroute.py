@@ -298,6 +298,12 @@ def sheet_ports(sheets, cell):
         else:
             f = os.path.join(sheets, nl)
             txt = open(f).read().replace("\n+", " ")
+    elif cell == SM_CELL:                          # the switch matrix: its subcircuit in the slot sheet, else its own
+        f = os.path.join(sheets, SHEET)
+        txt = open(f).read().replace("\n+", " ")
+        if not __import__("re").search(rf"^\.subckt\s+{cell}\b", txt, __import__("re").M | __import__("re").I):
+            f = P.path(cell, "net")
+            txt = open(f).read().replace("\n+", " ")
     else:
         f = os.path.join(sheets, "macros", SLOT_PARTS[cell], "netlist", "source", cell + ".spice")
         txt = open(f).read().replace("\n+", " ")
@@ -818,6 +824,31 @@ def subckt_line(f, cell):
     raise SystemExit(f"no .subckt {cell} in {f}")
 
 
+def dedupe_subckts(text):
+    """keep the first definition of every .subckt; a later one must be the same (whitespace and case of the keywords
+    aside), else stop"""
+    import re
+    out, seen, cur, name = [], {}, None, None
+    norm = lambda b: re.sub(r"\s+", " ", "\n".join(b).lower()).strip()  # noqa: E731
+    for line in text.replace("\n+", " ").splitlines():
+        t = line.split()
+        if t and t[0].lower() == ".subckt":
+            cur, name = [line], t[1]
+            continue
+        if cur is not None:
+            cur.append(line)
+            if t and t[0].lower() == ".ends":
+                if name in seen:
+                    assert seen[name] == norm(cur), f"two different definitions of {name}"
+                else:
+                    seen[name] = norm(cur)
+                    out += cur
+                cur = None
+            continue
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
 def refs(sheets, d):
     """slot_16's LVS references: the blocks' own (macros/<block>/netlist/lvs/), s2d_slot's (l2-input-pad), and the
     slot level from the sheet with the joins of RN; CDL (KLayout, through the PDK converter) and SPICE (netgen)"""
@@ -834,6 +865,9 @@ def refs(sheets, d):
     used = {ins["cell"] for ins in subs["slot_16"]["insts"].values()}
     part_refs = {c: P.path(c, "net") for c in SLOT_PARTS if c in used}      # s2d_slot, and d2s_slot after the split
     part_refs = {c: f for c, f in part_refs.items() if STRIPS_DELIVERED[STRIP_OF[c]] and c not in BLOCK_CELLS}
+    if SM and SM_CELL in used:                         # l1-logic-macros' block, with its own reference
+        part_refs[SM_CELL] = P.path(SM_CELL, "net")
+    blocks = [c for c in BLOCK_CELLS if c in used] if SM else BLOCK_CELLS
     os.makedirs(d, exist_ok=True)
     for c in FLAT_PARTS & set(part_refs):
         flat = os.path.join(d, c + "_flat.spice")
@@ -876,13 +910,13 @@ def refs(sheets, d):
             fixed.append(line)
         return "\n".join(fixed) + "\n"
     caps = sorted(set(SL.CAP_CELL.values()))
-    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(BLOCK_CELLS) | set(part_refs) | set(caps))]
+    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(blocks) | set(part_refs) | set(caps))]
     spice = [top]
     for c, ref in part_refs.items():
         calls = set(re.findall(r"^\.subckt\s+(\S+)", open(ref).read(), re.M | re.I))
         cdl.append(convert(ref, os.path.join(d, c + ".cdl"), calls))
         spice.append(open(ref).read())
-    for c in BLOCK_CELLS:
+    for c in blocks:
         base = os.path.join(ROOT, "macros", PB.BLOCKS[c]["macro"], "netlist", "lvs", c)
         cdl.insert(0, open(base + ".cdl").read())
         spice.insert(0, open(base + ".spice").read())
@@ -890,6 +924,8 @@ def refs(sheets, d):
         cdl.insert(0, open(os.path.join(CAP_REF, c + ".cdl")).read())
         spice.insert(0, open(os.path.join(CAP_REF, c + ".spice")).read())
     out = dict(cdl=os.path.join(d, "slot_16.cdl"), spice=os.path.join(d, "slot_16.spice"), rev=rev, ports=ports)
+    if SM:                                             # one definition per subcircuit (shared glue / std cells)
+        cdl, spice = [dedupe_subckts("\n".join(cdl))], [dedupe_subckts("\n".join(spice))]
     open(out["cdl"], "w").write("\n".join(cdl))
     open(out["spice"], "w").write("\n".join(spice))
     txt = open(out["cdl"]).read()
