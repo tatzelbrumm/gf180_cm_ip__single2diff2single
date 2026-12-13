@@ -3,6 +3,34 @@
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-nmos-arrays` (from `migration`, merged
 again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md`.
 
+## Receiver NMOS of bias_dist_pd (13 Dec)
+
+Owner, 13 Dec (relayed by the coordinator): "The s16_bias_rx must get absorbed into matched transistor arrays on l1
+level"; spec from l2-slot ("MN1 / MN2 (+ MSN if it fits)"). Sheet: `claude/g2-slot` 1c3f2489,
+`macros/bias_dist_pd/netlist/source/bias_dist_pd.spice`, receivers h0, h1, e: MN1_x (diode on `iin_x`, 6/6), MN2_x
+(drain `n2_x`, 6/6), MSN_x (`vpc_x` / `en_x` / `n2_x`, 1/1).
+
+| Cell | Content | W x H um | Pins |
+| --- | --- | --- | --- |
+| `bd_rx_nmos` | ONE receiver: gate line `iin`, L 6: dummy MN1 MN2 MN2 MN1 dummy (3 um islands, nf 2 each, common centroid), end dummies 1 / 6 um | 19.68 x 10.60 | `iin` (Metal2, bus x 1.17 .. 18.51, y 8.67), `n2` (Metal2, x 6.67 .. 13.01, y 9.33), `vss` (ring) |
+| `bd_rx_nmos_sw` | the same plus MSN on its own gate line `en`, L 1, at the east end; `n2` internal | 19.68 x 14.04 | `iin` (as above), `en` (x 15.97 .. 18.51, y 12.77), `vpc` (x 16.75 .. 17.73, y 12.11), `vss` (ring) |
+
+- One receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot; generic
+  net names. MSN fits only by adding 3.44 um of height, most of it an empty band west of it, so both variants exist;
+  l2-slot (or the owner) picks one.
+- **Owner, same day:** "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING";
+  "bd_rx_nmos MUST NOT BE A SEPARATE MACRO"; "absorb into an existing matched nmos array of bias_dist_pd". Both cells
+  retired (RETIRED.md). `bias_dist_pd` has no other matched NMOS (its other NMOS are 14 unrelated 1 / 1 switches), so
+  the array is the three receivers' mirrors together; the owner OK'd that (relayed by the coordinator):
+  **`bd_nmos`**, 19.68 x 28.50 um: three gate lines `iin_h0`, `iin_h1`, `iin_e`, L 6, each dummy MN1 MN2 MN2 MN1 dummy
+  (3 um islands), h0 / h1 drains facing (one channel), h1 / e sources facing (P+ tap strip). Pins: `iin_x` (Metal2,
+  bus x 1.17 .. 18.51; y 8.67 h0, 10.65 h1, 26.57 e), `n2_x` (Metal2, x 6.67 .. 13.01; y 9.33 h0, 9.99 h1, 27.23 e),
+  `vss` (ring). All checks PASS; LU.3 7.48 um, LU.7 4.4 %. MSN_x stay single transistors outside any ring (l2-slot).
+- Checks: KLayout DRC / LVS, Magic DRC, netgen LVS and the negative LVS test PASS for both; LU.3 2.04 / 5.48 um,
+  LU.7 6.7 / 7.4 %.
+- Builder options added for this (off by default, the 18 released cells rebuild XOR 0): per line `align` (west / east),
+  `internal` nets (bus, no pin).
+
 ## Second review of 9 Dec ("reviewing in detail")
 
 Builder (all gate-line cells): via strips over the full contact line (no cap of 4 vias); same-net neighbours on one

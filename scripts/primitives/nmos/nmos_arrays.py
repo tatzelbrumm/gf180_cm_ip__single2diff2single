@@ -1206,3 +1206,62 @@ PRIMITIVES.pop("nsink_s2d_narrow", None)
 # single transistors, so neither cell has a user.
 PRIMITIVES.pop("oa_nsmall_slot", None)
 PRIMITIVES.pop("nsw_rb_slot", None)
+
+
+# ---- receiver NMOS of bias_dist_pd (owner, 13 Dec: "The s16_bias_rx must get absorbed into matched transistor arrays
+# on l1 level"; spec from l2-slot). Sheet: claude/g2-slot 1c3f2489, macros/bias_dist_pd/netlist/source/bias_dist_pd.spice,
+# three receivers x = h0, h1, e: MN1_x (iin_x diode, 6/6), MN2_x (n2_x, gate iin_x, 6/6), MSN_x (vpc_x / en_x / n2_x,
+# 1/1). ONE receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot;
+# generic net names iin, n2, vpc, en, vss.
+def _rx_line():
+    M1, M2 = _isl("MN1", 3.0, "vss", "iin"), _isl("MN2", 3.0, "vss", "n2")
+    return dict(gate="iin", l=6.0, islands=[_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)])
+
+
+def bd_rx_nmos(**k):
+    """Receiver mirror MN1 (diode on `iin`) / MN2 (drain `n2`), 6 / 6 um each as two islands of 3 um (layout split:
+    nf 2 each), ONE gate line `iin`, L 6 um, common centroid: dummy MN1 MN2 MN2 MN1 dummy; end dummies 1 / 6 um,
+    D = S = `vss`, G = `iin`, strapped. MSN (the enable switch, 1 / 1 um, gate `en`) is not in this cell (another size
+    and gate; l2-slot places it); `n2` is a pin."""
+    return _line_spec("bd_rx_nmos", [_rx_line()], 3.0, 6.0, opts=dict(COMPACT, tb=0.22),
+                      meta=dict(pattern=["* MN1 MN2 MN2 MN1 *"]), **{**CKW, **k})
+
+
+def bd_rx_nmos_sw(**k):
+    """As `bd_rx_nmos`, with MSN (s `n2`, d `vpc`, g `en`, 1 / 1 um) on its own gate line `en` above the mirror, at
+    the east end; `n2` is internal (no pin), `en` and `vpc` come out at the east end. Costs 3.44 um of cell height
+    (19.68 x 14.04 instead of 19.68 x 10.60), most of it an empty band west of MSN."""
+    l1 = dict(gate="en", l=1.0, islands=[_isl("MSN", 1.0, "n2", "vpc")], align="east")
+    return _line_spec("bd_rx_nmos_sw", [_rx_line(), l1], 3.0, 6.0,
+                      opts=dict(COMPACT, orient=[1, 1], tb=0.22, internal=["n2"]),
+                      meta=dict(pattern=["* MN1 MN2 MN2 MN1 *", "MSN (east)"]), **{**CKW, **k})
+
+
+PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos})
+# bd_rx_nmos_sw retired at once (owner, 13 Dec: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE
+# IN THE GUARD RING"); the function stays for reference.
+
+
+# ---- the matched NMOS array of bias_dist_pd (owner, 13 Dec: "bd_rx_nmos MUST NOT BE A SEPARATE MACRO", "absorb into an
+# existing matched nmos array of bias_dist_pd"; bias_dist_pd has no other matched NMOS, so the array holds the three
+# receiver mirrors; the owner OK'd this combined array, relayed by the coordinator). Switches stay out of it.
+def bd_nmos(**k):
+    """The receiver mirrors of `bias_dist_pd` (claude/g2-slot 1c3f2489): MN1_x (diode on `iin_x`) and MN2_x (drain
+    `n2_x`), 6 / 6 um each, x = h0, h1, e, in ONE cell and one guard ring: three gate lines `iin_h0`, `iin_h1`,
+    `iin_e`, L 6 um, each dummy MN1 MN2 MN2 MN1 dummy (3 um islands, nf 2 each, common centroid per receiver), end
+    dummies 1 / 6 um (D = S = `vss`, G = the line's `iin_x`). Lines h0 / h1 face each other with their drains (one
+    channel), h1 / e with their sources (a P+ tap strip). MSN_x (switches) are not in the cell (owner: no switch
+    inside the ring). Pins: `iin_x` at both ends of its bus, `n2_x` over its MN2 pair, `vss` on the ring."""
+    lines = []
+    for x in ("h0", "h1", "e"):
+        M1, M2 = _isl("MN1_" + x, 3.0, "vss", "iin_" + x), _isl("MN2_" + x, 3.0, "vss", "n2_" + x)
+        lines.append(dict(gate="iin_" + x, l=6.0,
+                          islands=[_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)]))
+    return _line_spec("bd_nmos", lines, 3.0, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["* MN1_h0 MN2_h0 MN2_h0 MN1_h0 *", "* MN1_h1 MN2_h1 MN2_h1 MN1_h1 *",
+                                         "* MN1_e MN2_e MN2_e MN1_e *"]), **{**CKW, **k})
+
+
+PRIMITIVES["bd_nmos"] = bd_nmos
+# bd_rx_nmos (one receiver per cell, placed three times) retired: owner, "bd_rx_nmos MUST NOT BE A SEPARATE MACRO".
+PRIMITIVES.pop("bd_rx_nmos", None)

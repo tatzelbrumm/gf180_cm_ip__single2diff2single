@@ -74,7 +74,11 @@ class LineArray(MosArray):
         BUS_ORDER = lo_.get("bus_order", True)    # shared buses ordered for the least stub crossing
         SPLIT = lo_.get("split", True)            # crossing stubs of facing lines share the overlap
         GVIAS = int(lo_.get("gate_vias", 3))      # gate connections: up to this many vias where there is room
+        GSNAP = lo_.get("gate_snap", False)       # gate vias may sit right on a facing line's gate vias (needed when
+                                                  # facing lines differ in length by less than a via pitch, e.g. the
+                                                  # v8 input sink with BN's 6.075 um fingers); off: cells as released
         TRIM = lo_.get("trim", True)              # buses only as long as their landings (owner, 9 Dec, 2nd review)
+        INTERNAL = set(lo_.get("internal", []))   # nets that get a bus but no pin (internal nodes, e.g. a switch node)
         TAPS = lo_.get("taps", False)             # a shared channel of the ring net only: P+ tap strip
         lines = s.lines
         nl = len(lines)
@@ -179,7 +183,9 @@ class LineArray(MosArray):
         # common x origin: centre the lines on the longest one
         xmax = max(p["ex1"] - p["ex0"] for p in plans)
         for p in plans:
-            p["dx"] = snap((xmax - (p["ex1"] - p["ex0"])) / 2) - p["ex0"]
+            al = lines[plans.index(p)].get("align", "centre")   # a line may sit at the west or east end instead
+            off = {"west": 0, "east": xmax - (p["ex1"] - p["ex0"])}.get(al, snap((xmax - (p["ex1"] - p["ex0"])) / 2))
+            p["dx"] = off - p["ex0"]
 
         # ---- stack the lines and place the buses (global y) -------------------------------------------
         yoff, busy = [], [dict(s={}, d={}) for _ in range(nl)]
@@ -511,12 +517,26 @@ class LineArray(MosArray):
         for t in stubs:                                          # gate connections: 2 or 3 vias where there is room
             if "inward" not in t:
                 continue
-            for k in range(GVIAS, 1, -1):
-                t["nv"], t["lw"] = k, vland(k)
-                t["lx"] = t["x"] + t["inward"] * (t["lw"] - land) // 2
-                if not any(clash(t, b) for b in others(t)):
+            same_v = sorted({xv for b in stubs if b is not t and b["net"] == t["net"] and b["via"]
+                             and b["yb"] == t["yb"] for xv in vxs(b)})
+            ok = False
+            for k in range(GVIAS, 0, -1):
+                lw = vland(k)
+                base = t["x"] + t["inward"] * (lw - land) // 2
+                cands = [base]
+                for ox in (same_v if GSNAP else ()):             # or the vias right on a facing line's gate vias
+                    for j in range(k):
+                        lx = ox - (2 * j - (k - 1)) * VV // 2
+                        if abs(lx - t["x"]) <= lw // 2 + strip // 2 - 10:
+                            cands.append(lx)
+                for lx in sorted(set(cands), key=lambda v: abs(v - base)):
+                    t["nv"], t["lw"], t["lx"] = k, lw, lx
+                    if not any(clash(t, b) for b in others(t)):
+                        ok = True
+                        break
+                if ok:
                     break
-            else:
+            if not ok:
                 t["nv"] = 1
                 t.pop("lw", None); t.pop("lx", None)
             gate_v.append(t["nv"])
@@ -588,6 +608,8 @@ class LineArray(MosArray):
                     if xs_:
                         bx0, bx1 = min(xs_), max(xs_)
                 self.box("m2", bx0, gy - BW // 2, bx1, gy + BW // 2)
+                if net in INTERNAL:                              # an internal node: a bus, but no label, no pin
+                    continue
                 ends = ((bx0, "W"), (bx1, "E")) if bx1 - bx0 >= 1200 else (((bx0 + bx1) // 2, "W"),)
                 for xe, side in ends:
                     dx_ = 0 if len(ends) == 1 else (200 if side == "W" else -200)
