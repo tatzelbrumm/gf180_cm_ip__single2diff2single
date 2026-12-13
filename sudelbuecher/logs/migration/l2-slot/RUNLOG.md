@@ -521,3 +521,24 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   accesses of the ringless cells. bias_tree_rb.XMDTN6 not drawn (l1 tree after the 9 Dec review): dropped from the
   references. Height 61.58 fits above the input pad band in the slot (73.9 there). Old sub-block layouts left in place,
   unused.
+
+## 2026-12-13 early (Europe/Berlin) bypass caps split off; pad_ref_rb second form; s2d_slot started
+
+- Coordinator relayed the owner's 13 Dec decisions: bypass caps of pad_ref_rb as separate macros (slot router free to
+  place them and vary the aspect ratio); input pad floor redesign approved (g2-input-pad 3510adf9, merged to migration
+  54a0d32e); re-lay s2d_slot and pad_ref_rb together.
+- 7da09ed6, then 22040cb9: scripts/l2_slot/bypass_cap.py. One sheet cap as `units` parallel cap_nmos_06v0_b gates in
+  one n-well with shared n+ strips (l1-passives moscap.py at ecd95c71, kind n + strip, LVPWELL -> n-well; the first
+  try grew the n-well over the p+ tap strip too: NW.2b_MV, fixed). `shapes <area>` lists the shapes for the slot pass;
+  g2-slot's interface (88f27345, macros/bypass_cap: c, vss, area): cells bypass_cap_1296 / bypass_cap_576 (2 x 36 x 18
+  and 2 x 24 x 12 um placeholders), all checks pass; 124.8 x 13.86 and 9.24 x 99.06 um test shapes pass too.
+- Merged origin/migration (4e37a488; conflicts only in my own files, where migration had my 560aa272 versions) and
+  g2-slot 88f27345 (0e18dcca) into claude/l2-slot.
+- 22040cb9: pad_ref_rb second form from the new sheets (bypass_rb gone, XF 120 / 3 um nf 8, XBNC 1 / 6 um): l2s_rvcm
+  turned on the west, F (8 x 15 um on 4 vbnc lines, 36.68 x 22.42 = the PMOS row's footprint) over the PMOS row, BD
+  and the tree on F's east ring side, switches / BNC / SF / capb_cb on the east. 71.32 x 46.41 um = 3310.0 um2 (first
+  stretto with the caps 5339.0, phase 3 11847.1), cells 90.8 %; DRC 0, LVS match, negative fails, Magic DRC 0, netgen
+  match, LU ok, XOR 0, also from a clean worktree of 22040cb9 (with both cap macros).
+- s2d_slot: resized NMOS cells tried (sink 4 x 9 with BN 2 x 6.075 um in one column whose dummies are 6.075 too, so
+  the shared buses stay aligned: 68.34 x 40.31; five 30 / 3 cascodes 68.56 x 22.4 or 41.68 x 34.32). Four questions
+  to the coordinator (strip form, 4 + 2 split, s16_core_ref.py copies, pad75 netlist) still open.

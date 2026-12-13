@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 00:35; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 01:37; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -42245,7 +42245,7 @@ git status -sb | head -2; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2dif
 
 Pushed as 8c9205cc. The clean-worktree rerun gives the same check line and XOR 0. Updating the run log and chat log, then telling the coordinator.
 
-*[Append the run log, re-export the chat log and push the notes branch (in the cloud container).]*
+*[Append the run log, re-export the chat log and push the notes branch (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -42277,6 +42277,1257 @@ cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2s
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -1; python3 $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -ciE "claude-opus|opus 5\.|sonnet 5|\bfable 5" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -F - <<'EOF'
 l2-slot: RUNLOG pad_ref_rb stretto; chat log re-exported (model ids redacted)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+for i in 1 2 3; do git push origin sudel_buecher 2>&1 | tail -1 && break; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; done; git log --oneline -1
+```
+
+</details>
+
+*[Show what the model-identifier check matched (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -noiE ".{40}(claude-opus|opus 5\.|sonnet 5|\bfable 5).{30}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -10
+```
+
+</details>
+
+Those matches are only my own grep search patterns quoted in exported commands, with no actual model identifier, so the export is clean. Reporting to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 32 to completed.]*
+
+I've rebuilt pad_ref_rb in the same compact style and pushed it to `claude/l2-slot` as 8c9205cc. It is now **86.70 × 61.58 µm (5339 µm²)**, 54.9 % smaller than the current 126.06 × 93.98 µm (11847 µm²). Cells fill 91 % of the block. Every check passes:
+
+| Check | Result |
+| --- | --- |
+| KLayout DRC | 0 |
+| KLayout LVS | match |
+| Negative LVS test | fails, as it should |
+| Magic DRC | 0 |
+| netgen | match |
+| Latch-up | all within limits |
+| Rebuild | XOR 0, also from a clean worktree of 8c9205cc |
+
+I extended a helper that oa_core_pd and bg_core_pd share; both still rebuild identically to their committed layouts.
+
+**What changed in the layout:**
+- **One flat block:** instead of four sub-blocks around a routing channel, the four sub-schematics are now just groups inside a single layout. The LVS check still compares against the four-schematic hierarchy.
+- **Rows:** the bottom row is the PMOS mirror and tail, then the bt tubs, then the resistor with the large F transistor above it. The top row is the three bypass caps, the bd and NI mirrors, and the small transistors.
+- **Guard rings:** one NMOS ring and one PMOS ring. The bt tubs keep their own well and ring, because they sit at a different potential. Before there were 9 NMOS rings and 3 PMOS rings.
+- **Small transistors:** they have no rings now. TGP sits in the tail's well.
+- **The joint with bias_dist_pd's predecessor neighbour:** the abutment between the tree mirror and the vcm tail used to join two sub-blocks. It is now inside the block, and pad_ref_rb has no joint with any other block.
+- **Metal3:** 19.9 µm² in 20 pieces, down from 72.9 µm² in 87. Most are pin connections on the small ringless cells that have no Metal1/Metal2 route in; all are listed in `docs/migration/l2-slot/STRETTO_RB.md`. The caps and the resistor use almost no Metal2, so routes cross over them.
+- **Ports:** on the bottom edge, in Metal2.
+
+**What fixes the size:** the widths of capb_vref, capb_vcm and the transistor column, and the heights of the PMOS row plus capb_vref. Going smaller would mean reshaping the caps, which changes their W/L on the schematic, so I didn't do it.
+
+**For the slot later:** at 61.58 µm tall, the block fits in the 73.9 µm gap above the input pad band at its current slot position. The old 93.98 µm form did not.
+
+**Back-annotation** (BACKANNOTATION.md section 8; schematics not edited):
+- The dummy XMDTN6 in bias_tree_rb is no longer drawn. The l1 tree cell dropped it after your 9 Dec review. I left it out of the LVS reference and marked it for removal on the schematic.
+- Multi-finger devices become separate islands (nf → m).
+
+**Decision for you:** the four old sub-block layouts under `macros/pad_ref_rb/` are still in the repo but nothing uses them any more. They can be deleted once you accept the flat form.
+
+I've sent the coordinator the full report with the rerun commands, and pushed the run log and chat log to the notes branch (18ba3da2). I haven't started any slot-level work.
+
+## Turn 148 — 2026-12-13 01:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (28 lines of output).]*
+
+*[Find the s2d_slot build scripts and the input-pad redesign commit (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "s2d_slot" scripts/ | head; git fetch -q origin claude/g2-input-pad 2>&1 | tail -1; git log --oneline -3 3510adf9 2>/dev/null; git show --stat 3510adf9 | head -30
+```
+
+</details>
+
+*[See where s2d_slot comes from and read the redesign summary (in the cloud container; 86 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "s2d_slot" scripts/l2_slot/p3prims.py | head; python3 -c "
+import json; p=json.load(open('scripts/l2_slot/.cache/p3/provenance.json')); print(p.get('s2d_slot'))"; git show 3510adf9:docs/migration/g2-input-pad/SUMMARY.md | sed -n '/## 9/,$p' | head -80
+```
+
+</details>
+
+*[Find the cap generator and the device copies in s16_core.py (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "capb_cb_w8l18\|capb_gen\|def capb\|cap_nmos_06v0_b" scripts/ macros/*/layout 2>/dev/null | grep -v "\.gds\|\.cache" | head; git ls-tree -r --name-only ecd95c71 | grep -i "passive.*\.py$" | head; grep -n "BNC\|CX\b\|10u\|L 15\|l=15" scripts/l2_slot/s16_core.py | head -20
+```
+
+</details>
+
+*[Read l1-passives' MOS-cap generator (in the cloud container; 134 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show ecd95c71:scripts/primitives/passives/moscap.py | head -120; git ls-tree -r --name-only ecd95c71 scripts/primitives/passives/ | head -30
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Read the rest of the MOS-cap generator (in the cloud container; 106 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show ecd95c71:scripts/primitives/passives/moscap.py | sed -n 120,260p
+```
+
+</details>
+
+*[Look up the cap_nmos_06v0_b model definition and limits (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -i -A3 "subckt cap_nmos_06v0_b\|model cap_nmos_06v0_b" /foss/pdks/gf180mcuD/libs.tech/ngspice/*.ngspice 2>/dev/null | head -20; grep -rln "cap_nmos_06v0_b" /foss/pdks/gf180mcuD/libs.tech/ngspice/ | head -3
+```
+
+</details>
+
+*[Read the model body and the LVS extraction rule for the cap (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 39065,39110p /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; grep -n "cap_nmos_06v0_b" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/rule_decks/*.lvs | head
+```
+
+</details>
+
+*[Created task "Bypass-cap macro generator (cap_nmos_06v0_b)".  
+Created task "s2d_slot stretto re-lay from g2-input-pad 3510adf9".  
+Created task "pad_ref_rb without bypass caps (wait for g2-slot device list)".]*
+
+*[Read how stretto_oa fetches the l1 generators (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^GEN = /,/^def _nmos/p' scripts/l2_slot/stretto_oa.py
+```
+
+</details>
+
+*[Read the passives check entry points and layer names (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show ecd95c71:scripts/primitives/passives/checks.py | grep -n "^def \|import\|klayout\|netgen\|convert" | head -30; git show ecd95c71:scripts/primitives/passives/layers.py | grep -n "LVPWELL\|NWELL\|PR_BNDRY\|DUALGATE" | head
+```
+
+</details>
+
+*[Wrote bypass_cap.py (in the cloud container; 1 lines of output).]*
+
+*[List candidate shapes for the 1296 um2 vref cap (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_slot/bypass_cap.py shapes 1296 --top 12 2>&1 | tail -14
+```
+
+</details>
+
+*[Build the vref and vcm bypass macros and check them (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_slot/bypass_cap.py build bypass_vref vref 1296 2 18 | cut -c1-200 && python3 scripts/l2_slot/bypass_cap.py build bypass_vcm vcm 576 2 12 | cut -c1-200 && for n in bypass_vref bypass_vcm; do timeout 900 python3 scripts/l2_slot/bypass_cap.py check $n 2>&1 | tail -1; done
+```
+
+</details>
+
+*[Locate the NW.2b_MV marker in the vcm macro (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, glob, klayout.db as db
+f = glob.glob("macros/bypass_caps/bypass_vcm/verification/drc/**/*.lyrdb", recursive=True)[0]
+r = rdb.ReportDatabase(""); r.load(f)
+for c in r.each_category():
+    if c.num_items():
+        for it in r.each_item_per_category(c.rdb_id()):
+            print(c.name(), [str(v) for v in it.each_value()][0][:200])
+ly = db.Layout(); ly.read("macros/bypass_caps/bypass_vcm/layout/bypass_vcm.gds"); t = ly.top_cell()
+for L in (21, 22, 204, 31, 32):
+    print(L, [str(p.bbox().to_dtype(0.001)) for p in db.Region(t.shapes(ly.layer(L,0))).merged().each()][:6])
+EOF
+```
+
+</details>
+
+The extra n-well came from growing all COMP, including the bottom p+ tap strip. Restricting it to the n+ capacitor COMP.
+
+*[Fix the n-well, rebuild and check four shapes across the range (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/bypass_cap.py"
+s = open(p).read()
+old = '''    top.shapes(nw).insert(db.Region(top.shapes(comp)).merged().sized(int(round(NW_ENC / ly.dbu))))'''
+new = '''    capc = db.Region(top.shapes(comp)) & db.Region(top.shapes(ly.layer(*Ly.NPLUS)))     # the capacitor COMP (not
+    top.shapes(nw).insert(capc.merged().sized(int(round(NW_ENC / ly.dbu))))              # the p+ tap strip)'''
+assert old in s; s = s.replace(old, new); open(p, "w").write(s)
+EOF
+python3 scripts/l2_slot/bypass_cap.py build bypass_vref vref 1296 2 18 > /dev/null && python3 scripts/l2_slot/bypass_cap.py build bypass_vcm vcm 576 2 12 >/dev/null && python3 scripts/l2_slot/bypass_cap.py build bypass_t4 vref 1296 4 30 >/dev/null && python3 scripts/l2_slot/bypass_cap.py build bypass_t1 vcm 576 1 6 >/dev/null && for n in bypass_vref bypass_vcm bypass_t4 bypass_t1; do timeout 900 python3 scripts/l2_slot/bypass_cap.py check $n 2>&1 | tail -1; done
+```
+
+</details>
+
+*[Read bypass_vref.png (in the cloud container; image shown to the assistant).]*
+
+*[Move test shapes aside and tabulate a spread of aspect ratios (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; mkdir -p $S/caps; mv macros/bypass_caps/bypass_t4 macros/bypass_caps/bypass_t1 $S/caps/; for a in 1296 576; do echo "== $a"; python3 scripts/l2_slot/bypass_cap.py shapes $a --top 60 > $S/caps/shapes_$a.txt; wc -l < $S/caps/shapes_$a.txt; done; python3 - $S <<'EOF'
+import sys, re
+S = sys.argv[1]
+for a in (1296, 576):
+    rows = []
+    for l in open(f"{S}/caps/shapes_{a}.txt"):
+        m = re.match(r"units (\d+)\s+W\s+([\d.]+)\s+L\s+([\d.]+)\s+outline\s+([\d.]+) x\s+([\d.]+) = \s*([\d.]+)", l)
+        if m: rows.append(tuple(float(x) for x in m.groups()))
+    # pick a spread of aspect ratios: per aspect bin the smallest outline
+    bins = {}
+    for n, W, L, w, h, A in rows:
+        r = w / h
+        b = round(__import__("math").log2(r) * 2) / 2
+        if b not in bins or A < bins[b][5]: bins[b] = (n, W, L, w, h, A)
+    print(a)
+    for b in sorted(bins): print("  aspect %5.2f" % (bins[b][3]/bins[b][4]), bins[b])
+EOF
+```
+
+</details>
+
+*[Wrote BYPASS_CAPS.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push the bypass-cap generator, macros and note (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git add scripts/l2_slot/bypass_cap.py macros/bypass_caps docs/migration/l2-slot/BYPASS_CAPS.md && git commit -q -F - <<'EOF'
+l2-slot: bypass capacitor macro generator (owner 13 Dec: caps split off pad_ref_rb)
+
+scripts/l2_slot/bypass_cap.py: one sheet capacitor (cap_nmos_06v0_b, gate net to vss) as `units` parallel gates of
+W x L in one n-well with shared n+ strips, bottom p+ tap strip, gates joined in Metal2; geometry from l1-passives'
+moscap.py (ecd95c71, kind n, strip) with LVPWELL replaced by the n-well. `shapes` lists every units x W x L for a gate
+area with its outline (the slot pass picks one), `build` writes GDS / JSON / SPICE, `check` runs KLayout DRC / LVS /
+negative, Magic DRC, netgen.
+
+bypass_vref (2 x 36 x 18 um, 1296 um2, 39.76 x 39.06 um) and bypass_vcm (2 x 24 x 12 um, 576 um2, 27.76 x 27.06 um),
+both DRC 0, LVS match, negative fails, Magic DRC 0, netgen match; also a 124.8 x 13.86 and a 9.24 x 99.06 um shape
+(not kept). Shape table in docs/migration/l2-slot/BYPASS_CAPS.md.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -u origin claude/l2-slot 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
+
+Generator pushed as 7da09ed6. Now s2d_slot: reading the redesigned netlist at 3510adf9 and seeing how the current strip is built.
+
+*[Set task 33 to completed.]*
+
+*[List the input-pad netlists changed by the redesign (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat 3510adf9~3..3510adf9 | grep -v "results\|params" | head -40; git ls-tree -r --name-only 3510adf9 macros/gf180mcu_IOPadSingle2Diff/netlist | head -30
+```
+
+</details>
+
+*[Read the s2d_slot netlists at the redesign commit (in the cloud container; 98 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in s2d_slot s2d_mpdda s2d_pd s2d_units; do echo "=== $f"; git show 3510adf9:macros/gf180mcu_IOPadSingle2Diff/netlist/source/$f.spice | grep -v "^\*" | grep -v "^$" | head -80; done 2>&1 | head -200
+```
+
+</details>
+
+*[List the cells of the current s2d_slot strip (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, klayout.db as db
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+ly = db.Layout(); ly.read(P.path("s2d_slot")); t = ly.top_cell()
+pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+print(t.name, pr.width(), pr.height())
+from collections import Counter
+cnt = Counter(ly.cell(i.cell_index).name for i in t.each_inst())
+for k, v in sorted(cnt.items()):
+    c = ly.cell(k); b = c.dbbox()
+    print(f"  {k:28s} x{v}  {b.width():7.2f} x {b.height():6.2f}")
+EOF
+```
+
+</details>
+
+*[Walk the hierarchy of the current s2d_slot (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, klayout.db as db
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+ly = db.Layout(); ly.read(P.path("s2d_slot"))
+print([c.name for c in ly.top_cells()], ly.cells())
+t = ly.top_cell()
+def walk(c, d=0):
+    from collections import Counter
+    cnt = Counter(ly.cell(i.cell_index).name for i in c.each_inst())
+    for k, v in sorted(cnt.items()):
+        b = ly.cell(k).dbbox()
+        print("  " * d + f"{k:30s} x{v} {b.width():7.2f} x {b.height():6.2f}")
+        if d < 1: walk(ly.cell(k), d + 1)
+walk(t)
+EOF
+git log --oneline -3 origin/claude/l2-input-pad 2>/dev/null | head -3
+```
+
+</details>
+
+The current s2d_slot is a flat GDS from the l2-input-pad session (commit 87e73f13). Their floorplan note on `claude/l2-input-pad` maps devices to l1 cells, so I'm reading it for the cell list.
+
+*[Find l2-input-pad's floorplan note and its sections (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l2-input-pad; git ls-tree -r --name-only origin/claude/l2-input-pad docs | grep -i "rejoin\|floorplan\|l2-input" | head; f=$(git ls-tree -r --name-only origin/claude/l2-input-pad | grep REJOIN_FLOORPLAN.md | head -1); echo $f; git show origin/claude/l2-input-pad:$f | grep -n "^## \|^### " | head -40
+```
+
+</details>
+
+*[Read the rejoin floorplan's shape, final plan and reworked cell data (in the cloud container; 146 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l2-input-pad:docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md | sed -n '1,30p;219,340p'
+```
+
+</details>
+
+*[Search the redesign notes for the layout follow-ups (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 3510adf9:docs/migration/g2-input-pad/SUMMARY.md | grep -n -i "follow\|s2d_slot_lvs\|pad75\|l2-slot\|l2-input-pad\|s16_core\|layout" | head -30; git show 3510adf9:docs/migration/g2-input-pad/DEVICES.md | grep -n -i "follow\|layout\|l2\|s16_core\|pad75\|lvs" | head -20
+```
+
+</details>
+
+*[Read the follow-up items in the redesign summary (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 3510adf9:docs/migration/g2-input-pad/SUMMARY.md | sed -n 290,305p; git show 3510adf9:docs/migration/g2-input-pad/SUMMARY.md | sed -n 415,430p
+```
+
+</details>
+
+The follow-ups are listed in the g2-input-pad summary (item 8 and "For other sessions"). Finding the CX 10u/2u and BNC 1u/15u copies that need updating.
+
+*[Find copies of the old cascode and BNC sizes (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "W=10u L=2u\|L=15u\|10u / 2u\|1u / 15u\|w=10e-6\|l=15e-6\|BNC" scripts/l2_slot/*.py macros/s16_core/netlist 2>/dev/null | grep -v "^Binary" | head -20
+```
+
+</details>
+
+*[Inspect s16_core_ref.py and who uses it (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,25p scripts/l2_slot/s16_core_ref.py; grep -n '"CY"\|"F"\|10, 2\|1, 15' scripts/l2_slot/s16_core_ref.py | head; grep -rn "s16_core_ref" scripts/l2_slot/*.py | grep -v "^scripts/l2_slot/s16_core_ref.py" | head
+```
+
+</details>
+
+*[See what the pad75 and s2d_slot LVS netlists contain (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice; git show 3510adf9:$f | grep -v "^\*" | grep -iE "^\.subckt|^X(SX|SY|CX|CY|BN|MDS|A1|F1|M1)|nf=10|W=30u" | head -20; git log --oneline -2 3510adf9 -- $f; git log --oneline -2 3510adf9 -- macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice; git show 3510adf9:macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice | head -12
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Read the s2d NMOS generator functions (in the cloud container; 96 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=scripts/l2_slot/.cache/stretto/n/scripts/primitives/nmos/nmos_arrays.py; grep -n "^def ncasc_s2d_pad\|^def nsink_s2d\|^def _legs\|^def _ends\|^def _dw\|^def nmirror_tree_s2d_pad\|^def nsw_s2d\|^def nen_s2d\|^END_DUM\|^def _dum\|^def _line_spec" $N; sed -n '/^def ncasc_s2d_pad_line/,/^def nab_d2s/p' $N; sed -n '/^def _dw/,/^def nmirror_tree_pad_r2/p' $N; sed -n '/^def nsink_s2d_line_r2/,/^def nsink_s2d_narrow_r2/p' $N; sed -n '/^def nmirror_tree_s2d_pad_r2/,/^def nmirror_tree_rb_r2/p' $N
+```
+
+</details>
+
+*[Read the cascode, switch and enable line specs (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=scripts/l2_slot/.cache/stretto/n/scripts/primitives/nmos/nmos_arrays.py; sed -n '/^def ncasc_d2s_pad_line/,/^def ncasc_s2d_pad_line/p' $N; sed -n '/^def nsw_s2d_pad_line/,/^def nmisc_d2s_pad_line/p' $N; grep -n "^def cc_grid" $N
+```
+
+</details>
+
+*[Measure the reusable PMOS and passive cells for s2d_slot (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; mkdir -p $S; python3 - $S <<'EOF'
+import sys, subprocess, klayout.db as db
+S = sys.argv[1]
+items = [("2fb8efe9", "macros/l1_pmos_primitives/layout/%s.gds", c) for c in
+         ("pmos_dda_pairs2", "pmos_dda_tails2", "pmos_s2d_loads", "pmos_s2d_load_cascodes", "pmos_s2d_bias_tails")] + \
+        [("ecd95c71", "macros/passives/layout/gds/%s.gds", c) for c in ("deg_r2_ab", "deg_r2", "capl_pair")]
+for commit, path, c in items:
+    r = subprocess.run(["git", "show", f"{commit}:{path % c}"], capture_output=True)
+    if r.returncode: print(c, "MISSING"); continue
+    open(f"{S}/{c}.gds", "wb").write(r.stdout)
+    ly = db.Layout(); ly.read(f"{S}/{c}.gds"); t = ly.top_cell()
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    labs = sorted({sh.text.string for li in ly.layer_indexes() for sh in t.shapes(li).each() if sh.is_text()})
+    print(f"{c:24s} {pr.width():7.2f} x {pr.height():6.2f}  {labs}")
+EOF
+```
+
+</details>
+
+*[Find the 2-unit DDA cells in the PMOS library (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree --name-only 2fb8efe9 macros/l1_pmos_primitives/layout/ | grep -i "dda\|unit" ; git show 2fb8efe9:docs/migration/l1-pmos-arrays/REWORK_DDA.md 2>/dev/null | head -40
+```
+
+</details>
+
+*[Generate trial sink arrays in three grid shapes (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; timeout 900 python3 - $S <<'EOF'
+import sys, time
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO, klayout.db as db
+NA, LA = SO._nmos()
+S = sys.argv[1]
+names = dict(X="SX", Y="SY", P="SXC", Q="SYC", B="BN")
+drains = dict(X="x", Y="y", P="xc", Q="yc", B="bnx")
+for rows, cols, fixed in ((3, 12, {(1, 5): "B", (1, 6): "B", (0, 5): "*", (2, 6): "*"}),
+                          (4, 9, {(1, 4): "B", (2, 4): "B", (0, 4): "*", (3, 4): "*"}),
+                          (6, 6, {(2, 2): "B", (3, 3): "B", (2, 3): "*", (3, 2): "*"})):
+    t0 = time.time()
+    grid = NA.cc_grid(dict(X=10, Y=10, P=6, Q=6, B=2), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                      pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)], yscale=1.5, fixed=fixed, iters=20000)
+    lines = []
+    for q in grid:
+        isl = [NA._dum(6.0) if d == "*" else NA._isl(names[d], 6.075 if d == "B" else 6.0, "vss", drains[d]) for d in q]
+        lines.append(dict(gate="vbn", l=6.0, islands=NA._ends(isl)))
+    spec = NA._line_spec(f"s2s_sink_{rows}x{cols}", lines, 6.0, 6.0, opts=dict(NA.REWORK_OPTS),
+                         meta=dict(pattern=["".join(q) for q in grid]), **NA.CKW)
+    spec.line_opts["tap_rows"] = 2
+    a = LA.LineArray(spec); ly = a.ly; t = ly.top_cell()
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    ly.write(f"{S}/s2s_sink_{rows}x{cols}.gds")
+    print(rows, cols, round(pr.width(),2), round(pr.height(),2), ["".join(q) for q in grid], f"{time.time()-t0:.0f}s")
+EOF
+```
+
+</details>
+
+*[Generate the sink arrays with an aligned BN column (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; timeout 900 python3 - $S <<'EOF'
+import sys, time
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO, klayout.db as db
+NA, LA = SO._nmos()
+S = sys.argv[1]
+names = dict(X="SX", Y="SY", P="SXC", Q="SYC", B="BN")
+drains = dict(X="x", Y="y", P="xc", Q="yc", B="bnx")
+for rows, cols, bcol, fixed in ((4, 9, 4, {(1, 4): "B", (2, 4): "B", (0, 4): "*", (3, 4): "*"}),
+                                (3, 12, 5, {(0, 5): "B", (1, 5): "B", (2, 5): "*", (1, 6): "*"})):
+    t0 = time.time()
+    grid = NA.cc_grid(dict(X=10, Y=10, P=6, Q=6, B=2), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                      pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)], yscale=1.5, fixed=fixed, iters=20000)
+    lines = []
+    for q in grid:
+        isl = []
+        for j, d in enumerate(q):
+            w = 6.075 if j == bcol else 6.0
+            isl.append(NA._dum(w) if d == "*" else NA._isl(names[d], w, "vss", drains[d]))
+        lines.append(dict(gate="vbn", l=6.0, islands=NA._ends(isl)))
+    spec = NA._line_spec(f"s2s_sink_{rows}x{cols}", lines, 6.0, 6.0, opts=dict(NA.REWORK_OPTS),
+                         meta=dict(pattern=["".join(q) for q in grid]), **NA.CKW)
+    spec.line_opts["tap_rows"] = 2
+    a = LA.LineArray(spec); ly = a.ly; t = ly.top_cell()
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    ly.write(f"{S}/s2s_sink_{rows}x{cols}.gds")
+    print(rows, cols, round(pr.width(),2), round(pr.height(),2), ["".join(q) for q in grid], f"{time.time()-t0:.0f}s")
+EOF
+```
+
+</details>
+
+*[Generate two trial forms of the cascode array (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; timeout 600 python3 - $S <<'EOF'
+import sys
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO, klayout.db as db
+NA, LA = SO._nmos()
+S = sys.argv[1]
+D, I = NA._dum, NA._isl
+def cell(name, w, rows):
+    lines = [dict(gate="vbnc", l=3.0, islands=[D(NA.END_DUM)] + r + [D(NA.END_DUM)]) for r in rows]
+    spec = NA._line_spec(name, lines, w, 3.0, opts=dict(NA.COMPACT), **NA.CKW)
+    a = LA.LineArray(spec); ly = a.ly; t = ly.top_cell()
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    ly.write(f"{S}/{name}.gds"); print(name, round(pr.width(),2), round(pr.height(),2))
+X = lambda w: I("CX", w, "x", "outp"); Y = lambda w: I("CY", w, "y", "outn")
+XC = lambda w: I("CXC", w, "xc", "vcmfb"); YC = lambda w: I("CYC", w, "yc", "vdd"); K = lambda w: I("BNK", w, "bnx", "vbn")
+cell("s2s_casc15", 15.0, [[X(15), Y(15), Y(15), X(15)], [XC(15), YC(15), YC(15), XC(15)], [K(15), K(15)]])
+cell("s2s_casc7", 7.5, [[X(7.5), Y(7.5), Y(7.5), X(7.5)]] * 2 + [[XC(7.5), YC(7.5), YC(7.5), XC(7.5)]] * 2 + [[K(7.5)] * 4])
+EOF
+```
+
+</details>
+
+*[Set task 34 to in_progress.]*
+
+*[Check the PMOS DDA generator for a 2-unit option (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=scripts/l2_slot/.cache/stretto/p/scripts/primitives; ls $P | head -30; grep -n "^def dda_pairs\|^def dda_tails\|def .*(n\b\|units" $P/pmos_dda.py 2>/dev/null | head -12
+```
+
+</details>
+
+I've built the bypass-cap macro generator, the one item the coordinator asked me to start right away; s2d_slot is waiting on four questions to the coordinator, and pad_ref_rb on g2-slot's device list. The coordinator relayed your three decisions from 13 Dec: split the bypass caps out of pad_ref_rb, re-lay s2d_slot from the approved input-pad floor redesign, and re-lay the two together.
+
+**Bypass caps (pushed as 7da09ed6):**
+- `scripts/l2_slot/bypass_cap.py` builds one schematic capacitor as a macro. You give it the gate area and the number of parallel units; the gate W × L sets the shape. The units share one n-well, and l1-passives' cap generator supplies the geometry.
+- `shapes <area>` lists every option with its outline, so the slot pass can pick what fits. For the vref cap (1296 µm²) that runs from 15 × 111 µm through 39 × 39 µm to 112 × 15 µm. A square single unit is the smallest outline, slightly under the released capb_* cells.
+- `bypass_vref` and `bypass_vcm` are built with the values bypass_rb has today. Both pass every check: KLayout DRC 0, LVS match, negative test fails as it should, Magic DRC 0, netgen match. Two extreme test shapes (124.8 × 13.9 µm and 9.2 × 99.1 µm) pass too.
+- When the slot pass picks a shape, the schematic changes to m = units with that unit's W/L. Shape table and commands: `docs/migration/l2-slot/BYPASS_CAPS.md`.
+
+**s2d_slot (started, nothing committed):** I've generated the resized NMOS arrays as trials:
+- The sink array (34 fingers, including BN's two 6.075 µm fingers) comes out at 68.34 × 40.31 µm. To keep BN 1.25 % wider as the redesign requires, I put both BN fingers in one column and made that column's dummies the same width, so the gate lines stay aligned.
+- The five 30/3 µm cascodes come out at 68.56 × 22.4 µm. That is almost the same width as the sinks, so the two could stack under one shared NMOS ring.
+
+Before building the rest I've asked the coordinator four questions:
+1. Does s2d_slot stay a 75 µm strip that abuts the unchanged pad cell?
+2. Do we keep the current split, with 2 of the 6 input-pair units in s2d_slot and 4 in the pad cell? Your 9 Dec rule that all six belong in one block was never settled, as far as I can find.
+3. The "copies in s16_core.py" are actually in `s16_core_ref.py`, a reference for the retired s16_core block. Should I edit it or mark it retired?
+4. Is regenerating the pad75 LVS netlist mine? It covers only the pad cell, which the redesign didn't touch.
+
+pad_ref_rb without the caps waits for g2-slot's device list, which the coordinator will forward. No slot-level work has started.
+
+## Turn 149 — 2026-12-13 01:27
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (34 lines of output).]*
+
+*[Fetch migration and g2-slot, then merge migration (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git fetch -q origin migration claude/g2-slot && git log --oneline -1 origin/migration && git log --oneline -1 origin/claude/g2-slot && git merge-base --is-ancestor 88f27345 origin/claude/g2-slot && echo "88f27345 on g2-slot"; git merge --no-edit origin/migration 2>&1 | tail -3
+```
+
+</details>
+
+*[Check whether migration's copy differs from my earlier commit (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat 560aa272 origin/migration -- scripts/l2_slot/stretto_oa.py | tail -1; git show origin/migration:scripts/l2_slot/stretto_oa.py | diff - <(git show 560aa272:scripts/l2_slot/stretto_oa.py) && echo "migration copy == 560aa272"; git status --short | grep -v "^M \|^A \|^D \|^R " | head
+```
+
+</details>
+
+Migration holds exactly my 560aa272 versions of these files, and my branch has only added to them since. Checking the other two conflicted files the same way, then taking mine.
+
+*[Compare migration's copies of the other conflicted files (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in docs/migration/l2-slot/BACKANNOTATION.md scripts/l2_slot/p3block.py; do if git show origin/migration:$f | diff -q - <(git show 560aa272:$f) >/dev/null; then echo "$f: migration == 560aa272"; else echo "$f: DIFFERS"; git diff 560aa272 origin/migration -- $f | head -30; fi; done
+```
+
+</details>
+
+*[Resolve with my versions, finish the migration merge, then merge g2-slot (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git checkout --ours docs/migration/l2-slot/BACKANNOTATION.md scripts/l2_slot/p3block.py scripts/l2_slot/stretto_oa.py && git add docs/migration/l2-slot/BACKANNOTATION.md scripts/l2_slot/p3block.py scripts/l2_slot/stretto_oa.py && git diff --cached --stat | tail -1 && git commit -q --no-edit && git log --oneline -1 && git merge --no-edit 88f27345 2>&1 | tail -4; git status --short | grep -v "^M \|^A \|^D \|^R " | head
+```
+
+</details>
+
+Both merges are in (`claude/l2-slot` now contains migration and g2-slot 88f27345). Checking the new pad_ref_rb sheet and the `bypass_cap` interface.
+
+*[Read the new pad_ref_rb devices and the bypass_cap netlist (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -3; grep -n "^XF\|^XBNC\|bypass\|^\.subckt\|^XCB" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice; ls macros/bypass_cap macros/bypass_cap/*; cat macros/bypass_cap/netlist/source/*.spice 2>/dev/null | grep -v "^\*\*" | head -20
+```
+
+</details>
+
+*[Push the merged branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+for i in 1 2 3 4; do git push -u origin claude/l2-slot 2>&1 | tail -1 && break; sleep $((2**i)); done; git status -sb | head -1
+```
+
+</details>
+
+*[Set task 35 to in_progress.]*
+
+Now fitting the cap generator to g2-slot's `bypass_cap` interface: ports `c` and `vss`, one layout cell per area, output under `macros/bypass_cap/`.
+
+*[Rename the cap macros to the bypass_cap interface, rebuild and check (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/bypass_cap.py"
+s = open(p).read()
+rep = [
+('''OUT = os.path.join(ROOT, "macros", "bypass_caps")''',
+ '''OUT = os.path.join(ROOT, "macros", "bypass_cap")    # g2-slot's macro (sheet: .subckt bypass_cap c vss area=576)'''),
+('''    python3 scripts/l2_slot/bypass_cap.py build <name> <gate> <area> <units> <L> [--plate vss]   # W = area / units / L
+    python3 scripts/l2_slot/bypass_cap.py check <name>                                  # DRC, LVS, negative, Magic, netgen''',
+ '''    python3 scripts/l2_slot/bypass_cap.py build <area> <units> <L> [--name N]   # W = area / units / L; cell bypass_cap_<area>
+    python3 scripts/l2_slot/bypass_cap.py check <name>                       # DRC, LVS, negative, Magic, netgen
+
+Interface (g2-slot 88f27345, macros/bypass_cap): ports c (gate, Metal2 on the top edge) and vss (plate and tap strip,
+Metal1 on the bottom edge); parameter area (um2). One layout cell per area and shape, named bypass_cap_<area>.'''),
+('''def build(name, gate, area, units, L, plate="vss"):
+    ly, meta = make(name, gate, area, units, L, plate)
+    d = os.path.join(OUT, name)
+    for sub in ("layout", "netlist"):
+        os.makedirs(os.path.join(d, sub), exist_ok=True)
+    gds = os.path.join(d, "layout", name + ".gds")
+    ly.write(gds)
+    with open(os.path.join(d, "netlist", name + ".spice"), "w") as f:
+        f.write(spice(meta))
+    with open(os.path.join(d, "layout", name + ".json"), "w") as f:
+        json.dump(meta, f, indent=1)
+    return meta''',
+ '''def paths(name):
+    return dict(gds=os.path.join(OUT, "layout", name + ".gds"), json=os.path.join(OUT, "layout", name + ".json"),
+                png=os.path.join(OUT, "layout", "render", name + ".png"),
+                spice=os.path.join(OUT, "netlist", "lvs", name + ".spice"),
+                cdl=os.path.join(OUT, "netlist", "lvs", name + ".cdl"),
+                neg=os.path.join(OUT, "netlist", "lvs", name + "_negative.cdl"),
+                vdir=os.path.join(OUT, "verification", "layout", name))
+
+
+def build(area, units, L, name=None, gate="c", plate="vss"):
+    name = name or f"bypass_cap_{area:g}"
+    ly, meta = make(name, gate, area, units, L, plate)
+    p = paths(name)
+    for k in ("gds", "png", "spice"):
+        os.makedirs(os.path.dirname(p[k]), exist_ok=True)
+    ly.write(p["gds"])
+    with open(p["spice"], "w") as f:
+        f.write(spice(meta))
+    with open(p["json"], "w") as f:
+        json.dump(meta, f, indent=1)
+    return meta'''),
+('''    d = os.path.join(OUT, name)
+    gds = os.path.join(d, "layout", name + ".gds")
+    meta = json.load(open(os.path.join(d, "layout", name + ".json")))
+    ref = os.path.join(d, "netlist", name + ".spice")
+    cdl = os.path.join(d, "netlist", name + ".cdl")''',
+ '''    p = paths(name)
+    gds, ref, cdl = p["gds"], p["spice"], p["cdl"]
+    meta = json.load(open(p["json"]))'''),
+('''    neg = os.path.join(d, "netlist", name + "_negative.cdl")''', '''    neg = p["neg"]'''),
+('''    vdir = os.path.join(d, "verification")''', '''    vdir = p["vdir"]'''),
+('''    RP.draw(gds, os.path.join(d, "layout", name + ".png"), top_labels_only=True)''',
+ '''    RP.draw(gds, p["png"], top_labels_only=True)'''),
+('''    b = sp.add_parser("build")
+    b.add_argument("name")
+    b.add_argument("gate")
+    b.add_argument("area", type=float)
+    b.add_argument("units", type=int)
+    b.add_argument("L", type=float)
+    b.add_argument("--plate", default="vss")''',
+ '''    b = sp.add_parser("build")
+    b.add_argument("area", type=float)
+    b.add_argument("units", type=int)
+    b.add_argument("L", type=float)
+    b.add_argument("--name")'''),
+('''        print(json.dumps(build(o.name, o.gate, o.area, o.units, o.L, o.plate)))''',
+ '''        print(json.dumps(build(o.area, o.units, o.L, o.name)))'''),
+]
+for a, b in rep:
+    assert a in s, a[:60]; s = s.replace(a, b)
+open(p, "w").write(s)
+EOF
+git rm -rq macros/bypass_caps && python3 scripts/l2_slot/bypass_cap.py build 1296 2 18 | cut -c1-120 && python3 scripts/l2_slot/bypass_cap.py build 576 2 12 | cut -c1-120 && for n in bypass_cap_1296 bypass_cap_576; do timeout 900 python3 scripts/l2_slot/bypass_cap.py check $n 2>&1 | tail -1; done; ls macros/bypass_cap/layout macros/bypass_cap/netlist/lvs
+```
+
+</details>
+
+*[Update the bypass-cap note to the new interface and paths (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/BYPASS_CAPS.md"
+s = open(p).read()
+rep = [
+("The generator is `scripts/l2_slot/bypass_cap.py`; the macros are in `macros/bypass_caps/<name>/`. Slot placement of\nthe macros belongs to the slot pass (not started).",
+ "The generator is `scripts/l2_slot/bypass_cap.py`. It follows g2-slot's macro `macros/bypass_cap` (claude/g2-slot\n88f27345: sheet, symbol, `.subckt bypass_cap c vss area=576`; slot_16 instances XCBM on vcm_rb, area 576 um2, and\nXCBR on vref_rb, area 1296 um2). Layout cells are `macros/bypass_cap/layout/bypass_cap_<area>.gds`, one per area and\nshape. Slot placement of the macros belongs to the slot pass (not started)."),
+("One macro is one capacitor of the sheet: gate net to plate net (`vss`), device `cap_nmos_06v0_b`.",
+ "One macro is one capacitor of the sheet: port `c` (the gate) to `vss` (the plate), device `cap_nmos_06v0_b`."),
+("- **Pins:** the gate net on Metal2 at the top edge", "- **Pins:** `c` on Metal2 at the top edge"),
+("| Macro | Gate net | Units x W x L (um) |", "| Layout cell | Instance | Units x W x L (um) |"),
+("| `bypass_vref` (sheet XCBR, 36 x 36) | vref |", "| `bypass_cap_1296` | XCBR (on vref_rb), area 1296 |"),
+("| `bypass_vcm` (sheet XCBM, 24 x 24) | vcm |", "| `bypass_cap_576` | XCBM (on vcm_rb), area 576 |"),
+("| range test (not kept) | vref |", "| range test (not kept) | |"),
+("| range test (not kept) | vcm |", "| range test (not kept) | |"),
+("`macros/bypass_caps/<name>/layout/<name>.png`. Check results: `macros/bypass_caps/<name>/verification/RESULTS.json`.",
+ "`macros/bypass_cap/layout/render/<cell>.png`. Check results: `macros/bypass_cap/verification/layout/<cell>/RESULTS.json`."),
+("The shapes of `bypass_vref` / `bypass_vcm` are placeholders.", "The shapes of `bypass_cap_1296` / `bypass_cap_576` are placeholders."),
+("python3 scripts/l2_slot/bypass_cap.py build bypass_vref vref 1296 2 18   # name gate area units L (W = area / units / L)\npython3 scripts/l2_slot/bypass_cap.py check bypass_vref                # KLayout DRC / LVS / negative, Magic DRC, netgen",
+ "python3 scripts/l2_slot/bypass_cap.py build 1296 2 18          # area units L (W = area / units / L) -> bypass_cap_1296\npython3 scripts/l2_slot/bypass_cap.py check bypass_cap_1296     # KLayout DRC / LVS / negative, Magic DRC, netgen"),
+("`bypass_vref: 2 x 36.0 x 18.0 um, 39.76 x 39.06 um; KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match`.",
+ "`bypass_cap_1296: 2 x 36.0 x 18.0 um, 39.76 x 39.06 um; KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match`."),
+("- Values: CBR 1296 um2 (vref) and CBM 576 um2 (vcm), as `bypass_rb` today. g2-slot is moving the bypass caps to slot\n  level and may change them. CB (12 x 12 um, vcm, in `vcm_rb`) stays in `pad_ref_rb` unless g2-slot moves it too.",
+ "- Values (g2-slot 88f27345): XCBR 1296 um2 on vref_rb, XCBM 576 um2 on vcm_rb, both to vss_5v0 in slot_16. CB\n  (12 x 12 um, vcm_rb's buffer compensation) stays in `pad_ref_rb`.\n- Slot-level LVS: the sheet's `bypass_cap` takes `area` as a subcircuit parameter; the slot reference will write each\n  instance as the chosen layout cell's unit cards (slot pass)."),
+]
+for a, b in rep:
+    assert a in s, a[:70]; s = s.replace(a, b)
+open(p, "w").write(s)
+EOF
+grep -n "bypass_vref\|bypass_vcm\|bypass_caps" docs/migration/l2-slot/BYPASS_CAPS.md | head
+```
+
+</details>
+
+*[Size F (120/3) arrangements and the 1/6 BNC (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 600 python3 - <<'EOF'
+import sys
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO, klayout.db as db
+NA, LA = SO._nmos()
+I = SO._isl
+def size(spec):
+    a = LA.LineArray(spec); ly = a.ly; t = ly.top_cell()
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    return round(pr.width(),2), round(pr.height(),2)
+F = lambda w: I("F", w, "vref", "vdd")
+for name, rows, w in (("1x8x15", [[F(15)] * 8], 15), ("2x4x15", [[F(15)] * 4] * 2, 15), ("4x2x15", [[F(15)] * 2] * 4, 15),
+                      ("2x8x7.5", [[F(7.5)] * 8] * 2, 7.5), ("3x?", [[F(15)] * 3, [F(15)] * 3, [F(15)] * 2], 15)):
+    s = NA._line_spec("prs_fold", [dict(gate="vbnc", l=3.0, islands=r) for r in rows], w, 3.0, opts=dict(NA.COMPACT), **NA.CKW)
+    print(name, size(s))
+for rot in (0, 90):
+    s = SO._spec(NA, LA, "prs_bnc", [dict(gate="vbnc", l=6.0, islands=[I("BNC", 1.0, "vss", "vbnc")])], 1.0, 6.0, dict(SO.OFF), opts=dict(rotate=rot))
+    print("bnc l6 rot", rot, size(s))
+EOF
+```
+
+</details>
+
+*[Locate the parts of stretto_rb.py to change (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^def specs/,/^def generate/p' scripts/l2_slot/stretto_rb.py | head -5; grep -n "^SRC\|prs_cvref\|prs_cvcm\|^CAPS\|^GEN\|^CELLS\|^LOOSE\|TURN" scripts/l2_slot/stretto_rb.py
+```
+
+</details>
+
+*[Rewrite the pad_ref_rb placement for the new sheet and run placement DRC (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_rb.py"
+s = open(p).read()
+# docstring
+a = s.index('"""Stretto of pad_ref_rb'); b = s.index('"""', a + 3) + 3
+s = s[:a] + '''"""Stretto of pad_ref_rb, second form (owner, 13 Dec, via the coordinator: "pad_ref_rb should have the huge bypass
+capacitors split off as separate macros"; "Re-lay s2d_slot and pad_ref_rb (with separate bypass capacitors) together").
+Sheets: claude/g2-slot 88f27345 (bypass_rb removed: CBR / CBM are slot-level bypass_cap macros, scripts/l2_slot/
+bypass_cap.py; XF = 4 x CX = 120 / 3 um nf 8; XBNC 1 / 6 um). Style of oa_core_pd and bg_core_pd: small transistors as
+ringless gate lines, one ring per well type where latch-up allows, shared ring sides and wells, no free columns. The four
+sub-sheets (bias_tree_rb, vcm_rb, vref_s2d_rb) are placed as one flat block (the LVS references keep the sub-sheets,
+which KLayout's align and netgen flatten). Helpers from stretto_oa.py / stretto_bg.py. Cells, pinned by commit:
+
+    prs_fold    F (vbnc, L 3): 4 lines of 2 x 15 um (CX's fingers)   l1-nmos-arrays eb731a63 LineArray, closed ring;
+                                          its east side is the west side of prs_bd and prs_tree
+    prs_bd      nmirror_bd_slot_line()    eb731a63 (BD / BM, dummies MDM), ring W off
+    prs_tree    nmirror_tree_rb (r2)      eb731a63 (NI / NBP, end dummies MDTN7; MDTN6 not drawn), ring W, N off
+    prs_sf      SF (ni, L 6, 2 x 1 um)    gate line, no ring
+    prs_sw      TDN, SPD (vcm), SPD (vref) on en_b; TGN on en      two gate lines, no ring
+    prs_bnc     BNC (vbnc, 1 / 6 um)      gate line, no ring
+    prs_tgp     TGP (en_b, 1 / 1 um)      gate line, no ring, made PMOS, in the tail's n-well
+    prs_tmir    pmos_tree_mirror          l1-pmos-arrays 2fb8efe9 (BP, PBNC, MDPBN; east side open)
+    prs_tail    pmos_vcm_tail             2fb8efe9 (BT, MDT0 / MDT1; west side open): P2 joint with prs_tmir
+    prs_tubs    pmos_rb_tubs              2fb8efe9 (BA, BB in one n-well on bt)
+    prs_ccb     capb_cb                   l1-passives ecd95c71 (CB, 12 x 12 um, the vcm buffer's compensation)
+    prs_rvcm    l2s_rvcm                  l2-slot b7ad4fa8 (RVCM 26 stripes + 4 end stripes, as the sheet), turned
+                                          by 90 degrees (stripes horizontal)
+
+    python3 scripts/l2_slot/stretto_rb.py [placement.gds]
+"""''' + s[b:]
+s = s.replace('''    "prs_cvref": (PASSIVES, "macros/passives/layout/gds/capb_vref.gds", "capb_vref", "vref vss"),
+    "prs_cvcm": (PASSIVES, "macros/passives/layout/gds/capb_vcm.gds", "capb_vcm", "vcm vss"),
+''', '')
+s = s.replace('''CAPS = ("prs_cvref", "prs_cvcm", "prs_ccb")''', '''TURN = {"prs_rvcm": 90}    # degrees, counter-clockwise (geometry unchanged otherwise)''')
+old = '''    ly.top_cell().name = name
+    ly.write(P.path(name))'''
+new = '''    top = ly.top_cell()
+    top.name = name
+    if name in TURN:                                    # turned; the outline's lower left back at the origin
+        top.transform(db.Trans({90: db.Trans.R90, 180: db.Trans.R180, 270: db.Trans.R270}[TURN[name]]))
+        pr = db.Region(top.shapes(ly.layer(0, 0))).bbox()
+        top.transform(db.Trans(-pr.left, -pr.bottom))
+    ly.write(P.path(name))'''
+assert old in s; s = s.replace(old, new)
+# specs
+a = s.index("def specs():"); b = s.index("def generate():")
+s = s[:a] + '''def specs():
+    NA, LA = SO._nmos()
+    I = SO._isl
+    out = {}
+    F = lambda: I("F", 15.0, "vref", "vdd")   # noqa: E731
+    out["prs_fold"] = NA._line_spec("prs_fold", [dict(gate="vbnc", l=3.0, islands=[F(), F()]) for _ in range(4)],
+                                    15.0, 3.0, opts=dict(NA.COMPACT), **NA.CKW)      # closed ring
+    s = NA.nmirror_bd_slot_line(ring=dict(N=True, S=True, E=True, W=False))    # W: prs_fold's east side
+    s.name = "prs_bd"
+    out["prs_bd"] = s
+    s = NA.PRIMITIVES["nmirror_tree_rb"](ring=dict(N=False, S=True, E=True, W=False))   # W: prs_fold; N: prs_bd
+    s.name = "prs_tree"
+    out["prs_tree"] = s
+    out["prs_sf"] = SO._spec(NA, LA, "prs_sf", [dict(gate="ni", l=6.0, islands=[
+        I("SF", 1.0, "vss", "vref"), I("SF", 1.0, "vss", "vref")])], 1.0, 6.0, dict(SO.OFF))
+    out["prs_sw"] = SO._spec(NA, LA, "prs_sw", [
+        dict(gate="en_b", l=1.0, islands=[I("TDN", 1.0, "vss", "ni"), I("SPDC", 1.0, "vss", "vcm"),
+                                          I("SPDR", 1.0, "vss", "vref")]),
+        dict(gate="en", l=1.0, islands=[I("TGN", 1.0, "ni", "iref")])], 1.0, 1.0, dict(SO.OFF))
+    out["prs_bnc"] = SO._spec(NA, LA, "prs_bnc", [dict(gate="vbnc", l=6.0, islands=[
+        I("BNC", 1.0, "vss", "vbnc")])], 1.0, 6.0, dict(SO.OFF))
+    out["prs_tgp"] = SO._spec(NA, LA, "prs_tgp", [dict(gate="en_b", l=1.0, islands=[
+        I("TGP", 1.0, "iref", "ni")])], 1.0, 1.0, dict(SO.OFF), ring_net="vdd")
+    return out
+
+
+''' + s[b:]
+# placement
+a = s.index("# ---- placement"); b = s.index("def exclude():")
+s = s[:a] + '''# ---- placement ------------------------------------------------------------------------------------------------------
+#   west:    l2s_rvcm, turned (stripes horizontal), full height
+#   middle:  F (top) over the PMOS row: tree mirror | tail (P2 joint) | tubs (TGP above them, in the tail's n-well)
+#   east:    BD (top) and the tree under it, both on F's east ring side (one NMOS ring: F + BD + tree); below them
+#            the switches and BNC on the tree's south ring side, capb_cb with SF beside it at the bottom
+NW_SEP = 1.71      # NW.2b_MV 1.70: TGP's n-well (0.10 beyond its outline) above the tubs' (0.85 inside their outline)
+
+
+def place():
+    S = sizes()
+    wrv, hrv = S["prs_rvcm"]
+    wtm, htm = S["prs_tmir"]
+    wtl, htl = S["prs_tail"]
+    wtu, htu = S["prs_tubs"]
+    wfo, hfo = S["prs_fold"]
+    wbd, hbd = S["prs_bd"]
+    wtr, htr = S["prs_tree"]
+    wcc, hcc = S["prs_ccb"]
+    wsf, hsf = S["prs_sf"]
+    wsw, hsw = S["prs_sw"]
+    wbn, hbn = S["prs_bnc"]
+    wtg, htg = S["prs_tgp"]
+    xm = wrv                                               # middle column
+    wmid = max(wtm + wtl + wtu, wfo)
+    x3 = round(xm + wmid, 3)                               # east column
+    w3 = max(wbd, wtr, wcc + wsf, wsw + wbn)
+    hlow = max(hcc, hsf) + max(hsw, hbn)                   # east column below the tree
+    H = round(max(hrv, htm + hfo, hlow + htr + hbd), 3)
+    W = round(x3 + w3, 3)
+    xtl = round(xm + wtm, 3)
+    xtu = round(xtl + wtl, 3)
+    ytg = round(htu - 0.85 + NW_SEP + 0.10, 3)
+    yfo = round(H - hfo, 3)
+    xfo = round(x3 - wfo, 3)                               # F's east side on the east column
+    ybd = round(H - hbd, 3)
+    ytr = round(ybd - htr, 3)
+    ysw = round(ytr - max(hsw, hbn), 3)
+    assert ytr >= yfo - 1e-6, ("the tree hangs below F's east side", ytr, yfo)
+    assert ysw >= max(hcc, hsf) - 1e-6
+    assert htm <= yfo + 1e-6 and ytg + htg <= htm + 1e-6
+    return [("RV", "prs_rvcm", 0.0, 0.0), ("TM", "prs_tmir", xm, 0.0), ("TL", "prs_tail", xtl, 0.0),
+            ("TU", "prs_tubs", xtu, 0.0), ("TG", "prs_tgp", xtu, ytg), ("FO", "prs_fold", xfo, yfo),
+            ("BD", "prs_bd", x3, ybd), ("TR", "prs_tree", x3, ytr), ("SW", "prs_sw", x3, ysw),
+            ("BN", "prs_bnc", round(x3 + wsw, 3), ysw), ("CC", "prs_ccb", x3, 0.0),
+            ("SF", "prs_sf", round(x3 + wcc, 3), 0.0)], (W, H)
+
+
+''' + s[b:]
+s = s.replace('''    return {"tap": [box(i) for i in ("CA", "CB", "CC")], "nwell": [box(i) for i in ("CA", "CB", "CC")],
+            "nwell_keep": [box("TU")], "implant_seam": True}''', '''    return {"tap": [box("CC")], "nwell": [box("CC")], "nwell_keep": [box("TU")], "implant_seam": True}''')
+s = s.replace('''    """join() keeps out of the caps (their n+ plate strips are not ring bars) and keeps the tubs' n-well (bt) apart"""''',
+              '''    """join() keeps out of capb_cb (its n+ plate strips are not ring bars) and keeps the tubs' n-well (bt) apart"""''')
+assert "prs_cvref" not in s and "CAPS" not in s, [l for l in s.splitlines() if "prs_cvref" in l or "CAPS" in l]
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb; python3 scripts/l2_slot/stretto_rb.py $S/prs2.gds 2>&1 | tail -3 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/prs2.gds', 'prs_place', '$S/drc2')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+Placement fits at 71.32 × 46.41 µm, but the DRC call returned nothing, so it didn't run cleanly. Checking its log.
+
+*[Inspect why the placement DRC returned nothing (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb; ls $S/drc2 2>/dev/null | head; find $S/drc2 -name "*.log" | head -2 | xargs -I{} tail -5 {}; sed -n '/^def drc/,/^def lvs/p' scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives/l1_checks.py | head -20
+```
+
+</details>
+
+The DRC script takes the top-cell name from the file name. Renaming the placement file to match.
+
+*[Rerun placement DRC with the matching file name (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb; mkdir -p $S/v2 && python3 scripts/l2_slot/stretto_rb.py $S/v2/prs_place.gds 2>&1 | tail -1 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/v2/prs_place.gds', 'prs_place', '$S/v2/drc')
+print('DRC', n, per)" 2>&1 | tail -1; python3 - $S/v2 <<'EOF'
+import sys, klayout.rdb as rdb, os
+f = sys.argv[1] + "/drc/prs_place.klayout.drc/prs_place.lyrdb"
+if os.path.exists(f):
+    db = rdb.ReportDatabase(""); db.load(f)
+    for c in db.each_category():
+        if c.num_items() == 0: continue
+        for it in db.each_item_per_category(c.rdb_id()):
+            vals = [str(v) for v in it.each_value()]
+            print(c.name(), db.cell_by_id(it.cell_id()).name(), vals[0][:150] if vals else "")
+EOF
+```
+
+</details>
+
+Placement DRC is 0 at 71.32 × 46.41 µm. Updating the block definition (no CA/CB, resistor turned) and routing.
+
+*[Update the block nets and ports, then route and check pad_ref_rb (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+a = s.index("# pad_ref_rb, stretto (owner 12 Dec, directly"); b = s.index("import stretto_rb as SR  # noqa: E402")
+s = s[:a] + '''# pad_ref_rb, stretto, second form (owner 13 Dec, via the coordinator: the bypass capacitors split off as slot-level
+# macros, scripts/l2_slot/bypass_cap.py; sheets claude/g2-slot 88f27345: bypass_rb removed, XF 120 / 3 um nf 8, XBNC
+# 1 / 6 um). One flat block built by stretto_rb.py (floorplan in its place()): l2s_rvcm turned on the west; F over the
+# PMOS row (pmos_tree_mirror | pmos_vcm_tail, the P2 joint, | pmos_rb_tubs, TGP above them in the tail's n-well); BD
+# and the tree on F's east ring side (one NMOS ring), the switches and BNC under them, capb_cb and SF at the bottom.
+# Ports on the bottom edge (Metal2). First stretto form (with capb_vref / capb_vcm, 86.70 x 61.58, 8c9205cc) and the
+# phase 3 / task R parent (four sub-blocks, 126.06 x 93.98): git history.
+''' + s[b:]
+old_nets = s[s.index('    nets = {"TM": dict(vbp="vbp", vbnc="vbnc", vdd="vdd"),'):s.index('            "SF": None, "SW": None, "BN": None, "TG": None}')]
+new_nets = '''    nets = {"TM": dict(vbp="vbp", vbnc="vbnc", vdd="vdd"),
+            "TL": dict(bt="bt", vbp="vbp", vdd="_vdd_tl"),               # one ring with TM (P2 joint)
+            "TU": dict(bt="bt", BA_d="bd", BA_g="ivcm", BB_d="vcm"),
+            "RV": dict(ivcm="ivcm", vssv="vss", sub="vss"),
+            "FO": dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss"),
+            "BD": dict(bd="bd", vcm="vcm", vss="_vss_bd"),                 # ring joined to FO's
+            "TR": dict(ni="ni", vbp="vbp", vss="_vss_tr"),                 # ring joined to FO's and BD's
+            "CC": dict(vcm="vcm", vss="vss"),
+'''
+s = s.replace(old_nets, new_nets)
+old = '''      {n: ("bottom", 2.0, 84.0) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SR.join, gen=SR.generate, port_layer=1,
+      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(24.0, 0.0, 70.0, 36.0))'''
+new = '''      {n: ("bottom", 2.0, 69.0) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SR.join, gen=SR.generate, port_layer=1,
+      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(36.0, 0.0, 71.32, 46.41))'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+grep -n '"CA"\|"CB"' scripts/l2_slot/p3block.py; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb; git show HEAD:macros/pad_ref_rb/layout/pad_ref_rb.gds > $S/pad_ref_rb_8c92.gds; timeout 3000 python3 scripts/l2_slot/p3block.py . pad_ref_rb all 2>&1 | grep -v generated | grep -v "^| n-well [0-9]" | tail -14 | cut -c1-300
+```
+
+</details>
+
+*[Show latch-up, Metal3 and ports, then rebuild and XOR (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; r=json.load(open('macros/pad_ref_rb/verification/layout/RESULTS.json')); print(r['lu_check'])
+q=json.load(open('macros/pad_ref_rb/layout/pad_ref_rb_route.json'))
+tot={}
+for n,d in q['metal_um2'].items():
+    for k,v in d.items(): tot[k]=tot.get(k,0)+v
+print({k:round(v,1) for k,v in tot.items()}); print({n:d['M3'] for n,d in q['metal_um2'].items() if d.get('M3')}); print(q['m3_access']); print(sorted(q['ports'].items(), key=lambda x:x[1]))"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb; cp macros/pad_ref_rb/layout/pad_ref_rb.gds $S/v2/run1.gds; timeout 1500 python3 scripts/l2_slot/p3block.py . pad_ref_rb all 2>&1 | grep "KLayout DRC" | cut -c1-200; python3 scripts/l2_slot/xor_gds.py $S/v2/run1.gds macros/pad_ref_rb/layout/pad_ref_rb.gds pad_ref_rb
+```
+
+</details>
+
+Rebuild XOR is 0. Quick look at the render.
+
+*[Read pad_ref_rb.png (in the cloud container; image shown to the assistant).]*
+
+*[Collect the final pad_ref_rb figures for the note (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, klayout.db as db
+sys.path.insert(0, "scripts/l2_slot"); import stretto_rb as SR
+pl, (W, H) = SR.place(); S = SR.sizes()
+a = sum(S[c][0]*S[c][1] for _, c, _, _ in pl)
+print("W H", W, H, round(W*H,1), "cells", round(a,1), round(a/(W*H)*100,1))
+for i, c, x, y in pl: print(f"  {i:3s} {c:9s} x {x:6.2f}..{x+S[c][0]:6.2f} y {y:6.2f}..{y+S[c][1]:6.2f}")
+ly = db.Layout(); ly.read("macros/pad_ref_rb/layout/pad_ref_rb.gds"); t = ly.cell("pad_ref_rb")
+R = lambda l: db.Region(t.begin_shapes_rec(ly.layer(l, 0))).merged()
+print("gate incl CB", round((R(30) & R(22)).area()*1e-6, 1), "nwells", R(21).count(), "M2 all", round(R(36).area()*1e-6,1), "M3 all", round(R(42).area()*1e-6,2), R(42).count())
+EOF
+```
+
+</details>
+
+*[Wrote STRETTO_RB.md (in the cloud container; 1 lines of output).]*
+
+*[Fix the width sentence and rewrite back-annotation section 8 (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/STRETTO_RB.md"
+s = open(p).read()
+old = "- The width is l2s_rvcm + the PMOS row + BD (13.30 + 36.90 + 20.90 + 0.22)."
+new = "- The width is l2s_rvcm + the PMOS row + capb_cb with SF beside it (13.30 + 36.90 + 21.12)."
+assert old in s; s = s.replace(old, new); open(p, "w").write(s)
+p = "docs/migration/l2-slot/BACKANNOTATION.md"
+s = open(p).read()
+a = s.index("## 8. `pad_ref_rb` stretto")
+s = s[:a] + '''## 8. `pad_ref_rb` stretto (owner 12 / 13 Dec): layout-forced changes, for the sheets later
+
+Not yet in the schematics. Sheets: claude/g2-slot 88f27345 (bypass_rb removed, XF 120 / 3 um nf 8, XBNC 1 / 6 um). W,
+L and the nets are as in `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`. One dummy is not drawn; no active device
+is added or removed. The layout is one flat block; the sheets keep their sub-sheets (no change needed, LVS flattens
+them). Note: `docs/migration/l2-slot/STRETTO_RB.md`.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| `bias_tree_rb` XMDTN6 | W 2 u, L 6 u, nf 2, D = S = vss, G = ni | not drawn: l1-nmos-arrays' `nmirror_tree_rb` after the owner's second review of 9 Dec (one end dummy per side, the one with the matching width). Left out of both references (`p3block` `drop`) | remove XMDTN6 |
+| `bias_tree_rb` XMDTN7 | W 2.4 u, nf 2 | one 1.2 um island at each end of the ni line | nf 2 -> m 2 |
+| `bias_tree_rb` XNI, XNBP | nf 5, nf 2 | 5 / 2 islands of 1.2 um on the ni line | nf -> m (l1-nmos-arrays' rework rule) |
+| `vref_s2d_rb` XF | W 120 u, L 3 u, nf 8 | 8 islands of 15 um on 4 gate lines vbnc, 2 per line | nf 8 -> m 8 |
+| `vcm_rb` XBD, XBM, XMDM | nf 4, nf 4, nf 2 | 4 / 4 islands of 1.5 um, 2 end dummies of 1 um (`nmirror_bd_slot`) | nf -> m |
+| `vref_s2d_rb` XSF | W 2 u, L 6 u, nf 2 | two 1 um islands on its own ni line, no guard ring | nf 2 -> m 2 |
+| `bias_tree_rb` XTGN, XTDN, XBNC (1 / 6 um), XTGP; `vcm_rb` XSPD; `vref_s2d_rb` XSPD | nf 1 | one island each on a gate line of its own gate net, no guard ring (TDN and both SPD on one en_b line) | none |
+| XBP, XPBNC, XMDPBN, XBT, XMDT0, XMDT1, XBA, XBB | as on the sheet | l1-pmos-arrays' `pmos_tree_mirror` / `pmos_vcm_tail` / `pmos_rb_tubs` (2fb8efe9), unchanged | none |
+| XCB; XRVCM_0..25, XDRV0..3 | as on the sheet | `capb_cb` (ecd95c71), `l2s_rvcm` (26 + 4 end stripes, turned), unchanged | none |
+| slot_16 XCBR, XCBM (`bypass_cap`, area 1296 / 576) | one square cap_nmos_06v0_b each | the layout cell the slot pass chooses (`BYPASS_CAPS.md`); placeholders `bypass_cap_1296` / `_576`: 2 x 36 x 18 um / 2 x 24 x 12 um | W / L / m of the chosen shape (slot pass) |
+'''
+open(p, "w").write(s)
+EOF
+tail -3 docs/migration/l2-slot/BACKANNOTATION.md | cut -c1-120; git status --short | head -30
+```
+
+</details>
+
+*[Commit pad_ref_rb second form and the cap interface, then push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/l2_slot/bypass_cap.py scripts/l2_slot/stretto_rb.py scripts/l2_slot/p3block.py macros/bypass_cap macros/bypass_caps macros/pad_ref_rb docs/migration/l2-slot/BYPASS_CAPS.md docs/migration/l2-slot/STRETTO_RB.md docs/migration/l2-slot/BACKANNOTATION.md && git status --short | grep -v "^[MADR] " | head; git commit -q -F - <<'EOF'
+l2-slot: pad_ref_rb without the bypass caps (g2-slot 88f27345); bypass_cap macro interface
+
+pad_ref_rb, second stretto form, from the merged g2-slot sheets (bypass_rb removed, XF 4 x CX = 120 / 3 um nf 8,
+XBNC 1 / 6 um): 71.32 x 46.41 um = 3310.0 um2 (first stretto with the caps 5339.0; phase 3 11847.1), cells 90.8 %.
+l2s_rvcm turned on the west; F (8 x 15 um islands on 4 vbnc lines, 36.68 x 22.42) over the PMOS row (tree mirror |
+tail, P2 joint, | tubs, TGP above them); BD and the tree on F's east ring side (one NMOS ring); switches, BNC, SF and
+capb_cb on the east. KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.4 9.53 um / 3.2 % and
+3.36 um / 9.4 %, LU.3 10.09 um / 6.1 %, rebuild XOR 0. Metal3 20.1 um2 in 22 pieces, listed in STRETTO_RB.md.
+BACKANNOTATION.md section 8 rewritten (XF nf 8 -> m 8; XMDTN6 not drawn).
+
+bypass_cap.py follows g2-slot's macros/bypass_cap (ports c, vss; parameter area): layout cells bypass_cap_<area> in
+macros/bypass_cap/layout (bypass_cap_1296, bypass_cap_576 as placeholders; all checks pass); macros/bypass_caps removed.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -u origin claude/l2-slot 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
+
+Pushed as 22040cb9. Clean-worktree rerun of pad_ref_rb and both cap macros.
+
+*[Rerun pad_ref_rb and the cap macros from a clean worktree (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; rm -rf $S/wt_rb2; git worktree add -q $S/wt_rb2 22040cb9 && cd $S/wt_rb2 && (timeout 1200 python3 scripts/l2_slot/p3prims.py fetch >/dev/null 2>&1; git show HEAD:macros/pad_ref_rb/layout/pad_ref_rb.gds > $S/prr_ref.gds; timeout 1500 python3 scripts/l2_slot/p3block.py . pad_ref_rb all 2>&1 | grep "KLayout DRC" | cut -c1-200; python3 scripts/l2_slot/xor_gds.py $S/prr_ref.gds macros/pad_ref_rb/layout/pad_ref_rb.gds pad_ref_rb; for n in bypass_cap_1296 bypass_cap_576; do git show HEAD:macros/bypass_cap/layout/$n.gds > $S/$n.ref.gds; timeout 600 python3 scripts/l2_slot/bypass_cap.py build ${n#bypass_cap_} 2 $([ $n = bypass_cap_1296 ] && echo 18 || echo 12) >/dev/null; python3 scripts/l2_slot/xor_gds.py $S/$n.ref.gds macros/bypass_cap/layout/$n.gds $n; timeout 600 python3 scripts/l2_slot/bypass_cap.py check $n 2>&1 | tail -1; done); cd /home/user/gf180_cm_ip__single2diff2single && git worktree remove --force $S/wt_rb2
+```
+
+</details>
+
+Everything reproduces from a clean worktree of 22040cb9: same check lines and XOR 0 for pad_ref_rb and both cap macros. Updating the logs and reporting.
+
+*[Set task 35 to completed.]*
+
+*[Append the run log, re-export the chat log and push the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-13 early (Europe/Berlin) bypass caps split off; pad_ref_rb second form; s2d_slot started
+
+- Coordinator relayed the owner's 13 Dec decisions: bypass caps of pad_ref_rb as separate macros (slot router free to
+  place them and vary the aspect ratio); input pad floor redesign approved (g2-input-pad 3510adf9, merged to migration
+  54a0d32e); re-lay s2d_slot and pad_ref_rb together.
+- 7da09ed6, then 22040cb9: scripts/l2_slot/bypass_cap.py. One sheet cap as `units` parallel cap_nmos_06v0_b gates in
+  one n-well with shared n+ strips (l1-passives moscap.py at ecd95c71, kind n + strip, LVPWELL -> n-well; the first
+  try grew the n-well over the p+ tap strip too: NW.2b_MV, fixed). `shapes <area>` lists the shapes for the slot pass;
+  g2-slot's interface (88f27345, macros/bypass_cap: c, vss, area): cells bypass_cap_1296 / bypass_cap_576 (2 x 36 x 18
+  and 2 x 24 x 12 um placeholders), all checks pass; 124.8 x 13.86 and 9.24 x 99.06 um test shapes pass too.
+- Merged origin/migration (4e37a488; conflicts only in my own files, where migration had my 560aa272 versions) and
+  g2-slot 88f27345 (0e18dcca) into claude/l2-slot.
+- 22040cb9: pad_ref_rb second form from the new sheets (bypass_rb gone, XF 120 / 3 um nf 8, XBNC 1 / 6 um): l2s_rvcm
+  turned on the west, F (8 x 15 um on 4 vbnc lines, 36.68 x 22.42 = the PMOS row's footprint) over the PMOS row, BD
+  and the tree on F's east ring side, switches / BNC / SF / capb_cb on the east. 71.32 x 46.41 um = 3310.0 um2 (first
+  stretto with the caps 5339.0, phase 3 11847.1), cells 90.8 %; DRC 0, LVS match, negative fails, Magic DRC 0, netgen
+  match, LU ok, XOR 0, also from a clean worktree of 22040cb9 (with both cap macros).
+- s2d_slot: resized NMOS cells tried (sink 4 x 9 with BN 2 x 6.075 um in one column whose dummies are 6.075 too, so
+  the shared buses stay aligned: 68.34 x 40.31; five 30 / 3 cascodes 68.56 x 22.4 or 41.68 x 34.32). Four questions
+  to the coordinator (strip form, 4 + 2 split, s16_core_ref.py copies, pad75 netlist) still open.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -1; python3 $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -F - <<'EOF'
+l2-slot: RUNLOG bypass caps, pad_ref_rb second form, s2d_slot start; chat log re-exported
 
 Co-Authored-By: Claude [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
