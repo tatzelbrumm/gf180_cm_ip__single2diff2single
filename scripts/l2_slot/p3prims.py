@@ -32,8 +32,8 @@ BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primi
 # hierarchical netgen reference; the KLayout reference is its flattened .cdl (p3slotroute.SM_CDL)
 # the clean-up of 13 Dec (owner: "clean up the HORRIFIC switch matrix layout"; pin edges agreed with l2-slot: analog
 # west, harness digital east, select lines and vdd5 / vss top-west, vdd3 bottom): 272.3 x 162.8 um, claude/l1-logic-macros
-# cba81ac7 (was dba6c16b, 578.2 x 210.14)
-SM = ("cba81ac7", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
+# cba81ac7 (was dba6c16b, 578.2 x 210.14); 3c636399: decoder logic en_bg = valid (g2-slot 5957df7b), same outline and pins
+SM = ("3c636399", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
 BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
        "macros/l2_slot_primitives/bd_n/netlist/schematic/{c}_klayout.cdl")       # NMOS gate lines (rx_mn)    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
 # l1-pmos-arrays' receiver arrays of bias_dist_pd (owner 13 Dec 07:00: "The s16_bias_rx must get absorbed into matched
