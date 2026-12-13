@@ -89,24 +89,24 @@ XXd_XPCR a vbpc Xd_pr vdd pfet_06v0 w=30u l=3u nf=2
 XXd_XFPL Xd_l1 vabp Xd_l2 Xd_l2 pfet_06v0 w=8u l=1u nf=1
 XXd_XNCL Xd_l2 vcn2 Xd_ndl vss nfet_06v0 w=8u l=1u nf=1
 XXd_XFNL Xd_ndl vabn Xd_l1 vss nfet_06v0 w=1.2e-05 l=1u nf=3
-X2_Xncasc vss vss vss vss nfet_06v0 L=3u W=30u nf=4
-XDE0_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-XDE5_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-XDE0_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-XDE5_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+X2_Xnabs vss vss vss vss nfet_06v0 L=1u W=12u nf=4
+XTD0_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XTD1_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 XTD0_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 XTD1_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 XTD2_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 XTD3_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-XR0_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR1_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR18_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR19_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XM2_Xncasc vss vbnc vss vss nfet_06v0 L=3u W=4u nf=4 m=1
+XDE0_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE5_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE0_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE5_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
 XM5_Xtree vss ni vss vss nfet_06v0 L=6u W=12u nf=8 m=1
 XM0_Xsink vss vbn vss vss nfet_06v0 L=6u W=36u nf=8 m=1
 XTD0_Xptails vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 XTD1_Xptails vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-XTD0_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-XTD1_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-X2_Xnabs vss vss vss vss nfet_06v0 L=1u W=12u nf=4
+XR0_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR1_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR18_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR19_Xdeg vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
 .ends d2s_slot

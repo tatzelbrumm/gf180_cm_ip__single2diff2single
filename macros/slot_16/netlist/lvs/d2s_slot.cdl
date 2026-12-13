@@ -89,24 +89,24 @@ MXd_XPCR a vbpc Xd_pr vdd pfet_06v0 w=30u l=3u nf=2
 MXd_XFPL Xd_l1 vabp Xd_l2 Xd_l2 pfet_06v0 w=8u l=1u nf=1
 MXd_XNCL Xd_l2 vcn2 Xd_ndl vss nfet_06v0 w=8u l=1u nf=1
 MXd_XFNL Xd_ndl vabn Xd_l1 vss nfet_06v0 w=1.2e-05 l=1u nf=3
-M2_Xncasc vss vss vss vss nfet_06v0 L=3u W=30u nf=4
-MDE0_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-MDE5_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-MDE0_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-MDE5_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+M2_Xnabs vss vss vss vss nfet_06v0 L=1u W=12u nf=4
+MTD0_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD1_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 MTD0_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 MTD1_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 MTD2_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 MTD3_Xunits vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-RR0_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
-RR1_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
-RR18_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
-RR19_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+MM2_Xncasc vss vbnc vss vss nfet_06v0 L=3u W=4u nf=4 m=1
+MDE0_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+MDE5_r0_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+MDE0_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+MDE5_r1_Xloads vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
 MM5_Xtree vss ni vss vss nfet_06v0 L=6u W=12u nf=8 m=1
 MM0_Xsink vss vbn vss vss nfet_06v0 L=6u W=36u nf=8 m=1
 MTD0_Xptails vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 MTD1_Xptails vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-MTD0_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-MTD1_Xptails2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-M2_Xnabs vss vss vss vss nfet_06v0 L=1u W=12u nf=4
+RR0_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR1_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR18_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
+RR19_Xdeg vss vss vss ppolyf_u_1k_6p0 W=1.000u L=36.300u
 .ends d2s_slot
