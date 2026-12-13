@@ -1240,3 +1240,28 @@ def bd_rx_nmos_sw(**k):
 PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos})
 # bd_rx_nmos_sw retired at once (owner, 13 Dec: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE
 # IN THE GUARD RING"); the function stays for reference.
+
+
+# ---- the matched NMOS array of bias_dist_pd (owner, 13 Dec: "bd_rx_nmos MUST NOT BE A SEPARATE MACRO", "absorb into an
+# existing matched nmos array of bias_dist_pd"; bias_dist_pd has no other matched NMOS, so the array holds the three
+# receiver mirrors; the owner OK'd this combined array, relayed by the coordinator). Switches stay out of it.
+def bd_nmos(**k):
+    """The receiver mirrors of `bias_dist_pd` (claude/g2-slot 1c3f2489): MN1_x (diode on `iin_x`) and MN2_x (drain
+    `n2_x`), 6 / 6 um each, x = h0, h1, e, in ONE cell and one guard ring: three gate lines `iin_h0`, `iin_h1`,
+    `iin_e`, L 6 um, each dummy MN1 MN2 MN2 MN1 dummy (3 um islands, nf 2 each, common centroid per receiver), end
+    dummies 1 / 6 um (D = S = `vss`, G = the line's `iin_x`). Lines h0 / h1 face each other with their drains (one
+    channel), h1 / e with their sources (a P+ tap strip). MSN_x (switches) are not in the cell (owner: no switch
+    inside the ring). Pins: `iin_x` at both ends of its bus, `n2_x` over its MN2 pair, `vss` on the ring."""
+    lines = []
+    for x in ("h0", "h1", "e"):
+        M1, M2 = _isl("MN1_" + x, 3.0, "vss", "iin_" + x), _isl("MN2_" + x, 3.0, "vss", "n2_" + x)
+        lines.append(dict(gate="iin_" + x, l=6.0,
+                          islands=[_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)]))
+    return _line_spec("bd_nmos", lines, 3.0, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["* MN1_h0 MN2_h0 MN2_h0 MN1_h0 *", "* MN1_h1 MN2_h1 MN2_h1 MN1_h1 *",
+                                         "* MN1_e MN2_e MN2_e MN1_e *"]), **{**CKW, **k})
+
+
+PRIMITIVES["bd_nmos"] = bd_nmos
+# bd_rx_nmos (one receiver per cell, placed three times) retired: owner, "bd_rx_nmos MUST NOT BE A SEPARATE MACRO".
+PRIMITIVES.pop("bd_rx_nmos", None)

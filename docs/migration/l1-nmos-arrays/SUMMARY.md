@@ -18,6 +18,14 @@ level"; spec from l2-slot ("MN1 / MN2 (+ MSN if it fits)"). Sheet: `claude/g2-sl
 - One receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot; generic
   net names. MSN fits only by adding 3.44 um of height, most of it an empty band west of it, so both variants exist;
   l2-slot (or the owner) picks one.
+- **Owner, same day:** "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING";
+  "bd_rx_nmos MUST NOT BE A SEPARATE MACRO"; "absorb into an existing matched nmos array of bias_dist_pd". Both cells
+  retired (RETIRED.md). `bias_dist_pd` has no other matched NMOS (its other NMOS are 14 unrelated 1 / 1 switches), so
+  the array is the three receivers' mirrors together; the owner OK'd that (relayed by the coordinator):
+  **`bd_nmos`**, 19.68 x 28.50 um: three gate lines `iin_h0`, `iin_h1`, `iin_e`, L 6, each dummy MN1 MN2 MN2 MN1 dummy
+  (3 um islands), h0 / h1 drains facing (one channel), h1 / e sources facing (P+ tap strip). Pins: `iin_x` (Metal2,
+  bus x 1.17 .. 18.51; y 8.67 h0, 10.65 h1, 26.57 e), `n2_x` (Metal2, x 6.67 .. 13.01; y 9.33 h0, 9.99 h1, 27.23 e),
+  `vss` (ring). All checks PASS; LU.3 7.48 um, LU.7 4.4 %. MSN_x stay single transistors outside any ring (l2-slot).
 - Checks: KLayout DRC / LVS, Magic DRC, netgen LVS and the negative LVS test PASS for both; LU.3 2.04 / 5.48 um,
   LU.7 6.7 / 7.4 %.
 - Builder options added for this (off by default, the 18 released cells rebuild XOR 0): per line `align` (west / east),

@@ -1,0 +1,12 @@
+* reference netlist of bd_nmos for KLayout LVS (gf180prim)
+.SUBCKT bd_nmos iin_h0 n2_h0 n2_h1 iin_h1 iin_e n2_e vss
+M0 iin_e iin_e vss vss nfet_06v0 W=6u L=6u
+M1 iin_h0 iin_h0 vss vss nfet_06v0 W=6u L=6u
+M2 iin_h1 iin_h1 vss vss nfet_06v0 W=6u L=6u
+M3 n2_e iin_e vss vss nfet_06v0 W=6u L=6u
+M4 n2_h0 iin_h0 vss vss nfet_06v0 W=6u L=6u
+M5 n2_h1 iin_h1 vss vss nfet_06v0 W=6u L=6u
+M6 vss iin_e vss vss nfet_06v0 W=2u L=6u
+M7 vss iin_h0 vss vss nfet_06v0 W=2u L=6u
+M8 vss iin_h1 vss vss nfet_06v0 W=2u L=6u
+.ENDS bd_nmos

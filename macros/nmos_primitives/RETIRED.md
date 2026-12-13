@@ -5,6 +5,7 @@ Files of these cells stay here for reference. The generator no longer builds the
 
 | Cell | Retired | Replaced by | Why |
 | --- | --- | --- | --- |
+| `bd_rx_nmos` | 2026-12-13 (owner: "bd_rx_nmos MUST NOT BE A SEPARATE MACRO"; "absorb into an existing matched nmos array of bias_dist_pd") | `bd_nmos` (all three receivers' MN1 / MN2 in one array; owner OK relayed by the coordinator) | one receiver per cell, placed three times, was a separate macro per receiver. Built and checked once at 9556729f (19.68 x 10.60 um) |
 | `bd_rx_nmos_sw` | 2026-12-13 (owner: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING") | MSN_x as single transistors outside any matched array (l2-slot) | a switch does not belong inside a matched array's guard ring. Built and checked once at 9556729f (19.68 x 14.04 um) |
 | `oa_nsmall_slot` | 2026-12-09 (owner) | single transistors placed by l2-slot | l2-slot places MC10, MS2, SKS and MS3 as its own single transistors; no user left. Last checked state: d1847cd2, MC10 + MS2 on one `vbr` line, 24.24 x 6.64 um, all checks PASS |
 | `nsw_rb_slot` | 2026-12-09 (owner) | single transistors placed by l2-slot | l2-slot places TGN, TDN and SPD as its own single transistors; no user left. Last checked state: d1847cd2, 7.60 x 10.36 um, all checks PASS |

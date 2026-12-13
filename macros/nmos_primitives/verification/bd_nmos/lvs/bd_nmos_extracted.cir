@@ -1,0 +1,18 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 09:39
+
+.SUBCKT bd_nmos iin_e iin_h0 iin_h1 n2_e n2_h0 n2_h1 vss
+M$1 vss iin_e vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$2 iin_e iin_e vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U
++ PD=13.92U
+M$3 n2_e iin_e vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U PD=13.92U
+M$5 vss iin_h1 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$6 vss iin_h1 n2_h1 vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U
++ PD=13.92U
+M$7 iin_h0 iin_h0 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U
++ PD=13.92U
+M$8 n2_h0 iin_h0 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U
++ PD=13.92U
+M$11 vss iin_h0 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$13 vss iin_h1 iin_h1 vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U
++ PD=13.92U
+.ENDS bd_nmos
