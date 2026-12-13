@@ -4,15 +4,21 @@
 * port of the IHP macros/pad_ref_rb, vcm_rb, vref_s2d_rb (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, branch
 * claude/c4-replica-bias). Topology unchanged; sg13_hv_nmos / sg13_hv_pmos -> nfet_06v0 / pfet_06v0; switches at the
 * 6 V minimum lengths (NMOS 0.7 um, PMOS 0.6 um); bypass capacitors as cap_nmos_06v0_b (common rules: MOS capacitors; the _b type keeps 1.8 .. 2.1 fF/um2 from 0 to 1.5 V, cap_nmos_06v0 drops to 0.26 fF/um2 at vref = 0.5 V).
-* SIZES copy the input pad's devices, docs/migration/g2-input-pad/DEVICES.md v1 (branch claude/g2-input-pad, e5ac3e4):
+* SIZES copy the input pad's devices, docs/migration/g2-input-pad/DEVICES.md (branch claude/g2-input-pad); re-synced to the
+* floor redesign v8 (DEVICES v6, claude/g2-input-pad 3510adf9, owner 13 Dec "Update the replica"):
 *   unit tail pfet_06v0 20u/4u nf 2 (5 uA)      -> TR, BT, dummies MDT
 *   unit input pfet_06v0 20u/1u nf 2, own well  -> MR, BA, BB
-*   fold cascode CX nfet_06v0 10u/2u (5 uA)     -> CY (one CX), F (4 x CX at 1/3 of the current)
-*   sink finger nfet_06v0 6u/6u (5 uA)          -> SY;  tree NI 6u/6u, NBP / NBPC ratio 0.4 = 2.4u/6u
+*   fold cascode CX nfet_06v0 30u/3u nf 2 (5 uA) -> F = 4 x CX = 120u/3u nf 8 at 1/3 of the current (was 40u/2u: CX 10u/2u)
+*   sink finger nfet_06v0 6u/6u (5 uA)          -> SF;  tree NI 6u/6u, NBP / NBPC ratio 0.4 = 2.4u/6u
 *   tree BP 20u/4u nf 2 at 5 uA                 -> replica BP 8u/4u at 2 uA (same density, = the pad's PBNC)
-*   tree BNC 1u/15u at 2 uA                     -> BNC 1u/15u
-* Finger splits back-annotated from l1-nmos-arrays (nmirror_rb_slot, nmirror_bd_slot, 2026-12-01): NI nf 5, NBP nf 2,
-* SF nf 2, BD / BM nf 4 (total W, L unchanged).
+*   tree BNC 1u/6u at 2 uA (was 1u/15u)         -> BNC 1u/6u
+*   The pad's new BNK (cascode of BN, gate on vbnc, net bnx) has no counterpart: the replica has no BN and no fold
+*   sinks; vbnc is set by BNC alone and BNK's gate draws no current. The sinks' doubled W does not enter the replica
+*   (vref copies the cascode CX, not the sinks).
+* Finger splits back-annotated from l1-nmos-arrays / l2-slot (NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; total W, L
+* unchanged). F's nf 8 is the copy of 4 x CX (15u fingers); the layout may back-annotate another split.
+* Bypass capacitors of vcm / vref: no longer in this cell (owner 13 Dec: "split off as separate macros"); slot_16
+* instantiates macros/bypass_cap on vcm_rb / vref_rb. The vcm buffer's compensation CB stays in vcm_rb.
 * Re-sync when the pads change (the replica is only as good as the copy).
 * Ports: vdd vss iref ivcm vcm vref en en_b (ivcm: the bandgap leg for vcm, sourced in; since 2026-12-01 18:40)
 *   vdd / vss: the slot's vdd_5v0 / vss_5v0 (= the pads' DVDD / DVSS behind the slot's power gate).
@@ -29,7 +35,7 @@ XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=5
 XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=2
 XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
-XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
+XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=6u nf=1
 XMDPBN vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=2
 XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=2
@@ -87,20 +93,13 @@ XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
-XF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=1
+XF vdd vbnc vref vss nfet_06v0 W=120u L=3u nf=8
 XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2
 XSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends vref_s2d_rb
-
-* bypass_rb: bypass capacitors to vss (IHP gate areas: vref 1297 um2, vcm 576 um2 + CB 144 um2 in vcm_rb).
-.subckt bypass_rb vss vcm vref
-XCBR vref vss cap_nmos_06v0_b c_width=36u c_length=36u
-XCBM vcm vss cap_nmos_06v0_b c_width=24u c_length=24u
-.ends bypass_rb
 
 .subckt pad_ref_rb vdd vss iref ivcm vcm vref en en_b
 Xt vdd vss iref ni vbp vbnc en en_b bias_tree_rb
 Xc vdd vss vbp ivcm vcm en_b vcm_rb
 Xr vdd vss ni vbnc vref en_b vref_s2d_rb
-Xb vss vcm vref bypass_rb
 .ends pad_ref_rb

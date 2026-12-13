@@ -58,18 +58,13 @@ N 600 -440 680 -440 {lab=ni}
 N 600 -400 720 -400 {lab=vbnc}
 N 100 -410 200 -410 {lab=en_b}
 N 200 -280 860 -280 {lab=en_b}
-N 1500 -100 1700 -100 {lab=vss}
 N 1680 -300 1760 -300 {lab=vcm}
 N 1720 -400 1760 -400 {lab=vref}
-N 1700 -140 1700 -100 {lab=vss}
-N 1720 -400 1720 -240 {lab=vref}
 N 1600 -400 1720 -400 {lab=vref}
-N 1680 -300 1680 -240 {lab=vcm}
 N 1140 -300 1680 -300 {lab=vcm}
 C {bias_tree_rb.sym} 500 -420 0 0 {name=Xt}
 C {vcm_rb.sym} 1000 -400 0 0 {name=Xc}
 C {vref_s2d_rb.sym} 1500 -400 0 0 {name=Xr}
-C {bypass_rb.sym} 1700 -190 0 0 {name=Xb}
 C {devices/lab_wire.sym} 800 -540 0 0 {name=l1
 sig_type=std_logic
 lab=ni}
@@ -86,6 +81,6 @@ C {devices/lab_pin.sym} 870 -440 0 0 {name=la_ivcm_870_440
 sig_type=std_logic
 lab=ivcm}
 T {pad_ref_rb (gf180mcuD): replica bias of the pads, all on vdd_5v0: bias_tree_rb takes iref (5 uA) and makes ni / vbp / vbnc;} 60 -700 0 0 0.3 0.3 {}
-T {vcm_rb makes vcm from ivcm (a second 5 uA leg) through RVCM; vref_s2d_rb makes vref; bypass_rb holds both.} 60 -674 0 0 0.3 0.3 {}
+T {vcm_rb makes vcm from ivcm (a second 5 uA leg) through RVCM; vref_s2d_rb makes vref. The bypass capacitors of vcm / vref are slot-level macros (bypass_cap in slot_16, owner 13 Dec).} 60 -674 0 0 0.3 0.3 {}
 T {Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)} 60 -648 0 0 0.3 0.3 {}
 T {by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/pad_ref_rb/netlist/source/pad_ref_rb.spice.} 60 -622 0 0 0.3 0.3 {}
