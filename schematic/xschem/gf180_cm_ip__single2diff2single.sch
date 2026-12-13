@@ -350,3 +350,83 @@ N 1380 -690 1380 -670 {lab=s16_an_0_xc}
 C {devices/lab_pin.sym} 1380 -670 1 1 {name=l_xpxc sig_type=std_logic lab=s16_an_0_xc}
 N 1340 -690 1340 -670 {lab=s16_an_0_yc}
 C {devices/lab_pin.sym} 1340 -670 1 1 {name=l_xpyc sig_type=std_logic lab=s16_an_0_yc}
+N 200 -940 180 -940 {lab=dig_in7}
+C {devices/lab_pin.sym} 180 -940 0 0 {name=l_XS_dig_in7 sig_type=std_logic lab=dig_in7}
+N 200 -920 180 -920 {lab=dig_in8}
+C {devices/lab_pin.sym} 180 -920 0 0 {name=l_XS_dig_in8 sig_type=std_logic lab=dig_in8}
+N 200 -900 180 -900 {lab=dig_in9}
+C {devices/lab_pin.sym} 180 -900 0 0 {name=l_XS_dig_in9 sig_type=std_logic lab=dig_in9}
+N 200 -880 180 -880 {lab=dig_in10}
+C {devices/lab_pin.sym} 180 -880 0 0 {name=l_XS_dig_in10 sig_type=std_logic lab=dig_in10}
+N 200 -860 180 -860 {lab=dig_in11}
+C {devices/lab_pin.sym} 180 -860 0 0 {name=l_XS_dig_in11 sig_type=std_logic lab=dig_in11}
+N 200 -840 180 -840 {lab=dig_in12}
+C {devices/lab_pin.sym} 180 -840 0 0 {name=l_XS_dig_in12 sig_type=std_logic lab=dig_in12}
+N 200 -820 180 -820 {lab=dig_in13}
+C {devices/lab_pin.sym} 180 -820 0 0 {name=l_XS_dig_in13 sig_type=std_logic lab=dig_in13}
+N 200 -800 180 -800 {lab=dig_in14}
+C {devices/lab_pin.sym} 180 -800 0 0 {name=l_XS_dig_in14 sig_type=std_logic lab=dig_in14}
+N 200 -780 180 -780 {lab=dig_in15}
+C {devices/lab_pin.sym} 180 -780 0 0 {name=l_XS_dig_in15 sig_type=std_logic lab=dig_in15}
+N 200 -760 180 -760 {lab=dig_in16}
+C {devices/lab_pin.sym} 180 -760 0 0 {name=l_XS_dig_in16 sig_type=std_logic lab=dig_in16}
+N 200 -740 180 -740 {lab=dig_in17}
+C {devices/lab_pin.sym} 180 -740 0 0 {name=l_XS_dig_in17 sig_type=std_logic lab=dig_in17}
+N 200 -720 180 -720 {lab=dig_in18}
+C {devices/lab_pin.sym} 180 -720 0 0 {name=l_XS_dig_in18 sig_type=std_logic lab=dig_in18}
+N 200 -700 180 -700 {lab=dig_in19}
+C {devices/lab_pin.sym} 180 -700 0 0 {name=l_XS_dig_in19 sig_type=std_logic lab=dig_in19}
+N 200 -680 180 -680 {lab=dig_in20}
+C {devices/lab_pin.sym} 180 -680 0 0 {name=l_XS_dig_in20 sig_type=std_logic lab=dig_in20}
+N 200 -660 180 -660 {lab=dig_in21}
+C {devices/lab_pin.sym} 180 -660 0 0 {name=l_XS_dig_in21 sig_type=std_logic lab=dig_in21}
+N 200 -640 180 -640 {lab=dig_in22}
+C {devices/lab_pin.sym} 180 -640 0 0 {name=l_XS_dig_in22 sig_type=std_logic lab=dig_in22}
+N 200 -620 180 -620 {lab=dig_in23}
+C {devices/lab_pin.sym} 180 -620 0 0 {name=l_XS_dig_in23 sig_type=std_logic lab=dig_in23}
+N 200 -580 180 -580 {lab=ibias0}
+C {devices/lab_pin.sym} 180 -580 0 0 {name=l_XS_ibias0 sig_type=std_logic lab=ibias0}
+N 200 -540 180 -540 {lab=ibias1}
+C {devices/lab_pin.sym} 180 -540 0 0 {name=l_XS_ibias1 sig_type=std_logic lab=ibias1}
+N 200 -500 180 -500 {lab=vbias}
+C {devices/lab_pin.sym} 180 -500 0 0 {name=l_XS_vbias sig_type=std_logic lab=vbias}
+C {devices/ipin.sym} 60 -480 0 0 {name=p_dig_in7
+lab=dig_in7}
+C {devices/ipin.sym} 60 -460 0 0 {name=p_dig_in8
+lab=dig_in8}
+C {devices/ipin.sym} 60 -440 0 0 {name=p_dig_in9
+lab=dig_in9}
+C {devices/ipin.sym} 60 -420 0 0 {name=p_dig_in10
+lab=dig_in10}
+C {devices/ipin.sym} 60 -400 0 0 {name=p_dig_in11
+lab=dig_in11}
+C {devices/ipin.sym} 60 -380 0 0 {name=p_dig_in12
+lab=dig_in12}
+C {devices/ipin.sym} 60 -360 0 0 {name=p_dig_in13
+lab=dig_in13}
+C {devices/ipin.sym} 60 -340 0 0 {name=p_dig_in14
+lab=dig_in14}
+C {devices/ipin.sym} 60 -320 0 0 {name=p_dig_in15
+lab=dig_in15}
+C {devices/ipin.sym} 60 -300 0 0 {name=p_dig_in16
+lab=dig_in16}
+C {devices/ipin.sym} 60 -280 0 0 {name=p_dig_in17
+lab=dig_in17}
+C {devices/ipin.sym} 60 -260 0 0 {name=p_dig_in18
+lab=dig_in18}
+C {devices/ipin.sym} 60 -240 0 0 {name=p_dig_in19
+lab=dig_in19}
+C {devices/ipin.sym} 60 -220 0 0 {name=p_dig_in20
+lab=dig_in20}
+C {devices/ipin.sym} 60 -200 0 0 {name=p_dig_in21
+lab=dig_in21}
+C {devices/ipin.sym} 60 -180 0 0 {name=p_dig_in22
+lab=dig_in22}
+C {devices/ipin.sym} 60 -160 0 0 {name=p_dig_in23
+lab=dig_in23}
+C {devices/iopin.sym} 60 -140 0 1 {name=p_ibias0
+lab=ibias0}
+C {devices/iopin.sym} 60 -120 0 1 {name=p_ibias1
+lab=ibias1}
+C {devices/ipin.sym} 60 -100 0 0 {name=p_vbias
+lab=vbias}

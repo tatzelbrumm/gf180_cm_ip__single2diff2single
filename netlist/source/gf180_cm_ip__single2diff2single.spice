@@ -18,12 +18,14 @@
 + analog_bus0 analog_bus1 analog_bus2 analog_bus3 s16_an_0 s16_an_1 dig_out0 dig_out1
 + dig_out2 dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9
 + dig_out10 dig_out11
++ dig_in7 dig_in8 dig_in9 dig_in10 dig_in11 dig_in12 dig_in13 dig_in14 dig_in15 dig_in16 dig_in17 dig_in18 dig_in19 dig_in20 dig_in21 dig_in22 dig_in23 ibias0 ibias1 vbias
 XS vdd_3v3 vss_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2
 + dig_in3 dig_in4 dig_in5 dig_in6 analog_bus0 analog_bus1 analog_bus2 analog_bus3
 + s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_1_en_hvd
 + s16_an_1_vfb s16_an_1_vabp s16_an_1_a s16_an_1_vcn2 s16_an_1_b s16_an_1_vabn dig_out0 dig_out1 dig_out2
 + dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10
-+ dig_out11 s16_an_0_xc s16_an_0_yc slot_16
++ dig_out11 s16_an_0_xc s16_an_0_yc
++ dig_in7 dig_in8 dig_in9 dig_in10 dig_in11 dig_in12 dig_in13 dig_in14 dig_in15 dig_in16 dig_in17 dig_in18 dig_in19 dig_in20 dig_in21 dig_in22 dig_in23 ibias0 ibias1 vbias slot_16
 XP0 vdd5v0 vss5v0 vddd vss3v3 s16_an_0 s16_an_0_outn s16_an_0_outp s16_an_0_vref s16_an_0_vbp s16_an_0_vcm s16_an_0_x s16_an_0_y
 + s16_an_0_xc s16_an_0_yc gf180mcu_IOPadSingle2Diff
 XP1 vdd5v0 vss5v0 vddd vss3v3 s16_an_1 s16_an_1_en_hvd s16_an_1_vfb s16_an_1_vabp s16_an_1_a s16_an_1_vcn2 s16_an_1_b s16_an_1_vabn gf180mcu_IOPadDiff2Single

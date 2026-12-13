@@ -1,10 +1,48 @@
-# testbench rc (g2-slot block_tb.py): the PDK's rc (sets 180MCU_MODELS for the MODEL block), the slot's rc (glue
-# cells, every slot block), then this folder
-if { ![info exists env(PDK_ROOT)] } { set ::env(PDK_ROOT) /foss/pdks }
-if { ![info exists env(PDK)] } { set ::env(PDK) gf180mcuD }
+# xschemrc of the s16_ctrl testbenches (s16_ctrl_tb, s16_mode_tb, s16_ls5_tb), same template as testbenches/xschem/xschemrc:
+# PDK defaults, the PDK's xschemrc once (sets 180MCU_MODELS for the MODEL block, GF180mcu menu), then the sheets' rc
+# ../../schematic/xschem/xschemrc (this folder, the s16_ctrl sheets, the slot_16 rc with the glue cells and every slot block).
+
+# Set default PDK_ROOT
+if { ![info exists env(PDK_ROOT)] } {
+  puts stderr "Warning: PDK_ROOT env. var. not found or empty, trying to find an open_pdks install"
+  if {[file isdir /usr/share/pdk]} {set ::env(PDK_ROOT) /usr/share/pdk
+  } elseif {[file isdir /usr/local/share/pdk]} {set ::env(PDK_ROOT) /usr/local/share/pdk
+  } elseif {[file isdir $env(HOME)/share/pdk]} {set ::env(PDK_ROOT) $env(HOME)/share/pdk
+  } elseif {[file isdir $env(HOME)/.ciel]} {set ::env(PDK_ROOT) $env(HOME)/.ciel
+  } elseif {[file isdir $env(HOME)/.volare]} {set ::env(PDK_ROOT) $env(HOME)/.volare
+  } elseif {[file isdir /foss/pdks]} {set ::env(PDK_ROOT) /foss/pdks
+  } else {
+    puts stderr {No open_pdks installation found, set PDK_ROOT env. var. and restart xschem}
+  }
+}
+
+# Set default PDK
+if { ![info exists env(PDK)] } {
+  set ::env(PDK) gf180mcuD
+}
+
+# Source the PDK xschemrc file (model paths, GF180mcu menu)
 if {![info exists PDK]} {
     source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+    # the gf180mcuD PDK xschemrc does not set PDK; without this, every chained project
+    # xschemrc re-sources it, which resets XSCHEM_LIBRARY_PATH (found 2026-10-08)
     set PDK $env(PDK)
 }
-source [file normalize [file join [file dirname [info script]] ../../../slot_16/schematic/xschem/xschemrc]]
-append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]]
+
+# Source the s16_ctrl sheets' xschemrc: this folder, the sheets, the slot_16 rc (glue cells, slot blocks)
+source [file normalize [file join [file dirname [info script]] ../../schematic/xschem/xschemrc]]
+
+# Pin the netlist directory to the simulations folder of the loaded schematic
+if {![llength [info commands pin_netlist_dir]]} {
+  proc pin_netlist_dir {dir} {
+    set dir [file normalize $dir]
+    if {[string match */schematic/xschem $dir]} {
+      set dir [file join $dir ../../testbenches/xschem]
+    } elseif {![string match */testbenches/xschem $dir] && ![string match */cace/templates $dir]} {
+      return
+    }
+    set ::netlist_dir [file normalize [file join $dir simulations]]
+  }
+}
+pin_netlist_dir [file dirname [info script]]
+set load_file_postprocess {pin_netlist_dir [xschem get current_dirname]}

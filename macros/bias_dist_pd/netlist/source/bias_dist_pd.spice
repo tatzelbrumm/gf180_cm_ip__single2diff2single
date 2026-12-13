@@ -1,44 +1,96 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* bias_dist_pd (gf180mcuD, 6 V devices, g2-slot 2026-12-01): current distribution with reference selection of
-* slot 16. Function of the IHP macros/bias_dist_pd (branch claude/c4-replica-bias), structure changed:
-*  - every output is a pair of cascoded PMOS legs, one on the Oguey-Aebischer core's gate lines (vpg_oa / vpc_oa,
-*    PO<j> / POC<j>), one on the bandgap core's (vpg_bg / vpc_bg, PB<j> / PBC<j>), drains joined. The selected core
-*    is enabled, the other one is powered down (its vpg pulled to vdd), so its legs carry nothing: selection =
-*    which core is enabled. Each output is one mirror away from the core's diode (IHP: three mirrors), and the
-*    legs have the same cascode arrangement as the core's own branches, so their Vds equal the diode's at any supply.
-*  - output switch PS<j>: PMOS in series (gate en<j>_b: 0 V = on, vdd = off).
-*  - supply: the slot's vdd_5v0 (= the pads' ring DVDD behind the slot's power gate).
-* Ports: vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 en0_b en1_b en2_b
-*   iout0 = replica bias (pad_ref_rb), iout1 = S2D pad iref, iout2 = D2S pad iref. (IHP had a fourth, spare output;
-*   dropped for the area under the papst_text art, g2-slot 2026-12-01.)
-*   iout<j>: 5 uA sourced into an NMOS diode.  en<j>_b: 5 V levels.
-* Leg sizes: OA leg = 20 units of the OA core's P0 (unit W 4u L 4u, cascode unit W 1u L 1u);
-*            BG leg = one branch of the BG core (bg_core_pd PB / PBC: W 24u L 4u nf 4, cascode W 12u L 1u nf 2).
-.subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b
-.param wpu=4u lpm=4u lpc=1u wbo=24u lbo=4u wbc=12u lbc=1u
-XPO0 co0 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
-XPOC0 d0 vpc_oa co0 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
-XPB0 cb0 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
-XPBC0 d0 vpcl cb0 vdd pfet_06v0 W={wbc} L={lbc} nf=2
-XPS0 iout0 en0_b d0 vdd pfet_06v0 W=4u L=1u nf=1
-XPO1 co1 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
-XPOC1 d1 vpc_oa co1 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
-XPB1 cb1 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
-XPBC1 d1 vpcl cb1 vdd pfet_06v0 W={wbc} L={lbc} nf=2
-XPS1 iout1 en1_b d1 vdd pfet_06v0 W=4u L=1u nf=1
-XPO2 co2 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
-XPOC2 d2 vpc_oa co2 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
-XPB2 cb2 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
-XPBC2 d2 vpcl cb2 vdd pfet_06v0 W={wbc} L={lbc} nf=2
-XPS2 iout2 en2_b d2 vdd pfet_06v0 W=4u L=1u nf=1
-XTSN vpc_bg selbg vpcl vss nfet_06v0 W=1u L=1u nf=1
-XTSP vpc_bg selbg_b vpcl vdd pfet_06v0 W=1u L=1u nf=1
-XSPU vpcl selbg vdd vdd pfet_06v0 W=1u L=1u nf=1
-XPBV cbv vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
-XPBCV ivcm vpc_bg cbv vdd pfet_06v0 W={wbc} L={lbc} nf=2
-* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
-XDPOR vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=4
-XDPBL vdd vpg_bg vdd vdd pfet_06v0 W={wpu} L={lbo} nf=4
-XDPBR vdd vpg_bg vdd vdd pfet_06v0 W={wpu} L={lbo} nf=4
+* bias_dist_pd (gf180mcuD, 6 V devices; redesign 13 Dec, owner: per-channel sources, S16_SWITCH_MATRIX_MODES.md section 4).
+* Every output gets one cascoded PMOS leg per source into its drain node: Oguey-Aebischer (vpg_oa / vpc_oa, 20 units of the
+* core's P0), bandgap (vpg_bg / vpc_bg, one bg_core_pd branch), harness receiver (vpg_h0 / vpc_h0 for the pads, vpg_h1 /
+* vpc_h1 for the replica) and external receiver (vpg_e / vpc_e); receiver legs = the bandgap leg size, 1:1 with s16_bias_rx.
+* Selection, one-hot per channel by cascode gate (the former selbg scheme, 1 of 4): select line <g>_<src> high passes the
+* source's vpc to vpcl_<g>_<src> (TN / TP); low, PU pulls vpcl to vdd and the leg is off. Each selected leg carries its own
+* copy of the source current: channels never share one leg.
+* Select lines are the decoder's (s16_sm_decoder, 5 V): irb_*, s2d_*, d2s_*, iref_* with complements.
+* Outputs (5 uA sourced into an NMOS diode): irb and ivcm (replica; both follow BRB, the irb_* lines), s2d_iref, d2s_iref,
+* iref (reference current onto the current line, bus 3; IREF: OA or BG). Output switches PS (gate 0 V = on): irb en_rb_b,
+* s2d_iref bch_s2d_b, d2s_iref bch_d2s_b. Supply: vdd_5v0.
+.subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg vpg_h0 vpc_h0 vpg_h1 vpc_h1 vpg_e vpc_e irb ivcm s2d_iref d2s_iref iref en_rb_b bch_s2d_b bch_d2s_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b
+XPM_irb_oa c_irb_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+XPC_irb_oa d_irb vpcl_irb_oa c_irb_oa vdd pfet_06v0 W=20u L=1u nf=5
+XPM_irb_bg c_irb_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_irb_bg d_irb vpcl_irb_bg c_irb_bg vdd pfet_06v0 W=12u L=1u nf=2
+XPM_irb_hb c_irb_hb vpg_h1 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_irb_hb d_irb vpcl_irb_hb c_irb_hb vdd pfet_06v0 W=12u L=1u nf=2
+XPM_irb_ext c_irb_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_irb_ext d_irb vpcl_irb_ext c_irb_ext vdd pfet_06v0 W=12u L=1u nf=2
+XPS_irb irb en_rb_b d_irb vdd pfet_06v0 W=4u L=1u nf=1
+XPM_ivcm_oa c_ivcm_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+XPC_ivcm_oa ivcm vpcl_irb_oa c_ivcm_oa vdd pfet_06v0 W=20u L=1u nf=5
+XPM_ivcm_bg c_ivcm_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_ivcm_bg ivcm vpcl_irb_bg c_ivcm_bg vdd pfet_06v0 W=12u L=1u nf=2
+XPM_ivcm_hb c_ivcm_hb vpg_h1 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_ivcm_hb ivcm vpcl_irb_hb c_ivcm_hb vdd pfet_06v0 W=12u L=1u nf=2
+XPM_ivcm_ext c_ivcm_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_ivcm_ext ivcm vpcl_irb_ext c_ivcm_ext vdd pfet_06v0 W=12u L=1u nf=2
+XPM_s2d_iref_oa c_s2d_iref_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+XPC_s2d_iref_oa d_s2d_iref vpcl_s2d_oa c_s2d_iref_oa vdd pfet_06v0 W=20u L=1u nf=5
+XPM_s2d_iref_bg c_s2d_iref_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_s2d_iref_bg d_s2d_iref vpcl_s2d_bg c_s2d_iref_bg vdd pfet_06v0 W=12u L=1u nf=2
+XPM_s2d_iref_hb c_s2d_iref_hb vpg_h0 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_s2d_iref_hb d_s2d_iref vpcl_s2d_hb c_s2d_iref_hb vdd pfet_06v0 W=12u L=1u nf=2
+XPM_s2d_iref_ext c_s2d_iref_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_s2d_iref_ext d_s2d_iref vpcl_s2d_ext c_s2d_iref_ext vdd pfet_06v0 W=12u L=1u nf=2
+XPS_s2d_iref s2d_iref bch_s2d_b d_s2d_iref vdd pfet_06v0 W=4u L=1u nf=1
+XPM_d2s_iref_oa c_d2s_iref_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+XPC_d2s_iref_oa d_d2s_iref vpcl_d2s_oa c_d2s_iref_oa vdd pfet_06v0 W=20u L=1u nf=5
+XPM_d2s_iref_bg c_d2s_iref_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_d2s_iref_bg d_d2s_iref vpcl_d2s_bg c_d2s_iref_bg vdd pfet_06v0 W=12u L=1u nf=2
+XPM_d2s_iref_hb c_d2s_iref_hb vpg_h0 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_d2s_iref_hb d_d2s_iref vpcl_d2s_hb c_d2s_iref_hb vdd pfet_06v0 W=12u L=1u nf=2
+XPM_d2s_iref_ext c_d2s_iref_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_d2s_iref_ext d_d2s_iref vpcl_d2s_ext c_d2s_iref_ext vdd pfet_06v0 W=12u L=1u nf=2
+XPS_d2s_iref d2s_iref bch_d2s_b d_d2s_iref vdd pfet_06v0 W=4u L=1u nf=1
+XPM_iref_oa c_iref_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+XPC_iref_oa iref vpcl_iref_oa c_iref_oa vdd pfet_06v0 W=20u L=1u nf=5
+XPM_iref_bg c_iref_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPC_iref_bg iref vpcl_iref_bg c_iref_bg vdd pfet_06v0 W=12u L=1u nf=2
+XTN_irb_oa vpc_oa irb_oa vpcl_irb_oa vss nfet_06v0 W=1u L=1u nf=1
+XTP_irb_oa vpc_oa irb_oa_b vpcl_irb_oa vdd pfet_06v0 W=1u L=1u nf=1
+XPU_irb_oa vpcl_irb_oa irb_oa vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_irb_bg vpc_bg irb_bg vpcl_irb_bg vss nfet_06v0 W=1u L=1u nf=1
+XTP_irb_bg vpc_bg irb_bg_b vpcl_irb_bg vdd pfet_06v0 W=1u L=1u nf=1
+XPU_irb_bg vpcl_irb_bg irb_bg vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_irb_hb vpc_h1 irb_hb vpcl_irb_hb vss nfet_06v0 W=1u L=1u nf=1
+XTP_irb_hb vpc_h1 irb_hb_b vpcl_irb_hb vdd pfet_06v0 W=1u L=1u nf=1
+XPU_irb_hb vpcl_irb_hb irb_hb vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_irb_ext vpc_e irb_ext vpcl_irb_ext vss nfet_06v0 W=1u L=1u nf=1
+XTP_irb_ext vpc_e irb_ext_b vpcl_irb_ext vdd pfet_06v0 W=1u L=1u nf=1
+XPU_irb_ext vpcl_irb_ext irb_ext vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_s2d_oa vpc_oa s2d_oa vpcl_s2d_oa vss nfet_06v0 W=1u L=1u nf=1
+XTP_s2d_oa vpc_oa s2d_oa_b vpcl_s2d_oa vdd pfet_06v0 W=1u L=1u nf=1
+XPU_s2d_oa vpcl_s2d_oa s2d_oa vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_s2d_bg vpc_bg s2d_bg vpcl_s2d_bg vss nfet_06v0 W=1u L=1u nf=1
+XTP_s2d_bg vpc_bg s2d_bg_b vpcl_s2d_bg vdd pfet_06v0 W=1u L=1u nf=1
+XPU_s2d_bg vpcl_s2d_bg s2d_bg vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_s2d_hb vpc_h0 s2d_hb vpcl_s2d_hb vss nfet_06v0 W=1u L=1u nf=1
+XTP_s2d_hb vpc_h0 s2d_hb_b vpcl_s2d_hb vdd pfet_06v0 W=1u L=1u nf=1
+XPU_s2d_hb vpcl_s2d_hb s2d_hb vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_s2d_ext vpc_e s2d_ext vpcl_s2d_ext vss nfet_06v0 W=1u L=1u nf=1
+XTP_s2d_ext vpc_e s2d_ext_b vpcl_s2d_ext vdd pfet_06v0 W=1u L=1u nf=1
+XPU_s2d_ext vpcl_s2d_ext s2d_ext vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_d2s_oa vpc_oa d2s_oa vpcl_d2s_oa vss nfet_06v0 W=1u L=1u nf=1
+XTP_d2s_oa vpc_oa d2s_oa_b vpcl_d2s_oa vdd pfet_06v0 W=1u L=1u nf=1
+XPU_d2s_oa vpcl_d2s_oa d2s_oa vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_d2s_bg vpc_bg d2s_bg vpcl_d2s_bg vss nfet_06v0 W=1u L=1u nf=1
+XTP_d2s_bg vpc_bg d2s_bg_b vpcl_d2s_bg vdd pfet_06v0 W=1u L=1u nf=1
+XPU_d2s_bg vpcl_d2s_bg d2s_bg vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_d2s_hb vpc_h0 d2s_hb vpcl_d2s_hb vss nfet_06v0 W=1u L=1u nf=1
+XTP_d2s_hb vpc_h0 d2s_hb_b vpcl_d2s_hb vdd pfet_06v0 W=1u L=1u nf=1
+XPU_d2s_hb vpcl_d2s_hb d2s_hb vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_d2s_ext vpc_e d2s_ext vpcl_d2s_ext vss nfet_06v0 W=1u L=1u nf=1
+XTP_d2s_ext vpc_e d2s_ext_b vpcl_d2s_ext vdd pfet_06v0 W=1u L=1u nf=1
+XPU_d2s_ext vpcl_d2s_ext d2s_ext vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_iref_oa vpc_oa iref_oa vpcl_iref_oa vss nfet_06v0 W=1u L=1u nf=1
+XTP_iref_oa vpc_oa iref_oa_b vpcl_iref_oa vdd pfet_06v0 W=1u L=1u nf=1
+XPU_iref_oa vpcl_iref_oa iref_oa vdd vdd pfet_06v0 W=1u L=1u nf=1
+XTN_iref_bg vpc_bg iref_bg vpcl_iref_bg vss nfet_06v0 W=1u L=1u nf=1
+XTP_iref_bg vpc_bg iref_bg_b vpcl_iref_bg vdd pfet_06v0 W=1u L=1u nf=1
+XPU_iref_bg vpcl_iref_bg iref_bg vdd vdd pfet_06v0 W=1u L=1u nf=1
 .ends bias_dist_pd
