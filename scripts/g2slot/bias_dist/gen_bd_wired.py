@@ -33,6 +33,8 @@ XV, XS = 200, 240            # vdd / vss trunks
 YR, YVPG, YPM, YPC, YGRP = -70, -50, 0, 80, 130
 YBUS = {'irb':180,'ivcm':200,'s2d_iref':220,'d2s_iref':240,'iref':260}
 YT, YTV, YVPC, YTSS = 480, 320, 540, 580      # triples, their vdd line, vpc line, vss line
+YDUM, YVDUM = 700, 760                         # dummy row (DCW) and its vdd line
+dum_x = []
 OUTS = [o[0] for o in OUT]
 # ---------------- receivers (left), one above the other
 RXO = {'h0':(300,-2000),'h1':(300,-1450),'e':(300,-900)}
@@ -57,6 +59,10 @@ def receiver(r, ox, oy):
     lw(460,-40,420,-40,vdd); lw(420,-40,420,-140,vdd)
     lw(460,-170,460,-200,vdd); lw(460,-140,420,-140,vdd); lw(420,-140,420,-200,vdd)
     lw(320,-170,320,-200,vdd); lw(320,-140,360,-140,vdd); lw(360,-140,360,-200,vdd)
+    # PMOS end dummies of the receiver: DM on vpg, DCE on vpc (D = S = B = vdd, one vertical up to the rail)
+    lw(560,-200,720,-200,vdd); lw(720,-20,720,-200,vdd)
+    lw(680,-160,680,-90,vpg); lw(680,-50,680,0,vpc)
+    mos(f'DM_{r}',*L(700,-160)); mos(f'DCE_{r}',*L(700,-50))
     # end dummies of the NMOS line (G = iin_r, D = S = B = vss): left of MN1, gates up to the iin line
     for nm,dx in ((f'MDB_{r}',100),(f'MDA_{r}',180)):
         lw(dx-20,110,dx-20,200,vss); lw(dx+20,140,dx+20,80,iin)
@@ -101,6 +107,11 @@ for s,outs,Xs in blocks:
     # gate lines (vpg) per segment
     segs={}
     for o in outs: segs.setdefault(src_net(s,o,'vpg'),[]).append(Xs[o]-40)
+    if s in ('oa','bg'):   # end dummies DOA / DBG left and right of the leg row, on the block's vpg line
+        nm={'oa':'DOA','bg':'DBG'}[s]; net=src_net(s,outs[0],'vpg')
+        for side,Xd in (('l',X0-160),('r',Xs[outs[-1]]+320)):
+            mos(f'{nm}_{side}',Xd,YPM); w(Xd+20,YPM+30,Xd+20,YR,'vdd')
+            w(Xd-20,YPM,Xd-40,YPM,net); w(Xd-40,YPM,Xd-40,YVPG,net); segs[net].append(Xd-40)
     for net,xs_ in segs.items():
         w(min(xs_),YVPG,max(xs_),YVPG,net); feeds[(net,'vpg')]=(min(xs_),YVPG)
     # selection triples, one per group, under the group's first leg
@@ -125,6 +136,11 @@ for s,outs,Xs in blocks:
             for o in go[1:]: w(Xs[o]-40,YPC,Xs[o]-40,YGRP,vpcl)
             w(Xg-40,YGRP,Xs[go[-1]]-40,YGRP,vpcl)
         w(xt+110,YT+30,xt+110,YVPC,vpc); taps.setdefault(vpc,[]).append(xt+110)
+        # cascode end dummy DCW_r on this select line (h0: s2d / hb, h1: irb / hb, e: irb / ext): dummy row below
+        for r_,(gg,ss_) in {'h0':('s2d','hb'),'h1':('irb','hb'),'e':('irb','ext')}.items():
+            if (g,s)==(gg,ss_):
+                Xd=Xg-20; w(Xg-40,YT-30,Xg-40,YDUM,vpcl); mos(f'DCW_{r_}',Xd,YDUM)
+                w(Xd+20,YDUM-30,Xd+20,YVDUM,'vdd'); dum_x.append(Xd+20)
     # vpc lines: lane down from the feed row, then along y = YVPC to the taps
     lanes={}
     for i,net in enumerate(taps): lanes[net]=X0+100+40*i
@@ -139,13 +155,13 @@ for (net,kind),(xd,yd) in feeds.items():
     w(x0,fy,xd,fy,net); w(xd,fy,xd,yd,net)
 # rails
 YTOP=RXO['h0'][1]-200; YVSS0=RXO['h0'][1]+200
-w(XV,YTOP,XV,YTV,'vdd'); w(XS,YVSS0,XS,YTSS,'vss')
+w(XV,YTOP,XV,YVDUM,'vdd'); w(XS,YVSS0,XS,YTSS,'vss')
 port('iopin',60,YTOP,'vdd',1); w(60,YTOP,XV,YTOP,'vdd')
 port('iopin',60,YTSS,'vss',1); w(60,YTSS,XS,YTSS,'vss')
 # output switches and outputs
 xp={'irb':XEND+100,'s2d_iref':XEND+250,'d2s_iref':XEND+400}; yp={'irb':330,'s2d_iref':430,'d2s_iref':530}
 XOUT=XEND+600
-w(XV,YR,XEND+460,YR,'vdd'); w(XV,YTV,XEND-160,YTV,'vdd'); w(XS,YTSS,XEND-160,YTSS,'vss')
+w(XV,YR,XEND+460,YR,'vdd'); w(XV,YTV,XEND-160,YTV,'vdd'); w(XS,YTSS,XEND-160,YTSS,'vss'); w(XV,YVDUM,max(dum_x),YVDUM,'vdd')
 x_first={o:min(Xs[o] for s,outs,Xs in blocks if o in Xs)+20 for o in OUTS}
 for o in OUTS:
     if o in xp:

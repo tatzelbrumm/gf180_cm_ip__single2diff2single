@@ -48,5 +48,14 @@ def devices():
              (f'MPR_{r}','pfet_06v0',f'vpg_{r}',f'vpg_{r}','vdd','vdd','24u','4u',4),
              (f'MPRC_{r}','pfet_06v0',f'vpc_{r}',f'vpc_{r}',f'vpg_{r}','vdd','12u','1u',2),
              (f'MSP_{r}','pfet_06v0',f'vpg_{r}',f'en_{r}','vdd','vdd','1u','1u',1)]
+    # PMOS end dummies (l2-slot fabf2cc5 / p3block _BD3_DUM, l1-pmos-arrays 3fec6251): D = S = B = vdd
+    DCWG = {'h0': 'vpcl_s2d_hb', 'h1': 'vpcl_irb_hb', 'e': 'vpcl_irb_ext'}
+    for r in RX:
+        D += [(f'DM_{r}','pfet_06v0','vdd',f'vpg_{r}','vdd','vdd','4u','4u',4),
+              (f'DCW_{r}','pfet_06v0','vdd',DCWG[r],'vdd','vdd','1u','1u',1),
+              (f'DCE_{r}','pfet_06v0','vdd',f'vpc_{r}','vdd','vdd','1u','1u',1)]
+    for side in ('l','r'):
+        D += [(f'DOA_{side}','pfet_06v0','vdd','vpg_oa','vdd','vdd','4u','4u',4),
+              (f'DBG_{side}','pfet_06v0','vdd','vpg_bg','vdd','vdd','4u','4u',4)]
     return D
 RX = ['h0','h1','e']
