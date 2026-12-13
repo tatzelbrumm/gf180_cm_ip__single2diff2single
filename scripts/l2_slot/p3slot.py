@@ -97,6 +97,10 @@ PLACE = [
 ]
 # g2-slot 169c15ca (bias_dist_pd redesigned, 199.5 x 98): above the switch matrix (top y 231.14), ports facing it
 PLACE_SM = {"XD": (392.0, 245.0)}
+# owner 13 Dec 06:15 ("why is it so HORRIBLY far away from the bias distribution block?"): the bias cluster above the
+# switch matrix: oa_core_pd and bg_core_pd at its west end, bias_dist_pd (receivers absorbed) east of them, its mirror
+# arrays' gate pins facing the cores (sketch docs/migration/l2-slot/render/bias_cluster_plan.png)
+PLACE_SM.update({"XOA": (392.0, 248.5), "XBG": (392.0, 300.3), "XD": (506.8, 248.5)})
 CAP_CELL = {"XCBR": "bypass_cap_1296", "XCBM": "bypass_cap_576"}   # the sheet's bypass_cap area=1296 / 576
 HALO = 5.0      # routing room counted around every block for the free area
 # the input pad's core-edge pins (Metal2, 0.38 um, reaching the pad's core edge; l2-input-pad 09789c70), slot y =

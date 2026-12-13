@@ -153,6 +153,8 @@ def sm_nets(smap):
 def rx_insts(smap):
     """the receivers of the sheet's switch matrix: {inst: {rx port: slot net}} (matrix ports -> their slot nets, the
     matrix's inner nets -> "sm_<net>")"""
+    if rx_absorbed():                                  # inside bias_dist_pd: no receiver at slot level
+        return {}
     txt = open(SM_SHEET).read()
     sp, insts = _subckt(txt, SM_CELL)
     rports = _subckt(txt, RX_CELL)[0]                  # the receiver's pins in the sheet (169c15ca: en iin vpg vpc vdd vss)
@@ -245,6 +247,29 @@ for _n, _x in (("XRX0", 602.0), ("XRX1", 651.0), ("XRXE", 700.0)):   # in the ga
     TAPS.update({(_n, "vdd"): (round(_x - 6.3, 2), 238.7), (_n, "vss"): (round(_x - 3.5, 2), 238.7)})
 # bias_dist_pd above the matrix (switch-matrix mode): taps below its west end, vertical drops beside it to the top trunks
 TAPS_SM = {("XD", "vdd"): (387.1, 238.7), ("XD", "vss"): (389.9, 238.7)}
+# the bias cluster above the matrix (owner 06:15): every tap a vertical Metal4 drop to the top trunks, none in band A;
+# XD's in the gap between XBG (x <= 498.6) and XD (x >= 506.8), XOA's west of the cluster, XBG's above it
+TAPS_SM.update({("XD", "vdd"): (500.5, 241.5), ("XD", "vss"): (503.3, 241.5),
+                ("XOA", "vdd"): (386.4, 252.0), ("XOA", "vss"): (389.2, 252.0),
+                ("XBG", "vdd"): (470.4, 344.4), ("XBG", "vss"): (473.2, 344.4)})
+# bias_dist_pd with the receivers absorbed (its pins iin_* / en_* where the sheet had vpg_* / vpc_* of h0, h1, e): the
+# slot nets of those pins while the slot sheet still has the old instance (g2-slot's new slot sheet replaces this)
+XD_RX = {"iin_h0": "ibias0", "en_h0": "sm_en_rxh0", "iin_h1": "ibias1", "en_h1": "sm_en_rxh1",
+         "iin_e": "sm_rx_ext_in", "en_e": "sm_en_rxe"}
+XD_OLD = {"iin_h0": "vpg_h0", "en_h0": "vpc_h0", "iin_h1": "vpg_h1", "en_h1": "vpc_h1", "iin_e": "vpg_e", "en_e": "vpc_e"}
+
+
+def rx_absorbed():
+    """True when bias_dist_pd's sheet has the receivers inside (pins iin_h0 ...)"""
+    try:
+        return "iin_h0" in sheet_ports(ROOT, "bias_dist_pd")
+    except Exception:
+        return False
+
+
+def xd_fix(bmap):
+    """bias_dist_pd's pin -> slot net, with the absorbed receivers' pins mapped while the slot sheet is the old one"""
+    return {p: (XD_RX[p] if p in XD_RX and n in (XD_OLD[p],) else n) for p, n in bmap.items()}
 TAP_NET.update({("XIS", "VDD"): "vdd_3v3", ("XIS", "VSS"): "vss_5v0", ("XID", "VDD"): "vdd_3v3",
                 ("XID", "VSS"): "vss_5v0"})
 TAP_ROUTE = {k: ("h" if k[0] in ("XC", "XPD", "XBG", "XOA", "XD") and k[1] != "vdd3" else "v") for k in TAPS}
@@ -252,6 +277,8 @@ TAP_ROUTE.update({("XIS", "VSS"): "h", ("XID", "VSS"): "h"})
 if SM:
     TAPS.update(TAPS_SM)
     TAP_ROUTE.update({k: "v" for k in TAPS_SM})
+    for _k in [k for k in TAPS if k[0] in ("XOA", "XBG", "XD") and k not in TAPS_SM]:
+        del TAPS[_k]
     SL.PLACE = [(n, c, *(SL.PLACE_SM.get(n, (x, y))), o) for n, c, x, y, o in SL.PLACE]
 SM_ONLY = ("XSM", "XIS", "XID", "XRX0", "XRX1", "XRXE")
 
@@ -260,6 +287,8 @@ def taps(pad1=None):
     """the supply taps in use (task R: the strips are fed by via stacks, not taps); in switch-matrix mode without those
     of s16_ctrl, l2s_do and l2s_rbus"""
     gone = ("XC", "XDO", "XRB") if SM else SM_ONLY
+    if SM and rx_absorbed():
+        gone = gone + ("XRX0", "XRX1", "XRXE")
     return {k: v for k, v in TAPS.items() if k[0] not in gone}
 
 
@@ -504,6 +533,8 @@ def placements(sheets, boxes, pad1=None):
             nets = {p: j(n) for p, n in zip(gp, inst[name]["nodes"])}
         elif cell in PB.BLOCKS or cell in SLOT_PARTS:
             nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[name]["nodes"])}
+            if cell == "bias_dist_pd" and SM:
+                nets = xd_fix(nets)
             if cell == "s16_ctrl":
                 nets = {p: n for p, n in nets.items() if p not in ("bg5", "bg5_b")}   # joined inside the block
         elif cell == "l2s_pd":
@@ -1105,6 +1136,8 @@ def refs(sheets, d):
             continue
         if cell in BLOCK_CELLS or cell in part_refs or (SM and cell == RX_CELL):
             bmap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))
+            if cell == "bias_dist_pd" and SM:
+                bmap = xd_fix(bmap)
             if cell == "s16_ctrl":
                 bmap = {p: (RN.get(n) if p in ("bg5", "bg5_b") else n) for p, n in bmap.items()}
             refp = subckt_line(part_refs[cell], cell) if cell in part_refs else \
