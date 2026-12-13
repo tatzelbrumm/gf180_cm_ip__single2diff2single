@@ -6,13 +6,38 @@ cases) was designed but never run: its transient stalled in a 5-case smoke test,
 
 | View | DUT netlist | Cases | Pass | Fail | Runtime (4 jobs) | Tables |
 | --- | --- | ---: | ---: | ---: | --- | --- |
-| schematic | `slot_16.sch` netlisted by CACE (xschem) | 39 | 39 | 0 | 51 s | `schematic/cases.md`, `cases.csv`, `cace_summary.md` |
+| schematic (13 Dec: power-up transient) | `slot_16.sch` netlisted by CACE (xschem) | 39 | 39 | 0 | 71 s | `schematic/cases.md`, `cases.csv`, `cace_summary.md` |
 | rcx | `../netlist/rcx/slot_16.spice` = claude/l2-slot 1cb9d2af `macros/slot_16/netlist/rcx/slot_16.spice` (md5 `5761e5a0…`), extracted by l2-slot from the delivered `slot_16.gds` md5 `05e0f3abe5aaf78d2e55e12c875e044e` (= `handoff/gf180_cm_slot16/final/gds/slot_16.gds` here) | 39 | 39 | 0 | 2 min 29 s | `rcx/cases.md`, `cases.csv`, `cace_summary.md` |
 
 Case-by-case difference: `compare_schematic_rcx.md` (largest: vcm 3.4 mV, vref 2.5 mV, I(vdd_5v0) 3.8 uA,
 I(vdd_3v3) 10 nA).
 
-## Ranges (schematic / rcx), modes 0 OA and 1 bandgap unless stated
+## 13 Dec rerun of the schematic view: power-up transient (owner 13 Dec)
+
+The deck's DC operating point was ill-conditioned at some corners: at default tolerances one case gave Ivdd3
+-922.7 nA (a loose solution); with reltol 1e-5 / abstol 1e-14 / vntol 1e-8, 6 of 39 cases did not converge, and
+relaxed sets gave a negative or a doubled supply current at one corner. The template now runs a power-up transient:
+vdd_3v3 and vdd_5v0 ramp 0 -> V in 5 us, enable 5 -> 10 us, 120 us, values averaged over 96 .. 120 us. The MOS
+capacitors are linear there (2.0 / 2.1 fF/um2, `../templates/caps_lin.spice`, as `scripts/g2slot/slot_modes.py`): the
+PDK's expression form stalls transients, and l2-output-pad's charge form left some corners crawling for > 10 min. The
+averaged end values do not depend on C(V). Rerun: `cace slot_16.yaml -s schematic -j 4 --no-plot` (in
+`macros/slot_16/verification/cace/`), table `python3 scripts/g2slot/cace_slot16_table.py <RUN> schematic
+macros/slot_16/verification/cace/results/schematic`.
+
+**39 / 39 pass; Ivdd3 >= 0 in every case** (the questioned corner, OA ss / ff -40 C 3.3 / 3.0 V: +1319.3 nA).
+
+| Output | 4 Dec (op, the circuit then) | 13 Dec (transient, the current circuit) | largest change (case) |
+| --- | --- | --- | --- |
+| Vcm | 0 .. 1.250 V | 0 .. 1.250 V | 0.09 mV |
+| Vref | 0 .. 0.958 V | 0 .. 0.994 V | 36.6 mV (B ss / ff 125 C 5.5 V, bandgap) |
+| Ivdd5 | 0.007 .. 273.4 uA | 0.024 .. 243.5 uA | 29.9 uA (same case) |
+| Ivdd3 | 0.39 .. 2647 nA | 0.39 .. 2647 nA | 4.0 nA |
+| Iring | 0.0008 .. 1462 uA | 0.006 .. 1483 uA | 29.5 uA (same case) |
+
+The changes include the design changes since 4 Dec (replica re-sync, BNC 1u/15u, the input pad split with six units in
+the pad cell), not only the analysis. The rcx view below is the 4 Dec run (it waits for l2-slot's re-extraction).
+
+## Ranges on 4 Dec (schematic / rcx), modes 0 OA and 1 bandgap unless stated
 
 | Quantity | schematic min .. max (worst case) | rcx min .. max | SPEC limit |
 | --- | --- | --- | --- |
@@ -34,13 +59,8 @@ are inside the SPEC bands.
 
 ## What this deck does not show
 
-- **Start-up.** DC operating point, not a power-up transient: the transient stalls at about 20 us ("timestep too
-  small", the expression capacitor `cap_nmos_06v0_b`). At typical / 27 C / 5.0 V the operating point equals the
-  `scripts/g2slot/slot_modes.py` transient within 0.1 mV and 0.07 uA. No case landed in a zero-current state (every
-  enabled case has vcm > 1.08 V and en_hvd high).
-- **The en_ctrl transients** (enable delays, supply-drop behaviour): same reason, no transient in this deck. For a
-  later start-up / transient run, l2-output-pad's charge-form model removes the stall: claude/l2-output-pad f9467aae,
-  `macros/gf180mcu_IOPadDiff2Single/verification/cace/models/cap_nmos_06v0_bq.spice` (coordinator, 4 Dec; not used here).
+- **Start-up timing and the en_ctrl transients** (enable delays, supply-drop behaviour). Since 13 Dec the deck powers up
+  in a transient, but it reports only the settled values, with linear MOS capacitors (timing with them is approximate).
 - **The reference currents themselves.** They are internal to `slot_16` (no port, no ammeter).
 - **Cases outside the subset.**
 

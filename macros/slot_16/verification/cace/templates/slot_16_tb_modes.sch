@@ -100,19 +100,19 @@ N -2760 870 -2760 -840 {lab=ring}
 N -2760 -840 1160 -840 {lab=ring}
 C {devices/lab_wire.sym} -2700 -840 0 0 {name=lw_ring_l sig_type=std_logic lab=ring}
 C {devices/lab_wire.sym} 1100 -840 0 1 {name=lw_ring_r sig_type=std_logic lab=ring}
-C {devices/vsource.sym} -2620 900 0 0 {name=V5 value="\{vdd5\}" savecurrent=false}
+C {devices/vsource.sym} -2620 900 0 0 {name=V5 value="PWL(0 0 5u \{vdd5\})" savecurrent=false}
 N -2620 870 -2620 -800 {lab=vdd_5v0}
 N -2620 -800 20 -800 {lab=vdd_5v0}
 C {devices/lab_wire.sym} -2560 -800 0 0 {name=lw_vdd_5v0_l sig_type=std_logic lab=vdd_5v0}
 C {devices/lab_wire.sym} -40 -800 0 1 {name=lw_vdd_5v0_r sig_type=std_logic lab=vdd_5v0}
-C {devices/vsource.sym} -2480 900 0 0 {name=V3 value="\{vdd3\}" savecurrent=false}
+C {devices/vsource.sym} -2480 900 0 0 {name=V3 value="PWL(0 0 5u \{vdd3\})" savecurrent=false}
 N -2480 870 -2480 -760 {lab=vdd_3v3}
 N -2480 -760 -20 -760 {lab=vdd_3v3}
 C {devices/lab_wire.sym} -2420 -760 0 0 {name=lw_vdd_3v3_l sig_type=std_logic lab=vdd_3v3}
 C {devices/lab_wire.sym} -80 -760 0 1 {name=lw_vdd_3v3_r sig_type=std_logic lab=vdd_3v3}
 N -20 -560 -20 -760 {lab=vdd_3v3}
 N 20 -560 20 -800 {lab=vdd_5v0}
-C {devices/vsource.sym} -2320 900 0 0 {name=Ven value="\{vdd3*ben\}" savecurrent=false}
+C {devices/vsource.sym} -2320 900 0 0 {name=Ven value="PWL(0 0 5u 0 10u \{vdd3*ben\})" savecurrent=false}
 N -2320 870 -2320 -520 {lab=enable}
 N -2320 -520 -160 -520 {lab=enable}
 C {devices/lab_wire.sym} -2260 -520 0 0 {name=lw_enable sig_type=std_logic lab=enable}
@@ -185,13 +185,15 @@ T {slot_16: references and supply currents per mode (CACE template, task V row 6
 T {Written by scripts/g2slot/cace_slot16.py: edit the generator, not this sheet.
 DUT x1 = slot_16 (schematic view: netlist of slot_16.sch; rcx view: the extracted delivered slot_16).
 XP0 / XP1: the input / output pad parts (templates/pad_parts.spice), loads of the slot's core-edge pins.
-DC operating point (op) with every supply and the enable at its final value. A transient (power-up, then
-enable) stalls at about 20 us (timestep too small, the expression capacitor cap_nmos_06v0_b); the op matches
-the slot_modes.py transient at typical 27 C 5.0 V within 0.1 mV / 0.07 uA. Start-up is not part of this deck.
+Power-up transient (owner 13 Dec): vdd_3v3 and vdd_5v0 ramp 0 -> V in 5 us, enable 5 -> 10 us, 120 us; values = averages
+over 96 .. 120 us. The DC op was ill-conditioned at some corners (several DC states). MOS caps linear 2.0 / 2.1 fF/um2
+(templates/caps_lin.spice, as slot_modes.py): the PDK form stalls transients; the end values do not depend on C(V).
 Mode (condition mode): 0 default (OA) 1 bandgap 2 swap 3 mon 4 feed (bus0/1 = vcm +- 0.2 V via 1 kOhm)
 5 ext (bus2/3 = 1.25 / 0.55 V via 10 kOhm) 6 disabled. Input pad: vref + 0.1 V through 50 Ohm; output pad: 1 kOhm.} -2900 -1200 0 0 0.4 0.4 {}
 C {devices/code_shown.sym} -2900 1060 0 0 {name=MODEL only_toplevel=true
 value="
+* ---- MOS capacitors linear, BEFORE the PDK libraries (ngspice keeps the first .subckt of a name)
+.include CACE\{templates\}/caps_lin.spice
 * ---- gf180mcuD models: MOS corner and resistor corner varied independently (conditions corner_mos,
 *      corner_r); MOS-cap, BJT, diode corners typical
 .include CACE\{PDK_ROOT\}/CACE\{PDK\}/libs.tech/ngspice/design.ngspice
@@ -223,19 +225,28 @@ C {devices/code_shown.sym} -200 1060 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-* DC operating point; no KLU; rshunt as slot_modes.py
+* power-up transient; no KLU; rshunt as slot_modes.py
 .option savecurrents=0 rshunt=1e12
 .control
-op
+tran 0.5u 120u 0 0.2u
+* a_*: a meas named like a node would shadow it
+meas tran a_vcm avg v(vcm) from=96u to=120u
+meas tran a_vref avg v(vref) from=96u to=120u
+meas tran a_enh avg v(en_hvd) from=96u to=120u
+meas tran a_i5 avg i(V5) from=96u to=120u
+meas tran a_i3 avg i(V3) from=96u to=120u
+meas tran a_ir avg i(Vring) from=96u to=120u
+meas tran a_id avg i(Vddd) from=96u to=120u
+meas tran a_po avg v(padout) from=96u to=120u
 * SI units (A, V): CACE scales to the deck's display units (uA, nA)
-let Vcm = v(vcm)
-let Vref = v(vref)
-let Ven_hvd = v(en_hvd)
-let Ivdd5 = -i(V5)
-let Ivdd3 = -i(V3)
-let Iring = -i(Vring)
-let Ivddd = -i(Vddd)
-let Vpadout = v(padout)
+let Vcm = a_vcm
+let Vref = a_vref
+let Ven_hvd = a_enh
+let Ivdd5 = -a_i5
+let Ivdd3 = -a_i3
+let Iring = -a_ir
+let Ivddd = -a_id
+let Vpadout = a_po
 echo $&Vcm $&Vref $&Ven_hvd $&Ivdd5 $&Ivdd3 $&Iring $&Ivddd $&Vpadout > CACE\{filename\}_CACE\{N\}.data
 .endc
 "}
