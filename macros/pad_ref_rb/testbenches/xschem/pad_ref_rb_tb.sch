@@ -5,98 +5,179 @@ V {}
 S {}
 F {}
 E {}
-T {pad_ref_rb_tb: Replica bias (tree + vcm + vref + bypass): the deck's vcm / vref / Ib rows, power-down.} -80 -1900 0 0 0.5 0.5 {}
-T {DUT x1 = pad_ref_rb. iref = 5 uA ideal (distribution leg); vcm / vref loaded by 1 pF.} -80 -1840 0 0 0.33 0.33 {}
-T {Stand-in (STANDIN): [N-ivcm] the bandgap leg as a current following 1 / R. Ib = I(vdd) of the block alone; the deck's model also contains the bandgap core and the vcm leg; the owner's 35 / 46 uA limit applies there (LIMIT_CHANGES 95f8bf7a).} -80 -1804 0 0 0.33 0.33 {}
-T {Cases: on, off (en = 0, iref = ivcm = 0).} -80 -1768 0 0 0.33 0.33 {}
-C {pad_ref_rb.sym} 1220 -900 0 0 {name=x1}
-N -80 -220 1680 -220 {lab=GND}
-C {devices/gnd.sym} -80 -220 0 0 {name=l1
-lab=GND}
-C {devices/vsource.sym} 0 -300 0 0 {name=Vvdd5
-value="dc \{vdd\} pwl(0 \{vdd0\} \{tr\} \{vdd\})"}
-N 0 -330 0 -1500 {lab=vdd5}
-N 0 -270 0 -220 {lab=GND}
-N 0 -1500 1220 -1500 {lab=vdd5}
-C {devices/lab_pin.sym} 0 -1500 0 0 {name=l2
-sig_type=std_logic lab=vdd5}
-N 1220 -970 1220 -1500 {lab=vdd5}
-N 1220 -830 1220 -220 {lab=GND}
-C {devices/isource.sym} 240 -300 2 0 {name=Iref
-value="dc \{iref\}"}
-N 240 -270 240 -220 {lab=GND}
-N 240 -330 240 -930 {lab=iref}
-N 240 -930 1120 -930 {lab=iref}
-C {devices/lab_pin.sym} 240 -930 0 0 {name=l3
-sig_type=std_logic lab=iref}
-C {devices/vsource.sym} 400 -300 0 0 {name=Ven
-value="dc \{en_v\}"}
-N 400 -270 400 -220 {lab=GND}
-N 400 -330 400 -910 {lab=en}
-N 400 -910 1120 -910 {lab=en}
-C {devices/lab_pin.sym} 400 -910 0 0 {name=l4
-sig_type=std_logic lab=en}
-C {devices/vsource.sym} 560 -300 0 0 {name=Venb
-value="dc \{enb_v\}"}
-N 560 -270 560 -220 {lab=GND}
-N 560 -330 560 -890 {lab=en_b}
-N 560 -890 1120 -890 {lab=en_b}
-C {devices/lab_pin.sym} 560 -890 0 0 {name=l5
-sig_type=std_logic lab=en_b}
-N 1060 -870 1120 -870 {lab=ivcm}
-C {devices/lab_pin.sym} 1060 -870 0 0 {name=l6
-sig_type=std_logic lab=ivcm}
-N 1320 -890 1520 -890 {lab=vref}
-C {devices/lab_pin.sym} 1520 -890 0 1 {name=l7
-sig_type=std_logic lab=vref}
-C {devices/capa.sym} 1520 -300 0 0 {name=Cvref
-value=1p
-m=1}
-N 1520 -330 1520 -890 {lab=vref}
-N 1520 -270 1520 -220 {lab=GND}
-N 1320 -910 1680 -910 {lab=vcm}
-C {devices/lab_pin.sym} 1680 -910 0 1 {name=l8
-sig_type=std_logic lab=vcm}
-C {devices/capa.sym} 1680 -300 0 0 {name=Cvcm
-value=1p
-m=1}
-N 1680 -330 1680 -910 {lab=vcm}
-N 1680 -270 1680 -220 {lab=GND}
-C {devices/code_shown.sym} -80 -60 0 0 {name=MODEL
-only_toplevel=true
+C {oa_core_pd.sym} 600 -700 0 0 {name=XC}
+C {bg_core_pd.sym} 640 -420 0 0 {name=XB}
+C {bias_dist_pd.sym} 1000 -550 0 0 {name=XD}
+C {pad_ref_rb.sym} 1560 -560 0 0 {name=XR}
+C {symbols/nfet_06v0.sym} 1160 -420 0 0 {name=L1
+L=4u
+W=10u
+nf=1
+m=1
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 1280 -420 0 0 {name=L2
+L=4u
+W=10u
+nf=1
+m=1
+model=nfet_06v0
+spiceprefix=X}
+C {bypass_cap.sym} 1800 -400 0 0 {name=XCBM area=576}
+C {bypass_cap.sym} 1980 -400 0 0 {name=XCBR area=1296}
+N 700 -720 820 -720 {lab=vpg_oa}
+N 820 -720 820 -640 {lab=vpg_oa}
+N 820 -640 900 -640 {lab=vpg_oa}
+N 700 -700 800 -700 {lab=vpc_oa}
+N 800 -700 800 -620 {lab=vpc_oa}
+N 800 -620 900 -620 {lab=vpc_oa}
+N 700 -460 760 -460 {lab=vpg_bg}
+N 760 -460 760 -600 {lab=vpg_bg}
+N 760 -600 900 -600 {lab=vpg_bg}
+N 700 -440 780 -440 {lab=vpc_bg}
+N 780 -440 780 -580 {lab=vpc_bg}
+N 780 -580 900 -580 {lab=vpc_bg}
+N 1100 -640 1200 -640 {lab=ir}
+C {devices/vsource.sym} 1230 -640 3 0 {name=Vam value=0 savecurrent=false}
+N 1260 -640 1400 -640 {lab=irr}
+N 1400 -640 1400 -590 {lab=irr}
+N 1400 -590 1460 -590 {lab=irr}
+N 1100 -620 1180 -620 {lab=iout1}
+N 1180 -620 1180 -450 {lab=iout1}
+N 1140 -420 1140 -450 {lab=iout1}
+N 1140 -450 1180 -450 {lab=iout1}
+N 1180 -420 1180 -390 {lab=0}
+C {devices/gnd.sym} 1180 -390 0 0 {name=g_1180_390 lab=0}
+N 1100 -600 1300 -600 {lab=iout2}
+N 1300 -600 1300 -450 {lab=iout2}
+N 1260 -420 1260 -450 {lab=iout2}
+N 1260 -450 1300 -450 {lab=iout2}
+N 1300 -420 1300 -390 {lab=0}
+C {devices/gnd.sym} 1300 -390 0 0 {name=g_1300_390 lab=0}
+N 1100 -580 1360 -580 {lab=ivcm}
+N 1360 -580 1360 -530 {lab=ivcm}
+N 1360 -530 1460 -530 {lab=ivcm}
+N 600 -760 600 -780 {lab=vdd}
+C {devices/lab_pin.sym} 600 -780 0 1 {name=l_vdd_600_780 sig_type=std_logic lab=vdd}
+N 660 -480 660 -520 {lab=vdd}
+C {devices/lab_pin.sym} 660 -520 0 1 {name=l_vdd_660_520 sig_type=std_logic lab=vdd}
+N 1000 -680 1000 -700 {lab=vdd}
+C {devices/lab_pin.sym} 1000 -700 0 1 {name=l_vdd_1000_700 sig_type=std_logic lab=vdd}
+N 1560 -630 1560 -650 {lab=vb}
+C {devices/lab_pin.sym} 1560 -650 0 1 {name=l_vb_1560_650 sig_type=std_logic lab=vb}
+C {devices/gnd.sym} 600 -640 0 0 {name=g_600_640 lab=0}
+C {devices/gnd.sym} 1000 -420 0 0 {name=g_1000_420 lab=0}
+C {devices/gnd.sym} 1560 -490 0 0 {name=g_1560_490 lab=0}
+N 640 -360 640 -330 {lab=0}
+C {devices/gnd.sym} 640 -330 0 0 {name=g_640_330 lab=0}
+N 500 -720 480 -720 {lab=oaen}
+C {devices/lab_pin.sym} 480 -720 0 0 {name=l_oaen_480_720 sig_type=std_logic lab=oaen}
+N 500 -700 480 -700 {lab=oaenb}
+C {devices/lab_pin.sym} 480 -700 0 0 {name=l_oaenb_480_700 sig_type=std_logic lab=oaenb}
+N 580 -440 560 -440 {lab=en}
+C {devices/lab_pin.sym} 560 -440 0 0 {name=l_en_560_440 sig_type=std_logic lab=en}
+N 1460 -570 1440 -570 {lab=en}
+C {devices/lab_pin.sym} 1440 -570 0 0 {name=l_en_1440_570 sig_type=std_logic lab=en}
+N 580 -400 560 -400 {lab=en_b}
+C {devices/lab_pin.sym} 560 -400 0 0 {name=l_en_b_560_400 sig_type=std_logic lab=en_b}
+N 1460 -550 1440 -550 {lab=en_b}
+C {devices/lab_pin.sym} 1440 -550 0 0 {name=l_en_b_1440_550 sig_type=std_logic lab=en_b}
+N 900 -560 880 -560 {lab=z}
+C {devices/lab_pin.sym} 880 -560 0 0 {name=l_z_880_560 sig_type=std_logic lab=z}
+N 900 -540 880 -540 {lab=z}
+C {devices/lab_pin.sym} 880 -540 0 0 {name=l_z_880_540 sig_type=std_logic lab=z}
+N 900 -520 880 -520 {lab=z}
+C {devices/lab_pin.sym} 880 -520 0 0 {name=l_z_880_520 sig_type=std_logic lab=z}
+N 900 -500 880 -500 {lab=sel}
+C {devices/lab_pin.sym} 880 -500 0 0 {name=l_sel_880_500 sig_type=std_logic lab=sel}
+N 900 -480 880 -480 {lab=selb}
+C {devices/lab_pin.sym} 880 -480 0 0 {name=l_selb_880_480 sig_type=std_logic lab=selb}
+N 1660 -570 1700 -570 {lab=vcm}
+C {devices/lab_pin.sym} 1700 -570 0 1 {name=l_vcm_1700_570 sig_type=std_logic lab=vcm}
+N 1660 -550 1700 -550 {lab=vref}
+C {devices/lab_pin.sym} 1700 -550 0 1 {name=l_vref_1700_550 sig_type=std_logic lab=vref}
+N 1800 -460 1800 -480 {lab=vcm}
+C {devices/lab_pin.sym} 1800 -480 0 1 {name=l_vcm_1800_480 sig_type=std_logic lab=vcm}
+C {devices/gnd.sym} 1800 -340 0 0 {name=g_1800_340 lab=0}
+N 1980 -460 1980 -480 {lab=vref}
+C {devices/lab_pin.sym} 1980 -480 0 1 {name=l_vref_1980_480 sig_type=std_logic lab=vref}
+C {devices/gnd.sym} 1980 -340 0 0 {name=g_1980_340 lab=0}
+C {devices/vsource.sym} 300 0 0 0 {name=Vdd value="PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
+N 300 -30 300 -70 {lab=vdd}
+C {devices/lab_pin.sym} 300 -70 0 1 {name=l_vdd_300_70 sig_type=std_logic lab=vdd}
+C {devices/vsource.sym} 460 0 0 0 {name=Vb value="PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
+N 460 -30 460 -70 {lab=vb}
+C {devices/lab_pin.sym} 460 -70 0 1 {name=l_vb_460_70 sig_type=std_logic lab=vb}
+C {devices/vsource.sym} 620 0 0 0 {name=Ven value="PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
+N 620 -30 620 -70 {lab=en}
+C {devices/lab_pin.sym} 620 -70 0 1 {name=l_en_620_70 sig_type=std_logic lab=en}
+C {devices/vsource.sym} 780 0 0 0 {name=Venb value="0" savecurrent=false}
+N 780 -30 780 -70 {lab=en_b}
+C {devices/lab_pin.sym} 780 -70 0 1 {name=l_en_b_780_70 sig_type=std_logic lab=en_b}
+C {devices/vsource.sym} 940 0 0 0 {name=Voaen value="PWL(0 0 \{tr\} \{vdd*(1-ref)\})" savecurrent=false}
+N 940 -30 940 -70 {lab=oaen}
+C {devices/lab_pin.sym} 940 -70 0 1 {name=l_oaen_940_70 sig_type=std_logic lab=oaen}
+C {devices/vsource.sym} 1100 0 0 0 {name=Voaenb value="PWL(0 0 \{tr\} \{vdd*ref\})" savecurrent=false}
+N 1100 -30 1100 -70 {lab=oaenb}
+C {devices/lab_pin.sym} 1100 -70 0 1 {name=l_oaenb_1100_70 sig_type=std_logic lab=oaenb}
+C {devices/vsource.sym} 1260 0 0 0 {name=Vsel value="PWL(0 0 \{tr\} \{vdd*ref\})" savecurrent=false}
+N 1260 -30 1260 -70 {lab=sel}
+C {devices/lab_pin.sym} 1260 -70 0 1 {name=l_sel_1260_70 sig_type=std_logic lab=sel}
+C {devices/vsource.sym} 1420 0 0 0 {name=Vselb value="PWL(0 0 \{tr\} \{vdd*(1-ref)\})" savecurrent=false}
+N 1420 -30 1420 -70 {lab=selb}
+C {devices/lab_pin.sym} 1420 -70 0 1 {name=l_selb_1420_70 sig_type=std_logic lab=selb}
+C {devices/vsource.sym} 1580 0 0 0 {name=Vz value="0" savecurrent=false}
+N 1580 -30 1580 -70 {lab=z}
+C {devices/lab_pin.sym} 1580 -70 0 1 {name=l_z_1580_70 sig_type=std_logic lab=z}
+N 240 30 1580 30 {lab=0}
+C {devices/gnd.sym} 240 30 0 0 {name=g_240_-30 lab=0}
+T {pad_ref_rb: replica bias with the slot's reference chain (the rb_v6 bench drawn)} 300 -1120 0 0 0.7 0.7 {}
+T {Written by scripts/g2slot/cace_rb.py: edit the generator, not this sheet. DUT XR = pad_ref_rb on its own supply vb
+(Ib = its current without the reference). XC / XB / XD: oa_core_pd, bg_core_pd, bias_dist_pd as in slot_16; iref = dist
+output 0 through the ammeter Vam; ivcm = the bandgap leg; outputs 1 / 2 into NMOS diodes (10 / 4 um). XCBM / XCBR: the slot's
+bypass_cap macros on vcm (576 um2) / vref (1296 um2). ref = 0: OA reference; ref = 1: bandgap (OA core powered down).
+Supplies and enable ramp 0 -> vdd in tr = 1 us; values = averages over 30 .. 40 us; start-up = 99 % of the final value.} 300 -1050 0 0 0.35 0.35 {}
+C {devices/code_shown.sym} 300 120 0 0 {name=MODEL only_toplevel=true
 format="tcleval( @value )"
 value="
-* corner, resistor corner, MOS-cap corner and temperature are replaced by the run script (block_tb.py run)
+* gf180mcuD, typical (the CACE deck varies the corners)
 .include $::180MCU_MODELS/design.ngspice
 .lib $::180MCU_MODELS/sm141064.ngspice typical
 .lib $::180MCU_MODELS/sm141064.ngspice res_typical
 .lib $::180MCU_MODELS/sm141064.ngspice moscap_typical
 .lib $::180MCU_MODELS/sm141064.ngspice bjt_typical
 .lib $::180MCU_MODELS/sm141064.ngspice diode_typical
-.include $::env(PDK_ROOT)/$::env(PDK)/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
-.temp 27
+.param vdd=5.0 ref=0 tr=1u
 "}
-C {devices/code_shown.sym} 1100 -60 0 0 {name=STANDIN
-only_toplevel=true
-value="* [N-ivcm] the bandgap leg: a current that follows 1 / R of the resistor stripe. An ideal vbgi across a copy of the
-*   pads' unit resistor R_unit (vbgi = the bandgap's typical I x R_unit at this supply: 0.7644 V at 3.0 V + 11.16 mV/V,
-*   bg_core_pd_tb / tracking.txt @ cd9e1fb1); its current, scaled by kv, flows into ivcm (CCCS FIV)
-VBGI rsa 0 \{vbgi\}
-XRS1 rsa rs1 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-XRS2 rs1 rs2 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-XRS3 rs2 rs3 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-XRS4 rs3 0 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-FIV ivcm 0 VBGI \{kv\}"}
-C {devices/code_shown.sym} 2400 -60 0 0 {name=NGSPICE
-only_toplevel=true
-value=".param vdd=3.3 vdd0=\{vdd\} tr=1u iref=5u vbgi=\{0.7644+0.01116*(vdd-3.0)\} kv=1 en_v=\{vdd\} enb_v=0
-.option klu
+C {devices/code_shown.sym} 1500 120 0 0 {name=NGSPICE simulator=ngspice only_toplevel=true
+value="
+.temp 27
+* rshunt 1 TOhm: without it the transient stalls (timestep too small) with the sheets' ad/as/pd/ps
+* junction expressions; the slot benches use the same (vref differs by 0.15 mV at typical 5.0 V)
+.option savecurrents=0 rshunt=1e12
 .control
-op
-let r_vcm = v(vcm)
-let r_vref = v(vref)
-let r_ib = -i(Vvdd5)
-echo RESULT vcm=$&r_vcm vref=$&r_vref ib=$&r_ib
-.endc"}
-C {devices/title.sym} 160 1100 0 0 {name=l0
-author="g2-slot (block testbench)"}
+tran 0.1u 40u 0 0.2u
+* a_*: a meas named like a node would shadow it
+meas tran a_vcm avg v(vcm) from=30u to=40u
+meas tran a_vref avg v(vref) from=30u to=40u
+meas tran a_ib avg i(Vb) from=30u to=40u
+meas tran a_iref avg i(Vam) from=30u to=40u
+let lcm = 0.99*a_vcm
+let lref = 0.99*a_vref
+meas tran a_tcm when v(vcm)=$&lcm cross=1
+meas tran a_tref when v(vref)=$&lref cross=1
+* SI units; CACE scales to the deck's units
+let Vcm = a_vcm
+let Vref = a_vref
+let Ib = -a_ib
+let Iref = a_iref
+let Tcm = a_tcm - 1e-6
+let Tref = a_tref - 1e-6
+echo MEAS Vcm $&Vcm
+echo MEAS Vref $&Vref
+echo MEAS Ib $&Ib
+echo MEAS Iref $&Iref
+echo MEAS Tcm $&Tcm
+echo MEAS Tref $&Tref
+.endc
+"}
