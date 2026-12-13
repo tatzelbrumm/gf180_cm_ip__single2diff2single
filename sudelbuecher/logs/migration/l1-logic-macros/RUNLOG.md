@@ -425,3 +425,22 @@ Times UTC, 2026-12-01.
   - **Docs:** the sheet doc and xschem README now say `gen_s16_switch_matrix.py` writes rev 2 and must not be run over
     g2-slot's sheet.
   - l2-slot (commit + pin list + the symbol difference) and the coordinator told.
+- **Correction (owner, ~07:00):** I had said the 17-xgate block was not yet in `tatzelbrumm/gf180_cm_slot16`, without
+  checking. That was false. Its `main` a3e981e (06:20 UTC) `final/gds/slot_16.gds` holds `s16_switch_matrix`, which is
+  XOR 0 against dba6c16b. The coordinator had also said that 15336b31 contains it. Rule from now on: never state where
+  something is without reading it first.
+- **Clean re-layout** (owner: "clean up the HORRIFIC switch matrix layout and its s16_sm_decoder"; sketch c48a9289,
+  GO ~07:00). Pushed in cba81ac7 (verified as the remote head).
+  - **Decoder:** 262.5 × 118 µm.
+    - Rows: level-shifter row B (20 slices, outputs down), logic in 4 rows placed toward what it drives, row T (17
+      slices, mirrored, outputs up).
+  - **Matrix:** 272.3 × 162.8 µm.
+    - Rows: analog channel (RB0..RB3 at the west end, R90), xgate band (each xgate under its decoder output), decoder.
+  - **Both blocks:** DRC 0, LVS match, negative fails, Magic 0, netgen match, latch-up clean, XOR 0.
+  - **Edges:** from l2-slot. The west order is my proposal (1), not yet confirmed by l2-slot. No port changes (g2-slot
+    told).
+  - **Fixes on the way:**
+    - first slice too close to the west lanes (X0 3.5);
+    - logic jammed against the east edge (7 µm east margin);
+    - bottom-west pins inside the bottom edge's Metal3 band (west pins start at 3.85);
+    - xgate band too tight around the pairs (+4 µm).
