@@ -4,15 +4,15 @@
 """Layout of s16_sm_decoder (macros/s16_ctrl/layout/s16_sm_decoder.gds) as one checked block, from the sheet
 macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch (its xschem netlist), with the glue cells of this branch.
 
-Placement (this script) and routing (l2-slot's builder and router, scripts/l2_slot/s16_core.py + router.py, glue mode,
-imported unchanged; Metal1 to Metal3 on a 0.70 um grid):
-- bottom: the level-shifter row, one slice per s16_ls5 of the sheet: hv_inv_1 (vdd5) at the bottom, level_shift_5v
-  R180 above it (its vdd5 n-well facing down, R. T. Edwards' orientation), std_inv_2 (vdd3) above that; the wells keep
-  their rule distances, so no join shapes are needed;
-- above a routing channel: the 3.3 V logic in rows of abutted standard cells (rails joined by abutment, one VDD / VSS
-  pin per row segment routed);
-- ports: dig_in, enable, dig_out, en_s2d, en_d2s, vdd3, vss on the top edge (3.3 V side); the 5 V outputs and vdd5 on
-  the bottom edge, each below its own slice.
+Placement (this script; the clean floorplan of 13 Dec, docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_CLEANUP_PLAN.md)
+and routing (l2-slot's builder and router, scripts/l2_slot/s16_core.py + router.py, glue mode, imported unchanged;
+Metal1 to Metal3 on a 0.70 um grid), bottom-up in signal-flow order:
+- level-shifter row B: 20 slices (hv_inv_1 / level_shift_5v R180 / std_inv_2), 5 V outputs DOWN on the bottom edge,
+  each straight above the xgate it drives in the switch matrix; the enable slices (en_oa, en_bg, en_rb, bch_*) at the
+  west end;
+- the 3.3 V logic: 136 standard cells in 4 abutted rows, each cell placed toward the slices and pins it connects to;
+- level-shifter row T: 17 slices, vertically mirrored, 5 V outputs UP on the top edge (the select lines and en_rx*);
+- pins: one grid node each with a Metal3 lane: harness pins east, en_s2d / en_d2s west, supplies on the bottom edge.
 Checks (p3block's chain, imported): KLayout DRC and LVS, negative LVS, Magic DRC + netgen, latch-up (lu_check.py).
 
     python3 macros/glue/scripts/layout_s16_sm_decoder.py [build|check|all]
@@ -87,10 +87,11 @@ ROW_GAP = float(os.environ.get("SMD_ROW_GAP", 7.0))          # routing room betw
 LANE = 2.6                      # Metal3 lane kept free in front of every edge pin
 # slice order (west to east); the names are the sheet's XLS_<name>. ROW_T order = the order of bias_dist_pd's bottom
 # ports as far as agreed (sheet order otherwise); ROW_B order groups the xgates that share analog nets
-ROW_T = ["en_rb", "irb_oa", "irb_bg", "irb_hb", "irb_ext", "s2d_oa", "s2d_bg", "s2d_hb", "s2d_ext", "d2s_oa", "d2s_bg",
-         "d2s_hb", "d2s_ext", "iref_oa", "iref_bg", "bch_s2d", "bch_d2s", "en_rxe", "en_rxh0", "en_rxh1"]
-ROW_B = ["en_oa", "en_bg", "ld", "lx", "sb", "bd", "vcm_rep", "vcm_hb", "vcm_ext", "vcm_off", "vref_rep", "vref_hb",
-         "vref_ext", "vref_off", "mon_vcm", "mon_vref", "ext_in"]
+# (l2-slot, 13 Dec ~07:08: the select lines and en_rx* on the top edge, west end; every other enable west)
+ROW_T = ["irb_oa", "irb_bg", "irb_hb", "irb_ext", "s2d_oa", "s2d_bg", "s2d_hb", "s2d_ext", "d2s_oa", "d2s_bg",
+         "d2s_hb", "d2s_ext", "iref_oa", "iref_bg", "en_rxe", "en_rxh0", "en_rxh1"]
+ROW_B = ["en_oa", "en_bg", "en_rb", "bch_s2d", "bch_d2s", "ld", "lx", "sb", "bd", "vcm_rep", "vcm_hb", "vcm_ext",
+         "vcm_off", "vref_rep", "vref_hb", "vref_ext", "vref_off", "mon_vcm", "mon_vref", "ext_in"]
 EAST = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(24)] + ["enable"]
 
 
@@ -107,12 +108,12 @@ def geometry():
 _PINS = {}
 
 
-def pin_pos(cell, orient, x, y):
+def pin_pos(cell, orient, x, y, gds=None):
     """label positions (um) of a glue cell placed like s16_core places it: (x, y) = lower left of the outline after
     the orientation"""
     import klayout.db as db
     if cell not in _PINS:
-        ly = db.Layout(); ly.read(gpath(cell))
+        ly = db.Layout(); ly.read(gds or gpath(cell))
         t = ly.top_cell()
         labs = []
         for (ll, ld) in p3prims.LABEL_LAYERS:
@@ -266,9 +267,10 @@ def ports_of(ports, slices, W, H):
     kw = int(round((ym - 0.35) / G))
     P["en_s2d"] = win("left", round(0.35 + G * kw, 2))
     P["en_d2s"] = win("left", round(0.35 + G * (kw + 2), 2))
-    P["vdd3"] = win("left", round(0.35 + G * (kw - 4), 2))
-    P["vss"] = win("left", gx(y_l0 - CH / 2))
-    P["vdd5"] = win("left", gx(y_b + SL_H / 2))
+    # supplies on the bottom edge, in the gaps of the first row B slices (the enable slices: no xgate below them in the
+    # switch matrix), so the matrix takes them straight down / round its west side
+    for k, net in enumerate(("vdd5", "vss", "vdd3")):
+        P[net] = win("bottom", gx(X0 + k * PLS + 7.7))
     missing = [p for p in ports if p not in P and not skip(p)]
     assert not missing, missing
     return P

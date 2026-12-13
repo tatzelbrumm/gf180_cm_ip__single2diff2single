@@ -9,7 +9,9 @@ SPDX-License-Identifier: Apache-2.0
   s16_sm_decoder".
 - **Scope:** this block and its sub-blocks only. Owner: "You just worry about s16_switch_matrix and its submacros.
   Global slot layout is for l2-slot."
-- **Status:** a sketch for review. Nothing is drawn yet.
+- **Status:** drawn and checked on 13 Dec: `macros/s16_ctrl/layout/README_s16_switch_matrix.md` (272.3 × 162.8 µm) and
+  `README_s16_sm_decoder.md` (262.5 × 118 µm). As drawn, the decoder holds 20 slices in row B and 17 in row T: en_rb and
+  bch_* moved to row B, because l2-slot wants them on the west edge.
 
 **Size:** about 263 × 149 µm, 32 % of today's 578.2 × 210.14 µm (dba6c16b).
 **Netlist:** unchanged: g2-slot's sheet, the same 17 xgates and the same 0xBAD decoder.
