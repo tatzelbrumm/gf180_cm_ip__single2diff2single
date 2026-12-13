@@ -1,27 +1,27 @@
 {
  "nets": {
   "vdd": {
-   "terminals": 6,
+   "terminals": 5,
    "ok": true
   },
   "vss": {
    "terminals": 5,
    "ok": true
   },
-  "p1": {
-   "terminals": 5,
+  "vpg": {
+   "terminals": 4,
    "ok": true
   },
   "iin": {
    "terminals": 3,
    "ok": true
   },
-  "en": {
-   "terminals": 2,
+  "vpc": {
+   "terminals": 3,
    "ok": true
   },
-  "iout": {
-   "terminals": 1,
+  "en": {
+   "terminals": 2,
    "ok": true
   },
   "n2": {
@@ -34,84 +34,84 @@
  "order": [
   "vdd",
   "vss",
-  "p1",
+  "vpg",
   "iin",
+  "vpc",
   "en",
-  "iout",
   "n2"
  ],
  "vss_per_strip": [],
  "ports": {
-  "vdd": 29.75,
+  "vdd": 35.35,
   "vss": 21.35,
+  "vpg": 39.55,
   "iin": 11.55,
-  "en": 28.35,
-  "iout": 29.05
+  "vpc": 28.35,
+  "en": 26.25
  },
  "metal_um2": {
   "en": {
    "M1": 0.62,
-   "M2": 7.7,
-   "M3": 1.52
+   "M2": 7.78,
+   "M3": 2.19
   },
   "iin": {
    "M1": 0.62,
    "M2": 7.4,
    "M3": 1.92
   },
-  "iout": {
-   "M1": 1.25,
-   "M2": 8.5,
-   "M3": 0.65
-  },
   "n2": {
    "M2": 2.17,
    "M3": 0.94
   },
-  "p1": {
-   "M2": 18.31,
-   "M3": 3.9
-  },
   "vdd": {
-   "M2": 13.8,
-   "M3": 3.72
+   "M2": 11.62,
+   "M3": 2.56
+  },
+  "vpc": {
+   "M2": 5.53,
+   "M3": 3.8
+  },
+  "vpg": {
+   "M2": 16.64,
+   "M3": 2.29
   },
   "vss": {
    "M2": 11.35,
    "M3": 1.88
   }
  },
- "time_s": 0.3,
+ "time_s": 0.4,
  "instances": {
-  "MN1": {
+  "XMN1": {
    "cell": "l2s_n_w6l6",
    "x": 2.1,
    "y": 3.5
   },
-  "MN2": {
+  "XMN2": {
    "cell": "l2s_n_w6l6",
    "x": 13.3,
    "y": 3.5
   },
-  "MSN": {
+  "XMSN": {
    "cell": "l2s_n_w1l1",
    "x": 24.5,
    "y": 3.5
   },
-  "MP1": {
-   "cell": "l2s_p_w20l4nf2",
+  "XMPR": {
+   "cell": "l2s_p_w24l4nf4",
    "x": 2.1,
-   "y": 15.4
+   "y": 16.1
   },
-  "MP2": {
-   "cell": "l2s_p_w20l4nf2",
-   "x": 16.8,
-   "y": 15.4
+  "XMPRC": {
+   "cell": "l2s_p_w12l1nf2",
+   "x": 25.9,
+   "y": 16.1
   },
-  "MSP": {
+  "XMSP": {
    "cell": "l2s_p_w1l1",
-   "x": 31.5,
-   "y": 15.4
+   "x": 34.3,
+   "y": 16.1
   }
  }
 }

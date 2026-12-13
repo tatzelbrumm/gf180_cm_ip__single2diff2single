@@ -481,13 +481,13 @@ def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, **kw)
             y = snap(y + rh + 3.5)
         W, H = snap(xmax + 2.1), snap(top + 2.1)
         BLOCKS[name]["ports"] = {pn: ("bottom", 1.0, round(W - 1.0, 2)) for pn in ports}
+        if drop_dummies:                               # the dummies left out: out of both references too
+            subs, _ = load_sheet(ROOT, {"netlist": netlist})
+            placed = {d[0] for d in devs}
+            BLOCKS[name]["drop"] = list(dict.fromkeys(list(BLOCKS[name]["drop"]) +
+                                                      [i for i in subs[cell]["insts"] if i not in placed]))
         return out, W, H
 
-    if drop_dummies:                                   # the dummies left out: out of both references too
-        subs, _ = load_sheet(ROOT, {"netlist": netlist})
-        dum = [i for i, ins in subs[cell]["insts"].items() if len(set(ins["nodes"][:4]) - {ins["nodes"][1]}) == 1
-               and ins["nodes"][0] == ins["nodes"][2] == ins["nodes"][3]]
-        kw["drop"] = tuple(kw.get("drop", ())) + tuple(dum)
     block(name, netlist, macro, None, None, place, {}, gen=gen, **kw)
 
 # s16_bias_rx (g2-slot 899dbfd8; slot pass 13 Dec, owner's option B): the harness / external bias current receiver, three
@@ -495,6 +495,7 @@ def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, **kw)
 # bottom, PMOS (MP1 / MP2 mirror 20/4 nf 2, MSP pull-up 1/1) above; cells on the 0.7 grid, 2.0 .. 2.7 um apart; ports on
 # the bottom edge.
 _RX_SRC = "899dbfd8:macros/s16_ctrl/netlist/source/s16_bias_rx.spice"
+_RX2_SRC = "169c15ca:macros/s16_ctrl/netlist/source/s16_bias_rx.spice"     # pins en iin vpg vpc vdd vss
 _RXN, _RXP = 3.5, 15.4
 block("s16_bias_rx", _RX_SRC, "s16_ctrl/s16_bias_rx", 38.5, 31.5, [
     ("MN1", "l2s_n_w6l6", 2.1, _RXN, None, dict(d="iin", g="iin", s="vss", vss="vss")),
@@ -504,6 +505,15 @@ block("s16_bias_rx", _RX_SRC, "s16_ctrl/s16_bias_rx", 38.5, 31.5, [
     ("MP2", "l2s_p_w20l4nf2", 16.8, _RXP, None, dict(d="iout", g="p1", s="vdd", vdd="vdd")),
     ("MSP", "l2s_p_w1l1", 31.5, _RXP, None, dict(d="p1", g="en", s="vdd", vdd="vdd")),
 ], {n: ("bottom", 1.0, 37.5) for n in ("en", "iin", "iout", "vdd", "vss")})
+# g2-slot 169c15ca: the receiver gives gate lines (vpg, vpc) for bias_dist_pd's legs; automatic placement (supersedes
+# the hand placement above)
+auto_block("s16_bias_rx", _RX2_SRC, "s16_bias_rx", "s16_ctrl/s16_bias_rx", max_w=40.0)
+
+# bias_dist_pd redesigned (owner 13 Dec, via the coordinator; g2-slot 169c15ca): four cascoded legs per output (OA, BG,
+# harness, external), one-hot by cascode gate, 81 devices. Cutting corners (owner): the automatic placer, one generic
+# simple transistor per device; supersedes the hand placement above.
+_BD2_SRC = "169c15ca:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice"
+auto_block("bias_dist_pd", _BD2_SRC, "bias_dist_pd", "bias_dist_pd", max_w=float(os.environ.get("BD_MAX_W", "200")))
 
 # s16_mode: the mode decoder, 22 standard cells (PR 3.92 um) in four abutted rows, alternately mirrored (MX) so that
 # neighbouring rows share a rail: VSS at rows 0 / 1-2 / 3 top, VDD at rows 0-1 / 2-3. Cells abut within a row (rails

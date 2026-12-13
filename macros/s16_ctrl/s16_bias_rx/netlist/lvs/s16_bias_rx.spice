@@ -1,9 +1,9 @@
-* s16_bias_rx: block reference from its sheet (899dbfd8:macros/s16_ctrl/netlist/source/s16_bias_rx.spice at a9628c47), written by scripts/l2_slot/p3block.py
-.subckt s16_bias_rx en iin iout vdd vss
+* s16_bias_rx: block reference from its sheet (169c15ca:macros/s16_ctrl/netlist/source/s16_bias_rx.spice at cc282525), written by scripts/l2_slot/p3block.py
+.subckt s16_bias_rx en iin vpg vpc vdd vss
 XMN1 iin iin vss vss nfet_06v0 W=6u L=6u nf=1
 XMN2 n2 iin vss vss nfet_06v0 W=6u L=6u nf=1
-XMSN p1 en n2 vss nfet_06v0 W=1u L=1u nf=1
-XMP1 p1 p1 vdd vdd pfet_06v0 W=20u L=4u nf=2
-XMP2 iout p1 vdd vdd pfet_06v0 W=20u L=4u nf=2
-XMSP p1 en vdd vdd pfet_06v0 W=1u L=1u nf=1
+XMSN vpc en n2 vss nfet_06v0 W=1u L=1u nf=1
+XMPR vpg vpg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XMPRC vpc vpc vpg vdd pfet_06v0 W=12u L=1u nf=2
+XMSP vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
 .ends s16_bias_rx
