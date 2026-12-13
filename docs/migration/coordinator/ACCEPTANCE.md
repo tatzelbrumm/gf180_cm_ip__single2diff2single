@@ -1779,3 +1779,21 @@ Clean rerun of 050096f8: `cd macros/slot_16/verification/cace && cace slot_16.ya
 `python3 scripts/g2slot/cace_slot16_table.py <RUN> schematic macros/slot_16/verification/cace/results/schematic`:
 39/39 pass; `cases.csv` byte-identical, `cases.md` differs only in the run name. Ivdd3 ≥ 0 in every case
 (+1319.3 nA at OA ss/ff −40 °C 3.3/3.0 V, where the op gave −922.7 nA).
+
+## Switch-matrix block, 17 xgates: claude/l1-logic-macros dba6c16b (rerun 13 Dec; not merged, l2-slot integrates it)
+
+`macros/s16_ctrl/layout/s16_switch_matrix.gds`, 578.2 × 210.14 µm: decoder s16_sm_decoder (check pattern 0xBAD) as a sub-block,
+17 xgates, 2 pull-downs, RB0..RB3; built against g2-slot's `s16_switch_matrix.sch` / `.sym` at claude/g2-slot 169c15ca
+(owner, 13 Dec: "17 gates with the new bias_dist_pd"). Receivers s16_bias_rx outside the block.
+
+Clean rerun in a detached worktree: `python3 scripts/l2_slot/p3prims.py fetch`, then
+`python3 macros/glue/scripts/layout_s16_switch_matrix.py all`.
+
+| Check | Result |
+| --- | --- |
+| KLayout DRC / LVS / negative LVS | 0 / match / fails, as it must |
+| Magic DRC / netgen | 0 / match |
+| Latch-up LU.3 / LU.4 / LU.7 | 0 over / 0 without tap / 0 below 3 % |
+| Rebuild vs committed GDS | XOR 0 |
+
+Note: the build deletes the tracked file `macros/s16_ctrl/verification/switch_matrix_layout/.gitignore` (harmless, to fix later).
