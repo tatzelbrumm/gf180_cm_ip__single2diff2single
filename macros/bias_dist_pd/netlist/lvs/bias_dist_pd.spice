@@ -1,4 +1,4 @@
-* bias_dist_pd: block reference from its sheet (d86fbc7b:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at 25c25053), written by scripts/l2_slot/p3block.py
+* bias_dist_pd: block reference from its sheet (2ccae785:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at c9fb387a), written by scripts/l2_slot/p3block.py
 .subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iin_h0 en_h0 iin_h1 en_h1 iin_e en_e irb ivcm s2d_iref d2s_iref iref en_rb_b bch_s2d_b bch_d2s_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b
 XPM_irb_oa c_irb_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
 XPC_irb_oa d_irb vpcl_irb_oa c_irb_oa vdd pfet_06v0 W=20u L=1u nf=5
@@ -9,14 +9,8 @@ XPC_irb_hb d_irb vpcl_irb_hb c_irb_hb vdd pfet_06v0 W=12u L=1u nf=2
 XPM_irb_ext c_irb_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
 XPC_irb_ext d_irb vpcl_irb_ext c_irb_ext vdd pfet_06v0 W=12u L=1u nf=2
 XPS_irb irb en_rb_b d_irb vdd pfet_06v0 W=4u L=1u nf=1
-XPM_ivcm_oa c_ivcm_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
-XPC_ivcm_oa ivcm vpcl_irb_oa c_ivcm_oa vdd pfet_06v0 W=20u L=1u nf=5
 XPM_ivcm_bg c_ivcm_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
-XPC_ivcm_bg ivcm vpcl_irb_bg c_ivcm_bg vdd pfet_06v0 W=12u L=1u nf=2
-XPM_ivcm_hb c_ivcm_hb vpg_h1 vdd vdd pfet_06v0 W=24u L=4u nf=4
-XPC_ivcm_hb ivcm vpcl_irb_hb c_ivcm_hb vdd pfet_06v0 W=12u L=1u nf=2
-XPM_ivcm_ext c_ivcm_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
-XPC_ivcm_ext ivcm vpcl_irb_ext c_ivcm_ext vdd pfet_06v0 W=12u L=1u nf=2
+XPC_ivcm_bg ivcm vpc_bg c_ivcm_bg vdd pfet_06v0 W=12u L=1u nf=2
 XPM_s2d_iref_oa c_s2d_iref_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
 XPC_s2d_iref_oa d_s2d_iref vpcl_s2d_oa c_s2d_iref_oa vdd pfet_06v0 W=20u L=1u nf=5
 XPM_s2d_iref_bg c_s2d_iref_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4

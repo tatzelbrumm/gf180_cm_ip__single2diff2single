@@ -39,7 +39,7 @@ BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
 # l1-pmos-arrays' receiver arrays of bias_dist_pd (owner 13 Dec 07:00: "The s16_bias_rx must get absorbed into matched
 # transistor arrays on l1 level"): bd_rxh0_pmos / bd_rxh1_pmos / bd_rxe_pmos, each MPR + its legs (2-D common
 # centroid) and MPRC + the legs' cascodes, checked at claude/l1-pmos-arrays 3fec6251
-PMOS_RX = ("3fec6251", PMOS[1], PMOS[2])
+PMOS_RX = ("537fa1d4", PMOS[1], PMOS[2])     # 537fa1d4: h1 / e without the ivcm leg (g2-slot 2ccae785); h0 unchanged
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
