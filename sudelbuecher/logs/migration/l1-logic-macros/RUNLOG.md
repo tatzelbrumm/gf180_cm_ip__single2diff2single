@@ -444,3 +444,11 @@ Times UTC, 2026-12-01.
     - logic jammed against the east edge (7 µm east margin);
     - bottom-west pins inside the bottom edge's Metal3 band (west pins start at 3.85);
     - xgate band too tight around the pairs (+4 µm).
+- **l2-slot accepted cba81ac7** (west order (1), bus3 west). It places the block in the final slot pass.
+- **en_bg = valid** (owner ~07:55 "bandgap on whenever the replica runs"; g2-slot 5957df7b removed XC4 / XC5 / XC6).
+  Pushed in 3c636399 (verified as the remote head).
+  - **Sheet:** taken by path; verify_logic's reference model changed to en_bg = valid.
+  - **Checks:** exhaustive check PASS; spot check, 4 corners, 0 wrong. The first spot run had all corners in one folder,
+    sharing scratch files; it was discarded and rerun in separate folders.
+  - **Layouts:** decoder and matrix rebuilt, same floorplan; the pin list is byte-identical. All checks pass, XOR 0.
+  - **Told:** l2-slot (pin 3c636399), g2-slot, coordinator.
