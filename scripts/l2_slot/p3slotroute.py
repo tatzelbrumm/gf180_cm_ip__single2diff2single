@@ -129,8 +129,9 @@ def sm_nets(smap):
 def rx_insts(smap):
     """the receivers of the sheet's switch matrix: {inst: {rx port: slot net}} (matrix ports -> their slot nets, the
     matrix's inner nets -> "sm_<net>")"""
-    sp, insts = _subckt(open(SM_SHEET).read(), SM_CELL)
-    rports = ["en", "iin", "iout", "vdd", "vss"]
+    txt = open(SM_SHEET).read()
+    sp, insts = _subckt(txt, SM_CELL)
+    rports = _subckt(txt, RX_CELL)[0]                  # the receiver's pins in the sheet (169c15ca: en iin vpg vpc vdd vss)
     out = {}
     for name, nodes, cell in insts:
         if cell == RX_CELL:
@@ -209,12 +210,18 @@ TAP_NET = {("XDO", "g"): "vdd_3v3", ("XDO", "vss"): "vss_3v3"}
 # as s16_ctrl's was), the receivers' supplies by vertical drops beside them to the top trunks
 TAPS.update({("XIS", "VDD"): (364.0, 18.2), ("XIS", "VSS"): (364.0, 81.9),
              ("XID", "VDD"): (371.0, 18.2), ("XID", "VSS"): (371.0, 81.9)})
-for _n, _x in (("XRX0", 1001.0), ("XRX1", 1050.0), ("XRXE", 1099.0)):
-    TAPS.update({(_n, "vdd"): (round(_x - 8.4, 2), 238.0), (_n, "vss"): (round(_x - 4.9, 2), 238.0)})
+for _n, _x in (("XRX0", 602.0), ("XRX1", 651.0), ("XRXE", 700.0)):   # in the gap west of each receiver
+    TAPS.update({(_n, "vdd"): (round(_x - 6.3, 2), 238.7), (_n, "vss"): (round(_x - 3.5, 2), 238.7)})
+# bias_dist_pd above the matrix (switch-matrix mode): taps below its west end, vertical drops beside it to the top trunks
+TAPS_SM = {("XD", "vdd"): (387.1, 238.7), ("XD", "vss"): (389.9, 238.7)}
 TAP_NET.update({("XIS", "VDD"): "vdd_3v3", ("XIS", "VSS"): "vss_5v0", ("XID", "VDD"): "vdd_3v3",
                 ("XID", "VSS"): "vss_5v0"})
 TAP_ROUTE = {k: ("h" if k[0] in ("XC", "XPD", "XBG", "XOA", "XD") and k[1] != "vdd3" else "v") for k in TAPS}
 TAP_ROUTE.update({("XIS", "VSS"): "h", ("XID", "VSS"): "h"})
+if SM:
+    TAPS.update(TAPS_SM)
+    TAP_ROUTE.update({k: "v" for k in TAPS_SM})
+    SL.PLACE = [(n, c, *(SL.PLACE_SM.get(n, (x, y))), o) for n, c, x, y, o in SL.PLACE]
 SM_ONLY = ("XSM", "XIS", "XID", "XRX0", "XRX1", "XRXE")
 
 
@@ -987,7 +994,9 @@ def refs(sheets, d):
             bn = sm_nets(smap)
             lines.append(f"{iname} {' '.join(rn(bn[p]) for p in refp)} {cell}")
             for rname, rnets in rx_insts(smap).items():
-                lines.append(f"{rname} {' '.join(rn(rnets[p]) for p in ('en', 'iin', 'iout', 'vdd', 'vss'))} {RX_CELL}")
+                rp = subckt_line(os.path.join(ROOT, "macros", PB.BLOCKS[RX_CELL]["macro"], "netlist", "lvs",
+                                              RX_CELL + ".spice"), RX_CELL)
+                lines.append(f"{rname} {' '.join(rn(rnets[p]) for p in rp)} {RX_CELL}")
             continue
         if cell in P.LOCK and P.LOCK[cell] is P.GLUE:  # a standard cell of the sheet (XIS / XID)
             lines.append(f"{iname} {' '.join(rn(n) for n in ins['nodes'])} {cell}")

@@ -76,7 +76,7 @@ PLACE = [
     ("XPD", "l2s_pd", 142.1, 63.0, None),           # XPDV / XPDR next to s16_ctrl's vcm / vref (its east edge, 138.6)
     ("XBG", "bg_core_pd", 252.7, 21.0, None),       # R0 per the sheet (was MX): ports on its south edge
     ("XOA", "oa_core_pd", 104.3, 168.0, None),      # R3
-    ("XD", "bias_dist_pd", 165.9, 195.3, None),     # R3, 4.68 um east of oa_core_pd
+    ("XD", "bias_dist_pd", 165.9, 195.3, None),     # R3, 4.68 um east of oa_core_pd (old sheet)
     ("XR", "pad_ref_rb", 8.4, 338.8, None),         # R5, above the input band, ports bottom
     ("XCBR", "bypass_cap_1296", 84.0, 338.8, None),  # R5: vref_rb's bypass cap (macros/bypass_cap), plates north
     ("XCBM", "bypass_cap_576", 128.1, 338.8, None),  # R5: vcm_rb's bypass cap
@@ -91,10 +91,12 @@ PLACE = [
     # of the block, above the harness pins' fan-in, their ports facing down
     ("XIS", "std_inv_2", 364.0, 66.5, None),
     ("XID", "std_inv_2", 371.0, 66.5, None),
-    ("XRX0", "s16_bias_rx", 1001.0, 238.0, None),
-    ("XRX1", "s16_bias_rx", 1050.0, 238.0, None),
-    ("XRXE", "s16_bias_rx", 1099.0, 238.0, None),
+    ("XRX0", "s16_bias_rx", 602.0, 245.0, None),
+    ("XRX1", "s16_bias_rx", 651.0, 245.0, None),
+    ("XRXE", "s16_bias_rx", 700.0, 245.0, None),
 ]
+# g2-slot 169c15ca (bias_dist_pd redesigned, 199.5 x 98): above the switch matrix (top y 231.14), ports facing it
+PLACE_SM = {"XD": (392.0, 245.0)}
 CAP_CELL = {"XCBR": "bypass_cap_1296", "XCBM": "bypass_cap_576"}   # the sheet's bypass_cap area=1296 / 576
 HALO = 5.0      # routing room counted around every block for the free area
 # the input pad's core-edge pins (Metal2, 0.38 um, reaching the pad's core edge; l2-input-pad 09789c70), slot y =
