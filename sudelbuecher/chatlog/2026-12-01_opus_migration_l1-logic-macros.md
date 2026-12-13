@@ -8,7 +8,7 @@ Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:52; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 05:41; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -9047,7 +9047,7 @@ cd /home/user/sudel/sudelbuecher/chatlog && python3 - <<'EOF'
 import re
 src = "/var/tmp/claude-0/R/chat_new.md"
 s = open(src).read()
-s = s.replace("Claude (model not named: no model identifiers in repository files).",
+s = s.replace("Claude (configured model `unnamed`; the serving model may differ).",
               "Claude (model not named: no model identifiers in repository files).", 1)
 s = s.replace("The internal reasoning trace is not included.\n",
               "The internal reasoning trace is not included. Redacted: model identifiers.\n", 1)
@@ -10646,7 +10646,7 @@ EOF
 cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl /var/tmp/claude-0/R/chat_new2.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -1; python3 - <<'EOF'
 import re
 s = open("/var/tmp/claude-0/R/chat_new2.md").read()
-s = s.replace("Claude (model not named: no model identifiers in repository files).",
+s = s.replace("Claude (configured model `unnamed`; the serving model may differ).",
               "Claude (model not named: no model identifiers in repository files).", 1)
 s = s.replace("The internal reasoning trace is not included.\n",
               "The internal reasoning trace is not included. Redacted: model identifiers.\n", 1)
@@ -11368,7 +11368,7 @@ EOF
 cd sudelbuecher/chatlog && O=2026-12-01_opus_migration_l1-logic-macros.md && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl $O "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -2 && python3 - "$O" <<'EOF'
 import re,sys
 p=sys.argv[1]; s=open(p).read()
-s=s.replace("Claude (model not named: no model identifiers in repository files).","Claude (model not named: no model identifiers in repository files).")
+s=s.replace("Claude (configured model `unnamed`; the serving model may differ).","Claude (model not named: no model identifiers in repository files).")
 if "Redacted: model identifiers." not in s:
     s=s.replace("The internal reasoning trace is not included.","The internal reasoning trace is not included. Redacted: model identifiers.",1)
 s=re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?","[model]",s)
@@ -12343,7 +12343,7 @@ EOF
 cd sudelbuecher/chatlog && O=2026-12-01_opus_migration_l1-logic-macros.md && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl $O "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -1 && python3 - "$O" <<'EOF'
 import re,sys
 p=sys.argv[1]; s=open(p).read()
-s=s.replace("Claude (model not named: no model identifiers in repository files).","Claude (model not named: no model identifiers in repository files).")
+s=s.replace("Claude (configured model `unnamed`; the serving model may differ).","Claude (model not named: no model identifiers in repository files).")
 if "Redacted: model identifiers." not in s:
     s=s.replace("The internal reasoning trace is not included.","The internal reasoning trace is not included. Redacted: model identifiers.",1)
 s=re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?","[model]",s)
@@ -14161,7 +14161,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 Now the run log and the chat-log export on `sudel_buecher`.
 
-*[Update RUNLOG, re-export chat log, push notes (in the cloud container).]*
+*[Update RUNLOG, re-export chat log, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -14185,7 +14185,7 @@ EOF
 cd sudelbuecher/chatlog && O=2026-12-01_opus_migration_l1-logic-macros.md && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl $O "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -1 && python3 - "$O" <<'EOF'
 import re,sys
 p=sys.argv[1]; s=open(p).read()
-s=s.replace("Claude (model not named: no model identifiers in repository files).","Claude (model not named: no model identifiers in repository files).")
+s=s.replace("Claude (configured model `unnamed`; the serving model may differ).","Claude (model not named: no model identifiers in repository files).")
 if "Redacted: model identifiers." not in s:
     s=s.replace("The internal reasoning trace is not included.","The internal reasoning trace is not included. Redacted: model identifiers.",1)
 s=re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?","[model]",s)
@@ -14196,6 +14196,2595 @@ grep -cE "claude-(opus|sonnet|haiku|fable)-[0-9]|(Opus|Sonnet|Haiku|Fable) [0-9]
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do if git push origin HEAD:sudel_buecher 2>&1 | grep -q "\->"; then echo pushed; break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+The gate-level `s16_sm_decoder` is built and checked, pushed as 2f429bf4 on `claude/l1-logic-macros`. The read-back check pattern is 0xBAD, as you asked. The coordinator has the report it asked for.
+
+**Symbols: nothing for you to draw.** I built the decoder only from cells whose symbols are already gate-shaped: your `std_inv_2`, `std_nand2_2` and `std_nor2_2`, the two tie cells, and one new cell, `std_mux4_2`. The PDK does ship xschem symbols for all its standard cells, but 12 of them are wrong (next point). I drew the mux symbol in the style of yours; restyle it if you like.
+
+**PDK fault: those 12 symbols list their pins in a different order from the cells' SPICE netlists**, so anything netlisted with them is mis-wired.
+- The affected symbols are `mux4_1/2`, `and3`, `and4`, `or3`, `or4`, `nor3b`, `nor3bb`, `oa21`, `oa22`, `oai21` and `oai22`.
+- Both LVS tools failed on the new mux cell until I swapped in a corrected copy of its symbol; it now passes DRC and LVS.
+- The symbols of the cells we already used are correct.
+- This is worth reporting to open_pdks; it's documented in `std_mux4_2/PROVENANCE.md`.
+
+**What the decoder contains:**
+- 122 logic gates, plus 12 `std_mux4_2` and 2 tie cells for the read-back pages.
+- 37 level-shifter rows, 3.3 V to 5 V. On the sheet they're marked as an interface for l2-slot to lay out, as you decided on 12 Dec. Each is listed with its net and load in `docs/migration/l1-logic-macros/S16_SM_DECODER.md`.
+
+**Interface change:** I added six 5 V outputs that the design document didn't list but the blocks need:
+- `en_oa_b` and `en_bg_b`, because the cores take both `en` and `en_b`;
+- `en_rb` / `en_rb_b`, the replica bias enable (today `en5` / `en5_b`);
+- `bch_s2d_b` and `bch_d2s_b`, which switch off a disabled pad's bias channel.
+
+That brings the decoder symbol to 75 pins, and the switch-matrix sheet has the matching ports.
+
+**How it was checked:**
+- **Logic, exhaustively:** all 33.5 million combinations of `enable` and `dig_in[23:0]`, every output, compared with a model written separately from the design document. No mismatches. I confirmed the check catches an injected fault.
+- **Transistor level, in ngspice:** 38 vectors × 81 outputs through the real cell netlists, including the level shifters. All correct at four corners and supply sets, including the 5 V supply below the 3.3 V one.
+- **One bug found and fixed:** the generator had connected one mux's supply to ground through an overlapping label, so `dig_out[0]` was stuck low. The logic check ignored supplies and the transistor-level check caught it. Cells are now placed so pins can't overlap, and the logic check verifies every supply pin.
+- **Netlist and lint checks:** both sheets netlist without missing symbols or unnamed nets, `sch_lint` finds no shorts, and the switch matrix still connects all 41 instances as intended.
+
+**Still open:** `slot_16` still uses today's `s16_ctrl` and `s16_mode`, and needs the new ports before it can take this decoder. The redesigned bias blocks are for g2-slot and l2-slot.
+
+The run log and chat-log export on `sudel_buecher` are updated.
+
+## Turn 53 — 2026-12-13 04:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (33 lines of output).]*
+
+*[Check for uncommitted changes (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git log --oneline -1
+```
+
+</details>
+
+*[Question card shown to the user:]*
+
+- The coordinator says you want l1-logic-macros to lay out s16_sm_decoder as one checked block: 136 std cells, the 37 level-shifter rows, routing, and KLayout/Magic DRC+LVS, latch-up and rebuild checks. On 12 Dec you told me the l2 layouters build the level-shifter arrays. Which do you want? Options: Full block here; Logic rows only; Not now
+
+*[Result: 1 lines of output.]*
+
+*[Survey P&R tools, PDK flow configs and row/array tools (in the cloud container; 89 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+which openroad yosys librelane openlane magic klayout 2>/dev/null; ls /foss/pdks/gf180mcuD/libs.tech/ | head; ls /foss/pdks/gf180mcuD/libs.tech/librelane 2>/dev/null | head; cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && ls rows arrays 2>/dev/null | head -20; sed -n '/^## 7/,/^## 8/p' README.md | head -60
+```
+
+</details>
+
+*[Look for OpenROAD and the row tools (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss/tools 2>/dev/null | tr '\n' ' '; echo; find / -maxdepth 5 -name "openroad" -type f 2>/dev/null | head -3; python3 -c "import librelane" 2>&1 | tail -1; ls /home/user/gf180_cm_ip__single2diff2single/macros/glue/rows/two_domain_row | head; ls /home/user/gf180_cm_ip__single2diff2single/macros/glue/scripts/ | grep -i "row\|array\|route"
+```
+
+</details>
+
+*[Read the row placer's capabilities (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/row_placer.py; wc -l scripts/row_placer.py; cat rows/two_domain_row/two_domain_row.json | head -40; which qrouter graywolf qflow 2>/dev/null
+```
+
+</details>
+
+*[Check whether nix and OpenROAD are present (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /nix 2>/dev/null | head; which nix 2>/dev/null; ls /nix/store 2>/dev/null | grep -i "openroad\|yosys\|klayout\|librelane" | head; ls /nix/var/nix/profiles 2>/dev/null | head
+```
+
+</details>
+
+*[Inspect the nix store contents (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /nix/store | wc -l; ls /nix/store | grep -i "openroad\|openlane\|librelane\|magic\|netgen" | head; cat /nix/receipt.json 2>/dev/null | head -5; nix --version 2>&1 | head -1
+```
+
+</details>
+
+*[Test reachability of the nix binary cache (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+curl -sS -m 15 -o /dev/null -w "%{http_code}\n" https://cache.nixos.org/nix-cache-info; curl -sS -m 15 -o /dev/null -w "%{http_code}\n" https://channels.nixos.org/ 2>&1 | tail -1; df -h /nix /home/user 2>/dev/null | tail -2
+```
+
+</details>
+
+The nix binary cache is reachable. Trying to fetch OpenROAD from nixpkgs in the background:
+
+*[Fetch OpenROAD through nix and print its version (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+export NIX_CONFIG="experimental-features = nix-command flakes"; time nix shell nixpkgs#openroad -c openroad -version 2>&1 | tail -5
+```
+
+</details>
+
+*[Search the repository for an existing router (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -rl "s16_ctrl_route\|def route\|class Router\|maze\|astar\|A\*" --include=*.py . 2>/dev/null | grep -v "/_\|site-packages" | head; find . -name "p3block*.py" | head; head -c 600 macros/s16_ctrl/layout/s16_ctrl_route.json; echo; git log --oneline -3 -- macros/s16_ctrl/layout/s16_ctrl.gds | cat
+```
+
+</details>
+
+*[Read the l2-slot block builder's docstring (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts && wc -l l2_slot/p3block.py l2_slot/p3slotroute.py l2_slot/slot_route.py l2_output_pad/router.py; sed -n 1,60p l2_slot/p3block.py
+```
+
+</details>
+
+*[List p3block functions and the s16_ctrl block (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot && ls; grep -n "^def \|^block(\|s16_ctrl" p3block.py | head -60
+```
+
+</details>
+
+*[Read the s16_mode/s16_ctrl block definitions and build/check (in the cloud container; 194 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 279,375p p3block.py; sed -n 534,576p p3block.py; sed -n 658,711p p3block.py
+```
+
+</details>
+
+*[Read the builder and primitives module interfaces (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def \|^[A-Z_]* = \|^    global" s16_core.py | head -60; wc -l s16_core.py router.py; sed -n 1,40p p3prims.py | head -50; grep -n "^def " p3prims.py
+```
+
+</details>
+
+*[Created task "Lay out s16_sm_decoder as one checked block".]*
+
+*[Read s16_core place/build setup and p3prims path functions (in the cloud container; 176 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 36,135p s16_core.py; sed -n 95,170p p3prims.py
+```
+
+</details>
+
+*[Check builder dependencies and cached check library (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "prims\.\|prim_gds\|R\.P\b\|import router\|^import\|^from" s16_core.py | head -30; sed -n 1,40p router.py; ls .cache 2>/dev/null; ls .cache/src_pmos_abut/scripts/primitives 2>/dev/null | head
+```
+
+</details>
+
+*[Read the first part of the builder's build() (in the cloud container; 135 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 126,260p s16_core.py
+```
+
+</details>
+
+*[List outlines and labelled pins of the cells to place (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import klayout.db as db
+LBL={(34,10):(34,0),(36,10):(36,0),(42,10):(42,0),(35,10):(34,0)}
+for c in ['std_inv_2','std_nand2_2','std_nor2_2','std_mux4_2','std_tieh_4','std_tiel_4','level_shift_5v','hv_inv_1']:
+    ly=db.Layout(); ly.read(f'macros/glue/{c}/layout/{c}.gds'); t=ly.top_cell()
+    pr=db.Region(t.begin_shapes_rec(ly.layer(0,0))).bbox(); bb=t.bbox()
+    o=(pr if not pr.empty() else bb).to_dtype(ly.dbu)
+    labs=[]
+    for (l,d) in [(34,10),(36,10),(42,10)]:
+        li=ly.find_layer(l,d)
+        if li is None: continue
+        for sh in t.shapes(li).each():
+            if sh.is_text(): labs.append(f"{sh.text.string}@M{ {34:1,36:2,42:3}[l]}({sh.dtext.x-o.left:.2f},{sh.dtext.y-o.bottom:.2f})")
+    print(f"{c}: outline {o.width():.2f}x{o.height():.2f} (PR {'yes' if not pr.empty() else 'no'}) bbox {bb.to_dtype(ly.dbu).width():.2f}x{bb.to_dtype(ly.dbu).height():.2f}; "+' '.join(labs))
+EOF
+```
+
+</details>
+
+*[Read p3block's reference writer and the check library (in the cloud container; 163 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot && sed -n 376,533p p3block.py; grep -n "^def " .cache/src_pmos_abut/scripts/primitives/l1_checks.py
+```
+
+</details>
+
+*[Wrote layout_s16_sm_decoder.py (in the cloud container; 1 lines of output).]*
+
+Running the first build: placement, then routing with l2-slot's router.
+
+*[Run the first placement and routing build (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; timeout 3000 python3 macros/glue/scripts/layout_s16_sm_decoder.py build > $S/lay1.log 2>&1; echo rc=$?; tail -15 $S/lay1.log
+```
+
+</details>
+
+*[Check early build output (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 45; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/lay1.log | tail -20
+```
+
+</details>
+
+*[Read lay1.log (in the cloud container; 2 lines of output).  
+Set task 12 to in_progress.  
+Called Monitor (1 lines of output).]*
+
+*[Point the checks at a decoder-only verification folder (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls macros/s16_ctrl/verification/ macros/s16_ctrl/verification/layout 2>/dev/null | head; ls macros/s16_ctrl/layout macros/s16_ctrl/layout/render macros/s16_ctrl/netlist/lvs | head -20; python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_sm_decoder.py'; s=open(p).read()
+s=s.replace('''        PB.P = types.SimpleNamespace(CACHE=os.path.join(MAC, "verification", "layout"))''','''        vdir = os.path.join(MAC, "verification", "sm_decoder_layout")   # own folder: check() empties it first
+        PB.P = types.SimpleNamespace(CACHE=vdir)''')
+s=s.replace('''        PB.check(blk, gds, refs, os.path.join(MAC, "verification", "layout"), os.path.join(out_dir, "render"))''','''        PB.check(blk, gds, refs, vdir, os.path.join(out_dir, "render"))''')
+assert 'sm_decoder_layout' in s and 'os.path.join(MAC, "verification", "layout")' not in s
+open(p,'w').write(s)
+EOF
+grep -n "vdir\|CACHE" macros/glue/scripts/layout_s16_sm_decoder.py
+```
+
+</details>
+
+One more catch in the same place: `check()` deletes its folder before it reads `provenance.json`, which I had written into that folder. Moving the provenance file to a temporary directory:
+
+*[Keep the provenance file outside the emptied folder (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_sm_decoder.py'; s=open(p).read()
+a='''        PB.P = types.SimpleNamespace(CACHE=vdir)
+        os.makedirs(PB.P.CACHE, exist_ok=True)'''
+b='''        import tempfile
+        PB.P = types.SimpleNamespace(CACHE=tempfile.mkdtemp())          # provenance outside vdir (emptied by check)'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+grep -n "tempfile\|provenance" macros/glue/scripts/layout_s16_sm_decoder.py
+```
+
+</details>
+
+Waiting for the router; meanwhile checking what `lu_check.py` reports and how `xor_gds.py` is called, for the latch-up and rebuild checks.
+
+*[Read lu_check and xor_gds docstrings (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot && sed -n 1,25p lu_check.py | grep -v "^import\|^$"; sed -n 1,15p xor_gds.py | grep -v "^import\|^$"
+```
+
+</details>
+
+*[Read lay1.log (in the cloud container; 2 lines of output).]*
+
+The router is working on the first attempt: 247 cells (136 logic cells and 37 slices of three), block 469 × 82 µm. I'll pick up as soon as it finishes or reports failed nets.
+
+## Turn 54 — 2026-12-13 04:14
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Start two looser placement variants in parallel (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_sm_decoder.py'; s=open(p).read()
+reps=[('NROWS = 4\nROW_GAP = 4.2                   # routing room between logic rows (6 tracks)',
+       'NROWS = int(os.environ.get("SMD_NROWS", 4))\nROW_GAP = float(os.environ.get("SMD_ROW_GAP", 4.2))   # routing room between logic rows (4.2: 6 tracks)'),
+      ('    out_dir = os.path.join(MAC, "layout")', '    out_dir = os.environ.get("SMD_OUT", os.path.join(MAC, "layout"))   # trial builds elsewhere')]
+for a,b in reps:
+    assert s.count(a)==1,a[:40]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; mkdir -p $S/varB $S/varC; (SMD_ROW_GAP=7.0 SMD_OUT=$S/varB timeout 7000 python3 macros/glue/scripts/layout_s16_sm_decoder.py build > $S/layB.log 2>&1 &) ; (SMD_NROWS=5 SMD_ROW_GAP=5.6 SMD_OUT=$S/varC timeout 7000 python3 macros/glue/scripts/layout_s16_sm_decoder.py build > $S/layC.log 2>&1 &); sleep 2; head -2 $S/layB.log $S/layC.log
+```
+
+</details>
+
+*[Read the variant B error (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/layB.log | tail -6
+```
+
+</details>
+
+Both variants netlisted into the same folder at the same moment, and B read a half-written file. Variant C is past that step; restarting B:
+
+*[Restart variant B (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; (SMD_ROW_GAP=7.0 SMD_OUT=$S/varB timeout 7000 python3 macros/glue/scripts/layout_s16_sm_decoder.py build > $S/layB.log 2>&1 &); sleep 8; head -2 $S/layB.log; uptime
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+The machine reports an uptime of only 10 minutes, so the container may have restarted and killed build A. Checking which processes are actually running:
+
+*[List running layout build processes (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps aux | grep layout_s16_sm_decoder | grep -v grep | awk '{print $2, $10, $NF, $(NF-1)}'; date -u +%H:%M
+```
+
+</details>
+
+*[Wait for attempt 2 of build A (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until grep -qE "attempt 2|merged|Traceback|routing failed" $S/lay1.log || ! pgrep -f "layout_s16_sm_decoder.py build" >/dev/null; do sleep 5; done; tail -4 $S/lay1.log; tail -2 $S/layB.log $S/layC.log
+```
+
+</details>
+
+*[Wait until any variant finishes routing (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until grep -lqE "failed \[\]|merged|routing failed|Traceback" $S/lay1.log $S/layB.log $S/layC.log 2>/dev/null; do sleep 5; done; for f in lay1 layB layC; do echo "== $f"; grep -E "attempt|merged|routing failed|Traceback|post" $S/$f.log | tail -3 | cut -c1-200; done; date -u +%H:%M
+```
+
+</details>
+
+*[Stop other builds and check variant B (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "layout_s16_sm_decoder.py build" ; sleep 1; pgrep -f layout_s16_sm_decoder | wc -l; cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; ls -la $S/varB; time (SMD_ROW_GAP=7.0 SMD_OUT=$S/varB timeout 3000 python3 macros/glue/scripts/layout_s16_sm_decoder.py check > $S/chkB.log 2>&1); tail -25 $S/chkB.log
+```
+
+</details>
+
+*[Show the DRC/LVS summary of the variant B check (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; grep -E "KLayout DRC|Traceback|Error" $S/chkB.log | head -5; grep -B2 -A2 "Traceback" $S/chkB.log | head; cat /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/sm_decoder_layout/RESULTS.json 2>/dev/null | python3 -c "import json,sys; r=json.load(sys.stdin); print({k:r[k] for k in ('drc','drc_per','lvs','negative','magic_drc','netgen','size')})"
+```
+
+</details>
+
+The rest is clean: KLayout LVS matches, the negative LVS fails as it should, Magic DRC is 0 and netgen matches. KLayout DRC reports 8 × M2.2a (Metal2 spacing). Finding where those 8 are:
+
+*[Locate the M2.2a violations (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+f=$(find macros/s16_ctrl/verification/sm_decoder_layout/drc -name "*.lyrdb" | head -1); echo $f; python3 - "$f" <<'EOF'
+import sys, klayout.rdb as rdb
+db=rdb.ReportDatabase(); db.load(sys.argv[1])
+for cat in db.each_category():
+    if cat.num_items()==0: continue
+    print(cat.name(), cat.num_items())
+    for it in db.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            print('  ', v.to_string()[:160])
+EOF
+```
+
+</details>
+
+*[Print M2.2a violation geometry (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb
+db=rdb.ReportDatabase(); db.load('macros/s16_ctrl/verification/sm_decoder_layout/drc/s16_sm_decoder.klayout.drc/s16_sm_decoder.lyrdb')
+for cat in db.each_category():
+    if cat.num_items()==0: continue
+    for it in db.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            print(cat.name(), str(v)[:200])
+EOF
+```
+
+</details>
+
+*[Spread muxes over rows, rebuild two variants (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_sm_decoder.py'; s=open(p).read()
+a='''    # logic rows: the sheet's order (blocks of the generator), filled row by row, abutted within a row
+    place, rows = [], [[] for _ in range(NROWS)]
+    total = sum(WIDTH[c] for _, c, _ in leaves)
+    cap = total / NROWS + 6
+    r, used = 0, 0.0
+    for inst in leaves:
+        if used + WIDTH[inst[1]] > cap and r < NROWS - 1:
+            r, used = r + 1, 0.0
+        rows[r].append(inst)
+        used += WIDTH[inst[1]]'''
+b='''    # logic rows: the sheet's order (blocks of the generator), filled row by row, abutted within a row. The 12
+    # std_mux4_2 (19.6 um, one tap at their west end) are spread over the rows, never at a row's east end: the next
+    # cell's tap then ties their east end down (LU.3 / LU.4 <= 15 um; LU.7 per row)
+    place, rows = [], [[] for _ in range(NROWS)]
+    small = [t for t in leaves if t[1] != "std_mux4_2"]
+    muxes = [t for t in leaves if t[1] == "std_mux4_2"]
+    per = -(-len(small) // NROWS)
+    for r in range(NROWS):
+        chunk = small[r * per:(r + 1) * per]
+        mine = muxes[r::NROWS]
+        step = max(1, len(chunk) // (len(mine) + 1))
+        row = []
+        for k, t in enumerate(chunk):
+            row.append(t)
+            if mine and (k + 1) % step == 0 and k < len(chunk) - 2:
+                row.append(mine.pop(0))
+        assert not mine, (r, len(mine))
+        rows[r] = row'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; mkdir -p $S/varB2 $S/varD; (SMD_ROW_GAP=7.0 SMD_OUT=$S/varB2 timeout 7000 python3 macros/glue/scripts/layout_s16_sm_decoder.py build > $S/layB2.log 2>&1 &); sleep 20; (SMD_ROW_GAP=5.6 SMD_OUT=$S/varD timeout 7000 python3 macros/glue/scripts/layout_s16_sm_decoder.py build > $S/layD.log 2>&1 &); sleep 15; head -1 $S/layB2.log $S/layD.log
+```
+
+</details>
+
+While these route, I'm preparing the rebuild check: the chosen variant gets built a second time into another folder and compared by geometric XOR with `xor_gds.py`, since GDS files carry timestamps.
+
+*[Wait for either rebuilt variant to finish (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until grep -qE "failed \[\]|routing failed|Traceback" $S/layB2.log $S/layD.log 2>/dev/null; do sleep 5; done; for f in layB2 layD; do echo "== $f"; grep -E "attempt|merged|routing failed|Traceback" $S/$f.log | tail -3 | cut -c1-180; done; date -u +%H:%M
+```
+
+</details>
+
+*[Check the rebuilt variant B2 (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; SMD_ROW_GAP=7.0 SMD_OUT=$S/varB2 timeout 3000 python3 macros/glue/scripts/layout_s16_sm_decoder.py check > $S/chkB2.log 2>&1; grep -E "KLayout DRC|Traceback" $S/chkB2.log; grep "Verdict" $S/chkB2.log; date -u +%H:%M
+```
+
+</details>
+
+*[List M2.2a locations relative to slices (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, re
+db=rdb.ReportDatabase(); db.load('macros/s16_ctrl/verification/sm_decoder_layout/drc/s16_sm_decoder.klayout.drc/s16_sm_decoder.lyrdb')
+for cat in db.each_category():
+    for it in db.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            nums=[float(x) for x in re.findall(r'-?\d+\.?\d*', str(v))]
+            x,y=nums[0],nums[1]
+            k=int((x-1.4)//12.6); lx=x-1.4-k*12.6
+            print(cat.name(), f"x={x:.2f} y={y:.2f}  slice {k} local x {lx:.2f}", str(v)[11:90])
+EOF
+```
+
+</details>
+
+*[Dump shapes around one M2.2a spot (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+S='/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/varB2/s16_sm_decoder.gds'
+ly=db.Layout(); ly.read(S); t=ly.top_cell()
+win=db.DBox(423.5,30.5,426.5,32.5)
+for (l,d,nm) in [(36,0,'M2'),(35,0,'V1'),(38,0,'V2'),(34,0,'M1'),(42,0,'M3')]:
+    li=ly.find_layer(l,d)
+    if li is None: continue
+    it=t.begin_shapes_rec_touching(li, win.to_itype(ly.dbu))
+    while not it.at_end():
+        sh=it.shape(); b=sh.bbox().transformed(it.trans()).to_dtype(ly.dbu)
+        where='top' if it.cell().name==t.name else it.cell().name
+        print(nm, where, f"({b.left:.3f},{b.bottom:.3f})-({b.right:.3f},{b.top:.3f})")
+        it.next()
+lab=ly.find_layer(36,10)
+EOF
+```
+
+</details>
+
+*[Add the same-net Metal2 notch fill and apply it (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_sm_decoder.py'; s=open(p).read()
+a='''# ---- references (KLayout CDL, netgen SPICE, negative) ---------------------------------------------------------------'''
+b='''# ---- finishing step: Metal2 notches of the router's pin accesses ----------------------------------------------------
+def m2_notch_fill(gds, top_name, space=0.28):
+    """Fill Metal2 gaps narrower than the space rule (M2.2a) that lie inside ONE connected Metal2 shape of the top cell
+    (a notch of one net, e.g. a pin access pad meeting its wire corner to corner). A fill touching two shapes is not
+    drawn (it could join two nets); it is reported, and DRC then shows it."""
+    import klayout.db as db
+    ly = db.Layout(); ly.read(gds)
+    top = ly.cell(top_name)
+    li = ly.layer(36, 0)
+    m2 = db.Region(top.shapes(li)).merged()
+    h = int(round(space / 2 / ly.dbu)) + 1
+    fills = (m2.sized(h).sized(-h) - m2).merged()
+    added, skipped = 0, []
+    for f in fills.each():
+        touch = m2.interacting(db.Region(f.sized(1)))
+        if touch.count() == 1 and f.area() < int(1.0 / ly.dbu ** 2):
+            top.shapes(li).insert(f); added += 1
+        else:
+            skipped.append(f.bbox().to_dtype(ly.dbu).center().to_s())
+    ly.write(gds)
+    return {"m2_notch_fills": added, "skipped": skipped}
+
+
+# ---- references (KLayout CDL, netgen SPICE, negative) ---------------------------------------------------------------'''
+assert s.count(a)==1; s=s.replace(a,b)
+a2='''keepout=[], port_layer=2, access_m3=True, detail=(0.0, 0.0, 80.0, H), post=None, join={})'''
+b2='''keepout=[], port_layer=2, access_m3=True, detail=(0.0, 0.0, 80.0, H), post=m2_notch_fill, join={})'''
+assert s.count(a2)==1; s=s.replace(a2,b2); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cp $S/varB2/s16_sm_decoder.gds $S/varB2/s16_sm_decoder_prefill.gds; python3 -c "
+import sys; sys.argv=['x']; sys.path.insert(0,'macros/glue/scripts')
+import importlib.util; spec=importlib.util.spec_from_file_location('L','macros/glue/scripts/layout_s16_sm_decoder.py'); L=importlib.util.module_from_spec(spec); spec.loader.exec_module(L)
+print(L.m2_notch_fill('$S/varB2/s16_sm_decoder.gds','s16_sm_decoder'))"
+```
+
+</details>
+
+*[Re-check variant B2 after the notch fill (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; SMD_ROW_GAP=7.0 SMD_OUT=$S/varB2 timeout 3000 python3 macros/glue/scripts/layout_s16_sm_decoder.py check > $S/chkB2b.log 2>&1; grep -E "KLayout DRC|Traceback" $S/chkB2b.log; grep "Verdict" $S/chkB2b.log; date -u +%H:%M
+```
+
+</details>
+
+*[Check variant D's routing status (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; grep -E "attempt|merged|routing failed|Traceback" $S/layD.log | cut -c1-200; pgrep -f "layout_s16_sm_decoder.py build" | wc -l
+```
+
+</details>
+
+*[Final build and check at the deliverable location (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "layout_s16_sm_decoder.py build"; cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/ROW_GAP = float(os.environ.get("SMD_ROW_GAP", 4.2))   # routing room between logic rows (4.2: 6 tracks)/ROW_GAP = float(os.environ.get("SMD_ROW_GAP", 7.0))   # routing room between logic rows (10 tracks)/' macros/glue/scripts/layout_s16_sm_decoder.py && grep -n "SMD_ROW_GAP" macros/glue/scripts/layout_s16_sm_decoder.py && source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; timeout 3500 python3 macros/glue/scripts/layout_s16_sm_decoder.py all > $S/final.log 2>&1; grep -E "cells|attempt|post|KLayout DRC|Verdict|Traceback" $S/final.log | cut -c1-200; date -u +%H:%M
+```
+
+</details>
+
+**User (sent at 04:24 while the assistant was working):**
+
+There's plenty of space on the slot.
+For the decoder, time to finished layout is more important than compactness.
+
+*[Start the independent rebuild for the XOR check (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; mkdir -p $S/rebuild; sleep 5; (SMD_OUT=$S/rebuild timeout 3500 python3 macros/glue/scripts/layout_s16_sm_decoder.py build > $S/rebuild.log 2>&1 &); sleep 10; head -1 $S/rebuild.log; head -2 $S/final.log
+```
+
+</details>
+
+While both builds run, I'm adding a `pins` mode to the layout script. It reads the top-level port labels from the GDS and lists them per edge in order, for the README and the coordinator.
+
+*[Add a pin report mode and test it on variant B2 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_sm_decoder.py'; s=open(p).read()
+a='''def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"'''
+b='''def pins_report(gds):
+    """Top-level port labels on the block edges, in order: [(edge, x or y, net, layer)]"""
+    import klayout.db as db
+    ly = db.Layout(); ly.read(gds)
+    top = ly.cell(NAME)
+    box = top.bbox().to_dtype(ly.dbu)
+    names = {"34": "M1", "36": "M2", "42": "M3"}
+    out = []
+    for (l, d) in ((34, 10), (36, 10), (42, 10)):
+        li = ly.find_layer(l, d)
+        if li is None:
+            continue
+        for sh in top.shapes(li).each():
+            if not sh.is_text():
+                continue
+            x, y = sh.dtext.x, sh.dtext.y
+            e = min((abs(y - box.bottom), "bottom"), (abs(box.top - y), "top"), (abs(x - box.left), "left"),
+                    (abs(box.right - x), "right"))
+            if e[0] < 1.0:
+                out.append((e[1], round(x if e[1] in ("bottom", "top") else y, 2), sh.text.string, names[str(l)]))
+    return sorted(out)
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what == "pins":
+        gds = os.path.join(os.environ.get("SMD_OUT", os.path.join(MAC, "layout")), NAME + ".gds")
+        for edge in ("top", "bottom", "left", "right"):
+            ps = [p for p in pins_report(gds) if p[0] == edge]
+            if ps:
+                print(f"{edge} ({len(ps)}, west to east / south to north): " + ", ".join(f"{n} {v}" for _, v, n, _ in ps))
+        return'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; SMD_OUT=$S/varB2 python3 macros/glue/scripts/layout_s16_sm_decoder.py pins 2>&1 | cut -c1-600
+```
+
+</details>
+
+*[Wait for the final build and check results (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until grep -qE "Verdict|Traceback|routing failed" $S/final.log; do sleep 5; done; grep -E "attempt|post|KLayout DRC|Verdict|Traceback|routing failed" $S/final.log | cut -c1-220; grep -E "attempt|post|routing failed|Traceback" $S/rebuild.log | cut -c1-160; date -u +%H:%M
+```
+
+</details>
+
+*[Report the final pin list and compare with the sheet's ports (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 macros/glue/scripts/layout_s16_sm_decoder.py pins > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/pins.txt; awk -F: '{print $1}' /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/pins.txt; python3 - <<'EOF'
+import sys; sys.path.insert(0,'macros/glue/scripts')
+import importlib.util; spec=importlib.util.spec_from_file_location('L','macros/glue/scripts/layout_s16_sm_decoder.py'); L=importlib.util.module_from_spec(spec); spec.loader.exec_module(L)
+ps=L.pins_report('macros/s16_ctrl/layout/s16_sm_decoder.gds')
+names=[p[2] for p in ps]
+import collections
+dup=[n for n,c in collections.Counter(names).items() if c>1]
+print('total labels',len(ps),'unique',len(set(names)),'dups',dup)
+ports,leaves,ls=L.sheet()
+need=[p for p in ports if not p.startswith('dig_') or True]
+exp=set(ports)
+print('missing ports:', sorted(exp-set(names)))
+print('extra labels:', sorted(set(names)-exp))
+print('layers', collections.Counter(p[3] for p in ps))
+EOF
+```
+
+</details>
+
+*[XOR the rebuild against the final layout (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until grep -qE "post|routing failed|Traceback" $S/rebuild.log && ! pgrep -f "rebuild" >/dev/null; do sleep 5; done; grep -E "post|routing failed|Traceback" $S/rebuild.log | cut -c1-80; python3 scripts/l2_slot/xor_gds.py macros/s16_ctrl/layout/s16_sm_decoder.gds $S/rebuild/s16_sm_decoder.gds s16_sm_decoder | tail -3; cmp macros/s16_ctrl/layout/s16_sm_decoder.gds $S/rebuild/s16_sm_decoder.gds && echo "byte-identical" || echo "bytes differ (GDS timestamps)"; cmp macros/s16_ctrl/layout/s16_sm_decoder_route.json $S/rebuild/s16_sm_decoder_route.json && echo "route json identical"; date -u +%H:%M
+```
+
+</details>
+
+*[Review new files and their sizes (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -20; du -sh macros/s16_ctrl/verification/sm_decoder_layout macros/s16_ctrl/layout/s16_sm_decoder.gds macros/s16_ctrl/layout/render/s16_sm_decoder*.png; find macros/s16_ctrl/verification/sm_decoder_layout -type f -size +1M | head; git check-ignore -v macros/s16_ctrl/verification/sm_decoder_layout/magic/* 2>/dev/null | head -3
+```
+
+</details>
+
+*[Remove stray folders, fix the import, preview added files (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find all build check -type f | head; find all build check -type f | grep -v "/netlist/" | head -3; rm -rf all build check macros/s16_ctrl/verification/sm_decoder/results/netlist && python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_sm_decoder.py'; s=open(p).read()
+a='import verify_logic as V  # noqa: E402\n'
+b='''_argv, sys.argv = sys.argv, [sys.argv[0], __import__("tempfile").mkdtemp()]   # verify_logic reads argv[1] as its
+import verify_logic as V  # noqa: E402                                     # output folder: give it a scratch one
+sys.argv = _argv
+'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+git status --short | head; git add -n macros/s16_ctrl/verification/sm_decoder_layout | head -30
+```
+
+</details>
+
+The stray folders held only netlist copies; they're gone and the import is fixed. Writing the layout README with the pin edge order:
+
+*[Write the layout README with pins and checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+PINS=$(cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/pins.txt) && python3 - "$PINS" <<'EOF'
+import sys, json
+pins=sys.argv[1]
+r=json.load(open('macros/s16_ctrl/verification/sm_decoder_layout/RESULTS.json'))
+top=[l for l in pins.split('\n') if l.startswith('top')][0]
+bot=[l for l in pins.split('\n') if l.startswith('bottom')][0]
+fmt=lambda l: l.split(': ',1)[1]
+doc=f"""<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->
+# `s16_sm_decoder` layout
+
+**One checked block:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, top cell `s16_sm_decoder`, **469.0 × 90.64 µm**.
+- **Schematic:** `macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch` (`docs/migration/l1-logic-macros/S16_SM_DECODER.md`).
+- **Assigned:** the owner, 13 Dec, through the coordinator, confirmed in this session: "l1-logic-macros lays out decoder and
+  level shifters". Time to a finished layout came before compactness (owner, 13 Dec).
+- **Out of scope:** placement in `slot_16`, slot wiring and PEX stay with l2-slot.
+
+## Contents and floorplan
+
+**Bottom: the level-shifter row.** 37 slices at a 12.6 µm pitch, one per `s16_ls5` of the sheet:
+- `hv_inv_1` (vdd5) at the bottom;
+- `level_shift_5v` in R180 above it (its vdd5 n-well facing down, as in R. T. Edwards' arrays), 1.8 µm above the
+  inverter's well;
+- `std_inv_2` (vdd3) 1.05 µm above the shifter's NMOS half.
+
+The wells keep their rule distances, so no join shapes are needed. The slices are ordered by the x position of the
+gate that drives their input.
+
+**Top: the 3.3 V logic.** 136 standard cells (30 `std_inv_2`, 44 `std_nand2_2`, 48 `std_nor2_2`, 12 `std_mux4_2`,
+`std_tieh_4`, `std_tiel_4`) in 4 rows of 34 cells:
+- cells abut within a row, so the rails join; one VDD / VSS pin per row is routed;
+- rows are 7.0 µm apart;
+- a 14 µm channel separates them from the level-shifter row.
+
+**Muxes.** The 12 `std_mux4_2` are spread over the rows and never end a row. A mux carries its only tap at its west
+end, so the next cell's tap ties down its east end (LU.3 / LU.4).
+
+**Cells.** Only the glue cells of this branch, unchanged.
+
+**Routing.** l2-slot's builder and router (`scripts/l2_slot/s16_core.py`, `router.py`, glue mode), imported
+unchanged: Metal1 to Metal3 on a 0.70 µm grid, with the cells' metal as obstacles.
+
+**Finishing step.** `m2_notch_fill` fills 8 Metal2 notches narrower than 0.28 µm. They sit where a pin access meets
+its own wire corner to corner, at the slice inverters' A pins. A fill is drawn only inside one connected Metal2
+shape; LVS confirms it joins nothing.
+
+## Pins (all Metal3, on the block edges; x from the west edge in µm)
+
+**Top edge, 3.3 V side** ({len(fmt(top).split(', '))} pins):
+
+{fmt(top)}
+
+**Bottom edge, 5 V side** ({len(fmt(bot).split(', '))} pins), each output below its own slice:
+
+{fmt(bot)}
+
+Supplies: `vdd3` and `vss` on the top edge, `vdd5` on the bottom edge. The 109 labels are exactly the sheet's ports.
+
+## Checks (all pass, 13 Dec 2026)
+
+| Check | Result |
+| --- | --- |
+| KLayout DRC (PDK deck) | **{r['drc']}** |
+| KLayout LVS against the sheet's netlist (glue cells flattened) | **{'match' if r['lvs'] else 'MISMATCH'}** |
+| Negative LVS (`{r['negative']['changed']}` W doubled in the reference) | **{'fails, as it must' if r['negative']['fails'] else 'DID NOT FAIL'}** |
+| Magic DRC | **{r['magic_drc']}** |
+| Magic extraction + netgen LVS | **{'match' if r['netgen'] else 'MISMATCH'}** |
+| Latch-up (`lu_check.py --per-well`): LU.3 / LU.4 ≤ 15 µm, LU.7 > 3 % | **0 over the limit, 0 without a tap, 0 below 3 %** |
+| Rebuild (a second build in another folder, `xor_gds.py`) | **XOR 0**; the bytes differ only by the GDS timestamps |
+
+**Results:**
+- `macros/s16_ctrl/verification/sm_decoder_layout/RESULTS.json`, with the full latch-up table;
+- the reports beside it;
+- renders: `render/s16_sm_decoder.png`, `render/s16_sm_decoder_detail.png`.
+
+**References:** `macros/s16_ctrl/netlist/lvs/s16_sm_decoder.{{cdl,spice}}` and `s16_sm_decoder_negative.cdl`, written
+from the sheet's xschem netlist by the build script.
+
+## Rerun
+
+```
+source .designinit; export USER=root
+python3 macros/glue/scripts/layout_s16_sm_decoder.py all       # build (place, route, fill) + every check above, ~5 min
+python3 macros/glue/scripts/layout_s16_sm_decoder.py check     # checks only, on the committed GDS
+python3 macros/glue/scripts/layout_s16_sm_decoder.py pins      # pin list per edge
+SMD_OUT=/tmp/rb python3 macros/glue/scripts/layout_s16_sm_decoder.py build \\
+  && python3 scripts/l2_slot/xor_gds.py macros/s16_ctrl/layout/s16_sm_decoder.gds /tmp/rb/s16_sm_decoder.gds s16_sm_decoder
+```
+
+The checks use l2-slot's check library: `scripts/l2_slot/p3block.py` → `.cache/src_pmos_abut/.../l1_checks.py`,
+plus `lu_check.py`.
+"""
+open('macros/s16_ctrl/layout/README_s16_sm_decoder.md','w').write(doc)
+EOF
+wc -l macros/s16_ctrl/layout/README_s16_sm_decoder.md
+~~~~
+
+</details>
+
+*[Read s16_sm_decoder.png (in the cloud container; image shown to the assistant).]*
+
+*[Commit the decoder layout and push (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=macros/s16_ctrl/verification/sm_decoder_layout && git add macros/glue/scripts/layout_s16_sm_decoder.py macros/s16_ctrl/layout/README_s16_sm_decoder.md macros/s16_ctrl/layout/render/s16_sm_decoder.png macros/s16_ctrl/layout/render/s16_sm_decoder_detail.png macros/s16_ctrl/layout/s16_sm_decoder.gds macros/s16_ctrl/layout/s16_sm_decoder_route.json macros/s16_ctrl/netlist/lvs/s16_sm_decoder.cdl macros/s16_ctrl/netlist/lvs/s16_sm_decoder.spice macros/s16_ctrl/netlist/lvs/s16_sm_decoder_negative.cdl $V/RESULTS.json $V/drc/s16_sm_decoder.klayout.drc/s16_sm_decoder.lyrdb $V/lvs/s16_sm_decoder.lvsdb $V/magic/s16_sm_decoder.magic.drc/s16_sm_decoder.magic.drc.rpt $V/magic/s16_sm_decoder.magic.lvs/s16_sm_decoder.lvs.out && git status --short | head -20 && git commit -q -F - <<'EOF'
+s16_sm_decoder layout: one checked block, 469.0 x 90.64 um, 37 level shifters
+
+Owner (13 Dec, via the coordinator, confirmed in session): l1-logic-macros lays out the
+decoder and its level shifters; time to a finished layout over compactness.
+
+- macros/s16_ctrl/layout/s16_sm_decoder.gds (top cell s16_sm_decoder), built by
+  macros/glue/scripts/layout_s16_sm_decoder.py from the sheet's xschem netlist:
+  bottom row of 37 slices (hv_inv_1, level_shift_5v R180, std_inv_2) at a 12.6 um
+  pitch; 136 std cells in 4 abutted rows above (muxes spread, never at a row end);
+  routed with l2-slot's builder/router (s16_core.py, imported unchanged), M1-M3;
+  finishing step fills 8 same-net Metal2 notches at pin accesses.
+- Pins: 109 Metal3 labels on the edges, exactly the sheet's ports: top edge (3.3 V)
+  enable, dig_in[23:0], dig_out[11:0], en_s2d, en_d2s, vdd3, vss; bottom edge (5 V)
+  the 67 5 V outputs, each below its slice, and vdd5.
+- Checks: KLayout DRC 0; KLayout LVS match; negative LVS fails; Magic DRC 0; netgen
+  match; lu_check LU.3/LU.4 0 over 15 um, LU.7 0 below 3 %; rebuild XOR 0.
+- README_s16_sm_decoder.md: floorplan, pin order, checks, rerun commands.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; for i in 1 2 3 4; do if git push -u origin claude/l1-logic-macros 2>&1 | grep -q "\->\|up-to-date\|set up to track"; then echo pushed; break; fi; git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1; date -u +%H:%M
+```
+
+</details>
+
+Pushed as 9f3acbe4 at 03:28 UTC, well before the 06:00 target. I'm removing the regenerable leftovers I chose not to commit, then reporting to the coordinator.
+
+*[Remove uncommitted regenerable files (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -rf macros/s16_ctrl/verification/sm_decoder_layout/lvs/s16_sm_decoder_extracted.cir macros/s16_ctrl/verification/sm_decoder_layout/lvs_negative macros/s16_ctrl/verification/sm_decoder_layout/magic/s16_sm_decoder.magic.lvs/s16_sm_decoder.ext.spc && git status --short | head -3; sed -n 1,2p /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/pins.txt | cut -c1-120
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 12 to completed.]*
+
+*[Log the layout in RUNLOG and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Decoder layout** (owner confirmed in session: full block here; later "time to finished layout is more important than
+  compactness"). Coordinator deadline ~06:00 UTC.
+  - **9f3acbe4, pushed 03:28:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, 469.0 × 90.64 µm.
+    - **Placement:** 37 slices (hv_inv_1 / level_shift_5v R180 / std_inv_2, 12.6 µm pitch) bottom; 136 std cells in 4
+      rows above.
+    - **Routing:** l2-slot's s16_core builder/router imported unchanged (OpenROAD via nix was refused by the permission
+      classifier; not pursued).
+    - **Variants:** the 4.2 µm row gap left 1-2 unroutable pins per attempt; 7.0 routed in 2 attempts.
+    - **Fixes:** muxes spread so no row ends with a mux (LU.4 18.7 µm → 0 over); same-net Metal2 notch fill at the
+      slice inverters' pin A (M2.2a 15 → 0).
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, lu_check clean, rebuild XOR 0.
+  - **Pins:** 109 Metal3 on the edges.
+  - **Side fix:** `verify_logic` read `sys.argv[1]` when imported (stray all/ build/ check/ folders, removed).
+  - Coordinator told.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros: s16_sm_decoder layout (9f3acbe4)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do if git push origin HEAD:sudel_buecher 2>&1 | grep -q "\->"; then echo pushed; break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+The decoder layout is finished, fully checked and pushed as 9f3acbe4 on `claude/l1-logic-macros`, at 03:28 UTC. The coordinator's target was about 06:00, and it has the report.
+
+**The block:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, 469.0 × 90.6 µm.
+- **Level shifters:** 37 shifter slices along the bottom, each a 5 V inverter, the level shifter and a 3.3 V inverter, stacked so the 3.3 V and 5 V wells keep their rule distances without extra shapes.
+- **Logic:** the 136 standard cells sit in four rows above.
+- **Size:** following your note, I didn't compact it; the east half above the shifters is mostly empty.
+
+**Pins:** all 109 on the edges, on Metal3, and exactly the schematic's ports.
+- **Top edge (3.3 V side):** `enable`, `dig_in[23:0]`, `dig_out[11:0]`, `en_s2d`, `en_d2s`, `vdd3`, `vss`.
+- **Bottom edge (5 V side):** the 67 5 V outputs, each under its own shifter, and `vdd5`.
+- **Full list:** the order with positions is in `macros/s16_ctrl/layout/README_s16_sm_decoder.md`.
+
+**Checks, all passing:**
+- KLayout DRC 0, and KLayout LVS matches the schematic.
+- The negative LVS test (one transistor's width changed in the reference) fails, as it must.
+- Magic DRC 0, and netgen LVS matches.
+- Latch-up: no tap distance over 15 µm, and every well and the substrate have enough tap area.
+- A second, independent build is geometrically identical (XOR 0).
+
+**How it was done:** the container has no automatic place-and-route tool. Fetching OpenROAD through nix was blocked by the permission system, and I didn't try to get around that. Instead I reused l2-slot's router from its `s16_ctrl` block, unchanged. Three problems came up on the way, all fixed:
+- **Routing congestion:** with the logic rows close together, a few pins couldn't be reached; wider row spacing fixed it.
+- **Latch-up:** the 19.6 µm mux cell has a tap at one end only, so a mux ending a row failed. The muxes are now spread out and never end a row.
+- **Metal2 spacing:** at the 3.3 V inverter inputs in ten shifters, the router left 0.04 µm notches. A finishing step now fills only gaps within one net's metal, and LVS confirms nothing got shorted.
+
+**Rerun:** `python3 macros/glue/scripts/layout_s16_sm_decoder.py all` rebuilds and rechecks everything in about 5 minutes. Placing the block in `slot_16` stays with l2-slot. The run log on `sudel_buecher` is updated.
+
+## Turn 55 — 2026-12-13 04:28
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (32 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator's last two messages (reserved box, freedom to use Metal4/5) were sent before my completion report, so they're mostly overtaken. Two points needed a follow-up, which I've sent:
+
+- **The block is 0.64 µm too tall for the reserved box.** l2-slot reserved about 480 × 90 µm; the decoder is 469.0 × 90.64 µm, so I asked for at least 470 × 91 µm.
+- **It uses only Metal1 to Metal3,** for both cells and routing. l2-slot's Metal4 supply trunks can run straight over it.
+
+Nothing else is pending on my side for the decoder.
+
+## Turn 56 — 2026-12-13 04:43
+
+**User:**
+
+<task-notification>
+<task-id>bblcvfu1z</task-id>
+<summary>Monitor event: "decoder layout build progress (routing attempts, errors)"</summary>
+<event>[Monitor expired after 30m with 4 events delivered. Re-arm it if you still need the watch.]</event>
+</task-notification>
+
+**Assistant:**
+
+*[Called TaskStop (1 lines of output).]*
+
+The decoder layout's build monitors have ended, and I stopped the last one, so nothing of mine is still running. The layout is pushed as 9f3acbe4, and the coordinator has the size and layer note. I'm idle until there's something new.
+
+## Turn 57 — 2026-12-13 04:46
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Question card shown to the user:]*
+
+- The coordinator says you decided to lay out the whole s16_switch_matrix (decoder sub-block, 31 xgates, 2 pull-downs, 4 bus resistors, 3 receiver boxes) as one checked block here, target about 09:00 UTC. Should I start it? Options: Yes, start now; No
+
+*[Result: 1 lines of output.]*
+
+*[Created task "Lay out s16_switch_matrix as one checked block".]*
+
+*[Search existing cells for pull-downs and resistors (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/passives/layout/gds 2>/dev/null | head -20; ls macros/l2_slot_primitives/layout 2>/dev/null | head -40; grep -rn "l2s_rbus\|XPDV\|pd_vcm\|l2s_npd\|nfet_06v0 W=1u L=1u" scripts/l2_slot/p3slot*.py scripts/l2_slot/p3prims.py 2>/dev/null | head -8
+```
+
+</details>
+
+*[Inspect the 1/1 NMOS primitive and the bus-resistor generator (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/l2_slot_primitives/layout/l2s_n_w1l1.json | head -20; ls macros/l2_slot_primitives/netlist 2>/dev/null | grep "w1l1\|rbus\|pd" ; sed -n 1,40p scripts/l2_slot/p3slotcells.py | grep -v "^$" | head -40; grep -n "^def \|ppolyf" scripts/l2_slot/p3slotcells.py | head -20
+```
+
+</details>
+
+**User (sent at 04:51 while the assistant was working):**
+
+Do away with the art.
+
+Understood: no polish. Plain rows, simple routing, no attention to looks, straight to a checked layout. Checking the device type in the existing 1/1 NMOS cell, which I'd use for the pull-downs:
+
+*[Check the NMOS cell's device and the PDK pcell support (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/l2_slot_primitives/netlist/l2s_n_w1l1.cdl | grep -v "^\*" | head -5; python3 -c "
+import json; d=json.load(open('macros/l2_slot_primitives/layout/l2s_n_w1l1.json')); print([ (p['name'],p['layer'],p['x'],p['y']) for p in d['pins']])"; ls /foss/pdks/gf180mcuD/libs.tech/klayout/tech/ 2>/dev/null | head; ls /foss/pdks/gf180mcuD/libs.tech/klayout/ | head
+```
+
+</details>
+
+*[Locate the PDK resistor PCell (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/ /foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/cells 2>/dev/null | head -30; grep -rln "ppolyf_u_1k" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros 2>/dev/null | head -5
+```
+
+</details>
+
+*[Read the PDK resistor PCell parameters (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/cells; grep -n "^class\|^def draw_\|ppolyf_u_1k\|def __init__\|param(" $D/res.py | head -40; grep -n "^def draw_ppolyf\|def draw_ppolyf_u_high_Rs_res\|ppolyf_u_1k\|1k" $D/draw_res.py | head -20
+```
+
+</details>
+
+*[Read the high-Rs poly resistor PCell (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/cells; sed -n 883,900p $D/draw_res.py; grep -n "class ppolyf_u_high_Rs\|draw_ppolyf_u_high_Rs_res(" $D/res.py; grep -n "class ppolyf_u_high_Rs_resistor" -A40 $D/res.py | grep "param(\|draw_ppolyf_u_high" | head -20; grep -rn "ppolyf_u_high_Rs\|l2s_rbus" /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/*.py /home/user/gf180_cm_ip__single2diff2single/macros/glue/scripts/*.py 2>/dev/null | head -5
+```
+
+</details>
+
+l2-slot made its bus resistors with the passives generator (`python -m passives.bg_res … --unit-l 50`). I'll reuse it with 5 µm and 2 µm units. Reading the exact call:
+
+*[Read how l2s_rbus was generated (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 90,115p scripts/l2_slot/extra_prims.py; find . -path ./node_modules -prune -o -name "bg_res.py" -print 2>/dev/null | head -3
+```
+
+</details>
+
+*[Show the resistor generator's options (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives && python3 -m passives.bg_res --help 2>&1 | head -30
+```
+
+</details>
+
+*[Generate the 5 kOhm and 2 kOhm bus resistor cells (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/layout/cells && mkdir -p $D && for spec in "sm_rb_sig 5 RB0:analog_bus0:bus0:1,RB1:analog_bus1:bus1:1" "sm_rb_bias 2 RB2:analog_bus2:bus2:1,RB3:analog_bus3:bus3:1"; do set -- $spec; T=$(mktemp -d); python3 -m passives.bg_res --out $T --name $1 --unit-l $2 --dummies 0 --res $3 > /dev/null 2>&1; echo "$1 rc=$?"; cp $T/layout/gds/$1.gds $T/layout/gds/$1.json $T/netlist/source/$1.spice $D/ 2>&1; done; ls $D; cat $D/sm_rb_sig.spice | grep -v "^\*"; python3 -c "
+import json
+for c in ['sm_rb_sig','sm_rb_bias']:
+    d=json.load(open('$D/'+c+'.json')); print(c, d.get('size'), [(p['name'],p['layer'],round(p['x'],2),round(p['y'],2)) for p in d['pins']])"
+```
+
+</details>
+
+*[List labels and sizes of the cells to place (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import klayout.db as db
+for c,p in [('xgate','macros/glue/xgate/layout/xgate.gds'),('l2s_n_w1l1','macros/l2_slot_primitives/layout/l2s_n_w1l1.gds'),('sm_rb_sig','macros/s16_ctrl/layout/cells/sm_rb_sig.gds'),('sm_rb_bias','macros/s16_ctrl/layout/cells/sm_rb_bias.gds')]:
+    ly=db.Layout(); ly.read(p); t=ly.top_cell(); bb=t.bbox().to_dtype(ly.dbu)
+    labs=[]
+    for li in ly.layer_indexes():
+        inf=ly.get_info(li)
+        for sh in t.shapes(li).each():
+            if sh.is_text(): labs.append(f"{sh.text.string}@{inf.layer}/{inf.datatype}({sh.dtext.x-bb.left:.2f},{sh.dtext.y-bb.bottom:.2f})")
+    print(f"{c} top={t.name}: {bb.width():.2f}x{bb.height():.2f} "+' '.join(labs))
+EOF
+```
+
+</details>
+
+**User (sent at 04:52 while the assistant was working):**
+
+do away with the art applies to your digital control block. l2-slot has different rules.
+
+*[Wrote layout_s16_switch_matrix.py (in the cloud container; 1 lines of output).]*
+
+Running the first switch-matrix build:
+
+*[First placement and routing of the switch matrix (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; mkdir -p $S/smx; date -u +%H:%M; SMX_OUT=$S/smx timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx.log 2>&1; echo rc=$?; grep -vE "^\s*$" $S/smx.log | cut -c1-250 | tail -12
+```
+
+</details>
+
+**User (sent at 04:56 while the assistant was working):**
+
+what does "one checked block" mean, anyhow?
+
+*[Show the switch-matrix build log so far (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/smx.log | cut -c1-300 | tail -8
+```
+
+</details>
+
+*[Offset paired xgates, widen rows, rebuild (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "layout_s16_switch_matrix.py build"; cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+reps=[("CH1, ROWP, CH2 = 9.8, 9.8, 28.0", "CH1, ROWP, CH2 = 14.0, 14.0, 28.0"),
+("""            place.append((iname, "xgate", round(M + x, 2), y_row1 if row == 0 else y_row2, None, pins))""",
+"""            # the second xgate of a pair (ld, lx, sb, bd) one row down and 6.3 um east: its pin column (all pins but
+            # out on the west side, 0.7 um apart) must not sit under the first one's
+            place.append((iname, "xgate", round(M + x + (6.3 if row else 0.0), 2), y_row1 if row == 0 else y_row2,
+                          None, pins))""")]
+for a,b in reps:
+    assert s.count(a)==1,a[:40]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; (SMX_OUT=$S/smx timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx2.log 2>&1 &); sleep 15; head -1 $S/smx2.log; date -u +%H:%M
+```
+
+</details>
+
+I stopped the old build myself, hence its exit code 144. The new build runs at 485.8 × 167.5 µm. Waiting for its attempts:
+
+*[Wait for the first attempts of the new build (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until grep -qE "attempt 2|failed \[\]|routing failed|Traceback" $S/smx2.log; do sleep 5; done; grep -E "attempt|routing failed|Traceback|post" $S/smx2.log | cut -c1-260; date -u +%H:%M
+```
+
+</details>
+
+**User (sent at 04:57 while the assistant was working):**
+
+is that the old switch design or is it extended for the expanded switch matrix?
+
+It's the new, expanded switch matrix: revision 2 of `s16_switch_matrix.sch`, the sheet we did together.
+- **31 transmission gates:**
+  - 8 for the signals (straight, crossed, and to and from bus 0/1);
+  - 6 for the `vcm`/`vref` sources and 2 for the monitor on bus 2;
+  - 12 for the bias-source selection;
+  - 3 on the current line (bus 3).
+
+  Today's `s16_ctrl` has 10.
+- **The 2 pull-downs** on `vcm` and `vref`.
+- **The 4 bus resistors** at the new values (5 kΩ on bus 0/1, 2 kΩ on bus 2/3) instead of 50 kΩ.
+- **The new decoder:** the full 24-bit control word, read-back pages, and 37 level shifters, against the old 7-bit `s16_mode`.
+
+Only the three bias-current receivers are missing, because their transistor-level sheet isn't in yet (g2-slot, around 05:00). Their seven nets are pins on the block edge for now, so the receivers can go in later.
+
+The routing build is running; I'll report when it closes.
+
+The hook wants the untracked files committed. They're the switch-matrix layout script, the two generated resistor cells and the LVS reference netlists: inputs for the layout, not results yet. Committing them as work in progress while the build runs:
+
+*[List untracked files (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -20
+```
+
+</details>
+
+*[Commit the work-in-progress inputs and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/glue/scripts/layout_s16_switch_matrix.py macros/s16_ctrl/layout/cells macros/s16_ctrl/netlist/lvs/s16_switch_matrix.cdl macros/s16_ctrl/netlist/lvs/s16_switch_matrix.spice macros/s16_ctrl/netlist/lvs/s16_switch_matrix_negative.cdl && git commit -q -F - <<'EOF'
+s16_switch_matrix layout: driver, bus-resistor cells, LVS references (work in progress)
+
+Owner, 13 Dec: lay out the full switch matrix as one checked block, cut corners.
+- macros/glue/scripts/layout_s16_switch_matrix.py: decoder 9f3acbe4 as a sub-block,
+  31 xgates under their decoder outputs, XPDV / XPDR as l2s_n_w1l1, bus resistors;
+  receivers (placeholders) not drawn, their nets are pins.
+- macros/s16_ctrl/layout/cells/sm_rb_sig (RB0/RB1, 1 x 5 um) and sm_rb_bias
+  (RB2/RB3, 1 x 2 um): l1-passives' bg_res generator, no dummies.
+- LVS references written from the sheet's xschem netlist.
+Routing and checks still running; the GDS follows.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; for i in 1 2 3 4; do if git push -u origin claude/l1-logic-macros 2>&1 | grep -q "\->\|up-to-date\|set up to track"; then echo pushed; break; fi; git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/smx2.log | cut -c1-250
+```
+
+</details>
+
+Committed as 879f50d6. The routing is converging: attempt 1 left only `irb_hb_b`, at its decoder pin, and the router retries it first on the next attempt. I'll continue when the build reports.
+
+## Turn 58 — 2026-12-13 04:58
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (70 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Show the old-edge build's progress (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/bqujn5u6h.output | cut -c1-200; pgrep -f "layout_s16_switch_matrix.py build" | wc -l
+```
+
+</details>
+
+The old-edge build routed completely on attempt 2. I'm running its checks in the background as the fallback, while I rework the edges.
+
+*[Check the old-edge switch matrix build (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; SMX_OUT=$S/smx timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py check > $S/smx_chk.log 2>&1; grep -E "KLayout DRC|Verdict|Traceback|Error" $S/smx_chk.log | cut -c1-300
+```
+
+</details>
+
+*[Rework edges and floorplan, start the new build (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+# --- placement: new floorplan
+a=s[s.index("# ---- placement ----"):s.index("def write_refs(")]
+b='''# ---- placement (pin edges agreed with l2-slot, 13 Dec: harness pins east, the rest west, vdd3 bottom, vdd5 / vss top)
+M = 1.4                    # margins
+DW, DH = 469.0, 90.64      # decoder outline
+WC, EC = 28.0, 70.0        # west channel (west pins, the analog trunks), east channel (digital fan-in, resistors)
+XG_W, XG_H = 6.67, 4.90
+CH0, ROWP, CH1 = 30.0, 14.0, 14.0      # channel below the xgates, row pitch, xgates to decoder
+TOP_M = 9.8                # above the decoder: its vdd3 / vss pins, the vdd5 / vss pads
+G7 = 0.7
+
+
+def gy(k):
+    return round(0.35 + G7 * k, 2)
+
+
+EAST = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(24)] + ["enable"]
+EAST2 = ["vbias", "ibias0", "ibias1", "analog_bus3", "analog_bus2", "analog_bus1", "analog_bus0"]
+WEST = (["vinp", "vinn", "i_oa", "i_bg", "s2d_iref", "d2s_iref", "irb", "i_ext", "i_hb0", "i_hb1", "rx_ext_in",
+         "en_rxe", "en_rxh0", "en_rxh1", "en_s2d", "en_d2s", "en_oa", "en_oa_b", "en_bg", "en_bg_b", "en_rb", "en_rb_b",
+         "bch_s2d_b", "bch_d2s_b", "outp", "outn", "vcm", "vref", "vcm_rb", "vref_rb"])
+K_E0, K_W0 = 86, 14        # first east / west pin on grid row 86 (y 60.55) / 14 (y 10.15)
+
+
+def placement(ports, subckts, top):
+    dec_pins = {p[2]: p[1] for p in D.pins_report(DEC_GDS) if p[0] == "bottom"}       # net -> x on the decoder
+    W = round(WC + DW + EC, 2)
+    y_row2 = CH0
+    y_row1 = round(y_row2 + ROWP, 2)
+    y_dec = round(y_row1 + XG_H + CH1, 2)
+    H = round(y_dec + DH + TOP_M, 2)
+    place, used = [], {}
+    for iname, cell, nets, prm in top:
+        if cell == "s16_bias_rx":
+            continue
+        if cell == "s16_sm_decoder":
+            pins = dict(zip(subckts[cell], nets))
+            place.append(("XDEC", cell, WC, y_dec, None, pins))
+        elif cell == "xgate":
+            pins = dict(zip(subckts[cell], nets))
+            x = dec_pins[pins["ena"]] - 0.6
+            row = used.get(pins["ena"], 0)
+            used[pins["ena"]] = row + 1
+            # the second xgate of a pair (ld, lx, sb, bd) one row down and 6.3 um east: its pin column (all pins but
+            # out on the west side, 0.7 um apart) must not sit under the first one's
+            place.append((iname, "xgate", round(WC + x + (6.3 if row else 0.0), 2), y_row1 if row == 0 else y_row2,
+                          None, pins))
+        elif cell == "nfet_06v0":
+            d_, g_, s_, b_ = nets
+            x = dec_pins[g_] - 1.5
+            place.append((iname, "l2s_n_w1l1", round(WC + x, 2), y_row1, None, {"d": d_, "g": g_, "s": s_, "vss": b_}))
+    res = {iname: nets for iname, cell, nets, prm in top if cell == "ppolyf_u_1k_6p0"}
+    for nm in ("XRB0", "XRB1", "XRB2", "XRB3"):
+        assert nm in res, nm
+    # the resistor cells in the east channel, R270: analog_bus pins east (toward their pins), bus pins west
+    xr = round(W - 24.0, 2)
+    place.append(("XRBS", "sm_rb_sig", xr, round(gy(K_E0 + 40 * 2) + 2.0, 2), "R270",
+                  {"analog_bus0": "analog_bus0", "bus0": "bus0", "analog_bus1": "analog_bus1", "bus1": "bus1",
+                   "sub": "vss"}))
+    place.append(("XRBB", "sm_rb_bias", xr, round(gy(K_E0 + 40 * 2) - 12.0, 2), "R270",
+                  {"analog_bus2": "analog_bus2", "bus2": "bus2", "analog_bus3": "analog_bus3", "bus3": "bus3",
+                   "sub": "vss"}))
+    return place, W, H, res
+
+
+def ports_layout(ports, W, H):
+    """one grid node per pin (the window holds exactly one), in l2-slot's order"""
+    P = {}
+    win = lambda edge, y: (edge, round(y - 0.35, 2), round(y + 0.35, 2))   # noqa: E731
+    k = K_E0
+    for n in EAST:
+        P[n] = win("right", gy(k)); k += 2
+    k += 6                                  # gap: 4.2 um more than the pitch
+    for n in EAST2:
+        P[n] = win("right", gy(k)); k += 2
+    k = K_W0
+    for n in WEST:
+        P[n] = win("left", gy(k)); k += 2
+    P["vdd3"] = ("bottom", 60.0, 70.0)
+    P["vdd5"] = ("top", 100.0, 110.0)
+    P["vss"] = ("top", 200.0, 210.0)
+    missing = [p for p in ports + RX_NETS if p not in P]
+    assert not missing, missing
+    return P
+
+
+def supply_pads(gds, top_name, nets=("vdd3", "vdd5", "vss"), along=3.0, depth=1.4):
+    """Metal3 pads 3 um wide at the supply pins on the edge (l2-slot drops via stacks onto them)"""
+    import klayout.db as db
+    r = D.m2_notch_fill(gds, top_name)
+    ly = db.Layout(); ly.read(gds)
+    top = ly.cell(top_name); box = top.bbox()
+    li = ly.layer(42, 0); lab = ly.find_layer(42, 10)
+    n = 0
+    for sh in top.shapes(lab).each():
+        if sh.is_text() and sh.text.string in nets:
+            x, y = sh.text.x, sh.text.y
+            a, dpt = int(along / 2 / ly.dbu), int(depth / ly.dbu)
+            if abs(y - box.top) < 1000:
+                top.shapes(li).insert(db.Box(x - a, box.top - dpt, x + a, box.top))
+            elif abs(y - box.bottom) < 1000:
+                top.shapes(li).insert(db.Box(x - a, box.bottom, x + a, box.bottom + dpt))
+            n += 1
+    ly.write(gds)
+    r["supply_pads"] = n
+    return r
+
+
+'''
+s=s.replace(a,b)
+s=s.replace("post=D.m2_notch_fill,","post=supply_pads,")
+s=s.replace('detail=(0.0, 0.0, 120.0, 60.0)','detail=(0.0, 0.0, 140.0, 80.0)')
+open(p,'w').write(s)
+EOF
+python3 -c "import ast;ast.parse(open('macros/glue/scripts/layout_s16_switch_matrix.py').read())" && source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; mkdir -p $S/smx_lr; (SMX_OUT=$S/smx_lr timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_lr.log 2>&1 &); sleep 20; head -3 $S/smx_lr.log; date -u +%H:%M
+```
+
+</details>
+
+*[Read the new build error and the fallback check result (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; tail -6 $S/smx_lr.log; echo ===; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/bs0x0v1g0.output | cut -c1-300
+```
+
+</details>
+
+*[Locate the failing code in the builder (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; grep -B12 "ValueError" $S/smx_lr.log | grep "File\|line" | tail -6; grep -n "def port_nodes\|PORTS\[\|for net, w in PORTS\|edge ==\|np.min\|\.min()" /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/s16_core.py | head -20
+```
+
+</details>
+
+*[Read the port-window handling in the builder (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot && sed -n 640,660p s16_core.py; sed -n 300,330p s16_core.py
+```
+
+</details>
+
+*[Keep edge columns free and restart the new build (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a='''def supply_pads('''
+b='''def edge_keepout(P, W, H):
+    """Keep the east / west edge columns free: block every grid node of the edge column on Metal1 / Metal2, and on
+    Metal3 every node but the pins' own, so no net runs along the edge or through another net's pin node (a pin
+    window holds one node; l2-slot's router fails on an empty target set)."""
+    ko = []
+    for edge, x1, x2 in (("left", 0.0, 0.5), ("right", round(W - 0.5, 2), W)):
+        ys = sorted((a + b) / 2 for (e, a, b) in P.values() if e == edge)
+        for lay in (0, 1):
+            ko.append((lay, x1, 0.0, x2, H))
+        lo = 0.0
+        for y in ys:
+            ko.append((2, x1, lo, x2, round(y - 0.2, 3)))
+            lo = round(y + 0.2, 3)
+        ko.append((2, x1, lo, x2, H))
+    return ko
+
+
+def supply_pads('''
+assert s.count(a)==1; s=s.replace(a,b,1)
+a2='''               keepout=[], port_layer=2,'''
+b2='''               keepout=edge_keepout(P, W, H), port_layer=2,'''
+assert s.count(a2)==1; s=s.replace(a2,b2); open(p,'w').write(s)
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; (SMX_OUT=$S/smx_lr timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_lr.log 2>&1 &); sleep 25; tail -3 $S/smx_lr.log | cut -c1-200; date -u +%H:%M
+```
+
+</details>
+
+Still the same crash, within seconds, so it isn't wires competing for pin nodes. Getting the full call stack and printing which net it is:
+
+*[Show the full traceback of the crash (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; grep -E "^  File|^    " $S/smx_lr.log | head -24 | cut -c1-160
+```
+
+</details>
+
+*[Make empty targets a reported failure and rerun (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a='''B, PB = D.B, D.PB'''
+b='''B, PB = D.B, D.PB
+_route = B.R.Grid.route
+
+
+def _route_safe(self, k, tree, tgt, *a, **kw):
+    """an empty target set (a pin node taken or blocked) is a failed net, not a crash (l2-slot's router unchanged)"""
+    return _route(self, k, tree, tgt, *a, **kw) if tgt else None
+
+
+B.R.Grid.route = _route_safe'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; (SMX_OUT=$S/smx_lr timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_lr.log 2>&1 &); until grep -qE "attempt 0|Traceback" $S/smx_lr.log; do sleep 3; done; grep -E "attempt 0|Traceback|Error" $S/smx_lr.log | cut -c1-600; date -u +%H:%M
+```
+
+</details>
+
+*[Widen the keepout gap at pin nodes and rerun (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "layout_s16_switch_matrix.py build"; cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/            ko.append((2, x1, lo, x2, round(y - 0.2, 3)))\n            lo = round(y + 0.2, 3)//' macros/glue/scripts/layout_s16_switch_matrix.py && python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a='''            ko.append((2, x1, lo, x2, round(y - 0.2, 3)))
+            lo = round(y + 0.2, 3)'''
+b='''            ko.append((2, x1, lo, x2, round(y - 0.65, 3)))     # the router blocks a halo (pad / 2 + space = 0.48)
+            lo = round(y + 0.65, 3)                            # around a box: keep 0.65 clear of the pin node'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; (SMX_OUT=$S/smx_lr timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_lr.log 2>&1 &); until grep -qE "attempt 0|Traceback" $S/smx_lr.log; do sleep 3; done; grep -E "attempt 0|Traceback|Error" $S/smx_lr.log | cut -c1-500; date -u +%H:%M
+```
+
+</details>
+
+## Turn 59 — 2026-12-13 05:11
+
+**Assistant:**
+
+*[The context was compacted automatically at 05:11. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Summarize failing nets per routing attempt (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; date -u +%H:%M; grep -c . $S/smx_lr.log; grep -E "attempt" $S/smx_lr.log | python3 -c "
+import sys,re
+for l in sys.stdin:
+    m=re.match(r'(.*attempt \d+): failed (.*)',l.strip())
+    if m:
+        import ast; f=ast.literal_eval(m.group(2)); print(m.group(1), len(f)); print('  ', sorted(x.split(':')[0] for x in f))
+    else: print(l.strip()[:300])
+"
+```
+
+</details>
+
+*[Show edge keepout code and router keepout handling (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "def edge_keepout" -A30 macros/glue/scripts/layout_s16_switch_matrix.py; grep -n "KEEPOUT\|keepout" scripts/l2_slot/s16_core.py scripts/l2_slot/router.py | head -30
+```
+
+</details>
+
+*[Read router glue setup for keepout and port windows (in the cloud container; 110 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -n 160,260p scripts/l2_slot/s16_core.py; grep -n "PORTS\|window" scripts/l2_slot/s16_core.py | head -40
+```
+
+</details>
+
+*[Read port target logic and block_box (in the cloud container; 133 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -n 300,345p scripts/l2_slot/s16_core.py; sed -n 610,680p scripts/l2_slot/s16_core.py; grep -n "def block_box" -A15 scripts/l2_slot/router.py
+```
+
+</details>
+
+*[Read placement and port layout code (in the cloud container; 91 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "" macros/glue/scripts/layout_s16_switch_matrix.py | sed -n 100,190p
+```
+
+</details>
+
+*[Stop build; inspect xgate cell pins and machine size (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "layout_s16_switch_matrix.py build"; nproc; free -g | head -2; cd /home/user/gf180_cm_ip__single2diff2single; grep -n "XGATE\|xgate" macros/glue/scripts/layout_s16_switch_matrix.py | head; python3 - <<'EOF'
+import klayout.db as db, glob
+f=[p for p in glob.glob('macros/**/xgate*.gds',recursive=True)]
+print(f)
+ly=db.Layout(); ly.read(f[0]); t=ly.top_cell(); print(t.name, t.bbox().width()*ly.dbu, t.bbox().height()*ly.dbu)
+for li in ly.layer_indexes():
+    info=ly.get_info(li)
+    for s in t.shapes(li).each():
+        if s.is_text(): print(info, s.text.string, s.text.x*ly.dbu, s.text.y*ly.dbu)
+EOF
+```
+
+</details>
+
+*[Make floorplan geometry env-overridable, east band beside decoder (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+rep=[('''WC, EC = 28.0, 70.0        # west channel (west pins, the analog trunks), east channel (digital fan-in, resistors)
+XG_W, XG_H = 6.67, 4.90
+CH0, ROWP, CH1 = 30.0, 14.0, 14.0      # channel below the xgates, row pitch, xgates to decoder
+TOP_M = 9.8                # above the decoder: its vdd3 / vss pins, the vdd5 / vss pads''',
+'''XG_W, XG_H = 6.67, 4.90
+# west channel (west pins, analog trunks), east channel (digital fan-in, resistors), channel below the xgates, row
+# pitch, xgates to decoder, above the decoder (its 3.3 V pins turn east there), east pins start this far above y_dec;
+# SMX_GEOM="WC,EC,CH0,ROWP,CH1,TOP_M,E_OFF" overrides (floorplan sweeps)
+WC, EC, CH0, ROWP, CH1, TOP_M, E_OFF = (float(v) for v in os.environ.get(
+    "SMX_GEOM", "40,70,40,21,24,30,10").split(","))'''),
+('''K_E0, K_W0 = 86, 14        # first east / west pin on grid row 86 (y 60.55) / 14 (y 10.15)''',
+'''K_W0 = 14                  # first west pin on grid row 14 (y 10.15)
+
+
+def k_e0():
+    """first east pin: E_OFF above the decoder's bottom edge (the digital nets come over the top and down the east
+    channel beside the decoder)"""
+    y_dec = CH0 + ROWP + XG_H + CH1
+    return int(round((y_dec + E_OFF - 0.35) / G7))'''),
+('''    xr = round(W - 24.0, 2)
+    place.append(("XRBS", "sm_rb_sig", xr, round(gy(K_E0 + 40 * 2) + 2.0, 2), "R270",''',
+'''    xr = round(W - 24.0, 2)
+    K_E0 = k_e0()
+    place.append(("XRBS", "sm_rb_sig", xr, round(gy(K_E0 + 40 * 2) + 2.0, 2), "R270",'''),
+('''    k = K_E0
+    for n in EAST:''','''    k = k_e0()
+    for n in EAST:'''),
+]
+for a,b in rep:
+    assert s.count(a)==1,a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "^import\|^from" macros/glue/scripts/layout_s16_switch_matrix.py | head; grep -n "K_E0" macros/glue/scripts/layout_s16_switch_matrix.py
+```
+
+</details>
+
+*[Launch three floorplan variants staggered (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad
+for v in "A 40,70,40,21,24,30,10" "B 50,80,50,28,30,40,10" "C 34,70,34,18,20,24,10"; do set -- $v; (SMX_GEOM=$2 SMX_OUT=$S/smx_$1 timeout 3600 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_$1.log 2>&1 &); sleep 45; done; tail -c 300 $S/smx_A.log; date -u +%H:%M
+```
+
+</details>
+
+*[List switch-matrix verification outputs (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; ls macros/s16_ctrl/verification/switch_matrix_layout/ macros/s16_ctrl/verification/switch_matrix_layout/* 2>/dev/null | head -30
+```
+
+</details>
+
+*[Set task 13 to in_progress.]*
+
+*[Inspect fallback netgen mismatch details (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/switch_matrix_layout; cat RESULTS.json | head -40; grep -n -i "mismatch\|fail\|property\|Netlists do not\|Cell pin\|unmatched" magic/s16_switch_matrix.magic.lvs | head -40
+```
+
+</details>
+
+*[Grep netgen report for mismatch causes (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; f=macros/s16_ctrl/verification/switch_matrix_layout/magic/s16_switch_matrix.magic.lvs/s16_switch_matrix.lvs.out; wc -l $f; grep -n -i "mismatch\|do not match\|Final result\|unmatched\|disconnected\|no matching\|Top level cell failed\|pin" $f | head -40
+```
+
+</details>
+
+*[Read the netgen comparison tail (in the cloud container; 112 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; f=macros/s16_ctrl/verification/switch_matrix_layout/magic/s16_switch_matrix.magic.lvs/s16_switch_matrix.lvs.out; sed -n 105,216p $f | cut -c1-200
+```
+
+</details>
+
+*[Read refs writer and main flow (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "" macros/glue/scripts/layout_s16_switch_matrix.py | sed -n 240,420p
+```
+
+</details>
+
+*[Drop device-less ports from refs; check variant progress (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a='''    pl = list(dict.fromkeys(ports + RX_NETS))
+'''
+b='''    # a sheet port no device of this block touches (ibias0 / ibias1 feed only the receivers, which are not drawn)
+    # gets no pin: its east slot stays empty, and the references leave it out (netgen fails on a pin it can't extract)
+    used = {n for _, _, _, _, _, nets in place for n in nets.values()}
+    pl = [p for p in dict.fromkeys(ports + RX_NETS) if p in used]
+'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; for v in A B C; do echo "== $v"; grep -E "attempt|cells" $S/smx_$v.log | python3 -c "
+import sys,re,ast
+for l in sys.stdin:
+    m=re.match(r'(.*attempt \d+): failed (.*)',l.strip())
+    if m:
+        f=ast.literal_eval(m.group(2)); print(m.group(1), len(f), sorted(x.split(':')[0] for x in f)[:20])
+    else: print(l.strip()[:200])
+"; done; date -u +%H:%M
+```
+
+</details>
+
+*[Wait for first routing results of variants (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until [ $(cat $S/smx_A.log $S/smx_B.log $S/smx_C.log | grep -cE "attempt|Traceback|wrote|routing failed") -ge 2 ]; do sleep 10; done; for v in A B C; do echo "== $v"; grep -E "attempt|Traceback|wrote|failed" $S/smx_$v.log | python3 -c "
+import sys,re,ast
+for l in sys.stdin:
+    m=re.match(r'(.*attempt \d+): failed (.*)',l.strip())
+    if m:
+        f=ast.literal_eval(m.group(2)); print(m.group(1), len(f), sorted(x.split(':')[0] for x in f)[:40])
+    else: print(l.strip()[:200])
+"; done; date -u +%H:%M
+```
+
+</details>
+
+*[Print all failure messages of variant B (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; grep attempt $S/smx_B.log | python3 -c "
+import sys,re,ast
+for l in sys.stdin:
+    m=re.match(r'(.*attempt \d+): failed (.*)',l.strip())
+    f=ast.literal_eval(m.group(2))
+    for x in sorted(f): print(x)
+"
+```
+
+</details>
+
+*[Add per-pin Metal3 access lanes and relaunch variants (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "layout_s16_switch_matrix.py build"; cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a='''    ko = []
+    for edge, x1, x2 in (("left", 0.0, 0.5), ("right", round(W - 0.5, 2), W)):
+        ys = sorted((a + b) / 2 for (e, a, b) in P.values() if e == edge)
+        for lay in (0, 1):
+            ko.append((lay, x1, 0.0, x2, H))
+        lo = 0.0
+        for y in ys:
+            ko.append((2, x1, lo, x2, round(y - 0.65, 3)))     # the router blocks a halo (pad / 2 + space = 0.48)
+            lo = round(y + 0.65, 3)                            # around a box: keep 0.65 clear of the pin node
+        ko.append((2, x1, lo, x2, H))
+    return ko'''
+b='''    ko = []
+    for edge, x1, x2, l1, l2 in (("left", 0.0, 0.5, 0.0, LANE), ("right", round(W - 0.5, 2), W, round(W - LANE, 2), W)):
+        ys = sorted((a + b) / 2 for (e, a, b) in P.values() if e == edge)
+        for lay in (0, 1):
+            ko.append((lay, x1, 0.0, x2, H))
+        # Metal3: a lane LANE um deep per pin, blocked between the pins, so no net runs vertically on Metal3 along
+        # the edge (the router prefers vertical Metal3) and shuts the next pins' only access off
+        lo = 0.0
+        for y in ys:
+            ko.append((2, l1, lo, l2, round(y - 0.65, 3)))     # the router blocks a halo (pad / 2 + space = 0.48)
+            lo = round(y + 0.65, 3)                            # around a box: keep 0.65 clear of the pin row
+        ko.append((2, l1, lo, l2, H))
+    return ko'''
+assert s.count(a)==1; s=s.replace(a,b)
+a2='''G7 = 0.7
+'''
+b2='''G7 = 0.7
+LANE = float(os.environ.get("SMX_LANE", "2.6"))      # Metal3 access lane depth at the east / west pins
+'''
+assert s.count(a2)==1; s=s.replace(a2,b2); open(p,'w').write(s)
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad
+for v in "A 40,70,40,21,24,30,10 2.6" "B 50,80,50,28,30,40,10 2.6" "D 40,70,40,21,24,30,10 4.0"; do set -- $v; (SMX_LANE=$3 SMX_GEOM=$2 SMX_OUT=$S/smx_$1 timeout 3600 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_$1.log 2>&1 &); sleep 40; done; date -u +%H:%M
+```
+
+</details>
+
+*[Wait for lane-variant routing results (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until [ $(cat $S/smx_A.log $S/smx_B.log $S/smx_D.log | grep -cE "attempt|Traceback|wrote|routing failed") -ge 2 ]; do sleep 10; done; for v in A B D; do echo "== $v"; grep -E "attempt|Traceback|wrote|failed" $S/smx_$v.log | python3 -c "
+import sys,re,ast
+for l in sys.stdin:
+    m=re.match(r'(.*attempt \d+): failed (.*)',l.strip())
+    if m:
+        f=ast.literal_eval(m.group(2)); print(m.group(1), len(f)); [print('   ',x) for x in sorted(f)]
+    else: print(l.strip()[:200])
+"; done; date -u +%H:%M
+```
+
+</details>
+
+*[Wait for second attempt or variant D result (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until [ $(grep -cE "attempt|Traceback|wrote|routing failed" $S/smx_A.log) -ge 2 ] || [ $(grep -cE "attempt|Traceback|wrote|routing failed" $S/smx_D.log) -ge 2 ]; do sleep 10; done; for v in A B D; do echo "== $v"; grep -E "attempt|Traceback|wrote|failed" $S/smx_$v.log | python3 -c "
+import sys,re,ast
+for l in sys.stdin:
+    m=re.match(r'(.*attempt \d+): failed (.*)',l.strip())
+    if m:
+        f=ast.literal_eval(m.group(2)); print(m.group(1), len(f)); [print('   ',x) for x in sorted(f)]
+    else: print(l.strip()[:200])
+"; done; ls $S/smx_A $S/smx_D 2>/dev/null; date -u +%H:%M
+```
+
+</details>
+
+*[Render east edge of variant A for diagnosis (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cd $S; python3 - <<'EOF'
+import klayout.db as db, klayout.lay as lay
+ly=db.Layout(); ly.read('smx_A/s16_switch_matrix.gds'); t=ly.top_cell(); bb=t.bbox(); print(t.name, bb.width()*ly.dbu, bb.height()*ly.dbu)
+lv=lay.LayoutView(); lv.load_layout('smx_A/s16_switch_matrix.gds'); lv.max_hier()
+lv.set_config("background-color","#ffffff")
+W=bb.width()*ly.dbu
+lv.zoom_box(db.DBox(W-40,85,W,125))
+lv.save_image('smx_A_east.png',1400,1400)
+EOF
+ls -la $S/smx_A_east.png
+```
+
+</details>
+
+*[Read smx_A_east.png (in the cloud container; image shown to the assistant).]*
+
+*[Wait for further attempts (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until [ $(grep -cE "attempt|Traceback|wrote|routing failed" $S/smx_A.log) -ge 3 ] || [ $(grep -cE "attempt|Traceback|wrote|routing failed" $S/smx_D.log) -ge 2 ]; do sleep 10; done; for v in A B D; do echo "== $v"; grep -E "attempt|Traceback|wrote|failed|ok" $S/smx_$v.log | cut -c1-300; done; date -u +%H:%M
+```
+
+</details>
+
+*[Inspect route report and decoder pin report function (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; python3 - <<EOF
+import json
+r=json.load(open('$S/smx_A/s16_switch_matrix_route.json'))
+print(list(r.keys()))
+for k in r:
+    v=r[k]
+    if isinstance(v,dict) and 'dig_out[2]' in v: print(k, v['dig_out[2]'])
+    if isinstance(v,dict) and 'dig_out[1]' in v: print(k, v['dig_out[1]'])
+print(r.get('order',[])[:5])
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single; python3 -c "
+import sys; sys.path.insert(0,'macros/glue/scripts')
+sys.argv=['x','pins']
+" ; grep -n "def pins_report" -A25 macros/glue/scripts/layout_s16_sm_decoder.py | head -40
+```
+
+</details>
+
+*[Find decoder top-edge pin positions (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<EOF
+import sys; sys.path.insert(0,'macros/glue/scripts'); sys.argv=['x']
+import layout_s16_sm_decoder as D
+ps=[p for p in D.pins_report('macros/s16_ctrl/layout/s16_sm_decoder.gds') if p[0]=='top']
+for p in ps:
+    if p[2] in ('dig_out[1]','dig_out[2]','dig_out[3]','vdd3','vss','enable'): print(p)
+print([ (p[1],p[2]) for p in ps][:50])
+EOF
+```
+
+</details>
+
+*[Snap geometry to grid phase and relaunch three variants (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "layout_s16_switch_matrix.py build"; cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a='''    "SMX_GEOM", "40,70,40,21,24,30,10").split(","))'''
+b='''    "SMX_GEOM", "39.2,70,39.8,21,23.8,30,10").split(","))
+# grid phase: the decoder's pins sit on its own 0.35 + 0.7 k grid, so WC must be a multiple of 0.7 (else its 0.7 um
+# pitch top pins land 0.1 um off the router grid and the middle one of three has no access); the xgate rows keep
+# the phase the first build routed with (CH0 = 0.6 mod 0.7, ROWP and CH1 multiples of 0.7)
+for _v, _ph in ((WC, 0.0), (CH0, 0.6), (ROWP, 0.0), (CH1, 0.0)):
+    assert abs((_v - _ph) / G7 - round((_v - _ph) / G7)) < 1e-6, f"SMX_GEOM: {_v} off the 0.7 um grid phase {_ph}"'''
+assert s.count(a)==1; s=s.replace(a,b)
+# G7 must be defined before: move G7 line above the geometry
+s=s.replace('''G7 = 0.7
+LANE''','''LANE''')
+s=s.replace('''XG_W, XG_H = 6.67, 4.90
+''','''XG_W, XG_H = 6.67, 4.90
+G7 = 0.7
+''',1)
+open(p,'w').write(s)
+EOF
+sed -n 106,130p macros/glue/scripts/layout_s16_switch_matrix.py; source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad
+for v in "A 39.2,70,39.8,21,23.8,30,10" "B 49,80,49.6,28,29.4,40,10" "C 28,70,30,14,14,30,10"; do set -- $v; (SMX_GEOM=$2 SMX_OUT=$S/smx_$1 timeout 3600 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_$1.log 2>&1 &); sleep 40; done; head -2 $S/smx_*.log; date -u +%H:%M
+```
+
+</details>
+
+*[Wait for second attempt of variant A (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until [ $(grep -cE "attempt|Traceback|wrote|routing failed" $S/smx_A.log) -ge 2 ] || ls $S/smx_A/render 2>/dev/null | grep -q png; do sleep 10; done; for v in A B C; do echo "== $v"; grep -E "attempt|Traceback|wrote|failed|ok" $S/smx_$v.log | cut -c1-400; done; date -u +%H:%M
+```
+
+</details>
+
+*[Wait for third attempt of variant A (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until [ $(grep -cE "attempt|Traceback|wrote|routing failed" $S/smx_A.log) -ge 3 ] || ! pgrep -f "smx_A " >/dev/null && ! pgrep -f "SMX_OUT=$S/smx_A" >/dev/null && [ $(grep -cE "attempt" $S/smx_A.log) -ge 3 ]; do sleep 10; if ! ps aux | grep -v grep | grep -q "layout_s16_switch_matrix"; then break; fi; done; for v in A B C; do echo "== $v"; grep -E "attempt|Traceback|wrote|failed|ok|um" $S/smx_$v.log | cut -c1-400; done; ps aux | grep -v grep | grep -c layout_s16_switch_matrix; date -u +%H:%M
+```
+
+</details>
+
+Variant A routes completely (attempt 2, 578.2 × 210.14 µm). Starting the check chain on it.
+
+*[Confirm variant A finished; list outputs (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; sleep 5; tail -3 $S/smx_A.log | cut -c1-300; ls -la $S/smx_A/; pkill -f "SMX_OUT=$S/smx_B" ; ps aux | grep -v grep | grep layout_s16_switch_matrix | awk '{print $2, $NF}'
+```
+
+</details>
+
+*[Stop variant B; start check chain on variant A (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; for p in $(pgrep -f "layout_s16_switch_matrix.py build"); do o=$(tr '\0' '\n' < /proc/$p/environ | grep ^SMX_OUT=); echo "$p $o"; case "$o" in *smx_B) kill $p;; esac; done; cd /home/user/gf180_cm_ip__single2diff2single; source .designinit >/dev/null 2>&1; export USER=root; (SMX_GEOM=39.2,70,39.8,21,23.8,30,10 SMX_OUT=$S/smx_A timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py check > $S/smx_A_chk.log 2>&1 &); sleep 2; echo started
+```
+
+</details>
+
+*[List edge pins of variant A (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single; SMX_OUT=$S/smx_A python3 macros/glue/scripts/layout_s16_switch_matrix.py pins 2>&1 | tee $S/smx_A_pins.txt | cut -c1-2500
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Wait for check chain result on variant A (in the cloud container; 157 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until grep -qE "netgen|Traceback|Error" $S/smx_A_chk.log; do sleep 15; done; cat $S/smx_A_chk.log | cut -c1-600; date -u +%H:%M; grep -E "attempt|post" $S/smx_C.log | cut -c1-200
+```
+
+</details>
+
+Checks on variant A: LVS match, negative test fails as it should, Magic DRC 0, netgen match, latch-up clean. KLayout DRC still has 9 hits (8 `metal3_OFFGRID`, 1 `M3.2a`). Locating them.
+
+*[List DRC violation locations (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; f=$(ls macros/s16_ctrl/verification/switch_matrix_layout/drc/*/*.lyrdb | head -1); python3 - "$f" <<'EOF'
+import sys, klayout.rdb as rdb
+db=rdb.ReportDatabase(''); db.load(sys.argv[1])
+for c in db.each_category():
+    if c.num_items()==0: continue
+    print(c.name(), c.num_items())
+    for it in db.each_item_per_category(c.rdb_id()):
+        for v in it.each_value(): print('   ', str(v)[:160])
+EOF
+```
+
+</details>
+
+*[Inspect M3 spacing hit and off-grid bbox (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<EOF
+import klayout.db as db
+ly=db.Layout(); ly.read('$S/smx_A/s16_switch_matrix.gds'); t=ly.top_cell()
+print('bbox', t.bbox(), t.dbbox())
+m3=db.Region(t.begin_shapes_rec(ly.find_layer(42,0))).merged()
+probe=db.Region(db.Box(142600,178800,144800,180800))
+for p in (m3 & probe).each(): pass
+hits=[p for p in m3.each() if p.bbox().overlaps(probe.bbox())]
+for p in hits: print(p.bbox().to_dtype(0.001), p.num_points())
+# top-level shapes only
+for li in (ly.find_layer(42,0),):
+    for s in t.shapes(li).each_overlapping(db.Box(142600,178800,144800,180800)): print('top', s.dbbox())
+for inst in t.each_inst():
+    if inst.bbox().overlaps(db.Box(143600,179600,143800,180000)): print('inst', inst.cell.name, inst.dbbox())
+# PR boundary / anything beyond
+for li in ly.layer_indexes():
+    r=db.Region(t.begin_shapes_rec(li))
+    if r.is_empty(): continue
+    b=r.bbox()
+    if b.top>210140 or b.bottom<0 or b.left<0 or b.right>578200: print('beyond', ly.get_info(li), b.to_dtype(0.001))
+EOF
+```
+
+</details>
+
+*[Detail shapes around the M3 spacing hit (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<EOF
+import klayout.db as db
+ly=db.Layout(); ly.read('$S/smx_A/s16_switch_matrix.gds'); t=ly.top_cell()
+win=db.Box(142800,179000,144600,180900)
+for (l,d) in ((42,0),(41,0),(36,0),(42,10)):
+    li=ly.find_layer(l,d)
+    if li is None: continue
+    for s in t.shapes(li).each_overlapping(win):
+        if s.is_text(): print((l,d),'text',s.text.string, s.text.x, s.text.y); continue
+        poly=s.dpolygon if s.is_polygon() else db.DPolygon(s.dbbox()) if s.is_box() else s.dpath.polygon() if s.is_path() else None
+        pts=[(round(p.x,3),round(p.y,3)) for p in poly.each_point_hull() if 142.8<=p.x<=144.6 and 179.0<=p.y<=180.9]
+        print((l,d), s.dbbox(), pts)
+# decoder shapes in window
+dec=[i for i in t.each_inst()][0]
+for i in t.each_inst():
+    if i.cell.name=='s16_sm_decoder': dec=i
+r=db.Region(dec.cell.begin_shapes_rec(ly.find_layer(42,0))).transformed(dec.cplx_trans)
+for p in (r & db.Region(win)).each(): print('dec M3', p.bbox().to_dtype(0.001))
+lab=ly.find_layer(42,10)
+it=dec.cell.begin_shapes_rec(lab)
+for x in it.each():
+    s=x.shape()
+    if s.is_text():
+        tt=s.text.transformed(dec.cplx_trans*x.trans())
+        if win.contains(db.Point(tt.x,tt.y)): print('dec label', tt.string, tt.x, tt.y)
+EOF
+```
+
+</details>
+
+*[Read notch fill helper (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "def m2_notch_fill" -A40 macros/glue/scripts/layout_s16_sm_decoder.py
+```
+
+</details>
+
+*[Stop variant C; show supply_pads code (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; for p in $(pgrep -f "layout_s16_switch_matrix.py build"); do kill $p; done; cd /home/user/gf180_cm_ip__single2diff2single; grep -n "def supply_pads" -A30 macros/glue/scripts/layout_s16_switch_matrix.py
+```
+
+</details>
+
+*[Add M3 notch fill, fix pad rounding, launch two rebuilds (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a='''    import klayout.db as db
+    r = D.m2_notch_fill(gds, top_name)
+    ly = db.Layout(); ly.read(gds)'''
+b='''    import klayout.db as db
+    r = D.m2_notch_fill(gds, top_name)
+    r.update(m3_notch_fill(gds, top_name))
+    ly = db.Layout(); ly.read(gds)'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''            a, dpt = int(along / 2 / ly.dbu), int(depth / ly.dbu)'''
+b='''            a, dpt = int(round(along / 2 / ly.dbu)), int(round(depth / ly.dbu))     # int(1.4 / 0.001) = 1399'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''def supply_pads(gds, top_name'''
+b='''def m3_notch_fill(gds, top_name, space=0.28):
+    """D.m2_notch_fill on Metal3 (M3.2a): a gap narrower than the space rule inside ONE connected top-level Metal3
+    shape (a router pin-access jog folding back on its own wire) is filled; a gap between two shapes is only reported"""
+    import klayout.db as db
+    ly = db.Layout(); ly.read(gds)
+    top = ly.cell(top_name)
+    li = ly.layer(42, 0)
+    m3 = db.Region(top.shapes(li)).merged()
+    h = int(round(space / 2 / ly.dbu)) + 1
+    fills = (m3.sized(h).sized(-h) - m3).merged()
+    added, skipped = 0, []
+    for f in fills.each():
+        if m3.interacting(db.Region(f.sized(1))).count() == 1 and f.area() < int(1.0 / ly.dbu ** 2):
+            top.shapes(li).insert(f); added += 1
+        else:
+            skipped.append(f.bbox().to_dtype(ly.dbu).center().to_s())
+    ly.write(gds)
+    return {"m3_notch_fills": added, "m3_skipped": skipped}
+
+
+def supply_pads(gds, top_name'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; rm -rf $S/smx_A1 $S/smx_A2
+(SMX_OUT=$S/smx_A1 timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_A1.log 2>&1 &); sleep 40; (SMX_OUT=$S/smx_A2 timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py build > $S/smx_A2.log 2>&1 &); sleep 1; date -u +%H:%M
+```
+
+</details>
+
+*[Read decoder README template and repo status (in the cloud container; 98 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; cat macros/s16_ctrl/layout/README_s16_sm_decoder.md; ls macros/s16_ctrl/layout/; git status --short | head -30
+```
+
+</details>
+
+*[Check output dir defaults and script header (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "OUTDIR\s*=\|^MAC\|^ROOT\|^NAME\|^DEC_GDS" macros/glue/scripts/layout_s16_switch_matrix.py; sed -n 1,20p macros/glue/scripts/layout_s16_switch_matrix.py; git log --oneline -3
+```
+
+</details>
+
+Updating the script header to the floorplan as built while the rebuilds run.
+
+*[Update script docstring floorplan; check rebuild progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p='macros/glue/scripts/layout_s16_switch_matrix.py'; s=open(p).read()
+a=s[s.index('Floorplan: the decoder at the top'):s.index('    python3 macros/glue/scripts/layout_s16_switch_matrix.py [build|check|all|pins]')]
+b='''Floorplan (pin edges agreed with l2-slot, 13 Dec): the decoder at the top; below it two xgate rows, each xgate under
+the decoder output pair that drives it (the second xgate of a pair one row down, 6.3 um east), the pull-downs in the
+upper row; the analog trunks in the channel below the rows; the bus resistors (R270) in the east channel. Pins:
+harness signals (dig_out, dig_in, enable, vbias, analog_bus) on the east edge, every other signal on the west edge,
+vdd3 on the bottom edge, vdd5 / vss on the top edge (3 x 1.4 um Metal3 pads). Each east / west pin is one grid node
+with a Metal3 lane kept free in front of it. Routing: l2-slot's builder and router (imported unchanged), Metal1 to
+Metal3. Checks: as the decoder (p3block chain).
+
+'''
+s=s.replace(a,b); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; grep -E "attempt|post" $S/smx_A1.log $S/smx_A2.log | cut -c1-250
+```
+
+</details>
+
+*[Wait for rebuild A1 to finish (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; until [ $(grep -cE "post|Traceback|routing failed" $S/smx_A1.log) -ge 1 ]; do sleep 10; done; grep -E "attempt|post|Trace" $S/smx_A1.log $S/smx_A2.log | cut -c1-300; date -u +%H:%M
+```
+
+</details>
+
+*[Install rebuilt GDS and run full checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single; cp $S/smx_A1/s16_switch_matrix.gds $S/smx_A1/s16_switch_matrix_route.json macros/s16_ctrl/layout/; source .designinit >/dev/null 2>&1; export USER=root; (timeout 3000 python3 macros/glue/scripts/layout_s16_switch_matrix.py check > $S/smx_final_chk.log 2>&1 &); sleep 1; echo ok
+```
+
+</details>
+
+Now writing the README while the checks run.
+
+*[Wrote README_s16_switch_matrix.md (in the cloud container; 1 lines of output).]*
+
+*[Wait for checks and second rebuild; run XOR (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single; until grep -qE "netgen|Traceback" $S/smx_final_chk.log && grep -qE "post|Traceback" $S/smx_A2.log; do sleep 15; done; head -2 $S/smx_final_chk.log | cut -c1-400; grep -E "Verdict" $S/smx_final_chk.log; grep post $S/smx_A2.log; python3 scripts/l2_slot/xor_gds.py macros/s16_ctrl/layout/s16_switch_matrix.gds $S/smx_A2/s16_switch_matrix.gds s16_switch_matrix; date -u +%H:%M
+```
+
+</details>
+
+All checks pass on the final build: KLayout DRC 0, LVS match, negative test fails as it should, Magic DRC 0, netgen match, latch-up clean, rebuild XOR 0. Filling in the README and committing.
+
+*[Inspect results, renders and output sizes (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 -c "
+import json; r=json.load(open('macros/s16_ctrl/verification/switch_matrix_layout/RESULTS.json'))
+print({k:v for k,v in r.items() if k not in ('lu_check','metal3')})"; ls macros/s16_ctrl/layout/render/ | grep switch; ls -R macros/s16_ctrl/verification/switch_matrix_layout | head -30; du -sh macros/s16_ctrl/verification/switch_matrix_layout macros/s16_ctrl/layout/s16_switch_matrix.gds
+```
+
+</details>
+
+*[See which decoder result files are tracked (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git ls-files macros/s16_ctrl/verification/sm_decoder_layout macros/s16_ctrl/layout/render | cat; ls macros/s16_ctrl/verification/switch_matrix_layout/magic/*/; du -sh macros/s16_ctrl/verification/switch_matrix_layout/lvs/*.lvsdb macros/s16_ctrl/verification/switch_matrix_layout/drc/*/*.lyrdb
+```
+
+</details>
+
+Let me look at the render before committing.
+
+*[Read s16_switch_matrix.png (in the cloud container; image shown to the assistant).]*
+
+*[Fill checks table and stage the block files (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p='macros/s16_ctrl/layout/README_s16_switch_matrix.md'; s=open(p).read()
+t='''| Check | Result |
+| --- | --- |
+| KLayout DRC (PDK deck) | **0** |
+| KLayout LVS against the sheet's netlist (cells flattened into devices; 1256 devices) | **match** |
+| Negative LVS (`MXDEC_XG1_x1__M0` W doubled in the reference) | **fails, as it must** |
+| Magic DRC | **0** |
+| Magic extraction + netgen LVS | **match** |
+| Latch-up (`lu_check.py --per-well`): LU.3 / LU.4 ≤ 15 µm, LU.7 > 3 % | **0 over the limit, 0 without a tap, 0 below 3 %** |
+| Rebuild (a second build in another folder, `xor_gds.py`) | **XOR 0** |
+
+An earlier build failed netgen for one reason only: `ibias0` / `ibias1` had no devices, so Magic extracted no pins for
+them. They now get no pin (see Pins).'''
+assert 'CHECKS_TABLE' in s; s=s.replace('CHECKS_TABLE', t); open(p,'w').write(s)
+EOF
+git add macros/glue/scripts/layout_s16_switch_matrix.py macros/s16_ctrl/layout/s16_switch_matrix.gds macros/s16_ctrl/layout/s16_switch_matrix_route.json macros/s16_ctrl/layout/README_s16_switch_matrix.md macros/s16_ctrl/layout/render/s16_switch_matrix.png macros/s16_ctrl/layout/render/s16_switch_matrix_detail.png macros/s16_ctrl/netlist/lvs/s16_switch_matrix.cdl macros/s16_ctrl/netlist/lvs/s16_switch_matrix.spice macros/s16_ctrl/netlist/lvs/s16_switch_matrix_negative.cdl macros/s16_ctrl/verification/switch_matrix_layout/RESULTS.json macros/s16_ctrl/verification/switch_matrix_layout/drc/s16_switch_matrix.klayout.drc/s16_switch_matrix.lyrdb macros/s16_ctrl/verification/switch_matrix_layout/lvs/s16_switch_matrix.lvsdb macros/s16_ctrl/verification/switch_matrix_layout/magic/s16_switch_matrix.magic.drc/s16_switch_matrix.magic.drc.rpt macros/s16_ctrl/verification/switch_matrix_layout/magic/s16_switch_matrix.magic.lvs/s16_switch_matrix.lvs.out; git status --short | head; grep -c "" macros/s16_ctrl/netlist/lvs/s16_switch_matrix.spice; head -3 macros/s16_ctrl/netlist/lvs/s16_switch_matrix.spice | cut -c1-300
+```
+
+</details>
+
+*[Commit the switch-matrix block and push (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git commit -q -F - <<'EOF'
+s16_switch_matrix layout: one checked block, 578.2 x 210.14 um, l2-slot's pin edges
+
+Rev-2 switch matrix as one block: the decoder s16_sm_decoder (0xBAD) as a sub-block,
+31 xgates, the two pull-downs (l2s_n_w1l1), RB0..RB3 (bg_res cells). Harness pins
+on the east edge, every other signal on the west, vdd3 bottom, vdd5 / vss top.
+The receivers are not drawn; their nets are west pins.
+
+What the routing needed (driver only; l2-slot's builder and router unchanged):
+- the decoder on a 0.7 um multiple (grid phase of its 0.7 um pitch pins);
+- a 2.6 um Metal3 lane per east / west pin, blocked between pins;
+- an empty port target reported as a failure instead of crashing;
+- Metal3 notch fill inside one shape; supply pads rounded to the 5 nm grid.
+ibias0 / ibias1 touch no device here: no pin, and left out of the references.
+
+Checks: KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match,
+latch-up 0 over the limit, rebuild XOR 0.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git fetch -q origin claude/l1-logic-macros && git merge --no-edit -q FETCH_HEAD; out=$(git push -u origin claude/l1-logic-macros 2>&1); echo "$out" | tail -2; if echo "$out" | grep -q "\->"; then echo PUSHED; break; fi; sleep $((2**i)); done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 13 to completed.]*
+
+*[Inspect the notes worktree state (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; git log --oneline -3; ls; find . -iname "*RUNLOG*" -newer /dev/null 2>/dev/null | grep -i l1 | head; ls sudelbuecher/chatlog 2>/dev/null | tail -5
+```
+
+</details>
+
+*[Read the end of my RUNLOG and last notes commit (in the cloud container; 54 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; tail -40 sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md; git show --stat HEAD | head -20; ls sudelbuecher/logs/migration/l1-logic-macros/
+```
+
+</details>
+
+The switch-matrix block is pushed (08858cf1) and l2-slot and the coordinator have the outline and pins. Now adding the RUNLOG entry on sudel_buecher.
+
+*[Append RUNLOG entry and push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Switch-matrix layout** (coordinator: "go for the new block. cut corners with the layout. you have space on the slot",
+  target ~09:00 UTC; owner confirmed in session; "do away with the art" for this digital block). Pin edges agreed with
+  l2-slot: harness pins east, the rest west, vdd3 bottom, vdd5 / vss top.
+  - **08858cf1, pushed ~04:40:** `macros/s16_ctrl/layout/s16_switch_matrix.gds`, 578.2 × 210.14 µm, 36 cells.
+    - **Contents:** decoder 9f3acbe4 (sub-block), 31 xgates in two rows under their decoder outputs, 2 pull-downs
+      (`l2s_n_w1l1`), RB0..RB3 (bg_res cells, R270, east channel).
+    - **Not included:** the receivers; their nets are west pins.
+  - **Routing faults found and fixed in the driver** (l2-slot's router unchanged):
+    - **Pin lanes:** the router prefers vertical Metal3, so the first nets ran along the edge column and cut every later
+      one-node pin window off (64 failures even with wide channels). Fix: a 2.6 µm Metal3 lane per pin, blocked between
+      pins.
+    - **Grid phase:** a decoder placed off the 0.7 µm grid left the middle one of three adjacent 0.7 µm pins
+      (`dig_out[2]`) without access. The decoder now sits on a multiple of 0.7.
+    - **Empty targets:** an empty port target now counts as a failure (the router crashed on it).
+    - **Small fixes:** a same-shape Metal3 notch filled; the supply pads were 1 nm off grid (`int(1.4 / 0.001)` gives
+      1399), now rounded.
+  - **netgen mismatch** on the earlier build: `ibias0` / `ibias1` touch no device here, so they got no extracted pin.
+    They are now not block pins, and the references leave them out.
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, latch-up clean, rebuild XOR 0.
+  - **Pins and outline:** sent to l2-slot at ~04:30, unchanged in the final block. Coordinator and l2-slot told.
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros: s16_switch_matrix layout (08858cf1)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; out=$(git push origin HEAD:sudel_buecher 2>&1); echo "$out" | tail -1; if echo "$out" | grep -q "\->"; then echo PUSHED; break; fi; sleep $((2**i)); done
+```
+
+</details>
+
+*[Check how chat-log exports were done before (in the cloud container; 69 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; ls sudelbuecher/chatlog/ | head -30; git log --oneline -8 -- sudelbuecher/chatlog | cat; sed -n 1,30p sudelbuecher/chatlog/export_chatlog.py
+```
+
+</details>
+
+*[Inspect existing chat-log export and transcripts (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md; grep -c "^## " sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md; tail -5 sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md | cut -c1-200; ls -la /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/*.jsonl | head
+```
+
+</details>
+
+*[Find how the export header is produced (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; grep -n "model not named\|Exported through\|SPDX" sudelbuecher/chatlog/export_chatlog.py | head; grep -rn "export_chatlog" sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md | tail -3
+```
+
+</details>
+
+*[Read header code; trial export (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; sed -n 145,155p sudelbuecher/chatlog/export_chatlog.py; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl; O=sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $T $S/tmp_export.md "x" x x 2>&1 | tail -2 || true
+```
+
+</details>
+
+*[Find the earlier re-export procedure (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; grep -n -i "re-export\|chat log\|CHATLOG_" sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md | tail -8; git show --stat 5dd3d2b9 | tail -4; grep -n "^## " sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md | tail -5; grep -n "^## " $S/tmp_export.md 2>/dev/null | tail -3; grep -n "^## " /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/tmp_export.md | tail -3
+```
+
+</details>
+
+*[Read the documented export procedure (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mv /tmp_export.md /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/tmp_export.md; cd /home/user/sudel; sed -n 166,176p sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md; sed -n 249,256p sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md; ls sudelbuecher/logs/migration/l1-logic-macros/tool_logs | tail
+```
+
+</details>
+
+*[Look for a redaction script; count model identifiers (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; grep -rln "redact" sudelbuecher/chatlog/*.py sudelbuecher/logs/migration/l1-logic-macros/tool_logs 2>/dev/null | head; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; ls $S/*.py 2>/dev/null | head; grep -oE "claude-[a-z]+-[0-9][-0-9a-z\[\]]*|\b(Opus|Sonnet|Haiku|Fable) [0-9](\.[0-9])?\b" $S/tmp_export.md | sort | uniq -c
+```
+
+</details>
+
+*[Check redaction support in export script (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; grep -n -i "redact" sudelbuecher/chatlog/export_chatlog.py | head
+```
+
+</details>
+
+*[Re-export chat log with header fix and redaction (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl; O=sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md
+python3 -I sudelbuecher/chatlog/export_chatlog.py $T $S/tmp_export.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe MODEL_PLACEHOLDER | tail -1
+python3 - $S/tmp_export.md $O <<'EOF'
+import re, sys
+src, out = sys.argv[1:3]
+t = open(src).read()
+t = t.replace("Claude (configured model `MODEL_PLACEHOLDER`; the serving model may differ).",
+              "Claude (model not named: no model identifiers in repository files).")
+t, n1 = re.subn(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z\-\.]*(\[1m\])?", "[model]", t)
+t, n2 = re.subn(r"\b(Opus|Sonnet|Haiku|Fable) [0-9](\.[0-9])?\b", "[model]", t)
+left = re.findall(r"claude-(opus|sonnet|haiku|fable)-[0-9]|\b(Opus|Sonnet|Haiku|Fable) [0-9]", t)
+assert "MODEL_PLACEHOLDER" not in t
+open(out, "w").write(t)
+print("ids", n1, "names", n2, "left", len(left))
+EOF
+head -12 $O | tail -6; grep -c "^## Turn" $O; git diff --stat | tail -1
 ```
 
 </details>

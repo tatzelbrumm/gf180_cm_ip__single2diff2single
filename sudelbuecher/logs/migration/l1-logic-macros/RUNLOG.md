@@ -387,3 +387,41 @@ Times UTC, 2026-12-01.
   - **Pins:** 109 Metal3 on the edges.
   - **Side fix:** `verify_logic` read `sys.argv[1]` when imported (stray all/ build/ check/ folders, removed).
   - Coordinator told.
+- **Switch-matrix layout** (coordinator: "go for the new block. cut corners with the layout. you have space on the slot",
+  target ~09:00 UTC; owner confirmed in session; "do away with the art" for this digital block). Pin edges agreed with
+  l2-slot: harness pins east, the rest west, vdd3 bottom, vdd5 / vss top.
+  - **08858cf1, pushed ~04:40:** `macros/s16_ctrl/layout/s16_switch_matrix.gds`, 578.2 × 210.14 µm, 36 cells.
+    - **Contents:** decoder 9f3acbe4 (sub-block), 31 xgates in two rows under their decoder outputs, 2 pull-downs
+      (`l2s_n_w1l1`), RB0..RB3 (bg_res cells, R270, east channel).
+    - **Not included:** the receivers; their nets are west pins.
+  - **Routing faults found and fixed in the driver** (l2-slot's router unchanged):
+    - **Pin lanes:** the router prefers vertical Metal3, so the first nets ran along the edge column and cut every later
+      one-node pin window off (64 failures even with wide channels). Fix: a 2.6 µm Metal3 lane per pin, blocked between
+      pins.
+    - **Grid phase:** a decoder placed off the 0.7 µm grid left the middle one of three adjacent 0.7 µm pins
+      (`dig_out[2]`) without access. The decoder now sits on a multiple of 0.7.
+    - **Empty targets:** an empty port target now counts as a failure (the router crashed on it).
+    - **Small fixes:** a same-shape Metal3 notch filled; the supply pads were 1 nm off grid (`int(1.4 / 0.001)` gives
+      1399), now rounded.
+  - **netgen mismatch** on the earlier build: `ibias0` / `ibias1` touch no device here, so they got no extracted pin.
+    They are now not block pins, and the references leave them out.
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, latch-up clean, rebuild XOR 0.
+  - **Pins and outline:** sent to l2-slot at ~04:30, unchanged in the final block. Coordinator and l2-slot told.
+- **Chat log re-exported** through the record stamped 2026-12-13 05:41 Berlin (59 turns). Header line without a model
+  name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in.
+- **Switch matrix rebuilt with 17 xgates** (owner via the coordinator, ~04:45: "17 gates with the new bias_dist_pd"). Seven
+  messages had queued while I built 08858cf1, so it was against the superseded rev 2.
+  - **dba6c16b, pushed ~04:52:** the sheet and symbol are g2-slot's, taken by path from `claude/g2-slot` 169c15ca, with
+    `s16_bias_rx.sch` / `.sym`. 22 cells: decoder, 17 xgates, 2 pull-downs, RB0..RB3.
+  - **Pins:**
+    - Top edge, as l2-slot / coordinator asked: the 28 select lines, en_rb_b and bch_* at x 8..50, bus3 at x 196.35,
+      en_rx* and rx_ext_in at x 219..223.
+    - West and east pins keep their 04:31 slots; supply pads and outline (578.2 × 210.14) unchanged.
+    - No pin for ibias0/1 or vpg_*/vpc_*: only the receivers touch them.
+  - **Driver changes:** top-edge Metal3 lanes; one-node supply windows; `block_pins()` drops untouched ports in the pin
+    plan and the references.
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match (1228 devices), latch-up clean,
+    rebuild XOR 0. A local .gitignore covers the check intermediates.
+  - **Docs:** the sheet doc and xschem README now say `gen_s16_switch_matrix.py` writes rev 2 and must not be run over
+    g2-slot's sheet.
+  - l2-slot (commit + pin list + the symbol difference) and the coordinator told.

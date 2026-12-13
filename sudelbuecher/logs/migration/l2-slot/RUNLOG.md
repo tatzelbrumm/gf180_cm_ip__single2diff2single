@@ -636,3 +636,30 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   decoder_fit.py shows shared cells identical, DRC 0 (d0089929). Not integrated: its outputs drive the switch matrix,
   whose sheet is a functional draft (xgates for bias selection, s16_bias_rx symbol only, no slot sheet with it).
   Reported to the coordinator as A (deliver with old s16_ctrl, switch matrix next pass) or B (switch matrix first).
+
+## 2026-12-13 (Europe/Berlin) option B: slot side of the switch matrix (owner 03:50 UTC "go for the new block")
+
+- Fallback package with the old s16_ctrl committed (923c8f10) and then dropped by the owner ("do not use the fallback").
+- Agreed with l1-logic-macros: s16_switch_matrix ~570 x 200 at (384.3, 21.0), harness pins on its east edge in the
+  wrapper's order, analog / enable pins west, vdd3 bottom, vdd5 / vss top; receivers outside the block (mine).
+- s16_bias_rx from g2-slot 899dbfd8 (f22b9e53): DRC 0, LVS match, Magic 0, netgen match (LU.7 guideline < 3 %).
+- Slot flow switch-matrix mode (354bb854, cc282525): g2-slot's slot sheet taken by path; receivers and XIS / XID
+  placed; strip nets from the sheet; supply-tied pins to the block taps; 37-pin fan-in on unique grid rows; Metal4
+  straps to the block's supply pads; KLayout reference with glue cells flattened. Dry run with a stand-in block:
+  routed first attempt, DRC 0, LVS match, Magic 0, netgen match.
+- Owner 04:10: bias_dist_pd is redesigned (4 branches per channel), receivers with PMOS outputs; sheets ~05:15.
+  Prepared: p3block automatic placer (463e5a9d; today's bias_dist_pd sheet -> 196.7 x 50.4, all checks pass).
+
+## 2026-12-13 (Europe/Berlin) slot with the switch matrix: checked and packaged (05:25 UTC)
+
+- g2-slot 169c15ca (bias_dist_pd redesigned, receivers with gate lines): bias_dist_pd and s16_bias_rx first by the
+  automatic placer (963da054), rejected by the owner ("I want common centroid"); rebuilt with l1-pmos-arrays'
+  generator pinned 52fd4122 (bd_prims.py): one rot_mirror per gate line, irb / ivcm cascodes on one gate line, end
+  dummies; receiver MPR and MN1 / MN2 as matched pieces. bias_dist_pd 198.8 x 92.4, s16_bias_rx 23.8 x 65.8; all checks
+  pass (f4a04a26, 603cf34e).
+- Aloisius art window (owner 04:55): lower left (1000, 160), 145 x 215, kept free on all layers; DRC 0 with the real
+  art placed in a copy.
+- l1-logic-macros' s16_switch_matrix dba6c16b (accepted bb20468f) integrated: routed first attempt. First check found
+  Via3 errors and supply shorts from my straps covering the matrix's whole supply Metal3 runs; fixed to pad-only straps
+  (180bb475). Checks then all pass (7e1d7e65); rcx 3229 devices; clean rebuild byte-identical; package MAKE_PACKAGE ok
+  (29a7e536, interface DRC 0 design-rule items). Not pushed to gf180_cm_slot16. Reported to the coordinator.
