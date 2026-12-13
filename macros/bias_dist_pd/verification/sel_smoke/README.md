@@ -33,3 +33,12 @@ Bench: `run_sel_smoke.py`. The output is in `results.txt`.
   - "not valid" turns everything off.
 - **Supply current I(vdd5):** 17–38 µA, depending on the code.
   - When the external current is not selected, the bench's ideal 5 µA source on analog_bus3 has no path. It returns through drain junctions to vdd5, which is why I(vdd5) reads −3.6 µA when not valid. This is a bench artifact.
+
+## Rerun 13 Dec ~09:10 UTC: the bandgap runs whenever the word is valid (owner)
+
+Decoder: en_bg = valid (XC4 / XC5 / XC6 removed). bias_dist_pd: ivcm is one bandgap leg on vpc_bg. Results in
+`results.txt`:
+- en_bg = 5 V in every valid code;
+- ivcm = 5.244 uA (bandgap) in every valid code, 0 when not valid;
+- every channel's own current is unchanged.
+I(vdd_5v0) in OA-only codes rises by the bandgap core: about +11 .. +12 uA in this bench (all OA: 18.8 -> 30.2 uA).

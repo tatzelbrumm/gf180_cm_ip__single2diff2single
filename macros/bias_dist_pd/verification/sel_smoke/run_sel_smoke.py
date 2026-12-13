@@ -66,7 +66,7 @@ CASES = [  # (label, code, expected: s2d d2s irb ivcm)
     ('BIN 11 BOUT 11 BRB 11 (external)', dict(bin_=3, bout=3, brb=3)),
     ('BIN 00 BOUT 01 BRB 10 (mixed)', dict(bin_=0, bout=1, brb=2)),
     ('BIN 01 BOUT 10 BRB 01 (OA off)', dict(bin_=1, bout=2, brb=1)),
-    ('BIN 11 BOUT 00 BRB 11 (BG off)', dict(bin_=3, bout=0, brb=3)),
+    ('BIN 11 BOUT 00 BRB 11 (no BG channel)', dict(bin_=3, bout=0, brb=3)),
     ('SIG 111 BIN 10 BOUT 10 BRB 10', dict(sig=7, bin_=2, bout=2, brb=2)),
     ('not valid', dict(valid=0)),
 ]

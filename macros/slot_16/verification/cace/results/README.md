@@ -12,6 +12,19 @@ cases) was designed but never run: its transient stalled in a 5-case smoke test,
 Case-by-case difference: `compare_schematic_rcx.md` (largest: vcm 3.4 mV, vref 2.5 mV, I(vdd_5v0) 3.8 uA,
 I(vdd_3v3) 10 nA).
 
+## Rerun 13 Dec ~09:15 UTC: bandgap on whenever the word is valid (owner decision)
+
+The decoder now sets en_bg = valid. In bias_dist_pd, ivcm is one bandgap leg.
+
+| Mode | Pass | Note |
+| --- | ---: | --- |
+| 0 OA | **17 / 17** | vcm 1.088 .. 1.149 V (was 3 / 17) |
+| 1 bandgap | 14 / 14 | |
+| 2 .. 5 | 4 / 4 (no limits) | typical vcm 1.131 V, vref 0.636 V; ext vcm 1.250 V |
+| 6 disabled | 3 / 4 | vdd_3v3 656 nA at ff 125 C 3.6 / 5.5 V (limit 240 nA): the decoder's static current, still open |
+
+The OA mode now carries the bandgap core: typical I(vdd_5v0) is 176.5 uA (was 164.8 uA).
+
 ## Rerun 13 Dec 07:20 UTC: slot with the switch matrix and the redesigned bias_dist_pd (schematic view)
 
 Template rebuilt for the 13 Dec slot. It drives all 24 dig_in bits with the switch-matrix code word; the mode table is in
