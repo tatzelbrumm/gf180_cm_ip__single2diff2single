@@ -829,3 +829,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - 03:48 UTC l2-slot: fallback package with old s16_ctrl committed 923c8f10 (claude/l2-slot); block outline proposal to l1-logic-macros (x 384.3..1180, y 21..372; east edge 44 harness pins; region x 380.5..1190, y 17..378 empty).
 - ~03:55 UTC owner: "Do not use the fallback package." 923c8f10 is not a candidate; l2-slot told. Delivery = slot with s16_switch_matrix only.
 - Owner asked what the cascoded branches are: explained (bias_dist_pd channels, mirror + cascode PMOS, selection by cascode gate, 4 per channel = 12, 6 new); open whether the xgate shortcut leaves bias_dist_pd pins unchanged, g2-slot to settle.
+- 03:55 UTC g2-slot: slot deck as power-up transient (owner's go in its session), 050096f8, 39/39, Ivdd3 ≥ 0 everywhere; linear MOS caps (charge form crawled at 4 corners). My clean rerun: 39/39, cases.csv byte-identical. Merged --no-ff 9b61880f, ACCEPTANCE 3273d9da, pushed.
