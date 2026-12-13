@@ -892,3 +892,10 @@ docs/OPERATING_LIMITS.md; no run on the switch-matrix slot yet).
 - Branch claude/coordinator-powerdown e05baaab (on e52bb2ad): README gets the decisions and a "Reproduce" section
   (tools and versions, xschem netlist step, xschem exit code 10 note, netlist checksum d985e110 of non-comment lines).
 - Data sheet for the owner: https://claude.ai/artifact/AGFYhnhog1sp5EMPaHRfFW (supply sequencing and power-down).
+
+## 2026-12-13 11:00 UTC: final slot pass accepted, migration pushed
+
+- l2-slot final pass claude/l2-slot 1a812330, slot_16.gds md5 7ca0de4a. Coordinator rerun 1 at 1a812330: byte-identical,
+  all checks and package pass. Merged l2-slot, coordinator-powerdown (g2-slot e52bb2ad), l1-logic-macros 3c636399,
+  l1-pmos-arrays 537fa1d4, l1-nmos-arrays d7110607. Rerun 2 (check on the merged tree 93a5ae09): all pass.
+- migration pushed at 60a0245f (ACCEPTANCE entry). gf180_cm_slot16 main unchanged at a3e981e: waiting for the owner's go.
