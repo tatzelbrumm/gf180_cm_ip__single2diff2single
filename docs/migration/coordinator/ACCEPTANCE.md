@@ -1797,3 +1797,23 @@ Clean rerun in a detached worktree: `python3 scripts/l2_slot/p3prims.py fetch`, 
 | Rebuild vs committed GDS | XOR 0 |
 
 Note: the build deletes the tracked file `macros/s16_ctrl/verification/switch_matrix_layout/.gitignore` (harmless, to fix later).
+
+## 13 Dec: slot_16 with the switch matrix and handoff package (`claude/l2-slot` 29a7e536)
+
+Clean rerun in a detached worktree at 29a7e536, with the frame from `tatzelbrumm/gf180_cm_slot16` (commit 0033b25,
+`final/gds/slot_16.gds`) given as `SLOT16_GDS`: `python3 scripts/l2_slot/p3prims.py fetch`,
+`python3 scripts/l2_slot/bd_prims.py fetch`, `p3slotroute.py . route`, `supplies`, `check`;
+`bash scripts/harness/make_package.sh <workdir>`.
+
+| Check | Result |
+| --- | --- |
+| KLayout DRC / LVS / ports / negative LVS | 0 / match / ok / fails, as it must |
+| Pad rails, harness strips, strip probe | clean, clean, match |
+| Magic DRC / netgen | 0 / match |
+| Latch-up LU.3 / LU.4 / LU.7 | 0 over / 0 without tap / 0 below 3 % |
+| Rebuild vs committed `macros/slot_16/layout/slot_16.gds` | XOR 0, md5 7ea98b9942f856ca79a39aacfc39f8c2 |
+| Package (`handoff/gf180_cm_slot16/`) | MAKE_PACKAGE ok, view LVS PASS both pads, interface DRC 0 design-rule items |
+
+Merged into `migration` with `--no-ff`, together with `claude/g2-slot` bdadd2a1 (sheets and smoke checks) and
+`claude/l1-logic-macros` dba6c16b. One conflict, `macros/s16_ctrl/schematic/xschem/README.md`: l1-logic-macros' row
+for `s16_switch_matrix.sch` taken (it describes g2-slot's sheet, which is the one now on `migration`).
