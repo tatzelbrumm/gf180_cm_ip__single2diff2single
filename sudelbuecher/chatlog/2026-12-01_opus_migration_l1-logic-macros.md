@@ -7,8 +7,8 @@ SPDX-License-Identifier: Apache-2.0
 Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (model not named: no model identifiers in repository files).
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
-The internal reasoning trace is not included. Redacted: model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-12 23:34; later turns are not in this file.
+The internal reasoning trace is not included.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 01:32; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -9047,7 +9047,7 @@ cd /home/user/sudel/sudelbuecher/chatlog && python3 - <<'EOF'
 import re
 src = "/var/tmp/claude-0/R/chat_new.md"
 s = open(src).read()
-s = s.replace("Claude (configured model `unnamed`; the serving model may differ).",
+s = s.replace("Claude (model not named: no model identifiers in repository files).",
               "Claude (model not named: no model identifiers in repository files).", 1)
 s = s.replace("The internal reasoning trace is not included.\n",
               "The internal reasoning trace is not included. Redacted: model identifiers.\n", 1)
@@ -10611,7 +10611,7 @@ Pushed (f6a040a8). Reporting to the coordinator:
 
 Now the running log and the chat log on `sudel_buecher`:
 
-*[Update RUNLOG, re-export the chat log, push notes (in the cloud container).]*
+*[Update RUNLOG, re-export the chat log, push notes (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10646,7 +10646,7 @@ EOF
 cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl /var/tmp/claude-0/R/chat_new2.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -1; python3 - <<'EOF'
 import re
 s = open("/var/tmp/claude-0/R/chat_new2.md").read()
-s = s.replace("Claude (configured model `unnamed`; the serving model may differ).",
+s = s.replace("Claude (model not named: no model identifiers in repository files).",
               "Claude (model not named: no model identifiers in repository files).", 1)
 s = s.replace("The internal reasoning trace is not included.\n",
               "The internal reasoning trace is not included. Redacted: model identifiers.\n", 1)
@@ -10660,6 +10660,725 @@ cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/sudel_buecher)"
+```
+
+</details>
+
+*[Set task 9 to completed.]*
+
+I drew the sheet of the proposed slot 16 switch matrix that you asked for via the coordinator, and pushed it to `claude/l1-logic-macros` as commit f6a040a8. It adds files only; no existing file changed.
+
+**Files:**
+- `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`, the sheet;
+- two placeholder symbols: `s16_sm_decoder.sym` (the decoder) and `s16_bias_rx.sym` (the bias-current receiver);
+- `render/s16_switch_matrix.png` and `render/s16_switch_matrix.pdf`;
+- `macros/glue/scripts/gen_s16_switch_matrix.py`, which generates the sheet;
+- `macros/glue/scripts/check_s16_switch_matrix.py`, which checks the netlist.
+
+**What it shows.** It draws the coordinator's draft as written, at functional level, in the style of your 12 Dec edits of `s16_ctrl`:
+- **Layout:** one decoder block on the left (3.3 V logic and level shifters, not drawn yet), one column of xgates, the analog nets as vertical lines right of the column, and the ports on the right edge.
+- **Controls:** every decoder output sits at the height of its switch, so each control is one straight wire.
+- **Signal crossbar:** the ld, lx, sb and bd switch pairs, with bus0 and bus1 behind their bus resistors.
+- **Pad bias voltages:** `vcm` and `vref`, each from the replica, the harness `vbias` or the bus, or switched off by a pull-down; plus the two monitors.
+- **Bias currents:** a crossbar from the four sources to `s2d_iref`, `d2s_iref` and `irb`, with three receiver blocks, and the OA and bandgap currents to bus 2 and bus 3. A note on the sheet says the real selection is by cascode gate.
+- **Text on the sheet:** the bit assignment and the truth tables from the draft, beside each band.
+
+**Open decisions from the draft, marked in red next to the parts they concern:**
+1. Bit assignment, the KEY guard and the two isolation codes.
+2. Whether modes E and F tap the bus on the input-pad side (drawn) or the output-pad side.
+3. Whether `ibias0` feeds the pads and `ibias1` the replica (drawn), or one harness line feeds all.
+4. How conflicts on bus 2 and bus 3 are handled: by the test script, or by decoder priority.
+5. Read-back of the decoded state on `dig_out`.
+6. The ReplicaBias macro: its name, and who builds it.
+
+**Checks:**
+- **xschem netlist:** nothing is missing, every net has a name, and all 44 instances connect exactly as intended, pin by pin.
+- **`sch_lint`:** no short. It lists 72 places where a pin lies inside a wire. All of them are the supply pins on the vertical vdd5 and vss lines through the switch column, the same arrangement as in your `s16_ctrl`.
+- **Not run:** no simulation, as the task said.
+
+After reading the renders I moved the truth tables to the right in a larger font, moved the red markers off the wires, and removed duplicate pin names on the decoder.
+
+I reported this to the coordinator. The running log and the chat log on `sudel_buecher` are updated (eccfac5f, 42 turns, no model identifiers). I'm waiting for the next step.
+
+## Turn 43 — 2026-12-13 00:06
+
+**User:**
+
+where's the document that explains the schematic?
+
+**Assistant:**
+
+*[Check where the explaining documents live (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration; for b in HEAD origin/migration; do echo "$b: $(git ls-tree --name-only $b docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md 2>/dev/null || true)"; done; git log -1 --format="%h %ad %s" --date=short origin/migration -- docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | cut -c1-120; ls docs/migration/l1-logic-macros/; grep -c "^T " macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch
+```
+
+</details>
+
+There isn't one. I didn't write a document for the sheet itself. The explanation currently sits in three places:
+
+- **The design it draws:** the coordinator's draft `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md` (e3d1d6a4). It is only on `migration`, not on my branch, so someone looking at `claude/l1-logic-macros` won't find it.
+- **On the sheet:** 18 text blocks, namely the title and source line, the bit assignment, a truth table beside each band, the note on cascode-gate selection, and the red OPEN 1–6 markers.
+- **My commit message (f6a040a8) and my report to the coordinator:** what each band contains, and the checks.
+
+None of these explains how to read the sheet. That means which draft section each band implements, what each instance does (XLD1, XVC3, XRXE, …), the control naming (`x` / `x_b` for `ena` / `ena_b`), what is placeholder (decoder, receivers), and how to regenerate and check it.
+
+I'd write `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`. It would cover:
+- the source draft and its status;
+- one table per band, mapping instance to control, input, output and function;
+- the decoder outputs;
+- what is simplified compared with the draft;
+- the open points;
+- the regenerate and check commands.
+
+Should I write it there, or rather as a README next to the sheet in `macros/s16_ctrl/schematic/xschem/`?
+
+## Turn 44 — 2026-12-13 00:07
+
+**User:**
+
+Both.
+
+**Assistant:**
+
+Both, then. A short README next to the sheet, saying how to read it and where to find more, and the full explanation under `docs/migration/l1-logic-macros/`. So that the instance tables can't drift from the drawing, I'll generate them from the generator's pin map instead of typing them. First, what's already in the sheet folder:
+
+*[Check the folder and list instances from the pin map (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/s16_ctrl/schematic/xschem/ macros/s16_ctrl/ ; ls macros/s16_ctrl/schematic/xschem/README* macros/s16_ctrl/README* 2>/dev/null; python3 - <<'EOF'
+import json
+e = json.load(open("/var/tmp/claude-0/R/sw/s16_switch_matrix.expect"))
+order = [k for k in e if k != "XDEC"]
+for k in order:
+    v = e[k]
+    if "ena" in v: print(f"| `{k}` | `{v['ena']}` / `{v['ena_b']}` | `{v['in']}` | `{v['out']}` |")
+    elif "G" in v: print(f"| `{k}` | `{v['G']}` (gate) | (pull-down) | `{v['D']}` |")
+    elif "en" in v: print(f"| `{k}` | `{v['en']}` | `{v['iin']}` | `{v['iout']}` |")
+    elif "P" in v: print(f"| `{k}` | – | `{v['P']}` | `{v['M']}` |")
+print(len(order))
+EOF
+```
+
+</details>
+
+*[Wrote S16_SWITCH_MATRIX_SHEET.md (in the cloud container; 1 lines of output).]*
+
+Now the README next to the sheet. It gives a short overview of the folder, how to read the new sheet, and points to the full document:
+
+*[Wrote README.md (in the cloud container; 1 lines of output).  
+Edited README.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push both documents (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "opus\|sonnet\|haiku\|fable\|claude-" docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md; git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git add docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md && git commit -q -F - <<'EOF'
+Explain s16_switch_matrix.sch: full document and a README next to the sheet
+
+- docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md: how to read the
+  sheet; every instance with control, source and destination per band; the
+  decoder's pins, bit assignment and decode ([D] from the draft, [I] inferred
+  where it says "likewise"); ports; what is simplified or left out; the open
+  points OPEN 1-6; regenerate, check and render commands; results.
+  Two points found while writing it, not yet on the sheet: the pull-down state
+  when the word is not valid (today XPDV / XPDR are on en5_b), and the naming
+  wart XRB_* (replica-bias switches) next to XRB0..3 (bus resistors).
+- macros/s16_ctrl/schematic/xschem/README.md (new): the folder's sheets and
+  symbols, s16_switch_matrix in brief, commands, a pointer to the full
+  document.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"; git status --short | head -3
+```
+
+</details>
+
+Pushed (29ee47de). A short note to the coordinator, since the document raises two points the sheet doesn't show yet:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both documents are written and pushed to `claude/l1-logic-macros` (29ee47de):
+
+- **Full document:** `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`. It covers:
+  - the source draft and the sheet's status;
+  - how to read the layout and its wiring conventions;
+  - every instance, band by band, with its control, source, destination and function;
+  - the decoder's pins, bit assignment and decode table;
+  - the ports, what the sheet simplifies or leaves out, and the open points OPEN 1–6;
+  - the commands to regenerate, check and render, and the check results.
+
+  Each decode line is marked as taken from the draft or inferred where the draft says only "likewise". The inferred ones are the receiver enables and the selection between bus 2 and bus 3 for the external current.
+- **README next to the sheet:** `macros/s16_ctrl/schematic/xschem/README.md` (new). It lists the folder's sheets and symbols, explains the switch matrix sheet briefly, and points to the full document. It also says that once you edit the sheet by hand, your version is the source and the generator must not be rerun over it.
+
+Two things came up while writing. Both are in the document; the sheet is unchanged, and I've told the coordinator:
+1. **Pull-downs when the control word is invalid.** The draft only says "every switch open". Today the `vcm` and `vref` pull-downs close whenever the slot is disabled. Keeping that would make `vcm_off` read "VCM = 11 or word invalid", and `vref_off` likewise.
+2. **Confusable names.** The replica-bias switches `XRB_OA` … `XRB_EXT` look like the bus resistors `XRB0` … `XRB3`. Renaming the switches, for example to `XIRB_*`, would change no connection.
+
+Should I rename the replica-bias switches in `s16_switch_matrix.sch` from `XRB_*` to `XIRB_*`, and add the pull-down question to the sheet as a seventh open point?
+
+## Turn 45 — 2026-12-13 00:38
+
+**User:**
+
+Which document do the red comments in s16_switch_matrix.sch refer to?
+
+**Assistant:**
+
+*[Check what the red markers and header cite (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^T {" macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch | grep -E "Source:|OPEN" | cut -c1-200; echo "== draft section 10:"; git show origin/migration:docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | sed -n '/^## 10/,$p'; echo "== on my branch? $(git ls-tree --name-only HEAD docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | wc -l)"
+```
+
+</details>
+
+The red OPEN 1–6 comments refer to the coordinator's draft `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, section 10, "Decisions for the owner". The OPEN numbers are that section's item numbers, one to one:
+
+| Red comment | Item in section 10 of the draft |
+|---|---|
+| OPEN 1 | Bit assignment, the `KEY` guard, the two isolation codes |
+| OPEN 2 | Bus polarity in E / F: input-pad side (sb) or output-pad side (bd) |
+| OPEN 3 | Harness lines: `ibias0` to the pads and `ibias1` to the replica, or one line for all |
+| OPEN 4 | Bus 2 / bus 3 conflicts: test script or hardware priority |
+| OPEN 5 | Read-back on `dig_out`: yes / no, and which bits |
+| OPEN 6 | The `ReplicaBias` macro: name, and who builds it |
+
+Two weaknesses in how the sheet points there:
+- **The red comments don't name the document.** Only the header line at the top of the sheet makes the link: "Source: …S16_SWITCH_MATRIX_MODES.md (migration c6b9f34f) …; its section 10 decisions are open and marked OPEN on the sheet." Someone reading just a red comment can't tell where it comes from.
+- **The draft is only on `migration`, not on `claude/l1-logic-macros`.** On my branch the reference points to a file that isn't there. My new `S16_SWITCH_MATRIX_SHEET.md` on the branch does list all six items in its section 8.
+
+I could make each red comment self-contained, for example "OPEN 2 (S16_SWITCH_MATRIX_MODES.md §10.2): …". Should I add that reference to each of the six red comments on the sheet?
+
+## Turn 46 — 2026-12-13 00:40
+
+**User:**
+
+i need the full document and the schematic IN THE SAME BRANCH. NOW.
+
+**Assistant:**
+
+*[Bring the draft into the branch, commit, push, verify (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --format="%h %ad %s" --date=short origin/migration -3 -- docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | cut -c1-110; git diff --stat c6b9f34f origin/migration -- docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md | tail -1; git checkout origin/migration -- docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md && git commit -q -F - <<'EOF'
+docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md : the switch matrix draft, taken from migration
+
+The coordinator's draft that s16_switch_matrix.sch draws (owner: the
+document and the schematic in the same branch). Taken unchanged from
+origin/migration (file last changed in e3d1d6a4). The sheet's header and its
+red OPEN 1-6 marks refer to this file's section 10.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; for i in 1 2 3 4; do git push -q -u origin claude/l1-logic-macros 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l1-logic-macros; echo "local $(git rev-parse --short HEAD) remote $(git rev-parse --short origin/claude/l1-logic-macros)"; for f in docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.pdf; do git cat-file -e origin/claude/l1-logic-macros:$f && echo "on branch: $f"; done; [ "$(git rev-parse origin/migration:docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md)" = "$(git rev-parse origin/claude/l1-logic-macros:docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md)" ] && echo "identical to migration's copy"
+```
+
+</details>
+
+The document and the schematic are now both on `claude/l1-logic-macros`, pushed as e2df6b18.
+
+The design document is the coordinator's draft, taken unchanged from `migration` (it hasn't changed there since the sheet was drawn). It keeps the same path, so the sheet's header line now points to a file that exists on this branch, and the red OPEN 1–6 comments refer to its section 10.
+
+Everything about the switch matrix on this branch:
+- **The design document:** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`
+- **The schematic:** `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`
+- **Its pictures:** `render/s16_switch_matrix.png` and `render/s16_switch_matrix.pdf`, in the same folder
+- **How to read the schematic:** `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`
+- **Overview of the folder:** `macros/s16_ctrl/schematic/xschem/README.md`
+
+## Turn 47 — 2026-12-13 01:18
+
+**User:**
+
+Use existing sb switches
+External reference current: use only one analog bus line.
+External reference bias voltage: use only one analog bus line.
+Monitor voltage: either vcm or vref, use only one analog bus line.
+Make the resistors smaller. Why were they 50kOhms in the first place?
+make pad_ref_rb a full blown macro, oa_core_pd and bg_core_pd as well.
+
+decisions:
+1. approved
+2. input pad-side bus polarity in E/F
+3. Harness current lines ibias0 for pads and ibias1 to replica gen, as proposed
+4. if after the reordering of analog bus lines there is still conflict, hardware priority
+5. after reordering, yes, readback.
+6. I think pad_ref_rb should be the macro. l2-slot?
+
+Rewrite the S16_SWITCH_MATRIX_MODES and S16_SWITCH_MATRIX_SHEET accordingly, as well as the s16_switch_matrix schematic. 
+It probably makes sense to have separate transmission gate columns for the signals and associated analog bus lines,
+and for the bias currents and voltages and associated analog bus lines. Maybe it even makes sense to assign one of analog buses 2/3 to voltage and the other to current.
+
+**Assistant:**
+
+Those are your decisions, plus a restructuring. Before rewriting I need the facts behind the one open question you asked: why the bus series resistors are 50 kΩ. Searching the slot's netlists, notes and the g2-slot documents:
+
+*[Search for the rationale of the 50 kΩ bus resistors (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration; sed -n '25,60p' macros/slot_16/netlist/source/slot_16.spice | cut -c1-200; echo "=== grep 50k rationale:"; git grep -n -i -E "50 ?k(Ω|ohm|\b)|XRB[0-3]|r_length=50u" origin/migration -- 'docs/*.md' 'macros/slot_16/*.md' 'macros/slot_16/netlist/source/*.spice' 'docs/launch/*' | grep -v -E "\.spice:[0-9]+:XRB" | cut -c1-260 | head -25
+```
+
+</details>
+
+*[Read bus pin limits, bias current levels, xgate unpowered result (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/OPERATING_LIMITS.md | sed -n '148,158p' | cut -c1-260; echo "== bias currents into the channels:"; git grep -n -h -i -E "s2d_iref|d2s_iref|irb" origin/migration -- 'docs/chipalooza3_as_delivered/datasheets/*.md' | grep -i -E "uA|µA" | head -5 | cut -c1-220; grep -n "unpowered\|does not isolate" macros/glue/README.md | head -4 | cut -c1-200
+```
+
+</details>
+
+*[Find the documented bias current level (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log origin/migration --format="%h %s" | grep -i -E "35 / 46|Ib = " | head -3 | cut -c1-200; git grep -n -i -E "Ib.{0,20}(35|46) ?u?A" origin/migration -- 'macros/pad_ref_rb' 'docs/migration/g2-slot' | head -4 | cut -c1-200
+```
+
+</details>
+
+*[Wrote gen_s16_switch_matrix.py (in the cloud container; 1 lines of output).]*
+
+Generating revision 2 and running the netlist check and the lint:
+
+*[Generate revision 2 and run netlist check and lint (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/R/sw2 && mkdir -p $W && python3 macros/glue/scripts/gen_s16_switch_matrix.py $W && source .designinit >/dev/null 2>&1 && python3 macros/glue/scripts/check_s16_switch_matrix.py $W; echo "check exit $?"; D=$PWD/macros/s16_ctrl/schematic/xschem; python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib $D --lib $PWD/macros $D/s16_switch_matrix.sch > $W/lint.txt 2>&1; echo "lint exit $?: SHORT $(grep -c SHORT $W/lint.txt); THROUGH $(grep -c THROUGH $W/lint.txt)"; grep THROUGH $W/lint.txt | grep -v -E "\.(vdd|vss) at " | head -5; grep -E "not found" $W/lint.txt | head -3
+```
+
+</details>
+
+*[Render revision 2 (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; D=$PWD/macros/s16_ctrl/schematic/xschem; R=/var/tmp/claude-0/R/sw2/render; mkdir -p $R; rm -f $R/*; printf 'source %s/xschemrc\nset initial_geometry {1500x2000}\n' "$D" > $R/rc; (cd $D && PWD=$D timeout 180 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $R/rc --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $R/s.svg; xschem exit closewindow force" $D/s16_switch_matrix.sch > $R/log 2>&1); python3 -c "
+import cairosvg; from PIL import Image; R='$R'
+cairosvg.svg2png(url=R+'/s.svg', write_to=R+'/s.png', output_width=1500, background_color='white')
+cairosvg.svg2png(url=R+'/s.svg', write_to=R+'/hi.png', output_width=5200, background_color='white')
+print(Image.open(R+'/s.png').size)"
+```
+
+</details>
+
+*[Read s.png (in the cloud container; image shown to the assistant).]*
+
+*[Crop the marker spots and the west column (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/R/sw2/render && python3 -c "
+from PIL import Image
+im = Image.open('hi.png'); w, h = im.size; print(w, h)
+def c(n, a, b, cc, d): im.crop((int(a*w), int(b*h), int(cc*w), int(d*h))).save(n)
+c('z_w.png', 0.0, 0.12, 0.36, 0.42)
+c('z_top.png', 0.30, 0.08, 0.72, 0.15)
+c('z_rb2.png', 0.50, 0.15, 0.72, 0.22)
+ims = [Image.open(f) for f in ('z_top.png','z_rb2.png','z_w.png')]
+W = max(i.size[0] for i in ims); H = sum(i.size[1] for i in ims) + 20
+out = Image.new('RGB', (W, H), 'white'); y = 0
+for i in ims: out.paste(i, (0, y)); y += i.size[1] + 10
+out.thumbnail((1500, 2600)); out.save('z_all.png'); print(out.size)"
+```
+
+</details>
+
+*[Read z_all.png (in the cloud container; image shown to the assistant).]*
+
+*[Apply the fixes, regenerate, check, render crops (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "macros/glue/scripts/gen_s16_switch_matrix.py"
+s = open(p).read()
+old_tab = s[s.index('text("""SIG  mode'):s.index('X_PL, west[-1][7] + 260, 0.33, True)')]
+new_tab = '''text("""SIG  mode                   ld  lx  sb  bd  en_s2d en_d2s
+000  A straight              on  -   -   -   1      1
+001  B crossed               -   on  -   -   1      1
+010  C input pad to bus      -   -   on  -   1      0
+011  D bus to output pad     -   -   -   on  0      1
+100  E = A, tapped to bus    on  -   on  -   1      1
+101  F = B, tapped to bus    -   on  on  -   1      1
+110  isolate, pads on        -   -   -   -   1      1
+111  isolate, pads off       -   -   -   -   0      0
+(each AND valid)  ld: A, E   lx: B, F   sb: C, E, F   bd: D
+en_s2d = valid AND NOT (D or 111)
+en_d2s = valid AND NOT (C or 111)
+Harness: analog_ena[0], [1] for C to F.
+E / F tap the bus on the input-pad side with the
+existing sb switches (owner, 13 Dec, decision 2).
+Pad enables split: slot_16 gets en_3v3_s2d, en_3v3_d2s.
+Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k).""", '''
+s = s.replace(old_tab, new_tab)
+s = s.replace('mark("TO CONFIRM 3: RB2 / RB3 2 k, RB0 / RB1 5 k\\n(were 50 k); check by simulation", X_RB - 260, yof["XVC3"] - 110)',
+              'mark("TO CONFIRM 3: bus resistors RB0 / RB1 5 k,\\nRB2 / RB3 2 k (were 50 k); check by\\nsimulation", X_PL, yof["XSB1"] - 120, 0.28)')
+s = s.replace('mark("TO CONFIRM 4: read-back map on dig_out\\n(text, right)", X_CE, Y_DEC_TOP + 120)',
+              'mark("TO CONFIRM 4: read-back map on dig_out (text column, top right)", X_CE, Y_LAST + 70)')
+open(p, "w").write(s)
+print("ok")
+EOF
+grep -n "TO CONFIRM 3: bus\|TO CONFIRM 4: read-back map on dig_out (text" macros/glue/scripts/gen_s16_switch_matrix.py | cut -c1-80; W=/var/tmp/claude-0/R/sw2; python3 macros/glue/scripts/gen_s16_switch_matrix.py $W && source .designinit >/dev/null 2>&1 && python3 macros/glue/scripts/check_s16_switch_matrix.py $W | tail -1; D=$PWD/macros/s16_ctrl/schematic/xschem; python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib $D --lib $PWD/macros $D/s16_switch_matrix.sch > $W/lint.txt 2>&1; echo "lint exit $?: SHORT $(grep -c SHORT $W/lint.txt); THROUGH $(grep -c THROUGH $W/lint.txt) (non-supply $(grep THROUGH $W/lint.txt | grep -v -cE '\.(vdd|vss) at '))"; R=$W/render; rm -f $R/*.svg $R/*.png; (cd $D && PWD=$D timeout 180 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $R/rc --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $R/s.svg; xschem exit closewindow force" $D/s16_switch_matrix.sch > $R/log 2>&1); python3 -c "
+import cairosvg; from PIL import Image; R='$R'
+cairosvg.svg2png(url=R+'/s.svg', write_to=R+'/hi.png', output_width=5200, background_color='white')
+im = Image.open(R+'/hi.png'); w, h = im.size
+def c(a, b, cc, d): return im.crop((int(a*w), int(b*h), int(cc*w), int(d*h)))
+ims = [c(0.30, 0.08, 0.72, 0.13), c(0.0, 0.25, 0.30, 0.33), c(0.0, 0.40, 0.36, 0.50), c(0.30, 0.86, 0.72, 0.92)]
+W = max(i.size[0] for i in ims); H = sum(i.size[1] for i in ims) + 40
+out = Image.new('RGB', (W, H), 'white'); y = 0
+for i in ims: out.paste(i, (0, y)); y += i.size[1] + 10
+out.thumbnail((1500, 2400)); out.save(R+'/z2.png'); print(out.size)"
+```
+
+</details>
+
+*[Read z2.png (in the cloud container; image shown to the assistant).]*
+
+*[Flip RB1, regenerate, check and crop the west side (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "macros/glue/scripts/gen_s16_switch_matrix.py"
+s = open(p).read()
+old = '''            if side == "W":               # rot 1 flip 1: M at X_RA - 30 (port side), P at X_RA + 30, B below
+                wire(xt, r, X_RA + 30, r, net)
+                comp(RES, X_RA, r, 1, 1, props)
+                wire(X_RA - 30, r, X_PL, r, f"analog_bus{k}")
+                comp("devices/iopin.sym", X_PL, r, 0, 1, f"name=p_analog_bus{k}\\nlab=analog_bus{k}")
+                wire(X_RA, r + 20, X_RA, r + 30, "vss")              # bulk: down, then to the west vss trunk
+                wire(X_RA, r + 30, X_A - 20, r + 30, "vss")'''
+new = '''            if side == "W":               # M at X_RA - 30 (port side), P at X_RA + 30; bus0: B below, bus1: B above
+                up = net == "bus1"            # (bus1 sits on XBD2's row: its bulk wire runs above, clear of XBD2)
+                wire(xt, r, X_RA + 30, r, net)
+                comp(RES, X_RA, r, 1, 0 if up else 1, props)
+                wire(X_RA - 30, r, X_PL, r, f"analog_bus{k}")
+                comp("devices/iopin.sym", X_PL, r, 0, 1, f"name=p_analog_bus{k}\\nlab=analog_bus{k}")
+                yb = r - 30 if up else r + 30
+                wire(X_RA, r - 20 if up else r + 20, X_RA, yb, "vss")   # bulk to the west vss trunk
+                wire(X_RA, yb, X_A - 20, yb, "vss")'''
+assert old in s
+s = s.replace(old, new)
+open(p, "w").write(s)
+print("ok")
+EOF
+W=/var/tmp/claude-0/R/sw2; python3 macros/glue/scripts/gen_s16_switch_matrix.py $W && source .designinit >/dev/null 2>&1 && python3 macros/glue/scripts/check_s16_switch_matrix.py $W | tail -1; D=$PWD/macros/s16_ctrl/schematic/xschem; python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib $D --lib $PWD/macros $D/s16_switch_matrix.sch > $W/lint.txt 2>&1; echo "lint exit $?: SHORT $(grep -c SHORT $W/lint.txt); THROUGH $(grep -c THROUGH $W/lint.txt) (non-supply $(grep THROUGH $W/lint.txt | grep -v -cE '\.(vdd|vss) at '))"; R=$W/render; rm -f $R/*.svg $R/*.png; (cd $D && PWD=$D timeout 180 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $R/rc --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $R/s.svg; xschem exit closewindow force" $D/s16_switch_matrix.sch > $R/log 2>&1); python3 -c "
+import cairosvg; from PIL import Image; R='$R'
+cairosvg.svg2png(url=R+'/s.svg', write_to=R+'/hi.png', output_width=5200, background_color='white')
+im = Image.open(R+'/hi.png'); w, h = im.size
+im.crop((0, int(0.10*h), int(0.36*w), int(0.42*h))).resize((int(0.36*w*0.55), int(0.32*h*0.55))).save(R+'/zw.png'); print('ok')"
+```
+
+</details>
+
+*[Read zw.png (in the cloud container; image shown to the assistant).]*
+
+The west side is clean. RB1's bulk wire runs above XBD2, and the TO CONFIRM 3 marker and the SIG table stay clear of every wire. Writing the final PNG and PDF:
+
+*[Write the final renders of revision 2 (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/claude-0/R/sw2/render; O=macros/s16_ctrl/schematic/xschem/render; python3 -c "
+import cairosvg; from PIL import Image
+cairosvg.svg2png(url='$R/s.svg', write_to='$O/s16_switch_matrix.png', output_width=2400, background_color='white')
+cairosvg.svg2pdf(url='$R/s.svg', write_to='$O/s16_switch_matrix.pdf', background_color='white')
+print(Image.open('$O/s16_switch_matrix.png').size)"; git status --short
+```
+
+</details>
+
+Now the design document. I'm rewriting `S16_SWITCH_MATRIX_MODES.md` as revision 2, with your decisions recorded and the remaining confirmations listed:
+
+*[Wrote S16_SWITCH_MATRIX_MODES.md (in the cloud container; 1 lines of output).]*
+
+## Turn 48 — 2026-12-13 01:30
+
+**Assistant:**
+
+*[The context was compacted automatically at 01:30. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Show working tree status and doc sizes (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short && git log --oneline -3 && wc -l docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md
+```
+
+</details>
+
+*[Survey the generator's structure and names (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "OUT_W\|OUT_E\|TRUNK\|RES_ON\|PORT\|def \|^[A-Z_]* = \|TO CONFIRM\|'X[A-Z0-9_]*'" macros/glue/scripts/gen_s16_switch_matrix.py | head -150
+```
+
+</details>
+
+*[Read generator instance tables, texts and port names (in the cloud container; 132 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 50,100p macros/glue/scripts/gen_s16_switch_matrix.py && sed -n 330,405p macros/glue/scripts/gen_s16_switch_matrix.py && grep -n "^v\|^B 5" macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sym | head -3; grep -o "lab=[a-z_0-9\[\]:]*" macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sym | tr '\n' ' '; echo; grep -c "^C {" macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch; grep -o "lab=[a-z_0-9\[\]:]*" macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch | sort -u | tr '\n' ' '
+```
+
+</details>
+
+*[List decoder symbol pins and sheet ports (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && grep -o "name=[a-z_0-9:\[\]]* dir=[a-z]*" s16_sm_decoder.sym | tr '\n' ';'; echo; grep -c "dir=" s16_sm_decoder.sym; grep -o "{ipin.sym\|{opin.sym\|{iopin.sym" s16_switch_matrix.sch | sort | uniq -c; grep -E "(ipin|opin|iopin).sym" s16_switch_matrix.sch | grep -o "lab=[^ }]*" | tr '\n' ' '
+```
+
+</details>
+
+*[List decoder pins and sheet ports properly (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep "^B 5" s16_sm_decoder.sym | head -3; grep "^B 5" s16_sm_decoder.sym | sed -E 's/.*name=([^ }]*).*dir=([a-z]*).*/\1:\2/' | tr '\n' ' '; echo; grep -E "pin.sym" s16_switch_matrix.sch | head -2; grep -E "pin.sym" s16_switch_matrix.sch | sed -E 's/^C \{([a-z]*pin).sym\}.*lab=([^ }]*).*/\1:\2/' | tr '\n' ' '
+```
+
+</details>
+
+Status: the design document `S16_SWITCH_MATRIX_MODES.md` is rewritten. Next I'm rewriting the sheet explanation and the folder README, then committing and pushing.
+
+*[Wrote S16_SWITCH_MATRIX_SHEET.md (in the cloud container; 1 lines of output).]*
+
+*[Update the folder README for revision 2 (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+python3 - <<'EOF'
+p='README.md'
+s=open(p).read()
+start=s.index('| `s16_switch_matrix.sch` |')
+s=s.replace('''| `s16_switch_matrix.sch` | **Proposal**: the redesigned switch matrix, functional level, for the owner's review. See below. |''','''| `s16_switch_matrix.sch` | **Proposal, revision 2 (13 Dec)**: the redesigned switch matrix, functional level, for the owner's review. See below. |''')
+s=s.replace('''| `s16_sm_decoder.sym` | Placeholder block of that proposal: the 3.3 V decode plus the level shifters, not drawn. |''','''| `s16_sm_decoder.sym` | Placeholder block of that proposal: the 3.3 V decode, the bus priority, the read-back and the level shifters, not drawn. |''')
+s=s.replace('''| `s16_bias_rx.sym` | Placeholder block of that proposal: the bias-current receiver (in the draft, an NMOS diode turned to PMOS gates). |''','''| `s16_bias_rx.sym` | Placeholder block of that proposal: the bias-current receiver (an NMOS diode turned to PMOS gates). |''')
+i=s.index('## `s16_switch_matrix.sch` in brief')
+s=s[:i]+'''## `s16_switch_matrix.sch` in brief
+
+**Source.** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, revision 2, on this branch: the coordinator's
+draft, rewritten with the owner's decisions of 13 Dec.
+
+**Status.** Nothing on it is simulated. The points still to confirm are marked in red (TO CONFIRM 1 to 5).
+
+**Full explanation:** `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`. It has:
+- every instance with its control, source and destination;
+- the decoder's pins, decode and read-back;
+- why the bus resistors were 50 kΩ and why they are smaller now;
+- the simplifications and the commands.
+
+**How to read it:**
+
+*Left to right:*
+- the signal ports and `RB0` / `RB1`;
+- the signal trunks;
+- **group A**, the west switch column: the signal crossbar;
+- the decoder block `XDEC`, with pins on both sides;
+- **groups B1 / B2**, the east switch column: the bias voltages and currents;
+- the bias trunks and `RB2` / `RB3`;
+- the bias, control and read-back ports;
+- the truth tables in a text column.
+
+*The three groups:*
+- **A, signals** (`ld`, `lx`, `sb`, `bd`): the input-pad outputs `outp` / `outn` go straight or crossed to the
+  output-pad inputs `vinp` / `vinn`, or to analog bus 0 / 1. Modes E / F tap the bus with the same `sb` switches.
+- **B1, voltages on bus 2:**
+  - `vcm` from the replica (`vcm_rb`), the harness (`vbias`), bus 2, or off (pull-down `PDV`);
+  - `vref` the same, also from bus 2, with `PDR`;
+  - one monitor puts `vcm_rb` or `vref_rb` on bus 2.
+- **B2, currents on bus 3,** drawn as a crossbar:
+  - the sources: Oguey-Aebischer `i_oa`, bandgap `i_bg`, harness `ibias0` / `ibias1` through the receivers
+    `XRX0` / `XRX1`, and an external current from bus 3 through `XEXT` and `XRXE`;
+  - the consumers: `s2d_iref`, `d2s_iref`, `irb`;
+  - OA or BG can put a reference current on bus 3 (`XIOA`, `XIBG`).
+
+  In the real circuit the selection is by cascode gate; the xgates stand for it.
+
+*Bus resistors:* `RB0` / `RB1` 5 kΩ, `RB2` / `RB3` 2 kΩ (were 50 kΩ; TO CONFIRM 3).
+
+*Wiring conventions:*
+- **Controls.** Every switch is controlled by `x` / `x_b` (xgate `ena` / `ena_b`). The decoder output sits at the
+  switch's height, so the control is a straight wire. Pairs of switches with one control share two short taps.
+- **Switch direction.** xgate `in` is the source side and `out` the destination. The west xgates are mirrored.
+- **Connections.** A dot is a connection; lines crossing without a dot are not.
+- **Supplies.** `vdd5` and `vss` run straight down each switch column, through every xgate's supply pins.
+
+**Regenerate and check:**
+
+```
+python3 macros/glue/scripts/gen_s16_switch_matrix.py <work_dir>
+python3 macros/glue/scripts/check_s16_switch_matrix.py <work_dir>
+```
+
+The generator wrote the sheet and both placeholder symbols. Once the owner edits the sheet by hand, his version is
+the source: do not rerun the generator over it. Check it by netlist instead.
+
+Results, revision 2:
+- 0 "IS MISSING";
+- every net named;
+- all 41 instances connect as intended;
+- `sch_lint`: no short.
+'''
+open(p,'w').write(s)
+EOF
+git -C /home/user/gf180_cm_ip__single2diff2single diff --stat
+~~~~
+
+</details>
+
+*[Re-run the generator and checker before commit (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/sm_chk && mkdir -p $W && cp macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch /tmp/committed_copy.sch && python3 macros/glue/scripts/gen_s16_switch_matrix.py $W >/dev/null 2>&1; cmp macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch /tmp/committed_copy.sch && echo "sheet unchanged by regen"; git status --short; python3 macros/glue/scripts/check_s16_switch_matrix.py $W 2>&1 | tail -5
+```
+
+</details>
+
+*[Fetch, commit revision 2 and push the branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch origin claude/l1-logic-macros 2>&1 | tail -1 && git log --oneline HEAD..FETCH_HEAD | head && git add docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/glue/scripts/gen_s16_switch_matrix.py macros/s16_ctrl/schematic/xschem/README.md macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.pdf macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.png macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sym macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch && git commit -q -F - <<'EOF'
+s16_switch_matrix revision 2: owner's decisions of 13 Dec, sheet and both documents
+
+Sheet (macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch, generated by
+macros/glue/scripts/gen_s16_switch_matrix.py):
+- two switch columns: west group A (signals, bus 0/1), east groups B1
+  (pad voltages and monitor, bus 2) and B2 (bias currents and reference
+  current, bus 3), decoder in the middle with pins on both sides
+- bus 2 is the voltage line (VCM/VREF external in, one monitor out),
+  bus 3 the current line (external current in, one reference current out);
+  XBL and the bus-3 voltage switches removed
+- E/F tap the bus with the existing sb switches (decision 2)
+- bus resistors RB0/RB1 5 k, RB2/RB3 2 k (were 50 k)
+- decoder gains dig_out[11:0] read-back and bus priority; XRB_* renamed XIRB_*
+- open points marked TO CONFIRM 1 to 5
+
+Docs: docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md rewritten as
+revision 2 with the decisions; docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md
+and the folder README rewritten for the new sheet.
+
+Checks: netlist 0 IS MISSING, no unnamed nets, 41 of 41 instances as intended,
+0 pin mismatches; sch_lint no short.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git log --oneline -1 && for i in 1 2 3 4; do git push -u origin claude/l1-logic-macros 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
+
+Pushed as 17a7e3e4. Next I'm notifying the coordinator and l2-slot.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the notes on sudel_buecher: the RUNLOG entry, then the chat-log export.
+
+*[Inspect the notes worktree and RUNLOG tail (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head && tail -20 sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md
+```
+
+</details>
+
+*[Append RUNLOG, re-export chat log, commit and push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Owner, 12-13 Dec: the full document and the sheet in the same branch.**
+  - 29ee47de: `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md` and a README next to the sheet.
+  - e2df6b18: the coordinator's draft `S16_SWITCH_MATRIX_MODES.md`, taken from migration onto this branch.
+- **Owner, 13 Dec: switch matrix revision 2.** The owner's instructions:
+  - use the existing sb switches;
+  - one bus line each for the external current, the external voltage and the monitor;
+  - smaller resistors ("why were they 50 kOhms?");
+  - `pad_ref_rb`, `oa_core_pd` and `bg_core_pd` become full macros;
+  - decisions 1-6;
+  - separate switch columns for signals and for bias.
+- **Delivered as 17a7e3e4:**
+  - **Sheet:** two columns.
+    - West, group A: signals, bus 0/1.
+    - East: group B1, voltages on bus 2 (VCM / VREF external, MON); group B2, currents on bus 3 (BIN / BOUT / BRB
+      external, IREF).
+    - Decoder in the middle, with pins on both sides and `dig_out[11:0]`.
+    - XBL, `XMRF`, `XOA2/3`, `XBG2/3` and `XEX2/3` are gone; new are `XMVR`, `XIOA`, `XIBG` and `XEXT`.
+    - `XRB_*` renamed `XIRB_*`.
+    - TO CONFIRM 1-5 in red.
+  - **Docs:** MODES rewritten as revision 2, with decisions, bit map, read-back map, priority, resistor rationale and
+    the macros section; SHEET doc and README rewritten.
+  - **Resistors:** RB0/RB1 5 k, RB2/RB3 2 k.
+    - Why 50 k: g2-slot's criterion 3 of 1 Dec, protection against an unpowered slot, based on analog_switch_small's
+      ~7 mA.
+    - Why it is moot: the harness bus switch, and the xgate's ~0.26 mA unpowered.
+    - At 10-50 µA of bias current, 50 k would drop 0.5-2.3 V.
+  - **Checks:** 0 IS MISSING, no `net<N>`, 41 of 41 instances pin-exact; `sch_lint` no SHORT, 64 THROUGH (supply pins
+    only).
+  - **Messaged:** the coordinator (take MODES rev 2 onto migration; assign the macro builder) and l2-slot (macro
+    request; resistor change pending).
+EOF
+cd sudelbuecher/chatlog && O=2026-12-01_opus_migration_l1-logic-macros.md && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl $O "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -2 && python3 - "$O" <<'EOF'
+import re,sys
+p=sys.argv[1]; s=open(p).read()
+s=s.replace("Claude (model not named: no model identifiers in repository files).","Claude (model not named: no model identifiers in repository files).")
+if "Redacted: model identifiers." not in s:
+    s=s.replace("The internal reasoning trace is not included.","The internal reasoning trace is not included. Redacted: model identifiers.",1)
+s=re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?","[model]",s)
+s=re.sub(r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) \d+(\.\d+)?\b","[model]",s)
+open(p,'w').write(s)
+EOF
+grep -cE "claude-(opus|sonnet|haiku|fable)-[0-9]|(Opus|Sonnet|Haiku|Fable) [0-9]" $O; grep -c "^## " $O; cd /home/user/sudel && git add -A sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md sudelbuecher/chatlog/$O && git commit -q -m "l1-logic-macros: switch matrix revision 2 (17a7e3e4) in RUNLOG; chat log re-exported
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -2; for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done
 ```
 
 </details>

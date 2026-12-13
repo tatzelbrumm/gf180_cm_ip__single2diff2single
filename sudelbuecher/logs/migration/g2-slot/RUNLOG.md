@@ -314,3 +314,16 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
 - CACE unit scaling: data must be SI (CACE scales to the display unit); first run had doubled scaling (false fails).
 - Results: schematic 39/39 pass (51 s), rcx (l2-slot 1cb9d2af) 39/39 pass (2 min 29 s); clean-worktree rerun of e37ccae3
   reproduces both exactly. Commit e37ccae3 on claude/g2-slot.
+
+## 2026-12-13 — replica re-sync and bypass-cap macro (owner decisions of 13 Dec, via the coordinator)
+
+- Merged origin/migration (d612a14b). Pad sizes from claude/g2-input-pad 3510adf9 (DEVICES v6).
+- pad_ref_rb: F = 4 x CX (30u/3u nf 2 m 4; a single 120u device has no model bin), BNC 1u/6u; BNK / bnx: no counterpart.
+  bypass_rb removed; new macros/bypass_cap (area in um2), XCBM / XCBR in slot_16. check_sheets 0 mismatches.
+  Device list sent to the coordinator at 88f27345 (F later corrected to m 4).
+- Sheet placement: first spot overlapped XPDV / XPDR labels (free-space search ignored label text); moved to a free
+  area found with text extents; render checked.
+- rb_v6.py: 180 runs per reference (MOS x R independent). vref 0.28..0.61 V fails the 0.47..0.81 V band at -40 / 27 C;
+  cause BNC L 15 -> 6 (vbnc down about 0.24 V, as in the pad). vcm, current (<= 16.3 uA), start-up (<= 1.28 us) pass.
+  Bench bug found: bandgap mode must power down the OA core (both summed: iref 10 uA); fixed in the bench.
+- Commits 88f27345, 06b82518 on claude/g2-slot. Open: window at low vref (g2-input-pad) or a replica above the copy.
