@@ -170,3 +170,6 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   the cascode columns, same leg per column). First DRC: PP.5a (implant 0.16 instead of 0.23 along the poly at the
   dummies) fixed. All checks clean, single-row ring, LU.7 >= 4.7 %; claude/l1-pmos-arrays 3fec6251; reported to
   l2-slot (pins, port order, dummies) and the coordinator.
+- 13 Dec, about 09:10 to 09:11 UTC (l2-slot, urgent: g2-slot 2ccae785, owner: vcm from the bandgap only; checked in the
+  sheet first): `bd_rxh1_pmos` 35.26 x 20.12 and `bd_rxe_pmos` 65.30 x 24.08 without the ivcm leg; all checks clean;
+  claude/l1-pmos-arrays 537fa1d4; reported to l2-slot and the coordinator.
