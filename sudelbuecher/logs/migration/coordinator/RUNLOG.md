@@ -879,3 +879,16 @@ Sent to l2-slot (go for the final slot pass: bias_dist_pd 81d80882, matrix and d
 combined NMOS array) and to l1-nmos-arrays. No push to gf180_cm_slot16 without the owner's go.
 Owner question open: can slot 16 be powered down although it connects to pads (answer in chat, from harness RTL and
 docs/OPERATING_LIMITS.md; no run on the switch-matrix slot yet).
+
+## 2026-12-13 10:30 UTC: power-down cases, owner decisions, reproduce recipe for Tim
+
+- g2-slot power-down cases 1-3 on the switch-matrix slot: claude/g2-slot e52bb2ad,
+  `macros/slot_16/verification/power_down/` (deck `scripts/g2slot/pd_cases.py`). Pads fail-safe with the slot off
+  (pad leakage <= 20 nA, enables off, no back-powering). Exception: vbias held at 1 V into the dead slot (48.6 mA ideal
+  source, floating vdd_5v0 to 0.63 V). vdd_3v3 off / vdd_5v0 on: 559 nA (earlier slot 4.12 mA).
+- Owner decisions: vbias by firmware rule (open 0x52 bit 2 before slot vdd_5v0 off), no design change; 559 nA accepted.
+- Coordinator clean rerun of all 112 points at e52bb2ad: reproduced (I(vdd_5v0) within 0.3 nA, vbias 31 nA of 48.6 mA).
+  Second rerun of case 2 from a fresh GitHub clone with env -i, empty HOME, PDK_ROOT elsewhere: reproduced.
+- Branch claude/coordinator-powerdown e05baaab (on e52bb2ad): README gets the decisions and a "Reproduce" section
+  (tools and versions, xschem netlist step, xschem exit code 10 note, netlist checksum d985e110 of non-comment lines).
+- Data sheet for the owner: https://claude.ai/artifact/AGFYhnhog1sp5EMPaHRfFW (supply sequencing and power-down).
