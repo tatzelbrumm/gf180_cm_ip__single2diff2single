@@ -1,0 +1,84 @@
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=XC"
+}
+V {}
+S {}
+E {}
+P 4 5 -140 -240 140 -240 140 240 -140 240 -140 -240 {}
+B 5 37.5 -242.5 42.5 -237.5 {name=vdd5 dir=inout}
+B 5 -42.5 -242.5 -37.5 -237.5 {name=vdd3 dir=inout}
+B 5 -2.5 237.5 2.5 242.5 {name=vss dir=inout}
+B 5 -142.5 -202.5 -137.5 -197.5 {name=enable dir=in}
+B 5 -142.5 -182.5 -137.5 -177.5 {name=dig_in[23:0] dir=in}
+B 5 -142.5 -162.5 -137.5 -157.5 {name=ibias0 dir=inout}
+B 5 -142.5 -142.5 -137.5 -137.5 {name=ibias1 dir=inout}
+B 5 137.5 -202.5 142.5 -197.5 {name=en_s2d dir=out}
+B 5 137.5 -182.5 142.5 -177.5 {name=en_d2s dir=out}
+B 5 137.5 -162.5 142.5 -157.5 {name=en_oa dir=out}
+B 5 137.5 -142.5 142.5 -137.5 {name=en_oa_b dir=out}
+B 5 137.5 -122.5 142.5 -117.5 {name=en_bg dir=out}
+B 5 137.5 -102.5 142.5 -97.5 {name=en_bg_b dir=out}
+B 5 137.5 -82.5 142.5 -77.5 {name=en_rb dir=out}
+B 5 137.5 -62.5 142.5 -57.5 {name=en_rb_b dir=out}
+B 5 137.5 -42.5 142.5 -37.5 {name=bch_s2d_b dir=out}
+B 5 137.5 -22.5 142.5 -17.5 {name=bch_d2s_b dir=out}
+B 5 137.5 -2.5 142.5 2.5 {name=dig_out[11:0] dir=out}
+B 5 137.5 17.5 142.5 22.5 {name=outp dir=inout}
+B 5 137.5 57.5 142.5 62.5 {name=vinp dir=inout}
+B 5 137.5 37.5 142.5 42.5 {name=outn dir=inout}
+B 5 137.5 77.5 142.5 82.5 {name=vinn dir=inout}
+B 5 -142.5 -102.5 -137.5 -97.5 {name=analog_bus0 dir=inout}
+B 5 -142.5 -82.5 -137.5 -77.5 {name=analog_bus1 dir=inout}
+B 5 -142.5 -22.5 -137.5 -17.5 {name=vcm_rb dir=inout}
+B 5 137.5 97.5 142.5 102.5 {name=vcm dir=inout}
+B 5 -142.5 -122.5 -137.5 -117.5 {name=vbias dir=inout}
+B 5 -142.5 -62.5 -137.5 -57.5 {name=analog_bus2 dir=inout}
+B 5 -142.5 -2.5 -137.5 2.5 {name=vref_rb dir=inout}
+B 5 137.5 117.5 142.5 122.5 {name=vref dir=inout}
+B 5 -142.5 17.5 -137.5 22.5 {name=i_oa dir=inout}
+B 5 137.5 137.5 142.5 142.5 {name=s2d_iref dir=inout}
+B 5 -142.5 37.5 -137.5 42.5 {name=i_bg dir=inout}
+B 5 137.5 157.5 142.5 162.5 {name=d2s_iref dir=inout}
+B 5 137.5 177.5 142.5 182.5 {name=irb dir=inout}
+B 5 -142.5 -42.5 -137.5 -37.5 {name=analog_bus3 dir=inout}
+T {vdd5} 35 -246 0 1 0.15 0.15 {}
+T {vdd3} -35 -246 0 0 0.15 0.15 {}
+T {vss} -10 220 0 0 0.15 0.15 {}
+T {enable} -135 -206 0 0 0.15 0.15 {}
+T {dig_in[23:0]} -135 -186 0 0 0.15 0.15 {}
+T {ibias0} -135 -166 0 0 0.15 0.15 {}
+T {ibias1} -135 -146 0 0 0.15 0.15 {}
+T {en_s2d} 135 -206 0 1 0.15 0.15 {}
+T {en_d2s} 135 -186 0 1 0.15 0.15 {}
+T {en_oa} 135 -166 0 1 0.15 0.15 {}
+T {en_oa_b} 135 -146 0 1 0.15 0.15 {}
+T {en_bg} 135 -126 0 1 0.15 0.15 {}
+T {en_bg_b} 135 -106 0 1 0.15 0.15 {}
+T {en_rb} 135 -86 0 1 0.15 0.15 {}
+T {en_rb_b} 135 -66 0 1 0.15 0.15 {}
+T {bch_s2d_b} 135 -46 0 1 0.15 0.15 {}
+T {bch_d2s_b} 135 -26 0 1 0.15 0.15 {}
+T {dig_out[11:0]} 135 -6 0 1 0.15 0.15 {}
+T {outp} 135 14 0 1 0.15 0.15 {}
+T {vinp} 135 54 0 1 0.15 0.15 {}
+T {outn} 135 34 0 1 0.15 0.15 {}
+T {vinn} 135 74 0 1 0.15 0.15 {}
+T {analog_bus0} -135 -106 0 0 0.15 0.15 {}
+T {analog_bus1} -135 -86 0 0 0.15 0.15 {}
+T {vcm_rb} -135 -26 0 0 0.15 0.15 {}
+T {vcm} 135 94 0 1 0.15 0.15 {}
+T {vbias} -135 -126 0 0 0.15 0.15 {}
+T {analog_bus2} -135 -66 0 0 0.15 0.15 {}
+T {vref_rb} -135 -6 0 0 0.15 0.15 {}
+T {vref} 135 114 0 1 0.15 0.15 {}
+T {i_oa} -135 14 0 0 0.15 0.15 {}
+T {s2d_iref} 135 134 0 1 0.15 0.15 {}
+T {i_bg} -135 34 0 0 0.15 0.15 {}
+T {d2s_iref} 135 154 0 1 0.15 0.15 {}
+T {irb} 135 174 0 1 0.15 0.15 {}
+T {analog_bus3} -135 -46 0 0 0.15 0.15 {}
+T {switch matrix} -60 -20 0 0 0.3 0.3 {}
+T {@name} -140 250 0 0 0.2 0.2 {}
