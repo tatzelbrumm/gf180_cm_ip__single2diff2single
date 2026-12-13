@@ -102,7 +102,7 @@ Flattening unmatched subcell std_tiel_4 in circuit s16_switch_matrix (1)(1 insta
 Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__tiel_4[[4]] in circuit s16_switch_matrix (1)(1 instance)
 Flattening unmatched subcell hv_inv_1 in circuit s16_switch_matrix (1)(37 instances)
 Flattening unmatched subcell level_shift_5v in circuit s16_switch_matrix (1)(37 instances)
-Flattening unmatched subcell xgate in circuit s16_switch_matrix (1)(31 instances)
+Flattening unmatched subcell xgate in circuit s16_switch_matrix (1)(17 instances)
 Flattening unmatched subcell l2s_n_w1l1 in circuit s16_switch_matrix (1)(2 instances)
 Flattening unmatched subcell sm_rb_sig in circuit s16_switch_matrix (1)(1 instance)
 Flattening unmatched subcell sm_rb_bias in circuit s16_switch_matrix (1)(1 instance)
@@ -113,13 +113,13 @@ Subcircuit summary:
 Circuit 1: s16_switch_matrix               |Circuit 2: s16_switch_matrix               
 -------------------------------------------|-------------------------------------------
 nfet_03v3 (672->409)                       |nfet_03v3 (672->409)                       
-pfet_05v0 (438->216)                       |pfet_05v0 (438->216)                       
+pfet_05v0 (424->202)                       |pfet_05v0 (424->202)                       
 pfet_03v3 (672->409)                       |pfet_03v3 (672->409)                       
-nfet_05v0 (438->216)                       |nfet_05v0 (438->216)                       
+nfet_05v0 (424->202)                       |nfet_05v0 (424->202)                       
 nfet_06v0 (2)                              |nfet_06v0 (2)                              
 ppolyf_u_1k_6p0 (4)                        |ppolyf_u_1k_6p0 (4)                        
-Number of devices: 1256                    |Number of devices: 1256                    
-Number of nets: 614                        |Number of nets: 614                        
+Number of devices: 1228                    |Number of devices: 1228                    
+Number of nets: 606                        |Number of nets: 606                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -155,12 +155,25 @@ dig_out[0]                                 |dig_out[0]
 dig_out[11]                                |dig_out[11]                                
 dig_out[5]                                 |dig_out[5]                                 
 dig_out[4]                                 |dig_out[4]                                 
-i_hb1                                      |i_hb1                                      
 rx_ext_in                                  |rx_ext_in                                  
 en_rxh0                                    |en_rxh0                                    
 en_rb                                      |en_rb                                      
+irb_hb                                     |irb_hb                                     
 en_rxh1                                    |en_rxh1                                    
 en_rxe                                     |en_rxe                                     
+iref_oa                                    |iref_oa                                    
+iref_bg                                    |iref_bg                                    
+d2s_bg                                     |d2s_bg                                     
+d2s_ext                                    |d2s_ext                                    
+d2s_oa                                     |d2s_oa                                     
+d2s_hb                                     |d2s_hb                                     
+s2d_hb                                     |s2d_hb                                     
+s2d_ext                                    |s2d_ext                                    
+s2d_oa                                     |s2d_oa                                     
+s2d_bg                                     |s2d_bg                                     
+irb_oa                                     |irb_oa                                     
+irb_bg                                     |irb_bg                                     
+irb_ext                                    |irb_ext                                    
 en_oa                                      |en_oa                                      
 en_bg                                      |en_bg                                      
 vdd5                                       |vdd5                                       
@@ -169,12 +182,25 @@ dig_in[20]                                 |dig_in[20]
 vbias                                      |vbias                                      
 vcm_rb                                     |vcm_rb                                     
 vref_rb                                    |vref_rb                                    
-i_hb0                                      |i_hb0                                      
+iref_bg_b                                  |iref_bg_b                                  
+iref_oa_b                                  |iref_oa_b                                  
 en_rb_b                                    |en_rb_b                                    
 bch_d2s_b                                  |bch_d2s_b                                  
+irb_ext_b                                  |irb_ext_b                                  
 bch_s2d_b                                  |bch_s2d_b                                  
+d2s_oa_b                                   |d2s_oa_b                                   
+d2s_bg_b                                   |d2s_bg_b                                   
+d2s_hb_b                                   |d2s_hb_b                                   
+d2s_ext_b                                  |d2s_ext_b                                  
 en_bg_b                                    |en_bg_b                                    
 en_oa_b                                    |en_oa_b                                    
+s2d_oa_b                                   |s2d_oa_b                                   
+s2d_bg_b                                   |s2d_bg_b                                   
+s2d_hb_b                                   |s2d_hb_b                                   
+s2d_ext_b                                  |s2d_ext_b                                  
+irb_oa_b                                   |irb_oa_b                                   
+irb_bg_b                                   |irb_bg_b                                   
+irb_hb_b                                   |irb_hb_b                                   
 dig_in[18]                                 |dig_in[18]                                 
 dig_in[10]                                 |dig_in[10]                                 
 dig_in[17]                                 |dig_in[17]                                 
@@ -184,7 +210,7 @@ outp                                       |outp
 outn                                       |outn                                       
 vinn                                       |vinn                                       
 vinp                                       |vinp                                       
-i_ext                                      |i_ext                                      
+bus3                                       |bus3                                       
 dig_in[14]                                 |dig_in[14]                                 
 dig_in[8]                                  |dig_in[8]                                  
 dig_in[6]                                  |dig_in[6]                                  
@@ -197,11 +223,6 @@ dig_in[2]                                  |dig_in[2]
 dig_in[1]                                  |dig_in[1]                                  
 en_s2d                                     |en_s2d                                     
 en_d2s                                     |en_d2s                                     
-i_oa                                       |i_oa                                       
-i_bg                                       |i_bg                                       
-s2d_iref                                   |s2d_iref                                   
-d2s_iref                                   |d2s_iref                                   
-irb                                        |irb                                        
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

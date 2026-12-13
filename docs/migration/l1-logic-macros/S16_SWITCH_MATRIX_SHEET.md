@@ -5,6 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 # The proposed slot 16 switch matrix: how to read `s16_switch_matrix.sch`
 
 **Sheet:** `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`, branch `claude/l1-logic-macros`.
+- **Current sheet on this branch: g2-slot's revision** (`claude/g2-slot` 169c15ca, taken by path on 13 Dec, with its
+  `s16_switch_matrix.sym`). Owner, 13 Dec, via the coordinator: "17 gates with the new bias_dist_pd". The 14
+  bias-selection xgates (XS2D_*, XD2S_*, XIRB_*, XIOA, XIBG) and their ports are gone; the 28 one-hot select lines,
+  `vpg_*` / `vpc_*` and `bus3` are new ports. This document still describes revision 2, apart from those changes.
+  `gen_s16_switch_matrix.py` writes revision 2: do not run it over the current sheet. The layout follows the current
+  sheet (`macros/s16_ctrl/layout/README_s16_switch_matrix.md`).
 - **Revision 2, 13 Dec 2026:** rewritten after the owner's decisions of 13 Dec.
 - **Revision 1:** f6a040a8, 12 Dec.
 - **Renders:** `render/s16_switch_matrix.png` and `render/s16_switch_matrix.pdf`, in the same folder.

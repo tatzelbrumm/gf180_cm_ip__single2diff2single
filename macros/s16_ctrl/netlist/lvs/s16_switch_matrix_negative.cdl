@@ -1,5 +1,5 @@
-* s16_switch_matrix: layout reference from s16_switch_matrix.sch (xschem netlist), written by layout_s16_switch_matrix.py; receivers XRXE / XRX0 / XRX1 (placeholders) left out, their nets are pins
-.subckt s16_switch_matrix vdd5 vdd3 vss enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref i_oa s2d_iref i_bg d2s_iref irb analog_bus3 en_rxe en_rxh0 en_rxh1 rx_ext_in i_ext i_hb0 i_hb1
+* s16_switch_matrix: layout reference from s16_switch_matrix.sch (xschem netlist), written by layout_s16_switch_matrix.py; receivers XRXE / XRX0 / XRX1 left out (placed outside by l2-slot), their nets are pins
+.subckt s16_switch_matrix vdd5 vdd3 vss enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref analog_bus3 irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b bus3 en_rxe en_rxh0 en_rxh1 rx_ext_in
 MXDEC_XG1_x1__M0 vdd3 enable XDEC_g_n vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=2.76u l=0.28u
 MXDEC_XG1_x1__M1 vss enable XDEC_XG1_x1_a_28_68# vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
 MXDEC_XG1_x1__M2 XDEC_g_n dig_in[20] vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
@@ -1748,34 +1748,6 @@ MXMVC_3 vcm_rb mon_vcm bus2 vss nfet_05v0 L=0.60u W=2.0u nf=1
 MXMVC_4 vcm_rb mon_vcm_b bus2 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
 MXMVR_3 vref_rb mon_vref bus2 vss nfet_05v0 L=0.60u W=2.0u nf=1
 MXMVR_4 vref_rb mon_vref_b bus2 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXS2D_OA_3 i_oa s2d_oa s2d_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXS2D_OA_4 i_oa s2d_oa_b s2d_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXS2D_BG_3 i_bg s2d_bg s2d_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXS2D_BG_4 i_bg s2d_bg_b s2d_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXS2D_HB_3 i_hb0 s2d_hb s2d_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXS2D_HB_4 i_hb0 s2d_hb_b s2d_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXS2D_EXT_3 i_ext s2d_ext s2d_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXS2D_EXT_4 i_ext s2d_ext_b s2d_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXD2S_OA_3 i_oa d2s_oa d2s_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXD2S_OA_4 i_oa d2s_oa_b d2s_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXD2S_BG_3 i_bg d2s_bg d2s_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXD2S_BG_4 i_bg d2s_bg_b d2s_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXD2S_HB_3 i_hb0 d2s_hb d2s_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXD2S_HB_4 i_hb0 d2s_hb_b d2s_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXD2S_EXT_3 i_ext d2s_ext d2s_iref vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXD2S_EXT_4 i_ext d2s_ext_b d2s_iref vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXIRB_OA_3 i_oa irb_oa irb vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXIRB_OA_4 i_oa irb_oa_b irb vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXIRB_BG_3 i_bg irb_bg irb vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXIRB_BG_4 i_bg irb_bg_b irb vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXIRB_HB_3 i_hb1 irb_hb irb vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXIRB_HB_4 i_hb1 irb_hb_b irb vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXIRB_EXT_3 i_ext irb_ext irb vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXIRB_EXT_4 i_ext irb_ext_b irb vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXIOA_3 i_oa iref_oa bus3 vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXIOA_4 i_oa iref_oa_b bus3 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
-MXIBG_3 i_bg iref_bg bus3 vss nfet_05v0 L=0.60u W=2.0u nf=1
-MXIBG_4 i_bg iref_bg_b bus3 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
 MXEXT_3 bus3 ext_in rx_ext_in vss nfet_05v0 L=0.60u W=2.0u nf=1
 MXEXT_4 bus3 ext_in_b rx_ext_in vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
 RXRBS_R0 bus0 analog_bus0 vss ppolyf_u_1k_6p0 W=1.000u L=5.000u

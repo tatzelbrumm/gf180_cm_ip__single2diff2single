@@ -1,5 +1,5 @@
-* s16_switch_matrix: layout reference from s16_switch_matrix.sch (xschem netlist), written by layout_s16_switch_matrix.py; receivers XRXE / XRX0 / XRX1 (placeholders) left out, their nets are pins
-.subckt s16_switch_matrix vdd5 vdd3 vss enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref i_oa s2d_iref i_bg d2s_iref irb analog_bus3 en_rxe en_rxh0 en_rxh1 rx_ext_in i_ext i_hb0 i_hb1
+* s16_switch_matrix: layout reference from s16_switch_matrix.sch (xschem netlist), written by layout_s16_switch_matrix.py; receivers XRXE / XRX0 / XRX1 left out (placed outside by l2-slot), their nets are pins
+.subckt s16_switch_matrix vdd5 vdd3 vss enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref analog_bus3 irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b bus3 en_rxe en_rxh0 en_rxh1 rx_ext_in
 XDEC enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] ld ld_b lx lx_b sb sb_b bd bd_b vcm_rep vcm_rep_b vcm_hb vcm_hb_b vcm_ext vcm_ext_b vcm_off vref_rep vref_rep_b vref_hb vref_hb_b vref_ext vref_ext_b vref_off mon_vcm mon_vcm_b mon_vref mon_vref_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b iref_oa iref_oa_b iref_bg iref_bg_b ext_in ext_in_b en_rxe en_rxh0 en_rxh1 en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] vdd3 vdd5 vss s16_sm_decoder
 XLD1 ld_b vdd5 outp vinp vss ld xgate
 XLD2 ld_b vdd5 outn vinn vss ld xgate
@@ -19,20 +19,6 @@ XVR3 vref_ext_b vdd5 bus2 vref vss vref_ext xgate
 XPDR vref vref_off vss vss l2s_n_w1l1
 XMVC mon_vcm_b vdd5 vcm_rb bus2 vss mon_vcm xgate
 XMVR mon_vref_b vdd5 vref_rb bus2 vss mon_vref xgate
-XS2D_OA s2d_oa_b vdd5 i_oa s2d_iref vss s2d_oa xgate
-XS2D_BG s2d_bg_b vdd5 i_bg s2d_iref vss s2d_bg xgate
-XS2D_HB s2d_hb_b vdd5 i_hb0 s2d_iref vss s2d_hb xgate
-XS2D_EXT s2d_ext_b vdd5 i_ext s2d_iref vss s2d_ext xgate
-XD2S_OA d2s_oa_b vdd5 i_oa d2s_iref vss d2s_oa xgate
-XD2S_BG d2s_bg_b vdd5 i_bg d2s_iref vss d2s_bg xgate
-XD2S_HB d2s_hb_b vdd5 i_hb0 d2s_iref vss d2s_hb xgate
-XD2S_EXT d2s_ext_b vdd5 i_ext d2s_iref vss d2s_ext xgate
-XIRB_OA irb_oa_b vdd5 i_oa irb vss irb_oa xgate
-XIRB_BG irb_bg_b vdd5 i_bg irb vss irb_bg xgate
-XIRB_HB irb_hb_b vdd5 i_hb1 irb vss irb_hb xgate
-XIRB_EXT irb_ext_b vdd5 i_ext irb vss irb_ext xgate
-XIOA iref_oa_b vdd5 i_oa bus3 vss iref_oa xgate
-XIBG iref_bg_b vdd5 i_bg bus3 vss iref_bg xgate
 XEXT ext_in_b vdd5 bus3 rx_ext_in vss ext_in xgate
 XRBS analog_bus0 bus0 analog_bus1 bus1 vss sm_rb_sig
 XRBB analog_bus2 bus2 analog_bus3 bus3 vss sm_rb_bias

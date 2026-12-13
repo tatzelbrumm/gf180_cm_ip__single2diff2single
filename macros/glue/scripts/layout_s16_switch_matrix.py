@@ -7,16 +7,19 @@ layout. you have space on the slot"; "do away with the art" for this digital con
 
 Cells: the decoder s16_sm_decoder (macros/s16_ctrl/layout/s16_sm_decoder.gds, checked block) as a sub-block; xgate
 (glue); the pull-downs XPDV / XPDR as l2s_n_w1l1 (l2-slot's nfet_06v0 1/1); RB0 / RB1 (1 x 5 um) and RB2 / RB3
-(1 x 2 um) as two cells of l1-passives' bg_res generator (macros/s16_ctrl/layout/cells/). The three receivers
-s16_bias_rx (placeholders on the sheet) are not drawn: their nets en_rxe, en_rxh0, en_rxh1, rx_ext_in, i_ext, i_hb0,
-i_hb1 are block pins, so the receivers can be placed beside the block later; they are left out of the LVS reference.
+(1 x 2 um) as two cells of l1-passives' bg_res generator (macros/s16_ctrl/layout/cells/). Sheet: g2-slot's version
+with the per-channel bias_dist_pd (claude/g2-slot 169c15ca, owner 13 Dec: "17 gates with the new bias_dist_pd"): 17
+xgates, the 28 bias select lines and bus3 are ports. The three receivers s16_bias_rx are not drawn (l2-slot places
+them above the block): en_rxe, en_rxh0, en_rxh1 and rx_ext_in are block pins; ibias0 / ibias1 and vpg_* / vpc_*
+touch no device here and get no pin; the receivers are left out of the LVS reference.
 
 Floorplan (pin edges agreed with l2-slot, 13 Dec): the decoder at the top; below it two xgate rows, each xgate under
 the decoder output pair that drives it (the second xgate of a pair one row down, 6.3 um east), the pull-downs in the
 upper row; the analog trunks in the channel below the rows; the bus resistors (R270) in the east channel. Pins:
-harness signals (dig_out, dig_in, enable, vbias, analog_bus) on the east edge, every other signal on the west edge,
-vdd3 on the bottom edge, vdd5 / vss on the top edge (3 x 1.4 um Metal3 pads). Each east / west pin is one grid node
-with a Metal3 lane kept free in front of it. Routing: l2-slot's builder and router (imported unchanged), Metal1 to
+harness signals (dig_out, dig_in, enable, vbias, analog_bus) on the east edge; the bias select lines, bus3, en_rb_b,
+bch_* and the receiver nets on the top edge (bias_dist_pd and the receivers sit above); the rest on the west edge;
+vdd3 on the bottom edge, vdd5 / vss on the top edge (3 x 1.4 um Metal3 pads). Each pin is one grid node with a Metal3
+lane kept free in front of it. Routing: l2-slot's builder and router (imported unchanged), Metal1 to
 Metal3. Checks: as the decoder (p3block chain).
 
     python3 macros/glue/scripts/layout_s16_switch_matrix.py [build|check|all|pins]
@@ -43,7 +46,8 @@ SCH = os.path.join(MAC, "schematic", "xschem")
 CELLDIR = os.path.join(MAC, "layout", "cells")
 OUTDIR = os.environ.get("SMX_OUT", os.path.join(MAC, "layout"))
 DEC_GDS = os.path.join(MAC, "layout", "s16_sm_decoder.gds")
-RX_NETS = ["en_rxe", "en_rxh0", "en_rxh1", "rx_ext_in", "i_ext", "i_hb0", "i_hb1"]
+RX_NETS = ["en_rxe", "en_rxh0", "en_rxh1", "rx_ext_in", "ibias0", "ibias1", "vpg_h0", "vpg_h1", "vpg_e", "vpc_h0",
+           "vpc_h1", "vpc_e"]      # the receivers' nets; the ones no device of this block touches get no pin
 
 
 def gpath(c, kind="gds"):
@@ -134,6 +138,19 @@ WEST = (["vinp", "vinn", "i_oa", "i_bg", "s2d_iref", "d2s_iref", "irb", "i_ext",
          "en_rxe", "en_rxh0", "en_rxh1", "en_s2d", "en_d2s", "en_oa", "en_oa_b", "en_bg", "en_bg_b", "en_rb", "en_rb_b",
          "bch_s2d_b", "bch_d2s_b", "outp", "outn", "vcm", "vref", "vcm_rb", "vref_rb"])
 K_W0 = 14                  # first west pin on grid row 14 (y 10.15)
+# EAST / EAST2 / WEST keep the slots of the pin list sent to l2-slot on 13 Dec ~04:31: a name that is no block pin
+# (or moved to the top edge) leaves its slot empty, so the other pins keep their positions.
+# Top edge (l2-slot / coordinator, 13 Dec ~04:40, bias_dist_pd and the receivers above the block): the bias select
+# lines and their companions under bias_dist_pd (x 8..198), bus3 at the east end of that range (nearest RB3), the
+# receiver nets under the receivers (x 218..356); vdd5 / vss pads stay at x 100.45 / 206.15.
+SEL = ([f"irb_{c}{b}" for c in ("oa", "bg", "hb", "ext") for b in ("", "_b")]
+       + [f"{d}_{c}{b}" for d in ("s2d", "d2s") for c in ("oa", "bg", "hb", "ext") for b in ("", "_b")]
+       + [f"iref_{c}{b}" for c in ("oa", "bg") for b in ("", "_b")])
+TOP_A = SEL + ["en_rb_b", "bch_s2d_b", "bch_d2s_b"]
+TOP_A_K0 = 11              # x 8.05, 1.4 um pitch
+TOP_BUS3_K = 280           # x 196.35
+TOP_B = ["en_rxe", "en_rxh0", "en_rxh1", "rx_ext_in"]
+TOP_B_K0 = 312             # x 218.75
 
 
 def k_e0():
@@ -185,29 +202,48 @@ def placement(ports, subckts, top):
     return place, W, H, res
 
 
-def ports_layout(ports, W, H):
+def block_pins(ports, place):
+    """the sheet's ports and the receivers' nets that a device of this block touches, in the sheet's order (ibias0 /
+    ibias1 and vpg_* / vpc_* feed only the receivers, which are not drawn: no pin, and left out of the references)"""
+    used = {n for _, _, _, _, _, nets in place for n in nets.values()}
+    return [p for p in dict.fromkeys(ports + RX_NETS) if p in used]
+
+
+def ports_layout(pins, W, H):
     """one grid node per pin (the window holds exactly one), in l2-slot's order"""
     P = {}
     win = lambda edge, y: (edge, round(y - 0.35, 2), round(y + 0.35, 2))   # noqa: E731
+    top = set(TOP_A + TOP_B + ["bus3"])
+
+    def put(n, w):
+        if n in pins and n not in P:
+            P[n] = w
     k = k_e0()
     for n in EAST:
-        P[n] = win("right", gy(k)); k += 2
+        put(n, win("right", gy(k))); k += 2
     k += 6                                  # gap: 4.2 um more than the pitch
     for n in EAST2:
-        P[n] = win("right", gy(k)); k += 2
+        put(n, win("right", gy(k))); k += 2
     k = K_W0
     for n in WEST:
-        P[n] = win("left", gy(k)); k += 2
-    P["vdd3"] = ("bottom", 60.0, 70.0)
-    P["vdd5"] = ("top", 100.0, 110.0)
-    P["vss"] = ("top", 200.0, 210.0)
-    missing = [p for p in ports + RX_NETS if p not in P]
+        if n not in top:
+            put(n, win("left", gy(k)))
+        k += 2
+    for i, n in enumerate(TOP_A):
+        put(n, win("top", gy(TOP_A_K0 + 2 * i)))
+    put("bus3", win("top", gy(TOP_BUS3_K)))
+    for i, n in enumerate(TOP_B):
+        put(n, win("top", gy(TOP_B_K0 + 2 * i)))
+    put("vdd3", win("bottom", 60.55))       # one node each: the supply pads stay where l2-slot has them
+    put("vdd5", win("top", 100.45))
+    put("vss", win("top", 206.15))
+    missing = [p for p in pins if p not in P]
     assert not missing, missing
     return P
 
 
 def edge_keepout(P, W, H):
-    """Keep the east / west edge columns free: block every grid node of the edge column on Metal1 / Metal2, and on
+    """Keep the east / west edge columns (and the top edge row, where pins sit) free: block every grid node of the edge column on Metal1 / Metal2, and on
     Metal3 every node but the pins' own, so no net runs along the edge or through another net's pin node (a pin
     window holds one node; l2-slot's router fails on an empty target set)."""
     ko = []
@@ -222,6 +258,17 @@ def edge_keepout(P, W, H):
             ko.append((2, l1, lo, l2, round(y - 0.65, 3)))     # the router blocks a halo (pad / 2 + space = 0.48)
             lo = round(y + 0.65, 3)                            # around a box: keep 0.65 clear of the pin row
         ko.append((2, l1, lo, l2, H))
+    # top edge (bias select lines, receiver nets, vdd5 / vss): the same, turned (lanes are columns)
+    xs = sorted((a + b) / 2 for (e, a, b) in P.values() if e == "top")
+    if xs:
+        y1, l1 = round(H - 0.5, 2), round(H - LANE, 2)
+        for lay in (0, 1):
+            ko.append((lay, 0.0, y1, W, H))
+        lo = 0.0
+        for x in xs:
+            ko.append((2, lo, l1, round(x - 0.65, 3), H))
+            lo = round(x + 0.65, 3)
+        ko.append((2, lo, l1, W, H))
     return ko
 
 
@@ -271,17 +318,14 @@ def supply_pads(gds, top_name, nets=("vdd3", "vdd5", "vss"), along=3.0, depth=1.
 def write_refs(ports, top, place, d):
     os.makedirs(d, exist_ok=True)
     resistor_cdl()
-    # a sheet port no device of this block touches (ibias0 / ibias1 feed only the receivers, which are not drawn)
-    # gets no pin: its east slot stays empty, and the references leave it out (netgen fails on a pin it can't extract)
-    used = {n for _, _, _, _, _, nets in place for n in nets.values()}
-    pl = [p for p in dict.fromkeys(ports + RX_NETS) if p in used]
+    pl = block_pins(ports, place)        # netgen fails on a reference pin it can't extract
     lines = [f".subckt {NAME} {' '.join(pl)}"]
     for name, cell, x, y, o, nets in place:
         lines.append(f"X{name.lstrip('X')} " + " ".join(nets[p] for p in ports_of_cell(cell)) + f" {cell}")
     lines.append(f".ends {NAME}")
     top_txt = "\n".join(lines) + "\n"
     hdr = (f"* {NAME}: layout reference from s16_switch_matrix.sch (xschem netlist), written by "
-           f"layout_s16_switch_matrix.py; receivers XRXE / XRX0 / XRX1 (placeholders) left out, their nets are pins\n")
+           f"layout_s16_switch_matrix.py; receivers XRXE / XRX0 / XRX1 left out (placed outside by l2-slot), their nets are pins\n")
     cells = ["s16_sm_decoder", "xgate", "l2s_n_w1l1", "sm_rb_sig", "sm_rb_bias"]
     lib = "\n".join(open(gpath(c, "net")).read() for c in cells)
     cdl = os.path.join(d, f"{NAME}.cdl")
@@ -308,7 +352,7 @@ def main():
         return
     ports, subckts, top = sheet()
     place, W, H, res = placement(ports, subckts, top)
-    P = ports_layout(ports, W, H)
+    P = ports_layout(block_pins(ports, place), W, H)
     blk = dict(name=NAME, W=W, H=H, place=place, ports=P, cost={0: (3.0, 3.0), 1: (1.0, 1.6), 2: (1.6, 1.0)},
                keepout=edge_keepout(P, W, H), port_layer=2, access_m3=True, detail=(0.0, 0.0, 140.0, 80.0), post=supply_pads,
                join={})
