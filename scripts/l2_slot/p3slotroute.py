@@ -89,6 +89,16 @@ ART_WINDOW = (1000.0, 160.0, 1145.0, 375.0)
 # (-0.1, 0; 137.3, 206.8), so it keeps 3.8 um (x) and 4.1 um (y) from the window edges
 ART_CELL = "aloisius_art"
 ART_AT = (1003.9, 164.1)
+# papst_text (owner 13 Dec: "add papst_text in band A with the vss_5v0 plate"): cell papst_text (Metal5 only, cell box
+# (-0.1, 0; 455.25, 37.35)) copied from the slot frame, placed in band A (x 326..1268, y 23..73: no Metal4 / Metal5 /
+# Via3 / Via4 there, 1 um clear); under it a Metal4 plate 3 um larger on each side, tied to vss_5v0 by a Metal4 strap
+# west to the vss_5v0 Metal5 spine (SPINE, x 290..305; it passes under the vdd_5v0 spine x 310..325, Metal5 only
+# there) with Via4 under the spine. Plate, strap and vias in their own cell PAPST_SHIELD (check: papst_check)
+PAPST_CELL, PAPST_SHIELD = "papst_text", "papst_shield"
+PAPST_AT = (340.0, 29.8)
+PAPST_PLATE = (336.9, 26.8, 798.25, 70.15)
+PAPST_STRAP = (291.0, 45.0, 337.9, 51.0)
+PAPST_BAND = (326.0, 23.0, 1268.0, 73.0)
 if SM:
     KEEPOUT = [(k, *ART_WINDOW) for k in range(3)]
 # PLACE entries that stand for sheet instances of another name: placed only while the sheet has that instance
@@ -748,6 +758,16 @@ def supplies(routed, final, pad1=None):
         art = ly.create_cell(ART_CELL)
         art.copy_tree(src.cell(ART_CELL))
         top.insert(db.CellInstArray(art.cell_index(), db.Trans(um(ART_AT[0]), um(ART_AT[1]))))
+        pt = ly.create_cell(PAPST_CELL)                # papst_text and its vss_5v0 plate in band A
+        pt.copy_tree(src.cell(PAPST_CELL))
+        top.insert(db.CellInstArray(pt.cell_index(), db.Trans(um(PAPST_AT[0]), um(PAPST_AT[1]))))
+        sh = ly.create_cell(PAPST_SHIELD)
+        for b in (PAPST_PLATE, PAPST_STRAP):
+            sh.shapes(li["M4"]).insert(db.Box(*[um(v) for v in b]))
+        x0, x1 = SPINE["vss_5v0"]
+        for q in via_array((max(x0, PAPST_STRAP[0]), PAPST_STRAP[1], x1, PAPST_STRAP[3]), enc=0.1):
+            sh.shapes(li["V4"]).insert(db.Box(*[um(t) for t in q]))
+        top.insert(db.CellInstArray(sh.cell_index(), db.Trans()))
     write_gds(ly, final)
     return {f"{n} {lay}": round(r.merged().area() * 1e-6, 1) for (n, lay), r in sorted(by.items())}
 
@@ -775,6 +795,35 @@ def art_window_check(gds):
     placed = len(insts) == 1 and insts[0].trans.disp == db.Vector(um(ART_AT[0]), um(ART_AT[1])) and \
         insts[0].dbbox().inside(db.DBox(*ART_WINDOW))
     return dict(window=ART_WINDOW, ok=not hit and placed, shapes=hit, art=ART_CELL, art_at=ART_AT, art_placed=placed)
+
+
+def papst_check(gds):
+    """papst_text at PAPST_AT inside PAPST_PLATE; nothing but papst_text and PAPST_SHIELD on Metal4 / Metal5 / Via3 /
+    Via4 inside PAPST_PLATE, nor on Metal4 / Via3 / Via4 within 0.3 um of plate or strap; the plate joined to
+    vss_5v0 (Via4 under the vss_5v0 spine)"""
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.cell("slot_16")
+    pt, sh = ly.cell(PAPST_CELL), ly.cell(PAPST_SHIELD)
+    ins = [i for i in top.each_inst() if pt is not None and i.cell_index == pt.cell_index()]
+    placed = len(ins) == 1 and ins[0].trans.disp == db.Vector(um(PAPST_AT[0]), um(PAPST_AT[1])) and \
+        ins[0].dbbox().inside(db.DBox(*PAPST_PLATE))
+    plate = db.Region(db.DBox(*PAPST_PLATE).to_itype(ly.dbu))
+    near = plate + db.Region(db.DBox(*PAPST_STRAP).to_itype(ly.dbu))
+    near = near.sized(um(0.3))
+    hit = {}
+    for n in ("M4", "M5", "V3", "V4"):
+        li = ly.find_layer(*LAY[n])
+        if li is None:
+            continue
+        it = top.begin_shapes_rec(li)
+        it.unselect_cells([c.cell_index() for c in (pt, sh) if c is not None])
+        r = db.Region(it) & (plate if n == "M5" else near)
+        if not r.is_empty():
+            hit[n] = round(r.area() * ly.dbu ** 2, 2)
+    v4 = sh is not None and not db.Region(sh.begin_shapes_rec(ly.find_layer(*LAY["V4"]))).is_empty()
+    return dict(at=PAPST_AT, plate=PAPST_PLATE, strap=PAPST_STRAP, placed=placed, shield_v4=v4, shapes=hit,
+                ok=placed and v4 and not hit)
 
 
 def check_pad_stubs(final, pad1=None):
@@ -1168,6 +1217,11 @@ def check(sheets):
     if aw is not None:
         print(f"slot_16: art window {ART_WINDOW}: {ART_CELL} at {ART_AT} {'placed' if aw['art_placed'] else 'NOT PLACED'}; "
               f"other shapes: {aw['shapes'] or 'none'}", flush=True)
+    pc = papst_check(gds) if SM else None
+    if pc is not None:
+        print(f"slot_16: papst_text at {PAPST_AT} {'placed' if pc['placed'] else 'NOT PLACED'}, vss_5v0 plate "
+              f"{PAPST_PLATE} {'with Via4' if pc['shield_v4'] else 'WITHOUT Via4'}; other shapes: {pc['shapes'] or 'none'}",
+              flush=True)
     sc = strip_check(gds)
     print(f"slot_16: harness strips: Metal3 / Via2 within {M3_SPACE} um: {'none' if sc['ok'] else sc}", flush=True)
     sp = strip_probe(gds, r["cdl"], os.path.join(vd, "strip_probe"))
@@ -1185,7 +1239,7 @@ def check(sheets):
                lvs_log=rel(log), negative=dict(changed=r["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn,
                netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs="task R: the pads' pins at x = 0 lie inside the strips",
                ports=ports, harness_strips=dict(strips=STRIPS, m3_space=M3_SPACE, check=sc, probe=sp), pad_rails=rail,
-               art_window=aw,
+               art_window=aw, papst=pc,
                primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)
