@@ -1,818 +1,1216 @@
 * NGSPICE file created from slot_16.ext - technology: gf180mcuD
 
-.subckt slot_16 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref analog_bus3
-+ analog_bus2 analog_bus1 analog_bus0 vbias ibias0 ibias1 dig_out[0] dig_out[1] dig_out[2]
-+ dig_out[3] dig_out[4] dig_out[5] dig_out[6] dig_out[7] dig_out[8] dig_out[9] dig_out[10]
-+ dig_out[11] dig_in[0] dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6]
-+ dig_in[7] dig_in[8] dig_in[9] dig_in[10] dig_in[11] dig_in[12] dig_in[13] dig_in[14]
-+ dig_in[15] dig_in[16] dig_in[17] dig_in[18] dig_in[19] dig_in[20] dig_in[21] dig_in[22]
-+ dig_in[23] reset enable clk vdd_3v3 vss_5v0 vdd_5v0
-X0 vss_5v0 pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.21122n ps=1.02864m w=1u l=6u
-X1 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.28258n ps=1.45564m w=1u l=4u
-X2 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_n_w10l1_1.s vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X3 s16_an_0_outn s16_ctrl_0.xgate_4.ena_b s16_ctrl_0.bus1 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X4 vdd_5v0 a_20863_11406# s16_ctrl_0.xgate_2.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X5 vss_5v0 a_17083_11406# s16_ctrl_0.xgate_4.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X6 a_17083_11406# a_17083_10974# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X7 a_68240_14592# a_68520_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X8 s16_ctrl_0.s16_mode_0.sb s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X9 a_57320_14592# a_56480_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X10 vdd_5v0 a_25569_12598# a_24643_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X11 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X12 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X13 s16_ctrl_0.bs5_b a_4903_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X14 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X15 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X16 s16_ctrl_0.s16_ls5_7.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.lx vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X17 a_6581_14208# s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X18 vss_5v0 dig_in[5] a_5237_12976# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X19 a_18009_12598# a_17083_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X20 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A a_4228_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X21 a_70480_14592# a_69080_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X22 a_59560_14592# a_59840_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+.subckt slot_16 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp
++ s16_an_0_y s16_an_0_x s16_an_0_yc s16_an_0_xc s16_an_1_en_hvd s16_an_1_vfb s16_an_1_vabp
++ s16_an_1_a s16_an_1_vcn2 s16_an_1_b s16_an_1_vabn analog_bus3 analog_bus2 analog_bus1
++ analog_bus0 vbias ibias0 ibias1 dig_out[0] dig_out[1] dig_out[2] dig_out[3] dig_out[4]
++ dig_out[5] dig_out[6] dig_out[7] dig_out[8] dig_out[9] dig_out[10] dig_out[11] dig_in[0]
++ dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6] dig_in[7] dig_in[8]
++ dig_in[9] dig_in[10] dig_in[11] dig_in[12] dig_in[13] dig_in[14] dig_in[15] dig_in[16]
++ dig_in[17] dig_in[18] dig_in[19] dig_in[20] dig_in[21] dig_in[22] dig_in[23] reset
++ enable clk vdd_3v3 vss_5v0 vdd_5v0
+X0 s16_an_0_vbp s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X1 vss_5v0 a_6280_25905# vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.49708n ps=2.3139m w=1u l=3u
+X2 vss_5v0 s16_ctrl_0.s16_ls5_2.in a_12463_6562# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X3 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X4 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X5 vss_5v0 d2s_slot_0.vbn a_6518_21717# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X6 a_17169_4506# a_16243_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X7 bias_dist_pd_0.iout0 s16_ctrl_0.en5_b bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X8 pad_ref_rb_0.prs_tail_0.bt bias_dist_pd_0.ivcm pad_ref_rb_0.prs_tubs_0.BA_d pad_ref_rb_0.prs_tail_0.bt pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X9 a_14534_23033# d2s_slot_0.rt_u2 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X10 oa_core_pd_0.oas_triode_0.vbr oa_core_pd_0.oas_triode_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
+X11 bias_dist_pd_0.l2s_p_w12l1nf2_0.s bg_core_pd_0.vpc bias_dist_pd_0.ivcm vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
+X12 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u2 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X13 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_2.A a_6244_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X14 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbnc s16_ctrl_0.vref_rb vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X15 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X16 vdd_5v0 a_24643_11126# s16_ctrl_0.s16_ls5_4.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X17 a_2092_74280# a_3800_74000# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X18 d2s_slot_0.rt_u1 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X19 bg_core_pd_0.bgs_npair_0.g bg_core_pd_0.bgs_npair_0.g bg_core_pd_0.bgs_res_0.ea vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
+X20 a_4229_12360# s16_ctrl_0.s16_mode_0.std_inv_2_4.Y s16_ctrl_0.s16_mode_0.std_nor2_2_2.B vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X21 d2s_slot_0.rb_u3 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X22 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_mode_0.std_nor2_2_2.B vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
 X23 s16_an_0_vref s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=1u
-X24 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X25 s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y a_8261_12976# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X26 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nor2_2_1.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X27 s16_ctrl_0.s16_mode_0.lx s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y a_7252_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X28 s16_an_0_vcm analog_bus2 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X29 bg_core_pd_0.l2s_su_bg_0.ms1m s16_ctrl_0.en5_b bg_core_pd_0.l2s_n_w0p5l2_0.g vdd_5v0 pfet_06v0 ad=0.1584p pd=1.6u as=0.1584p ps=1.6u w=0.36u l=30u
-X30 s16_ctrl_0.xgate_4.ena_b a_17083_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X31 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X32 s16_an_0_outn s16_ctrl_0.xgate_4.ena s16_ctrl_0.bus1 vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X33 vss_5v0 a_12463_6098# s16_ctrl_0.en5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X34 a_26184_72460# a_26464_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X35 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.en vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X36 a_25569_12598# a_24643_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X37 oa_core_pd_0.l2s_p_w8l1nf2_0.s oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X38 vss_5v0 a_8683_6098# s16_ctrl_0.oa5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X39 vss_5v0 s16_ctrl_0.oa5_b s16_ctrl_0.oa5 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X40 vdd_3v3 s16_ctrl_0.s16_mode_0.ld s16_ctrl_0.s16_ls5_4.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X41 s16_ctrl_0.bus0 s16_ctrl_0.xgate_7.ena_b s16_ctrl_0.vinp vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X42 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X43 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X44 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X45 a_8261_12976# s16_ctrl_0.s16_mode_0.std_nand2_2_7.A vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X46 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_n_w10l1_1.s vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X47 a_9609_4786# s16_ctrl_0.s16_ls5_2.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X48 a_7252_11780# s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X49 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X50 s16_ctrl_0.bus1 s16_ctrl_0.xgate_7.ena_b s16_ctrl_0.vinn vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X51 a_63760_14592# a_64040_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X52 a_25624_72460# a_25904_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X53 bg_core_pd_0.pmos_bg_cascodes_0.cb bg_core_pd_0.vpc bg_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
-X54 vdd_5v0 a_14229_12598# a_13303_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X55 oa_core_pd_0.oa_triode_slot_0.vbr oa_core_pd_0.oa_triode_slot_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
-X56 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X57 vdd_5v0 a_9609_4786# a_8683_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X58 s16_ctrl_0.xgate_0.ena_b a_24643_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X59 a_24643_10974# s16_ctrl_0.s16_mode_0.ld vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X60 dig_out[9] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X61 vdd_5v0 a_16243_6098# s16_ctrl_0.xgate_5.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X62 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X63 s16_ctrl_0.s16_mode_0.rc s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X64 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X65 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X66 a_66560_14592# a_65720_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X67 a_55080_14592# a_55360_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X68 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X69 vss_5v0 s16_ctrl_0.xgate_0.ena_b s16_ctrl_0.xgate_0.ena vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X70 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X71 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X72 s16_an_0_outp s16_ctrl_0.xgate_0.ena s16_ctrl_0.vinp vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X73 s16_ctrl_0.bus0 s16_ctrl_0.xgate_7.ena s16_ctrl_0.vinp vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X74 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X75 s16_ctrl_0.s16_mode_0.oa s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X76 a_25569_12598# s16_ctrl_0.s16_ls5_4.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X77 a_57880_14592# a_57040_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X78 vdd_5v0 a_21789_12598# a_20863_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X79 vdd_5v0 s16_ctrl_0.oa5_b s16_ctrl_0.oa5 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X80 s16_ctrl_0.bus1 s16_ctrl_0.xgate_7.ena s16_ctrl_0.vinn vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X81 s16_an_0_outn s16_ctrl_0.xgate_0.ena s16_ctrl_0.vinn vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X82 s16_ctrl_0.vref_rb vss_5v0 cap_nmos_06v0_b c_width=36u c_length=36u
-X83 s16_ctrl_0.s16_mode_0.lx s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X84 s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y dig_in[1] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X85 oa_core_pd_0.l2s_p_w8l1nf2_0.s oa_core_pd_0.vpc oa_core_pd_0.l2s_p_w8l1nf2_0.d vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=1u
-X86 a_54520_14592# a_54800_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X87 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X88 a_14229_12598# a_13303_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X89 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
+X24 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0.49118n ps=2.48036m w=1u l=4u
+X25 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X26 vss_5v0 a_6280_25905# vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X27 d2s_slot_0.rb_u0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X28 s16_ctrl_0.s16_mode_0.std_nor2_2_6.B s16_ctrl_0.s16_mode_0.std_inv_2_5.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X29 a_51300_6398# a_52140_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X30 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X31 vdd_5v0 d2s_slot_0.vbp s16_an_1_vabn vdd_5v0 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=4u
+X32 s16_ctrl_0.bus0 s16_ctrl_0.s16_ls5_6.out_b s16_ctrl_0.vinp vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X33 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X34 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.vbn vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X35 s16_an_0_outn s16_ctrl_0.s16_ls5_4.out_b s16_ctrl_0.vinn vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X36 a_13303_11126# a_13303_10694# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X37 s2d_slot_0.s2s_nsw_0.ni s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X38 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X39 a_54660_6398# a_54380_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X40 s16_an_0_vcm analog_bus2 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X41 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X42 vdd_5v0 a_5829_4506# a_4903_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X43 oa_core_pd_0.vpg oa_core_pd_0.vpg oa_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=4.8p ps=23.84u w=4u l=4u
+X44 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_4.A s16_ctrl_0.s16_mode_0.std_inv_2_4.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X45 a_54100_6398# a_53820_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X46 vss_5v0 s16_ctrl_0.s16_ls5_7.in s16_ctrl_0.s16_ls5_7.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X47 oa_core_pd_0.vpg s16_ctrl_0.oa5 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X48 a_6518_18941# s16_an_0_vcm d2s_slot_0.rb_u1 d2s_slot_0.rb_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X49 a_1190_28769# a_1190_28769# vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=4u
+X50 a_55780_6398# a_56620_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X51 s16_ctrl_0.s16_ls5_4.out_b a_24643_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X52 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X53 s16_ctrl_0.vcm_rb vss_5v0 cap_nmos_06v0_b c_width=24u c_length=12u
+X54 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_lcas_0.dd vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X55 a_8683_5818# a_8683_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X56 vdd_5v0 d2s_slot_0.ls_net1 d2s_slot_0.ls_s1n vdd_5v0 pfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.55u
+X57 a_13303_11126# a_13303_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X58 vdd_5v0 s16_an_0_vbp s2d_slot_0.s2s_btail_0.vbn vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X59 vss_5v0 s2d_slot_0.s2s_bnc_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X60 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X61 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X62 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.vpc oa_core_pd_0.oas_mirror_0.c8 vdd_5v0 pfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=1u
+X63 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u1 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X64 s16_ctrl_0.s16_mode_0.std_inv_2_2.A enable vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X65 s16_ctrl_0.s16_ls5_6.out_b a_13303_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X66 s16_an_0_outp s16_ctrl_0.s16_ls5_4.out s16_ctrl_0.vinp vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X67 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X68 s16_ctrl_0.bus0 s16_ctrl_0.s16_ls5_6.out s16_ctrl_0.vinp vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X69 a_21789_12318# a_20863_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X70 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X90 vdd_3v3 dig_in[0] s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X91 vdd_3v3 s16_ctrl_0.s16_mode_0.bd s16_ctrl_0.s16_ls5_5.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X92 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X93 s16_ctrl_0.s16_mode_0.bd s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y a_5236_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X94 pad_ref_rb_0.bias_tree_rb_0.ni pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X95 vdd_3v3 s16_ctrl_0.s16_mode_0.oa s16_ctrl_0.s16_ls5_2.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X96 vss_5v0 s16_ctrl_0.s16_mode_0.en s16_ctrl_0.s16_ls5_1.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X97 a_21144_72460# a_21424_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X98 bias_dist_pd_0.l2s_p_w4l1_0.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=1u
-X99 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X100 a_20863_11406# a_20863_10974# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X101 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X102 s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y dig_in[6] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X103 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
-**devattr s=1000000,4000
-X104 s16_ctrl_0.s16_ls5_0.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.rc vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X105 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.lx vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X106 pad_ref_rb_0.bias_tree_rb_0.vbnc pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
-X107 s16_ctrl_0.vcm_rb vss_5v0 cap_nmos_06v0_b c_width=24u c_length=24u
-X108 bias_dist_pd_0.iout0 s16_ctrl_0.en5_b bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
-X109 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
-X110 a_8683_6098# a_8683_6842# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X111 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X112 vss_5v0 dig_in[1] a_5573_14208# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X113 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X114 a_23944_72460# a_23664_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X115 a_62080_14592# bg_core_pd_0.pnp8_0.e2 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X116 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X117 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X118 vdd_5v0 a_16243_6098# s16_ctrl_0.xgate_5.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X119 pad_ref_rb_0.bias_tree_rb_0.ni pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X120 s16_ctrl_0.en5_b a_12463_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X121 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
-**devattr s=1000000,4000
-X122 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X71 vss_5v0 s2d_slot_0.s2s_bnc_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X72 d2s_slot_0.ls_net1 d2s_slot_0.ls_inn vss_5v0 vss_5v0 nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=0.7u
+X73 vss_5v0 dig_in[2] a_4565_13928# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X74 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X75 vss_5v0 a_16243_5818# s16_ctrl_0.s16_ls5_3.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X76 vss_5v0 a_8683_5818# s16_ctrl_0.oa5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X77 bg_core_pd_0.bgs_npair_0.g bg_core_pd_0.vpc bg_core_pd_0.bgs_mirror_0.ca vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
+X78 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X79 a_1440_18251# s16_an_1_vcn2 d2s_slot_0.l2 vss_5v0 nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
+X80 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
+X81 oa_core_pd_0.oas_mirror_0.c8 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X82 s16_an_1_vabn d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=4u
+X83 vdd_5v0 vdd_5v0 vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=0 ps=0 w=6u l=4u
+X84 dig_out[9] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X85 a_5573_13928# dig_in[1] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X86 vss_5v0 a_17083_11126# s16_ctrl_0.s16_ls5_5.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X87 s16_an_0_yc s2d_slot_0.s2s_bnc_0.vbnc vdd_5v0 vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X88 s16_ctrl_0.s16_ls5_5.in s16_ctrl_0.s16_mode_0.std_nor2_2_6.B vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X89 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B dig_in[2] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X90 a_60820_6398# bg_core_pd_0.bgs_res_0.eb vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X91 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X92 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X93 vss_5v0 d2s_slot_0.en_b d2s_slot_0.iref vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X94 s16_an_0_outn s2d_slot_0.s2s_bnc_0.vbnc s16_an_0_y vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X95 a_2092_73720# a_3800_74000# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X96 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X97 s16_ctrl_0.bs5_b a_4903_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X98 vss_5v0 a_8683_6562# a_8683_5818# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X99 vdd_3v3 dig_in[1] s16_ctrl_0.s16_mode_0.std_inv_2_5.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X100 s16_ctrl_0.s16_mode_0.std_inv_2_6.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y a_5237_12696# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X101 a_16243_5818# a_16243_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X102 d2s_slot_0.ni a_39632_17943# d2s_slot_0.iref vss_5v0 nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X103 bg_core_pd_0.vpc a_53260_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X104 s16_ctrl_0.s16_mode_0.std_inv_2_5.Y s16_ctrl_0.s16_mode_0.std_inv_2_5.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X105 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_2.A a_4228_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X106 a_55780_6398# a_55500_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X107 a_24643_10694# s16_ctrl_0.s16_ls5_4.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X108 vss_5v0 a_24643_10694# a_24643_11126# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X109 vss_5v0 bg_core_pd_0.bgs_npair_0.g vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=10u
+X110 pad_ref_rb_0.prs_tgp_0.ni s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X111 s16_ctrl_0.s16_ls5_7.in s16_ctrl_0.s16_mode_0.std_nor2_2_2.B a_7252_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X112 vss_5v0 d2s_slot_0.ni d2s_slot_0.vbp vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X113 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X114 a_55220_6398# a_54940_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X115 s16_ctrl_0.s16_ls5_6.out_b a_13303_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X116 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_5.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X117 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X118 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X119 s16_an_0_outp s16_ctrl_0.s16_ls5_5.out s16_ctrl_0.bus0 vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X120 a_53540_6398# a_57740_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X121 a_12463_6562# s16_ctrl_0.s16_ls5_2.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X122 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_4.A s16_ctrl_0.s16_mode_0.std_nor2_2_5.B vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
 X123 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X124 bg_core_pd_0.bg_npair_slot_0.eb bg_core_pd_0.l2s_n_w10l1_0.g bg_core_pd_0.vpc vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
-X125 a_5236_11780# s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X126 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X127 bias_dist_pd_0.l2s_p_w4l1_1.s bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
-X128 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
-X129 vss_5v0 a_20863_10974# a_20863_11406# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X130 a_6581_14208# dig_in[0] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X131 s16_ctrl_0.s16_mode_0.std_nor2_2_1.A dig_in[3] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X132 a_13303_11406# a_13303_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X133 vdd_3v3 s16_ctrl_0.en5 s16_ctrl_0.en_3v3_b vdd_3v3 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X134 a_69920_14592# a_70200_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X135 vdd_5v0 s16_ctrl_0.xgate_0.ena_b s16_ctrl_0.xgate_0.ena vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X136 s16_ctrl_0.xgate_2.ena_b a_20863_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X137 s16_ctrl_0.s16_ls5_2.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.oa vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X138 a_8260_11780# s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y s16_ctrl_0.s16_mode_0.ld vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X139 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X140 s16_ctrl_0.vcm_rb s16_ctrl_0.vcm_rb pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=1u
-X141 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.l2s_p_w12l1nf2_0.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X142 s16_ctrl_0.xgate_7.ena_b a_13303_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X143 s16_ctrl_0.s16_ls5_1.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.en vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X144 a_14229_12598# s16_ctrl_0.s16_ls5_5.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X145 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
+X124 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
+X125 a_25569_12318# a_24643_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X126 a_25569_12318# s16_ctrl_0.s16_ls5_4.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X127 s2d_slot_0.s2s_lcas_0.dd s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X128 s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X129 bias_dist_pd_0.iout1 s16_ctrl_0.en5_b bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X130 a_5237_12696# dig_in[5] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X131 a_5829_4506# a_4903_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X132 vss_5v0 d2s_slot_0.vbn a_6518_18941# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X133 a_12286_64245# s2d_slot_0.s2s_nsw_0.en_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=25u
+X134 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X135 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X136 s16_an_0_outp s16_ctrl_0.s16_ls5_7.out_b s16_ctrl_0.vinn vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X137 a_59700_6398# a_59420_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X138 s16_ctrl_0.en5_b a_12463_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X139 a_2092_74840# a_3800_75120# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X140 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X141 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X142 d2s_slot_0.rb_u0 s16_an_0_vcm a_6518_21717# d2s_slot_0.rb_u0 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X143 a_8261_12696# s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_mode_0.std_nor2_2_6.B vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X144 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_lcas_0.dd vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=2u
+X145 vss_5v0 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X146 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X147 d2s_slot_0.ls_net1 d2s_slot_0.ls_s1n vdd_5v0 vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.55u
+X148 vdd_5v0 d2s_slot_0.l2 d2s_slot_0.pr vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X149 a_9609_4506# a_8683_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X150 a_7252_11500# s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X151 vss_5v0 s16_ctrl_0.oa5_b oa_core_pd_0.oas_su_0.ks vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X152 a_39632_17943# d2s_slot_0.en_b vdd_5v0 vdd_5v0 pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
+X153 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X154 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X155 d2s_slot_0.rt_u2 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X156 d2s_slot_0.ls_s1n d2s_slot_0.ls_net1 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.55u
+X157 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B a_5237_12360# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X158 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X159 vss_5v0 d2s_slot_0.ni d2s_slot_0.vbp vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X160 vdd_5v0 d2s_slot_0.ls_s2n d2s_slot_0.en_b vdd_5v0 pfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.55u
+X161 a_2092_68680# a_3800_68960# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X162 s16_an_0_outn s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_lcas_0.ln vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=2u
+X163 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X164 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.d10 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X165 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u3 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X166 s16_ctrl_0.s16_ls5_3.in s16_ctrl_0.s16_mode_0.std_inv_2_6.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X167 vdd_3v3 s16_ctrl_0.en5 s16_ctrl_0.en_3v3_b vdd_3v3 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X168 a_60260_6398# a_61940_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X169 vdd_3v3 s16_ctrl_0.s16_ls5_2.in s16_ctrl_0.s16_ls5_2.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X170 a_2092_70360# a_3800_70640# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X171 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X172 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X173 s2d_slot_0.s2s_sink_0.bnx s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.916p pd=13.11u as=2.916p ps=13.11u w=6.075u l=6u
+X174 s16_ctrl_0.s16_mode_0.std_inv_2_6.Y s16_ctrl_0.s16_mode_0.std_inv_2_6.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X175 vss_5v0 s16_ctrl_0.s16_ls5_3.in s16_ctrl_0.s16_ls5_3.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X176 s16_an_0_vcm s2d_slot_0.s2s_nsw_0.en_b s16_an_0_outn vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X177 vss_5v0 oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
+X178 vss_5v0 oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
+X179 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X180 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X181 vdd_5v0 d2s_slot_0.ls_s1n d2s_slot_0.ls_net1 vdd_5v0 pfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.55u
+X182 vss_5v0 s16_ctrl_0.s16_ls5_4.out_b s16_ctrl_0.s16_ls5_4.out vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X183 pad_ref_rb_0.prs_tgp_0.ni pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X184 vdd_5v0 s2d_slot_0.s2s_tree_0.vbpc vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=2u
+X185 s16_ctrl_0.s16_mode_0.std_inv_2_5.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y a_5573_13928# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X186 s16_ctrl_0.s16_ls5_3.std_inv_2_0.Y s16_ctrl_0.s16_ls5_3.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X187 s2d_slot_0.s2s_btail_0.vbn s2d_slot_0.s2s_bnc_0.vbnc s2d_slot_0.s2s_sink_0.bnx vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X188 vdd_5v0 d2s_slot_0.en_b a_39632_17943# vdd_5v0 pfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.55u
+X189 vss_5v0 vdd_3v3 dig_out[4] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X190 a_52980_6398# a_54380_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X191 a_14534_19113# d2s_slot_0.rb_u2 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X192 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_6.A s16_ctrl_0.s16_mode_0.std_inv_2_6.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X193 s16_ctrl_0.s16_ls5_1.in s16_ctrl_0.s16_ls5_0.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X194 a_63900_6398# a_63620_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X195 vss_5v0 a_13303_10694# a_13303_11126# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X196 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.d10 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X197 a_14534_20793# d2s_slot_0.rb_u3 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X198 vdd_5v0 a_21789_12318# a_20863_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X199 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X200 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X201 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X202 s16_an_1_vcn2 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X203 vdd_5v0 a_13389_4506# a_12463_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X204 vss_5v0 bg_core_pd_0.bgs_npair_0.g vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=10u
+X205 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_y vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X206 s16_an_0_outn vss_5v0 cap_nmos_06v0 c_width=10u c_length=10u
+X207 vss_5v0 s16_ctrl_0.en_3v3_b s16_ctrl_0.en_3v3 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X208 vdd_5v0 s16_ctrl_0.oa5_b s16_ctrl_0.oa5 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X209 vss_5v0 a_6280_25905# vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X210 s16_ctrl_0.s16_mode_0.std_inv_2_5.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X211 a_56340_6398# a_56060_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X212 a_6280_25905# d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
+X213 a_8683_5818# a_8683_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X214 s16_ctrl_0.s16_ls5_3.out_b a_16243_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X215 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X216 vss_5v0 a_24643_11126# s16_ctrl_0.s16_ls5_4.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X217 bias_dist_pd_0.l2s_tsn_0.vpcl s16_ctrl_0.bs5 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X218 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_3.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X219 a_14229_12318# a_13303_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X220 a_57460_6398# a_58860_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X221 a_14229_12318# s16_ctrl_0.s16_ls5_6.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X222 s16_an_0_vbp s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X223 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X224 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X225 vss_5v0 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X226 vss_5v0 a_4903_5818# s16_ctrl_0.bs5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X227 s16_an_0_x s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X228 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X229 d2s_slot_0.rt_u1 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X230 s16_ctrl_0.s16_ls5_6.in s16_ctrl_0.s16_mode_0.std_nor2_2_3.B a_5236_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X231 vdd_5v0 s16_ctrl_0.s16_ls5_6.out_b s16_ctrl_0.s16_ls5_6.out vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X232 s16_ctrl_0.s16_ls5_2.std_inv_2_0.Y s16_ctrl_0.s16_ls5_2.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X233 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X234 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X235 a_56900_6398# a_58300_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X236 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_y vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X237 a_2092_71480# a_3800_71760# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X238 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
+X239 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_1.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X240 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.916p pd=13.11u as=0 ps=0 w=6.075u l=6u
+X241 d2s_slot_0.l2 s16_an_1_vcn2 a_1440_18251# vss_5v0 nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
+X242 s16_ctrl_0.s16_mode_0.std_inv_2_1.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X243 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X244 d2s_slot_0.pr a_1190_28769# s16_an_1_a vdd_5v0 pfet_06v0 ad=6.6p pd=30.88u as=3.9p ps=15.52u w=15u l=3u
+X245 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_2.B s16_ctrl_0.s16_ls5_7.in vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X246 s16_an_0_outn s16_ctrl_0.en_3v3 s16_an_0_vcm vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X247 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X248 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X249 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X250 a_14534_21913# d2s_slot_0.rt_u1 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X251 a_4229_12696# s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_1.A vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X252 vdd_5v0 a_16243_5818# s16_ctrl_0.s16_ls5_3.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X253 a_60540_6398# bg_core_pd_0.bgs_res_0.eb vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X254 s16_ctrl_0.s16_ls5_5.std_inv_2_0.Y s16_ctrl_0.s16_ls5_5.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X255 s16_an_1_vabp d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X256 a_24643_11126# a_24643_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X257 s16_ctrl_0.bs5_b a_4903_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X258 a_5236_11500# s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X259 vss_5v0 s2d_slot_0.s2s_bnc_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X260 d2s_slot_0.pl d2s_slot_0.l2 vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X261 vss_5v0 d2s_slot_0.vbn a_6518_21717# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X262 s16_ctrl_0.s16_ls5_0.std_inv_2_0.Y s16_ctrl_0.s16_ls5_0.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X263 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X264 a_13303_11126# a_13303_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X265 vdd_5v0 s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_tree_0.vbpc vdd_5v0 pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=6u
+X266 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_triode_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
+X267 s16_an_1_vabp d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X268 s16_an_1_vcn2 s16_an_1_vcn2 a_39632_23379# vss_5v0 nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=2u
+X269 vss_5v0 s2d_slot_0.s2s_bnc_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X270 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_x vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X271 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X272 vdd_5v0 d2s_slot_0.en_b a_39632_17943# vdd_5v0 pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
+X273 a_59700_6398# a_62500_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X274 a_8260_11500# s16_ctrl_0.s16_mode_0.std_nor2_2_5.B s16_ctrl_0.s16_ls5_4.in vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X275 vss_5v0 vss_5v0 vss_5v0 vss_5v0 nfet_06v0 ad=1.92p pd=8.96u as=0 ps=0 w=4u l=1u
+X276 a_14534_21913# a_21922_20233# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X277 s16_ctrl_0.s16_ls5_6.out_b a_13303_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X278 d2s_slot_0.ls_s2n d2s_slot_0.ls_s1n vdd_5v0 vdd_5v0 pfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.55u
+X279 vdd_3v3 dig_in[6] s16_ctrl_0.s16_mode_0.std_inv_2_1.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X280 s16_ctrl_0.bus0 analog_bus0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X281 s16_ctrl_0.s16_mode_0.std_nor2_2_2.B s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X282 vss_5v0 s16_ctrl_0.s16_ls5_4.in a_24643_10694# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X283 a_2092_72600# a_3800_72880# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X284 a_14534_19113# a_21922_19113# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X285 bg_core_pd_0.bgs_n3_0.ks bg_core_pd_0.bgs_npair_0.g vss_5v0 vss_5v0 nfet_06v0 ad=4.8p pd=20.96u as=4.8p ps=20.96u w=10u l=1u
+X286 d2s_slot_0.ni d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X287 d2s_slot_0.en_b d2s_slot_0.ls_s2n vdd_5v0 vdd_5v0 pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
+X288 vss_5v0 dig_in[3] s16_ctrl_0.s16_mode_0.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X289 bg_core_pd_0.vpc bg_core_pd_0.bgs_npair_0.g bg_core_pd_0.bgs_res_0.eb vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
+X290 pad_ref_rb_0.prs_tubs_0.BA_d bias_dist_pd_0.ivcm pad_ref_rb_0.prs_tail_0.bt pad_ref_rb_0.prs_tail_0.bt pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X291 s16_an_0_vbp s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X292 bias_dist_pd_0.l2s_p_w12l1nf2_0.s bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X293 d2s_slot_0.rb_u2 s16_an_1_vfb a_6518_21717# d2s_slot_0.rb_u2 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X294 bias_dist_pd_0.l2s_p_w4l1_2.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X295 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X296 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u2 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X297 a_6518_18941# s16_an_0_vcm d2s_slot_0.rt_u2 d2s_slot_0.rt_u2 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X298 a_39632_17943# d2s_slot_0.en_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X299 vss_5v0 d2s_slot_0.ls_s2n d2s_slot_0.en_b vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
+X300 a_57460_6398# a_57180_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X301 vss_5v0 a_13303_11126# s16_ctrl_0.s16_ls5_6.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X302 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X303 bg_core_pd_0.bgs_n3_0.ks s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X304 s16_an_0_xc s2d_slot_0.s2s_bnc_0.vbnc s2d_slot_0.s2s_lcas_0.vcmfb vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X305 a_59140_6398# a_59980_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X306 s16_an_0_yc s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X307 s16_an_0_y s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X308 d2s_slot_0.ni d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X309 s16_ctrl_0.s16_mode_0.std_inv_2_4.Y s16_ctrl_0.s16_mode_0.std_inv_2_4.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X310 vdd_3v3 dig_in[3] s16_ctrl_0.s16_mode_0.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X311 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.916p pd=13.11u as=0 ps=0 w=6.075u l=6u
+X312 s16_an_1_vabp d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X313 s16_an_0_outp s2d_slot_0.s2s_bnc_0.vbnc s16_an_0_x vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X314 s16_an_0_outp s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_lcas_0.lp vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=2u
+X315 vdd_5v0 d2s_slot_0.ls_s1n d2s_slot_0.ls_s2n vdd_5v0 pfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.55u
+X316 vdd_5v0 s16_an_0_vbp s16_an_0_vbp vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X317 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.oas_mirror_0.c2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X318 vdd_5v0 a_17169_4506# a_16243_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X319 a_58580_6398# a_59420_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X320 bg_core_pd_0.bgs_mirror_0.ca bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X321 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X322 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X323 d2s_slot_0.rt_u1 s16_ctrl_0.vinn a_6518_21717# d2s_slot_0.rt_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X324 vdd_5v0 a_17083_11126# s16_ctrl_0.s16_ls5_5.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X325 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X326 a_2092_69800# a_3800_69520# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X327 bg_core_pd_0.vpc s16_ctrl_0.bs5_b bias_dist_pd_0.l2s_tsn_0.vpcl vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X328 s16_an_1_vabp d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X329 vss_5v0 vdd_3v3 dig_out[10] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X330 vdd_5v0 a_20863_11126# s16_ctrl_0.s16_ls5_7.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X331 s16_ctrl_0.vref_rb pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=6u
+X332 s2d_slot_0.s2s_bnc_0.vbnc s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
+X333 vss_5v0 s16_ctrl_0.s16_ls5_1.std_inv_2_0.Y a_9609_4506# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X334 a_17083_11126# a_17083_10694# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X335 vss_5v0 s16_ctrl_0.s16_ls5_0.in s16_ctrl_0.s16_ls5_0.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X336 bg_core_pd_0.bgs_mirror_0.ca bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X337 vdd_5v0 a_25569_12318# a_24643_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X338 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X339 vdd_3v3 enable s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X340 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X341 vss_5v0 d2s_slot_0.vbn a_6518_18941# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X342 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tmir_0.vbnc vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X343 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X344 a_60820_6398# a_61380_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X345 a_6581_13928# s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_4.A vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X346 a_18009_12318# a_17083_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X347 s16_an_0_y s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X348 oa_core_pd_0.oas_su_0.ms1 s16_ctrl_0.oa5_b oa_core_pd_0.oas_su_0.ks vdd_5v0 pfet_06v0 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=50u
+X349 s16_an_0_outp s16_ctrl_0.s16_ls5_4.out_b s16_ctrl_0.vinp vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X350 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X351 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u1 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X352 dig_out[1] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X353 a_13389_4506# a_12463_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X354 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_ls5_6.in vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X355 s16_ctrl_0.vcm_rb s16_ctrl_0.vcm_rb pad_ref_rb_0.prs_tail_0.bt pad_ref_rb_0.prs_tail_0.bt pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=1u
+X356 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X357 a_61100_6398# bg_core_pd_0.vpg vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X358 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_xc vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X359 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_y vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X360 s16_ctrl_0.en_3v3 s16_ctrl_0.en_3v3 a_37524_27943# vss_5v0 nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=50u
+X361 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X362 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X363 d2s_slot_0.vbn d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X364 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_4.A vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X365 a_62780_6398# a_63620_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X366 vss_5v0 s16_ctrl_0.s16_ls5_6.in a_13303_10694# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X367 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X368 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X369 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X370 vdd_5v0 a_8683_5818# s16_ctrl_0.oa5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X371 s16_ctrl_0.s16_ls5_4.out_b a_24643_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X372 vss_5v0 d2s_slot_0.en_b d2s_slot_0.ed_x vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X373 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X374 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X375 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_0.Y a_7588_13480# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X376 a_55220_6398# a_56060_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X377 a_4228_11500# s16_ctrl_0.s16_ls5_0.in s16_ctrl_0.s16_ls5_1.in vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X378 a_2092_72600# a_3800_72320# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X379 a_58580_6398# a_58300_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X380 vss_5v0 s16_ctrl_0.oa5_b s16_ctrl_0.oa5 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X381 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X382 vdd_5v0 vdd_5v0 vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=4u
+X383 s2d_slot_0.s2s_lcas_0.lp s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X384 vss_5v0 s16_ctrl_0.s16_ls5_6.std_inv_2_0.Y a_14229_12318# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X385 bg_core_pd_0.bgs_su_0.ms1m s16_ctrl_0.en5_b vdd_5v0 vdd_5v0 pfet_06v0 ad=0.1584p pd=1.6u as=0.1584p ps=1.6u w=0.36u l=30u
+X386 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X146 vss_5v0 vdd_3v3 dig_out[4] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X147 oa_core_pd_0.l2s_p_w8l1nf2_0.s oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X148 vss_5v0 s16_ctrl_0.s16_mode_0.oa a_8683_6842# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X149 vdd_5v0 a_8683_6098# s16_ctrl_0.oa5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X150 a_4903_6098# a_4903_6842# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X151 bg_core_pd_0.bg_npair_slot_0.eb a_61520_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X152 vss_5v0 vss_5v0 bg_core_pd_0.bg_npair_slot_0.ea pnp_05p00x05p00
+X387 vss_5v0 s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0 ps=0 w=1.2u l=6u
+X388 oa_core_pd_0.oas_mirror_0.c8 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X389 a_58020_6398# a_57740_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X390 s16_ctrl_0.s16_ls5_5.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X391 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X153 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X154 vss_5v0 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=6u
-X155 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y s16_ctrl_0.s16_mode_0.std_nand2_2_4.B vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X156 vss_5v0 s16_ctrl_0.en_3v3_b s16_ctrl_0.en_3v3 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X157 oa_core_pd_0.vpc oa_core_pd_0.oa_triode_slot_0.vbr oa_core_pd_0.l2s_n_w10l1_1.s vss_5v0 nfet_06v0 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
-X158 vss_5v0 a_20863_11406# s16_ctrl_0.xgate_2.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X159 a_52840_14592# a_52000_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X160 a_16243_6842# s16_ctrl_0.s16_mode_0.rc vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X161 s16_ctrl_0.s16_mode_0.std_nor2_2_1.A dig_in[3] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X162 s16_ctrl_0.s16_mode_0.bd s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X163 oa_core_pd_0.vpc oa_core_pd_0.vpc oa_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X164 pad_ref_rb_0.bias_tree_rb_0.ni pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X165 vss_5v0 s16_ctrl_0.s16_mode_0.bs a_4903_6842# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X166 a_9609_4786# a_8683_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X167 s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X168 a_4903_6098# a_4903_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X169 a_69360_14592# a_65160_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X170 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
+X392 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_lcas_0.lp vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X393 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_yc vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X394 a_14534_23033# a_21922_19113# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X395 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_6.A vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X396 s16_ctrl_0.s16_mode_0.std_nor2_2_5.B s16_ctrl_0.s16_mode_0.std_inv_2_4.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X397 s16_an_0_outp vss_5v0 cap_nmos_06v0 c_width=10u c_length=10u
+X398 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_triode_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
+X399 s16_an_1_en_hvd d2s_slot_0.en_bd vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X400 s16_ctrl_0.s16_ls5_2.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X401 vss_5v0 s2d_slot_0.s2s_bnc_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X402 a_4903_5818# a_4903_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X403 s16_an_0_x s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X404 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X405 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X406 vss_5v0 dig_in[5] a_5237_12696# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X407 s16_ctrl_0.s16_ls5_7.std_inv_2_0.Y s16_ctrl_0.s16_ls5_7.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X408 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X409 d2s_slot_0.rb_u3 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X410 vdd_5v0 a_14229_12318# a_13303_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X411 bg_core_pd_0.bgs_mirror_0.cb bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X412 d2s_slot_0.rb_u0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X413 s16_ctrl_0.s16_ls5_4.out_b a_24643_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X414 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X415 vss_5v0 d2s_slot_0.ls_s1n d2s_slot_0.ls_s2n vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X416 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.bgs_mirror_0.cb vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X417 bias_dist_pd_0.l2s_p_w12l1nf2_0.s bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X418 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X419 s16_ctrl_0.s16_mode_0.std_nor2_2_6.B s16_ctrl_0.s16_mode_0.std_nor2_2_3.B a_8261_12696# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X420 vdd_5v0 a_16243_5818# s16_ctrl_0.s16_ls5_3.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X421 bg_core_pd_0.vpg s16_ctrl_0.en5 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X422 oa_core_pd_0.vpc oa_core_pd_0.vpc oa_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X423 a_60260_6398# a_59980_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X424 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_2.A a_7252_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X425 s16_an_0_xc s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X426 s16_an_0_outp s16_ctrl_0.en_3v3 s16_an_0_vcm vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X427 s16_an_0_vref analog_bus3 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X428 s16_ctrl_0.s16_ls5_5.out_b a_17083_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X429 s16_ctrl_0.vref_rb vss_5v0 cap_nmos_06v0_b c_width=36u c_length=18u
+X430 s16_an_0_yc s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X431 s16_an_0_outn s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_lcas_0.ln vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=2u
+X432 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X433 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X434 vss_5v0 oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
+X435 vss_5v0 d2s_slot_0.ls_s2n d2s_slot_0.en_b vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X436 a_62780_6398# a_62500_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X437 vss_5v0 a_12463_5818# s16_ctrl_0.en5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X438 a_2092_73720# a_3800_73440# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X439 s16_an_0_xc s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X440 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_2.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X441 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u3 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X442 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_mode_0.std_nor2_2_5.B vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X443 a_62220_6398# a_61940_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X444 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u0 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X445 vdd_3v3 s16_ctrl_0.s16_ls5_4.in s16_ctrl_0.s16_ls5_4.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X446 vdd_5v0 vdd_5v0 vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=0 ps=0 w=6u l=4u
+X447 a_63340_6398# a_64740_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X448 s16_ctrl_0.s16_ls5_6.out_b a_13303_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X449 a_8260_11912# s16_ctrl_0.s16_mode_0.std_inv_2_6.Y s16_ctrl_0.s16_ls5_3.in vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X450 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_lcas_0.dd vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=2u
+X451 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X452 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X453 d2s_slot_0.rt_u3 s16_an_1_vfb a_6518_21717# d2s_slot_0.rt_u3 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X454 s16_ctrl_0.vref_rb s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X455 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X456 d2s_slot_0.vbn d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X457 vss_5v0 d2s_slot_0.vbn a_6518_18941# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X458 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_y vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X459 d2s_slot_0.rt_u3 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X460 a_8261_12696# s16_ctrl_0.s16_mode_0.std_inv_2_5.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X461 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tmir_0.vbnc vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X462 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X463 d2s_slot_0.rt_u0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X464 a_56340_6398# a_57180_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X465 a_9609_4506# s16_ctrl_0.s16_ls5_1.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X466 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X467 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X468 a_66700_6398# a_66420_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X469 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.1p pd=5.88u as=0 ps=0 w=2.5u l=4u
+X470 s2d_slot_0.s2s_lcas_0.ln s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X471 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X472 a_39632_23379# a_39632_23379# a_39632_22859# vss_5v0 nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=2u
+X473 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X171 a_57880_14592# a_58160_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X172 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X173 bias_dist_pd_0.iout1 s16_ctrl_0.en5_b bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
-X174 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X175 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
-X176 vss_5v0 s16_ctrl_0.s16_ls5_0.level_shift_5v_0.in_p a_17169_4786# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X177 s16_ctrl_0.s16_mode_0.bs s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X178 s16_ctrl_0.s16_ls5_6.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.sb vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X179 s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X180 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X181 vss_5v0 s16_ctrl_0.s16_mode_0.ld a_24643_10974# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X182 a_21704_72460# a_21984_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X183 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.bd vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X184 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X185 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X186 bg_core_pd_0.l2s_n_w10l1_0.g bg_core_pd_0.vpc bg_core_pd_0.pmos_bg_cascodes_0.ca vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
-X187 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
-X188 a_68800_14592# a_67960_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X189 s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X190 a_57320_14592# a_57600_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X191 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y s16_ctrl_0.s16_mode_0.ld vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X192 s16_ctrl_0.s16_mode_0.std_nand2_2_7.A s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X193 vdd_5v0 a_13389_4786# a_12463_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X194 vdd_5v0 a_8683_6098# s16_ctrl_0.oa5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X195 s16_ctrl_0.xgate_0.ena_b a_24643_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X196 s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B a_6581_14208# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X197 bias_dist_pd_0.iout0 s16_ctrl_0.en5 pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X198 s16_ctrl_0.bus0 analog_bus0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X199 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y s16_ctrl_0.s16_mode_0.std_nand2_2_7.A vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X200 a_4228_11780# s16_ctrl_0.s16_mode_0.bs s16_ctrl_0.s16_mode_0.oa vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X201 oa_core_pd_0.vpg oa_core_pd_0.vpg oa_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=4.72p ps=23.68u w=4u l=4u
-X202 a_70480_14592# a_70760_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X203 pad_ref_rb_0.bias_tree_rb_0.vbnc pad_ref_rb_0.bias_tree_rb_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=15u
-X204 a_23944_72460# a_24224_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X205 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X206 vdd_3v3 enable s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X207 vdd_3v3 dig_in[5] s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X208 vss_5v0 a_8683_6098# s16_ctrl_0.oa5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X209 a_26744_72460# a_26464_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X210 s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y s16_ctrl_0.s16_mode_0.std_nand2_2_4.B a_4229_12640# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X211 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X212 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X213 bias_dist_pd_0.l2s_tsn_0.vpcl s16_ctrl_0.bs5 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X214 bias_dist_pd_0.ivcm bg_core_pd_0.vpc bias_dist_pd_0.l2s_p_w12l1nf2_0.s vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
-X215 a_4903_6098# a_4903_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X216 s16_ctrl_0.s16_ls5_4.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.ld vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X217 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X218 vss_5v0 vdd_3v3 dig_out[10] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X219 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X220 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
+X474 a_24643_11126# a_24643_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X475 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X476 d2s_slot_0.ni d2s_slot_0.en_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X477 vdd_5v0 a_9609_4506# a_8683_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X478 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
+X479 a_6518_18941# a_6280_25905# s16_an_1_b vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X480 d2s_slot_0.ls_inn s16_ctrl_0.en_3v3 vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X481 a_59140_6398# a_58860_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X482 a_20863_11126# a_20863_10694# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X483 vdd_5v0 a_18009_12318# a_17083_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X484 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_lcas_0.ln vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X485 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X486 dig_out[7] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X487 a_2092_74840# a_3800_74560# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X488 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X489 s16_ctrl_0.s16_ls5_3.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X490 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_yc vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X491 s16_an_1_vabn d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=4u
+X492 vdd_3v3 d2s_slot_0.ls_inn d2s_slot_0.ls_inp vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X493 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X494 a_6518_18941# s16_an_0_vcm d2s_slot_0.rb_u3 d2s_slot_0.rb_u3 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X495 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_1.A s16_ctrl_0.s16_ls5_0.in vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X496 a_6518_21717# s16_an_0_vcm d2s_slot_0.rb_u0 d2s_slot_0.rb_u0 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X497 a_39632_17943# d2s_slot_0.en_b vss_5v0 vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
+X498 s16_ctrl_0.vref_rb s16_ctrl_0.s16_ls5_3.out_b s16_an_0_vref vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X499 s16_an_0_outp s16_ctrl_0.s16_ls5_5.out_b s16_ctrl_0.bus0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X500 vss_5v0 dig_in[1] a_5573_13928# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X501 s16_ctrl_0.s16_ls5_1.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X502 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X503 s16_ctrl_0.vref_rb pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=6u
+X504 vss_5v0 s16_ctrl_0.en_3v3 s2d_slot_0.s2s_nsw_0.en_b vss_5v0 nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=1u
+X505 vdd_5v0 s16_an_0_vbp s2d_slot_0.s2s_bnc_0.vbnc vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X506 d2s_slot_0.ls_inn s16_ctrl_0.en_3v3 vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X507 vss_5v0 a_20863_10694# a_20863_11126# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X508 s16_an_0_vcm s2d_slot_0.s2s_nsw_0.en_b s16_an_0_outp vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X509 a_6581_13928# dig_in[0] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X510 bg_core_pd_0.bgs_res_0.e2 a_61380_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X511 pad_ref_rb_0.prs_tgp_0.ni pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X512 vss_5v0 oa_core_pd_0.oas_triode_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=17.5u
+X513 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u3 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X514 s16_ctrl_0.s16_mode_0.std_inv_2_5.A dig_in[1] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X515 s16_ctrl_0.s16_ls5_7.in s16_ctrl_0.s16_mode_0.std_nor2_2_2.B vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X516 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X517 a_70060_6398# a_70900_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X518 vss_5v0 d2s_slot_0.ls_inn d2s_slot_0.ls_inp vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X519 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X520 vdd_3v3 dig_in[0] s16_ctrl_0.s16_mode_0.std_inv_2_4.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X521 vdd_5v0 s16_ctrl_0.s16_ls5_3.out_b s16_ctrl_0.s16_ls5_3.out vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X522 vdd_3v3 s16_ctrl_0.s16_ls5_6.in s16_ctrl_0.s16_ls5_6.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X523 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X524 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.vbp vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X525 a_63340_6398# a_63060_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X526 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.1p pd=5.88u as=0 ps=0 w=2.5u l=4u
+X527 d2s_slot_0.pl a_1190_28769# d2s_slot_0.l2 vdd_5v0 pfet_06v0 ad=6.6p pd=30.88u as=3.9p ps=15.52u w=15u l=3u
+X528 vdd_5v0 a_8683_5818# s16_ctrl_0.oa5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X529 s16_ctrl_0.oa5_b a_8683_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X530 s16_an_0_x s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X531 a_14534_20793# a_21922_20793# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X532 vdd_3v3 s16_ctrl_0.s16_ls5_1.in s16_ctrl_0.s16_ls5_1.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X533 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_2.A a_5236_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X534 vdd_5v0 a_17083_11126# s16_ctrl_0.s16_ls5_5.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X535 vss_5v0 d2s_slot_0.ni s16_an_1_vabp vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X536 a_65020_6398# a_65860_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X537 bias_dist_pd_0.l2s_p_w4l1_2.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=1u
+X538 s16_ctrl_0.vcm_rb s16_ctrl_0.s16_ls5_3.out s16_an_0_vcm vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X539 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X540 oa_core_pd_0.oas_su_0.ks oa_core_pd_0.oas_triode_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=4.8p pd=20.96u as=4.8p ps=20.96u w=10u l=1u
+X541 vss_5v0 s16_ctrl_0.s16_ls5_2.in s16_ctrl_0.s16_ls5_2.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X542 vss_5v0 a_24643_11126# s16_ctrl_0.s16_ls5_4.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X543 oa_core_pd_0.oas_mirror_0.c8 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X544 s16_ctrl_0.s16_ls5_4.in s16_ctrl_0.s16_mode_0.std_nor2_2_5.B a_8260_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X545 vdd_5v0 a_20863_11126# s16_ctrl_0.s16_ls5_7.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X546 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X547 a_1440_18251# s16_an_1_vcn2 d2s_slot_0.l2 vss_5v0 nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
+X548 a_63900_6398# a_65300_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X549 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X550 s16_ctrl_0.s16_mode_0.std_inv_2_1.A dig_in[6] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X551 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_4.Y s16_ctrl_0.s16_mode_0.std_nor2_2_2.B vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X552 a_67820_6398# a_67540_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X553 s16_ctrl_0.s16_ls5_3.std_inv_2_0.Y s16_ctrl_0.s16_ls5_3.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X554 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_7.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X555 pad_ref_rb_0.prs_tmir_0.vbnc pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X556 s16_an_0_yc s2d_slot_0.s2s_bnc_0.vbnc vdd_5v0 vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X557 bg_core_pd_0.vpc s16_ctrl_0.bs5 bias_dist_pd_0.l2s_tsn_0.vpcl vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X558 s16_an_0_y s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X559 bias_dist_pd_0.l2s_p_w4l1_0.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=1u
+X560 s16_ctrl_0.s16_mode_0.std_inv_2_0.Y dig_in[3] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X561 a_8683_5818# a_8683_6562# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X562 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X563 a_12286_64245# s2d_slot_0.s2s_nsw_0.en_b s16_ctrl_0.en_3v3 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=25u
+X564 s16_an_0_outn s2d_slot_0.s2s_bnc_0.vbnc s16_an_0_y vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X565 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.d10 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X566 vss_5v0 d2s_slot_0.ni d2s_slot_0.ni vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X567 a_4903_5818# a_4903_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X568 s16_ctrl_0.en5_b a_12463_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X569 s16_ctrl_0.bs5_b a_4903_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X570 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X571 s2d_slot_0.s2s_nsw_0.en_b vss_5v0 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=50u
+X572 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X573 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X574 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X575 s16_ctrl_0.s16_mode_0.std_inv_2_0.Y dig_in[3] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X576 vss_5v0 s16_ctrl_0.s16_ls5_5.out_b s16_ctrl_0.s16_ls5_5.out vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X577 a_2092_68680# a_3800_68400# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X578 a_2092_70360# a_3800_70080# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X579 vdd_5v0 s16_ctrl_0.s16_ls5_4.out_b s16_ctrl_0.s16_ls5_4.out vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X580 s16_ctrl_0.s16_ls5_7.out_b a_20863_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X581 vss_5v0 s16_ctrl_0.s16_ls5_7.out_b s16_ctrl_0.s16_ls5_7.out vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X582 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X583 s16_ctrl_0.s16_ls5_1.std_inv_2_0.Y s16_ctrl_0.s16_ls5_1.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X584 a_8260_11500# s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X585 s16_ctrl_0.oa5_b a_8683_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X586 s2d_slot_0.s2s_btail_0.vbn s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X587 vss_5v0 d2s_slot_0.ni s16_an_1_vabp vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X588 vss_5v0 d2s_slot_0.ls_inn d2s_slot_0.ls_net1 vss_5v0 nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=0.7u
+X589 s16_ctrl_0.s16_ls5_2.std_inv_2_0.Y s16_ctrl_0.s16_ls5_2.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X590 s16_ctrl_0.s16_ls5_5.std_inv_2_0.Y s16_ctrl_0.s16_ls5_5.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X591 vss_5v0 s16_ctrl_0.s16_ls5_1.in a_8683_6562# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X592 s16_ctrl_0.vref_rb pad_ref_rb_0.prs_tmir_0.vbnc vdd_5v0 vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X593 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X594 a_4903_5818# a_4903_6562# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X595 s2d_slot_0.s2s_bnc_0.vbnc s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X596 vdd_5v0 d2s_slot_0.vbp s16_an_1_vcn2 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X597 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X598 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
+X599 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_4.A s16_ctrl_0.s16_mode_0.std_inv_2_4.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X600 s16_an_0_outn s16_ctrl_0.s16_ls5_4.out s16_ctrl_0.vinn vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X601 s16_ctrl_0.bus1 s16_ctrl_0.s16_ls5_6.out s16_ctrl_0.vinn vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X602 s16_ctrl_0.s16_mode_0.std_inv_2_2.A enable vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X603 vss_5v0 d2s_slot_0.ls_inp d2s_slot_0.ls_s1n vss_5v0 nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=0.7u
+X604 vss_5v0 s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0 ps=0 w=1.2u l=6u
+X605 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.oas_mirror_0.c8 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X606 bias_dist_pd_0.l2s_p_w4l1_1.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=1u
+X607 a_39632_22859# a_39632_22859# vss_5v0 vss_5v0 nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=2u
+X608 vss_5v0 a_20863_11126# s16_ctrl_0.s16_ls5_7.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X609 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X610 s16_ctrl_0.s16_mode_0.std_inv_2_4.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y a_6581_13928# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X611 a_64460_6398# a_64180_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X612 vdd_5v0 a_12463_5818# s16_ctrl_0.en5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X613 a_16243_6562# s16_ctrl_0.s16_ls5_3.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X614 s16_ctrl_0.s16_ls5_6.in s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X615 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X616 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X617 vss_5v0 d2s_slot_0.vbn a_6518_21717# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X618 a_66140_6398# a_66980_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X619 s16_an_0_outn s16_ctrl_0.s16_ls5_5.out_b s16_ctrl_0.bus1 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X620 vss_5v0 a_13303_11126# s16_ctrl_0.s16_ls5_6.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X621 a_14534_20233# d2s_slot_0.rb_u1 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X622 bg_core_pd_0.vpc bg_core_pd_0.bgs_npair_0.g bg_core_pd_0.bgs_res_0.eb vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
+X623 s16_ctrl_0.vref_rb pad_ref_rb_0.prs_tmir_0.vbnc vdd_5v0 vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X624 d2s_slot_0.pr d2s_slot_0.l2 vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X625 vss_5v0 s16_ctrl_0.s16_ls5_0.in a_4903_6562# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X626 s16_ctrl_0.s16_mode_0.std_inv_2_4.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X627 a_9609_4506# a_8683_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X628 s16_ctrl_0.s16_ls5_4.out_b a_24643_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X629 a_2092_71480# a_3800_71200# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X630 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X631 a_65580_6398# a_66420_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X632 vss_5v0 vss_5v0 vss_5v0 vss_5v0 nfet_06v0 ad=0.96p pd=4.96u as=0 ps=0 w=2u l=1u
+X633 vss_5v0 vss_5v0 vss_5v0 vss_5v0 nfet_06v0 ad=0.96p pd=4.96u as=0 ps=0 w=2u l=1u
+X634 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X635 a_61100_6398# a_68660_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X636 a_17083_10694# s16_ctrl_0.s16_ls5_5.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X637 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X638 vss_5v0 s16_ctrl_0.s16_ls5_3.std_inv_2_0.Y a_17169_4506# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X639 a_20863_10694# s16_ctrl_0.s16_ls5_7.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X640 vdd_3v3 s16_ctrl_0.en_3v3_b s16_ctrl_0.en_3v3 vdd_3v3 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X641 vss_5v0 pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=6u
+X642 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X643 s16_ctrl_0.s16_ls5_0.in s16_ctrl_0.s16_mode_0.std_inv_2_1.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X644 pad_ref_rb_0.prs_tgp_0.ni pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X645 s2d_slot_0.s2s_btail_0.vbn s2d_slot_0.s2s_bnc_0.vbnc s2d_slot_0.s2s_sink_0.bnx vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X646 a_1190_28769# d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.36p pd=1.8u as=0.576p ps=3.36u w=1.2u l=6u
+X647 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_6.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X648 s16_ctrl_0.vcm_rb pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X649 a_6518_21717# s16_ctrl_0.vinn d2s_slot_0.rt_u1 d2s_slot_0.rt_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X650 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X651 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X652 bias_dist_pd_0.ivcm a_3800_68400# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X653 vss_5v0 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X654 s2d_slot_0.s2s_lcas_0.dd s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X655 s16_ctrl_0.s16_mode_0.std_inv_2_6.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X656 s16_an_0_outn s16_ctrl_0.s16_ls5_5.out s16_ctrl_0.bus1 vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X657 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tail_0.bt vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X658 a_6518_21717# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X659 s16_ctrl_0.s16_mode_0.std_inv_2_5.Y s16_ctrl_0.s16_mode_0.std_inv_2_5.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X660 vdd_5v0 a_13389_4506# a_12463_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X661 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_5.B s16_ctrl_0.s16_ls5_4.in vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X662 s16_ctrl_0.vcm_rb pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X663 a_21789_12318# a_20863_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X664 oa_core_pd_0.oas_triode_0.vbr oa_core_pd_0.oas_triode_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
+X665 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.oas_mirror_0.c8 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X666 a_14534_19673# d2s_slot_0.rb_u0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X667 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbnc s16_ctrl_0.vref_rb vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X668 a_14534_21353# d2s_slot_0.rt_u3 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X669 d2s_slot_0.rt_u3 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X670 d2s_slot_0.rt_u0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X671 d2s_slot_0.en_b d2s_slot_0.ls_s2n vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X672 oa_core_pd_0.oas_su_0.ms1 s16_ctrl_0.oa5_b vdd_5v0 vdd_5v0 pfet_06v0 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=50u
+X673 bias_dist_pd_0.l2s_p_w4l1_2.s bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
+X674 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_5.A s16_ctrl_0.s16_mode_0.std_inv_2_5.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X675 a_60540_6398# a_70340_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X676 s16_an_1_en_hvd d2s_slot_0.en_bd vdd_5v0 vdd_5v0 pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X677 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X678 a_1440_18251# s16_an_1_vabn d2s_slot_0.l1 vss_5v0 nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=1u
+X679 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X680 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X681 vdd_5v0 d2s_slot_0.ls_s2n d2s_slot_0.en_b vdd_5v0 pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
+X682 s16_an_1_b a_6280_25905# a_6518_18941# vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X683 d2s_slot_0.vbp d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X684 vss_5v0 s16_ctrl_0.en5_b s16_an_0_vcm vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=1u
+X685 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X686 a_62220_6398# a_63060_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X687 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X688 a_65580_6398# a_65300_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X689 vss_5v0 s16_ctrl_0.s16_ls5_3.out_b s16_ctrl_0.s16_ls5_3.out vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X690 a_6244_11500# s16_ctrl_0.s16_mode_0.std_nor2_2_6.B s16_ctrl_0.s16_ls5_5.in vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X691 vdd_3v3 dig_in[5] s16_ctrl_0.s16_mode_0.std_inv_2_6.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X692 vss_5v0 a_8683_5818# s16_ctrl_0.oa5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X693 s16_ctrl_0.s16_mode_0.std_nor2_2_5.B s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X694 s16_ctrl_0.s16_mode_0.std_nor2_2_2.B s16_ctrl_0.s16_mode_0.std_inv_2_4.Y a_4229_12360# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X695 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X696 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X697 s16_ctrl_0.s16_ls5_4.std_inv_2_0.Y s16_ctrl_0.s16_ls5_4.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X698 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbnc s16_ctrl_0.vref_rb vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X699 a_65020_6398# a_64740_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X700 vss_5v0 a_16243_5818# s16_ctrl_0.s16_ls5_3.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X701 pad_ref_rb_0.prs_tubs_0.BA_d pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X702 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X703 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_mode_0.std_nor2_2_6.B vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X704 a_2092_69240# a_3800_69520# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X705 a_66700_6398# a_67540_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X706 s16_ctrl_0.s16_ls5_3.in s16_ctrl_0.s16_mode_0.std_inv_2_6.Y a_8260_11912# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X707 a_2092_70920# a_3800_71200# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X708 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X709 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
+X710 vdd_5v0 a_4903_5818# s16_ctrl_0.bs5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X711 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X712 a_6518_21717# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X713 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_5.Y a_8261_12696# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X714 a_12463_5818# a_12463_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X715 a_8683_6562# s16_ctrl_0.s16_ls5_1.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X716 vss_5v0 pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=6u
+X717 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X221 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_7.A a_8261_12976# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X222 a_8683_6842# s16_ctrl_0.s16_mode_0.oa vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X223 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A a_7252_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X224 vss_5v0 s16_ctrl_0.s16_mode_0.bd a_13303_10974# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X225 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X226 bg_core_pd_0.l2s_n_w0p5l2_0.g bg_core_pd_0.l2s_n_w10l1_0.g vss_5v0 vss_5v0 nfet_06v0 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
-X227 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X228 p3_sout_0.d2s_iref s16_ctrl_0.en5_b bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
-X229 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X230 a_64320_14592# a_63480_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X231 vss_5v0 a_16243_6842# a_16243_6098# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X232 a_52840_14592# a_53120_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X233 s16_ctrl_0.vref_rb s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X234 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.oa_triode_slot_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
-X235 dig_out[1] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X236 a_4229_12640# s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X237 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X238 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
+X718 s2d_slot_0.s2s_nsw_0.ni s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X719 a_14534_22473# d2s_slot_0.rt_u0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X720 bias_dist_pd_0.l2s_p_w4l1_0.s bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
+X721 vdd_5v0 d2s_slot_0.l2 d2s_slot_0.pr vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X722 vss_5v0 vdd_3v3 dig_out[0] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X723 vss_5v0 pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0 ps=0 w=1.2u l=6u
+X724 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X725 a_69500_6398# a_69220_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X726 vss_5v0 s16_ctrl_0.s16_ls5_4.std_inv_2_0.Y a_25569_12318# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X727 s16_ctrl_0.s16_ls5_7.std_inv_2_0.Y s16_ctrl_0.s16_ls5_7.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X728 vss_5v0 a_16243_6562# a_16243_5818# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X729 bias_dist_pd_0.ivcm bg_core_pd_0.vpc bias_dist_pd_0.l2s_p_w12l1nf2_0.s vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
+X730 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X731 s16_ctrl_0.oa5_b a_8683_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X732 vdd_5v0 vdd_5v0 vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=4u
+X733 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
+X734 a_4229_12360# s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X735 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X736 s2d_slot_0.s2s_nsw_0.ni s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X737 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.oas_mirror_0.c8 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X738 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
+X739 s16_ctrl_0.s16_ls5_5.out_b a_17083_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X740 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X741 d2s_slot_0.ls_inp d2s_slot_0.ls_inn vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X742 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_6.A s16_ctrl_0.s16_mode_0.std_inv_2_6.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X743 a_8260_11912# s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X744 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X745 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X746 vdd_5v0 s16_an_0_vbp s2d_slot_0.s2s_btail_0.vbn vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X747 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.d10 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X748 vss_5v0 vdd_3v3 dig_out[2] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X749 vss_5v0 d2s_slot_0.vbn a_6518_21717# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X750 vss_5v0 s16_ctrl_0.s16_ls5_0.in s16_ctrl_0.s16_ls5_1.in vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X751 d2s_slot_0.rt_u0 s16_ctrl_0.vinp a_6518_18941# d2s_slot_0.rt_u0 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X752 a_4565_13928# s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X753 vss_5v0 dig_in[4] s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X754 d2s_slot_0.iref s16_ctrl_0.en5_b bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X755 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
+X756 a_2092_72040# a_3800_72320# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X757 vdd_5v0 a_12463_5818# s16_ctrl_0.en5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X758 vss_5v0 s16_ctrl_0.s16_ls5_4.in s16_ctrl_0.s16_ls5_4.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X759 pad_ref_rb_0.prs_tubs_0.BA_d pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X760 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X761 d2s_slot_0.rb_u2 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X762 a_58020_6398# a_64180_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X763 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X764 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X765 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.d10 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X766 d2s_slot_0.ed_x d2s_slot_0.en_b a_33692_30735# vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X767 d2s_slot_0.ls_inp d2s_slot_0.ls_inn vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X768 a_7588_13480# dig_in[4] s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X769 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_lcas_0.dd vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X770 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X771 a_17083_11126# a_17083_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X772 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tail_0.bt vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X773 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X774 vss_5v0 d2s_slot_0.ni a_1190_28769# vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.36p ps=1.8u w=1.2u l=6u
+X775 s16_ctrl_0.s16_ls5_6.std_inv_2_0.Y s16_ctrl_0.s16_ls5_6.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X776 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X777 a_20863_11126# a_20863_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X778 s16_ctrl_0.s16_ls5_5.out_b a_17083_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X779 oa_core_pd_0.oas_npair_0.vres oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.d10 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X780 a_66140_6398# a_65860_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X781 a_17169_4506# a_16243_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X782 a_25569_12318# a_24643_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X783 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.ea pnp_05p00x05p00
 **devattr s=1000000,4000
-X239 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X240 s16_ctrl_0.xgate_7.ena_b a_13303_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X241 vss_5v0 s16_ctrl_0.s16_ls5_5.level_shift_5v_0.in_p a_14229_12598# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X242 a_66560_14592# a_66840_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X243 a_55640_14592# a_54800_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X244 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y s16_ctrl_0.s16_mode_0.std_nor2_2_0.B vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X245 vss_5v0 s16_ctrl_0.xgate_5.ena_b s16_ctrl_0.xgate_5.ena vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X246 vss_5v0 s16_ctrl_0.s16_mode_0.bs s16_ctrl_0.s16_mode_0.oa vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X247 s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X248 bias_dist_pd_0.l2s_p_w4l1_1.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=1u
-X249 s16_ctrl_0.s16_mode_0.en s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X250 vss_5v0 oa_core_pd_0.oa_triode_slot_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=17.5u
-X251 s16_an_0_outp s16_ctrl_0.xgate_0.ena_b s16_ctrl_0.vinp vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X252 a_24643_11406# a_24643_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X253 a_22264_72460# a_21984_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X254 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X255 vdd_5v0 a_18009_12598# a_17083_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X256 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X257 a_7588_13760# dig_in[4] s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X258 vss_5v0 vss_5v0 bg_core_pd_0.pnp8_0.e2 pnp_05p00x05p00
+X784 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s2d_slot_0.s2s_sink_0.bnx vss_5v0 nfet_06v0 ad=2.916p pd=13.11u as=2.916p ps=13.11u w=6.075u l=6u
+X785 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u3 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X786 d2s_slot_0.en_b d2s_slot_0.ls_s2n vdd_5v0 vdd_5v0 pfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.55u
+X787 a_64460_6398# a_68660_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X788 s16_ctrl_0.s16_ls5_7.out_b a_20863_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X789 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
 **devattr s=1000000,4000
-X259 s16_ctrl_0.s16_ls5_5.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.bd vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X260 s16_an_0_outn s16_ctrl_0.xgate_0.ena_b s16_ctrl_0.vinn vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X261 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X262 bg_core_pd_0.pmos_bg_cascodes_0.ca bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X263 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.bias_tree_rb_0.vbnc vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
-X264 a_24504_72460# a_24784_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X265 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.pmos_bg_cascodes_0.cb vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X266 a_17169_4786# a_16243_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X267 s16_ctrl_0.s16_ls5_7.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.lx vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X268 vss_5v0 pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=6u
-X269 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.1p pd=5.88u as=0 ps=0 w=2.5u l=4u
-X270 s16_ctrl_0.oa5_b a_8683_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X271 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X272 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X273 a_71040_14592# a_70200_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X274 a_21704_72460# a_21424_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X275 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.l2s_p_w8l1nf2_0.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X276 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X277 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X278 bg_core_pd_0.vpc s16_ctrl_0.bs5_b bias_dist_pd_0.l2s_tsn_0.vpcl vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X279 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X280 a_5829_4786# s16_ctrl_0.s16_ls5_3.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X281 s16_ctrl_0.s16_mode_0.lx s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X282 a_8260_12192# s16_ctrl_0.s16_mode_0.std_nor2_2_0.B s16_ctrl_0.s16_mode_0.rc vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X283 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X284 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X285 s16_an_0_vref analog_bus3 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X286 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X287 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X288 vdd_5v0 s16_ctrl_0.xgate_5.ena_b s16_ctrl_0.xgate_5.ena vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X289 vdd_3v3 s16_ctrl_0.s16_mode_0.sb s16_ctrl_0.s16_ls5_6.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X290 vss_5v0 dig_in[4] s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X291 a_62080_14592# a_61520_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X292 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X293 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X294 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X295 a_4565_14208# s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X296 vdd_5v0 a_5829_4786# a_4903_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X297 a_26744_72460# a_27024_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X298 vss_5v0 s16_ctrl_0.s16_mode_0.ld s16_ctrl_0.s16_ls5_4.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X299 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A a_5236_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X300 bias_dist_pd_0.l2s_p_w4l1_1.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X301 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X302 vdd_5v0 a_12463_6098# s16_ctrl_0.en5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X303 vdd_5v0 a_17083_11406# s16_ctrl_0.xgate_4.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X304 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X305 vss_5v0 a_24643_11406# s16_ctrl_0.xgate_0.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X306 s16_ctrl_0.s16_mode_0.ld s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y a_8260_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X307 vdd_5v0 a_20863_11406# s16_ctrl_0.xgate_2.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X308 a_64880_14592# a_58720_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X309 a_53400_14592# a_53680_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X310 a_17083_11406# a_17083_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X311 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X312 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X313 a_20863_11406# a_20863_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X314 s16_ctrl_0.xgate_4.ena_b a_17083_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X315 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y s16_ctrl_0.s16_mode_0.bs vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X316 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.l2s_p_w12l1nf2_0.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X317 a_5237_12640# s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X318 bg_core_pd_0.vpg a_61800_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X319 a_25569_12598# a_24643_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X320 s16_ctrl_0.s16_mode_0.std_nand2_2_4.B s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X321 s16_ctrl_0.xgate_2.ena_b a_20863_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X322 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_n_w10l1_1.s vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X323 a_16243_6098# a_16243_6842# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X324 dig_out[7] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X325 vss_5v0 s16_ctrl_0.xgate_4.ena_b s16_ctrl_0.xgate_4.ena vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X326 a_67120_14592# a_66280_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X327 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
-X328 vss_5v0 a_4903_6842# a_4903_6098# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X329 vss_5v0 s16_ctrl_0.xgate_2.ena_b s16_ctrl_0.xgate_2.ena vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X330 a_8260_11780# s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X331 pad_ref_rb_0.bias_tree_rb_0.vbnc pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X332 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X333 s16_ctrl_0.oa5_b a_8683_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X334 bg_core_pd_0.pmos_bg_cascodes_0.cb bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X335 s16_ctrl_0.s16_mode_0.std_nor2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X336 vss_5v0 s16_ctrl_0.s16_mode_0.oa s16_ctrl_0.s16_ls5_2.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X337 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X338 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X339 s16_ctrl_0.oa5_b a_8683_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X340 s16_an_0_outp s16_ctrl_0.xgate_2.ena s16_ctrl_0.vinn vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X341 a_69360_14592# a_61800_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X342 oa_core_pd_0.l2s_p_w8l1nf2_0.s oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X343 bg_core_pd_0.bg_npair_slot_0.eb bg_core_pd_0.l2s_n_w10l1_0.g bg_core_pd_0.vpc vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
-X344 a_58440_14592# a_54240_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X345 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X346 vss_5v0 s16_ctrl_0.s16_mode_0.rc a_16243_6842# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X347 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X348 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X349 vdd_5v0 a_13303_11406# s16_ctrl_0.xgate_7.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X350 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X351 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_4.B s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X352 vdd_5v0 a_12463_6098# s16_ctrl_0.en5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X353 vss_5v0 s16_ctrl_0.s16_mode_0.bd s16_ctrl_0.s16_ls5_5.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X354 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X355 s16_ctrl_0.s16_mode_0.bd s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X356 vss_5v0 a_13303_11406# s16_ctrl_0.xgate_7.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X357 a_25064_72460# a_24784_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X358 vdd_5v0 a_21789_12598# a_20863_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X359 s16_ctrl_0.xgate_0.ena_b a_24643_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X360 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X361 s16_ctrl_0.bs5_b a_4903_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X362 s16_ctrl_0.s16_mode_0.ld s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X363 s16_ctrl_0.s16_ls5_2.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.oa vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X364 a_27304_72460# a_27584_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X365 a_14229_12598# a_13303_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X366 a_5829_4786# a_4903_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X367 vdd_5v0 a_9609_4786# a_8683_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X368 a_7588_13760# s16_ctrl_0.s16_mode_0.std_nor2_2_1.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X369 vdd_5v0 a_4903_6098# s16_ctrl_0.bs5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X370 vdd_3v3 dig_in[2] s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X371 s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B a_4229_12976# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X372 a_12463_6098# a_12463_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X373 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X374 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X375 a_24504_72460# a_24224_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X376 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.l2s_p_w8l1nf2_0.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X377 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X378 vdd_5v0 s16_ctrl_0.xgate_4.ena_b s16_ctrl_0.xgate_4.ena vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X379 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X380 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X381 s16_ctrl_0.vcm_rb s16_ctrl_0.xgate_5.ena s16_an_0_vcm vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X382 vdd_5v0 s16_ctrl_0.xgate_2.ena_b s16_ctrl_0.xgate_2.ena vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X383 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A enable vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X384 s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y dig_in[5] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X385 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.ld vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X386 a_64880_14592# a_65160_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X387 a_21789_12598# a_20863_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X388 s16_ctrl_0.vref_rb s16_ctrl_0.xgate_5.ena s16_an_0_vref vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X389 vdd_3v3 s16_ctrl_0.s16_mode_0.lx s16_ctrl_0.s16_ls5_7.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X390 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X391 s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X392 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X393 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X394 a_4229_12976# dig_in[6] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X395 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X396 pad_ref_rb_0.bias_tree_rb_0.ni s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X397 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_1.A s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X398 vss_5v0 a_17083_10974# a_17083_11406# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X399 a_67680_14592# a_66840_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X400 a_56200_14592# a_56480_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X401 a_4565_14208# dig_in[2] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X402 pad_ref_rb_0.bias_tree_rb_0.ni pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X403 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X404 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X405 vss_5v0 s16_ctrl_0.s16_ls5_1.level_shift_5v_0.in_p a_13389_4786# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X406 a_6244_11780# s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y s16_ctrl_0.s16_mode_0.sb vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X407 a_17083_10974# s16_ctrl_0.s16_mode_0.sb vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X408 a_64320_14592# a_64600_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X409 a_53400_14592# a_52560_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X410 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y a_4229_12640# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X411 oa_core_pd_0.l2s_su_oa_0.ms1 s16_ctrl_0.oa5_b oa_core_pd_0.l2s_n_w0p5l2_0.g vdd_5v0 pfet_06v0 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=50u
-X412 a_20863_10974# s16_ctrl_0.s16_mode_0.lx vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X413 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.oa_triode_slot_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
-X414 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X415 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_7.A s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X416 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.l2s_p_w2l1_0.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X417 vdd_5v0 a_4903_6098# s16_ctrl_0.bs5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X418 a_55640_14592# a_55920_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X419 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X420 a_12463_6098# a_12463_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X421 vss_5v0 a_17083_11406# s16_ctrl_0.xgate_4.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X422 s16_ctrl_0.vref_rb pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=6u
-X423 bg_core_pd_0.vpc s16_ctrl_0.bs5 bias_dist_pd_0.l2s_tsn_0.vpcl vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X424 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X425 vss_5v0 pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0 ps=0 w=1.2u l=6u
-X426 vdd_3v3 s16_ctrl_0.en_3v3_b s16_ctrl_0.en_3v3 vdd_3v3 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X427 oa_core_pd_0.l2s_p_w8l1nf2_0.s oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X428 a_22264_72460# a_22544_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X429 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X430 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_n_w10l1_1.s vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X431 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B dig_in[4] a_7588_13760# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X432 bias_dist_pd_0.l2s_p_w12l1nf2_0.s bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X433 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X434 s16_ctrl_0.xgate_4.ena_b a_17083_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X435 bias_dist_pd_0.l2s_p_w12l1nf2_0.s bg_core_pd_0.vpc bias_dist_pd_0.ivcm vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
-X436 vss_5v0 enable s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X437 bias_dist_pd_0.l2s_p_w4l1_0.s bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
-X438 s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X439 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X440 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X441 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X442 bias_dist_pd_0.l2s_p_w4l1_1.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=1u
-X443 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X444 vss_5v0 a_16243_6098# s16_ctrl_0.xgate_5.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X445 a_4903_6842# s16_ctrl_0.s16_mode_0.bs vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X446 a_71040_14592# a_61240_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X447 a_60120_14592# a_59280_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X448 vss_5v0 s16_ctrl_0.en5_b s16_an_0_vcm vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=1u
-X449 s16_ctrl_0.s16_mode_0.rc s16_ctrl_0.s16_mode_0.std_nor2_2_0.B a_8260_12192# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X450 vdd_3v3 s16_ctrl_0.s16_mode_0.rc s16_ctrl_0.s16_ls5_0.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X451 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y s16_ctrl_0.s16_mode_0.sb vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X452 vss_5v0 a_12463_6842# a_12463_6098# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X453 vss_5v0 pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0 ps=0 w=1.2u l=6u
-X454 s16_ctrl_0.vcm_rb s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X455 bg_core_pd_0.vpg bg_core_pd_0.vpc bg_core_pd_0.pmos_bg_cascodes_0.cb vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
-X456 bg_core_pd_0.l2s_su_bg_0.ms1m s16_ctrl_0.en5_b vdd_5v0 vdd_5v0 pfet_06v0 ad=0.1584p pd=1.6u as=0.1584p ps=1.6u w=0.36u l=30u
-X457 bg_core_pd_0.bg_npair_slot_0.ea bg_core_pd_0.l2s_n_w10l1_0.g bg_core_pd_0.l2s_n_w10l1_0.g vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
-X458 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
-X459 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B a_4565_14208# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X460 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B dig_in[4] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X461 a_17169_4786# s16_ctrl_0.s16_ls5_0.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X462 a_62640_14592# a_60960_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X463 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X464 s16_ctrl_0.s16_ls5_4.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.ld vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X465 a_27304_72460# a_27024_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X466 a_5237_12976# s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X467 vss_5v0 s16_ctrl_0.s16_ls5_4.level_shift_5v_0.in_p a_25569_12598# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X468 vss_5v0 s16_ctrl_0.s16_ls5_3.level_shift_5v_0.in_p a_5829_4786# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X469 vdd_5v0 a_17169_4786# a_16243_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X470 vss_5v0 s16_ctrl_0.en5_b s16_ctrl_0.en5 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X471 a_53960_14592# bg_core_pd_0.vpc vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X472 vdd_5v0 a_24643_11406# s16_ctrl_0.xgate_0.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X473 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_n_w10l1_1.s vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X474 a_8260_12192# s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X475 vss_5v0 vdd_3v3 dig_out[0] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X476 s16_ctrl_0.s16_mode_0.std_nand2_2_3.Y s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y a_5237_12640# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X477 s16_ctrl_0.xgate_5.ena_b a_16243_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X478 s16_ctrl_0.s16_mode_0.en s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X479 a_13389_4786# s16_ctrl_0.s16_ls5_1.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X480 a_59000_14592# a_59280_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X481 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X482 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X483 oa_core_pd_0.oa_triode_slot_0.vbr oa_core_pd_0.oa_triode_slot_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=17.5u
-X484 s16_ctrl_0.vcm_rb pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X485 oa_core_pd_0.oa_triode_slot_0.vres oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_n_w10l1_1.s vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X486 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X487 a_13389_4786# a_12463_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X488 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A a_8260_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X489 a_67120_14592# a_67400_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X490 a_56200_14592# a_55360_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X491 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X492 s16_ctrl_0.vcm_rb pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X493 vss_5v0 vdd_3v3 dig_out[2] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X494 s16_ctrl_0.oa5_b a_8683_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X495 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X496 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X497 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X498 a_5237_12640# s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X499 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X500 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X501 a_69920_14592# a_68520_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X502 a_58440_14592# a_58720_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X503 s16_ctrl_0.s16_ls5_3.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.bs vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X504 vss_5v0 s16_ctrl_0.s16_mode_0.sb a_17083_10974# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X505 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.B s16_ctrl_0.s16_mode_0.rc vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X506 vdd_5v0 s16_ctrl_0.en5_b s16_ctrl_0.en5 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X507 s16_an_0_outp s16_ctrl_0.xgate_2.ena_b s16_ctrl_0.vinn vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X508 s16_ctrl_0.s16_ls5_5.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.bd vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X509 vss_5v0 s16_ctrl_0.s16_mode_0.lx a_20863_10974# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X510 a_71600_14592# vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X511 a_60680_14592# a_59840_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X512 s16_ctrl_0.bs5_b a_4903_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X513 a_25064_72460# a_25344_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X514 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X515 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X516 s16_ctrl_0.xgate_2.ena_b a_20863_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X517 vdd_5v0 a_18009_12598# a_17083_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X518 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X519 s16_ctrl_0.xgate_5.ena_b a_16243_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X520 vss_5v0 a_27584_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X521 bg_core_pd_0.vpg bg_core_pd_0.l2s_n_w0p5l2_0.g vss_5v0 vss_5v0 nfet_06v0 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=2u
-X522 vss_5v0 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=6u
-X523 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X524 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X525 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X526 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X527 s16_ctrl_0.xgate_5.ena_b a_16243_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X528 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X529 s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y dig_in[0] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X530 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y s16_ctrl_0.s16_mode_0.bs vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X531 vss_5v0 s16_ctrl_0.s16_mode_0.sb s16_ctrl_0.s16_ls5_6.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X532 vss_5v0 a_4903_6098# s16_ctrl_0.bs5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X533 vss_5v0 s16_ctrl_0.bs5_b s16_ctrl_0.bs5 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X534 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X535 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X536 a_12463_6098# a_12463_6842# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X537 vdd_3v3 s16_ctrl_0.s16_mode_0.bs s16_ctrl_0.s16_ls5_3.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X538 vss_5v0 a_20863_11406# s16_ctrl_0.xgate_2.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X539 s16_ctrl_0.s16_mode_0.ld s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X540 vdd_5v0 a_25569_12598# a_24643_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X541 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X542 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y s16_ctrl_0.s16_mode_0.std_nand2_2_7.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X543 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.l2s_p_w8l1nf2_0.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X544 a_65440_14592# a_64040_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X545 a_53960_14592# a_54240_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X546 s16_an_0_outn s16_ctrl_0.xgate_2.ena_b s16_ctrl_0.vinp vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X547 s16_ctrl_0.vcm_rb s16_ctrl_0.xgate_5.ena_b s16_an_0_vcm vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X548 bg_core_pd_0.vpg s16_ctrl_0.en5 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X549 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X550 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X551 a_5573_14208# s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X552 vss_5v0 dig_in[6] a_4229_12976# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X553 a_18009_12598# a_17083_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X554 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt s16_ctrl_0.vcm_rb s16_ctrl_0.vcm_rb pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=1u
-X555 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X556 vss_5v0 vdd_3v3 dig_out[6] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X557 a_17169_4786# a_16243_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X558 s16_an_0_outp s16_ctrl_0.xgate_4.ena_b s16_ctrl_0.bus0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X559 vss_5v0 s16_ctrl_0.s16_mode_0.en a_12463_6842# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X560 a_67680_14592# a_67960_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X561 a_56760_14592# a_55920_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X562 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X563 s16_ctrl_0.vref_rb s16_ctrl_0.xgate_5.ena_b s16_an_0_vref vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X564 vss_5v0 dig_in[0] a_6581_14208# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X565 s16_ctrl_0.s16_mode_0.sb s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y a_6244_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X566 a_24643_11406# a_24643_10974# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X567 a_4229_12640# s16_ctrl_0.s16_mode_0.std_nand2_2_4.B s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X568 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.pmos_bg_cascodes_0.cb vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X569 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X570 s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y s16_ctrl_0.s16_mode_0.std_nand2_2_7.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X571 a_23384_72460# a_23104_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X572 vss_5v0 vdd_3v3 dig_out[8] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X573 s16_an_0_outn s16_ctrl_0.xgate_2.ena s16_ctrl_0.vinp vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X574 vdd_5v0 s16_ctrl_0.bs5_b s16_ctrl_0.bs5 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X575 vdd_5v0 a_5829_4786# a_4903_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X576 a_59000_14592# a_57600_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X577 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X578 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X579 bg_core_pd_0.pmos_bg_cascodes_0.ca bg_core_pd_0.vpc bg_core_pd_0.l2s_n_w10l1_0.g vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
-X580 bias_dist_pd_0.l2s_p_w4l1_2.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=1u
-X581 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y s16_ctrl_0.s16_mode_0.std_nand2_2_4.B vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X582 s16_an_0_outp s16_ctrl_0.xgate_4.ena s16_ctrl_0.bus0 vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
-X583 a_17083_11406# a_17083_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X584 a_6244_11780# s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X585 s16_ctrl_0.xgate_0.ena_b a_24643_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X586 s16_ctrl_0.vcm_rb pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X587 a_20863_11406# a_20863_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X588 oa_core_pd_0.l2s_n_w0p5l2_0.g oa_core_pd_0.oa_triode_slot_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
-X589 vdd_5v0 a_14229_12598# a_13303_10974# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X590 a_18009_12598# s16_ctrl_0.s16_ls5_6.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X591 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X592 s16_ctrl_0.xgate_4.ena_b a_17083_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X593 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X594 a_22824_72460# a_22544_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X595 s16_ctrl_0.vcm_rb pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X596 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X597 s16_ctrl_0.xgate_2.ena_b a_20863_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X598 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X599 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X600 bias_dist_pd_0.l2s_p_w12l1nf2_0.s bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X601 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A enable vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X602 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X603 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X604 dig_out[5] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X605 a_63200_14592# a_63480_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X606 a_52280_14592# vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X607 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X608 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X609 vss_5v0 a_16243_6098# s16_ctrl_0.xgate_5.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X610 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.en vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X611 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X612 bg_core_pd_0.pmos_bg_cascodes_0.cb bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X613 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X614 vss_5v0 bg_core_pd_0.l2s_n_w10l1_0.g vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=10u
-X615 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.pmos_bg_cascodes_0.ca vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X616 a_71600_14592# a_70760_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X617 vdd_5v0 pad_ref_rb_0.bias_tree_rb_0.vbnc s16_ctrl_0.vref_rb vss_5v0 nfet_06v0 ad=19.2p pd=80.95999u as=19.2p ps=80.95999u w=40u l=2u
-X618 a_60120_14592# a_60400_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X619 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.bias_tree_rb_0.vbnc vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X620 a_13303_11406# a_13303_10974# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X621 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y dig_in[2] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X622 s16_ctrl_0.s16_mode_0.sb s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X623 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X624 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_1.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X625 vdd_3v3 dig_in[1] s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X626 s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B a_5237_12976# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X627 vss_5v0 a_8683_6842# a_8683_6098# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X628 vss_5v0 s16_ctrl_0.s16_mode_0.lx s16_ctrl_0.s16_ls5_7.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X629 a_62640_14592# a_62920_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X630 a_51720_14592# bg_core_pd_0.bg_npair_slot_0.ea vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X631 bias_dist_pd_0.l2s_p_w4l1_2.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X632 vdd_5v0 a_13303_11406# s16_ctrl_0.xgate_7.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X633 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X634 s16_ctrl_0.s16_mode_0.std_nand2_2_7.A s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X635 s16_ctrl_0.s16_mode_0.oa s16_ctrl_0.s16_mode_0.bs a_4228_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X636 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.pmos_bg_cascodes_0.ca vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X637 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X638 a_13303_11406# a_13303_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X639 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
-X640 a_68240_14592# a_67400_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X641 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A a_8260_12192# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X642 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.l2s_p_w8l1nf2_0.s vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X643 s16_ctrl_0.xgate_7.ena_b a_13303_11406# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X644 a_56760_14592# a_57040_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X645 s16_ctrl_0.xgate_7.ena_b a_13303_11406# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X646 vss_5v0 s16_ctrl_0.en5 s16_ctrl_0.en_3v3_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X647 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.sb vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X648 a_21789_12598# a_20863_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X649 a_12463_6842# s16_ctrl_0.s16_mode_0.en vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X650 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X651 bias_dist_pd_0.l2s_p_w4l1_2.s bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
-X652 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X653 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.1p pd=5.88u as=0 ps=0 w=2.5u l=4u
-X654 oa_core_pd_0.vpg s16_ctrl_0.oa5 vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X655 vss_5v0 dig_in[2] a_4565_14208# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X656 oa_core_pd_0.l2s_su_oa_0.ms1 s16_ctrl_0.oa5_b vdd_5v0 vdd_5v0 pfet_06v0 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=50u
-X657 a_5237_12976# dig_in[5] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X658 a_59560_14592# a_58160_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X659 a_5829_4786# a_4903_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X660 vss_5v0 s16_ctrl_0.xgate_7.ena_b s16_ctrl_0.xgate_7.ena vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
-X661 bias_dist_pd_0.ivcm a_20864_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X662 vss_5v0 oa_core_pd_0.oa_triode_slot_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=17.5u
-X663 a_4228_11780# s16_ctrl_0.s16_mode_0.std_nor2_2_0.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X664 oa_core_pd_0.l2s_n_w10l1_1.s oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.oa_triode_slot_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X665 a_5573_14208# dig_in[1] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X666 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X667 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X668 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X669 a_8261_12976# s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.std_nand2_2_7.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X670 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X671 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X672 a_7252_11780# s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y s16_ctrl_0.s16_mode_0.lx vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X673 a_9609_4786# a_8683_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X674 pad_ref_rb_0.bias_tree_rb_0.ni pad_ref_rb_0.bias_tree_rb_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X675 vss_5v0 bg_core_pd_0.l2s_n_w10l1_0.g vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=10u
-X676 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.vpc oa_core_pd_0.l2s_p_w8l1nf2_0.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=1u
-X677 a_16243_6098# a_16243_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X678 a_26184_72460# a_25904_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X679 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y a_5237_12640# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X680 vss_5v0 a_12463_6098# s16_ctrl_0.en5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X681 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X682 bg_core_pd_0.pmos_bg_cascodes_0.ca bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X683 s16_ctrl_0.s16_mode_0.rc s16_ctrl_0.s16_mode_0.std_nor2_2_0.B vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X684 vdd_3v3 s16_ctrl_0.s16_mode_0.en s16_ctrl_0.s16_ls5_1.level_shift_5v_0.in_p vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X685 vss_5v0 a_24643_10974# a_24643_11406# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X686 a_22824_72460# a_23104_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X687 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X688 pad_ref_rb_0.bias_tree_rb_0.ni s16_ctrl_0.en5_b bias_dist_pd_0.iout0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X689 vss_5v0 s16_ctrl_0.s16_mode_0.rc s16_ctrl_0.s16_ls5_0.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X690 s16_ctrl_0.s16_mode_0.std_nor2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X691 s16_ctrl_0.s16_ls5_0.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.rc vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X692 dig_out[11] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X693 s16_ctrl_0.s16_mode_0.oa s16_ctrl_0.s16_mode_0.bs vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X694 a_60680_14592# a_60960_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X695 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_5.Y s16_ctrl_0.s16_mode_0.std_nor2_2_0.B vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X696 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d bias_dist_pd_0.ivcm pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X697 a_25624_72460# a_25344_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X698 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X699 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X700 bias_dist_pd_0.pmos_oa_cascodes_0.co1 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X701 vdd_5v0 a_13389_4786# a_12463_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X702 a_21789_12598# s16_ctrl_0.s16_ls5_7.level_shift_5v_0.in_p vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
-X703 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X704 s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X705 s16_ctrl_0.xgate_5.ena_b a_16243_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X706 s16_ctrl_0.en5_b a_12463_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X707 a_66000_14592# a_66280_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X708 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.rc vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X709 vss_5v0 a_24643_11406# s16_ctrl_0.xgate_0.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X710 a_55080_14592# a_53680_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X711 vss_5v0 a_4903_6098# s16_ctrl_0.bs5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X712 vss_5v0 s16_ctrl_0.s16_ls5_6.level_shift_5v_0.in_p a_18009_12598# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X713 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X714 oa_core_pd_0.l2s_p_w2l1_0.s oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X715 vdd_5v0 s16_ctrl_0.xgate_7.ena_b s16_ctrl_0.xgate_7.ena vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
-X716 s16_ctrl_0.s16_ls5_1.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.en vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X717 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X718 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X719 vss_5v0 s16_ctrl_0.s16_ls5_7.level_shift_5v_0.in_p a_21789_12598# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X720 a_63200_14592# a_60400_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X721 pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt bias_dist_pd_0.ivcm pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.BA_d pad_ref_rb_0.vcm_rb_0.pmos_rb_tubs_0.bt pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X722 bg_core_pd_0.bg_npair_slot_0.ea bg_core_pd_0.l2s_n_w10l1_0.g bg_core_pd_0.l2s_n_w10l1_0.g vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
-X723 a_51720_14592# a_52000_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X724 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.oa vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X725 bias_dist_pd_0.l2s_p_w4l1_0.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=1u
-X726 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X727 oa_core_pd_0.oa_triode_slot_0.vbr oa_core_pd_0.vpc oa_core_pd_0.l2s_p_w2l1_0.s vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
-X728 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X729 s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X730 a_16243_6098# a_16243_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X731 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y s16_ctrl_0.s16_mode_0.lx vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X732 a_65440_14592# a_65720_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X733 a_54520_14592# a_53120_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X734 s16_ctrl_0.s16_mode_0.std_nand2_2_1.Y s16_ctrl_0.s16_mode_0.std_nand2_2_0.B a_5573_14208# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
-X735 a_4229_12976# s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X736 s16_ctrl_0.s16_ls5_6.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.sb vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X737 vss_5v0 a_13303_10974# a_13303_11406# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X738 vss_5v0 pad_ref_rb_0.bias_tree_rb_0.ni s16_ctrl_0.vref_rb vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=6u
-X739 a_5236_11780# s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.bd vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X740 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
-X741 s16_ctrl_0.s16_ls5_3.level_shift_5v_0.in_p s16_ctrl_0.s16_mode_0.bs vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X742 a_21144_72460# a_20864_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X743 a_13303_10974# s16_ctrl_0.s16_mode_0.bd vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
-X744 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
-X745 a_8683_6098# a_8683_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X746 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
-X747 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X748 vdd_3v3 dig_in[6] s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X749 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X750 s16_ctrl_0.s16_mode_0.bs s16_ctrl_0.s16_mode_0.std_nand2_2_6.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X751 a_23384_72460# a_23664_70752# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X752 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X753 s16_ctrl_0.en5_b a_12463_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X754 vss_5v0 a_13303_11406# s16_ctrl_0.xgate_7.ena_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
-X755 bias_dist_pd_0.l2s_p_w4l1_0.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
-X756 s16_ctrl_0.s16_mode_0.std_nand2_2_4.B s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X757 s16_ctrl_0.en5_b a_12463_6098# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
-X758 vdd_3v3 dig_in[3] s16_ctrl_0.s16_mode_0.std_nor2_2_1.A vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X759 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A a_6244_11780# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X760 vdd_5v0 a_24643_11406# s16_ctrl_0.xgate_0.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X761 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
-X762 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X763 vdd_5v0 a_17169_4786# a_16243_6842# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
-X764 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X765 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
-X766 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X767 bg_core_pd_0.bg_npair_slot_0.eb a_61240_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X768 a_24643_11406# a_24643_10974# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X769 s16_ctrl_0.bs5_b a_4903_6098# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
-X770 vss_5v0 s16_ctrl_0.s16_ls5_2.level_shift_5v_0.in_p a_9609_4786# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
-X771 vss_5v0 oa_core_pd_0.l2s_p_w8l1nf2_0.d vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
-X772 oa_core_pd_0.l2s_n_w0p5l2_0.g s16_ctrl_0.oa5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X773 bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.l2s_p_w4l1_0.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
-X774 vss_5v0 s16_ctrl_0.s16_mode_0.bs s16_ctrl_0.s16_ls5_3.level_shift_5v_0.in_p vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X775 s16_ctrl_0.bus1 analog_bus1 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
-X776 a_63760_14592# a_62920_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X777 a_52280_14592# a_52560_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X778 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X779 bias_dist_pd_0.l2s_p_w4l1_2.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=1u
-X780 s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y s16_ctrl_0.s16_mode_0.std_nand2_2_4.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
-X781 oa_core_pd_0.vpc oa_core_pd_0.l2s_n_w0p5l2_0.g vss_5v0 vss_5v0 nfet_06v0 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=2u
-X782 bg_core_pd_0.l2s_n_w0p5l2_0.g s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X783 dig_out[3] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X784 vss_5v0 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.bd vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
-X785 vss_5v0 dig_in[3] s16_ctrl_0.s16_mode_0.std_nor2_2_1.A vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X786 a_13389_4786# a_12463_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
-X787 a_8683_6098# a_8683_6842# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
-X788 s16_ctrl_0.vcm_rb vss_5v0 cap_nmos_06v0_b c_width=12u c_length=12u
-X789 a_68800_14592# a_69080_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X790 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.B s16_ctrl_0.s16_mode_0.std_nand2_2_2.Y vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X791 vdd_5v0 pad_ref_rb_0.vcm_rb_0.vbp pad_ref_rb_0.vcm_rb_0.vbp vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
-X792 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X793 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
-X794 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_1.A a_7588_13760# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X795 a_66000_14592# a_64600_12884# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X796 vdd_5v0 a_17083_11406# s16_ctrl_0.xgate_4.ena_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
-X797 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nand2_2_0.Y s16_ctrl_0.s16_mode_0.std_nand2_2_4.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X790 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u0 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X791 pad_ref_rb_0.prs_tmir_0.vbnc pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
+X792 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X793 vss_5v0 s16_ctrl_0.s16_ls5_5.in a_17083_10694# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X794 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X795 d2s_slot_0.en_b d2s_slot_0.ls_s2n vss_5v0 vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
+X796 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_1.A vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X797 vdd_5v0 d2s_slot_0.vbp a_6280_25905# vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X798 a_67260_6398# a_68100_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X799 a_5829_4506# s16_ctrl_0.s16_ls5_0.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X800 s16_ctrl_0.s16_ls5_7.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X801 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X802 s16_an_1_a a_1190_28769# d2s_slot_0.pr vdd_5v0 pfet_06v0 ad=3.9p pd=15.52u as=6.6p ps=30.88u w=15u l=3u
+X803 a_6518_21717# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X804 a_39632_17943# d2s_slot_0.en_b vdd_5v0 vdd_5v0 pfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.55u
+X805 s16_an_0_outn s16_ctrl_0.s16_ls5_7.out_b s16_ctrl_0.vinp vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X806 vss_5v0 s16_ctrl_0.s16_ls5_7.in a_20863_10694# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X807 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X808 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X809 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X810 vdd_5v0 oa_core_pd_0.vpg oa_core_pd_0.oas_mirror_0.c8 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X811 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X812 vss_5v0 oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
+X813 s16_ctrl_0.vcm_rb s16_ctrl_0.s16_ls5_3.out_b s16_an_0_vcm vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X814 s16_ctrl_0.vcm_rb pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X815 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X816 d2s_slot_0.pr d2s_slot_0.l2 vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X817 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X818 a_2092_73160# a_3800_73440# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X819 s16_an_0_xc s2d_slot_0.s2s_bnc_0.vbnc s2d_slot_0.s2s_lcas_0.vcmfb vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X820 vdd_3v3 s16_ctrl_0.s16_ls5_5.in s16_ctrl_0.s16_ls5_5.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X821 d2s_slot_0.rb_u1 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X822 vdd_5v0 a_5829_4506# a_4903_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X823 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X824 s16_ctrl_0.vcm_rb pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X825 s16_an_0_outp s2d_slot_0.s2s_bnc_0.vbnc s16_an_0_x vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X826 vss_5v0 d2s_slot_0.ni s16_an_1_vabp vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X827 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X828 s16_an_0_outp s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_lcas_0.lp vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=2u
+X829 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_xc vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X830 oa_core_pd_0.oas_mirror_0.c2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X831 s16_an_0_vbp s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X832 a_69500_6398# a_70340_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X833 s16_ctrl_0.s16_ls5_3.out_b a_16243_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X834 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_2.A a_8260_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X835 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X836 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.vbp vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X837 vdd_5v0 a_13303_11126# s16_ctrl_0.s16_ls5_6.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X838 s16_an_0_y s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X839 vss_5v0 s16_ctrl_0.s16_ls5_6.in s16_ctrl_0.s16_ls5_6.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X840 s2d_slot_0.s2s_tree_0.vbpc s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X841 s2d_slot_0.s2s_btail_0.vbn s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X842 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X843 vss_5v0 a_4903_5818# s16_ctrl_0.bs5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X844 vss_5v0 vdd_3v3 dig_out[6] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X845 a_5237_12360# s16_ctrl_0.s16_mode_0.std_inv_2_4.A s16_ctrl_0.s16_mode_0.std_nor2_2_5.B vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X846 s16_an_0_outn s16_ctrl_0.s16_ls5_7.out s16_ctrl_0.vinp vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X847 pad_ref_rb_0.prs_tmir_0.vbnc pad_ref_rb_0.prs_tmir_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=15u
+X848 s16_ctrl_0.s16_mode_0.std_inv_2_4.Y s16_ctrl_0.s16_mode_0.std_inv_2_4.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X849 vdd_5v0 a_21789_12318# a_20863_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X850 vss_5v0 d2s_slot_0.ni d2s_slot_0.ni vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X851 vss_5v0 d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
+X852 bg_core_pd_0.bgs_mirror_0.cb bg_core_pd_0.vpc bg_core_pd_0.vpg vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
+X853 a_6518_18941# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X854 vss_5v0 bg_core_pd_0.bgs_n3_0.ks bg_core_pd_0.vpg vss_5v0 nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=2u
+X855 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X856 a_16243_5818# a_16243_6562# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X857 pad_ref_rb_0.prs_tail_0.bt pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X858 vss_5v0 d2s_slot_0.en_b a_39632_17943# vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
+X859 vdd_5v0 s16_ctrl_0.en5_b s16_ctrl_0.en5 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X860 a_2092_74280# a_3800_74560# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X861 pad_ref_rb_0.prs_tgp_0.ni pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X862 s16_an_0_y s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X863 a_14229_12318# a_13303_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X864 bg_core_pd_0.bgs_mirror_0.cb bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
+X865 vdd_5v0 d2s_slot_0.vbp s16_an_1_vabn vdd_5v0 pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=4u
+X866 a_67260_6398# a_66980_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X867 vdd_5v0 a_4903_5818# s16_ctrl_0.bs5_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X868 a_12463_5818# a_12463_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X869 vss_5v0 a_4903_6562# a_4903_5818# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X870 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X871 vss_5v0 d2s_slot_0.ni s16_an_1_vabp vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X872 vss_5v0 d2s_slot_0.vbn a_6518_18941# vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X873 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpc bias_dist_pd_0.l2s_p_w4l1_2.s vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X874 s16_ctrl_0.s16_mode_0.std_inv_2_6.Y s16_ctrl_0.s16_mode_0.std_inv_2_6.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X875 a_68380_6398# a_69780_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X876 a_6518_21717# a_6280_25905# d2s_slot_0.l1 vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X877 vss_5v0 s16_ctrl_0.s16_ls5_1.in s16_ctrl_0.s16_ls5_1.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X878 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X879 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X880 vss_5v0 vdd_3v3 dig_out[8] vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X881 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X882 s16_ctrl_0.s16_ls5_3.out_b a_16243_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X883 a_67820_6398# a_69220_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X884 s16_ctrl_0.s16_ls5_7.out_b a_20863_11126# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X885 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
+**devattr s=1000000,4000
+X886 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_x vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X887 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X888 d2s_slot_0.rt_u2 s16_an_0_vcm a_6518_18941# d2s_slot_0.rt_u2 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X889 vss_5v0 s16_ctrl_0.s16_ls5_3.in a_16243_6562# vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X890 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X891 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X892 s2d_slot_0.s2s_nsw_0.ni s16_ctrl_0.en_3v3 bias_dist_pd_0.iout1 vss_5v0 nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=1u
+X893 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_x vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X894 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_y vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X895 s16_ctrl_0.s16_ls5_6.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X896 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_0.Y s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X897 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X898 vss_5v0 a_20863_11126# s16_ctrl_0.s16_ls5_7.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X899 vss_5v0 a_17083_10694# a_17083_11126# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X900 pad_ref_rb_0.prs_tubs_0.BA_d pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X901 a_4565_13928# dig_in[2] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X902 s16_ctrl_0.s16_ls5_4.in s16_ctrl_0.s16_mode_0.std_nor2_2_5.B vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X903 vdd_5v0 a_25569_12318# a_24643_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X904 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_yc vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X905 dig_out[5] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X906 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X907 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X908 a_6518_18941# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X909 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X910 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X911 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u2 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X912 s16_ctrl_0.s16_ls5_1.std_inv_2_0.Y s16_ctrl_0.s16_ls5_1.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X913 bias_dist_pd_0.l2s_p_w4l1_0.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X914 vss_5v0 pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0 ps=0 w=1.2u l=6u
+X915 vdd_5v0 a_9609_4506# a_8683_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X916 a_5829_4506# a_4903_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X917 a_7588_13480# s16_ctrl_0.s16_mode_0.std_inv_2_0.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X918 s16_ctrl_0.s16_mode_0.std_inv_2_1.A s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y a_4229_12696# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X919 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X920 a_6518_21717# s16_an_1_vfb d2s_slot_0.rb_u2 d2s_slot_0.rb_u2 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X921 vdd_3v3 dig_in[2] s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X922 a_18009_12318# s16_ctrl_0.s16_ls5_5.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X923 a_18009_12318# a_17083_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X924 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X925 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X926 a_51860_6398# a_52700_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X927 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X928 vdd_5v0 s16_ctrl_0.s16_ls5_5.out_b s16_ctrl_0.s16_ls5_5.out vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X929 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X930 d2s_slot_0.l1 s16_an_1_vabp d2s_slot_0.l2 d2s_slot_0.l2 pfet_06v0 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X931 s16_ctrl_0.bus1 s16_ctrl_0.s16_ls5_6.out_b s16_ctrl_0.vinn vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X932 s16_ctrl_0.s16_ls5_5.in s16_ctrl_0.s16_mode_0.std_nor2_2_6.B a_6244_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X933 d2s_slot_0.rb_u1 s16_an_0_vcm a_6518_18941# d2s_slot_0.rb_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X934 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.vbn vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X935 vdd_5v0 s16_ctrl_0.s16_ls5_7.out_b s16_ctrl_0.s16_ls5_7.out vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X936 s16_ctrl_0.s16_mode_0.std_inv_2_6.A dig_in[5] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X937 a_68380_6398# a_68100_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X938 a_2092_69800# a_3800_70080# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X939 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_4.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X940 a_37524_27943# s16_ctrl_0.en_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=50u
+X941 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_2.A s16_ctrl_0.s16_ls5_2.in vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X942 s16_an_0_xc s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X943 vss_5v0 s2d_slot_0.s2s_bnc_0.vbnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X944 a_6518_21717# a_6280_25905# d2s_slot_0.l1 vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X945 a_6280_25905# d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X946 vdd_3v3 s16_ctrl_0.s16_ls5_7.in s16_ctrl_0.s16_ls5_7.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X947 s16_ctrl_0.s16_mode_0.std_nor2_2_6.B s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X948 vss_5v0 vss_5v0 bg_core_pd_0.bgs_res_0.e2 pnp_05p00x05p00
+**devattr s=1000000,4000
+X949 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X950 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X951 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X952 d2s_slot_0.ls_s1n d2s_slot_0.ls_inp vss_5v0 vss_5v0 nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=0.7u
+X953 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X954 a_4229_12696# dig_in[6] vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X955 pad_ref_rb_0.prs_tubs_0.BA_d pad_ref_rb_0.prs_tubs_0.BA_d vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X956 bias_dist_pd_0.l2s_p_w4l1_1.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=1u
+X957 d2s_slot_0.l1 s16_an_1_vabn a_1440_18251# vss_5v0 nfet_06v0 ad=1.2p pd=4.6u as=1.2p ps=4.6u w=4u l=1u
+X958 vdd_5v0 s16_ctrl_0.bs5_b s16_ctrl_0.bs5 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X959 a_33692_30735# d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=4u
+X960 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rb_u1 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X961 a_6518_21717# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X962 a_6518_18941# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X963 vss_5v0 s16_ctrl_0.s16_ls5_2.std_inv_2_0.Y a_13389_4506# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X964 vss_5v0 oa_core_pd_0.oas_triode_0.vbr vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=17.5u
+X965 vdd_5v0 d2s_slot_0.vbp s16_an_1_vcn2 vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X966 vss_5v0 s16_ctrl_0.en5 s16_ctrl_0.en_3v3_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X967 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X968 a_17083_11126# a_17083_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X969 a_6244_11500# s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X970 s16_an_0_x s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X971 a_20863_11126# a_20863_10694# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X972 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X973 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B a_4229_12360# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X974 a_70060_6398# a_69780_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X975 s16_ctrl_0.s16_ls5_5.out_b a_17083_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X976 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X977 vdd_5v0 a_14229_12318# a_13303_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X978 a_14534_20233# a_21922_20233# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X979 s2d_slot_0.s2s_lcas_0.ln s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X980 vdd_5v0 s2d_slot_0.s2s_tree_0.vbpc vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=2u
+X981 s16_ctrl_0.s16_ls5_7.out_b a_20863_11126# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X982 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_5.Y s16_ctrl_0.s16_mode_0.std_nor2_2_6.B vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X983 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_2.A a_8260_11912# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X984 vss_5v0 a_3800_75120# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X985 s2d_slot_0.s2s_nsw_0.ni s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X986 vdd_5v0 s16_an_0_vbp s16_an_0_vbp vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X987 a_51860_6398# a_51580_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X988 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_x vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X989 pad_ref_rb_0.prs_tail_0.bt s16_ctrl_0.vcm_rb s16_ctrl_0.vcm_rb pad_ref_rb_0.prs_tail_0.bt pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=1u
+X990 s16_ctrl_0.vref_rb vss_5v0 cap_nmos_06v0_b c_width=36u c_length=18u
+X991 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X992 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X993 vss_5v0 a_17083_11126# s16_ctrl_0.s16_ls5_5.out_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X994 pad_ref_rb_0.prs_tgp_0.ni s16_ctrl_0.en5 bias_dist_pd_0.iout0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X995 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.l2s_p_w12l1nf2_0.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X996 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X997 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X998 a_6518_18941# a_6280_25905# s16_an_1_b vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X999 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y dig_in[4] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X1000 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X1001 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_lcas_0.ln vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X1002 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y a_4565_13928# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X1003 a_51300_6398# a_51020_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1004 s16_ctrl_0.s16_ls5_4.std_inv_2_0.Y s16_ctrl_0.s16_ls5_4.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X1005 d2s_slot_0.l2 s16_an_1_vcn2 a_1440_18251# vss_5v0 nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
+X1006 a_52420_6398# a_53820_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1007 s16_an_0_x s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X1008 s16_an_0_vbp s2d_slot_0.s2s_nsw_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X1009 a_2092_70920# a_3800_70640# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1010 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_x vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X1011 vdd_3v3 s16_ctrl_0.en_3v3 d2s_slot_0.ls_inn vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1012 s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X1013 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y dig_in[4] a_7588_13480# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X1014 vdd_5v0 d2s_slot_0.ed_x d2s_slot_0.en_bd vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X1015 vss_5v0 s16_ctrl_0.en5_b s16_ctrl_0.en5 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X1016 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X1017 vdd_5v0 a_24643_11126# s16_ctrl_0.s16_ls5_4.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X1018 s16_ctrl_0.vcm_rb s16_ctrl_0.en5_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X1019 vdd_5v0 s16_an_0_vbp s2d_slot_0.s2s_bnc_0.vbnc vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X1020 vss_5v0 oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
+X1021 s16_an_1_vcn2 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
+X1022 vss_5v0 enable s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X1023 s16_ctrl_0.s16_ls5_3.out_b a_16243_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X1024 vdd_5v0 d2s_slot_0.l2 d2s_slot_0.pl vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X1025 dig_out[11] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X1026 vdd_5v0 a_13303_11126# s16_ctrl_0.s16_ls5_6.out_b vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.5u
+X1027 vss_5v0 a_12463_5818# s16_ctrl_0.en5_b vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X1028 bg_core_pd_0.vpg bg_core_pd_0.vpc bg_core_pd_0.bgs_mirror_0.cb vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
+X1029 a_14534_19673# a_21922_19673# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X1030 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1031 s16_ctrl_0.vcm_rb vss_5v0 cap_nmos_06v0_b c_width=24u c_length=12u
+X1032 a_14534_21353# a_21922_20793# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X1033 s16_ctrl_0.vref_rb s16_ctrl_0.s16_ls5_3.out s16_an_0_vref vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X1034 s16_ctrl_0.s16_ls5_1.in s16_ctrl_0.s16_ls5_0.in a_4228_11500# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X1035 vss_5v0 a_6280_25905# vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=3u
+X1036 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X1037 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.vpc oa_core_pd_0.oas_mirror_0.c8 vdd_5v0 pfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=1u
+X1038 bias_dist_pd_0.l2s_p_w4l1_1.s bias_dist_pd_0.l2s_tsn_0.vpcl bias_dist_pd_0.pmos_dist_bg_mirror_0.cb1 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=1u
+X1039 vss_5v0 d2s_slot_0.en_b a_39632_17943# vss_5v0 nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X1040 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X1041 vss_5v0 s16_ctrl_0.en_3v3 d2s_slot_0.ls_inn vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X1042 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X1043 a_4903_6562# s16_ctrl_0.s16_ls5_0.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X1044 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X1045 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1046 vdd_3v3 s16_ctrl_0.s16_ls5_3.in s16_ctrl_0.s16_ls5_3.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1047 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_6.B s16_ctrl_0.s16_ls5_5.in vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X1048 vdd_5v0 d2s_slot_0.l2 d2s_slot_0.pl vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X1049 vss_5v0 a_12463_6562# a_12463_5818# vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.6u
+X1050 vss_5v0 a_70900_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1051 pad_ref_rb_0.prs_tgp_0.ni s16_ctrl_0.en5_b bias_dist_pd_0.iout0 vdd_5v0 pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X1052 vss_5v0 s2d_slot_0.s2s_btail_0.vbn s16_an_0_xc vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X1053 s2d_slot_0.s2s_lcas_0.lp s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X1054 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X1055 a_17169_4506# s16_ctrl_0.s16_ls5_3.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X1056 a_21789_12318# s16_ctrl_0.s16_ls5_7.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X1057 d2s_slot_0.l2 a_1190_28769# d2s_slot_0.pl vdd_5v0 pfet_06v0 ad=3.9p pd=15.52u as=6.6p ps=30.88u w=15u l=3u
+X1058 d2s_slot_0.rb_u3 s16_an_0_vcm a_6518_18941# d2s_slot_0.rb_u3 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X1059 a_5237_12696# s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_6.A vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X1060 d2s_slot_0.l1 a_6280_25905# a_6518_21717# vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X1061 vss_5v0 s16_ctrl_0.s16_ls5_6.out_b s16_ctrl_0.s16_ls5_6.out vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X1062 a_6518_21717# s16_an_1_vfb d2s_slot_0.rt_u3 d2s_slot_0.rt_u3 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X1063 a_52980_6398# a_52700_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1064 a_6518_18941# s16_ctrl_0.vinp d2s_slot_0.rt_u0 d2s_slot_0.rt_u0 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X1065 vss_5v0 s16_ctrl_0.s16_ls5_0.std_inv_2_0.Y a_5829_4506# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X1066 a_4228_11500# s16_ctrl_0.s16_mode_0.std_inv_2_2.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1067 a_2092_69240# a_3800_68960# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1068 s16_an_0_vbp s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X1069 d2s_slot_0.vbp d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X1070 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.bgs_mirror_0.ca vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X1071 vdd_5v0 a_17169_4506# a_16243_6562# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X1072 s2d_slot_0.s2s_nsw_0.ni s2d_slot_0.s2s_nsw_0.en_b vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=1u
+X1073 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb s2d_slot_0.s2s_lcas_0.lp vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=4u
+X1074 a_6518_18941# d2s_slot_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X1075 a_52420_6398# a_52140_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1076 s16_ctrl_0.s16_ls5_6.std_inv_2_0.Y s16_ctrl_0.s16_ls5_6.in vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X1077 a_7252_11500# s16_ctrl_0.s16_mode_0.std_nor2_2_2.B s16_ctrl_0.s16_ls5_7.in vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1078 a_14534_22473# a_21922_19673# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X1079 vss_5v0 s16_ctrl_0.s16_ls5_5.std_inv_2_0.Y a_18009_12318# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X1080 s16_ctrl_0.s16_mode_0.std_nor2_2_5.B s16_ctrl_0.s16_mode_0.std_inv_2_4.A a_5237_12360# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.515p ps=3.03u w=1u l=0.28u
+X1081 a_54100_6398# a_54940_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1082 d2s_slot_0.vbn d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X1083 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.bgs_mirror_0.ca vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X1084 vss_5v0 s16_ctrl_0.s16_ls5_7.std_inv_2_0.Y a_21789_12318# vss_5v0 nfet_05v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.6u
+X1085 s16_ctrl_0.s16_ls5_2.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X1086 s16_an_0_outp s16_ctrl_0.s16_ls5_7.out s16_ctrl_0.vinn vss_5v0 nfet_05v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.6u
+X1087 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X1088 bg_core_pd_0.bgs_su_0.ms1m s16_ctrl_0.en5_b bg_core_pd_0.bgs_n3_0.ks vdd_5v0 pfet_06v0 ad=0.1584p pd=1.6u as=0.1584p ps=1.6u w=0.36u l=30u
+X1089 pad_ref_rb_0.prs_tail_0.bt pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X1090 a_13389_4506# s16_ctrl_0.s16_ls5_2.std_inv_2_0.Y vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.6u
+X1091 vdd_5v0 d2s_slot_0.vbp a_6280_25905# vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X1092 vdd_5v0 a_18009_12318# a_17083_10694# vdd_5v0 pfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X1093 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X1094 a_56900_6398# a_56620_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1095 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1096 bg_core_pd_0.bgs_mirror_0.ca bg_core_pd_0.vpc bg_core_pd_0.bgs_npair_0.g vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=1u
+X1097 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X1098 oa_core_pd_0.oas_triode_0.vbr oa_core_pd_0.vpc oa_core_pd_0.oas_mirror_0.c2 vdd_5v0 pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=1u
+X1099 s16_ctrl_0.vref_rb pad_ref_rb_0.prs_tmir_0.vbnc vdd_5v0 vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X1100 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X1101 a_1440_18251# s16_an_1_vabn d2s_slot_0.l1 vss_5v0 nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=1u
+X1102 a_13389_4506# a_12463_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X1103 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X1104 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X1105 vdd_5v0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1106 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X1107 vss_5v0 s16_ctrl_0.s16_ls5_5.in s16_ctrl_0.s16_ls5_5.std_inv_2_0.Y vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X1108 s16_ctrl_0.oa5_b a_8683_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X1109 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X1110 vss_5v0 s16_ctrl_0.bs5_b s16_ctrl_0.bs5 vss_5v0 nfet_05v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.6u
+X1111 d2s_slot_0.vbp d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X1112 d2s_slot_0.ls_s2n d2s_slot_0.ls_s1n vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X1113 pad_ref_rb_0.prs_tgp_0.ni pad_ref_rb_0.prs_tgp_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X1114 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X1115 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X1116 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb0 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X1117 a_5237_12360# s16_ctrl_0.s16_mode_0.std_nor2_2_3.B vss_5v0 vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X1118 a_2092_72040# a_3800_71760# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1119 s16_an_0_yc s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X1120 vdd_5v0 bg_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1121 d2s_slot_0.rb_u2 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X1122 s16_ctrl_0.s16_ls5_0.std_inv_2_0.Y s16_ctrl_0.s16_ls5_0.in vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X1123 a_13303_10694# s16_ctrl_0.s16_ls5_6.in vss_5v0 vss_5v0 nfet_05v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.6u
+X1124 vdd_5v0 s16_an_0_vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1125 bias_dist_pd_0.l2s_p_w4l1_2.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=1u
+X1126 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X1127 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X1128 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_6.Y s16_ctrl_0.s16_ls5_3.in vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X1129 bias_dist_pd_0.l2s_p_w4l1_0.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co2 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=1u
+X1130 d2s_slot_0.pl d2s_slot_0.l2 vdd_5v0 vdd_5v0 pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X1131 s16_ctrl_0.vref_rb pad_ref_rb_0.prs_tmir_0.vbnc vdd_5v0 vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X1132 vss_5v0 a_51580_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1133 s16_ctrl_0.s16_ls5_0.in s16_ctrl_0.s16_mode_0.std_inv_2_1.A vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X1134 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X1135 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co0 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X1136 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X1137 d2s_slot_0.l1 a_6280_25905# a_6518_21717# vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X1138 d2s_slot_0.vbp d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X1139 a_5573_13928# s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_5.A vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X1140 a_6280_25905# a_6280_25905# vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=12u
+X1141 s16_ctrl_0.bs5_b a_4903_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X1142 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_npair_0.vnc oa_core_pd_0.oas_npair_0.vres vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=2u
+X1143 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u2 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X1144 bg_core_pd_0.bgs_res_0.ea a_51020_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1145 s16_ctrl_0.vcm_rb vss_5v0 cap_nmos_06v0_b c_width=12u c_length=12u
+X1146 oa_core_pd_0.oas_mirror_0.c8 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X1147 vss_5v0 dig_in[0] a_6581_13928# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X1148 s16_ctrl_0.en5_b a_12463_5818# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X1149 s16_ctrl_0.bus1 analog_bus1 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+X1150 vdd_3v3 s16_ctrl_0.s16_mode_0.std_nor2_2_1.Y s16_ctrl_0.s16_mode_0.std_inv_2_5.A vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1151 a_16243_5818# a_16243_6562# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X1152 a_53540_6398# a_53260_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1153 vdd_5v0 bg_core_pd_0.vpg bg_core_pd_0.bgs_mirror_0.cb vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X1154 vss_5v0 oa_core_pd_0.oas_npair_0.vnc vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0 ps=0 w=1u l=2u
+X1155 a_24643_11126# a_24643_10694# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X1156 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.pmos_dist_bg_mirror_0.cb2 vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X1157 vss_5v0 d2s_slot_0.ed_x vss_5v0 vss_5v0 nfet_06v0 ad=4.8p pd=20.96u as=0 ps=0 w=10u l=10u
+X1158 vdd_5v0 s2d_slot_0.s2s_lcas_0.vcmfb vdd_5v0 vdd_5v0 pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X1159 vss_5v0 s2d_slot_0.s2s_btail_0.vbn vss_5v0 vss_5v0 nfet_06v0 ad=0.5352p pd=3.19u as=0 ps=0 w=1.115u l=6u
+X1160 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X1161 bias_dist_pd_0.pmos_oa_cascodes_0.co2 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X1162 vdd_5v0 bg_core_pd_0.vpg bias_dist_pd_0.l2s_p_w12l1nf2_0.s vdd_5v0 pfet_06v0 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=4u
+X1163 oa_core_pd_0.vpc oa_core_pd_0.oas_su_0.ks vss_5v0 vss_5v0 nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=2u
+X1164 bg_core_pd_0.bgs_npair_0.g bg_core_pd_0.bgs_npair_0.g bg_core_pd_0.bgs_res_0.ea vss_5v0 nfet_06v0 ad=2.4p pd=10.96u as=2.4p ps=10.96u w=5u l=10u
+X1165 a_2092_73160# a_3800_72880# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1166 d2s_slot_0.rt_u2 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X1167 dig_out[3] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X1168 s16_ctrl_0.s16_mode_0.std_inv_2_4.A dig_in[0] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1169 vss_5v0 s16_ctrl_0.s16_mode_0.std_inv_2_1.A s16_ctrl_0.s16_ls5_0.in vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X1170 vss_5v0 s2d_slot_0.s2s_bnc_0.vbnc s2d_slot_0.s2s_bnc_0.vbnc vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=6u
+X1171 d2s_slot_0.rb_u1 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X1172 a_54660_6398# a_55500_4690# vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X1173 a_5236_11500# s16_ctrl_0.s16_mode_0.std_nor2_2_3.B s16_ctrl_0.s16_ls5_6.in vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1174 bias_dist_pd_0.l2s_p_w4l1_1.s oa_core_pd_0.vpc bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=1u
+X1175 a_12463_5818# a_12463_6562# vss_5v0 vss_5v0 nfet_05v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.6u
+X1176 vdd_5v0 d2s_slot_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1177 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbnc s16_ctrl_0.vref_rb vss_5v0 nfet_06v0 ad=7.2p pd=30.96u as=7.2p ps=30.96u w=15u l=3u
+X1178 vdd_3v3 s16_ctrl_0.s16_ls5_0.in s16_ctrl_0.s16_ls5_0.std_inv_2_0.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1179 vdd_3v3 s16_ctrl_0.s16_mode_0.std_inv_2_5.A s16_ctrl_0.s16_mode_0.std_inv_2_5.Y vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X1180 s16_ctrl_0.s16_ls5_4.in s16_ctrl_0.s16_mode_0.std_inv_2_2.A vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X1181 bias_dist_pd_0.pmos_oa_cascodes_0.co0 oa_core_pd_0.vpg vdd_5v0 vdd_5v0 pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X1182 vss_5v0 d2s_slot_0.ni vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X1183 vss_5v0 vss_5v0 vss_5v0 vss_5v0 nfet_06v0 ad=1.92p pd=8.96u as=0 ps=0 w=4u l=1u
+X1184 pad_ref_rb_0.prs_tmir_0.vbp pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X1185 vdd_5v0 pad_ref_rb_0.prs_tmir_0.vbp vdd_5v0 vdd_5v0 pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X1186 s16_an_1_b a_6280_25905# a_6518_18941# vss_5v0 nfet_06v0 ad=3.6p pd=15.96u as=3.6p ps=15.96u w=7.5u l=3u
+X1187 s16_ctrl_0.s16_mode_0.std_nor2_2_2.B s16_ctrl_0.s16_mode_0.std_inv_2_4.Y vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.7176p ps=3.8u w=1.38u l=0.28u
+X1188 vdd_5v0 oa_core_pd_0.vpg bias_dist_pd_0.pmos_oa_cascodes_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X1189 vss_5v0 dig_in[6] a_4229_12696# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X1190 oa_core_pd_0.oas_npair_0.d10 oa_core_pd_0.oas_triode_0.vbr oa_core_pd_0.vpc vss_5v0 nfet_06v0 ad=4.8p pd=20.96u as=4.8p ps=20.96u w=10u l=1u
+X1191 d2s_slot_0.en_bd d2s_slot_0.ed_x vss_5v0 vss_5v0 nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X1192 vdd_5v0 d2s_slot_0.vbp d2s_slot_0.rt_u1 vdd_5v0 pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X1193 s16_ctrl_0.en5_b a_12463_5818# vdd_5v0 vdd_5v0 pfet_05v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
 .ends
 
