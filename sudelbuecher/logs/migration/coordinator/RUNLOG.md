@@ -743,3 +743,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Owner: re-lay s2d_slot and pad_ref_rb (with separate bypass caps) together. Sent to l2-slot: s2d_slot from 3510adf9,
   cap-macro generator with aspect ratio, pad_ref_rb after g2-slot's device list; slot pass not started.
 - Input pad redesign 3510adf9 accepted by rerun (check_xschem 10/10 + unsplit, check_split 0, accept.py 4 supplies, window identical to v8) and merged into migration 54a0d32e (ACCEPTANCE 2b0652ff). g2-slot and l2-slot told to merge migration.
+- g2-slot device list fixed (claude/g2-slot 88f27345): XF 120u/3u nf 8, XBNC 1u/6u, bypass_rb removed, CB stays, new macros/bypass_cap (c, vss, area), XCBM 576 / XCBR 1296 um2 in slot_16. Forwarded to l2-slot; verification runs pending at g2-slot.
