@@ -1845,3 +1845,42 @@ uncommitted changes).
 
 **Handed over:** `tatzelbrumm/gf180_cm_slot16` main @ a3e981e0a7794307a14b239b655cecf02bee4001, `final/gds/slot_16.gds`
 (top cell `slot_16`, md5 ab2b286b...). Frozen in this repository as branch `handoff/slot16-2026-12-13` (this commit).
+
+## 2026-12-13 11:00 UTC: slot_16 final pass (band S, bias_dist_pd with receivers, cleaned matrix), accepted
+
+**Accepted:** `claude/l2-slot` @ 1a812330 (checked slot 912c4d91), `macros/slot_16/layout/slot_16.gds` =
+`handoff/gf180_cm_slot16/final/gds/slot_16.gds`, md5 7ca0de4ab8ed755a7909422f9c0f8d12. Owner decisions of 13 Dec in it:
+band S option (a); combined receiver NMOS array `bd_nmos` (l1-nmos-arrays d7110607); disabled-slot 656 nA on `vdd_3v3`
+accepted. Contents: bias_dist_pd f6df593a (l1-pmos-arrays 537fa1d4, bd_nmos d7110607, sheet g2-slot 2ccae785),
+s16_switch_matrix / s16_sm_decoder l1-logic-macros 3c636399 (en_bg = valid, g2-slot 5957df7b).
+
+**Coordinator clean rerun 1** (detached worktree at 1a812330, frame `tatzelbrumm/gf180_cm_slot16` @ 0033b25
+`final/gds/slot_16.gds`; `p3prims.py fetch`, `bd_prims.py fetch`, `p3slotroute.py . route / supplies / check`,
+`scripts/harness/make_package.sh`):
+
+| Check | Result |
+| --- | --- |
+| Rebuild against the committed GDS | md5 7ca0de4a identical, XOR 0 |
+| KLayout DRC / LVS / ports | 0 / match / ok, joined none |
+| Negative LVS (`MXIS_x1__M0`) | fails, as it must |
+| Magic DRC / netgen | 0 / match |
+| Latch-up LU.3 / LU.4 / LU.7 | 0 over 15 um (LU.3 12.78 um); 0 below 3 % |
+| Art window (aloisius_art) / papst_text with vss_5v0 plate | ok / ok, PMNDMY over the plate |
+| Harness strips / strip probe / pad rails | clean / LVS match / clean |
+| Package | MAKE_PACKAGE ok; view LVS PASS on both pads; interface DRC 0 design-rule items (27 fill / density) |
+
+**Merged into `migration`:** 96fc1f8e (l2-slot 1a812330; handoff `PROVENANCE.json` / `README.md` taken from l2-slot),
+9325bfee (`claude/coordinator-powerdown` e05baaab on g2-slot e52bb2ad), db9c1c0d (l1-logic-macros 3c636399), 358d917b
+(l1-pmos-arrays 537fa1d4), 93a5ae09 (l1-nmos-arrays d7110607).
+
+**Coordinator clean rerun 2** (detached worktree at the merged 93a5ae09, `p3slotroute.py . check` on the committed
+GDS, so LVS runs against the merged sheets): KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, ports
+ok, latch-up 0 over, art and papst ok, strip probe match; GDS unchanged (7ca0de4a).
+
+**Power-down (g2-slot e52bb2ad, reproduced by the coordinator):** pads fail-safe with slot 16 unpowered; vbias by firmware
+rule (open 0x52 bit 2 before slot `vdd_5v0` off), 559 nA on `vdd_5v0` with `vdd_3v3` off accepted (owner, 13 Dec).
+Recipe: `macros/slot_16/verification/power_down/README.md`, section "Reproduce".
+
+**Not handed over:** `tatzelbrumm/gf180_cm_slot16` main stays at a3e981e until the owner's go.
+Open, not a defect (l2-slot): the last ~20 um from band S to the matrix's vbias / bus pins and the ~10 um ibias hop into
+bias_dist_pd are unshielded.
