@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import slot_modes
 ROOT = slot_modes.ROOT
 FILES = [f"{ROOT}/macros/{m}/netlist/source/{m}.spice" for m in
-         ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "s16_ctrl", "slot_16"]]
+         ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "bypass_cap", "s16_ctrl", "slot_16"]]
 FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice")
 # the PDK standard cells of the control logic (gf180mcu_as_sc_mcu7t3v3, on vdd_3v3; 2026-12-03: were not opened before)
 FILES.append(slot_modes.AS)

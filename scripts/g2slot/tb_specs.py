@@ -332,55 +332,9 @@ IBNC vdd5 vbnc {ibnc}""",
 import math as _m
 C_VCM = 24e-6 * 24e-6 * (0.001293 + 0.000863 * _m.tanh(1.052632 * 1.1 + 0.736842))
 C_VREF = 36e-6 * 36e-6 * (0.001293 + 0.000863 * _m.tanh(1.052632 * 0.6 + 0.736842))
-BLOCKS["bypass_rb"] = dict(
-    dir="pad_ref_rb", symdir="pad_ref_rb", sym="bypass_rb.sym",
-    title="Bypass capacitors alone: small-signal C at vcm (1.1 V) and vref (0.6 V).",
-    notes=[f"DUT x1 = bypass_rb. Vvcm / Vvref hold the bias (1.1 / 0.6 V) and carry the 1 V AC stimulus in turn; C = |Im I| / (2 pi f) "
-           f"at 1 MHz. Design (PDK model, typical): {C_VCM*1e12:.3f} pF at vcm, {C_VREF*1e12:.3f} pF at vref.", "No stand-in."],
-    sup={"vcm": "vcm", "vref": "vref", "vss": "GND"},
-    supsrc={"vcm": "dc {vcmv} ac {acm}", "vref": "dc {vrefv} ac {acr}"},
-    left={}, right={}, standin="", standins=["none"],
-    params=dict(vdd=0, vcmv=1.1, vrefv=0.6, acm=1, acr=0),
-    supplies=[{"vdd": 0}],
-    cases=[dict(name="cm", analysis="ac lin 1 1meg 1meg", let=dict(c="abs(imag(i(Vvcm))) / (2 * 3.14159265 * 1e6)")),
-           dict(name="cr", analysis="ac lin 1 1meg 1meg", params=dict(acm=0, acr=1),
-                let=dict(c="abs(imag(i(Vvref))) / (2 * 3.14159265 * 1e6)"))],
-    checks=[
-        dict(id="BYP-P1", kind="P", what=f"C at vcm / design ({C_VCM*1e12:.3f} pF) - 1", unit="%", scale=100, limit=(-20, 20),
-             fn=lambda R, c: g(R, c, "cm", "c") / C_VCM - 1, src="proposed (design value from the PDK model, typical)"),
-        dict(id="BYP-P2", kind="P", what=f"C at vref / design ({C_VREF*1e12:.3f} pF) - 1", unit="%", scale=100, limit=(-20, 20),
-             fn=lambda R, c: g(R, c, "cr", "c") / C_VREF - 1, src="proposed"),
-    ])
+# BLOCKS["bypass_rb"]: retired 13 Dec 2026 (bypass_rb removed (macros/bypass_cap))
 
-BLOCKS["pad_ref_rb"] = dict(
-    dir="pad_ref_rb", symdir="pad_ref_rb", sym="pad_ref_rb.sym",
-    title="Replica bias (tree + vcm + vref + bypass): the deck's vcm / vref / Ib rows, power-down.",
-    notes=["DUT x1 = pad_ref_rb. iref = 5 uA ideal (distribution leg); vcm / vref loaded by 1 pF.",
-           "Stand-in (STANDIN): [N-ivcm] the bandgap leg as a current following 1 / R. Ib = I(vdd) of the block alone; the "
-           "deck's model also contains the bandgap core and the vcm leg; the owner's 35 / 46 uA limit applies there (LIMIT_CHANGES 95f8bf7a).", "Cases: on, off (en = 0, iref = ivcm = 0)."],
-    sup={"vdd": "vdd5", "vss": "GND"}, supsrc=SUP5,
-    left={"iref": ("I", "Iref", "dc {iref}"), "ivcm": ("lab", None, "ivcm"), "en": ("V", "Ven", "dc {en_v}"),
-          "en_b": ("V", "Venb", "dc {enb_v}")},
-    right={"vcm": ("C", "Cvcm", "1p"), "vref": ("C", "Cvref", "1p")},
-    standin=IVCM_STANDIN, standins=[IVCM_NAME],
-    params=dict(P_SUP, iref="5u", vbgi="{0.7644+0.01116*(vdd-3.0)}", kv=1, en_v="{vdd}", enb_v=0),
-    cases=[dict(name="on", analysis="op", let=dict(vcm="v(vcm)", vref="v(vref)", ib="-i(Vvdd5)")),
-           dict(name="off", analysis="op", params=dict(iref=0, kv=0, en_v=0, enb_v="{vdd}"),
-                let=dict(vcm="v(vcm)", vref="v(vref)", ib="-i(Vvdd5)"))],
-    checks=[
-        win_check("PRB-S1", "vcm (1.03 .. 1.15 V at 3.0 V, 1.03 .. 1.25 V above)", "on", "vcm", VCM_WIN, LIM_SRC),
-        win_check("PRB-S2", "vref in the deck's window (cold / room / hot)", "on", "vref", VREF_WIN, "deck pad_ref_rb"),
-        dict(id="PRB-S3", kind="S", what="vref >= 0.45 V", unit="V", limit=(0.45, None), fn=lambda R, c: g(R, c, "on", "vref"),
-             src="INTERFACE.md"),
-        dict(id="PRB-R1", kind="R", what="Ib of the block alone (10.68 .. 11.56 uA in the source run)", unit="uA", scale=1e6,
-             limit=(9.6, 12.7), fn=lambda R, c: g(R, c, "on", "ib"),
-             src="pad_ref_rb_tb all-corner run @ 454f3bd9. The owner's Ib limit (<= 35 uA typical, <= 46 uA over corners; "
-                 "LIMIT_CHANGES.md, migration 95f8bf7a) applies to the deck's measurement with the bandgap core and the vcm leg"),
-        dict(id="PRB-S6", kind="S", what="power-down: vcm, vref", unit="mV", scale=1e3, limit=(None, 1),
-             fn=lambda R, c: [g(R, c, "off", "vcm"), g(R, c, "off", "vref")], src="deck pad_ref_rb, pd_params"),
-        dict(id="PRB-S7", kind="S", what="power-down: Ib", unit="uA", scale=1e6, limit=(None, 0.1),
-             fn=lambda R, c: g(R, c, "off", "ib"), src="deck pad_ref_rb, pd_params (Ib <= 0.1 uA)"),
-    ])
+# BLOCKS["pad_ref_rb"]: retired 13 Dec 2026 (pad_ref_rb_tb.sch is now the rb_v6 bench, written by scripts/g2slot/cace_rb.py)
 
 # ---------------------------------------------------------------- control
 def decode(en, d):

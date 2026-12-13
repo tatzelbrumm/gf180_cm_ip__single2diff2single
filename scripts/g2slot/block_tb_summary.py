@@ -1,7 +1,7 @@
 """Builds docs/migration/g2-slot/results/block_tb_summary.md from the blocks' results/<block>_tb_all.md files."""
 import re, glob, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
-ORDER = ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "bias_tree_rb", "vcm_rb", "vref_s2d_rb", "bypass_rb", "pad_ref_rb",
+ORDER = ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "bias_tree_rb", "vcm_rb", "vref_s2d_rb",
          "s16_mode", "s16_ls5", "s16_ctrl"]
 KIND = {"spec": "S", "IHP original": "I", "proposed limit": "P", "regression": "R"}
 L = ["# Per-block testbenches of slot 16: summary (joint corners)", "",

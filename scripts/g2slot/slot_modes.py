@@ -18,7 +18,7 @@ def _inline_linear_caps(path, cpa=2.0e-15, pat="cap_nmos_06v0_b"):
 INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/glue_cells.spice\n"
        f".include {ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice\n"
        + "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\n" for m in
-                 ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "slot_16"])
+                 ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "bypass_cap", "slot_16"])
        # slot_16's s2d_slot and the input pad part's units (input pad split, 2026-12-03)
        # s2d_slot's load caps (cap_nmos_06v0): linear 2.1 fF/um2, the stand-in of tb_sheets.py (the moscap model stops
        # the transient)
