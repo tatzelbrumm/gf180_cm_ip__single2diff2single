@@ -5,7 +5,7 @@
 # varied independently, and the whole-slot supply currents per mode, at a REPRESENTATIVE SUBSET of 39 cases
 # (owner, 4 Dec: "choose representative subsets (a few dozen, not 6000+)"); the subset and the reason for each
 # case: README.md next to this file. Written by scripts/g2slot/cace_slot16.py with its template; edit the generator.
-# Analysis: DC operating point (the transient stalls, see the template's notes). Limits: docs/SPEC.md only, per
+# Analysis: power-up transient (owner 13 Dec; the DC op was ill-conditioned), see the template's notes. Limits: docs/SPEC.md only, per
 # case; outputs without a SPEC limit are reported ('any'). Views: -s schematic, -s rcx (netlist/rcx/slot_16.spice =
 # the extracted delivered slot_16 of claude/l2-slot). MOS-cap, BJT and diode corners are typical in every case.
 #--------------------------------------------------------------

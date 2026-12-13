@@ -1,0 +1,9 @@
+* caps_lin.spice: WRITTEN BY scripts/g2slot/cace_slot16.py, do not edit.
+* cap_nmos_06v0_b / cap_nmos_06v0 as linear capacitors under the PDK names (included before the PDK libraries: ngspice
+* keeps the first .subckt of a name). 2.0 / 2.1 fF/um2 = the models' value between 0.5 and 1.5 V (slot_modes.py).
+.subckt cap_nmos_06v0_b 1 2 c_length=l c_width=w dtemp=0
+C1 1 2 {2.0e-3*c_length*c_width}
+.ends cap_nmos_06v0_b
+.subckt cap_nmos_06v0 1 2 c_length=l c_width=w dtemp=0
+C1 1 2 {2.1e-3*c_length*c_width}
+.ends cap_nmos_06v0

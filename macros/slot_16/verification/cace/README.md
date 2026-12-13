@@ -43,11 +43,13 @@ cace slot_16.yaml -s rcx -j 4 --no-plot
 Modes: 0 default (OA reference), 1 bandgap (key + dig_in6), 2 swap, 3 mon, 4 feed (bus0/1 = vcm +- 0.2 V
 through 1 kOhm), 5 ext (bus2/3 = 1.25 / 0.55 V through 10 kOhm), 6 disabled (enable 0).
 
-Analysis: DC operating point with every supply and the enable at the final value. The power-up transient stalls
-at about 20 us (timestep too small; cap_nmos_06v0_b); at typical / 27 C / 5.0 V the op equals the
-`scripts/g2slot/slot_modes.py` transient within 0.1 mV and 0.07 uA. Start-up is not covered by this deck.
-A case whose op lands in a reference's zero-current state shows Vcm / Ivdd5 near zero in modes 0-5 and is
-reported as such (not rerun with a different analysis).
+Analysis (owner 13 Dec): power-up transient, as the chip comes up: vdd_3v3 and vdd_5v0 ramp 0 -> V in 5 us, enable
+5 -> 10 us, 120 us; values are averages over 96 .. 120 us. Until 13 Dec the deck used the DC operating point, which
+turned out ill-conditioned at some corners (several DC states: latching shifters, keepers, two reference start-up
+loops; tight tolerances gave non-convergence, a negative supply current and a factor-2 spread). The transient stalled
+before on the PDK's expression form of cap_nmos_06v0_b, and l2-output-pad's charge form left some corners crawling
+for > 10 min; the template includes linear MOS caps first (`templates/caps_lin.spice`, 2.0 / 2.1 fF/um2, as
+`scripts/g2slot/slot_modes.py`). The averaged end values do not depend on C(V); the power-up sequence sets the state.
 
 Limits (docs/SPEC.md only): Vcm / Vref bands of pad_ref_rb in modes 0 / 1; the en_ctrl static current on
 vdd_3v3 with the slot disabled (mode 6): 240 nA while vdd_3v3 <= vdd_5v0, 2 uA while vdd_3v3 > vdd_5v0 (owner

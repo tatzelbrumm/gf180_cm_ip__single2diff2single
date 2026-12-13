@@ -201,7 +201,7 @@ def sheet():
     # ---- source row (left to right) and the GND bus
     X0 = -2900
     sup = [("Vddd", "vddd", "\\{vdd3\\}"), ("Vring", "ring", "\\{vdd5\\}"),
-           ("V5", "vdd_5v0", "\\{vdd5\\}"), ("V3", "vdd_3v3", "\\{vdd3\\}")]
+           ("V5", "vdd_5v0", "PWL(0 0 5u \\{vdd5\\})"), ("V3", "vdd_3v3", "PWL(0 0 5u \\{vdd3\\})")]
     right_end = {"vddd": p1("VDD")[0], "ring": p1("DVDD")[0], "vdd_5v0": sp("vdd_5v0")[0], "vdd_3v3": sp("vdd_3v3")[0]}
     x = X0
     for name, net, val in sup:
@@ -214,7 +214,7 @@ def sheet():
         q = sp(net)
         s.wire(q, (q[0], RAIL[net]), net)
     x += 20
-    dig = [("Ven", "enable", "\\{vdd3*ben\\}")] + \
+    dig = [("Ven", "enable", "PWL(0 0 5u 0 10u \\{vdd3*ben\\})")] + \
           [(f"Vd{k}", f"dig_in{k}", f"\\{{vdd3*b{k}\\}}") for k in range(7)]
     for name, pin, val in dig:
         net = "enable" if pin == "enable" else f"d{pin[-1]}"
@@ -254,14 +254,16 @@ def sheet():
     s.text("Written by scripts/g2slot/cace_slot16.py: edit the generator, not this sheet.\n"
            "DUT x1 = slot_16 (schematic view: netlist of slot_16.sch; rcx view: the extracted delivered slot_16).\n"
            "XP0 / XP1: the input / output pad parts (templates/pad_parts.spice), loads of the slot's core-edge pins.\n"
-           "DC operating point (op) with every supply and the enable at its final value. A transient (power-up, then\n"
-           "enable) stalls at about 20 us (timestep too small, the expression capacitor cap_nmos_06v0_b); the op matches\n"
-           "the slot_modes.py transient at typical 27 C 5.0 V within 0.1 mV / 0.07 uA. Start-up is not part of this deck.\n"
+           "Power-up transient (owner 13 Dec): vdd_3v3 and vdd_5v0 ramp 0 -> V in 5 us, enable 5 -> 10 us, 120 us; values = averages\n"
+           "over 96 .. 120 us. The DC op was ill-conditioned at some corners (several DC states). MOS caps linear 2.0 / 2.1 fF/um2\n"
+           "(templates/caps_lin.spice, as slot_modes.py): the PDK form stalls transients; the end values do not depend on C(V).\n"
            "Mode (condition mode): 0 default (OA) 1 bandgap 2 swap 3 mon 4 feed (bus0/1 = vcm +- 0.2 V via 1 kOhm)\n"
            "5 ext (bus2/3 = 1.25 / 0.55 V via 10 kOhm) 6 disabled. Input pad: vref + 0.1 V through 50 Ohm; output pad: 1 kOhm.",
            X0, -1200, 0.4)
     # ---- code blocks
-    model = ("* ---- gf180mcuD models: MOS corner and resistor corner varied independently (conditions corner_mos,\n"
+    model = ("* ---- MOS capacitors linear, BEFORE the PDK libraries (ngspice keeps the first .subckt of a name)\n"
+             ".include CACE\\{templates\\}/caps_lin.spice\n"
+             "* ---- gf180mcuD models: MOS corner and resistor corner varied independently (conditions corner_mos,\n"
              "*      corner_r); MOS-cap, BJT, diode corners typical\n"
              ".include CACE\\{PDK_ROOT\\}/CACE\\{PDK\\}/libs.tech/ngspice/design.ngspice\n"
              ".lib CACE\\{PDK_ROOT\\}/CACE\\{PDK\\}/libs.tech/ngspice/sm141064.ngspice CACE\\{corner_mos=typical\\}\n"
@@ -285,11 +287,14 @@ def sheet():
               ".param rfeed = \\{mode==4 ? 1e3 : 1e12\\}\n"
               ".param rext = \\{mode==5 ? 1e4 : 1e12\\}")
     ng = (".include CACE\\{DUT_path\\}\n.temp CACE\\{temp\\}\n"
-          "* DC operating point; no KLU; rshunt as slot_modes.py\n"
-          ".option savecurrents=0 rshunt=1e12\n.control\nop\n"
-          "* SI units (A, V): CACE scales to the deck's display units (uA, nA)\n"
-          "let Vcm = v(vcm)\nlet Vref = v(vref)\nlet Ven_hvd = v(en_hvd)\nlet Ivdd5 = -i(V5)\nlet Ivdd3 = -i(V3)\n"
-          "let Iring = -i(Vring)\nlet Ivddd = -i(Vddd)\nlet Vpadout = v(padout)\n"
+          "* power-up transient; no KLU; rshunt as slot_modes.py\n"
+          ".option savecurrents=0 rshunt=1e12\n.control\ntran 0.5u 120u 0 0.2u\n"
+          "* a_*: a meas named like a node would shadow it\n"
+          + "".join(f"meas tran a_{n} avg {e} from=96u to=120u\n" for n, e in (("vcm", "v(vcm)"), ("vref", "v(vref)"), ("enh", "v(en_hvd)"),
+                    ("i5", "i(V5)"), ("i3", "i(V3)"), ("ir", "i(Vring)"), ("id", "i(Vddd)"), ("po", "v(padout)")))
+          + "* SI units (A, V): CACE scales to the deck's display units (uA, nA)\n"
+          "let Vcm = a_vcm\nlet Vref = a_vref\nlet Ven_hvd = a_enh\nlet Ivdd5 = -a_i5\nlet Ivdd3 = -a_i3\n"
+          "let Iring = -a_ir\nlet Ivddd = -a_id\nlet Vpadout = a_po\n"
           "echo $&Vcm $&Vref $&Ven_hvd $&Ivdd5 $&Ivdd3 $&Iring $&Ivddd $&Vpadout > CACE\\{filename\\}_CACE\\{N\\}.data\n"
           ".endc")
     s.inst("devices/code_shown.sym", X0, 1060, 0, 0, f'name=MODEL only_toplevel=true\nvalue="\n{model}\n"')
@@ -379,7 +384,7 @@ def deck_yaml():
          "# varied independently, and the whole-slot supply currents per mode, at a REPRESENTATIVE SUBSET of 39 cases",
          "# (owner, 4 Dec: \"choose representative subsets (a few dozen, not 6000+)\"); the subset and the reason for each",
          "# case: README.md next to this file. Written by scripts/g2slot/cace_slot16.py with its template; edit the generator.",
-         "# Analysis: DC operating point (the transient stalls, see the template's notes). Limits: docs/SPEC.md only, per",
+         "# Analysis: power-up transient (owner 13 Dec; the DC op was ill-conditioned), see the template's notes. Limits: docs/SPEC.md only, per",
          "# case; outputs without a SPEC limit are reported ('any'). Views: -s schematic, -s rcx (netlist/rcx/slot_16.spice =",
          "# the extracted delivered slot_16 of claude/l2-slot). MOS-cap, BJT and diode corners are typical in every case.",
          "#--------------------------------------------------------------", "",
@@ -436,11 +441,13 @@ def readme():
         L.append(f"| {i} | {g} | {why} | {m} | {r} | {t} | {v3} | {v5} | {', '.join(f'{k} {MODE_NAMES[k]}' for k in modes)} |")
     L += ["", "Modes: 0 default (OA reference), 1 bandgap (key + dig_in6), 2 swap, 3 mon, 4 feed (bus0/1 = vcm +- 0.2 V",
           "through 1 kOhm), 5 ext (bus2/3 = 1.25 / 0.55 V through 10 kOhm), 6 disabled (enable 0).", "",
-          "Analysis: DC operating point with every supply and the enable at the final value. The power-up transient stalls",
-          "at about 20 us (timestep too small; cap_nmos_06v0_b); at typical / 27 C / 5.0 V the op equals the",
-          "`scripts/g2slot/slot_modes.py` transient within 0.1 mV and 0.07 uA. Start-up is not covered by this deck.",
-          "A case whose op lands in a reference's zero-current state shows Vcm / Ivdd5 near zero in modes 0-5 and is",
-          "reported as such (not rerun with a different analysis).", "",
+          "Analysis (owner 13 Dec): power-up transient, as the chip comes up: vdd_3v3 and vdd_5v0 ramp 0 -> V in 5 us, enable",
+          "5 -> 10 us, 120 us; values are averages over 96 .. 120 us. Until 13 Dec the deck used the DC operating point, which",
+          "turned out ill-conditioned at some corners (several DC states: latching shifters, keepers, two reference start-up",
+          "loops; tight tolerances gave non-convergence, a negative supply current and a factor-2 spread). The transient stalled",
+          "before on the PDK's expression form of cap_nmos_06v0_b, and l2-output-pad's charge form left some corners crawling",
+          "for > 10 min; the template includes linear MOS caps first (`templates/caps_lin.spice`, 2.0 / 2.1 fF/um2, as",
+          "`scripts/g2slot/slot_modes.py`). The averaged end values do not depend on C(V); the power-up sequence sets the state.", "",
           "Limits (docs/SPEC.md only): Vcm / Vref bands of pad_ref_rb in modes 0 / 1; the en_ctrl static current on",
           "vdd_3v3 with the slot disabled (mode 6): 240 nA while vdd_3v3 <= vdd_5v0, 2 uA while vdd_3v3 > vdd_5v0 (owner",
           "4 Dec). The reference currents themselves are slot-internal (no port, no ammeter) and are not in this deck.",
@@ -448,10 +455,21 @@ def readme():
     return "\n".join(L) + "\n"
 
 
+def caps_lin():
+    """the MOS capacitors as linear capacitors for the transient (as scripts/g2slot/slot_modes.py): the PDK's expression form
+    of cap_nmos_06v0_b stalls ngspice transients, and its charge form (l2-output-pad's cap_nmos_06v0_bq) left some corners
+    crawling for > 10 min; the averaged end values do not depend on C(V), only the power-up sequence sets the state"""
+    return ("* caps_lin.spice: WRITTEN BY scripts/g2slot/cace_slot16.py, do not edit.\n"
+            "* cap_nmos_06v0_b / cap_nmos_06v0 as linear capacitors under the PDK names (included before the PDK libraries: ngspice\n"
+            "* keeps the first .subckt of a name). 2.0 / 2.1 fF/um2 = the models' value between 0.5 and 1.5 V (slot_modes.py).\n"
+            ".subckt cap_nmos_06v0_b 1 2 c_length=l c_width=w dtemp=0\nC1 1 2 {2.0e-3*c_length*c_width}\n.ends cap_nmos_06v0_b\n"
+            ".subckt cap_nmos_06v0 1 2 c_length=l c_width=w dtemp=0\nC1 1 2 {2.1e-3*c_length*c_width}\n.ends cap_nmos_06v0\n")
+
+
 def files():
     pp, need = pad_parts()
     sch, best = sheet()
-    return {f"{TPL}/pad_parts.spice": pp, f"{TPL}/slot_16_tb_modes.sch": sch, f"{DECK}/slot_16.yaml": deck_yaml(), f"{DECK}/README.md": readme(),
+    return {f"{TPL}/caps_lin.spice": caps_lin(), f"{TPL}/pad_parts.spice": pp, f"{TPL}/slot_16_tb_modes.sch": sch, f"{DECK}/slot_16.yaml": deck_yaml(), f"{DECK}/README.md": readme(),
             **{f"{TPL}/{n}.sym": pad_sym(n) for n in TOPS}}, need, best
 
 
