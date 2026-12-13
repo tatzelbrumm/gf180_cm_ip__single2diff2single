@@ -1,5 +1,27 @@
 # slot_16 (session l2-slot): assembled, routed, checked
 
+## Final pass (13 Dec 2026, owner's decisions ~09:38 UTC: band S option (a), combined NMOS array OK)
+
+Commit 912c4d91 (`claude/l2-slot`), `macros/slot_16/layout/slot_16.gds`, md5 7ca0de4a; renders
+`render/slot_16_final_routed.png`, `render/slot_16_final_west.png`.
+
+| block | source |
+| --- | --- |
+| `bias_dist_pd` (202.3 x 93.8 um) | this session f6df593a on g2-slot 2ccae785 (all dummies on the sheet): l1-pmos-arrays' `bd_rxh0/h1/e_pmos` (537fa1d4), l1-nmos-arrays' `bd_nmos` (d7110607), OA / BG mirrors (`bd_prims.py`), switches as simple cells without ring |
+| `s16_switch_matrix` (272.3 x 162.8 um) at (379.4, 21.0) | l1-logic-macros 3c636399 (analog pins west, digital east, select lines and vdd5 / vss top-west) |
+| band S | `scripts/l2_slot/band_s.py`: ibias0 / ibias1 / vbias / analog_bus0..3 from the east pins, north east of the art, west under the vdd_5v0 trunk, down the gap x 346.35 .. 366.95; 1.0 um Metal3 lines, vss Metal3 guards in every gap, vss Metal2 / Metal4 planes, guard-plane vias, Metal4 straps into the vss trunk. Router keep-out on Metal2 / Metal3: crossings go on Metal1 under the plane. ibias exits on Metal1 under the bus lines to Metal2 terminals beside bias_dist_pd; vbias / bus ends below the band, the last ~20 um to the matrix's pins routed |
+
+| check | result |
+| --- | --- |
+| KLayout DRC | 0 (first run: 10 x M2.1 / M2.2a at the ibias terminals and an ibias0 / ibias1 short: the 1 um terminal pads; now the router's 0.38 um node) |
+| KLayout LVS | match, ports ok, joined none; negative test fails |
+| Magic DRC / netgen | 0 / match |
+| latch-up | LU.3 12.78 um, LU.4 14.02 um, LU.7 7.6 / 7.5 % |
+| art window / papst / pad rails / harness strips / strip probe | clean / clean (nothing under the plate, PMNDMY over it) / clean / clean / match |
+| determinism | route + supplies in a clean worktree at 912c4d91: byte-identical (7ca0de4a) |
+| rcx / pex | 3144 devices, 11525 R, 14816 C / 9219 C |
+| package (`make_package.sh`) | MAKE_PACKAGE ok; view LVS PASS on both pads; interface DRC 0 design-rule items (27 fill / density items) |
+
 ## Floorplan v2 (13 Dec 2026, owner's GO 07:00 UTC on sketch 27b4cefa)
 
 Owner: "Keep the bias, reference voltage, and bias blocks close to the pads"; "the bias blocks could move further west,
