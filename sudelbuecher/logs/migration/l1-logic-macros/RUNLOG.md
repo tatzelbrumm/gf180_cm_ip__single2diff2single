@@ -387,3 +387,23 @@ Times UTC, 2026-12-01.
   - **Pins:** 109 Metal3 on the edges.
   - **Side fix:** `verify_logic` read `sys.argv[1]` when imported (stray all/ build/ check/ folders, removed).
   - Coordinator told.
+- **Switch-matrix layout** (coordinator: "go for the new block. cut corners with the layout. you have space on the slot",
+  target ~09:00 UTC; owner confirmed in session; "do away with the art" for this digital block). Pin edges agreed with
+  l2-slot: harness pins east, the rest west, vdd3 bottom, vdd5 / vss top.
+  - **08858cf1, pushed ~04:40:** `macros/s16_ctrl/layout/s16_switch_matrix.gds`, 578.2 × 210.14 µm, 36 cells.
+    - **Contents:** decoder 9f3acbe4 (sub-block), 31 xgates in two rows under their decoder outputs, 2 pull-downs
+      (`l2s_n_w1l1`), RB0..RB3 (bg_res cells, R270, east channel).
+    - **Not included:** the receivers; their nets are west pins.
+  - **Routing faults found and fixed in the driver** (l2-slot's router unchanged):
+    - **Pin lanes:** the router prefers vertical Metal3, so the first nets ran along the edge column and cut every later
+      one-node pin window off (64 failures even with wide channels). Fix: a 2.6 µm Metal3 lane per pin, blocked between
+      pins.
+    - **Grid phase:** a decoder placed off the 0.7 µm grid left the middle one of three adjacent 0.7 µm pins
+      (`dig_out[2]`) without access. The decoder now sits on a multiple of 0.7.
+    - **Empty targets:** an empty port target now counts as a failure (the router crashed on it).
+    - **Small fixes:** a same-shape Metal3 notch filled; the supply pads were 1 nm off grid (`int(1.4 / 0.001)` gives
+      1399), now rounded.
+  - **netgen mismatch** on the earlier build: `ibias0` / `ibias1` touch no device here, so they got no extracted pin.
+    They are now not block pins, and the references leave them out.
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, latch-up clean, rebuild XOR 0.
+  - **Pins and outline:** sent to l2-slot at ~04:30, unchanged in the final block. Coordinator and l2-slot told.
