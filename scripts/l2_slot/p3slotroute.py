@@ -771,9 +771,9 @@ def art_window_check(gds):
         r = db.Region(it) & win
         if not r.is_empty():
             hit[inf.to_s()] = round(r.area() * ly.dbu ** 2, 2)
-    insts = [i for i in top.each_inst() if art is not None and i.cell_index == art.cell_index]
-    placed = len(insts) == 1 and insts[0].dcplx_trans.disp == db.DVector(*ART_AT) and \
-        db.DBox(*ART_WINDOW).contains(insts[0].dbbox())
+    insts = [i for i in top.each_inst() if art is not None and i.cell_index == art.cell_index()]
+    placed = len(insts) == 1 and insts[0].trans.disp == db.Vector(um(ART_AT[0]), um(ART_AT[1])) and \
+        insts[0].dbbox().inside(db.DBox(*ART_WINDOW))
     return dict(window=ART_WINDOW, ok=not hit and placed, shapes=hit, art=ART_CELL, art_at=ART_AT, art_placed=placed)
 
 

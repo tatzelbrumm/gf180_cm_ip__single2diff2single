@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:17
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:40
 
 .SUBCKT slot_16
 X$2 vdd_3v3 \$27 \$4 \$5 \$6 \$7 \$9 \$10 \$8 \$12 s16_an_0_outn s16_an_0_outp
@@ -2881,7 +2881,7 @@ R$67 \$3 vss vss 229100 ppolyf_u_1k_6p0 L=229.1U W=1U
 R$73 vss \$4 vss 252800 ppolyf_u_1k_6p0 L=252.8U W=1U
 Q$76 vss vss \$5 pnp_05p00x05p00 AE=200P PE=160U AB=41.9904P PB=25.92U
 + AC=41.9904P PC=25.92U NE=8
-Q$83 vss vss \$4 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U
+Q$81 vss vss \$4 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U
 + AC=41.9904P PC=25.92U NE=1
 M$85 \$6 \$6 \$4 vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
 M$86 vpc \$6 \$3 vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
