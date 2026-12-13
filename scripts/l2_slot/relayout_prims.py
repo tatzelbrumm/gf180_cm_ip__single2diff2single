@@ -531,6 +531,23 @@ def generic(cell):
                         name="M0", tap_rows=2 if "tap2" in rest[1:] else 1)
 
 
+def generic_name(pol, w, l, nf=1):
+    f = lambda v: (f"{v:g}").replace(".", "p")  # noqa: E731
+    return f"l2s_{pol}_w{f(w)}l{f(l)}" + (f"nf{int(nf)}" if nf > 1 else "")
+
+
+def ensure_generic(pol, w, l, nf=1):
+    """the generic simple transistor of these sizes (total W, L, nf); built and checked if it does not exist yet"""
+    cell = generic_name(pol, w, l, nf)
+    if cell not in GENERIC:
+        GENERIC[cell] = (pol, w, l, nf) if nf > 1 else (pol, w, l)
+        CELLS[cell] = lambda c=cell: generic(c)
+    if not os.path.exists(os.path.join(OUT, "layout", cell + ".gds")):
+        r = generic(cell)
+        print(f"{cell}: {r}", flush=True)
+    return cell
+
+
 def group_preview(group):
     """Preview of a broken-up cell's devices as simple transistors side by side, abutting outlines, bottom-aligned;
     their tap strips joined into one (and, for PMOS, one n-well), as the block would share them at stretto. Device

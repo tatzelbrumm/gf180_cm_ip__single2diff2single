@@ -22,7 +22,10 @@ PASS = ("a242703", "macros/passives/layout/gds/{c}.gds", "macros/passives/netlis
 MINE = ("b7ad4fa8", "macros/l2_slot_primitives/layout/{c}.gds", "macros/l2_slot_primitives/netlist/{c}.cdl")
 MINE_SF = ("75230c7b", MINE[1], MINE[2])
 MINE_PBCV = ("797633ce", MINE[1], MINE[2])
-MINE_RX = ("a9628c47", MINE[1], MINE[2])    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+MINE_RX = ("a9628c47", MINE[1], MINE[2])
+# generic cells made on demand by p3block's automatic placer (slot pass 13 Dec): read from the working tree until
+# committed (commit None), then pinned like the others
+WORKTREE = (None, MINE[1], MINE[2])    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
@@ -103,8 +106,11 @@ def fetch(cells=None):
     for cell in cells or LOCK:
         commit, gpath, npath = LOCK[cell]
         for kind, p in (("gds", gpath), ("net", npath)):
-            data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
-                                  check=True).stdout
+            if commit is None:                       # WORKTREE: the file as it is in the working tree
+                data = open(os.path.join(ROOT, p.format(c=cell)), "rb").read()
+            else:
+                data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
+                                      check=True).stdout
             if p.endswith(".gz"):
                 import gzip
                 data = gzip.decompress(data)

@@ -418,6 +418,78 @@ block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 18.9, 17.0, [
 
 
 
+def auto_devices(netlist, cell, drop_dummies=True):
+    """the sheet's devices of <cell> as generic simple transistors: [(inst, pol, generic cell, {pin: net})]; pure
+    dummies (drain, source and bulk on one net) left out when drop_dummies"""
+    import relayout_prims as RP
+    subs, _ = load_sheet(ROOT, {"netlist": netlist})
+    out = []
+    for iname, ins in subs[cell]["insts"].items():
+        m = ins["cell"]
+        if m not in ("nfet_06v0", "pfet_06v0"):
+            raise SystemExit(f"auto_devices: {cell}.{iname} is {m}, not a 6 V MOS")
+        d, g, sn, b = ins["nodes"][:4]
+        if drop_dummies and d == sn == b:
+            continue
+        p = ins["params"]
+        w, l, nf = round(p["w"] * 1e6, 3), round(p["l"] * 1e6, 3), int(p.get("nf", 1) or 1)
+        pol = "n" if m.startswith("n") else "p"
+        out.append((iname, pol, RP.generic_name(pol, w, l, nf), dict(d=d, g=g, s=sn, **{"vss" if pol == "n" else "vdd": b}),
+                    (w, l, nf)))
+    return out, subs[cell]["ports"]
+
+
+def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, **kw):
+    """a block from a transistor-level sheet, cutting corners (owner, 13 Dec): one generic simple transistor per device
+    (relayout_prims.ensure_generic builds and checks missing sizes; read from the working tree until committed), NMOS
+    rows at the bottom, PMOS rows above, devices in sheet order, rows wrapped at max_w, cells on the 0.7 grid 2.1 apart
+    (rows 2.8, NMOS to PMOS 3.5), ports on the bottom edge"""
+    import math
+
+    def gen():
+        import relayout_prims as RP
+        devs, _ = auto_devices(netlist, cell, drop_dummies)
+        made = []
+        for _, pol, gc, _, (w, l, nf) in devs:
+            if gc not in made:
+                RP.ensure_generic(pol, w, l, nf)
+                made.append(gc)
+        for gc in made:
+            P.LOCK.setdefault(gc, P.WORKTREE)
+        P.fetch(made)
+        return made
+
+    def place():
+        devs, ports = auto_devices(netlist, cell, drop_dummies)
+        for _, _, gc, _, _ in devs:
+            P.LOCK.setdefault(gc, P.WORKTREE)
+        snap = lambda v: round(math.ceil(v / 0.7 - 1e-6) * 0.7, 2)  # noqa: E731
+        size = lambda gc: json.load(open(os.path.join(ROOT, "macros", "l2_slot_primitives", "layout", gc + ".json")))["size"]  # noqa: E731
+        out, y, xmax, top = [], 3.5, 0.0, 3.5
+        for pol in ("n", "p"):
+            row = [d for d in devs if d[1] == pol]
+            if not row:
+                continue
+            x, rh = 2.1, 0.0
+            for iname, _, gc, nets, _ in row:
+                w, h = size(gc)
+                if x + w > max_w and x > 2.1:
+                    y, x, rh = snap(y + rh + 2.8), 2.1, 0.0
+                out.append((iname, gc, x, y, None, nets))
+                xmax, rh, top = max(xmax, x + w), max(rh, h), max(top, y + h)
+                x = snap(x + w + 2.1)
+            y = snap(y + rh + 3.5)
+        W, H = snap(xmax + 2.1), snap(top + 2.1)
+        BLOCKS[name]["ports"] = {pn: ("bottom", 1.0, round(W - 1.0, 2)) for pn in ports}
+        return out, W, H
+
+    if drop_dummies:                                   # the dummies left out: out of both references too
+        subs, _ = load_sheet(ROOT, {"netlist": netlist})
+        dum = [i for i, ins in subs[cell]["insts"].items() if len(set(ins["nodes"][:4]) - {ins["nodes"][1]}) == 1
+               and ins["nodes"][0] == ins["nodes"][2] == ins["nodes"][3]]
+        kw["drop"] = tuple(kw.get("drop", ())) + tuple(dum)
+    block(name, netlist, macro, None, None, place, {}, gen=gen, **kw)
+
 # s16_bias_rx (g2-slot 899dbfd8; slot pass 13 Dec, owner's option B): the harness / external bias current receiver, three
 # per slot beside s16_switch_matrix. Six devices in two rows: NMOS (MN1 / MN2 mirror 6/6, MSN switch 1/1) at the
 # bottom, PMOS (MP1 / MP2 mirror 20/4 nf 2, MSP pull-up 1/1) above; cells on the 0.7 grid, 2.0 .. 2.7 um apart; ports on
