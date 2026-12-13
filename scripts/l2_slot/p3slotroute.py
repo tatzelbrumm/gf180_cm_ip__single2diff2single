@@ -95,7 +95,12 @@ ART_AT = (1003.9, 164.1)
 # west to the vss_5v0 Metal5 spine (SPINE, x 290..305; it passes under the vdd_5v0 spine x 310..325, Metal5 only
 # there) with Via4 under the spine. Plate, strap and vias in their own cell PAPST_SHIELD (check: papst_check)
 PAPST_CELL, PAPST_SHIELD = "papst_text", "papst_shield"
-PAPST_AT = (340.0, 29.8)
+# floorplan v2 (owner 13 Dec 07:00: "Papst can move further northeast, closer to" aloisius_art; 06:40: "in its own
+# area with nothing under it"): plate east edge 2.05 um west of ART_WINDOW, plate top 2.05 um below band S (y 377),
+# text (Metal5) top 6.55 um below the vdd_5v0 trunk (y 378.5); the plate area is a router keep-out on Metal1..3 and
+# papst_check finds nothing else under it. The plate's vss_5v0 tie: a 6 um Metal4 strap from its west bar straight
+# up to the vss_5v0 trunk (under the vdd_5v0 trunk, Metal5 only there), Via4 where it meets the trunk
+PAPST_AT = (539.7, 334.6)
 PAPST_BOX = (-0.1, 0.0, 455.25, 37.35)                 # papst_text's cell box
 PAPST_MARGIN = 3.0                                     # plate "a bit bigger than the text" (owner, 13 Dec 06:40)
 PAPST_PLATE = tuple(round(v, 3) for v in (PAPST_AT[0] + PAPST_BOX[0] - PAPST_MARGIN, PAPST_AT[1] + PAPST_BOX[1] -
@@ -109,10 +114,10 @@ PAPST_PLATE_SHAPES = [(_px0, _py0, _px1, round(_py0 + 21.2, 3)), (_px0, round(_p
 # beneath doesn't matter then": the cell's no-fill markers (PMNDMY 152/5, NDMY 111/5; papst_text has both over its
 # own box) drawn again over the whole plate, in PAPST_SHIELD
 PAPST_NOFILL = {"PMNDMY": (152, 5), "NDMY": (111, 5)}
-PAPST_STRAP = (291.0, 45.0, 337.9, 51.0)
+PAPST_STRAP = (_px0, round(_py1 - 1.0, 3), round(_px0 + 6.0, 3), 412.0)     # into the vss_5v0 trunk (y 400 .. 412.2)
 PAPST_BAND = (326.0, 23.0, 1268.0, 73.0)
 if SM:
-    KEEPOUT = [(k, *ART_WINDOW) for k in range(3)]
+    KEEPOUT = [(k, *ART_WINDOW) for k in range(3)] + [(k, *PAPST_PLATE) for k in range(3)]   # nothing under either
 # PLACE entries that stand for sheet instances of another name: placed only while the sheet has that instance
 PRESENT = {"l2s_pd": "XPDV", "l2s_do": "XDO0", "l2s_rbus": "XRB0"}
 # the switch matrix's supply pins (labels on its top or bottom edge, Metal3 or Metal4) and the slot supply each joins
@@ -261,6 +266,22 @@ TAPS_SM = {("XD", "vdd"): (387.1, 238.7), ("XD", "vss"): (389.9, 238.7)}
 TAPS_SM.update({("XD", "vdd"): (500.5, 241.5), ("XD", "vss"): (503.3, 241.5),
                 ("XOA", "vdd"): (386.4, 252.0), ("XOA", "vss"): (389.2, 252.0),
                 ("XBG", "vdd"): (470.4, 344.4), ("XBG", "vss"): (473.2, 344.4)})
+# floorplan v2 (owner 07:00 GO; p3slot.PLACE_SM): every tap beside its block's supply pin, on a horizontal Metal4 strap
+# to the Metal5 spines (vss x 290 .. 305, vdd x 310 .. 325), none crossing a block of another net's strap: the cores'
+# above their top edges (bg y 217.7 / 220.5, oa 226.1 / 228.9), the caps' below them (y 169.4), bias_dist_pd's below
+# its port edge (vdd 244.3, vss 247.1); the inverters' VSS on one strap (y 35.0), their VDD by vertical drops to the
+# vdd_3v3 trunk. The matrix's top supply pads: SM_TOP_STRAP
+TAPS_SM = {("XOA", "vss"): (30.1, 226.1), ("XOA", "vdd"): (42.7, 228.9),
+           ("XBG", "vss"): (136.5, 217.7), ("XBG", "vdd"): (149.1, 220.5),
+           ("XCBR", "vss"): (186.9, 169.4), ("XCBM", "vss"): (224.7, 169.4),
+           ("XD", "vss"): (160.3, 247.1), ("XD", "vdd"): (272.3, 244.3),
+           ("XIS", "VDD"): (249.9, 18.2), ("XIS", "VSS"): (249.9, 35.0),
+           ("XID", "VDD"): (256.9, 18.2), ("XID", "VSS"): (256.9, 35.0)}
+TAPS_SM_ROUTE = {k: ("v" if k[1] == "VDD" else "h") for k in TAPS_SM}
+# the matrix's top supply pads (vdd5 slot x 472.85, vss 578.55 at y 230.94) would cross the papst plate on their way up
+# to the trunks: a short Metal4 stub up from each pad, then a horizontal Metal4 strap west to its spine, at these
+# centre lines (vdd5 below vss, so neither stub crosses the other strap)
+SM_TOP_STRAP = {"vdd_5v0": 233.1, "vss_5v0": 235.9}
 # bias_dist_pd with the receivers absorbed (its pins iin_* / en_* where the sheet had vpg_* / vpc_* of h0, h1, e): the
 # slot nets of those pins while the slot sheet still has the old instance (g2-slot's new slot sheet replaces this)
 XD_RX = {"iin_h0": "ibias0", "en_h0": "sm_en_rxh0", "iin_h1": "ibias1", "en_h1": "sm_en_rxh1",
@@ -285,17 +306,17 @@ TAP_ROUTE = {k: ("h" if k[0] in ("XC", "XPD", "XBG", "XOA", "XD") and k[1] != "v
 TAP_ROUTE.update({("XIS", "VSS"): "h", ("XID", "VSS"): "h"})
 if SM:
     TAPS.update(TAPS_SM)
-    TAP_ROUTE.update({k: "v" for k in TAPS_SM})
-    for _k in [k for k in TAPS if k[0] in ("XOA", "XBG", "XD") and k not in TAPS_SM]:
+    TAP_ROUTE.update(TAPS_SM_ROUTE)
+    for _k in [k for k in TAPS if k[0] in ("XOA", "XBG", "XD", "XCBR", "XCBM") and k not in TAPS_SM]:
         del TAPS[_k]
-    SL.PLACE = [(n, c, *(SL.PLACE_SM.get(n, (x, y))), o) for n, c, x, y, o in SL.PLACE]
+    SL.PLACE = [(n, c, *((SL.PLACE_SM[n] + (o,))[:3] if n in SL.PLACE_SM else (x, y, o))) for n, c, x, y, o in SL.PLACE]
 SM_ONLY = ("XSM", "XIS", "XID", "XRX0", "XRX1", "XRXE")
 
 
 def taps(pad1=None):
     """the supply taps in use (task R: the strips are fed by via stacks, not taps); in switch-matrix mode without those
     of s16_ctrl, l2s_do and l2s_rbus"""
-    gone = ("XC", "XDO", "XRB") if SM else SM_ONLY
+    gone = ("XC", "XDO", "XRB", "XPD") if SM else SM_ONLY
     if SM and rx_absorbed():
         gone = gone + ("XRX0", "XRX1", "XRXE")
     return {k: v for k, v in TAPS.items() if k[0] not in gone}
@@ -742,7 +763,13 @@ def supplies(routed, final, pad1=None):
             t0, t1 = TRUNK[net]
             assert (side == "bottom") == (t1 < y0), ("supply pin on the far side from its trunk", net, side)
             sx0, sx1 = (x0, x1) if x1 - x0 >= BRANCH_W else ((x0 + x1 - BRANCH_W) / 2, (x0 + x1 + BRANCH_W) / 2)
-            add(net, "M4", (sx0, min(y0, t0 + 0.5), sx1, max(y1, t1 - 0.5)))
+            if side == "top" and net in SM_TOP_STRAP:   # stub up, strap west to the spine (floorplan v2)
+                yh = SM_TOP_STRAP[net]
+                add(net, "M4", (sx0, y0, sx1, yh + BRANCH_W / 2))
+                p0, p1 = SPINE[net]
+                add(net, "M4", (min(p0, sx0), yh - BRANCH_W / 2, max(p1, sx1), yh + BRANCH_W / 2))
+            else:
+                add(net, "M4", (sx0, min(y0, t0 + 0.5), sx1, max(y1, t1 - 0.5)))
             if lay == "M3":                            # Via3 over the pin's overlap with the strap
                 vias += [("V3", q) for q in via_array((max(x0, sx0), y0, min(x1, sx1), y1))]
     # Via4 wherever a net's Metal4 meets its Metal5 (overlap boxes, 0.1 um inside)
@@ -809,8 +836,8 @@ def supplies(routed, final, pad1=None):
             sh.shapes(li["M4"]).insert(db.Box(*[um(v) for v in b]))
         for lay in PAPST_NOFILL.values():
             sh.shapes(ly.layer(*lay)).insert(db.Box(*[um(v) for v in PAPST_PLATE]))
-        x0, x1 = SPINE["vss_5v0"]
-        for q in via_array((max(x0, PAPST_STRAP[0]), PAPST_STRAP[1], x1, PAPST_STRAP[3]), enc=0.1):
+        t0, t1 = TRUNK["vss_5v0"]
+        for q in via_array((PAPST_STRAP[0], max(t0, PAPST_STRAP[1]), PAPST_STRAP[2], min(t1, PAPST_STRAP[3])), enc=0.1):
             sh.shapes(li["V4"]).insert(db.Box(*[um(t) for t in q]))
         top.insert(db.CellInstArray(sh.cell_index(), db.Trans()))
     write_gds(ly, final)
@@ -844,8 +871,9 @@ def art_window_check(gds):
 
 def papst_check(gds):
     """papst_text at PAPST_AT inside PAPST_PLATE; nothing but papst_text and PAPST_SHIELD on Metal4 / Metal5 / Via3 /
-    Via4 inside PAPST_PLATE, nor on Metal4 / Via3 / Via4 within 0.3 um of plate or strap; the plate joined to
-    vss_5v0 (Via4 under the vss_5v0 spine)"""
+    Via4 inside PAPST_PLATE, nor on Metal4 / Via3 / Via4 within 0.3 um of plate or strap, nor anything on any drawn
+    layer under the plate (floorplan v2: "nothing under it"); the plate joined to vss_5v0 (Via4 where its strap meets
+    the vss_5v0 trunk); the no-fill markers over the whole plate"""
     ly = db.Layout()
     ly.read(gds)
     top = ly.cell("slot_16")
@@ -867,6 +895,18 @@ def papst_check(gds):
         if not r.is_empty():
             hit[n] = round(r.area() * ly.dbu ** 2, 2)
     v4 = sh is not None and not db.Region(sh.begin_shapes_rec(ly.find_layer(*LAY["V4"]))).is_empty()
+    under = {}                                         # anything else under the plate, any drawn layer: must be none
+    skip = [c.cell_index() for c in (pt, sh) if c is not None]
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li)
+        if inf.layer == 0 or inf.datatype != 0:
+            continue
+        it = top.begin_shapes_rec(li)
+        it.unselect_cells(skip)
+        r = db.Region(it) & plate
+        if not r.is_empty():
+            under[inf.to_s()] = round(r.area() * ly.dbu ** 2, 2)
+    hit.update({f"under {k}": v for k, v in under.items()})
     nofill = {}                                        # plate area not under each no-fill marker: must be 0
     for n, lay in PAPST_NOFILL.items():
         li = ly.find_layer(*lay)

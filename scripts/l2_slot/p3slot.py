@@ -101,6 +101,14 @@ PLACE_SM = {"XD": (392.0, 245.0)}
 # switch matrix: oa_core_pd and bg_core_pd at its west end, bias_dist_pd (receivers absorbed) east of them, its mirror
 # arrays' gate pins facing the cores (sketch docs/migration/l2-slot/render/bias_cluster_plan.png)
 PLACE_SM.update({"XOA": (392.0, 248.5), "XBG": (392.0, 300.3), "XD": (506.8, 248.5)})
+# floorplan v2 (owner 13 Dec 07:00 GO on sketch 27b4cefa, docs/migration/l2-slot/render/slot_plan_v2.png: "the bias
+# blocks could move further west, as can bias_dist_pd"): oa_core_pd (R270: its west-edge pins face north) and
+# bg_core_pd in the gap between the two pad strips, with the two bypass caps east of them (vcm_rb / vref_rb near the
+# input strip's vcm / vref pins); bias_dist_pd east of the input strip (17 um channel for the strip's pins), ports
+# facing down to the cores and the matrix; the inverters XIS / XID east of the output strip; the matrix 26.6 um east
+# of bias_dist_pd (analog band S drops into that gap). Values (x, y[, orientation]), all on the 0.7 um grid
+PLACE_SM = {"XOA": (4.2, 168.0, "R270"), "XBG": (55.3, 175.0), "XCBR": (167.3, 172.2), "XCBM": (211.4, 172.2),
+            "XD": (140.0, 250.6), "XIS": (249.9, 39.9), "XID": (256.9, 39.9), "XSM": (372.4, 21.0)}
 CAP_CELL = {"XCBR": "bypass_cap_1296", "XCBM": "bypass_cap_576"}   # the sheet's bypass_cap area=1296 / 576
 HALO = 5.0      # routing room counted around every block for the free area
 # the input pad's core-edge pins (Metal2, 0.38 um, reaching the pad's core edge; l2-input-pad 09789c70), slot y =
