@@ -1,0 +1,24 @@
+gf180mcu_IOPadSingle2Diff, pad part with all six DDA units (owner, 13 Dec: "all six DDA units in the input pad's free
+left column"; full rebuild with the reworked l1 cells). Session l2-input-pad, 13 Dec.
+Builders: scripts/layout/build_pad75.py (pad, gate ties, rtie_pair, core-edge pins) + build_dda.py (block s2d_dda,
+routed with l2-slot's glue-mode router at eea9710f, Metal1 / Metal2). Pad outline unchanged, 75 x 350 um.
+
+Cells (read at pinned commits into scripts/layout/.cache/l1_rework, not merged):
+  pmos_dda_pairs6_narrow 37.00 x 27.68 at pad (2.5, 312.3)   l1-pmos-arrays 52fd4122
+  pmos_dda_tails6_narrow 36.72 x 45.08 at pad (2.5, 261.0)   l1-pmos-arrays 52fd4122
+  deg_r6_slim            36.00 x 43.65 at pad (2.5, 213.85), in ISOSUB (body on DVSS)   l1-passives b8244125
+  rtie_pair              5.20 x 8.73 at pad (59.5, 214.0)                                 l1-passives b8244125
+Units: u0 = A1, u1 = A2 (inner quad), u2 = M1, u3 = M2 (west quad), u4 = F1, u5 = F2 (east quad).
+Supplies: tails' bottom vdd bar -> 14 Via1/Via2 stacks onto the pad's DVDD rail (Metal3, y 262 .. 285); resistor body ->
+a tap pin on the DVSS rail (y 230 .. 245). ana: the pad's own Metal2 plate (x 39.33 .. 52, y 273.5 .. 304.4).
+Core-edge pins (Metal2 0.38 um to y 350): xc 10.0, yc 15.0, outn 20.0, outp 25.0, vref 30.0, vbp 35.0, vcm 39.8,
+x 45.0, y 50.0 (xc / yc new: the CMFB units' drains to s2d_slot).
+
+scripts/layout/run_checks.sh layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice verification/pad6
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 3 {'DCF.1a': 2, 'PL.8': 1}  (die coverage, as before)
+magic+netgen: MATCH (56 devices; magic_lvs/)
+negative test (A1 = u0 drains x / y swapped, negative/pad6_wrong_u0_xy.spice): MISMATCH
+check_pdk_cells.py: PDK CELLS: SAME (16 common cells)
+lu_check.py --per-well (scripts/l2_slot/lu_check.py 799ce305): 0 over the limit, LU.7 0 below 3 % (lu_check_per_well.md)
+Render: render/pad6_dda.png. Not run (no simulation this round).

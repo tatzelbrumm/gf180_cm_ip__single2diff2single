@@ -52,6 +52,14 @@ SRC = {
     "pmos_s2d_ip": f"{OWN}/pmos_s2d_ip.spice",
 }
 
+# 6-unit DDA in the pad part (owner, 13 Dec): cells read at pinned commits into .cache/l1_rework (build_dda.py)
+RW = os.path.join(M, "gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework")
+SRC6 = {"pmos_dda_pairs6_narrow": f"{RW}/pmos_dda_pairs6_narrow.spice",
+        "pmos_dda_tails6_narrow": f"{RW}/pmos_dda_tails6_narrow.spice",
+        "deg_r6_slim": f"{RW}/deg_r6_slim.spice", "rtie_pair": f"{RW}/rtie_pair.spice"}
+UNIT6 = {"u0": ("ana", "vref", "x", "y"), "u1": ("ana", "vref", "x", "y"),            # A1, A2
+         "u2": ("voutp", "vcm", "xc", "yc"), "u3": ("voutn", "vcm", "xc", "yc"),      # M1, M2
+         "u4": ("vcm", "voutp", "x", "y"), "u5": ("voutn", "vcm", "x", "y")}          # F1, F2
 UNIT4 = {"u0": ("ana", "vref", "x", "y"), "u1": ("ana", "vref", "x", "y"),
          "u2": ("voutn", "vcm", "x", "y"), "u3": ("vcm", "voutp", "x", "y")}
 UNIT2 = {"u0": ("voutp", "vcm", "xc", "yc"), "u1": ("voutn", "vcm", "xc", "yc")}
@@ -85,8 +93,8 @@ def inst(name, cell, conn, blocks):
     return f"X{name} " + " ".join(conn[q] for q in p) + f" {cell}"
 
 
-PAD_PART = ("gf180_cm_io__asig_in", "rtie_pair", "pmos_unit_array4_g53", "deg_r4_ab")
-PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"
+PAD_PART = ("gf180_cm_io__asig_in", "rtie_pair", "pmos_dda_pairs6_narrow", "pmos_dda_tails6_narrow", "deg_r6_slim")
+PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y xc yc"   # xc yc: the CMFB units, 13 Dec
 SLOT_PART_PORTS = "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref"  # vref: feed-through (task R strip)
 SINKS = ("nsink_s2d_el", "nsink_s2d_pad", "nsink_s2d_narrow")
 
@@ -105,12 +113,16 @@ def main():
     name = "s2d_slot" if slot_part else "gf180mcu_IOPadSingle2Diff" + ("_pad75" if pad_part else "")
     out = args[0] if args else os.path.join(M, f"gf180mcu_IOPadSingle2Diff/netlist/lvs/{name}_lvs.spice")
     keep = PAD_PART if pad_part else None
+    if pad_part:
+        SRC.update(SRC6)
     blocks = {k: subckt_text(v, k) for k, v in SRC.items()
               if (keep is None or k in keep) and (k not in SINKS or k == sink)
               and not (slot_part and k in ("gf180_cm_io__asig_in", "rtie_pair", "pmos_unit_array4_g53", "deg_r4_ab"))}
     L = []
     if slot_part:
         return slot(L, blocks, out, sink)
+    if pad_part:
+        return pad6(L, blocks, out)
     pad = {"PAD": "pad", "ana": "ana", "DVDD": "DVDD", "DVSS": "DVSS", "VDD": "VDD", "VSS": "VSS"}
     pad.update({f"ng{k}": "ng" for k in range(8)})
     pad.update({f"pg{k}": "pg" for k in range(8)})
@@ -134,6 +146,26 @@ def main():
         return finish(L, blocks, out, PAD_PART_PORTS, "pad part of the split (build_pad75.py)")
     amp_rest(L, blocks, sink)
     return finish(L, blocks, out, "DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b", None)
+
+
+def pad6(L, blocks, out):
+    """Pad part with the six DDA units (build_pad75.py + build_dda.py): pad, gate ties, input pairs, tails, resistors."""
+    pad = {"PAD": "pad", "ana": "ana", "DVDD": "DVDD", "DVSS": "DVSS", "VDD": "VDD", "VSS": "VSS"}
+    pad.update({f"ng{k}": "ng" for k in range(8)})
+    pad.update({f"pg{k}": "pg" for k in range(8)})
+    L.append(inst("pad", "gf180_cm_io__asig_in", pad, blocks))
+    L.append(inst("tie", "rtie_pair", dict(ng="ng", dvss="DVSS", pg="pg", dvdd="DVDD", vss="VSS"), blocks))
+    c = {}
+    for u, (gp, gn, xn, yn) in UNIT6.items():
+        c.update({f"{u}_gp": gp, f"{u}_gn": gn, f"{u}_x": xn, f"{u}_y": yn, f"{u}_sa": f"{u}_sa", f"{u}_sb": f"{u}_sb"})
+    L.append(inst("pairs", "pmos_dda_pairs6_narrow", c, blocks))
+    tc = {f"{u}_{s}": f"{u}_{s}" for u in UNIT6 for s in ("sa", "sb")}
+    tc.update(vbp="vbp", vdd="DVDD")
+    L.append(inst("tails", "pmos_dda_tails6_narrow", tc, blocks))
+    rc = {f"{a}{u[1]}": f"{u}_s{a}" for u in UNIT6 for a in ("a", "b")}
+    rc["vss"] = "DVSS"
+    L.append(inst("res", "deg_r6_slim", rc, blocks))
+    return finish(L, blocks, out, PAD_PART_PORTS, "pad part with the six DDA units (build_pad75.py, build_dda.py)")
 
 
 def slot(L, blocks, out, sink):

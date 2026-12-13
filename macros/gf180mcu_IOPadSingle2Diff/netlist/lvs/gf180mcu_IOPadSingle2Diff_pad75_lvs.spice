@@ -8,7 +8,7 @@
 * splits; KP as two series devices (nen_s2d_pad); the gate ties' resistor bodies on VSS; NMOS bulks on DVSS through
 * their own taps (ISOSUB regions); the unused port en_3v3_b.
 
-* this file: pad part of the split (build_pad75.py)
+* this file: pad part with the six DDA units (build_pad75.py, build_dda.py)
 
 * --- gf180_cm_io__asig_in: macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice
 .subckt gf180_cm_io__asig_in PAD ana ng0 ng1 ng2 ng3 ng4 ng5 ng6 ng7 pg0 pg1 pg2 pg3 pg4 pg5 pg6 pg7 DVDD DVSS VDD VSS
@@ -123,65 +123,78 @@ DN2 DVSS ana diode_nd2ps_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
 DP2 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
 .ends
 
-* --- rtie_pair: macros/passives/netlist/source/rtie_pair.spice
+* --- rtie_pair: macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework/rtie_pair.spice
 .subckt rtie_pair ng dvss pg dvdd vss
-XR0 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=5.000u
 XR1 ng dvss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=5.000u
 XR2 pg dvdd vss ppolyf_u_1k_6p0 r_width=1.000u r_length=5.000u
-XR3 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=5.000u
 .ends rtie_pair
 
-* --- pmos_unit_array4_g53: macros/l1_pmos_primitives/netlist/schematic/pmos_unit_array4_g53.spice
-.subckt pmos_unit_array4_g53 u2_gp u2_y u2_sa u2_gn u2_x u2_sb u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa u3_gn u3_x u3_sb u3_gp u3_y u3_sa vdd vbp
+* --- pmos_dda_pairs6_narrow: macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework/pmos_dda_pairs6_narrow.spice
+.subckt pmos_dda_pairs6_narrow u0_gp u0_gn u0_x u0_y u0_sa u0_sb u1_gp u1_gn u1_x u1_y u1_sa u1_sb u2_gp u2_gn u2_x u2_y u2_sa u2_sb u3_gp u3_gn u3_x u3_y u3_sa u3_sb u4_gp u4_gn u4_x u4_y u4_sa u4_sb u5_gp u5_gn u5_x u5_y u5_sa u5_sb
 XMa_u2 u2_y u2_gp u2_sa u2_sa pfet_06v0 W=20u L=1u nf=2
-XTa_u2 u2_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
-XMb_u2 u2_x u2_gn u2_sb u2_sb pfet_06v0 W=20u L=1u nf=2
-XTb_u2 u2_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
-XMa_u0 u0_y u0_gp u0_sa u0_sa pfet_06v0 W=20u L=1u nf=2
-XTa_u0 u0_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
-XMb_u0 u0_x u0_gn u0_sb u0_sb pfet_06v0 W=20u L=1u nf=2
-XTb_u0 u0_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
-XMb_u1 u1_x u1_gn u1_sb u1_sb pfet_06v0 W=20u L=1u nf=2
-XTb_u1 u1_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
-XMa_u1 u1_y u1_gp u1_sa u1_sa pfet_06v0 W=20u L=1u nf=2
-XTa_u1 u1_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
 XMb_u3 u3_x u3_gn u3_sb u3_sb pfet_06v0 W=20u L=1u nf=2
-XTb_u3 u3_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XMa_u0 u0_y u0_gp u0_sa u0_sa pfet_06v0 W=20u L=1u nf=2
+XMb_u1 u1_x u1_gn u1_sb u1_sb pfet_06v0 W=20u L=1u nf=2
+XMa_u4 u4_y u4_gp u4_sa u4_sa pfet_06v0 W=20u L=1u nf=2
+XMb_u5 u5_x u5_gn u5_sb u5_sb pfet_06v0 W=20u L=1u nf=2
 XMa_u3 u3_y u3_gp u3_sa u3_sa pfet_06v0 W=20u L=1u nf=2
-XTa_u3 u3_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
-XTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-XTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-XTD2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
-XTD3 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+XMb_u2 u2_x u2_gn u2_sb u2_sb pfet_06v0 W=20u L=1u nf=2
+XMa_u1 u1_y u1_gp u1_sa u1_sa pfet_06v0 W=20u L=1u nf=2
+XMb_u0 u0_x u0_gn u0_sb u0_sb pfet_06v0 W=20u L=1u nf=2
+XMa_u5 u5_y u5_gp u5_sa u5_sa pfet_06v0 W=20u L=1u nf=2
+XMb_u4 u4_x u4_gn u4_sb u4_sb pfet_06v0 W=20u L=1u nf=2
 .ends
 
-* --- deg_r4_ab: macros/passives/netlist/source/deg_r4_ab.spice
-.subckt deg_r4_ab a0 b0 a1 b1 a2 b2 a3 b3 vss
-XR0 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR1 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR2 u0_n1 a0 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR3 u0_n1 u0_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR4 u1_n1 a1 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR5 u1_n1 u1_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR6 u2_n1 a2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR7 u2_n1 u2_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR8 u3_n1 a3 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR9 u3_n1 u3_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR10 u3_n3 b3 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR11 u3_n3 u3_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR12 u2_n3 b2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR13 u2_n3 u2_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR14 u1_n3 b1 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR15 u1_n3 u1_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR16 u0_n3 b0 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR17 u0_n3 u0_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR18 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-XR19 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
-.ends deg_r4_ab
+* --- pmos_dda_tails6_narrow: macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework/pmos_dda_tails6_narrow.spice
+.subckt pmos_dda_tails6_narrow u0_sa u0_sb u1_sa u1_sb u2_sa u2_sb u3_sa u3_sb u4_sa u4_sb u5_sa u5_sb vbp vdd
+XTa_u2 u2_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTa_u3 u3_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTb_u3 u3_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTb_u2 u2_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTa_u0 u0_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTa_u1 u1_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTb_u1 u1_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTb_u0 u0_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTa_u4 u4_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTa_u5 u5_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTb_u5 u5_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTb_u4 u4_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+XTD0 vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=8
+XTD1 vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=8
+.ends
 
-.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
+* --- deg_r6_slim: macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework/deg_r6_slim.spice
+.subckt deg_r6_slim a0 b0 a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 vss
+XR1 u0_n1 a0 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR2 u0_n1 u0_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR3 u1_n1 a1 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR4 u1_n1 u1_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR5 u2_n1 a2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR6 u2_n1 u2_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR7 u3_n1 a3 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR8 u3_n1 u3_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR9 u4_n1 a4 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR10 u4_n1 u4_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR11 u5_n1 a5 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR12 u5_n1 u5_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR13 u5_n3 b5 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR14 u5_n3 u5_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR15 u4_n3 b4 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR16 u4_n3 u4_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR17 u3_n3 b3 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR18 u3_n3 u3_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR19 u2_n3 b2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR20 u2_n3 u2_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR21 u1_n3 b1 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR22 u1_n3 u1_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR23 u0_n3 b0 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+XR24 u0_n3 u0_n2 vss ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
+.ends deg_r6_slim
+
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y xc yc
 Xpad pad ana ng ng ng ng ng ng ng ng pg pg pg pg pg pg pg pg DVDD DVSS VDD VSS gf180_cm_io__asig_in
 Xtie ng DVSS pg DVDD VSS rtie_pair
-Xa4 outn y a4_u2_sa vcm x a4_u2_sb ana y a4_u0_sa vref x a4_u0_sb vref x a4_u1_sb ana y a4_u1_sa outp x a4_u3_sb vcm y a4_u3_sa DVDD vbp pmos_unit_array4_g53
-Xra4 a4_u0_sa a4_u0_sb a4_u1_sa a4_u1_sb a4_u2_sa a4_u2_sb a4_u3_sa a4_u3_sb DVSS deg_r4_ab
+Xpairs ana vref x y u0_sa u0_sb ana vref x y u1_sa u1_sb outp vcm xc yc u2_sa u2_sb outn vcm xc yc u3_sa u3_sb vcm outp x y u4_sa u4_sb outn vcm x y u5_sa u5_sb pmos_dda_pairs6_narrow
+Xtails u0_sa u0_sb u1_sa u1_sb u2_sa u2_sb u3_sa u3_sb u4_sa u4_sb u5_sa u5_sb vbp DVDD pmos_dda_tails6_narrow
+Xres u0_sa u0_sb u1_sa u1_sb u2_sa u2_sb u3_sa u3_sb u4_sa u4_sb u5_sa u5_sb DVSS deg_r6_slim
 .ends gf180mcu_IOPadSingle2Diff

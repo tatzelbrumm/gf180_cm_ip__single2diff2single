@@ -24,6 +24,7 @@ Nothing on Metal3 and above except the Via2 taps under the existing rails.
 usage: build_pad_in.py [out.gds] [defect]   (default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_pad_in.gds.gz;
        defect open_pg | short: deliberately wrong layouts for the negative LVS test)
 """
+import json
 import os
 import sys
 
@@ -40,7 +41,8 @@ STUB_LABELS = {f"ng{i}" for i in range(8)} | {f"pg{i}" for i in range(8)}
 RTIE_AT = (11.0, 214.0)
 
 
-def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_riser=True, drop=(), rtie_at=RTIE_AT):
+def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_riser=True, drop=(), rtie_at=RTIE_AT,
+          rtie_gds=RTIE_GDS):
     """Draw s2d_pad_in into Builder b (its cell is the top). Returns a dict of key coordinates.
     pad_gds / pad_cell: the gutted pad (also the wide pad `..._w4_4`, whose 75 um part has the same coordinates);
     ana_riser: the Metal2 riser of `ana` to the core edge (only for the stand-alone s2d_pad_in); drop: further
@@ -60,7 +62,9 @@ def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_
                 b.cell.shapes(li).insert(s.text)
             sh.erase(s)
     L.place(b, pad, 0.0, 0.0)
-    rt = L.load_cell(b, RTIE_GDS, "rtie_pair")
+    rt = L.load_cell(b, rtie_gds, "rtie_pair")
+    rj = json.load(open(os.path.splitext(rtie_gds)[0] + ".json"))      # pin table next to the GDS
+    rp, rh = rj["pins"], rj["size_um"][1]
     ox, oy = rtie_at
     L.place(b, rt, ox, oy)
 
@@ -73,13 +77,14 @@ def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_
 
     # --- pg: one Metal1 bar over the tops of the PMOS stub straps (Metal1 to y 209.405)
     pg_bar_y = (209.2, 210.6)
-    L.m_box(b, "m1", min(11.54, ox + 5.6 - 0.19), pg_bar_y[0], max(63.485, ox + 5.6 + 0.19), pg_bar_y[1])
+    L.m_box(b, "m1", min(11.54, ox + rp["pg"][1] - 0.19), pg_bar_y[0], max(63.485, ox + rp["pg"][1] + 0.19),
+            pg_bar_y[1])
 
     # --- rtie_pair pins (cell coordinates from macros/passives/layout/gds/rtie_pair.json), Metal2 0.38 wide
     hw = 0.19
-    ng_x, pg_x = ox + 4.2, ox + 5.6
-    dvss_x, dvdd_x = ox + 4.2, ox + 5.6
-    top = oy + 10.4
+    ng_x, pg_x = ox + rp["ng"][1], ox + rp["pg"][1]
+    dvss_x, dvdd_x = ox + rp["dvss"][1], ox + rp["dvdd"][1]
+    top = oy + rh
     # ng: down to the ng Metal1 bar
     L.m_box(b, "m2", ng_x - hw, ng_bar_y[0], ng_x + hw, oy + 0.2)
     L.via(b, Box(ng_x - hw, ng_bar_y[0], ng_x + hw, ng_bar_y[1]), "m1", "m2")

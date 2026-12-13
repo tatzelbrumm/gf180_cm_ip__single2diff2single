@@ -41,6 +41,7 @@ import l2lib as L  # noqa: E402
 import build_pad_in  # noqa: E402
 import build_pad_wide  # noqa: E402
 from l2route import Inst, Router, PITCH, HW  # noqa: E402
+import build_dda  # noqa: E402
 
 ROOT = L.ROOT
 PS = os.path.join(ROOT, "macros/passives/layout/gds")
@@ -83,9 +84,11 @@ class Pad75:
         self.i = {}
 
     def build(self):
-        b, r = self.b, self.r
+        """Pad + gate ties + rtie_pair (l1-passives b8244125) + the routed six-unit DDA block s2d_dda (build_dda.py)
+        at pad (OX, OY); its top pins run on to the core edge (y 350) over the tap ring."""
+        b = self.b
         build_pad_in.build(b, pad_gds=PAD, pad_cell=PAD_CELL, ana_riser=False, drop=("ana", "IP_IN"),
-                           rtie_at=RTIE_AT)
+                           rtie_at=RTIE_AT, rtie_gds=os.path.join(build_dda.RW, "rtie_pair.gds"))
         for li in b.layout.layer_indexes():
             sh = b.cell.shapes(li)
             for s in list(sh.each(kdb.Shapes.STexts)):
@@ -93,87 +96,20 @@ class Pad75:
                     t = s.text
                     t.string = "pad"
                     sh.replace(s, t)
-        self.i["arr4"] = arr4 = Inst(b, "arr4", ARR4 + ".gds", X0, Y0)
-        a4 = json.load(open(ARR4 + ".json"))
-        ch = a4["channel"]
-        rj4 = json.load(open(os.path.join(PS, "deg_r4_ab.json")))
-        rw, rh = rj4["size_um"]
-        self.i["res4"] = res4 = Inst(b, "res4", os.path.join(PS, "deg_r4_ab.gds"),
-                                     arr4.x + ch[0] + (ch[2] - ch[0] - rw) / 2,
-                                     arr4.y + ch[1] + (ch[3] - ch[1] - rh) / 2, isosub=True)
-        build_pad_wide.Wide.jogs(self, arr4, a4, res4, rj4, list(UNIT4))
-        self.route(arr4, a4)
-        self.supplies(arr4, a4, res4, rj4)
-        self.flatten_primitives()
-
-    def route(self, arr4, a4):
-        r, b = self.r, self.b
-        pins = {}
-        for u, nets in UNIT4.items():
-            for edge in ("N", "S"):
-                for pn, net in zip(("gp", "gn", "x", "y"), nets):
-                    net = NAME.get(net, net)
-                    try:
-                        xy = arr4.pin(f"{u}_{pn}", edge)
-                    except KeyError:
-                        continue
-                    yt = TN[NORTH[net]] if edge == "N" else TS[SOUTH[net][0]]
-                    for px, py in xy:
-                        top = arr4.y1 - 0.14 if edge == "N" else arr4.y + 0.14
-                        r.wire("m2", net, px, min(py, top) if edge == "N" else max(py, top), px, yt)
-                        r.via(net, px, yt, "m1", "m2")
-                        pins.setdefault((edge, net), []).append(px)
-        # south channel: each track from its pins to its lane (ana: to its riser)
-        for net, (k, xl) in SOUTH.items():
-            xs = pins[("S", net)]
-            xe = X_ANA_S if net == "ana" else xl
-            r.wire("m1", net, min(xs + [xe]), TS[k], max(xs + [xe]), TS[k])
-            if net == "ana":
-                r.via(net, X_ANA_S, TS[k], "m1", "m2")
-                r.wire("m2", net, X_ANA_S, TS[k], X_ANA_S, ANA_STUB_S)
-                continue
-            if xl == X_LANE_W:                                         # west lane: Metal1 up to its north track
-                r.wire("m1", net, xl, TS[k], xl, TN[NORTH[net]])
-                pins[("N", net)].append(xl)
-                continue
-            r.wire("m1", net, xl, TS[k], xl, Y_SW)                   # lane, Metal1
-            r.via(net, xl, Y_SW, "m1", "m2")
-            if net == "vcm":
-                r.wire("m2", net, xl, Y_SW, xl, 350.0 - HW)           # straight to its core-edge pin
-            else:
-                r.wire("m2", net, xl, Y_SW, xl, TN[NORTH[net]])
-                r.via(net, xl, TN[NORTH[net]], "m1", "m2")
-                pins[("N", net)].append(xl)
-        # north channel: each track over its pins, lane and core-edge riser
-        for net, k in NORTH.items():
-            xs = list(pins[("N", net)])
-            if net == "ana":
-                xs.append(X_ANA_N)
-                r.via(net, X_ANA_N, TN[k], "m1", "m2")
-                r.wire("m2", net, X_ANA_N, TN[k], X_ANA_N, ANA_STUB_N)
-            else:
-                xc = CORE[net]
-                xs.append(xc)
-                r.via(net, xc, TN[k], "m1", "m2")
-                r.wire("m2", net, xc, TN[k], xc, 350.0 - HW)
-            r.wire("m1", net, min(xs), TN[k], max(xs), TN[k])
-        # vbp: the array's east vbp line (Metal2, ends 15.1 um below the array top) straight up to the core edge
-        xvbp = arr4.x + [p["x"] for p in a4["pins"] if p["name"] == "vbp" and p["x"] > 10][0]
-        CORE["vbp"] = round(xvbp, 3)
-        r.wire("m2", "vbp", xvbp, arr4.y + 108.4, xvbp, 350.0 - HW)
-        for net, xc in CORE.items():
+        dda_gds = os.path.join(build_dda.S.CACHE, "s2d_dda.gds")
+        assert build_dda.build(dda_gds) == 0, "s2d_dda not fully routed"
+        dda = L.load_cell(b, dda_gds, "s2d_dda")
+        for li in b.layout.layer_indexes():                 # the pad's labels name the nets (vss tap = DVSS)
+            sh = dda.shapes(li)
+            for s in list(sh.each(kdb.Shapes.STexts)):
+                sh.erase(s)
+        dda.shapes(b.layout.layer(0, 0)).clear()
+        L.place(b, dda, build_dda.OX, build_dda.OY)
+        ytop = build_dda.OY + build_dda.BOX[1]
+        for net, xc in build_dda.CORE.items():
+            L.m_box(b, "m2", xc - HW, ytop - 0.4, xc + HW, 350.0)
             L.label(b, "m2", xc, 349.75, net)
-        self.core = dict(CORE)
-
-    def supplies(self, arr4, a4, res4, rj4):
-        for p in a4["pins"]:
-            if p["name"] == "vdd":
-                for y in DVDD_TAPS:
-                    self.r.via("DVDD", arr4.x + p["x"], y, "m2", "m3")
-        vx = rj4["pins"]["vss"][1]
-        yb = build_pad_wide.band_y("DVSS", res4.y + 2, res4.y1 - 2)
-        assert yb is not None, (res4.y, res4.y1)
-        self.r.via("DVSS", res4.x + vx, yb, "m1", "m3")
+        self.core = dict(build_dda.CORE)
 
     def flatten_primitives(self):
         """Flatten every primitive into the top cell (the pad stays a subcell): Magic reads Dualgate per cell
