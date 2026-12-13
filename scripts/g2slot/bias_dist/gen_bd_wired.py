@@ -34,13 +34,17 @@ YR, YVPG, YPM, YPC, YGRP = -70, -50, 0, 80, 130
 YBUS = {'irb':180,'ivcm':200,'s2d_iref':220,'d2s_iref':240,'iref':260}
 YT, YTV, YVPC, YTSS = 480, 320, 540, 580      # triples, their vdd line, vpc line, vss line
 YDUM, YVDUM = 700, 760                         # dummy row (DCW) and its vdd line
+YSEL = {n: 880 + 20*i for i, n in enumerate(['en_rb_b','bch_s2d_b','bch_d2s_b'] + SELS)}   # select bundle rows
 dum_x = []
 OUTS = [o[0] for o in OUT]
 # ---------------- receivers (left), one above the other
-RXO = {'h0':(300,-2000),'h1':(300,-1450),'e':(300,-900)}
-RXLANE = {('h0','vpg'):1200,('h0','vpc'):1240,('h1','vpg'):1280,('h1','vpc'):1320,('e','vpg'):1360,('e','vpc'):1400}
-FEEDY = {('oa','vpg'):-240,('oa','vpc'):-260,('bg','vpg'):-280,('bg','vpc'):-300,('h1','vpg'):-320,('h1','vpc'):-340,
-         ('h0','vpg'):-360,('h0','vpc'):-380,('e','vpg'):-400,('e','vpc'):-420}
+# receivers sit above the legs they feed (H1 / H0 over the harness block, E over the external block): rows y -700 .. -300
+RXOY = -500
+RXO, RXLANE = {}, {}
+FEEDY = {('oa','vpg'):-100,('oa','vpc'):-120,('bg','vpg'):-140,('bg','vpc'):-160,('h1','vpg'):-180,('h1','vpc'):-200,
+         ('h0','vpg'):-220,('h0','vpc'):-240,('e','vpg'):-260,('e','vpc'):-280}
+PORTROW = {'h1':(-720,-740),'h0':(-760,-780),'e':(-800,-820)}   # (en, iin): farther receivers on higher rows
+SELROW = {}   # select / switch line -> its bundle row (below the select cells), wired from the left port column
 def receiver(r, ox, oy):
     L=lambda x,y:(ox+x-60, oy+y)   # local x = 60 is the old port column
     def lw(x1,y1,x2,y2,net):
@@ -70,21 +74,26 @@ def receiver(r, ox, oy):
     for nm,(x,y),fl in ((f'MN1_{r}',(300,140),1),(f'MN2_{r}',(440,140),0),(f'MSN_{r}',(440,60),0),
                         (f'MPR_{r}',(480,-140),1),(f'MPRC_{r}',(480,-40),1),(f'MSP_{r}',(300,-140),0)):
         mos(nm,*L(x,y),0,fl)
-    # ports iin / en on the sheet's port column, wired straight in
-    port('iopin',60,oy+80,iin,1); w(60,oy+80,L(60,80)[0],oy+80,iin)
-    port('ipin',60,oy+60,en); w(60,oy+60,L(60,60)[0],oy+60,en)
+    # ports iin / en on the sheet's port column: along their row above the receivers, down beside the receiver, in
+    yen, yin = PORTROW[r]; gx = L(60,0)[0]
+    port('ipin',60,yen,en); w(60,yen,gx-20,yen,en); w(gx-20,yen,gx-20,oy+60,en); w(gx-20,oy+60,gx,oy+60,en)
+    port('iopin',60,yin,iin,1); w(60,yin,gx-40,yin,iin); w(gx-40,yin,gx-40,oy+80,iin); w(gx-40,oy+80,gx,oy+80,iin)
     # gate lines out: right, down their lane to the feed row
     for net,ly in ((vpg,-90),(vpc,0)):
         x0,y0=L(540,ly); lane=RXLANE[(r,net[:3])]; fy=FEEDY[(r,net[:3])]
         w(x0,y0,lane,y0,net); w(lane,y0,lane,fy,net)
-    text(L(60,0)[0], oy-330, f'receiver {r.upper()}: iin_{r} -> NMOS diode MN1, mirror MN2, switch MSN (en_{r}),\nstacked PMOS diodes MPR / MPRC -> gate lines vpg_{r} / vpc_{r}; en_{r} low: MSP pulls vpg_{r} to vdd', 0.3)
-for r,(ox,oy) in RXO.items(): receiver(r,ox,oy)
+    text(L(60,0)[0]+60, oy-360, f'receiver {r.upper()}: iin_{r} -> NMOS diode MN1, mirror MN2, switch MSN (en_{r}),\nstacked PMOS diodes MPR / MPRC -> gate lines vpg_{r} / vpc_{r}; en_{r} low: MSP pulls vpg_{r} to vdd', 0.3)
 # ---------------- source blocks
-blocks=[]; xb=1600
+blocks=[]; xb=600
 for s in ('oa','bg','hb','ext'):
     outs=[o for o in OUTS if s in dict((o[0],o[4]) for o in OUT)[o]]
     X0=xb+300; Xs={o:X0+320*i for i,o in enumerate(outs)}
     blocks.append((s,outs,Xs)); xb=X0+320*len(outs)+160
+    rx = {'hb':['h1','h0'],'ext':['e']}.get(s,[])
+    for i,r in enumerate(rx):                 # receiver r above this block: gx = its left edge
+        gx = X0-260+880*i; RXO[r]=(gx,RXOY); RXLANE[(r,'vpg')]=gx+780; RXLANE[(r,'vpc')]=gx+820
+        xb = max(xb, gx+960)
+for r,(ox,oy) in RXO.items(): receiver(r,ox,oy)
 XEND=xb
 GRP={o[0]:o[1] for o in OUT}; HB={o[0]:o[2] for o in OUT}
 def src_net(s,o,kind):          # gate line of source s for output o
@@ -128,9 +137,10 @@ for s,outs,Xs in blocks:
         w(xt+200,YT,xt+240,YT,'vdd'); w(xt+240,YT,xt+240,YTV,'vdd')
         w(xt+100,YT-80,xt+100,YT-30,vpcl); w(xt+100,YT-140,xt+100,YTV,'vdd')
         w(xt+100,YT-110,xt+140,YT-110,'vdd'); w(xt+140,YT-110,xt+140,YTV,'vdd')
-        w(xt-20,YT,xt-40,YT,sel); lab(xt-40,YT,sel)
-        w(xt+160,YT,xt+130,YT,selb); lab(xt+130,YT,selb)
-        w(xt+60,YT-110,xt+40,YT-110,sel); lab(xt+40,YT-110,sel)
+        # select lines from the bundle below: sel up to TN's gate and on to PU's gate, sel_b up to TP's gate
+        SELROW.setdefault(sel,[]).append(xt-40); SELROW.setdefault(selb,[]).append(xt+140)
+        w(xt-40,YSEL[sel],xt-40,YT-110,sel); w(xt-40,YT,xt-20,YT,sel); w(xt-40,YT-110,xt+60,YT-110,sel)
+        w(xt+140,YSEL[selb],xt+140,YT,selb); w(xt+140,YT,xt+160,YT,selb)
         # riser to the cascode gates of the group's legs
         w(Xg-40,YT-30,Xg-40,YPC,vpcl)
         if len(go)>1:
@@ -155,7 +165,7 @@ for (net,kind),(xd,yd) in feeds.items():
     if src in ('oa','bg'): port('ipin',60,fy,net)
     w(x0,fy,xd,fy,net); w(xd,fy,xd,yd,net)
 # rails
-YTOP=RXO['h0'][1]-200; YVSS0=RXO['h0'][1]+200
+YTOP=RXOY-200; YVSS0=RXOY+200
 w(XV,YTOP,XV,YVDUM,'vdd'); w(XS,YVSS0,XS,YTSS,'vss')
 port('iopin',60,YTOP,'vdd',1); w(60,YTOP,XV,YTOP,'vdd')
 port('iopin',60,YTSS,'vss',1); w(60,YTSS,XS,YTSS,'vss')
@@ -170,13 +180,13 @@ for o in OUTS:
         w(x_first[o],YBUS[o],x+20,YBUS[o],dn); w(x+20,YBUS[o],x+20,y-30,dn)
         w(x+20,y+30,x+20,y+60,o); w(x+20,y+60,XOUT,y+60,o); port('opin',XOUT,y+60,o)
         w(x+20,y,x+60,y,'vdd'); w(x+60,y,x+60,YR,'vdd')
-        w(x-20,y,x-40,y,D[ps][3]); lab(x-40,y,D[ps][3])
+        sw=D[ps][3]; SELROW.setdefault(sw,[]).append(x-40)
+        w(x-40,YSEL[sw],x-40,y,sw); w(x-40,y,x-20,y,sw)
     else:
         w(x_first[o],YBUS[o],XOUT,YBUS[o],o); port('opin',XOUT,YBUS[o],o)
-# select / switch ports: cross-sheet lines, labelled at their gates
-y=900
-for p in ['en_rb_b','bch_s2d_b','bch_d2s_b']+SELS:
-    port('ipin',60,y,p); y+=30
-text(60,-2700,'bias_dist_pd (gf180mcuD, 13 Dec): per-channel bias legs, one per source, selected by cascode gate; with the three bias current receivers',0.6)
-text(60,-2620,'Receivers (left) set the gate lines vpg / vpc of their legs. Each source block: PMOS legs PM (mirror) / PC (cascode) into the output buses;\nselect cells TN / TP pass the source\'s vpc to the cascode gates (vpcl), PU pulls them to vdd when deselected. Output switches PS on the right.\nSelect lines (irb_*, s2d_*, d2s_*, iref_* with complements) come from the decoder: labelled at their gates. Netlist: netlist/source/bias_dist_pd.spice.',0.35)
+# select / switch lines: one bundle row each, from its port at the left to its last tap
+for p,yy in YSEL.items():
+    port('ipin',60,yy,p); w(60,yy,max(SELROW[p]),yy,p)
+text(60,-1060,'bias_dist_pd (gf180mcuD, 13 Dec): per-channel bias legs, one per source, selected by cascode gate; with the three bias current receivers',0.6)
+text(60,-990,'Receivers (above their legs) set the gate lines vpg / vpc. Each source block: PMOS legs PM (mirror) / PC (cascode) into the output buses;\nselect cells TN / TP pass the source\'s vpc to the cascode gates (vpcl), PU pulls them to vdd when deselected. Output switches PS on the right.\nSelect lines (irb_*, s2d_*, d2s_*, iref_* with complements) and the switch enables come from the decoder: a wired bundle along the bottom. Netlist: netlist/source/bias_dist_pd.spice.',0.35)
 open(sys.argv[1],'w').write('\n'.join(E)+'\n')
