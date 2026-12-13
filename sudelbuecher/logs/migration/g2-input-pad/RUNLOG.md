@@ -157,3 +157,27 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   -0.48..+0.56. Cause: ceiling (outputs = gates of PMOS F units) about 0.25 V lower, 6 V PMOS |Vgs| 0.99 (tt) .. 1.20 V
   (ss -40) at 5 uA; floor 0.05..0.1 V higher (CX W/L 5 vs 10). DIFF_RANGE_ANALYSIS.md, commit 50ab1c75.
 - 12 Dec, owner: stab at NMOS-input feedback units. diff_range/nmos_unit_headroom.py: an NMOS input (W20 L1 nf2, bulk vss, source 0.35 V) needs Vg 1.01 .. 1.44 V at 5 uA (ss -40 C worst), above vcm 1.12 V: incompatible with the fixed vcm and with the output pad's input-CM window; only the floor lever helps at fixed vcm. Estimate sent.
+- 12 Dec ~22:00 UTC, owner: "Lower the floor. I need a finished design in 12h." Floor redesign at vcm 1.12 V (floor/).
+  Variant harness floor/floor_sweep.py (regex subs on a copy of netlist/source; window 2 mV, 15 corners, vref 0.65):
+  sweep1..3.txt. Doubling sinks without BN broke the currents (gain 0.36..2.08) -> sinks and BN scaled together.
+  Chosen c30_n2_b6: CX/CY/CXC/CYC 30u/3u nf2, sinks + BN x2 in W, BNC L 15 -> 6. v6 battery started, then:
+  accept 3.0 V CM error +27.3 mV (sf res_ss -40, limit 30). cm_sweep1.txt (variants on the pre-resize worktree):
+  BNC alone +39 mV at every corner (sinks at lower Vds than BN). Fix: BN cascoded by BNK (gate vbnc);
+  lvc_test.txt: BNK 6u/3u -52 mV, 12u -17, 20u -10, 30u (= one CX) -7.3 mV typ, spread -14.2..-0.6; BNC L5 on top
+  +0.02 V window but gain 1.9914 (rejected). v6 battery stopped; v7 = c30_n2_b6 + BNK 30u/3u nf2 (run_v7.sh, v7/).
+  Pushed af16c5f7 (netlists, sheets, lincap, models -> unsplit include, make_lincap pex guard), then SUMMARY sec. 9.
+  v7: window 3.0 -0.43..+0.46, 3.3 -0.63..+0.65, 5.0 -0.63..+0.65, 5.5 -0.63..+0.64 (0 fails); accept all four
+  supplies pass (gain >= 1.993, CM -16.6..+6.1 mV, BW >= 1.34 MHz, ten <= 1.67 us, INL05 <= 0.52 mV at >= 3.3 V,
+  4.83 mV at 3.0 V); loop PM dm >= 86.2, cm >= 58.8 deg, DC >= 55.8 dB; MC200 offset sigma 6.8, -19.8..+14.4 mV
+  (all inside +-20); stress <= 5.50 V; vref lower end at 125 C 0.14 V (was 0.35). checks 10/10, 1/1, split 90 dev 0 mism.
+  Sheet picture floor/bias_diodes_bnk.png. Full deck on lincap: floor/v7/deck_lincap.log.
+- v7 full deck (lincap, all 19 groups, models fixed to the unsplit amplifier): 90 pass, 2 fail: INL +-0.35 V at 3.0 V
+  ss -40 (dc_3v3 at default v_ref 1.2 V, above the INL band 1.14 V; same in v5) and Vcm_dev 56.1 mV (3.0 V, no load,
+  vcm = vref = 1.2 V; measured against vcm, includes the static CM error, v7 -24 mV there). tranop_cases.yaml: 47.6 mV
+  at vcm 1.12 / vref 0.65. trim_test.txt: CM about 8 mV per 1 % sink current; BN 12.6u +42 mV; BN 12.15u centres it
+  (-3.5..+10.7 mV at 1.12; -11 mV at 1.2/3.0 ss). Applied (v8, BN fingers 6.075u). Trim commit pushed before the v8 run.
+- v8 battery (run_v8.sh, v8/, incl. deck): window 3.0 -0.42..+0.45, 3.3 -0.65..+0.67, 5.0/5.5 -0.65..+0.66; accept
+  gain >= 1.992, CM -4.0..+19.6 mV, BW >= 1.34 MHz, ten <= 1.67 us; PM dm 86.0 cm 58.2; DC 56.6 dB; MC offset
+  sigma 6.8 (-19.7..+14.3), CM mean +0.7 (-37.7..+41.2); stress 5.50 V; vref band low end 125 C 0.14 V.
+  Deck lincap: 91 pass, 1 fail (the v_ref 1.2 INL row). tranop: Vcm_dev <= 38.0 (op) / <= 46.4 mV (1.2/1.2).
+  Pushed 3510adf9 (SUMMARY sec. 9, DEVICES v6, deck results).

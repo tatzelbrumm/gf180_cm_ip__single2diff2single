@@ -722,3 +722,27 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Owner confirmed directly: input pad differential-range analysis (items 1-3) sent to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg); analysis only, no new runs; answer to docs/migration/g2-input-pad/DIFF_RANGE_ANALYSIS.md on claude/g2-input-pad.
 - Owner: human-readable schematic of the switch matrix, by l1-logic-macros (session_01XU3KH6qFhyAEUE5BXxRsEe), wires between instances where possible; sheet macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch on claude/l1-logic-macros; task sent.
 - g2-input-pad filed DIFF_RANGE_ANALYSIS.md (claude/g2-input-pad 50ab1c75): ceiling = PMOS feedback-unit |Vgs| (~4/5 of the loss vs IHP), floor = fold node + NMOS cascode; ESD load irrelevant; levers listed, none run. Passed to the owner.
+- l1-logic-macros: switch-matrix sheet f6a040a8 (claude/l1-logic-macros, macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch + 2 placeholder symbols, generator, check). Coordinator check: regenerated identical; check_s16_switch_matrix.py 44/44 instances, 0 pin mismatches, 0 missing, no net<N>; lint no short. PDF sent to the owner.
+- l2-slot bg_core_pd stretto 560aa272: 106.60 x 41.87 um (-19.2 % vs 112.20 x 49.23), rings 8 -> 2, Metal3 7.2 um2.
+  Coordinator rerun in a clean worktree: all checks pass, XOR 0. (First attempt: the worktree add failed on a stale
+  registration and the build ran in the migration checkout; only bg_core_pd build outputs changed, restored with
+  git checkout, nothing committed; worktree pruned and the rerun repeated.) Render sent. Slot needs later: XBG MX -> R0
+  (ports moved to the top edge); sheet dummies XDR2 / XDR3 listed for removal.
+- Owner: merge oa_core_pd and bg_core_pd into migration first. Taken by path from claude/l2-slot 560aa272 as migration fa89fda1 (blocks, scripts/l2_slot, notes); clean rerun on migration: both blocks all checks pass, XOR 0; check_sheets 0. ACCEPTANCE recorded. Owner: no need to mention the e-mail address.
+- l1-logic-macros (owner's direct request): sheet explanation docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md and macros/s16_ctrl/schematic/xschem/README.md on claude/l1-logic-macros 29ee47de. Raised: pull-downs when the word is not valid (vcm_off = VCM=11 OR NOT valid?), and renaming XRB_* replica switches (clash with bus resistors XRB0..3). Passed to the owner.
+- g2-input-pad (owner directly: "Lower the floor. I need a finished design in 12h."): schematic floor redesign claude/g2-input-pad 3510adf9; window 3.3-5.5 V about +-0.65 V (was +-0.44), 3.0 V unchanged; accept.py pass, MC200 inside +-20 mV; deck 91/92 (INL 3.0 V ss -40 C at deck v_ref 1.2 V). Follow-ups named: l2-slot re-layout of s2d_slot parts, replica pad_ref_rb / s16_core copies (CX, BNC), g1-test-decks v_ref. Not rerun yet; passed to the owner.
+- l2-slot pad_ref_rb stretto (owner's direct go) 8c9205cc: 86.70 x 61.58 um (-54.9 % vs 126.06 x 93.98), one flat block. Coordinator rerun in a clean worktree: all checks pass, LU ok, XOR 0. Render sent. Caveat to the owner: built on the pre-floor-redesign replica sizes (CX 10u/2u, BNC L 15); g2-input-pad 3510adf9 changes them.
+
+## 13 Dec, coordinator
+
+- Owner: input pad floor redesign approved (claude/g2-input-pad 3510adf9). Coordinator acceptance rerun started in a
+  clean worktree (check_xschem, check_split, accept.py at 3.0 / 3.3 / 5.0 / 5.5 V, window check; background task).
+- Owner: update the replica; split the bypass capacitors off pad_ref_rb as separate macros (slot router places them,
+  free aspect ratio). Sent to g2-slot (session_01XU3KH6pTLucUWETDmtd5F9): merge migration, re-sync pad_ref_rb to
+  DEVICES v6, bypass-cap macro at slot level in slot_16.sch, replica verification runs approved.
+- Owner: re-lay s2d_slot and pad_ref_rb (with separate bypass caps) together. Sent to l2-slot: s2d_slot from 3510adf9,
+  cap-macro generator with aspect ratio, pad_ref_rb after g2-slot's device list; slot pass not started.
+- Input pad redesign 3510adf9 accepted by rerun (check_xschem 10/10 + unsplit, check_split 0, accept.py 4 supplies, window identical to v8) and merged into migration 54a0d32e (ACCEPTANCE 2b0652ff). g2-slot and l2-slot told to merge migration.
+- g2-slot device list fixed (claude/g2-slot 88f27345): XF 120u/3u nf 8, XBNC 1u/6u, bypass_rb removed, CB stays, new macros/bypass_cap (c, vss, area), XCBM 576 / XCBR 1296 um2 in slot_16. Forwarded to l2-slot; verification runs pending at g2-slot.
+- Owner: g1-test-decks moves the input pad deck defaults (v_ref / v_cm 1.2 V) to the slot's operating point once the input pad and the reference generators are revised. Queued in TODO.md; sent when the trigger is met.
+- l2-slot bypass-cap generator (claude/l2-slot 7da09ed6, scripts/l2_slot/bypass_cap.py, docs/migration/l2-slot/BYPASS_CAPS.md): cap_nmos_06v0_b units in one n-well; bypass_vref 2 x 36 x 18 um = 39.76 x 39.06 um, bypass_vcm 2 x 24 x 12 um = 27.76 x 27.06 um; DRC/LVS/negative/Magic/netgen pass (reported, not yet rerun by the coordinator). Four s2d_slot questions (strip shape, 4 + 2 partition, s16_core_ref.py copies, pad75 LVS netlist owner) passed to the owner; l2-slot meanwhile generates the resized NMOS cells.

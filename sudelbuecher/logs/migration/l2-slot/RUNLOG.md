@@ -476,3 +476,48 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   pad about +-1.4 V (3.0 V) / +-2 V (3.3 / 5 V); cause: input pad output floor 0.75 V / ceiling vdd - 1.55 V around
   vcm 1.12 V. Owner asked which agent can give the pad data sheet: d-docs (documentation), g2-input-pad /
   g2-output-pad (circuits and simulations), g1-test-decks (decks).
+
+## 2026-12-12 late night (Europe/Berlin) bg_core_pd stretto
+
+- Coordinator relayed the owner's "Go with bg_core_pd": redesign as a stretto in the oa_core_pd style (ringless small
+  transistors, one ring per well type, shared sides / wells / taps, no free columns), revised l1 cells, Metal1 /
+  Metal2, back-annotate, keep the slot's joints, report, then wait (no pad_ref_rb, no slot work).
+- 560aa272 (scripts/l2_slot/stretto_bg.py, docs/migration/l2-slot/STRETTO_BG.md, BACKANNOTATION.md section 7):
+  bg_res (ecd95c71) across the bottom; pnp8 outside Dualgate (its nine bases and collector rings kept apart from the
+  join step: the first placement had 340 DRC markers from merged bases, then ~370 MV markers from Dualgate over it);
+  the NA / NB pair with its closed ring, 0.20 um from pnp8 (PP.2); MS2 / MS3 / SKS as three ringless gate lines (their
+  implant seam closed: MS3 and SKS islands 0.22 apart, NP.2); mirror | cascodes | SPG in one n-well with joined
+  rings, the start-up row on the pair's north side bridged to the mirror. Ports on the top edge (Metal2), so the slot
+  places the block R0 instead of MX later.
+- 106.60 x 41.87 um = 4463.3 um2 (phase 3 112.20 x 49.23 = 5523.6, -19.2 %); gate area 11.3 % (was 9.1 %); KLayout
+  DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.4 9.59 um / 7.0 %, LU.3 11.56 um / 20.1 %, XOR 0, also
+  from a clean worktree of 560aa272; oa_core_pd rebuilt with XOR 0 after the shared join() change. Metal3 7.2 um2 in
+  10 pieces (was 47.7 in 59). The mirror turned by 180 degrees (as in bias_dist_pd) needed more Metal3 (7.8 / 11):
+  not kept. The outline is bound: width = bg_res, height = bg_res + pnp8; bg_res's Metal2 bus leaves Metal2 crossings
+  only at its two ends, so the 8.3 um east column is the crossing. XDR2 / XDR3 (sheet dummies bg_res does not draw)
+  left out of the references (new p3block drop list).
+- Chat log: the redaction now also replaces address pieces that appear in pattern form (a line of the earlier export
+  showed the redaction regex itself; the pushed commit 34704696 still has it in history).
+
+## 2026-12-12/13 night (Europe/Berlin) pad_ref_rb stretto
+
+- Owner, directly: "start pad_ref_rb" (and: no need to rewrite history over the address in the chat log; the
+  pattern-form redaction pass is dropped again). Owner asked what slot-level work means: re-placing the new oa / bg /
+  pad_ref_rb outlines in slot_16 (bg R0, P1 offset), re-routing, slot DRC / LVS / LU / PEX, the handoff GDS.
+- 8c9205cc (scripts/l2_slot/stretto_rb.py, docs/migration/l2-slot/STRETTO_RB.md, BACKANNOTATION.md section 8):
+  pad_ref_rb as ONE flat block (the four sub-sheets as groups; the LVS reference keeps them, KLayout align and netgen
+  flatten). Bottom row: tree mirror | tail (P2 joint inside the block) | tubs (own n-well on bt; TGP ringless above,
+  merged into the tail's well) | l2s_rvcm with nfold above. Top row: capb_vref | SF + BD under capb_vcm | tree, BNC,
+  switches, capb_cb. nfold's north ring side serves BD and the tree: one NMOS ring. Caps unturned (their vss-plate
+  well 1.6 um above the outline keeps the PMOS wells 2.45 um away). Caps and resistor have almost no Metal2, so the
+  router crosses them.
+- First placement: DF.14_MV x4 (switches 19 um from a tap: the caps tap only at their bottom edge) -> BNC and the
+  switches moved onto the tree's ring, capb_cb on top; NW.2b_MV (TGP well 1.60 above the tubs') -> 1.71; PP.2 x10
+  (caps' p+ 0.10 inside their outline against the rings' p+ at theirs) -> join() implant_seam option. join() also
+  got nwell_keep (no n-well fill within 1.7 um of the tubs' bt well). Both opt-in; oa_core_pd / bg_core_pd XOR 0.
+- 86.70 x 61.58 um = 5339.0 um2 (was 126.06 x 93.98 = 11847.1, -54.9 %), cells 91.3 %; KLayout DRC 0, LVS match,
+  negative fails, Magic DRC 0, netgen match, LU.4 9.53 um / 3.2 % (vdd well), 3.36 um / 9.4 % (tubs), LU.3 6.61 um /
+  13.9 %, XOR 0, also from a clean worktree of 8c9205cc. Metal3 19.9 um2 in 20 pieces (was 72.9 in 87), mostly pin
+  accesses of the ringless cells. bias_tree_rb.XMDTN6 not drawn (l1 tree after the 9 Dec review): dropped from the
+  references. Height 61.58 fits above the input pad band in the slot (73.9 there). Old sub-block layouts left in place,
+  unused.
