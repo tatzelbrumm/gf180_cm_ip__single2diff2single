@@ -1,0 +1,12 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* bypass_cap (gf180mcuD, g2-slot 2026-12-13): a bypass capacitor of the slot, split off pad_ref_rb's bypass_rb (owner
+* 13 Dec: "pad_ref_rb should have the huge bypass capacitors split off as separate macros. The slot router should have
+* the freedom to place them where they fit, and vary aspect ratio.").
+* cap_nmos_06v0_b, gate on c, body (n-tap / source-drain) on vss; given by its total gate area `area` in um2
+* (about 1.8 .. 2.1 fF/um2 from 0 to 1.5 V). One square device here; the layout chooses shape, aspect ratio and the
+* split into parallel units, and back-annotates W / L / m.
+* Instances (slot_16): XCBM on vcm_rb area 576 (was CBM 24 x 24 um), XCBR on vref_rb area 1296 (was CBR 36 x 36 um).
+.subckt bypass_cap c vss area=576
+XC c vss cap_nmos_06v0_b c_width='sqrt(area)*1e-6' c_length='sqrt(area)*1e-6'
+.ends bypass_cap

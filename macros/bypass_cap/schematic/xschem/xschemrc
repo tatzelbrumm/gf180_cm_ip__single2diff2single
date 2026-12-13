@@ -1,0 +1,3 @@
+# xschemrc of the bypass_cap sheet: the slot_16 rc (PDK, devices)
+source [file dirname [info script]]/../../../slot_16/schematic/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]]

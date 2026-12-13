@@ -24,6 +24,10 @@ XOA vdd_5v0 vss_5v0 vpg_oa vpc_oa oa5 oa5_b oa_core_pd
 XBG vdd_5v0 vss_5v0 vpg_bg vpc_bg bg5 bg5_b bg_core_pd
 XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s2d_iref d2s_iref ivcm en5_b en5_b en5_b bs5 bs5_b bias_dist_pd
 XR vdd_5v0 vss_5v0 irb ivcm vcm_rb vref_rb en5 en5_b pad_ref_rb
+* bypass capacitors of vcm_rb / vref_rb (owner 13 Dec: split off pad_ref_rb as separate macros; area in um2,
+* the layout chooses shape and split): macros/bypass_cap
+XCBM vcm_rb vss_5v0 bypass_cap area=576
+XCBR vref_rb vss_5v0 bypass_cap area=1296
 * pad-side vcm / vref pulled to vss while the slot is disabled (the switches T9 / T10 are open then, and nothing else
 * holds the pads' nets; in ext mode en5_b = 0, so the external feed on analog_bus2 / 3 is not loaded)
 XPDV vcm en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1
