@@ -8,7 +8,7 @@ Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 01:32; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:12; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -11328,7 +11328,7 @@ cd /home/user/sudel && git status --short | head && tail -20 sudelbuecher/logs/m
 
 </details>
 
-*[Append RUNLOG, re-export chat log, commit and push notes (in the cloud container).]*
+*[Append RUNLOG, re-export chat log, commit and push notes (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -11379,6 +11379,981 @@ grep -cE "claude-(opus|sonnet|haiku|fable)-[0-9]|(Opus|Sonnet|Haiku|Fable) [0-9]
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -2; for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
+
+I've redrawn the switch matrix sheet and rewritten `S16_SWITCH_MATRIX_MODES.md`, `S16_SWITCH_MATRIX_SHEET.md` and the folder README, all on `claude/l1-logic-macros` as commit 17a7e3e4. The netlist check passes: all 41 instances connect as intended, nothing is missing, and the lint finds no shorts. Nothing is simulated yet.
+
+**What changed on the sheet:**
+- **Two switch columns, with the decoder in the middle:**
+  - **West, signals:** the straight/crossed links between the pads and the links to bus 0/1. Modes E and F use the existing sb switches, with the bus on the input-pad side.
+  - **East, top, voltages:** bus 2 is the voltage line. It carries one external voltage in, for either `vcm` or `vref`, or one monitor out (`vcm_rb` or `vref_rb`).
+  - **East, bottom, currents:** bus 3 is the current line. It carries one external bias current in, or one reference current out (Oguey-Aebischer or bandgap).
+
+  So yes, one of bus 2/3 is now voltage and the other current. That removed the bus selector bit and the duplicate bus-3 voltage switches.
+- **Harness current lines:** `ibias0` feeds the pads and `ibias1` the replica bias generator.
+- **Read-back:** the decoder now drives `dig_out[11:0]` with the decoded state.
+- **Remaining bus conflicts:** these are settled by a fixed priority in hardware, and read-back bit 11 shows when a request was dropped.
+- **Bits:** the fields that survived keep their approved positions, and five bits are spare.
+
+**Why the resistors were 50 kΩ:** g2-slot chose that value on 1 Dec to protect a shared bus line from a slot whose 5 V supply is off. That slot's switches would draw current from the line through their PMOS diodes. The estimate came from `analog_switch_small`, which conducts about 7 mA unpowered. Every load behind the resistors was a gate, so 50 kΩ cost nothing then.
+
+That no longer holds:
+- **Protection is covered elsewhere:** the harness disconnects every slot not under test with its own bus switch, and our small transmission gates conduct only about 0.26 mA unpowered.
+- **The current line would fail:** bias currents of 10–50 µA would drop 0.5–2.3 V across 50 kΩ.
+- **The signal line is slow:** with about 50 pF of bus, 50 kΩ is a 64 kHz pole in modes C and D.
+
+**I propose 5 kΩ on bus 0/1 and 2 kΩ on bus 2/3.** 2 kΩ drops less than 0.1 V at 50 µA. 5 kΩ gives ten times the bandwidth and still keeps some isolation from the bus in modes E and F.
+
+**Still to confirm (marked in red on the sheet):**
+1. **Priority order:** an external input wins over the monitor or the reference current, and the external `vcm` wins over the external `vref`.
+2. **Pull-downs:** `vcm` and `vref` are pulled down while the control word is invalid, as today.
+3. **Resistor values:** these need simulation of input-pad stability in E/F and of the fault current into an unpowered slot.
+4. **Read-back bit map.**
+5. **Who builds `pad_ref_rb`, `oa_core_pd` and `bg_core_pd` as full macros.** I proposed l2-slot. Each would get its own sheets, testbench and CACE suite, like `OgueyAebischerBias`.
+
+I sent the coordinator the decisions and asked them to take the rewritten design document onto `migration` and assign the macro builder. I also told l2-slot about the macro request and the pending resistor change, and asked them not to touch `slot_16` until the coordinator says so. The run log and the chat-log export are updated on `sudel_buecher`.
+
+## Turn 49 — 2026-12-13 02:57
+
+**User:**
+
+simulate the bus resistors in modes E and F
+
+TO CONFIRM 3: bus resistors RB0 / RB1 5 k,
+RB2 / RB3 2 k (were 50 k); check by
+simulation
+
+TO CONFIRM 2: vcm / vref pulled down also while the word is not valid
+OK 
+
+TO CONFIRM 1: priority order on bus 2 / bus 3 (proposed: external input wins; VCM over VREF)
+OK
+
+**Assistant:**
+
+*[Created task "Simulate bus resistors RB0/RB1 in modes E/F (TO CONFIRM 3)".]*
+
+*[Check simulator, PDK and input pad files (in the cloud container; 87 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+which ngspice xschem magic; echo PDK_ROOT=$PDK_ROOT; ls $PDK_ROOT 2>/dev/null; ls /foss/pdks 2>/dev/null; ls macros/; ls macros/gf180mcu_IOPadSingle2Diff macros/gf180mcu_IOPadSingle2Diff/* | head -60
+```
+
+</details>
+
+*[Read input pad README and list netlists and sims (in the cloud container; 141 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && sed -n 1,80p README.md; ls netlist/* testbenches/xschem scripts/sim scripts/sim_l2 verification/s2d_slot verification/acceptance | head -80
+```
+
+</details>
+
+*[Read the input pad's simulation helpers (in the cloud container; 85 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim && wc -l *.py && cat ng.py tb.py | head -200
+```
+
+</details>
+
+*[Read the loop-gain and performance scripts (in the cloud container; 123 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat loop.py loopsweep.py perf.py crit3.py
+```
+
+</details>
+
+*[Search docs for analog bus capacitance figures (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -rIl -i "analog_bus" --include=*.md . | head -30; echo ---; grep -rIn -i "bus capacitance\|bus cap\|pF of bus\|analog bus.*pF\|bus.*[0-9] *pF" --include=*.md --include=*.spice --include=*.py . | grep -v "^./_" | head -30
+```
+
+</details>
+
+I'm gathering the parts of the E/F load model: the input pad's output loop, the harness bus switch and the bus capacitance.
+
+*[Grep harness/test docs for bus switch and capacitance (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "analog_bus\|bus switch\|capacit\|pF" docs/migration/h-harness/run12/README.md macros/slot_16/verification/cace/results/README.md docs/chipalooza3_as_delivered/TEST_PLAN.md docs/OPERATING_LIMITS.md docs/migration/g2-slot/INTERFACE.md | head -60
+```
+
+</details>
+
+*[Look for a local harness copy and bus switch notes (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls / /home/user /foss/designs 2>/dev/null | head -30; find / -maxdepth 4 -type d -iname "*chipalooza*" 2>/dev/null | head; grep -rn -i "0x51\|analog_bus_ena" /home/user/gf180_cm_ip__single2diff2single/docs/OPERATING_LIMITS.md /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/SUMMARY.md | head
+```
+
+</details>
+
+*[Search harness notes for the bus switch and pad (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -i "bus switch\|analog_switch\|bus_ena\|asig_5p0" docs/migration/h-harness docs/PAD_STRUCTURES.md handoff/*.md macros/glue/README.md 2>/dev/null | head -30
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__add_repo (1 lines of output).  
+Set task 10 to in_progress.]*
+
+*[Clone the harness fork read-only (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/tatzelbrumm && cd /home/user/tatzelbrumm && find . -maxdepth 1 -name '*:*'; test -d gf180mcu_ocd_chipalooza && git -C gf180mcu_ocd_chipalooza rev-parse HEAD || GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza 2>&1 | tail -3; git -C gf180mcu_ocd_chipalooza log --oneline -1
+```
+
+</details>
+
+*[Find bus-related files in the harness (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && ls; grep -rIl -i "analog_bus" --include=*.v --include=*.spice --include=*.mag --include=*.py --include=*.tcl --include=*.md . 2>/dev/null | head -30
+```
+
+</details>
+
+I'm reading the harness netlist to find the per-slot bus switch and the bus line's capacitance.
+
+*[List harness netlist subcircuits (in the cloud container; 91 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && ls -la netlist/layout/ xschem | head -30; grep -n "^.subckt" netlist/layout/gf180mcu_ocd_chipalooza.spice | head -60
+```
+
+</details>
+
+*[List non-standard harness subcircuits (in the cloud container; 113 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && grep -n "^.subckt" netlist/layout/gf180mcu_ocd_chipalooza.spice | sed -n 60,200p | grep -iv "fill\|esd\|comp018\|GF_NI\|as_sc_mcu7t3v3__\(fill\|tie\|buf\|inv\|nand\|nor\|and\|or\|dff\|mux\|xor\|clk\|dly\|aoi\|oai\|ao\|oa\)"
+```
+
+</details>
+
+*[Read harness analog switch subcircuits (in the cloud container; 115 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/netlist/layout && sed -n 3587,3700p gf180mcu_ocd_chipalooza.spice | cut -c1-220; grep -c "^C" gf180mcu_ocd_chipalooza.spice
+```
+
+</details>
+
+*[Find slot 16 wrapper and switch array instances (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/netlist/layout && sed -n 2676,2684p gf180mcu_ocd_chipalooza.spice | cut -c1-300; grep -n "slot16_wrapper$\|slot16_wrapper " gf180mcu_ocd_chipalooza.spice | head; grep -n "^X.*analog_switch_array\|analog_switch_array$" gf180mcu_ocd_chipalooza.spice | head
+```
+
+</details>
+
+*[Count switch types in the array and read harness docs (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/netlist/layout && awk 'NR>=3699 && /^\.ends/{print NR; exit}' gf180mcu_ocd_chipalooza.spice; sed -n '3699,3776p' gf180mcu_ocd_chipalooza.spice | grep -o "analog_[a-z_]*switch_[a-z]*\b" | sort | uniq -c; grep -rn -i "analog_bus\|bus switch\|analog switch" ../../README ../../doc/* 2>/dev/null | head -30; ls ../../doc
+```
+
+</details>
+
+*[Search harness schematics for switch array pins (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && grep -n "analog_switch\|analog_bus" xschem/chipalooza_frame.sch | head -20; grep -o "analog_bus[0-9][^ }]*" xschem/gf180mcu_ocd_chipalooza.sch | sort | uniq -c | head; find . -name "analog_switch_array*" | head; grep -rn "analog_switch_array" --include=*.py --include=*.tcl --include=*.txt --include=README . | head
+```
+
+</details>
+
+Found that each slot gets a bank of four `analog_switch_med` switches in the harness. I'm checking they are the bus switches, then building the testbench.
+
+*[Read the switch instances around slot entries (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/xschem && awk 'NR>=2010 && NR<=2060' chipalooza_frame.sch | grep -v "^N" | cut -c1-200; awk 'NR>=2010 && NR<=2060' chipalooza_frame.sch | grep -o "lab=[^ }]*" | sort -u | tr '\n' ' '
+```
+
+</details>
+
+*[Find glue xgate and analog switch netlists (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && ls; ls */netlist* 2>/dev/null | head; find . -name "*.spice" | grep -i "xgate\|analog_switch_med\|switch_small" | head; grep -n "0.26\|unpowered" README.md | head
+```
+
+</details>
+
+*[List xgate and med switch netlists (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls xgate/netlist/* analog_switch_med/netlist/* xgate/testbenches/spice | head -30; cat xgate/netlist/schematic/xgate.spice 2>/dev/null | head -20
+```
+
+</details>
+
+*[Read xgate and med switch netlists and test script (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat xgate/netlist/schematic/xgate_magic.spice; grep -c "" analog_switch_med/netlist/schematic/analog_switch_med_magic.spice; grep -n "subckt\|^X\|^M" analog_switch_med/netlist/schematic/analog_switch_med_magic.spice | head -30; sed -n 1,40p xgate/testbenches/spice/run_switch.py
+```
+
+</details>
+
+*[Check med switch device multiplicity (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,20p analog_switch_med/netlist/schematic/analog_switch_med_magic.spice | cut -c1-120; grep -n "m=" analog_switch_med/netlist/schematic/analog_switch_med_magic.spice | sed -n 1,4p | grep -o "m=[0-9]*"; ls ../glue/scripts | head -40; grep -n "Ron\|ron" README.md | head
+```
+
+</details>
+
+*[Look up the slot 5 V supply range (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n -i "vdd_5v0" docs/OPERATING_LIMITS.md | head -12; grep -n "DVDD\|3.0 to 5.5\|ring" docs/OPERATING_LIMITS.md | head -10
+```
+
+</details>
+
+Status: harness bus switch identified (`analog_switch_med`, a few tens of ohms). Next I'm writing the E/F testbench around the input pad's own loop-gain bench.
+
+*[Inspect s16_ctrl layout, cores, lincap script (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/s16_ctrl macros/s16_ctrl/*; nproc; sed -n 1,40p macros/gf180mcu_IOPadSingle2Diff/scripts/sim/make_lincap.py | head -40; ls macros/gf180mcu_IOPadSingle2Diff/netlist/source/unsplit
+```
+
+</details>
+
+*[Time the existing loop-gain bench at typical (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim && export S2D_TMP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/s2d_run && mkdir -p $S2D_TMP && time python3 -c "
+from loop import loop
+print(loop(3.3,mode='dm')); print(loop(3.3,mode='cm'))
+"; grep -n "subckt ppolyf_u_1k_6p0" -A3 /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -5
+```
+
+</details>
+
+*[Check med switch netlist completeness (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && grep -c "^.subckt" analog_switch_med/netlist/schematic/analog_switch_med_magic.spice; grep "^.subckt" analog_switch_med/netlist/schematic/analog_switch_med_magic.spice | awk '{print $2}' | tr '\n' ' '; grep -rn "x1\[1\]\|tap_2" analog_switch_med/netlist/schematic/analog_switch_med_magic.spice | head -3
+```
+
+</details>
+
+*[Wrote sim_bus_ef.py (in the cloud container; 1 lines of output).  
+Edited sim_bus_ef.py (in the cloud container; 1 lines of output).]*
+
+*[Smoke-test the bus-resistor bench at typical (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/bus_resistors && W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres && mkdir -p $W/run && S2D_TMP=$W/run python3 -c "
+import sys; sys.argv=['x','$W']
+import sim_bus_ef as s
+print('A dm', s.loop(3.3,'typical',27,0,'0','A','dm'))
+print('E5 50p dm', s.loop(3.3,'typical',27,5,'50p','E','dm'))
+print('E5 50p cm', s.loop(3.3,'typical',27,5,'50p','E','cm'))
+print('E0 1n dm', s.loop(3.3,'typical',27,0,'1n','E','dm'))
+print('closed A', s.closed(3.3,'typical',27,0,'0','A'))
+print('closed E5 50p', s.closed(3.3,'typical',27,5,'50p','E'))
+print('dc', s.dcload(3.3,'typical',27,5))
+" 2>&1 | tail -12
+```
+
+</details>
+
+*[Extend resistor list and time one transient run (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='sim_bus_ef.py'; s=open(p).read()
+s=s.replace("LS = [0, 2, 5, 10, 50]            # um: no resistor, 2k, 5k (proposed), 10k, 50k (revision 1)",
+"LS = [0, 2, 5, 10, 20, 50, 100, 200, 500]   # um: no resistor, ..., 5k (proposed), ..., 50k (revision 1), ... 500k\nLC = [0, 5, 50, 200]                        # the subset for the corner, DC and transient stages")
+s=s.replace("for L, c in itertools.product((0, 5, 50), CB):","for L, c in itertools.product(LC, CB):")
+s=s.replace("itertools.product((3.0, 3.3, 5.5), (('typical', 27), ('ss', 125), ('ff', -40)), (0, 5, 50))]","itertools.product((3.0, 3.3, 5.5), (('typical', 27), ('ss', 125), ('ff', -40)), LC)]")
+s=s.replace("jobs += [('tran', (vdd, corner, temp, L, c, 'E')) for L, c in itertools.product((0, 5, 50), ('50p', '1n'))]","jobs += [('tran', (vdd, corner, temp, L, c, 'E')) for L, c in itertools.product(LC, ('10p', '50p'))]")
+s=s.replace("    tstop = 40e-6\n    v, o = run(b, f\"tran 5n {tstop}\\n","    tstop = 200e-6\n    v, o = run(b, f\"tran 20n {tstop}\\n")
+open(p,'w').write(s)
+EOF
+grep -n "LS =\|LC =\|tstop\|product(LC" sim_bus_ef.py; W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres; time S2D_TMP=$W/run python3 -c "
+import sys; sys.argv=['x','$W']
+import sim_bus_ef as s, time
+print(s.tran(3.3,'typical',27,5,'50p','E'))
+" 2>&1 | tail -3
+```
+
+</details>
+
+*[Run all four simulation stages in the background (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres && rm -rf $W/run && mkdir -p $W/run && S2D_TMP=$W/run python3 sim_bus_ef.py results typ dc corners tran > $W/sweep.log 2>&1; tail -5 $W/sweep.log
+```
+
+</details>
+
+While the sweep runs (about 15 minutes), I'm marking TO CONFIRM 1 and 2 as confirmed in the sheet and both documents.
+
+*[Fetch branch and find TO CONFIRM 1/2 references (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin claude/l1-logic-macros && git log --oneline HEAD..FETCH_HEAD; grep -n "TO CONFIRM [12]" macros/glue/scripts/gen_s16_switch_matrix.py docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md | cut -c1-200
+```
+
+</details>
+
+*[Read the marker lines of the generator (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 404,418p macros/glue/scripts/gen_s16_switch_matrix.py; grep -n "Header\|revision 2\|Revision 2" macros/glue/scripts/gen_s16_switch_matrix.py | head
+```
+
+</details>
+
+*[Mark TO CONFIRM 1 and 2 confirmed in the generator (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_switch_matrix.py'; s=open(p).read()
+rep=[("Priority on bus 2 (decision 4; order TO CONFIRM 1):","Priority on bus 2 (decision 4; order confirmed 13 Dec):"),
+("slot is off; TO CONFIRM 2); vref_off likewise.","slot is off; confirmed 13 Dec); vref_off likewise."),
+("Priority on bus 3 (decision 4; TO CONFIRM 1): an external current","Priority on bus 3 (decision 4; confirmed 13 Dec): an external current"),
+('''mark("TO CONFIRM 1: priority order on bus 2 / bus 3 (proposed: external input wins; VCM over VREF)",
+     X_CE, yof["XMVC"] - 95)
+mark("TO CONFIRM 2: vcm / vref pulled down also while the word is not valid", X_CE, yof["PDV"] - 75)
+''','''# TO CONFIRM 1 (priority order) and 2 (pull-down while not valid): confirmed by the owner, 13 Dec; markers removed.
+''')]
+for a,b in rep:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "confirmed 13 Dec" macros/glue/scripts/gen_s16_switch_matrix.py | cut -c1-120
+```
+
+</details>
+
+Now the same in the two documents and the README.
+
+*[Mark items 1 and 2 confirmed in docs and README (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def edit(p, reps):
+    s=open(p).read()
+    for a,b in reps:
+        assert s.count(a)==1,(p,a); s=s.replace(a,b)
+    open(p,'w').write(s)
+edit('docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md',[
+("  - `vcm` and `vref` are pulled down (proposal, TO CONFIRM 2; section 6).",
+ "  - `vcm` and `vref` are pulled down (confirmed by the owner, 13 Dec; section 6)."),
+("- **Pull-downs while the word is not valid** (proposal, TO CONFIRM 2):",
+ "- **Pull-downs while the word is not valid** (confirmed by the owner, 13 Dec):"),
+("The order is a proposal (TO CONFIRM 1):",
+ "The order was confirmed by the owner on 13 Dec:"),
+("""**Still to confirm** (marked TO CONFIRM on the sheet; section 10):
+- the order of the priority;
+- the pull-down state while the word is not valid;
+- the resistor values;""",
+"""**Still to confirm** (marked TO CONFIRM on the sheet; section 10):
+- the resistor values (simulated in modes E / F on 13 Dec; section 7);"""),
+("""| # | Item | Proposal |
+|---|---|---|
+| 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` |
+| 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today |
+""",
+"""| # | Item | Proposal | Status |
+|---|---|---|---|
+| 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` | **confirmed**, owner, 13 Dec |
+| 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today | **confirmed**, owner, 13 Dec |
+"""),
+])
+edit('docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md',[
+("red on the sheet, as TO CONFIRM 1 to 5 (section 8).",
+ "red on the sheet, as TO CONFIRM 3 to 5 (section 8). TO CONFIRM 1 and 2 were confirmed by the owner on 13 Dec and\nare no longer marked."),
+("- **Priority on bus 2 [M]** (TO CONFIRM 1):", "- **Priority on bus 2 [M]** (confirmed by the owner, 13 Dec):"),
+("- **Priority on bus 3 [M]** (TO CONFIRM 1): an external", "- **Priority on bus 3 [M]** (confirmed by the owner, 13 Dec): an external"),
+("| `vcm_off`, `vref_off` | VCM = 11, VREF = 11, or NOT valid (TO CONFIRM 2; the only lines not ANDed with `valid`) |",
+ "| `vcm_off`, `vref_off` | VCM = 11, VREF = 11, or NOT valid (confirmed 13 Dec; the only lines not ANDed with `valid`) |"),
+])
+edit('macros/s16_ctrl/schematic/xschem/README.md',[
+("The points still to confirm are marked in red (TO CONFIRM 1 to 5).",
+ "The points still to confirm are marked in red (TO CONFIRM 3 to 5; 1 and 2 were confirmed on 13 Dec)."),
+])
+EOF
+grep -n "^| 1 \|^| 2 \|^| Mark\|^| 1 |\|^| 2 |" docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md
+```
+
+</details>
+
+*[Drop confirmed rows from the sheet doc table (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md'; s=open(p).read()
+a="""| 1 | priority order on bus 2 / bus 3 | the external input wins over monitor or reference current; VCM over VREF | east control area, above `XMVC` |
+| 2 | `vcm` / `vref` pull-down while the word is not valid | yes, as today | above `PDV` |
+"""
+assert s.count(a)==1
+s=s.replace(a,"")
+s=s.replace("**TO CONFIRM, in red on the sheet:**","**TO CONFIRM, in red on the sheet.** 1 (priority order) and 2 (`vcm` / `vref` pulled down while the word is not\nvalid) were confirmed by the owner on 13 Dec and are no longer marked.")
+open(p,'w').write(s)
+EOF
+sed -n '/TO CONFIRM, in red/,/^## 9/p' docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log
+```
+
+</details>
+
+While the sweep runs, I'm writing the report script that turns the JSON results into tables.
+
+*[Wrote report_bus_ef.py (in the cloud container; 1 lines of output).]*
+
+*[Check sweep progress (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log; ls /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/bus_resistors/results 2>/dev/null; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/run | wc -l
+```
+
+</details>
+
+*[Print typical and DC result tables (in the cloud container; 96 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/bus_resistors && python3 report_bus_ef.py results
+```
+
+</details>
+
+*[Wait a few minutes and check sweep progress (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 240; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/run | wc -l
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Called Monitor (1 lines of output).]*
+
+*[Read the test plan's bus-monitor steps (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "step\|Mode mon\|feed\|meter\|DMM\|1 G" docs/chipalooza3_as_delivered/TEST_PLAN.md | head -20; grep -rn "s16_an\[0\]\|ESD\|asig" docs/PAD_STRUCTURES.md 2>/dev/null | grep -i "pF\|cap" | head -5
+```
+
+</details>
+
+Waiting for the corner stage (1620 loop runs) and the transient stage.
+
+*[Wait until the corner stage finishes (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -qE "^corners |Traceback|Killed" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log; do sleep 5; done; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log
+```
+
+</details>
+
+While the corners run, I'm writing the results README with the typical and DC findings. Corners and transient go in once they finish.
+
+*[Inspect loop details for doublet cases (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/bus_resistors && python3 -c "
+import json
+t=json.load(open('results/typ.json'))
+for a,r in t:
+    if a[0]=='loop' and a[1]==3.3 and a[6]=='E' and a[5] in ('10p','50p') and a[4] in (0,5,50,100,200,500): print(a[4],a[5],a[7],{k:(round(v,3) if isinstance(v,float) else v) for k,v in r.items()})
+"
+```
+
+</details>
+
+*[Wait until all sweep stages finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -qE "^tran |Traceback|Killed" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log; do sleep 5; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log
+```
+
+</details>
+
+The corner and transient stages are still running. I'll write up the results when they finish.
+
+The hook asks me to commit the open changes. I'll regenerate the sheet first so it matches the generator (TO CONFIRM 1 and 2 removed), check it, and then commit what's there, including the partial simulation results.
+
+*[Regenerate and check the sheet, show status (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short && W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/sm_chk && python3 macros/glue/scripts/gen_s16_switch_matrix.py $W >/dev/null && python3 macros/glue/scripts/check_s16_switch_matrix.py $W 2>&1 | tail -1 && grep -c "TO CONFIRM" macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch
+```
+
+</details>
+
+*[Render the sheet and crop the right text area (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && printf 'source %s/xschemrc\nset initial_geometry {1500x2000}\n' "$PWD" > $S/rc_tall && timeout 300 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $S/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/out.svg; xschem exit closewindow force" s16_switch_matrix.sch >/dev/null 2>&1; python3 -c "import cairosvg; cairosvg.svg2png(url='$S/out.svg', write_to='render/s16_switch_matrix.png', output_width=2400, background_color='white'); cairosvg.svg2pdf(url='$S/out.svg', write_to='render/s16_switch_matrix.pdf', background_color='white')" && python3 -c "
+from PIL import Image; im=Image.open('render/s16_switch_matrix.png'); print(im.size)
+w,h=im.size; im.crop((int(w*0.45),int(h*0.05),w,int(h*0.30))).save('$S/crop_top_right.png')"
+```
+
+</details>
+
+*[Read crop_top_right.png (in the cloud container; image shown to the assistant).]*
+
+The render is clean: markers 1 and 2 are gone and the texts read "confirmed 13 Dec". Committing now, without the Python cache folder.
+
+*[Commit confirmations and first simulation results, push (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls -a macros/s16_ctrl/verification/bus_resistors macros/s16_ctrl/verification/bus_resistors/results && rm -rf macros/s16_ctrl/verification/bus_resistors/__pycache__ && git add docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/glue/scripts/gen_s16_switch_matrix.py macros/s16_ctrl/schematic/xschem/README.md macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.png macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.pdf macros/s16_ctrl/verification/bus_resistors/sim_bus_ef.py macros/s16_ctrl/verification/bus_resistors/report_bus_ef.py macros/s16_ctrl/verification/bus_resistors/results/typ.json macros/s16_ctrl/verification/bus_resistors/results/dc.json && git status --short && git commit -q -F - <<'EOF'
+s16_switch_matrix: TO CONFIRM 1 and 2 confirmed; bus-resistor simulation in modes E/F (first stages)
+
+- Owner, 13 Dec: priority order on bus 2 / bus 3 (TO CONFIRM 1) and the vcm / vref
+  pull-down while the word is not valid (TO CONFIRM 2) confirmed. Red markers removed
+  from the sheet; MODES, SHEET doc and README updated. Sheet re-checked: 41 of 41
+  instances as intended, 0 IS MISSING, 0 pin mismatches.
+- macros/s16_ctrl/verification/bus_resistors/sim_bus_ef.py: the input pad's loop and
+  closed-loop benches with the E/F bus branch added (xgate, RB0/RB1 swept 0..500 k,
+  harness analog_switch_med, bus capacitance 10 p..1 n). Results of the typical and
+  DC stages; the corner and transient stages are still running.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; for i in 1 2 3 4; do git push -u origin claude/l1-logic-macros 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+I pushed 55d2d9a0 to `claude/l1-logic-macros`. It has your two confirmations and the first half of the bus-resistor simulation; the corner and transient runs are still going.
+
+**TO CONFIRM 1 and 2:** marked confirmed in `S16_SWITCH_MATRIX_MODES.md`, `S16_SWITCH_MATRIX_SHEET.md` and the folder README. Their red markers are off the sheet. The regenerated sheet still netlists cleanly (41 of 41 instances as intended).
+
+**What the E/F simulation found so far (typical corner, ring 3.0 / 3.3 / 5.0 V):**
+- **Stability:** every case is stable. Phase margin is at least 90° for any RB0/RB1 from 0 to 500 kΩ and any bus capacitance from 10 pF to 1 nF, against 80° in mode A. E and F load the input pad the same way, so one bench covers both. The bench is the input pad's own loop-gain bench plus the bus branch: our xgate, RB, Tim's harness bus switch, and the bus capacitance.
+- **The resistor value hardly matters up to about 100 kΩ.** The bus capacitance becomes the input pad's load, so in E/F the pad's whole signal path slows down, including the path to the output pad. Mode A has 1.72 MHz.
+
+  | RB0 / RB1 | 10 pF | 50 pF | 200 pF | 1 nF |
+  |---|---|---|---|---|
+  | 5 kΩ | 124 kHz | 30 kHz | 7.9 kHz | 1.6 kHz |
+  | 50 kΩ (old value) | 102 kHz | 24 kHz | 6.3 kHz | 1.3 kHz |
+  | 500 kΩ | 1.30 MHz | 1.30 MHz | 1.31 MHz | 1.38 MHz |
+
+  With 500 kΩ the pad keeps its bandwidth, but the bus then only carries a slow copy (22 kHz at 10 pF, 5 kHz at 50 pF). The old 50 kΩ was no better at isolating the bus than 5 kΩ.
+- **Why:** the input pad's amplifier has a high-impedance output, and its loop needs about 120 kΩ of series resistance before a capacitive load stops mattering. Below that, the bus capacitance takes over, whatever RB is. The xgate alone already adds 4–34 kΩ.
+- **Instrument load:** a resistive instrument on the bus costs accuracy, whatever RB is. A 1 MΩ scope input cuts outp − outn by 7–9.5 % and shifts the common mode by 80–113 mV. For about 0.1 % the instrument needs at least about 100 MΩ, so E/F read-outs need a high-impedance meter, as the test plan already says for buses 2 and 3.
+
+So far, 5 kΩ is fine for E/F and the resistor isn't what limits these modes. The choice is between bandwidth on the bus in modes C/D (small RB) and keeping the pad's own bandwidth in E/F (RB of 500 kΩ or more). I'll put the corner and transient results in a results README, then you can close TO CONFIRM 3.
+
+## Turn 50 — 2026-12-13 03:07
+
+**User:**
+
+<task-notification>
+<task-id>bwlidloon</task-id>
+<summary>Monitor event: "bus-resistor sweep stage completions (corners, tran) or failures"</summary>
+<event>corners 1530 runs, 0 errors</event>
+</task-notification>
+
+**Assistant:**
+
+*[Print the corner-sweep table (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/bus_resistors && python3 report_bus_ef.py results | sed -n '/^## Corners/,/^## DC/p'
+```
+
+</details>
+
+*[Wrote README.md (in the cloud container; 1 lines of output).]*
+
+*[Wait for the transient stage to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -qE "^tran |Traceback|Killed" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log; do sleep 5; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log
+```
+
+</details>
+
+**User (sent at 03:10 while the assistant was working):**
+
+It is acceptable for the (already crappy) input pad to become slower when loaded by the analog bus lines, as long as the part remains stable.
+
+*[Find all resistor and TO CONFIRM 3 references (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "RB0 / RB1\|TO CONFIRM 3\|RB2 / RB3" macros/glue/scripts/gen_s16_switch_matrix.py docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md | cut -c1-230
+```
+
+</details>
+
+*[Read the resistor sections of both documents (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 205,232p docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; grep -n "^| 3 " docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md; sed -n 236,252p docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md; grep -n "resistor values (simulated" docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
+```
+
+</details>
+
+*[Close TO CONFIRM 3 for RB0/RB1 in generator and docs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def edit(p, reps):
+    s=open(p).read()
+    for a,b in reps:
+        assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b)
+    open(p,'w').write(s)
+SIM='macros/s16_ctrl/verification/bus_resistors/README.md'
+edit('macros/glue/scripts/gen_s16_switch_matrix.py',[
+('Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k).""",',
+ 'Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k); E / F simulated:\nstable at every corner, slower with the bus load (accepted, 13 Dec).""",'),
+('mark("TO CONFIRM 3: bus resistors RB0 / RB1 5 k,\\nRB2 / RB3 2 k (were 50 k); check by\\nsimulation", X_PL, yof["XSB1"] - 120, 0.28)',
+ '# TO CONFIRM 3 for RB0 / RB1: closed 13 Dec (E / F stable, macros/s16_ctrl/verification/bus_resistors); RB2 / RB3 stay open.\nmark("TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):\\nmonitor load on the replica output, not\\nsimulated yet", X_CE, yof["XMVC"] - 95, 0.28)'),
+])
+edit('docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md',[
+("- the resistor values (simulated in modes E / F on 13 Dec; section 7);",
+ "- RB2 / RB3 (section 7). RB0 / RB1 = 5 kΩ was closed on 13 Dec: simulated stable in modes E / F, and the owner accepts\n  the slower input pad there;"),
+("| Signal lines (bus 0 / 1) | A trade-off. A larger value isolates `outp` / `outn` from the bus capacitance in E / F. A smaller one gives more bandwidth in C / D: 50 kΩ with 50 pF is 64 kHz. **5 kΩ** gives ten times that, with some isolation left. |",
+ "| Signal lines (bus 0 / 1) | **5 kΩ, simulated in modes E / F** (13 Dec, `"+SIM+"`). Stable for any value from 0 to 500 kΩ and any bus capacitance from 10 pF to 1 nF, over all corners: phase margin ≥ 89.7° (mode A: 75.0°). Up to about 100 kΩ the value hardly matters: the bus capacitance becomes the input pad's load, and the pad slows to about 125 kHz at 10 pF, 30 kHz at 50 pF, 1.6 kHz at 1 nF (mode A: 1.72 MHz). 50 kΩ isolated no better than 5 kΩ; only ≥ 500 kΩ would. **Owner, 13 Dec: slower is acceptable as long as the part stays stable.** A resistive instrument costs accuracy whatever RB is (1 MΩ: −7 to −9.5 %), so E / F read-outs need a meter of at least about 100 MΩ. |"),
+("""All three values are proposals (TO CONFIRM 3). They are to be checked by simulation: input-pad stability in E / F with
+the bus capacitance behind 5 kΩ, and the fault current into an unpowered slot. In `ppolyf_u_1k_6p0`, W 1 µm, they are
+L 5 µm and L 2 µm; the layout is to confirm the minimum length.""",
+"""**RB0 / RB1 = 5 kΩ: closed** (owner, 13 Dec, on the E / F simulation). **RB2 / RB3 = 2 kΩ: still a proposal** (TO
+CONFIRM 3). Not simulated yet:
+- the monitor (`MON`) loading the replica output with the bus capacitance, to be checked with the `pad_ref_rb` macro;
+- the fault current into an unpowered slot.
+
+In `ppolyf_u_1k_6p0`, W 1 µm, the values are L 5 µm and L 2 µm; the layout is to confirm the minimum length."""),
+("| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3; check by simulation |",
+ "| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3 | bus 0 / 1 **closed** 13 Dec (E / F stable, slower accepted); bus 2 / 3 open |"),
+])
+edit('docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md',[
+("""  - **Signal lines:** with 50 pF of bus, 50 kΩ is a 64 kHz pole in modes C / D. 5 kΩ moves it to 640 kHz and keeps
+    some isolation of `outp` / `outn` from the bus capacitance in E / F.
+
+**To check by simulation** (TO CONFIRM 3):
+- the input pad's stability in E / F, with the bus capacitance behind 5 kΩ;
+- the fault current into an unpowered slot.""",
+"""  - **Signal lines:** the bus capacitance loads the input pad in modes C, E and F.
+
+**RB0 / RB1 in modes E / F, simulated 13 Dec** (`"""+SIM+"""`):
+- Stable for any resistor from 0 to 500 kΩ and any bus capacitance from 10 pF to 1 nF, over all corners: phase margin
+  ≥ 89.7°, gain margin ≥ 41 dB (mode A: 75.0°).
+- Up to about 100 kΩ the value hardly matters. The bus capacitance becomes the input pad's load, and the pad slows to
+  about 125 kHz at 10 pF, 30 kHz at 50 pF, 1.6 kHz at 1 nF (mode A: 1.72 MHz). 50 kΩ isolated no better than 5 kΩ.
+- A 1 MΩ instrument on the bus costs 7 to 9.5 % of `outp - outn`, whatever RB is: E / F read-outs need a meter of at
+  least about 100 MΩ.
+- **Owner, 13 Dec:** a slower input pad is acceptable as long as the part stays stable. **RB0 / RB1 = 5 kΩ is closed.**
+
+**Still open** (TO CONFIRM 3, now RB2 / RB3 only):
+- the monitor loading the replica output with the bus capacitance (`pad_ref_rb` macro);
+- the fault current into an unpowered slot."""),
+("| 3 | bus resistor values | 5 kΩ / 2 kΩ; check by simulation | west, above `XSB1` |",
+ "| 3 | RB2 / RB3 2 kΩ (RB0 / RB1 5 kΩ closed 13 Dec) | monitor load on the replica output, not simulated yet | east control area, above `XMVC` |"),
+])
+edit('macros/s16_ctrl/schematic/xschem/README.md',[
+("**Status.** Nothing on it is simulated. The points still to confirm are marked in red (TO CONFIRM 3 to 5; 1 and 2 were confirmed on 13 Dec).",
+ "**Status.** The circuit is not simulated as a whole. The bus resistors RB0 / RB1 were simulated in modes E / F\n(`macros/s16_ctrl/verification/bus_resistors`). The points still to confirm are marked in red (TO CONFIRM 3 to 5;\n1 and 2 were confirmed on 13 Dec, and 3 now covers RB2 / RB3 only)."),
+("*Bus resistors:* `RB0` / `RB1` 5 kΩ, `RB2` / `RB3` 2 kΩ (were 50 kΩ; TO CONFIRM 3).",
+ "*Bus resistors:* `RB0` / `RB1` 5 kΩ (closed 13 Dec: stable in E / F), `RB2` / `RB3` 2 kΩ (TO CONFIRM 3); were 50 kΩ."),
+])
+EOF
+echo ok
+```
+
+</details>
+
+*[Check whether the transient stage has finished (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/sweep.log; ls -t /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/busres/run | wc -l
+```
+
+</details>
+
+Transient stage nearly done (53 of 54 runs started). Regenerating and rendering the sheet in the meantime.
+
+*[Regenerate, check and render the sheet with crops (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 macros/glue/scripts/gen_s16_switch_matrix.py $S/sm_chk >/dev/null && python3 macros/glue/scripts/check_s16_switch_matrix.py $S/sm_chk 2>&1 | tail -1 && cd macros/s16_ctrl/schematic/xschem && timeout 300 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $S/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/out.svg; xschem exit closewindow force" s16_switch_matrix.sch >/dev/null 2>&1; python3 -c "
+import cairosvg; cairosvg.svg2png(url='$S/out.svg', write_to='render/s16_switch_matrix.png', output_width=2400, background_color='white'); cairosvg.svg2pdf(url='$S/out.svg', write_to='render/s16_switch_matrix.pdf', background_color='white')
+from PIL import Image; im=Image.open('render/s16_switch_matrix.png'); w,h=im.size; print(w,h)
+im.crop((int(w*0.40),int(h*0.15),int(w*0.75),int(h*0.32))).save('$S/crop_mark3.png'); im.crop((0,int(h*0.30),int(w*0.42),int(h*0.52))).save('$S/crop_sig.png')"
+```
+
+</details>
+
+*[Read crop_mark3.png (in the cloud container).  
+Read crop_sig.png (in the cloud container; image shown to the assistant).]*
+
+The last line of the SIG table touches the west column's vss trunk. Splitting it into three shorter lines:
+
+*[Rerender after splitting the line; check sweep (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_switch_matrix.py'; s=open(p).read()
+a='Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k); E / F simulated:\nstable at every corner, slower with the bus load (accepted, 13 Dec).""",'
+b='Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k).\nE / F simulated: stable at every corner, slower\nwith the bus load (accepted by the owner, 13 Dec).""",'
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 macros/glue/scripts/gen_s16_switch_matrix.py $S/sm_chk >/dev/null && python3 macros/glue/scripts/check_s16_switch_matrix.py $S/sm_chk 2>&1 | tail -1 && cd macros/s16_ctrl/schematic/xschem && timeout 300 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $S/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/out.svg; xschem exit closewindow force" s16_switch_matrix.sch >/dev/null 2>&1; python3 -c "
+import cairosvg; cairosvg.svg2png(url='$S/out.svg', write_to='render/s16_switch_matrix.png', output_width=2400, background_color='white'); cairosvg.svg2pdf(url='$S/out.svg', write_to='render/s16_switch_matrix.pdf', background_color='white')
+from PIL import Image; im=Image.open('render/s16_switch_matrix.png'); w,h=im.size; print(w,h)
+im.crop((int(w*0.02),int(h*0.38),int(w*0.25),int(h*0.47))).save('$S/crop_sig.png'); im.crop((int(w*0.35),int(h*0.19),int(w*0.70),int(h*0.23))).save('$S/crop_mark3.png')"; cat $S/busres/sweep.log
+```
+
+</details>
+
+*[Read crop_sig.png (in the cloud container).  
+Read crop_mark3.png (in the cloud container; image shown to the assistant).]*
+
+*[Crop the TO CONFIRM 3 marker area (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 -c "
+from PIL import Image; im=Image.open('render/s16_switch_matrix.png'); w,h=im.size
+im.crop((int(w*0.36),int(h*0.32),int(w*0.66),int(h*0.37))).save('$S/crop_mark3.png')"
+```
+
+</details>
+
+*[Read crop_mark3.png (in the cloud container; image shown to the assistant).]*
+
+The marker sits clear of the wires. All stages have finished; here are the transient results:
+
+*[Print the transient result table (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/bus_resistors && python3 report_bus_ef.py results | sed -n '/^## Transient/,$p'
+```
+
+</details>
+
+*[Insert result tables and the decision into the README (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import subprocess
+p='README.md'; s=open(p).read()
+tables=subprocess.run(['python3','report_bus_ef.py','results'],capture_output=True,text=True,check=True).stdout.strip()
+tables=tables.replace('## ','### ')   # under the README's "## Results"
+reps=[("RESULTS_PLACEHOLDER", tables),
+("""**Recommendation:** keep 5 kΩ. E / F are monitor modes for DC and low frequencies. Their bandwidth is set by the bus,
+and a high-impedance meter is needed in any case. A large resistor (≥ 500 kΩ) would keep the input pad fast in
+E / F, at the cost of slow modes C / D.""",
+"""- **Transient:** no overshoot in any case.
+  - With 5 kΩ, 1 % settling takes 4.8 to 28 µs at 10 / 50 pF; mode A takes 0.36 to 0.48 µs.
+  - 50 kΩ and 200 kΩ settle *slower* than 5 kΩ: the pole-zero doublet adds a slow tail.
+
+**Decision (owner, 13 Dec):** "It is acceptable for the (already crappy) input pad to become slower when loaded by
+the analog bus lines, as long as the part remains stable." It is stable everywhere, so **RB0 / RB1 = 5 kΩ is
+closed.** E / F are monitor modes for DC and low frequencies. Their bandwidth is set by the bus, and they need a
+high-impedance meter.""")]
+for a,b in reps:
+    assert s.count(a)==1,a[:40]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "^##\|^###" README.md
+```
+
+</details>
+
+Committing and pushing.
+
+*[Commit simulation results and doc updates, push (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && rm -rf macros/s16_ctrl/verification/bus_resistors/__pycache__ && git add -A macros/s16_ctrl/verification/bus_resistors macros/glue/scripts/gen_s16_switch_matrix.py macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.png macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.pdf macros/s16_ctrl/schematic/xschem/README.md docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md && git status --short && git commit -q -F - <<'EOF'
+Bus resistors RB0/RB1 in modes E/F: simulated stable; 5 k closed (owner, 13 Dec)
+
+macros/s16_ctrl/verification/bus_resistors: all four stages done (typ, dc, corners,
+tran; 1953 runs, 0 errors) and README.md with the tables.
+- Stable for RB0/RB1 0..500 k and bus capacitance 10 p..1 n over 5 MOS corners,
+  -40..125 C, ring 3.0..5.5 V: phase margin >= 89.7 deg (mode A 75.0), gain margin
+  >= 41 dB, one 0 dB crossing; no overshoot in any transient.
+- Up to ~100 k the value hardly matters: the bus capacitance becomes the input pad's
+  load (gm*beta ~ 8 uS), bandwidth ~125 kHz at 10 p, 30 kHz at 50 p (mode A 1.72 MHz);
+  50 k and 200 k settle slower than 5 k (doublet).
+- A 1 MOhm instrument costs 7..9.5 % of outp-outn whatever RB is.
+
+Owner, 13 Dec: slower is acceptable as long as the part stays stable -> RB0/RB1 5 k
+closed. TO CONFIRM 3 now covers RB2/RB3 only (monitor load on the replica output, not
+simulated); marker moved to the east control area. MODES, SHEET doc and READMEs
+updated; sheet re-checked (41 of 41 instances, 0 IS MISSING, 0 pin mismatches).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; for i in 1 2 3 4; do git push -u origin claude/l1-logic-macros 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head
+```
+
+</details>
+
+Pushed as 13f4758f. Next I'm notifying the coordinator and l2-slot, then updating the notes.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update RUNLOG, re-export chat log, push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Owner, 13 Dec: TO CONFIRM 1 (priority order) and 2 (pull-down while not valid) confirmed.** "Simulate the bus resistors
+  in modes E and F."
+  - **55d2d9a0:** markers 1 and 2 removed from the sheet, docs updated, first simulation stages.
+  - **13f4758f: `macros/s16_ctrl/verification/bus_resistors`.**
+    - **Bench:** the input pad's own loop and closed-loop benches (g2-input-pad `scripts/sim`) plus the E / F bus branch.
+      The branch is the xgate, RB swept 0 to 500 k, the harness `analog_switch_med`, and Cbus 10 p to 1 n.
+      `analog_switch_med` is the harness's per-slot bus switch: `chipalooza_frame.sch` `x23[3:0]`, read from the
+      user's harness fork, cloned read-only to /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza.
+    - **Runs:** 1953, 0 errors.
+    - **Stability:** stable everywhere. Phase margin at least 89.7° (mode A 75.0°), gain margin at least 41 dB, no
+      overshoot.
+    - **Bandwidth:** up to about 100 k the value hardly matters, because gm·β is about 8 µS. The bus capacitance loads
+      the pad: 125 kHz at 10 p, 30 kHz at 50 p. 50 k and 200 k settle slower than 5 k.
+    - **Instrument:** 1 MΩ costs 7 to 9.5 % of the signal.
+  - **Owner, mid-turn:** "acceptable for the (already crappy) input pad to become slower ... as long as the part remains
+    stable". So RB0 / RB1 = 5 k is closed. TO CONFIRM 3 now covers RB2 / RB3 only (MON load on the replica output,
+    to be checked with the `pad_ref_rb` macro).
+  - **Messaged:** the coordinator (take MODES onto migration; 4 and 5 still open) and l2-slot (RB0 / RB1 closed;
+    RB2 / RB3 check for `pad_ref_rb`).
+EOF
+cd sudelbuecher/chatlog && O=2026-12-01_opus_migration_l1-logic-macros.md && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl $O "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -1 && python3 - "$O" <<'EOF'
+import re,sys
+p=sys.argv[1]; s=open(p).read()
+s=s.replace("Claude (model not named: no model identifiers in repository files).","Claude (model not named: no model identifiers in repository files).")
+if "Redacted: model identifiers." not in s:
+    s=s.replace("The internal reasoning trace is not included.","The internal reasoning trace is not included. Redacted: model identifiers.",1)
+s=re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?","[model]",s)
+s=re.sub(r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) \d+(\.\d+)?\b","[model]",s)
+open(p,'w').write(s)
+EOF
+grep -cE "claude-(opus|sonnet|haiku|fable)-[0-9]|(Opus|Sonnet|Haiku|Fable) [0-9]" $O; cd /home/user/sudel && git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md sudelbuecher/chatlog/$O && git commit -q -m "l1-logic-macros: bus resistors simulated in E/F (13f4758f), RB0/RB1 5 k closed; chat log re-exported
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done
 ```
 
 </details>

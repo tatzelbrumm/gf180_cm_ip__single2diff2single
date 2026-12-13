@@ -333,3 +333,22 @@ Times UTC, 2026-12-01.
     only).
   - **Messaged:** the coordinator (take MODES rev 2 onto migration; assign the macro builder) and l2-slot (macro
     request; resistor change pending).
+- **Owner, 13 Dec: TO CONFIRM 1 (priority order) and 2 (pull-down while not valid) confirmed.** "Simulate the bus resistors
+  in modes E and F."
+  - **55d2d9a0:** markers 1 and 2 removed from the sheet, docs updated, first simulation stages.
+  - **13f4758f: `macros/s16_ctrl/verification/bus_resistors`.**
+    - **Bench:** the input pad's own loop and closed-loop benches (g2-input-pad `scripts/sim`) plus the E / F bus branch.
+      The branch is the xgate, RB swept 0 to 500 k, the harness `analog_switch_med`, and Cbus 10 p to 1 n.
+      `analog_switch_med` is the harness's per-slot bus switch: `chipalooza_frame.sch` `x23[3:0]`, read from the
+      user's harness fork, cloned read-only to /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza.
+    - **Runs:** 1953, 0 errors.
+    - **Stability:** stable everywhere. Phase margin at least 89.7° (mode A 75.0°), gain margin at least 41 dB, no
+      overshoot.
+    - **Bandwidth:** up to about 100 k the value hardly matters, because gm·β is about 8 µS. The bus capacitance loads
+      the pad: 125 kHz at 10 p, 30 kHz at 50 p. 50 k and 200 k settle slower than 5 k.
+    - **Instrument:** 1 MΩ costs 7 to 9.5 % of the signal.
+  - **Owner, mid-turn:** "acceptable for the (already crappy) input pad to become slower ... as long as the part remains
+    stable". So RB0 / RB1 = 5 k is closed. TO CONFIRM 3 now covers RB2 / RB3 only (MON load on the replica output,
+    to be checked with the `pad_ref_rb` macro).
+  - **Messaged:** the coordinator (take MODES onto migration; 4 and 5 still open) and l2-slot (RB0 / RB1 closed;
+    RB2 / RB3 check for `pad_ref_rb`).
