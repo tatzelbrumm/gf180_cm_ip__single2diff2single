@@ -111,9 +111,10 @@ _px0, _py0, _px1, _py1 = PAPST_PLATE
 PAPST_PLATE_SHAPES = [(_px0, _py0, _px1, round(_py0 + 21.2, 3)), (_px0, round(_py0 + 22.2, 3), _px1, _py1),
                       (_px0, _py0, round(_px0 + 6.0, 3), _py1)]
 # owner, 13 Dec 06:40: "metal4 plate a bit bigger than the text, coincident with metal5 and above nofill, the fill
-# beneath doesn't matter then": the cell's no-fill markers (PMNDMY 152/5, NDMY 111/5; papst_text has both over its
-# own box) drawn again over the whole plate, in PAPST_SHIELD
-PAPST_NOFILL = {"PMNDMY": (152, 5), "NDMY": (111, 5)}
+# beneath doesn't matter then": the metal no-fill marker PMNDMY (152/5) drawn again over the whole plate, in
+# PAPST_SHIELD; NDMY (111/5, COMP / poly fill) stays as papst_text has it (the fill beneath does not matter; one NDMY
+# box over the plate would also break DE.3, NDMY > 15000 um2 with a side > 80 um)
+PAPST_NOFILL = {"PMNDMY": (152, 5)}
 PAPST_STRAP = (_px0, round(_py1 - 1.0, 3), round(_px0 + 6.0, 3), 412.0)     # into the vss_5v0 trunk (y 400 .. 412.2)
 PAPST_BAND = (326.0, 23.0, 1268.0, 73.0)
 if SM:
