@@ -6,6 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 
 **One checked block:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, top cell `s16_sm_decoder`, **469.0 × 90.64 µm**.
 - **Schematic:** `macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch` (`docs/migration/l1-logic-macros/S16_SM_DECODER.md`).
+  Since 13 Dec this is g2-slot's hand redraw of it, with wires, at `claude/g2-slot` 7af27bad: same instances and nets.
+  Every check below passes against it.
 - **Assigned:** the owner, 13 Dec, through the coordinator, confirmed in this session: "l1-logic-macros lays out decoder and
   level shifters". Time to a finished layout came before compactness (owner, 13 Dec).
 - **Out of scope:** placement in `slot_16`, slot wiring and PEX stay with l2-slot.

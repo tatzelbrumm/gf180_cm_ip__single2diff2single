@@ -7,7 +7,7 @@
  "lvs": true,
  "lvs_log": "macros/s16_ctrl/verification/sm_decoder_layout/lvs/s16_sm_decoder.lvs.log",
  "negative": {
-  "changed": "MXG1_x1__M0",
+  "changed": "MXmon_I1_x1__M0",
   "fails": true,
   "log": "macros/s16_ctrl/verification/sm_decoder_layout/lvs_negative/s16_sm_decoder.lvs.log"
  },

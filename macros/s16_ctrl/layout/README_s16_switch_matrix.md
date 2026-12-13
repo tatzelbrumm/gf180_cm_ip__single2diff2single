@@ -6,7 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 
 **One checked block:** `macros/s16_ctrl/layout/s16_switch_matrix.gds`, top cell `s16_switch_matrix`, **578.2 × 210.14 µm**.
 - **Schematic:** `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch` and `.sym`, taken by path from g2-slot's
-  `claude/g2-slot` 169c15ca: rev 2 with the per-channel `bias_dist_pd`. Owner, 13 Dec, via the coordinator: "17 gates
+  `claude/g2-slot` 169c15ca: rev 2 with the per-channel `bias_dist_pd`. Rechecked against g2-slot's later versions at
+  7af27bad: the receivers moved into `bias_dist_pd`, and the sheets were redrawn with wires. Ports, instances and
+  nets are unchanged, and every check below passes again. Owner, 13 Dec, via the coordinator: "17 gates
   with the new bias_dist_pd". The 14 bias-selection xgates are gone; the 28 one-hot bias select lines and `bus3` are
   ports. Modes: `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`.
 - **Assigned:** the coordinator, 13 Dec ("go for the new block. cut corners with the layout. you have space on the slot"),

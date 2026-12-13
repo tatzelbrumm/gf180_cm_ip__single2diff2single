@@ -7,7 +7,7 @@
  "lvs": true,
  "lvs_log": "macros/s16_ctrl/verification/switch_matrix_layout/lvs/s16_switch_matrix.lvs.log",
  "negative": {
-  "changed": "MXDEC_XG1_x1__M0",
+  "changed": "MXDEC_Xmon_I1_x1__M0",
   "fails": true,
   "log": "macros/s16_ctrl/verification/switch_matrix_layout/lvs_negative/s16_switch_matrix.lvs.log"
  },
