@@ -866,3 +866,16 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Pushed: tatzelbrumm/gf180_cm_slot16 main a3e981e; migration 280abaf1 (merge + ACCEPTANCE); freeze branch handoff/slot16-2026-12-13 = 280abaf1 (branch, no tag push).
 - Owner's go for the rework (06:15): l2-slot (bias_dist_pd absorbs s16_bias_rx, OA / Banba floorplans, slot placement), g2-slot (sheets, wires not labels), l1-logic-macros (switch matrix / decoder cleanup). l2-slot floorplan proposal 1ecd8d81. Owner (via l1-logic-macros, 06:20): art with nothing underneath; all placements movable except pads and pad layouts in the slot.
 - Harness: fork main 092d981 already has Tim's main cce0874; slot 16 pinned via config.txt s16_version + make projects-update SLOTS=16.
+
+## 2026-12-13 09:40 UTC: owner decisions for the final slot pass
+
+| Decision | Value |
+|---|---|
+| Band S (shielded analog band) | option (a): all 7 lines, Metal1 crossings under the vss Metal2 plane |
+| Combined receiver NMOS array (l1-nmos-arrays, three MN1/MN2 pairs) | OK |
+| Disabled slot, vdd_3v3 656 nA at ff 125 C 3.6 V (decoder leakage, 172 3.3 V gates) | accepted, no power gating |
+
+Sent to l2-slot (go for the final slot pass: bias_dist_pd 81d80882, matrix and decoder claude/l1-logic-macros 3c636399,
+combined NMOS array) and to l1-nmos-arrays. No push to gf180_cm_slot16 without the owner's go.
+Owner question open: can slot 16 be powered down although it connects to pads (answer in chat, from harness RTL and
+docs/OPERATING_LIMITS.md; no run on the switch-matrix slot yet).
