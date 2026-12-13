@@ -1,4 +1,4 @@
-# xschemrc of the pad_ref_rb sheets (pad_ref_rb, vcm_rb, vref_s2d_rb, bias_tree_rb, bypass_rb), same template as schematic/xschem/xschemrc
+# xschemrc of the pad_ref_rb sheets (pad_ref_rb, vcm_rb, vref_s2d_rb, bias_tree_rb), same template as schematic/xschem/xschemrc
 
 # Set default PDK_ROOT
 if { ![info exists env(PDK_ROOT)] } {

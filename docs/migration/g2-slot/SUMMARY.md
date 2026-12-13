@@ -525,3 +525,49 @@ each sheet, nothing else changed. Log: `results/frames.txt`.
   unchanged.
 - **Results:** `macros/slot_16/verification/cace/results/` (`README.md`, per view `cases.md` / `cases.csv` /
   `cace_summary.md` / console output `cace_console.txt`, `compare_schematic_rcx.md`).
+
+## 16. Replica re-sync and bypass-capacitor macro (owner 13 Dec, via the coordinator)
+
+Base: origin/migration merged into claude/g2-slot (d612a14b). Pad sizes from claude/g2-input-pad 3510adf9 (DEVICES v6,
+floor redesign v8; not yet on migration).
+
+- **"Update the replica":** pad_ref_rb copies the pad.
+  - F = 4 x CX = nfet_06v0 30u/3u nf 2 m 4 (was 40u/2u). A single 120u device has no model bin.
+  - BNC = 1u/6u (was 1u/15u).
+  - The pad's new BNK / bnx has no counterpart: the replica has no BN and no fold sinks, vbnc comes from BNC alone,
+    and BNK's gate draws no current.
+  - The sinks' doubled W does not enter the replica.
+- **"Split off the bypass capacitors":** new macro `macros/bypass_cap` (sheet, symbol, source netlist, README).
+  - `.subckt bypass_cap c vss area=576`: one cap_nmos_06v0_b, given by gate area in um2. The layout chooses shape and
+    split and back-annotates.
+  - slot_16 instantiates it on vcm_rb (XCBM, 576 um2) and vref_rb (XCBR, 1296 um2), to vss_5v0.
+  - bypass_rb is removed from pad_ref_rb. CB stays in vcm_rb (the OTA's compensation).
+  - slot_16's xschemrc adds the macro path. slot_modes.py and devv.py include the macro netlist.
+- **Sheets:** `scripts/g2slot/check_sheets.py` 0 mismatches over 13 sheets (bypass_cap added, bypass_rb dropped). The
+  slot_16 sheet places both caps in a free area below the replica (render checked).
+- **Verification:** `scripts/g2slot/rb_v6.py`, results `macros/pad_ref_rb/verification/v6/README.md`. MOS x R
+  independent, 180 runs per reference.
+
+| Check | Limit | OA | Bandgap |
+| --- | --- | --- | --- |
+| vref | 0.47 .. 0.81 V (g2-input-pad window band at vcm 1.12 V) | 0.312 .. 0.523 V, **FAIL** at -40 / 27 C (120 / 180) | 0.283 .. 0.612 V, **FAIL** (127 / 180) |
+| vcm | SPEC 1.03 .. 1.25 (1.15 at 3.0 V) | 1.088 .. 1.149 V, pass | 1.088 .. 1.150 V, pass |
+| replica current | SPEC 35 uA typical / 46 uA max | 11.2 / 13.8 uA, pass | 12.0 / 16.3 uA, pass |
+| start-up | none | <= 1.28 us after a 1 us ramp (7 corners) | not run |
+
+- **Cause of the vref failure:** BNC's shorter L lowers vbnc by about 0.24 V. That is the pad's intended "lower the
+  floor", and the replica's vref follows it as a copy should.
+- **Open for the owner / g2-input-pad:** run the pad's window battery at vref 0.28 .. 0.47 V, or make the replica sit
+  higher than the copy. No design change was made beyond the copy.
+- At slot level (slot_modes default, typical, 5.0 V; behavioural input pad) vref is 0.399 V and the round trip still
+  closes.
+
+**Owner decision (13 Dec, via the coordinator), option (b):** the replica keeps BNC 1u/15u. This deliberately differs
+from the pad's 1u/6u; the replica header and `macros/pad_ref_rb/README.md` say so. XF stays 30u/3u nf 2 m 4. No other
+change. Rerun of check_sheets (0 mismatches) and rb_v6 (`macros/pad_ref_rb/verification/v6/README.md`):
+
+| Check | OA | Bandgap |
+| --- | --- | --- |
+| vref vs 0.47 .. 0.81 V | 0.492 .. 0.841 V: 144 / 180 pass; 36 above 0.81 V at 125 C | 0.443 .. 0.994 V: 141 / 180 pass; 31 above 0.81 V at 125 C, 8 below 0.47 V at -40 C |
+| vcm, replica current | pass (<= 13.7 uA) | pass (<= 16.2 uA) |
+| start-up | <= 1.28 us | not run |

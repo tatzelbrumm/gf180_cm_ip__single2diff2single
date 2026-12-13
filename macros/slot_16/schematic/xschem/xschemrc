@@ -18,6 +18,7 @@ append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../oa_core_pd/sch
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bg_core_pd/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bias_dist_pd/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../pad_ref_rb/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bypass_cap/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../s16_ctrl/schematic/xschem
 # glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)
 # the glue library rc needs env(PDK) (for the gf180mcu_as_sc_mcu7t3v3 symbols used inside std_nand2_2 / std_nor2_2) and

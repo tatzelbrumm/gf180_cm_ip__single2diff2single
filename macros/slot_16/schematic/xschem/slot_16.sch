@@ -1084,3 +1084,15 @@ P 10 5 3677.5 -772.5 3762.5 -772.5 3762.5 652.5 3677.5 652.5 3677.5 -772.5 {dash
 T {[P] l2s_do} 3682.5 -794.5 0 0 0.25 0.25 {layer=10}
 P 10 5 3117.5 -562.5 3187.5 -562.5 3187.5 382.5 3117.5 382.5 3117.5 -562.5 {dash=6}
 T {[P] l2s_rbus} 3122.5 -584.5 0 0 0.25 0.25 {layer=10}
+C {bypass_cap.sym} 2280 60 0 0 {name=XCBM area=576}
+N 2280 0 2260 0 {lab=vcm_rb}
+C {devices/lab_pin.sym} 2260 0 0 0 {name=lb_XCBM_vcm_rb sig_type=std_logic lab=vcm_rb}
+N 2280 120 2260 120 {lab=vss_5v0}
+C {devices/lab_pin.sym} 2260 120 0 0 {name=lb_XCBM_vss_5v0 sig_type=std_logic lab=vss_5v0}
+C {bypass_cap.sym} 2280 250 0 0 {name=XCBR area=1296}
+N 2280 190 2260 190 {lab=vref_rb}
+C {devices/lab_pin.sym} 2260 190 0 0 {name=lb_XCBR_vref_rb sig_type=std_logic lab=vref_rb}
+N 2280 310 2260 310 {lab=vss_5v0}
+C {devices/lab_pin.sym} 2260 310 0 0 {name=lb_XCBR_vss_5v0 sig_type=std_logic lab=vss_5v0}
+T {bypass caps of vcm_rb / vref_rb: macros/bypass_cap
+(owner 13 Dec); area in um2, layout picks the shape} 2130 350 0 0 0.25 0.25 {}

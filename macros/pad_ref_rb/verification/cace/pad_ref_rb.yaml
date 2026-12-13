@@ -1,0 +1,843 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck pad_ref_rb (g2-slot, 13 Dec 2026): the replica bias as a full macro (owner 13 Dec, via the coordinator).
+# Written by scripts/g2slot/cace_rb.py with its template; edit the generator. Structure of the existing decks
+# (macros/OgueyAebischerBias, macros/slot_16). Bench = scripts/g2slot/rb_v6.py drawn (templates/pad_ref_rb_tb.sch).
+# Limits and their sources: macros/pad_ref_rb/verification/v6/README.md (vref band 0.47 .. 0.81 V, 0.47 .. 0.85 V at 125 C; vcm SPEC; replica current SPEC 35 uA typical /
+# 46 uA max; start-up reported). Replica state: BNC 1u/15u (owner 13 Dec, option (b)), F = 4 x CX.
+#--------------------------------------------------------------
+
+name: pad_ref_rb
+description: Replica bias of the custom pads (vcm, vref) with the slot's reference chain
+PDK: gf180mcuD
+cace_format: 5.2
+
+authorship:
+  designer: Christoph Maier
+  creation_date: December 13, 2026
+  license: Apache-2.0
+
+paths:
+  root: ../..
+  schematic: schematic/xschem
+  netlist: verification/cace/netlist
+  templates: verification/cace/templates
+  documentation: verification/cace/_docs
+  runs: verification/cace/runs
+
+pins:
+  vdd:
+    description: Slot vdd_5v0
+    type: power
+    direction: inout
+  vss:
+    description: Slot vss_5v0
+    type: ground
+    direction: inout
+  iref:
+    description: 5 uA sourced in (bias_dist_pd output 0)
+    type: signal
+    direction: input
+  ivcm:
+    description: Bandgap leg for vcm (sourced in)
+    type: signal
+    direction: input
+  vcm:
+    description: S2D vcm = D2S vref
+    type: signal
+    direction: output
+  vref:
+    description: S2D vref
+    type: signal
+    direction: output
+  en:
+    description: Enable, 5 V level
+    type: digital
+    direction: input
+  en_b:
+    description: Enable complement, 5 V level
+    type: digital
+    direction: input
+
+default_conditions:
+  vdd:
+    description: Supply (vdd_5v0)
+    display: vdd
+    unit: V
+    typical: 5.0
+  ref:
+    description: Reference select (0 OA, 1 bandgap)
+    display: ref
+    typical: 0
+  corner_mos:
+    description: MOS corner
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner, independent of the MOS corner
+    display: Corner R
+    typical: typical
+  temp:
+    description: Temperature
+    display: Temperature
+    unit: °C
+    typical: 27
+
+parameters:
+  dc_3v0_m40C_params:
+    description: "vcm, vref and replica current (DC operating point) at vdd 3.0 V, -40 C, MOS x R independent, OA (ref 0) and bandgap (ref 1)"
+    spec:
+      Vcm:
+        display: "vcm"
+        description: "SPEC pad_ref_rb vcm band at 3.0 V (docs/SPEC.md; coordinator LIMIT_CHANGES.md)"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "vref"
+        description: "vref band at -40 C; g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window); macros/pad_ref_rb/verification/v6/README.md"
+        unit: V
+        minimum: {value: 0.47}
+        typical: {value: any}
+        maximum: {value: 0.81}
+      Ib:
+        display: "replica current"
+        description: "pad_ref_rb's supply current without the reference; limit SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 46}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref]
+    conditions:
+      vdd:
+        enumerate: [3.0]
+      temp:
+        typical: -40
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      ref:
+        enumerate: [0, 1]
+  dc_3v0_27C_params:
+    description: "vcm, vref and replica current (DC operating point) at vdd 3.0 V, 27 C, MOS x R independent, OA (ref 0) and bandgap (ref 1)"
+    spec:
+      Vcm:
+        display: "vcm"
+        description: "SPEC pad_ref_rb vcm band at 3.0 V (docs/SPEC.md; coordinator LIMIT_CHANGES.md)"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "vref"
+        description: "vref band at 27 C; g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window); macros/pad_ref_rb/verification/v6/README.md"
+        unit: V
+        minimum: {value: 0.47}
+        typical: {value: any}
+        maximum: {value: 0.81}
+      Ib:
+        display: "replica current"
+        description: "pad_ref_rb's supply current without the reference; limit SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 46}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref]
+    conditions:
+      vdd:
+        enumerate: [3.0]
+      temp:
+        typical: 27
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      ref:
+        enumerate: [0, 1]
+  dc_3v0_125C_params:
+    description: "vcm, vref and replica current (DC operating point) at vdd 3.0 V, 125 C, MOS x R independent, OA (ref 0) and bandgap (ref 1)"
+    spec:
+      Vcm:
+        display: "vcm"
+        description: "SPEC pad_ref_rb vcm band at 3.0 V (docs/SPEC.md; coordinator LIMIT_CHANGES.md)"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.15}
+      Vref:
+        display: "vref"
+        description: "vref band at 125 C; g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window); macros/pad_ref_rb/verification/v6/README.md"
+        unit: V
+        minimum: {value: 0.47}
+        typical: {value: any}
+        maximum: {value: 0.85}
+      Ib:
+        display: "replica current"
+        description: "pad_ref_rb's supply current without the reference; limit SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 46}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref]
+    conditions:
+      vdd:
+        enumerate: [3.0]
+      temp:
+        typical: 125
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      ref:
+        enumerate: [0, 1]
+  dc_hi_m40C_params:
+    description: "vcm, vref and replica current (DC operating point) at vdd 3.3 / 5.0 / 5.5 V, -40 C, MOS x R independent, OA (ref 0) and bandgap (ref 1)"
+    spec:
+      Vcm:
+        display: "vcm"
+        description: "SPEC pad_ref_rb vcm band at 3.3 / 5.0 / 5.5 V (docs/SPEC.md; coordinator LIMIT_CHANGES.md)"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "vref"
+        description: "vref band at -40 C; g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window); macros/pad_ref_rb/verification/v6/README.md"
+        unit: V
+        minimum: {value: 0.47}
+        typical: {value: any}
+        maximum: {value: 0.81}
+      Ib:
+        display: "replica current"
+        description: "pad_ref_rb's supply current without the reference; limit SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 46}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref]
+    conditions:
+      vdd:
+        enumerate: [3.3, 5.0, 5.5]
+      temp:
+        typical: -40
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      ref:
+        enumerate: [0, 1]
+  dc_hi_27C_params:
+    description: "vcm, vref and replica current (DC operating point) at vdd 3.3 / 5.0 / 5.5 V, 27 C, MOS x R independent, OA (ref 0) and bandgap (ref 1)"
+    spec:
+      Vcm:
+        display: "vcm"
+        description: "SPEC pad_ref_rb vcm band at 3.3 / 5.0 / 5.5 V (docs/SPEC.md; coordinator LIMIT_CHANGES.md)"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "vref"
+        description: "vref band at 27 C; g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window); macros/pad_ref_rb/verification/v6/README.md"
+        unit: V
+        minimum: {value: 0.47}
+        typical: {value: any}
+        maximum: {value: 0.81}
+      Ib:
+        display: "replica current"
+        description: "pad_ref_rb's supply current without the reference; limit SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 46}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref]
+    conditions:
+      vdd:
+        enumerate: [3.3, 5.0, 5.5]
+      temp:
+        typical: 27
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      ref:
+        enumerate: [0, 1]
+  dc_hi_125C_params:
+    description: "vcm, vref and replica current (DC operating point) at vdd 3.3 / 5.0 / 5.5 V, 125 C, MOS x R independent, OA (ref 0) and bandgap (ref 1)"
+    spec:
+      Vcm:
+        display: "vcm"
+        description: "SPEC pad_ref_rb vcm band at 3.3 / 5.0 / 5.5 V (docs/SPEC.md; coordinator LIMIT_CHANGES.md)"
+        unit: V
+        minimum: {value: 1.03}
+        typical: {value: any}
+        maximum: {value: 1.25}
+      Vref:
+        display: "vref"
+        description: "vref band at 125 C; g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window); macros/pad_ref_rb/verification/v6/README.md"
+        unit: V
+        minimum: {value: 0.47}
+        typical: {value: any}
+        maximum: {value: 0.85}
+      Ib:
+        display: "replica current"
+        description: "pad_ref_rb's supply current without the reference; limit SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 46}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref]
+    conditions:
+      vdd:
+        enumerate: [3.3, 5.0, 5.5]
+      temp:
+        typical: 125
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      ref:
+        enumerate: [0, 1]
+  ib_typ_params:
+    description: "replica current at typical / typical R / 27 C, 3.0 .. 5.5 V, both references"
+    spec:
+      Ib:
+        display: "replica current"
+        description: "pad_ref_rb's supply current without the reference; limit SPEC <= 35 uA typical 27 C 3.0 .. 5.5 V (owner, LIMIT_CHANGES 95f8bf7a)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 35}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb.sch
+        format: ascii
+        suffix: .data
+        variables: [null, null, Ib, Iref]
+    conditions:
+      vdd:
+        enumerate: [3.0, 3.3, 5.0, 5.5]
+      corner_mos:
+        typical: typical
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+      ref:
+        enumerate: [0, 1]
+  startup_typical_typical_27C_3v3_params:
+    description: "start-up (transient: supply and enable ramp 0 -> vdd in 1 us), OA reference, typical / R typical, 27 C, 3.3 V (the start-up set of macros/pad_ref_rb/verification/v6/README.md)"
+    spec:
+      Tcm:
+        display: "start-up vcm"
+        description: "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Tref:
+        display: "start-up vref"
+        description: "vref within 1 % of its final value, after the end of the 1 us ramp; no limit"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcm:
+        display: "vcm"
+        description: "settled vcm, 80 .. 100 us (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "vref"
+        description: "settled vref (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ib:
+        display: "replica current"
+        description: "reported here"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]
+    conditions:
+      vdd:
+        typical: 3.3
+      corner_mos:
+        typical: typical
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+      ref:
+        typical: 0
+  startup_typical_typical_27C_5v0_params:
+    description: "start-up (transient: supply and enable ramp 0 -> vdd in 1 us), OA reference, typical / R typical, 27 C, 5.0 V (the start-up set of macros/pad_ref_rb/verification/v6/README.md)"
+    spec:
+      Tcm:
+        display: "start-up vcm"
+        description: "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Tref:
+        display: "start-up vref"
+        description: "vref within 1 % of its final value, after the end of the 1 us ramp; no limit"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcm:
+        display: "vcm"
+        description: "settled vcm, 80 .. 100 us (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "vref"
+        description: "settled vref (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ib:
+        display: "replica current"
+        description: "reported here"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]
+    conditions:
+      vdd:
+        typical: 5.0
+      corner_mos:
+        typical: typical
+      corner_r:
+        typical: typical
+      temp:
+        typical: 27
+      ref:
+        typical: 0
+  startup_ss_ss_m40C_3v0_params:
+    description: "start-up (transient: supply and enable ramp 0 -> vdd in 1 us), OA reference, ss / R ss, -40 C, 3.0 V (the start-up set of macros/pad_ref_rb/verification/v6/README.md)"
+    spec:
+      Tcm:
+        display: "start-up vcm"
+        description: "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Tref:
+        display: "start-up vref"
+        description: "vref within 1 % of its final value, after the end of the 1 us ramp; no limit"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcm:
+        display: "vcm"
+        description: "settled vcm, 80 .. 100 us (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "vref"
+        description: "settled vref (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ib:
+        display: "replica current"
+        description: "reported here"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]
+    conditions:
+      vdd:
+        typical: 3.0
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ss
+      temp:
+        typical: -40
+      ref:
+        typical: 0
+  startup_ss_ff_m40C_3v0_params:
+    description: "start-up (transient: supply and enable ramp 0 -> vdd in 1 us), OA reference, ss / R ff, -40 C, 3.0 V (the start-up set of macros/pad_ref_rb/verification/v6/README.md)"
+    spec:
+      Tcm:
+        display: "start-up vcm"
+        description: "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Tref:
+        display: "start-up vref"
+        description: "vref within 1 % of its final value, after the end of the 1 us ramp; no limit"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcm:
+        display: "vcm"
+        description: "settled vcm, 80 .. 100 us (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "vref"
+        description: "settled vref (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ib:
+        display: "replica current"
+        description: "reported here"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]
+    conditions:
+      vdd:
+        typical: 3.0
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ff
+      temp:
+        typical: -40
+      ref:
+        typical: 0
+  startup_ff_ss_m40C_3v0_params:
+    description: "start-up (transient: supply and enable ramp 0 -> vdd in 1 us), OA reference, ff / R ss, -40 C, 3.0 V (the start-up set of macros/pad_ref_rb/verification/v6/README.md)"
+    spec:
+      Tcm:
+        display: "start-up vcm"
+        description: "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Tref:
+        display: "start-up vref"
+        description: "vref within 1 % of its final value, after the end of the 1 us ramp; no limit"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcm:
+        display: "vcm"
+        description: "settled vcm, 80 .. 100 us (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "vref"
+        description: "settled vref (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ib:
+        display: "replica current"
+        description: "reported here"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]
+    conditions:
+      vdd:
+        typical: 3.0
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ss
+      temp:
+        typical: -40
+      ref:
+        typical: 0
+  startup_ff_ff_125C_5v5_params:
+    description: "start-up (transient: supply and enable ramp 0 -> vdd in 1 us), OA reference, ff / R ff, 125 C, 5.5 V (the start-up set of macros/pad_ref_rb/verification/v6/README.md)"
+    spec:
+      Tcm:
+        display: "start-up vcm"
+        description: "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Tref:
+        display: "start-up vref"
+        description: "vref within 1 % of its final value, after the end of the 1 us ramp; no limit"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcm:
+        display: "vcm"
+        description: "settled vcm, 80 .. 100 us (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "vref"
+        description: "settled vref (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ib:
+        display: "replica current"
+        description: "reported here"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]
+    conditions:
+      vdd:
+        typical: 5.5
+      corner_mos:
+        typical: ff
+      corner_r:
+        typical: ff
+      temp:
+        typical: 125
+      ref:
+        typical: 0
+  startup_ss_ss_125C_3v0_params:
+    description: "start-up (transient: supply and enable ramp 0 -> vdd in 1 us), OA reference, ss / R ss, 125 C, 3.0 V (the start-up set of macros/pad_ref_rb/verification/v6/README.md)"
+    spec:
+      Tcm:
+        display: "start-up vcm"
+        description: "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Tref:
+        display: "start-up vref"
+        description: "vref within 1 % of its final value, after the end of the 1 us ramp; no limit"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcm:
+        display: "vcm"
+        description: "settled vcm, 80 .. 100 us (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vref:
+        display: "vref"
+        description: "settled vref (reported here; limited in dc_*)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Ib:
+        display: "replica current"
+        description: "reported here"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Iref:
+        display: "iref"
+        description: "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: pad_ref_rb_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]
+    conditions:
+      vdd:
+        typical: 3.0
+      corner_mos:
+        typical: ss
+      corner_r:
+        typical: ss
+      temp:
+        typical: 125
+      ref:
+        typical: 0
