@@ -94,6 +94,7 @@ SM_SUPPLY_NETS = {"vdd_3v3", "vdd_5v0", "vss_5v0", "vss_3v3"}
 SM_SHEET = os.path.join(ROOT, "macros", "slot_16", "netlist", "lvs", "s16_switch_matrix_sheet.spice")
 SM_CDL = (P.LOCK["s16_switch_matrix"][0], "macros/s16_ctrl/netlist/lvs/s16_switch_matrix.cdl")   # flattened to devices
 RX_CELL = "s16_bias_rx"
+SM_PAD = 1.4          # depth of the switch matrix's supply pads (3.0 x 1.4 um Metal3 at its edges)
 SM_EDGE = 3.0          # a supply pin within this distance of the block's bottom / top edge gets a strap to the trunk
 
 
@@ -165,12 +166,19 @@ def sm_supply_pins(gds, at):
             if not t.is_text() or t.text.string not in SM_SUPPLY:
                 continue
             pt = t.text.trans.disp
+            px, py = pt.x * ly.dbu, pt.y * ly.dbu
+            side = "bottom" if py - bb.bottom < SM_EDGE else "top" if bb.top - py < SM_EDGE else None
+            if side is None:
+                continue
+            # the pad only: the supply's Metal3 inside the block runs on from the pad (dba6c16b: vss 58 um, vdd5 97 um
+            # long), so the strap and its Via3 cover the label's 3.2 x 1.4 um at the edge, never the whole polygon
+            clip = (db.DBox(px - 1.6, bb.top - SM_PAD, px + 1.6, bb.top) if side == "top" else
+                    db.DBox(px - 1.6, bb.bottom, px + 1.6, bb.bottom + SM_PAD))
             for poly in shapes.each():
                 if poly.inside(pt) or poly.bbox().contains(pt):
-                    pb = poly.bbox().to_dtype(ly.dbu)
-                    side = ("bottom" if pb.bottom - bb.bottom < SM_EDGE else
-                            "top" if bb.top - pb.top < SM_EDGE else None)
-                    if side:
+                    r = db.Region(poly) & db.Region(clip.to_itype(ly.dbu))
+                    if not r.is_empty():
+                        pb = r.bbox().to_dtype(ly.dbu)
                         out.append((SM_SUPPLY[t.text.string], lay,
                                     (pb.left + dx, pb.bottom + dy, pb.right + dx, pb.top + dy), side))
                     break
