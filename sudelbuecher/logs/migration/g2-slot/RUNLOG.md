@@ -361,3 +361,18 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
 - Open:
   - 5 testbenches place the top symbol and now have 20 open pins (not touched);
   - the slot CACE template drives only dig_in0..6, so the deck needs reworking for the matrix.
+
+## 2026-12-13 04:30 UTC: bias_dist_pd redesign, per-channel sources (owner: "DO NOT WASTE TIME WITH bias_dist_pd LEFT AS IT IS")
+
+- bias_dist_pd (81 devices):
+  - irb, ivcm, s2d_iref and d2s_iref each get four cascoded legs: OA, BG, harness receiver, external receiver;
+  - iref (bus 3) gets OA and BG legs;
+  - selection is one-hot by cascode gate (TN / TP / PU) from the decoder's 28 select lines;
+  - ivcm follows BRB.
+- s16_bias_rx outputs the gate lines vpg / vpc (MPR 24u/4u nf 4 + MPRC 12u/1u nf 2).
+- s16_switch_matrix.sch: the 14 bias xgates are gone; the select lines, gate lines and bus3 are now ports. The decoder is unchanged.
+- check_sheets 0. Commit 169c15ca.
+- Smoke check (bdadd2a1): each channel gets its own leg.
+  - Currents at 27 / 125 °C: OA 4.89 / 5.47 µA, BG 5.24 / 5.65 µA, harness and external 5.08 µA.
+  - OA off keeps irb and ivcm.
+- Open: the testbenches and CACE templates of pad_ref_rb and bias_dist_pd still place the old bias_dist_pd symbol.
