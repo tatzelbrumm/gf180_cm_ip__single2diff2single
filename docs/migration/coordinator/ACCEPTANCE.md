@@ -1665,3 +1665,27 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Not rerun: MC200, loopsweep, stress, the full lincap deck (the session's v8 results on sudel_buecher
   `sudelbuecher/logs/migration/g2-input-pad/floor/v8/`).
 - Open: s2d_slot layout (l2-slot), replica copies in pad_ref_rb (g2-slot), deck v_ref 1.2 V cases (g1-test-decks).
+
+## Replica, bypass_cap and three CACE decks: claude/g2-slot a5b63c9c (merged 0dafbc36) and pad_ref_rb / bypass_cap layouts from claude/l2-slot 32af3ed7 (by path, 04eea35b)
+
+- Owner (13 Dec): replica BNC 1u/15u in the replica only (pad keeps 1u/6u); bypass caps split off as macro
+  `bypass_cap`; thin-dummy resistor cells in pad_ref_rb; vref band 0.47..0.85 V at 125 C (LIMIT_CHANGES 58afa8a6);
+  deck limits option (b); bg_core_pd corners MOS x R independent.
+- Reruns in clean worktrees (13 Dec):
+
+| Item | Commit | Result |
+| --- | --- | --- |
+| Replica verification `rb_v6.py` (corners OA, corners bg, startup) | g2-slot 09c62bc3 | result files byte-identical |
+| Input window at 125 C, vref 0.81 / 0.83 / 0.85 V | g2-input-pad 67dd4c07 | 14 result files byte-identical; inside, no failure |
+| CACE `pad_ref_rb.yaml` (375 runs) | g2-slot a5b63c9c | same table as reported: OA 180/180; bandgap 149/180 (vref above 0.85 V at 125 C, below 0.47 V at -40 C: known, no design change) |
+| CACE `oa_core_pd.yaml`, `bg_core_pd.yaml` | g2-slot a5b63c9c | all pass (60 resp. 180 runs per case) |
+| `check_sheets.py` | merged 04eea35b | TOTAL MISMATCHES 0 |
+| pad_ref_rb layout (71.10 x 46.41 um) | l2-slot 32af3ed7 and merged 04eea35b | KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, XOR 0 |
+| oa_core_pd, bg_core_pd rebuild with the new p3block | merged 04eea35b | all checks pass, XOR 0 |
+| bypass_cap_1296 (39.76 x 39.06), bypass_cap_576 (27.76 x 27.06) | merged 04eea35b | all checks pass |
+
+- Not taken: the input pad cell (pad75) and the strip s2d_slot from claude/l2-slot (rebuild in progress, owner
+  13 Dec: the slot side owns them). docs/migration/l2-slot/STRETTO_PAD.md and STRETTO_S2D.md describe those
+  unmerged blocks.
+- Open: bandgap-reference vref band at both ends; RB2 / RB3 bus loading on the replica (switch matrix TO CONFIRM 3);
+  slot pass (slot_16 still holds the old blocks).
