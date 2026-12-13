@@ -1729,3 +1729,23 @@ says to merge them.
 
 Reported by l1-logic-macros, not re-checked here: the PDK xschem symbols `mux4_2.sym` (and mux4_1, and3/4, or3/4, nor3b/bb, oa21, oa22,
 oai21, oai22) netlist their pins in a different order than the subcircuit; `std_mux4_2` uses a corrected copy.
+
+## Slot CACE deck, schematic view, rerun on migration 1f1d9539 (owner asked, 13 Dec; no new result files)
+
+`cd macros/slot_16/verification/cace && cace slot_16.yaml -s schematic -j 4 --no-plot` in a detached worktree of `migration` 1f1d9539
+(this state has the replica re-sync, the input pad with all six DDA units, and xc/yc/vref wired in `slot_16.sch`). Run time 31 s.
+Result: 176 of 176 parameter rows pass, as on 4 Dec. The stored files under `results/schematic/` (4 Dec) are not replaced.
+
+| Measurement | 4 Dec, min..max | 13 Dec, min..max |
+| --- | --- | --- |
+| Vcm | 0..1.25 V | 0..1.25 V |
+| Vref | 0..0.958 V | 0..0.994 V |
+| Ivdd5 (slot vdd_5v0) | 0.007..273.4 µA | 0.013..243.5 µA |
+| Ivdd3 (slot vdd_3v3) | 0.385..2647 nA | −922.7..2846 nA |
+| Iring (pad ring) | 0.001..1462 µA | 0.001..1483 µA |
+| Ven_hvd, Vpadout, Ivddd | unchanged | unchanged |
+
+To look at: Ivdd3 goes negative (−0.92 µA, was +1.32 µA) in one case, `B_ss_ff_m40C_3v3_3v0_mode01` mode 0 (OA reference; MOS ss,
+resistor ff, −40 °C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, i.e. 5 V rail below the 3.3 V rail). The deck sets no limit on Ivdd3, so it passes.
+The docs step at the end of the run fails (KLayout looks for `sg13g2.lyp` in the gf180mcuD tech directory); it does not affect the results.
+The rcx view waits for a re-extraction of `slot_16`.
