@@ -159,6 +159,12 @@ def sheet():
     for n, lab in labs0.items():   # name the two reference nets (the B sources read them)
         a = sp(f"s16_an_0_{n}")
         s.inst("devices/lab_wire.sym", a[0] + 30, a[1], 0, 0, f"name=lw_{n} sig_type=std_logic lab={lab}")
+    # ---- xc / yc (the M1 / M2 drains, all six DDA units in the pad cell since l2-input-pad 5e599e47): slot bottom pins <->
+    #      XP0 bottom pins, short stubs with labels (a wire would cross the output pad part)
+    for n in ("xc", "yc"):
+        for q, nm in ((sp(f"s16_an_0_{n}"), f"s_{n}"), (p0(n), f"p_{n}")):
+            s.wire(q, (q[0], q[1] + 20), f"s0_{n}")
+            s.inst("devices/lab_pin.sym", q[0], q[1] + 20, 1, 1, f"name=l{nm} sig_type=std_logic lab=s0_{n}")
     # ---- output pad part: straight wires (same row order)
     for n in ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"]:
         a, b = sp(f"s16_an_1_{n}"), p1(n)
@@ -479,6 +485,7 @@ def netcheck():
     exp += [("x1", f"dig_out{k}", f"=do{k}") for k in range(12)]
     exp += [("x1", f"s16_an_0_{n}", f"XP0.{n}") for n in ["outp", "outn", "vcm", "vref", "vbp", "x", "y"]]
     exp += [("x1", f"s16_an_1_{n}", f"XP1.{n}") for n in ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"]]
+    exp += [("x1", "s16_an_0_xc", "XP0.xc"), ("x1", "s16_an_0_yc", "XP0.yc"), ("x1", "s16_an_0_xc", "=s0_xc"), ("x1", "s16_an_0_yc", "=s0_yc")]
     errs = []
     for i, pin, want in exp:
         got = con.get(i, {}).get(pin)

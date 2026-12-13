@@ -16,7 +16,7 @@
 + analog_bus0 analog_bus1 analog_bus2 analog_bus3
 + s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp s16_an_0_x s16_an_0_y
 + s16_an_1_en_hvd s16_an_1_vfb s16_an_1_vabp s16_an_1_a s16_an_1_vcn2 s16_an_1_b s16_an_1_vabn
-+ dig_out0 dig_out1 dig_out2 dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10 dig_out11
++ dig_out0 dig_out1 dig_out2 dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10 dig_out11 s16_an_0_xc s16_an_0_yc
 XC vdd_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6
 + en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b bs5 bs5_b
 + s16_an_0_outp s16_an_0_outn d2s_vinp d2s_vinn bus0_i bus1_i vcm_rb vref_rb vcm vref s16_ctrl
@@ -45,7 +45,10 @@ Vsr0 vref s16_an_0_vref 0
 * Supplies vdd_5v0 / vss_5v0 (before the split: the pad ring DVDD / DVSS); iref = the distribution leg that fed the
 * pad's iref (now internal: s2d_iref); vcm = the replica vcm; outp / outn = the pad outputs as before; vbp, x, y: new
 * core-edge nets to the pad part (s16_an_0_vbp / _x / _y). Netlist: macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice
-XS2D vdd_5v0 vss_5v0 s2d_iref en_3v3 en_3v3_b vcm s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_0_outp s16_an_0_outn s2d_slot
+* vref / xc / yc: new crossings of the input pad split with all six DDA units in the pad cell (l2-input-pad 5e599e47):
+* xc / yc (the M1 / M2 drains) leave the slot as ports s16_an_0_xc / s16_an_0_yc to the pad part
+XS2D vdd_5v0 vss_5v0 s2d_iref en_3v3 en_3v3_b vcm s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_0_outp s16_an_0_outn s16_an_0_vref
++ s16_an_0_xc s16_an_0_yc s2d_slot
 * slot part of the split output pad (g2-output-pad, option (c) = cut G+AB with XPS; coordinator's go 2026-12-03 13:40):
 * level shifter with its input inverters (on vdd_3v3) and the en_3v3 pull-down, bias tree, en_delay, the amplifier
 * without the class-AB control / replica halves / clamps (those are in the pad part). Supplies vdd_5v0 / vss_5v0 (before the

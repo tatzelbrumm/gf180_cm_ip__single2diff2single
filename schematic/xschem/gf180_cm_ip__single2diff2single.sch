@@ -342,3 +342,11 @@ T {Slot supplies vdd_3v3 / vdd_5v0 are the slot's switched supplies. Source netl
 T {Template: the IHP top sheet sg13cmos5l_cm_ip__single2diff2single.sch (pads beside the core, ports in a column on the left).} 60 -2146 0 0 0.3 0.3 {}
 C {devices/title.sym} 160 530 0 0 {name=l0
 author="g2-slot (style of the IHP sheets)"}
+N 460 -340 460 -320 {lab=s16_an_0_xc}
+C {devices/lab_pin.sym} 460 -320 1 1 {name=l_xsxc sig_type=std_logic lab=s16_an_0_xc}
+N 500 -340 500 -320 {lab=s16_an_0_yc}
+C {devices/lab_pin.sym} 500 -320 1 1 {name=l_xsyc sig_type=std_logic lab=s16_an_0_yc}
+N 1380 -690 1380 -670 {lab=s16_an_0_xc}
+C {devices/lab_pin.sym} 1380 -670 1 1 {name=l_xpxc sig_type=std_logic lab=s16_an_0_xc}
+N 1340 -690 1340 -670 {lab=s16_an_0_yc}
+C {devices/lab_pin.sym} 1340 -670 1 1 {name=l_xpyc sig_type=std_logic lab=s16_an_0_yc}
