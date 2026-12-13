@@ -1,0 +1,46 @@
+{
+ "slot_um": [
+  0.0,
+  0.0,
+  1274.27,
+  412.71000000000004
+ ],
+ "base": "source/slot16_base/slot_16_with_aloisius_papst.gds",
+ "top_cell": "slot_16",
+ "origin_um": [
+  391.25,
+  36.25
+ ],
+ "art_box_um": [
+  391.25,
+  36.25,
+  521.25,
+  166.25
+ ],
+ "art_size_um": [
+  130.0,
+  130.0
+ ],
+ "free_rect_um": [
+  212.5,
+  20.0,
+  700.0,
+  182.5
+ ],
+ "free_rect_size_um": [
+  487.5,
+  162.5
+ ],
+ "fraction_of_free_rect": [
+  0.26666666666666666,
+  0.8
+ ],
+ "margins_to_free_rect_um": {
+  "left": 178.75,
+  "right": 178.75,
+  "bottom": 16.25,
+  "top": 16.25
+ },
+ "distance_to_circuit_reserve_um": 178.75,
+ "nearest_base_shape_within_um": 40
+}
