@@ -1,5 +1,64 @@
 # slot_16 (session l2-slot): assembled, routed, checked
 
+## Slot pass with the switch matrix (13 Dec 2026, owner's option B "go for the new block", 03:50 UTC)
+
+The deliverable is the slot with `s16_switch_matrix` only (owner, 03:55 UTC: the package with the old `s16_ctrl`,
+923c8f10, is not to be used). Sheets: g2-slot 169c15ca (slot sheet taken by path; `s16_switch_matrix` netlisted from its
+.sch by `scripts/l2_slot/sm_sheet.py` into `macros/slot_16/netlist/lvs/s16_switch_matrix_sheet.spice`).
+
+| inst | cell | source | size (um) | lower left (um) |
+| --- | --- | --- | --- | --- |
+| XSM (sheet XC) | `s16_switch_matrix` | l1-logic-macros dba6c16b (ACCEPTANCE bb20468f) | 578.2 x 210.14 | 384.3, 21.0 |
+| XD | `bias_dist_pd` | this session, common-centroid arrays (f4a04a26) | 198.8 x 92.4 | 392.0, 245.0 |
+| XRX0 / XRX1 / XRXE | `s16_bias_rx` | this session (603cf34e); inside the matrix on the sheet, beside it here | 23.8 x 65.8 | 602 / 651 / 700, 245.0 |
+| XIS / XID | `std_inv_2` | glue cell (the pads' en_3v3_b) | 4.2 x 4.8 | 364.0 / 371.0, 66.5 |
+| others | as in the pass below | | | |
+
+- **Switch matrix:** decoder, 17 xgates, pull-downs, bus resistors. Its harness pins are on its east edge in the wrapper's
+  order, its select lines on its top edge under bias_dist_pd, its analog pins on its west edge. Supplies: vdd3 pad
+  bottom, vdd5 / vss pads top. Each pad has a Metal4 strap to its Metal5 trunk, with Via3 on the pad only.
+- **bias_dist_pd:** four cascoded legs per output, one-hot by cascode gate (owner, 04:10). Common centroid (owner,
+  04:45): one `rot_mirror` of l1-pmos-arrays' generator per gate line, pinned 52fd4122 (`scripts/l2_slot/bd_prims.py`):
+
+  | gate line | legs x units |
+  | --- | --- |
+  | OA | 5 x 20 |
+  | BG | 5 x 4 |
+  | EXT | 4 x 4 |
+  | H1 / H0 | 2 x 4 each |
+
+  The arrays are point-symmetric with end dummies. The irb / ivcm cascodes of each source sit on one gate line. Single
+  cascodes, TN / TP / PU and PS are simple cells.
+- **s16_bias_rx:** MPR as a matched 2-slot array, MN1 / MN2 on one NMOS gate line, both with end dummies.
+- **Aloisius art window** (owner, 04:55 UTC): lower left (1000.0, 160.0), 145 x 215 um. It is kept free on every layer
+  (router keep-out, no supply metal; `art_window_check`). The harness fan-in runs below it. With the frame's
+  `aloisius_art` placed upright at (1003.8, 164.1) a copy has KLayout DRC 0. The art goes in at the end (owner, 3 Dec).
+- **Harness fan-in:** 37 landings, each on a grid row of its own.
+
+**Routing:** first attempt.
+
+**Checks** (`macros/slot_16/verification/layout/RESULTS.json`):
+- KLayout DRC: **0**.
+- LVS: **match**; ports ok.
+- Negative test: **fails as it must**.
+- Pad rails and harness strips: **clean**.
+- Art window: **empty**.
+- Strip probe: **LVS match**; 9 + 7 labels on their own nets.
+- Magic DRC: **0**.
+- netgen: **match**.
+- Latch-up: LU.3 / LU.4 **ok**; LU.7 no region below 3 %.
+
+**rcx / pex:** 3229 devices; rcx 12012 R and 17567 C (from the candidate 1ee7acbc, `--source`).
+
+Rerun:
+
+    python3 scripts/l2_slot/p3prims.py fetch; python3 scripts/l2_slot/bd_prims.py fetch
+    python3 scripts/l2_slot/p3slotroute.py . route; python3 scripts/l2_slot/p3slotroute.py . supplies
+    python3 scripts/l2_slot/p3slotroute.py . check
+    python3 scripts/l2_slot/rcx_slot16.py macros/slot_16/layout/slot_16.gds --source "<repo> @ <commit> <path>"
+    (blocks: python3 scripts/l2_slot/bd_prims.py; python3 scripts/l2_slot/bd_prims.py nmos rx_mn;
+     python3 scripts/l2_slot/p3block.py . bias_dist_pd all; python3 scripts/l2_slot/p3block.py . s16_bias_rx all)
+
 ## Slot pass of 13 Dec 2026 (owner's go 03:10 UTC, via the coordinator)
 
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), against the sheet
