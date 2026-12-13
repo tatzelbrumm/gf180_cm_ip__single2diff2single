@@ -1767,3 +1767,15 @@ the script stops at `import l1_checks`), then `python3 macros/glue/scripts/layou
 | Magic DRC / netgen LVS | 0 / match |
 | Latch-up LU.3 / LU.4 (≤ 15 µm) / LU.7 (> 3 %) | 0 over / 0 without tap / 0 below |
 | Rebuild vs committed GDS | XOR 0 (route JSON differs only in run time; lvsdb in ordering) |
+
+## Slot CACE deck as a power-up transient: claude/g2-slot 050096f8 (owner's go in g2-slot's session, 13 Dec; merged)
+
+The DC operating point was ill-conditioned at some corners (several DC states; tight tolerances gave 6 non-converging
+cases, a negative Ivdd3 and a factor-2 spread in Ivdd5). Now: vdd_3v3 / vdd_5v0 ramp 0 → V in 5 µs, enable 5 → 10 µs,
+120 µs, averages over 96..120 µs. MOS capacitors linear at 2.0 / 2.1 fF/µm² (`templates/caps_lin.spice`): the PDK's
+expression form stalls transients, and l2-output-pad's charge form left four corners crawling for over 10 min.
+
+Clean rerun of 050096f8: `cd macros/slot_16/verification/cace && cace slot_16.yaml -s schematic -j 4 --no-plot` (66 s), then
+`python3 scripts/g2slot/cace_slot16_table.py <RUN> schematic macros/slot_16/verification/cace/results/schematic`:
+39/39 pass; `cases.csv` byte-identical, `cases.md` differs only in the run name. Ivdd3 ≥ 0 in every case
+(+1319.3 nA at OA ss/ff −40 °C 3.3/3.0 V, where the op gave −922.7 nA).
