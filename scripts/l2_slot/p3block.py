@@ -387,11 +387,8 @@ block("gf180mcu_IOPadSingle2Diff", [_S2D_SRC + f for f in ("gf180mcu_IOPadSingle
       add={"gf180mcu_IOPadSingle2Diff": [
           "XM1 xc yc outp vcm DVDD VSS vbp unit_r2",                     # s2d_slot.spice's M1 / M2, moved in
           "XM2 xc yc outn vcm DVDD VSS vbp unit_r2",
-          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1",           # pmos_dda_tails6: 16 x 1 um end dummies
-          "XRDM0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",   # deg_r6_ab: one dummy stripe per end
-          "XRDM1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",
-          "XRDT0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u",      # rtie_pair: one dummy stripe per end
-          "XRDT1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u"],
+          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1"],          # pmos_dda_tails6: 16 x 1 um end dummies
+          # deg_r6_ab / rtie_pair from l1-passives b8244125: their dummy stripes are floating thin poly, not devices
           # the pad's CDM diodes (the sheet reader skips D cards; the pad netlist has them)
           "gf180_cm_io__asig_in": [f"D{k}{i} {a} {c} {m} area=20p pj=42u" for i in (1, 2)
                                    for k, a, c, m in (("N", "VSS", "ana", "diode_nd2ps_06v0"),

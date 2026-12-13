@@ -1,6 +1,6 @@
 {
  "block": "gf180mcu_IOPadSingle2Diff",
- "sheets_commit": "59ec78bc",
+ "sheets_commit": "32af3ed7",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/drc/gf180mcu_IOPadSingle2Diff.klayout.drc/gf180mcu_IOPadSingle2Diff.lyrdb",
@@ -499,7 +499,7 @@
    "source": "claude/l1-nmos-arrays eb731a63 line_array.py",
    "size": [
     3.32,
-    8.82
+    17.82
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_rb.py",
    "netlist": "-"
@@ -565,8 +565,8 @@
    "netlist": "-"
   },
   "prs_ccb": {
-   "commit": "ecd95c71",
-   "source": "ecd95c71 macros/passives/layout/gds/capb_cb.gds",
+   "commit": "b8244125",
+   "source": "b8244125 macros/passives/layout/gds/capb_cb.gds",
    "size": [
     16.44,
     15.06
@@ -575,11 +575,11 @@
    "netlist": "-"
   },
   "prs_rvcm": {
-   "commit": "b7ad4fa8",
-   "source": "b7ad4fa8 macros/s16_core/layout/klayout/prims/l2s_rvcm.gds",
+   "commit": "b8244125",
+   "source": "l1-passives b8244125 bg_res.py --res RVCM:ivcm:vssv:26 --dummy-w 0.2",
    "size": [
     13.3,
-    46.2
+    42.4
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_rb.py",
    "netlist": "-"
@@ -658,7 +658,7 @@
    "commit": "eb731a63",
    "source": "claude/l1-nmos-arrays eb731a63 line_array.py",
    "size": [
-    3.32,
+    4.1,
     53.48
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_s2d.py",
@@ -755,20 +755,20 @@
    "netlist": "-"
   },
   "s2p_deg": {
-   "commit": "ecd95c71",
-   "source": "ecd95c71 macros/passives/layout/gds/deg_r6_ab.gds",
+   "commit": "b8244125",
+   "source": "b8244125 macros/passives/layout/gds/deg_r6_ab.gds",
    "size": [
-    38.0,
+    36.0,
     43.65
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",
    "netlist": "-"
   },
   "s2p_rtie": {
-   "commit": "ecd95c71",
-   "source": "ecd95c71 macros/passives/layout/gds/rtie_pair.gds",
+   "commit": "b8244125",
+   "source": "b8244125 macros/passives/layout/gds/rtie_pair.gds",
    "size": [
-    7.2,
+    5.2,
     8.73
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",

@@ -77,23 +77,23 @@ Flattening unmatched subcell unit_r2 in circuit gf180mcu_IOPadSingle2Diff (1)(6 
 
 Cell gf180mcu_IOPadSingle2Diff (0) disconnected node: VDD
 Cell gf180mcu_IOPadSingle2Diff (1) disconnected node: VDD
-Class gf180mcu_IOPadSingle2Diff (0):  Merged 89 parallel devices.
+Class gf180mcu_IOPadSingle2Diff (0):  Merged 86 parallel devices.
 Class gf180mcu_IOPadSingle2Diff (0):  Merged 18 series devices.
-Class gf180mcu_IOPadSingle2Diff (1):  Merged 26 parallel devices.
+Class gf180mcu_IOPadSingle2Diff (1):  Merged 23 parallel devices.
 Class gf180mcu_IOPadSingle2Diff (1):  Merged 18 series devices.
 Cell gf180mcu_IOPadSingle2Diff (0) disconnected node: VDD
 Cell gf180mcu_IOPadSingle2Diff (1) disconnected node: VDD
 Subcircuit summary:
 Circuit 1: gf180mcu_IOPadSingle2Diff       |Circuit 2: gf180mcu_IOPadSingle2Diff       
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (30->9)                    |ppolyf_u_1k_6p0 (30->9)                    
+ppolyf_u_1k_6p0 (26->8)                    |ppolyf_u_1k_6p0 (26->8)                    
 pfet_06v0 (88->25)                         |pfet_06v0 (25)                             
 nfet_06v0_dss (8->1)                       |nfet_06v0_dss (8->1)                       
 diode_pd2nw_06v0 (2->1)                    |diode_pd2nw_06v0 (2->1)                    
 pfet_06v0_dss (12->1)                      |pfet_06v0_dss (12->1)                      
 diode_nd2ps_06v0 (2->1)                    |diode_nd2ps_06v0 (2->1)                    
 ppolyf_u (4->1)                            |ppolyf_u (4->1)                            
-Number of devices: 39                      |Number of devices: 39                      
+Number of devices: 38                      |Number of devices: 38                      
 Number of nets: 27                         |Number of nets: 27                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.

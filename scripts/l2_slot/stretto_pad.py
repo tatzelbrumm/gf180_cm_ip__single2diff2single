@@ -12,10 +12,12 @@ y 208 .. 265.
 
 Cells, pinned by commit (left column, bottom to top):
     s2p_tails   pmos_dda_tails6 (l1-pmos-arrays 2fb8efe9): the twelve tail sources, vbp, vdd = DVDD
-    s2p_deg     deg_r6_ab (l1-passives ecd95c71): the six units' degeneration resistors, body DVSS
+    s2p_deg     deg_r6_ab (l1-passives b8244125, thin floating poly dummies, 36.00 x 43.65): the six units'
+                degeneration resistors, body DVSS
     s2p_pairs   pmos_dda_pairs6 (2fb8efe9): the twelve input devices, one tub each; u0 / u1 = A1 / A2 (inner quad),
                 u2 / u3 = F2 / F1, u4 / u5 = M1 / M2
-    s2p_rtie    rtie_pair (ecd95c71): the clamp gate ties RN (ng - DVSS) and RP (pg - DVDD), body VSS
+    s2p_rtie    rtie_pair (b8244125, thin dummies, 5.20 x 8.73): the clamp gate ties RN (ng - DVSS) and RP
+                (pg - DVDD), body VSS
     s2p_pad     the pad, wrapped: its ana label at the wrapper's top level, the clamp gate-tie bars ng / pg of
                 l2-input-pad's pad75 (labels ng / pg), a token outline at the origin (its metal is an obstacle
                 everywhere)
@@ -37,7 +39,7 @@ import p3prims as P  # noqa: E402
 ROOT = P.ROOT
 PAD_GDS = "macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz"
 PAD_CELL = "gf180_cm_io__asig_in_cdmr"
-PMOS, PASSIVES = "2fb8efe9", "ecd95c71"
+PMOS, PASSIVES = "2fb8efe9", "b8244125"      # l1-passives b8244125: thin floating poly dummies (owner 13 Dec)
 SRC = {
     "s2p_tails": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_tails6.gds", "pmos_dda_tails6"),
     "s2p_pairs": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_pairs6.gds", "pmos_dda_pairs6"),
@@ -205,9 +207,11 @@ def place():
 
 
 # core-edge pins (Metal2, top edge): vbp straight up from the tails' vbp bus on the left, then the nets in the order
-# of the pairs' columns (u2 / u3 F, u0 / u1 A, u4 / u5 M)
-CORE = {"vbp": (1.5, 3.6), "outn": (4.2, 8.4), "outp": (9.8, 14.0), "y": (15.4, 19.6), "x": (21.0, 25.2),
-        "vref": (26.6, 30.1), "yc": (31.5, 35.0), "xc": (36.4, 39.9), "vcm": (41.3, 46.2)}
+# of the pairs' columns (u2 / u3 F, u0 / u1 A, u4 / u5 M). The pin list is the interface to the strip (stretto_s2d.PAD_X,
+# strip y = 75.005 - pad x), first routed in 733e1d4e from wider windows; each window now holds just that track.
+PINS = {"vbp": 2.45, "outn": 6.65, "outp": 13.65, "y": 15.75, "x": 21.35, "vref": 26.95, "yc": 34.65, "xc": 37.45,
+        "vcm": 41.65}
+CORE = {n: (round(x - 0.30, 2), round(x + 0.30, 2)) for n, x in PINS.items()}
 
 
 NOTCH = {(34, 0): 0.115, (36, 0): 0.135}     # half of just under M1.2a 0.23 / M2.2a 0.28

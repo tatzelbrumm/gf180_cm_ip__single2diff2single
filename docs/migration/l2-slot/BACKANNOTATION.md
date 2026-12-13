@@ -173,7 +173,7 @@ edited.
 | XA1, XA2, XF1, XF2 | four units | units u0 (A1), u1 (A2), u3 (F1), u2 (F2) of the same cells | none (unit assignment) |
 | unit_r2 tails, pairs, resistors | MTa / MTb, MMa / MMb, RR0..RR3 | as l1-pmos-arrays' `pmos_dda` (2fb8efe9) and l1-passives' `deg_r6_ab` (ecd95c71) draw them | none |
 | (new) tail dummies | - | `pmos_dda_tails6`: 16 end dummies of 1 um, L 4, G vbp, D = S = B = DVDD | add W 16 u L 4 u |
-| (new) resistor dummies | - | `deg_r6_ab`: one dummy stripe per end (1 x 36.3 um, on DVSS); `rtie_pair`: one per end (1 x 5 um, on its body VSS) | add 2 x 1 u x 36.3 u, 2 x 1 u x 5 u |
+| resistor dummies | - | `deg_r6_ab` and `rtie_pair` from l1-passives b8244125: their dummy stripes are floating thin poly lines, not devices (owner 13 Dec) | none (no dummy resistor instances) |
 | Rsub | DVSS - VSS (the substrate, a simulation element) | not drawn: the substrate joins DVSS and VSS in both extractions (one net) | keep for simulation; not an LVS device |
 | the pad's CDM diodes DN1 / DN2 / DP1 / DP2 | in the pad netlist | drawn (pad, unchanged) | none (the reference writes them as cards, the sheet reader skips D cards) |
 | RN / RP (clamp gate ties) | `s2d_pad_in` | `rtie_pair` right of the PAD riser, body VSS | none |

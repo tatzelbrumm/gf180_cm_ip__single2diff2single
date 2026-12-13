@@ -8,6 +8,12 @@ Owner, 13 Dec (via the coordinator): "the PAD CELL holds all 6 DDA input pairs (
 pad cell and its pad75 LVS netlist are this session's to redesign; the strip `s2d_slot` loses M1 / M2
 (`STRETTO_S2D.md`), and the west pin interface changes accordingly. Acceptance: the coordinator's clean rerun.
 
+Owner, 13 Dec (via the coordinator): this pad cell is kept ("keep at it"); rebuilt with l1-passives' thin-dummy cells
+(claude/l1-passives b8244125: deg_r6_ab 36.00 x 43.65, rtie_pair 5.20 x 8.73, dummy stripes floating 0.2 um poly, not
+devices), the dummy resistor devices dropped from the reference, the core-edge pin list unchanged. The first build
+(733e1d4e, ecd95c71 cells) is in the git history. l2-input-pad edits the split sheets; the coordinator compares them
+with this reference.
+
 Built by `scripts/l2_slot/stretto_pad.py` (cells, placement, post step) and `scripts/l2_slot/p3block.py` (block
 `gf180mcu_IOPadSingle2Diff`: references, routing, checks). Output: `macros/gf180mcu_IOPadSingle2Diff/pad75/`. The
 previous pad part (l2-input-pad, `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz`,
@@ -18,7 +24,7 @@ four units) is that session's file and is not touched.
 | | previous pad part (l2-input-pad, 3 Dec) | **now** |
 | --- | --- | --- |
 | outline | 75 x 350 um | **75 x 350 um** (unchanged) |
-| DDA units in the pad cell | 4 (A1 A2 F1 F2, `pmos_unit_array4_g53`, `deg_r4_ab`) | **6** (A1 A2 F1 F2 M1 M2: `pmos_dda_tails6`, `pmos_dda_pairs6`, `deg_r6_ab`) |
+| DDA units in the pad cell | 4 (A1 A2 F1 F2, `pmos_unit_array4_g53`, `deg_r4_ab`) | **6** (A1 A2 F1 F2 M1 M2: `pmos_dda_tails6`, `pmos_dda_pairs6`, `deg_r6_ab` with thin dummies) |
 | core-edge pins | 7 | **9** (xc, yc new) |
 | wiring | Metal1 / Metal2 | **Metal1 / Metal2** (91.4 / 552.5 um2 routed), no Metal3 |
 
@@ -53,7 +59,7 @@ Renders: `macros/gf180mcu_IOPadSingle2Diff/pad75/layout/render/gf180mcu_IOPadSin
        |  pmos_dda_tails6 (vbp bus on the left)     |                                                |
  262.3 +-------------------------------------------+   DVDD tap                                     |
  256.7 +-------------------------------------------+                                                |
-       |  deg_r6_ab (12 pins on its top edge)       |   DVSS tap      PAD riser    rtie_pair, taps   |
+       |  deg_r6_ab (12 pins on its top edge, 36 um)|   DVSS tap      PAD riser    rtie_pair, taps   |
  213.0 +-------------------------------------------+                                                |
        |  clamp gate ties ng / pg (Metal1 bars, Metal2 combs)                                       |
  205   +--- pad clamps -----------------------------------------------------------------------------+
@@ -94,7 +100,8 @@ Renders: `macros/gf180mcu_IOPadSingle2Diff/pad75/layout/render/gf180mcu_IOPadSin
 | xc | 37.45 | 37.555 | M1 M2 drains (MMb) |
 | vcm | 41.65 | 33.355 | F1 gp, F2 gn, M1 gn, M2 gn |
 
-Port windows are set in `stretto_pad.CORE`; the router picks the track. The strip (`stretto_s2d.PAD_X`) takes these
+The pins are fixed in `stretto_pad.PINS`: each port window (`CORE`) holds just that routing track, so a rebuild keeps
+the list (first routed in 733e1d4e from wider windows). The strip (`stretto_s2d.PAD_X`) takes these
 positions. The pad cell's other ports: DVDD, DVSS, VDD, VSS, pad (the pad's own labels, copied to the top level).
 
 ## 4. Reference and LVS
@@ -107,7 +114,8 @@ positions. The pad cell's other ports: DVDD, DVSS, VDD, VSS, pad (the pad's own 
 
 Changes against the sheets (`BACKANNOTATION.md` section 10):
 - M1 / M2 of `s2d_slot.spice` moved in: `XM1 xc yc outp vcm ...`, `XM2 xc yc outn vcm ...`; xc / yc become ports.
-- The drawn dummies: tails6 end dummies, deg_r6_ab and rtie_pair end stripes.
+- The drawn dummies: tails6 end dummies. deg_r6_ab's and rtie_pair's dummy stripes are floating thin poly lines
+  (l1-passives b8244125), not devices, so the reference has no dummy resistors.
 - Rsub (DVSS - VSS through the substrate, a simulation element) left out.
 - DVSS and VSS are one net. The substrate joins them in both extractions, Magic names the net VSS, and so does the
   reference.
@@ -151,6 +159,8 @@ git show HEAD:macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle
 python3 scripts/l2_slot/p3block.py . gf180mcu_IOPadSingle2Diff all
 python3 scripts/l2_slot/xor_gds.py /tmp/pad75_ref.gds macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff
 ```
+
+(fetch also `claude/l1-passives` so that b8244125 is present.)
 
 `p3block.py ... all` prints one line, then the latch-up table:
 

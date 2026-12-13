@@ -1,8 +1,8 @@
 * left out of this KLayout reference (the PDK deck does not extract them; netgen compares them): gf180_cm_io__asig_in.XMN* gf180_cm_io__asig_in.XMP* gf180_cm_io__asig_in.DN*
-* gf180mcu_IOPadSingle2Diff: block reference from its sheet (['macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice', 'macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pad_in.spice', 'macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice', 'macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice'] at 59ec78bc), written by scripts/l2_slot/p3block.py
+* gf180mcu_IOPadSingle2Diff: block reference from its sheet (['macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice', 'macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pad_in.spice', 'macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice', 'macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice'] at 32af3ed7), written by scripts/l2_slot/p3block.py
 * 0 V joins as one net: {'DVSS': 'VSS'}
 * not drawn, left out (BACKANNOTATION.md): Rsub
-* drawn, not on the sheet (BACKANNOTATION.md): 11 cards
+* drawn, not on the sheet (BACKANNOTATION.md): 7 cards
 * ports the layout adds: {'gf180mcu_IOPadSingle2Diff': ['xc', 'yc']}
 .subckt gf180_cm_io__asig_in PAD ana ng0 ng1 ng2 ng3 ng4 ng5 ng6 ng7 pg0 pg1 pg2 pg3 pg4 pg5 pg6 pg7 DVDD VSS VDD
 RR1 ana PAD DVDD ppolyf_u W=2.5u L=2.8u
@@ -36,8 +36,4 @@ XF2 x y outn vcm DVDD VSS vbp unit_r2
 XM1 xc yc outp vcm DVDD VSS vbp unit_r2
 XM2 xc yc outn vcm DVDD VSS vbp unit_r2
 MMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1
-RRDM0 VSS VSS VSS ppolyf_u_1k_6p0 W=1u L=36.3u
-RRDM1 VSS VSS VSS ppolyf_u_1k_6p0 W=1u L=36.3u
-RRDT0 VSS VSS VSS ppolyf_u_1k_6p0 W=1u L=5u
-RRDT1 VSS VSS VSS ppolyf_u_1k_6p0 W=1u L=5u
 .ends gf180mcu_IOPadSingle2Diff
