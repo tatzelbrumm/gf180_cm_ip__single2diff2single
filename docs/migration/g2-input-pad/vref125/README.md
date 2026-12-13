@@ -8,14 +8,14 @@ verified window? Netlist v8 (`claude/g2-input-pad` 54a0d32e, floor redesign); vc
 At 125 C the window is limited by the output floor (ss corner, lower output 0.45 .. 0.56 V), not by vref; the input side
 (unit gates at vref + u) has margin to about vref 1.26 V (3.0 V) and 1.56 V (3.3 V) at 125 C.
 
-| Ring | vref | Window, 2 mV (45 runs: 5 MOS x 3 R) | Window, 1 mV | Gain | -3 dB BW | CM error | Failures |
+| Ring | vref | Window, 2 mV (15 runs per vref: 5 MOS x 3 R) | Window, 1 mV | Gain | -3 dB BW | CM error | Failures |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 3.0 V | 0.81 / 0.83 / 0.85 | -0.560 .. +0.595 V (all three) | -0.495 .. +0.560 V | 1.9965 .. 1.9979 | >= 1.450 MHz | -6.3 .. +5.3 mV | 0 |
 | 3.3 V | 0.81 / 0.83 / 0.85 | -0.650 .. +0.660 V (all three) | -0.610 .. +0.635 V | 1.9969 .. 1.9982 | >= 1.451 MHz | -5.5 .. +5.8 mV | 0 |
 | 5.0 V | 0.81 / 0.83 / 0.85 | -0.650 .. +0.660 / +0.660 / +0.655 V | -0.610 .. +0.630 V | 1.9972 .. 1.9982 | >= 1.459 MHz | -3.1 .. +8.6 mV | 0 |
 | 5.5 V | 0.81 / 0.83 / 0.85 | -0.645 .. +0.655 / +0.650 / +0.650 V | -0.605 .. +0.625 V | 1.9969 .. 1.9978 | >= 1.462 MHz | -2.2 .. +10.8 mV | 0 |
 
-(The 45 runs are 15 per vref: 5 MOS x 3 resistor corners at 125 C. Window = input-referred deviation from the small-signal
+(Window = input-referred deviation from the small-signal
 line <= 2 mV, contiguous around u = 0, worst over the corners; u = pad - vref.) Ring current <= 104.1 uA, enable time
 <= 1.66 us, INL over +-0.5 V <= 1.05 mV (3.0 V) / <= 0.38 mV (3.3 .. 5.5 V). INL over the deck's +-0.35 V at 125 C, vref
 0.82 .. 0.86 V (MOS ss / typical / ff, R typical; v8 scan `vrefscan_inl.py 1.12 0.10 1.60 0.02`, notes
