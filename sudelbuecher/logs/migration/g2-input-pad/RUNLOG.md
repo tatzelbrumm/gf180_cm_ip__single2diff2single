@@ -181,3 +181,11 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   sigma 6.8 (-19.7..+14.3), CM mean +0.7 (-37.7..+41.2); stress 5.50 V; vref band low end 125 C 0.14 V.
   Deck lincap: 91 pass, 1 fail (the v_ref 1.2 INL row). tranop: Vcm_dev <= 38.0 (op) / <= 46.4 mV (1.2/1.2).
   Pushed 3510adf9 (SUMMARY sec. 9, DEVICES v6, deck results).
+
+## 2026-12-13
+
+- Coordinator (owner-approved run): vref 0.81 / 0.83 / 0.85 V at 125 C (g2-slot replica gives 0.787..0.841 V at 125 C).
+  Branch fast-forwarded to migration merge 54a0d32e. scripts/sim/rangecheck.py (repo copy of the window check, CLI),
+  accept.py optional temperatures; docs/migration/g2-input-pad/vref125/run.sh (398 s). Result: inside, 0 fails; window
+  unchanged by vref (3.0 V -0.560..+0.595, 3.3 V -0.650..+0.660, 5.0 -0.650..+0.655, 5.5 -0.645..+0.650), gain >= 1.9965,
+  BW >= 1.450 MHz, INL +-0.35 <= 0.30 mV (v8 vrefscan). JSON in vref125/. Commit 5428e9ef (+ header fix).
