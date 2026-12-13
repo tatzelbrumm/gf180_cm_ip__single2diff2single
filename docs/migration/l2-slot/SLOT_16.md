@@ -1,5 +1,22 @@
 # slot_16 (session l2-slot): assembled, routed, checked
 
+## MSLOT5.1 fix (13 Dec 2026, owner's go via the coordinator; harness run 14)
+
+The chip's final DRC (harness run 14: Tim's main cce0874 with gf180_cm_slot16 main d5da800, slot md5 7ca0de4a) had
+one item inside slot 16, MSLOT5.1: the slot's vdd_5v0 Metal5 riser + pin pad (x 1246 .. 1274.25, 28.25 um) merged with
+the frame's solid Metal5 beyond the slot edge (to slot x 1290.86) into a 44.86 x 101.84 um plate without slots.
+
+- **Fix** (`scripts/l2_slot/plan_r.py`): a 3 um gap in the riser, x 1263 .. 1266, y 262 .. 342. East of it, pad +
+  frame are 24.86 um wide, west of it the riser is 17 um. The bridges below (10.9 um) and above (from y 342, full width
+  above the pad) keep the pin's connection to the trunk. Metal5 only, so the routing is unchanged.
+- **In context** (`scripts/l2_slot/mslot_context.py`): the frame's Metal5 / Via4 / Metal4 around slot 16, cut from the
+  run-14 GDS, beside the slot; KLayout DRC `decks=mslot`. Before: MSLOT5.1 1 item (1246 .. 1290.86 x 251.145 ..
+  352.985, the run-14 item). After: none (`verification/layout/mslot_context/slot16_ctx_mslot.lyrdb`).
+- **Checks** (commit 8d67bc97, md5 1c2fb82b): KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match,
+  LU.3 12.78 / LU.4 14.02 um, LU.7 7.6 / 7.5 %, art / papst / rails / strips clean, strip probe match; clean rebuild
+  byte-identical; rcx 3144 X, 11525 R, 14816 C; package MAKE_PACKAGE ok, view LVS PASS on both pads, interface DRC 0
+  design-rule items (27 fill / density).
+
 ## Final pass (13 Dec 2026, owner's decisions ~09:38 UTC: band S option (a), combined NMOS array OK)
 
 Commit 912c4d91 (`claude/l2-slot`), `macros/slot_16/layout/slot_16.gds`, md5 7ca0de4a; renders
