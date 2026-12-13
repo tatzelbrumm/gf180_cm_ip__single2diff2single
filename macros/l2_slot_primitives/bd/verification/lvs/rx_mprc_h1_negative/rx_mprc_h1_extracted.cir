@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 06:25
+
+.SUBCKT rx_mprc_h1 vdd vpc_h1 vpc_h1_d vpg_h1
+M$1 vpc_h1 vpc_h1_d vpg_h1 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U
++ PD=19.4U
+.ENDS rx_mprc_h1

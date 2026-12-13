@@ -65,6 +65,23 @@ def cells():
         "rx_mpr": (functools.partial(rm, [("MPR", "vpg_d", 4)]),
                    dict(w=6.0, gate="vpg", ncols=1, gap=1.60, ring_rows=2, cell_name="rx_mpr"), ("vpg_d", "vpg")),
     }
+    # receivers absorbed (owner 13 Dec 06:15): each receiver's MPR (24/4 nf 4, diode on its vpg) as one more 4-unit
+    # device in the array of its own legs, same end dummies; its drain pin vpg_<x>_d is joined to the gate by the block
+    out["bd_h0rx_mirror"] = (functools.partial(rm, [leg(c, "hb", 4) for c in ("s2d_iref", "d2s_iref")]
+                                               + [("MPR_h0", "vpg_h0_d", 4)]),
+                             dict(w=6.0, gate="vpg_h0", ncols=3, gap=1.60, ring_rows=2, cell_name="bd_h0rx_mirror"),
+                             ("c_s2d_iref_hb", "vpg_h0"))
+    out["bd_h1rx_mirror"] = (functools.partial(rm, [leg(c, "hb", 4) for c in ("irb", "ivcm")] + [("MPR_h1", "vpg_h1_d", 4)]),
+                             dict(w=6.0, gate="vpg_h1", ncols=3, gap=1.60, ring_rows=2, cell_name="bd_h1rx_mirror"),
+                             ("c_irb_hb", "vpg_h1"))
+    out["bd_extrx_mirror"] = (functools.partial(rm, [leg(c, "ext", 4) for c in four] + [("MPR_e", "vpg_e_d", 4)]),
+                              dict(w=6.0, gate="vpg_e", ncols=5, gap=1.60, ring_rows=2, cell_name="bd_extrx_mirror"),
+                              ("c_irb_ext", "vpg_e"))
+    # each receiver's MPRC (12/1 nf 2, diode on its vpc, source on its vpg): its own gate line vpc_<x>, the legs'
+    # cascode fingers (gate_stack, 6 um fingers)
+    for x in ("h0", "h1", "e"):
+        out[f"rx_mprc_{x}"] = (functools.partial(S.gate_stack, [(f"MPRC_{x}", 6.0, f"vpg_{x}", f"vpc_{x}_d")]),
+                               dict(nf=2, l=1.0, gate=f"vpc_{x}", cell_name=f"rx_mprc_{x}"), (f"vpc_{x}_d", f"vpc_{x}"))
     for src, wf, nf in (("oa", 4.0, 5), ("bg", 6.0, 2), ("hb", 6.0, 2), ("ext", 6.0, 2)):
         out[f"bd_{src}_casc"] = (functools.partial(S.gate_stack, [(f"PC_irb_{src}", wf, f"c_irb_{src}", "d_irb"),
                                                                   (f"PC_ivcm_{src}", wf, f"c_ivcm_{src}", "ivcm")]),
@@ -109,6 +126,8 @@ def m2_labels(gds):
     ly.read(gds)
     t = ly.top_cell()
     m2 = db.Region(t.shapes(ly.layer(36, 0))).merged()
+    m1 = db.Region(t.shapes(ly.layer(34, 0))).merged()
+    v1 = db.Region(t.shapes(ly.layer(35, 0)))
     lab2 = ly.layer(36, 10)
     have = {(s.text.string, s.text.x, s.text.y) for s in t.shapes(lab2).each() if s.is_text()}
     added = []
@@ -116,7 +135,12 @@ def m2_labels(gds):
         if not s.is_text():
             continue
         pt = db.Point(s.text.x, s.text.y)
-        if any(q.inside(pt) for q in m2.each()) and (s.text.string, pt.x, pt.y) not in have:
+        p2 = [q for q in m2.each() if q.inside(pt)]
+        p1 = [q for q in m1.each() if q.inside(pt)]
+        # only where that Metal2 is the same net: a Via1 inside both the labelled Metal1 shape and the Metal2 shape (a
+        # drain track's label under the gate line's Metal2, which crosses the channel, gets no copy)
+        same = p1 and p2 and not (v1 & db.Region(p1[0]) & db.Region(p2[0])).is_empty()
+        if same and (s.text.string, pt.x, pt.y) not in have:
             t.shapes(lab2).insert(db.Text(s.text.string, db.Trans(pt.x, pt.y)))
             added.append(s.text.string)
     if added:

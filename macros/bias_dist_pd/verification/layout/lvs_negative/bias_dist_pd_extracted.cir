@@ -1,145 +1,173 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:09
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 06:31
 
 .SUBCKT bias_dist_pd bch_d2s_b bch_s2d_b d2s_bg d2s_bg_b d2s_ext d2s_ext_b
-+ d2s_hb d2s_hb_b d2s_iref d2s_oa d2s_oa_b en_rb_b irb irb_bg irb_bg_b irb_ext
-+ irb_ext_b irb_hb irb_hb_b irb_oa irb_oa_b iref iref_bg iref_bg_b iref_oa
-+ iref_oa_b ivcm s2d_bg s2d_bg_b s2d_ext s2d_ext_b s2d_hb s2d_hb_b s2d_iref
-+ s2d_oa s2d_oa_b vdd vpc_bg vpc_e vpc_h0 vpc_h1 vpc_oa vpg_bg vpg_e vpg_h0
-+ vpg_h1 vpg_oa vss
-M$1 vdd vpg_h0 vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
-M$3 \$69 vpg_h0 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$11 \$66 vpg_h0 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$17 vdd vpg_h1 vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
-M$19 \$75 vpg_h1 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$27 \$82 vpg_h1 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$33 vdd vpg_e vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
-M$35 \$70 vpg_e vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$37 \$83 vpg_e vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$39 \$72 vpg_e vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$45 \$76 vpg_e vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$57 \$81 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$59 \$74 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$61 vdd vpg_bg vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
-M$63 \$71 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$65 \$63 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$67 \$77 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
-M$85 ivcm \$45 \$83 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$87 \$59 \$45 \$76 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$89 ivcm \$26 \$82 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$91 \$59 \$26 \$75 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$93 ivcm \$43 \$81 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$95 \$59 \$43 \$74 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$97 ivcm \$42 \$79 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
++ d2s_hb d2s_hb_b d2s_iref d2s_oa d2s_oa_b en_e en_h0 en_h1 en_rb_b iin_e
++ iin_h0 iin_h1 irb irb_bg irb_bg_b irb_ext irb_ext_b irb_hb irb_hb_b irb_oa
++ irb_oa_b iref iref_bg iref_bg_b iref_oa iref_oa_b ivcm s2d_bg s2d_bg_b
++ s2d_ext s2d_ext_b s2d_hb s2d_hb_b s2d_iref s2d_oa s2d_oa_b vdd vpc_bg vpc_oa
++ vpg_bg vpg_oa vss
+M$1 vss iin_e vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$3 \$92 iin_e vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U PD=12.96U
+M$4 iin_e iin_e vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U
++ PD=12.96U
+M$5 vss iin_h0 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$7 \$90 iin_h0 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U
++ PD=12.96U
+M$8 iin_h0 iin_h0 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U
++ PD=12.96U
+M$9 vss iin_h1 vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$11 \$89 iin_h1 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U
++ PD=12.96U
+M$12 iin_h1 iin_h1 vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=12.96U
++ PD=12.96U
+M$13 \$33 \$33 \$88 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$15 \$70 \$88 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$17 \$74 \$88 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$19 \$88 \$88 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$21 vdd \$88 vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
+M$35 \$32 \$32 \$87 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$37 \$84 \$87 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$39 \$82 \$87 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$41 \$87 \$87 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$43 vdd \$87 vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
+M$57 \$46 \$46 \$86 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$59 \$83 \$86 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$61 \$78 \$86 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$63 vdd \$86 vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
+M$65 \$75 \$86 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$67 \$76 \$86 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$69 \$86 \$86 vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$87 \$85 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$89 \$79 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$91 vdd vpg_bg vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
+M$93 \$71 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$95 \$69 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$97 \$77 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$115 ivcm \$60 \$83 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$117 \$64 \$60 \$78 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$119 ivcm \$44 \$82 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$121 \$64 \$44 \$84 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$123 ivcm \$30 \$85 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$125 \$64 \$30 \$79 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$127 ivcm \$68 \$81 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
 + PD=26.96U
-M$102 \$59 \$42 \$78 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
+M$132 \$64 \$68 \$80 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
 + PD=26.96U
-M$107 vdd vpg_oa vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
-M$109 \$64 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
-M$111 \$79 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
-M$113 \$61 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
-M$115 \$78 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
-M$123 \$60 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
-M$215 \$42 irb_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$137 vdd vpg_oa vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
+M$139 \$73 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
+M$141 \$81 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
+M$143 \$67 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
+M$145 \$80 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
+M$153 \$65 vpg_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
+M$245 \$86 en_e vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$246 \$68 irb_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$216 vpc_h0 s2d_hb_b \$68 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$247 \$30 irb_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$217 \$26 irb_hb vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$248 \$44 irb_hb vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$218 \$28 s2d_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$249 \$51 s2d_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$219 \$46 s2d_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$250 \$34 s2d_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$220 \$68 s2d_hb vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$251 vpc_bg d2s_bg_b \$54 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$221 vpc_oa d2s_oa_b \$49 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$252 \$33 d2s_hb_b \$55 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$222 \$47 s2d_ext vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$253 \$55 d2s_hb vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$223 vpc_bg d2s_bg_b \$51 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$254 \$56 d2s_ext vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$224 \$49 d2s_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$255 \$49 iref_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$225 \$51 d2s_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$256 vpc_oa iref_oa_b \$49 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$226 \$52 d2s_hb vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$257 vpc_bg iref_bg_b \$35 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$227 \$53 d2s_ext vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$258 vpc_oa irb_oa_b \$68 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$228 vpc_h0 d2s_hb_b \$52 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$259 \$32 irb_hb_b \$44 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$229 \$54 iref_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$260 vpc_bg s2d_bg_b \$34 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$230 vpc_h1 irb_hb_b \$26 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$261 \$33 s2d_hb_b \$52 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$231 \$43 irb_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$262 vpc_oa s2d_oa_b \$51 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$232 vpc_oa irb_oa_b \$42 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$263 vpc_oa d2s_oa_b \$47 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$233 vpc_oa s2d_oa_b \$28 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$264 vpc_bg irb_bg_b \$30 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$234 vpc_oa iref_oa_b \$54 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$265 \$46 s2d_ext_b \$53 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$235 vpc_e s2d_ext_b \$47 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$266 \$35 iref_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$236 vpc_e irb_ext_b \$45 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$267 \$87 en_h1 vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$268 \$46 irb_ext_b \$60 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$237 vpc_e d2s_ext_b \$53 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$269 \$46 d2s_ext_b \$56 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$238 \$55 iref_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$270 \$47 d2s_oa vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$239 vpc_bg iref_bg_b \$55 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$271 \$60 irb_ext vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$240 vpc_bg irb_bg_b \$43 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$272 \$52 s2d_hb vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$241 vpc_bg s2d_bg_b \$46 vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$273 \$53 s2d_ext vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$242 \$45 irb_ext vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$274 \$54 d2s_bg vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$243 iref \$55 \$77 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$245 \$62 \$46 \$63 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$247 \$62 \$47 \$70 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$249 \$65 \$51 \$71 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$251 \$65 \$52 \$66 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$253 \$65 \$53 \$72 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$255 \$62 \$68 \$69 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$257 \$62 \$28 \$60 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
+M$275 \$88 en_h0 vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$276 \$66 \$34 \$69 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$278 iref \$35 \$77 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$280 \$66 \$52 \$70 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$282 \$66 \$53 \$76 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$284 \$72 \$54 \$71 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$286 \$72 \$55 \$74 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$288 \$72 \$56 \$75 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$290 iref \$49 \$67 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
 + PD=26.96U
-M$262 iref \$54 \$61 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
+M$295 \$72 \$47 \$73 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
 + PD=26.96U
-M$267 \$65 \$49 \$64 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
+M$300 \$66 \$51 \$65 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U
 + PD=26.96U
-M$272 irb en_rb_b \$59 vdd pfet_06v0 L=1U W=4U AS=1.76P AD=1.76P PS=8.88U
+M$305 irb en_rb_b \$64 vdd pfet_06v0 L=1U W=4U AS=1.76P AD=1.76P PS=8.88U
 + PD=8.88U
-M$273 s2d_iref bch_s2d_b \$62 vdd pfet_06v0 L=1U W=4U AS=1.76P AD=1.76P
+M$306 s2d_iref bch_s2d_b \$66 vdd pfet_06v0 L=1U W=4U AS=1.76P AD=1.76P
 + PS=8.88U PD=8.88U
-M$274 d2s_iref bch_d2s_b \$65 vdd pfet_06v0 L=1U W=4U AS=1.76P AD=1.76P
+M$307 d2s_iref bch_d2s_b \$72 vdd pfet_06v0 L=1U W=4U AS=1.76P AD=1.76P
 + PS=8.88U PD=8.88U
-M$275 vpc_oa irb_oa \$42 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$308 \$46 en_e \$92 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$309 vpc_oa irb_oa \$68 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$276 vpc_h1 irb_hb \$26 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$310 vpc_bg irb_bg \$30 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$277 vpc_oa s2d_oa \$28 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$311 \$32 irb_hb \$44 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$278 vpc_bg s2d_bg \$46 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$312 vpc_oa s2d_oa \$51 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$279 vpc_h0 s2d_hb \$68 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$313 vpc_bg s2d_bg \$34 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$280 vpc_e s2d_ext \$47 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$314 \$33 d2s_hb \$55 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$281 vpc_oa d2s_oa \$49 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$315 \$46 d2s_ext \$56 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$282 vpc_bg d2s_bg \$51 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$316 vpc_oa iref_oa \$49 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$283 vpc_h0 d2s_hb \$52 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$317 vpc_oa d2s_oa \$47 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$284 vpc_e d2s_ext \$53 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$318 \$32 en_h1 \$89 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$285 vpc_oa iref_oa \$54 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$319 \$33 s2d_hb \$52 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$286 vpc_bg irb_bg \$43 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$320 \$33 en_h0 \$90 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$287 vpc_e irb_ext \$45 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$321 vpc_bg iref_bg \$35 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
-M$288 vpc_bg iref_bg \$55 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
+M$322 vpc_bg d2s_bg \$54 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
++ PD=2.88U
+M$323 \$46 irb_ext \$60 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
++ PD=2.88U
+M$324 \$46 s2d_ext \$53 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
 .ENDS bias_dist_pd
