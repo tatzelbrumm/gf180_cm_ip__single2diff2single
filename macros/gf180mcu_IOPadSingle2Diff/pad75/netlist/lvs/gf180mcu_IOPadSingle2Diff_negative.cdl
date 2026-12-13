@@ -1,0 +1,38 @@
+* left out of this KLayout reference (the PDK deck does not extract them; netgen compares them): gf180_cm_io__asig_in.XMN* gf180_cm_io__asig_in.XMP* gf180_cm_io__asig_in.DN*
+* top ports left out of this KLayout reference (no devices; netgen checks them): VDD
+* gf180mcu_IOPadSingle2Diff: block reference from its sheet (['5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice', '5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pad_in.spice', '5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice', 'macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice'] at db20c46f), written by scripts/l2_slot/p3block.py
+* not drawn, left out (BACKANNOTATION.md): Rsub
+* drawn, not on the sheet (BACKANNOTATION.md): 5 cards
+.subckt gf180_cm_io__asig_in PAD ana ng0 ng1 ng2 ng3 ng4 ng5 ng6 ng7 pg0 pg1 pg2 pg3 pg4 pg5 pg6 pg7 DVDD DVSS VDD VSS
+RR1 ana PAD DVDD ppolyf_u W=2.5u L=2.8u
+RR2 ana PAD DVDD ppolyf_u W=2.5u L=2.8u
+RR3 ana PAD DVDD ppolyf_u W=2.5u L=2.8u
+RR4 ana PAD DVDD ppolyf_u W=2.5u L=2.8u
+DP1 ana DVDD diode_pd2nw_06v0 A=20p P=42u
+DP2 ana DVDD diode_pd2nw_06v0 A=20p P=42u
+.ends gf180_cm_io__asig_in
+.subckt s2d_pad_in DVDD DVSS VDD VSS PAD ana
+Xpad PAD ana ng ng ng ng ng ng ng ng pg pg pg pg pg pg pg pg DVDD DVSS VDD VSS gf180_cm_io__asig_in
+RRN ng DVSS VSS ppolyf_u_1k_6p0 W=1u L=5u
+RRP pg DVDD VSS ppolyf_u_1k_6p0 W=1u L=5u
+.ends s2d_pad_in
+.subckt unit_r2 x y gp gn vdd vss vbp
+MTa sa vbp vdd vdd pfet_06v0 W=40u L=4u nf=4
+MTb sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+RR3 sa n1 vss ppolyf_u_1k_6p0 W=1u L=36.3u
+RR2 n1 n2 vss ppolyf_u_1k_6p0 W=1u L=36.3u
+RR1 n2 n3 vss ppolyf_u_1k_6p0 W=1u L=36.3u
+RR0 n3 sb vss ppolyf_u_1k_6p0 W=1u L=36.3u
+MMa y gp sa sa pfet_06v0 W=20u L=1u nf=2
+MMb x gn sb sb pfet_06v0 W=20u L=1u nf=2
+.ends unit_r2
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VSS pad outn outp vref vbp vcm x y xc yc
+Xp DVDD DVSS VDD VSS pad ana s2d_pad_in
+XA1 x y ana vref DVDD DVSS vbp unit_r2
+XA2 x y ana vref DVDD DVSS vbp unit_r2
+XF1 x y vcm outp DVDD DVSS vbp unit_r2
+XF2 x y outn vcm DVDD DVSS vbp unit_r2
+XM1 xc yc outp vcm DVDD DVSS vbp unit_r2
+XM2 xc yc outn vcm DVDD DVSS vbp unit_r2
+MMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1
+.ends gf180mcu_IOPadSingle2Diff

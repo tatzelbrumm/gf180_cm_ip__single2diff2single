@@ -1,0 +1,56 @@
+* s2d_slot: block reference from its sheet (['5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice', '5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice', '5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice'] at db20c46f), written by scripts/l2_slot/p3block.py
+* not drawn, left out (BACKANNOTATION.md): XMDS1 XMDS2
+* drawn, not on the sheet (BACKANNOTATION.md): 6 cards
+.subckt s2d_en vdd vss en_3v3 en_b
+XIN en_b en_3v3 vss vss nfet_06v0 W=2u L=1u nf=1
+XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
+XKP1 en_3v3 en_b kpm vss nfet_06v0 W=1u L=25u nf=1
+XKP2 kpm en_b vss vss nfet_06v0 W=1u L=25u nf=1
+.ends s2d_en
+.subckt s2d_bias_diodes vdd vss vbp vbn vbpc vbnc
+XBP vbp vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XBN bnx vbn vss vss nfet_06v0 W=12.15u L=6u nf=2
+XBNK vbn vbnc bnx vss nfet_06v0 W=30u L=3u nf=2
+XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=6u nf=1
+XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
+.ends s2d_bias_diodes
+.subckt s2d_bias_tree vdd vss iref vbp vbn vbpc vbnc en_3v3 en_3v3_b
+XTGN iref en_3v3 ni vss nfet_06v0 W=2u L=1u nf=1
+XTDN ni en_3v3_b vss vss nfet_06v0 W=1u L=1u nf=1
+XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1
+XNBP vbp ni vss vss nfet_06v0 W=6u L=6u nf=1
+XNBPC vbpc ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+XPBN vbn vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+Xd vdd vss vbp vbn vbpc vbnc s2d_bias_diodes
+XMDT vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+.ends s2d_bias_tree
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref xc yc
+XSX x vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XSY y vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XCX outp vbnc x vss nfet_06v0 W=30u L=3u nf=2
+XCY outn vbnc y vss nfet_06v0 W=30u L=3u nf=2
+XLP lp vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
+XLN ln vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
+XLPC outp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
+XLNC outn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
+XSXC xc vbn vss vss nfet_06v0 W=36u L=6u nf=6
+XSYC yc vbn vss vss nfet_06v0 W=36u L=6u nf=6
+XCXC vcmfb vbnc xc vss nfet_06v0 W=30u L=3u nf=2
+XCYC vdd vbnc yc vss nfet_06v0 W=30u L=3u nf=2
+XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
+XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
+XCLP outp vss cap_nmos_06v0 c_width=10u c_length=10u
+XCLN outn vss cap_nmos_06v0 c_width=10u c_length=10u
+XTPN outp en_b vcm vss nfet_06v0 W=1u L=1u nf=1
+XTPP outp en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+XTNN outn en_b vcm vss nfet_06v0 W=1u L=1u nf=1
+XTNP outn en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+Xe vdd vss en_3v3 en_b s2d_en
+Xt vdd vss iref vbp vbn vbpc vbnc en_3v3 en_b s2d_bias_tree
+XMDS vss vbn vss vss nfet_06v0 W=21.07u L=6u nf=1
+XMDC vss vbnc vss vss nfet_06v0 W=6u L=3u nf=1
+XMDLC vdd vbpc vdd vdd pfet_06v0 W=2u L=2u nf=1
+XMDLD vdd vcmfb vdd vdd pfet_06v0 W=4u L=4u nf=1
+XMDTV vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+.ends s2d_slot

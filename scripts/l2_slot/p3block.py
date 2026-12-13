@@ -47,9 +47,10 @@ def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detai
     sheet does not have (the cells' own dummies), written into both references and listed in BACKANNOTATION.md;
     extra_ports: {sheet: [nets]} ports the layout adds (a feed-through without devices); kl_drop: cards ("sheet.inst",
     fnmatch patterns) left out of the KLayout reference only, devices the PDK's KLayout deck does not extract (the pad's
-    ESD devices); netgen compares them; kl_ports: False runs KLayout LVS without its port check (flag_missing_ports),
-    for a block whose top pins KLayout cannot name one by one (two supply labels on one substrate-joined net, a port
-    without devices); netgen then checks the pin list"""
+    ESD devices); netgen compares them; kl_ports: True (KLayout's port check, flag_missing_ports, on every port), a
+    tuple of top ports left out of the KLayout reference's port list (a port without devices, which KLayout purges:
+    the pad's VDD), or False (port check off); netgen checks the whole pin list either way; netlist entries may be
+    "<commit>:<path>" (a sheet read at a pinned commit of another branch)"""
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
                         join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
                         add=dict(add or {}), extra_ports=dict(extra_ports or {}), kl_drop=list(kl_drop), kl_ports=kl_ports,
@@ -298,6 +299,10 @@ block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_re
 import stretto_s2d as S2  # noqa: E402
 
 _S2D_SRC = "macros/gf180mcu_IOPadSingle2Diff/netlist/source/"
+# the split sheets of record (coordinator, owner 13 Dec): l2-input-pad's, read at this pinned commit (not merged). All
+# six DDA units in the pad part (XM1 / XM2 moved there), xc / yc ports of both parts, vref a port of s2d_slot, no dummy
+# resistor instances.
+_SPLIT = "5e599e47"
 
 
 def _s2d_place():
@@ -322,15 +327,14 @@ def _west(y0):
     return ("left", round(y0 - 0.35, 3), round(y0 + 0.35, 3))
 
 
-block("s2d_slot", [_S2D_SRC + f for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
+block("s2d_slot", [f"{_SPLIT}:{_S2D_SRC}{f}" for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
       "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {      # west pins: pin cells, not port windows
           "vcm": ("right", 20.0, 50.0), "vref": ("right", 20.0, 50.0),
           "outp": ("right", 40.0, 60.0), "outn": ("right", 40.0, 60.0),
           "iref": ("right", 10.0, 45.0), "en_3v3": ("right", 10.0, 45.0),
           "vdd": ("right", 55.0, 74.0), "vss": ("right", 1.0, 15.0)},
       cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=S2.join, gen=S2.generate, port_layer=1,
-      access_m3=False, extra_ports={"s2d_slot": ["vref", "xc", "yc"]},
-      drop=("XMDS1", "XMDS2", "XM1", "XM2"),     # M1 / M2 drawn in the pad cell (owner 13 Dec)
+      access_m3=False, drop=("XMDS1", "XMDS2"),
       add={"s2d_slot": [
           "XMDS vss vbn vss vss nfet_06v0 W=21.07u L=6u nf=1",    # sink: 2 x 6.075 (BN column) + 8 x 1.115 um ends
           "XMDC vss vbnc vss vss nfet_06v0 W=6u L=3u nf=1",       # cascodes: 3 lines x 2 x 1 um ends
@@ -375,26 +379,21 @@ def _pad_place():
     return out, W, H, []
 
 
-block("gf180mcu_IOPadSingle2Diff", [_S2D_SRC + f for f in ("gf180mcu_IOPadSingle2Diff.spice", "s2d_pad_in.spice",
-                                                           "s2d_units.spice")]
+block("gf180mcu_IOPadSingle2Diff", [f"{_SPLIT}:{_S2D_SRC}{f}" for f in ("gf180mcu_IOPadSingle2Diff.spice",
+                                                                         "s2d_pad_in.spice", "s2d_units.spice")]
       + ["macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice"],
       "gf180mcu_IOPadSingle2Diff/pad75", None, None, _pad_place,
       {n: ("top", a, b) for n, (a, b) in SP.CORE.items()},
       cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SP.labels, gen=SP.generate, port_layer=1,
-      access_m3=False, extra_ports={"gf180mcu_IOPadSingle2Diff": ["xc", "yc"]}, drop=("Rsub",),
-      join={"DVSS": "VSS"}, kl_drop=("gf180_cm_io__asig_in.XMN*", "gf180_cm_io__asig_in.XMP*", "gf180_cm_io__asig_in.DN*"),
-      kl_ports=False,    # DVSS / VSS one substrate net with two labels, VDD a port without devices (netgen: pins equal)
+      access_m3=False, drop=("Rsub",),
+      kl_drop=("gf180_cm_io__asig_in.XMN*", "gf180_cm_io__asig_in.XMP*", "gf180_cm_io__asig_in.DN*"),
+      kl_ports=("VDD",),     # VDD: a port without devices (KLayout purges it); netgen checks the whole pin list
       add={"gf180mcu_IOPadSingle2Diff": [
-          "XM1 xc yc outp vcm DVDD VSS vbp unit_r2",                     # s2d_slot.spice's M1 / M2, moved in
-          "XM2 xc yc outn vcm DVDD VSS vbp unit_r2",
-          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1",           # pmos_dda_tails6: 16 x 1 um end dummies
-          "XRDM0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",   # deg_r6_ab: one dummy stripe per end
-          "XRDM1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",
-          "XRDT0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u",      # rtie_pair: one dummy stripe per end
-          "XRDT1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u"],
+          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1"],          # tails6_narrow: 16 x 1 um end dummies
+          # deg_r6_slim / rtie_pair from l1-passives b8244125: their dummy stripes are floating thin poly, not devices
           # the pad's CDM diodes (the sheet reader skips D cards; the pad netlist has them)
           "gf180_cm_io__asig_in": [f"D{k}{i} {a} {c} {m} area=20p pj=42u" for i in (1, 2)
-                                   for k, a, c, m in (("N", "VSS", "ana", "diode_nd2ps_06v0"),
+                                   for k, a, c, m in (("N", "DVSS", "ana", "diode_nd2ps_06v0"),
                                                       ("P", "ana", "DVDD", "diode_pd2nw_06v0"))]},
       detail=(0.0, 205.0, 75.0, 350.0))
 
@@ -502,7 +501,17 @@ def load_sheet(sheets, blk):
     files = blk["netlist"] if isinstance(blk["netlist"], (list, tuple)) else [blk["netlist"]]
     subs = {}
     for f in files:                       # a sheet whose subcircuits live in several files (s2d_slot)
-        for k, v in xs.read_spice(os.path.join(sheets, f)).items():
+        m = re.match(r"^([0-9a-f]{7,40}):(.+)$", f)
+        if m:                             # "<commit>:<path>": the sheet at a pinned commit of another branch
+            os.makedirs(P.CACHE, exist_ok=True)
+            tmp = os.path.join(P.CACHE, f"sheet_{m.group(1)}_" + os.path.basename(m.group(2)))
+            with open(tmp, "wb") as fh:
+                fh.write(subprocess.run(["git", "-C", sheets, "show", f"{m.group(1)}:{m.group(2)}"],
+                                        capture_output=True, check=True).stdout)
+            path = tmp
+        else:
+            path = os.path.join(sheets, f)
+        for k, v in xs.read_spice(path).items():
             subs.setdefault(k, v)
     rev = subprocess.run(["git", "-C", sheets, "rev-parse", "--short=8", "HEAD"], capture_output=True,
                          text=True).stdout.strip()
@@ -660,6 +669,16 @@ def write_refs(sheets, blk, d):
         with open(src, "w") as fh:
             fh.write("\n".join(kept) + "\n")
     subprocess.run([sys.executable, conv, "-o", out["cdl"], src], check=True, capture_output=True)
+    ex = blk.get("kl_ports", True)
+    if isinstance(ex, (list, tuple)) and ex:      # top ports left out of KLayout's port list (see block())
+        lines = open(out["cdl"]).read().splitlines()
+        for k, line in enumerate(lines):
+            t = line.split()
+            if t and t[0].lower() == ".subckt" and t[1] == name:
+                lines[k] = " ".join(t[:2] + [x for x in t[2:] if x not in ex])
+        with open(out["cdl"], "w") as fh:
+            fh.write(f"* top ports left out of this KLayout reference (no devices; netgen checks them): "
+                     f"{' '.join(ex)}\n" + "\n".join(lines) + "\n")
     if src != out["spice"]:
         os.remove(src)
         with open(out["cdl"]) as fh:
@@ -833,7 +852,7 @@ def check(blk, gds, refs, vdir, render_dir):
     name = blk["name"]
     shutil.rmtree(vdir, ignore_errors=True)
     n, per, rep = l1_checks.drc(gds, name, os.path.join(vdir, "drc"))
-    cp = blk.get("kl_ports", True)
+    cp = blk.get("kl_ports", True) is not False
     ok, log = l1_checks.lvs(gds, name, refs["cdl"], os.path.join(vdir, "lvs"), check_ports=cp)
     nok, nlog = l1_checks.lvs(gds, name, refs["neg"], os.path.join(vdir, "lvs_negative"), check_ports=cp)
     mn, mok, mrpt, mout = l1_checks.magic_netgen(gds, name, refs["spice"], os.path.join(vdir, "magic"))
@@ -845,7 +864,9 @@ def check(blk, gds, refs, vdir, render_dir):
         RP.draw(gds, os.path.join(render_dir, name + "_detail.png"), list(blk["detail"]))
     rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
     res = dict(block=name, sheets_commit=refs["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok, lvs_log=rel(log),
-               **({} if cp else {"lvs_port_check": "off (kl_ports=False; netgen checks the pin list)"}),
+               **({} if blk.get("kl_ports", True) is True else
+                  {"lvs_port_check": "off (kl_ports=False; netgen checks the pin list)" if not cp else
+                   f"on, without {', '.join(blk['kl_ports'])} (ports without devices; netgen checks them)"}),
                negative=dict(changed=refs["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn, netgen=mok,
                magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, size=[blk["W"], blk["H"]],
                metal3=metal3_segments(gds, name), primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
