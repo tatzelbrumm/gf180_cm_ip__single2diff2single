@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:16; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:37; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -48987,7 +48987,7 @@ The clean rerun of 32af3ed7 passes: XOR 0, every check repeats, and both bypass 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).  
 Set task 37 to completed.]*
 
-*[Update the RUNLOG and chat log on the notes branch and push (in the cloud container).]*
+*[Update the RUNLOG and chat log on the notes branch and push (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -49016,3 +49016,879 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for 
 ```
 
 </details>
+
+The push loop may have stopped after a rejected first attempt (the pipe hides push's exit code). Checking.
+
+*[Check whether the notes commit reached the remote (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git status -sb | head -1; git log --oneline -3 origin/sudel_buecher
+```
+
+</details>
+
+*[Merge the remote notes and push again (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -2; git status -sb | head -1; git push -q origin HEAD:sudel_buecher; echo "push rc $?"; git fetch -q origin sudel_buecher && git status -sb | head -1
+```
+
+</details>
+
+Plans changed while I worked. Six coordinator messages arrived after my last update, and the last one says the input pad cell belongs to l2-input-pad, not to me. I've stopped work on it. My remaining jobs are the strip `s2d_slot` without M1/M2, and a rework of `pad_ref_rb`.
+
+**Pad cell (handed back).** The version I built (733e1d4e) passed a clean-worktree rerun before I stopped: XOR 0, all checks repeat. I told the coordinator it is on my branch and offered to remove it. I also passed on three findings l2-input-pad may want:
+- the degeneration-resistor cell can't sit between tails and pairs, because its pin fan blocks every vertical track;
+- KLayout's PDK deck doesn't extract the pad's ESD devices;
+- I fixed a bug in the reference writer that shifted nodes in the pad subcircuit call.
+
+**Strip `s2d_slot`.** It is built and checked (119.585 × 75 µm, clean rerun XOR 0). It is waiting only for l2-input-pad's pad-to-strip pin list; with that, the west pins are a one-line change plus a rebuild. The coordinator asked for thin-dummy resistor cells in the strip too, but the strip no longer has any resistor: deg_r2 moved into the pad cell with M1/M2. I told the coordinator.
+
+**`pad_ref_rb` (new, 32af3ed7).** Built on g2-slot's newer sheet 6bfd2a92, merged as c5fa1f10. That is the 09c62bc3 version the coordinator named, plus the dummy resistors removed.
+- **RVCM:** l1-passives' own rvcm has 27 stripes, but the sheet has 26, so I regenerated the 26-stripe version with their generator at b8244125 and its thin poly dummies.
+- **BNC:** now 1/15 µm, so the cell is taller; I stood it upright beside the compensation capacitor.
+- **XF:** drawn as before (8 islands of 15 µm). The reference writer now passes the `m=4` multiplier through. No other block's reference changed.
+- **Result:** 71.10 × 46.41 µm (was 71.32). KLayout DRC 0, LVS match, negative test fails as it should, Magic DRC 0, netgen match, latch-up OK. The clean-worktree rerun gives XOR 0, and the two bypass-cap macros still pass. Reported to the coordinator.
+
+The notes (`STRETTO_RB.md`, `BACKANNOTATION.md` section 8) are updated, and the RUNLOG and chat log are pushed to the notes branch.
+
+## Turn 154 — 2026-12-13 03:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (28 lines of output).]*
+
+Two more messages came in, both information only, and neither needs action now:
+
+- **l1-nmos-arrays** added an optional switch (`gate_snap`, a4277b51) for 6.075 µm and 6 µm gate lines colliding in its generator. My strip's sink already avoids that collision: its two BN fingers share one column, whose dummies are also 6.075 µm. So it doesn't affect the strip as built.
+- **l1-logic-macros:** the owner has closed the 5 k bus resistors RB0/RB1. RB2/RB3 (2 k) are still open, pending a check of the monitor loading `vcm_rb`/`vref_rb` with 10 pF to 1 nF of bus capacitance. If `pad_ref_rb` becomes a full macro, that check would go in its testbench. `slot_16` stays unchanged until the coordinator says otherwise.
+
+The only open item is the strip's west pins. Those wait for l2-input-pad's pad-to-strip pin list; once it arrives they are a one-line change plus a rebuild.
+
+## Turn 155 — 2026-12-13 03:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Set task 38 to None.]*
+
+Logged in the task list. I'll pick this up when the sheets commit arrives.
+
+## Turn 156 — 2026-12-13 03:19
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Set task 38 to in_progress.]*
+
+*[Read sizes, pins and layer extents of the thin-dummy cells (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/thin; mkdir -p $S; for c in deg_r6_ab rtie_pair; do git show b8244125:macros/passives/layout/gds/$c.gds > $S/$c.gds; git show b8244125:macros/passives/layout/gds/$c.json | python3 -c "import json,sys; d=json.load(sys.stdin); print('$c', d.get('size_um'), d.get('pins'))"; done; python3 - <<EOF
+import klayout.db as db
+for c in ("deg_r6_ab", "rtie_pair"):
+    ly = db.Layout(); ly.read("$S/%s.gds" % c); t = ly.top_cell(); pr = db.Region(t.shapes(ly.layer(0,0))).bbox()
+    print(c, t.name, pr.to_dtype(0.001))
+    for L in ((22,0),(30,0),(34,0),(36,0)):
+        b = db.Region(t.begin_shapes_rec(ly.layer(*L))).bbox()
+        print("  ", L, [round(v/1000,3) for v in (b.left-pr.left, b.bottom-pr.bottom, b.right-pr.left, b.top-pr.bottom)])
+EOF
+```
+
+</details>
+
+*[Switch the pad cell to the thin-dummy cells, pin the windows, and DRC the placement (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_pad.py"
+s = open(p).read()
+s = s.replace('''PMOS, PASSIVES = "2fb8efe9", "ecd95c71"''', '''PMOS, PASSIVES = "2fb8efe9", "b8244125"      # l1-passives b8244125: thin floating poly dummies (owner 13 Dec)''')
+s = s.replace('''    s2p_deg     deg_r6_ab (l1-passives ecd95c71): the six units' degeneration resistors, body DVSS''',
+              '''    s2p_deg     deg_r6_ab (l1-passives b8244125, thin floating poly dummies, 36.00 x 43.65): the six units'
+                degeneration resistors, body DVSS''')
+s = s.replace('''    s2p_rtie    rtie_pair (ecd95c71): the clamp gate ties RN (ng - DVSS) and RP (pg - DVDD), body VSS''',
+              '''    s2p_rtie    rtie_pair (b8244125, thin dummies, 5.20 x 8.73): the clamp gate ties RN (ng - DVSS) and RP
+                (pg - DVDD), body VSS''')
+i = s.index("# core-edge pins (Metal2, top edge)")
+j = s.index("\n\n\n", i)
+s = s[:i] + '''# core-edge pins (Metal2, top edge): vbp straight up from the tails' vbp bus on the left, then the nets in the order
+# of the pairs' columns (u2 / u3 F, u0 / u1 A, u4 / u5 M). The pin list is the interface to the strip (stretto_s2d.PAD_X,
+# strip y = 75.005 - pad x), first routed in 733e1d4e from wider windows; each window now holds just that track.
+PINS = {"vbp": 2.45, "outn": 6.65, "outp": 13.65, "y": 15.75, "x": 21.35, "vref": 26.95, "yc": 34.65, "xc": 37.45,
+        "vcm": 41.65}
+CORE = {n: (round(x - 0.30, 2), round(x + 0.30, 2)) for n, x in PINS.items()}''' + s[j:]
+open(p, "w").write(s)
+
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+old = '''          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1",           # pmos_dda_tails6: 16 x 1 um end dummies
+          "XRDM0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",   # deg_r6_ab: one dummy stripe per end
+          "XRDM1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",
+          "XRDT0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u",      # rtie_pair: one dummy stripe per end
+          "XRDT1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u"],'''
+new = '''          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1"],          # pmos_dda_tails6: 16 x 1 um end dummies
+          # deg_r6_ab / rtie_pair from l1-passives b8244125: their dummy stripes are floating thin poly, not devices'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+python3 -c "import sys; sys.path.insert(0,'scripts/l2_slot'); import stretto_pad as SP; print(SP.CORE)"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/thin; git show HEAD:macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds > $S/pad75_733.gds; timeout 900 python3 scripts/l2_slot/stretto_pad.py $S/s2p_place.gds 2>&1 | grep -i "deg\|rtie\|assembled"; timeout 1200 python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/s2p_place.gds', 's2p_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+Placement with the thin-dummy cells is DRC-clean. Routing and checking.
+
+*[Route and check the pad cell with the thin-dummy cells (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/thin; timeout 3000 python3 scripts/l2_slot/p3block.py . gf180mcu_IOPadSingle2Diff all > $S/a1.log 2>&1; grep -v "^|" $S/a1.log | grep -v generated | tail -6 | cut -c1-400; grep "^|" $S/a1.log | head -6; python3 -c "
+import json; r=json.load(open('macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff_route.json')); print(sorted(r['ports'].items(), key=lambda kv: kv[1]))"
+```
+
+</details>
+
+*[Confirm the reference has no dummy resistors and update the notes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+grep -c "XRD" macros/gf180mcu_IOPadSingle2Diff/pad75/netlist/lvs/gf180mcu_IOPadSingle2Diff.cdl; grep -n "ppolyf_u_1k_6p0 (" macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/magic/gf180mcu_IOPadSingle2Diff.magic.lvs/gf180mcu_IOPadSingle2Diff.lvs.out | head -2; python3 - <<'EOF'
+p = "docs/migration/l2-slot/STRETTO_PAD.md"
+s = open(p).read()
+s = s.replace('''Built by `scripts/l2_slot/stretto_pad.py` (cells, placement, post step)''', '''Owner, 13 Dec (via the coordinator): this pad cell is kept ("keep at it"); rebuilt with l1-passives' thin-dummy cells
+(claude/l1-passives b8244125: deg_r6_ab 36.00 x 43.65, rtie_pair 5.20 x 8.73, dummy stripes floating 0.2 um poly, not
+devices), the dummy resistor devices dropped from the reference, the core-edge pin list unchanged. The first build
+(733e1d4e, ecd95c71 cells) is in the git history. l2-input-pad edits the split sheets; the coordinator compares them
+with this reference.
+
+Built by `scripts/l2_slot/stretto_pad.py` (cells, placement, post step)''')
+s = s.replace('''| DDA units in the pad cell | 4 (A1 A2 F1 F2, `pmos_unit_array4_g53`, `deg_r4_ab`) | **6** (A1 A2 F1 F2 M1 M2: `pmos_dda_tails6`, `pmos_dda_pairs6`, `deg_r6_ab`) |''',
+              '''| DDA units in the pad cell | 4 (A1 A2 F1 F2, `pmos_unit_array4_g53`, `deg_r4_ab`) | **6** (A1 A2 F1 F2 M1 M2: `pmos_dda_tails6`, `pmos_dda_pairs6`, `deg_r6_ab` with thin dummies) |''')
+s = s.replace('''       |  deg_r6_ab (12 pins on its top edge)       |   DVSS tap      PAD riser    rtie_pair, taps   |''',
+              '''       |  deg_r6_ab (12 pins on its top edge, 36 um)|   DVSS tap      PAD riser    rtie_pair, taps   |''')
+s = s.replace('''Port windows are set in `stretto_pad.CORE`; the router picks the track.''',
+              '''The pins are fixed in `stretto_pad.PINS`: each port window (`CORE`) holds just that routing track, so a rebuild keeps
+the list (first routed in 733e1d4e from wider windows).''')
+s = s.replace('''- The drawn dummies: tails6 end dummies, deg_r6_ab and rtie_pair end stripes.''',
+              '''- The drawn dummies: tails6 end dummies. deg_r6_ab's and rtie_pair's dummy stripes are floating thin poly lines
+  (l1-passives b8244125), not devices, so the reference has no dummy resistors.''')
+s = s.replace('''python3 scripts/l2_slot/xor_gds.py /tmp/pad75_ref.gds macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff
+```''', '''python3 scripts/l2_slot/xor_gds.py /tmp/pad75_ref.gds macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff
+```
+
+(fetch also `claude/l1-passives` so that b8244125 is present.)''')
+open(p, "w").write(s)
+p = "docs/migration/l2-slot/BACKANNOTATION.md"
+s = open(p).read()
+old = '''| (new) resistor dummies | - | `deg_r6_ab`: one dummy stripe per end (1 x 36.3 um, on DVSS); `rtie_pair`: one per end (1 x 5 um, on its body VSS) | add 2 x 1 u x 36.3 u, 2 x 1 u x 5 u |'''
+new = '''| resistor dummies | - | `deg_r6_ab` and `rtie_pair` from l1-passives b8244125: their dummy stripes are floating thin poly lines, not devices (owner 13 Dec) | none (no dummy resistor instances) |'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+grep -n "thin" docs/migration/l2-slot/STRETTO_PAD.md | head
+~~~~
+
+</details>
+
+Netgen sees 26 poly resistors on both sides (24 degeneration + 2 gate ties), with no dummies. Committing, pushing and rerunning from a clean worktree.
+
+*[Commit and push the pad cell rebuild (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/stretto_pad.py scripts/l2_slot/p3block.py docs/migration/l2-slot/STRETTO_PAD.md docs/migration/l2-slot/BACKANNOTATION.md macros/gf180mcu_IOPadSingle2Diff/pad75 && git status --short | head; git commit -q -F - <<'EOF'
+Pad cell with l1-passives' thin-dummy deg_r6_ab and rtie_pair (b8244125)
+
+Owner, 13 Dec (via the coordinator): the pad cell of 733e1d4e is kept;
+rebuild with the thin-dummy deg_r6_ab (36.00 x 43.65) and rtie_pair
+(5.20 x 8.73) from claude/l1-passives b8244125, drop the dummy resistor
+devices (XRDM0/1, XRDT0/1) from the reference, keep the core-edge pins.
+
+The pins are now fixed (stretto_pad.PINS; each port window holds just its
+track): vbp 2.45, outn 6.65, outp 13.65, y 15.75, x 21.35, vref 26.95,
+yc 34.65, xc 37.45, vcm 41.65 (pad x) - unchanged, so the strip's west
+pins stay valid.
+
+75 x 350 um. KLayout DRC 0, LVS match (port check off), negative fails,
+Magic DRC 0, netgen match (26 poly resistors both sides), LU ok.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; git push -q -u origin claude/l2-slot; echo "push rc $?"; git status -sb | head -1
+```
+
+</details>
+
+*[Clean-worktree rebuild and XOR of the pad cell and the strip (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/cleandb2; rm -rf $W; git worktree prune; git worktree add -q --detach $W db20c46f && cd $W && timeout 1200 python3 scripts/l2_slot/p3prims.py fetch > $W.fetch.log 2>&1 && git show HEAD:macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds > $W.ref.gds && git show HEAD:macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds > $W.s2d.gds && timeout 3000 python3 scripts/l2_slot/p3block.py . gf180mcu_IOPadSingle2Diff all > $W.log 2>&1; python3 scripts/l2_slot/xor_gds.py $W.ref.gds macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff | tail -1; grep -E "KLayout DRC|Verdict" $W.log; timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot all > $W.s2d.log 2>&1; python3 scripts/l2_slot/xor_gds.py $W.s2d.gds macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds s2d_slot | tail -1; grep -E "KLayout DRC" $W.s2d.log
+```
+
+</details>
+
+Pushed (db20c46f). The clean-worktree rerun of the pad cell and the strip is running in the background; I'll report to the coordinator once it finishes.
+
+## Turn 157 — 2026-12-13 03:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (40 lines of output).  
+Created task "Pad cell v3: ISOSUB, narrow cells in D0', sheets 5e599e47, pad checks".]*
+
+*[Fetch the narrow cells and pinned sheets; locate the pad check scripts (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-pmos-arrays claude/l2-input-pad 2>&1|tail -1; git cat-file -t 52fd4122; git cat-file -t 5e599e47; git show 5e599e47 --stat | head -20; git ls-tree --name-only 52fd4122 macros/l1_pmos_primitives/layout/ | grep -i narrow; ls macros/gf180mcu_IOPadSingle2Diff/scripts/layout/ | head -30; git ls-files | grep -i "pad_edge_check" | head
+```
+
+</details>
+
+*[Diff the pinned split sheets against mine and read the old pad-edge report (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff HEAD 5e599e47 -- macros/gf180mcu_IOPadSingle2Diff/netlist/source/ | head -80; head -15 macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pad_edge_check.txt
+```
+
+</details>
+
+*[Read the narrow DDA cells' JSON descriptions (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in pmos_dda_pairs6_narrow pmos_dda_tails6_narrow; do git show 52fd4122:macros/l1_pmos_primitives/layout/$c.json | python3 -c "
+import json,sys; d=json.load(sys.stdin); print('$c', {k: v for k, v in d.items() if k not in ('pins','devices','islands','lines')})
+p = d.get('pins') or d.get('ports'); print('  pins:', p if not isinstance(p, dict) else {k: v for k, v in list(p.items())[:40]})" 2>&1 | cut -c1-1500; done
+```
+
+</details>
+
+*[Find the pad's ISOSUB shapes and read the pad check scripts' usage (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read("macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz")
+t = ly.cell("gf180_cm_io__asig_in_cdmr")
+for li in ly.layer_indexes():
+    i = ly.get_info(li)
+    if i.layer == 23:
+        r = db.Region(t.begin_shapes_rec(li)).merged()
+        print(i, r.count(), [p.bbox().to_dtype(0.001) for p in r.each()][:6])
+EOF
+sed -n 1,30p macros/gf180mcu_IOPadSingle2Diff/scripts/layout/check_pad_contacts.py | head -30; sed -n 1,20p macros/gf180mcu_IOPadSingle2Diff/scripts/layout/check_pdk_cells.py
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__add_repo (1 lines of output).]*
+
+*[Shallow-clone the harness fork branch with the pad-edge check (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -d /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza 2>/dev/null && git -C /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza rev-parse HEAD 2>&1 | head -1; mkdir -p /home/user/tatzelbrumm && cd /home/user/tatzelbrumm && find . -maxdepth 1 -name '*:*'; [ -d gf180mcu_ocd_chipalooza ] || GIT_LFS_SKIP_SMUDGE=1 timeout 600 git clone -q --depth 1 --branch wide-custom-pads-cm https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza 2>&1 | tail -2; git -C /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza log --oneline -1; ls /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/custom_pads/tools/ 2>/dev/null | head
+```
+
+</details>
+
+*[Read the current sheet loader and both block definitions (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^def load_sheet/,/^    return subs, rev/p' scripts/l2_slot/p3block.py; grep -n "kl_ports" scripts/l2_slot/p3block.py; sed -n '/^block("gf180mcu_IOPadSingle2Diff"/,/detail=(0.0, 205.0/p' scripts/l2_slot/p3block.py; sed -n '/^block("s2d_slot"/,/detail=(0.0, 20.0/p' scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Pin both blocks to the split sheets and add per-port KLayout exemptions (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+# 1. pinned sheets
+old = '''    subs = {}
+    for f in files:                       # a sheet whose subcircuits live in several files (s2d_slot)
+        for k, v in xs.read_spice(os.path.join(sheets, f)).items():
+            subs.setdefault(k, v)'''
+new = '''    subs = {}
+    for f in files:                       # a sheet whose subcircuits live in several files (s2d_slot)
+        m = re.match(r"^([0-9a-f]{7,40}):(.+)$", f)
+        if m:                             # "<commit>:<path>": the sheet at a pinned commit of another branch
+            os.makedirs(P.CACHE, exist_ok=True)
+            tmp = os.path.join(P.CACHE, f"sheet_{m.group(1)}_" + os.path.basename(m.group(2)))
+            with open(tmp, "wb") as fh:
+                fh.write(subprocess.run(["git", "-C", sheets, "show", f"{m.group(1)}:{m.group(2)}"],
+                                        capture_output=True, check=True).stdout)
+            path = tmp
+        else:
+            path = os.path.join(sheets, f)
+        for k, v in xs.read_spice(path).items():
+            subs.setdefault(k, v)'''
+assert old in s; s = s.replace(old, new)
+# 2. kl_ports: True | False | tuple of exempted top ports
+old = '''    ESD devices); netgen compares them; kl_ports: False runs KLayout LVS without its port check (flag_missing_ports),
+    for a block whose top pins KLayout cannot name one by one (two supply labels on one substrate-joined net, a port
+    without devices); netgen then checks the pin list"""'''
+new = '''    ESD devices); netgen compares them; kl_ports: True (KLayout's port check, flag_missing_ports, on every port), a
+    tuple of top ports left out of the KLayout reference's port list (a port without devices, which KLayout purges:
+    the pad's VDD), or False (port check off); netgen checks the whole pin list either way; netlist entries may be
+    "<commit>:<path>" (a sheet read at a pinned commit of another branch)"""'''
+assert old in s; s = s.replace(old, new)
+old = '''    cp = blk.get("kl_ports", True)'''
+new = '''    cp = blk.get("kl_ports", True) is not False'''
+assert old in s; s = s.replace(old, new)
+old = '''               **({} if cp else {"lvs_port_check": "off (kl_ports=False; netgen checks the pin list)"}),'''
+new = '''               **({} if blk.get("kl_ports", True) is True else
+                  {"lvs_port_check": "off (kl_ports=False; netgen checks the pin list)" if not cp else
+                   f"on, without {', '.join(blk['kl_ports'])} (ports without devices; netgen checks them)"}),'''
+assert old in s; s = s.replace(old, new)
+old = '''    if src != out["spice"]:
+        os.remove(src)'''
+new = '''    ex = blk.get("kl_ports", True)
+    if isinstance(ex, (list, tuple)) and ex:      # top ports left out of KLayout's port list (see block())
+        lines = open(out["cdl"]).read().splitlines()
+        for k, line in enumerate(lines):
+            t = line.split()
+            if t and t[0].lower() == ".subckt" and t[1] == name:
+                lines[k] = " ".join(t[:2] + [x for x in t[2:] if x not in ex])
+        with open(out["cdl"], "w") as fh:
+            fh.write(f"* top ports left out of this KLayout reference (no devices; netgen checks them): "
+                     f"{' '.join(ex)}\\n" + "\\n".join(lines) + "\\n")
+    if src != out["spice"]:
+        os.remove(src)'''
+assert old in s; s = s.replace(old, new)
+# 3. pad block
+old = s[s.index('block("gf180mcu_IOPadSingle2Diff", [_S2D_SRC + f for f in'):s.index('      detail=(0.0, 205.0, 75.0, 350.0))')]
+new = '''block("gf180mcu_IOPadSingle2Diff", [f"{_SPLIT}:{_S2D_SRC}{f}" for f in ("gf180mcu_IOPadSingle2Diff.spice",
+                                                                         "s2d_pad_in.spice", "s2d_units.spice")]
+      + ["macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice"],
+      "gf180mcu_IOPadSingle2Diff/pad75", None, None, _pad_place,
+      {n: ("top", a, b) for n, (a, b) in SP.CORE.items()},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SP.labels, gen=SP.generate, port_layer=1,
+      access_m3=False, drop=("Rsub",),
+      kl_drop=("gf180_cm_io__asig_in.XMN*", "gf180_cm_io__asig_in.XMP*", "gf180_cm_io__asig_in.DN*"),
+      kl_ports=("VDD",),     # VDD: a port without devices (KLayout purges it); netgen checks the whole pin list
+      add={"gf180mcu_IOPadSingle2Diff": [
+          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1"],          # tails6_narrow: 16 x 1 um end dummies
+          # deg_r6_slim / rtie_pair from l1-passives b8244125: their dummy stripes are floating thin poly, not devices
+          # the pad's CDM diodes (the sheet reader skips D cards; the pad netlist has them)
+          "gf180_cm_io__asig_in": [f"D{k}{i} {a} {c} {m} area=20p pj=42u" for i in (1, 2)
+                                   for k, a, c, m in (("N", "DVSS", "ana", "diode_nd2ps_06v0"),
+                                                      ("P", "ana", "DVDD", "diode_pd2nw_06v0"))]},
+'''
+s = s.replace(old, new)
+# 4. strip block
+old = '''block("s2d_slot", [_S2D_SRC + f for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],'''
+new = '''block("s2d_slot", [f"{_SPLIT}:{_S2D_SRC}{f}" for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],'''
+assert old in s; s = s.replace(old, new)
+old = '''      access_m3=False, extra_ports={"s2d_slot": ["vref", "xc", "yc"]},
+      drop=("XMDS1", "XMDS2", "XM1", "XM2"),     # M1 / M2 drawn in the pad cell (owner 13 Dec)'''
+new = '''      access_m3=False, drop=("XMDS1", "XMDS2"),'''
+assert old in s; s = s.replace(old, new)
+old = '''_S2D_SRC = "macros/gf180mcu_IOPadSingle2Diff/netlist/source/"'''
+new = '''_S2D_SRC = "macros/gf180mcu_IOPadSingle2Diff/netlist/source/"
+# the split sheets of record (coordinator, owner 13 Dec): l2-input-pad's, read at this pinned commit (not merged). All
+# six DDA units in the pad part (XM1 / XM2 moved there), xc / yc ports of both parts, vref a port of s2d_slot, no dummy
+# resistor instances.
+_SPLIT = "5e599e47"'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+grep -n "_SPLIT\|kl_ports=(" scripts/l2_slot/p3block.py | head
+```
+
+</details>
+
+*[Read the db20c46f clean rerun result (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/b2ttbhshd.output
+```
+
+</details>
+
+*[Read the cell sources and placement of the pad cell script (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 36,80p scripts/l2_slot/stretto_pad.py; sed -n '/^# ---- placement/,/^def rail_net/p' scripts/l2_slot/stretto_pad.py
+```
+
+</details>
+
+*[Set task 38 to completed.  
+Set task 39 to in_progress.]*
+
+*[Switch to the narrow cells with ISOSUB over the resistor and DRC the placement (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_pad.py"
+s = open(p).read()
+old = '''PMOS, PASSIVES = "2fb8efe9", "b8244125"      # l1-passives b8244125: thin floating poly dummies (owner 13 Dec)
+SRC = {
+    "s2p_tails": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_tails6.gds", "pmos_dda_tails6"),
+    "s2p_pairs": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_pairs6.gds", "pmos_dda_pairs6"),
+    "s2p_deg": (PASSIVES, "macros/passives/layout/gds/deg_r6_ab.gds", "deg_r6_ab"),
+    "s2p_rtie": (PASSIVES, "macros/passives/layout/gds/rtie_pair.gds", "rtie_pair"),
+}'''
+new = '''# l1-pmos-arrays 52fd4122: the narrow DDA cells for the pad's left column (W / E n-well margins 0.45 / 0.50 um);
+# l1-passives b8244125: thin floating poly dummies (owner 13 Dec)
+PMOS, PASSIVES = "52fd4122", "b8244125"
+SRC = {
+    "s2p_tails": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_tails6_narrow.gds", "pmos_dda_tails6_narrow"),
+    "s2p_pairs": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_pairs6_narrow.gds", "pmos_dda_pairs6_narrow"),
+    "s2p_deg": (PASSIVES, "macros/passives/layout/gds/deg_r6_slim.gds", "deg_r6_slim"),
+    "s2p_rtie": (PASSIVES, "macros/passives/layout/gds/rtie_pair.gds", "rtie_pair"),
+}
+ISOSUB = (23, 5)   # substrate isolation marker: deg_r6_slim's body tap is DVSS, the substrate around it VSS'''
+assert old in s; s = s.replace(old, new)
+old = '''    top = ly.top_cell()
+    top.name = name
+    ly.write(P.path(name))
+    ports = sorted({sh.text.string for li in ly.layer_indexes() for sh in top.shapes(li).each() if sh.is_text()})'''
+new = '''    top = ly.top_cell()
+    top.name = name
+    if name == "s2p_deg":
+        # ISOSUB over the outline (l2-input-pad's review, via the coordinator): without it the DVSS body tap sits on
+        # the VSS substrate and the extraction merges DVSS into VSS, so LVS could not see a DVSS - VSS short. The pad
+        # keeps its own DVSS devices in ISOSUB too.
+        top.shapes(ly.layer(*ISOSUB)).insert(db.Region(top.shapes(ly.layer(0, 0))).bbox())
+    ly.write(P.path(name))
+    ports = sorted({sh.text.string for li in ly.layer_indexes() for sh in top.shapes(li).each() if sh.is_text()})'''
+assert old in s; s = s.replace(old, new)
+old = s[s.index("# ---- placement (pad-local um)"):s.index("RTIE_AT = (61.0, 214.0)")]
+new = '''# ---- placement (pad-local um) ---------------------------------------------------------------------------------------
+# Column, bottom to top: deg_r6_slim, tails6_narrow, pairs6_narrow, all inside g1-pad-devices' free device zone D0'
+# (x 2.5 .. 39.75: devices 2 um from the side edges, for the abutting neighbour pads, which a cell-only DRC cannot see).
+# deg_r6_slim has all twelve pins on its top edge and a fan of Metal2 bars under them, so no vertical track crosses it:
+# it sits at the bottom, its pins facing the tails; every sa / sb net runs up through the tails' free Metal2 columns to
+# the pairs. The narrow cells keep a neighbouring n-well on another potential 1.25 (pairs) / 1.20 (tails) um outside
+# their W / E outline sides (l1-pmos-arrays' placement rule): the pad's n-wells at x 41.93 are 2.4 / 2.7 um away.
+AT = {"DG": (2.50, 213.00), "TA": (2.50, 261.65), "PA": (2.50, 311.23)}
+'''
+s = s.replace(old, new)
+s = s.replace('''    s2p_tails   pmos_dda_tails6 (l1-pmos-arrays 2fb8efe9): the twelve tail sources, vbp, vdd = DVDD
+    s2p_deg     deg_r6_ab (l1-passives b8244125, thin floating poly dummies, 36.00 x 43.65): the six units'
+                degeneration resistors, body DVSS
+    s2p_pairs   pmos_dda_pairs6 (2fb8efe9): the twelve input devices, one tub each; u0 / u1 = A1 / A2 (inner quad),
+                u2 / u3 = F2 / F1, u4 / u5 = M1 / M2''', '''    s2p_tails   pmos_dda_tails6_narrow (l1-pmos-arrays 52fd4122, 36.72 x 45.08): the twelve tail sources, vbp,
+                vdd = DVDD
+    s2p_deg     deg_r6_slim (l1-passives b8244125, thin floating poly dummies, 36.00 x 43.65): the six units'
+                degeneration resistors, body DVSS, under an ISOSUB box (its own substrate region)
+    s2p_pairs   pmos_dda_pairs6_narrow (52fd4122, 37.00 x 27.68): the twelve input devices, one tub each; u0 / u1 =
+                A1 / A2 (inner quad), u2 / u3 = F2 / F1, u4 / u5 = M1 / M2''')
+s = s.replace('''Cells, pinned by commit (left column, bottom to top):''', '''Cells, pinned by commit (left column, bottom to top, inside the free device zone x 2.5 .. 39.75):''')
+s = s.replace('''    """the clamp gate ties of l2-input-pad's s2d_pad_in / pad75 (build_pad_in.py): Metal2 combs over the two NMOS
+    stub groups with Via1 onto one Metal1 bar (ng), one Metal1 bar over the eight PMOS stub straps (pg); the pg bar
+    reaches rtie_pair's pg pin (RTIE_AT + 4.30). Labels ng / pg on the bars (router pins)."""''', '''    """the clamp gate ties of l2-input-pad's s2d_pad_in / pad75 (build_pad_in.py): Metal2 combs over the two NMOS
+    stub groups with Via1 onto one Metal1 bar (ng), one Metal1 bar over the eight PMOS stub straps (pg). Labels ng /
+    pg on the bars are router pins; the router joins them to rtie_pair's ng / pg pins (read from the cell's labels)."""''')
+open(p, "w").write(s)
+EOF
+grep -n "2fb8efe9\|deg_r6_ab\|0.80" scripts/l2_slot/stretto_pad.py | head; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/v3; mkdir -p $S; timeout 900 python3 scripts/l2_slot/stretto_pad.py $S/s2p_place.gds 2>&1 | grep -v "^s2p_tap\|s2p_pad " | tail -8; timeout 1200 python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/s2p_place.gds', 's2p_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+Placement is DRC-clean. Confirming every device layer of my cells lies inside x 2.5..39.75, then routing.
+
+*[Check the device zone and route and check the v3 pad cell (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/v3; python3 - <<EOF
+import klayout.db as db
+ly = db.Layout(); ly.read("$S/s2p_place.gds"); t = ly.top_cell()
+for inst in t.each_inst():
+    if inst.cell.name not in ("s2p_deg", "s2p_tails", "s2p_pairs"): continue
+    out = [inst.cell.name]
+    for L in ((21,0),(22,0),(30,0),(23,5),(55,0)):
+        li = ly.find_layer(*L)
+        if li is None: continue
+        b = db.Region(inst.cell.begin_shapes_rec(li)).transformed(inst.trans).bbox()
+        if not b.empty(): out.append((L, round(b.left/1000,3), round(b.right/1000,3)))
+    print(*out)
+EOF
+timeout 3000 python3 scripts/l2_slot/p3block.py . gf180mcu_IOPadSingle2Diff all > $S/a1.log 2>&1; grep -v "^|" $S/a1.log | grep -v generated | tail -5 | cut -c1-400; grep "^|" $S/a1.log | head -5; python3 -c "
+import json; r=json.load(open('macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff_route.json')); print(sorted(r['ports'].items(), key=lambda kv: kv[1]))"
+```
+
+</details>
+
+*[Check the pin lists of both extractions and the reference (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout; grep -A1 "^\.SUBCKT" $V/lvs/gf180mcu_IOPadSingle2Diff_extracted.cir | head -3; grep "^\.subckt" $V/magic/gf180mcu_IOPadSingle2Diff.magic.lvs/gf180mcu_IOPadSingle2Diff.ext.spc; sed -n '/^Subcircuit pins/,/^Final/p' $V/magic/gf180mcu_IOPadSingle2Diff.magic.lvs/gf180mcu_IOPadSingle2Diff.lvs.out | head -22; python3 -c "
+import json; r=json.load(open('$V/RESULTS.json')); print(r.get('lvs_port_check'), r['lvs'], r['netgen'])"; head -3 macros/gf180mcu_IOPadSingle2Diff/pad75/netlist/lvs/gf180mcu_IOPadSingle2Diff.cdl | cut -c1-200; grep -n "^\.subckt gf180mcu_IOPadSingle2Diff\|^XM1\|^XM2\|^Rsub\|^Xp " macros/gf180mcu_IOPadSingle2Diff/pad75/netlist/lvs/gf180mcu_IOPadSingle2Diff.spice
+```
+
+</details>
+
+KLayout now shows DVSS and VSS as separate ports. The Magic extraction lists no VSS port, so I'm checking netgen's top-level pin comparison.
+
+*[Read netgen's top-level pin match and VSS in the Magic netlist (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/magic/gf180mcu_IOPadSingle2Diff.magic.lvs/gf180mcu_IOPadSingle2Diff.lvs.out; sed -n '/^Circuit 1: gf180mcu_IOPadSingle2Diff/,$p' $f | tail -32; grep -n " VSS\b\| VSS$" macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/magic/gf180mcu_IOPadSingle2Diff.magic.lvs/gf180mcu_IOPadSingle2Diff.ext.spc | head -5
+```
+
+</details>
+
+*[Run the pad contact, PDK-cell and pad-edge checks on the v3 pad cell (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && G=pad75/layout/gf180mcu_IOPadSingle2Diff.gds; timeout 1200 python3 -I scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz gf180_cm_io__asig_in_cdmr $G gf180mcu_IOPadSingle2Diff --internal ana > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/v3/contacts.txt 2>&1; tail -4 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/v3/contacts.txt; timeout 1200 python3 -I scripts/layout/check_pdk_cells.py $G 2>&1 | tail -3; timeout 600 python3 -I /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/custom_pads/tools/pad_edge_check.py --pins $G gf180mcu_IOPadSingle2Diff 2>&1 | tail -8
+```
+
+</details>
+
+*[Read the pad script's command-line entry (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n '^if __name__' -A8 scripts/l2_slot/stretto_pad.py
+```
+
+</details>
+
+*[Add a reproducible pad-checks mode and run it (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_pad.py"
+s = open(p).read()
+old = '''if __name__ == "__main__":
+    for k, v in generate().items():
+        print(f"{k:14s} {v['size'][0]:7.2f} x {v['size'][1]:6.2f}  {v['source']}")
+    if len(sys.argv) > 1:
+        print(place())
+        print("assembled", assemble(sys.argv[1]))'''
+new = '''MACRO = "macros/gf180mcu_IOPadSingle2Diff"
+
+
+def pad_checks(fork):
+    """the pad checks l2-input-pad ran on its pad part: contacts of the kept ESD blocks (check_pad_contacts.py, ana
+    internal), cell names against the PDK pad library (check_pdk_cells.py), and the harness fork's pad_edge_check.py
+    (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm, checked out at <fork>). Reports in
+    pad75/verification/pad_checks/; returns each report's last line."""
+    gds = "pad75/layout/gf180mcu_IOPadSingle2Diff.gds"
+    out = os.path.join(ROOT, MACRO, "pad75", "verification", "pad_checks")
+    os.makedirs(out, exist_ok=True)
+    runs = {
+        "contacts.txt": ["scripts/layout/check_pad_contacts.py", "../gf180_cm_io/layout/variants/cdm_right/"
+                         "gf180_cm_io__asig_in_cdmr.gds.gz", PAD_CELL, gds, "gf180mcu_IOPadSingle2Diff",
+                         "--internal", "ana"],
+        "pdk_cells.txt": ["scripts/layout/check_pdk_cells.py", gds],
+        "pad_edge_check.txt": [os.path.join(fork, "custom_pads", "tools", "pad_edge_check.py"), "--pins", gds,
+                               "gf180mcu_IOPadSingle2Diff"],
+    }
+    res = {}
+    for f, cmd in runs.items():
+        r = subprocess.run([sys.executable, "-I"] + cmd, cwd=os.path.join(ROOT, MACRO), capture_output=True, text=True)
+        txt = f"# python3 -I {' '.join(cmd)}  (in {MACRO})\\n" + r.stdout + r.stderr
+        open(os.path.join(out, f), "w").write(txt)
+        res[f] = [ln for ln in txt.splitlines() if ln.strip()][-1]
+    return res
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "checks":
+        for k, v in pad_checks(sys.argv[2]).items():
+            print(f"{k}: {v}")
+        sys.exit(0)
+    for k, v in generate().items():
+        print(f"{k:14s} {v['size'][0]:7.2f} x {v['size'][1]:6.2f}  {v['source']}")
+    if len(sys.argv) > 1:
+        print(place())
+        print("assembled", assemble(sys.argv[1]))'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''    python3 scripts/l2_slot/stretto_pad.py [<dir>/s2p_place.gds]
+"""''', '''    python3 scripts/l2_slot/stretto_pad.py [<dir>/s2p_place.gds]
+    python3 scripts/l2_slot/stretto_pad.py checks <harness fork checkout>     (after the p3block build)
+"""''')
+open(p, "w").write(s)
+EOF
+timeout 2400 python3 scripts/l2_slot/stretto_pad.py checks /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; ls macros/gf180mcu_IOPadSingle2Diff/pad75/verification/pad_checks/
+```
+
+</details>
+
+The checks mode works and writes the three reports. Now the strip against the pinned sheets; its layout shouldn't change, so I'll XOR it against the committed one.
+
+*[Rebuild and check the strip against the pinned sheets, XOR with the previous build (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/v3; git show HEAD:macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds > $S/s2d_prev.gds; timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot all > $S/s2d.log 2>&1; grep -E "KLayout DRC|Verdict" $S/s2d.log; python3 scripts/l2_slot/xor_gds.py $S/s2d_prev.gds macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds s2d_slot | tail -1; git diff --stat macros/gf180mcu_IOPadSingle2Diff/s2d_slot/netlist/lvs/ | tail -4; git diff macros/gf180mcu_IOPadSingle2Diff/s2d_slot/netlist/lvs/s2d_slot.spice | grep "^[-+]" | head -12
+```
+
+</details>
+
+*[Diff old and new references, ignoring comments and order (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in macros/gf180mcu_IOPadSingle2Diff/s2d_slot/netlist/lvs/s2d_slot.spice macros/gf180mcu_IOPadSingle2Diff/pad75/netlist/lvs/gf180mcu_IOPadSingle2Diff.spice; do echo "== $f"; diff <(git show HEAD:$f | grep -v "^\*" | sort) <(grep -v "^\*" $f | sort); done
+```
+
+</details>
+
+*[Collect the v3 pad cell's latch-up table and routed metal (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/v3; grep "^|" $S/a1.log; python3 - <<'EOF'
+import json
+rt = json.load(open("macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff_route.json"))
+tot = {}
+for d in rt["metal_um2"].values():
+    for k, v in d.items(): tot[k] = tot.get(k, 0) + v
+print({k: round(v, 1) for k, v in tot.items()}, rt["time_s"])
+EOF
+```
+
+</details>
+
+*[Read STRETTO_PAD.md (in the cloud container; 179 lines of output).]*
+
+I'll rewrite the pad-cell note for the v3 state.
+
+*[Wrote STRETTO_PAD.md (in the cloud container; 1 lines of output).]*
+
+*[Update back-annotation sections 9 and 10 and the strip note for the sheets of record (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/BACKANNOTATION.md"
+s = open(p).read()
+old = s[s.index("## 10. Input pad cell"):]
+new = '''## 10. Input pad cell with all six DDA units (owner 13 Dec, via the coordinator): changes, for the sheets of record
+
+Sheets of record: claude/l2-input-pad 5e599e47:
+- `gf180mcu_IOPadSingle2Diff.spice`, the pad part: s2d_pad_in, A1 A2 F1 F2 M1 M2; xc / yc are ports; no dummy
+  resistors;
+- `s2d_pad_in.spice`, `s2d_units.spice`;
+- the pad netlist `macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice`.
+
+W, L and the nets of every active device are as on the sheets; the reference matches them device by device. Note:
+`docs/migration/l2-slot/STRETTO_PAD.md`. The sheets are not edited.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XA1, XA2, XF1, XF2, XM1, XM2 | six units | units u0 (A1), u1 (A2), u3 (F1), u2 (F2), u4 (M1), u5 (M2) of `pmos_dda_pairs6_narrow` / `pmos_dda_tails6_narrow` (l1-pmos-arrays 52fd4122) and `deg_r6_slim` (l1-passives b8244125) | none (unit assignment) |
+| unit_r2 tails, pairs, resistors | MTa / MTb, MMa / MMb, RR0..RR3 | as those cells draw them | none |
+| (new) tail dummies | - | `pmos_dda_tails6_narrow`: 16 end dummies of 1 um, L 4, G vbp, D = S = B = DVDD | add W 16 u L 4 u |
+| resistor dummies | - | `deg_r6_slim` and `rtie_pair` (b8244125): their dummy stripes are floating thin poly lines, not devices | none |
+| Rsub | DVSS - VSS (`lvs_ignore`, the substrate) | not drawn. DVSS and VSS are separate nets in the layout (ISOSUB over `deg_r6_slim`, the pad's own DVSS devices in ISOSUB) | none (simulation only) |
+| the pad's CDM diodes DN1 / DN2 / DP1 / DP2 | in the pad netlist | drawn (pad, unchanged) | none (the reference writes them as cards, the sheet reader skips D cards) |
+| RN / RP (clamp gate ties) | `s2d_pad_in` | `rtie_pair` (b8244125) right of the PAD riser, body VSS | none |
+'''
+s = s.replace(old, new)
+i = s.index("## 9. `s2d_slot` stretto")
+j = s.index("| Device | Sheet | Drawn | Sheet action |", i)
+s = s[:i] + '''## 9. `s2d_slot` stretto (owner 13 Dec, via the coordinator): layout-forced changes, for the sheets of record
+
+Sheets of record: claude/l2-input-pad 5e599e47 (`s2d_slot.spice` without XM1 / XM2; ports vref, xc, yc) with
+`s2d_units.spice` and `s2d_pd.spice`. The reference matches them device by device; the layout is unchanged from
+733e1d4e (XOR 0). W, L and the nets of every active device are as on the sheets. Changes are dummies (the sheets'
+MDS1 / MDS2 model the v5 sink array and "must be re-derived", DEVICES.md v6) and finger islands. Note:
+`docs/migration/l2-slot/STRETTO_S2D.md`. The sheets are not edited.
+
+''' + s[j:]
+s = s.replace("| XM1, XM2 (unit_r2) | in `s2d_slot` | in the pad cell (section 10); left out of the strip's references (`drop`) | move to the pad-part sheet |\n", "")
+s = s.replace("| xc, yc | internal nets of `s2d_slot` | cross the pad / strip edge: west pins at strip y 37.555 / 40.355 | ports of `s2d_slot` |",
+              "| xc, yc | ports (5e599e47) | west pins at strip y 37.555 / 40.355 | none |")
+s = s.replace("| vref | not a port of `s2d_slot` | a feed-through from the pad cell's pin (west, y 48.055) to the east edge | port of `s2d_slot` (as l2-input-pad's item 13) |",
+              "| vref | port, no device (5e599e47) | a feed-through from the pad cell's pin (west, y 48.055) to the east edge | none |")
+open(p, "w").write(s)
+p = "docs/migration/l2-slot/STRETTO_S2D.md"
+s = open(p).read()
+s = s.replace('''So this strip has **no DDA unit**: M1 / M2 (tails, pairs, degeneration resistors) are drawn in the pad cell
+(`STRETTO_PAD.md`). The 4 + 2 version (59ec78bc, 135.925 x 75 um) is superseded.''', '''So this strip has **no DDA unit**: M1 / M2 (tails, pairs, degeneration resistors) are drawn in the pad cell
+(`STRETTO_PAD.md`). The 4 + 2 version (59ec78bc, 135.925 x 75 um) is superseded. Sheets of record (coordinator, owner
+13 Dec): l2-input-pad's split sheets at claude/l2-input-pad 5e599e47, read at that commit (`s2d_slot.spice` without
+XM1 / XM2, ports vref / xc / yc); the reference matches them device by device, and the layout is the one of 733e1d4e
+(XOR 0).''')
+s = s.replace('''  `macros/gf180mcu_IOPadSingle2Diff/s2d_slot/netlist/lvs/s2d_slot.cdl`, written from `s2d_slot.spice` and
+  `s2d_pd.spice`, without M1 / M2, with the drawn dummies (section 3) and the ports vref, xc, yc.''', '''  `macros/gf180mcu_IOPadSingle2Diff/s2d_slot/netlist/lvs/s2d_slot.cdl`, written from the sheets of record
+  (5e599e47: `s2d_slot.spice`, `s2d_units.spice`, `s2d_pd.spice`) with the drawn dummies (section 3).''')
+s = s.replace('''git fetch origin claude/l2-slot claude/l1-nmos-arrays claude/l1-pmos-arrays claude/l1-passives
+git worktree add <dir> <commit of this note>''', '''git fetch origin claude/l2-slot claude/l1-nmos-arrays claude/l1-pmos-arrays claude/l1-passives claude/l2-input-pad
+git worktree add <dir> <commit of this note>''')
+open(p, "w").write(s)
+EOF
+grep -n "5e599e47" docs/migration/l2-slot/STRETTO_S2D.md docs/migration/l2-slot/BACKANNOTATION.md | cut -c1-110
+```
+
+</details>
+
+Committing, pushing, then the clean-worktree rerun of both blocks plus the pad checks.
+
+*[Commit and push the v3 pad cell and strip (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/stretto_pad.py scripts/l2_slot/p3block.py docs/migration/l2-slot/STRETTO_PAD.md docs/migration/l2-slot/STRETTO_S2D.md docs/migration/l2-slot/BACKANNOTATION.md macros/gf180mcu_IOPadSingle2Diff/pad75 macros/gf180mcu_IOPadSingle2Diff/s2d_slot && git status --short | grep -v "^M \|^A " | head; git commit -q -F - <<'EOF'
+Pad cell v3: narrow cells in the free zone, ISOSUB over deg_r6_slim, sheets 5e599e47
+
+Owner, 13 Dec (via the coordinator): the slot side owns the input pad cell
+and the strip; l2-input-pad's review of 733e1d4e applied:
+- pmos_dda_pairs6_narrow / tails6_narrow (l1-pmos-arrays 52fd4122) and
+  deg_r6_slim (l1-passives b8244125), all at x 2.5 inside the free device
+  zone D0' (x 2.5 .. 39.75); deg below the tails (pin fan).
+- ISOSUB (23/5) over deg_r6_slim: DVSS and VSS separate nets in both
+  extractions (no join any more); KLayout port check on, VDD (no devices)
+  left out of its port list only.
+- rtie_pair (b8244125) pins from its labels.
+- Sheets of record: claude/l2-input-pad 5e599e47, read at that commit
+  (p3block "<commit>:<path>"), for the pad cell and the strip; device by
+  device the same as the earlier references, DVSS now separate.
+- Pad checks (stretto_pad.py checks <fork>): CONTACT CHECK PASS, PDK CELLS
+  SAME (16), pad_edge_check EDGE_SUMMARY ok.
+
+Pad cell 75 x 350 um, core-edge pins unchanged: KLayout DRC 0, LVS match,
+negative fails, Magic DRC 0, netgen match, LU ok. Strip: reference from
+5e599e47, layout XOR 0 against 733e1d4e, all checks pass.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; git push -q -u origin claude/l2-slot; echo "push rc $?"
+```
+
+</details>
+
+*[Clean-worktree rerun of both blocks with XOR and pad checks (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=$(git rev-parse --short=8 HEAD); W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/clean_v3; rm -rf $W; git worktree prune; git worktree add -q --detach $W $C && cd $W && timeout 1200 python3 scripts/l2_slot/p3prims.py fetch > $W.fetch.log 2>&1 && git show HEAD:macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds > $W.ref.gds && git show HEAD:macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds > $W.s2d.gds && timeout 3000 python3 scripts/l2_slot/p3block.py . gf180mcu_IOPadSingle2Diff all > $W.log 2>&1; echo "commit $C"; python3 scripts/l2_slot/xor_gds.py $W.ref.gds macros/gf180mcu_IOPadSingle2Diff/pad75/layout/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff | tail -1; grep -E "KLayout DRC|Verdict" $W.log; timeout 2400 python3 scripts/l2_slot/stretto_pad.py checks /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot all > $W.s2d.log 2>&1; python3 scripts/l2_slot/xor_gds.py $W.s2d.gds macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds s2d_slot | tail -1; grep -E "KLayout DRC|Verdict" $W.s2d.log
+```
+
+</details>
+
+Pushed as 8f87b826. The clean-worktree rerun (both blocks, XOR, pad checks) is running in the background; I'll report to the coordinator when it finishes.
+
+## Turn 158 — 2026-12-13 03:36
+
+**User:**
+
+<task-notification>
+<task-id>b48tjluc2</task-id>
+<tool-use-id>toolu_01PLrP5iao4oUHA8CExa1NTg</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/b48tjluc2.output</output-file>
+<status>completed</status>
+<summary>Background command "Clean-worktree rerun of both blocks with XOR and pad checks" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the v3 clean rerun results (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/b48tjluc2.output
+```
+
+</details>
+
+Clean rerun of 8f87b826 passes for both blocks. Reporting to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 39 to completed.]*

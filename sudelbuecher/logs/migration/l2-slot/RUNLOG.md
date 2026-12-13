@@ -603,3 +603,18 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   before, reference cards now carry m (KLayout multiplies W). 71.10 x 46.41 um; DRC 0, LVS match, negative fails,
   Magic DRC 0, netgen match, LU ok; clean rerun XOR 0. Reported.
 - Waiting: l2-input-pad's pad-to-strip pin list for the strip's west pins.
+
+## 2026-12-13 (Europe/Berlin) pad cell kept and rebuilt (thin dummies, narrow cells, ISOSUB, sheets 5e599e47)
+
+- Owner via the coordinator: my pad cell (733e1d4e) is kept, "keep at it"; the slot side owns the input pad cell and
+  the strip. db20c46f: thin-dummy deg_r6_ab / rtie_pair (b8244125), dummy resistors out of the reference, core-edge pins
+  pinned (each port window one track); clean rerun XOR 0.
+- l2-input-pad's review via the coordinator, applied in 8f87b826: pmos_dda_pairs6_narrow / tails6_narrow (52fd4122) and
+  deg_r6_slim (b8244125) at x 2.5 inside the free device zone D0' (x 2.5 .. 39.75); ISOSUB (23/5) over deg_r6_slim, so
+  DVSS and VSS are separate in KLayout and Magic (no join; KLayout port check on, VDD exempt only); rtie pins from the
+  cell; sheets of record l2-input-pad 5e599e47 read at the pinned commit (p3block "<commit>:<path>"), device by device
+  equal to my earlier references except DVSS now separate; pad checks (stretto_pad.py checks <fork>): CONTACT CHECK
+  PASS, PDK CELLS SAME (16), pad_edge_check EDGE_SUMMARY ok (harness fork ba94c12, cloned read-only).
+- Pad cell: DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, core-edge pins unchanged. Strip:
+  reference from 5e599e47, layout XOR 0. Clean rerun of 8f87b826: XOR 0 both, all checks repeat. Reported.
+- vbp at strip y 72.555 kept (no rails in the strip). Open: PEX ana vs outp / outn / vcm (later); xc / yc at the slot step.
