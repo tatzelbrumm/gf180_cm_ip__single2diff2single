@@ -1,0 +1,45 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class bd_oa_mirror (0):  Merged 102 parallel devices.
+Class bd_oa_mirror (1):  Merged 46 parallel devices.
+Subcircuit summary:
+Circuit 1: bd_oa_mirror                    |Circuit 2: bd_oa_mirror                    
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (108->6)                         |pfet_06v0 (52->6)                          
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bd_oa_mirror                    |Circuit 2: bd_oa_mirror                    
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vpg_oa                                     |vpg_oa                                     
+c_d2s_iref_oa                              |c_d2s_iref_oa                              
+c_irb_oa                                   |c_irb_oa                                   
+c_s2d_iref_oa                              |c_s2d_iref_oa                              
+c_iref_oa                                  |c_iref_oa                                  
+c_ivcm_oa                                  |c_ivcm_oa                                  
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bd_oa_mirror and bd_oa_mirror are equivalent.
+
+Final result: Circuits match uniquely.
+.

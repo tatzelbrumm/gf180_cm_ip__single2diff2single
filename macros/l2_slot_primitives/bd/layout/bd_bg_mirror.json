@@ -1,0 +1,240 @@
+{
+ "cell": "bd_bg_mirror",
+ "kind": "rot_mirror",
+ "devices_spec": [
+  [
+   "PM_irb_bg",
+   "c_irb_bg",
+   4
+  ],
+  [
+   "PM_ivcm_bg",
+   "c_ivcm_bg",
+   4
+  ],
+  [
+   "PM_s2d_iref_bg",
+   "c_s2d_iref_bg",
+   4
+  ],
+  [
+   "PM_d2s_iref_bg",
+   "c_d2s_iref_bg",
+   4
+  ],
+  [
+   "PM_iref_bg",
+   "c_iref_bg",
+   4
+  ]
+ ],
+ "w": 6.0,
+ "l": 4.0,
+ "ncols": 5,
+ "placement": [
+  [
+   "PM_d2s_iref_bg",
+   "PM_ivcm_bg",
+   "PM_irb_bg",
+   "PM_s2d_iref_bg",
+   "PM_iref_bg"
+  ],
+  [
+   "PM_iref_bg",
+   "PM_s2d_iref_bg",
+   "PM_irb_bg",
+   "PM_ivcm_bg",
+   "PM_d2s_iref_bg"
+  ]
+ ],
+ "outline_fix": {},
+ "bbox": [
+  0.0,
+  0.0,
+  47.32,
+  26.7
+ ],
+ "size": [
+  47.32,
+  26.7
+ ],
+ "pins": [
+  {
+   "name": "vpg_bg",
+   "layer": "m1",
+   "x": 2.45,
+   "y": 21.99
+  },
+  {
+   "name": "c_d2s_iref_bg",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 12.11
+  },
+  {
+   "name": "c_ivcm_bg",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 12.73
+  },
+  {
+   "name": "c_irb_bg",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 13.35
+  },
+  {
+   "name": "c_s2d_iref_bg",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 13.97
+  },
+  {
+   "name": "c_iref_bg",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 14.59
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 23.66,
+   "y": 1.44
+  }
+ ],
+ "devices": [
+  [
+   "PM_d2s_iref_bg_r0c0",
+   "c_d2s_iref_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_iref_bg_r1c0",
+   "c_iref_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_ivcm_bg_r0c1",
+   "c_ivcm_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_s2d_iref_bg_r1c1",
+   "c_s2d_iref_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_irb_bg_r0c2",
+   "c_irb_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_irb_bg_r1c2",
+   "c_irb_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_s2d_iref_bg_r0c3",
+   "c_s2d_iref_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_ivcm_bg_r1c3",
+   "c_ivcm_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_iref_bg_r0c4",
+   "c_iref_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_d2s_iref_bg_r1c4",
+   "c_d2s_iref_bg",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "DEL",
+   "vdd",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ],
+  [
+   "DER",
+   "vdd",
+   "vpg_bg",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ]
+ ],
+ "detail": [
+  0.85,
+  0.85,
+  28.26,
+  25.85
+ ],
+ "vias": {
+  "single": 28,
+  "grown": 28,
+  "cuts_added": 83,
+  "left_single": 0
+ },
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

@@ -1,0 +1,13 @@
+* bd_ext_mirror: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt bd_ext_mirror vpg_e c_s2d_iref_ext c_irb_ext c_ivcm_ext c_d2s_iref_ext vdd
+XPM_s2d_iref_ext_r0c0 c_s2d_iref_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_d2s_iref_ext_r1c0 c_d2s_iref_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_irb_ext_r0c1 c_irb_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_ivcm_ext_r1c1 c_ivcm_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_ivcm_ext_r0c2 c_ivcm_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_irb_ext_r1c2 c_irb_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_d2s_iref_ext_r0c3 c_d2s_iref_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_s2d_iref_ext_r1c3 c_s2d_iref_ext vpg_e vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDEL vdd vpg_e vdd vdd pfet_06v0 W=4u L=4u nf=4
+XDER vdd vpg_e vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

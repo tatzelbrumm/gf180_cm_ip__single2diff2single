@@ -1,0 +1,5 @@
+* bd_ext_casc: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt bd_ext_casc c_irb_ext c_ivcm_ext d_irb ivcm vpcl_irb_ext vdd
+MPC_irb_ext d_irb vpcl_irb_ext c_irb_ext vdd pfet_06v0 W=12u L=1u nf=2
+MPC_ivcm_ext ivcm vpcl_irb_ext c_ivcm_ext vdd pfet_06v0 W=12u L=1u nf=2
+.ends

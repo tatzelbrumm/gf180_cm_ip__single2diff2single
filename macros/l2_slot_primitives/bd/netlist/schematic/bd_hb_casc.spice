@@ -1,0 +1,5 @@
+* bd_hb_casc: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt bd_hb_casc c_irb_hb c_ivcm_hb d_irb ivcm vpcl_irb_hb vdd
+XPC_irb_hb d_irb vpcl_irb_hb c_irb_hb vdd pfet_06v0 W=12u L=1u nf=2
+XPC_ivcm_hb ivcm vpcl_irb_hb c_ivcm_hb vdd pfet_06v0 W=12u L=1u nf=2
+.ends

@@ -80,8 +80,12 @@ def _sm_mode():
 
 
 SM = _sm_mode()
+# window for the aloisius_art cell (137.4 x 206.8 um, every layer from COMP to Metal5; owner 13 Dec "Do you have room
+# for Aloisius Art?", coordinator's proposal): east of the switch matrix, clear of the supply risers; the harness
+# fan-in runs below it. The art goes in at the end (owner, 3 Dec). Kept free on every layer (check: art_window_check)
+ART_WINDOW = (1000.0, 160.0, 1145.0, 375.0)
 if SM:
-    KEEPOUT = []
+    KEEPOUT = [(k, *ART_WINDOW) for k in range(3)]
 # PLACE entries that stand for sheet instances of another name: placed only while the sheet has that instance
 PRESENT = {"l2s_pd": "XPDV", "l2s_do": "XDO0", "l2s_rbus": "XRB0"}
 # the switch matrix's supply pins (labels on its top or bottom edge, Metal3 or Metal4) and the slot supply each joins
@@ -728,6 +732,23 @@ def supplies(routed, final, pad1=None):
     return {f"{n} {lay}": round(r.merged().area() * 1e-6, 1) for (n, lay), r in sorted(by.items())}
 
 
+def art_window_check(gds):
+    """shapes of the slot (all drawn layers, the wrapper's PR boundary excepted) inside ART_WINDOW: must be none"""
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.cell("slot_16")
+    win = db.Region(db.DBox(*ART_WINDOW).to_itype(ly.dbu))
+    hit = {}
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li)
+        if inf.layer == 0 or inf.datatype not in (0,):
+            continue
+        r = db.Region(top.begin_shapes_rec(li)) & win
+        if not r.is_empty():
+            hit[inf.to_s()] = round(r.area() * ly.dbu ** 2, 2)
+    return dict(window=ART_WINDOW, ok=not hit, shapes=hit)
+
+
 def check_pad_stubs(final, pad1=None):
     """each input pad core-edge pin (Metal2, 0.38 high, at the slot's west edge) is overlapped by slot_16's Metal2 in
     the 0.24 um strip x 0 .. 0.24 over its whole height"""
@@ -1110,6 +1131,9 @@ def check(sheets):
     rail = dict(rails=RAILS, m1_space=M1_SPACE, check=rc, negative_fails=not neg["ok"], negative=neg)
     print(f"slot_16: pad rails: slot Metal1 within {M1_SPACE} um: {'none' if rc['ok'] else rc}; negative test "
           f"{'fails as expected' if not neg['ok'] else 'DID NOT FAIL'}", flush=True)
+    aw = art_window_check(gds) if SM else None
+    if aw is not None:
+        print(f"slot_16: art window {ART_WINDOW}: {'empty' if aw['ok'] else aw['shapes']}", flush=True)
     sc = strip_check(gds)
     print(f"slot_16: harness strips: Metal3 / Via2 within {M3_SPACE} um: {'none' if sc['ok'] else sc}", flush=True)
     sp = strip_probe(gds, r["cdl"], os.path.join(vd, "strip_probe"))
@@ -1127,6 +1151,7 @@ def check(sheets):
                lvs_log=rel(log), negative=dict(changed=r["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn,
                netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs="task R: the pads' pins at x = 0 lie inside the strips",
                ports=ports, harness_strips=dict(strips=STRIPS, m3_space=M3_SPACE, check=sc, probe=sp), pad_rails=rail,
+               art_window=aw,
                primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)

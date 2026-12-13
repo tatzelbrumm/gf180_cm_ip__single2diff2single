@@ -1,0 +1,15 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 04:47
+
+.SUBCKT bd_oa_mirror c_d2s_iref_oa c_irb_oa c_iref_oa c_ivcm_oa c_s2d_iref_oa
++ vdd vpg_oa
+M$1 vdd c_irb_oa vdd vdd pfet_06v0 L=4U W=8U AS=2.8P AD=2.8P PS=17.6U PD=17.6U
+M$3 c_d2s_iref_oa c_irb_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U
++ PD=134U
+M$5 c_ivcm_oa c_irb_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U
++ PD=134U
+M$7 c_iref_oa c_irb_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U
++ PD=134U
+M$9 vpg_oa c_irb_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U PD=134U
+M$17 c_s2d_iref_oa c_irb_oa vdd vdd pfet_06v0 L=4U W=80U AS=28P AD=28P PS=134U
++ PD=134U
+.ENDS bd_oa_mirror
