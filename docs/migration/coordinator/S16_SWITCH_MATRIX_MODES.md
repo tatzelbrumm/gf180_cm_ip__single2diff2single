@@ -12,14 +12,17 @@ owner's request.
   - bus 3 is the current line (external bias current in, one reference current out).
 - **XBL is gone,** and the monitor and the reference current to the bus are one field each.
 - **The bus series resistors are smaller:** 5 kΩ on bus 0 / 1 and 2 kΩ on bus 2 / 3, instead of 50 kΩ (section 7).
-- **Remaining bus conflicts are resolved in hardware, and the decoded state is read back on `dig_out`.**
+- **Remaining bus conflicts are resolved in hardware.**
+- **Read-back on `dig_out`, in four pages** chosen by `PG` = `dig_in[23:22]`: the decoded state, the raw word (two
+  pages) and a check pattern (section 2).
 - **`pad_ref_rb`, `oa_core_pd` and `bg_core_pd` become full macros** (section 9).
 
-**Still to confirm** (marked TO CONFIRM on the sheet; section 10):
-- RB2 / RB3 (section 7). RB0 / RB1 = 5 kΩ was closed on 13 Dec: simulated stable in modes E / F, and the owner accepts
-  the slower input pad there;
-- the read-back map;
-- who builds the macros.
+**Still to confirm** (marked TO CONFIRM on the sheet; section 10): only RB2 / RB3 (section 7), which g2-slot checks
+with its `pad_ref_rb` deck. Closed on 13 Dec:
+- the priority order and the pull-downs while not valid (TO CONFIRM 1, 2);
+- RB0 / RB1 = 5 kΩ: simulated stable in modes E / F, and the owner accepts the slower input pad there (TO CONFIRM 3);
+- the read-back pages (TO CONFIRM 4);
+- who builds the three bias macros (TO CONFIRM 5).
 
 ## 1. Is there enough digital I/O?
 
@@ -35,7 +38,7 @@ owner's request.
   - `vbias_ena`: harness voltage bias.
 
   None of them costs a `dig_in` bit.
-- **Outputs:** 12 `dig_out` bits. Revision 2 uses them for read-back (section 2).
+- **Outputs:** 12 `dig_out` bits. Revision 2 uses them for read-back, in four pages (section 2).
 - **Power-up:** the latches come up random. The harness procedure zeroes a slot's word before deselecting it. Hence
   the guard code `KEY`: an all-zero or random word must leave the slot safe.
 
@@ -47,8 +50,9 @@ owner's request.
 | `VCM`, `VREF` | 2 × 2 | pad bias voltages: replica / harness `vbias` / external on the voltage line (bus 2) / off |
 | `MON` | 2 | monitor on the voltage line (bus 2): none / replica `vcm_rb` / replica `vref_rb` |
 | `KEY` | 2 | guard: the decoder acts only on `KEY = 01` |
-| spare | 5 | |
-| **Total** | **24** | 19 used |
+| `PG` | 2 | read-back page on `dig_out` (owner, 13 Dec) |
+| spare | 3 | |
+| **Total** | **24** | 21 used |
 
 ## 2. Bit assignment (approved, decision 1) and read-back (decision 5)
 
@@ -60,7 +64,7 @@ The fields that survive from revision 1 keep their approved positions. Bits free
 | 4:3 | `BIN` | | 18:17 | `MON` (revision 1: `MCM`, `MREF`) |
 | 6:5 | `BOUT` | | 19 | spare (revision 1: `XBL`) |
 | 8:7 | `BRB` | | 21:20 | `KEY` (20 = 1, 21 = 0) |
-| 10:9 | `IREF` (revision 1: `OAB`) | | 23:22 | spare |
+| 10:9 | `IREF` (revision 1: `OAB`) | | 23:22 | `PG`, read-back page (owner, 13 Dec) |
 | 12:11 | spare (revision 1: `BGB`) | | | |
 | 14:13 | `VCM` | | | |
 
@@ -79,8 +83,28 @@ The fields that survive from revision 1 keep their approved positions. Bits free
   | Pad bias voltages | from the replica |
   | Monitor and bus 3 | off |
 
-**Read-back, `dig_out[11:0]`** (decision 5: yes; the map is a proposal, TO CONFIRM 4). It shows the decoded state
-after the priority:
+**Read-back, `dig_out[11:0]`, in four pages** (decision 5; pages decided by the owner on 13 Dec, TO CONFIRM 4 closed).
+The page select `PG` = `dig_in[23:22]` acts **regardless of `KEY` and `valid`**, so the raw word can be read back even
+when it is not valid.
+
+| `PG` | Page | `dig_out[11:0]` |
+|---|---|---|
+| 00 | 0 | the decoded state after the priority (map below) |
+| 01 | 1 | the latched `dig_in[11:0]` |
+| 10 | 2 | the latched `dig_in[23:12]` (bits 23:22 read back as the page select itself, `10`) |
+| 11 | 3 | the fixed check pattern `1010 1010 1010` (0xAAA: bit 11 = 1, bit 0 = 0). Every pair of neighbouring bits differs, and a bit-reversed read gives 0x555. |
+
+- **`enable` does not gate `dig_out`.**
+  - The mux runs whenever the slot's `vdd_3v3` is up, so a word can be written and read back before `enable` is set.
+  - Page 0 then shows `valid` = 0 and all enables off.
+  - **Today's behaviour, for comparison:** `slot_16` holds `dig_out[11:0]` low permanently, through NMOS pull-downs
+    XDO0..11 (gates on `vdd_3v3`); `enable` does not gate them either.
+  - The harness reads only the selected slot's `dig_out`, through its own multiplexer (`user_project_control.v`).
+- **"Latched":** the slot sees `dig_in` through the harness's per-slot latches (`dlxtp_2` in `user_project_control.v`),
+  so pages 1 and 2 show what those latches hold. The slot adds no latch of its own.
+- **Cost:** 12 4-to-1 multiplexers (`gf180mcu_as_sc_mcu7t3v3__mux4_2`). Page 3 needs one tie-high and one tie-low cell.
+
+**Page 0, the decoded state:**
 
 | Bit | Meaning | | Bit | Meaning |
 |---|---|---|---|---|
@@ -225,7 +249,7 @@ The cost is a handful of 3.3 V gates in the decoder.
 | Signal lines (bus 0 / 1) | **5 kΩ, simulated in modes E / F** (13 Dec, `macros/s16_ctrl/verification/bus_resistors/README.md`). Stable for any value from 0 to 500 kΩ and any bus capacitance from 10 pF to 1 nF, over all corners: phase margin ≥ 89.7° (mode A: 75.0°). Up to about 100 kΩ the value hardly matters: the bus capacitance becomes the input pad's load, and the pad slows to about 125 kHz at 10 pF, 30 kHz at 50 pF, 1.6 kHz at 1 nF (mode A: 1.72 MHz). 50 kΩ isolated no better than 5 kΩ; only ≥ 500 kΩ would. **Owner, 13 Dec: slower is acceptable as long as the part stays stable.** A resistive instrument costs accuracy whatever RB is (1 MΩ: −7 to −9.5 %), so E / F read-outs need a meter of at least about 100 MΩ. |
 
 **RB0 / RB1 = 5 kΩ: closed** (owner, 13 Dec, on the E / F simulation). **RB2 / RB3 = 2 kΩ: still a proposal** (TO
-CONFIRM 3). Not simulated yet:
+CONFIRM 3; g2-slot checks it with the `pad_ref_rb` deck, section 9). Not simulated yet:
 - the monitor (`MON`) loading the replica output with the bus capacitance, to be checked with the `pad_ref_rb` macro;
 - the fault current into an unpowered slot.
 
@@ -238,7 +262,7 @@ In `ppolyf_u_1k_6p0`, W 1 µm, the values are L 5 µm and L 2 µm; the layout is
 | Level shifters (`level_shift_5v` chains) | about 34: 4 signal; 12 bias select; 5 core / receiver enables; 3 current-line switches (`iref_oa`, `iref_bg`, `ext_in`); 8 `vcm` / `vref` select, including the two pull-downs; 2 monitor |
 | Transmission gates (`xgate`) | about 17: 8 signal, 6 pad voltage, 2 monitor, 1 external-current input |
 | Cascoded PMOS branches, selected by cascode gate | 12 bias (4 per channel; 6 of them new), 2 reference-current outputs |
-| 3.3 V decoder with priority and read-back | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates |
+| 3.3 V decoder with priority and read-back | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates, plus 12 `mux4_2` and 2 tie cells for the read-back pages |
 
 - **Level-shifter area:** three rows of 12 in R. T. Edwards' arrangement (8.91 µm pitch, 16.3 µm high) take about
   110 × 50 µm.
@@ -262,7 +286,9 @@ suite**.
 **Names and ports stay.** `pad_ref_rb` is the replica-bias macro itself; revision 1's working name `ReplicaBias` is
 dropped (decision 6). Its ports stay `iref`, `ivcm`, `vcm`, `vref`, `en`, `en_b`.
 
-**Builder:** l2-slot, as the owner suggests. TO CONFIRM 5: the coordinator assigns it.
+**Builders (owner, 13 Dec; TO CONFIRM 5 closed):** l2-slot draws the layouts; g2-slot makes them full macros, with the
+`pad_ref_rb` testbench and the CACE decks for all three. g2-slot's `pad_ref_rb` deck also covers RB2 / RB3: the
+monitor loading the replica output with the bus capacitance (section 7).
 
 ## 10. Decisions (owner, 13 Dec) and what is still to confirm
 
@@ -287,6 +313,6 @@ dropped (decision 6). Its ports stay `iref`, `ivcm`, `vcm`, `vref`, `en`, `en_b`
 |---|---|---|---|
 | 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` | **confirmed**, owner, 13 Dec |
 | 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today | **confirmed**, owner, 13 Dec |
-| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3 | bus 0 / 1 **closed** 13 Dec (E / F stable, slower accepted); bus 2 / 3 open |
-| 4 | Read-back map (section 2) | the 12-bit map above |
-| 5 | Who builds the three macros (section 9) | l2-slot |
+| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3 | bus 0 / 1 **closed** 13 Dec (E / F stable, slower accepted); bus 2 / 3 open, checked in g2-slot's `pad_ref_rb` deck |
+| 4 | Read-back map (section 2) | the 12-bit map above | **closed**, owner, 13 Dec: four pages selected by `PG` = `dig_in[23:22]` (decoded state, raw word low / high, check pattern) |
+| 5 | Who builds the three macros (section 9) | l2-slot | **closed**, owner, 13 Dec: l2-slot the layouts, g2-slot the full macros (testbench, CACE) |
