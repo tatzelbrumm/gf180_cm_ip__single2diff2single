@@ -45,6 +45,7 @@ N 760 -820 1600 -820 {lab=outn}
 N 60 -860 700 -860 {lab=vref}
 N 700 -860 700 -540 {lab=vref}
 N 700 -540 680.0 -540.0 {lab=vref}
+N 700 -540 920 -540 {lab=vref}
 N 60 -280 780 -280 {lab=vcm}
 N 780 -280 780 -460 {lab=vcm}
 N 60 -240 1000 -240 {lab=iref}
@@ -56,3 +57,7 @@ N 1080 -160 1080.0 -320.0 {lab=en_3v3_b}
 C {devices/lab_wire.sym} 820 -500.0 0 0 {name=l1 sig_type=std_logic lab=vbp}
 C {devices/lab_wire.sym} 820 -420.0 0 0 {name=l2 sig_type=std_logic lab=x}
 C {devices/lab_wire.sym} 820 -380.0 0 0 {name=l3 sig_type=std_logic lab=y}
+C {devices/lab_pin.sym} 620 -320 0 1 {name=lxc1 sig_type=std_logic lab=xc}
+C {devices/lab_pin.sym} 580 -320 0 1 {name=lyc1 sig_type=std_logic lab=yc}
+C {devices/lab_pin.sym} 1200 -320 0 1 {name=lxc2 sig_type=std_logic lab=xc}
+C {devices/lab_pin.sym} 1240 -320 0 1 {name=lyc2 sig_type=std_logic lab=yc}
