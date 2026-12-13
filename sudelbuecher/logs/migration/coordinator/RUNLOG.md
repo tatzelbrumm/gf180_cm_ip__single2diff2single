@@ -904,3 +904,9 @@ docs/OPERATING_LIMITS.md; no run on the switch-matrix slot yet).
 
 Owner go: gf180_cm_slot16 main d5da800 (was a3e981e), slot_16.gds md5 7ca0de4a, from migration 60a0245f. Freeze branch
 handoff/slot16-2026-12-13-final = 60a0245f. ACCEPTANCE note on migration.
+
+## 2026-12-13 17:40 UTC: MSLOT5.1 fix accepted
+
+h-harness run 14: MSLOT5.1 in slot 16 (vdd_5v0 Metal5 + frame Metal5, 44.86 um). Owner: fix. l2-slot 35deb5ff (3 um gap in
+the riser), md5 1c2fb82b. Coordinator clean rerun: all pass, byte-identical; in context new slot none, old slot 1.
+Merged into migration and pushed (ACCEPTANCE). gf180_cm_slot16 main still d5da800: waiting for the owner.
