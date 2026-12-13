@@ -49,12 +49,21 @@ for pad in sorted(d for d in os.listdir(pkg + "/pads") if os.path.isdir(f"{pkg}/
     print(tag, pad, "cell", c.name if c else None, "XOR vs package:", xor(L, c, Q, Q.cell(pad)) if c else "MISSING")
 # fill inside the art boxes, in chip coordinates; art absent from the package's slot_16 has no box (owner,
 # 2026-12-03: the art may be left out and added back at the end)
-art_in_pkg = {i.cell.name for i in P.cell("slot_16").each_inst()}
+# The art boxes are taken from the package's own slot_16 (where its art instances are placed). Until 13 Dec they were
+# hard-coded at the positions of the art slot 0033b25, so for a slot with the art elsewhere (a3e981e) the count
+# measured ordinary fill over circuitry instead of the art.
+art_boxes = {}
+for i in P.cell("slot_16").each_inst():
+    if i.cell.name in ("papst_text", "aloisius_art"):
+        bb = i.dcplx_trans * i.cell.dbbox()
+        art_boxes[i.cell.name] = (bb.left, bb.bottom, bb.right, bb.top)
 for p in paths:
-    for name, b in (("papst_text", (232.0, 187.7, 687.25, 225.05)), ("aloisius_art", (70.0, 103.2, 207.3, 310.0))):
-        if name not in art_in_pkg:
+    for name in ("papst_text", "aloisius_art"):
+        if name not in art_boxes:
             print(tag, name, "absent from the package's slot_16: fill in its box not checked")
             continue
+        b = art_boxes[name]
+        print(tag, name, "box in slot_16:", b)
         box = db.Region(db.DBox(*b).transformed(p).to_itype(L.dbu))
         cnt = {}
         for li in L.layer_indexes():
