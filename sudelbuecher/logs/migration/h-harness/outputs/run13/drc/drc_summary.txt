@@ -1,0 +1,26 @@
+total violations: 1326 items (as KLayout counts them, per cell) in 10 rules; 1326 placements in the chip
+
+## design rules: 1326 items in 10 rules
+   1190 (  1190 placed)  V1.2a                none in slot 16 / our pads   (V1.2a : min. via1 spacing : 0.26µm)
+     33 (    33 placed)  M3.2a                none in slot 16 / our pads   (M3.2a : min. metal3 spacing : 0.28µm)
+     31 (    31 placed)  ANT.16_i_ANT.2       none in slot 16 / our pads   (ANT.16_i_ANT.2: Maximum ratio of Metal1 perimeter area to related thin)
+     26 (    26 placed)  V2.2a                none in slot 16 / our pads   (V2.2a : min. via2 spacing : 0.26µm)
+     18 (    18 placed)  ANT.16_i_ANT.4       none in slot 16 / our pads   (ANT.16_i_ANT.4: Maximum ratio of Metal3 perimeter area to related thin)
+     10 (    10 placed)  V1.3c                none in slot 16 / our pads   (V1.3c : metal1 (< 0.34um) end-of-line overlap of via1: 0.06µm)
+      9 (     9 placed)  V2.4a                none in slot 16 / our pads   (V2.4a : metal3 overlap of via2 >= 0.01 upper_metal)
+      5 (     5 placed)  ANT.16_i_ANT.3       none in slot 16 / our pads   (ANT.16_i_ANT.3: Maximum ratio of Metal2 perimeter area to related gate)
+      2 (     2 placed)  MSLOT1.1             none in slot 16 / our pads   (MSLOT1.1 : Maximum metal width without slotting: 30µm)
+      2 (     2 placed)  MSLOT5.1             slot_16 1   (MSLOT5.1 : Maximum metal width without slotting: 30µm)
+
+## fill / density rules: 0 items in 0 rules
+
+items by cell (top 15):
+   1068  Y1_ring_osc
+    105  Y1_gf180mcu_tjd_ip__rofncppll
+     64  slot_14
+     49  Y1_integrator16
+     20  gf180mcu_ocd_chipalooza
+     10  EF_pll_cp_pmirror
+      7  slot_3
+      2  Y1_ring_osc_dly_p
+      1  Y1_mash_1_1_dsm

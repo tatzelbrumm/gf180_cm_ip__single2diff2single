@@ -9,3 +9,5 @@
 `lvs-top.padspice.log.xz`: lvs-top with the two slot 16 pads' spice read in as well (`padspice_applied.diff`, scratch only): same counts as without.
 
 `gf180mcu_padframe.extracted.spice.xz`, `comp_gf180mcu_padframe.out.xz`, logs: make extract-padframe (rc 0, 834 s) and make lvs-padframe as committed.
+
+`drc/`: PARTIAL drc-final merge, 17 of 19 deck groups (via4, rest still running), 10:12 UTC. Inside slot 16's box: **MSLOT5.1** (Metal5 wider than 30 um without slots), 1 item, chip (1621.76..1666.62, 2006.795..2108.635) = slot x 1246..1290.86, y 251.1..353.0: the slot's vdd_5v0 Metal5 pin plate (28.25 um wide in a3e981e, 15.25 um in 05e0f3ab) merges at the slot edge with the frame's solid Metal5 (project_control_area, chip x 1647.7..1668.6) into a 44.86 x 101.84 um plate. Not seen by the interface DRC (it has no frame). Nothing else in slot 16 or the pad boxes so far.
