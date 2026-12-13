@@ -35,8 +35,16 @@ dc058d3c.
   (2 x 36 x 18 / 2 x 24 x 12 um). Plates north, routed to vref_rb / vcm_rb; their vss is tapped below them.
 - **Decoder reservation** (l1-logic-macros' s16_sm_decoder with its level shifters, any metal): box x 384.3 .. 864.3,
   y 21.0 .. 171.0 (480 x 150 um, may grow east to x 1180). Its 5 V outputs on the bottom edge face the bottom corridor;
-  its 3.3 V pins on the top edge get a channel east to the harness digital pins. No supply trunk crosses it. Until the
-  block is checked the slot keeps the old `s16_ctrl` (fallback 06:15 UTC).
+  its 3.3 V pins on the top edge get a channel east to the harness digital pins. No supply trunk crosses it.
+- **Decoder delivered and accepted, but not integrated** (l1-logic-macros 9f3acbe4, 469.0 x 90.64 um, ACCEPTANCE f265fffd
+  on migration).
+  - **Trial fit:** `scripts/l2_slot/decoder_fit.py` puts it into a copy of the slot at (384.3, 21.0). The 20 cells it
+    shares with the slot are identical. No slot shape lies inside it (only the 0/0 boundary). KLayout DRC of the copy: 0.
+  - **Why not integrated:** its 67 outputs drive the new switch matrix (`s16_switch_matrix.sch`). That sheet is a
+    functional draft: xgates for the bias selection, where the plan has cascoded branches; `s16_bias_rx` exists as a
+    symbol only. No slot sheet instantiates it. With the decoder alone, the slot would match no reference.
+  - **Status:** reported to the coordinator at 03:50 UTC as options A (deliver with the old `s16_ctrl`) and B (the
+    switch matrix first). Until decided, the slot keeps the old `s16_ctrl`.
 
 Routing: all 67 nets on the first attempt (140 s). Metal1 170, Metal2 8465, Metal3 197 um2. Supplies (Metal4 /
 Metal5) as task R: trunks, spines, the strips' via stacks, taps.
