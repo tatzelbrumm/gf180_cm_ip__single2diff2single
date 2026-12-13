@@ -16,9 +16,7 @@ owner's request.
 - **`pad_ref_rb`, `oa_core_pd` and `bg_core_pd` become full macros** (section 9).
 
 **Still to confirm** (marked TO CONFIRM on the sheet; section 10):
-- the order of the priority;
-- the pull-down state while the word is not valid;
-- the resistor values;
+- the resistor values (simulated in modes E / F on 13 Dec; section 7);
 - the read-back map;
 - who builds the macros.
 
@@ -70,7 +68,7 @@ The fields that survive from revision 1 keep their approved positions. Bits free
   - every switch is open;
   - both pads are disabled;
   - every bias core is off;
-  - `vcm` and `vref` are pulled down (proposal, TO CONFIRM 2; section 6).
+  - `vcm` and `vref` are pulled down (confirmed by the owner, 13 Dec; section 6).
 - **Normal operation is a word with only `KEY` set:**
 
   | Item | Normal state |
@@ -187,7 +185,7 @@ Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under `BRB` it follow
 - **What the monitor sees:**
   - with the matching field = 00, the voltage the pads actually get;
   - otherwise, the unloaded replica.
-- **Pull-downs while the word is not valid** (proposal, TO CONFIRM 2):
+- **Pull-downs while the word is not valid** (confirmed by the owner, 13 Dec):
   - `vcm_off = VCM = 11 OR NOT valid`, and `vref_off` likewise;
   - this keeps today's behaviour: `XPDV` / `XPDR` sit on `en5_b`, so `vcm` / `vref` are pulled down whenever the slot
     is off.
@@ -205,7 +203,7 @@ Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under `BRB` it follow
 | bus 3 | currents | any of `BIN` / `BOUT` / `BRB` = 11 (input); `IREF` ≠ 00 (output) |
 
 **Remaining conflicts: hardware priority** (decision 4). The decoder applies the priority and sets read-back bit 11.
-The order is a proposal (TO CONFIRM 1):
+The order was confirmed by the owner on 13 Dec:
 
 | Line | Request | Result |
 |---|---|---|
@@ -281,10 +279,10 @@ dropped (decision 6). Its ports stay `iref`, `ivcm`, `vcm`, `vref`, `en`, `en_b`
 
 **To confirm** (marked TO CONFIRM on the sheet):
 
-| # | Item | Proposal |
-|---|---|---|
-| 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` |
-| 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today |
+| # | Item | Proposal | Status |
+|---|---|---|---|
+| 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` | **confirmed**, owner, 13 Dec |
+| 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today | **confirmed**, owner, 13 Dec |
 | 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3; check by simulation |
 | 4 | Read-back map (section 2) | the 12-bit map above |
 | 5 | Who builds the three macros (section 9) | l2-slot |

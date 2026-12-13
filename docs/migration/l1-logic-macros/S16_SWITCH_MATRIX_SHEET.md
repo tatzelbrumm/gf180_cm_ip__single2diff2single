@@ -14,7 +14,8 @@ it is simulated.**
 
 **What it draws.** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, revision 2, on this branch ("MODES"
 below). That document holds the owner's decisions and the truth tables. The points still to confirm are marked in
-red on the sheet, as TO CONFIRM 1 to 5 (section 8).
+red on the sheet, as TO CONFIRM 3 to 5 (section 8). TO CONFIRM 1 and 2 were confirmed by the owner on 13 Dec and
+are no longer marked.
 
 Labels used here:
 - [M] taken from MODES;
@@ -128,7 +129,7 @@ The signal-mode table (`SIG`) sits under the west column.
   become `XPDV` / `XPDR` in the netlist, by the PDK's `spiceprefix`.
 - **What the monitor sees [M].** With the matching field = 00, the voltage the pads get; otherwise the unloaded
   replica.
-- **Priority on bus 2 [M]** (TO CONFIRM 1):
+- **Priority on bus 2 [M]** (confirmed by the owner, 13 Dec):
   - VCM = 10 and VREF = 10: VCM wins, and VREF acts as 00 (replica);
   - an external input (VCM or VREF = 10) wins over MON.
 
@@ -162,7 +163,7 @@ The signal-mode table (`SIG`) sits under the west column.
 - **One external current may serve several channels [M].** `XEXT` and `XRXE` are on if any channel selects 11.
 - **`ivcm` follows `irb` [M].** Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under the proposal it
   follows the replica generator's selection, BRB. It is not drawn separately.
-- **Priority on bus 3 [M]** (TO CONFIRM 1): an external current input (any channel = 11) wins over IREF.
+- **Priority on bus 3 [M]** (confirmed by the owner, 13 Dec): an external current input (any channel = 11) wins over IREF.
 
 ## 5. The decoder block (`XDEC`, `s16_sm_decoder.sym`)
 
@@ -197,7 +198,7 @@ A placeholder subcircuit with no schematic behind it: the netlist contains an em
 | `en_s2d`, `en_d2s` | SIG ∉ {011, 111}; SIG ∉ {010, 111} |
 | `vcm_rep` / `vcm_hb` / `vcm_ext` | VCM = 00 / 01 / 10 |
 | `vref_rep` / `vref_hb` / `vref_ext` | effective VREF = 00 / 01 / 10. Effective VREF: VREF, except 00 when VCM = 10 and VREF = 10 (priority). |
-| `vcm_off`, `vref_off` | VCM = 11, VREF = 11, or NOT valid (TO CONFIRM 2; the only lines not ANDed with `valid`) |
+| `vcm_off`, `vref_off` | VCM = 11, VREF = 11, or NOT valid (confirmed 13 Dec; the only lines not ANDed with `valid`) |
 | `mon_vcm` / `mon_vref` | MON = 01 / 10, and neither VCM nor VREF = 10 (priority) |
 | `s2d_*` / `d2s_*` / `irb_*` | BIN / BOUT / BRB = 00 (oa), 01 (bg), 10 (hb), 11 (ext) |
 | `ext_in`, `en_rxe` | any of BIN, BOUT, BRB = 11 |
@@ -273,12 +274,11 @@ The layout is to confirm the poly resistor's minimum length.
 - **The bias blocks themselves.** The sheet shows only their currents and enables. MODES section 9: the owner wants
   `pad_ref_rb`, `oa_core_pd` and `bg_core_pd` as full macros, each with its own sheets, testbench and CACE suite.
 
-**TO CONFIRM, in red on the sheet:**
+**TO CONFIRM, in red on the sheet.** 1 (priority order) and 2 (`vcm` / `vref` pulled down while the word is not
+valid) were confirmed by the owner on 13 Dec and are no longer marked.
 
 | Mark | Item | Proposal | Where on the sheet |
 | --- | --- | --- | --- |
-| 1 | priority order on bus 2 / bus 3 | the external input wins over monitor or reference current; VCM over VREF | east control area, above `XMVC` |
-| 2 | `vcm` / `vref` pull-down while the word is not valid | yes, as today | above `PDV` |
 | 3 | bus resistor values | 5 kΩ / 2 kΩ; check by simulation | west, above `XSB1` |
 | 4 | read-back map on `dig_out` | section 5 | under the east column |
 | 5 | who builds the three macros | l2-slot | above `XRX0` |

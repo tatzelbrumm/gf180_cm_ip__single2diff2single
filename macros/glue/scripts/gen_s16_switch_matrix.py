@@ -376,11 +376,11 @@ text("""code VCM: vcm to both pads     VREF: vref to the input pad   harness
 11   off: open, pulled down    off: open, pulled down        -
      by PDV (vcm_off)          by PDR (vref_off)
 MON: 00 none, 01 vcm_rb to bus 2, 10 vref_rb to bus 2, 11 none.
-Priority on bus 2 (decision 4; order TO CONFIRM 1):
+Priority on bus 2 (decision 4; order confirmed 13 Dec):
  VCM = 10 and VREF = 10: VCM wins, VREF acts as 00 (replica);
  an external input (VCM or VREF = 10) wins over MON.
 vcm_off = VCM = 11 OR NOT valid (today's pull-down while the
-slot is off; TO CONFIRM 2); vref_off likewise.
+slot is off; confirmed 13 Dec); vref_off likewise.
 Bus 2 / 3 resistors RB2 / RB3: 2 k (were 50 k; TO CONFIRM 3).""", X_TXT, yof["XVC1"] - 20, 0.36, True)
 
 text("""code BIN / BOUT / BRB source           receiver / block         harness
@@ -392,7 +392,7 @@ text("""code BIN / BOUT / BRB source           receiver / block         harness
 11   iv external current          XRXE via XEXT from the   analog_ena[3]
                                   current line bus 3 (RB3)
 IREF (reference current to bus 3): 00 none, 01 OA, 10 BG, 11 none.
-Priority on bus 3 (decision 4; TO CONFIRM 1): an external current
+Priority on bus 3 (decision 4; confirmed 13 Dec): an external current
  input (any channel = 11) wins over IREF.
 ext_in = en_rxe = valid AND (BIN or BOUT or BRB = 11)
 en_oa = valid AND (any channel = 00 OR IREF = 01 effective)
@@ -407,9 +407,7 @@ def mark(s, x, yy, size=0.3):
     text(s, x, yy, size, layer=5)
 
 
-mark("TO CONFIRM 1: priority order on bus 2 / bus 3 (proposed: external input wins; VCM over VREF)",
-     X_CE, yof["XMVC"] - 95)
-mark("TO CONFIRM 2: vcm / vref pulled down also while the word is not valid", X_CE, yof["PDV"] - 75)
+# TO CONFIRM 1 (priority order) and 2 (pull-down while not valid): confirmed by the owner, 13 Dec; markers removed.
 mark("TO CONFIRM 3: bus resistors RB0 / RB1 5 k,\nRB2 / RB3 2 k (were 50 k); check by\nsimulation", X_PL, yof["XSB1"] - 120, 0.28)
 mark("TO CONFIRM 4: read-back map on dig_out (text column, top right)", X_CE, Y_LAST + 70)
 mark("TO CONFIRM 5: who builds the macros\npad_ref_rb, oa_core_pd, bg_core_pd (l2-slot?)", X_CE, yof["XRX0"] - 95)

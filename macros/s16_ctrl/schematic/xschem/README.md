@@ -22,7 +22,7 @@ brings in the glue cells.
 **Source.** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, revision 2, on this branch: the coordinator's
 draft, rewritten with the owner's decisions of 13 Dec.
 
-**Status.** Nothing on it is simulated. The points still to confirm are marked in red (TO CONFIRM 1 to 5).
+**Status.** Nothing on it is simulated. The points still to confirm are marked in red (TO CONFIRM 3 to 5; 1 and 2 were confirmed on 13 Dec).
 
 **Full explanation:** `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`. It has:
 - every instance with its control, source and destination;

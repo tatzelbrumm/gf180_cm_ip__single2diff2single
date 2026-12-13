@@ -623,11 +623,11 @@ T {code VCM: vcm to both pads     VREF: vref to the input pad   harness
 11   off: open, pulled down    off: open, pulled down        -
      by PDV (vcm_off)          by PDR (vref_off)
 MON: 00 none, 01 vcm_rb to bus 2, 10 vref_rb to bus 2, 11 none.
-Priority on bus 2 (decision 4; order TO CONFIRM 1):
+Priority on bus 2 (decision 4; order confirmed 13 Dec):
  VCM = 10 and VREF = 10: VCM wins, VREF acts as 00 (replica);
  an external input (VCM or VREF = 10) wins over MON.
 vcm_off = VCM = 11 OR NOT valid (today's pull-down while the
-slot is off; TO CONFIRM 2); vref_off likewise.
+slot is off; confirmed 13 Dec); vref_off likewise.
 Bus 2 / 3 resistors RB2 / RB3: 2 k (were 50 k; TO CONFIRM 3).} 3340 380 0 0 0.36 0.36 {font=monospace}
 T {code BIN / BOUT / BRB source           receiver / block         harness
 00   i  Oguey-Aebischer (i_oa)    oa_core_pd               -
@@ -638,7 +638,7 @@ T {code BIN / BOUT / BRB source           receiver / block         harness
 11   iv external current          XRXE via XEXT from the   analog_ena[3]
                                   current line bus 3 (RB3)
 IREF (reference current to bus 3): 00 none, 01 OA, 10 BG, 11 none.
-Priority on bus 3 (decision 4; TO CONFIRM 1): an external current
+Priority on bus 3 (decision 4; confirmed 13 Dec): an external current
  input (any channel = 11) wins over IREF.
 ext_in = en_rxe = valid AND (BIN or BOUT or BRB = 11)
 en_oa = valid AND (any channel = 00 OR IREF = 01 effective)
@@ -646,8 +646,6 @@ en_bg = valid AND (any channel = 01 OR IREF = 10 effective)
 en_rxh0 = valid AND (BIN or BOUT = 10); en_rxh1 = valid AND BRB = 10
 Bias cores become full macros: pad_ref_rb (the replica bias
 generator), oa_core_pd, bg_core_pd (owner, 13 Dec; builder TO CONFIRM 5).} 3340 2180 0 0 0.36 0.36 {font=monospace}
-T {TO CONFIRM 1: priority order on bus 2 / bus 3 (proposed: external input wins; VCM over VREF)} 1640 1585 0 0 0.3 0.3 {layer=5}
-T {TO CONFIRM 2: vcm / vref pulled down also while the word is not valid} 1640 805 0 0 0.3 0.3 {layer=5}
 T {TO CONFIRM 3: bus resistors RB0 / RB1 5 k,
 RB2 / RB3 2 k (were 50 k); check by
 simulation} 60 840 0 0 0.28 0.28 {layer=5}
