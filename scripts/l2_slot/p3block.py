@@ -580,7 +580,7 @@ _BD_DUM = [f"XDUM_{g}_{e} vdd {g} vdd vdd pfet_06v0 W=4u L=4u nf=4" for g in ("v
 # g2-slot's sheet lands. Each receiver's MPR is one more unit in its legs' array (bd_*rx_mirror), its MPRC a gate line
 # beside it (rx_mprc_*), MN1 / MN2 one NMOS gate line (rx_mn), MSN / MSP simple. Rows: OA mirror + cascode pairs;
 # BG mirror, then EXT, H1, H0 each with its MPRC; the three NMOS lines
-_BD3_SRC = os.environ.get("BD_SHEET", "scripts/l2_slot/sheets/bias_dist_pd_rx.spice")
+_BD3_SRC = os.environ.get("BD_SHEET", "1c3f2489:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice")   # g2-slot, = the interim sheet (compared device by device)
 _BD3_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref")), {}),
                ("COA", "bd_oa_casc", ("XPC_irb_oa", "XPC_ivcm_oa"), {}),
                ("CBG", "bd_bg_casc", ("XPC_irb_bg", "XPC_ivcm_bg"), {}),

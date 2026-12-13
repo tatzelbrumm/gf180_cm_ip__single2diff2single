@@ -1,15 +1,13 @@
 * s16_switch_matrix: xschem netlist of g2-slot's sheet macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch at
-* 169c15ca (xschem -n, top subckt uncommented; written by scripts/l2_slot/sm_sheet.py for the slot router's port
+* 1c3f2489 (xschem -n, top subckt uncommented; written by scripts/l2_slot/sm_sheet.py for the slot router's port
 * order and the s16_bias_rx it holds, which the layout places beside the block). Not an LVS reference.
-.subckt s16_switch_matrix vdd5 vdd3 vss enable  dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] ibias0 ibias1 en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b  dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref analog_bus3 vpg_h0 vpg_h1 vpg_e vpc_h0  vpc_h1 vpc_e irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext  s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b bus3
+.subckt s16_switch_matrix vdd5 vdd3 vss enable  dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b  dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref analog_bus3 irb_oa irb_oa_b irb_bg irb_bg_b  irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b  d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b bus3 en_rxe en_rxh0 en_rxh1 rx_ext_in
 *.iopin vdd5
 *.iopin vdd3
 *.iopin vss
 *.ipin enable
 *.ipin
 *+ dig_in[23],dig_in[22],dig_in[21],dig_in[20],dig_in[19],dig_in[18],dig_in[17],dig_in[16],dig_in[15],dig_in[14],dig_in[13],dig_in[12],dig_in[11],dig_in[10],dig_in[9],dig_in[8],dig_in[7],dig_in[6],dig_in[5],dig_in[4],dig_in[3],dig_in[2],dig_in[1],dig_in[0]
-*.iopin ibias0
-*.iopin ibias1
 *.opin en_s2d
 *.opin en_d2s
 *.opin en_oa
@@ -35,12 +33,6 @@
 *.iopin vref_rb
 *.iopin vref
 *.iopin analog_bus3
-*.opin vpg_h0
-*.opin vpg_h1
-*.opin vpg_e
-*.opin vpc_h0
-*.opin vpc_h1
-*.opin vpc_e
 *.opin irb_oa
 *.opin irb_oa_b
 *.opin irb_bg
@@ -70,6 +62,10 @@
 *.opin iref_bg
 *.opin iref_bg_b
 *.iopin bus3
+*.opin en_rxe
+*.opin en_rxh0
+*.opin en_rxh1
+*.iopin rx_ext_in
 XDEC enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14]
 + dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1]
 + dig_in[0] ld ld_b lx lx_b sb sb_b bd bd_b vcm_rep vcm_rep_b vcm_hb vcm_hb_b vcm_ext vcm_ext_b vcm_off vref_rep vref_rep_b vref_hb vref_hb_b
@@ -99,9 +95,6 @@ XPDR vref vref_off vss vss nfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0
 XMVC mon_vcm_b vdd5 vcm_rb bus2 vss mon_vcm xgate
 XMVR mon_vref_b vdd5 vref_rb bus2 vss mon_vref xgate
 XEXT ext_in_b vdd5 bus3 rx_ext_in vss ext_in xgate
-XRXE en_rxe rx_ext_in vpg_e vpc_e vdd5 vss s16_bias_rx
-XRX0 en_rxh0 ibias0 vpg_h0 vpc_h0 vdd5 vss s16_bias_rx
-XRX1 en_rxh1 ibias1 vpg_h1 vpc_h1 vdd5 vss s16_bias_rx
 XRB0 analog_bus0 bus0 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=5e-6
 XRB1 analog_bus1 bus1 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=5e-6
 XRB2 analog_bus2 bus2 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=2e-6
@@ -388,29 +381,6 @@ XLS_bch_d2s vdd3 vdd5 vss en_d2s bch_d2s_out_unused bch_d2s_b s16_ls5
 XM3 in ena out vss nfet_05v0 L=0.60u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 XM4 in ena_b out vdd pfet_05v0 L=0.50u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
-.ends
-
-
-* expanding   symbol:  s16_bias_rx.sym # of pins=6
-.subckt s16_bias_rx en iin vpg vpc vdd vss
-*.iopin vdd
-*.ipin en
-*.iopin iin
-*.opin vpg
-*.opin vpc
-*.iopin vss
-XMN1 iin iin vss vss nfet_06v0 L=6u W=6u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
-XMN2 n2 iin vss vss nfet_06v0 L=6u W=6u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
-XMSN vpc en n2 vss nfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
-XMPR vpg vpg vdd vdd pfet_06v0 L=4u W=24u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
-XMPRC vpc vpc vpg vdd pfet_06v0 L=1u W=12u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
-+ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
-XMSP vpg en vdd vdd pfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 .ends
 
