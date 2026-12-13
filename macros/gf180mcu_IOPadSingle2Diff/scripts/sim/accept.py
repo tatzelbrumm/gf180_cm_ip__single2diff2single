@@ -1,4 +1,5 @@
 # Acceptance item 2/3 at schematic level: all corners (MOS x resistor), temperatures; one supply per call.
+# Usage: python3 accept.py VDD VCM VREF OUT.json [TEMPS, e.g. 125 or -40,27,125 (default)]
 import sys, itertools, json, numpy as np
 from multiprocessing import Pool
 from dc import dc
@@ -16,6 +17,7 @@ def job(a):
     return a,o
 if __name__=='__main__':
     vdd=float(sys.argv[1]); vcm=float(sys.argv[2]); vref=float(sys.argv[3]); outf=sys.argv[4]
+    if len(sys.argv)>5: TEMP=[float(x) for x in sys.argv[5].split(',')]  # optional: only these temperatures
     jobs=list(itertools.product([vdd],MOS,RES,TEMP,[vcm],[vref]))
     with Pool(4) as p: R=p.map(job,jobs)
     rows=[]
@@ -23,7 +25,7 @@ if __name__=='__main__':
         rows.append({'vdd':a[0],'mos':a[1],'res':a[2],'temp':a[3],'vcm':a[4],'vref':a[5],**{f'{k[0]}.{k[1]}':(list(v) if isinstance(v,tuple) else float(v)) for k,v in o.items()}})
     json.dump(rows,open(outf,'w'),indent=0)
     keys=[k for k in rows[0] if '.' in k]
-    print(f"# vdd {vdd} vcm {vcm} vref {vref}: {len(rows)} runs (5 MOS x 3 resistor corners x -40/27/125 C)")
+    print(f"# vdd {vdd} vcm {vcm} vref {vref}: {len(rows)} runs (5 MOS x 3 resistor corners x {'/'.join(f'{t:g}' for t in TEMP)} C)")
     for k in keys:
         vals=[r[k] for r in rows]
         if isinstance(vals[0],list):
