@@ -636,3 +636,16 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   decoder_fit.py shows shared cells identical, DRC 0 (d0089929). Not integrated: its outputs drive the switch matrix,
   whose sheet is a functional draft (xgates for bias selection, s16_bias_rx symbol only, no slot sheet with it).
   Reported to the coordinator as A (deliver with old s16_ctrl, switch matrix next pass) or B (switch matrix first).
+
+## 2026-12-13 (Europe/Berlin) option B: slot side of the switch matrix (owner 03:50 UTC "go for the new block")
+
+- Fallback package with the old s16_ctrl committed (923c8f10) and then dropped by the owner ("do not use the fallback").
+- Agreed with l1-logic-macros: s16_switch_matrix ~570 x 200 at (384.3, 21.0), harness pins on its east edge in the
+  wrapper's order, analog / enable pins west, vdd3 bottom, vdd5 / vss top; receivers outside the block (mine).
+- s16_bias_rx from g2-slot 899dbfd8 (f22b9e53): DRC 0, LVS match, Magic 0, netgen match (LU.7 guideline < 3 %).
+- Slot flow switch-matrix mode (354bb854, cc282525): g2-slot's slot sheet taken by path; receivers and XIS / XID
+  placed; strip nets from the sheet; supply-tied pins to the block taps; 37-pin fan-in on unique grid rows; Metal4
+  straps to the block's supply pads; KLayout reference with glue cells flattened. Dry run with a stand-in block:
+  routed first attempt, DRC 0, LVS match, Magic 0, netgen match.
+- Owner 04:10: bias_dist_pd is redesigned (4 branches per channel), receivers with PMOS outputs; sheets ~05:15.
+  Prepared: p3block automatic placer (463e5a9d; today's bias_dist_pd sheet -> 196.7 x 50.4, all checks pass).
