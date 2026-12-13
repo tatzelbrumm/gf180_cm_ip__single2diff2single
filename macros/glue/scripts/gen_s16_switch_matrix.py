@@ -81,7 +81,8 @@ TRUNK_E = {"vcm_rb": 0, "vref_rb": 1, "vbias": 2, "vcm": 3, "vref": 4, "bus2": 5
 INTERNAL = {"bus0", "bus1", "bus2", "bus3", "i_hb0", "i_hb1", "i_ext", "rx_ext_in"}
 RES_ON = {"bus0": ("RB0", R_SIG), "bus1": ("RB1", R_SIG), "bus2": ("RB2", R_BIAS), "bus3": ("RB3", R_BIAS)}
 OUT_W = ["en_s2d", "en_d2s"]                      # decoder outputs to the left ports (pad enables)
-OUT_E = ["en_oa", "en_bg", "dig_out[11:0]"]       # decoder outputs to the right ports
+OUT_E = ["en_oa", "en_oa_b", "en_bg", "en_bg_b", "en_rb", "en_rb_b", "bch_s2d_b", "bch_d2s_b",
+         "dig_out[11:0]"]                            # decoder outputs to the right ports (cores, replica, bias channels)
 
 
 def place(col):
@@ -155,7 +156,7 @@ for name, dx, yy, d in dec_pins:
 sym += [f"T {{vdd3}} -56 {Y_DEC_TOP + 6} 0 0 0.15 0.15 {{}}", f"T {{vdd5}} -16 {Y_DEC_TOP + 20} 0 0 0.15 0.15 {{}}",
         f"T {{vss}} 24 {Y_DEC_BOT - 20} 0 0 0.15 0.15 {{}}",
         f"T {{@symname}} -100 {Y_FIRST + 380} 0 0 0.3 0.3 {{}}", f"T {{@name}} -100 {Y_DEC_TOP - 30} 0 0 0.25 0.25 {{}}",
-        f"T {{placeholder block:\n3.3 V decode, priority\nand read-back (gates)\n+ level shifters\nto vdd_5v0\n(not drawn yet)}} "
+        f"T {{gate level:\ns16_sm_decoder.sch\n3.3 V decode, priority,\nread-back pages;\n37 level shifters\nto vdd_5v0}} "
         f"-100 {Y_FIRST + 420} 0 0 0.2 0.2 {{}}"]
 with open(os.path.join(OUT, "s16_sm_decoder.sym"), "w") as f:
     f.write("\n".join(sym) + "\n")
@@ -365,7 +366,7 @@ not valid: every switch open, both pads off, every core off
 Normal operation: only KEY set -> mode A, all bias from OA,
 pad voltages from the replica, monitor and bus 3 off.
 Read-back dig_out[11:0], page PG = d23:22, any KEY (owner, 13 Dec):
- PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xAAA
+ PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xBAD
 Page 0: 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg
  5 en_rxh0   6 en_rxh1   7 en_rxe (bus 3 = input)
  9:8 bus 2 user: 00 none, 01 vcm ext, 10 vref ext, 11 monitor

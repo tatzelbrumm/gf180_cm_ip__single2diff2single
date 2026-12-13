@@ -39,6 +39,7 @@ Supplies: `3.3 V` = slot `vdd_3v3` or the pads' always-on `VDD`; `5 V` = slot `v
 | `std_nor2_2` | Avalon nor2_2 + tap_2 | 3.0 .. 3.6 V | 5.90 x 4.78, M1 | `VDD VSS A B Y` | about 0 V [I] | delay <= 269 ps |
 | `std_tiel_4` | tie-low (Avalon tiel_4 + tap_2) | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS ZERO` | 0 V either way | `ZERO` <= 2.4 mV with 1 uA in |
 | `std_tieh_4` | tie-high (Avalon tieh_4 + tap_2) | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS ONE` | about 0 V [I]: a tied-off mode bit reads 0 with the slot off | `ONE` >= VDD - 5 mV with 1 uA out |
+| `std_mux4_2` | 4-to-1 mux (Avalon mux4_2 + tap_2), Y = A / B / C / D for S1 S0 = 00 / 01 / 10 / 11; added 13 Dec for the decoder's read-back | 3.0 .. 3.6 V | 20.46 x 4.78, M1 | `VDD VSS A B C D S0 S1 Y` | about 0 V [I] | uses `mux4_2_portfix.sym`: the PDK's xschem symbol netlists the pins in the wrong order (`std_mux4_2/PROVENANCE.md`) |
 
 [V] simulated (file in section 4), [I] inferred, not simulated. Sizes are the GDS bounding boxes; metals from
 `cell_info.md` (`scripts/cell_info.py`).
@@ -171,6 +172,7 @@ rules); in a container set up on 2026-12-01 first `bash scripts/env/repair_setup
 | `gate_drive_3v3` | COUNT 0 | 0 violations | match | match (flat) | `results/gate_drive_3v3_gate.md` |
 | `std_inv_2`, `std_nand2_2`, `std_nor2_2` | COUNT 0 | 0 violations | match | match (flat) | `results/<cell>_gate.md` |
 | `std_tiel_4`, `std_tieh_4` | COUNT 0 | 0 violations | match | match (flat) | `results/<cell>_tie.md` |
+| `std_mux4_2` | COUNT 0 | 0 violations | match | match (flat) | `std_mux4_2/verification/`; function: `macros/s16_ctrl/verification/sm_decoder` |
 
 Reports: `<cell>/verification/drc/<cell>.magic.drc/<cell>.magic.drc.rpt`, `.../<cell>.klayout.drc/`,
 `<cell>/verification/lvs/<cell>.magic.lvs/<cell>.lvs.out`, `.../<cell>.klayout.lvs/<cell>.lvsdb`; results under

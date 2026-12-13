@@ -92,7 +92,7 @@ when it is not valid.
 | 00 | 0 | the decoded state after the priority (map below) |
 | 01 | 1 | the latched `dig_in[11:0]` |
 | 10 | 2 | the latched `dig_in[23:12]` (bits 23:22 read back as the page select itself, `10`) |
-| 11 | 3 | the fixed check pattern `1010 1010 1010` (0xAAA: bit 11 = 1, bit 0 = 0). Every pair of neighbouring bits differs, and a bit-reversed read gives 0x555. |
+| 11 | 3 | the fixed check pattern 0xBAD, `1011 1010 1101` (bit 11 = 1, bit 0 = 1; owner, 13 Dec). Its bit-reversed read, 0xB5D, differs, so a swapped bus shows. |
 
 - **`enable` does not gate `dig_out`.**
   - The mux runs whenever the slot's `vdd_3v3` is up, so a word can be written and read back before `enable` is set.
@@ -102,7 +102,7 @@ when it is not valid.
   - The harness reads only the selected slot's `dig_out`, through its own multiplexer (`user_project_control.v`).
 - **"Latched":** the slot sees `dig_in` through the harness's per-slot latches (`dlxtp_2` in `user_project_control.v`),
   so pages 1 and 2 show what those latches hold. The slot adds no latch of its own.
-- **Cost:** 12 4-to-1 multiplexers (`gf180mcu_as_sc_mcu7t3v3__mux4_2`). Page 3 needs one tie-high and one tie-low cell.
+- **Cost:** 12 4-to-1 multiplexers (`std_mux4_2`, the Avalon `mux4_2`). Page 3 needs one tie-high and one tie-low cell.
 
 **Page 0, the decoded state:**
 
@@ -174,6 +174,16 @@ Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under `BRB` it follow
   | `en_rxh1` | valid AND BRB = 10 |
   | OA core on | valid AND (any channel = 00 OR effective IREF = 01) |
   | BG core on | valid AND (any channel = 01 OR effective IREF = 10) |
+
+- **Enables added by the decoder** (13 Dec). This document did not list them, but the blocks need them. All are 5 V,
+  each from one level shifter:
+
+  | Line | Equation | Goes to |
+  |---|---|---|
+  | `en_oa_b`, `en_bg_b` | NOT `en_oa`, NOT `en_bg` | the cores' `en_b` (`oa_core_pd`, `bg_core_pd` take `en` and `en_b`) |
+  | `en_rb` / `en_rb_b` | valid / NOT valid | `pad_ref_rb` `en` / `en_b`, and the replica channel's `en_b` in `bias_dist_pd` (today `en5` / `en5_b`) |
+  | `bch_s2d_b` | NOT `en_s2d` | `bias_dist_pd` input-pad channel `en_b`: a disabled pad loses its bias (section 3) |
+  | `bch_d2s_b` | NOT `en_d2s` | `bias_dist_pd` output-pad channel `en_b` |
 
 - **Harness lines:** both `ibias0` and `ibias1` *source* current into the slot (`idac1_source`, `idac2_source`).
   `slot_16` has no ports for them yet; the wrapper does.
@@ -259,13 +269,13 @@ In `ppolyf_u_1k_6p0`, W 1 µm, the values are L 5 µm and L 2 µm; the layout is
 
 | Item | Count |
 |---|---|
-| Level shifters (`level_shift_5v` chains) | about 34: 4 signal; 12 bias select; 5 core / receiver enables; 3 current-line switches (`iref_oa`, `iref_bg`, `ext_in`); 8 `vcm` / `vref` select, including the two pull-downs; 2 monitor |
+| Level shifters (`s16_ls5` chains: `std_inv_2` → `level_shift_5v` → `hv_inv_1`) | **37** (gate-level decoder, 13 Dec): 4 signal; 12 bias select; 8 `vcm` / `vref` select, including the two pull-downs; 2 monitor; 3 current-line switches (`iref_oa`, `iref_bg`, `ext_in`); 3 receiver enables; 2 core enables; `en_rb`; 2 bias-channel disables. List with loads: `docs/migration/l1-logic-macros/S16_SM_DECODER.md` |
 | Transmission gates (`xgate`) | about 17: 8 signal, 6 pad voltage, 2 monitor, 1 external-current input |
 | Cascoded PMOS branches, selected by cascode gate | 12 bias (4 per channel; 6 of them new), 2 reference-current outputs |
-| 3.3 V decoder with priority and read-back | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates, plus 12 `mux4_2` and 2 tie cells for the read-back pages |
+| 3.3 V decoder with priority and read-back | **122 logic gates** (30 `std_inv_2`, 44 `std_nand2_2`, 48 `std_nor2_2`), 12 `std_mux4_2`, 1 `std_tieh_4`, 1 `std_tiel_4` (gate-level decoder `s16_sm_decoder.sch`, 13 Dec) |
 
-- **Level-shifter area:** three rows of 12 in R. T. Edwards' arrangement (8.91 µm pitch, 16.3 µm high) take about
-  110 × 50 µm.
+- **Level-shifter area:** in R. T. Edwards' arrangement (8.91 µm pitch, 16.3 µm high), three rows of 13 take about
+  120 × 50 µm.
 - **New `slot_16` ports:** `dig_in7` … `dig_in23`, `dig_out0` … `dig_out11` (now driven), `ibias0`, `ibias1`, `vbias`.
 
 ## 9. The bias blocks as full macros (owner, 13 Dec)

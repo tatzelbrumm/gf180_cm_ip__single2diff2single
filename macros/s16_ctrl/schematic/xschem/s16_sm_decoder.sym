@@ -7,7 +7,7 @@ template="name=XDEC"
 V {}
 S {}
 E {}
-P 4 5 -120 120 120 120 120 5200 -120 5200 -120 120 {}
+P 4 5 -120 120 120 120 120 5440 -120 5440 -120 120 {}
 B 5 117.5 157.5 122.5 162.5 {name=enable dir=in}
 T {enable} 114 154 0 1 0.15 0.15 {}
 B 5 117.5 197.5 122.5 202.5 {name=dig_in[23:0] dir=in}
@@ -136,21 +136,33 @@ B 5 -122.5 5097.5 -117.5 5102.5 {name=en_d2s dir=out}
 T {en_d2s} -114 5094 0 0 0.15 0.15 {}
 B 5 117.5 5057.5 122.5 5062.5 {name=en_oa dir=out}
 T {en_oa} 114 5054 0 1 0.15 0.15 {}
-B 5 117.5 5097.5 122.5 5102.5 {name=en_bg dir=out}
-T {en_bg} 114 5094 0 1 0.15 0.15 {}
-B 5 117.5 5137.5 122.5 5142.5 {name=dig_out[11:0] dir=out}
-T {dig_out[11:0]} 114 5134 0 1 0.15 0.15 {}
+B 5 117.5 5097.5 122.5 5102.5 {name=en_oa_b dir=out}
+T {en_oa_b} 114 5094 0 1 0.15 0.15 {}
+B 5 117.5 5137.5 122.5 5142.5 {name=en_bg dir=out}
+T {en_bg} 114 5134 0 1 0.15 0.15 {}
+B 5 117.5 5177.5 122.5 5182.5 {name=en_bg_b dir=out}
+T {en_bg_b} 114 5174 0 1 0.15 0.15 {}
+B 5 117.5 5217.5 122.5 5222.5 {name=en_rb dir=out}
+T {en_rb} 114 5214 0 1 0.15 0.15 {}
+B 5 117.5 5257.5 122.5 5262.5 {name=en_rb_b dir=out}
+T {en_rb_b} 114 5254 0 1 0.15 0.15 {}
+B 5 117.5 5297.5 122.5 5302.5 {name=bch_s2d_b dir=out}
+T {bch_s2d_b} 114 5294 0 1 0.15 0.15 {}
+B 5 117.5 5337.5 122.5 5342.5 {name=bch_d2s_b dir=out}
+T {bch_d2s_b} 114 5334 0 1 0.15 0.15 {}
+B 5 117.5 5377.5 122.5 5382.5 {name=dig_out[11:0] dir=out}
+T {dig_out[11:0]} 114 5374 0 1 0.15 0.15 {}
 B 5 -62.5 117.5 -57.5 122.5 {name=vdd3 dir=inout}
 B 5 -22.5 117.5 -17.5 122.5 {name=vdd5 dir=inout}
-B 5 17.5 5197.5 22.5 5202.5 {name=vss dir=inout}
+B 5 17.5 5437.5 22.5 5442.5 {name=vss dir=inout}
 T {vdd3} -56 126 0 0 0.15 0.15 {}
 T {vdd5} -16 140 0 0 0.15 0.15 {}
-T {vss} 24 5180 0 0 0.15 0.15 {}
+T {vss} 24 5420 0 0 0.15 0.15 {}
 T {@symname} -100 780 0 0 0.3 0.3 {}
 T {@name} -100 90 0 0 0.25 0.25 {}
-T {placeholder block:
-3.3 V decode, priority
-and read-back (gates)
-+ level shifters
-to vdd_5v0
-(not drawn yet)} -100 820 0 0 0.2 0.2 {}
+T {gate level:
+s16_sm_decoder.sch
+3.3 V decode, priority,
+read-back pages;
+37 level shifters
+to vdd_5v0} -100 820 0 0 0.2 0.2 {}

@@ -13,14 +13,14 @@ C {devices/iopin.sym} 60 0 0 1 {name=p_vdd5
 lab=vdd5}
 C {devices/iopin.sym} 60 40 0 1 {name=p_vdd3
 lab=vdd3}
-C {devices/iopin.sym} 60 5340 0 1 {name=p_vss
+C {devices/iopin.sym} 60 5580 0 1 {name=p_vss
 lab=vss}
 N 60 0 2280 0 {lab=vdd5}
 N 60 40 1440 40 {lab=vdd3}
 N 1440 40 1440 120 {lab=vdd3}
 N 1480 0 1480 120 {lab=vdd5}
-N 1520 5200 1520 5340 {lab=vss}
-N 60 5340 2990 5340 {lab=vss}
+N 1520 5440 1520 5580 {lab=vss}
+N 60 5580 2990 5580 {lab=vss}
 N 1620 160 3040 160 {lab=enable}
 C {devices/ipin.sym} 3040 160 0 1 {name=p_enable
 lab=enable}
@@ -29,9 +29,9 @@ C {devices/ipin.sym} 3040 200 0 1 {name=p_dig_in
 lab=dig_in[23:0]}
 C {s16_sm_decoder.sym} 1500 0 0 0 {name=XDEC}
 N 760 0 760 1320 {lab=vdd5}
-N 720 440 720 5340 {lab=vss}
+N 720 440 720 5580 {lab=vss}
 N 2280 0 2280 4880 {lab=vdd5}
-N 2320 440 2320 5340 {lab=vss}
+N 2320 440 2320 5580 {lab=vss}
 C {glue/xgate/schematic/xschem/xgate.sym} 740 400 0 1 {name=XLD1}
 N 1380 380 780 380 {lab=ld}
 N 1380 420 780 420 {lab=ld_b}
@@ -437,11 +437,29 @@ lab=en_d2s}
 N 1620 5060 3040 5060 {lab=en_oa}
 C {devices/opin.sym} 3040 5060 0 0 {name=p_en_oa
 lab=en_oa}
-N 1620 5100 3040 5100 {lab=en_bg}
-C {devices/opin.sym} 3040 5100 0 0 {name=p_en_bg
+N 1620 5100 3040 5100 {lab=en_oa_b}
+C {devices/opin.sym} 3040 5100 0 0 {name=p_en_oa_b
+lab=en_oa_b}
+N 1620 5140 3040 5140 {lab=en_bg}
+C {devices/opin.sym} 3040 5140 0 0 {name=p_en_bg
 lab=en_bg}
-N 1620 5140 3040 5140 {lab=dig_out[11:0]}
-C {devices/opin.sym} 3040 5140 0 0 {name=p_dig_out
+N 1620 5180 3040 5180 {lab=en_bg_b}
+C {devices/opin.sym} 3040 5180 0 0 {name=p_en_bg_b
+lab=en_bg_b}
+N 1620 5220 3040 5220 {lab=en_rb}
+C {devices/opin.sym} 3040 5220 0 0 {name=p_en_rb
+lab=en_rb}
+N 1620 5260 3040 5260 {lab=en_rb_b}
+C {devices/opin.sym} 3040 5260 0 0 {name=p_en_rb_b
+lab=en_rb_b}
+N 1620 5300 3040 5300 {lab=bch_s2d_b}
+C {devices/opin.sym} 3040 5300 0 0 {name=p_bch_s2d_b
+lab=bch_s2d_b}
+N 1620 5340 3040 5340 {lab=bch_d2s_b}
+C {devices/opin.sym} 3040 5340 0 0 {name=p_bch_d2s_b
+lab=bch_d2s_b}
+N 1620 5380 3040 5380 {lab=dig_out[11:0]}
+C {devices/opin.sym} 3040 5380 0 0 {name=p_dig_out
 lab=dig_out[11:0]}
 N 580 380 580 940 {lab=outp}
 N 580 380 60 380 {lab=outp}
@@ -579,7 +597,7 @@ N 2780 4460 2780 4580 {lab=rx_ext_in}
 C {devices/lab_wire.sym} 2780 4460 0 0 {name=lw67
 sig_type=std_logic
 lab=rx_ext_in}
-N 2990 740 2990 5340 {lab=vss}
+N 2990 740 2990 5580 {lab=vss}
 T {A  Signals: crossbar and bus 0 / 1 (SIG)} 840 250 0 0 0.35 0.35 {}
 T {B1  Pad bias voltages and monitor: voltage line bus 2 (VCM, VREF, MON)} 1640 250 0 0 0.35 0.35 {}
 T {B2  Bias currents and reference current: current line bus 3 (BIN, BOUT, BRB, IREF)} 1640 2050 0 0 0.35 0.35 {}
@@ -613,7 +631,7 @@ not valid: every switch open, both pads off, every core off
 Normal operation: only KEY set -> mode A, all bias from OA,
 pad voltages from the replica, monitor and bus 3 off.
 Read-back dig_out[11:0], page PG = d23:22, any KEY (owner, 13 Dec):
- PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xAAA
+ PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xBAD
 Page 0: 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg
  5 en_rxh0   6 en_rxh1   7 en_rxe (bus 3 = input)
  9:8 bus 2 user: 00 none, 01 vcm ext, 10 vref ext, 11 monitor
@@ -653,5 +671,5 @@ by l2-slot, full macros (testbench, CACE) by g2-slot.} 3340 2180 0 0 0.36 0.36 {
 T {TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):
 monitor load on the replica output; g2-slot
 checks it with the pad_ref_rb deck} 1640 1585 0 0 0.28 0.28 {layer=5}
-C {devices/title.sym} 160 5420 0 0 {name=l0
+C {devices/title.sym} 160 5660 0 0 {name=l0
 author="l1-logic-macros"}

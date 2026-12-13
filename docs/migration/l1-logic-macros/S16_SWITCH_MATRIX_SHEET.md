@@ -44,11 +44,11 @@ Left to right:
 | West bus resistors | `RB0`, `RB1`, between `analog_bus0` / `analog_bus1` and the internal nets `bus0` / `bus1`. |
 | West trunks | `outp`, `outn`, `vinp`, `vinn`, `bus0`, `bus1`, as vertical lines. |
 | **Group A, west switch column** | The 8 signal xgates, mirrored (flip): analog pins to the west, controls to the east. |
-| Decoder | `XDEC` (`s16_sm_decoder.sym`), in the middle, with pins on both sides. It stands for the whole 3.3 V decode plus the level shifters to `vdd_5v0`; neither is drawn. |
+| Decoder | `XDEC` (`s16_sm_decoder.sym`), in the middle, with pins on both sides: the 3.3 V decode plus the level shifters to `vdd_5v0`. Its gate-level sheet is `s16_sm_decoder.sch` (`docs/migration/l1-logic-macros/S16_SM_DECODER.md`). |
 | **Groups B1 and B2, east switch column** | B1 above: the pad bias voltages and the monitor. B2 below: the bias currents and the reference current. |
 | East trunks | `vcm_rb`, `vref_rb`, `vbias`, `vcm`, `vref`, `bus2` (B1); `i_oa`, `i_bg`, `i_hb0`, `i_hb1`, `i_ext`, `s2d_iref`, `d2s_iref`, `irb`, `rx_ext_in`, `bus3` (B2). |
 | East bus resistors | `RB2`, `RB3`. |
-| Right edge | The bias ports, `analog_bus2` / `analog_bus3`, `enable`, `dig_in[23:0]`, `ibias0`, `ibias1`, `en_oa`, `en_bg`, `dig_out[11:0]`. |
+| Right edge | The bias ports, `analog_bus2` / `analog_bus3`, `enable`, `dig_in[23:0]`, `ibias0`, `ibias1`, `en_oa`, `en_oa_b`, `en_bg`, `en_bg_b`, `en_rb`, `en_rb_b`, `bch_s2d_b`, `bch_d2s_b`, `dig_out[11:0]`. |
 | Text column | The bit assignment and read-back pages at the top, then each group's truth table beside the group. |
 
 The signal-mode table (`SIG`) sits under the west column.
@@ -167,9 +167,11 @@ The signal-mode table (`SIG`) sits under the west column.
 
 ## 5. The decoder block (`XDEC`, `s16_sm_decoder.sym`)
 
-A placeholder subcircuit with no schematic behind it: the netlist contains an empty `.subckt s16_sm_decoder`.
+Gate level since 13 Dec: `s16_sm_decoder.sch`, with 122 logic gates, 12 `std_mux4_2`, 2 tie cells and 37 level shifters. Its
+structure, the level-shifter list and the checks are in `docs/migration/l1-logic-macros/S16_SM_DECODER.md`. This
+section keeps the decode table, which the gates implement.
 
-**Pins:** 69 symbol pins; `dig_in[23:0]` and `dig_out[11:0]` are vector pins.
+**Pins:** 75 symbol pins; `dig_in[23:0]` and `dig_out[11:0]` are vector pins.
 
 | Kind | Pins |
 | --- | --- |
@@ -177,7 +179,7 @@ A placeholder subcircuit with no schematic behind it: the netlist contains an em
 | West control pairs `x` / `x_b`, 4 | `ld`, `lx`, `sb`, `bd` |
 | East control pairs `x` / `x_b`, 19 | `vcm_rep`, `vcm_hb`, `vcm_ext`; `vref_rep`, `vref_hb`, `vref_ext`; `mon_vcm`, `mon_vref`; `s2d_oa` … `s2d_ext`; `d2s_oa` … `d2s_ext`; `irb_oa` … `irb_ext`; `iref_oa`, `iref_bg`; `ext_in` |
 | Single lines | `vcm_off`, `vref_off`, `en_rxe`, `en_rxh0`, `en_rxh1` |
-| Outputs that leave the sheet | west: `en_s2d`, `en_d2s`; east: `en_oa`, `en_bg`, `dig_out[11:0]` |
+| Outputs that leave the sheet | west: `en_s2d`, `en_d2s` (3.3 V); east: `en_oa`, `en_oa_b`, `en_bg`, `en_bg_b`, `en_rb`, `en_rb_b`, `bch_s2d_b`, `bch_d2s_b`, `dig_out[11:0]` |
 | Supplies | `vdd3`, `vdd5`, `vss` |
 
 **Bit assignment [M]** (approved, decision 1; fields that survive keep their bits):
@@ -216,7 +218,7 @@ closed). The page select `PG` = `dig_in[23:22]` acts regardless of `KEY` and `va
 | 00 | the decoded state, after the priority: 0 `valid`, 1 `en_s2d`, 2 `en_d2s`, 3 `en_oa`, 4 `en_bg`, 5 `en_rxh0`, 6 `en_rxh1`, 7 `en_rxe`, 9:8 the user of bus 2 (00 none, 01 `vcm` external, 10 `vref` external, 11 monitor), 10 bus 3 carries a reference current out, 11 a priority rule dropped a request |
 | 01 | the latched `dig_in[11:0]` |
 | 10 | the latched `dig_in[23:12]` |
-| 11 | the check pattern 0xAAA (`1010 1010 1010`) |
+| 11 | the check pattern 0xBAD (`1011 1010 1101`; owner, 13 Dec) |
 
 The read-back costs 12 `mux4_2` and 2 tie cells (MODES section 2). Today `slot_16` holds `dig_out` low through NMOS
 pull-downs.
@@ -271,7 +273,7 @@ The layout is to confirm the poly resistor's minimum length.
 | Side | Ports |
 | --- | --- |
 | Left | `vdd5`, `vdd3`, `vss`; `outp`, `outn`, `vinp`, `vinn`, `analog_bus0`, `analog_bus1`; `en_s2d`, `en_d2s` |
-| Right | `vcm_rb`, `vref_rb`, `vbias`, `vcm`, `vref`, `analog_bus2`; `i_oa`, `i_bg`, `s2d_iref`, `d2s_iref`, `irb`, `analog_bus3`, `ibias0`, `ibias1`; `enable`, `dig_in[23:0]`; `en_oa`, `en_bg`, `dig_out[11:0]` |
+| Right | `vcm_rb`, `vref_rb`, `vbias`, `vcm`, `vref`, `analog_bus2`; `i_oa`, `i_bg`, `s2d_iref`, `d2s_iref`, `irb`, `analog_bus3`, `ibias0`, `ibias1`; `enable`, `dig_in[23:0]`; `en_oa`, `en_oa_b`, `en_bg`, `en_bg_b`, `en_rb`, `en_rb_b`, `bch_s2d_b`, `bch_d2s_b`, `dig_out[11:0]` |
 
 **Ports `slot_16` gains [M]:**
 - `dig_in7` … `dig_in23`;
@@ -281,8 +283,8 @@ The layout is to confirm the poly resistor's minimum length.
 ## 8. What the sheet simplifies, and what is still to confirm
 
 **Simplified:**
-- **Decoder:** the 3.3 V gates and the level shifters are not drawn. MODES estimates about 34 `level_shift_5v`
-  chains and a few dozen Avalon gates (section 8).
+- **Decoder:** a block on this sheet; its gates and level shifters are on its own sheet, `s16_sm_decoder.sch`
+  (section 5).
 - **Bias selection:** drawn as xgates switching currents. In the circuit, the cascode gates select (section 4).
 - **Receivers:** placeholder blocks.
 
