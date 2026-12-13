@@ -1,0 +1,83 @@
+{
+ "cell": "sm_rb_bias",
+ "gds": "/var/tmp/tmp.8WUGhJeaqg/layout/gds/sm_rb_bias.gds",
+ "device": "ppolyf_u_1k_6p0",
+ "W_um": 1.0,
+ "unit_L_um": 2.0,
+ "R_unit_ohm": 2237.0,
+ "resistors": {
+  "RB2": {
+   "a": "analog_bus2",
+   "b": "bus2",
+   "stripes": 1,
+   "R_ohm": 2237.0,
+   "b_edge": "bottom"
+  },
+  "RB3": {
+   "a": "analog_bus3",
+   "b": "bus3",
+   "stripes": 1,
+   "R_ohm": 2237.0,
+   "b_edge": "bottom"
+  }
+ },
+ "arrangement": [
+  "RB2.s",
+  "RB3.s"
+ ],
+ "stripe_owner": [
+  "RB2.s",
+  "RB3.s"
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  7.0,
+  7.4
+ ],
+ "size_um": [
+  7.0,
+  7.4
+ ],
+ "area_um2": 51.8,
+ "pins": {
+  "bus2": [
+   "Metal2",
+   2.8,
+   0.2
+  ],
+  "bus3": [
+   "Metal2",
+   4.2,
+   0.2
+  ],
+  "analog_bus2": [
+   "Metal2",
+   2.8,
+   7.2
+  ],
+  "analog_bus3": [
+   "Metal2",
+   4.2,
+   7.2
+  ],
+  "sub": [
+   "Metal1",
+   0.8,
+   3.7
+  ]
+ },
+ "tracks_top": {},
+ "tracks_bottom": {},
+ "ports": [
+  "analog_bus2",
+  "bus2",
+  "analog_bus3",
+  "bus3",
+  "sub"
+ ],
+ "body_y_um": [
+  2.7,
+  4.7
+ ]
+}

@@ -325,3 +325,16 @@ outlines touching. KLayout DRC is 0 in all four cases:
 
 l2-slot re-places and re-routes the block in its stretto with the new outline (18.9 x 17.0) and the new port
 positions. This session did not touch the `s16_ctrl` entry.
+
+## 9. `s16_ls5` retired as a layout primitive (owner, 12 Dec)
+
+The owner is redesigning the switch matrix and the control logic, and there may be more level shifters and
+transmission gates. `s16_ls5` is therefore retired as a layout primitive. The l2 layouters build arrays of
+`std_inv_2`, `level_shift_5v` and `hv_inv_1` after Tim Edwards's bias generator.
+
+**Measured array pitches for them:** `macros/glue/README.md`, section 7.
+- A 4-bit array at Tim's pitches is 36.48 x 29.2 um unrouted, 266 um2 per bit.
+- KLayout DRC is 0 once the parent joins the vdd5 Metal2 plates between neighbouring shifters and merges the vdd5
+  n-wells.
+
+The repacked `s16_ls5` (section 8, 2117c819) stays in the repository until the new `s16_ctrl` sheet replaces it.
