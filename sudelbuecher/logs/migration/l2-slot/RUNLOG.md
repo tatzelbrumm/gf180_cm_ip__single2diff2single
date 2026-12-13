@@ -588,3 +588,18 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   119.585 x 75 um (was 135.925). DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, Metal3 67.2 um2.
 - s16_core outline() takes a cell's subcell outline before its bbox (pad wrapper); oa / bg / pad_ref_rb XOR 0.
 - 733e1d4e pushed; notes STRETTO_PAD.md, STRETTO_S2D.md, BACKANNOTATION.md sections 9 / 10.
+
+## 2026-12-13 (Europe/Berlin) coordinator: pad cell is l2-input-pad's; pad_ref_rb third form
+
+- Coordinator (owner, 13 Dec): narrow DDA cells and deg_r6_slim ordered from l1 for the pad's left column; thin-dummy
+  resistor cells (l1-passives b8244125) in exactly three blocks (input pad cell, s2d_slot, pad_ref_rb); then: the input
+  PAD CELL is l2-input-pad's, stop pad-cell work. Mine: the strip without M1 / M2 (west pins from l2-input-pad's
+  pin list) and pad_ref_rb on g2-slot 6bfd2a92 with the thin-dummy cells.
+- Clean-worktree rerun of 733e1d4e (pad cell + strip): XOR 0 both, all checks repeat. Told the coordinator the pad
+  cell exists on my branch (released cells, not the narrow ones), and that the strip holds no thin-dummy resistor
+  (deg_r2 went with M1 / M2).
+- Merged claude/g2-slot 6bfd2a92 (c5fa1f10). 32af3ed7: pad_ref_rb third form. RVCM 26 stripes from l1-passives'
+  generator at b8244125 with --dummy-w 0.2 (their rvcm has 27); BNC 1 / 15 um upright beside capb_cb; XF drawn as
+  before, reference cards now carry m (KLayout multiplies W). 71.10 x 46.41 um; DRC 0, LVS match, negative fails,
+  Magic DRC 0, netgen match, LU ok; clean rerun XOR 0. Reported.
+- Waiting: l2-input-pad's pad-to-strip pin list for the strip's west pins.
