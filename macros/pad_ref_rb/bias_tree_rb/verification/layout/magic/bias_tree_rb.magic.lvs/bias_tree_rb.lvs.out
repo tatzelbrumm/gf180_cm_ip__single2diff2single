@@ -46,10 +46,10 @@ Circuit 1: bias_tree_rb                    |Circuit 2: bias_tree_rb
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
 vbnc                                       |vbnc                                       
+vdd                                        |vdd                                        
+vbp                                        |vbp                                        
 iref                                       |iref                                       
 en_b                                       |en_b                                       
-vbp                                        |vbp                                        
-vdd                                        |vdd                                        
 ni                                         |ni                                         
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------

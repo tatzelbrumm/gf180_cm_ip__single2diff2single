@@ -13,9 +13,5 @@ Replica bias of the custom pads' reference voltages (vcm, vref), g2-slot. Source
 - **13 Dec 2026, owner "split off the bypass capacitors":** `bypass_rb` is no longer part of this cell (sheet, symbol,
   subckt removed). The caps are `macros/bypass_cap` instances in slot_16 (XCBM on vcm_rb 576 um2, XCBR on vref_rb
   1296 um2). l2-slot's `bypass_rb/` layout folder is left for l2-slot to retire. CB stays in vcm_rb.
-- **13 Dec, owner:** resistor dummies DRV0..3 removed (l1-passives' thin-dummy cell: floating poly, no devices).
-- **Testbench:** `testbenches/xschem/pad_ref_rb_tb.sch` = the rb_v6 bench drawn (`run_pad_ref_rb_tb.py`, results
-  `testbenches/xschem/results/pad_ref_rb_tb_typ.md`, render `testbenches/xschem/render/`).
-- **CACE deck:** `verification/cace/pad_ref_rb.yaml` (schematic): OA 180 / 180, bandgap 149 / 180 pass against the vref
-  band 0.47 .. 0.81 V (0.85 V at 125 C); vcm, current, start-up pass. `verification/cace/results/README.md`,
-  `verification/v6/README.md`.
+- **Verification:** `verification/v6/README.md`: OA 144 / 180, bandgap 141 / 180 pass (vref above 0.81 V at 125 C, and
+  with the bandgap below 0.47 V at -40 C); vcm, current and start-up pass.

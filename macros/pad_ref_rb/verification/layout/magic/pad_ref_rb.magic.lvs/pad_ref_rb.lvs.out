@@ -58,20 +58,19 @@ Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
 Flattening unmatched subcell bias_tree_rb in circuit pad_ref_rb (1)(1 instance)
 Flattening unmatched subcell vcm_rb in circuit pad_ref_rb (1)(1 instance)
 Flattening unmatched subcell vref_s2d_rb in circuit pad_ref_rb (1)(1 instance)
-Flattening unmatched subcell bypass_rb in circuit pad_ref_rb (1)(1 instance)
 
-Class pad_ref_rb (0):  Merged 49 parallel devices.
+Class pad_ref_rb (0):  Merged 47 parallel devices.
 Class pad_ref_rb (0):  Merged 25 series devices.
-Class pad_ref_rb (1):  Merged 7 parallel devices.
+Class pad_ref_rb (1):  Merged 2 parallel devices.
 Class pad_ref_rb (1):  Merged 25 series devices.
 Subcircuit summary:
 Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb                      
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (32->13)                         |nfet_06v0 (14->13)                         
+nfet_06v0 (34->13)                         |nfet_06v0 (16->13)                         
 pfet_06v0 (33->7)                          |pfet_06v0 (9->7)                           
-ppolyf_u_1k_6p0 (30->2)                    |ppolyf_u_1k_6p0 (30->2)                    
-cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
-Number of devices: 24                      |Number of devices: 24                      
+cap_nmos_06v0_b (1)                        |cap_nmos_06v0_b (1)                        
+ppolyf_u_1k_6p0 (26->1)                    |ppolyf_u_1k_6p0 (26->1)                    
+Number of devices: 22                      |Number of devices: 22                      
 Number of nets: 13                         |Number of nets: 13                         
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
@@ -80,13 +79,13 @@ Subcircuit pins:
 Circuit 1: pad_ref_rb                      |Circuit 2: pad_ref_rb                      
 -------------------------------------------|-------------------------------------------
 en                                         |en                                         
-iref                                       |iref                                       
-ivcm                                       |ivcm                                       
-vcm                                        |vcm                                        
-vdd                                        |vdd                                        
 en_b                                       |en_b                                       
 vref                                       |vref                                       
+vdd                                        |vdd                                        
+vcm                                        |vcm                                        
 vss                                        |vss                                        
+iref                                       |iref                                       
+ivcm                                       |ivcm                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pad_ref_rb and pad_ref_rb are equivalent.

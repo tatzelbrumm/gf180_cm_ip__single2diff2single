@@ -360,12 +360,17 @@ def bridge_boxes():
     return [p.bbox().to_dtype(ly.dbu) for p in db.Region(top.shapes(ly.layer(34, 0))).merged().each()]
 
 
+NW_SEP = 1.70      # NW.2b_MV: n-wells of different potential
+
+
 def join(gds, top_name, exclude=None):
     """block post step: (1) close the gaps between ring bars of abutted cells (NMOS: p+ substrate taps outside the
     n-well; PMOS: n+ well taps inside it) with tap COMP, its implant and Metal1; (2) merge the n-wells of the PMOS
     cells (gaps below 1.8 um, NW.2b_MV 1.7 between separate wells); (3) one Dualgate over the whole block.
     exclude: {"tap": [(x1, y1, x2, y2) um], "nwell": [...], "dualgate": [...]}: no fill / no Dualgate there (pnp8:
-    its units keep their own n-wells, and it is a 3.3 V structure outside Dualgate)."""
+    its units keep their own n-wells, and it is a 3.3 V structure outside Dualgate); "nwell_keep": boxes around n-wells
+    of another potential, which no n-well fill may come nearer than NW.2b_MV; "implant_seam": True closes implant gaps
+    below the implant space between abutted cells (not inside the "tap" boxes, 0.5 um in from their edges)."""
     import klayout.db as db
     ly = db.Layout()
     ly.read(gds)
@@ -392,8 +397,19 @@ def join(gds, top_name, exclude=None):
     nwf = (nw.sized(um(JOIN_NW)).sized(-um(JOIN_NW)) - nw).merged()
     for b in (exclude or {}).get("nwell", []):
         nwf -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
+    for b in (exclude or {}).get("nwell_keep", []):     # wells of another potential (e.g. pmos_rb_tubs on bt): no
+        keep = nw & db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))    # fill within NW.2b_MV of them
+        nwf -= keep.sized(um(NW_SEP))
     top.shapes(L["nw"]).insert(nwf)
     added["nwell"] = nwf.count()
+    if (exclude or {}).get("implant_seam"):            # abutted cells whose implants stop short of their outlines
+        for imp, other in (("pp", "np"), ("np", "pp")):  # (a cap's p+ 0.10 inside, a ring's at it): gaps < 0.40
+            r = db.Region(top.begin_shapes_rec(L[imp])).merged()        # (NP.2 / PP.2) closed, never onto the
+            f = (r.sized(um(0.2)).sized(-um(0.2)) - r - db.Region(top.begin_shapes_rec(L[other])).merged()).merged()
+            for b in (exclude or {}).get("tap", []):     # other implant
+                f -= db.Region(db.Box(um(b[0]) + um(0.5), um(b[1]) + um(0.5), um(b[2]) - um(0.5), um(b[3]) - um(0.5)))
+            top.shapes(L[imp]).insert(f)
+            added[imp + "_seam"] = f.count()
     dgr = db.Region(reg["pr"].bbox())
     for b in (exclude or {}).get("dualgate", []):        # e.g. pnp8: a 3.3 V structure without Dualgate
         dgr -= db.Region(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))

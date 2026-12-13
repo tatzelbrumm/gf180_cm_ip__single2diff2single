@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Reference netlist of s16_core (session l2-slot) for layout-versus-schematic and simulation.
 
+RETIRED (13 Dec 2026): s16_core is no longer built (phase 3: one block per sheet, each with its reference written
+from its sheet by p3block.py). This file stays as the record of phase 1, frozen at its source (g2-slot cd9e1fb): its
+copies of the replica sizes (BNC 1 / 15 um, F 40 / 2 um nf 4) are not updated for the input pad floor redesign; the
+live ones are in pad_ref_rb's sheet (g2-slot 88f27345: BNC 1 / 6 um, F 120 / 3 um nf 8).
+
 Source: g2-slot DEVICES.md v4 netlists, branch claude/g2-slot @ cd9e1fb (macros/oa_core_pd, bias_dist_pd, bg_core_pd,
 pad_ref_rb `netlist/source/*.spice`), flattened with the block's net names. The block holds:
   oa_core_pd      all devices (vpg -> vpg_oa, vpc -> vpc_oa, en -> oa5, en_b -> oa5_b, ks -> ks_oa)

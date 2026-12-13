@@ -115,3 +115,65 @@ removed. Note: `docs/migration/l2-slot/STRETTO_BG.md`.
 | XPA, XPB, XPAC, XPBC, XDPL, XDPR | as on the sheet | l1-pmos-arrays' `pmos_bg_mirror` / `pmos_bg_cascodes` (2fb8efe9), unchanged | none from this block (see l1-pmos-arrays' notes) |
 | XDNP | W 2 u, nf 2 (section 5) | two 1 um end dummies of the pair | none |
 | XMS1A, XMS1B, XQ1, XQ2, resistor chains | as on the sheet | `l2s_su_bg`, `pnp8`, `bg_res`, unchanged | none |
+
+## 8. `pad_ref_rb` stretto (owner 12 / 13 Dec): layout-forced changes, for the sheets later
+
+Not yet in the schematics. Sheets: claude/g2-slot 6bfd2a92 (bypass_rb removed, XF 30 / 3 um nf 2 m 4, replica XBNC
+1 / 15 um, RVCM's dummies XDRV0..3 removed for l1-passives' thin floating poly dummies). W, L and the nets are as in
+`macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`. One dummy is not drawn; no active device is added or removed. The layout is one flat block; the sheets keep their sub-sheets (no change needed, LVS flattens
+them). Note: `docs/migration/l2-slot/STRETTO_RB.md`.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| `bias_tree_rb` XMDTN6 | W 2 u, L 6 u, nf 2, D = S = vss, G = ni | not drawn: l1-nmos-arrays' `nmirror_tree_rb` after the owner's second review of 9 Dec (one end dummy per side, the one with the matching width). Left out of both references (`p3block` `drop`) | remove XMDTN6 |
+| `bias_tree_rb` XMDTN7 | W 2.4 u, nf 2 | one 1.2 um island at each end of the ni line | nf 2 -> m 2 |
+| `bias_tree_rb` XNI, XNBP | nf 5, nf 2 | 5 / 2 islands of 1.2 um on the ni line | nf -> m (l1-nmos-arrays' rework rule) |
+| `vref_s2d_rb` XF | W 30 u, L 3 u, nf 2, m 4 | 8 islands of 15 um on 4 gate lines vbnc, 2 per line | nf 2 m 4 -> m 8 (15 u each) |
+| `vcm_rb` XBD, XBM, XMDM | nf 4, nf 4, nf 2 | 4 / 4 islands of 1.5 um, 2 end dummies of 1 um (`nmirror_bd_slot`) | nf -> m |
+| `vref_s2d_rb` XSF | W 2 u, L 6 u, nf 2 | two 1 um islands on its own ni line, no guard ring | nf 2 -> m 2 |
+| `bias_tree_rb` XTGN, XTDN, XBNC (1 / 15 um), XTGP; `vcm_rb` XSPD; `vref_s2d_rb` XSPD | nf 1 | one island each on a gate line of its own gate net, no guard ring (TDN and both SPD on one en_b line) | none |
+| XBP, XPBNC, XMDPBN, XBT, XMDT0, XMDT1, XBA, XBB | as on the sheet | l1-pmos-arrays' `pmos_tree_mirror` / `pmos_vcm_tail` / `pmos_rb_tubs` (2fb8efe9), unchanged | none |
+| XCB; XRVCM_0..25 | as on the sheet | `capb_cb` (b8244125 = ecd95c71); RVCM 26 stripes from l1-passives' generator at b8244125 with thin floating poly dummies (not devices), turned | none |
+| slot_16 XCBR, XCBM (`bypass_cap`, area 1296 / 576) | one square cap_nmos_06v0_b each | the layout cell the slot pass chooses (`BYPASS_CAPS.md`); placeholders `bypass_cap_1296` / `_576`: 2 x 36 x 18 um / 2 x 24 x 12 um | W / L / m of the chosen shape (slot pass) |
+
+## 9. `s2d_slot` stretto (owner 13 Dec, via the coordinator): layout-forced changes, for g2-input-pad's sheets
+
+Sheets: `macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice` with `s2d_pd.spice` (g2-input-pad 3510adf9 =
+migration 54a0d32e, v8). The owner's decision of 13 Dec ("the PAD CELL holds all 6 DDA input pairs") moves M1 / M2
+into the pad cell (section 10). W, L and the nets of every active device left in the strip are as on the sheets.
+Changes are dummies (the sheets' MDS1 / MDS2 model the v5 sink array and "must be re-derived", DEVICES.md v6), finger
+islands, and the feed-throughs. Note: `docs/migration/l2-slot/STRETTO_S2D.md`. The sheets are not edited. (The 4 + 2
+version of 59ec78bc is superseded.)
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XM1, XM2 (unit_r2) | in `s2d_slot` | in the pad cell (section 10); left out of the strip's references (`drop`) | move to the pad-part sheet |
+| xc, yc | internal nets of `s2d_slot` | cross the pad / strip edge: west pins at strip y 37.555 / 40.355 | ports of `s2d_slot` |
+| vref | not a port of `s2d_slot` | a feed-through from the pad cell's pin (west, y 48.055) to the east edge | port of `s2d_slot` (as l2-input-pad's item 13) |
+| vcm | port (M1 / M2 gates) | a feed-through from the pad cell's pin (west, y 33.355) to the east edge, no device | none |
+| XMDS1, XMDS2 | 60 u / 6 u nf 10, 54 u / 6 u nf 9 (the v5 sink's 19 dummy fingers) | the 4 x 9 sink's dummies: 2 full fingers of 6.075 um (BN's column) and 8 end dummies of 1.115 um, D = S = vss, G = vbn, L 6; total W 21.07 um (reference: one card XMDS) | replace by W 21.07 u, L 6 u (e.g. 2 x 6.075 u + 8 x 1.115 u) |
+| (new) cascode dummies | - | 6 end dummies of 1 um (D = S = vss, G = vbnc, L 3), two per cascode line | add XMDC W 6 u L 3 u |
+| (new) tree dummies (`s2d_bias_tree`) | - | 2 end dummies of 1.2 um (D = S = vss, G = ni, L 6) of `nmirror_tree_s2d_pad` | add W 2.4 u L 6 u |
+| (new) PMOS dummies | - | the l1 cells' narrow end dummies, D = S = vdd: load cascodes (G vbpc) W 2 u L 2 u; loads (G vcmfb) W 4 u L 4 u; bias tails (G vbp) W 8 u L 4 u | add |
+| XSX, XSY; XSXC, XSYC; XBN | nf 10; nf 6; nf 2 (12.15 u) | 10 / 6 / 2 separate 6 um islands (BN's 6.075 um) on the vbn lines | nf -> m |
+| XCX, XCY, XCXC, XCYC, XBNK | 30 u / 3 u nf 2 | two 15 um islands each on the vbnc lines | nf 2 -> m 2 |
+| XNI, XNBP; XNBPC | 6 u nf 1; 2.4 u nf 1 | 4 islands of 1.5 um; 2 of 1.2 um (`nmirror_tree_s2d_pad`, as v5) | as v5's back-annotation |
+| all other devices | | as on the sheets (single devices ringless, l1 cells unchanged); a substrate tap strip (no device) | none |
+
+## 10. Input pad cell with all six DDA units (owner 13 Dec, via the coordinator): changes, for g2-input-pad's sheets
+
+Sheets: `gf180mcu_IOPadSingle2Diff.spice` (the pad-part sheet: s2d_pad_in, A1 A2 F1 F2), `s2d_pad_in.spice`,
+`s2d_units.spice`, and the pad netlist `macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice`. W, L and the
+nets of every active device are as on the sheets. Note: `docs/migration/l2-slot/STRETTO_PAD.md`. The sheets are not
+edited.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XM1, XM2 (unit_r2: xc yc outp / outn vcm DVDD DVSS vbp) | in `s2d_slot.spice` | in the pad cell: units u4 (M1) and u5 (M2) of `pmos_dda_pairs6` / `pmos_dda_tails6` / `deg_r6_ab` | add to the pad-part sheet; xc, yc become its ports |
+| XA1, XA2, XF1, XF2 | four units | units u0 (A1), u1 (A2), u3 (F1), u2 (F2) of the same cells | none (unit assignment) |
+| unit_r2 tails, pairs, resistors | MTa / MTb, MMa / MMb, RR0..RR3 | as l1-pmos-arrays' `pmos_dda` (2fb8efe9) and l1-passives' `deg_r6_ab` (ecd95c71) draw them | none |
+| (new) tail dummies | - | `pmos_dda_tails6`: 16 end dummies of 1 um, L 4, G vbp, D = S = B = DVDD | add W 16 u L 4 u |
+| (new) resistor dummies | - | `deg_r6_ab`: one dummy stripe per end (1 x 36.3 um, on DVSS); `rtie_pair`: one per end (1 x 5 um, on its body VSS) | add 2 x 1 u x 36.3 u, 2 x 1 u x 5 u |
+| Rsub | DVSS - VSS (the substrate, a simulation element) | not drawn: the substrate joins DVSS and VSS in both extractions (one net) | keep for simulation; not an LVS device |
+| the pad's CDM diodes DN1 / DN2 / DP1 / DP2 | in the pad netlist | drawn (pad, unchanged) | none (the reference writes them as cards, the sheet reader skips D cards) |
+| RN / RP (clamp gate ties) | `s2d_pad_in` | `rtie_pair` right of the PAD riser, body VSS | none |

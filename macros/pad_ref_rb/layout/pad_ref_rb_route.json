@@ -1,178 +1,224 @@
 {
  "nets": {
-  "vss": {
-   "terminals": 4,
-   "ok": true
-  },
   "en_b": {
-   "terminals": 3,
-   "ok": true
-  },
-  "vdd": {
-   "terminals": 3,
+   "terminals": 2,
    "ok": true
   },
   "vcm": {
+   "terminals": 4,
+   "ok": true
+  },
+  "iref": {
    "terminals": 2,
    "ok": true
   },
   "vref": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vss": {
+   "terminals": 7,
+   "ok": true
+  },
+  "ni": {
+   "terminals": 5,
+   "ok": true
+  },
+  "ivcm": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vbnc": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vbp": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vdd": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bd": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bt": {
    "terminals": 2,
    "ok": true
   },
   "en": {
    "terminals": 1,
-   "ok": true
-  },
-  "iref": {
-   "terminals": 1,
-   "ok": true
-  },
-  "ivcm": {
-   "terminals": 1,
-   "ok": true
-  },
-  "ni": {
-   "terminals": 2,
-   "ok": true
-  },
-  "vbnc": {
-   "terminals": 2,
-   "ok": true
-  },
-  "vbp": {
-   "terminals": 2,
    "ok": true
   }
  },
  "vss_stacks": 0,
  "failed": [],
+ "m3_access": [
+  "SW.en.en",
+  "TG.en_b.en_b",
+  "SW.iref.iref",
+  "TG.ni.ni",
+  "FO.vbnc.vbnc",
+  "TR.vbp.vbp",
+  "SW.vcm.vcm",
+  "FO.vdd.vdd",
+  "SW.vref.vref",
+  "SF.vref.vref"
+ ],
  "order": [
-  "vss",
   "en_b",
-  "vdd",
   "vcm",
-  "vref",
-  "en",
   "iref",
-  "ivcm",
+  "vref",
+  "vss",
   "ni",
+  "ivcm",
   "vbnc",
-  "vbp"
+  "vbp",
+  "vdd",
+  "bd",
+  "bt",
+  "en"
  ],
  "vss_per_strip": [],
  "ports": {
-  "vss": [
-   "left",
-   47.95
-  ],
-  "en_b": [
-   "left",
-   52.15
-  ],
-  "vdd": [
-   "left",
-   50.75
-  ],
-  "vcm": [
-   "left",
-   48.65
-  ],
-  "vref": [
-   "left",
-   49.35
-  ],
-  "en": [
-   "left",
-   51.45
-  ],
-  "iref": [
-   "left",
-   52.85
-  ],
-  "ivcm": [
-   "left",
-   50.05
-  ]
+  "en_b": 50.05,
+  "vcm": 44.45,
+  "iref": 40.25,
+  "vref": 31.15,
+  "vss": 66.85,
+  "ivcm": 4.55,
+  "vdd": 24.85,
+  "en": 66.15
  },
  "metal_um2": {
+  "bd": {
+   "M1": 1.04,
+   "M2": 25.25,
+   "M3": 1.45
+  },
+  "bt": {
+   "M1": 0.83,
+   "M2": 3.42,
+   "M3": 1.25
+  },
   "en": {
-   "M1": 0.62,
-   "M2": 5.65,
-   "M3": 1.91
+   "M1": 2.84,
+   "M2": 9.25,
+   "M3": 2.18
   },
   "en_b": {
-   "M1": 1.24,
-   "M2": 39.99,
-   "M3": 2.16
+   "M2": 8.73,
+   "M3": 0.76
   },
   "iref": {
-   "M1": 2.71,
-   "M2": 4.97,
-   "M3": 0.78
+   "M1": 1.79,
+   "M2": 9.07,
+   "M3": 1.6
   },
   "ivcm": {
-   "M1": 2.95,
-   "M2": 17.6,
-   "M3": 1.27
+   "M1": 14.22,
+   "M2": 7.15
   },
   "ni": {
-   "M1": 2.13,
-   "M2": 5.86,
-   "M3": 2.4
+   "M1": 1.5,
+   "M2": 16.72,
+   "M3": 1.03
   },
   "vbnc": {
-   "M2": 1.08,
-   "M3": 3.32
+   "M1": 11.71,
+   "M2": 25.62,
+   "M3": 1.28
   },
   "vbp": {
-   "M1": 3.34,
-   "M2": 10.51,
-   "M3": 1.44
+   "M1": 9.73,
+   "M2": 30.1,
+   "M3": 0.67
   },
   "vcm": {
-   "M1": 2.08,
-   "M2": 39.69,
-   "M3": 2.6
+   "M1": 3.63,
+   "M2": 20.03,
+   "M3": 1.35
   },
   "vdd": {
-   "M1": 1.24,
-   "M2": 22.93,
-   "M3": 2.58
+   "M1": 3.14,
+   "M2": 18.83,
+   "M3": 1.3
   },
   "vref": {
-   "M1": 1.46,
-   "M2": 22.02,
-   "M3": 2.05
+   "M1": 0.62,
+   "M2": 35.84,
+   "M3": 2.62
   },
   "vss": {
-   "M2": 41.56,
-   "M3": 2.57
+   "M1": 5.05,
+   "M2": 41.74,
+   "M3": 0.62
   }
  },
- "time_s": 0.8,
+ "time_s": 2.3,
  "instances": {
-  "Xt": {
-   "cell": "bias_tree_rb",
-   "x": 2.1,
-   "y": 52.870000000000005
+  "RV": {
+   "cell": "prs_rvcm",
+   "x": 0.0,
+   "y": 0.0
   },
-  "Xc": {
-   "cell": "vcm_rb",
-   "x": 53.36,
-   "y": 52.870000000000005
+  "TM": {
+   "cell": "prs_tmir",
+   "x": 13.3,
+   "y": 0.0
   },
-  "Xr": {
-   "cell": "vref_s2d_rb",
-   "x": 2.1,
-   "y": 28.35,
-   "orient": "MX"
+  "TL": {
+   "cell": "prs_tail",
+   "x": 25.26,
+   "y": 0.0
   },
-  "Xb": {
-   "cell": "bypass_rb",
-   "x": 53.36,
-   "y": 1.0,
-   "orient": "MX"
+  "TU": {
+   "cell": "prs_tubs",
+   "x": 40.22,
+   "y": 0.0
+  },
+  "TG": {
+   "cell": "prs_tgp",
+   "x": 40.22,
+   "y": 15.7
+  },
+  "FO": {
+   "cell": "prs_fold",
+   "x": 13.52,
+   "y": 23.99
+  },
+  "BD": {
+   "cell": "prs_bd",
+   "x": 50.2,
+   "y": 34.67
+  },
+  "TR": {
+   "cell": "prs_tree",
+   "x": 50.2,
+   "y": 24.82
+  },
+  "SW": {
+   "cell": "prs_sw",
+   "x": 50.2,
+   "y": 15.06
+  },
+  "SF": {
+   "cell": "prs_sf",
+   "x": 57.22,
+   "y": 15.06
+  },
+  "CC": {
+   "cell": "prs_ccb",
+   "x": 50.2,
+   "y": 0.0
+  },
+  "BN": {
+   "cell": "prs_bnc",
+   "x": 66.64,
+   "y": 0.0
   }
  }
 }

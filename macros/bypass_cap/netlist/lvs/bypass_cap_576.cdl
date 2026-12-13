@@ -1,0 +1,5 @@
+* bypass_cap_576: 2 x cap_nmos_06v0_b 24.0 x 12.0 um (576.0 um2, 1.056 .. 1.242 pF), scripts/l2_slot/bypass_cap.py
+.subckt bypass_cap_576 c vss
+CC0 c vss cap_nmos_06v0_b W=24.0u L=12.0u
+CC1 c vss cap_nmos_06v0_b W=24.0u L=12.0u
+.ends bypass_cap_576

@@ -39,13 +39,20 @@ BLOCKS = {}
 
 
 def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None, gen=None,
-          port_layer=2, access_m3=True, drop=()):
+          port_layer=2, access_m3=True, drop=(), add=None, extra_ports=None, kl_drop=(), kl_ports=True):
     """place may be a function returning (place list, W, H) (blocks built from generated cells, stretto_oa.py); gen:
     a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs; drop:
-    instances of the block's own sheet that the layout does not draw (left out of both references, listed in
-    BACKANNOTATION.md)"""
+    instances that the layout does not draw ("inst" of the block's own sheet, "sheet.inst" of a sub-sheet), left out of
+    both references and listed in BACKANNOTATION.md; add: {sheet: [SPICE X cards]} devices the layout draws that the
+    sheet does not have (the cells' own dummies), written into both references and listed in BACKANNOTATION.md;
+    extra_ports: {sheet: [nets]} ports the layout adds (a feed-through without devices); kl_drop: cards ("sheet.inst",
+    fnmatch patterns) left out of the KLayout reference only, devices the PDK's KLayout deck does not extract (the pad's
+    ESD devices); netgen compares them; kl_ports: False runs KLayout LVS without its port check (flag_missing_ports),
+    for a block whose top pins KLayout cannot name one by one (two supply labels on one substrate-joined net, a port
+    without devices); netgen then checks the pin list"""
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
                         join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
+                        add=dict(add or {}), extra_ports=dict(extra_ports or {}), kl_drop=list(kl_drop), kl_ports=kl_ports,
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -248,32 +255,148 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
       detail=(0.0, 14.0, 24.0, 42.0))
 
 
-# pad_ref_rb (parent of the four sub-blocks above), task R (8 Dec): one row above one horizontal channel, so that it
-# fits above the input pad's band (slot R5; the 2 x 2 form, 136.44 x 98.79, was taller than any gap between the two
-# pad bands). West to east: vref_s2d_rb, bias_tree_rb mirrored (MY: its NMOS column faces vref_s2d_rb, ni / vbnc
-# short; its PMOS mirror faces vcm_rb, vbp short and ready for l1-pmos-arrays' P2), vcm_rb, bypass_rb (vcm short).
-# Every sub-block's ports face the channel; the block's ports leave on the bottom edge at its east end (toward the
-# input pad's corridor). Nets from the sheet. Phase 3's 2 x 2 form: git history before task R.
-_PCH = 7.0                       # channel height (10 tracks; stretto: was 8.4)
-# Stretto (owner 8 Dec 18:20, "compact", no outline constraint): 2 x 2 around one horizontal channel again.
-# Bottom row, both mirrored (MX, ports facing up): bias_tree_rb | vcm_rb, abutted for the P2 joint (the pair mirrored as a
-# whole; the tree mirror's row is 1.4 above its block's bottom, the tail's 3.5 above vcm_rb's, so bias_tree_rb sits
-# 2.1 higher). Top row (ports facing down): vref_s2d_rb over bias_tree_rb (ni / vbnc short), bypass_rb over vcm_rb
-# (vcm short). Ports on the west edge of the channel, as in phase 3.
-_pyb = 1.0
-_VH = round(_vyb + 22.52 + 1.4, 2)       # vcm_rb height; MX puts its tail 1.4 above its bottom, as the tree mirror
-_pxv = round(_G + _tW, 2)                # vcm_rb, abutting bias_tree_rb
-_pyc0 = round(_pyb + _VH, 2)             # channel bottom = top of vcm_rb
-_pyt = round(_pyc0 + _PCH, 2)            # top row
-_pxb = round(_G + 46.68 + _G, 2)         # bypass_rb
-block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb",
-      round(max(_pxv + 71.66, _pxb + 73.78) + 1.4, 2), round(_pyt + 42.16 + 1.0, 2), [
-    ("Xt", "bias_tree_rb", _G, _pyb, "MX", None),
-    ("Xc", "vcm_rb", _pxv, _pyb, "MX", None),
-    ("Xr", "vref_s2d_rb", _G, _pyt, None, None),
-    ("Xb", "bypass_rb", _pxb, _pyt, None, None),
-], {n: ("left", 2.0, round(_pyt + 18.0, 2)) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
-    detail=(0.0, 0.0, 60.0, _pyt + 20.0))
+# pad_ref_rb, stretto, second form (owner 13 Dec, via the coordinator: the bypass capacitors split off as slot-level
+# macros, scripts/l2_slot/bypass_cap.py; sheets claude/g2-slot 88f27345: bypass_rb removed, XF 120 / 3 um nf 8, XBNC
+# 1 / 6 um). One flat block built by stretto_rb.py (floorplan in its place()): l2s_rvcm turned on the west; F over the
+# PMOS row (pmos_tree_mirror | pmos_vcm_tail, the P2 joint, | pmos_rb_tubs, TGP above them in the tail's n-well); BD
+# and the tree on F's east ring side (one NMOS ring), the switches and BNC under them, capb_cb and SF at the bottom.
+# Ports on the bottom edge (Metal2). First stretto form (with capb_vref / capb_vcm, 86.70 x 61.58, 8c9205cc) and the
+# phase 3 / task R parent (four sub-blocks, 126.06 x 93.98): git history.
+import stretto_rb as SR  # noqa: E402
+
+
+def _rb_place():
+    pl, (W, H) = SR.place()
+    nets = {"TM": dict(vbp="vbp", vbnc="vbnc", vdd="vdd"),
+            "TL": dict(bt="bt", vbp="vbp", vdd="_vdd_tl"),               # one ring with TM (P2 joint)
+            "TU": dict(bt="bt", BA_d="bd", BA_g="ivcm", BB_d="vcm"),
+            "RV": dict(ivcm="ivcm", vssv="vss", sub="vss"),
+            "FO": dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss"),
+            "BD": dict(bd="bd", vcm="vcm", vss="_vss_bd"),                 # ring joined to FO's
+            "TR": dict(ni="ni", vbp="vbp", vss="_vss_tr"),                 # ring joined to FO's and BD's
+            "CC": dict(vcm="vcm", vss="vss"),
+            "SF": None, "SW": None, "BN": None, "TG": None}
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in SR.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb", None, None, _rb_place,
+      {n: ("bottom", 2.0, 69.0) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SR.join, gen=SR.generate, port_layer=1,
+      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(36.0, 0.0, 71.1, 46.41))
+
+
+# s2d_slot, stretto (owner 13 Dec, via the coordinator: input pad floor redesign approved, g2-input-pad 3510adf9 =
+# migration 54a0d32e; "Re-lay s2d_slot and pad_ref_rb (with separate bypass capacitors) together"): built by
+# stretto_s2d.py (floorplan in its place()). The strip of the task-R interface: 75 um high, abutting the pad cell
+# (pad75, below); the west pins at the pad cell's core-edge pins (pin cells), vcm and vref feed-throughs; every
+# slot-side pin on the east edge. Sheets: s2d_slot.spice with s2d_pd.spice; M1 / M2 (unit_r2) are drawn in the pad cell
+# (owner 13 Dec: "the PAD CELL holds all 6 DDA input pairs"), so they are left out here and xc / yc become ports. The
+# previous strip (l2-input-pad 87e73f13, 195 x 75) is that session's file.
+import stretto_s2d as S2  # noqa: E402
+
+_S2D_SRC = "macros/gf180mcu_IOPadSingle2Diff/netlist/source/"
+
+
+def _s2d_place():
+    pl, (W, H) = S2.place()
+    nets = {"SK": dict(x="x", y="y", xc="xc", yc="yc", bnx="bnx", vbn="vbn", vss="vss"),
+            "CA": dict(x="x", y="y", xc="xc", yc="yc", outp="outp", outn="outn", vcmfb="vcmfb", vdd="vdd", bnx="bnx",
+                       vbn="vbn", vbnc="vbnc", vss="vss"),
+            "TR": dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="_vss_tr"),           # ring joined to the cascodes'
+            "LD": dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd"),
+            "LC": dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd", voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd"),
+            "BT": dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd"),
+            "CL": dict(voutp="outp", voutn="outn", vss="vss"), "TP": dict(vss="vss"),
+            "NS": None, "NE": None, "BN": None, "PS": None, "IP": None}
+    nets.update({"P_" + n: dict(p=n) for n in list(S2.WEST) + ["en_3v3_b"]})      # the pad pins (stretto_s2d)
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in S2.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+def _west(y0):
+    return ("left", round(y0 - 0.35, 3), round(y0 + 0.35, 3))
+
+
+block("s2d_slot", [_S2D_SRC + f for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
+      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {      # west pins: pin cells, not port windows
+          "vcm": ("right", 20.0, 50.0), "vref": ("right", 20.0, 50.0),
+          "outp": ("right", 40.0, 60.0), "outn": ("right", 40.0, 60.0),
+          "iref": ("right", 10.0, 45.0), "en_3v3": ("right", 10.0, 45.0),
+          "vdd": ("right", 55.0, 74.0), "vss": ("right", 1.0, 15.0)},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=S2.join, gen=S2.generate, port_layer=1,
+      access_m3=False, extra_ports={"s2d_slot": ["vref", "xc", "yc"]},
+      drop=("XMDS1", "XMDS2", "XM1", "XM2"),     # M1 / M2 drawn in the pad cell (owner 13 Dec)
+      add={"s2d_slot": [
+          "XMDS vss vbn vss vss nfet_06v0 W=21.07u L=6u nf=1",    # sink: 2 x 6.075 (BN column) + 8 x 1.115 um ends
+          "XMDC vss vbnc vss vss nfet_06v0 W=6u L=3u nf=1",       # cascodes: 3 lines x 2 x 1 um ends
+          "XMDLC vdd vbpc vdd vdd pfet_06v0 W=2u L=2u nf=1",      # pmos_s2d_load_cascodes: narrow end dummies
+          "XMDLD vdd vcmfb vdd vdd pfet_06v0 W=4u L=4u nf=1",     # pmos_s2d_loads: narrow end dummies
+          "XMDTV vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1"],      # pmos_s2d_bias_tails: vbp-gated end dummies
+          "s2d_bias_tree": ["XMDT vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1"]},   # tree: 2 x 1.2 um ends
+      detail=(0.0, 20.0, 60.0, 75.0))
+
+
+# gf180mcu_IOPadSingle2Diff, the input pad cell with all six DDA units (owner 13 Dec, via the coordinator: "the PAD
+# CELL holds all 6 DDA input pairs (M1 / M2 / A1 / A2 / F1 / F2)"; the pad cell and its pad75 LVS netlist are l2-slot's).
+# Built by stretto_pad.py on g1-pad-devices' cdm_right pad: tails6, deg_r6_ab and pairs6 in the left column, rtie_pair
+# right of the PAD riser, Via2 taps to the pad's own rails (Metal3 to Metal5 cover y 198 .. 348.4 at full width, so the
+# wiring is Metal1 / Metal2). The nine pad-to-strip nets leave at the core edge (y 350) on Metal2. Reference: the
+# pad-part sheet (gf180mcu_IOPadSingle2Diff.spice: s2d_pad_in, A1 A2 F1 F2) plus M1 / M2 of s2d_slot.spice (xc, yc
+# new ports); Rsub (a simulation element: DVSS - VSS through the substrate) left out, DVSS and VSS one net (the
+# substrate joins them in both extractions; Magic names the net VSS, so the reference does too; the add cards name it
+# VSS). KLayout's PDK deck does not extract the pad's ESD FETs and n+ diodes: they are left out of its reference only
+# (kl_drop); netgen compares the whole pad.
+import stretto_pad as SP  # noqa: E402
+
+_UNITS = {0: dict(gp="ana", gn="vref", x="x", y="y"), 1: dict(gp="ana", gn="vref", x="x", y="y"),      # A1 A2
+          2: dict(gp="outn", gn="vcm", x="x", y="y"), 3: dict(gp="vcm", gn="outp", x="x", y="y"),      # F2 F1
+          4: dict(gp="outp", gn="vcm", x="xc", y="yc"), 5: dict(gp="outn", gn="vcm", x="xc", y="yc")}  # M1 M2
+
+
+def _pad_place():
+    pl, (W, H) = SP.place()
+    pa, ta, dg = {}, {"vbp": "vbp", "vdd": "DVDD"}, {"vss": "DVSS"}
+    for i, u in _UNITS.items():
+        pa.update({f"u{i}_{k}": v for k, v in u.items()})
+        pa.update({f"u{i}_sa": f"sa{i}", f"u{i}_sb": f"sb{i}"})
+        ta.update({f"u{i}_sa": f"sa{i}", f"u{i}_sb": f"sb{i}"})
+        dg.update({f"a{i}": f"sa{i}", f"b{i}": f"sb{i}"})
+    nets = {"PW": dict(ana="ana", ng="ng", pg="pg"),
+            "TA": ta, "DG": dg, "PA": pa, "RT": dict(ng="ng", pg="pg", dvdd="DVDD", dvss="DVSS", vss="VSS")}
+    out = []
+    for i, c, x, y in pl:
+        n = nets.get(i) or {SP.TAPS[c]: SP.TAPS[c]}
+        out.append((i, c, x, y, None, n))
+    return out, W, H, []
+
+
+block("gf180mcu_IOPadSingle2Diff", [_S2D_SRC + f for f in ("gf180mcu_IOPadSingle2Diff.spice", "s2d_pad_in.spice",
+                                                           "s2d_units.spice")]
+      + ["macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice"],
+      "gf180mcu_IOPadSingle2Diff/pad75", None, None, _pad_place,
+      {n: ("top", a, b) for n, (a, b) in SP.CORE.items()},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SP.labels, gen=SP.generate, port_layer=1,
+      access_m3=False, extra_ports={"gf180mcu_IOPadSingle2Diff": ["xc", "yc"]}, drop=("Rsub",),
+      join={"DVSS": "VSS"}, kl_drop=("gf180_cm_io__asig_in.XMN*", "gf180_cm_io__asig_in.XMP*", "gf180_cm_io__asig_in.DN*"),
+      kl_ports=False,    # DVSS / VSS one substrate net with two labels, VDD a port without devices (netgen: pins equal)
+      add={"gf180mcu_IOPadSingle2Diff": [
+          "XM1 xc yc outp vcm DVDD VSS vbp unit_r2",                     # s2d_slot.spice's M1 / M2, moved in
+          "XM2 xc yc outn vcm DVDD VSS vbp unit_r2",
+          "XMDTV DVDD vbp DVDD DVDD pfet_06v0 W=16u L=4u nf=1",           # pmos_dda_tails6: 16 x 1 um end dummies
+          "XRDM0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",   # deg_r6_ab: one dummy stripe per end
+          "XRDM1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",
+          "XRDT0 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u",      # rtie_pair: one dummy stripe per end
+          "XRDT1 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=5u"],
+          # the pad's CDM diodes (the sheet reader skips D cards; the pad netlist has them)
+          "gf180_cm_io__asig_in": [f"D{k}{i} {a} {c} {m} area=20p pj=42u" for i in (1, 2)
+                                   for k, a, c, m in (("N", "VSS", "ana", "diode_nd2ps_06v0"),
+                                                      ("P", "ana", "DVDD", "diode_pd2nw_06v0"))]},
+      detail=(0.0, 205.0, 75.0, 350.0))
 
 
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------
@@ -376,7 +499,11 @@ block("s16_ctrl", _CTRL, "s16_ctrl", _CW, _CH_, _cplace, dict(
 def load_sheet(sheets, blk):
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
     import xs
-    subs = xs.read_spice(os.path.join(sheets, blk["netlist"]))
+    files = blk["netlist"] if isinstance(blk["netlist"], (list, tuple)) else [blk["netlist"]]
+    subs = {}
+    for f in files:                       # a sheet whose subcircuits live in several files (s2d_slot)
+        for k, v in xs.read_spice(os.path.join(sheets, f)).items():
+            subs.setdefault(k, v)
     rev = subprocess.run(["git", "-C", sheets, "rev-parse", "--short=8", "HEAD"], capture_output=True,
                          text=True).stdout.strip()
     return subs, rev
@@ -394,12 +521,16 @@ def sub_ports(blk, subs, name):
     return list(dict.fromkeys(jn(blk, p) for p in subs[name]["ports"]))
 
 
-def needed(subs, name, out=None):
-    """the sheet subcircuits a block uses, children first"""
+def needed(subs, name, out=None, drop=(), top=None):
+    """the sheet subcircuits a block uses, children first; dropped instances ("inst" of the top sheet, "sheet.inst")
+    do not count (s2d_slot without M1 / M2 does not need unit_r2)"""
     out = [] if out is None else out
-    for ins in subs[name]["insts"].values():
+    top = name if top is None else top
+    for iname, ins in subs[name]["insts"].items():
+        if (name == top and iname in drop) or f"{name}.{iname}" in drop:
+            continue
         if ins["cell"] in subs and ins["cell"] not in out:
-            needed(subs, ins["cell"], out)
+            needed(subs, ins["cell"], out, drop, top)
     if name not in out:
         out.append(name)
     return out
@@ -417,11 +548,25 @@ def card(blk, subs, iname, ins, pre):
     if model == "vsource":                   # 0 V joins: one net (blk["join"])
         return None
     if "fet" in model:
-        return f"{pre}{base} {' '.join(nodes)} {model} W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
+        sab = (f" d_sab={fmt_um(p['d_sab'])} s_sab={fmt_um(p['s_sab'])}"      # ESD FETs: netgen compares them
+               if model.endswith("_dss") and "d_sab" in p else "")
+        m = p.get("m", 1)
+        mult = f" m={int(m)}" if isinstance(m, (int, float)) and m != 1 else ""      # XF 30u nf 2 m 4 (pad_ref_rb)
+        return (f"{pre}{base} {' '.join(nodes)} {model} W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
+                + mult + sab)
     if "ppolyf" in model:
         return f"X{base} {' '.join(nodes)} {model} r_width={fmt_um(p['r_width'])} r_length={fmt_um(p['r_length'])}"
     if "cap" in model:
         return f"X{base} {' '.join(nodes)} {model} c_width={fmt_um(p['c_width'])} c_length={fmt_um(p['c_length'])}"
+    if model in subs:
+        # a sub-sheet call: sub_ports() keeps only the first of two ports a join merges (s2d_pad_in's VSS and DVSS),
+        # so the call drops the node of the second as well (it would shift every later node by one otherwise)
+        seen, keep = set(), []
+        for port, node in zip(subs[model]["ports"], nodes):
+            if jn(blk, port) not in seen:
+                seen.add(jn(blk, port))
+                keep.append(node)
+        nodes = keep + nodes[len(subs[model]["ports"]):]
     kv = " ".join(f"{k}={int(v) if isinstance(v, float) and v.is_integer() else v}" for k, v in p.items())
     return f"X{base} {' '.join(nodes)} {model}{' ' + kv if kv else ''}"
 
@@ -470,11 +615,14 @@ def write_refs(sheets, blk, d):
     plus the glue cells' Magic netlists, for netgen) of the block and every sub-sheet it instantiates"""
     subs, rev = load_sheet(sheets, blk)
     name = blk["name"]
-    names = needed(subs, name)
+    names = needed(subs, name, drop=blk.get("drop", ()))
     leaves = leaf_cells(subs, names)
     hdr = (f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
            + (f"\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else "")
-           + (f"\n* not drawn, left out (BACKANNOTATION.md): {' '.join(blk['drop'])}" if blk.get("drop") else ""))
+           + (f"\n* not drawn, left out (BACKANNOTATION.md): {' '.join(blk['drop'])}" if blk.get("drop") else "")
+           + (f"\n* drawn, not on the sheet (BACKANNOTATION.md): {sum(len(v) for v in blk['add'].values())} cards"
+              if blk.get("add") else "")
+           + (f"\n* ports the layout adds: {blk['extra_ports']}" if blk.get("extra_ports") else ""))
     os.makedirs(d, exist_ok=True)
     out = {}
     for kind, pre in (("cdl", "M"), ("spice", "X")):
@@ -482,20 +630,43 @@ def write_refs(sheets, blk, d):
         with open(f, "w") as fh:
             fh.write(hdr + "\n")
             for n in names:
-                fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n))}\n")
+                fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n) + blk.get('extra_ports', {}).get(n, []))}\n")
                 for iname, ins in subs[n]["insts"].items():
-                    if n == name and iname in blk.get("drop", ()):
+                    if (n == name and iname in blk.get("drop", ())) or f"{n}.{iname}" in blk.get("drop", ()):
                         continue
                     c = card(blk, subs, iname, ins, pre)
                     if c:
                         fh.write(c + "\n")
+                for c in blk.get("add", {}).get(n, []):
+                    fh.write(c + "\n")
                 fh.write(f".ends {n}\n")
         out[kind] = f
     # KLayout's reference: the SPICE (X cards, xschem dialect) through the PDK's converter, as passives' checks do
     # (resistors and PNPs are only read as devices in KLayout's dialect); then the glue cells' KLayout CDL
     conv = os.path.join(os.environ.get("PDK_ROOT", "/foss/pdks"), os.environ.get("PDK", "gf180mcuD"), "libs.tech",
                         "klayout", "tech", "lvs", "gf180_xschem_klayout_spice_convert.py")
-    subprocess.run([sys.executable, conv, "-o", out["cdl"], out["spice"]], check=True, capture_output=True)
+    src = out["spice"]
+    if blk.get("kl_drop"):
+        import fnmatch
+        src, cur, kept = os.path.join(d, f".{name}_klayout_src.spice"), None, []
+        for line in open(out["spice"]).read().splitlines():
+            t = line.split()
+            if t and t[0].lower() == ".subckt":
+                cur = t[1]
+            elif t and cur and not t[0].startswith(("*", ".")) and any(
+                    fnmatch.fnmatchcase(f"{cur}.{t[0]}", pat) for pat in blk["kl_drop"]):
+                continue
+            kept.append(line)
+        with open(src, "w") as fh:
+            fh.write("\n".join(kept) + "\n")
+    subprocess.run([sys.executable, conv, "-o", out["cdl"], src], check=True, capture_output=True)
+    if src != out["spice"]:
+        os.remove(src)
+        with open(out["cdl"]) as fh:
+            body = fh.read()
+        with open(out["cdl"], "w") as fh:
+            fh.write(f"* left out of this KLayout reference (the PDK deck does not extract them; netgen compares them): "
+                     f"{' '.join(blk['kl_drop'])}\n" + body)
     # the converter drops the X of subcircuit calls (a sub-sheet or a glue cell): put it back
     calls = set(names) | set(leaves)
     fixed = []
@@ -525,7 +696,7 @@ def write_refs(sheets, blk, d):
     with open(neg, "w") as fh:
         fh.write(txt[:m.start(2)] + f"{float(m.group(2)) * 2:g}" + txt[m.end(2):])
     out["neg"], out["neg_dev"] = neg, m.group(1).split()[0]
-    out["rev"], out["ports"] = rev, sub_ports(blk, subs, name)
+    out["rev"], out["ports"] = rev, sub_ports(blk, subs, name) + blk.get("extra_ports", {}).get(name, [])
     out["subs"] = subs
     return out
 
@@ -662,8 +833,9 @@ def check(blk, gds, refs, vdir, render_dir):
     name = blk["name"]
     shutil.rmtree(vdir, ignore_errors=True)
     n, per, rep = l1_checks.drc(gds, name, os.path.join(vdir, "drc"))
-    ok, log = l1_checks.lvs(gds, name, refs["cdl"], os.path.join(vdir, "lvs"))
-    nok, nlog = l1_checks.lvs(gds, name, refs["neg"], os.path.join(vdir, "lvs_negative"))
+    cp = blk.get("kl_ports", True)
+    ok, log = l1_checks.lvs(gds, name, refs["cdl"], os.path.join(vdir, "lvs"), check_ports=cp)
+    nok, nlog = l1_checks.lvs(gds, name, refs["neg"], os.path.join(vdir, "lvs_negative"), check_ports=cp)
     mn, mok, mrpt, mout = l1_checks.magic_netgen(gds, name, refs["spice"], os.path.join(vdir, "magic"))
     lu = subprocess.run([sys.executable, os.path.join(HERE, "lu_check.py"), "--per-well", gds], capture_output=True,
                         text=True).stdout.strip()
@@ -673,12 +845,13 @@ def check(blk, gds, refs, vdir, render_dir):
         RP.draw(gds, os.path.join(render_dir, name + "_detail.png"), list(blk["detail"]))
     rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
     res = dict(block=name, sheets_commit=refs["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok, lvs_log=rel(log),
+               **({} if cp else {"lvs_port_check": "off (kl_ports=False; netgen checks the pin list)"}),
                negative=dict(changed=refs["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn, netgen=mok,
                magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, size=[blk["W"], blk["H"]],
                metal3=metal3_segments(gds, name), primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vdir, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)
-    print(f"{name}: KLayout DRC {n} {per or ''}; LVS {'match' if ok else 'MISMATCH'}; negative "
+    print(f"{name}: KLayout DRC {n} {per or ''}; LVS {'match' if ok else 'MISMATCH'}{'' if cp else ' (port check off)'}; negative "
           f"{'fails as expected' if not nok else 'DID NOT FAIL'}; Magic DRC {mn}; netgen {'match' if mok else 'MISMATCH'};"
           f" {blk['W']} x {blk['H']} um; Metal3 shapes {len(res['metal3'])}", flush=True)
     print(lu, flush=True)

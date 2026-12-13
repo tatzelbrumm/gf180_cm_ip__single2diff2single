@@ -119,7 +119,11 @@ def span(lo, hi, org, n):
 
 
 def outline(cell):
-    pr = db.Region(cell.begin_shapes_rec(cell.layout().layer(0, 0))).bbox()
+    """the cell's PR boundary (0/0): its own top-level shapes first (a wrapper around a cell with a boundary of its
+    own, e.g. stretto_pad's pad, gives its token outline), else the whole hierarchy's, else the bounding box"""
+    pr = db.Region(cell.shapes(cell.layout().layer(0, 0))).bbox()
+    if pr.empty():
+        pr = db.Region(cell.begin_shapes_rec(cell.layout().layer(0, 0))).bbox()
     return cell.bbox() if pr.empty() else pr
 
 
@@ -306,9 +310,16 @@ def build(out_gds, report, first=()):
             rep.setdefault("vss_per_inst", {})[name] = len(picked)
 
     # ---- terminals: one access per (instance, net) -----------------------------------------------------------
-    def port_spec(net):
+    def port_specs(net):
+        """a net's port windows: PORTS[net] is one window, (lo, hi) or (edge, lo, hi), or a list of windows (a net
+        with ports on several edges, e.g. a feed-through)"""
         v = PORTS[net]
-        return (PORT_EDGE, v[0], v[1]) if len(v) == 2 else v
+        if isinstance(v, list):
+            return [(PORT_EDGE, w[0], w[1]) if len(w) == 2 else tuple(w) for w in v]
+        return [(PORT_EDGE, v[0], v[1]) if len(v) == 2 else v]
+
+    def port_spec(net):
+        return port_specs(net)[0]
 
     def port_point(net):
         e, a, b = port_spec(net)
@@ -620,9 +631,70 @@ def build(out_gds, report, first=()):
     order = [n for n in first if n in terms] + [n for n in order if n not in first]
     rep["order"] = order
     port_at = {}
+    def window_nodes(k, spec):
+        edge, xa, xb = spec
+        if edge in ("bottom", "top"):
+            jp = 0 if edge == "bottom" else ny - 1
+            return {(PORT_LAYER, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[PORT_LAYER, i, jp] in (0, k)}
+        ip = 0 if edge == "left" else nx - 1
+        return {(PORT_LAYER, ip, j) for j in range(ny) if xa <= g.y(j) <= xb and g.node[PORT_LAYER, ip, j] in (0, k)}
+
+    def port_stub(k, edge, node):
+        x, y = g.x(node[1]), g.y(node[2])
+        if edge == "bottom":
+            stub = db.Region(db.Box(um(x - hp), 0, um(x + hp), um(g.y(0) + hp)))
+        elif edge == "top":
+            stub = db.Region(db.Box(um(x - hp), um(g.y(ny - 1) - hp), um(x + hp), um(BOX_H)))
+        elif edge == "left":
+            stub = db.Region(db.Box(0, um(y - hp), um(g.x(0) + hp), um(y + hp)))
+        else:
+            stub = db.Region(db.Box(um(g.x(nx - 1) - hp), um(y - hp), um(BOX_W), um(y + hp)))
+        g.commit(PORT_LAYER, k, stub)
+        metal[PORT_LAYER] += stub
+        return round(x, 3) if edge in ("bottom", "top") else (edge, round(y, 3))
+
+    def route_to(k, src, tgt):
+        """g.route, None when either side is empty (a port window with no free node)"""
+        if not src or not tgt:
+            return None
+        return g.route(k, src, tgt, cost=GLUE_COST if GLUE else None)
+
+    def commit_path(k, p):
+        nonlocal vias
+        regs, pv = g.path_geometry(p)
+        for Lr in regs:
+            if not regs[Lr].is_empty():
+                g.commit(Lr, k, regs[Lr])
+                metal[Lr] += regs[Lr]
+        vias += pv
+
+    multi = {}                # net -> list of port positions (nets with several port windows)
     for net in order:
         k = nid[net]
         tl = list(terms[net])
+        if not tl and net in PORTS and len(port_specs(net)) >= 2:
+            # a feed-through without device terminals: from the first window to the second, then the others
+            sp = port_specs(net)
+            p = route_to(k, window_nodes(k, sp[0]), window_nodes(k, sp[1]))
+            if p is None:
+                rep["failed"].append(f"{net}: no path between its port windows {sp[0]} {sp[1]}")
+                rep["nets"][net] = dict(terminals=0, ok=False)
+                continue
+            commit_path(k, p)
+            multi[net] = [port_stub(k, sp[0][0], p[0]), port_stub(k, sp[1][0], p[-1])]
+            tree = set(p)
+            okn = True
+            for spx in sp[2:]:
+                q = route_to(k, tree, window_nodes(k, spx))
+                if q is None:
+                    rep["failed"].append(f"{net}: no path to its port window {spx}")
+                    okn = False
+                    continue
+                commit_path(k, q)
+                tree |= set(q)
+                multi[net].append(port_stub(k, spx[0], q[-1]))
+            rep["nets"][net] = dict(terminals=0, ok=okn)
+            continue
         if not tl:
             continue
         tree = {tl[0]}
@@ -645,7 +717,18 @@ def build(out_gds, report, first=()):
             vias += pv
             tree |= set(p)
             path_all.append(p)
-        if net in PORTS:
+        if net in PORTS and len(port_specs(net)) >= 2:
+            multi[net] = []
+            for spx in port_specs(net):
+                q = route_to(k, tree, window_nodes(k, spx))
+                if q is None:
+                    rep["failed"].append(f"{net}: no path to its port window {spx}")
+                    okn = False
+                    continue
+                commit_path(k, q)
+                tree |= set(q)
+                multi[net].append(port_stub(k, spx[0], q[-1]))
+        elif net in PORTS:
             edge, xa, xb = port_spec(net)
             if edge in ("bottom", "top"):
                 jp = 0 if edge == "bottom" else ny - 1
@@ -653,7 +736,7 @@ def build(out_gds, report, first=()):
             else:
                 ip = 0 if edge == "left" else nx - 1
                 tgt = {(PORT_LAYER, ip, j) for j in range(ny) if xa <= g.y(j) <= xb and g.node[PORT_LAYER, ip, j] in (0, k)}
-            p = g.route(k, tree, tgt, cost=GLUE_COST if GLUE else None)
+            p = route_to(k, tree, tgt)
             if p is None:
                 rep["failed"].append(f"{net}: no path to its port window {PORTS[net]}")
                 okn = False
@@ -730,7 +813,20 @@ def build(out_gds, report, first=()):
         top.shapes(lab["M4"]).insert(db.Text("vss", db.Trans(um(BOX_W - 2.0), um((a + b) / 2))))
     rep["vss_per_strip"] = [sum(1 for k, x, y in set(vias) if k == "V3" and a + 0.19 <= y <= b - 0.19)
                             for a, b in (SHIELD or ())]
+    for net, lst in multi.items():
+        for x in lst:
+            if isinstance(x, tuple):
+                e, y = x
+                top.shapes(lab["M%d" % (PORT_LAYER + 1)]).insert(
+                    db.Text(net, db.Trans(um(0.2 if e == "left" else BOX_W - 0.2), um(y))))
+            else:
+                e = [w for w in port_specs(net) if w[0] in ("bottom", "top")][0][0]
+                top.shapes(lab["M%d" % (PORT_LAYER + 1)]).insert(
+                    db.Text(net, db.Trans(um(x), um(0.2 if e == "bottom" else BOX_H - 0.2))))
+        port_at[net] = lst
     for net, x in port_at.items():
+        if net in multi:
+            continue
         if isinstance(x, tuple):
             e, y = x
             top.shapes(lab["M%d" % (PORT_LAYER + 1)]).insert(db.Text(net, db.Trans(um(0.2 if e == "left" else BOX_W - 0.2), um(y))))
