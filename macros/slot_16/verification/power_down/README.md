@@ -150,6 +150,14 @@ python3 scripts/g2slot/pd_cases.py --jobs 4
 git diff --stat macros/slot_16/verification/power_down/cases.csv
 ```
 
+Step 1: xschem 3.4.8 ends with a non-zero exit code here (10) although the netlist is complete, so do not chain the
+steps with `&&` or `set -e`. Check the netlist instead; its lines without the `**` path comments must give
+`d985e1104786e47d62273a6dcf17bbfc`:
+
+```bash
+grep -v '^\*\*' macros/slot_16/verification/cace/netlist/schematic/slot_16.spice | md5sum
+```
+
 One case only: `python3 scripts/g2slot/pd_cases.py --only case1` (or `case2`, `case3`). Each point's ngspice deck is
 `macros/slot_16/verification/power_down/runs/<point>.spice`, so a single point can be rerun with `ngspice -b` on it.
 
@@ -157,3 +165,5 @@ One case only: `python3 scripts/g2slot/pd_cases.py --only case1` (or `case2`, `c
 differences against the committed `cases.csv`: I(`vdd_5v0`) 0.3 nA, I(`vbias`) 31 nA of 48.6 mA, floating `vdd_5v0`
 10 mV, peak I(`vdd_5v0`) 1.6 uA of 110 uA, peak `en_hvd` 1.6 mV of 44 mV (transient time steps). The floating `analog_bus3`
 in one case-1 point differs by 0.24 V; that node sits on 100 MOhm only and is not a result.
+A second rerun from a fresh GitHub clone, with a clean environment (`env -i`, empty `HOME`, `PDK_ROOT` on another path),
+reproduced case 2 (20 points): I(`vdd_5v0`) within 0.3 nA of 559 nA.
