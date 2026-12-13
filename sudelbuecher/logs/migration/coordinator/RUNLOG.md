@@ -899,3 +899,8 @@ docs/OPERATING_LIMITS.md; no run on the switch-matrix slot yet).
   all checks and package pass. Merged l2-slot, coordinator-powerdown (g2-slot e52bb2ad), l1-logic-macros 3c636399,
   l1-pmos-arrays 537fa1d4, l1-nmos-arrays d7110607. Rerun 2 (check on the merged tree 93a5ae09): all pass.
 - migration pushed at 60a0245f (ACCEPTANCE entry). gf180_cm_slot16 main unchanged at a3e981e: waiting for the owner's go.
+
+## 2026-12-13 11:15 UTC: handover
+
+Owner go: gf180_cm_slot16 main d5da800 (was a3e981e), slot_16.gds md5 7ca0de4a, from migration 60a0245f. Freeze branch
+handoff/slot16-2026-12-13-final = 60a0245f. ACCEPTANCE note on migration.
