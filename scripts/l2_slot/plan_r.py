@@ -79,7 +79,13 @@ def supplies(L):
         # wider than 30 um needs slots, MSLOT5.1: the riser + pin pad is 28.25 um, the feed plate 28 um),
         # spine 15 um down to R1, output feed on Metal4 (it crosses the vss spine)
         ("vdd_5v0", "M5", "pin pad", (1266.0, 251.145, 1274.25, 352.985)),
-        ("vdd_5v0", "M5", "riser", (1246.0, 251.145, 1266.0, 398.0)),
+        # MSLOT5.1 in the chip (harness run 14): the frame's solid Metal5 continues the pin pad east to slot x 1290.86,
+        # so riser + pad + frame made one 44.86 um plate. A 3 um gap (x 1263 .. 1266, y 262 .. 342) splits it: east of
+        # the gap pad + frame 24.86 um, west of it the riser 17 um; the bridges below / above the gap (10.9 / 11 um
+        # high, full width above the pad) carry the current, no 30 um square fits anywhere (mslot_context.py)
+        ("vdd_5v0", "M5", "riser", (1246.0, 251.145, 1263.0, 398.0)),
+        ("vdd_5v0", "M5", "riser bridge low", (1263.0, 251.145, 1266.0, 262.0)),
+        ("vdd_5v0", "M5", "riser bridge high", (1263.0, 342.0, 1266.0, 398.0)),
         ("vdd_5v0", "M5", "trunk", (0.5, 378.5, 1266.0, 398.0)),
         ("vdd_5v0", "M5", "input feed", (li + KEEP, yi1 - 8.0, li + KEEP + 28.0, 398.0)),
         ("vdd_5v0", "M5", "spine", (310.0, 20.0, 325.0, 378.5)),
