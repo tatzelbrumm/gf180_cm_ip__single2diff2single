@@ -453,8 +453,15 @@ def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, group
 
     def ggds(c):
         import klayout.db as kdb
+        lk = P.LOCK.get(c)
+        if lk is not None and lk[0] is not None:      # a cell pinned to another session's commit: the fetched copy
+            if not os.path.exists(P.path(c)):
+                P.fetch([c])
+            f = P.path(c)
+        else:
+            f = os.path.join(ROOT, glock(c)[1].format(c=c))
         ly = kdb.Layout()
-        ly.read(os.path.join(ROOT, glock(c)[1].format(c=c)))
+        ly.read(f)
         return ly, ly.top_cell()
 
     def gpins(c):
@@ -584,28 +591,36 @@ _BD3_SRC = os.environ.get("BD_SHEET", "1c3f2489:macros/bias_dist_pd/netlist/sour
 _BD3_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref")), {}),
                ("COA", "bd_oa_casc", ("XPC_irb_oa", "XPC_ivcm_oa"), {}),
                ("CBG", "bd_bg_casc", ("XPC_irb_bg", "XPC_ivcm_bg"), {}),
-               ("CHB", "bd_hb_casc", ("XPC_irb_hb", "XPC_ivcm_hb"), {}),
-               ("CEX", "bd_ext_casc", ("XPC_irb_ext", "XPC_ivcm_ext"), {}),
                ("ABG", "bd_bg_mirror", tuple(f"XPM_{c}_bg" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref")), {}),
-               ("AEX", "bd_extrx_mirror", tuple(f"XPM_{c}_ext" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref"))
-                + ("XMPR_e",), {"vpg_e_d": "vpg_e"}),
-               ("RCE", "rx_mprc_e", ("XMPRC_e",), {"vpc_e_d": "vpc_e"}),
-               ("AH1", "bd_h1rx_mirror", ("XPM_irb_hb", "XPM_ivcm_hb", "XMPR_h1"), {"vpg_h1_d": "vpg_h1"}),
-               ("RC1", "rx_mprc_h1", ("XMPRC_h1",), {"vpc_h1_d": "vpc_h1"}),
-               ("AH0", "bd_h0rx_mirror", ("XPM_s2d_iref_hb", "XPM_d2s_iref_hb", "XMPR_h0"), {"vpg_h0_d": "vpg_h0"}),
-               ("RC0", "rx_mprc_h0", ("XMPRC_h0",), {"vpc_h0_d": "vpc_h0"}),
-               # each receiver's NMOS line and switches directly above its own array
-               ("NE", "rx_mn", ("XMN1_e", "XMN2_e"), {"iin": "iin_e", "n2": "n2_e"}, {"row": True, "at": "AEX"}),
+               # owner 13 Dec 07:00: the receivers' PMOS in l1 matched arrays (l1-pmos-arrays 3fec6251): each holds its
+               # MPR + legs (2-D common centroid) and MPRC + the legs' cascodes; pins carry the sheet's net names
+               ("RXE", "bd_rxe_pmos", tuple(f"XPM_{c}_ext" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref")) + ("XMPR_e",)
+                + tuple(f"XPC_{c}_ext" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref")) + ("XMPRC_e",), {}),
+               ("RH1", "bd_rxh1_pmos", ("XPM_irb_hb", "XPM_ivcm_hb", "XMPR_h1", "XPC_irb_hb", "XPC_ivcm_hb", "XMPRC_h1"), {}),
+               ("RH0", "bd_rxh0_pmos", ("XPM_s2d_iref_hb", "XPM_d2s_iref_hb", "XMPR_h0", "XPC_s2d_iref_hb",
+                                        "XPC_d2s_iref_hb", "XMPRC_h0"), {}),
+               # each receiver's NMOS line (interim rx_mn until l1-nmos-arrays' combined array is settled) and its
+               # switches (simple transistors with a tap strip, no ring; owner: MSN has "ABSOLUTELY NO BUSINESS TO BE
+               # IN THE GUARD RING") directly above its own array
+               ("NE", "rx_mn", ("XMN1_e", "XMN2_e"), {"iin": "iin_e", "n2": "n2_e"}, {"row": True, "at": "RXE"}),
                ("SNE", "l2s_n_w1l1", ("XMSN_e",), {"d": "vpc_e", "g": "en_e", "s": "n2_e"}),
                ("SPE", "l2s_p_w1l1", ("XMSP_e",), {"d": "vpg_e", "g": "en_e", "s": "vdd"}),
-               ("N1", "rx_mn", ("XMN1_h1", "XMN2_h1"), {"iin": "iin_h1", "n2": "n2_h1"}, {"at": "AH1"}),
+               ("N1", "rx_mn", ("XMN1_h1", "XMN2_h1"), {"iin": "iin_h1", "n2": "n2_h1"}, {"at": "RH1"}),
                ("SN1", "l2s_n_w1l1", ("XMSN_h1",), {"d": "vpc_h1", "g": "en_h1", "s": "n2_h1"}),
                ("SP1", "l2s_p_w1l1", ("XMSP_h1",), {"d": "vpg_h1", "g": "en_h1", "s": "vdd"}),
-               ("N0", "rx_mn", ("XMN1_h0", "XMN2_h0"), {"iin": "iin_h0", "n2": "n2_h0"}, {"at": "AH0"}),
+               ("N0", "rx_mn", ("XMN1_h0", "XMN2_h0"), {"iin": "iin_h0", "n2": "n2_h0"}, {"at": "RH0"}),
                ("SN0", "l2s_n_w1l1", ("XMSN_h0",), {"d": "vpc_h0", "g": "en_h0", "s": "n2_h0"}),
                ("SP0", "l2s_p_w1l1", ("XMSP_h0",), {"d": "vpg_h0", "g": "en_h0", "s": "vdd"})]
-_BD3_DUM = _BD_DUM + [f"XDUM_MN_{x}_{e} vss iin_{x} vss vss nfet_06v0 W=1u L=6u nf=1" for x in ("h0", "h1", "e")
-                      for e in ("l", "r")]
+# dummies on no sheet yet (BACKANNOTATION 11.2): the OA / BG mirrors' end dummies; per receiver PMOS array its DM
+# (four 1 um islands, G vpg_x, W 4 nf 4), DCW (G the first cascode gate) and DCE (G vpc_x), 1/1 (l1-pmos-arrays
+# 3fec6251); the interim NMOS lines' end dummies 1/6
+_RX_CW = {"h0": "vpcl_s2d_hb", "h1": "vpcl_irb_hb", "e": "vpcl_irb_ext"}
+_BD3_DUM = ([f"XDUM_{g}_{e} vdd {g} vdd vdd pfet_06v0 W=4u L=4u nf=4" for g in ("vpg_oa", "vpg_bg") for e in ("l", "r")]
+            + [d for x in ("h0", "h1", "e") for d in (
+                f"XDUM_RX_{x}_M vdd vpg_{x} vdd vdd pfet_06v0 W=4u L=4u nf=4",
+                f"XDUM_RX_{x}_CW vdd {_RX_CW[x]} vdd vdd pfet_06v0 W=1u L=1u nf=1",
+                f"XDUM_RX_{x}_CE vdd vpc_{x} vdd vdd pfet_06v0 W=1u L=1u nf=1")]
+            + [f"XDUM_MN_{x}_{e} vss iin_{x} vss vss nfet_06v0 W=1u L=6u nf=1" for x in ("h0", "h1", "e") for e in ("l", "r")])
 auto_block("bias_dist_pd", _BD3_SRC, "bias_dist_pd", "bias_dist_pd", max_w=float(os.environ.get("BD_MAX_W", "205")),
            groups=_BD3_GROUPS, add={"bias_dist_pd": _BD3_DUM})
 

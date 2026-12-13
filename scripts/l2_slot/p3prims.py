@@ -33,6 +33,10 @@ BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primi
 SM = ("dba6c16b", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
 BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
        "macros/l2_slot_primitives/bd_n/netlist/schematic/{c}_klayout.cdl")       # NMOS gate lines (rx_mn)    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+# l1-pmos-arrays' receiver arrays of bias_dist_pd (owner 13 Dec 07:00: "The s16_bias_rx must get absorbed into matched
+# transistor arrays on l1 level"): bd_rxh0_pmos / bd_rxh1_pmos / bd_rxe_pmos, each MPR + its legs (2-D common
+# centroid) and MPRC + the legs' cascodes, checked at claude/l1-pmos-arrays 3fec6251
+PMOS_RX = ("3fec6251", PMOS[1], PMOS[2])
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
@@ -101,6 +105,7 @@ LOCK = {
     "xgate": GLUE,
     "s16_switch_matrix": SM,
 }
+LOCK.update({c: PMOS_RX for c in ("bd_rxh0_pmos", "bd_rxh1_pmos", "bd_rxe_pmos")})
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
 
 
