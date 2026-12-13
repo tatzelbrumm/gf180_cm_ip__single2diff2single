@@ -407,3 +407,5 @@ Times UTC, 2026-12-01.
     They are now not block pins, and the references leave them out.
   - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, latch-up clean, rebuild XOR 0.
   - **Pins and outline:** sent to l2-slot at ~04:30, unchanged in the final block. Coordinator and l2-slot told.
+- **Chat log re-exported** through the record stamped 2026-12-13 05:41 Berlin (59 turns). Header line without a model
+  name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in.
