@@ -35,6 +35,22 @@ POS = {"XC": ("oa_core_pd", 600, -700), "XB": ("bg_core_pd", 640, -420), "XD": (
        "XCBM": ("bypass_cap", 1800, -400), "XCBR": ("bypass_cap", 1980, -400)}
 
 
+def dctrl(pin):
+    """bias_dist_pd control pins in this bench: output switches on, receivers off and unfed, every channel on the
+    reference set by ref (OA: sel_b = vdd * (1 - ref) high; bandgap: sel = vdd * ref high), IREF off"""
+    if pin in ("en_rb_b", "bch_s2d_b", "bch_d2s_b") or pin.startswith("en_"):
+        return "z"
+    if pin.startswith("iin_"):
+        return "0"
+    g, src = pin.split("_")[0], pin.split("_")[1]; b = pin.endswith("_b")
+    if g == "iref" or src in ("hb", "ext"):
+        return "vdd" if b else "z"
+    on = "selb" if src == "oa" else "sel"; off = "sel" if src == "oa" else "selb"
+    return off if b else on
+DCTRL = {k: dctrl(k) for k in PIN["bias_dist_pd"] if k not in ("vdd", "vss", "vpg_oa", "vpc_oa", "vpg_bg", "vpc_bg",
+                                                              "irb", "ivcm", "s2d_iref", "d2s_iref", "iref")}
+
+
 def p(inst, pin):
     sym, x, y = POS[inst]
     dx, dy = PIN[sym][pin]
@@ -59,12 +75,12 @@ def sheet(cace, analysis="tran"):
     for (src, sp, dp, cx) in (("XC", "vpg", "vpg_oa", 820), ("XC", "vpc", "vpc_oa", 800), ("XB", "vpg", "vpg_bg", 760), ("XB", "vpc", "vpc_bg", 780)):
         a, b = p(src, sp), p("XD", dp)
         s.path([a, (cx, a[1]), (cx, b[1]), b], dp)
-    # dist outputs: iout0 -> ammeter Vam -> iref; iout1 / iout2 -> NMOS diodes; ivcm -> pad_ref_rb
-    a = p("XD", "iout0"); vam = (a[0] + 130, a[1])
+    # dist outputs: irb -> ammeter Vam -> iref; s2d_iref / d2s_iref -> NMOS diodes; ivcm -> pad_ref_rb; iref (bus 3) -> 0
+    a = p("XD", "irb"); vam = (a[0] + 130, a[1])
     s.wire(a, (vam[0] - 30, a[1]), "ir")
     s.inst("devices/vsource.sym", vam[0], vam[1], 3, 0, "name=Vam value=0 savecurrent=false")
     s.path([(vam[0] + 30, a[1]), (1400, a[1]), (1400, p("XR", "iref")[1]), p("XR", "iref")], "irr")
-    for o, l in (("iout1", "XL1"), ("iout2", "XL2")):
+    for o, l in (("s2d_iref", "XL1"), ("d2s_iref", "XL2")):
         a, d = p("XD", o), p(l, "D")
         s.path([a, (d[0], a[1]), d], o)
         g = p(l, "G"); s.path([g, (g[0], d[1]), d], o)
@@ -82,13 +98,14 @@ def sheet(cace, analysis="tran"):
         stub(p("XC", pin), -20, 0, net)
     for pin, net in (("en", "en"), ("en_b", "en_b")):
         stub(p("XB", pin), -20, 0, net); stub(p("XR", pin), -20, 0, net)
-    for pin, net in (("en0_b", "z"), ("en1_b", "z"), ("en2_b", "z"), ("selbg", "sel"), ("selbg_b", "selb")):
+    for pin, net in DCTRL.items():
         stub(p("XD", pin), -20, 0, net)
+    stub(p("XD", "iref"), 20, 0, "0", 1)
     stub(p("XR", "vcm"), 40, 0, "vcm", 1); stub(p("XR", "vref"), 40, 0, "vref", 1)
     for c, net in (("XCBM", "vcm"), ("XCBR", "vref")):
         stub(p(c, "c"), 0, -20, net, 1); gnd(p(c, "vss"))
     # source row
-    Y, x0 = 0, 300
+    Y, x0 = 600, 300   # below the bias_dist_pd symbol (it reaches y = 330)
     srcs = [("Vdd", "vdd", "dc \\{vdd\\} PWL(0 0 \\{tr\\} \\{vdd\\})"), ("Vb", "vb", "dc \\{vdd\\} PWL(0 0 \\{tr\\} \\{vdd\\})"),
             ("Ven", "en", "dc \\{vdd\\} PWL(0 0 \\{tr\\} \\{vdd\\})"), ("Venb", "en_b", "0"),
             ("Voaen", "oaen", "dc \\{vdd*(1-ref)\\} PWL(0 0 \\{tr\\} \\{vdd*(1-ref)\\})"), ("Voaenb", "oaenb", "dc \\{vdd*ref\\} PWL(0 0 \\{tr\\} \\{vdd*ref\\})"),
@@ -103,7 +120,7 @@ def sheet(cace, analysis="tran"):
     s.text("pad_ref_rb: replica bias with the slot's reference chain (the rb_v6 bench drawn)", 300, -1120, 0.7)
     s.text("Written by scripts/g2slot/cace_rb.py: edit the generator, not this sheet. DUT XR = pad_ref_rb on its own supply vb\n"
            "(Ib = its current without the reference). XC / XB / XD: oa_core_pd, bg_core_pd, bias_dist_pd as in slot_16; iref = dist\n"
-           "output 0 through the ammeter Vam; ivcm = the bandgap leg; outputs 1 / 2 into NMOS diodes (10 / 4 um). XCBM / XCBR: the slot's\n"
+           "output irb through the ammeter Vam; ivcm follows it (BRB); s2d_iref / d2s_iref into NMOS diodes; receivers and IREF off. XCBM / XCBR: the slot's\n"
            "bypass_cap macros on vcm (576 um2) / vref (1296 um2). ref = 0: OA reference; ref = 1: bandgap (OA core powered down).\n"
            "CACE: vcm / vref / currents at the DC operating point; start-up from the transient (ramp tr = 1 us, 99 % of the 80 .. 100 us value).",
            300, -1050, 0.35)
@@ -303,12 +320,15 @@ def files():
 def netcheck():
     """netlist the testbench (real hierarchy, the testbench rc) and check every connection of the drawn instances by pin"""
     d = tempfile.mkdtemp()
-    subprocess.run(["xschem", "--rcfile", f"{TB}/xschemrc", "-n", "-s", "-q", "-x", "--no_x", "-o", d, f"{TB}/pad_ref_rb_tb.sch"],
-                   cwd=TB, capture_output=True, text=True, env=dict(os.environ, PWD=TB, PDK="gf180mcuD"), timeout=300)
+    r = subprocess.run(["xschem", "--rcfile", f"{TB}/xschemrc", "-n", "-s", "-q", "-x", "--no_x", "-o", d, f"{TB}/pad_ref_rb_tb.sch"],
+                       cwd=TB, capture_output=True, text=True, env=dict(os.environ, PWD=TB, PDK="gf180mcuD"), timeout=300)
+    shorts = [l for l in (r.stdout + r.stderr).split("\n") if "shorted" in l.lower()]
     t = open(f"{d}/pad_ref_rb_tb.spice").read().replace("\n+", " ")
     shutil.rmtree(d)
     if "IS MISSING" in t:
         return ["missing symbol"]
+    if shorts:
+        return shorts
     order = {"XC": ["vdd", "vss", "vpg", "vpc", "en", "en_b"], "XB": ["vdd", "vss", "vpg", "vpc", "en", "en_b"],
              "XD": list(PIN["bias_dist_pd"]), "XR": ["vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b"],
              "XL1": ["D", "G", "S", "B"], "XL2": ["D", "G", "S", "B"], "XCBM": ["c", "vss"], "XCBR": ["c", "vss"], "Vam": ["p", "m"]}
@@ -323,14 +343,13 @@ def netcheck():
             con[k[0]] = dict(zip(order[k[0]], k[1:]))
     exp = {("XC", "vdd"): "vdd", ("XC", "vss"): "0", ("XC", "en"): "oaen", ("XC", "en_b"): "oaenb",
            ("XB", "vdd"): "vdd", ("XB", "vss"): "0", ("XB", "en"): "en", ("XB", "en_b"): "en_b",
-           ("XD", "vdd"): "vdd", ("XD", "vss"): "0", ("XD", "en0_b"): "z", ("XD", "en1_b"): "z", ("XD", "en2_b"): "z",
-           ("XD", "selbg"): "sel", ("XD", "selbg_b"): "selb",
+           ("XD", "vdd"): "vdd", ("XD", "vss"): "0", ("XD", "iref"): "0", **{("XD", k): v for k, v in DCTRL.items()},
            ("XR", "vdd"): "vb", ("XR", "vss"): "0", ("XR", "en"): "en", ("XR", "en_b"): "en_b", ("XR", "vcm"): "vcm", ("XR", "vref"): "vref",
            ("XCBM", "c"): "vcm", ("XCBM", "vss"): "0", ("XCBR", "c"): "vref", ("XCBR", "vss"): "0",
            ("XL1", "S"): "0", ("XL1", "B"): "0", ("XL2", "S"): "0", ("XL2", "B"): "0"}
     same = [(("XC", "vpg"), ("XD", "vpg_oa")), (("XC", "vpc"), ("XD", "vpc_oa")), (("XB", "vpg"), ("XD", "vpg_bg")),
-            (("XB", "vpc"), ("XD", "vpc_bg")), (("XD", "iout0"), ("Vam", "p")), (("Vam", "m"), ("XR", "iref")),
-            (("XD", "iout1"), ("XL1", "D")), (("XL1", "D"), ("XL1", "G")), (("XD", "iout2"), ("XL2", "D")),
+            (("XB", "vpc"), ("XD", "vpc_bg")), (("XD", "irb"), ("Vam", "p")), (("Vam", "m"), ("XR", "iref")),
+            (("XD", "s2d_iref"), ("XL1", "D")), (("XL1", "D"), ("XL1", "G")), (("XD", "d2s_iref"), ("XL2", "D")),
             (("XL2", "D"), ("XL2", "G")), (("XD", "ivcm"), ("XR", "ivcm"))]
     g = lambda k: con.get(k[0], {}).get(k[1])
     errs = [f"{a}.{b} = {g((a, b))}, expected {v}" for (a, b), v in exp.items() if g((a, b)) != v]
