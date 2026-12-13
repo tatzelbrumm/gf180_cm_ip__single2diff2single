@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Place tughra_art in a COPY of the slot 16 base GDS -> art/slot16_with_art.gds.  The base files are never edited.
+"""Place tughra_art in a COPY of the slot 16 base GDS -> art/slot_with_sultan.gds.  The base files are never edited.
 
-usage: merge_tughra.py [--base GDS] [--top slot_16] [--out-file art/slot16_with_art.gds]
+usage: merge_tughra.py [--base GDS] [--top slot_16] [--out-file art/slot_with_sultan.gds]
 Origin = centre of the free rectangle in free_space.json minus half the art box (snapped to 5 nm).  Checks before writing anything:
  - art box (PMNDMY marker = bbox of the art) uses <= 80 % of width and height of the free rectangle and is centred in it;
  - art box inside the slot, >= 20 um from the slot edge, outside the circuit reserve;
@@ -18,7 +18,7 @@ CELL = "tughra_art"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=os.path.join(HERE, "source/slot16_base/slot_16_with_aloisius_papst.gds")); ap.add_argument("--top", default="slot_16")
-    ap.add_argument("--art", default=os.path.join(HERE, "tughra_art.gds")); ap.add_argument("--out-file", default=os.path.join(HERE, "slot16_with_art.gds"))
+    ap.add_argument("--art", default=os.path.join(HERE, "tughra_art.gds")); ap.add_argument("--out-file", default=os.path.join(HERE, "slot_with_sultan.gds"))
     ap.add_argument("--placement", default=os.path.join(HERE, "tughra_placement.json"))
     a = ap.parse_args()
     fs = json.load(open(os.path.join(HERE, "free_space.json"))); fr = fs["common_best_rect_um"]

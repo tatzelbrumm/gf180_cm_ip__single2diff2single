@@ -1,6 +1,6 @@
 # Verification report (verify_tughra.py)
 
-## XOR: slot16_with_art.gds with the art cells deleted vs slot_16_with_aloisius_papst.gds (top cell slot_16)
+## XOR: slot_with_sultan.gds with the art cells deleted vs slot_16_with_aloisius_papst.gds (top cell slot_16)
 
 XOR polygons over 12 layer/datatypes: **0**
 
