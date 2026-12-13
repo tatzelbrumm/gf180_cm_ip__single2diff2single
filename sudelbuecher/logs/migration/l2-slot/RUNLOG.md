@@ -542,3 +542,23 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
 - s2d_slot: resized NMOS cells tried (sink 4 x 9 with BN 2 x 6.075 um in one column whose dummies are 6.075 too, so
   the shared buses stay aligned: 68.34 x 40.31; five 30 / 3 cascodes 68.56 x 22.4 or 41.68 x 34.32). Four questions
   to the coordinator (strip form, 4 + 2 split, s16_core_ref.py copies, pad75 netlist) still open.
+
+## 2026-12-13 (Europe/Berlin) s2d_slot stretto
+
+- Built on the defaults announced to the coordinator (its answers to the four questions still open): the task-R strip
+  (75 um, pad cell's west pins fixed), the sheets' 4 + 2 split, s16_core_ref.py only marked retired, pad75 not mine.
+- 59ec78bc: scripts/l2_slot/stretto_s2d.py; 135.925 x 75 um = 10194.4 um2 (previous strip 195 x 75 = 14625, -30.3 %),
+  cells 87.1 %, sizes v8. NMOS column (4 x 9 cc_grid sink, BN's two 6.075 um fingers in one column whose dummies are
+  6.075 too so the shared buses stay aligned; sink end dummies 1.115 um so it is as wide as the cascodes; five 30 / 3
+  cascodes as 15 um islands with their own south bar (substrate LU.7 2.93 -> 3.2 %); tree, switches, keeper, BNC on
+  top), 2-unit DDA tails / pairs from l1-pmos-arrays' generator, IP upright (lifted 0.1 um: its n-well poked out of
+  the strip), loads, load cascodes, deg_r2, bias tails, capl_pair, PMOS singles.
+- Pad pins: first as port windows plus post-step jogs -> shorts (the jogs crossed other nets in the west margin) and
+  M2.2a notches; then pin cells at the exact heights, which the router routes to and keeps clear. 1.4 um west margin
+  (the cascodes' vss bus end at y 55.3 blocked outn).
+- Router: ports with several windows, feed-throughs without terminals (vref), empty windows reported. p3block: sheets
+  in several files, `add` (drawn dummies: sink W 21.07 replacing MDS1 / MDS2, cascodes 6 um, tree 2.4 um, PMOS
+  vbpc / vcmfb / vbp dummies, deg_r2 dummy stripes; all right on the first LVS), `extra_ports` (vref).
+- KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, XOR 0, also from a clean worktree;
+  oa_core_pd / bg_core_pd / pad_ref_rb rebuilt with XOR 0. Metal3 85.6 um2 in 87 pieces (28 forced pin accesses).
+  Open: no supply rails (the previous strip had M1 + M2 + M3 rails for a 0.05 .. 0.45 Ohm vdd path).

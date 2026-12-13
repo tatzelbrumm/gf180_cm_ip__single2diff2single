@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 01:37; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 02:07; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -43498,7 +43498,7 @@ Everything reproduces from a clean worktree of 22040cb9: same check lines and XO
 
 *[Set task 35 to completed.]*
 
-*[Append the run log, re-export the chat log and push the notes branch (in the cloud container).]*
+*[Append the run log, re-export the chat log and push the notes branch (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -43528,6 +43528,1324 @@ cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2s
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -1; python3 $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -F - <<'EOF'
 l2-slot: RUNLOG bypass caps, pad_ref_rb second form, s2d_slot start; chat log re-exported
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+for i in 1 2 3; do git push origin sudel_buecher 2>&1 | tail -1 && break; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Starting s2d_slot on those defaults. First, the exact interface the current strip offers at its west edge (where it abuts the pad cell) and at its east edge.
+
+*[List the current strip's pin labels and the documented edge crossings (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, klayout.db as db
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+ly = db.Layout(); ly.read(P.path("s2d_slot")); t = ly.top_cell()
+pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu); print("outline", pr)
+labs = []
+for li in ly.layer_indexes():
+    inf = ly.get_info(li)
+    for sh in t.shapes(li).each():
+        if sh.is_text():
+            p = sh.text.trans.disp
+            labs.append((round(p.x*ly.dbu,2), round(p.y*ly.dbu,2), inf.layer, inf.datatype, sh.text.string))
+for l in sorted(labs, key=lambda a: (a[0] > 100, a[1])): print(l)
+EOF
+git show origin/claude/l2-input-pad:docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md | sed -n '/^## 4/,/^## 5/p'
+```
+
+</details>
+
+*[Read the s2d_slot sheet header and the old LVS reference (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice; grep -n "^\*\|include\|lib" $f | head -30; grep -n "vref\|lvs_equiv\|dummies\|^\.subckt" macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice | head -20
+```
+
+</details>
+
+*[Read the DDA generator's interface (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=scripts/l2_slot/.cache/stretto/p/scripts/primitives; sed -n 1,50p $P/pmos_dda.py | sed -n 1,48p; grep -n "^def \|^    return" $P/pmos_dda.py | head -20; grep -n "dda" $P/pmos_build.py | head -10
+```
+
+</details>
+
+*[Generate the 2-unit DDA pair and tail cells (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; timeout 600 python3 - $S <<'EOF'
+import sys, os
+S = sys.argv[1]
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO, klayout.db as db
+p = SO.gen_src("p")
+sys.path.insert(0, p)
+import pmos_dda
+for fn, kw, name in ((pmos_dda.dda_pairs, dict(n_units=2, cell_name="pmos_dda_pairs2"), "pmos_dda_pairs2"),
+                     (pmos_dda.dda_tails, dict(n_units=2, cell_name="pmos_dda_tails2"), "pmos_dda_tails2")):
+    ly, top, info, ports = fn(**kw)
+    pr = db.Region(top.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    ly.write(f"{S}/{name}.gds")
+    print(name, round(pr.width(),2), round(pr.height(),2), ports)
+EOF
+```
+
+</details>
+
+*[See how the PMOS builder finalizes the DDA cells (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=scripts/l2_slot/.cache/stretto/p/scripts/primitives; sed -n 60,80p $P/pmos_build.py; grep -n "^def finalize\|^def build\|^def main\|def _build_one\|PR_BND\|outline" $P/pmos_build.py | head -20
+```
+
+</details>
+
+*[Finalize and measure the 2-unit DDA cells (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; timeout 600 python3 - $S <<'EOF'
+import sys, os
+S = sys.argv[1]
+sys.path.insert(0, "scripts/l2_slot")
+import stretto_oa as SO, klayout.db as db
+p = SO.gen_src("p"); sys.path.insert(0, p)
+import pmos_dda, pmos_build
+for fn, kw, name in ((pmos_dda.dda_pairs, dict(n_units=2, cell_name="pmos_dda_pairs2"), "pmos_dda_pairs2"),
+                     (pmos_dda.dda_tails, dict(n_units=2, cell_name="pmos_dda_tails2"), "pmos_dda_tails2")):
+    ly, top, info, ports = fn(**kw)
+    pmos_build.finalize(ly, top, info)
+    pr = db.Region(top.shapes(ly.layer(0,0))).bbox().to_dtype(ly.dbu)
+    ly.write(f"{S}/{name}.gds")
+    labs = {}
+    for li in ly.layer_indexes():
+        for sh in top.shapes(li).each():
+            if sh.is_text():
+                q = sh.text.trans.disp; labs.setdefault(sh.text.string, (round(q.x*ly.dbu-pr.left,2), round(q.y*ly.dbu-pr.bottom,2)))
+    print(name, round(pr.width(),2), round(pr.height(),2), labs)
+EOF
+```
+
+</details>
+
+*[Read the router's port-stub code (in the cloud container; 106 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 640,745p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Find the router's port handling and terminal loop (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def port_spec\|PORTS\b\|PORTS\[" scripts/l2_slot/s16_core.py | head -20; sed -n '/^def port_spec/,/^def /p' scripts/l2_slot/s16_core.py | head -20; grep -n "tl = \|if not tl\|terminals=len" scripts/l2_slot/s16_core.py | head; sed -n '/^def build/,/^    for net in order/p' scripts/l2_slot/s16_core.py | grep -n "PORTS\|order\|tl\b" | head -20
+```
+
+</details>
+
+*[Read port_spec, the port keep-outs and the routing loop head (in the cloud container; 75 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 300,345p scripts/l2_slot/s16_core.py; sed -n 612,640p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read the port setup code and the router's route() signature (in the cloud container; 69 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 205,235p scripts/l2_slot/s16_core.py; sed -n 320,330p scripts/l2_slot/s16_core.py; grep -n "def route\b\|def route(" scripts/l2_slot/router.py | head -3; sed -n "$(grep -n 'def route(' scripts/l2_slot/router.py | head -1 | cut -d: -f1),+25p" scripts/l2_slot/router.py
+```
+
+</details>
+
+*[Add multi-window ports and feed-throughs to the router (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/s16_core.py"
+s = open(p).read()
+old = '''    def port_spec(net):
+        v = PORTS[net]
+        return (PORT_EDGE, v[0], v[1]) if len(v) == 2 else v
+'''
+new = '''    def port_specs(net):
+        """a net's port windows: PORTS[net] is one window, (lo, hi) or (edge, lo, hi), or a list of windows (a net
+        with ports on several edges, e.g. a feed-through)"""
+        v = PORTS[net]
+        if isinstance(v, list):
+            return [(PORT_EDGE, w[0], w[1]) if len(w) == 2 else tuple(w) for w in v]
+        return [(PORT_EDGE, v[0], v[1]) if len(v) == 2 else v]
+
+    def port_spec(net):
+        return port_specs(net)[0]
+'''
+assert old in s; s = s.replace(old, new)
+
+old = '''    for net in order:
+        k = nid[net]
+        tl = list(terms[net])
+        if not tl:
+            continue
+        tree = {tl[0]}
+        rest = tl[1:]
+        okn = True
+        path_all = []'''
+new = '''    def window_nodes(k, spec):
+        edge, xa, xb = spec
+        if edge in ("bottom", "top"):
+            jp = 0 if edge == "bottom" else ny - 1
+            return {(PORT_LAYER, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[PORT_LAYER, i, jp] in (0, k)}
+        ip = 0 if edge == "left" else nx - 1
+        return {(PORT_LAYER, ip, j) for j in range(ny) if xa <= g.y(j) <= xb and g.node[PORT_LAYER, ip, j] in (0, k)}
+
+    def port_stub(k, edge, node):
+        x, y = g.x(node[1]), g.y(node[2])
+        if edge == "bottom":
+            stub = db.Region(db.Box(um(x - hp), 0, um(x + hp), um(g.y(0) + hp)))
+        elif edge == "top":
+            stub = db.Region(db.Box(um(x - hp), um(g.y(ny - 1) - hp), um(x + hp), um(BOX_H)))
+        elif edge == "left":
+            stub = db.Region(db.Box(0, um(y - hp), um(g.x(0) + hp), um(y + hp)))
+        else:
+            stub = db.Region(db.Box(um(g.x(nx - 1) - hp), um(y - hp), um(BOX_W), um(y + hp)))
+        g.commit(PORT_LAYER, k, stub)
+        metal[PORT_LAYER] += stub
+        return round(x, 3) if edge in ("bottom", "top") else (edge, round(y, 3))
+
+    def commit_path(k, p):
+        nonlocal vias
+        regs, pv = g.path_geometry(p)
+        for Lr in regs:
+            if not regs[Lr].is_empty():
+                g.commit(Lr, k, regs[Lr])
+                metal[Lr] += regs[Lr]
+        vias += pv
+
+    multi = {}                # net -> list of port positions (nets with several port windows)
+    for net in order:
+        k = nid[net]
+        tl = list(terms[net])
+        if not tl and net in PORTS and len(port_specs(net)) >= 2:
+            # a feed-through without device terminals: from the first window to the second, then the others
+            sp = port_specs(net)
+            p = g.route(k, window_nodes(k, sp[0]), window_nodes(k, sp[1]), cost=GLUE_COST if GLUE else None)
+            if p is None:
+                rep["failed"].append(f"{net}: no path between its port windows {sp[0]} {sp[1]}")
+                rep["nets"][net] = dict(terminals=0, ok=False)
+                continue
+            commit_path(k, p)
+            multi[net] = [port_stub(k, sp[0][0], p[0]), port_stub(k, sp[1][0], p[-1])]
+            tree = set(p)
+            okn = True
+            for spx in sp[2:]:
+                q = g.route(k, tree, window_nodes(k, spx), cost=GLUE_COST if GLUE else None)
+                if q is None:
+                    rep["failed"].append(f"{net}: no path to its port window {spx}")
+                    okn = False
+                    continue
+                commit_path(k, q)
+                tree |= set(q)
+                multi[net].append(port_stub(k, spx[0], q[-1]))
+            rep["nets"][net] = dict(terminals=0, ok=okn)
+            continue
+        if not tl:
+            continue
+        tree = {tl[0]}
+        rest = tl[1:]
+        okn = True
+        path_all = []'''
+assert old in s; s = s.replace(old, new)
+
+old = '''        if net in PORTS:
+            edge, xa, xb = port_spec(net)
+            if edge in ("bottom", "top"):'''
+new = '''        if net in PORTS and len(port_specs(net)) >= 2:
+            multi[net] = []
+            for spx in port_specs(net):
+                q = g.route(k, tree, window_nodes(k, spx), cost=GLUE_COST if GLUE else None)
+                if q is None:
+                    rep["failed"].append(f"{net}: no path to its port window {spx}")
+                    okn = False
+                    continue
+                commit_path(k, q)
+                tree |= set(q)
+                multi[net].append(port_stub(k, spx[0], q[-1]))
+        elif net in PORTS:
+            edge, xa, xb = port_spec(net)
+            if edge in ("bottom", "top"):'''
+assert old in s; s = s.replace(old, new)
+
+old = '''    for net, x in port_at.items():
+        if isinstance(x, tuple):'''
+new = '''    for net, lst in multi.items():
+        for x in lst:
+            if isinstance(x, tuple):
+                e, y = x
+                top.shapes(lab["M%d" % (PORT_LAYER + 1)]).insert(
+                    db.Text(net, db.Trans(um(0.2 if e == "left" else BOX_W - 0.2), um(y))))
+            else:
+                e = [w for w in port_specs(net) if w[0] in ("bottom", "top")][0][0]
+                top.shapes(lab["M%d" % (PORT_LAYER + 1)]).insert(
+                    db.Text(net, db.Trans(um(x), um(0.2 if e == "bottom" else BOX_H - 0.2))))
+        port_at[net] = lst
+    for net, x in port_at.items():
+        if net in multi:
+            continue
+        if isinstance(x, tuple):'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+python3 -c "import ast,sys; ast.parse(open('scripts/l2_slot/s16_core.py').read()); print('ok')"; grep -n "vias = \[\]\|^def build\|    vias = " scripts/l2_slot/s16_core.py | head
+```
+
+</details>
+
+*[Check how the terminal dict is built (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "terms = \|terms\[" scripts/l2_slot/s16_core.py | head
+```
+
+</details>
+
+*[Read the terminal loop head (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 556,575p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read load_sheet and where ports reach the router (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^def load_sheet/,/^def fmt_um/p' scripts/l2_slot/p3block.py; grep -n "B.PORTS\|blk\[\"ports\"\]" scripts/l2_slot/p3block.py | head
+```
+
+</details>
+
+*[Add multi-file sheets, added devices and extra ports to the reference writer (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+old = '''    subs = xs.read_spice(os.path.join(sheets, blk["netlist"]))'''
+new = '''    files = blk["netlist"] if isinstance(blk["netlist"], (list, tuple)) else [blk["netlist"]]
+    subs = {}
+    for f in files:                       # a sheet whose subcircuits live in several files (s2d_slot)
+        for k, v in xs.read_spice(os.path.join(sheets, f)).items():
+            subs.setdefault(k, v)'''
+assert old in s; s = s.replace(old, new)
+old = '''          port_layer=2, access_m3=True, drop=()):'''
+new = '''          port_layer=2, access_m3=True, drop=(), add=None, extra_ports=None):'''
+assert old in s; s = s.replace(old, new)
+old = '''    both references and listed in BACKANNOTATION.md"""'''
+new = '''    both references and listed in BACKANNOTATION.md; add: {sheet: [SPICE X cards]} devices the layout draws that the
+    sheet does not have (the cells' own dummies), written into both references and listed in BACKANNOTATION.md;
+    extra_ports: {sheet: [nets]} ports the layout adds (a feed-through without devices)"""'''
+assert old in s; s = s.replace(old, new)
+old = '''                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),'''
+new = '''                        join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
+                        add=dict(add or {}), extra_ports=dict(extra_ports or {}),'''
+assert old in s; s = s.replace(old, new)
+old = '''           + (f"\\n* not drawn, left out (BACKANNOTATION.md): {' '.join(blk['drop'])}" if blk.get("drop") else ""))'''
+new = '''           + (f"\\n* not drawn, left out (BACKANNOTATION.md): {' '.join(blk['drop'])}" if blk.get("drop") else "")
+           + (f"\\n* drawn, not on the sheet (BACKANNOTATION.md): {sum(len(v) for v in blk['add'].values())} cards"
+              if blk.get("add") else "")
+           + (f"\\n* ports the layout adds: {blk['extra_ports']}" if blk.get("extra_ports") else ""))'''
+assert old in s, "hdr"; s = s.replace(old, new)
+old = '''            for n in names:
+                fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n))}\\n")'''
+new = '''            for n in names:
+                fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n) + blk.get('extra_ports', {}).get(n, []))}\\n")'''
+assert old in s, "subckt"; s = s.replace(old, new)
+old = '''                    c = card(blk, subs, iname, ins, pre)
+                    if c:
+                        fh.write(c + "\\n")
+                fh.write(f".ends {n}\\n")'''
+new = '''                    c = card(blk, subs, iname, ins, pre)
+                    if c:
+                        fh.write(c + "\\n")
+                for c in blk.get("add", {}).get(n, []):
+                    fh.write(c + "\\n")
+                fh.write(f".ends {n}\\n")'''
+assert old in s, "cards"; s = s.replace(old, new)
+old = '''    out["rev"], out["ports"] = rev, sub_ports(blk, subs, name)'''
+new = '''    out["rev"], out["ports"] = rev, sub_ports(blk, subs, name) + blk.get("extra_ports", {}).get(name, [])'''
+assert old in s, "ports"; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+python3 -c "import ast; ast.parse(open('scripts/l2_slot/p3block.py').read()); print('ok')"
+```
+
+</details>
+
+Now the s2d_slot generator: cell specs first, then sizes, then the placement.
+
+*[Wrote stretto_s2d.py (in the cloud container; 1 lines of output).]*
+
+*[Generate all s2d_slot cells and print their sizes (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 900 python3 scripts/l2_slot/stretto_s2d.py 2>&1 | tail -20
+```
+
+</details>
+
+*[Add the s2d_slot placement and run placement DRC (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_s2d.py"
+s = open(p).read()
+a = s.index('if __name__ == "__main__":')
+s = s[:a] + '''# ---- placement (strip coordinates: x from the pad cell's edge, y 0 .. 75) -------------------------------------------
+#   column A (NMOS, one ring): sink (bottom), cascodes on its north side, then the tree (on the cascodes' north side),
+#            the switches, the keeper and BNC (ringless) on top
+#   column B1: the DDA tails, the input pairs above them (same columns: each unit's tails under its devices)
+#   column IP: IP upright, in the tails' n-well
+#   column B2: load cascodes and loads at the top; deg_r2, the bias tails, capl_pair and the PMOS switches below
+H = 75.0
+WEST = {"y": 25.0, "x": 30.0, "vcm": 35.2, "vbp": 38.03, "vref": 45.0, "outp": 50.0, "outn": 55.0}
+
+
+def place():
+    S = sizes()
+    w = {c: S[c][0] for c in CELLS}
+    h = {c: S[c][1] for c in CELLS}
+    wa = max(w["s2s_sink"], w["s2s_casc"])
+    ytop = round(h["s2s_sink"] + h["s2s_casc"], 3)                  # top strip of column A
+    xb1 = round(wa, 3)
+    wb1 = max(w["s2s_tails"], w["s2s_pairs"])
+    xpa = round(xb1 + 9.03 - 6.94, 3)       # pairs over the tails' device columns (tails x 6.33 / 11.73, pairs 3.47 / 10.41)
+    xip = round(xb1 + wb1, 3)
+    xb2 = round(xip + w["s2s_ip"], 3)
+    wb2 = max(w["s2s_loads"], w["s2s_lcas"], w["s2s_deg"] + max(w["s2s_btail"], w["s2s_capl"]))
+    W = round(xb2 + wb2, 3)
+    yld = round(H - h["s2s_loads"], 3)
+    ylc = round(yld - h["s2s_lcas"], 3)
+    xbt = round(xb2 + w["s2s_deg"], 3)
+    ycl = round(h["s2s_btail"], 3)
+    yps = round(ycl + h["s2s_capl"], 3)
+    xns = round(w["s2s_tree"], 3)
+    xne = round(xns + w["s2s_nsw"], 3)
+    assert ytop + max(h["s2s_tree"], h["s2s_nsw"], h["s2s_nen"] + h["s2s_bnc"]) <= H + 1e-6, "column A top strip"
+    assert h["s2s_tails"] + h["s2s_pairs"] <= H + 1e-6 and h["s2s_ip"] <= H
+    assert h["s2s_deg"] <= ylc + 1e-6 and yps + h["s2s_psw"] <= ylc + 1e-6, "column B2 lower part"
+    assert xne + w["s2s_nen"] <= wa + 1e-6
+    return [("SK", "s2s_sink", 0.0, 0.0), ("CA", "s2s_casc", 0.0, round(h["s2s_sink"], 3)),
+            ("TR", "s2s_tree", 0.0, ytop), ("NS", "s2s_nsw", xns, ytop), ("NE", "s2s_nen", xne, ytop),
+            ("BN", "s2s_bnc", xne, round(ytop + h["s2s_nen"], 3)),
+            ("TA", "s2s_tails", xb1, 0.0), ("PA", "s2s_pairs", xpa, round(h["s2s_tails"], 3)),
+            ("IP", "s2s_ip", xip, 0.0),
+            ("LD", "s2s_loads", xb2, yld), ("LC", "s2s_lcas", xb2, ylc), ("DG", "s2s_deg", xb2, 0.0),
+            ("BT", "s2s_btail", xbt, 0.0), ("CL", "s2s_capl", xbt, ycl), ("PS", "s2s_psw", xbt, yps)], (W, H)
+
+
+def exclude():
+    """join() keeps out of capl_pair (cap_nmos_06v0: its n+ plate strips are not ring bars) and keeps the pairs'
+    tubs (n-wells on the units' sources) apart from the vdd wells"""
+    pl, _ = place()
+    S = sizes()
+    box = lambda i: [(x, y, x + S[c][0], y + S[c][1]) for n, c, x, y in pl if n == i][0]  # noqa: E731
+    return {"tap": [box("CL")], "nwell_keep": [box("PA")], "implant_seam": True}
+
+
+def pins(gds, top_name):
+    """the west pins at the pad cell's exact heights: a Metal2 jog from the router's port stub (on its 0.7 um grid)
+    to the pad pin's height, the label moved there; the unused port en_3v3_b as a stub on the east edge"""
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.cell(top_name)
+    m2, lab = ly.layer(36, 0), ly.layer(36, 10)
+    um = lambda v: int(round(v * 1000))  # noqa: E731
+    W = db.Region(top.shapes(ly.layer(0, 0))).bbox().width() * ly.dbu
+    texts = [(sh, sh.text) for sh in top.shapes(lab).each() if sh.is_text()]
+    moved = {}
+    for sh, t in texts:
+        net, x, y = t.string, t.x * ly.dbu, t.y * ly.dbu
+        if net in WEST and x < 1.0:
+            y0 = WEST[net]
+            top.shapes(m2).insert(db.Box(0, um(min(y, y0) - 0.19), um(1.0), um(max(y, y0) + 0.19)))
+            sh.text = db.Text(net, db.Trans(um(0.2), um(y0)))
+            moved[net] = (round(y, 3), y0)
+    if not any(t.string == "en_3v3_b" for _, t in texts):
+        top.shapes(m2).insert(db.Box(um(W - 1.2), um(18.0 - 0.19), um(W), um(18.0 + 0.19)))
+        top.shapes(lab).insert(db.Text("en_3v3_b", db.Trans(um(W - 0.2), um(18.0))))
+    ly.write(gds)
+    return moved
+
+
+def join(gds, top_name):
+    r = SO.join(gds, top_name, exclude=exclude())
+    r["pins"] = pins(gds, top_name)
+    return r
+
+
+def assemble(gds, name="s2s_place"):
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell(name)
+    pl, (W, Hh) = place()
+    for inst, cell, x, y in pl:
+        src = db.Layout()
+        src.read(P.path(cell))
+        c = ly.create_cell(cell) if not ly.has_cell(cell) else ly.cell(cell)
+        c.copy_tree(src.top_cell())
+        pr = db.Region(c.shapes(ly.layer(0, 0))).bbox()
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(int(round(x * 1000)) - pr.left,
+                                                             int(round(y * 1000)) - pr.bottom)))
+    top.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, int(W * 1000), int(Hh * 1000)))
+    ly.write(gds)
+    SO.join(gds, name, exclude=exclude())
+    return W, Hh
+
+
+def bridge_boxes():
+    tmp = os.path.join(P.CACHE, "s2s_place.gds")
+    assemble(tmp)
+    ly = db.Layout()
+    ly.read(tmp)
+    top = ly.cell("s2s_place")
+    return [p.bbox().to_dtype(ly.dbu) for p in db.Region(top.shapes(ly.layer(34, 0))).merged().each()]
+
+
+if __name__ == "__main__":
+    for k, v in generate().items():
+        print(f"{k:10s} {v['size'][0]:7.2f} x {v['size'][1]:6.2f}  {v['source']}")
+    if len(sys.argv) > 1:
+        print(place())
+        print("assembled", assemble(sys.argv[1]))
+'''
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; mkdir -p $S/p1; timeout 900 python3 scripts/l2_slot/stretto_s2d.py $S/p1/s2s_place.gds 2>&1 | tail -2 && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/p1/s2s_place.gds', 's2s_place', '$S/p1/drc')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+*[Locate the two placement DRC markers (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; python3 - $S/p1 <<'EOF'
+import sys, klayout.rdb as rdb
+db = rdb.ReportDatabase(""); db.load(sys.argv[1] + "/drc/s2s_place.klayout.drc/s2s_place.lyrdb")
+for c in db.each_category():
+    if c.num_items() == 0: continue
+    for it in db.each_item_per_category(c.rdb_id()):
+        vals = [str(v) for v in it.each_value()]
+        print(c.name(), db.cell_by_id(it.cell_id()).name(), vals[0][:200] if vals else "")
+EOF
+```
+
+</details>
+
+*[Widen the sink's end dummies and rerun placement DRC (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_s2d.py"
+s = open(p).read()
+old = '''        lines.append(dict(gate="vbn", l=6.0, islands=NA._ends(isl)))'''
+new = '''        lines.append(dict(gate="vbn", l=6.0, islands=[D(SINK_END)] + isl + [D(SINK_END)]))'''
+assert old in s; s = s.replace(old, new)
+old = '''SINK_BCOL = 4'''
+new = '''SINK_BCOL = 4
+SINK_END = 1.115   # the sink's end dummies, 0.115 um wider than l1's 1 um: the sink as wide as the cascode array above
+                   # it (68.56 um), so that their shared ring side lines up (with 1 um a 0.155 um sliver: DF.1a / M1.1)'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; timeout 900 python3 scripts/l2_slot/stretto_s2d.py $S/p1/s2s_place.gds 2>&1 | grep "s2s_sink\|assembled" && python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/p1/s2s_place.gds', 's2s_place', '$S/p1/drc')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+*[Define the s2d_slot block and route it (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+anchor = "# ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl)"
+a = s.index(anchor)
+blk = '''# s2d_slot, stretto (owner 13 Dec, via the coordinator: input pad floor redesign approved, g2-input-pad 3510adf9 =
+# migration 54a0d32e; "Re-lay s2d_slot and pad_ref_rb (with separate bypass capacitors) together"): built by
+# stretto_s2d.py (floorplan in its place()). The strip of the task-R interface: 75 um high, abutting the unchanged pad
+# cell; the west pins at the pad cell's heights (stretto_s2d.pins jogs them there), vref a feed-through; every
+# slot-side pin on the east edge. Sheets: s2d_slot.spice with s2d_units.spice and s2d_pd.spice. The previous strip
+# (l2-input-pad 87e73f13, 195 x 75) is that session's file.
+import stretto_s2d as S2  # noqa: E402
+
+_S2D_SRC = "macros/gf180mcu_IOPadSingle2Diff/netlist/source/"
+
+
+def _s2d_place():
+    pl, (W, H) = S2.place()
+    nets = {"SK": dict(x="x", y="y", xc="xc", yc="yc", bnx="bnx", vbn="vbn", vss="vss"),
+            "CA": dict(x="x", y="y", xc="xc", yc="yc", outp="outp", outn="outn", vcmfb="vcmfb", vdd="vdd", bnx="bnx",
+                       vbn="vbn", vbnc="vbnc", vss="_vss_ca"),                    # ring joined to the sink's
+            "TR": dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="_vss_tr"),           # ring joined to the cascodes'
+            "PA": dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u0_sa="sa0", u0_sb="sb0",
+                       u1_gp="outn", u1_gn="vcm", u1_x="xc", u1_y="yc", u1_sa="sa1", u1_sb="sb1"),
+            "TA": dict(u0_sa="sa0", u0_sb="sb0", u1_sa="sa1", u1_sb="sb1", vbp="vbp", vdd="vdd"),
+            "DG": dict(a0="sa0", b0="sb0", a1="sa1", b1="sb1", vss="vss"),
+            "LD": dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd"),
+            "LC": dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd", voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd"),
+            "BT": dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd"),
+            "CL": dict(voutp="outp", voutn="outn", vss="vss"),
+            "NS": None, "NE": None, "BN": None, "PS": None, "IP": None}
+    keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
+            for b in S2.bridge_boxes()]
+    loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
+    return [(i, c, x, y, None, nets[i] if nets[i] is not None else loose(c)) for i, c, x, y in pl], W, H, keep
+
+
+def _west(y0):
+    return ("left", round(y0 - 0.35, 3), round(y0 + 0.35, 3))
+
+
+block("s2d_slot", [_S2D_SRC + f for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
+      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {
+          "y": _west(25.0), "x": _west(30.0), "vbp": _west(38.03),
+          "vcm": [_west(35.2), ("right", 20.0, 50.0)], "vref": [_west(45.0), ("right", 20.0, 50.0)],
+          "outp": [_west(50.0), ("right", 40.0, 60.0)], "outn": [_west(55.0), ("right", 40.0, 60.0)],
+          "iref": ("right", 10.0, 45.0), "en_3v3": ("right", 10.0, 45.0),
+          "vdd": ("right", 55.0, 74.0), "vss": ("right", 1.0, 15.0)},
+      cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=S2.join, gen=S2.generate, port_layer=1,
+      access_m3=False, extra_ports={"s2d_slot": ["vref"]},
+      drop=("XMDS1", "XMDS2"),
+      add={"s2d_slot": [
+          "XMDS vss vbn vss vss nfet_06v0 W=21.07u L=6u nf=1",    # sink: 2 x 6.075 (BN column) + 8 x 1.115 um ends
+          "XMDC vss vbnc vss vss nfet_06v0 W=6u L=3u nf=1"],      # cascodes: 3 lines x 2 x 1 um ends
+          "s2d_bias_tree": ["XMDT vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1"]},   # tree: 2 x 1.2 um ends
+      detail=(60.0, 30.0, 134.525, 75.0))
+
+
+'''
+s = s[:a] + blk + s[a:]
+open(p, "w").write(s)
+EOF
+python3 -c "import ast; ast.parse(open('scripts/l2_slot/p3block.py').read()); print('ok')"; timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot build 2>&1 | grep -v generated | tail -8 | cut -c1-500
+```
+
+</details>
+
+*[Show where the routing error starts (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot build 2>&1 | grep -v generated | grep -B12 "ValueError" | head -30 | cut -c1-300
+```
+
+</details>
+
+A port window came back with no free grid nodes, and `route()` doesn't accept an empty target set. Adding a guard that reports the failure instead of crashing.
+
+*[Guard empty port windows and rerun the s2d_slot route (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/s16_core.py"
+s = open(p).read()
+old = '''    def commit_path(k, p):'''
+new = '''    def route_to(k, src, tgt):
+        """g.route, None when either side is empty (a port window with no free node)"""
+        if not src or not tgt:
+            return None
+        return g.route(k, src, tgt, cost=GLUE_COST if GLUE else None)
+
+    def commit_path(k, p):'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''            p = g.route(k, window_nodes(k, sp[0]), window_nodes(k, sp[1]), cost=GLUE_COST if GLUE else None)''',
+              '''            p = route_to(k, window_nodes(k, sp[0]), window_nodes(k, sp[1]))''')
+s = s.replace('''                q = g.route(k, tree, window_nodes(k, spx), cost=GLUE_COST if GLUE else None)''',
+              '''                q = route_to(k, tree, window_nodes(k, spx))''')
+old = '''            p = g.route(k, tree, tgt, cost=GLUE_COST if GLUE else None)
+            if p is None:
+                rep["failed"].append(f"{net}: no path to its port window {PORTS[net]}")'''
+new = '''            p = route_to(k, tree, tgt)
+            if p is None:
+                rep["failed"].append(f"{net}: no path to its port window {PORTS[net]}")'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+grep -c "route_to(" scripts/l2_slot/s16_core.py; timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot build 2>&1 | grep -v generated | tail -12 | cut -c1-400
+```
+
+</details>
+
+Only outn's west pin is left: its 0.7 µm window holds one grid row, and that node is blocked. Checking what occupies Metal2 at the cascode array's west edge around y 55.
+
+*[Inspect Metal1/Metal2 at the cascode array's west edge near y 55 (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, sys
+sys.path.insert(0, "scripts/l2_slot")
+import p3prims as P
+ly = db.Layout(); ly.read(P.path("s2s_casc")); t = ly.top_cell()
+y0 = 40.31
+for L in (34, 36):
+    r = db.Region(t.begin_shapes_rec(ly.layer(L,0))).merged()
+    win = db.Region(db.DBox(0, 50 - y0, 2.0, 60 - y0).to_itype(ly.dbu))
+    print(L, [str((p.bbox().to_dtype(0.001)).moved(db.DVector(0, y0))) for p in (r & win).each()])
+labs = [(sh.text.string, round(sh.text.x*0.001,2), round(sh.text.y*0.001+y0,2)) for li in ly.layer_indexes() for sh in t.shapes(li).each() if sh.is_text()]
+print([l for l in labs if l[1] < 3])
+EOF
+```
+
+</details>
+
+*[Add the west margin and reroute s2d_slot (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_s2d.py"
+s = open(p).read()
+old = '''H = 75.0
+WEST = {'''
+new = '''H = 75.0
+XW = 1.40          # west margin: two router tracks free of cell metal for the pad pins' stubs and jogs (the l1 cells'
+                   # bus ends reach their outlines: the cascodes' vss Metal2 at y 55.3 blocked outn's row)
+WEST = {'''
+assert old in s; s = s.replace(old, new)
+old = '''    wa = max(w["s2s_sink"], w["s2s_casc"])'''
+new = '''    wa = round(XW + max(w["s2s_sink"], w["s2s_casc"]), 3)'''
+assert old in s; s = s.replace(old, new)
+old = '''    xns = round(w["s2s_tree"], 3)'''
+new = '''    xns = round(XW + w["s2s_tree"], 3)'''
+assert old in s; s = s.replace(old, new)
+old = '''    return [("SK", "s2s_sink", 0.0, 0.0), ("CA", "s2s_casc", 0.0, round(h["s2s_sink"], 3)),
+            ("TR", "s2s_tree", 0.0, ytop),'''
+new = '''    return [("SK", "s2s_sink", XW, 0.0), ("CA", "s2s_casc", XW, round(h["s2s_sink"], 3)),
+            ("TR", "s2s_tree", XW, ytop),'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+sed -i 's/      detail=(60.0, 30.0, 134.525, 75.0))/      detail=(0.0, 20.0, 60.0, 75.0))/' scripts/l2_slot/p3block.py; timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot build 2>&1 | grep -v generated | tail -6 | cut -c1-400
+```
+
+</details>
+
+s2d_slot routes completely on the router's fifth attempt, with every west pin jogged to its pad height. Running the checks; I expect LVS to point at the PMOS cells' own dummies.
+
+*[Run every check on s2d_slot (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot check 2>&1 | grep -v "^| n-well" | tail -8 | cut -c1-300; ls macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/lvs/
+```
+
+</details>
+
+*[Locate the Metal2 spacing markers (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, glob
+f = glob.glob("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/drc/**/*.lyrdb", recursive=True)[0]
+db = rdb.ReportDatabase(""); db.load(f)
+for c in db.each_category():
+    if c.num_items() == 0: continue
+    for it in db.each_item_per_category(c.rdb_id()):
+        print(c.name(), db.cell_by_id(it.cell_id()).name(), [str(v) for v in it.each_value()][0][:160])
+EOF
+```
+
+</details>
+
+*[Read netgen's device and net counts for s2d_slot (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/magic/s2d_slot.magic.lvs/s2d_slot.lvs.out; grep -n "Number of devices\|Number of nets\|Circuit 1 contains\|Circuit 2 contains\|mismatch\|Class\|Netlists" $f | head -40
+```
+
+</details>
+
+*[Show netgen's device classes and mismatch fragments (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/magic/s2d_slot.magic.lvs/s2d_slot.lvs.out; sed -n 60,80p $f; sed -n 134,184p $f
+```
+
+</details>
+
+*[List KLayout LVS's unmatched devices and nets with names (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+lvs = db.LayoutVsSchematic()
+lvs.read("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/lvs/s2d_slot.lvsdb")
+xref = lvs.xref()
+for cp in xref.each_circuit_pair():
+    a, b = cp.first(), cp.second()
+    print("circuit", a.name() if a else None, b.name() if b else None, cp.status())
+    for dp in xref.each_device_pair(cp):
+        if dp.status() in (db.NetlistCrossReference.Match,):
+            continue
+        for side, d in (("L", dp.first()), ("S", dp.second())):
+            if d is None: continue
+            terms = {t.name(): (d.net_for_terminal(t.id()).expanded_name() if d.net_for_terminal(t.id()) else None)
+                     for t in d.device_class().terminal_definitions()}
+            ps = {p.name(): round(d.parameter(p.name()), 3) for p in d.device_class().parameter_definitions() if p.name() in ("W", "L", "R", "A", "C")}
+            print(f"  {dp.status()} {side} {d.device_class().name()} {d.expanded_name()} {terms} {ps}")
+    bad = [np for np in xref.each_net_pair(cp) if np.status() != db.NetlistCrossReference.Match]
+    for np in bad[:30]:
+        print("  NET", np.status(), np.first().expanded_name() if np.first() else None, "|", np.second().expanded_name() if np.second() else None)
+EOF
+```
+
+</details>
+
+*[List unmatched devices and nets from the KLayout LVS database (in the cloud container; 88 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+lvs = db.LayoutVsSchematic()
+lvs.read("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/lvs/s2d_slot.lvsdb")
+xref = lvs.xref()
+M = db.NetlistCrossReference.Match
+def nm(o):
+    if o is None: return None
+    n = o.name
+    return n() if callable(n) else n
+for cp in xref.each_circuit_pair():
+    a, b = cp.first(), cp.second()
+    print("circuit", nm(a), nm(b), cp.status())
+    for dp in xref.each_device_pair(cp):
+        if dp.status() == M: continue
+        for side, d in (("L", dp.first()), ("S", dp.second())):
+            if d is None: continue
+            terms = {}
+            for t in d.device_class().terminal_definitions():
+                n = d.net_for_terminal(t.id())
+                terms[t.name] = n.expanded_name() if n else None
+            ps = {p.name: round(d.parameter(p.name), 3) for p in d.device_class().parameter_definitions() if p.name in ("W", "L", "R", "A", "C")}
+            print(f"  {dp.status()} {side} {d.device_class().name} {d.expanded_name()} {terms} {ps}")
+    bad = [np for np in xref.each_net_pair(cp) if np.status() != M]
+    for np in bad[:30]:
+        print("  NET", np.status(), np.first().expanded_name() if np.first() else None, "|", np.second().expanded_name() if np.second() else None)
+EOF
+```
+
+</details>
+
+*[Replace the west port windows with pin cells and add the PMOS and resistor dummies (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_s2d.py"
+s = open(p).read()
+# 1. pin cell generation
+old = '''def generate():
+    NA, LA = SO._nmos()
+    rep = {}'''
+new = '''PIN_W, PIN_H = 1.00, 0.38
+
+
+def pin_cell():
+    """s2s_pin: one Metal2 pin (1.00 x 0.38 um, label p) with its outline; placed at each pad pin's height on the
+    west edge (and for the unused port en_3v3_b on the east edge), so that the router routes to the exact height
+    and keeps every other net off it"""
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell("s2s_pin")
+    b = db.DBox(0, 0, PIN_W, PIN_H).to_itype(ly.dbu)
+    top.shapes(ly.layer(36, 0)).insert(b)
+    top.shapes(ly.layer(0, 0)).insert(b)
+    top.shapes(ly.layer(36, 10)).insert(db.Text("p", db.Trans(int(PIN_W * 500), int(PIN_H * 500))))
+    os.makedirs(P.CACHE, exist_ok=True)
+    ly.write(P.path("s2s_pin"))
+    with open(P.path("s2s_pin", "net"), "w") as f:
+        f.write("* s2s_pin: a Metal2 pin, scripts/l2_slot/stretto_s2d.py\\n.subckt s2s_pin p\\n.ends\\n")
+
+
+def generate():
+    NA, LA = SO._nmos()
+    rep = {}
+    pin_cell()'''
+assert old in s; s = s.replace(old, new)
+# sizes(): include the pin cell
+old = '''def sizes():
+    out = {}
+    for c in CELLS:'''
+new = '''def sizes():
+    out = {}
+    for c in CELLS + ("s2s_pin",):'''
+assert old in s; s = s.replace(old, new)
+# 2. placement: pin instances
+old = '''            ("BT", "s2s_btail", xbt, 0.0), ("CL", "s2s_capl", xbt, ycl), ("PS", "s2s_psw", xbt, yps)], (W, H)'''
+new = '''            ("BT", "s2s_btail", xbt, 0.0), ("CL", "s2s_capl", xbt, ycl), ("PS", "s2s_psw", xbt, yps)] + \\
+        [("P_" + n, "s2s_pin", 0.0, round(y0 - PIN_H / 2, 3)) for n, y0 in WEST.items()] + \\
+        [("P_en_3v3_b", "s2s_pin", round(W - PIN_W, 3), round(EN3B_Y - PIN_H / 2, 3))], (W, H)'''
+assert old in s; s = s.replace(old, new)
+old = '''WEST = {"y": 25.0,'''
+new = '''EN3B_Y = 18.0      # the unused port en_3v3_b: a pin on the east edge (as the previous strip)
+WEST = {"y": 25.0,'''
+assert old in s; s = s.replace(old, new)
+# 3. post: labels only
+a = s.index("def pins(gds, top_name):"); b = s.index("def join(gds, top_name):")
+s = s[:a] + '''def pins(gds, top_name):
+    """top-level labels on the pin cells: the pad pins at their exact heights on the west edge, en_3v3_b east"""
+    ly = db.Layout()
+    ly.read(gds)
+    top = ly.cell(top_name)
+    lab = ly.layer(36, 10)
+    um = lambda v: int(round(v * 1000))  # noqa: E731
+    W = db.Region(top.shapes(ly.layer(0, 0))).bbox().width() * ly.dbu
+    have = {(sh.text.string, round(sh.text.x * ly.dbu, 2)) for sh in top.shapes(lab).each() if sh.is_text()}
+    out = {}
+    for n, y0 in list(WEST.items()) + [("en_3v3_b", EN3B_Y)]:
+        x = 0.2 if n in WEST else round(W - 0.2, 3)
+        if (n, round(x, 2)) not in have:
+            top.shapes(lab).insert(db.Text(n, db.Trans(um(x), um(y0))))
+        out[n] = (x, y0)
+    ly.write(gds)
+    return out
+
+
+''' + s[b:]
+open(p, "w").write(s)
+
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+old = '''            "NS": None, "NE": None, "BN": None, "PS": None, "IP": None}'''
+new = '''            "NS": None, "NE": None, "BN": None, "PS": None, "IP": None}
+    nets.update({"P_" + n: dict(p=n) for n in list(S2.WEST) + ["en_3v3_b"]})      # the pad pins (stretto_s2d)'''
+assert old in s; s = s.replace(old, new)
+old = '''block("s2d_slot", [_S2D_SRC + f for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
+      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {
+          "y": _west(25.0), "x": _west(30.0), "vbp": _west(38.03),
+          "vcm": [_west(35.2), ("right", 20.0, 50.0)], "vref": [_west(45.0), ("right", 20.0, 50.0)],
+          "outp": [_west(50.0), ("right", 40.0, 60.0)], "outn": [_west(55.0), ("right", 40.0, 60.0)],
+          "iref": ("right", 10.0, 45.0), "en_3v3": ("right", 10.0, 45.0),
+          "vdd": ("right", 55.0, 74.0), "vss": ("right", 1.0, 15.0)},'''
+new = '''block("s2d_slot", [_S2D_SRC + f for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
+      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {      # west pins: pin cells, not port windows
+          "vcm": ("right", 20.0, 50.0), "vref": ("right", 20.0, 50.0),
+          "outp": ("right", 40.0, 60.0), "outn": ("right", 40.0, 60.0),
+          "iref": ("right", 10.0, 45.0), "en_3v3": ("right", 10.0, 45.0),
+          "vdd": ("right", 55.0, 74.0), "vss": ("right", 1.0, 15.0)},'''
+assert old in s; s = s.replace(old, new)
+old = '''          "s2d_bias_tree": ["XMDT vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1"]},   # tree: 2 x 1.2 um ends'''
+new = '''          "XMDLC vdd vbpc vdd vdd pfet_06v0 W=2u L=2u nf=1",      # pmos_s2d_load_cascodes: narrow end dummies
+          "XMDLD vdd vcmfb vdd vdd pfet_06v0 W=4u L=4u nf=1",     # pmos_s2d_loads: narrow end dummies
+          "XMDTV vdd vbp vdd vdd pfet_06v0 W=24u L=4u nf=1",      # vbp-gated end dummies (tails, bias tails)
+          "XRDM0 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u",   # deg_r2: one dummy stripe per end
+          "XRDM1 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u"],
+          "s2d_bias_tree": ["XMDT vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1"]},   # tree: 2 x 1.2 um ends'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+grep -n "^def _west" scripts/l2_slot/p3block.py; timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot build 2>&1 | grep -v generated | tail -4 | cut -c1-400
+```
+
+</details>
+
+*[Show the broken add list (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 328,344p scripts/l2_slot/p3block.py
+```
+
+</details>
+
+*[Edited p3block.py (in the cloud container; 1 lines of output).]*
+
+*[Rerun the s2d_slot route with pin cells (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "import ast; ast.parse(open('scripts/l2_slot/p3block.py').read()); print('ok')" && timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot build 2>&1 | grep -v generated | tail -4 | cut -c1-400
+```
+
+</details>
+
+Routed on the third attempt with the pin cells. Running the checks again.
+
+*[Run the checks and list remaining LVS differences (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot check 2>&1 | grep -v "^| n-well" | tail -6 | cut -c1-300; python3 - <<'EOF'
+import klayout.db as db
+lvs = db.LayoutVsSchematic()
+lvs.read("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/lvs/s2d_slot.lvsdb")
+xref = lvs.xref(); M = db.NetlistCrossReference.Match
+for cp in xref.each_circuit_pair():
+    print("circuit", cp.status())
+    for dp in xref.each_device_pair(cp):
+        if dp.status() == M: continue
+        for side, d in (("L", dp.first()), ("S", dp.second())):
+            if d is None: continue
+            terms = {t.name: (d.net_for_terminal(t.id()).expanded_name() if d.net_for_terminal(t.id()) else None) for t in d.device_class().terminal_definitions()}
+            ps = {p.name: round(d.parameter(p.name), 3) for p in d.device_class().parameter_definitions() if p.name in ("W", "L", "R", "A")}
+            print(f"  {dp.status()} {side} {d.device_class().name} {d.expanded_name()} {terms} {ps}")
+    for np in [n for n in xref.each_net_pair(cp) if n.status() != M][:20]:
+        print("  NET", np.status(), np.first().expanded_name() if np.first() else None, "|", np.second().expanded_name() if np.second() else None)
+EOF
+```
+
+</details>
+
+*[Break down Metal3 by net and check how LU.7 is computed (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; q=json.load(open('macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot_route.json'))
+tot={}
+for n,d in q['metal_um2'].items():
+    for k,v in d.items(): tot[k]=tot.get(k,0)+v
+print({k:round(v,1) for k,v in tot.items()})
+m3=sorted(((d.get('M3',0),n) for n,d in q['metal_um2'].items() if d.get('M3')), reverse=True); print(m3)
+print('m3_access', q.get('m3_access'))"; grep -n "LU.7\|contact" scripts/l2_slot/lu_check.py | head -8
+```
+
+</details>
+
+*[Give the cascode array its own south bar and rebuild with all checks (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_s2d.py"
+s = open(p).read()
+old = '''                                    opts=dict(NA.COMPACT), ring=dict(N=True, S=False, E=True, W=True), **NA.CKW)'''
+new = '''                                    opts=dict(NA.COMPACT), ring=dict(N=True, S=True, E=True, W=True), **NA.CKW)'''
+assert old in s; s = s.replace(old, new)
+s = s.replace('''    s2s_casc    CX / CY, CXC / CYC, BNK: 30 / 3 um as 2 x 15 um each, three vbnc lines (* X Y Y X *, * XC YC YC XC *,
+                * K K *), ring S off: it stands on the sink's north side''', '''    s2s_casc    CX / CY, CXC / CYC, BNK: 30 / 3 um as 2 x 15 um each, three vbnc lines (* X Y Y X *, * XC YC YC XC *,
+                * K K *), closed ring on the sink's north side (its own south bar: with the sink's bar shared, the
+                substrate's LU.7 was 2.93 %)''')
+open(p, "w").write(s)
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+old = '''                       vbn="vbn", vbnc="vbnc", vss="_vss_ca"),                    # ring joined to the sink's'''
+new = '''                       vbn="vbn", vbnc="vbnc", vss="vss"),'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot all 2>&1 | grep -v generated | grep -v "^| n-well" | grep "attempt\|KLayout\|substrate\|post" | cut -c1-300
+```
+
+</details>
+
+*[Rebuild s2d_slot, XOR it, and print latch-up, metal and ports (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; G=macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds; cp $G $S/run1.gds; timeout 1500 python3 scripts/l2_slot/p3block.py . s2d_slot all 2>&1 | grep "KLayout DRC" | cut -c1-200; python3 scripts/l2_slot/xor_gds.py $S/run1.gds $G s2d_slot; python3 -c "
+import json; r=json.load(open('macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/RESULTS.json')); print(r['lu_check'])
+q=json.load(open('macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot_route.json'))
+tot={}
+for n,d in q['metal_um2'].items():
+    for k,v in d.items(): tot[k]=tot.get(k,0)+v
+print({k:round(v,1) for k,v in tot.items()}); print(len(q.get('m3_access',[])), 'm3 accesses'); print(q['ports'])"
+```
+
+</details>
+
+*[Lift IP, rebuild, and list any geometry outside the outline (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_s2d.py"
+s = open(p).read()
+old = '''            ("IP", "s2s_ip", xip, 0.0),'''
+new = '''            ("IP", "s2s_ip", xip, 0.1),          # its n-well is 0.10 um beyond its outline (made PMOS): inside the strip'''
+assert old in s; s = s.replace(old, new)
+old = '''    assert h["s2s_tails"] + h["s2s_pairs"] <= H + 1e-6 and h["s2s_ip"] <= H'''
+new = '''    assert h["s2s_tails"] + h["s2s_pairs"] <= H + 1e-6 and h["s2s_ip"] + 0.2 <= H'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+timeout 3000 python3 scripts/l2_slot/p3block.py . s2d_slot all 2>&1 | grep "attempt\|KLayout DRC\|substrate" | cut -c1-250; python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds"); t = ly.cell("s2d_slot")
+pr = db.Region(t.shapes(ly.layer(0,0))).bbox()
+print("outline", pr.to_dtype(0.001), "bbox", t.bbox().to_dtype(0.001))
+for li in ly.layer_indexes():
+    r = db.Region(t.begin_shapes_rec(li)) - db.Region(pr)
+    if not r.is_empty(): print("outside:", ly.get_info(li), r.bbox().to_dtype(0.001))
+EOF
+```
+
+</details>
+
+Everything sits inside the outline; the only "outside" entries are zero-area labels on the edge. Rebuild XOR and render next.
+
+*[Rebuild s2d_slot again and XOR against the previous run (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/s2d; G=macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds; cp $G $S/run2.gds; timeout 1500 python3 scripts/l2_slot/p3block.py . s2d_slot all 2>&1 | grep "KLayout DRC" | cut -c1-200; python3 scripts/l2_slot/xor_gds.py $S/run2.gds $G s2d_slot
+```
+
+</details>
+
+*[Read s2d_slot.png (in the cloud container; image shown to the assistant).]*
+
+Rebuild XOR is 0, and the render matches the floorplan. Collecting the final figures for the note (area against the old strip, gate area, wells, metal).
+
+*[Collect the final s2d_slot figures and the old strip's for comparison (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, json, klayout.db as db
+sys.path.insert(0, "scripts/l2_slot"); import p3prims as P, stretto_s2d as S2
+pl, (W, H) = S2.place(); S = S2.sizes()
+a = sum(S[c][0]*S[c][1] for _, c, _, _ in pl if c != "s2s_pin")
+print("W H", W, H, round(W*H,1), "cells", round(a,1), round(a/(W*H)*100,1))
+for i, c, x, y in pl:
+    if c != "s2s_pin": print(f"  {i:3s} {c:10s} x {x:7.2f}..{x+S[c][0]:7.2f} y {y:6.2f}..{y+S[c][1]:6.2f}")
+for g, name in (("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds", "s2d_slot"), (P.path("s2d_slot"), None)):
+    ly = db.Layout(); ly.read(g); t = ly.cell(name) if name else ly.top_cell()
+    R = lambda l: db.Region(t.begin_shapes_rec(ly.layer(l, 0))).merged()
+    pr = db.Region(t.shapes(ly.layer(0,0))).bbox().to_dtype(0.001)
+    print(g.split("/")[-1], pr.width(), pr.height(), "gate", round((R(30) & R(22)).area()*1e-6, 1), "nwells", R(21).count(), "M2", round(R(36).area()*1e-6,1), "M3", round(R(42).area()*1e-6,2), R(42).count())
+r = json.load(open("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/RESULTS.json")); print(r["lu_check"])
+q = json.load(open("macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot_route.json"))
+tot = {}
+for n, d in q["metal_um2"].items():
+    for k, v in d.items(): tot[k] = tot.get(k, 0) + v
+print({k: round(v, 1) for k, v in tot.items()}, len(q["m3_access"]), q["ports"])
+EOF
+```
+
+</details>
+
+*[Wrote STRETTO_S2D.md (in the cloud container; 1 lines of output).]*
+
+*[Append back-annotation section 9 and mark s16_core_ref.py as retired (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l2-slot/BACKANNOTATION.md <<'EOF'
+
+## 9. `s2d_slot` stretto (owner 13 Dec, via the coordinator): layout-forced changes, for g2-input-pad's sheets
+
+Sheets: `macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice` with `s2d_units.spice` and `s2d_pd.spice`
+(g2-input-pad 3510adf9 = migration 54a0d32e, v8). W, L and the nets of every active device are as on the sheets.
+Changes are dummies (the sheets' MDS1 / MDS2 model the v5 sink array and "must be re-derived", DEVICES.md v6), finger
+islands, and the vref feed-through. Note: `docs/migration/l2-slot/STRETTO_S2D.md`. The sheets are not edited.
+
+| Device | Sheet | Drawn | Sheet action |
+| --- | --- | --- | --- |
+| XMDS1, XMDS2 | 60 u / 6 u nf 10, 54 u / 6 u nf 9 (the v5 sink's 19 dummy fingers) | the 4 x 9 sink's dummies: 2 full fingers of 6.075 um (BN's column) and 8 end dummies of 1.115 um, D = S = vss, G = vbn, L 6; total W 21.07 um (reference: one card XMDS) | replace by W 21.07 u, L 6 u (e.g. 2 x 6.075 u + 8 x 1.115 u) |
+| (new) cascode dummies | - | 6 end dummies of 1 um (D = S = vss, G = vbnc, L 3), two per cascode line | add XMDC W 6 u L 3 u |
+| (new) tree dummies (`s2d_bias_tree`) | - | 2 end dummies of 1.2 um (D = S = vss, G = ni, L 6) of `nmirror_tree_s2d_pad` | add W 2.4 u L 6 u |
+| (new) PMOS dummies | - | the l1 cells' narrow end dummies, D = S = vdd: load cascodes (G vbpc) W 2 u L 2 u; loads (G vcmfb) W 4 u L 4 u; DDA tails and bias tails (G vbp) W 24 u L 4 u | add |
+| (new) resistor dummies | - | `deg_r2`: one dummy stripe per end (1 x 36.3 um, on vss) | add 2 x ppolyf_u_1k_6p0 1 u x 36.3 u |
+| XSX, XSY; XSXC, XSYC; XBN | nf 10; nf 6; nf 2 (12.15 u) | 10 / 6 / 2 separate 6 um islands (BN's 6.075 um) on the vbn lines | nf -> m |
+| XCX, XCY, XCXC, XCYC, XBNK | 30 u / 3 u nf 2 | two 15 um islands each on the vbnc lines | nf 2 -> m 2 |
+| XNI, XNBP; XNBPC | 6 u nf 1; 2.4 u nf 1 | 4 islands of 1.5 um; 2 of 1.2 um (`nmirror_tree_s2d_pad`, as v5) | as v5's back-annotation |
+| vref | not a port of `s2d_slot` | a feed-through from the pad cell's pin (west, y 45.0) to the east edge | port of `s2d_slot` (as l2-input-pad's item 13) |
+| all other devices | | as on the sheets (single devices ringless, l1 cells unchanged) | none |
+EOF
+python3 - <<'EOF'
+p = "scripts/l2_slot/s16_core_ref.py"
+s = open(p).read()
+old = '''"""Reference netlist of s16_core (session l2-slot) for layout-versus-schematic and simulation.
+'''
+new = '''"""Reference netlist of s16_core (session l2-slot) for layout-versus-schematic and simulation.
+
+RETIRED (13 Dec 2026): s16_core is no longer built (phase 3: one block per sheet, each with its reference written
+from its sheet by p3block.py). This file stays as the record of phase 1, frozen at its source (g2-slot cd9e1fb): its
+copies of the replica sizes (BNC 1 / 15 um, F 40 / 2 um nf 4) are not updated for the input pad floor redesign; the
+live ones are in pad_ref_rb's sheet (g2-slot 88f27345: BNC 1 / 6 um, F 120 / 3 um nf 8).
+'''
+assert old in s; s = s.replace(old, new); open(p, "w").write(s)
+EOF
+git status --short | grep -v "^??" | head -5; git status --short | grep "^??" | head
+```
+
+</details>
+
+Before committing I need to back up a claim in the note: that oa_core_pd, bg_core_pd and pad_ref_rb still rebuild identically with the changed router.
+
+*[Rebuild the other three blocks with the new router and XOR them (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; for b in oa_core_pd bg_core_pd pad_ref_rb; do git show HEAD:macros/$b/layout/$b.gds > $S/$b.head.gds; timeout 1500 python3 scripts/l2_slot/p3block.py . $b all 2>&1 | grep "KLayout DRC" | cut -c1-160; python3 scripts/l2_slot/xor_gds.py $S/$b.head.gds macros/$b/layout/$b.gds $b; done; git checkout -- macros/oa_core_pd macros/bg_core_pd macros/pad_ref_rb; git status --short | grep -c "macros/\(oa\|bg\|pad_ref\)"
+```
+
+</details>
+
+All three rebuild identically (XOR 0) with every check passing. Committing s2d_slot and pushing.
+
+*[Commit and push s2d_slot (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/stretto_s2d.py scripts/l2_slot/p3block.py scripts/l2_slot/s16_core.py scripts/l2_slot/s16_core_ref.py macros/gf180mcu_IOPadSingle2Diff/s2d_slot docs/migration/l2-slot/STRETTO_S2D.md docs/migration/l2-slot/BACKANNOTATION.md && git commit -q -F - <<'EOF'
+l2-slot: s2d_slot as a stretto (input pad floor redesign, g2-input-pad 3510adf9 = migration 54a0d32e)
+
+135.925 x 75 um = 10194.4 um2 against the previous strip's 195 x 75 = 14625 (-30.3 %), cells 87.1 %, sizes v8
+(drawn gate area 3303 um2, was 2578). Built by scripts/l2_slot/stretto_s2d.py: NMOS column (4 x 9 common-centroid
+sink with BN's 6.075 um column, five 30 / 3 cascodes as 15 um islands, the tree and the ringless switches / keeper /
+BNC on top), the 2-unit DDA tails and pairs (l1-pmos-arrays' generator), IP upright, then loads, load cascodes,
+deg_r2, bias tails, capl_pair and the PMOS singles. Task-R interface kept: 75 um strip, the pad cell's west pins at
+their exact heights (pin cells the router routes to), vref a feed-through; east pins for the slot pass.
+
+KLayout DRC 0, LVS match (sheets s2d_slot / s2d_units / s2d_pd, drawn dummies added, vref port), negative fails,
+Magic DRC 0, netgen match, LU.3 / LU.4 / LU.7 ok (substrate 3.2 %), rebuild XOR 0. Metal3 85.6 um2 in 87 pieces
+(28 forced pin accesses, the rest crossings over the NMOS column), listed in STRETTO_S2D.md; BACKANNOTATION.md
+section 9 (MDS1 / MDS2 re-derived, the l1 cells' dummies, nf -> m, vref port).
+
+Router: ports with several windows (feed-throughs), empty windows reported; p3block: sheets in several files, `add`,
+`extra_ports`. oa_core_pd, bg_core_pd, pad_ref_rb rebuild with XOR 0. s16_core_ref.py marked retired.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -u origin claude/l2-slot 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
+
+*[Rerun s2d_slot from a clean worktree of the pushed commit (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; rm -rf $S/wt_s2d; git worktree add -q $S/wt_s2d 59ec78bc && cd $S/wt_s2d && (timeout 1200 python3 scripts/l2_slot/p3prims.py fetch >/dev/null 2>&1; G=macros/gf180mcu_IOPadSingle2Diff/s2d_slot/layout/s2d_slot.gds; git show HEAD:$G > $S/s2d_ref.gds; timeout 1800 python3 scripts/l2_slot/p3block.py . s2d_slot all 2>&1 | grep "KLayout DRC" | cut -c1-200; python3 scripts/l2_slot/xor_gds.py $S/s2d_ref.gds $G s2d_slot); cd /home/user/gf180_cm_ip__single2diff2single && git worktree remove --force $S/wt_s2d
+```
+
+</details>
+
+The clean-worktree rerun of 59ec78bc gives the same check line and XOR 0. Updating the logs and reporting to the coordinator.
+
+*[Set task 34 to completed.]*
+
+*[Append the run log, re-export the chat log and push the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-13 (Europe/Berlin) s2d_slot stretto
+
+- Built on the defaults announced to the coordinator (its answers to the four questions still open): the task-R strip
+  (75 um, pad cell's west pins fixed), the sheets' 4 + 2 split, s16_core_ref.py only marked retired, pad75 not mine.
+- 59ec78bc: scripts/l2_slot/stretto_s2d.py; 135.925 x 75 um = 10194.4 um2 (previous strip 195 x 75 = 14625, -30.3 %),
+  cells 87.1 %, sizes v8. NMOS column (4 x 9 cc_grid sink, BN's two 6.075 um fingers in one column whose dummies are
+  6.075 too so the shared buses stay aligned; sink end dummies 1.115 um so it is as wide as the cascodes; five 30 / 3
+  cascodes as 15 um islands with their own south bar (substrate LU.7 2.93 -> 3.2 %); tree, switches, keeper, BNC on
+  top), 2-unit DDA tails / pairs from l1-pmos-arrays' generator, IP upright (lifted 0.1 um: its n-well poked out of
+  the strip), loads, load cascodes, deg_r2, bias tails, capl_pair, PMOS singles.
+- Pad pins: first as port windows plus post-step jogs -> shorts (the jogs crossed other nets in the west margin) and
+  M2.2a notches; then pin cells at the exact heights, which the router routes to and keeps clear. 1.4 um west margin
+  (the cascodes' vss bus end at y 55.3 blocked outn).
+- Router: ports with several windows, feed-throughs without terminals (vref), empty windows reported. p3block: sheets
+  in several files, `add` (drawn dummies: sink W 21.07 replacing MDS1 / MDS2, cascodes 6 um, tree 2.4 um, PMOS
+  vbpc / vcmfb / vbp dummies, deg_r2 dummy stripes; all right on the first LVS), `extra_ports` (vref).
+- KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, XOR 0, also from a clean worktree;
+  oa_core_pd / bg_core_pd / pad_ref_rb rebuilt with XOR 0. Metal3 85.6 um2 in 87 pieces (28 forced pin accesses).
+  Open: no supply rails (the previous strip had M1 + M2 + M3 rails for a 0.05 .. 0.45 Ohm vdd path).
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -1; python3 $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -F - <<'EOF'
+l2-slot: RUNLOG s2d_slot stretto; chat log re-exported
 
 Co-Authored-By: Claude [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
