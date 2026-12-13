@@ -83,6 +83,27 @@ start-up).
   (A1, A2, F1, F2 | M1, M2), which would put distance between M1 / M2 and the other input transistors; restored at
   once if a 2-unit DDA is wanted.
 
+**Narrow DDA variants for the input pad (13 Dec)**
+
+Coordinator, owner's decision of 13 Dec: all six DDA input units (M1 M2 A1 A2 F1 F2) go into the input pad cell's free
+left column, x 2.5..39.75 (37.25 um device keep-out) by about 131 um, together with `l1-passives`' narrow `deg_r6_ab`
+(43.65 um). Limits: outline <= 37.0 um wide each, pairs + tails <= about 85 um high; same circuit, same quad grid. The
+released `pmos_dda_pairs6` (41.64 x 28.52) and `pmos_dda_tails6` (40.12 x 42.58) stay as they are.
+
+| cell | outline | how it is narrower | latch-up (`lu_check.py --per-well`) |
+| --- | --- | --- | --- |
+| `pmos_dda_pairs6_narrow` | 37.00 x 27.68 | each tub without a closed ring: one n+ tap strip (2 contact rows) on the side facing the other row, the outer source strips on Metal1 down onto it; the n-well 0.60 around the p+ COMP on the other sides; column pitch 6.30 (was 6.94); W / E margin 0.45 | each of the 12 tubs: LU.4 10.52 um, LU.7 3.9 % |
+| `pmos_dda_tails6_narrow` | 36.72 x 45.08 | no ring sides on W / E (the n-well 0.60 beyond the end dummies); taps: N / S ring sides (3 contact rows) and the middle strip (4 rows); the middle source strips reach vdd through the end dummies' plates; column gap 0.36 (was 0.40); W / E margin 0.50 (Dualgate 0.40 beyond the gate heads, DV.8) | one well: LU.4 9.53 um, LU.7 3.3 % (2.0 % with two rows) |
+| stacked, tails below pairs | 37.00 x 72.76 | `row_check.py --ns` | DRC 0, LVS match (nets kept apart) |
+
+- Same devices, fingers and quad grid as the released cells: pairs W 20 L 1 as 2 x 10 um per tub, tails W 20 L 4 as
+  4 x 5 um; column order (top / upper stack) u2 u3 u0 u1 u4 u5, (bottom / lower stack) u3 u2 u1 u0 u5 u4.
+- W / E margins below the 0.85 um convention: the n-wells are 0.45 (pairs) / 0.50 um (tails) inside the outline on
+  those sides, so a neighbour's n-well on another potential must keep 1.70 um from them (1.25 / 1.20 um from the
+  outline); N / S keep 0.85, so the two cells stack at their outlines.
+- Ports as the released cells; pins (Metal2 labels on 4-via pads, `vdd` Metal1 on the ring): `layout/OUTLINES.md`.
+- Checks: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, for each.
+
 **Per cell**
 
 | cell (owner's note) | done |
@@ -142,6 +163,8 @@ start-up).
 | `pmos_unit_stack2` | **retired** (`layout/retired/`): 2 units, compact | 22.54 x 68.58 | 1b |
 | `pmos_dda_pairs6` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 6 units | 41.64 x 28.52 | review, `REWORK_DDA.md` |
 | `pmos_dda_tails6` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 6 units | 40.12 x 42.58 | review, `REWORK_DDA.md` |
+| `pmos_dda_pairs6_narrow` | input pad (13 Dec, owner: all six DDA units in the pad's free left column): `pmos_dda_pairs6` narrowed, tubs with one inner tap strip, W / E margin 0.45 | 37.0 x 27.68 | review, 13 Dec |
+| `pmos_dda_tails6_narrow` | input pad (13 Dec): `pmos_dda_tails6` narrowed, no W / E ring sides, gap 0.36, taps N / S (3 rows) + strip (4 rows), W / E margin 0.50 | 36.72 x 45.08 | review, 13 Dec |
 | `pmos_dda_pairs4` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 4 units | 27.76 x 28.52 | review, `REWORK_DDA.md` |
 | `pmos_dda_tails4` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 4 units | 29.32 x 42.58 | review, `REWORK_DDA.md` |
 | `pmos_dda_pairs2` | **retired** (`layout/retired/`, owner 9 Dec: one pair block per DDA): DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 2 units | 13.88 x 28.52 | review, `REWORK_DDA.md` |

@@ -135,8 +135,57 @@ def _tub(g, wf, l, nf, gn, dn, sn, pin):
     return nv, well
 
 
-def dda_pairs(n_units=6, w=20.0, l=1.0, nf=2, names=None, cell_name=None):
-    """Input pairs of n_units units, 2 rows of tubs (see the module docstring)."""
+def _tub_side(g, wf, l, nf, gn, dn, sn, pin, tap_rows=2):
+    """As _tub, but without a closed ring (narrow variant for the pad, 13 Dec): one n+ tap strip below the COMP
+    (the side away from the gate strap; tap_rows contact rows), the outer source strips run down onto it on Metal1.
+    The n-well encloses the p+ COMP by 0.60 on the other three sides. Latch-up per tub: LU.4 = the finger length,
+    LU.7 from the strip's contacts (two rows: about 3.9 % of the 20 um2 gate)."""
+    co, cp = R["co"], R["co_pitch"]
+    lx = 2 * R["sd_end"] + nf * l + (nf - 1) * R["sd_mid"]
+    x0 = snap(-lx / 2)
+    f = fingers(g, x0, 0.0, wf, l, nf, "p", "v", implant=False)
+    ga, gb = f["gates"][0][0], f["gates"][-1][1]
+    ys1, ys2 = round(wf + 0.30, 3), round(wf + 0.70, 3)
+    for (a, b) in f["gates"]:
+        g.box("poly", a, wf, b, ys2)
+    g.box("poly", ga, ys1, gb, ys2)
+    xs_c = positions(ga, gb, co, cp, R["co_enc"])
+    for xx in xs_c:
+        g.box("contact", xx, ys1 + 0.09, xx + co, ys1 + 0.09 + co)
+    gm1 = (xs_c[0] - 0.06, ys1, xs_c[-1] + co + 0.06, ys2)
+    g.box("m1", *gm1)
+    enp, enn = R["nw_enc_p"], R["nw_enc_n"]
+    tw = R["ring_w"] + (tap_rows - 1) * cp
+    ty2 = round(-(R["endcap"] + R["poly_comp"]), 3)                   # strip top: 0.30 from the poly end caps
+    ty1 = round(ty2 - tw, 3)
+    tx1, tx2 = round(x0 - enp + enn, 3), round(x0 + lx + enp - enn, 3)  # n-well encloses the strip by 0.16
+    g.box("comp", tx1, ty1, tx2, ty2)
+    g.box("nplus", tx1 - R["imp_enc"], ty1 - R["imp_enc"], tx2 + R["imp_enc"], ty2 + R["imp_enc"])
+    offs = [(tw - co) / 2] if tap_rows == 1 else [R["co_enc"] + r * cp for r in range(tap_rows)]
+    for o in offs:
+        for xx in positions(tx1, tx2, co, cp, R["co_enc"]):
+            g.box("contact", xx, ty1 + o, xx + co, ty1 + o + co)
+    g.box("m1", tx1, ty1, tx2, ty2)
+    for c in (f["sd_c"][0], f["sd_c"][-1]) if f["kind"][-1] == "s" else (f["sd_c"][0],):
+        g.box("m1", c - 0.19, ty1, c + 0.19, wf)                      # outer sources down onto the strip
+    g.box("pplus", x0 - R["imp_enc"] - 0.14, -0.28, x0 + lx + R["imp_enc"] + 0.14, wf + 0.28)
+    nv = {}
+    nv["g"], pg = via_pad(g, *gm1, nx=4, ny=1)
+    xd = f["sd_c"][1]
+    nv["d"], pd = via_pad(g, xd - 0.19, wf - 2.0, xd + 0.19, wf, nx=1, ny=4)
+    nv["s"], ps = via_pad(g, tx1, ty1, tx2, ty2, nx=4, ny=1)
+    for net, p in ((gn, pg), (dn, pd), (sn, ps)):
+        cx, cy = (p[0] + p[2]) / 2, (p[1] + p[3]) / 2
+        g.label("m2_label", net, cx, cy)
+        pin("m2", net, *_glob(g, cx, cy))
+    well = (x0 - enp, ty1 - enn, x0 + lx + enp, wf + enp)
+    g.box("nwell", *well)
+    return nv, well
+
+
+def dda_pairs(n_units=6, w=20.0, l=1.0, nf=2, names=None, cell_name=None, tap="ring"):
+    """Input pairs of n_units units, 2 rows of tubs (see the module docstring). tap "side": tubs without a closed
+    ring, one tap strip each on the side facing the other row (narrow variant, _tub_side)."""
     names = names or [f"u{i}" for i in range(n_units)]
     cell_name = cell_name or f"pmos_dda_pairs{n_units}"
     ly = new_layout()
@@ -145,10 +194,13 @@ def dda_pairs(n_units=6, w=20.0, l=1.0, nf=2, names=None, cell_name=None):
     wf = w / nf
     rg, rw, ne = R["ring_gap"], R["ring_w"], R["nw_enc_n"]
     lx = 2 * R["sd_end"] + nf * l + (nf - 1) * R["sd_mid"]
-    well_w = lx + 2 * (rg + rw + ne)
+    well_w = lx + 2 * (rg + rw + ne) if tap == "ring" else lx + 2 * R["nw_enc_p"]
     pitch = snap(well_w + R["nw_sp"])
     # local well extent in y: bottom -(endcap + poly_comp + rw + ne), top wf + 0.70 + poly_comp + rw + ne
     wb = R["endcap"] + R["poly_comp"] + rw + ne                         # well below the COMP (endcap side)
+    if tap == "side":                                                   # below the COMP: the 2-row tap strip
+        wb = R["endcap"] + R["poly_comp"] + R["ring_w"] + R["co_pitch"] + ne
+    tub = _tub if tap == "ring" else _tub_side
     y_dn = 0.0                                                          # bottom row (mirrored): COMP top at y_dn
     y_up = snap(y_dn + 2 * wb + R["nw_sp"])                             # top row: COMP bottom
     pins, devs, nvia = [], [], []
@@ -166,7 +218,7 @@ def dda_pairs(n_units=6, w=20.0, l=1.0, nf=2, names=None, cell_name=None):
                 g.t = kdb.DCplxTrans(1.0, 0.0, True, xc, y_dn)          # mirrored in y: strap at the bottom
             nm = names[u]
             gn, dn, sn = (f"{nm}_gp", f"{nm}_y", f"{nm}_sa") if dev == "a" else (f"{nm}_gn", f"{nm}_x", f"{nm}_sb")
-            nv, _ = _tub(g, wf, l, nf, gn, dn, sn, pin)
+            nv, _ = tub(g, wf, l, nf, gn, dn, sn, pin)
             nvia.append(dict(dev=f"M{dev}_{nm}", **nv))
             devs.append((f"M{dev}_{nm}", dn, gn, sn, sn, w, l, nf))
     g.t = kdb.DCplxTrans()
@@ -176,7 +228,7 @@ def dda_pairs(n_units=6, w=20.0, l=1.0, nf=2, names=None, cell_name=None):
         ports += [f"{nm}_gp", f"{nm}_gn", f"{nm}_x", f"{nm}_y", f"{nm}_sa", f"{nm}_sb"]
     bb = top.dbbox()
     info = dict(cell=cell_name, kind="dda_pairs", n_units=n_units, grid=rows, quads=quad_order(n_units),
-                params=dict(w=w, l=l, nf=nf), pitch=pitch, vias_per_pad=nvia,
+                params=dict(w=w, l=l, nf=nf, tap=tap), pitch=pitch, vias_per_pad=nvia,
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
                 detail=[round(bb.left, 3), round(bb.bottom, 3), round(min(bb.right, bb.left + 2 * pitch + 1.0), 3),
@@ -185,11 +237,14 @@ def dda_pairs(n_units=6, w=20.0, l=1.0, nf=2, names=None, cell_name=None):
 
 
 def dda_tails(n_units=6, w=20.0, l=4.0, nf=4, w_dum=1.0, gap=0.40, gate="vbp", src="vdd", ring_rows=1,
-              strip_rows=1, names=None, cell_name=None):
+              strip_rows=1, names=None, cell_name=None, ring_we=True):
     """Tail current sources of n_units units in one n-well (see the module docstring). Each column holds two
     stacks of nf horizontal fingers (lower device, upper device); between the stacks an n+ tap strip runs through
     the array (west dummy to east ring side), and the two facing source strips reach it on one Metal1 plate
-    (latch-up: LU.4 distance and the LU.7 tap-contact guideline; ring_rows / strip_rows contact rows)."""
+    (latch-up: LU.4 distance and the LU.7 tap-contact guideline; ring_rows / strip_rows contact rows).
+    ring_we False (narrow variant for the pad, 13 Dec): no ring sides on W / E; the n-well ends 0.60 beyond the end
+    dummies' COMP, the N / S ring sides and the strip run from well edge to well edge (n+ COMP 0.18 inside), the
+    middle source strips reach vdd through the end dummies' plates, the gate heads stay at the west end."""
     names = names or [f"u{i}" for i in range(n_units)]
     cell_name = cell_name or f"pmos_dda_tails{n_units}"
     ly = new_layout()
@@ -234,6 +289,9 @@ def dda_tails(n_units=6, w=20.0, l=4.0, nf=4, w_dum=1.0, gap=0.40, gate="vbp", s
     g.box("m2", xg - 0.19, gy0, xg + 0.19, gy1)
     rx1 = round(bar1 - rg, 3)
     rx2 = round(max(bar2 + R["poly_comp"], xdr2 + rg), 3)
+    if not ring_we:
+        ew, ee = round(xdl - R["nw_enc_p"], 3), round(xdr2 + R["nw_enc_p"], 3)     # the n-well's W / E edges
+        rx1, rx2 = round(ew + 0.18, 3), round(ee - 0.18, 3)                       # strip / ring COMP ends
     ry1, ry2 = round(cy_lo - rg, 3), round(cy_hi + lh + rg, 3)
     # sources: Metal1 bars from the west dummy to the east ring side; outer strips to the ring's bottom / top, the
     # strips facing the tap strip onto one plate with it
@@ -241,16 +299,18 @@ def dda_tails(n_units=6, w=20.0, l=4.0, nf=4, w_dum=1.0, gap=0.40, gate="vbp", s
         f0 = st[key][0]
         for i, (c, kind) in enumerate(zip(f0["sd_c"], f0["kind"])):
             if kind == "s":
-                g.box("m1", xdl, c - 0.19, rx2, c + 0.19)
+                xe_ = rx2 if ring_we else xdr2                 # without the E ring side: up to the E dummy's plate
+                g.box("m1", xdl, c - 0.19, xe_, c + 0.19)
                 if key == "lo" and i == 0:
-                    g.box("m1", xdl, ry1, rx2, c)
+                    g.box("m1", xdl, ry1, xe_, c)
                 if key == "hi" and i == nf:
-                    g.box("m1", xdl, c, rx2, ry2)
+                    g.box("m1", xdl, c, xe_, ry2)
     y_pl1, y_pl2 = lo0["sd_c"][nf] - 0.19, hi0["sd_c"][0] + 0.19
     g.box("m1", rx1, y_pl1, rx2, y_pl2)
     # the tap strip: n+ COMP from the west ring side to the east ring side (between the gate heads of the two stacks)
     g.box("comp", rx1, ys1, rx2, ys2)
-    g.box("nplus", rx1, ys1 - R["imp_enc"], rx2, ys2 + R["imp_enc"])
+    ie_x = 0.0 if ring_we else R["imp_enc"]          # open strip ends: the implant 0.16 beyond the COMP (NP.5di)
+    g.box("nplus", rx1 - ie_x, ys1 - R["imp_enc"], rx2 + ie_x, ys2 + R["imp_enc"])
     offs = [(sw - co) / 2] if strip_rows == 1 else [R["co_enc"] + r * cp for r in range(strip_rows)]
     for o in offs:
         for xx in positions(rx1 + 0.21, rx2 - 0.21, co, cp, R["co_enc"]):   # 0.35 um clear of the ring sides' contacts
@@ -286,9 +346,17 @@ def dda_tails(n_units=6, w=20.0, l=4.0, nf=4, w_dum=1.0, gap=0.40, gate="vbp", s
     for i in range(2):
         devs.append((f"TD{i}", src, gate, src, src, w_dum * 2 * nf, l, 2 * nf))
     # p+ implant over both stacks
-    g.box("pplus", rx1 + 0.20, ry1 + 0.20, rx2 - 0.20, ys1 - 0.20)
-    g.box("pplus", rx1 + 0.20, ys2 + 0.20, rx2 - 0.20, ry2 - 0.20)
-    ring = tap_ring(g, rx1, ry1, rx2, ry2, "p", rows=ring_rows)
+    if ring_we:
+        g.box("pplus", rx1 + 0.20, ry1 + 0.20, rx2 - 0.20, ys1 - 0.20)
+        g.box("pplus", rx1 + 0.20, ys2 + 0.20, rx2 - 0.20, ry2 - 0.20)
+        ring = tap_ring(g, rx1, ry1, rx2, ry2, "p", rows=ring_rows)
+    else:
+        px1, px2 = round(xdl - 0.30, 3), round(xdr2 + 0.30, 3)
+        g.box("pplus", px1, ry1 + 0.20, px2, ys1 - 0.20)
+        g.box("pplus", px1, ys2 + 0.20, px2, ry2 - 0.20)
+        # N / S sides only: tap_ring with both sides open draws the bottom / top bars, their implant and the n-well
+        # to the edges ew / ee, COMP and contacts 0.18 short of them
+        ring = tap_ring(g, ew, ry1, ee, ry2, "p", rows=ring_rows, open_={"W": ew, "E": ee})
     pin("m2", gate, xg, (gy0 + gy1) / 2)
     pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
     ports = []
@@ -297,7 +365,8 @@ def dda_tails(n_units=6, w=20.0, l=4.0, nf=4, w_dum=1.0, gap=0.40, gate="vbp", s
     ports += [gate, src]
     bb = top.dbbox()
     info = dict(cell=cell_name, kind="dda_tails", n_units=n_units, grid=rows, quads=quad_order(n_units),
-                params=dict(w=w, l=l, nf=nf, w_dum=w_dum, gap=gap, ring_rows=ring_rows, strip_rows=strip_rows),
+                params=dict(w=w, l=l, nf=nf, w_dum=w_dum, gap=gap, ring_rows=ring_rows, strip_rows=strip_rows,
+                            ring_we=ring_we),
                 vias_per_drain=nvia, gate_vias=nvg,
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
