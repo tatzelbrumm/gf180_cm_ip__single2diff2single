@@ -83,6 +83,65 @@ start-up).
   (A1, A2, F1, F2 | M1, M2), which would put distance between M1 / M2 and the other input transistors; restored at
   once if a 2-unit DDA is wanted.
 
+**Receiver PMOS arrays of `bias_dist_pd` (13 Dec)**
+
+Owner, 13 Dec 07:00 (via the coordinator): "The s16_bias_rx must get absorbed into matched transistor arrays on l1
+level"; specs from `l2-slot` (sheet g2-slot `bias_dist_pd` 1c3f2489). One cell per receiver x: the legs PM_* of gate
+line vpg_x plus the receiver's reference MPR_x (diode), W 24 L 4 as 4 islands of 6 um each; the legs' cascodes PC_*
+(W 12 L 1 as 2 islands of 6 um) plus the receiver's cascode diode MPRC_x (D = G = vpc_x, S = vpg_x); the series nodes
+c_* inside the cell. Generator `scripts/primitives/pmos_rx.py` (`rx_stack`).
+
+Bottom to top: bus channel C0 (cascode drains, vpc_x); the cascode line (L 1), one poly segment per cascode gate net,
+each with one 2 x 2-via gate head (the first at the west end, the middle ones in their segment's west gap, MPRC's at
+the east end); channel C1 (c_*, vpg_x); mirror line A (L 4, drains down); an n+ tap strip with both mirror lines'
+source rows on one Metal1 plate; mirror line B (drains up); channel C2 (c_*, vpg_x). The mirror islands stand in
+the cascode islands' columns, line A with each column's cascode leg above it (template rule G18: mirror drain and
+cascode source one node per column, the stubs merge), line B = line A turned by 180 degrees (every device's centroid at
+the array centre). Gate heads of the mirror lines at both ends, joined by Metal2 inside the ring; the east line runs
+on to the vpg_x buses of C1 and C2 (MPR's diode join; vpg_x pin). MPRC's drain bus vpc_x goes up to its gate head
+(diode join; vpc_x pin). The c_* buses of C1 and C2 are tied by one Metal1 strap each at the west side (R3). Every
+island stub is a full-width via strip (11 vias), gate heads 7 (mirror) / 4 (cascode) vias.
+
+| cell | outline um | mirror lines A / B | cascode line (segments) | LU.4 / LU.7 |
+| --- | --- | --- | --- | --- |
+| `bd_rxh0_pmos` | 50.28 x 22.10 | X X Y Y R R / R R Y Y X X (X = PM_s2d, Y = PM_d2s, R = MPR_h0) | PC_s2d x2 (vpcl_s2d_hb) / PC_d2s x2 (vpcl_d2s_hb) / MPRC_h0 x2 (vpc_h0) | 5.28 um / 5.0 % |
+| `bd_rxh1_pmos` | 35.26 x 20.12 | I I R R / R R I I (I = PM_irb_hb) | PC_irb_hb x2 (vpcl_irb_hb) / MPRC_h1 x2 (vpc_h1) | 5.06 um / 5.3 % |
+| `bd_rxe_pmos` | 65.30 x 24.08 | I I S S D D R R / R R D D S S I I | PC_irb x2 (vpcl_irb_ext) / PC_s2d x2 / PC_d2s x2 / MPRC_e x2 (vpc_e) | 5.28 um / 4.8 % |
+
+- Update the same day (g2-slot 2ccae785, owner: vcm from the bandgap only): H1 and E lose their ivcm leg
+  (PM_ivcm_*, PC_ivcm_*, port ivcm); `bd_rxh0_pmos` unchanged.
+- Dummies (for the sheets and the LVS reference), per cell: DM, D = S = B = vdd, G = vpg_x, W 4u L 4u nf 4 (four 1 um
+  islands, one at each end of both mirror lines); DCW, D = S = B = vdd, G = the first cascode segment's gate (vpcl_s2d_hb
+  / vpcl_irb_hb / vpcl_irb_ext), W 1u L 1u nf 1; DCE, D = S = B = vdd, G = vpc_x, W 1u L 1u nf 1.
+- Pins (R10): vdd on the ring (Metal1); vpg_x on the east Metal2 gate line; vpc_x on its bus at the east end; the cascode
+  drains on their C0 buses (Metal2 labels at the west ends); the vpcl_* on the cascode gate heads' Metal2 pads (just
+  above C0). Coordinates: `layout/OUTLINES.md`.
+- Checks: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, for each; single-row ring.
+
+**Narrow DDA variants for the input pad (13 Dec)**
+
+Coordinator, owner's decision of 13 Dec: all six DDA input units (M1 M2 A1 A2 F1 F2) go into the input pad cell's free
+left column, x 2.5..39.75 (37.25 um device keep-out) by about 131 um, together with `l1-passives`' narrow `deg_r6_ab`
+(43.65 um). Limits: outline <= 37.0 um wide each, pairs + tails <= about 85 um high; same circuit, same quad grid. The
+released `pmos_dda_pairs6` (41.64 x 28.52) and `pmos_dda_tails6` (40.12 x 42.58) stay as they are.
+
+| cell | outline | how it is narrower | latch-up (`lu_check.py --per-well`) |
+| --- | --- | --- | --- |
+| `bd_rxh0_pmos` | `bias_dist_pd`, receiver H0 (13 Dec): PM_s2d / PM_d2s_iref_hb + MPR_h0 (common centroid), cascodes PC_* + MPRC_h0, c_* local | 50.28 x 22.10 | review, 13 Dec |
+| `bd_rxh1_pmos` | `bias_dist_pd`, receiver H1: PM_irb_hb + MPR_h1, PC_irb_hb + MPRC_h1 (ivcm leg gone, g2-slot 2ccae785) | 35.26 x 20.12 | review, 13 Dec |
+| `bd_rxe_pmos` | `bias_dist_pd`, receiver E: legs irb, s2d, d2s + MPR_e, cascodes + MPRC_e (ivcm leg gone, 2ccae785) | 65.30 x 24.08 | review, 13 Dec |
+| `pmos_dda_pairs6_narrow` | 37.00 x 27.68 | each tub without a closed ring: one n+ tap strip (2 contact rows) on the side facing the other row, the outer source strips on Metal1 down onto it; the n-well 0.60 around the p+ COMP on the other sides; column pitch 6.30 (was 6.94); W / E margin 0.45 | each of the 12 tubs: LU.4 10.52 um, LU.7 3.9 % |
+| `pmos_dda_tails6_narrow` | 36.72 x 45.08 | no ring sides on W / E (the n-well 0.60 beyond the end dummies); taps: N / S ring sides (3 contact rows) and the middle strip (4 rows); the middle source strips reach vdd through the end dummies' plates; column gap 0.36 (was 0.40); W / E margin 0.50 (Dualgate 0.40 beyond the gate heads, DV.8) | one well: LU.4 9.53 um, LU.7 3.3 % (2.0 % with two rows) |
+| stacked, tails below pairs | 37.00 x 72.76 | `row_check.py --ns` | DRC 0, LVS match (nets kept apart) |
+
+- Same devices, fingers and quad grid as the released cells: pairs W 20 L 1 as 2 x 10 um per tub, tails W 20 L 4 as
+  4 x 5 um; column order (top / upper stack) u2 u3 u0 u1 u4 u5, (bottom / lower stack) u3 u2 u1 u0 u5 u4.
+- W / E margins below the 0.85 um convention: the n-wells are 0.45 (pairs) / 0.50 um (tails) inside the outline on
+  those sides, so a neighbour's n-well on another potential must keep 1.70 um from them (1.25 / 1.20 um from the
+  outline); N / S keep 0.85, so the two cells stack at their outlines.
+- Ports as the released cells; pins (Metal2 labels on 4-via pads, `vdd` Metal1 on the ring): `layout/OUTLINES.md`.
+- Checks: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, for each.
+
 **Per cell**
 
 | cell (owner's note) | done |
@@ -142,6 +201,8 @@ start-up).
 | `pmos_unit_stack2` | **retired** (`layout/retired/`): 2 units, compact | 22.54 x 68.58 | 1b |
 | `pmos_dda_pairs6` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 6 units | 41.64 x 28.52 | review, `REWORK_DDA.md` |
 | `pmos_dda_tails6` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 6 units | 40.12 x 42.58 | review, `REWORK_DDA.md` |
+| `pmos_dda_pairs6_narrow` | input pad (13 Dec, owner: all six DDA units in the pad's free left column): `pmos_dda_pairs6` narrowed, tubs with one inner tap strip, W / E margin 0.45 | 37.0 x 27.68 | review, 13 Dec |
+| `pmos_dda_tails6_narrow` | input pad (13 Dec): `pmos_dda_tails6` narrowed, no W / E ring sides, gap 0.36, taps N / S (3 rows) + strip (4 rows), W / E margin 0.50 | 36.72 x 45.08 | review, 13 Dec |
 | `pmos_dda_pairs4` | DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 4 units | 27.76 x 28.52 | review, `REWORK_DDA.md` |
 | `pmos_dda_tails4` | DDA tail sources Ta / Tb, one n-well, gate lines on vbp (9 Dec), 4 units | 29.32 x 42.58 | review, `REWORK_DDA.md` |
 | `pmos_dda_pairs2` | **retired** (`layout/retired/`, owner 9 Dec: one pair block per DDA): DDA input pairs, one tub per device, units as 2 x 2 quads, no gap (9 Dec), 2 units | 13.88 x 28.52 | review, `REWORK_DDA.md` |

@@ -26,6 +26,7 @@ import pmos_arrays  # noqa: E402
 import pmos_dda  # noqa: E402
 import pmos_slot  # noqa: E402
 import pmos_rework  # noqa: E402
+import pmos_rx  # noqa: E402
 import render  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -69,6 +70,22 @@ PRIMITIVES = {
     "pmos_dda_pairs2": (pmos_dda.dda_pairs, dict(n_units=2, cell_name="pmos_dda_pairs2"), ("u0_gp", "u0_gn")),
     "pmos_dda_tails6": (pmos_dda.dda_tails, dict(n_units=6, ring_rows=2, cell_name="pmos_dda_tails6"),
                         ("u0_sa", "vbp")),
+    # narrow variants for the input pad's free left column (coordinator, owner's decision 13 Dec: all six DDA units in
+    # the pad, x 2.5..39.75 = 37.25 um device keep-out; outline <= 37.0 um, pairs + tails <= about 85 um high): the
+    # same circuits and quad grid; tubs with one tap strip on their inner side instead of a closed ring, tails without
+    # ring sides on W / E (taps: N / S ring sides and the middle strip), column gap 0.36, W / E margin 0.45 um
+    # receiver PMOS arrays of bias_dist_pd (owner, 13 Dec 07:00: "The s16_bias_rx must get absorbed into matched
+    # transistor arrays on l1 level"; specs from l2-slot): legs + reference MPR common centroid on two mirror gate
+    # lines, the cascodes + MPRC on one segmented cascode line below, c_* inside the cell (pmos_rx.py)
+    "bd_rxh0_pmos": (pmos_rx.bd_rxh0_pmos, dict(cell_name="bd_rxh0_pmos"), ("d_s2d_iref", "vpcl_s2d_hb")),
+    "bd_rxh1_pmos": (pmos_rx.bd_rxh1_pmos, dict(cell_name="bd_rxh1_pmos"), ("d_irb", "vpcl_irb_hb")),
+    "bd_rxe_pmos": (pmos_rx.bd_rxe_pmos, dict(cell_name="bd_rxe_pmos"), ("d_irb", "vpcl_irb_ext")),
+    "pmos_dda_pairs6_narrow": (pmos_dda.dda_pairs, dict(n_units=6, tap="side", margin_we=0.45,
+                                                        cell_name="pmos_dda_pairs6_narrow"), ("u0_gp", "u0_gn")),
+    # tails: W / E margin 0.50, so that the Dualgate (= outline) keeps 0.40 beyond the gate heads (DV.8)
+    "pmos_dda_tails6_narrow": (pmos_dda.dda_tails, dict(n_units=6, ring_rows=3, strip_rows=4, gap=0.36, ring_we=False,
+                                                        margin_we=0.50, cell_name="pmos_dda_tails6_narrow"),
+                               ("u0_sa", "vbp")),
     "pmos_dda_tails4": (pmos_dda.dda_tails, dict(n_units=4, ring_rows=2, cell_name="pmos_dda_tails4"),
                         ("u0_sa", "vbp")),
     "pmos_dda_tails2": (pmos_dda.dda_tails, dict(n_units=2, cell_name="pmos_dda_tails2"), ("u0_sa", "vbp")),
@@ -250,7 +267,7 @@ def lay_dir(name):
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
-def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0, nocontact=(), multivia=True):
+def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0, nocontact=(), multivia=True, margin_we=None):
     """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
     outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
     NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
@@ -274,7 +291,9 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14, shared=(), pad_ns=0.0, noc
     for ci in top.called_cells():
         ly.cell(ci).shapes(dg).clear()
     nw = kdb.Region(top.begin_shapes_rec(ly.layer(21, 0)))
-    wb = nw.bbox().to_dtype(ly.dbu).enlarged(margin, margin)
+    # margin_we: a smaller margin on the W / E sides for cells sized to a given slot (pad free zone, 13 Dec): the
+    # n-well is then margin_we inside the outline there, and the integration keeps the well spacing to neighbours
+    wb = nw.bbox().to_dtype(ly.dbu).enlarged(margin if margin_we is None else margin_we, margin)
     # pad_ns: switch_row joins two pin lines of one net beyond the ring by a Metal1 bar with Via1, which then sets the
     # bounding box, so they sat on the outline itself; pad_ns keeps them that far inside the N / S edges (found 8 Dec:
     # a cell abutting pmos_s2d_pd_switches' S edge gave M2.2a at the corners)
@@ -384,8 +403,11 @@ def build(name):
     shared = kw.pop("shared", ())                 # task R P9: ring sides shared with a neighbour (outline option)
     pad_ns = kw.pop("pad_ns", 0.0)
     nocontact = kw.pop("nocontact", ())
+    margin_we = kw.pop("margin_we", None)
     ly, top, info, ports = gen(**kw)
-    finalize(ly, top, info, shared=shared, pad_ns=pad_ns, nocontact=nocontact)
+    finalize(ly, top, info, shared=shared, pad_ns=pad_ns, nocontact=nocontact, margin_we=margin_we)
+    if margin_we is not None:
+        info["margin_we"] = margin_we
     cell = info["cell"]
     lay = lay_dir(cell)
     net = os.path.join(OUT, "netlist", "schematic")

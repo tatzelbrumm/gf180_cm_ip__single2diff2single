@@ -8,7 +8,8 @@ cells are kept apart (every label and every reference net gets the suffix _<inde
 both cascode cells of bias_dist_pd) do not merge. The latch-up check per well is left to
 scripts/l2_slot/lu_check.py --per-well on the written GDS.
 
-usage: python3 -I scripts/primitives/row_check.py <outdir> <cell>[:R180] <cell>[:R180] ... [--keep vdd] [--lib DIR]
+usage: python3 -I scripts/primitives/row_check.py <outdir> <cell>[:R180] <cell>[:R180] ... [--keep vdd] [--lib DIR] [--ns]
+  --ns   a column instead of a row: the cells stacked bottom to top, outlines abutting, left edges aligned
 """
 import os
 import re
@@ -22,7 +23,7 @@ import l1_checks  # noqa: E402
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../macros/l1_pmos_primitives")
 
 
-def main(out, specs, keep=("vdd",), lib=LIB, name="row"):
+def main(out, specs, keep=("vdd",), lib=LIB, name="row", ns=False):
     os.makedirs(out, exist_ok=True)
     ly = kdb.Layout()
     ly.dbu = 0.001
@@ -42,13 +43,14 @@ def main(out, specs, keep=("vdd",), lib=LIB, name="row"):
             for sh in list(tc.shapes(li).each()):
                 if sh.is_text() and sh.text_string not in keep:
                     sh.text_string = f"{sh.text_string}_{i}"
+        dx, dy = (0.0, xw) if ns else (xw, 0.0)
         if rot == "R180":
-            t = kdb.DTrans(kdb.DTrans.R180, kdb.DVector(xw + ob.right, ob.top))
+            t = kdb.DTrans(kdb.DTrans.R180, kdb.DVector(dx + ob.right, dy + ob.top))
         else:
             assert rot == "", spec
-            t = kdb.DTrans(kdb.DVector(xw - ob.left, -ob.bottom))
+            t = kdb.DTrans(kdb.DVector(dx - ob.left, dy - ob.bottom))
         top.insert(kdb.DCellInstArray(tc.cell_index(), t))
-        xw += ob.width()
+        xw += ob.height() if ns else ob.width()
     top.flatten(True)
     pr = ly.layer(0, 0)
     bb = kdb.Region(top.shapes(pr)).bbox()
@@ -89,4 +91,6 @@ if __name__ == "__main__":
             opts[k] = a[j + 1]
             del a[j:j + 2]
     keep = tuple(opts.get("--keep", "vdd").split(","))
-    sys.exit(0 if main(a[0], a[1:], keep, opts.get("--lib", LIB), opts.get("--name", "row")) else 1)
+    ns = "--ns" in a
+    a = [x for x in a if x != "--ns"]
+    sys.exit(0 if main(a[0], a[1:], keep, opts.get("--lib", LIB), opts.get("--name", "row"), ns) else 1)

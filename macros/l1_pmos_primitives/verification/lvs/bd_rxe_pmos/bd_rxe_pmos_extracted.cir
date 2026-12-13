@@ -1,0 +1,25 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 09:10
+
+.SUBCKT bd_rxe_pmos d_d2s_iref d_irb d_s2d_iref vdd vpc_e vpcl_d2s_ext
++ vpcl_irb_ext vpcl_s2d_ext vpg_e
+M$1 vdd vpg_e vdd vdd pfet_06v0 L=4U W=4U AS=1.76P AD=1.76P PS=11.52U PD=11.52U
+M$2 vdd vpg_e vpg_e vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
++ PD=51.52U
+M$3 vdd vpg_e \$11 vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
++ PD=51.52U
+M$4 vdd vpg_e \$9 vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
++ PD=51.52U
+M$5 \$9 vpcl_s2d_ext d_s2d_iref vdd pfet_06v0 L=1U W=12U AS=5.28P AD=5.28P
++ PS=25.76U PD=25.76U
+M$7 \$7 vpg_e vdd vdd pfet_06v0 L=4U W=24U AS=10.56P AD=10.56P PS=51.52U
++ PD=51.52U
+M$12 vpg_e vpc_e vpc_e vdd pfet_06v0 L=1U W=12U AS=5.28P AD=5.28P PS=25.76U
++ PD=25.76U
+M$19 \$11 vpcl_d2s_ext d_d2s_iref vdd pfet_06v0 L=1U W=12U AS=5.28P AD=5.28P
++ PS=25.76U PD=25.76U
+M$23 \$7 vpcl_irb_ext d_irb vdd pfet_06v0 L=1U W=12U AS=5.28P AD=5.28P
++ PS=25.76U PD=25.76U
+M$24 vdd vpc_e vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$28 vdd vpcl_irb_ext vdd vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
++ PD=2.88U
+.ENDS bd_rxe_pmos

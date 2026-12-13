@@ -1,0 +1,46 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class bd_rxe_pmos (0):  Merged 19 parallel devices.
+Subcircuit summary:
+Circuit 1: bd_rxe_pmos                     |Circuit 2: bd_rxe_pmos                     
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (30->11)                         |pfet_06v0 (11)                             
+Number of devices: 11                      |Number of devices: 11                      
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bd_rxe_pmos                     |Circuit 2: bd_rxe_pmos                     
+-------------------------------------------|-------------------------------------------
+d_irb                                      |d_irb                                      
+d_s2d_iref                                 |d_s2d_iref                                 
+d_d2s_iref                                 |d_d2s_iref                                 
+vpcl_s2d_ext                               |vpcl_s2d_ext                               
+vpcl_d2s_ext                               |vpcl_d2s_ext                               
+vpc_e                                      |vpc_e                                      
+vdd                                        |vdd                                        
+vpg_e                                      |vpg_e                                      
+vpcl_irb_ext                               |vpcl_irb_ext                               
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bd_rxe_pmos and bd_rxe_pmos are equivalent.
+
+Final result: Circuits match uniquely.
+.

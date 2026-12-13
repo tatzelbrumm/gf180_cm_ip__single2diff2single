@@ -1,0 +1,275 @@
+{
+ "cell": "bd_rxh0_pmos",
+ "kind": "rx_stack",
+ "mirror_rows": [
+  [
+   "X",
+   "X",
+   "Y",
+   "Y",
+   "R",
+   "R"
+  ],
+  [
+   "R",
+   "R",
+   "Y",
+   "Y",
+   "X",
+   "X"
+  ]
+ ],
+ "mirror_devs": {
+  "X": [
+   "PM_s2d_iref_hb",
+   "c_s2d_iref_hb"
+  ],
+  "Y": [
+   "PM_d2s_iref_hb",
+   "c_d2s_iref_hb"
+  ],
+  "R": [
+   "MPR_h0",
+   "vpg_h0"
+  ]
+ },
+ "casc": [
+  {
+   "gate": "vpcl_s2d_hb",
+   "islands": [
+    "PC_s2d_iref_hb",
+    "PC_s2d_iref_hb"
+   ]
+  },
+  {
+   "gate": "vpcl_d2s_hb",
+   "islands": [
+    "PC_d2s_iref_hb",
+    "PC_d2s_iref_hb"
+   ]
+  },
+  {
+   "gate": "vpc_h0",
+   "islands": [
+    "MPRC_h0",
+    "MPRC_h0"
+   ]
+  }
+ ],
+ "vias_heads": [
+  [
+   "vpcl_s2d_hb",
+   4
+  ],
+  [
+   "vpcl_d2s_hb",
+   4
+  ],
+  [
+   "vpc_h0",
+   4
+  ],
+  [
+   "vpg_h0",
+   7
+  ],
+  [
+   "vpg_h0",
+   7
+  ],
+  [
+   "vpg_h0",
+   7
+  ],
+  [
+   "vpg_h0",
+   7
+  ]
+ ],
+ "stubs_reduced": [],
+ "dummies": [
+  {
+   "name": "DM",
+   "d": "vdd",
+   "g": "vpg_h0",
+   "s": "vdd",
+   "w": 4.0,
+   "l": 4.0,
+   "nf": 4,
+   "note": "4 islands of 1 um: one at each end of both mirror lines"
+  },
+  {
+   "name": "DCW",
+   "d": "vdd",
+   "g": "vpcl_s2d_hb",
+   "s": "vdd",
+   "w": 1.0,
+   "l": 1.0,
+   "nf": 1,
+   "note": "west end of the cascode line"
+  },
+  {
+   "name": "DCE",
+   "d": "vdd",
+   "g": "vpc_h0",
+   "s": "vdd",
+   "w": 1.0,
+   "l": 1.0,
+   "nf": 1,
+   "note": "east end of the cascode line"
+  }
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  50.28,
+  22.1
+ ],
+ "size": [
+  50.28,
+  22.1
+ ],
+ "pins": [
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 25.14,
+   "y": 1.19
+  },
+  {
+   "name": "vpg_h0",
+   "layer": "m2",
+   "x": 47.9,
+   "y": 13.75
+  },
+  {
+   "name": "vpc_h0",
+   "layer": "m2",
+   "x": 48.16,
+   "y": 3.11
+  },
+  {
+   "name": "d_s2d_iref",
+   "layer": "m2",
+   "x": 6.73,
+   "y": 1.79
+  },
+  {
+   "name": "d_d2s_iref",
+   "layer": "m2",
+   "x": 20.85,
+   "y": 2.45
+  },
+  {
+   "name": "vpcl_s2d_hb",
+   "layer": "m2",
+   "x": 4.22,
+   "y": 4.49
+  },
+  {
+   "name": "vpcl_d2s_hb",
+   "layer": "m2",
+   "x": 19.7,
+   "y": 4.49
+  }
+ ],
+ "devices": [
+  [
+   "PM_s2d_iref_hb",
+   "c_s2d_iref_hb",
+   "vpg_h0",
+   "vdd",
+   "vdd",
+   24.0,
+   4.0,
+   4
+  ],
+  [
+   "PM_d2s_iref_hb",
+   "c_d2s_iref_hb",
+   "vpg_h0",
+   "vdd",
+   "vdd",
+   24.0,
+   4.0,
+   4
+  ],
+  [
+   "MPR_h0",
+   "vpg_h0",
+   "vpg_h0",
+   "vdd",
+   "vdd",
+   24.0,
+   4.0,
+   4
+  ],
+  [
+   "DM",
+   "vdd",
+   "vpg_h0",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ],
+  [
+   "PC_s2d_iref_hb",
+   "d_s2d_iref",
+   "vpcl_s2d_hb",
+   "c_s2d_iref_hb",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ],
+  [
+   "PC_d2s_iref_hb",
+   "d_d2s_iref",
+   "vpcl_d2s_hb",
+   "c_d2s_iref_hb",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ],
+  [
+   "MPRC_h0",
+   "vpc_h0",
+   "vpc_h0",
+   "vpg_h0",
+   "vdd",
+   12.0,
+   1.0,
+   2
+  ],
+  [
+   "DCW",
+   "vdd",
+   "vpcl_s2d_hb",
+   "vdd",
+   "vdd",
+   1.0,
+   1.0,
+   1
+  ],
+  [
+   "DCE",
+   "vdd",
+   "vpc_h0",
+   "vdd",
+   "vdd",
+   1.0,
+   1.0,
+   1
+  ]
+ ],
+ "vias": {
+  "single": 0,
+  "grown": 0,
+  "cuts_added": 0,
+  "left_single": 0
+ },
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

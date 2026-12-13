@@ -1,0 +1,10 @@
+* bd_rxh1_pmos: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt bd_rxh1_pmos vpg_h1 vpc_h1 vpcl_irb_hb d_irb vdd
+XPM_irb_hb c_irb_hb vpg_h1 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XMPR_h1 vpg_h1 vpg_h1 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XDM vdd vpg_h1 vdd vdd pfet_06v0 W=4u L=4u nf=4
+XPC_irb_hb d_irb vpcl_irb_hb c_irb_hb vdd pfet_06v0 W=12u L=1u nf=2
+XMPRC_h1 vpc_h1 vpc_h1 vpg_h1 vdd pfet_06v0 W=12u L=1u nf=2
+XDCW vdd vpcl_irb_hb vdd vdd pfet_06v0 W=1u L=1u nf=1
+XDCE vdd vpc_h1 vdd vdd pfet_06v0 W=1u L=1u nf=1
+.ends
