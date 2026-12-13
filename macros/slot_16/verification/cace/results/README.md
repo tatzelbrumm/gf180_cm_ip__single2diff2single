@@ -12,6 +12,38 @@ cases) was designed but never run: its transient stalled in a 5-case smoke test,
 Case-by-case difference: `compare_schematic_rcx.md` (largest: vcm 3.4 mV, vref 2.5 mV, I(vdd_5v0) 3.8 uA,
 I(vdd_3v3) 10 nA).
 
+## Rerun 13 Dec ~09:15 UTC: bandgap on whenever the word is valid (owner decision)
+
+The decoder now sets en_bg = valid. In bias_dist_pd, ivcm is one bandgap leg.
+
+| Mode | Pass | Note |
+| --- | ---: | --- |
+| 0 OA | **17 / 17** | vcm 1.088 .. 1.149 V (was 3 / 17) |
+| 1 bandgap | 14 / 14 | |
+| 2 .. 5 | 4 / 4 (no limits) | typical vcm 1.131 V, vref 0.636 V; ext vcm 1.250 V |
+| 6 disabled | 3 / 4 | vdd_3v3 656 nA at ff 125 C 3.6 / 5.5 V (limit 240 nA): the decoder's static current, still open |
+
+The OA mode now carries the bandgap core: typical I(vdd_5v0) is 176.5 uA (was 164.8 uA).
+
+## Rerun 13 Dec 07:20 UTC: slot with the switch matrix and the redesigned bias_dist_pd (schematic view)
+
+Template rebuilt for the 13 Dec slot. It drives all 24 dig_in bits with the switch-matrix code word; the mode table is in
+`../templates/slot_16_tb_modes.sch` and `scripts/g2slot/cace_slot16.py`. `ibias0` / `ibias1` get 0 A and `vbias` 1.0 V.
+- Mode mapping: 0 OA straight; 1 bandgap (BIN = BOUT = BRB = 01); 2 swap (SIG 001); 3 mon (SIG 100);
+  4 feed (SIG 011, input pad off); 5 ext (VCM 10 from bus 2; vref stays on the replica because VCM has priority); 6 disabled.
+- The supply parameters are renamed pv3 / pv5. A parameter named vdd3 replaced the switch matrix's net vdd3 in ngspice,
+  so the decoder ran unpowered and every code read as "not valid". The CACE condition names stay vdd3 / vdd5.
+
+| Mode | Pass | Note |
+| --- | ---: | --- |
+| 0 OA | 3 / 17 | vcm 0.774 .. 1.444 V outside 1.03 .. 1.15 / 1.25 V: ivcm now follows BRB (OA leg), as in the pad_ref_rb deck |
+| 1 bandgap | 14 / 14 | |
+| 2 swap, 3 mon, 4 feed, 5 ext | 4 / 4 (no limits) | typical: vcm 1.056 V, vref 0.636 V; ext: vcm 1.250 V |
+| 6 disabled | 3 / 4 | vdd_3v3 675 nA at ff 125 C 3.6 / 5.5 V (limit 240 nA): the decoder's static current on vdd_3v3 |
+
+Per case: `schematic/cases.md`. The rcx view and the comparison below are from before the switch matrix.
+
+
 ## 13 Dec rerun of the schematic view: power-up transient (owner 13 Dec)
 
 The deck's DC operating point was ill-conditioned at some corners: at default tolerances one case gave Ivdd3

@@ -130,83 +130,95 @@ XRPBC rd vpc rpb vdd5 pfet_06v0 W=12u L=1u nf=2
     ])
 
 # ---------------------------------------------------------------- bias_dist_pd
-def _bits(k):
-    return [(k >> i) & 1 for i in range(3)]
-
-DIST_TRUTH = [dict(name=f"tt_{sel}_{k}", analysis="op",
-                   params=dict(selv=("{vdd}" if sel == "bg" else 0), selbv=(0 if sel == "bg" else "{vdd}"),
-                               ioa=(0 if sel == "bg" else "{iu}"), rsv=("1k" if sel == "bg" else "1T"),
-                               **{f"e{j}": ("{vdd}" if b else 0) for j, b in enumerate(_bits(k))}),
-                   let=dict(i0="i(Vo0)", i1="i(Vo1)", i2="i(Vo2)", iv="i(Vov)"))
-              for sel in ("oa", "bg") for k in range(8)]
+# 13 Dec redesign: per-channel legs per source (OA, BG, harness receivers h0 / h1, external receiver e), one-hot cascode
+# selection by the decoder's select lines; the three receivers are inside the block. Codes per channel: 0 OA, 1 BG,
+# 2 harness, 3 external; IREF: 0 none, 1 OA, 2 BG.
+_SRCK = {"oa": 0, "bg": 1, "hb": 2, "ext": 3}
+def _sel_left():
+    d = {}
+    for gname in ("irb", "s2d", "d2s"):
+        for src, k in _SRCK.items():
+            d[f"{gname}_{src}"] = ("V", f"V{gname}{src}", f"dc {{s{gname}=={k}?vdd:0}}")
+            d[f"{gname}_{src}_b"] = ("V", f"V{gname}{src}b", f"dc {{s{gname}=={k}?0:vdd}}")
+    for src, k in (("oa", 1), ("bg", 2)):
+        d[f"iref_{src}"] = ("V", f"Viref{src}", f"dc {{siref=={k}?vdd:0}}")
+        d[f"iref_{src}_b"] = ("V", f"Viref{src}b", f"dc {{siref=={k}?0:vdd}}")
+    return d
+_OUTS = dict(i0="i(Vo0)", iv="i(Vov)", i1="i(Vo1)", i2="i(Vo2)", ii="i(Voi)")
+_ON = lambda code, **p: dict(sirb=code, ss2d=code, sd2s=code, **p)
 BLOCKS["bias_dist_pd"] = dict(
     dir="bias_dist_pd", symdir="bias_dist_pd", sym="bias_dist_pd.sym",
-    title="Distribution alone: leg currents, selection truth table, compliance, supply.",
-    notes=["DUT x1 = bias_dist_pd. Outputs iout0..2 and ivcm into ammeters Vo0..2 / Vov at vo (1.0 V; 0.7 / 1.4 V in the "
-           "compliance cases: the pads' NMOS diode range, INTERFACE.md).",
+    title="Distribution alone (13 Dec: per-channel legs, receivers inside): leg currents per source, mixed codes, switches, compliance, supply.",
+    notes=["DUT x1 = bias_dist_pd. Outputs irb, ivcm, s2d_iref, d2s_iref, iref into ammeters Vo0 / Vov / Vo1 / Vo2 / Voi at vo "
+           "(1.0 V; 0.7 / 1.4 V in the compliance cases: the NMOS diode range, INTERFACE.md).",
+           "Select lines from the channel codes sirb / ss2d / sd2s (0 OA, 1 BG, 2 harness, 3 external) and siref (0 none, 1 OA, "
+           "2 BG); receivers fed by 5 uA into iin_h0 / iin_h1 / iin_e and enabled by eh0 / eh1 / ee; output switches by eo.",
            "Stand-ins (STANDIN): [N1] the OA core's gate lines from diode-connected copies of P0 / P0C fed by the unit current "
-           "ioa (0.244 uA), with SVPG as a resistor rsv to vdd (1 TOhm on, 1 kOhm when the OA core is off: selbg = 1);",
-           "[N2] the bandgap core's gate lines from copies of PB / PBC fed by 5 uA (ibg), vpc_bg = vpg_bg - 0.38 V (Vcas; "
-           "the core's own vpg - vpc, bg_core_pd_tb). The bandgap runs whenever the slot is enabled.",
-           "Cases: on_oa / on_bg (op), compliance (vo 0.7 / 1.4 V), truth table (16 op: selbg x en0_b..en2_b)."],
+           "(0.244 uA); [N2] the bandgap core's gate lines from copies of PB / PBC fed by 5 uA, vpc_bg = vpg_bg - 0.38 V.",
+           "Cases: all channels on one source (on_oa / on_bg / on_hb / on_ext), mixed codes, output switches off, compliance."],
     sup={"vdd": "vdd5", "vss": "GND"}, supsrc=SUP5,
     left={"vpg_oa": ("lab", None, "vpg_oa"), "vpc_oa": ("lab", None, "vpc_oa"), "vpg_bg": ("lab", None, "vpg_bg"),
-          "vpc_bg": ("lab", None, "vpc_bg"), "en0_b": ("V", "Ve0", "dc {e0}"), "en1_b": ("V", "Ve1", "dc {e1}"),
-          "en2_b": ("V", "Ve2", "dc {e2}"), "selbg": ("V", "Vsel", "dc {selv}"), "selbg_b": ("V", "Vselb", "dc {selbv}")},
-    right={"iout0": ("VA", "Vo0", "dc {vo}"), "iout1": ("VA", "Vo1", "dc {vo}"), "iout2": ("VA", "Vo2", "dc {vo}"),
-           "ivcm": ("VA", "Vov", "dc {vo}")},
-    standin="""* [N1] OA core stand-in: diode-connected copies of P0 (4 / 4) and P0C (1 / 1) fed by the unit current ioa;
-*      SVPG (the core's pull-up when off) as rsv: 1 TOhm while the OA core runs, 1 kOhm when it is off (selbg = 1)
+          "vpc_bg": ("lab", None, "vpc_bg"),
+          "iin_h0": ("I", "Ih0", "dc {ih0}"), "en_h0": ("V", "Veh0", "dc {eh0}"),
+          "iin_h1": ("I", "Ih1", "dc {ih1}"), "en_h1": ("V", "Veh1", "dc {eh1}"),
+          "iin_e": ("I", "Ie", "dc {ie}"), "en_e": ("V", "Vee", "dc {ee}"),
+          "en_rb_b": ("V", "Verb", "dc {eo}"), "bch_s2d_b": ("V", "Ves", "dc {eo}"), "bch_d2s_b": ("V", "Ved", "dc {eo}"),
+          **_sel_left()},
+    right={"irb": ("VA", "Vo0", "dc {vo}"), "ivcm": ("VA", "Vov", "dc {vo}"), "s2d_iref": ("VA", "Vo1", "dc {vo}"),
+           "d2s_iref": ("VA", "Vo2", "dc {vo}"), "iref": ("VA", "Voi", "dc {vo}")},
+    standin="""* [N1] OA core stand-in: diode-connected copies of P0 (4 / 4) and P0C (1 / 1) fed by the unit current ioa
 XSP0 vpg_oa vpg_oa vdd5 vdd5 pfet_06v0 W=4u L=4u nf=1
 XSP0C vpc_oa vpc_oa vpg_oa vdd5 pfet_06v0 W=1u L=1u nf=1
 IOA vpc_oa 0 {ioa}
-RSV vpg_oa vdd5 {rsv}
 * [N2] bandgap core stand-in: copies of PB (24 / 4 nf 4) and PBC (12 / 1 nf 2), vpg_bg fed by ibg; vpc_bg = vpg_bg - vcas
 XSPB spb vpg_bg vdd5 vdd5 pfet_06v0 W=24u L=4u nf=4
 XSPBC vpg_bg vpc_bg spb vdd5 pfet_06v0 W=12u L=1u nf=2
 IBG vpg_bg 0 {ibg}
 VCAS vpg_bg vpc_bg {vcas}""",
-    standins=["[N1] OA core: diode-connected copies of P0 (4 / 4 um) and P0C (1 / 1 um) fed by the unit current 0.244 uA, "
-              "SVPG as a resistor to vdd (1 TOhm on / 1 kOhm off)",
+    standins=["[N1] OA core: diode-connected copies of P0 (4 / 4 um) and P0C (1 / 1 um) fed by the unit current 0.244 uA",
               "[N2] bandgap core: copies of PB (24 / 4 um nf 4) and PBC (12 / 1 um nf 2) fed by 5 uA, vpc_bg = vpg_bg - 0.38 V"],
-    params=dict(P_SUP, iu="0.244u", ioa="{iu}", rsv="1T", ibg="5u", vcas=0.38, vo=1.0, selv=0, selbv="{vdd}", e0=0, e1=0, e2=0),
-    cases=[dict(name="on_oa", analysis="op", let=dict(i0="i(Vo0)", i1="i(Vo1)", i2="i(Vo2)", iv="i(Vov)")),
-           dict(name="on_bg", analysis="op", params=dict(selv="{vdd}", selbv=0, ioa=0, rsv="1k"),
-                let=dict(i0="i(Vo0)", i1="i(Vo1)", i2="i(Vo2)", iv="i(Vov)")),
-           dict(name="oa_lo", analysis="op", params=dict(vo=0.7), let=dict(i1="i(Vo1)", iv="i(Vov)")),
-           dict(name="oa_hi", analysis="op", params=dict(vo=1.4), let=dict(i1="i(Vo1)", iv="i(Vov)")),
-           dict(name="bg_lo", analysis="op", params=dict(vo=0.7, selv="{vdd}", selbv=0, ioa=0, rsv="1k"), let=dict(i1="i(Vo1)")),
-           dict(name="bg_hi", analysis="op", params=dict(vo=1.4, selv="{vdd}", selbv=0, ioa=0, rsv="1k"), let=dict(i1="i(Vo1)")),
-           ] + DIST_TRUTH,
+    params=dict(P_SUP, iu="0.244u", ioa="{iu}", ibg="5u", vcas=0.38, vo=1.0, sirb=0, ss2d=0, sd2s=0, siref=0,
+                ih0="5u", ih1="5u", ie="5u", eh0="{vdd}", eh1="{vdd}", ee="{vdd}", eo=0),
+    cases=[dict(name="on_oa", analysis="op", params=_ON(0, siref=1), let=_OUTS),
+           dict(name="on_bg", analysis="op", params=_ON(1, siref=2), let=_OUTS),
+           dict(name="on_hb", analysis="op", params=_ON(2), let=_OUTS),
+           dict(name="on_ext", analysis="op", params=_ON(3), let=_OUTS),
+           dict(name="mixed", analysis="op", params=dict(sirb=2, ss2d=0, sd2s=1, siref=0), let=_OUTS),
+           dict(name="mixed2", analysis="op", params=dict(sirb=1, ss2d=3, sd2s=2, siref=1), let=_OUTS),
+           dict(name="sw_off", analysis="op", params=_ON(0, siref=0, eo="{vdd}"), let=_OUTS),
+           dict(name="rx_off", analysis="op", params=_ON(2, eh0=0, eh1=0, ee=0), let=_OUTS),
+           ] + [dict(name=f"{s}_{lh}", analysis="op", params=_ON(k, vo=v), let=dict(i1="i(Vo1)", iv="i(Vov)"))
+                for s, k in (("oa", 0), ("bg", 1), ("hb", 2)) for lh, v in (("lo", 0.7), ("hi", 1.4))],
     checks=[
-        dict(id="DI-I1", kind="I", what="truth table: a leg with enk_b = 1 is off (16 states x 3 legs)", unit="nA", scale=1e9,
-             limit=(None, 1.0),
-             fn=lambda R, c: [g(R, c, f"tt_{s}_{k}", f"i{j}") for s in ("oa", "bg") for k in range(8) for j in range(3) if _bits(k)[j]],
+        dict(id="DI-P1", kind="P", what="OA legs (all channels on OA, IREF on OA; ivcm excluded): i / (20 x unit) - 1", unit="%", scale=100,
+             limit=(-3, 3), fn=lambda R, c: [g(R, c, "on_oa", k) / (20 * 0.244e-6) - 1 for k in ("i0", "i1", "i2", "ii")],
+             src="proposed (PO = 20 x P0)"),
+        dict(id="DI-P2", kind="P", what="BG legs (all channels on BG, IREF on BG): i / 5 uA - 1", unit="%", scale=100,
+             limit=(-3, 3), fn=lambda R, c: [g(R, c, "on_bg", k) / 5e-6 - 1 for k in ("i0", "iv", "i1", "i2", "ii")],
+             src="proposed (1 : 1 copy of PB / PBC)"),
+        dict(id="DI-P5", kind="P", what="receiver legs (harness h0 / h1, external e; 5 uA in): i / 5 uA - 1", unit="%", scale=100,
+             limit=(-3, 3), fn=lambda R, c: [g(R, c, s, k) / 5e-6 - 1 for s in ("on_hb", "on_ext") for k in ("i0", "i1", "i2")],
+             src="proposed (MPR / MPRC 1 : 1 with the leg)"),
+        dict(id="DI-S3", kind="S", what="ivcm = the bandgap leg in every case (owner 13 Dec): i / 5 uA - 1", unit="%", scale=100,
+             limit=(-3, 3), fn=lambda R, c: [g(R, c, s, "iv") / 5e-6 - 1 for s in ("on_oa", "on_bg", "on_hb", "on_ext", "mixed", "mixed2", "sw_off", "rx_off")],
+             src="owner 13 Dec 07:55: the bandgap runs whenever the replica runs; vcm from the bandgap"),
+        dict(id="DI-S2", kind="S", what="mixed codes: each channel equals its source's value from the on_* cases, +-0.5 %", unit="%",
+             scale=100, limit=(-0.5, 0.5),
+             fn=lambda R, c: [g(R, c, "mixed", "i0") / g(R, c, "on_hb", "i0") - 1, g(R, c, "mixed", "i1") / g(R, c, "on_oa", "i1") - 1,
+                              g(R, c, "mixed", "i2") / g(R, c, "on_bg", "i2") - 1, g(R, c, "mixed2", "i0") / g(R, c, "on_bg", "i0") - 1,
+                              g(R, c, "mixed2", "i1") / g(R, c, "on_ext", "i1") - 1, g(R, c, "mixed2", "i2") / g(R, c, "on_hb", "i2") - 1,
+                              g(R, c, "mixed2", "ii") / g(R, c, "on_oa", "ii") - 1],
+             src="S16_SWITCH_MATRIX_MODES section 4 (each channel its own leg; no sharing)"),
+        dict(id="DI-I1", kind="I", what="off: output switches open (irb, s2d_iref, d2s_iref), IREF none, receivers disabled", unit="nA",
+             scale=1e9, limit=(None, 1.0),
+             fn=lambda R, c: [abs(g(R, c, "sw_off", k)) for k in ("i0", "i1", "i2", "ii")] + [abs(g(R, c, "rx_off", k)) for k in ("i0", "i1", "i2")],
              src="IHP macros/bias_dist_pd/testbenches/spice/tb_truth.spice (function); 1 nA proposed"),
-        dict(id="DI-I2", kind="I", what="truth table: a leg with enk_b = 0 carries its full current (vs all on), +-1 %", unit="%", scale=100,
-             limit=(-1.0, 1.0),
-             fn=lambda R, c: [g(R, c, f"tt_{s}_{k}", f"i{j}") / g(R, c, f"tt_{s}_0", f"i{j}") - 1
-                              for s in ("oa", "bg") for k in range(8) for j in range(3) if not _bits(k)[j]],
-             src="IHP tb_truth.spice (function); 1 % proposed"),
-        dict(id="DI-S1", kind="S", what="ivcm from the bandgap leg in every state (both selections, all enables): >= 4 uA", unit="uA",
-             scale=1e6, limit=(4.0, None),
-             fn=lambda R, c: [g(R, c, f"tt_{s}_{k}", "iv") for s in ("oa", "bg") for k in range(8)],
-             src="SUMMARY section 0 item 2 (the bandgap makes vcm whenever the slot is enabled)"),
-        dict(id="DI-P1", kind="P", what="OA legs: iout / (20 x unit) - 1", unit="%", scale=100, limit=(-3, 3),
-             fn=lambda R, c: [g(R, c, "on_oa", f"i{j}") / (20 * 0.244e-6) - 1 for j in range(3)], src="proposed (PO = 20 x P0)"),
-        dict(id="DI-P2", kind="P", what="BG legs: iout / 5 uA - 1 (PB0..2 = PB)", unit="%", scale=100, limit=(-3, 3),
-             fn=lambda R, c: [g(R, c, "on_bg", f"i{j}") / 5e-6 - 1 for j in range(3)], src="proposed (1 : 1 copy)"),
-        dict(id="DI-P3", kind="P", what="compliance: i(1.4 V) / i(0.7 V) - 1, OA and BG legs and ivcm", unit="%", scale=100,
-             limit=(-1, 1),
-             fn=lambda R, c: [g(R, c, "oa_hi", "i1") / g(R, c, "oa_lo", "i1") - 1, g(R, c, "bg_hi", "i1") / g(R, c, "bg_lo", "i1") - 1,
-                              g(R, c, "oa_hi", "iv") / g(R, c, "oa_lo", "iv") - 1],
+        dict(id="DI-P3", kind="P", what="compliance: i(1.4 V) / i(0.7 V) - 1, OA / BG / harness legs and ivcm", unit="%", scale=100,
+             limit=(-1, 1), fn=lambda R, c: [g(R, c, f"{s}_hi", k) / g(R, c, f"{s}_lo", k) - 1 for s in ("oa", "bg", "hb") for k in ("i1", "iv")],
              src="INTERFACE.md (iref pin 0.7 .. 1.4 V); 1 % proposed"),
-        dict(id="DI-P4", kind="P", what="leg to leg (systematic): max / min - 1 of iout0..2", unit="%", scale=100, limit=(None, 0.5),
-             fn=lambda R, c: [max(v) / min(v) - 1 for v in ([g(R, c, s, f"i{j}") for j in range(3)] for s in ("on_oa", "on_bg"))],
-             src="proposed"),
-        dict(id="DI-R1", kind="R", what="supply 3.0 -> 5.5 V, OA and BG legs (with ideal stand-in inputs)", unit="%", scale=100,
+        dict(id="DI-R1", kind="R", what="supply 3.0 -> 5.5 V, OA / BG / harness legs (ideal stand-in inputs)", unit="%", scale=100,
              limit=(-2, 2), when=AT55,
-             fn=lambda R, c: [g(R, c, s, "i1") / g(R, c, s, "i1", vdd=3.0) - 1 for s in ("on_oa", "on_bg")],
+             fn=lambda R, c: [g(R, c, s, "i1") / g(R, c, s, "i1", vdd=3.0) - 1 for s in ("on_oa", "on_bg", "on_hb")],
              src=OA_SRC + " (+0.3 .. +1.4 % with the core)"),
     ])
 

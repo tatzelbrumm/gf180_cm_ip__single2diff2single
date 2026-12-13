@@ -199,9 +199,9 @@ def sheet():
         s.path([pf("DVDD"), (pf("DVDD")[0], RAIL["ring"])], "ring")
         s.path([pf("VDD"), (pf("VDD")[0], RAIL["vddd"])], "vddd")
     # ---- source row (left to right) and the GND bus
-    X0 = -2900
-    sup = [("Vddd", "vddd", "\\{vdd3\\}"), ("Vring", "ring", "\\{vdd5\\}"),
-           ("V5", "vdd_5v0", "PWL(0 0 5u \\{vdd5\\})"), ("V3", "vdd_3v3", "PWL(0 0 5u \\{vdd3\\})")]
+    X0 = -6000
+    sup = [("Vddd", "vddd", "\\{pv3\\}"), ("Vring", "ring", "\\{pv5\\}"),
+           ("V5", "vdd_5v0", "PWL(0 0 5u \\{pv5\\})"), ("V3", "vdd_3v3", "PWL(0 0 5u \\{pv3\\})")]
     right_end = {"vddd": p1("VDD")[0], "ring": p1("DVDD")[0], "vdd_5v0": sp("vdd_5v0")[0], "vdd_3v3": sp("vdd_3v3")[0]}
     x = X0
     for name, net, val in sup:
@@ -214,15 +214,18 @@ def sheet():
         q = sp(net)
         s.wire(q, (q[0], RAIL[net]), net)
     x += 20
-    dig = [("Ven", "enable", "PWL(0 0 5u 0 10u \\{vdd3*ben\\})")] + \
-          [(f"Vd{k}", f"dig_in{k}", f"\\{{vdd3*b{k}\\}}") for k in range(7)]
-    for name, pin, val in dig:
-        net = "enable" if pin == "enable" else f"d{pin[-1]}"
-        q = sp(pin)
-        s.inst("devices/vsource.sym", x, YSRC, 0, 0, f'name={name} value="{val}" savecurrent=false')
-        s.path([(x, YSRC - 30), (x, q[1]), q], net)
-        s.inst("devices/lab_wire.sym", x + 60, q[1], 0, 0, f"name=lw_{net} sig_type=std_logic lab={net}")
-        x += 140
+    dig = [("Ven", "enable", "PWL(0 0 5u 0 10u \\{pv3*ben\\})")] + \
+          [(f"Vd{k}", f"dig_in{k}", f"\\{{pv3*b{k}\\}}") for k in range(7)]
+    def put_dig(items, x):
+        for name, pin, val in items:
+            net = "enable" if pin == "enable" else f"d{pin[6:]}"
+            q = sp(pin)
+            s.inst("devices/vsource.sym", x, YSRC, 0, 0, f'name={name} value="{val}" savecurrent=false')
+            s.path([(x, YSRC - 30), (x, q[1]), q], net)
+            s.inst("devices/lab_wire.sym", x + 60, q[1], 0, 0, f"name=lw_{net} sig_type=std_logic lab={net}")
+            x += 140
+        return x
+    x = put_dig(dig, x)
     x += 20
     RXS = [-600, -480, -600, -480]   # series resistors of the bus drives (horizontal, rot 1: M left, P right), staggered
     bus = [("Bf0", "analog_bus0", "bsource", 'VAR=V FUNC="v(vcm)+0.2" m=1', "Rf0", "\\{rfeed\\}", "f0"),
@@ -239,6 +242,18 @@ def sheet():
         s.wire((RX + 30, q[1]), q, net)
         s.inst("devices/lab_wire.sym", q[0] - 40, q[1], 0, 1, f"name=lw_{net} sig_type=std_logic lab={net}")
         x += 140
+    x += 20
+    # 13 Dec (switch matrix): dig_in7..23 (pins below the buses: their sources after the bus drives, nested), the
+    # harness bias currents ibias0 / ibias1 (0 A: harness current off) and vbias (1.0 V)
+    x = put_dig([(f"Vd{k}", f"dig_in{k}", f"\\{{pv3*b{k}\\}}") for k in range(7, 24)], x)
+    for name, pin, kind, val, net in (("Ib0", "ibias0", "isource", "0", "ib0"), ("Ib1", "ibias1", "isource", "0", "ib1"),
+                                      ("Vvb", "vbias", "vsource", "1.0", "vb")):
+        q = sp(pin)
+        s.inst(f"devices/{kind}.sym", x, YSRC, 0, 0, f'name={name} value={val}' + (" savecurrent=false" if kind == "vsource" else ""))
+        s.path([(x, YSRC - 30), (x, q[1]), q], net)
+        s.inst("devices/lab_wire.sym", x + 60, q[1], 0, 0, f"name=lw_{net} sig_type=std_logic lab={net}")
+        x += 140
+    assert x < -700, x
     for k, rx_ in ((0, -360), (1, -280)):   # meters on bus0 / bus1 (100 MOhm, as slot_modes)
         q = sp(f"analog_bus{k}")
         s.inst("devices/res.sym", rx_, YSRC, 0, 0, f"name=Rb{k} value=100Meg m=1")
@@ -274,16 +289,20 @@ def sheet():
              ".include CACE\\{PDK_ROOT\\}/CACE\\{PDK\\}/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice\n"
              "* ---- the pad parts (loads of the slot's core-edge pins)\n"
              ".include CACE\\{templates\\}/pad_parts.spice")
-    params = ("* ---- supplies and mode -> dig_in bits (scripts/g2slot/slot_modes.py CASES; key = dig_in3 1, dig_in4 0)\n"
-              ".param vdd3=CACE\\{vdd3=3.3\\} vdd5=CACE\\{vdd5=5.0\\} mode=CACE\\{mode=0\\}\n"
+    params = ("* ---- supplies and mode -> dig_in bits of the switch matrix (13 Dec; S16_SWITCH_MATRIX_MODES section 2):\n"
+              "*      SIG 2:0, BIN 4:3, BOUT 6:5, BRB 8:7, IREF 10:9, VCM 14:13, VREF 16:15, MON 18:17, KEY 21:20 (20 = 1, 21 = 0)\n"
+              "*      mode 0 OA, straight; 1 bandgap (BIN = BOUT = BRB = 01); 2 swap (SIG 001); 3 mon (SIG 100: straight,\n"
+              "*      tapped to bus 0 / 1); 4 feed (SIG 011: bus to the output pad, input pad off); 5 ext (VCM 10: vcm from\n"
+              "*      bus 2; vref stays on the replica, VCM wins); 6 disabled (enable 0)\n"
+              "* supply parameters pv3 / pv5: a parameter named like a net (vdd3 / vdd5 in the switch matrix) replaces that net in ngspice\n"
+              ".param pv3=CACE\\{vdd3=3.3\\} pv5=CACE\\{vdd5=5.0\\} mode=CACE\\{mode=0\\}\n"
               ".param ben = \\{mode==6 ? 0 : 1\\}\n"
               ".param b0 = \\{mode==2 || mode==4 ? 1 : 0\\}\n"
-              ".param b1 = \\{mode==3 || mode==4 ? 1 : 0\\}\n"
-              ".param b2 = \\{mode==4 ? 1 : 0\\}\n"
-              ".param b3 = \\{mode>=1 && mode<=5 ? 1 : 0\\}\n"
-              ".param b4 = 0\n"
-              ".param b5 = \\{mode==5 ? 1 : 0\\}\n"
-              ".param b6 = \\{mode==1 ? 1 : 0\\}\n"
+              ".param b1 = \\{mode==4 ? 1 : 0\\}\n"
+              ".param b2 = \\{mode==3 ? 1 : 0\\}\n"
+              ".param b3 = \\{mode==1 ? 1 : 0\\} b4 = 0 b5 = \\{mode==1 ? 1 : 0\\} b6 = 0 b7 = \\{mode==1 ? 1 : 0\\} b8 = 0\n"
+              ".param b9 = 0 b10 = 0 b11 = 0 b12 = 0 b13 = 0 b14 = \\{mode==5 ? 1 : 0\\} b15 = 0 b16 = 0 b17 = 0 b18 = 0 b19 = 0\n"
+              ".param b20 = 1 b21 = 0 b22 = 0 b23 = 0\n"
               ".param rfeed = \\{mode==4 ? 1e3 : 1e12\\}\n"
               ".param rext = \\{mode==5 ? 1e4 : 1e12\\}")
     ng = (".include CACE\\{DUT_path\\}\n.temp CACE\\{temp\\}\n"
@@ -499,7 +518,7 @@ def netcheck():
            ("x1", "s16_an_1_en_hvd", "=en_hvd"), ("XP0", "DVDD", "=ring"), ("XP0", "VDD", "=vddd"), ("XP0", "DVSS", "=0"),
            ("XP0", "VSS", "=0"), ("XP0", "pad", "=padin"), ("XP1", "DVDD", "=ring"), ("XP1", "VDD", "=vddd"),
            ("XP1", "DVSS", "=0"), ("XP1", "VSS", "=0"), ("XP1", "pad", "=padout")]
-    exp += [("x1", f"dig_in{k}", f"=d{k}") for k in range(7)] + [("x1", f"analog_bus{k}", f"=bus{k}") for k in range(4)]
+    exp += [("x1", f"dig_in{k}", f"=d{k}") for k in range(24)] + [("x1", "ibias0", "=ib0"), ("x1", "ibias1", "=ib1"), ("x1", "vbias", "=vb")] + [("x1", f"analog_bus{k}", f"=bus{k}") for k in range(4)]
     exp += [("x1", f"dig_out{k}", f"=do{k}") for k in range(12)]
     exp += [("x1", f"s16_an_0_{n}", f"XP0.{n}") for n in ["outp", "outn", "vcm", "vref", "vbp", "x", "y"]]
     exp += [("x1", f"s16_an_1_{n}", f"XP1.{n}") for n in ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"]]
@@ -511,7 +530,7 @@ def netcheck():
         if got is None or got != w:
             errs.append(f"{i}.{pin} = {got}, expected {want} ({w})")
     small = {"Vddd": "vddd 0", "Vring": "ring 0", "V5": "vdd_5v0 0", "V3": "vdd_3v3 0", "Ven": "enable 0",
-             **{f"Vd{k}": f"d{k} 0" for k in range(7)}, "Bf0": "f0 0", "Bf1": "f1 0", "Ve2": "e2 0", "Ve3": "e3 0",
+             **{f"Vd{k}": f"d{k} 0" for k in range(24)}, "Vvb": "vb 0", "Ib0": "ib0 0", "Ib1": "ib1 0", "Bf0": "f0 0", "Bf1": "f1 0", "Ve2": "e2 0", "Ve3": "e3 0",
              "Rf0": "bus0 f0", "Rf1": "bus1 f1", "Re2": "bus2 e2", "Re3": "bus3 e3", "Rb0": "bus0 0", "Rb1": "bus1 0",
              "Bpad": "padsrc 0", "Rsrc": "padin padsrc", "Rload": "padout 0"}
     seen = {}

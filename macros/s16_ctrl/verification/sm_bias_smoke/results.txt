@@ -1,6 +1,0 @@
- 27C A: BIN=10 BOUT=00 BRB=10   Is2d   5.2610 uA  Id2s   5.1237 uA  Irb   5.2610 uA | v_ioa 1.020 v_ibg 5.000 v_hb0 1.025 v_hb1 1.025 v_ext 3.039 | en_oa 5.00 en_bg 0.00 | I5 35.92 uA I3 0.00 uA
- 27C B: BIN=00 BOUT=00 BRB=01   Is2d   2.5641 uA  Id2s   2.5641 uA  Irb   5.1237 uA | v_ioa 0.913 v_ibg 1.020 v_hb0 3.205 v_hb1 3.555 v_ext 3.039 | en_oa 5.00 en_bg 5.00 | I5 20.25 uA I3 0.00 uA
- 27C C: BIN=01 BOUT=10 BRB=00   Is2d   5.1237 uA  Id2s   5.2610 uA  Irb   5.1237 uA | v_ioa 1.020 v_ibg 1.020 v_hb0 1.025 v_hb1 3.555 v_ext 3.039 | en_oa 5.00 en_bg 5.00 | I5 30.65 uA I3 0.00 uA
-125C A: BIN=10 BOUT=00 BRB=10   Is2d   5.2443 uA  Id2s   5.1276 uA  Irb   5.2443 uA | v_ioa 0.972 v_ibg 5.000 v_hb0 0.977 v_hb1 0.977 v_ext 3.074 | en_oa 5.00 en_bg 0.00 | I5 35.87 uA I3 0.06 uA
-125C B: BIN=00 BOUT=00 BRB=01   Is2d   2.5665 uA  Id2s   2.5665 uA  Irb   5.1276 uA | v_ioa 0.843 v_ibg 0.972 v_hb0 3.265 v_hb1 3.673 v_ext 3.074 | en_oa 5.00 en_bg 5.00 | I5 20.28 uA I3 0.06 uA
-125C C: BIN=01 BOUT=10 BRB=00   Is2d   5.1276 uA  Id2s   5.2443 uA  Irb   5.1276 uA | v_ioa 0.972 v_ibg 0.972 v_hb0 0.977 v_hb1 3.673 v_ext 3.074 | en_oa 5.00 en_bg 5.00 | I5 30.63 uA I3 0.06 uA

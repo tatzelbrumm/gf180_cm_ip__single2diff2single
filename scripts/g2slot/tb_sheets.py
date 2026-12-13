@@ -14,14 +14,14 @@ import xs
 TOP = "gf180_cm_ip__single2diff2single"
 TBDIR = f"{xs.ROOT}/testbenches/xschem"
 SIMDIR = f"{TBDIR}/simulations"
-DX, DY = 3280, -900          # DUT origin
+DX, DY = 5200, -1000         # DUT origin (13 Dec: up 100 so that the new top pins, down to y = 600, clear the source row)
 SRC_Y = -300                 # source row (centre); pins at -330 / -270
 GND_Y = -220                 # GND bus
 RAILS = {"vdd_5v0": -1400, "vdd_3v3": -1360, "vddd": -1320, "vdd5v0": -1280}
 SUP_SRC = [("V5", "vdd_5v0", 0), ("V3", "vdd_3v3", 200), ("Vddd", "vddd", 400), ("Vring", "vdd5v0", 600)]
-CTRL = ["enable"] + [f"dig_in{k}" for k in range(7)] + [f"analog_bus{k}" for k in range(4)] + ["s16_an_0"]
-CTRL_X0, CTRL_PITCH = 720, 180
-SRC_NAME = {"enable": "Ven", "s16_an_0": "Vin", **{f"dig_in{k}": f"Vd{k}" for k in range(7)},
+CTRL = ["enable"] + [f"dig_in{k}" for k in range(24)] + [f"analog_bus{k}" for k in range(4)] + ["ibias0", "ibias1", "vbias", "s16_an_0"]
+CTRL_X0, CTRL_PITCH = 720, 120
+SRC_NAME = {"enable": "Ven", "s16_an_0": "Vin", **{f"dig_in{k}": f"Vd{k}" for k in range(24)}, "ibias0": "Rbi0", "ibias1": "Rbi1", "vbias": "Vvb",
             **{f"analog_bus{k}": f"Rb{k}" for k in range(4)}}   # Rb: 100 MOhm meters on the bus pins, as in the slot decks
 
 MODEL = r"""
@@ -44,11 +44,11 @@ C1 1 2 \{2.1e-3*c_length*c_width\}
 
 MODE_WIN = [("default", 20, [("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)"),
              ("d2s_in", "v(x1.xs.d2s_vinp)-v(x1.xs.d2s_vinn)"), ("vbus0", "v(analog_bus0)"),
-             ("vbus1", "v(analog_bus1)"), ("en3", "v(x1.xs.en_3v3)"), ("i5_ua", "-1e6*i(V5)")])]
+             ("vbus1", "v(analog_bus1)"), ("en3", "v(x1.xs.en_s2d)"), ("i5_ua", "-1e6*i(V5)")])]
 MODE_WIN = [(n, t, MODE_WIN[0][2]) for n, t in (("default", 20), ("mon", 40), ("swap", 60), ("bg_select", 80),
                                                   ("disabled", 100))]
 PUP_WIN = [(n, t, [("i5_ua", "-1e6*i(V5)"), ("i3_ua", "-1e6*i(V3)"), ("vout", "v(s16_an_1)"),
-                   ("vcm_s", "v(x1.s16_an_0_vcm)"), ("en3", "v(x1.xs.en_3v3)")])
+                   ("vcm_s", "v(x1.s16_an_0_vcm)"), ("en3", "v(x1.xs.en_s2d)")])
            for n, t in (("v5_on_v3_off", 30), ("all_on_enabled", 85), ("after_v3_drop", 125))]
 
 def _windows(wins, span=9):
@@ -71,7 +71,7 @@ TB = {
                "Pass: s16_an_1 follows s16_an_0 - vref around the slot's vcm (1.10 V) with gain ~1."],
         src={"V5": "\\{v5\\}", "V3": "\\{v3\\}", "Vddd": "\\{vddd\\}", "Vring": "\\{vring\\}",
              "Ven": "\\{v3\\}", "Vin": "sin(\\{vin\\} 50m 100k 40u)",
-             **{f"Vd{k}": "0" for k in range(7)}},
+             "Vd20": "\\{v3\\}", "Vvb": "1.0"},
         ctrl=r"""
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.591 vterm=1.1
 .temp 27
@@ -96,17 +96,16 @@ write gf180_cm_ip__single2diff2single_tb_tran.raw
 """),
     "mode": dict(
         title="Slot mode / enable: slot 16 stepped through its modes in one run, input DC at vref + 0.1 V.",
-        notes=["Sequence (dig_in bits, key = dig_in3): 3-30 us default; 30-50 us mon (dig_in3 + dig_in1: outp / outn on "
-               "analog_bus0 / 1); 50-70 us swap (dig_in3 + dig_in0: round trip inverted);",
-               "70-90 us bg_select (dig_in3 + dig_in6: bandgap reference); 90-110 us disabled (enable = 0). feed / ext "
-               "need bus drivers and stay in slot_modes.py.",
+        notes=["Sequence (switch-matrix code word, key d20 = 1 / d21 = 0 throughout): 3-30 us default (SIG 000, OA); "
+               "30-50 us mon (SIG 100, d2: outp / outn also on analog_bus0 / 1); 50-70 us swap (SIG 001, d0: round trip inverted);",
+               "70-90 us bg_select (BIN = BOUT = BRB = 01: d3, d5, d7); 90-110 us disabled (enable = 0). feed / ext "
+               "need bus drivers and stay in the slot deck.",
                "Pass: s16_an_1 - vcm = +0.1 V (default, mon, bg_select), -0.1 V (swap); buses ~ vcm +- 0.1 V in mon; "
                "everything off and I(vdd_5v0) ~ 0 when disabled."],
         src={"V5": "\\{v5\\}", "V3": "\\{v3\\}", "Vddd": "\\{vddd\\}", "Vring": "\\{vring\\}",
              "Ven": "pulse(0 \\{v3\\} 2u 1u 1u 87u)", "Vin": "\\{vin\\}",
-             "Vd0": "pulse(0 \\{v3\\} 50u 1u 1u 20u)", "Vd1": "pulse(0 \\{v3\\} 30u 1u 1u 20u)",
-             "Vd2": "0", "Vd3": "pulse(0 \\{v3\\} 30u 1u 1u 60u)", "Vd4": "0", "Vd5": "0",
-             "Vd6": "pulse(0 \\{v3\\} 70u 1u 1u 20u)"},
+             "Vd0": "pulse(0 \\{v3\\} 50u 1u 1u 20u)", "Vd2": "pulse(0 \\{v3\\} 30u 1u 1u 20u)",
+             **{f"Vd{k}": "pulse(0 \\{v3\\} 70u 1u 1u 20u)" for k in (3, 5, 7)}, "Vd20": "\\{v3\\}", "Vvb": "1.0"},
         ctrl=(r"""
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
 .temp 27
@@ -126,7 +125,7 @@ tran 0.1u 110u 0 0.2u
                "A keeper (4 x 0.5/50 um, 0.2-2.3 uA per slot) would force 'off'; not added (owner decision pending)."],
         src={"V5": "pwl(0 0 5u 0 10u \\{v5\\})", "V3": "pulse(0 \\{v3\\} 40u 5u 2u 55u)", "Vddd": "\\{vddd\\}",
              "Vring": "\\{vring\\}", "Ven": "pwl(0 0 50u 0 51u \\{v3\\})", "Vin": "\\{vin\\}",
-             **{f"Vd{k}": "0" for k in range(7)}},
+             "Vd20": "pulse(0 \\{v3\\} 40u 5u 2u 55u)", "Vvb": "1.0"},
         ctrl=(r"""
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
 .temp 27
@@ -215,12 +214,12 @@ def build(kind):
         px, py = pin(n)
         s.wire(px, py, px, GND_Y, "GND")
     # ---- control / stimulus sources: staircase from '+' up to the pin row, then right to the pin
-    for k, net in enumerate(CTRL):
+    for k, net in enumerate(sorted(CTRL, key=lambda n: pin(n)[1])):   # nested staircases: top pin = leftmost source
         x = CTRL_X0 + CTRL_PITCH * k; px, py = pin(net); name = SRC_NAME[net]
         if name.startswith("Rb"):
             s.inst("devices/res.sym", name, x, SRC_Y, props="value=100Meg\nm=1", nets={"P": net, "M": "GND"})
         else:
-            s.inst("devices/vsource.sym", name, x, SRC_Y, props=f'value="{spec["src"][name]}"', nets={"p": net, "m": "GND"})
+            s.inst("devices/vsource.sym", name, x, SRC_Y, props=f'value="{spec["src"].get(name, "0")}"', nets={"p": net, "m": "GND"})
         s.wire(x, SRC_Y - 30, x, py, net)
         s.wire(x, py, px, py, net)
         s.wire(x, SRC_Y + 30, x, GND_Y, "GND")

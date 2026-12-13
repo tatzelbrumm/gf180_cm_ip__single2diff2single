@@ -4,8 +4,668 @@ K {}
 V {}
 S {}
 E {}
-T {output irb (select group irb)  output switch PS_irb gate en_rb_b} 400 -120 0 0 0.35 0.35 {}
-C {symbols/pfet_06v0.sym} 500 0 0 0 {name=PM_irb_oa
+N 4440 -700 4940 -700 {lab=vdd}
+N 4440 -300 4880 -300 {lab=vss}
+N 200 -700 4440 -700 {lab=vdd}
+N 240 -300 4440 -300 {lab=vss}
+N 4440 -420 4660 -420 {lab=iin_h1}
+N 4660 -420 4660 -390 {lab=iin_h1}
+N 4660 -420 4750 -420 {lab=iin_h1}
+N 4750 -420 4750 -360 {lab=iin_h1}
+N 4700 -360 4800 -360 {lab=iin_h1}
+N 4660 -330 4660 -300 {lab=vss}
+N 4660 -360 4620 -360 {lab=vss}
+N 4620 -360 4620 -300 {lab=vss}
+N 4840 -330 4840 -300 {lab=vss}
+N 4840 -360 4880 -360 {lab=vss}
+N 4840 -440 4880 -440 {lab=vss}
+N 4880 -440 4880 -300 {lab=vss}
+N 4840 -410 4840 -390 {lab=n2_h1}
+N 4440 -440 4800 -440 {lab=en_h1}
+N 4620 -640 4620 -440 {lab=en_h1}
+N 4620 -640 4660 -640 {lab=en_h1}
+N 4840 -610 4840 -570 {lab=vpg_h1}
+N 4880 -640 4920 -640 {lab=vpg_h1}
+N 4920 -640 4920 -590 {lab=vpg_h1}
+N 4840 -590 4920 -590 {lab=vpg_h1}
+N 4700 -610 4700 -590 {lab=vpg_h1}
+N 4700 -590 4840 -590 {lab=vpg_h1}
+N 4840 -510 4840 -470 {lab=vpc_h1}
+N 4880 -540 4920 -540 {lab=vpc_h1}
+N 4920 -540 4920 -500 {lab=vpc_h1}
+N 4840 -500 4920 -500 {lab=vpc_h1}
+N 4840 -540 4800 -540 {lab=vdd}
+N 4800 -540 4800 -640 {lab=vdd}
+N 4840 -670 4840 -700 {lab=vdd}
+N 4840 -640 4800 -640 {lab=vdd}
+N 4800 -640 4800 -700 {lab=vdd}
+N 4700 -670 4700 -700 {lab=vdd}
+N 4700 -640 4740 -640 {lab=vdd}
+N 4740 -640 4740 -700 {lab=vdd}
+N 4940 -700 5100 -700 {lab=vdd}
+N 5100 -520 5100 -700 {lab=vdd}
+N 5060 -660 5060 -590 {lab=vpg_h1}
+N 5060 -550 5060 -500 {lab=vpc_h1}
+C {symbols/pfet_06v0.sym} 5080 -660 0 0 {name=DM_h1
+L=4u
+W=4u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5080 -550 0 0 {name=DCE_h1
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 4460 -390 4460 -300 {lab=vss}
+N 4500 -360 4500 -420 {lab=iin_h1}
+C {symbols/nfet_06v0.sym} 4480 -360 0 1 {name=MDB_h1
+L=6u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+N 4540 -390 4540 -300 {lab=vss}
+N 4580 -360 4580 -420 {lab=iin_h1}
+C {symbols/nfet_06v0.sym} 4560 -360 0 1 {name=MDA_h1
+L=6u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 4680 -360 0 1 {name=MN1_h1
+L=6u
+W=6u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 4820 -360 0 0 {name=MN2_h1
+L=6u
+W=6u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 4820 -440 0 0 {name=MSN_h1
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4860 -640 0 1 {name=MPR_h1
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4860 -540 0 1 {name=MPRC_h1
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4680 -640 0 0 {name=MSP_h1
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {devices/ipin.sym} 60 -720 0 0 {name=p_en_h1 lab=en_h1}
+N 60 -720 4420 -720 {lab=en_h1}
+N 4420 -720 4420 -440 {lab=en_h1}
+N 4420 -440 4440 -440 {lab=en_h1}
+C {devices/iopin.sym} 60 -740 0 1 {name=p_iin_h1 lab=iin_h1}
+N 60 -740 4400 -740 {lab=iin_h1}
+N 4400 -740 4400 -420 {lab=iin_h1}
+N 4400 -420 4440 -420 {lab=iin_h1}
+N 4920 -590 5220 -590 {lab=vpg_h1}
+N 5220 -590 5220 -180 {lab=vpg_h1}
+N 4920 -500 5260 -500 {lab=vpc_h1}
+N 5260 -500 5260 -200 {lab=vpc_h1}
+T {receiver H1: iin_h1 -> NMOS diode MN1, mirror MN2, switch MSN (en_h1),
+stacked PMOS diodes MPR / MPRC -> gate lines vpg_h1 / vpc_h1; en_h1 low: MSP pulls vpg_h1 to vdd} 4500 -860 0 0 0.3 0.3 {}
+N 5320 -700 5820 -700 {lab=vdd}
+N 5320 -300 5760 -300 {lab=vss}
+N 200 -700 5320 -700 {lab=vdd}
+N 240 -300 5320 -300 {lab=vss}
+N 5320 -420 5540 -420 {lab=iin_h0}
+N 5540 -420 5540 -390 {lab=iin_h0}
+N 5540 -420 5630 -420 {lab=iin_h0}
+N 5630 -420 5630 -360 {lab=iin_h0}
+N 5580 -360 5680 -360 {lab=iin_h0}
+N 5540 -330 5540 -300 {lab=vss}
+N 5540 -360 5500 -360 {lab=vss}
+N 5500 -360 5500 -300 {lab=vss}
+N 5720 -330 5720 -300 {lab=vss}
+N 5720 -360 5760 -360 {lab=vss}
+N 5720 -440 5760 -440 {lab=vss}
+N 5760 -440 5760 -300 {lab=vss}
+N 5720 -410 5720 -390 {lab=n2_h0}
+N 5320 -440 5680 -440 {lab=en_h0}
+N 5500 -640 5500 -440 {lab=en_h0}
+N 5500 -640 5540 -640 {lab=en_h0}
+N 5720 -610 5720 -570 {lab=vpg_h0}
+N 5760 -640 5800 -640 {lab=vpg_h0}
+N 5800 -640 5800 -590 {lab=vpg_h0}
+N 5720 -590 5800 -590 {lab=vpg_h0}
+N 5580 -610 5580 -590 {lab=vpg_h0}
+N 5580 -590 5720 -590 {lab=vpg_h0}
+N 5720 -510 5720 -470 {lab=vpc_h0}
+N 5760 -540 5800 -540 {lab=vpc_h0}
+N 5800 -540 5800 -500 {lab=vpc_h0}
+N 5720 -500 5800 -500 {lab=vpc_h0}
+N 5720 -540 5680 -540 {lab=vdd}
+N 5680 -540 5680 -640 {lab=vdd}
+N 5720 -670 5720 -700 {lab=vdd}
+N 5720 -640 5680 -640 {lab=vdd}
+N 5680 -640 5680 -700 {lab=vdd}
+N 5580 -670 5580 -700 {lab=vdd}
+N 5580 -640 5620 -640 {lab=vdd}
+N 5620 -640 5620 -700 {lab=vdd}
+N 5820 -700 5980 -700 {lab=vdd}
+N 5980 -520 5980 -700 {lab=vdd}
+N 5940 -660 5940 -590 {lab=vpg_h0}
+N 5940 -550 5940 -500 {lab=vpc_h0}
+C {symbols/pfet_06v0.sym} 5960 -660 0 0 {name=DM_h0
+L=4u
+W=4u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5960 -550 0 0 {name=DCE_h0
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 5340 -390 5340 -300 {lab=vss}
+N 5380 -360 5380 -420 {lab=iin_h0}
+C {symbols/nfet_06v0.sym} 5360 -360 0 1 {name=MDB_h0
+L=6u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+N 5420 -390 5420 -300 {lab=vss}
+N 5460 -360 5460 -420 {lab=iin_h0}
+C {symbols/nfet_06v0.sym} 5440 -360 0 1 {name=MDA_h0
+L=6u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 5560 -360 0 1 {name=MN1_h0
+L=6u
+W=6u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 5700 -360 0 0 {name=MN2_h0
+L=6u
+W=6u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 5700 -440 0 0 {name=MSN_h0
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5740 -640 0 1 {name=MPR_h0
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5740 -540 0 1 {name=MPRC_h0
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5560 -640 0 0 {name=MSP_h0
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {devices/ipin.sym} 60 -760 0 0 {name=p_en_h0 lab=en_h0}
+N 60 -760 5300 -760 {lab=en_h0}
+N 5300 -760 5300 -440 {lab=en_h0}
+N 5300 -440 5320 -440 {lab=en_h0}
+C {devices/iopin.sym} 60 -780 0 1 {name=p_iin_h0 lab=iin_h0}
+N 60 -780 5280 -780 {lab=iin_h0}
+N 5280 -780 5280 -420 {lab=iin_h0}
+N 5280 -420 5320 -420 {lab=iin_h0}
+N 5800 -590 6100 -590 {lab=vpg_h0}
+N 6100 -590 6100 -220 {lab=vpg_h0}
+N 5800 -500 6140 -500 {lab=vpc_h0}
+N 6140 -500 6140 -240 {lab=vpc_h0}
+T {receiver H0: iin_h0 -> NMOS diode MN1, mirror MN2, switch MSN (en_h0),
+stacked PMOS diodes MPR / MPRC -> gate lines vpg_h0 / vpc_h0; en_h0 low: MSP pulls vpg_h0 to vdd} 5380 -860 0 0 0.3 0.3 {}
+N 6320 -700 6820 -700 {lab=vdd}
+N 6320 -300 6760 -300 {lab=vss}
+N 200 -700 6320 -700 {lab=vdd}
+N 240 -300 6320 -300 {lab=vss}
+N 6320 -420 6540 -420 {lab=iin_e}
+N 6540 -420 6540 -390 {lab=iin_e}
+N 6540 -420 6630 -420 {lab=iin_e}
+N 6630 -420 6630 -360 {lab=iin_e}
+N 6580 -360 6680 -360 {lab=iin_e}
+N 6540 -330 6540 -300 {lab=vss}
+N 6540 -360 6500 -360 {lab=vss}
+N 6500 -360 6500 -300 {lab=vss}
+N 6720 -330 6720 -300 {lab=vss}
+N 6720 -360 6760 -360 {lab=vss}
+N 6720 -440 6760 -440 {lab=vss}
+N 6760 -440 6760 -300 {lab=vss}
+N 6720 -410 6720 -390 {lab=n2_e}
+N 6320 -440 6680 -440 {lab=en_e}
+N 6500 -640 6500 -440 {lab=en_e}
+N 6500 -640 6540 -640 {lab=en_e}
+N 6720 -610 6720 -570 {lab=vpg_e}
+N 6760 -640 6800 -640 {lab=vpg_e}
+N 6800 -640 6800 -590 {lab=vpg_e}
+N 6720 -590 6800 -590 {lab=vpg_e}
+N 6580 -610 6580 -590 {lab=vpg_e}
+N 6580 -590 6720 -590 {lab=vpg_e}
+N 6720 -510 6720 -470 {lab=vpc_e}
+N 6760 -540 6800 -540 {lab=vpc_e}
+N 6800 -540 6800 -500 {lab=vpc_e}
+N 6720 -500 6800 -500 {lab=vpc_e}
+N 6720 -540 6680 -540 {lab=vdd}
+N 6680 -540 6680 -640 {lab=vdd}
+N 6720 -670 6720 -700 {lab=vdd}
+N 6720 -640 6680 -640 {lab=vdd}
+N 6680 -640 6680 -700 {lab=vdd}
+N 6580 -670 6580 -700 {lab=vdd}
+N 6580 -640 6620 -640 {lab=vdd}
+N 6620 -640 6620 -700 {lab=vdd}
+N 6820 -700 6980 -700 {lab=vdd}
+N 6980 -520 6980 -700 {lab=vdd}
+N 6940 -660 6940 -590 {lab=vpg_e}
+N 6940 -550 6940 -500 {lab=vpc_e}
+C {symbols/pfet_06v0.sym} 6960 -660 0 0 {name=DM_e
+L=4u
+W=4u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6960 -550 0 0 {name=DCE_e
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 6340 -390 6340 -300 {lab=vss}
+N 6380 -360 6380 -420 {lab=iin_e}
+C {symbols/nfet_06v0.sym} 6360 -360 0 1 {name=MDB_e
+L=6u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+N 6420 -390 6420 -300 {lab=vss}
+N 6460 -360 6460 -420 {lab=iin_e}
+C {symbols/nfet_06v0.sym} 6440 -360 0 1 {name=MDA_e
+L=6u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 6560 -360 0 1 {name=MN1_e
+L=6u
+W=6u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 6700 -360 0 0 {name=MN2_e
+L=6u
+W=6u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/nfet_06v0.sym} 6700 -440 0 0 {name=MSN_e
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6740 -640 0 1 {name=MPR_e
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6740 -540 0 1 {name=MPRC_e
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6560 -640 0 0 {name=MSP_e
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {devices/ipin.sym} 60 -800 0 0 {name=p_en_e lab=en_e}
+N 60 -800 6300 -800 {lab=en_e}
+N 6300 -800 6300 -440 {lab=en_e}
+N 6300 -440 6320 -440 {lab=en_e}
+C {devices/iopin.sym} 60 -820 0 1 {name=p_iin_e lab=iin_e}
+N 60 -820 6280 -820 {lab=iin_e}
+N 6280 -820 6280 -420 {lab=iin_e}
+N 6280 -420 6320 -420 {lab=iin_e}
+N 6800 -590 7100 -590 {lab=vpg_e}
+N 7100 -590 7100 -260 {lab=vpg_e}
+N 6800 -500 7140 -500 {lab=vpc_e}
+N 7140 -500 7140 -280 {lab=vpc_e}
+T {receiver E: iin_e -> NMOS diode MN1, mirror MN2, switch MSN (en_e),
+stacked PMOS diodes MPR / MPRC -> gate lines vpg_e / vpc_e; en_e low: MSP pulls vpg_e to vdd} 6380 -860 0 0 0.3 0.3 {}
+T {Oguey-Aebischer legs (vpg_oa / vpc_oa)} 640 -560 0 0 0.4 0.4 {}
+C {symbols/pfet_06v0.sym} 900 0 0 0 {name=PM_irb_oa
 L=4u
 W=80u
 nf=20
@@ -21,15 +681,7 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 520 -30 520 -50 {lab=vdd}
-C {devices/lab_pin.sym} 520 -50 0 1 {name=l1 sig_type=std_logic lab=vdd}
-N 520 30 520 50 {lab=c_irb_oa}
-C {devices/lab_pin.sym} 520 50 0 1 {name=l2 sig_type=std_logic lab=c_irb_oa}
-N 480 0 460 0 {lab=vpg_oa}
-C {devices/lab_pin.sym} 460 0 0 0 {name=l3 sig_type=std_logic lab=vpg_oa}
-N 520 0 560 0 {lab=vdd}
-C {devices/lab_pin.sym} 560 0 0 1 {name=l4 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 500 170 0 0 {name=PC_irb_oa
+C {symbols/pfet_06v0.sym} 900 80 0 0 {name=PC_irb_oa
 L=1u
 W=20u
 nf=5
@@ -45,15 +697,440 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 520 140 520 120 {lab=c_irb_oa}
-C {devices/lab_pin.sym} 520 120 0 1 {name=l5 sig_type=std_logic lab=c_irb_oa}
-N 520 200 520 220 {lab=d_irb}
-C {devices/lab_pin.sym} 520 220 0 1 {name=l6 sig_type=std_logic lab=d_irb}
-N 480 170 460 170 {lab=vpcl_irb_oa}
-C {devices/lab_pin.sym} 460 170 0 0 {name=l7 sig_type=std_logic lab=vpcl_irb_oa}
-N 520 170 560 170 {lab=vdd}
-C {devices/lab_pin.sym} 560 170 0 1 {name=l8 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 0 0 0 {name=PM_irb_bg
+N 920 -30 920 -70 {lab=vdd}
+N 920 0 940 0 {lab=vdd}
+N 920 80 940 80 {lab=vdd}
+N 940 80 940 -70 {lab=vdd}
+N 920 30 920 50 {lab=c_irb_oa}
+N 880 0 860 0 {lab=vpg_oa}
+N 860 0 860 -50 {lab=vpg_oa}
+N 920 110 920 180 {lab=d_irb}
+N 880 80 860 80 {lab=vpcl_irb_oa}
+C {symbols/pfet_06v0.sym} 1220 0 0 0 {name=PM_s2d_iref_oa
+L=4u
+W=80u
+nf=20
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1220 80 0 0 {name=PC_s2d_iref_oa
+L=1u
+W=20u
+nf=5
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 1240 -30 1240 -70 {lab=vdd}
+N 1240 0 1260 0 {lab=vdd}
+N 1240 80 1260 80 {lab=vdd}
+N 1260 80 1260 -70 {lab=vdd}
+N 1240 30 1240 50 {lab=c_s2d_iref_oa}
+N 1200 0 1180 0 {lab=vpg_oa}
+N 1180 0 1180 -50 {lab=vpg_oa}
+N 1240 110 1240 220 {lab=d_s2d_iref}
+N 1200 80 1180 80 {lab=vpcl_s2d_oa}
+C {symbols/pfet_06v0.sym} 1540 0 0 0 {name=PM_d2s_iref_oa
+L=4u
+W=80u
+nf=20
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1540 80 0 0 {name=PC_d2s_iref_oa
+L=1u
+W=20u
+nf=5
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 1560 -30 1560 -70 {lab=vdd}
+N 1560 0 1580 0 {lab=vdd}
+N 1560 80 1580 80 {lab=vdd}
+N 1580 80 1580 -70 {lab=vdd}
+N 1560 30 1560 50 {lab=c_d2s_iref_oa}
+N 1520 0 1500 0 {lab=vpg_oa}
+N 1500 0 1500 -50 {lab=vpg_oa}
+N 1560 110 1560 240 {lab=d_d2s_iref}
+N 1520 80 1500 80 {lab=vpcl_d2s_oa}
+C {symbols/pfet_06v0.sym} 1860 0 0 0 {name=PM_iref_oa
+L=4u
+W=80u
+nf=20
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1860 80 0 0 {name=PC_iref_oa
+L=1u
+W=20u
+nf=5
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 1880 -30 1880 -70 {lab=vdd}
+N 1880 0 1900 0 {lab=vdd}
+N 1880 80 1900 80 {lab=vdd}
+N 1900 80 1900 -70 {lab=vdd}
+N 1880 30 1880 50 {lab=c_iref_oa}
+N 1840 0 1820 0 {lab=vpg_oa}
+N 1820 0 1820 -50 {lab=vpg_oa}
+N 1880 110 1880 260 {lab=iref}
+N 1840 80 1820 80 {lab=vpcl_iref_oa}
+C {symbols/pfet_06v0.sym} 740 0 0 0 {name=DOA_l
+L=4u
+W=4u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 760 30 760 -70 {lab=vdd}
+N 720 0 700 0 {lab=vpg_oa}
+N 700 0 700 -50 {lab=vpg_oa}
+C {symbols/pfet_06v0.sym} 2180 0 0 0 {name=DOA_r
+L=4u
+W=4u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 2200 30 2200 -70 {lab=vdd}
+N 2160 0 2140 0 {lab=vpg_oa}
+N 2140 0 2140 -50 {lab=vpg_oa}
+N 700 -50 2140 -50 {lab=vpg_oa}
+C {symbols/nfet_06v0.sym} 690 480 2 1 {name=TN_irb_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 870 480 0 0 {name=TP_irb_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 770 370 0 0 {name=PU_irb_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 710 450 890 450 {lab=vpcl_irb_oa}
+N 710 510 890 510 {lab=vpc_oa}
+N 710 480 730 480 {lab=vss}
+N 730 480 730 580 {lab=vss}
+N 890 480 930 480 {lab=vdd}
+N 930 480 930 320 {lab=vdd}
+N 790 400 790 450 {lab=vpcl_irb_oa}
+N 790 340 790 320 {lab=vdd}
+N 790 370 830 370 {lab=vdd}
+N 830 370 830 320 {lab=vdd}
+N 650 940 650 370 {lab=irb_oa}
+N 650 480 670 480 {lab=irb_oa}
+N 650 370 750 370 {lab=irb_oa}
+N 830 960 830 480 {lab=irb_oa_b}
+N 830 480 850 480 {lab=irb_oa_b}
+N 860 450 860 80 {lab=vpcl_irb_oa}
+N 800 510 800 540 {lab=vpc_oa}
+C {symbols/nfet_06v0.sym} 1010 480 2 1 {name=TN_s2d_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1190 480 0 0 {name=TP_s2d_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1090 370 0 0 {name=PU_s2d_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 1030 450 1210 450 {lab=vpcl_s2d_oa}
+N 1030 510 1210 510 {lab=vpc_oa}
+N 1030 480 1050 480 {lab=vss}
+N 1050 480 1050 580 {lab=vss}
+N 1210 480 1250 480 {lab=vdd}
+N 1250 480 1250 320 {lab=vdd}
+N 1110 400 1110 450 {lab=vpcl_s2d_oa}
+N 1110 340 1110 320 {lab=vdd}
+N 1110 370 1150 370 {lab=vdd}
+N 1150 370 1150 320 {lab=vdd}
+N 970 1100 970 370 {lab=s2d_oa}
+N 970 480 990 480 {lab=s2d_oa}
+N 970 370 1070 370 {lab=s2d_oa}
+N 1150 1120 1150 480 {lab=s2d_oa_b}
+N 1150 480 1170 480 {lab=s2d_oa_b}
+N 1180 450 1180 80 {lab=vpcl_s2d_oa}
+N 1120 510 1120 540 {lab=vpc_oa}
+C {symbols/nfet_06v0.sym} 1330 480 2 1 {name=TN_d2s_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1510 480 0 0 {name=TP_d2s_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1410 370 0 0 {name=PU_d2s_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 1350 450 1530 450 {lab=vpcl_d2s_oa}
+N 1350 510 1530 510 {lab=vpc_oa}
+N 1350 480 1370 480 {lab=vss}
+N 1370 480 1370 580 {lab=vss}
+N 1530 480 1570 480 {lab=vdd}
+N 1570 480 1570 320 {lab=vdd}
+N 1430 400 1430 450 {lab=vpcl_d2s_oa}
+N 1430 340 1430 320 {lab=vdd}
+N 1430 370 1470 370 {lab=vdd}
+N 1470 370 1470 320 {lab=vdd}
+N 1290 1260 1290 370 {lab=d2s_oa}
+N 1290 480 1310 480 {lab=d2s_oa}
+N 1290 370 1390 370 {lab=d2s_oa}
+N 1470 1280 1470 480 {lab=d2s_oa_b}
+N 1470 480 1490 480 {lab=d2s_oa_b}
+N 1500 450 1500 80 {lab=vpcl_d2s_oa}
+N 1440 510 1440 540 {lab=vpc_oa}
+C {symbols/nfet_06v0.sym} 1650 480 2 1 {name=TN_iref_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1830 480 0 0 {name=TP_iref_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1730 370 0 0 {name=PU_iref_oa
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 1670 450 1850 450 {lab=vpcl_iref_oa}
+N 1670 510 1850 510 {lab=vpc_oa}
+N 1670 480 1690 480 {lab=vss}
+N 1690 480 1690 580 {lab=vss}
+N 1850 480 1890 480 {lab=vdd}
+N 1890 480 1890 320 {lab=vdd}
+N 1750 400 1750 450 {lab=vpcl_iref_oa}
+N 1750 340 1750 320 {lab=vdd}
+N 1750 370 1790 370 {lab=vdd}
+N 1790 370 1790 320 {lab=vdd}
+N 1610 1420 1610 370 {lab=iref_oa}
+N 1610 480 1630 480 {lab=iref_oa}
+N 1610 370 1710 370 {lab=iref_oa}
+N 1790 1440 1790 480 {lab=iref_oa_b}
+N 1790 480 1810 480 {lab=iref_oa_b}
+N 1820 450 1820 80 {lab=vpcl_iref_oa}
+N 1760 510 1760 540 {lab=vpc_oa}
+N 800 540 1760 540 {lab=vpc_oa}
+T {bandgap legs (vpg_bg / vpc_bg)} 2380 -560 0 0 0.4 0.4 {}
+C {symbols/pfet_06v0.sym} 2640 0 0 0 {name=PM_irb_bg
 L=4u
 W=24u
 nf=4
@@ -69,15 +1146,7 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 880 -30 880 -50 {lab=vdd}
-C {devices/lab_pin.sym} 880 -50 0 1 {name=l9 sig_type=std_logic lab=vdd}
-N 880 30 880 50 {lab=c_irb_bg}
-C {devices/lab_pin.sym} 880 50 0 1 {name=l10 sig_type=std_logic lab=c_irb_bg}
-N 840 0 820 0 {lab=vpg_bg}
-C {devices/lab_pin.sym} 820 0 0 0 {name=l11 sig_type=std_logic lab=vpg_bg}
-N 880 0 920 0 {lab=vdd}
-C {devices/lab_pin.sym} 920 0 0 1 {name=l12 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 170 0 0 {name=PC_irb_bg
+C {symbols/pfet_06v0.sym} 2640 80 0 0 {name=PC_irb_bg
 L=1u
 W=12u
 nf=2
@@ -93,15 +1162,16 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 880 140 880 120 {lab=c_irb_bg}
-C {devices/lab_pin.sym} 880 120 0 1 {name=l13 sig_type=std_logic lab=c_irb_bg}
-N 880 200 880 220 {lab=d_irb}
-C {devices/lab_pin.sym} 880 220 0 1 {name=l14 sig_type=std_logic lab=d_irb}
-N 840 170 820 170 {lab=vpcl_irb_bg}
-C {devices/lab_pin.sym} 820 170 0 0 {name=l15 sig_type=std_logic lab=vpcl_irb_bg}
-N 880 170 920 170 {lab=vdd}
-C {devices/lab_pin.sym} 920 170 0 1 {name=l16 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 0 0 0 {name=PM_irb_hb
+N 2660 -30 2660 -70 {lab=vdd}
+N 2660 0 2680 0 {lab=vdd}
+N 2660 80 2680 80 {lab=vdd}
+N 2680 80 2680 -70 {lab=vdd}
+N 2660 30 2660 50 {lab=c_irb_bg}
+N 2620 0 2600 0 {lab=vpg_bg}
+N 2600 0 2600 -50 {lab=vpg_bg}
+N 2660 110 2660 180 {lab=d_irb}
+N 2620 80 2600 80 {lab=vpcl_irb_bg}
+C {symbols/pfet_06v0.sym} 2960 0 0 0 {name=PM_ivcm_bg
 L=4u
 W=24u
 nf=4
@@ -117,15 +1187,7 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 1240 -30 1240 -50 {lab=vdd}
-C {devices/lab_pin.sym} 1240 -50 0 1 {name=l17 sig_type=std_logic lab=vdd}
-N 1240 30 1240 50 {lab=c_irb_hb}
-C {devices/lab_pin.sym} 1240 50 0 1 {name=l18 sig_type=std_logic lab=c_irb_hb}
-N 1200 0 1180 0 {lab=vpg_h1}
-C {devices/lab_pin.sym} 1180 0 0 0 {name=l19 sig_type=std_logic lab=vpg_h1}
-N 1240 0 1280 0 {lab=vdd}
-C {devices/lab_pin.sym} 1280 0 0 1 {name=l20 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 170 0 0 {name=PC_irb_hb
+C {symbols/pfet_06v0.sym} 2960 80 0 0 {name=PC_ivcm_bg
 L=1u
 W=12u
 nf=2
@@ -141,15 +1203,17 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 1240 140 1240 120 {lab=c_irb_hb}
-C {devices/lab_pin.sym} 1240 120 0 1 {name=l21 sig_type=std_logic lab=c_irb_hb}
-N 1240 200 1240 220 {lab=d_irb}
-C {devices/lab_pin.sym} 1240 220 0 1 {name=l22 sig_type=std_logic lab=d_irb}
-N 1200 170 1180 170 {lab=vpcl_irb_hb}
-C {devices/lab_pin.sym} 1180 170 0 0 {name=l23 sig_type=std_logic lab=vpcl_irb_hb}
-N 1240 170 1280 170 {lab=vdd}
-C {devices/lab_pin.sym} 1280 170 0 1 {name=l24 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 0 0 0 {name=PM_irb_ext
+N 2980 -30 2980 -70 {lab=vdd}
+N 2980 0 3000 0 {lab=vdd}
+N 2980 80 3000 80 {lab=vdd}
+N 3000 80 3000 -70 {lab=vdd}
+N 2980 30 2980 50 {lab=c_ivcm_bg}
+N 2940 0 2920 0 {lab=vpg_bg}
+N 2920 0 2920 -50 {lab=vpg_bg}
+N 2980 110 2980 200 {lab=ivcm}
+N 2940 80 2920 80 {lab=vpc_bg}
+N 2920 80 2920 540 {lab=vpc_bg}
+C {symbols/pfet_06v0.sym} 3280 0 0 0 {name=PM_s2d_iref_bg
 L=4u
 W=24u
 nf=4
@@ -165,15 +1229,7 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 1600 -30 1600 -50 {lab=vdd}
-C {devices/lab_pin.sym} 1600 -50 0 1 {name=l25 sig_type=std_logic lab=vdd}
-N 1600 30 1600 50 {lab=c_irb_ext}
-C {devices/lab_pin.sym} 1600 50 0 1 {name=l26 sig_type=std_logic lab=c_irb_ext}
-N 1560 0 1540 0 {lab=vpg_e}
-C {devices/lab_pin.sym} 1540 0 0 0 {name=l27 sig_type=std_logic lab=vpg_e}
-N 1600 0 1640 0 {lab=vdd}
-C {devices/lab_pin.sym} 1640 0 0 1 {name=l28 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 170 0 0 {name=PC_irb_ext
+C {symbols/pfet_06v0.sym} 3280 80 0 0 {name=PC_s2d_iref_bg
 L=1u
 W=12u
 nf=2
@@ -189,15 +1245,1129 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 1600 140 1600 120 {lab=c_irb_ext}
-C {devices/lab_pin.sym} 1600 120 0 1 {name=l29 sig_type=std_logic lab=c_irb_ext}
-N 1600 200 1600 220 {lab=d_irb}
-C {devices/lab_pin.sym} 1600 220 0 1 {name=l30 sig_type=std_logic lab=d_irb}
-N 1560 170 1540 170 {lab=vpcl_irb_ext}
-C {devices/lab_pin.sym} 1540 170 0 0 {name=l31 sig_type=std_logic lab=vpcl_irb_ext}
-N 1600 170 1640 170 {lab=vdd}
-C {devices/lab_pin.sym} 1640 170 0 1 {name=l32 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1940 170 0 0 {name=PS_irb
+N 3300 -30 3300 -70 {lab=vdd}
+N 3300 0 3320 0 {lab=vdd}
+N 3300 80 3320 80 {lab=vdd}
+N 3320 80 3320 -70 {lab=vdd}
+N 3300 30 3300 50 {lab=c_s2d_iref_bg}
+N 3260 0 3240 0 {lab=vpg_bg}
+N 3240 0 3240 -50 {lab=vpg_bg}
+N 3300 110 3300 220 {lab=d_s2d_iref}
+N 3260 80 3240 80 {lab=vpcl_s2d_bg}
+C {symbols/pfet_06v0.sym} 3600 0 0 0 {name=PM_d2s_iref_bg
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3600 80 0 0 {name=PC_d2s_iref_bg
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 3620 -30 3620 -70 {lab=vdd}
+N 3620 0 3640 0 {lab=vdd}
+N 3620 80 3640 80 {lab=vdd}
+N 3640 80 3640 -70 {lab=vdd}
+N 3620 30 3620 50 {lab=c_d2s_iref_bg}
+N 3580 0 3560 0 {lab=vpg_bg}
+N 3560 0 3560 -50 {lab=vpg_bg}
+N 3620 110 3620 240 {lab=d_d2s_iref}
+N 3580 80 3560 80 {lab=vpcl_d2s_bg}
+C {symbols/pfet_06v0.sym} 3920 0 0 0 {name=PM_iref_bg
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3920 80 0 0 {name=PC_iref_bg
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 3940 -30 3940 -70 {lab=vdd}
+N 3940 0 3960 0 {lab=vdd}
+N 3940 80 3960 80 {lab=vdd}
+N 3960 80 3960 -70 {lab=vdd}
+N 3940 30 3940 50 {lab=c_iref_bg}
+N 3900 0 3880 0 {lab=vpg_bg}
+N 3880 0 3880 -50 {lab=vpg_bg}
+N 3940 110 3940 260 {lab=iref}
+N 3900 80 3880 80 {lab=vpcl_iref_bg}
+C {symbols/pfet_06v0.sym} 2480 0 0 0 {name=DBG_l
+L=4u
+W=4u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 2500 30 2500 -70 {lab=vdd}
+N 2460 0 2440 0 {lab=vpg_bg}
+N 2440 0 2440 -50 {lab=vpg_bg}
+C {symbols/pfet_06v0.sym} 4240 0 0 0 {name=DBG_r
+L=4u
+W=4u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 4260 30 4260 -70 {lab=vdd}
+N 4220 0 4200 0 {lab=vpg_bg}
+N 4200 0 4200 -50 {lab=vpg_bg}
+N 2440 -50 4200 -50 {lab=vpg_bg}
+C {symbols/nfet_06v0.sym} 2430 480 2 1 {name=TN_irb_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 2610 480 0 0 {name=TP_irb_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 2510 370 0 0 {name=PU_irb_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 2450 450 2630 450 {lab=vpcl_irb_bg}
+N 2450 510 2630 510 {lab=vpc_bg}
+N 2450 480 2470 480 {lab=vss}
+N 2470 480 2470 580 {lab=vss}
+N 2630 480 2670 480 {lab=vdd}
+N 2670 480 2670 320 {lab=vdd}
+N 2530 400 2530 450 {lab=vpcl_irb_bg}
+N 2530 340 2530 320 {lab=vdd}
+N 2530 370 2570 370 {lab=vdd}
+N 2570 370 2570 320 {lab=vdd}
+N 2390 980 2390 370 {lab=irb_bg}
+N 2390 480 2410 480 {lab=irb_bg}
+N 2390 370 2490 370 {lab=irb_bg}
+N 2570 1000 2570 480 {lab=irb_bg_b}
+N 2570 480 2590 480 {lab=irb_bg_b}
+N 2600 450 2600 80 {lab=vpcl_irb_bg}
+N 2540 510 2540 540 {lab=vpc_bg}
+C {symbols/nfet_06v0.sym} 3070 480 2 1 {name=TN_s2d_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3250 480 0 0 {name=TP_s2d_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3150 370 0 0 {name=PU_s2d_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 3090 450 3270 450 {lab=vpcl_s2d_bg}
+N 3090 510 3270 510 {lab=vpc_bg}
+N 3090 480 3110 480 {lab=vss}
+N 3110 480 3110 580 {lab=vss}
+N 3270 480 3310 480 {lab=vdd}
+N 3310 480 3310 320 {lab=vdd}
+N 3170 400 3170 450 {lab=vpcl_s2d_bg}
+N 3170 340 3170 320 {lab=vdd}
+N 3170 370 3210 370 {lab=vdd}
+N 3210 370 3210 320 {lab=vdd}
+N 3030 1140 3030 370 {lab=s2d_bg}
+N 3030 480 3050 480 {lab=s2d_bg}
+N 3030 370 3130 370 {lab=s2d_bg}
+N 3210 1160 3210 480 {lab=s2d_bg_b}
+N 3210 480 3230 480 {lab=s2d_bg_b}
+N 3240 450 3240 80 {lab=vpcl_s2d_bg}
+N 3180 510 3180 540 {lab=vpc_bg}
+C {symbols/nfet_06v0.sym} 3390 480 2 1 {name=TN_d2s_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3570 480 0 0 {name=TP_d2s_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3470 370 0 0 {name=PU_d2s_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 3410 450 3590 450 {lab=vpcl_d2s_bg}
+N 3410 510 3590 510 {lab=vpc_bg}
+N 3410 480 3430 480 {lab=vss}
+N 3430 480 3430 580 {lab=vss}
+N 3590 480 3630 480 {lab=vdd}
+N 3630 480 3630 320 {lab=vdd}
+N 3490 400 3490 450 {lab=vpcl_d2s_bg}
+N 3490 340 3490 320 {lab=vdd}
+N 3490 370 3530 370 {lab=vdd}
+N 3530 370 3530 320 {lab=vdd}
+N 3350 1300 3350 370 {lab=d2s_bg}
+N 3350 480 3370 480 {lab=d2s_bg}
+N 3350 370 3450 370 {lab=d2s_bg}
+N 3530 1320 3530 480 {lab=d2s_bg_b}
+N 3530 480 3550 480 {lab=d2s_bg_b}
+N 3560 450 3560 80 {lab=vpcl_d2s_bg}
+N 3500 510 3500 540 {lab=vpc_bg}
+C {symbols/nfet_06v0.sym} 3710 480 2 1 {name=TN_iref_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3890 480 0 0 {name=TP_iref_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 3790 370 0 0 {name=PU_iref_bg
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 3730 450 3910 450 {lab=vpcl_iref_bg}
+N 3730 510 3910 510 {lab=vpc_bg}
+N 3730 480 3750 480 {lab=vss}
+N 3750 480 3750 580 {lab=vss}
+N 3910 480 3950 480 {lab=vdd}
+N 3950 480 3950 320 {lab=vdd}
+N 3810 400 3810 450 {lab=vpcl_iref_bg}
+N 3810 340 3810 320 {lab=vdd}
+N 3810 370 3850 370 {lab=vdd}
+N 3850 370 3850 320 {lab=vdd}
+N 3670 1460 3670 370 {lab=iref_bg}
+N 3670 480 3690 480 {lab=iref_bg}
+N 3670 370 3770 370 {lab=iref_bg}
+N 3850 1480 3850 480 {lab=iref_bg_b}
+N 3850 480 3870 480 {lab=iref_bg_b}
+N 3880 450 3880 80 {lab=vpcl_iref_bg}
+N 3820 510 3820 540 {lab=vpc_bg}
+N 2540 540 3820 540 {lab=vpc_bg}
+T {harness legs (receiver H1 for irb / ivcm, H0 for the pads)} 4440 -560 0 0 0.4 0.4 {}
+C {symbols/pfet_06v0.sym} 4700 0 0 0 {name=PM_irb_hb
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4700 80 0 0 {name=PC_irb_hb
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 4720 -30 4720 -70 {lab=vdd}
+N 4720 0 4740 0 {lab=vdd}
+N 4720 80 4740 80 {lab=vdd}
+N 4740 80 4740 -70 {lab=vdd}
+N 4720 30 4720 50 {lab=c_irb_hb}
+N 4680 0 4660 0 {lab=vpg_h1}
+N 4660 0 4660 -50 {lab=vpg_h1}
+N 4720 110 4720 180 {lab=d_irb}
+N 4680 80 4660 80 {lab=vpcl_irb_hb}
+C {symbols/pfet_06v0.sym} 5020 0 0 0 {name=PM_s2d_iref_hb
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5020 80 0 0 {name=PC_s2d_iref_hb
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 5040 -30 5040 -70 {lab=vdd}
+N 5040 0 5060 0 {lab=vdd}
+N 5040 80 5060 80 {lab=vdd}
+N 5060 80 5060 -70 {lab=vdd}
+N 5040 30 5040 50 {lab=c_s2d_iref_hb}
+N 5000 0 4980 0 {lab=vpg_h0}
+N 4980 0 4980 -50 {lab=vpg_h0}
+N 5040 110 5040 220 {lab=d_s2d_iref}
+N 5000 80 4980 80 {lab=vpcl_s2d_hb}
+C {symbols/pfet_06v0.sym} 5340 0 0 0 {name=PM_d2s_iref_hb
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5340 80 0 0 {name=PC_d2s_iref_hb
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 5360 -30 5360 -70 {lab=vdd}
+N 5360 0 5380 0 {lab=vdd}
+N 5360 80 5380 80 {lab=vdd}
+N 5380 80 5380 -70 {lab=vdd}
+N 5360 30 5360 50 {lab=c_d2s_iref_hb}
+N 5320 0 5300 0 {lab=vpg_h0}
+N 5300 0 5300 -50 {lab=vpg_h0}
+N 5360 110 5360 240 {lab=d_d2s_iref}
+N 5320 80 5300 80 {lab=vpcl_d2s_hb}
+N 4980 -50 5300 -50 {lab=vpg_h0}
+C {symbols/nfet_06v0.sym} 4490 480 2 1 {name=TN_irb_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4670 480 0 0 {name=TP_irb_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4570 370 0 0 {name=PU_irb_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 4510 450 4690 450 {lab=vpcl_irb_hb}
+N 4510 510 4690 510 {lab=vpc_h1}
+N 4510 480 4530 480 {lab=vss}
+N 4530 480 4530 580 {lab=vss}
+N 4690 480 4730 480 {lab=vdd}
+N 4730 480 4730 320 {lab=vdd}
+N 4590 400 4590 450 {lab=vpcl_irb_hb}
+N 4590 340 4590 320 {lab=vdd}
+N 4590 370 4630 370 {lab=vdd}
+N 4630 370 4630 320 {lab=vdd}
+N 4450 1020 4450 370 {lab=irb_hb}
+N 4450 480 4470 480 {lab=irb_hb}
+N 4450 370 4550 370 {lab=irb_hb}
+N 4630 1040 4630 480 {lab=irb_hb_b}
+N 4630 480 4650 480 {lab=irb_hb_b}
+N 4660 450 4660 80 {lab=vpcl_irb_hb}
+N 4600 510 4600 540 {lab=vpc_h1}
+N 4660 450 4660 700 {lab=vpcl_irb_hb}
+C {symbols/pfet_06v0.sym} 4680 700 0 0 {name=DCW_h1
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 4700 670 4700 760 {lab=vdd}
+C {symbols/nfet_06v0.sym} 4810 480 2 1 {name=TN_s2d_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4990 480 0 0 {name=TP_s2d_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 4890 370 0 0 {name=PU_s2d_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 4830 450 5010 450 {lab=vpcl_s2d_hb}
+N 4830 510 5010 510 {lab=vpc_h0}
+N 4830 480 4850 480 {lab=vss}
+N 4850 480 4850 580 {lab=vss}
+N 5010 480 5050 480 {lab=vdd}
+N 5050 480 5050 320 {lab=vdd}
+N 4910 400 4910 450 {lab=vpcl_s2d_hb}
+N 4910 340 4910 320 {lab=vdd}
+N 4910 370 4950 370 {lab=vdd}
+N 4950 370 4950 320 {lab=vdd}
+N 4770 1180 4770 370 {lab=s2d_hb}
+N 4770 480 4790 480 {lab=s2d_hb}
+N 4770 370 4870 370 {lab=s2d_hb}
+N 4950 1200 4950 480 {lab=s2d_hb_b}
+N 4950 480 4970 480 {lab=s2d_hb_b}
+N 4980 450 4980 80 {lab=vpcl_s2d_hb}
+N 4920 510 4920 540 {lab=vpc_h0}
+N 4980 450 4980 700 {lab=vpcl_s2d_hb}
+C {symbols/pfet_06v0.sym} 5000 700 0 0 {name=DCW_h0
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 5020 670 5020 760 {lab=vdd}
+C {symbols/nfet_06v0.sym} 5130 480 2 1 {name=TN_d2s_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5310 480 0 0 {name=TP_d2s_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 5210 370 0 0 {name=PU_d2s_hb
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 5150 450 5330 450 {lab=vpcl_d2s_hb}
+N 5150 510 5330 510 {lab=vpc_h0}
+N 5150 480 5170 480 {lab=vss}
+N 5170 480 5170 580 {lab=vss}
+N 5330 480 5370 480 {lab=vdd}
+N 5370 480 5370 320 {lab=vdd}
+N 5230 400 5230 450 {lab=vpcl_d2s_hb}
+N 5230 340 5230 320 {lab=vdd}
+N 5230 370 5270 370 {lab=vdd}
+N 5270 370 5270 320 {lab=vdd}
+N 5090 1340 5090 370 {lab=d2s_hb}
+N 5090 480 5110 480 {lab=d2s_hb}
+N 5090 370 5190 370 {lab=d2s_hb}
+N 5270 1360 5270 480 {lab=d2s_hb_b}
+N 5270 480 5290 480 {lab=d2s_hb_b}
+N 5300 450 5300 80 {lab=vpcl_d2s_hb}
+N 5240 510 5240 540 {lab=vpc_h0}
+N 4600 540 4800 540 {lab=vpc_h1}
+N 4840 540 5240 540 {lab=vpc_h0}
+T {external legs (receiver E)} 6320 -560 0 0 0.4 0.4 {}
+C {symbols/pfet_06v0.sym} 6580 0 0 0 {name=PM_irb_ext
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6580 80 0 0 {name=PC_irb_ext
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 6600 -30 6600 -70 {lab=vdd}
+N 6600 0 6620 0 {lab=vdd}
+N 6600 80 6620 80 {lab=vdd}
+N 6620 80 6620 -70 {lab=vdd}
+N 6600 30 6600 50 {lab=c_irb_ext}
+N 6560 0 6540 0 {lab=vpg_e}
+N 6540 0 6540 -50 {lab=vpg_e}
+N 6600 110 6600 180 {lab=d_irb}
+N 6560 80 6540 80 {lab=vpcl_irb_ext}
+C {symbols/pfet_06v0.sym} 6900 0 0 0 {name=PM_s2d_iref_ext
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6900 80 0 0 {name=PC_s2d_iref_ext
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 6920 -30 6920 -70 {lab=vdd}
+N 6920 0 6940 0 {lab=vdd}
+N 6920 80 6940 80 {lab=vdd}
+N 6940 80 6940 -70 {lab=vdd}
+N 6920 30 6920 50 {lab=c_s2d_iref_ext}
+N 6880 0 6860 0 {lab=vpg_e}
+N 6860 0 6860 -50 {lab=vpg_e}
+N 6920 110 6920 220 {lab=d_s2d_iref}
+N 6880 80 6860 80 {lab=vpcl_s2d_ext}
+C {symbols/pfet_06v0.sym} 7220 0 0 0 {name=PM_d2s_iref_ext
+L=4u
+W=24u
+nf=4
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 7220 80 0 0 {name=PC_d2s_iref_ext
+L=1u
+W=12u
+nf=2
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 7240 -30 7240 -70 {lab=vdd}
+N 7240 0 7260 0 {lab=vdd}
+N 7240 80 7260 80 {lab=vdd}
+N 7260 80 7260 -70 {lab=vdd}
+N 7240 30 7240 50 {lab=c_d2s_iref_ext}
+N 7200 0 7180 0 {lab=vpg_e}
+N 7180 0 7180 -50 {lab=vpg_e}
+N 7240 110 7240 240 {lab=d_d2s_iref}
+N 7200 80 7180 80 {lab=vpcl_d2s_ext}
+N 6540 -50 7180 -50 {lab=vpg_e}
+C {symbols/nfet_06v0.sym} 6370 480 2 1 {name=TN_irb_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6550 480 0 0 {name=TP_irb_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6450 370 0 0 {name=PU_irb_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 6390 450 6570 450 {lab=vpcl_irb_ext}
+N 6390 510 6570 510 {lab=vpc_e}
+N 6390 480 6410 480 {lab=vss}
+N 6410 480 6410 580 {lab=vss}
+N 6570 480 6610 480 {lab=vdd}
+N 6610 480 6610 320 {lab=vdd}
+N 6470 400 6470 450 {lab=vpcl_irb_ext}
+N 6470 340 6470 320 {lab=vdd}
+N 6470 370 6510 370 {lab=vdd}
+N 6510 370 6510 320 {lab=vdd}
+N 6330 1060 6330 370 {lab=irb_ext}
+N 6330 480 6350 480 {lab=irb_ext}
+N 6330 370 6430 370 {lab=irb_ext}
+N 6510 1080 6510 480 {lab=irb_ext_b}
+N 6510 480 6530 480 {lab=irb_ext_b}
+N 6540 450 6540 80 {lab=vpcl_irb_ext}
+N 6480 510 6480 540 {lab=vpc_e}
+N 6540 450 6540 700 {lab=vpcl_irb_ext}
+C {symbols/pfet_06v0.sym} 6560 700 0 0 {name=DCW_e
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 6580 670 6580 760 {lab=vdd}
+C {symbols/nfet_06v0.sym} 6690 480 2 1 {name=TN_s2d_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6870 480 0 0 {name=TP_s2d_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 6770 370 0 0 {name=PU_s2d_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 6710 450 6890 450 {lab=vpcl_s2d_ext}
+N 6710 510 6890 510 {lab=vpc_e}
+N 6710 480 6730 480 {lab=vss}
+N 6730 480 6730 580 {lab=vss}
+N 6890 480 6930 480 {lab=vdd}
+N 6930 480 6930 320 {lab=vdd}
+N 6790 400 6790 450 {lab=vpcl_s2d_ext}
+N 6790 340 6790 320 {lab=vdd}
+N 6790 370 6830 370 {lab=vdd}
+N 6830 370 6830 320 {lab=vdd}
+N 6650 1220 6650 370 {lab=s2d_ext}
+N 6650 480 6670 480 {lab=s2d_ext}
+N 6650 370 6750 370 {lab=s2d_ext}
+N 6830 1240 6830 480 {lab=s2d_ext_b}
+N 6830 480 6850 480 {lab=s2d_ext_b}
+N 6860 450 6860 80 {lab=vpcl_s2d_ext}
+N 6800 510 6800 540 {lab=vpc_e}
+C {symbols/nfet_06v0.sym} 7010 480 2 1 {name=TN_d2s_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=nfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 7190 480 0 0 {name=TP_d2s_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+C {symbols/pfet_06v0.sym} 7090 370 0 0 {name=PU_d2s_ext
+L=1u
+W=1u
+nf=1
+m=1
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'"
+nrs="'0.18u / W'"
+sa=0
+sb=0
+sd=0
+model=pfet_06v0
+spiceprefix=X}
+N 7030 450 7210 450 {lab=vpcl_d2s_ext}
+N 7030 510 7210 510 {lab=vpc_e}
+N 7030 480 7050 480 {lab=vss}
+N 7050 480 7050 580 {lab=vss}
+N 7210 480 7250 480 {lab=vdd}
+N 7250 480 7250 320 {lab=vdd}
+N 7110 400 7110 450 {lab=vpcl_d2s_ext}
+N 7110 340 7110 320 {lab=vdd}
+N 7110 370 7150 370 {lab=vdd}
+N 7150 370 7150 320 {lab=vdd}
+N 6970 1380 6970 370 {lab=d2s_ext}
+N 6970 480 6990 480 {lab=d2s_ext}
+N 6970 370 7070 370 {lab=d2s_ext}
+N 7150 1400 7150 480 {lab=d2s_ext_b}
+N 7150 480 7170 480 {lab=d2s_ext_b}
+N 7180 450 7180 80 {lab=vpcl_d2s_ext}
+N 7120 510 7120 540 {lab=vpc_e}
+N 6480 540 7120 540 {lab=vpc_e}
+C {devices/ipin.sym} 60 -100 0 0 {name=p_vpg_oa lab=vpg_oa}
+N 60 -100 700 -100 {lab=vpg_oa}
+N 700 -100 700 -50 {lab=vpg_oa}
+C {devices/ipin.sym} 60 -120 0 0 {name=p_vpc_oa lab=vpc_oa}
+N 60 -120 1000 -120 {lab=vpc_oa}
+N 1000 -120 1000 540 {lab=vpc_oa}
+C {devices/ipin.sym} 60 -140 0 0 {name=p_vpg_bg lab=vpg_bg}
+N 60 -140 2440 -140 {lab=vpg_bg}
+N 2440 -140 2440 -50 {lab=vpg_bg}
+C {devices/ipin.sym} 60 -160 0 0 {name=p_vpc_bg lab=vpc_bg}
+N 60 -160 2740 -160 {lab=vpc_bg}
+N 2740 -160 2740 540 {lab=vpc_bg}
+N 5220 -180 4660 -180 {lab=vpg_h1}
+N 4660 -180 4660 -50 {lab=vpg_h1}
+N 6100 -220 4980 -220 {lab=vpg_h0}
+N 4980 -220 4980 -50 {lab=vpg_h0}
+N 5260 -200 4800 -200 {lab=vpc_h1}
+N 4800 -200 4800 540 {lab=vpc_h1}
+N 6140 -240 4840 -240 {lab=vpc_h0}
+N 4840 -240 4840 540 {lab=vpc_h0}
+N 7100 -260 6540 -260 {lab=vpg_e}
+N 6540 -260 6540 -50 {lab=vpg_e}
+N 7140 -280 6680 -280 {lab=vpc_e}
+N 6680 -280 6680 540 {lab=vpc_e}
+N 200 -700 200 760 {lab=vdd}
+N 240 -300 240 580 {lab=vss}
+C {devices/iopin.sym} 60 -700 0 1 {name=p_vdd lab=vdd}
+N 60 -700 200 -700 {lab=vdd}
+C {devices/iopin.sym} 60 580 0 1 {name=p_vss lab=vss}
+N 60 580 240 580 {lab=vss}
+N 200 -70 8160 -70 {lab=vdd}
+N 200 320 7540 320 {lab=vdd}
+N 240 580 7540 580 {lab=vss}
+N 200 760 6580 760 {lab=vdd}
+C {symbols/pfet_06v0.sym} 7800 330 0 0 {name=PS_irb
 L=1u
 W=4u
 nf=1
@@ -213,401 +2383,18 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 1960 140 1960 120 {lab=d_irb}
-C {devices/lab_pin.sym} 1960 120 0 1 {name=l33 sig_type=std_logic lab=d_irb}
-N 1960 200 1960 220 {lab=irb}
-C {devices/lab_pin.sym} 1960 220 0 1 {name=l34 sig_type=std_logic lab=irb}
-N 1920 170 1900 170 {lab=en_rb_b}
-C {devices/lab_pin.sym} 1900 170 0 0 {name=l35 sig_type=std_logic lab=en_rb_b}
-N 1960 170 2000 170 {lab=vdd}
-C {devices/lab_pin.sym} 2000 170 0 1 {name=l36 sig_type=std_logic lab=vdd}
-T {output ivcm (select group irb)} 400 300 0 0 0.35 0.35 {}
-C {symbols/pfet_06v0.sym} 500 420 0 0 {name=PM_ivcm_oa
-L=4u
-W=80u
-nf=20
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 390 520 370 {lab=vdd}
-C {devices/lab_pin.sym} 520 370 0 1 {name=l37 sig_type=std_logic lab=vdd}
-N 520 450 520 470 {lab=c_ivcm_oa}
-C {devices/lab_pin.sym} 520 470 0 1 {name=l38 sig_type=std_logic lab=c_ivcm_oa}
-N 480 420 460 420 {lab=vpg_oa}
-C {devices/lab_pin.sym} 460 420 0 0 {name=l39 sig_type=std_logic lab=vpg_oa}
-N 520 420 560 420 {lab=vdd}
-C {devices/lab_pin.sym} 560 420 0 1 {name=l40 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 500 590 0 0 {name=PC_ivcm_oa
-L=1u
-W=20u
-nf=5
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 560 520 540 {lab=c_ivcm_oa}
-C {devices/lab_pin.sym} 520 540 0 1 {name=l41 sig_type=std_logic lab=c_ivcm_oa}
-N 520 620 520 640 {lab=ivcm}
-C {devices/lab_pin.sym} 520 640 0 1 {name=l42 sig_type=std_logic lab=ivcm}
-N 480 590 460 590 {lab=vpcl_irb_oa}
-C {devices/lab_pin.sym} 460 590 0 0 {name=l43 sig_type=std_logic lab=vpcl_irb_oa}
-N 520 590 560 590 {lab=vdd}
-C {devices/lab_pin.sym} 560 590 0 1 {name=l44 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 420 0 0 {name=PM_ivcm_bg
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 390 880 370 {lab=vdd}
-C {devices/lab_pin.sym} 880 370 0 1 {name=l45 sig_type=std_logic lab=vdd}
-N 880 450 880 470 {lab=c_ivcm_bg}
-C {devices/lab_pin.sym} 880 470 0 1 {name=l46 sig_type=std_logic lab=c_ivcm_bg}
-N 840 420 820 420 {lab=vpg_bg}
-C {devices/lab_pin.sym} 820 420 0 0 {name=l47 sig_type=std_logic lab=vpg_bg}
-N 880 420 920 420 {lab=vdd}
-C {devices/lab_pin.sym} 920 420 0 1 {name=l48 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 590 0 0 {name=PC_ivcm_bg
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 560 880 540 {lab=c_ivcm_bg}
-C {devices/lab_pin.sym} 880 540 0 1 {name=l49 sig_type=std_logic lab=c_ivcm_bg}
-N 880 620 880 640 {lab=ivcm}
-C {devices/lab_pin.sym} 880 640 0 1 {name=l50 sig_type=std_logic lab=ivcm}
-N 840 590 820 590 {lab=vpcl_irb_bg}
-C {devices/lab_pin.sym} 820 590 0 0 {name=l51 sig_type=std_logic lab=vpcl_irb_bg}
-N 880 590 920 590 {lab=vdd}
-C {devices/lab_pin.sym} 920 590 0 1 {name=l52 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 420 0 0 {name=PM_ivcm_hb
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1240 390 1240 370 {lab=vdd}
-C {devices/lab_pin.sym} 1240 370 0 1 {name=l53 sig_type=std_logic lab=vdd}
-N 1240 450 1240 470 {lab=c_ivcm_hb}
-C {devices/lab_pin.sym} 1240 470 0 1 {name=l54 sig_type=std_logic lab=c_ivcm_hb}
-N 1200 420 1180 420 {lab=vpg_h1}
-C {devices/lab_pin.sym} 1180 420 0 0 {name=l55 sig_type=std_logic lab=vpg_h1}
-N 1240 420 1280 420 {lab=vdd}
-C {devices/lab_pin.sym} 1280 420 0 1 {name=l56 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 590 0 0 {name=PC_ivcm_hb
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1240 560 1240 540 {lab=c_ivcm_hb}
-C {devices/lab_pin.sym} 1240 540 0 1 {name=l57 sig_type=std_logic lab=c_ivcm_hb}
-N 1240 620 1240 640 {lab=ivcm}
-C {devices/lab_pin.sym} 1240 640 0 1 {name=l58 sig_type=std_logic lab=ivcm}
-N 1200 590 1180 590 {lab=vpcl_irb_hb}
-C {devices/lab_pin.sym} 1180 590 0 0 {name=l59 sig_type=std_logic lab=vpcl_irb_hb}
-N 1240 590 1280 590 {lab=vdd}
-C {devices/lab_pin.sym} 1280 590 0 1 {name=l60 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 420 0 0 {name=PM_ivcm_ext
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1600 390 1600 370 {lab=vdd}
-C {devices/lab_pin.sym} 1600 370 0 1 {name=l61 sig_type=std_logic lab=vdd}
-N 1600 450 1600 470 {lab=c_ivcm_ext}
-C {devices/lab_pin.sym} 1600 470 0 1 {name=l62 sig_type=std_logic lab=c_ivcm_ext}
-N 1560 420 1540 420 {lab=vpg_e}
-C {devices/lab_pin.sym} 1540 420 0 0 {name=l63 sig_type=std_logic lab=vpg_e}
-N 1600 420 1640 420 {lab=vdd}
-C {devices/lab_pin.sym} 1640 420 0 1 {name=l64 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 590 0 0 {name=PC_ivcm_ext
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1600 560 1600 540 {lab=c_ivcm_ext}
-C {devices/lab_pin.sym} 1600 540 0 1 {name=l65 sig_type=std_logic lab=c_ivcm_ext}
-N 1600 620 1600 640 {lab=ivcm}
-C {devices/lab_pin.sym} 1600 640 0 1 {name=l66 sig_type=std_logic lab=ivcm}
-N 1560 590 1540 590 {lab=vpcl_irb_ext}
-C {devices/lab_pin.sym} 1540 590 0 0 {name=l67 sig_type=std_logic lab=vpcl_irb_ext}
-N 1600 590 1640 590 {lab=vdd}
-C {devices/lab_pin.sym} 1640 590 0 1 {name=l68 sig_type=std_logic lab=vdd}
-T {output s2d_iref (select group s2d)  output switch PS_s2d_iref gate bch_s2d_b} 400 720 0 0 0.35 0.35 {}
-C {symbols/pfet_06v0.sym} 500 840 0 0 {name=PM_s2d_iref_oa
-L=4u
-W=80u
-nf=20
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 810 520 790 {lab=vdd}
-C {devices/lab_pin.sym} 520 790 0 1 {name=l69 sig_type=std_logic lab=vdd}
-N 520 870 520 890 {lab=c_s2d_iref_oa}
-C {devices/lab_pin.sym} 520 890 0 1 {name=l70 sig_type=std_logic lab=c_s2d_iref_oa}
-N 480 840 460 840 {lab=vpg_oa}
-C {devices/lab_pin.sym} 460 840 0 0 {name=l71 sig_type=std_logic lab=vpg_oa}
-N 520 840 560 840 {lab=vdd}
-C {devices/lab_pin.sym} 560 840 0 1 {name=l72 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 500 1010 0 0 {name=PC_s2d_iref_oa
-L=1u
-W=20u
-nf=5
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 980 520 960 {lab=c_s2d_iref_oa}
-C {devices/lab_pin.sym} 520 960 0 1 {name=l73 sig_type=std_logic lab=c_s2d_iref_oa}
-N 520 1040 520 1060 {lab=d_s2d_iref}
-C {devices/lab_pin.sym} 520 1060 0 1 {name=l74 sig_type=std_logic lab=d_s2d_iref}
-N 480 1010 460 1010 {lab=vpcl_s2d_oa}
-C {devices/lab_pin.sym} 460 1010 0 0 {name=l75 sig_type=std_logic lab=vpcl_s2d_oa}
-N 520 1010 560 1010 {lab=vdd}
-C {devices/lab_pin.sym} 560 1010 0 1 {name=l76 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 840 0 0 {name=PM_s2d_iref_bg
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 810 880 790 {lab=vdd}
-C {devices/lab_pin.sym} 880 790 0 1 {name=l77 sig_type=std_logic lab=vdd}
-N 880 870 880 890 {lab=c_s2d_iref_bg}
-C {devices/lab_pin.sym} 880 890 0 1 {name=l78 sig_type=std_logic lab=c_s2d_iref_bg}
-N 840 840 820 840 {lab=vpg_bg}
-C {devices/lab_pin.sym} 820 840 0 0 {name=l79 sig_type=std_logic lab=vpg_bg}
-N 880 840 920 840 {lab=vdd}
-C {devices/lab_pin.sym} 920 840 0 1 {name=l80 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 1010 0 0 {name=PC_s2d_iref_bg
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 980 880 960 {lab=c_s2d_iref_bg}
-C {devices/lab_pin.sym} 880 960 0 1 {name=l81 sig_type=std_logic lab=c_s2d_iref_bg}
-N 880 1040 880 1060 {lab=d_s2d_iref}
-C {devices/lab_pin.sym} 880 1060 0 1 {name=l82 sig_type=std_logic lab=d_s2d_iref}
-N 840 1010 820 1010 {lab=vpcl_s2d_bg}
-C {devices/lab_pin.sym} 820 1010 0 0 {name=l83 sig_type=std_logic lab=vpcl_s2d_bg}
-N 880 1010 920 1010 {lab=vdd}
-C {devices/lab_pin.sym} 920 1010 0 1 {name=l84 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 840 0 0 {name=PM_s2d_iref_hb
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1240 810 1240 790 {lab=vdd}
-C {devices/lab_pin.sym} 1240 790 0 1 {name=l85 sig_type=std_logic lab=vdd}
-N 1240 870 1240 890 {lab=c_s2d_iref_hb}
-C {devices/lab_pin.sym} 1240 890 0 1 {name=l86 sig_type=std_logic lab=c_s2d_iref_hb}
-N 1200 840 1180 840 {lab=vpg_h0}
-C {devices/lab_pin.sym} 1180 840 0 0 {name=l87 sig_type=std_logic lab=vpg_h0}
-N 1240 840 1280 840 {lab=vdd}
-C {devices/lab_pin.sym} 1280 840 0 1 {name=l88 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 1010 0 0 {name=PC_s2d_iref_hb
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1240 980 1240 960 {lab=c_s2d_iref_hb}
-C {devices/lab_pin.sym} 1240 960 0 1 {name=l89 sig_type=std_logic lab=c_s2d_iref_hb}
-N 1240 1040 1240 1060 {lab=d_s2d_iref}
-C {devices/lab_pin.sym} 1240 1060 0 1 {name=l90 sig_type=std_logic lab=d_s2d_iref}
-N 1200 1010 1180 1010 {lab=vpcl_s2d_hb}
-C {devices/lab_pin.sym} 1180 1010 0 0 {name=l91 sig_type=std_logic lab=vpcl_s2d_hb}
-N 1240 1010 1280 1010 {lab=vdd}
-C {devices/lab_pin.sym} 1280 1010 0 1 {name=l92 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 840 0 0 {name=PM_s2d_iref_ext
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1600 810 1600 790 {lab=vdd}
-C {devices/lab_pin.sym} 1600 790 0 1 {name=l93 sig_type=std_logic lab=vdd}
-N 1600 870 1600 890 {lab=c_s2d_iref_ext}
-C {devices/lab_pin.sym} 1600 890 0 1 {name=l94 sig_type=std_logic lab=c_s2d_iref_ext}
-N 1560 840 1540 840 {lab=vpg_e}
-C {devices/lab_pin.sym} 1540 840 0 0 {name=l95 sig_type=std_logic lab=vpg_e}
-N 1600 840 1640 840 {lab=vdd}
-C {devices/lab_pin.sym} 1640 840 0 1 {name=l96 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 1010 0 0 {name=PC_s2d_iref_ext
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1600 980 1600 960 {lab=c_s2d_iref_ext}
-C {devices/lab_pin.sym} 1600 960 0 1 {name=l97 sig_type=std_logic lab=c_s2d_iref_ext}
-N 1600 1040 1600 1060 {lab=d_s2d_iref}
-C {devices/lab_pin.sym} 1600 1060 0 1 {name=l98 sig_type=std_logic lab=d_s2d_iref}
-N 1560 1010 1540 1010 {lab=vpcl_s2d_ext}
-C {devices/lab_pin.sym} 1540 1010 0 0 {name=l99 sig_type=std_logic lab=vpcl_s2d_ext}
-N 1600 1010 1640 1010 {lab=vdd}
-C {devices/lab_pin.sym} 1640 1010 0 1 {name=l100 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1940 1010 0 0 {name=PS_s2d_iref
+N 920 180 7820 180 {lab=d_irb}
+N 7820 180 7820 300 {lab=d_irb}
+N 7820 360 7820 390 {lab=irb}
+N 7820 390 8300 390 {lab=irb}
+C {devices/opin.sym} 8300 390 0 0 {name=p_irb lab=irb}
+N 7820 330 7860 330 {lab=vdd}
+N 7860 330 7860 -70 {lab=vdd}
+N 7760 880 7760 330 {lab=en_rb_b}
+N 7760 330 7780 330 {lab=en_rb_b}
+N 2980 200 8300 200 {lab=ivcm}
+C {devices/opin.sym} 8300 200 0 0 {name=p_ivcm lab=ivcm}
+C {symbols/pfet_06v0.sym} 7950 430 0 0 {name=PS_s2d_iref
 L=1u
 W=4u
 nf=1
@@ -623,208 +2410,16 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 1960 980 1960 960 {lab=d_s2d_iref}
-C {devices/lab_pin.sym} 1960 960 0 1 {name=l101 sig_type=std_logic lab=d_s2d_iref}
-N 1960 1040 1960 1060 {lab=s2d_iref}
-C {devices/lab_pin.sym} 1960 1060 0 1 {name=l102 sig_type=std_logic lab=s2d_iref}
-N 1920 1010 1900 1010 {lab=bch_s2d_b}
-C {devices/lab_pin.sym} 1900 1010 0 0 {name=l103 sig_type=std_logic lab=bch_s2d_b}
-N 1960 1010 2000 1010 {lab=vdd}
-C {devices/lab_pin.sym} 2000 1010 0 1 {name=l104 sig_type=std_logic lab=vdd}
-T {output d2s_iref (select group d2s)  output switch PS_d2s_iref gate bch_d2s_b} 400 1140 0 0 0.35 0.35 {}
-C {symbols/pfet_06v0.sym} 500 1260 0 0 {name=PM_d2s_iref_oa
-L=4u
-W=80u
-nf=20
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 1230 520 1210 {lab=vdd}
-C {devices/lab_pin.sym} 520 1210 0 1 {name=l105 sig_type=std_logic lab=vdd}
-N 520 1290 520 1310 {lab=c_d2s_iref_oa}
-C {devices/lab_pin.sym} 520 1310 0 1 {name=l106 sig_type=std_logic lab=c_d2s_iref_oa}
-N 480 1260 460 1260 {lab=vpg_oa}
-C {devices/lab_pin.sym} 460 1260 0 0 {name=l107 sig_type=std_logic lab=vpg_oa}
-N 520 1260 560 1260 {lab=vdd}
-C {devices/lab_pin.sym} 560 1260 0 1 {name=l108 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 500 1430 0 0 {name=PC_d2s_iref_oa
-L=1u
-W=20u
-nf=5
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 1400 520 1380 {lab=c_d2s_iref_oa}
-C {devices/lab_pin.sym} 520 1380 0 1 {name=l109 sig_type=std_logic lab=c_d2s_iref_oa}
-N 520 1460 520 1480 {lab=d_d2s_iref}
-C {devices/lab_pin.sym} 520 1480 0 1 {name=l110 sig_type=std_logic lab=d_d2s_iref}
-N 480 1430 460 1430 {lab=vpcl_d2s_oa}
-C {devices/lab_pin.sym} 460 1430 0 0 {name=l111 sig_type=std_logic lab=vpcl_d2s_oa}
-N 520 1430 560 1430 {lab=vdd}
-C {devices/lab_pin.sym} 560 1430 0 1 {name=l112 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 1260 0 0 {name=PM_d2s_iref_bg
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 1230 880 1210 {lab=vdd}
-C {devices/lab_pin.sym} 880 1210 0 1 {name=l113 sig_type=std_logic lab=vdd}
-N 880 1290 880 1310 {lab=c_d2s_iref_bg}
-C {devices/lab_pin.sym} 880 1310 0 1 {name=l114 sig_type=std_logic lab=c_d2s_iref_bg}
-N 840 1260 820 1260 {lab=vpg_bg}
-C {devices/lab_pin.sym} 820 1260 0 0 {name=l115 sig_type=std_logic lab=vpg_bg}
-N 880 1260 920 1260 {lab=vdd}
-C {devices/lab_pin.sym} 920 1260 0 1 {name=l116 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 1430 0 0 {name=PC_d2s_iref_bg
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 1400 880 1380 {lab=c_d2s_iref_bg}
-C {devices/lab_pin.sym} 880 1380 0 1 {name=l117 sig_type=std_logic lab=c_d2s_iref_bg}
-N 880 1460 880 1480 {lab=d_d2s_iref}
-C {devices/lab_pin.sym} 880 1480 0 1 {name=l118 sig_type=std_logic lab=d_d2s_iref}
-N 840 1430 820 1430 {lab=vpcl_d2s_bg}
-C {devices/lab_pin.sym} 820 1430 0 0 {name=l119 sig_type=std_logic lab=vpcl_d2s_bg}
-N 880 1430 920 1430 {lab=vdd}
-C {devices/lab_pin.sym} 920 1430 0 1 {name=l120 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 1260 0 0 {name=PM_d2s_iref_hb
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1240 1230 1240 1210 {lab=vdd}
-C {devices/lab_pin.sym} 1240 1210 0 1 {name=l121 sig_type=std_logic lab=vdd}
-N 1240 1290 1240 1310 {lab=c_d2s_iref_hb}
-C {devices/lab_pin.sym} 1240 1310 0 1 {name=l122 sig_type=std_logic lab=c_d2s_iref_hb}
-N 1200 1260 1180 1260 {lab=vpg_h0}
-C {devices/lab_pin.sym} 1180 1260 0 0 {name=l123 sig_type=std_logic lab=vpg_h0}
-N 1240 1260 1280 1260 {lab=vdd}
-C {devices/lab_pin.sym} 1280 1260 0 1 {name=l124 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1220 1430 0 0 {name=PC_d2s_iref_hb
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1240 1400 1240 1380 {lab=c_d2s_iref_hb}
-C {devices/lab_pin.sym} 1240 1380 0 1 {name=l125 sig_type=std_logic lab=c_d2s_iref_hb}
-N 1240 1460 1240 1480 {lab=d_d2s_iref}
-C {devices/lab_pin.sym} 1240 1480 0 1 {name=l126 sig_type=std_logic lab=d_d2s_iref}
-N 1200 1430 1180 1430 {lab=vpcl_d2s_hb}
-C {devices/lab_pin.sym} 1180 1430 0 0 {name=l127 sig_type=std_logic lab=vpcl_d2s_hb}
-N 1240 1430 1280 1430 {lab=vdd}
-C {devices/lab_pin.sym} 1280 1430 0 1 {name=l128 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 1260 0 0 {name=PM_d2s_iref_ext
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1600 1230 1600 1210 {lab=vdd}
-C {devices/lab_pin.sym} 1600 1210 0 1 {name=l129 sig_type=std_logic lab=vdd}
-N 1600 1290 1600 1310 {lab=c_d2s_iref_ext}
-C {devices/lab_pin.sym} 1600 1310 0 1 {name=l130 sig_type=std_logic lab=c_d2s_iref_ext}
-N 1560 1260 1540 1260 {lab=vpg_e}
-C {devices/lab_pin.sym} 1540 1260 0 0 {name=l131 sig_type=std_logic lab=vpg_e}
-N 1600 1260 1640 1260 {lab=vdd}
-C {devices/lab_pin.sym} 1640 1260 0 1 {name=l132 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1580 1430 0 0 {name=PC_d2s_iref_ext
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1600 1400 1600 1380 {lab=c_d2s_iref_ext}
-C {devices/lab_pin.sym} 1600 1380 0 1 {name=l133 sig_type=std_logic lab=c_d2s_iref_ext}
-N 1600 1460 1600 1480 {lab=d_d2s_iref}
-C {devices/lab_pin.sym} 1600 1480 0 1 {name=l134 sig_type=std_logic lab=d_d2s_iref}
-N 1560 1430 1540 1430 {lab=vpcl_d2s_ext}
-C {devices/lab_pin.sym} 1540 1430 0 0 {name=l135 sig_type=std_logic lab=vpcl_d2s_ext}
-N 1600 1430 1640 1430 {lab=vdd}
-C {devices/lab_pin.sym} 1640 1430 0 1 {name=l136 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1940 1430 0 0 {name=PS_d2s_iref
+N 1240 220 7970 220 {lab=d_s2d_iref}
+N 7970 220 7970 400 {lab=d_s2d_iref}
+N 7970 460 7970 490 {lab=s2d_iref}
+N 7970 490 8300 490 {lab=s2d_iref}
+C {devices/opin.sym} 8300 490 0 0 {name=p_s2d_iref lab=s2d_iref}
+N 7970 430 8010 430 {lab=vdd}
+N 8010 430 8010 -70 {lab=vdd}
+N 7910 900 7910 430 {lab=bch_s2d_b}
+N 7910 430 7930 430 {lab=bch_s2d_b}
+C {symbols/pfet_06v0.sym} 8100 530 0 0 {name=PS_d2s_iref
 L=1u
 W=4u
 nf=1
@@ -840,1168 +2435,169 @@ sb=0
 sd=0
 model=pfet_06v0
 spiceprefix=X}
-N 1960 1400 1960 1380 {lab=d_d2s_iref}
-C {devices/lab_pin.sym} 1960 1380 0 1 {name=l137 sig_type=std_logic lab=d_d2s_iref}
-N 1960 1460 1960 1480 {lab=d2s_iref}
-C {devices/lab_pin.sym} 1960 1480 0 1 {name=l138 sig_type=std_logic lab=d2s_iref}
-N 1920 1430 1900 1430 {lab=bch_d2s_b}
-C {devices/lab_pin.sym} 1900 1430 0 0 {name=l139 sig_type=std_logic lab=bch_d2s_b}
-N 1960 1430 2000 1430 {lab=vdd}
-C {devices/lab_pin.sym} 2000 1430 0 1 {name=l140 sig_type=std_logic lab=vdd}
-T {output iref (select group iref)} 400 1560 0 0 0.35 0.35 {}
-C {symbols/pfet_06v0.sym} 500 1680 0 0 {name=PM_iref_oa
-L=4u
-W=80u
-nf=20
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 1650 520 1630 {lab=vdd}
-C {devices/lab_pin.sym} 520 1630 0 1 {name=l141 sig_type=std_logic lab=vdd}
-N 520 1710 520 1730 {lab=c_iref_oa}
-C {devices/lab_pin.sym} 520 1730 0 1 {name=l142 sig_type=std_logic lab=c_iref_oa}
-N 480 1680 460 1680 {lab=vpg_oa}
-C {devices/lab_pin.sym} 460 1680 0 0 {name=l143 sig_type=std_logic lab=vpg_oa}
-N 520 1680 560 1680 {lab=vdd}
-C {devices/lab_pin.sym} 560 1680 0 1 {name=l144 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 500 1850 0 0 {name=PC_iref_oa
-L=1u
-W=20u
-nf=5
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 520 1820 520 1800 {lab=c_iref_oa}
-C {devices/lab_pin.sym} 520 1800 0 1 {name=l145 sig_type=std_logic lab=c_iref_oa}
-N 520 1880 520 1900 {lab=iref}
-C {devices/lab_pin.sym} 520 1900 0 1 {name=l146 sig_type=std_logic lab=iref}
-N 480 1850 460 1850 {lab=vpcl_iref_oa}
-C {devices/lab_pin.sym} 460 1850 0 0 {name=l147 sig_type=std_logic lab=vpcl_iref_oa}
-N 520 1850 560 1850 {lab=vdd}
-C {devices/lab_pin.sym} 560 1850 0 1 {name=l148 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 1680 0 0 {name=PM_iref_bg
-L=4u
-W=24u
-nf=4
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 1650 880 1630 {lab=vdd}
-C {devices/lab_pin.sym} 880 1630 0 1 {name=l149 sig_type=std_logic lab=vdd}
-N 880 1710 880 1730 {lab=c_iref_bg}
-C {devices/lab_pin.sym} 880 1730 0 1 {name=l150 sig_type=std_logic lab=c_iref_bg}
-N 840 1680 820 1680 {lab=vpg_bg}
-C {devices/lab_pin.sym} 820 1680 0 0 {name=l151 sig_type=std_logic lab=vpg_bg}
-N 880 1680 920 1680 {lab=vdd}
-C {devices/lab_pin.sym} 920 1680 0 1 {name=l152 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 860 1850 0 0 {name=PC_iref_bg
-L=1u
-W=12u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 880 1820 880 1800 {lab=c_iref_bg}
-C {devices/lab_pin.sym} 880 1800 0 1 {name=l153 sig_type=std_logic lab=c_iref_bg}
-N 880 1880 880 1900 {lab=iref}
-C {devices/lab_pin.sym} 880 1900 0 1 {name=l154 sig_type=std_logic lab=iref}
-N 840 1850 820 1850 {lab=vpcl_iref_bg}
-C {devices/lab_pin.sym} 820 1850 0 0 {name=l155 sig_type=std_logic lab=vpcl_iref_bg}
-N 880 1850 920 1850 {lab=vdd}
-C {devices/lab_pin.sym} 920 1850 0 1 {name=l156 sig_type=std_logic lab=vdd}
-T {cascode-gate selection, one-hot per group: <g>_<src> high passes vpc of the source to vpcl_<g>_<src>; low, PU pulls it to vdd} 400 2180 0 0 0.35 0.35 {}
-C {symbols/nfet_06v0.sym} 500 2300 0 0 {name=TN_irb_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 520 2270 520 2250 {lab=vpc_oa}
-C {devices/lab_pin.sym} 520 2250 0 1 {name=l157 sig_type=std_logic lab=vpc_oa}
-N 520 2330 520 2350 {lab=vpcl_irb_oa}
-C {devices/lab_pin.sym} 520 2350 0 1 {name=l158 sig_type=std_logic lab=vpcl_irb_oa}
-N 480 2300 460 2300 {lab=irb_oa}
-C {devices/lab_pin.sym} 460 2300 0 0 {name=l159 sig_type=std_logic lab=irb_oa}
-N 520 2300 560 2300 {lab=vss}
-C {devices/lab_pin.sym} 560 2300 0 1 {name=l160 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 700 2300 0 0 {name=TP_irb_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 720 2270 720 2250 {lab=vpcl_irb_oa}
-C {devices/lab_pin.sym} 720 2250 0 1 {name=l161 sig_type=std_logic lab=vpcl_irb_oa}
-N 720 2330 720 2350 {lab=vpc_oa}
-C {devices/lab_pin.sym} 720 2350 0 1 {name=l162 sig_type=std_logic lab=vpc_oa}
-N 680 2300 660 2300 {lab=irb_oa_b}
-C {devices/lab_pin.sym} 660 2300 0 0 {name=l163 sig_type=std_logic lab=irb_oa_b}
-N 720 2300 760 2300 {lab=vdd}
-C {devices/lab_pin.sym} 760 2300 0 1 {name=l164 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 600 2490 0 0 {name=PU_irb_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 620 2460 620 2440 {lab=vdd}
-C {devices/lab_pin.sym} 620 2440 0 1 {name=l165 sig_type=std_logic lab=vdd}
-N 620 2520 620 2540 {lab=vpcl_irb_oa}
-C {devices/lab_pin.sym} 620 2540 0 1 {name=l166 sig_type=std_logic lab=vpcl_irb_oa}
-N 580 2490 560 2490 {lab=irb_oa}
-C {devices/lab_pin.sym} 560 2490 0 0 {name=l167 sig_type=std_logic lab=irb_oa}
-N 620 2490 660 2490 {lab=vdd}
-C {devices/lab_pin.sym} 660 2490 0 1 {name=l168 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 980 2300 0 0 {name=TN_irb_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 1000 2270 1000 2250 {lab=vpc_bg}
-C {devices/lab_pin.sym} 1000 2250 0 1 {name=l169 sig_type=std_logic lab=vpc_bg}
-N 1000 2330 1000 2350 {lab=vpcl_irb_bg}
-C {devices/lab_pin.sym} 1000 2350 0 1 {name=l170 sig_type=std_logic lab=vpcl_irb_bg}
-N 960 2300 940 2300 {lab=irb_bg}
-C {devices/lab_pin.sym} 940 2300 0 0 {name=l171 sig_type=std_logic lab=irb_bg}
-N 1000 2300 1040 2300 {lab=vss}
-C {devices/lab_pin.sym} 1040 2300 0 1 {name=l172 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 1180 2300 0 0 {name=TP_irb_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1200 2270 1200 2250 {lab=vpcl_irb_bg}
-C {devices/lab_pin.sym} 1200 2250 0 1 {name=l173 sig_type=std_logic lab=vpcl_irb_bg}
-N 1200 2330 1200 2350 {lab=vpc_bg}
-C {devices/lab_pin.sym} 1200 2350 0 1 {name=l174 sig_type=std_logic lab=vpc_bg}
-N 1160 2300 1140 2300 {lab=irb_bg_b}
-C {devices/lab_pin.sym} 1140 2300 0 0 {name=l175 sig_type=std_logic lab=irb_bg_b}
-N 1200 2300 1240 2300 {lab=vdd}
-C {devices/lab_pin.sym} 1240 2300 0 1 {name=l176 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1080 2490 0 0 {name=PU_irb_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1100 2460 1100 2440 {lab=vdd}
-C {devices/lab_pin.sym} 1100 2440 0 1 {name=l177 sig_type=std_logic lab=vdd}
-N 1100 2520 1100 2540 {lab=vpcl_irb_bg}
-C {devices/lab_pin.sym} 1100 2540 0 1 {name=l178 sig_type=std_logic lab=vpcl_irb_bg}
-N 1060 2490 1040 2490 {lab=irb_bg}
-C {devices/lab_pin.sym} 1040 2490 0 0 {name=l179 sig_type=std_logic lab=irb_bg}
-N 1100 2490 1140 2490 {lab=vdd}
-C {devices/lab_pin.sym} 1140 2490 0 1 {name=l180 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 1460 2300 0 0 {name=TN_irb_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 1480 2270 1480 2250 {lab=vpc_h1}
-C {devices/lab_pin.sym} 1480 2250 0 1 {name=l181 sig_type=std_logic lab=vpc_h1}
-N 1480 2330 1480 2350 {lab=vpcl_irb_hb}
-C {devices/lab_pin.sym} 1480 2350 0 1 {name=l182 sig_type=std_logic lab=vpcl_irb_hb}
-N 1440 2300 1420 2300 {lab=irb_hb}
-C {devices/lab_pin.sym} 1420 2300 0 0 {name=l183 sig_type=std_logic lab=irb_hb}
-N 1480 2300 1520 2300 {lab=vss}
-C {devices/lab_pin.sym} 1520 2300 0 1 {name=l184 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 1660 2300 0 0 {name=TP_irb_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1680 2270 1680 2250 {lab=vpcl_irb_hb}
-C {devices/lab_pin.sym} 1680 2250 0 1 {name=l185 sig_type=std_logic lab=vpcl_irb_hb}
-N 1680 2330 1680 2350 {lab=vpc_h1}
-C {devices/lab_pin.sym} 1680 2350 0 1 {name=l186 sig_type=std_logic lab=vpc_h1}
-N 1640 2300 1620 2300 {lab=irb_hb_b}
-C {devices/lab_pin.sym} 1620 2300 0 0 {name=l187 sig_type=std_logic lab=irb_hb_b}
-N 1680 2300 1720 2300 {lab=vdd}
-C {devices/lab_pin.sym} 1720 2300 0 1 {name=l188 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1560 2490 0 0 {name=PU_irb_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1580 2460 1580 2440 {lab=vdd}
-C {devices/lab_pin.sym} 1580 2440 0 1 {name=l189 sig_type=std_logic lab=vdd}
-N 1580 2520 1580 2540 {lab=vpcl_irb_hb}
-C {devices/lab_pin.sym} 1580 2540 0 1 {name=l190 sig_type=std_logic lab=vpcl_irb_hb}
-N 1540 2490 1520 2490 {lab=irb_hb}
-C {devices/lab_pin.sym} 1520 2490 0 0 {name=l191 sig_type=std_logic lab=irb_hb}
-N 1580 2490 1620 2490 {lab=vdd}
-C {devices/lab_pin.sym} 1620 2490 0 1 {name=l192 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 1940 2300 0 0 {name=TN_irb_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 1960 2270 1960 2250 {lab=vpc_e}
-C {devices/lab_pin.sym} 1960 2250 0 1 {name=l193 sig_type=std_logic lab=vpc_e}
-N 1960 2330 1960 2350 {lab=vpcl_irb_ext}
-C {devices/lab_pin.sym} 1960 2350 0 1 {name=l194 sig_type=std_logic lab=vpcl_irb_ext}
-N 1920 2300 1900 2300 {lab=irb_ext}
-C {devices/lab_pin.sym} 1900 2300 0 0 {name=l195 sig_type=std_logic lab=irb_ext}
-N 1960 2300 2000 2300 {lab=vss}
-C {devices/lab_pin.sym} 2000 2300 0 1 {name=l196 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 2140 2300 0 0 {name=TP_irb_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2160 2270 2160 2250 {lab=vpcl_irb_ext}
-C {devices/lab_pin.sym} 2160 2250 0 1 {name=l197 sig_type=std_logic lab=vpcl_irb_ext}
-N 2160 2330 2160 2350 {lab=vpc_e}
-C {devices/lab_pin.sym} 2160 2350 0 1 {name=l198 sig_type=std_logic lab=vpc_e}
-N 2120 2300 2100 2300 {lab=irb_ext_b}
-C {devices/lab_pin.sym} 2100 2300 0 0 {name=l199 sig_type=std_logic lab=irb_ext_b}
-N 2160 2300 2200 2300 {lab=vdd}
-C {devices/lab_pin.sym} 2200 2300 0 1 {name=l200 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 2040 2490 0 0 {name=PU_irb_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2060 2460 2060 2440 {lab=vdd}
-C {devices/lab_pin.sym} 2060 2440 0 1 {name=l201 sig_type=std_logic lab=vdd}
-N 2060 2520 2060 2540 {lab=vpcl_irb_ext}
-C {devices/lab_pin.sym} 2060 2540 0 1 {name=l202 sig_type=std_logic lab=vpcl_irb_ext}
-N 2020 2490 2000 2490 {lab=irb_ext}
-C {devices/lab_pin.sym} 2000 2490 0 0 {name=l203 sig_type=std_logic lab=irb_ext}
-N 2060 2490 2100 2490 {lab=vdd}
-C {devices/lab_pin.sym} 2100 2490 0 1 {name=l204 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 2420 2300 0 0 {name=TN_s2d_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 2440 2270 2440 2250 {lab=vpc_oa}
-C {devices/lab_pin.sym} 2440 2250 0 1 {name=l205 sig_type=std_logic lab=vpc_oa}
-N 2440 2330 2440 2350 {lab=vpcl_s2d_oa}
-C {devices/lab_pin.sym} 2440 2350 0 1 {name=l206 sig_type=std_logic lab=vpcl_s2d_oa}
-N 2400 2300 2380 2300 {lab=s2d_oa}
-C {devices/lab_pin.sym} 2380 2300 0 0 {name=l207 sig_type=std_logic lab=s2d_oa}
-N 2440 2300 2480 2300 {lab=vss}
-C {devices/lab_pin.sym} 2480 2300 0 1 {name=l208 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 2620 2300 0 0 {name=TP_s2d_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2640 2270 2640 2250 {lab=vpcl_s2d_oa}
-C {devices/lab_pin.sym} 2640 2250 0 1 {name=l209 sig_type=std_logic lab=vpcl_s2d_oa}
-N 2640 2330 2640 2350 {lab=vpc_oa}
-C {devices/lab_pin.sym} 2640 2350 0 1 {name=l210 sig_type=std_logic lab=vpc_oa}
-N 2600 2300 2580 2300 {lab=s2d_oa_b}
-C {devices/lab_pin.sym} 2580 2300 0 0 {name=l211 sig_type=std_logic lab=s2d_oa_b}
-N 2640 2300 2680 2300 {lab=vdd}
-C {devices/lab_pin.sym} 2680 2300 0 1 {name=l212 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 2520 2490 0 0 {name=PU_s2d_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2540 2460 2540 2440 {lab=vdd}
-C {devices/lab_pin.sym} 2540 2440 0 1 {name=l213 sig_type=std_logic lab=vdd}
-N 2540 2520 2540 2540 {lab=vpcl_s2d_oa}
-C {devices/lab_pin.sym} 2540 2540 0 1 {name=l214 sig_type=std_logic lab=vpcl_s2d_oa}
-N 2500 2490 2480 2490 {lab=s2d_oa}
-C {devices/lab_pin.sym} 2480 2490 0 0 {name=l215 sig_type=std_logic lab=s2d_oa}
-N 2540 2490 2580 2490 {lab=vdd}
-C {devices/lab_pin.sym} 2580 2490 0 1 {name=l216 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 2900 2300 0 0 {name=TN_s2d_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 2920 2270 2920 2250 {lab=vpc_bg}
-C {devices/lab_pin.sym} 2920 2250 0 1 {name=l217 sig_type=std_logic lab=vpc_bg}
-N 2920 2330 2920 2350 {lab=vpcl_s2d_bg}
-C {devices/lab_pin.sym} 2920 2350 0 1 {name=l218 sig_type=std_logic lab=vpcl_s2d_bg}
-N 2880 2300 2860 2300 {lab=s2d_bg}
-C {devices/lab_pin.sym} 2860 2300 0 0 {name=l219 sig_type=std_logic lab=s2d_bg}
-N 2920 2300 2960 2300 {lab=vss}
-C {devices/lab_pin.sym} 2960 2300 0 1 {name=l220 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 3100 2300 0 0 {name=TP_s2d_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 3120 2270 3120 2250 {lab=vpcl_s2d_bg}
-C {devices/lab_pin.sym} 3120 2250 0 1 {name=l221 sig_type=std_logic lab=vpcl_s2d_bg}
-N 3120 2330 3120 2350 {lab=vpc_bg}
-C {devices/lab_pin.sym} 3120 2350 0 1 {name=l222 sig_type=std_logic lab=vpc_bg}
-N 3080 2300 3060 2300 {lab=s2d_bg_b}
-C {devices/lab_pin.sym} 3060 2300 0 0 {name=l223 sig_type=std_logic lab=s2d_bg_b}
-N 3120 2300 3160 2300 {lab=vdd}
-C {devices/lab_pin.sym} 3160 2300 0 1 {name=l224 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 3000 2490 0 0 {name=PU_s2d_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 3020 2460 3020 2440 {lab=vdd}
-C {devices/lab_pin.sym} 3020 2440 0 1 {name=l225 sig_type=std_logic lab=vdd}
-N 3020 2520 3020 2540 {lab=vpcl_s2d_bg}
-C {devices/lab_pin.sym} 3020 2540 0 1 {name=l226 sig_type=std_logic lab=vpcl_s2d_bg}
-N 2980 2490 2960 2490 {lab=s2d_bg}
-C {devices/lab_pin.sym} 2960 2490 0 0 {name=l227 sig_type=std_logic lab=s2d_bg}
-N 3020 2490 3060 2490 {lab=vdd}
-C {devices/lab_pin.sym} 3060 2490 0 1 {name=l228 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 3380 2300 0 0 {name=TN_s2d_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 3400 2270 3400 2250 {lab=vpc_h0}
-C {devices/lab_pin.sym} 3400 2250 0 1 {name=l229 sig_type=std_logic lab=vpc_h0}
-N 3400 2330 3400 2350 {lab=vpcl_s2d_hb}
-C {devices/lab_pin.sym} 3400 2350 0 1 {name=l230 sig_type=std_logic lab=vpcl_s2d_hb}
-N 3360 2300 3340 2300 {lab=s2d_hb}
-C {devices/lab_pin.sym} 3340 2300 0 0 {name=l231 sig_type=std_logic lab=s2d_hb}
-N 3400 2300 3440 2300 {lab=vss}
-C {devices/lab_pin.sym} 3440 2300 0 1 {name=l232 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 3580 2300 0 0 {name=TP_s2d_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 3600 2270 3600 2250 {lab=vpcl_s2d_hb}
-C {devices/lab_pin.sym} 3600 2250 0 1 {name=l233 sig_type=std_logic lab=vpcl_s2d_hb}
-N 3600 2330 3600 2350 {lab=vpc_h0}
-C {devices/lab_pin.sym} 3600 2350 0 1 {name=l234 sig_type=std_logic lab=vpc_h0}
-N 3560 2300 3540 2300 {lab=s2d_hb_b}
-C {devices/lab_pin.sym} 3540 2300 0 0 {name=l235 sig_type=std_logic lab=s2d_hb_b}
-N 3600 2300 3640 2300 {lab=vdd}
-C {devices/lab_pin.sym} 3640 2300 0 1 {name=l236 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 3480 2490 0 0 {name=PU_s2d_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 3500 2460 3500 2440 {lab=vdd}
-C {devices/lab_pin.sym} 3500 2440 0 1 {name=l237 sig_type=std_logic lab=vdd}
-N 3500 2520 3500 2540 {lab=vpcl_s2d_hb}
-C {devices/lab_pin.sym} 3500 2540 0 1 {name=l238 sig_type=std_logic lab=vpcl_s2d_hb}
-N 3460 2490 3440 2490 {lab=s2d_hb}
-C {devices/lab_pin.sym} 3440 2490 0 0 {name=l239 sig_type=std_logic lab=s2d_hb}
-N 3500 2490 3540 2490 {lab=vdd}
-C {devices/lab_pin.sym} 3540 2490 0 1 {name=l240 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 3860 2300 0 0 {name=TN_s2d_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 3880 2270 3880 2250 {lab=vpc_e}
-C {devices/lab_pin.sym} 3880 2250 0 1 {name=l241 sig_type=std_logic lab=vpc_e}
-N 3880 2330 3880 2350 {lab=vpcl_s2d_ext}
-C {devices/lab_pin.sym} 3880 2350 0 1 {name=l242 sig_type=std_logic lab=vpcl_s2d_ext}
-N 3840 2300 3820 2300 {lab=s2d_ext}
-C {devices/lab_pin.sym} 3820 2300 0 0 {name=l243 sig_type=std_logic lab=s2d_ext}
-N 3880 2300 3920 2300 {lab=vss}
-C {devices/lab_pin.sym} 3920 2300 0 1 {name=l244 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 4060 2300 0 0 {name=TP_s2d_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 4080 2270 4080 2250 {lab=vpcl_s2d_ext}
-C {devices/lab_pin.sym} 4080 2250 0 1 {name=l245 sig_type=std_logic lab=vpcl_s2d_ext}
-N 4080 2330 4080 2350 {lab=vpc_e}
-C {devices/lab_pin.sym} 4080 2350 0 1 {name=l246 sig_type=std_logic lab=vpc_e}
-N 4040 2300 4020 2300 {lab=s2d_ext_b}
-C {devices/lab_pin.sym} 4020 2300 0 0 {name=l247 sig_type=std_logic lab=s2d_ext_b}
-N 4080 2300 4120 2300 {lab=vdd}
-C {devices/lab_pin.sym} 4120 2300 0 1 {name=l248 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 3960 2490 0 0 {name=PU_s2d_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 3980 2460 3980 2440 {lab=vdd}
-C {devices/lab_pin.sym} 3980 2440 0 1 {name=l249 sig_type=std_logic lab=vdd}
-N 3980 2520 3980 2540 {lab=vpcl_s2d_ext}
-C {devices/lab_pin.sym} 3980 2540 0 1 {name=l250 sig_type=std_logic lab=vpcl_s2d_ext}
-N 3940 2490 3920 2490 {lab=s2d_ext}
-C {devices/lab_pin.sym} 3920 2490 0 0 {name=l251 sig_type=std_logic lab=s2d_ext}
-N 3980 2490 4020 2490 {lab=vdd}
-C {devices/lab_pin.sym} 4020 2490 0 1 {name=l252 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 500 2720 0 0 {name=TN_d2s_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 520 2690 520 2670 {lab=vpc_oa}
-C {devices/lab_pin.sym} 520 2670 0 1 {name=l253 sig_type=std_logic lab=vpc_oa}
-N 520 2750 520 2770 {lab=vpcl_d2s_oa}
-C {devices/lab_pin.sym} 520 2770 0 1 {name=l254 sig_type=std_logic lab=vpcl_d2s_oa}
-N 480 2720 460 2720 {lab=d2s_oa}
-C {devices/lab_pin.sym} 460 2720 0 0 {name=l255 sig_type=std_logic lab=d2s_oa}
-N 520 2720 560 2720 {lab=vss}
-C {devices/lab_pin.sym} 560 2720 0 1 {name=l256 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 700 2720 0 0 {name=TP_d2s_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 720 2690 720 2670 {lab=vpcl_d2s_oa}
-C {devices/lab_pin.sym} 720 2670 0 1 {name=l257 sig_type=std_logic lab=vpcl_d2s_oa}
-N 720 2750 720 2770 {lab=vpc_oa}
-C {devices/lab_pin.sym} 720 2770 0 1 {name=l258 sig_type=std_logic lab=vpc_oa}
-N 680 2720 660 2720 {lab=d2s_oa_b}
-C {devices/lab_pin.sym} 660 2720 0 0 {name=l259 sig_type=std_logic lab=d2s_oa_b}
-N 720 2720 760 2720 {lab=vdd}
-C {devices/lab_pin.sym} 760 2720 0 1 {name=l260 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 600 2910 0 0 {name=PU_d2s_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 620 2880 620 2860 {lab=vdd}
-C {devices/lab_pin.sym} 620 2860 0 1 {name=l261 sig_type=std_logic lab=vdd}
-N 620 2940 620 2960 {lab=vpcl_d2s_oa}
-C {devices/lab_pin.sym} 620 2960 0 1 {name=l262 sig_type=std_logic lab=vpcl_d2s_oa}
-N 580 2910 560 2910 {lab=d2s_oa}
-C {devices/lab_pin.sym} 560 2910 0 0 {name=l263 sig_type=std_logic lab=d2s_oa}
-N 620 2910 660 2910 {lab=vdd}
-C {devices/lab_pin.sym} 660 2910 0 1 {name=l264 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 980 2720 0 0 {name=TN_d2s_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 1000 2690 1000 2670 {lab=vpc_bg}
-C {devices/lab_pin.sym} 1000 2670 0 1 {name=l265 sig_type=std_logic lab=vpc_bg}
-N 1000 2750 1000 2770 {lab=vpcl_d2s_bg}
-C {devices/lab_pin.sym} 1000 2770 0 1 {name=l266 sig_type=std_logic lab=vpcl_d2s_bg}
-N 960 2720 940 2720 {lab=d2s_bg}
-C {devices/lab_pin.sym} 940 2720 0 0 {name=l267 sig_type=std_logic lab=d2s_bg}
-N 1000 2720 1040 2720 {lab=vss}
-C {devices/lab_pin.sym} 1040 2720 0 1 {name=l268 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 1180 2720 0 0 {name=TP_d2s_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1200 2690 1200 2670 {lab=vpcl_d2s_bg}
-C {devices/lab_pin.sym} 1200 2670 0 1 {name=l269 sig_type=std_logic lab=vpcl_d2s_bg}
-N 1200 2750 1200 2770 {lab=vpc_bg}
-C {devices/lab_pin.sym} 1200 2770 0 1 {name=l270 sig_type=std_logic lab=vpc_bg}
-N 1160 2720 1140 2720 {lab=d2s_bg_b}
-C {devices/lab_pin.sym} 1140 2720 0 0 {name=l271 sig_type=std_logic lab=d2s_bg_b}
-N 1200 2720 1240 2720 {lab=vdd}
-C {devices/lab_pin.sym} 1240 2720 0 1 {name=l272 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1080 2910 0 0 {name=PU_d2s_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1100 2880 1100 2860 {lab=vdd}
-C {devices/lab_pin.sym} 1100 2860 0 1 {name=l273 sig_type=std_logic lab=vdd}
-N 1100 2940 1100 2960 {lab=vpcl_d2s_bg}
-C {devices/lab_pin.sym} 1100 2960 0 1 {name=l274 sig_type=std_logic lab=vpcl_d2s_bg}
-N 1060 2910 1040 2910 {lab=d2s_bg}
-C {devices/lab_pin.sym} 1040 2910 0 0 {name=l275 sig_type=std_logic lab=d2s_bg}
-N 1100 2910 1140 2910 {lab=vdd}
-C {devices/lab_pin.sym} 1140 2910 0 1 {name=l276 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 1460 2720 0 0 {name=TN_d2s_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 1480 2690 1480 2670 {lab=vpc_h0}
-C {devices/lab_pin.sym} 1480 2670 0 1 {name=l277 sig_type=std_logic lab=vpc_h0}
-N 1480 2750 1480 2770 {lab=vpcl_d2s_hb}
-C {devices/lab_pin.sym} 1480 2770 0 1 {name=l278 sig_type=std_logic lab=vpcl_d2s_hb}
-N 1440 2720 1420 2720 {lab=d2s_hb}
-C {devices/lab_pin.sym} 1420 2720 0 0 {name=l279 sig_type=std_logic lab=d2s_hb}
-N 1480 2720 1520 2720 {lab=vss}
-C {devices/lab_pin.sym} 1520 2720 0 1 {name=l280 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 1660 2720 0 0 {name=TP_d2s_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1680 2690 1680 2670 {lab=vpcl_d2s_hb}
-C {devices/lab_pin.sym} 1680 2670 0 1 {name=l281 sig_type=std_logic lab=vpcl_d2s_hb}
-N 1680 2750 1680 2770 {lab=vpc_h0}
-C {devices/lab_pin.sym} 1680 2770 0 1 {name=l282 sig_type=std_logic lab=vpc_h0}
-N 1640 2720 1620 2720 {lab=d2s_hb_b}
-C {devices/lab_pin.sym} 1620 2720 0 0 {name=l283 sig_type=std_logic lab=d2s_hb_b}
-N 1680 2720 1720 2720 {lab=vdd}
-C {devices/lab_pin.sym} 1720 2720 0 1 {name=l284 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1560 2910 0 0 {name=PU_d2s_hb
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 1580 2880 1580 2860 {lab=vdd}
-C {devices/lab_pin.sym} 1580 2860 0 1 {name=l285 sig_type=std_logic lab=vdd}
-N 1580 2940 1580 2960 {lab=vpcl_d2s_hb}
-C {devices/lab_pin.sym} 1580 2960 0 1 {name=l286 sig_type=std_logic lab=vpcl_d2s_hb}
-N 1540 2910 1520 2910 {lab=d2s_hb}
-C {devices/lab_pin.sym} 1520 2910 0 0 {name=l287 sig_type=std_logic lab=d2s_hb}
-N 1580 2910 1620 2910 {lab=vdd}
-C {devices/lab_pin.sym} 1620 2910 0 1 {name=l288 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 1940 2720 0 0 {name=TN_d2s_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 1960 2690 1960 2670 {lab=vpc_e}
-C {devices/lab_pin.sym} 1960 2670 0 1 {name=l289 sig_type=std_logic lab=vpc_e}
-N 1960 2750 1960 2770 {lab=vpcl_d2s_ext}
-C {devices/lab_pin.sym} 1960 2770 0 1 {name=l290 sig_type=std_logic lab=vpcl_d2s_ext}
-N 1920 2720 1900 2720 {lab=d2s_ext}
-C {devices/lab_pin.sym} 1900 2720 0 0 {name=l291 sig_type=std_logic lab=d2s_ext}
-N 1960 2720 2000 2720 {lab=vss}
-C {devices/lab_pin.sym} 2000 2720 0 1 {name=l292 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 2140 2720 0 0 {name=TP_d2s_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2160 2690 2160 2670 {lab=vpcl_d2s_ext}
-C {devices/lab_pin.sym} 2160 2670 0 1 {name=l293 sig_type=std_logic lab=vpcl_d2s_ext}
-N 2160 2750 2160 2770 {lab=vpc_e}
-C {devices/lab_pin.sym} 2160 2770 0 1 {name=l294 sig_type=std_logic lab=vpc_e}
-N 2120 2720 2100 2720 {lab=d2s_ext_b}
-C {devices/lab_pin.sym} 2100 2720 0 0 {name=l295 sig_type=std_logic lab=d2s_ext_b}
-N 2160 2720 2200 2720 {lab=vdd}
-C {devices/lab_pin.sym} 2200 2720 0 1 {name=l296 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 2040 2910 0 0 {name=PU_d2s_ext
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2060 2880 2060 2860 {lab=vdd}
-C {devices/lab_pin.sym} 2060 2860 0 1 {name=l297 sig_type=std_logic lab=vdd}
-N 2060 2940 2060 2960 {lab=vpcl_d2s_ext}
-C {devices/lab_pin.sym} 2060 2960 0 1 {name=l298 sig_type=std_logic lab=vpcl_d2s_ext}
-N 2020 2910 2000 2910 {lab=d2s_ext}
-C {devices/lab_pin.sym} 2000 2910 0 0 {name=l299 sig_type=std_logic lab=d2s_ext}
-N 2060 2910 2100 2910 {lab=vdd}
-C {devices/lab_pin.sym} 2100 2910 0 1 {name=l300 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 2420 2720 0 0 {name=TN_iref_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 2440 2690 2440 2670 {lab=vpc_oa}
-C {devices/lab_pin.sym} 2440 2670 0 1 {name=l301 sig_type=std_logic lab=vpc_oa}
-N 2440 2750 2440 2770 {lab=vpcl_iref_oa}
-C {devices/lab_pin.sym} 2440 2770 0 1 {name=l302 sig_type=std_logic lab=vpcl_iref_oa}
-N 2400 2720 2380 2720 {lab=iref_oa}
-C {devices/lab_pin.sym} 2380 2720 0 0 {name=l303 sig_type=std_logic lab=iref_oa}
-N 2440 2720 2480 2720 {lab=vss}
-C {devices/lab_pin.sym} 2480 2720 0 1 {name=l304 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 2620 2720 0 0 {name=TP_iref_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2640 2690 2640 2670 {lab=vpcl_iref_oa}
-C {devices/lab_pin.sym} 2640 2670 0 1 {name=l305 sig_type=std_logic lab=vpcl_iref_oa}
-N 2640 2750 2640 2770 {lab=vpc_oa}
-C {devices/lab_pin.sym} 2640 2770 0 1 {name=l306 sig_type=std_logic lab=vpc_oa}
-N 2600 2720 2580 2720 {lab=iref_oa_b}
-C {devices/lab_pin.sym} 2580 2720 0 0 {name=l307 sig_type=std_logic lab=iref_oa_b}
-N 2640 2720 2680 2720 {lab=vdd}
-C {devices/lab_pin.sym} 2680 2720 0 1 {name=l308 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 2520 2910 0 0 {name=PU_iref_oa
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 2540 2880 2540 2860 {lab=vdd}
-C {devices/lab_pin.sym} 2540 2860 0 1 {name=l309 sig_type=std_logic lab=vdd}
-N 2540 2940 2540 2960 {lab=vpcl_iref_oa}
-C {devices/lab_pin.sym} 2540 2960 0 1 {name=l310 sig_type=std_logic lab=vpcl_iref_oa}
-N 2500 2910 2480 2910 {lab=iref_oa}
-C {devices/lab_pin.sym} 2480 2910 0 0 {name=l311 sig_type=std_logic lab=iref_oa}
-N 2540 2910 2580 2910 {lab=vdd}
-C {devices/lab_pin.sym} 2580 2910 0 1 {name=l312 sig_type=std_logic lab=vdd}
-C {symbols/nfet_06v0.sym} 2900 2720 0 0 {name=TN_iref_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=nfet_06v0
-spiceprefix=X}
-N 2920 2690 2920 2670 {lab=vpc_bg}
-C {devices/lab_pin.sym} 2920 2670 0 1 {name=l313 sig_type=std_logic lab=vpc_bg}
-N 2920 2750 2920 2770 {lab=vpcl_iref_bg}
-C {devices/lab_pin.sym} 2920 2770 0 1 {name=l314 sig_type=std_logic lab=vpcl_iref_bg}
-N 2880 2720 2860 2720 {lab=iref_bg}
-C {devices/lab_pin.sym} 2860 2720 0 0 {name=l315 sig_type=std_logic lab=iref_bg}
-N 2920 2720 2960 2720 {lab=vss}
-C {devices/lab_pin.sym} 2960 2720 0 1 {name=l316 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 3100 2720 0 0 {name=TP_iref_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 3120 2690 3120 2670 {lab=vpcl_iref_bg}
-C {devices/lab_pin.sym} 3120 2670 0 1 {name=l317 sig_type=std_logic lab=vpcl_iref_bg}
-N 3120 2750 3120 2770 {lab=vpc_bg}
-C {devices/lab_pin.sym} 3120 2770 0 1 {name=l318 sig_type=std_logic lab=vpc_bg}
-N 3080 2720 3060 2720 {lab=iref_bg_b}
-C {devices/lab_pin.sym} 3060 2720 0 0 {name=l319 sig_type=std_logic lab=iref_bg_b}
-N 3120 2720 3160 2720 {lab=vdd}
-C {devices/lab_pin.sym} 3160 2720 0 1 {name=l320 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 3000 2910 0 0 {name=PU_iref_bg
-L=1u
-W=1u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'"
-nrs="'0.18u / W'"
-sa=0
-sb=0
-sd=0
-model=pfet_06v0
-spiceprefix=X}
-N 3020 2880 3020 2860 {lab=vdd}
-C {devices/lab_pin.sym} 3020 2860 0 1 {name=l321 sig_type=std_logic lab=vdd}
-N 3020 2940 3020 2960 {lab=vpcl_iref_bg}
-C {devices/lab_pin.sym} 3020 2960 0 1 {name=l322 sig_type=std_logic lab=vpcl_iref_bg}
-N 2980 2910 2960 2910 {lab=iref_bg}
-C {devices/lab_pin.sym} 2960 2910 0 0 {name=l323 sig_type=std_logic lab=iref_bg}
-N 3020 2910 3060 2910 {lab=vdd}
-C {devices/lab_pin.sym} 3060 2910 0 1 {name=l324 sig_type=std_logic lab=vdd}
-C {devices/iopin.sym} 60 -200 0 1 {name=p_vdd lab=vdd}
-C {devices/iopin.sym} 60 -160 0 1 {name=p_vss lab=vss}
-C {devices/ipin.sym} 60 -120 0 0 {name=p_vpg_oa lab=vpg_oa}
-C {devices/ipin.sym} 60 -80 0 0 {name=p_vpc_oa lab=vpc_oa}
-C {devices/ipin.sym} 60 -40 0 0 {name=p_vpg_bg lab=vpg_bg}
-C {devices/ipin.sym} 60 0 0 0 {name=p_vpc_bg lab=vpc_bg}
-C {devices/ipin.sym} 60 40 0 0 {name=p_vpg_h0 lab=vpg_h0}
-C {devices/ipin.sym} 60 80 0 0 {name=p_vpc_h0 lab=vpc_h0}
-C {devices/ipin.sym} 60 120 0 0 {name=p_vpg_h1 lab=vpg_h1}
-C {devices/ipin.sym} 60 160 0 0 {name=p_vpc_h1 lab=vpc_h1}
-C {devices/ipin.sym} 60 200 0 0 {name=p_vpg_e lab=vpg_e}
-C {devices/ipin.sym} 60 240 0 0 {name=p_vpc_e lab=vpc_e}
-C {devices/opin.sym} 140 280 0 0 {name=p_irb lab=irb}
-C {devices/opin.sym} 140 320 0 0 {name=p_ivcm lab=ivcm}
-C {devices/opin.sym} 140 360 0 0 {name=p_s2d_iref lab=s2d_iref}
-C {devices/opin.sym} 140 400 0 0 {name=p_d2s_iref lab=d2s_iref}
-C {devices/opin.sym} 140 440 0 0 {name=p_iref lab=iref}
-C {devices/ipin.sym} 60 480 0 0 {name=p_en_rb_b lab=en_rb_b}
-C {devices/ipin.sym} 60 520 0 0 {name=p_bch_s2d_b lab=bch_s2d_b}
-C {devices/ipin.sym} 60 560 0 0 {name=p_bch_d2s_b lab=bch_d2s_b}
-C {devices/ipin.sym} 60 600 0 0 {name=p_irb_oa lab=irb_oa}
-C {devices/ipin.sym} 60 640 0 0 {name=p_irb_oa_b lab=irb_oa_b}
-C {devices/ipin.sym} 60 680 0 0 {name=p_irb_bg lab=irb_bg}
-C {devices/ipin.sym} 60 720 0 0 {name=p_irb_bg_b lab=irb_bg_b}
-C {devices/ipin.sym} 60 760 0 0 {name=p_irb_hb lab=irb_hb}
-C {devices/ipin.sym} 60 800 0 0 {name=p_irb_hb_b lab=irb_hb_b}
-C {devices/ipin.sym} 60 840 0 0 {name=p_irb_ext lab=irb_ext}
-C {devices/ipin.sym} 60 880 0 0 {name=p_irb_ext_b lab=irb_ext_b}
-C {devices/ipin.sym} 60 920 0 0 {name=p_s2d_oa lab=s2d_oa}
-C {devices/ipin.sym} 60 960 0 0 {name=p_s2d_oa_b lab=s2d_oa_b}
-C {devices/ipin.sym} 60 1000 0 0 {name=p_s2d_bg lab=s2d_bg}
-C {devices/ipin.sym} 60 1040 0 0 {name=p_s2d_bg_b lab=s2d_bg_b}
-C {devices/ipin.sym} 60 1080 0 0 {name=p_s2d_hb lab=s2d_hb}
-C {devices/ipin.sym} 60 1120 0 0 {name=p_s2d_hb_b lab=s2d_hb_b}
-C {devices/ipin.sym} 60 1160 0 0 {name=p_s2d_ext lab=s2d_ext}
-C {devices/ipin.sym} 60 1200 0 0 {name=p_s2d_ext_b lab=s2d_ext_b}
-C {devices/ipin.sym} 60 1240 0 0 {name=p_d2s_oa lab=d2s_oa}
+N 1560 240 8120 240 {lab=d_d2s_iref}
+N 8120 240 8120 500 {lab=d_d2s_iref}
+N 8120 560 8120 590 {lab=d2s_iref}
+N 8120 590 8300 590 {lab=d2s_iref}
+C {devices/opin.sym} 8300 590 0 0 {name=p_d2s_iref lab=d2s_iref}
+N 8120 530 8160 530 {lab=vdd}
+N 8160 530 8160 -70 {lab=vdd}
+N 8060 920 8060 530 {lab=bch_d2s_b}
+N 8060 530 8080 530 {lab=bch_d2s_b}
+N 1880 260 8300 260 {lab=iref}
+C {devices/opin.sym} 8300 260 0 0 {name=p_iref lab=iref}
+C {devices/ipin.sym} 60 880 0 0 {name=p_en_rb_b lab=en_rb_b}
+N 60 880 7760 880 {lab=en_rb_b}
+C {devices/ipin.sym} 60 900 0 0 {name=p_bch_s2d_b lab=bch_s2d_b}
+N 60 900 7910 900 {lab=bch_s2d_b}
+C {devices/ipin.sym} 60 920 0 0 {name=p_bch_d2s_b lab=bch_d2s_b}
+N 60 920 8060 920 {lab=bch_d2s_b}
+C {devices/ipin.sym} 60 940 0 0 {name=p_irb_oa lab=irb_oa}
+N 60 940 650 940 {lab=irb_oa}
+C {devices/ipin.sym} 60 960 0 0 {name=p_irb_oa_b lab=irb_oa_b}
+N 60 960 830 960 {lab=irb_oa_b}
+C {devices/ipin.sym} 60 980 0 0 {name=p_irb_bg lab=irb_bg}
+N 60 980 2390 980 {lab=irb_bg}
+C {devices/ipin.sym} 60 1000 0 0 {name=p_irb_bg_b lab=irb_bg_b}
+N 60 1000 2570 1000 {lab=irb_bg_b}
+C {devices/ipin.sym} 60 1020 0 0 {name=p_irb_hb lab=irb_hb}
+N 60 1020 4450 1020 {lab=irb_hb}
+C {devices/ipin.sym} 60 1040 0 0 {name=p_irb_hb_b lab=irb_hb_b}
+N 60 1040 4630 1040 {lab=irb_hb_b}
+C {devices/ipin.sym} 60 1060 0 0 {name=p_irb_ext lab=irb_ext}
+N 60 1060 6330 1060 {lab=irb_ext}
+C {devices/ipin.sym} 60 1080 0 0 {name=p_irb_ext_b lab=irb_ext_b}
+N 60 1080 6510 1080 {lab=irb_ext_b}
+C {devices/ipin.sym} 60 1100 0 0 {name=p_s2d_oa lab=s2d_oa}
+N 60 1100 970 1100 {lab=s2d_oa}
+C {devices/ipin.sym} 60 1120 0 0 {name=p_s2d_oa_b lab=s2d_oa_b}
+N 60 1120 1150 1120 {lab=s2d_oa_b}
+C {devices/ipin.sym} 60 1140 0 0 {name=p_s2d_bg lab=s2d_bg}
+N 60 1140 3030 1140 {lab=s2d_bg}
+C {devices/ipin.sym} 60 1160 0 0 {name=p_s2d_bg_b lab=s2d_bg_b}
+N 60 1160 3210 1160 {lab=s2d_bg_b}
+C {devices/ipin.sym} 60 1180 0 0 {name=p_s2d_hb lab=s2d_hb}
+N 60 1180 4770 1180 {lab=s2d_hb}
+C {devices/ipin.sym} 60 1200 0 0 {name=p_s2d_hb_b lab=s2d_hb_b}
+N 60 1200 4950 1200 {lab=s2d_hb_b}
+C {devices/ipin.sym} 60 1220 0 0 {name=p_s2d_ext lab=s2d_ext}
+N 60 1220 6650 1220 {lab=s2d_ext}
+C {devices/ipin.sym} 60 1240 0 0 {name=p_s2d_ext_b lab=s2d_ext_b}
+N 60 1240 6830 1240 {lab=s2d_ext_b}
+C {devices/ipin.sym} 60 1260 0 0 {name=p_d2s_oa lab=d2s_oa}
+N 60 1260 1290 1260 {lab=d2s_oa}
 C {devices/ipin.sym} 60 1280 0 0 {name=p_d2s_oa_b lab=d2s_oa_b}
-C {devices/ipin.sym} 60 1320 0 0 {name=p_d2s_bg lab=d2s_bg}
-C {devices/ipin.sym} 60 1360 0 0 {name=p_d2s_bg_b lab=d2s_bg_b}
-C {devices/ipin.sym} 60 1400 0 0 {name=p_d2s_hb lab=d2s_hb}
-C {devices/ipin.sym} 60 1440 0 0 {name=p_d2s_hb_b lab=d2s_hb_b}
-C {devices/ipin.sym} 60 1480 0 0 {name=p_d2s_ext lab=d2s_ext}
-C {devices/ipin.sym} 60 1520 0 0 {name=p_d2s_ext_b lab=d2s_ext_b}
-C {devices/ipin.sym} 60 1560 0 0 {name=p_iref_oa lab=iref_oa}
-C {devices/ipin.sym} 60 1600 0 0 {name=p_iref_oa_b lab=iref_oa_b}
-C {devices/ipin.sym} 60 1640 0 0 {name=p_iref_bg lab=iref_bg}
-C {devices/ipin.sym} 60 1680 0 0 {name=p_iref_bg_b lab=iref_bg_b}
-T {bias_dist_pd (13 Dec redesign): per-channel cascoded PMOS legs, one per source (OA, bandgap, harness receiver,
-external receiver), selected one-hot by cascode gate. Netlist: macros/bias_dist_pd/netlist/source/bias_dist_pd.spice.
-Drawn as a connectivity-exact draft (labels on every terminal), generated from the netlist; layout: l2-slot.} 60 -520 0 0 0.4 0.4 {}
+N 60 1280 1470 1280 {lab=d2s_oa_b}
+C {devices/ipin.sym} 60 1300 0 0 {name=p_d2s_bg lab=d2s_bg}
+N 60 1300 3350 1300 {lab=d2s_bg}
+C {devices/ipin.sym} 60 1320 0 0 {name=p_d2s_bg_b lab=d2s_bg_b}
+N 60 1320 3530 1320 {lab=d2s_bg_b}
+C {devices/ipin.sym} 60 1340 0 0 {name=p_d2s_hb lab=d2s_hb}
+N 60 1340 5090 1340 {lab=d2s_hb}
+C {devices/ipin.sym} 60 1360 0 0 {name=p_d2s_hb_b lab=d2s_hb_b}
+N 60 1360 5270 1360 {lab=d2s_hb_b}
+C {devices/ipin.sym} 60 1380 0 0 {name=p_d2s_ext lab=d2s_ext}
+N 60 1380 6970 1380 {lab=d2s_ext}
+C {devices/ipin.sym} 60 1400 0 0 {name=p_d2s_ext_b lab=d2s_ext_b}
+N 60 1400 7150 1400 {lab=d2s_ext_b}
+C {devices/ipin.sym} 60 1420 0 0 {name=p_iref_oa lab=iref_oa}
+N 60 1420 1610 1420 {lab=iref_oa}
+C {devices/ipin.sym} 60 1440 0 0 {name=p_iref_oa_b lab=iref_oa_b}
+N 60 1440 1790 1440 {lab=iref_oa_b}
+C {devices/ipin.sym} 60 1460 0 0 {name=p_iref_bg lab=iref_bg}
+N 60 1460 3670 1460 {lab=iref_bg}
+C {devices/ipin.sym} 60 1480 0 0 {name=p_iref_bg_b lab=iref_bg_b}
+N 60 1480 3850 1480 {lab=iref_bg_b}
+T {bias_dist_pd (gf180mcuD, 13 Dec): per-channel bias legs, one per source, selected by cascode gate; with the three bias current receivers} 60 -1060 0 0 0.6 0.6 {}
+T {Receivers (above their legs) set the gate lines vpg / vpc. Each source block: PMOS legs PM (mirror) / PC (cascode) into the output buses;
+select cells TN / TP pass the source's vpc to the cascode gates (vpcl), PU pulls them to vdd when deselected. Output switches PS on the right.
+Select lines (irb_*, s2d_*, d2s_*, iref_* with complements) and the switch enables come from the decoder: a wired bundle along the bottom. Netlist: netlist/source/bias_dist_pd.spice.} 60 -990 0 0 0.35 0.35 {}
+C {devices/lab_wire.sym} 4180 -70 0 0 {name=lw_1 sig_type=std_logic lab=vdd}
+C {devices/lab_wire.sym} 3890 580 0 0 {name=lw_2 sig_type=std_logic lab=vss}
+C {devices/lab_wire.sym} 2230 -740 0 0 {name=lw_3 sig_type=std_logic lab=iin_h1}
+C {devices/lab_wire.sym} 4840 -400 0 0 {name=lw_4 sig_type=std_logic lab=n2_h1}
+C {devices/lab_wire.sym} 2240 -720 0 0 {name=lw_5 sig_type=std_logic lab=en_h1}
+C {devices/lab_wire.sym} 4940 -180 0 0 {name=lw_6 sig_type=std_logic lab=vpg_h1}
+C {devices/lab_wire.sym} 4800 170 0 0 {name=lw_7 sig_type=std_logic lab=vpc_h1}
+C {devices/lab_wire.sym} 2670 -780 0 0 {name=lw_8 sig_type=std_logic lab=iin_h0}
+C {devices/lab_wire.sym} 5720 -400 0 0 {name=lw_9 sig_type=std_logic lab=n2_h0}
+C {devices/lab_wire.sym} 2680 -760 0 0 {name=lw_10 sig_type=std_logic lab=en_h0}
+C {devices/lab_wire.sym} 5540 -220 0 0 {name=lw_11 sig_type=std_logic lab=vpg_h0}
+C {devices/lab_wire.sym} 5490 -240 0 0 {name=lw_12 sig_type=std_logic lab=vpc_h0}
+C {devices/lab_wire.sym} 3170 -820 0 0 {name=lw_13 sig_type=std_logic lab=iin_e}
+C {devices/lab_wire.sym} 6720 -400 0 0 {name=lw_14 sig_type=std_logic lab=n2_e}
+C {devices/lab_wire.sym} 3180 -800 0 0 {name=lw_15 sig_type=std_logic lab=en_e}
+C {devices/lab_wire.sym} 6850 -50 0 0 {name=lw_16 sig_type=std_logic lab=vpg_e}
+C {devices/lab_wire.sym} 6680 130 0 0 {name=lw_17 sig_type=std_logic lab=vpc_e}
+C {devices/lab_wire.sym} 920 40 0 0 {name=lw_18 sig_type=std_logic lab=c_irb_oa}
+C {devices/lab_wire.sym} 1420 -50 0 0 {name=lw_19 sig_type=std_logic lab=vpg_oa}
+C {devices/lab_wire.sym} 4370 180 0 0 {name=lw_20 sig_type=std_logic lab=d_irb}
+C {devices/lab_wire.sym} 860 260 0 0 {name=lw_21 sig_type=std_logic lab=vpcl_irb_oa}
+C {devices/lab_wire.sym} 1240 40 0 0 {name=lw_22 sig_type=std_logic lab=c_s2d_iref_oa}
+C {devices/lab_wire.sym} 4600 220 0 0 {name=lw_23 sig_type=std_logic lab=d_s2d_iref}
+C {devices/lab_wire.sym} 1180 260 0 0 {name=lw_24 sig_type=std_logic lab=vpcl_s2d_oa}
+C {devices/lab_wire.sym} 1560 40 0 0 {name=lw_25 sig_type=std_logic lab=c_d2s_iref_oa}
+C {devices/lab_wire.sym} 4830 240 0 0 {name=lw_26 sig_type=std_logic lab=d_d2s_iref}
+C {devices/lab_wire.sym} 1500 260 0 0 {name=lw_27 sig_type=std_logic lab=vpcl_d2s_oa}
+C {devices/lab_wire.sym} 1880 40 0 0 {name=lw_28 sig_type=std_logic lab=c_iref_oa}
+C {devices/lab_wire.sym} 5090 260 0 0 {name=lw_29 sig_type=std_logic lab=iref}
+C {devices/lab_wire.sym} 1820 260 0 0 {name=lw_30 sig_type=std_logic lab=vpcl_iref_oa}
+C {devices/lab_wire.sym} 1280 540 0 0 {name=lw_31 sig_type=std_logic lab=vpc_oa}
+C {devices/lab_wire.sym} 350 940 0 0 {name=lw_32 sig_type=std_logic lab=irb_oa}
+C {devices/lab_wire.sym} 440 960 0 0 {name=lw_33 sig_type=std_logic lab=irb_oa_b}
+C {devices/lab_wire.sym} 510 1100 0 0 {name=lw_34 sig_type=std_logic lab=s2d_oa}
+C {devices/lab_wire.sym} 600 1120 0 0 {name=lw_35 sig_type=std_logic lab=s2d_oa_b}
+C {devices/lab_wire.sym} 670 1260 0 0 {name=lw_36 sig_type=std_logic lab=d2s_oa}
+C {devices/lab_wire.sym} 760 1280 0 0 {name=lw_37 sig_type=std_logic lab=d2s_oa_b}
+C {devices/lab_wire.sym} 830 1420 0 0 {name=lw_38 sig_type=std_logic lab=iref_oa}
+C {devices/lab_wire.sym} 920 1440 0 0 {name=lw_39 sig_type=std_logic lab=iref_oa_b}
+C {devices/lab_wire.sym} 2660 40 0 0 {name=lw_40 sig_type=std_logic lab=c_irb_bg}
+C {devices/lab_wire.sym} 1250 -140 0 0 {name=lw_41 sig_type=std_logic lab=vpg_bg}
+C {devices/lab_wire.sym} 2600 270 0 0 {name=lw_42 sig_type=std_logic lab=vpcl_irb_bg}
+C {devices/lab_wire.sym} 2980 40 0 0 {name=lw_43 sig_type=std_logic lab=c_ivcm_bg}
+C {devices/lab_wire.sym} 5640 200 0 0 {name=lw_44 sig_type=std_logic lab=ivcm}
+C {devices/lab_wire.sym} 1400 -160 0 0 {name=lw_45 sig_type=std_logic lab=vpc_bg}
+C {devices/lab_wire.sym} 3300 40 0 0 {name=lw_46 sig_type=std_logic lab=c_s2d_iref_bg}
+C {devices/lab_wire.sym} 3240 270 0 0 {name=lw_47 sig_type=std_logic lab=vpcl_s2d_bg}
+C {devices/lab_wire.sym} 3620 40 0 0 {name=lw_48 sig_type=std_logic lab=c_d2s_iref_bg}
+C {devices/lab_wire.sym} 3560 270 0 0 {name=lw_49 sig_type=std_logic lab=vpcl_d2s_bg}
+C {devices/lab_wire.sym} 3940 40 0 0 {name=lw_50 sig_type=std_logic lab=c_iref_bg}
+C {devices/lab_wire.sym} 3880 270 0 0 {name=lw_51 sig_type=std_logic lab=vpcl_iref_bg}
+C {devices/lab_wire.sym} 1220 980 0 0 {name=lw_52 sig_type=std_logic lab=irb_bg}
+C {devices/lab_wire.sym} 1310 1000 0 0 {name=lw_53 sig_type=std_logic lab=irb_bg_b}
+C {devices/lab_wire.sym} 1540 1140 0 0 {name=lw_54 sig_type=std_logic lab=s2d_bg}
+C {devices/lab_wire.sym} 1630 1160 0 0 {name=lw_55 sig_type=std_logic lab=s2d_bg_b}
+C {devices/lab_wire.sym} 1700 1300 0 0 {name=lw_56 sig_type=std_logic lab=d2s_bg}
+C {devices/lab_wire.sym} 1800 1320 0 0 {name=lw_57 sig_type=std_logic lab=d2s_bg_b}
+C {devices/lab_wire.sym} 1860 1460 0 0 {name=lw_58 sig_type=std_logic lab=iref_bg}
+C {devices/lab_wire.sym} 1950 1480 0 0 {name=lw_59 sig_type=std_logic lab=iref_bg_b}
+C {devices/lab_wire.sym} 4720 40 0 0 {name=lw_60 sig_type=std_logic lab=c_irb_hb}
+C {devices/lab_wire.sym} 4660 270 0 0 {name=lw_61 sig_type=std_logic lab=vpcl_irb_hb}
+C {devices/lab_wire.sym} 5040 40 0 0 {name=lw_62 sig_type=std_logic lab=c_s2d_iref_hb}
+C {devices/lab_wire.sym} 4980 270 0 0 {name=lw_63 sig_type=std_logic lab=vpcl_s2d_hb}
+C {devices/lab_wire.sym} 5360 40 0 0 {name=lw_64 sig_type=std_logic lab=c_d2s_iref_hb}
+C {devices/lab_wire.sym} 5300 270 0 0 {name=lw_65 sig_type=std_logic lab=vpcl_d2s_hb}
+C {devices/lab_wire.sym} 2250 1020 0 0 {name=lw_66 sig_type=std_logic lab=irb_hb}
+C {devices/lab_wire.sym} 2340 1040 0 0 {name=lw_67 sig_type=std_logic lab=irb_hb_b}
+C {devices/lab_wire.sym} 2410 1180 0 0 {name=lw_68 sig_type=std_logic lab=s2d_hb}
+C {devices/lab_wire.sym} 2500 1200 0 0 {name=lw_69 sig_type=std_logic lab=s2d_hb_b}
+C {devices/lab_wire.sym} 2570 1340 0 0 {name=lw_70 sig_type=std_logic lab=d2s_hb}
+C {devices/lab_wire.sym} 2660 1360 0 0 {name=lw_71 sig_type=std_logic lab=d2s_hb_b}
+C {devices/lab_wire.sym} 6600 40 0 0 {name=lw_72 sig_type=std_logic lab=c_irb_ext}
+C {devices/lab_wire.sym} 6540 270 0 0 {name=lw_73 sig_type=std_logic lab=vpcl_irb_ext}
+C {devices/lab_wire.sym} 6920 40 0 0 {name=lw_74 sig_type=std_logic lab=c_s2d_iref_ext}
+C {devices/lab_wire.sym} 6860 270 0 0 {name=lw_75 sig_type=std_logic lab=vpcl_s2d_ext}
+C {devices/lab_wire.sym} 7240 40 0 0 {name=lw_76 sig_type=std_logic lab=c_d2s_iref_ext}
+C {devices/lab_wire.sym} 7180 270 0 0 {name=lw_77 sig_type=std_logic lab=vpcl_d2s_ext}
+C {devices/lab_wire.sym} 3190 1060 0 0 {name=lw_78 sig_type=std_logic lab=irb_ext}
+C {devices/lab_wire.sym} 3280 1080 0 0 {name=lw_79 sig_type=std_logic lab=irb_ext_b}
+C {devices/lab_wire.sym} 3360 1220 0 0 {name=lw_80 sig_type=std_logic lab=s2d_ext}
+C {devices/lab_wire.sym} 3440 1240 0 0 {name=lw_81 sig_type=std_logic lab=s2d_ext_b}
+C {devices/lab_wire.sym} 3510 1380 0 0 {name=lw_82 sig_type=std_logic lab=d2s_ext}
+C {devices/lab_wire.sym} 3600 1400 0 0 {name=lw_83 sig_type=std_logic lab=d2s_ext_b}
+C {devices/lab_wire.sym} 8060 390 0 0 {name=lw_84 sig_type=std_logic lab=irb}
+C {devices/lab_wire.sym} 3910 880 0 0 {name=lw_85 sig_type=std_logic lab=en_rb_b}
+C {devices/lab_wire.sym} 8130 490 0 0 {name=lw_86 sig_type=std_logic lab=s2d_iref}
+C {devices/lab_wire.sym} 3980 900 0 0 {name=lw_87 sig_type=std_logic lab=bch_s2d_b}
+C {devices/lab_wire.sym} 8210 590 0 0 {name=lw_88 sig_type=std_logic lab=d2s_iref}
+C {devices/lab_wire.sym} 4060 920 0 0 {name=lw_89 sig_type=std_logic lab=bch_d2s_b}

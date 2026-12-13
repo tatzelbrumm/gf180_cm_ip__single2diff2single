@@ -65,12 +65,14 @@ def draw(b):
     x_sup0 = 0
     x_ctl0 = x_sup0 + PITCH * len(sup_rails) + 80
     DX = x_ctl0 + PITCH * nl + 240 + max(abs(x) for x, _ in pins.values())
-    DY = -900
-    P = {n: (DX + x, DY + y) for n, (x, y) in pins.items()}
     SRC_Y, GND_Y = -300, -220
-    s.text(f"{b}_tb: {spec['title']}", -80, -1900, 0.5)
+    maxy = max(y for _, y in pins.values()); miny = min(y for _, y in pins.values())
+    DY = min(-900, SRC_Y - 200 - maxy)          # a tall symbol moves up so that it stays above the source row
+    RAIL0 = min(-1500, DY + miny - 160)
+    P = {n: (DX + x, DY + y) for n, (x, y) in pins.items()}
+    s.text(f"{b}_tb: {spec['title']}", -80, RAIL0 - 400, 0.5)
     for i, t in enumerate(spec["notes"]):
-        s.text(t, -80, -1840 + 36 * i, 0.33)
+        s.text(t, -80, RAIL0 - 340 + 36 * i, 0.33)
     s.inst(f"{spec['symdir']}/schematic/xschem/{sym}" if spec.get("fullpath") else sym, "x1", DX, DY)
     # loads on the right: nearest column for the lowest pin
     rpins = sorted(spec["right"], key=lambda p: -P[p][1])
@@ -79,7 +81,7 @@ def draw(b):
     s.wire(x_sup0 - 80, GND_Y, xmax, GND_Y, "GND")
     s.gnd(x_sup0 - 80, GND_Y)
     # supply rails across the top
-    rail_y = {r: -1500 + 40 * i for i, r in enumerate(sup_rails)}
+    rail_y = {r: RAIL0 + 40 * i for i, r in enumerate(sup_rails)}
     for k, r in enumerate(sup_rails):
         x = x_sup0 + PITCH * k
         val = spec["supsrc"][r]
