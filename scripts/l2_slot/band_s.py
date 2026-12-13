@@ -127,11 +127,12 @@ def geometry(pins):
         v2 += via_array(pad)
         v1 += via_array(pad)
         run = (X_TERM - 0.5, y - 0.3, x, y + 0.3)
-        tpad = (X_TERM - 0.5, y - 0.5, X_TERM + 0.5, y + 0.5)
+        tpad = (X_TERM - 0.5, y - 0.5, X_TERM + 0.5, y + 0.5)        # Metal1 landing (router keep-out on Metal1)
+        tnode = (X_TERM - 0.19, y - 0.19, X_TERM + 0.19, y + 0.19)   # Metal2: exactly the router's terminal node
         m1pads.insert(box(*run))
         m1pads.insert(box(*tpad))
-        m2term.insert(box(*tpad))
-        v1 += via_array(tpad)
+        m2term.insert(box(*tnode))
+        v1 += [(X_TERM - 0.13, y - 0.13, X_TERM + 0.13, y + 0.13)]   # one Via1 under the node
         term_m2[n] = (X_TERM, y)
         keep_m1 += [run, pad, tpad]
     m1pads.merge()
