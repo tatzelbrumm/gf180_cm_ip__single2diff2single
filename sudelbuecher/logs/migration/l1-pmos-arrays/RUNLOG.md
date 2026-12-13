@@ -157,7 +157,7 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   Commit message d5504423 says 26 cells rebuilt; it was 20. Result on claude/l1-pmos-arrays 80a384b8: every delivered
   cell KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match; retired cells in layout/retired/.
   Not reviewed by the owner yet.
-- 13 Dec, about 01:30 to 02:15 UTC (coordinator, owner's decision: all six DDA units in the input pad's free left
+- 13 Dec, about 01:30 to 01:45 UTC (coordinator, owner's decision: all six DDA units in the input pad's free left
   column, 37.25 um device keep-out): narrow variants `pmos_dda_pairs6_narrow` 37.00 x 27.68 (tubs with one inner tap
   strip) and `pmos_dda_tails6_narrow` 36.72 x 45.08 (no W / E ring sides, more tap rows), stacked 37.00 x 72.76; W / E
   margins 0.45 / 0.50 instead of 0.85 (the pairs' floor with 0.85 is 37.8). First tails build: DV.8 (heads 0.39 from
