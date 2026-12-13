@@ -30,7 +30,10 @@ WORKTREE = (None, MINE[1], MINE[2])
 BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primitives/bd/netlist/schematic/{c}.cdl")
 # l1-logic-macros' s16_switch_matrix (17 xgates, against g2-slot 169c15ca; ACCEPTANCE bb20468f on migration): GDS and its
 # hierarchical netgen reference; the KLayout reference is its flattened .cdl (p3slotroute.SM_CDL)
-SM = ("dba6c16b", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
+# the clean-up of 13 Dec (owner: "clean up the HORRIFIC switch matrix layout"; pin edges agreed with l2-slot: analog
+# west, harness digital east, select lines and vdd5 / vss top-west, vdd3 bottom): 272.3 x 162.8 um, claude/l1-logic-macros
+# cba81ac7 (was dba6c16b, 578.2 x 210.14)
+SM = ("cba81ac7", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
 BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
        "macros/l2_slot_primitives/bd_n/netlist/schematic/{c}_klayout.cdl")       # NMOS gate lines (rx_mn)    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
 # l1-pmos-arrays' receiver arrays of bias_dist_pd (owner 13 Dec 07:00: "The s16_bias_rx must get absorbed into matched

@@ -282,7 +282,7 @@ TAPS_SM_ROUTE = {k: ("v" if k[1] == "VDD" else "h") for k in TAPS_SM}
 # the matrix's top supply pads (vdd5 slot x 472.85, vss 578.55 at y 230.94) would cross the papst plate on their way up
 # to the trunks: a short Metal4 stub up from each pad, then a horizontal Metal4 strap west to its spine, at these
 # centre lines (vdd5 below vss, so neither stub crosses the other strap)
-SM_TOP_STRAP = {"vdd_5v0": 233.1, "vss_5v0": 235.9}
+SM_TOP_STRAP = {"vdd_5v0": 186.3, "vss_5v0": 189.1}   # cleaned-up matrix (cba81ac7): top y 183.8, pads x 375.55 / 379.05
 # bias_dist_pd with the receivers absorbed (its pins iin_* / en_* where the sheet had vpg_* / vpc_* of h0, h1, e): the
 # slot nets of those pins while the slot sheet still has the old instance (g2-slot's new slot sheet replaces this)
 XD_RX = {"iin_h0": "ibias0", "en_h0": "sm_en_rxh0", "iin_h1": "ibias1", "en_h1": "sm_en_rxh1",
