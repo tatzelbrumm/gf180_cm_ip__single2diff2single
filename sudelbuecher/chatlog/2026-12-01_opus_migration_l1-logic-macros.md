@@ -8,7 +8,7 @@ Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:12; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:52; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -12354,6 +12354,1848 @@ grep -cE "claude-(opus|sonnet|haiku|fable)-[0-9]|(Opus|Sonnet|Haiku|Fable) [0-9]
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done
+```
+
+</details>
+
+**User (sent at 03:12 while the assistant was working):**
+
+Are you going to take charge to create s16_sm_decoder eventually, or is this some other agent's problem?
+
+*[Wait for the notes push to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/b0p7bqp08.output ] && grep -q "sudel_buecher\|rejected\|error\|fatal" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/b0p7bqp08.output; do sleep 2; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/b0p7bqp08.output
+```
+
+</details>
+
+*[Show the notes push result (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/b0p7bqp08.output; cd /home/user/sudel && git log --oneline -1 && git status --short | head -3 && git log --oneline origin/sudel_buecher -1
+```
+
+</details>
+
+*[Called TaskStop (1 lines of output).]*
+
+*[Merge remote notes and push again, checking success (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge --no-edit FETCH_HEAD 2>&1 | tail -2 && for i in 1 2 3 4; do if git push origin HEAD:sudel_buecher 2>&1 | tee /dev/stderr | grep -q "\->"; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 origin/sudel_buecher
+```
+
+</details>
+
+*[Set task 10 to completed.]*
+
+The E/F simulation is finished and RB0/RB1 = 5 kΩ is closed. It's pushed as 13f4758f on `claude/l1-logic-macros`.
+
+**Final simulation results (1953 runs, no failed runs):**
+- **Stable everywhere:** RB0/RB1 from 0 to 500 kΩ, bus capacitance from 10 pF to 1 nF, all 5 MOS corners, −40 to 125 °C, ring 3.0 to 5.5 V.
+  - Phase margin is at least 89.7°, better than mode A's 75.0°.
+  - Gain margin is at least 41 dB.
+  - No transient has any overshoot.
+- **Slower, as you accepted:**
+  - With 5 kΩ the input pad settles to 1 % in 5–28 µs at 10–50 pF of bus, against 0.4–0.5 µs in mode A.
+  - 50 kΩ and 200 kΩ settle slower than 5 kΩ, so the smaller value is also the better one.
+- **Bus read-outs in E/F need a high-impedance meter:** a 1 MΩ input costs 7–9.5 % of the signal, whatever the resistor.
+
+The tables and the explanation are in `macros/s16_ctrl/verification/bus_resistors/README.md`. TO CONFIRM 3 now covers only RB2/RB3. What's left there is the monitor loading the replica bias output with the bus capacitance, which isn't simulated yet; it belongs in the `pad_ref_rb` testbench. I told the coordinator and l2-slot.
+
+**On `s16_sm_decoder`: I'd take the schematic and its verification; the layout belongs to l2-slot.**
+- **Why me:** it's the 3.3 V decode plus the level-shifter chains, built from the cells of the glue library this session owns. I also wrote its specification: the decode, priority and read-back tables in the design document. g2-slot drew today's small decoder (`s16_mode`), but the new one is about three times larger.
+- **What I would deliver:**
+  - the gate-level sheets that replace the placeholder symbol;
+  - a check of every decoder output against the design document's tables, field by field, with the guard code and the priority cases;
+  - a check that the outputs come up safe at power-up.
+- **Layout:** you decided on 12 Dec that the l2 layouters build the level-shifter rows from `std_inv_2`, `level_shift_5v` and `hv_inv_1`, so that part goes to l2-slot. That's about 34 chains plus a few dozen 3.3 V gates.
+- **What's still open:** only the read-back bit map (TO CONFIRM 4). I'd start with the proposed map; changing it later is cheap.
+- **Assignment:** I would tell the coordinator, so it's on record and nobody else starts the same cell.
+
+Should I take on the `s16_sm_decoder` schematic and its verification, starting with the proposed read-back map, and tell the coordinator?
+
+## Turn 51 — 2026-12-13 03:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (28 lines of output).]*
+
+*[Check today's dig_out tie-offs and harness handling (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "dig_out" handoff/TIEOFFS.md | head -8; grep -n "dig_out" macros/slot_16/netlist/source/slot_16.spice | head -5; cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/verilog/rtl && ls | head -30; grep -n "dig_out\|dig_in" user_project_control.v | head -30
+```
+
+</details>
+
+*[Read how the harness routes a slot's dig_out (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/verilog/rtl && sed -n 225,260p user_project_control.v; grep -n "module\|proj_dig_out\|dig_out" router.v | head -20
+```
+
+</details>
+
+*[Read MODES sections 2, 9 and 10 and the header (in the cloud container; 118 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^## 2\./,/^## 3\./p' docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; sed -n '/^## 9\./,$p' docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; sed -n 1,30p docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
+```
+
+</details>
+
+*[Read the MODES bit-budget table and outputs line (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^| Field | Bits | Function |/,/Total/p' docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; grep -n "Outputs:\*\*\|12 \`dig_out\` bits" docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; grep -n "New \`slot_16\` ports\|3.3 V decoder with priority" docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
+```
+
+</details>
+
+*[Record TO CONFIRM 4 and 5 decisions in MODES (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def edit(p, reps):
+    s=open(p).read()
+    for a,b in reps:
+        assert s.count(a)==1,(p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+edit('docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md',[
+("""- **Remaining bus conflicts are resolved in hardware, and the decoded state is read back on `dig_out`.**""",
+"""- **Remaining bus conflicts are resolved in hardware.**
+- **Read-back on `dig_out`, in four pages** chosen by `PG` = `dig_in[23:22]`: the decoded state, the raw word (two
+  pages) and a check pattern (section 2)."""),
+("""**Still to confirm** (marked TO CONFIRM on the sheet; section 10):
+- RB2 / RB3 (section 7). RB0 / RB1 = 5 kΩ was closed on 13 Dec: simulated stable in modes E / F, and the owner accepts
+  the slower input pad there;
+- the read-back map;
+- who builds the macros.""",
+"""**Still to confirm** (marked TO CONFIRM on the sheet; section 10): only RB2 / RB3 (section 7), which g2-slot checks
+with its `pad_ref_rb` deck. Closed on 13 Dec:
+- the priority order and the pull-downs while not valid (TO CONFIRM 1, 2);
+- RB0 / RB1 = 5 kΩ: simulated stable in modes E / F, and the owner accepts the slower input pad there (TO CONFIRM 3);
+- the read-back pages (TO CONFIRM 4);
+- who builds the three bias macros (TO CONFIRM 5)."""),
+("- **Outputs:** 12 `dig_out` bits. Revision 2 uses them for read-back (section 2).",
+ "- **Outputs:** 12 `dig_out` bits. Revision 2 uses them for read-back, in four pages (section 2)."),
+("""| `KEY` | 2 | guard: the decoder acts only on `KEY = 01` |
+| spare | 5 | |
+| **Total** | **24** | 19 used |""",
+"""| `KEY` | 2 | guard: the decoder acts only on `KEY = 01` |
+| `PG` | 2 | read-back page on `dig_out` (owner, 13 Dec) |
+| spare | 3 | |
+| **Total** | **24** | 21 used |"""),
+("""| 8:7 | `BRB` | | 21:20 | `KEY` (20 = 1, 21 = 0) |
+| 10:9 | `IREF` (revision 1: `OAB`) | | 23:22 | spare |""",
+"""| 8:7 | `BRB` | | 21:20 | `KEY` (20 = 1, 21 = 0) |
+| 10:9 | `IREF` (revision 1: `OAB`) | | 23:22 | `PG`, read-back page (owner, 13 Dec) |"""),
+("""**Read-back, `dig_out[11:0]`** (decision 5: yes; the map is a proposal, TO CONFIRM 4). It shows the decoded state
+after the priority:
+
+| Bit | Meaning | | Bit | Meaning |""",
+"""**Read-back, `dig_out[11:0]`, in four pages** (decision 5; pages decided by the owner on 13 Dec, TO CONFIRM 4 closed).
+The page select `PG` = `dig_in[23:22]` acts **regardless of `KEY` and `valid`**, so the raw word can be read back even
+when it is not valid.
+
+| `PG` | Page | `dig_out[11:0]` |
+|---|---|---|
+| 00 | 0 | the decoded state after the priority (map below) |
+| 01 | 1 | the latched `dig_in[11:0]` |
+| 10 | 2 | the latched `dig_in[23:12]` (bits 23:22 read back as the page select itself, `10`) |
+| 11 | 3 | the fixed check pattern `1010 1010 1010` (0xAAA: bit 11 = 1, bit 0 = 0). Every pair of neighbouring bits differs, and a bit-reversed read gives 0x555. |
+
+- **`enable` does not gate `dig_out`.**
+  - The mux runs whenever the slot's `vdd_3v3` is up, so a word can be written and read back before `enable` is set.
+  - Page 0 then shows `valid` = 0 and all enables off.
+  - **Today's behaviour, for comparison:** `slot_16` holds `dig_out[11:0]` low permanently, through NMOS pull-downs
+    XDO0..11 (gates on `vdd_3v3`); `enable` does not gate them either.
+  - The harness reads only the selected slot's `dig_out`, through its own multiplexer (`user_project_control.v`).
+- **"Latched":** the slot sees `dig_in` through the harness's per-slot latches (`dlxtp_2` in `user_project_control.v`),
+  so pages 1 and 2 show what those latches hold. The slot adds no latch of its own.
+- **Cost:** 12 4-to-1 multiplexers (`gf180mcu_as_sc_mcu7t3v3__mux4_2`). Page 3 needs one tie-high and one tie-low cell.
+
+**Page 0, the decoded state:**
+
+| Bit | Meaning | | Bit | Meaning |"""),
+("**Builder:** l2-slot, as the owner suggests. TO CONFIRM 5: the coordinator assigns it.",
+ "**Builders (owner, 13 Dec; TO CONFIRM 5 closed):** l2-slot draws the layouts; g2-slot makes them full macros, with the\n`pad_ref_rb` testbench and the CACE decks for all three. g2-slot's `pad_ref_rb` deck also covers RB2 / RB3: the\nmonitor loading the replica output with the bus capacitance (section 7)."),
+("""| 4 | Read-back map (section 2) | the 12-bit map above |
+| 5 | Who builds the three macros (section 9) | l2-slot |""",
+"""| 4 | Read-back map (section 2) | the 12-bit map above | **closed**, owner, 13 Dec: four pages selected by `PG` = `dig_in[23:22]` (decoded state, raw word low / high, check pattern) |
+| 5 | Who builds the three macros (section 9) | l2-slot | **closed**, owner, 13 Dec: l2-slot the layouts, g2-slot the full macros (testbench, CACE) |"""),
+("| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3 | bus 0 / 1 **closed** 13 Dec (E / F stable, slower accepted); bus 2 / 3 open |",
+ "| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3 | bus 0 / 1 **closed** 13 Dec (E / F stable, slower accepted); bus 2 / 3 open, checked in g2-slot's `pad_ref_rb` deck |"),
+("**RB0 / RB1 = 5 kΩ: closed** (owner, 13 Dec, on the E / F simulation). **RB2 / RB3 = 2 kΩ: still a proposal** (TO\nCONFIRM 3). Not simulated yet:",
+ "**RB0 / RB1 = 5 kΩ: closed** (owner, 13 Dec, on the E / F simulation). **RB2 / RB3 = 2 kΩ: still a proposal** (TO\nCONFIRM 3; g2-slot checks it with the `pad_ref_rb` deck, section 9). Not simulated yet:"),
+("| 3.3 V decoder with priority and read-back | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates |",
+ "| 3.3 V decoder with priority and read-back | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates, plus 12 `mux4_2` and 2 tie cells for the read-back pages |"),
+])
+EOF
+echo ok
+```
+
+</details>
+
+Now the sheet's generator: the bit-assignment and read-back text, the macros line, and the markers.
+
+*[Locate read-back and marker text in the generator (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "spare: 12\|Read-back dig_out\|0 valid   1 en_s2d\|5 en_rxh0\|9:8 bus 2 user\|10 bus 3 output\|Bias cores become\|generator), oa_core_pd\|TO CONFIRM 3: RB2\|TO CONFIRM 4\|TO CONFIRM 5\|monitor load on the replica\|simulated yet\"" macros/glue/scripts/gen_s16_switch_matrix.py
+```
+
+</details>
+
+*[Update generator texts, regenerate, check and lint (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_switch_matrix.py'; s=open(p).read()
+reps=[
+("21:20 KEY (20 = 1, 21 = 0)    spare: 12, 11, 19, 23, 22",
+ "21:20 KEY (20 = 1, 21 = 0)   23:22 PG   spare: 12, 11, 19"),
+("""Read-back dig_out[11:0] (decision 5; map TO CONFIRM 4):
+ 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg""",
+"""Read-back dig_out[11:0], page PG = d23:22, any KEY (owner, 13 Dec):
+ PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xAAA
+Page 0: 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg"""),
+("""Bias cores become full macros: pad_ref_rb (the replica bias
+generator), oa_core_pd, bg_core_pd (owner, 13 Dec; builder TO CONFIRM 5).""",
+"""Bias cores become full macros: pad_ref_rb (the replica bias
+generator), oa_core_pd, bg_core_pd (owner, 13 Dec): layouts
+by l2-slot, full macros (testbench, CACE) by g2-slot."""),
+('''mark("TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):\\nmonitor load on the replica output, not\\nsimulated yet", X_CE, yof["XMVC"] - 95, 0.28)
+mark("TO CONFIRM 4: read-back map on dig_out (text column, top right)", X_CE, Y_LAST + 70)
+mark("TO CONFIRM 5: who builds the macros\\npad_ref_rb, oa_core_pd, bg_core_pd (l2-slot?)", X_CE, yof["XRX0"] - 95)''',
+'''mark("TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):\\nmonitor load on the replica output; g2-slot\\nchecks it with the pad_ref_rb deck", X_CE, yof["XMVC"] - 95, 0.28)
+# TO CONFIRM 4 (read-back pages) and 5 (macro builders): decided by the owner, 13 Dec; markers removed.'''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 macros/glue/scripts/gen_s16_switch_matrix.py $S/sm_chk >/dev/null && python3 macros/glue/scripts/check_s16_switch_matrix.py $S/sm_chk 2>&1 | tail -1 && python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib macros/s16_ctrl/schematic/xschem --lib macros macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch 2>&1 | grep -E "^(SHORT|THROUGH|CROSS)|summary|total" | sort | uniq -c | head; ls /var/tmp/claude-0/R/sw/sch_lint.py
+```
+
+</details>
+
+*[Run sch_lint and summarise its findings (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib macros/s16_ctrl/schematic/xschem --lib macros macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/lint.txt 2>&1; echo rc=$?; tail -5 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/lint.txt; awk '{print $1}' /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/lint.txt | sort | uniq -c | sort -rn | head
+```
+
+</details>
+
+*[Confirm lint is clean, render and crop (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; grep THROUGH $S/lint.txt | grep -vcE "\.(vdd|vss) at"; grep -c SHORT $S/lint.txt; cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && timeout 300 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $S/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/out.svg; xschem exit closewindow force" s16_switch_matrix.sch >/dev/null 2>&1; python3 -c "
+import cairosvg; cairosvg.svg2png(url='$S/out.svg', write_to='render/s16_switch_matrix.png', output_width=2400, background_color='white'); cairosvg.svg2pdf(url='$S/out.svg', write_to='render/s16_switch_matrix.pdf', background_color='white')
+from PIL import Image; im=Image.open('render/s16_switch_matrix.png'); w,h=im.size
+im.crop((int(w*0.72),int(h*0.0),w,int(h*0.16))).save('$S/crop_tr.png'); im.crop((int(w*0.36),int(h*0.32),int(w*0.66),int(h*0.37))).save('$S/crop_mark3.png')"
+```
+
+</details>
+
+*[Read crop_tr.png (in the cloud container).  
+Read crop_mark3.png (in the cloud container; image shown to the assistant).]*
+
+The top-right text block now runs straight into the VCM table. I'm moving the block up into the empty space above it.
+
+*[Move the text block up, regenerate, check, render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_switch_matrix.py'; s=open(p).read()
+a='10 bus 3 output (reference current)   11 priority applied""", X_TXT, Y_DEC_TOP - 40, 0.36, True)'
+assert s.count(a)==1; s=s.replace(a,a.replace('Y_DEC_TOP - 40','Y_DEC_TOP - 110')); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 macros/glue/scripts/gen_s16_switch_matrix.py $S/sm_chk >/dev/null && python3 macros/glue/scripts/check_s16_switch_matrix.py $S/sm_chk 2>&1 | tail -1 && python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib macros/s16_ctrl/schematic/xschem --lib macros macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch > $S/lint.txt 2>&1; echo "SHORT $(grep -c SHORT $S/lint.txt) THROUGH $(grep -c THROUGH $S/lint.txt) non-supply $(grep THROUGH $S/lint.txt | grep -vcE '\.(vdd|vss) at')"; cd macros/s16_ctrl/schematic/xschem && timeout 300 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $S/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/out.svg; xschem exit closewindow force" s16_switch_matrix.sch >/dev/null 2>&1; python3 -c "
+import cairosvg; cairosvg.svg2png(url='$S/out.svg', write_to='render/s16_switch_matrix.png', output_width=2400, background_color='white'); cairosvg.svg2pdf(url='$S/out.svg', write_to='render/s16_switch_matrix.pdf', background_color='white')
+from PIL import Image; im=Image.open('render/s16_switch_matrix.png'); w,h=im.size; print(w,h)
+im.crop((int(w*0.70),int(h*0.0),w,int(h*0.17))).save('$S/crop_tr.png')"
+```
+
+</details>
+
+*[Read crop_tr.png (in the cloud container; image shown to the assistant).]*
+
+The text is clear now. Next, the sheet document and the folder README.
+
+*[Locate read-back and marker text in the docs (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "spare |\|23:22\|Read-back \`dig_out\|TO CONFIRM 4\|TO CONFIRM 3 to 5\|^| 3 \|^| 4 \|^| 5 \|read-back map\|TO CONFIRM, in red" docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md | cut -c1-220
+```
+
+</details>
+
+*[Read the passages to edit (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 15,19p docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md; sed -n 185,215p docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md; sed -n 268,295p docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md; sed -n 24,28p macros/s16_ctrl/schematic/xschem/README.md
+```
+
+</details>
+
+*[Record decisions 4 and 5 in the sheet doc and README (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def edit(p, reps):
+    s=open(p).read()
+    for a,b in reps:
+        assert s.count(a)==1,(p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+edit('docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md',[
+("""red on the sheet, as TO CONFIRM 3 to 5 (section 8). TO CONFIRM 1 and 2 were confirmed by the owner on 13 Dec and
+are no longer marked.""",
+"""red on the sheet; only TO CONFIRM 3 (RB2 / RB3) is left (section 8). The owner settled 1, 2, 4 and 5 on 13 Dec, and
+they are no longer marked."""),
+("| 10:9 | `IREF` | | 12, 11, 19, 23, 22 | spare |",
+ "| 10:9 | `IREF` | | 23:22 | `PG`, read-back page (owner, 13 Dec) |\n| | | | 12, 11, 19 | spare |"),
+("""**Read-back `dig_out[11:0]` [M]** (decision 5; the map is TO CONFIRM 4): 0 `valid`, 1 `en_s2d`, 2 `en_d2s`,
+3 `en_oa`, 4 `en_bg`, 5 `en_rxh0`, 6 `en_rxh1`, 7 `en_rxe`, 9:8 the user of bus 2 (00 none, 01 `vcm` external,
+10 `vref` external, 11 monitor), 10 bus 3 carries a reference current out, 11 a priority rule dropped a request.""",
+"""**Read-back `dig_out[11:0]` [M]**, in four pages (decision 5; pages decided by the owner on 13 Dec, TO CONFIRM 4
+closed). The page select `PG` = `dig_in[23:22]` acts regardless of `KEY` and `valid`, and `enable` does not gate it.
+
+| `PG` | `dig_out[11:0]` |
+| --- | --- |
+| 00 | the decoded state, after the priority: 0 `valid`, 1 `en_s2d`, 2 `en_d2s`, 3 `en_oa`, 4 `en_bg`, 5 `en_rxh0`, 6 `en_rxh1`, 7 `en_rxe`, 9:8 the user of bus 2 (00 none, 01 `vcm` external, 10 `vref` external, 11 monitor), 10 bus 3 carries a reference current out, 11 a priority rule dropped a request |
+| 01 | the latched `dig_in[11:0]` |
+| 10 | the latched `dig_in[23:12]` |
+| 11 | the check pattern 0xAAA (`1010 1010 1010`) |
+
+The read-back costs 12 `mux4_2` and 2 tie cells (MODES section 2). Today `slot_16` holds `dig_out` low through NMOS
+pull-downs."""),
+("""**TO CONFIRM, in red on the sheet.** 1 (priority order) and 2 (`vcm` / `vref` pulled down while the word is not
+valid) were confirmed by the owner on 13 Dec and are no longer marked.
+
+| Mark | Item | Proposal | Where on the sheet |
+| --- | --- | --- | --- |
+| 3 | RB2 / RB3 2 kΩ (RB0 / RB1 5 kΩ closed 13 Dec) | monitor load on the replica output, not simulated yet | east control area, above `XMVC` |
+| 4 | read-back map on `dig_out` | section 5 | under the east column |
+| 5 | who builds the three macros | l2-slot | above `XRX0` |""",
+"""**TO CONFIRM, in red on the sheet:** only 3 is left. The owner settled the others on 13 Dec, and they are no longer
+marked:
+- 1, the priority order;
+- 2, `vcm` / `vref` pulled down while the word is not valid;
+- 4, the read-back pages;
+- 5, the macro builders: l2-slot the layouts, g2-slot the full macros.
+
+| Mark | Item | Status | Where on the sheet |
+| --- | --- | --- | --- |
+| 3 | RB2 / RB3 2 kΩ (RB0 / RB1 5 kΩ closed 13 Dec) | monitor load on the replica output; g2-slot checks it with the `pad_ref_rb` deck | east control area, above `XMVC` |"""),
+("| Text column | The bit assignment and read-back map at the top, then each group's truth table beside the group. |",
+ "| Text column | The bit assignment and read-back pages at the top, then each group's truth table beside the group. |"),
+])
+edit('macros/s16_ctrl/schematic/xschem/README.md',[
+("""(`macros/s16_ctrl/verification/bus_resistors`). The points still to confirm are marked in red (TO CONFIRM 3 to 5;
+1 and 2 were confirmed on 13 Dec, and 3 now covers RB2 / RB3 only).""",
+"""(`macros/s16_ctrl/verification/bus_resistors`). Only TO CONFIRM 3 is still marked in red: RB2 / RB3, which g2-slot
+checks with its `pad_ref_rb` deck. The owner settled 1, 2, 4 and 5 on 13 Dec."""),
+])
+EOF
+git status --short
+```
+
+</details>
+
+Committing and pushing the decisions.
+
+*[Commit decisions 4 and 5, push with success check (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/glue/scripts/gen_s16_switch_matrix.py macros/s16_ctrl/schematic/xschem/README.md macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.pdf macros/s16_ctrl/schematic/xschem/render/s16_switch_matrix.png macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch && git commit -q -F - <<'EOF'
+s16_switch_matrix: TO CONFIRM 4 (read-back pages) and 5 (macro builders) closed
+
+Owner's decisions of 13 Dec, relayed by the coordinator:
+- TO CONFIRM 4: read-back through a 2-bit page select PG = dig_in[23:22] (spares
+  left: 11, 12, 19). Page 0 decoded state (the 12-bit map), page 1 latched
+  dig_in[11:0], page 2 latched dig_in[23:12], page 3 check pattern 0xAAA. The mux
+  acts regardless of KEY / valid; enable does not gate dig_out (today dig_out is
+  held low by NMOS pull-downs XDO0..11, not by enable). Cost: 12 mux4_2 + 2 tie cells.
+- TO CONFIRM 5: l2-slot draws the layouts of pad_ref_rb, oa_core_pd, bg_core_pd;
+  g2-slot makes them full macros (testbench, CACE). RB2 / RB3 (TO CONFIRM 3, the
+  only one left) goes to g2-slot's pad_ref_rb deck.
+
+MODES sections 1, 2, 9, 10; SHEET doc; README; generator texts and markers.
+Sheet regenerated: 41 of 41 instances as intended, 0 IS MISSING, no unnamed nets,
+0 pin mismatches; sch_lint: 0 SHORT, 64 THROUGH (supply pins only).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; for i in 1 2 3 4; do if git push -u origin claude/l1-logic-macros 2>&1 | grep -q "\->\|up-to-date\|set up to track"; then break; fi; git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1; git status -sb | head -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG entry and push notes with success check (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Coordinator, relaying the owner's decisions of 13 Dec: TO CONFIRM 4 and 5.**
+  - **TO CONFIRM 4:** read-back pages via PG = `dig_in[23:22]`: decoded state / `dig_in[11:0]` / `dig_in[23:12]` /
+    0xAAA. The mux ignores KEY / valid; `enable` does not gate it. Today `dig_out` is held low by XDO0..11.
+  - **TO CONFIRM 5:** l2-slot the layouts; g2-slot the full macros. RB2 / RB3 go to g2-slot's `pad_ref_rb` deck.
+  - **7c8cdedd:** recorded in MODES, SHEET doc, README and sheet. Checks clean; read-back = 12 `mux4_2` + 2 tie cells.
+  - **Gate-level `s16_sm_decoder`:** the owner asked whether I take charge. I offered schematic + logic verification
+    here, with the level-shifter rows to l2-slot; waiting for the owner's go (coordinator told).
+EOF
+git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "l1-logic-macros: TO CONFIRM 4 and 5 closed (7c8cdedd); decoder ownership question pending
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do if git push origin HEAD:sudel_buecher 2>&1 | grep -q "\->"; then echo pushed; break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+Two decisions came in from the coordinator while you were away. I've recorded them in the documents and on the sheet, pushed as 7c8cdedd on `claude/l1-logic-macros`.
+
+- **TO CONFIRM 4, read-back, closed:**
+  - `dig_in[23:22]` now selects one of four pages on `dig_out[11:0]`: the decoded state, `dig_in[11:0]`, `dig_in[23:12]`, or the fixed check pattern 0xAAA (alternating bits).
+  - The page select works whether or not the control word is valid, and `enable` doesn't gate it. So a word can be written and read back before the slot is enabled.
+  - Today `slot_16` simply holds `dig_out` low with pull-down transistors.
+  - It costs 12 four-input multiplexers and 2 tie cells. Spare bits left: 11, 12 and 19.
+- **TO CONFIRM 5, who builds the bias macros, closed:** l2-slot does the layouts of `pad_ref_rb`, `oa_core_pd` and `bg_core_pd`; g2-slot makes them full macros with testbenches and CACE decks.
+- **Only TO CONFIRM 3 is still marked on the sheet:** RB2/RB3. g2-slot will check them with its `pad_ref_rb` deck.
+
+The regenerated sheet still netlists with all 41 instances connected as intended and no shorts. I replied to the coordinator with the commit and the read-back cell count, and updated the run log on `sudel_buecher`.
+
+The coordinator also asked me to build `s16_sm_decoder` at gate level. I haven't started, because that's the question I put to you and you haven't answered yet. I told the coordinator I'm waiting for your go. My offer stands: I'd draw the schematic and check every output against the design document, and l2-slot would lay out the level-shifter rows, as you decided on 12 Dec.
+
+Should I start on the `s16_sm_decoder` schematic and its logic check?
+
+## Turn 52 — 2026-12-13 03:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Assess merging origin/migration into the branch (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && echo "migration ahead: $(git rev-list --count HEAD..origin/migration)  mine ahead: $(git rev-list --count origin/migration..HEAD)"; git merge-tree --write-tree --name-only HEAD origin/migration 2>&1 | head -5; git diff --stat HEAD...origin/migration | tail -3
+```
+
+</details>
+
+*[Check whether migration touches this session's files (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat HEAD...origin/migration -- macros/s16_ctrl macros/glue docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros | tail -8
+```
+
+</details>
+
+*[Compare merged result with this branch for own files (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat HEAD origin/migration -- macros/s16_ctrl macros/glue docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros | tail -5; T=$(git merge-tree --write-tree HEAD origin/migration); git diff --stat HEAD $T -- macros/s16_ctrl macros/glue docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros | tail -5
+```
+
+</details>
+
+The merge is clean and leaves every file of this session unchanged; migration's versions of the glue symbols and `s16_*` sheets are older than mine. Merging now.
+
+*[Merge origin/migration into the branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration 2>&1 | tail -2; git log --oneline -1; git status -sb | head -1
+```
+
+</details>
+
+*[Created task "Gate-level s16_sm_decoder: schematic, LS interface rows, logic verification".  
+Set task 11 to in_progress.]*
+
+*[Survey existing decoder and level-shifter sheets (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && ls; grep "^C {" s16_mode.sch | sed -E 's/^C \{([^}]*)\}.*/\1/' | sort | uniq -c; grep "^C {" s16_ls5.sch | sed -E 's/^C \{([^}]*)\}.*/\1/' | sort | uniq -c; grep "^B 5" s16_ls5.sym | sed -E 's/.*name=([^ }]*).*dir=([a-z]*).*/\1:\2/' | tr '\n' ' '
+```
+
+</details>
+
+The merge is in. Next I'm surveying the parts to build from: the glue standard-cell macros and their generator, the level-shifter block `s16_ls5`, and the enable ports of the bias cores.
+
+*[Read the std macro generator and symbol pins (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && sed -n 1,40p scripts/make_std_macro.py; ls std_nand2_2 std_nand2_2/*; for c in std_inv_2 std_nand2_2 std_nor2_2 std_tieh_4 std_tiel_4; do echo "$c: $(grep '^B 5' $c/schematic/xschem/$c.sym | sed -E 's/^B 5 ([-0-9.]+) ([-0-9.]+) .*name=([^ }]*).*dir=([a-z]*).*/\3:\4@\1,\2/' | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Inspect the PDK std-cell library, liberty and mux4 (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3; ls $L; ls $L/lib | head; grep "^B 5" $L/xschem/mux4_2.sym | sed -E 's/^B 5 ([-0-9.]+) ([-0-9.]+) .*name=([^ }]*).*/\3@\1,\2/' | tr '\n' ' '; echo; grep -n "^.subckt.*mux4_2" -A1 $L/spice/*.spice | head -3
+```
+
+</details>
+
+**User (sent at 03:26 while the assistant was working):**
+
+make the pattern 0xBAD
+
+*[Read cell functions and areas from the liberty file (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib; python3 - "$L" <<'EOF'
+import re,sys
+s=open(sys.argv[1]).read()
+for cell in ['inv_2','nand2_2','nor2_2','mux4_2','tieh_4','tiel_4','nand3_2','nor3_2','and2_2','or2_2']:
+    m=re.search(r'cell\s*\(\s*"?gf180mcu_as_sc_mcu7t3v3__'+cell+r'"?\s*\)(.*?)\n\s*cell\s*\(',s,re.S)
+    if not m: print(cell,'not found'); continue
+    body=m.group(1)
+    fns=re.findall(r'pin\s*\(\s*"?(\w+)"?\s*\)\s*\{[^{}]*?function\s*:\s*"([^"]*)"',body,re.S)
+    area=re.search(r'area\s*:\s*([\d.]+)',body)
+    print(cell, area.group(1) if area else '', fns)
+EOF
+```
+
+</details>
+
+*[Read the rest of the std macro generator and a Makefile (in the cloud container; 110 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 40,200p scripts/make_std_macro.py | grep -v "^\s*$" | head -120; cat std_nand2_2/Makefile; ls std_nand2_2/netlist/* std_nand2_2/verification/* std_nand2_2/testbenches/spice | head -20
+```
+
+</details>
+
+*[Read the owner-styled std symbols and check script (in the cloud container; 84 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat std_nand2_2/schematic/xschem/std_nand2_2.sym; cat std_inv_2/schematic/xschem/std_inv_2.sym | head -30; cat scripts/check_cell.sh | head -40
+```
+
+</details>
+
+*[List the glue common.mk targets and gate testbench (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^[a-z_-]*:" common.mk | head -30; grep -n "help" -A25 common.mk | head -40; cat std_nand2_2/testbenches/spice/run_gate.py | head -30
+```
+
+</details>
+
+I'm creating the new standard-cell macro `std_mux4_2` with the library's own generator. Then I redraw its symbol in your style (as in the other `std_*` symbols) and run DRC and LVS.
+
+*[Generate the std_mux4_2 glue macro (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root; cd macros/glue && python3 scripts/make_std_macro.py mux4_2 && ls -R std_mux4_2 | head -20 && cat std_mux4_2/schematic/xschem/std_mux4_2.sch
+```
+
+</details>
+
+*[Wrote std_mux4_2.sym (in the cloud container; 1 lines of output).]*
+
+*[Netlist the mux macro and run DRC and LVS (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root; cd macros/glue/std_mux4_2 && (make magic-lvs-netlist klayout-lvs-netlist > /tmp/mux_net.log 2>&1; echo net=$?) && ls netlist/schematic && (make magic-drc klayout-drc magic-lvs klayout-lvs > /tmp/mux_ver.log 2>&1; echo ver=$?); grep -h "COUNT\|DRC RESULT\|Final result\|Congratulations\|don't match" -r verification 2>/dev/null | sort -u | head; tail -3 /tmp/mux_ver.log
+```
+
+</details>
+
+DRC is clean in both Magic and KLayout. Netgen reports a pin-matching failure at the top level; I'm comparing with how `std_nand2_2` passed.
+
+*[Inspect the netgen LVS report of the mux (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && find std_mux4_2/verification -name "*.lvs.out" | head -2; F=$(find std_mux4_2/verification -name "*.lvs.out" | head -1); grep -n "Netlists match\|Cell pin lists\|pin\|Mismatch\|no matching" $F | head -20; G=$(find std_nand2_2/verification -name "*.lvs.out" | head -1); echo "--- nand: $G"; grep -n "Final result\|Netlists match\|Cell pin lists" $G | head
+```
+
+</details>
+
+*[Show the pin-matching section of both reports (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 40,62p std_mux4_2/verification/lvs/std_mux4_2.magic.lvs/std_mux4_2.lvs.out; sed -n 40,57p std_nand2_2/verification/lvs/std_nand2_2.magic.lvs/std_nand2_2.lvs.out
+```
+
+</details>
+
+*[Compare schematic subckt pin orders (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "subckt std_mux4_2\|subckt std_nand2_2" -A1 std_mux4_2/netlist/schematic/std_mux4_2_magic.spice std_nand2_2/netlist/schematic/std_nand2_2_magic.spice; grep -n "^C {" std_nand2_2/schematic/xschem/std_nand2_2.sch | head; grep -rn "lvs\|netgen" ../glue/common.mk | grep -i "permute\|setup\|pin" | head
+```
+
+</details>
+
+*[Run KLayout LVS and list the PDK mux4 labels (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root; cd macros/glue/std_mux4_2 && make klayout-lvs > /tmp/mux_klvs.log 2>&1; echo rc=$?; grep -h "Congratulations\|don't match\|ERROR\|Mismatch" -r verification/lvs/*klayout* 2>/dev/null | sort -u | head -5; python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/gds/gf180mcu_as_sc_mcu7t3v3.gds')
+c=ly.cell('gf180mcu_as_sc_mcu7t3v3__mux4_2')
+for li in ly.layer_indexes():
+    inf=ly.get_info(li)
+    for sh in c.shapes(li).each():
+        if sh.is_text(): print(inf.layer,inf.datatype,sh.text.string,sh.dtext.x,sh.dtext.y)
+EOF
+```
+
+</details>
+
+*[Compare LEF pins and magic labels for mux4_2 (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3; python3 - <<EOF
+import re
+s=open('$L/lef/gf180mcu_as_sc_mcu7t3v3.lef').read()
+m=re.search(r'MACRO gf180mcu_as_sc_mcu7t3v3__mux4_2(.*?)END gf180mcu_as_sc_mcu7t3v3__mux4_2',s,re.S)
+for pm in re.finditer(r'PIN (\w+)(.*?)END \1',m.group(1),re.S):
+    rects=re.findall(r'RECT ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+)',pm.group(2))
+    print(pm.group(1), rects[:3])
+EOF
+grep -n "rlabel\|flabel" $L/mag/gf180mcu_as_sc_mcu7t3v3__mux4_2.mag | head -20
+```
+
+</details>
+
+*[Move top-level S0 label to the LEF pin, rerun KLayout LVS (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root; cd macros/glue/std_mux4_2 && cp layout/std_mux4_2.gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/std_mux4_2_orig.gds && python3 - <<'EOF'
+import klayout.db as db
+p='layout/std_mux4_2.gds'
+ly=db.Layout(); ly.read(p); top=ly.top_cell(); li=ly.layer(34,10)
+for sh in list(top.shapes(li).each()):
+    if sh.is_text() and sh.text.string=='S0':
+        print('top S0 was at', sh.dtext.x, sh.dtext.y); sh.dtext=db.DText('S0', db.DTrans(db.DVector(1.12+13.655, 2.60)))
+ly.write(p)
+EOF
+make klayout-lvs > /tmp/mux_klvs.log 2>&1; grep -h "Congratulations\|don't match" -r verification/lvs/*klayout* | sort -u | tail -2
+```
+
+</details>
+
+**User (sent at 03:29 while the assistant was working):**
+
+Maybe for a human readable schematic, some logic cells need me to draw symbols ... unless you find a symbol library someone has already conveniently provided.
+
+*[Read the KLayout LVS log for the mismatch (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=$(find verification -name "*.lvs.log" | head -1); grep -n "match\|Mismatch\|net\|pin" $L | tail -15; ls verification/lvs/*klayout*/
+```
+
+</details>
+
+*[Print mismatched nets and pins from the lvsdb (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_mux4_2/verification/lvs/std_mux4_2.klayout.lvs && grep -n "match\|ERROR\|Warn" std_mux4_2.lvs.log | tail -8; python3 - <<'EOF'
+import klayout.db as db
+l=db.LayoutVsSchematic(); l.read('std_mux4_2.lvsdb')
+xr=l.xref()
+for cp in xr.each_circuit_pair():
+    print('circuit', cp.first().name if cp.first() else None, cp.second().name if cp.second() else None, cp.status())
+    for np in xr.each_net_pair(cp):
+        a=np.first().expanded_name() if np.first() else None; b=np.second().expanded_name() if np.second() else None
+        if np.status()!=db.NetlistCrossReference.Match: print('  net', a, b, np.status())
+    for pp in xr.each_pin_pair(cp):
+        a=pp.first().name() if pp.first() else None; b=pp.second().name() if pp.second() else None
+        if pp.status()!=db.NetlistCrossReference.Match: print('  pin', a, b, pp.status())
+EOF
+```
+
+</details>
+
+*[Compare device counts in extracted and schematic netlists (in the cloud container; 129 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_mux4_2 && grep -c "^M\|^X\|^m" verification/lvs/std_mux4_2.klayout.lvs/std_mux4_2_extracted.cir; grep -i "^\.subckt\|^m\|^x" netlist/schematic/std_mux4_2_klayout.cdl | head -5; grep -ci "^m\|^x" netlist/schematic/std_mux4_2_klayout.cdl; sed -n 1,12p verification/lvs/std_mux4_2.klayout.lvs/std_mux4_2_extracted.cir; grep -n "subckt" ../std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl
+```
+
+</details>
+
+*[Check PDK symbol pin order against SPICE subckts (in the cloud container; 114 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3; cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_mux4_2 && sed -n '/^K /,/^}/p' $L/xschem/mux4_2.sym | head -8; grep "^B 5" $L/xschem/mux4_2.sym | grep -o "name=[A-Z0-9]*" | tr '\n' ' '; echo; cp layout/std_mux4_2.gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/std_mux4_2_s0moved.gds; cp /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/std_mux4_2_orig.gds layout/std_mux4_2.gds; python3 - <<EOF
+# every PDK symbol: does its pin order (B boxes, or the format string) match the spice subckt port order?
+import re,glob,os
+L='$L'
+sp=open(L+'/spice/gf180mcu_as_sc_mcu7t3v3.spice').read()
+sub={m.group(1):m.group(2).split() for m in re.finditer(r'^\.subckt gf180mcu_as_sc_mcu7t3v3__(\S+) (.*)$',sp,re.M)}
+bad=[]
+for f in sorted(glob.glob(L+'/xschem/*.sym')):
+    c=os.path.basename(f)[:-4]; s=open(f).read()
+    if c not in sub: continue
+    fmt=re.search(r'format="([^"]*)"',s); fmt=fmt.group(1) if fmt else ''
+    if '@pinlist' in fmt:
+        order=re.findall(r'^B 5 [^{]*\{[^}]*name=(\S+)',s,re.M)
+    else:
+        order=re.findall(r'@@(\w+)',fmt)
+    order=[o for o in order]
+    if order!=sub[c]: bad.append((c,order,sub[c]))
+print(len(bad),'symbols whose pin order differs from the spice subckt')
+for b in bad: print(b)
+EOF
+```
+
+</details>
+
+*[Use a port-order-fixed mux4 symbol, rerun LVS (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3; cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_mux4_2/schematic/xschem && sed 's/format="@name @VDD @VNW @VPW @VSS @@S0 @@S1 @@D @@C @@B @@A @@Y @prefix/format="@name @VDD @VNW @VPW @VSS @@C @@D @@Y @@B @@A @@S0 @@S1 @prefix/' $L/xschem/mux4_2.sym > mux4_2_portfix.sym && grep -c "@@C @@D @@Y @@B @@A @@S0 @@S1" mux4_2_portfix.sym && sed -i 's/^C {mux4_2.sym} 0 0 0 0/C {mux4_2_portfix.sym} 0 0 0 0/' std_mux4_2.sch && grep -n "portfix" std_mux4_2.sch && cd ../.. && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; export USER=root; make magic-lvs-netlist klayout-lvs-netlist > /tmp/mux_net.log 2>&1; grep "^x1" netlist/schematic/std_mux4_2_klayout.cdl; make magic-lvs klayout-lvs > /tmp/mux_ver.log 2>&1; echo rc=$?; grep -h "Final result" verification/lvs/std_mux4_2.magic.lvs/std_mux4_2.lvs.out; grep -ho "Congratulations! Netlists match.\|ERROR : Netlists don't match" verification/lvs/std_mux4_2.klayout.lvs/std_mux4_2.lvs.log | tail -1
+```
+
+</details>
+
+*[Check symbol shapes; document the mux symbol fix (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/xschem; grep -c "^A \|^L \|^P " $L/nand2_2.sym $L/nor2_2.sym $L/mux4_2.sym $L/inv_2.sym; grep "^A \|^P " $L/nand2_2.sym | head -3; grep "^A \|^P \|^L" /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nor2_2/schematic/xschem/std_nor2_2.sym | head -8; cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_mux4_2 && cat >> PROVENANCE.md <<'EOF'
+
+## Correction: `schematic/xschem/mux4_2_portfix.sym`
+
+The PDK's xschem symbol `libs.ref/gf180mcu_as_sc_mcu7t3v3/xschem/mux4_2.sym` netlists its pins in the order
+`S0 S1 D C B A Y` (format string `@@S0 @@S1 @@D @@C @@B @@A @@Y`). The SPICE subcircuit of the same cell
+(`libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice`) has the ports `C D Y B A S0 S1`, so every
+netlist made with the PDK symbol mis-wires the mux. Both LVS tools failed on this macro until it was fixed.
+
+**The fix:** `mux4_2_portfix.sym` is the PDK symbol with only the format's pin order changed, to `@@C @@D @@Y @@B @@A
+@@S0 @@S1`. `std_mux4_2.sch` uses it. The layout, the GDS labels and the standard cell itself are unchanged.
+
+**Checks with the fix** (13 Dec 2026): netgen "Circuits match uniquely", KLayout "Netlists match", Magic and KLayout DRC
+0 violations.
+
+**Other PDK symbols with the same fault** (signal-pin order of the format against the subcircuit; checked 13 Dec
+2026): `mux4_1`, `and3_2/4`, `and4_2/4`, `or3_2/4`, `or4_2/4`, `nor3b_2`, `nor3bb_2`, `oa21_2/4`, `oa22_2/4`,
+`oai21_2/4`, `oai22_2/4`. `inv`, `nand2`, `nor2`, `nand3`, `nor3`, `nand4`, `mux2`, `buff` and the tie cells are
+consistent.
+EOF
+grep -h "COUNT\|DRC RESULT" -r verification/drc 2>/dev/null | sort -u | head -3
+```
+
+</details>
+
+*[Read the s16_ls5 block and the decoder symbol geometry (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && grep "^B 5" s16_ls5.sym; grep "^C {" s16_ls5.sch | cut -c1-160; grep "^B 5" ../../../glue/level_shift_5v/schematic/xschem/level_shift_5v.sym ../../../glue/hv_inv_1/schematic/xschem/hv_inv_1.sym | sed -E 's/.*name=([^ }]*).*/\1/' | tr '\n' ' '; grep "^B 5" s16_sm_decoder.sym | head -4; grep "^P \|^T {s16\|^L 4" s16_sm_decoder.sym | head -4
+```
+
+</details>
+
+*[Netlist s16_ls5 to read its polarity (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/ls5 && mkdir -p $S && PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -q -x --no_x -o $S -N s16_ls5.spice s16_ls5.sch >/dev/null 2>&1; sed -n '/^.subckt s16_ls5/,/^.ends/p' $S/s16_ls5.spice | grep -v "^\*"; grep -n "subckt level_shift_5v\|subckt hv_inv_1" -A0 $S/s16_ls5.spice; sed -n '/^.subckt level_shift_5v/,/^.ends/p' $S/s16_ls5.spice | grep -c "^X"; head -5 ../../../glue/level_shift_5v/README.md 2>/dev/null; grep -n "level_shift_5v" ../../../glue/README.md | head -3
+```
+
+</details>
+
+*[Show the top of the s16_ls5 netlist (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/ls5; grep -v "^\*" $S/s16_ls5.spice | sed -n 1,28p
+```
+
+</details>
+
+`s16_ls5` gives `out` = `in` and `out_b` = NOT `in`, both at 5 V. Now I need to know which decoder outputs need 5 V; that depends on the enable ports of the cores.
+
+*[Find the cores' enable ports and today's drivers (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && grep -n "^.subckt" oa_core_pd/netlist/*/*.spice bg_core_pd/netlist/*/*.spice 2>/dev/null | head -4; ls oa_core_pd oa_core_pd/netlist 2>/dev/null | head; grep -n "Xoa\|Xbg\|oa_core_pd\|bg_core_pd\|selbg\|en5" slot_16/netlist/source/slot_16.spice | head -12
+```
+
+</details>
+
+*[Read generator helpers and the lab_pin symbol (in the cloud container; 107 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 100,175p glue/scripts/gen_s16_switch_matrix.py; sed -n 270,300p glue/scripts/gen_s16_switch_matrix.py; cat /usr/local/share/xschem/xschem_library/devices/lab_pin.sym 2>/dev/null | grep -v "^v\|^G\|^V\|^S\|^E" | head -12
+```
+
+</details>
+
+*[Read lab_pin, opin and ipin symbol geometry (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=$(find / -name lab_pin.sym -path "*devices*" 2>/dev/null | head -1); echo $f; grep -v "^v \|^G\|^V \|^S \|^E \|^F " $f | head -12; grep -v "^v \|^G\|^V \|^S \|^E \|^F " $(dirname $f)/opin.sym | head -8; grep -v "^v \|^G\|^V \|^S \|^E \|^F " $(dirname $f)/ipin.sym | head -8
+```
+
+</details>
+
+*[Show the drawing primitives of the pin symbols (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/tools/xschem/share/xschem/xschem_library/devices; for s in lab_pin opin ipin; do echo "== $s"; grep -E "^(B|L|T|P) " $D/$s.sym; done
+```
+
+</details>
+
+*[Wrote gen_s16_sm_decoder.py (in the cloud container; 1 lines of output).]*
+
+Before running it I'm adding the six new 5 V outputs to the decoder symbol and the switch-matrix sheet, and replacing the "placeholder, not drawn yet" text on the symbol.
+
+*[Extend decoder outputs, regenerate both sheets (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_switch_matrix.py'; s=open(p).read()
+reps=[('OUT_E = ["en_oa", "en_bg", "dig_out[11:0]"]       # decoder outputs to the right ports',
+       'OUT_E = ["en_oa", "en_oa_b", "en_bg", "en_bg_b", "en_rb", "en_rb_b", "bch_s2d_b", "bch_d2s_b",\n         "dig_out[11:0]"]                            # decoder outputs to the right ports (cores, replica, bias channels)'),
+      ('f"T {{placeholder block:\\n3.3 V decode, priority\\nand read-back (gates)\\n+ level shifters\\nto vdd_5v0\\n(not drawn yet)}} "',
+       'f"T {{gate level:\\ns16_sm_decoder.sch\\n3.3 V decode, priority,\\nread-back pages;\\n37 level shifters\\nto vdd_5v0}} "')]
+for a,b in reps:
+    assert s.count(a)==1,a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 macros/glue/scripts/gen_s16_switch_matrix.py $S/sm_chk | tail -2 && python3 macros/glue/scripts/gen_s16_sm_decoder.py
+```
+
+</details>
+
+*[Fix block keys and regenerate the decoder sheet (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_sm_decoder.py'; s=open(p).read()
+a='''blocks = {title.split()[0] if not title.startswith("Read-back") else
+          ("Read-back mux" if "mux" in title else "Read-back page"): (title, cells) for title, cells in LOGIC}'''
+b='''blocks = {(title.split()[0].rstrip(":") if not title.startswith("Read-back") else
+           ("Read-back mux" if "mux" in title else "Read-back page")): (title, cells) for title, cells in LOGIC}'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+python3 macros/glue/scripts/gen_s16_sm_decoder.py
+```
+
+</details>
+
+*[Netlist the decoder sheet and compare ports with the symbol (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec && mkdir -p $S && PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -q -x --no_x -o $S -N s16_sm_decoder.spice s16_sm_decoder.sch > $S/xs.log 2>&1; echo rc=$?; grep -ci "is missing" $S/xs.log $S/s16_sm_decoder.spice; grep -c "net[0-9]" $S/s16_sm_decoder.spice; grep -n "^.subckt s16_sm_decoder" -A3 $S/s16_sm_decoder.spice | cut -c1-300; grep -i "warn\|error" $S/xs.log | head -5; python3 - <<EOF
+import re
+sp=open('$S/s16_sm_decoder.spice').read()
+m=re.search(r'^\.subckt s16_sm_decoder (.*?)\n(?!\+)',sp,re.M|re.S)
+ports=' '.join(l.lstrip('+') for l in m.group(1).split('\n')).split()
+sym=open('s16_sm_decoder.sym').read()
+sp_=re.findall(r'name=(\S+) dir=',sym)
+exp=[]
+for p in sp_:
+    mm=re.match(r'(\w+)\[(\d+):(\d+)\]',p)
+    exp += [f'{mm.group(1)}[{i}]' for i in range(int(mm.group(2)),int(mm.group(3))-1,-1)] if mm else [p]
+print('sch ports',len(ports),'sym bits',len(exp),'missing in sch:',sorted(set(exp)-set(ports))[:10],'extra in sch:',sorted(set(ports)-set(exp))[:10])
+EOF
+```
+
+</details>
+
+*[Inspect the xschem netlisting failure (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec; cat $S/xs.log | head; ls -la $S; head -20 $S/s16_sm_decoder.spice 2>/dev/null
+```
+
+</details>
+
+The netlist exists; xschem writes the top level as a flat netlist with the ports in comments, as it does for the switch matrix. Checking its contents:
+
+*[Check instance count and subckt definitions (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec; grep -c "^X" $S/s16_sm_decoder.spice; grep "^.subckt" $S/s16_sm_decoder.spice; grep -ci "missing" $S/s16_sm_decoder.spice; grep -c "net[0-9]" $S/s16_sm_decoder.spice; grep "^XRB3 \|^XG1 \|^XLS_ld \|^Xbin_D01 " $S/s16_sm_decoder.spice; tail -5 $S/s16_sm_decoder.spice
+```
+
+</details>
+
+*[Check numpy features and the mux pin order in netlist (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "import numpy; print(numpy.__version__); import numpy as np; print(hasattr(np,'bitwise_count'))"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec; sed -n '/^.subckt std_mux4_2/,/^.ends/p' $S/s16_sm_decoder.spice | grep "^x1"
+```
+
+</details>
+
+*[Wrote verify_logic.py (in the cloud container; 1 lines of output).]*
+
+*[Run the exhaustive logic check of the decoder (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/sm_decoder && time python3 verify_logic.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/vl 2>&1 | tail -15
+```
+
+</details>
+
+*[Sanity-check counts and run a fault-injection test (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/vl; grep -E "\`(ld|en_rb|vcm_off|dig_out\[0\]|dig_out\[11\]|en_oa|vref_rep)\`" $S/verify_logic.md; python3 - <<'EOF' 2>&1 | tail -6
+# mutation tests: (1) reference pattern changed, (2) a gate input re-wired in the parsed netlist
+import sys, importlib
+sys.argv=['x','/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/vl_mut']
+import verify_logic as V
+orig_parse=V.parse
+def mparse(sp):
+    ports, sub, top = orig_parse(sp)
+    top=[(n,s,[('dig_in[1]' if (n=='XS5' and x=='vb') else x) for x in nets]) for n,s,nets in top]   # XS5 B: vb -> dig_in[1]
+    return ports, sub, top
+V.parse=mparse
+try: V.main()
+except SystemExit as e: print('exit', e.code)
+EOF
+```
+
+</details>
+
+*[Wrote spice_spot.py (in the cloud container; 1 lines of output).]*
+
+*[Run the transistor-level spot check (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/spot && time python3 spice_spot.py $S 2>&1 | tail -12; tail -5 $S/spot.log
+```
+
+</details>
+
+*[Rename bracketed nodes for ngspice and rerun spot check (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='spice_spot.py'; s=open(p).read()
+reps=[('    body = re.sub(r"^\\.end\\s*$", "", sp, flags=re.M)\n',
+       '    body = re.sub(r"^\\.end\\s*$", "", sp, flags=re.M)\n    flat = lambda s: re.sub(r"(dig_(?:in|out))\\[(\\d+)\\]", r"\\1_\\2", s)   # ngspice: no brackets in v()\n    body = flat(body)\n'),
+      ('        src.append(f"V{i} {name} 0 pwl({\' \'.join(pts)})")', '        src.append(f"V{i} {flat(name)} 0 pwl({\' \'.join(pts)})")'),
+      ('    probes = " ".join(f"v({o})" for o in outs)', '    probes = " ".join(f"v({flat(o)})" for o in outs)'),
+      ('            f".include {CELLS}\\n.temp {TEMP}\\n.option savecurrents=0\\n{body}\\n"', '            f".include {CELLS}\\n.temp {TEMP}\\n{body}\\n"'),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:60]; s=s.replace(a,b)
+s=s.replace('    shutil.copy(f"{M}/.spiceinit", OUT)\n','    shutil.copy(f"{M}/.spiceinit", OUT)\n    open(os.path.join(OUT, ".spiceinit"), "a").write("\\nset nosavecurrents\\n")\n') if 'nosavecurrents' not in s else s
+open(p,'w').write(s)
+EOF
+grep -n "savecurrents" /foss/pdks/gf180mcuD/libs.tech/ngspice/.spiceinit; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/spot && time python3 spice_spot.py $S 2>&1 | tail -12
+```
+
+</details>
+
+*[Summarise which outputs are wrong in the spot check (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/spot; head -8 $S/spice_spot_*.md; grep "^| [0-9]* | [01] | 0x" $S/spice_spot_*.md | head -50 | awk -F'|' '{print $2,$5}' | tr '\n' ';'; echo; awk -F'|' '/`/{print $3}' $S/spice_spot_*.md | sort | uniq -c | sort -rn | head -20
+```
+
+</details>
+
+*[Find dig_out_0 references in the deck (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/spot; grep -n "dig_out_0\b\|dig_out_0 " $S/spot.spice | head; grep -n "^V[0-9]* dig_in_0 \|^V1 " $S/spot.spice | cut -c1-80
+```
+
+</details>
+
+*[Fix placement, add supply check, rerun logic check and lint (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_sm_decoder.py'; s=open(p).read()
+a='''        for inst, cell, pins in cells:
+            pitch = CELLS[cell][5]
+            yy = y + (110 if cell == "mux" else 50)
+            place(inst, cell, pins, x, yy, OUT3)
+            ncell[cell] = ncell.get(cell, 0) + 1
+            y += pitch'''
+b='''        for inst, cell, pins in cells:
+            # place by the cell's real extent (supply pins included), so no two cells share a pin position
+            _, ins, outs, vddp, vssp, _ = CELLS[cell]
+            dys = [p[1] for p in list(ins.values()) + list(outs.values())] + [vddp[1], vssp[1]]
+            top, bot = min(dys), max(dys)
+            yy = y - top + 10
+            place(inst, cell, pins, x, yy, OUT3)
+            ncell[cell] = ncell.get(cell, 0) + 1
+            y += bot - top + 40'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+p='macros/s16_ctrl/verification/sm_decoder/verify_logic.py'; s=open(p).read()
+a='''    driven = {}
+    for name, sub, pins in insts:'''
+b='''    # supply pins: std cells VDD -> vdd3, VSS -> vss; s16_ls5 vdd3 / vdd5 / vss on the same-named nets
+    SUP = {"VDD": "vdd3", "VSS": "vss", "vdd3": "vdd3", "vdd5": "vdd5", "vss": "vss"}
+    badsup = [(name, p, n) for name, sub, pins in insts for p, n in pins.items() if p in SUP and n != SUP[p]]
+    assert not badsup, f"supply pins on the wrong net: {badsup[:10]}"
+    driven = {}
+    for name, sub, pins in insts:'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+python3 macros/glue/scripts/gen_s16_sm_decoder.py && cd macros/s16_ctrl/verification/sm_decoder && python3 verify_logic.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/vl 2>&1 | grep "Result\|assert\|Error"; cd /home/user/gf180_cm_ip__single2diff2single && python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib macros/s16_ctrl/schematic/xschem --lib macros macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/lint_dec.txt 2>&1; awk '{print $1}' /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/lint_dec.txt | sort | uniq -c | sort -rn | head; grep -m3 "SHORT\|two names" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/lint_dec.txt
+```
+
+</details>
+
+The logic check passes again with the supply assertion, and `sch_lint` reports no shorts, no pins inside wires, and no net with two names. Rerunning the transistor-level spot check:
+
+*[Rerun the transistor-level spot check (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/verification/sm_decoder && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/spot && time python3 spice_spot.py $S 2>&1 | tail -6
+```
+
+</details>
+
+*[Run three corner spot checks in parallel (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; (python3 spice_spot.py $S/spot_ss 3.0 3.0 ss 125 > $S/spot_ss.log 2>&1 & python3 spice_spot.py $S/spot_ff 3.6 5.5 ff -40 > $S/spot_ff.log 2>&1 & python3 spice_spot.py $S/spot_lo5 3.6 3.0 typical 27 > $S/spot_lo5.log 2>&1 & wait); grep -h "Result\|ngspice," $S/spot_ss.log $S/spot_ff.log $S/spot_lo5.log
+```
+
+</details>
+
+*[Recheck the switch-matrix sheet with the new decoder (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 macros/glue/scripts/check_s16_switch_matrix.py $S/sm_chk 2>&1 | tail -2; python3 -I /var/tmp/claude-0/R/sw/sch_lint.py -v --lib macros/s16_ctrl/schematic/xschem --lib macros macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch > $S/lint.txt 2>&1; echo "SM lint: SHORT $(grep -c SHORT $S/lint.txt) THROUGH $(grep -c THROUGH $S/lint.txt) non-supply $(grep THROUGH $S/lint.txt | grep -vcE '\.(vdd|vss) at')"; grep -c "net[0-9]" $S/sm_chk/*.spice 2>/dev/null | head -3
+```
+
+</details>
+
+*[Show xschem messages when netlisting the decoder (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec2 && mkdir -p $S && PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -x --no_x -o $S -N d.spice s16_sm_decoder.sch 2>&1 | grep -v "^$" | head -20; echo "rc=${PIPESTATUS[0]}"
+```
+
+</details>
+
+*[Capture xschem stdout/stderr and exit codes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec2 && PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -q -x --no_x -o $S -N d.spice s16_sm_decoder.sch > $S/o.txt 2> $S/e.txt; echo rc=$?; cat $S/o.txt $S/e.txt | head; PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -q -x --no_x -o $S -N sm.spice s16_switch_matrix.sch > $S/o2.txt 2> $S/e2.txt; echo rc=$?; cat $S/o2.txt $S/e2.txt | head; git -C /home/user/gf180_cm_ip__single2diff2single stash list | head -1; grep -n "status" /home/user/gf180_cm_ip__single2diff2single/macros/glue/scripts/check_s16_switch_matrix.py | head -3
+```
+
+</details>
+
+*[Isolate the cause of xschem exit status 10 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec2 && mv s16_sm_decoder.sch $S/hold.sch && PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -q -x --no_x -o $S -N sm0.spice s16_switch_matrix.sch >/dev/null 2>&1; echo "without decoder sch rc=$?"; mv $S/hold.sch s16_sm_decoder.sch; PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -q -x --no_x -o $S -N mode.spice s16_mode.sch >/dev/null 2>&1; echo "s16_mode rc=$?"; PWD=$PWD xschem --rcfile $PWD/xschemrc -n -s -x --no_x -o $S -N sm.spice s16_switch_matrix.sch 2>&1 | grep -i "warn\|err\|short" | head
+```
+
+</details>
+
+*[Look for a way to see xschem netlist warnings (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+xschem -h 2>&1 | grep -i "log\|debug\|-q\b\|quit" | head; cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec2 && PWD=$PWD xschem --rcfile $PWD/xschemrc -x --no_x -o $S --command "xschem netlist; puts \"ERR=[xschem get netlist_type] [xschem get lastsel]\"; puts [xschem netlist_err]" s16_sm_decoder.sch 2>&1 | tail -5
+```
+
+</details>
+
+*[Capture xschem's netlist info window text (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec2 && timeout 120 xvfb-run -a xschem --rcfile $PWD/xschemrc -o $S --command "xschem netlist; set f [open $S/nlerr.txt w]; puts \$f \"[xschem get infowindow_text]\"; close \$f; xschem exit closewindow force" s16_sm_decoder.sch >/dev/null 2>&1; head -30 $S/nlerr.txt
+```
+
+</details>
+
+*[Compare level_shift_5v symbol and schematic pins (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && grep "^B 5" level_shift_5v/schematic/xschem/level_shift_5v.sym; grep -E "pin.sym" level_shift_5v/schematic/xschem/level_shift_5v.sch | grep -o "lab=[^ }]*"; git log --oneline -2 -- level_shift_5v/schematic/xschem/level_shift_5v.sym level_shift_5v/schematic/xschem/level_shift_5v.sch | cat
+```
+
+</details>
+
+*[Add noconn markers, regenerate, recheck warnings and logic (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_sm_decoder.py'; s=open(p).read()
+a='''            nm = f"{inst[4:]}_{tag}_unused"
+            wire(x + 100, y + dy, x + 140, y + dy, nm); lab(x + 140, y + dy, nm, flip=1)'''
+b='''            nm = f"{inst[4:]}_{tag}_unused"           # deliberately open: named, and marked with noconn
+            wire(x + 100, y + dy, x + 140, y + dy, nm); lab(x + 140, y + dy, nm, flip=1)
+            n[0] += 1; comp("devices/noconn.sym", x + 120, y + dy, 0, 0, f"name=nc{n[0]}")'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+python3 macros/glue/scripts/gen_s16_sm_decoder.py && cd macros/s16_ctrl/schematic/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/dec2 && timeout 120 xvfb-run -a xschem --rcfile $PWD/xschemrc -o $S --command "xschem netlist; set f [open $S/nlerr.txt w]; puts \$f \"[xschem get infowindow_text]\"; close \$f; xschem exit closewindow force" s16_sm_decoder.sch >/dev/null 2>&1; sed -n 1,4p $S/nlerr.txt; cd ../../verification/sm_decoder && python3 verify_logic.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/vl 2>&1 | grep "Result\|Error\|assert"
+```
+
+</details>
+
+The decoder sheet itself now netlists without any warning. Rendering it to check readability:
+
+*[Render the decoder sheet and make crops (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && printf 'source %s/xschemrc\nset initial_geometry {2400x1500}\n' "$PWD" > $S/rc_wide && timeout 300 xvfb-run -a -s "-screen 0 2600x1700x24" xschem -q --rcfile $S/rc_wide --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/dec.svg; xschem exit closewindow force" s16_sm_decoder.sch >/dev/null 2>&1; python3 -c "
+import cairosvg; cairosvg.svg2png(url='$S/dec.svg', write_to='render/s16_sm_decoder.png', output_width=4000, background_color='white'); cairosvg.svg2pdf(url='$S/dec.svg', write_to='render/s16_sm_decoder.pdf', background_color='white')
+from PIL import Image; im=Image.open('render/s16_sm_decoder.png'); w,h=im.size; print(w,h)
+im.resize((w//3,h//3)).save('$S/dec_small.png'); im.crop((0,0,int(w*0.30),int(h*0.45))).save('$S/dec_crop1.png'); im.crop((int(w*0.62),0,w,int(h*0.40))).save('$S/dec_crop2.png')"
+```
+
+</details>
+
+*[Read dec_small.png (in the cloud container).  
+Read dec_crop1.png (in the cloud container; image shown to the assistant).]*
+
+*[Fix supply label orientation and spacing, re-render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/glue/scripts/gen_s16_sm_decoder.py'; s=open(p).read()
+reps=[('''        lab(x + vddp[0], y + vddp[1], "vdd3", rot=1, flip=1)
+        lab(x + vssp[0], y + vssp[1], "vss", rot=1)''','''        lab(x + vddp[0], y + vddp[1], "vdd3", rot=1)            # text upwards, away from the cell
+        lab(x + vssp[0], y + vssp[1], "vss", rot=1, flip=1)     # text downwards'''),
+('''    lab(x - 20, y - 60, "vdd3", rot=1, flip=1); lab(x + 20, y - 60, "vdd5", rot=1, flip=1); lab(x, y + 60, "vss", rot=1)''',
+ '''    lab(x - 20, y - 60, "vdd3", rot=1); lab(x + 20, y - 60, "vdd5", rot=1); lab(x, y + 60, "vss", rot=1, flip=1)'''),
+('            y += bot - top + 40', '            y += bot - top + 90'),
+('    "ls":   ("s16_ls5.sym", {"in": (-100, -20)}, {"out": (100, -20), "out_b": (100, 0)}, None, None, 150),',
+ '    "ls":   ("s16_ls5.sym", {"in": (-100, -20)}, {"out": (100, -20), "out_b": (100, 0)}, None, None, 200),')]
+for a,b in reps:
+    assert s.count(a)==1,a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+python3 macros/glue/scripts/gen_s16_sm_decoder.py && cd macros/s16_ctrl/schematic/xschem && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && timeout 300 xvfb-run -a -s "-screen 0 2600x1700x24" xschem -q --rcfile $S/rc_wide --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/dec.svg; xschem exit closewindow force" s16_sm_decoder.sch >/dev/null 2>&1; python3 -c "
+import cairosvg; cairosvg.svg2png(url='$S/dec.svg', write_to='render/s16_sm_decoder.png', output_width=4000, background_color='white'); cairosvg.svg2pdf(url='$S/dec.svg', write_to='render/s16_sm_decoder.pdf', background_color='white')
+from PIL import Image; im=Image.open('render/s16_sm_decoder.png'); w,h=im.size; print(w,h)
+im.crop((0,int(h*0.0),int(w*0.25),int(h*0.30))).save('$S/dec_crop1.png'); im.crop((int(w*0.45),int(h*0.0),int(w*0.80),int(h*0.25))).save('$S/dec_crop2.png')"
+```
+
+</details>
+
+*[Read dec_crop1.png (in the cloud container).  
+Read dec_crop2.png (in the cloud container; image shown to the assistant).]*
+
+The supply labels now point away from the cells: `vdd3` up and `vss` down, in the gaps. The corner runs have finished:
+
+*[Show the three corner spot-check results (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/bvojg87vy.output; for d in spot_ss spot_ff spot_lo5; do tail -3 $S/$d.log; done
+```
+
+</details>
+
+*[Find all 0xAAA references (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "0xAAA\|AAA" macros/glue/scripts/gen_s16_switch_matrix.py docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md macros/s16_ctrl/schematic/xschem/README.md | cut -c1-200
+```
+
+</details>
+
+*[Locate MODES passages to update (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 95p docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; grep -n "Cost:\|12 4-to-1\|Level shifters (\`level_shift_5v\` chains)\|Transmission gates (\`xgate\`)\|3.3 V decoder with priority\|Level-shifter area\|enable\` does not gate" docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; grep -n "^## 4\|^## 9\|Today \`ivcm\`\|Enables, derived" docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
+```
+
+</details>
+
+*[Read MODES enables list and size estimate (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 166,182p docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md; sed -n 258,270p docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
+```
+
+</details>
+
+*[Update pattern, counts and added enables in docs and generator (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def edit(p, reps):
+    s=open(p).read()
+    for a,b in reps:
+        assert s.count(a)==1,(p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+edit('macros/glue/scripts/gen_s16_switch_matrix.py',[
+(" PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xAAA",
+ " PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xBAD"),
+])
+edit('docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md',[
+("| 11 | 3 | the fixed check pattern `1010 1010 1010` (0xAAA: bit 11 = 1, bit 0 = 0). Every pair of neighbouring bits differs, and a bit-reversed read gives 0x555. |",
+ "| 11 | 3 | the fixed check pattern 0xBAD, `1011 1010 1101` (bit 11 = 1, bit 0 = 1; owner, 13 Dec). Its bit-reversed read, 0xB5D, differs, so a swapped bus shows. |"),
+("- **Cost:** 12 4-to-1 multiplexers (`gf180mcu_as_sc_mcu7t3v3__mux4_2`). Page 3 needs one tie-high and one tie-low cell.",
+ "- **Cost:** 12 4-to-1 multiplexers (`std_mux4_2`, the Avalon `mux4_2`). Page 3 needs one tie-high and one tie-low cell."),
+("""  | OA core on | valid AND (any channel = 00 OR effective IREF = 01) |
+  | BG core on | valid AND (any channel = 01 OR effective IREF = 10) |
+""",
+"""  | OA core on | valid AND (any channel = 00 OR effective IREF = 01) |
+  | BG core on | valid AND (any channel = 01 OR effective IREF = 10) |
+
+- **Enables added by the decoder** (13 Dec). This document did not list them, but the blocks need them. All are 5 V,
+  each from one level shifter:
+
+  | Line | Equation | Goes to |
+  |---|---|---|
+  | `en_oa_b`, `en_bg_b` | NOT `en_oa`, NOT `en_bg` | the cores' `en_b` (`oa_core_pd`, `bg_core_pd` take `en` and `en_b`) |
+  | `en_rb` / `en_rb_b` | valid / NOT valid | `pad_ref_rb` `en` / `en_b`, and the replica channel's `en_b` in `bias_dist_pd` (today `en5` / `en5_b`) |
+  | `bch_s2d_b` | NOT `en_s2d` | `bias_dist_pd` input-pad channel `en_b`: a disabled pad loses its bias (section 3) |
+  | `bch_d2s_b` | NOT `en_d2s` | `bias_dist_pd` output-pad channel `en_b` |
+"""),
+("""| Level shifters (`level_shift_5v` chains) | about 34: 4 signal; 12 bias select; 5 core / receiver enables; 3 current-line switches (`iref_oa`, `iref_bg`, `ext_in`); 8 `vcm` / `vref` select, including the two pull-downs; 2 monitor |""",
+ """| Level shifters (`s16_ls5` chains: `std_inv_2` → `level_shift_5v` → `hv_inv_1`) | **37** (gate-level decoder, 13 Dec): 4 signal; 12 bias select; 8 `vcm` / `vref` select, including the two pull-downs; 2 monitor; 3 current-line switches (`iref_oa`, `iref_bg`, `ext_in`); 3 receiver enables; 2 core enables; `en_rb`; 2 bias-channel disables. List with loads: `docs/migration/l1-logic-macros/S16_SM_DECODER.md` |"""),
+("| 3.3 V decoder with priority and read-back | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates, plus 12 `mux4_2` and 2 tie cells for the read-back pages |",
+ "| 3.3 V decoder with priority and read-back | **122 logic gates** (30 `std_inv_2`, 44 `std_nand2_2`, 48 `std_nor2_2`), 12 `std_mux4_2`, 1 `std_tieh_4`, 1 `std_tiel_4` (gate-level decoder `s16_sm_decoder.sch`, 13 Dec) |"),
+("""- **Level-shifter area:** three rows of 12 in R. T. Edwards' arrangement (8.91 µm pitch, 16.3 µm high) take about
+  110 × 50 µm.""",
+"""- **Level-shifter area:** in R. T. Edwards' arrangement (8.91 µm pitch, 16.3 µm high), three rows of 13 take about
+  120 × 50 µm."""),
+])
+edit('docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md',[
+("| 11 | the check pattern 0xAAA (`1010 1010 1010`) |", "| 11 | the check pattern 0xBAD (`1011 1010 1101`; owner, 13 Dec) |"),
+])
+EOF
+grep -n "0xAAA" -r docs/migration macros/glue/scripts macros/s16_ctrl | head
+```
+
+</details>
+
+*[Locate decoder references in the sheet document (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "placeholder\|69 symbol pins\|Outputs that leave the sheet\|en_oa\`, \`en_bg\`, \`dig_out\|Decoder:\*\* the 3.3 V gates\|not drawn\|Decoder | \`XDEC\`\|^## 5\|^## 7\|^## 8\|74;" docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md | cut -c1-220
+```
+
+</details>
+
+*[Update the sheet document for the gate-level decoder (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 284,286p docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md && python3 - <<'EOF'
+def edit(p, reps):
+    s=open(p).read()
+    for a,b in reps:
+        assert s.count(a)==1,(p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+NEW = "`en_oa`, `en_oa_b`, `en_bg`, `en_bg_b`, `en_rb`, `en_rb_b`, `bch_s2d_b`, `bch_d2s_b`, `dig_out[11:0]`"
+edit('docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md',[
+("| Decoder | `XDEC` (`s16_sm_decoder.sym`), in the middle, with pins on both sides. It stands for the whole 3.3 V decode plus the level shifters to `vdd_5v0`; neither is drawn. |",
+ "| Decoder | `XDEC` (`s16_sm_decoder.sym`), in the middle, with pins on both sides: the 3.3 V decode plus the level shifters to `vdd_5v0`. Its gate-level sheet is `s16_sm_decoder.sch` (`docs/migration/l1-logic-macros/S16_SM_DECODER.md`). |"),
+("| Right edge | The bias ports, `analog_bus2` / `analog_bus3`, `enable`, `dig_in[23:0]`, `ibias0`, `ibias1`, `en_oa`, `en_bg`, `dig_out[11:0]`. |",
+ f"| Right edge | The bias ports, `analog_bus2` / `analog_bus3`, `enable`, `dig_in[23:0]`, `ibias0`, `ibias1`, {NEW}. |"),
+("A placeholder subcircuit with no schematic behind it: the netlist contains an empty `.subckt s16_sm_decoder`.",
+ "Gate level since 13 Dec: `s16_sm_decoder.sch`, with 122 logic gates, 12 `std_mux4_2`, 2 tie cells and 37 level shifters. Its\nstructure, the level-shifter list and the checks are in `docs/migration/l1-logic-macros/S16_SM_DECODER.md`. This\nsection keeps the decode table, which the gates implement."),
+("**Pins:** 69 symbol pins; `dig_in[23:0]` and `dig_out[11:0]` are vector pins.",
+ "**Pins:** 75 symbol pins; `dig_in[23:0]` and `dig_out[11:0]` are vector pins."),
+("| Outputs that leave the sheet | west: `en_s2d`, `en_d2s`; east: `en_oa`, `en_bg`, `dig_out[11:0]` |",
+ f"| Outputs that leave the sheet | west: `en_s2d`, `en_d2s` (3.3 V); east: {NEW} |"),
+("`enable`, `dig_in[23:0]`; `en_oa`, `en_bg`, `dig_out[11:0]` |", f"`enable`, `dig_in[23:0]`; {NEW} |"),
+])
+EOF
+echo ok
+```
+
+</details>
+
+*[Update the simplifications list in the sheet document (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md'; s=open(p).read()
+a="""- **Decoder:** the 3.3 V gates and the level shifters are not drawn. MODES estimates about 34 `level_shift_5v`
+  chains and a few dozen Avalon gates (section 8)."""
+b="""- **Decoder:** a block on this sheet; its gates and level shifters are on its own sheet, `s16_sm_decoder.sch`
+  (section 5)."""
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+echo ok
+```
+
+</details>
+
+*[Generate the level-shifter table from the generator (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+# level-shifter table for the doc, straight from the generator's LS list
+import importlib.util, sys
+spec=importlib.util.spec_from_file_location('g','macros/glue/scripts/gen_s16_sm_decoder.py')
+src=open('macros/glue/scripts/gen_s16_sm_decoder.py').read()
+src=src.split('# ---- drawing')[0]
+ns={}; exec(compile(src,'g','exec'),ns)
+rows=["| # | Instance | 3.3 V input | 5 V `out` | 5 V `out_b` | Load |","| --- | --- | --- | --- | --- | --- |"]
+for k,(inst,a,o,ob,load) in enumerate(ns['LS'],1):
+    rows.append(f"| {k} | `{inst}` | `{a}` | {'`'+o+'`' if o else 'unused (noconn)'} | {'`'+ob+'`' if ob else 'unused (noconn)'} | {load} |")
+open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/ls_table.md','w').write("\n".join(rows)+"\n")
+print(len(ns['LS']))
+EOF
+head -5 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/ls_table.md
+```
+
+</details>
+
+*[Generate the level-shifter table (fixed) (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+src=open('macros/glue/scripts/gen_s16_sm_decoder.py').read().split('# ---- drawing')[0]
+ns={'__file__':'macros/glue/scripts/gen_s16_sm_decoder.py'}; exec(compile(src,'g','exec'),ns)
+rows=["| # | Instance | 3.3 V input | 5 V `out` | 5 V `out_b` | Load |","| --- | --- | --- | --- | --- | --- |"]
+for k,(inst,a,o,ob,load) in enumerate(ns['LS'],1):
+    rows.append(f"| {k} | `{inst}` | `{a}` | {'`'+o+'`' if o else 'unused (noconn)'} | {'`'+ob+'`' if ob else 'unused (noconn)'} | {load} |")
+open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/ls_table.md','w').write("\n".join(rows)+"\n")
+print(len(ns['LS']))
+EOF
+sed -n 3,6p /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/ls_table.md
+```
+
+</details>
+
+*[Write the decoder document with the level-shifter list (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+LS=$(cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad/ls_table.md) && python3 - "$LS" <<'EOF'
+import sys
+ls=sys.argv[1]
+doc=f"""<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->
+# The slot 16 switch-matrix decoder, gate level: `s16_sm_decoder.sch`
+
+**Sheet:** `macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch`, behind the symbol `s16_sm_decoder.sym` (block `XDEC` of
+`s16_switch_matrix.sch`), branch `claude/l1-logic-macros`, 13 Dec 2026.
+- **Renders:** `render/s16_sm_decoder.png` and `.pdf`, in the same folder.
+- **Generator:** `macros/glue/scripts/gen_s16_sm_decoder.py`. The logic is a table in it; the sheet is drawn from that table.
+- **Specification:** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, revision 2 ("MODES"), sections 2 to 7.
+  It includes the read-back pages (owner, 13 Dec, check pattern 0xBAD).
+- **Assigned:** the owner, through the coordinator, 13 Dec. The gate-level schematic and its logic check are done
+  here; the level-shifter rows are interface rows for l2-slot (the owner's decision of 12 Dec).
+
+## 1. What is in it
+
+| Part | Cells |
+| --- | --- |
+| 3.3 V logic (`vdd3`) | **122 gates:** 30 `std_inv_2`, 44 `std_nand2_2`, 48 `std_nor2_2` |
+| Read-back mux | 12 `std_mux4_2`, 1 `std_tieh_4`, 1 `std_tiel_4` |
+| Level-shifter interface rows | **37** `s16_ls5`, each one `std_inv_2` → `level_shift_5v` → `hv_inv_1`, with `out` = in and `out_b` = NOT in, both at `vdd5` |
+
+**Total:** 136 standard cells (122 + 12 + 2) plus 37 level-shifter chains.
+
+**Cells used.** Only glue-library cells whose symbols are drawn as gates are used: `std_inv_2`, `std_nand2_2` and
+`std_nor2_2` (the owner's symbols), the tie cells, and the new `std_mux4_2` (section 6).
+
+**Outputs:**
+- **3.3 V, straight from the logic:** `en_s2d`, `en_d2s` (the pads' `en_3v3`) and `dig_out[11:0]`.
+- **5 V, all others:** each through one level shifter.
+
+## 2. Blocks
+
+The sheet has one column per group of blocks, left to right; every block has its title on the sheet. Connections are
+labels, one per pin, as in `s16_mode.sch`.
+
+**Net names:**
+- `_3` is the 3.3 V copy of a 5 V port of the same name (`ld_3` → level shifter → `ld`, `ld_b`).
+- `_n` marks an active-low net.
+- `vb` = NOT `valid`.
+
+| Block | Cells | Function (MODES section) |
+| --- | --- | --- |
+| Guard | 3 | `valid` = `enable` AND d20 AND NOT d21, and `vb` (2) |
+| SIG d2:0 | 21 | `ld`, `lx`, `sb`, `bd`, `en_s2d`, `en_d2s` (3) |
+| BIN d4:3, BOUT d6:5, BRB d8:7 | 10 each | complements, active-low raw decodes `<f>_00_n` … `<f>_11_n`, and the validated selects `s2d_*`, `d2s_*`, `irb_*` (4) |
+| Receiver enables | 5 | `ext_any_3` (any channel 11) → `ext_in`, `en_rxe`; `rxh0_3` (BIN or BOUT 10) → `en_rxh0`; `en_rxh1` = `irb_hb_3` (4) |
+| IREF d10:9 | 9 | `iref_oa`, `iref_bg`, blocked by an external current; `iref_req` for the read-back (5, 7) |
+| Core enables | 6 | `en_oa_3`, `en_bg_3`: any channel on that core, or that core's reference current to bus 3 (4) |
+| VCM d14:13 | 11 | `vcm_rep`, `vcm_hb`, `vcm_ext`; `vcm_off` = VCM 11 OR NOT valid (6) |
+| VREF d16:15 | 13 | as VCM; VCM = 10 wins bus 2, and VREF then acts as 00 (`vv_conf`) (6, 7) |
+| MON d18:17 | 10 | `mon_vcm`, `mon_vref`, only while bus 2 carries no external input (`bus2_free`) (6, 7) |
+| Read-back page 0, bits 8 to 11 | 15 | bus-2 user, bus-3 output, "priority applied" (2, 7) |
+| Read-back mux | 12 + 2 | `PG` = d23:22 selects page 0, `dig_in[11:0]`, `dig_in[23:12]` or 0xBAD, for every bit (2) |
+
+**Fanout.** `vb` drives 26 gate inputs from one `std_inv_2`. For static decode that is enough; there is no timing
+requirement.
+
+## 3. Outputs added to MODES's list
+
+MODES did not name the following enables, but the blocks need them. They are now 5 V outputs of the decoder, on
+`s16_sm_decoder.sym` and as ports of `s16_switch_matrix.sch`. MODES section 4 lists them too.
+
+| Output | Equation | Goes to |
+| --- | --- | --- |
+| `en_oa_b`, `en_bg_b` | NOT `en_oa`, NOT `en_bg` | `oa_core_pd`, `bg_core_pd`: they take `en` and `en_b` |
+| `en_rb`, `en_rb_b` | `valid`, NOT `valid` | `pad_ref_rb` `en` / `en_b`, and the replica channel's `en_b` in `bias_dist_pd` (today `en5` / `en5_b`) |
+| `bch_s2d_b`, `bch_d2s_b` | NOT `en_s2d`, NOT `en_d2s` | `bias_dist_pd` channel `en_b` of the input / output pad: a disabled pad loses its bias (MODES section 3) |
+
+**Symbol:** 75 pins (was 69).
+
+**Duplicate outputs.** `en_rxe` (= `ext_in`) and `en_rxh1` (= `irb_hb`) keep their own pins and level shifters, so
+the receivers stay separate loads.
+
+## 4. Level-shifter interface rows (for l2-slot)
+
+Every 5 V output comes from one `s16_ls5`; the direction is always 3.3 V (`vdd_3v3`) → 5 V (`vdd_5v0`, 3.0 to 5.5 V).
+
+**On the sheet:** two columns of 18 and 19, with the note "LEVEL-SHIFTER INTERFACE ROWS".
+
+**Layout (owner, 12 Dec):** l2-slot builds them as arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1`. Their area
+is in MODES section 8.
+
+**Loads.** Every switch is an `xgate`. A bias select drives the cascode gate of a `bias_dist_pd` branch, whose size
+is set by that block's redesign.
+
+{ls}
+
+## 5. Checks (all pass)
+
+| Check | What | Result |
+| --- | --- | --- |
+| Netlist | xschem of the sheet: "IS MISSING", `net<N>`, every supply pin on its rail | 0, none, all correct |
+| `sch_lint -v` | shorts, pins inside wires, nets with two names | none |
+| xschem netlist warnings (sheet itself) | open nets, pin mismatches | none; the seven unused level-shifter outputs carry `noconn` |
+| **Exhaustive logic check** (`verify_logic.py`) | all **2^25 = 33,554,432** combinations of `enable` and `dig_in[23:0]`; all 81 output bits (`dig_out` as 12) against an independent model of MODES rev. 2. Cell functions are read from the PDK liberty file. | **0 mismatches** |
+| Transistor-level spot check (`spice_spot.py`) | ngspice with the PDK cell netlists and the level shifters' transistors; 38 vectors × 81 outputs | **0 wrong** at typical 27 C (3.3 / 5.0 V), ss 125 C (3.0 / 3.0 V), ff −40 C (3.6 / 5.5 V), and typical with `vdd5` below `vdd3` (3.6 / 3.0 V) |
+| `s16_switch_matrix.sch` with the decoder | `check_s16_switch_matrix.py`, `sch_lint` | 41 of 41 instances as intended, 0 pin mismatches; 0 SHORT |
+
+**Coverage of the exhaustive check.** It covers every code of every field: SIG, BIN, BOUT, BRB, IREF, VCM, VREF, MON,
+KEY and PG, with the 5 spare bits. It covers `enable` low and high, every priority case, and all four read-back
+pages, in all combinations.
+
+**Is the check sensitive?**
+- One NOR input re-wired (in the parsed netlist) is caught: 7.3 million mismatches on `ld` / `ld_b`.
+- The per-output counts match the expected probabilities: `ld` 2^25 / 32, `en_rb` 2^25 / 8, `vcm_off` 2^25 × (7/8 + 1/32).
+
+**The spot-check vectors:**
+- the guard cases (`enable` low; KEY 00 / 10 / 11);
+- every SIG code, with the other fields cycling;
+- every bias code per channel;
+- the priority cases (VCM and VREF both 10; external input against MON; external current against IREF);
+- three random words per read-back page.
+
+**Found and fixed while checking:**
+- **The generator had placed `XRB0`'s VDD pin on the VSS pin of the tie cell above it.** The two labels shorted, and
+  `dig_out[0]` was stuck low. The transistor-level check found it; the logic check ignored supplies. Since then:
+  - cells are placed by their full extent;
+  - the logic check asserts every supply pin;
+  - `sch_lint` runs on the sheet.
+- **The PDK's xschem symbol for `mux4_2` netlists its pins in the wrong order** (section 6).
+
+## 6. New glue cell `std_mux4_2`, and a PDK symbol fault
+
+**`macros/glue/std_mux4_2`** was made by the library's own generator (`make_std_macro.py mux4_2`): the Avalon cell plus
+`tap_2`, unchanged. It has a gate-shaped symbol in the style of the other `std_*` symbols: data A to D on the left,
+S0 and S1 below them, with the select codes on the pins.
+
+**Checks:** Magic DRC 0, KLayout DRC 0, netgen "Circuits match uniquely", KLayout "Netlists match".
+
+**The PDK fault.** The PDK's `xschem/mux4_2.sym` writes its pins as `S0 S1 D C B A Y`, but the SPICE subcircuit's
+order is `C D Y B A S0 S1`. Any netlist made with that symbol is mis-wired.
+- **Our fix:** `std_mux4_2` uses a copy with only the order corrected (`mux4_2_portfix.sym`; see its `PROVENANCE.md`).
+- **The same fault** is in the PDK symbols of `mux4_1`, `and3`, `and4`, `or3`, `or4`, `nor3b`, `nor3bb`, `oa21`,
+  `oa22`, `oai21` and `oai22`.
+- **Not affected:** `inv`, `nand2`, `nor2`, `nand3`, `nor3`, `nand4`, `mux2`, `buff` and the tie cells.
+- **Worth reporting upstream** (open_pdks, Avalon library).
+
+## 7. Open points
+
+- **Today's hand-off still uses `s16_ctrl` / `s16_mode`.** `slot_16` needs the new ports to take this decoder: MODES
+  section 8, and section 3 here.
+- **The bias blocks' own redesign** (`bias_dist_pd` with four branches per channel, the cores' bus-3 output branches,
+  the receivers) is for g2-slot and l2-slot. The decoder provides their control lines.
+- **`level_shift_5v` holds its last state if `vdd_3v3` drops while `vdd_5v0` stays up** (glue README;
+  `docs/OPERATING_LIMITS.md`). The decoder cannot change that.
+
+## 8. Rerun
+
+```
+python3 macros/glue/scripts/gen_s16_switch_matrix.py <work_dir>     # switch-matrix sheet, decoder symbol (75 pins)
+python3 macros/glue/scripts/gen_s16_sm_decoder.py                   # decoder sheet
+python3 macros/glue/scripts/check_s16_switch_matrix.py <work_dir>   # switch matrix: netlist, pins
+cd macros/s16_ctrl/verification/sm_decoder
+python3 verify_logic.py results                                     # exhaustive logic check, about 1 s
+python3 spice_spot.py results                                       # typical 27 C, 3.3 / 5.0 V, about 1 min
+python3 spice_spot.py results 3.0 3.0 ss 125                        # corners: vdd3 vdd5 corner temp
+python3 spice_spot.py results 3.6 5.5 ff -40
+python3 spice_spot.py results 3.6 3.0 typical 27
+python3 -I sch_lint.py -v --lib macros/s16_ctrl/schematic/xschem --lib macros \\
+        macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch        # sudelbuecher/skills/xschem-analog-schematic
+```
+
+Each script exits 1 on a finding. Results go to `macros/s16_ctrl/verification/sm_decoder/results/`; the committed
+`.md` files there are from the runs of 13 Dec.
+"""
+open('docs/migration/l1-logic-macros/S16_SM_DECODER.md','w').write(doc)
+EOF
+wc -l docs/migration/l1-logic-macros/S16_SM_DECODER.md
+~~~~
+
+</details>
+
+*[Fix VCM count, regenerate and render the switch matrix (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^| VCM d14:13 | 11 |/| VCM d14:13 | 10 |/' docs/migration/l1-logic-macros/S16_SM_DECODER.md && grep -n "^| VCM d14" docs/migration/l1-logic-macros/S16_SM_DECODER.md && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && python3 macros/glue/scripts/gen_s16_switch_matrix.py $S/sm_chk | tail -1 && python3 macros/glue/scripts/check_s16_switch_matrix.py $S/sm_chk 2>&1 | tail -1 && cd macros/s16_ctrl/schematic/xschem && timeout 300 xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile $S/rc_tall --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg $S/out.svg; xschem exit closewindow force" s16_switch_matrix.sch >/dev/null 2>&1; python3 -c "
+import cairosvg; cairosvg.svg2png(url='$S/out.svg', write_to='render/s16_switch_matrix.png', output_width=2400, background_color='white'); cairosvg.svg2pdf(url='$S/out.svg', write_to='render/s16_switch_matrix.pdf', background_color='white')
+from PIL import Image; im=Image.open('render/s16_switch_matrix.png'); w,h=im.size; print(w,h); im.crop((int(w*0.45),int(h*0.86),w,h)).save('$S/sm_bottom.png')"
+```
+
+</details>
+
+*[Read sm_bottom.png (in the cloud container; image shown to the assistant).]*
+
+The new ports sit cleanly at the bottom right of the switch-matrix sheet. Updating the two READMEs, then collecting the result files and committing.
+
+*[Find README rows to update (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "s16_sm_decoder\|s16_bias_rx\|render/" macros/s16_ctrl/schematic/xschem/README.md | head; grep -n "std_tiel_4\|^| \`std_" macros/glue/README.md | head
+```
+
+</details>
+
+*[Update both READMEs and measure the mux macro (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def edit(p, reps):
+    s=open(p).read()
+    for a,b in reps:
+        assert s.count(a)==1,(p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+edit('macros/s16_ctrl/schematic/xschem/README.md',[
+("| `s16_sm_decoder.sym` | Placeholder block of that proposal: the 3.3 V decode, the bus priority, the read-back and the level shifters, not drawn. |",
+ "| `s16_sm_decoder.sym` / `.sch` | The proposal's decoder, **gate level** (13 Dec): 122 logic gates, 12 `std_mux4_2`, 2 tie cells, 37 level-shifter rows (`s16_ls5`). Explained in `docs/migration/l1-logic-macros/S16_SM_DECODER.md`; checked by `macros/s16_ctrl/verification/sm_decoder` (exhaustive logic check, transistor-level spot check). Generated by `macros/glue/scripts/gen_s16_sm_decoder.py`. |"),
+("| `render/` | PNG renders of the sheets; `s16_switch_matrix.pdf` as a vector render. |",
+ "| `render/` | PNG renders of the sheets; `s16_switch_matrix.pdf` and `s16_sm_decoder.pdf` as vector renders. |"),
+])
+edit('macros/glue/README.md',[
+("| `std_tieh_4` | tie-high (Avalon tieh_4 + tap_2) | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS ONE` | about 0 V [I]: a tied-off mode bit reads 0 with the slot off | `ONE` >= VDD - 5 mV with 1 uA out |",
+ "| `std_tieh_4` | tie-high (Avalon tieh_4 + tap_2) | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS ONE` | about 0 V [I]: a tied-off mode bit reads 0 with the slot off | `ONE` >= VDD - 5 mV with 1 uA out |\n| `std_mux4_2` | 4-to-1 mux (Avalon mux4_2 + tap_2), Y = A / B / C / D for S1 S0 = 00 / 01 / 10 / 11; added 13 Dec for the decoder's read-back | 3.0 .. 3.6 V | 19.60 x 4.78, M1 | `VDD VSS A B C D S0 S1 Y` | about 0 V [I] | uses `mux4_2_portfix.sym`: the PDK's xschem symbol netlists the pins in the wrong order (`std_mux4_2/PROVENANCE.md`) |"),
+("| `std_tiel_4`, `std_tieh_4` | COUNT 0 | 0 violations | match | match (flat) | `results/<cell>_tie.md` |",
+ "| `std_tiel_4`, `std_tieh_4` | COUNT 0 | 0 violations | match | match (flat) | `results/<cell>_tie.md` |\n| `std_mux4_2` | COUNT 0 | 0 violations | match | match (flat) | `std_mux4_2/verification/`; function: `macros/s16_ctrl/verification/sm_decoder` |"),
+])
+EOF
+python3 -c "
+import klayout.db as db; ly=db.Layout(); ly.read('macros/glue/std_mux4_2/layout/std_mux4_2.gds'); b=ly.top_cell().dbbox(); print(round(b.width(),2), round(b.height(),2))"
+```
+
+</details>
+
+*[Fix size, store results, review the working tree (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/| 3.0 .. 3.6 V | 19.60 x 4.78, M1 | `VDD VSS A B C D S0 S1 Y`/| 3.0 .. 3.6 V | 20.46 x 4.78, M1 | `VDD VSS A B C D S0 S1 Y`/' macros/glue/README.md && grep -c "20.46 x 4.78" macros/glue/README.md && cd macros/s16_ctrl/verification/sm_decoder && python3 verify_logic.py results 2>&1 | grep Result && rm -rf results/netlist && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/scratchpad && cp $S/spot/spice_spot_typical_27C_3.3_5.0.md $S/spot_ss/spice_spot_ss_125C_3.0_3.0.md $S/spot_ff/spice_spot_ff_-40C_3.6_5.5.md $S/spot_lo5/spice_spot_typical_27C_3.6_3.0.md results/ && ls results; cd /home/user/gf180_cm_ip__single2diff2single && rm -rf macros/s16_ctrl/verification/sm_decoder/__pycache__ macros/glue/std_mux4_2/verification/lvs/*/std_mux4_2_flat.gds 2>/dev/null; git status --short | head -30
+```
+
+</details>
+
+*[Compare mux macro files with a committed std cell (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+du -sh macros/glue/std_mux4_2; find macros/glue/std_mux4_2 -type f -size +200k | head; git ls-files macros/glue/std_nand2_2 | head -20; find macros/glue/std_mux4_2 -type f | head -40
+```
+
+</details>
+
+*[Confirm the GDS is the generated original and LVS passes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_mux4_2 && sha256sum layout/std_mux4_2.gds | cut -c1-16; grep "generated" PROVENANCE.md | cut -c1-80; grep -h "Final result\|Congratulations" verification/lvs/*/*.lvs.out verification/lvs/*/*.lvs.log 2>/dev/null | sort -u
+```
+
+</details>
+
+The GDS is the unchanged original (its sha256 matches `PROVENANCE.md`), and both LVS runs pass on it. Committing and pushing, including the merge of `origin/migration`:
+
+*[Commit the decoder work and push the branch (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md docs/migration/l1-logic-macros/S16_SM_DECODER.md macros/glue/README.md macros/glue/scripts/gen_s16_switch_matrix.py macros/glue/scripts/gen_s16_sm_decoder.py macros/glue/std_mux4_2 macros/s16_ctrl/schematic/xschem/README.md macros/s16_ctrl/schematic/xschem/render macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sym macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch macros/s16_ctrl/verification/sm_decoder && git status --short | head -40 && git commit -q -F - <<'EOF'
+s16_sm_decoder: gate-level decoder, level-shifter interface rows, exhaustive check
+
+Owner's go via the coordinator, 13 Dec. Specification: S16_SWITCH_MATRIX_MODES.md rev. 2,
+read-back pages with check pattern 0xBAD (owner, 13 Dec).
+
+- macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch (generated by
+  macros/glue/scripts/gen_s16_sm_decoder.py): 122 logic gates (30 std_inv_2,
+  44 std_nand2_2, 48 std_nor2_2), 12 std_mux4_2 read-back, std_tieh_4 + std_tiel_4,
+  37 s16_ls5 level-shifter interface rows (layout by l2-slot, owner 12 Dec).
+- Decoder outputs added (the blocks need them; MODES section 4 lists them now):
+  en_oa_b, en_bg_b, en_rb / en_rb_b (= valid), bch_s2d_b, bch_d2s_b. Symbol 75 pins;
+  s16_switch_matrix.sch gets the ports.
+- macros/glue/std_mux4_2: new glue cell (make_std_macro.py). The PDK's xschem
+  mux4_2.sym netlists its pins in the wrong order (S0 S1 D C B A Y against the subckt's
+  C D Y B A S0 S1); fixed with mux4_2_portfix.sym. DRC 0 / 0, LVS match / match. Same
+  fault in the PDK symbols of mux4_1, and3/4, or3/4, nor3b/bb, oa21, oa22, oai21, oai22.
+- macros/s16_ctrl/verification/sm_decoder: verify_logic.py, all 2^25 combinations of
+  enable and dig_in[23:0], 81 output bits against an independent model of MODES:
+  0 mismatches (fault injection caught). spice_spot.py, 38 vectors x 81 outputs at
+  transistor level: 0 wrong at typ 3.3/5.0, ss 125 C 3.0/3.0, ff -40 C 3.6/5.5,
+  typ 3.6/3.0. Found and fixed on the way: a tie cell's VSS label on XRB0's VDD pin
+  (placement by full cell extent; supply pins now asserted).
+- Netlists: 0 IS MISSING, no unnamed nets; sch_lint: no SHORT on both sheets;
+  switch matrix 41 of 41 instances, 0 pin mismatches.
+- Docs: S16_SM_DECODER.md (structure, level-shifter list with loads, checks, rerun);
+  MODES (0xBAD, counts, added enables); SHEET doc; READMEs.
+- Includes the merge of origin/migration (clean; this session's files unchanged).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe
+EOF
+git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; for i in 1 2 3 4; do if git push -u origin claude/l1-logic-macros 2>&1 | grep -q "\->\|up-to-date\|set up to track"; then echo pushed; break; fi; git fetch -q origin claude/l1-logic-macros && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1; git status -sb | head -1
+```
+
+</details>
+
+*[Set task 11 to completed.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the run log and the chat-log export on `sudel_buecher`.
+
+*[Update RUNLOG, re-export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- **Gate-level `s16_sm_decoder`** (owner's go via the coordinator; owner in session: check pattern 0xBAD, "symbols ... unless
+  you find a symbol library"). 2f429bf4, which also merges origin/migration (clean).
+  - **Cells:** 122 logic gates (30 inv, 44 nand2, 48 nor2), 12 `std_mux4_2`, 2 tie cells, 37 `s16_ls5` interface rows
+    for l2-slot. Generated by `gen_s16_sm_decoder.py` from a logic table.
+  - **Interface:** added 5 V outputs `en_oa_b`, `en_bg_b`, `en_rb` / `en_rb_b`, `bch_s2d_b`, `bch_d2s_b`; the symbol now
+    has 75 pins.
+  - **New glue cell `std_mux4_2`, and a PDK symbol fault.** The PDK xschem symbol `mux4_2.sym` has the wrong pin order
+    against its subckt (also `mux4_1`, `and3/4`, `or3/4`, `nor3b/bb`, `oa21`, `oa22`, `oai21`, `oai22`). Fixed with
+    `mux4_2_portfix.sym`; LVS match / match.
+  - **Checks:** exhaustive logic check, 2^25 vectors × 81 outputs, 0 mismatches (fault injection caught).
+    Transistor-level spot check, 38 × 81, 0 wrong at 4 corners / supply sets.
+  - **Bug found by the spice check:** a tie cell's VSS label on `XRB0`'s VDD pin. Fixed by placing cells by their
+    extent; the supply-pin assertion was added.
+  - **Docs:** `S16_SM_DECODER.md` (with the level-shifter list) and MODES. Coordinator told.
+EOF
+cd sudelbuecher/chatlog && O=2026-12-01_opus_migration_l1-logic-macros.md && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl $O "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe unnamed 2>&1 | tail -1 && python3 - "$O" <<'EOF'
+import re,sys
+p=sys.argv[1]; s=open(p).read()
+s=s.replace("Claude (model not named: no model identifiers in repository files).","Claude (model not named: no model identifiers in repository files).")
+if "Redacted: model identifiers." not in s:
+    s=s.replace("The internal reasoning trace is not included.","The internal reasoning trace is not included. Redacted: model identifiers.",1)
+s=re.sub(r"claude-(opus|sonnet|haiku|fable)-[0-9][0-9a-z.\-]*(\[1m\])?","[model]",s)
+s=re.sub(r"\b(Claude )?(Opus|Sonnet|Haiku|Fable) \d+(\.\d+)?\b","[model]",s)
+open(p,'w').write(s)
+EOF
+grep -cE "claude-(opus|sonnet|haiku|fable)-[0-9]|(Opus|Sonnet|Haiku|Fable) [0-9]" $O; cd /home/user/sudel && git add sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md sudelbuecher/chatlog/$O && git commit -q -m "l1-logic-macros: gate-level s16_sm_decoder (2f429bf4); chat log re-exported
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && for i in 1 2 3 4; do if git push origin HEAD:sudel_buecher 2>&1 | grep -q "\->"; then echo pushed; break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
 ```
 
 </details>
