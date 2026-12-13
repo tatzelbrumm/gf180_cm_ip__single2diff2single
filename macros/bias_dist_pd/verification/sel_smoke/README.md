@@ -5,7 +5,9 @@ Bench: `run_sel_smoke.py`. The output is in `results.txt`.
 
 ## Bench
 
-- The circuit is transistor level throughout: `s16_switch_matrix` (decoder and receivers), `bias_dist_pd`, `oa_core_pd` and `bg_core_pd`.
+- The circuit is transistor level throughout: `s16_switch_matrix` (decoder), `bias_dist_pd` (with the three bias current receivers, absorbed 13 Dec 06:15), `oa_core_pd` and `bg_core_pd`.
+- Rerun after the receivers moved into `bias_dist_pd`: every value is the same to the last digit shown.
+- The earlier check `macros/s16_ctrl/verification/sm_bias_smoke` is retired. It tested the xgate bias path and the standalone `s16_bias_rx`, and neither exists any more.
 - 5 µA is sourced into each of `ibias0`, `ibias1` and `analog_bus3`; the last one is the external current.
 - Consumers: `s2d_iref`, `d2s_iref`, `irb` and `ivcm` each feed an NMOS diode (6u/6u) behind a 0 V ammeter.
 

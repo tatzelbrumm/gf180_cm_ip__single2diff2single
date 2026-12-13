@@ -1,17 +1,22 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* bias_dist_pd (gf180mcuD, 6 V devices; redesign 13 Dec, owner: per-channel sources, S16_SWITCH_MATRIX_MODES.md section 4).
-* Every output gets one cascoded PMOS leg per source into its drain node: Oguey-Aebischer (vpg_oa / vpc_oa, 20 units of the
-* core's P0), bandgap (vpg_bg / vpc_bg, one bg_core_pd branch), harness receiver (vpg_h0 / vpc_h0 for the pads, vpg_h1 /
-* vpc_h1 for the replica) and external receiver (vpg_e / vpc_e); receiver legs = the bandgap leg size, 1:1 with s16_bias_rx.
-* Selection, one-hot per channel by cascode gate (the former selbg scheme, 1 of 4): select line <g>_<src> high passes the
-* source's vpc to vpcl_<g>_<src> (TN / TP); low, PU pulls vpcl to vdd and the leg is off. Each selected leg carries its own
-* copy of the source current: channels never share one leg.
+* bias_dist_pd (gf180mcuD, 6 V devices; redesign 13 Dec, owner: per-channel sources, S16_SWITCH_MATRIX_MODES.md section 4;
+* the three bias current receivers absorbed, owner 13 Dec 06:15).
+* Receivers H0 (harness ibias0, pads), H1 (harness ibias1, replica), E (external current line, bus 3), one each:
+*   iin_<r>: current sourced into the slot sinks into the NMOS diode MN1 (6u/6u); MN2 mirrors it 1:1 through the switch
+*   MSN (gate en_<r>) into the stacked PMOS diodes MPR (24u/4u nf 4) and MPRC (12u/1u nf 2), which set the internal gate
+*   lines vpg_<r> / vpc_<r>. en_<r> low: MSN open, MSP pulls vpg_<r> to vdd, every leg of that receiver off.
+*   en_<r>: 5 V (the decoder's level-shifted en_rxh0 / en_rxh1 / en_rxe).
+* Every output gets one cascoded PMOS leg per source into its drain node: Oguey-Aebischer (vpg_oa / vpc_oa, 20 units of
+* the core's P0), bandgap (vpg_bg / vpc_bg, one bg_core_pd branch), harness receiver (h0 for the pads, h1 for the
+* replica) and external receiver (e); receiver legs = the bandgap leg size, 1:1 with the receiver's MPR / MPRC.
+* Selection, one-hot per channel by cascode gate: select line <g>_<src> high passes the source's vpc to vpcl_<g>_<src>
+* (TN / TP); low, PU pulls vpcl to vdd and the leg is off. Each selected leg carries its own copy of the source current.
 * Select lines are the decoder's (s16_sm_decoder, 5 V): irb_*, s2d_*, d2s_*, iref_* with complements.
 * Outputs (5 uA sourced into an NMOS diode): irb and ivcm (replica; both follow BRB, the irb_* lines), s2d_iref, d2s_iref,
 * iref (reference current onto the current line, bus 3; IREF: OA or BG). Output switches PS (gate 0 V = on): irb en_rb_b,
 * s2d_iref bch_s2d_b, d2s_iref bch_d2s_b. Supply: vdd_5v0.
-.subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg vpg_h0 vpc_h0 vpg_h1 vpc_h1 vpg_e vpc_e irb ivcm s2d_iref d2s_iref iref en_rb_b bch_s2d_b bch_d2s_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b
+.subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iin_h0 en_h0 iin_h1 en_h1 iin_e en_e irb ivcm s2d_iref d2s_iref iref en_rb_b bch_s2d_b bch_d2s_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b
 XPM_irb_oa c_irb_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
 XPC_irb_oa d_irb vpcl_irb_oa c_irb_oa vdd pfet_06v0 W=20u L=1u nf=5
 XPM_irb_bg c_irb_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
@@ -93,4 +98,22 @@ XPU_iref_oa vpcl_iref_oa iref_oa vdd vdd pfet_06v0 W=1u L=1u nf=1
 XTN_iref_bg vpc_bg iref_bg vpcl_iref_bg vss nfet_06v0 W=1u L=1u nf=1
 XTP_iref_bg vpc_bg iref_bg_b vpcl_iref_bg vdd pfet_06v0 W=1u L=1u nf=1
 XPU_iref_bg vpcl_iref_bg iref_bg vdd vdd pfet_06v0 W=1u L=1u nf=1
+XMN1_h0 iin_h0 iin_h0 vss vss nfet_06v0 W=6u L=6u nf=1
+XMN2_h0 n2_h0 iin_h0 vss vss nfet_06v0 W=6u L=6u nf=1
+XMSN_h0 vpc_h0 en_h0 n2_h0 vss nfet_06v0 W=1u L=1u nf=1
+XMPR_h0 vpg_h0 vpg_h0 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XMPRC_h0 vpc_h0 vpc_h0 vpg_h0 vdd pfet_06v0 W=12u L=1u nf=2
+XMSP_h0 vpg_h0 en_h0 vdd vdd pfet_06v0 W=1u L=1u nf=1
+XMN1_h1 iin_h1 iin_h1 vss vss nfet_06v0 W=6u L=6u nf=1
+XMN2_h1 n2_h1 iin_h1 vss vss nfet_06v0 W=6u L=6u nf=1
+XMSN_h1 vpc_h1 en_h1 n2_h1 vss nfet_06v0 W=1u L=1u nf=1
+XMPR_h1 vpg_h1 vpg_h1 vdd vdd pfet_06v0 W=24u L=4u nf=4
+XMPRC_h1 vpc_h1 vpc_h1 vpg_h1 vdd pfet_06v0 W=12u L=1u nf=2
+XMSP_h1 vpg_h1 en_h1 vdd vdd pfet_06v0 W=1u L=1u nf=1
+XMN1_e iin_e iin_e vss vss nfet_06v0 W=6u L=6u nf=1
+XMN2_e n2_e iin_e vss vss nfet_06v0 W=6u L=6u nf=1
+XMSN_e vpc_e en_e n2_e vss nfet_06v0 W=1u L=1u nf=1
+XMPR_e vpg_e vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
+XMPRC_e vpc_e vpc_e vpg_e vdd pfet_06v0 W=12u L=1u nf=2
+XMSP_e vpg_e en_e vdd vdd pfet_06v0 W=1u L=1u nf=1
 .ends bias_dist_pd

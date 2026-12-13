@@ -1,5 +1,5 @@
-"""Smoke check (typical models, op, 27 / 125 C) of the 13 Dec bias selection: s16_switch_matrix (decoder + receivers)
-+ bias_dist_pd + oa_core_pd + bg_core_pd, consumers = NMOS diodes (6u/6u) behind 0 V ammeters.
+"""Smoke check (typical models, op, 27 / 125 C) of the 13 Dec bias selection: s16_switch_matrix (decoder)
++ bias_dist_pd (with the three receivers) + oa_core_pd + bg_core_pd, consumers = NMOS diodes (6u/6u) behind 0 V ammeters.
 Run: python3 run_sel_smoke.py (needs xschem, ngspice, PDK_ROOT)."""
 import os, sys, re, subprocess, tempfile
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..'))
@@ -52,10 +52,10 @@ Rb2 analog_bus2 0 1meg
 XOA vdd5 0 vpg_oa vpc_oa en_oa en_oa_b oa_core_pd
 XBG vdd5 0 vpg_bg vpc_bg en_bg en_bg_b bg_core_pd
 '''
-    s += f'XDUT vdd5 vdd3 0 enable {din} ibias0 ibias1 en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b\n'
+    s += f'XDUT vdd5 vdd3 0 enable {din} en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b\n'
     s += f'+ {dout} outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref analog_bus3\n'
-    s += '+ vpg_h0 vpg_h1 vpg_e vpc_h0 vpc_h1 vpc_e ' + ' '.join(SELS) + ' bus3 s16_switch_matrix\n'
-    s += ('XD vdd5 0 vpg_oa vpc_oa vpg_bg vpc_bg vpg_h0 vpc_h0 vpg_h1 vpc_h1 vpg_e vpc_e irb ivcm s2d_iref d2s_iref bus3 '
+    s += '+ ' + ' '.join(SELS) + ' bus3 en_rxe en_rxh0 en_rxh1 rx_ext_in s16_switch_matrix\n'
+    s += ('XD vdd5 0 vpg_oa vpc_oa vpg_bg vpc_bg ibias0 en_rxh0 ibias1 en_rxh1 rx_ext_in en_rxe irb ivcm s2d_iref d2s_iref bus3 '
           'en_rb_b bch_s2d_b bch_d2s_b ' + ' '.join(SELS) + ' bias_dist_pd\n')
     s += '.control\nop\nprint i(vas) i(vad) i(var) i(vav) i(vdd5) v(en_oa) v(en_bg)\n.endc\n.end\n'
     return s

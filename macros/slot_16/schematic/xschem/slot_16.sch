@@ -443,21 +443,27 @@ C {devices/iopin.sym} 60 -220 0 1 {name=p_ibias1
 lab=ibias1}
 C {devices/iopin.sym} 60 -200 0 1 {name=p_vbias
 lab=vbias}
+N 360 0 360 20 {lab=vss_5v0}
+C {devices/lab_pin.sym} 360 20 0 1 {name=l_XC_vss sig_type=std_logic lab=vss_5v0}
+N 220 -920 200 -920 {lab=vcm_rb}
+C {devices/lab_pin.sym} 200 -920 0 0 {name=l_XC_vcm_rb sig_type=std_logic lab=vcm_rb}
+N 220 -900 200 -900 {lab=vref_rb}
+C {devices/lab_pin.sym} 200 -900 0 0 {name=l_XC_vref_rb sig_type=std_logic lab=vref_rb}
+N 500 -100 520 -100 {lab=iref_bg}
+C {devices/lab_pin.sym} 520 -100 0 1 {name=l_XC_iref_bg sig_type=std_logic lab=iref_bg}
+N 500 -80 520 -80 {lab=iref_bg_b}
+C {devices/lab_pin.sym} 520 -80 0 1 {name=l_XC_iref_bg_b sig_type=std_logic lab=iref_bg_b}
 C {s16_switch_matrix.sym} 360 -900 0 0 {name=XC}
 N 400 -1140 400 -1160 {lab=vdd_5v0}
 C {devices/lab_pin.sym} 400 -1160 0 1 {name=l_XC_vdd5 sig_type=std_logic lab=vdd_5v0}
 N 320 -1140 320 -1160 {lab=vdd_3v3}
 C {devices/lab_pin.sym} 320 -1160 0 1 {name=l_XC_vdd3 sig_type=std_logic lab=vdd_3v3}
-N 360 0 360 20 {lab=vss_5v0}
-C {devices/lab_pin.sym} 360 20 0 1 {name=l_XC_vss sig_type=std_logic lab=vss_5v0}
+N 360 -40 360 -20 {lab=vss_5v0}
+C {devices/lab_pin.sym} 360 -20 0 1 {name=l_XC_vss sig_type=std_logic lab=vss_5v0}
 N 220 -1100 200 -1100 {lab=enable}
 C {devices/lab_pin.sym} 200 -1100 0 0 {name=l_XC_enable sig_type=std_logic lab=enable}
 N 220 -1080 200 -1080 {lab=dig_in23,dig_in22,dig_in21,dig_in20,dig_in19,dig_in18,dig_in17,dig_in16,dig_in15,dig_in14,dig_in13,dig_in12,dig_in11,dig_in10,dig_in9,dig_in8,dig_in7,dig_in6,dig_in5,dig_in4,dig_in3,dig_in2,dig_in1,dig_in0}
 C {devices/lab_pin.sym} 200 -1080 0 0 {name=l_XC_dig_in230 sig_type=std_logic lab=dig_in23,dig_in22,dig_in21,dig_in20,dig_in19,dig_in18,dig_in17,dig_in16,dig_in15,dig_in14,dig_in13,dig_in12,dig_in11,dig_in10,dig_in9,dig_in8,dig_in7,dig_in6,dig_in5,dig_in4,dig_in3,dig_in2,dig_in1,dig_in0}
-N 220 -1060 200 -1060 {lab=ibias0}
-C {devices/lab_pin.sym} 200 -1060 0 0 {name=l_XC_ibias0 sig_type=std_logic lab=ibias0}
-N 220 -1040 200 -1040 {lab=ibias1}
-C {devices/lab_pin.sym} 200 -1040 0 0 {name=l_XC_ibias1 sig_type=std_logic lab=ibias1}
 N 500 -1100 520 -1100 {lab=en_s2d}
 C {devices/lab_pin.sym} 520 -1100 0 1 {name=l_XC_en_s2d sig_type=std_logic lab=en_s2d}
 N 500 -1080 520 -1080 {lab=en_d2s}
@@ -482,100 +488,96 @@ N 500 -900 520 -900 {lab=dig_out11,dig_out10,dig_out9,dig_out8,dig_out7,dig_out6
 C {devices/lab_pin.sym} 520 -900 0 1 {name=l_XC_dig_out110 sig_type=std_logic lab=dig_out11,dig_out10,dig_out9,dig_out8,dig_out7,dig_out6,dig_out5,dig_out4,dig_out3,dig_out2,dig_out1,dig_out0}
 N 500 -880 520 -880 {lab=s16_an_0_outp}
 C {devices/lab_pin.sym} 520 -880 0 1 {name=l_XC_outp sig_type=std_logic lab=s16_an_0_outp}
-N 500 -840 520 -840 {lab=d2s_vinp}
-C {devices/lab_pin.sym} 520 -840 0 1 {name=l_XC_vinp sig_type=std_logic lab=d2s_vinp}
-N 500 -860 520 -860 {lab=s16_an_0_outn}
-C {devices/lab_pin.sym} 520 -860 0 1 {name=l_XC_outn sig_type=std_logic lab=s16_an_0_outn}
+N 500 -860 520 -860 {lab=d2s_vinp}
+C {devices/lab_pin.sym} 520 -860 0 1 {name=l_XC_vinp sig_type=std_logic lab=d2s_vinp}
+N 500 -840 520 -840 {lab=s16_an_0_outn}
+C {devices/lab_pin.sym} 520 -840 0 1 {name=l_XC_outn sig_type=std_logic lab=s16_an_0_outn}
 N 500 -820 520 -820 {lab=d2s_vinn}
 C {devices/lab_pin.sym} 520 -820 0 1 {name=l_XC_vinn sig_type=std_logic lab=d2s_vinn}
-N 220 -1000 200 -1000 {lab=analog_bus0}
-C {devices/lab_pin.sym} 200 -1000 0 0 {name=l_XC_analog_bus0 sig_type=std_logic lab=analog_bus0}
-N 220 -980 200 -980 {lab=analog_bus1}
-C {devices/lab_pin.sym} 200 -980 0 0 {name=l_XC_analog_bus1 sig_type=std_logic lab=analog_bus1}
-N 220 -920 200 -920 {lab=vcm_rb}
-C {devices/lab_pin.sym} 200 -920 0 0 {name=l_XC_vcm_rb sig_type=std_logic lab=vcm_rb}
+N 220 -1040 200 -1040 {lab=analog_bus0}
+C {devices/lab_pin.sym} 200 -1040 0 0 {name=l_XC_analog_bus0 sig_type=std_logic lab=analog_bus0}
+N 220 -1020 200 -1020 {lab=analog_bus1}
+C {devices/lab_pin.sym} 200 -1020 0 0 {name=l_XC_analog_bus1 sig_type=std_logic lab=analog_bus1}
+N 220 -960 200 -960 {lab=vcm_rb}
+C {devices/lab_pin.sym} 200 -960 0 0 {name=l_XC_vcm_rb sig_type=std_logic lab=vcm_rb}
 N 500 -800 520 -800 {lab=vcm}
 C {devices/lab_pin.sym} 520 -800 0 1 {name=l_XC_vcm sig_type=std_logic lab=vcm}
-N 220 -1020 200 -1020 {lab=vbias}
-C {devices/lab_pin.sym} 200 -1020 0 0 {name=l_XC_vbias sig_type=std_logic lab=vbias}
-N 220 -960 200 -960 {lab=analog_bus2}
-C {devices/lab_pin.sym} 200 -960 0 0 {name=l_XC_analog_bus2 sig_type=std_logic lab=analog_bus2}
-N 220 -900 200 -900 {lab=vref_rb}
-C {devices/lab_pin.sym} 200 -900 0 0 {name=l_XC_vref_rb sig_type=std_logic lab=vref_rb}
+N 220 -1060 200 -1060 {lab=vbias}
+C {devices/lab_pin.sym} 200 -1060 0 0 {name=l_XC_vbias sig_type=std_logic lab=vbias}
+N 220 -1000 200 -1000 {lab=analog_bus2}
+C {devices/lab_pin.sym} 200 -1000 0 0 {name=l_XC_analog_bus2 sig_type=std_logic lab=analog_bus2}
+N 220 -940 200 -940 {lab=vref_rb}
+C {devices/lab_pin.sym} 200 -940 0 0 {name=l_XC_vref_rb sig_type=std_logic lab=vref_rb}
 N 500 -780 520 -780 {lab=vref}
 C {devices/lab_pin.sym} 520 -780 0 1 {name=l_XC_vref sig_type=std_logic lab=vref}
-N 220 -940 200 -940 {lab=analog_bus3}
-C {devices/lab_pin.sym} 200 -940 0 0 {name=l_XC_analog_bus3 sig_type=std_logic lab=analog_bus3}
-N 500 -740 520 -740 {lab=vpg_h0}
-C {devices/lab_pin.sym} 520 -740 0 1 {name=l_XC_vpg_h0 sig_type=std_logic lab=vpg_h0}
-N 500 -720 520 -720 {lab=vpg_h1}
-C {devices/lab_pin.sym} 520 -720 0 1 {name=l_XC_vpg_h1 sig_type=std_logic lab=vpg_h1}
-N 500 -700 520 -700 {lab=vpg_e}
-C {devices/lab_pin.sym} 520 -700 0 1 {name=l_XC_vpg_e sig_type=std_logic lab=vpg_e}
-N 500 -680 520 -680 {lab=vpc_h0}
-C {devices/lab_pin.sym} 520 -680 0 1 {name=l_XC_vpc_h0 sig_type=std_logic lab=vpc_h0}
-N 500 -660 520 -660 {lab=vpc_h1}
-C {devices/lab_pin.sym} 520 -660 0 1 {name=l_XC_vpc_h1 sig_type=std_logic lab=vpc_h1}
-N 500 -640 520 -640 {lab=vpc_e}
-C {devices/lab_pin.sym} 520 -640 0 1 {name=l_XC_vpc_e sig_type=std_logic lab=vpc_e}
-N 500 -620 520 -620 {lab=irb_oa}
-C {devices/lab_pin.sym} 520 -620 0 1 {name=l_XC_irb_oa sig_type=std_logic lab=irb_oa}
-N 500 -600 520 -600 {lab=irb_oa_b}
-C {devices/lab_pin.sym} 520 -600 0 1 {name=l_XC_irb_oa_b sig_type=std_logic lab=irb_oa_b}
-N 500 -580 520 -580 {lab=irb_bg}
-C {devices/lab_pin.sym} 520 -580 0 1 {name=l_XC_irb_bg sig_type=std_logic lab=irb_bg}
-N 500 -560 520 -560 {lab=irb_bg_b}
-C {devices/lab_pin.sym} 520 -560 0 1 {name=l_XC_irb_bg_b sig_type=std_logic lab=irb_bg_b}
-N 500 -540 520 -540 {lab=irb_hb}
-C {devices/lab_pin.sym} 520 -540 0 1 {name=l_XC_irb_hb sig_type=std_logic lab=irb_hb}
-N 500 -520 520 -520 {lab=irb_hb_b}
-C {devices/lab_pin.sym} 520 -520 0 1 {name=l_XC_irb_hb_b sig_type=std_logic lab=irb_hb_b}
-N 500 -500 520 -500 {lab=irb_ext}
-C {devices/lab_pin.sym} 520 -500 0 1 {name=l_XC_irb_ext sig_type=std_logic lab=irb_ext}
-N 500 -480 520 -480 {lab=irb_ext_b}
-C {devices/lab_pin.sym} 520 -480 0 1 {name=l_XC_irb_ext_b sig_type=std_logic lab=irb_ext_b}
-N 500 -460 520 -460 {lab=s2d_oa}
-C {devices/lab_pin.sym} 520 -460 0 1 {name=l_XC_s2d_oa sig_type=std_logic lab=s2d_oa}
-N 500 -440 520 -440 {lab=s2d_oa_b}
-C {devices/lab_pin.sym} 520 -440 0 1 {name=l_XC_s2d_oa_b sig_type=std_logic lab=s2d_oa_b}
-N 500 -420 520 -420 {lab=s2d_bg}
-C {devices/lab_pin.sym} 520 -420 0 1 {name=l_XC_s2d_bg sig_type=std_logic lab=s2d_bg}
-N 500 -400 520 -400 {lab=s2d_bg_b}
-C {devices/lab_pin.sym} 520 -400 0 1 {name=l_XC_s2d_bg_b sig_type=std_logic lab=s2d_bg_b}
-N 500 -380 520 -380 {lab=s2d_hb}
-C {devices/lab_pin.sym} 520 -380 0 1 {name=l_XC_s2d_hb sig_type=std_logic lab=s2d_hb}
-N 500 -360 520 -360 {lab=s2d_hb_b}
-C {devices/lab_pin.sym} 520 -360 0 1 {name=l_XC_s2d_hb_b sig_type=std_logic lab=s2d_hb_b}
-N 500 -340 520 -340 {lab=s2d_ext}
-C {devices/lab_pin.sym} 520 -340 0 1 {name=l_XC_s2d_ext sig_type=std_logic lab=s2d_ext}
-N 500 -320 520 -320 {lab=s2d_ext_b}
-C {devices/lab_pin.sym} 520 -320 0 1 {name=l_XC_s2d_ext_b sig_type=std_logic lab=s2d_ext_b}
-N 500 -300 520 -300 {lab=d2s_oa}
-C {devices/lab_pin.sym} 520 -300 0 1 {name=l_XC_d2s_oa sig_type=std_logic lab=d2s_oa}
-N 500 -280 520 -280 {lab=d2s_oa_b}
-C {devices/lab_pin.sym} 520 -280 0 1 {name=l_XC_d2s_oa_b sig_type=std_logic lab=d2s_oa_b}
-N 500 -260 520 -260 {lab=d2s_bg}
-C {devices/lab_pin.sym} 520 -260 0 1 {name=l_XC_d2s_bg sig_type=std_logic lab=d2s_bg}
-N 500 -240 520 -240 {lab=d2s_bg_b}
-C {devices/lab_pin.sym} 520 -240 0 1 {name=l_XC_d2s_bg_b sig_type=std_logic lab=d2s_bg_b}
-N 500 -220 520 -220 {lab=d2s_hb}
-C {devices/lab_pin.sym} 520 -220 0 1 {name=l_XC_d2s_hb sig_type=std_logic lab=d2s_hb}
-N 500 -200 520 -200 {lab=d2s_hb_b}
-C {devices/lab_pin.sym} 520 -200 0 1 {name=l_XC_d2s_hb_b sig_type=std_logic lab=d2s_hb_b}
-N 500 -180 520 -180 {lab=d2s_ext}
-C {devices/lab_pin.sym} 520 -180 0 1 {name=l_XC_d2s_ext sig_type=std_logic lab=d2s_ext}
-N 500 -160 520 -160 {lab=d2s_ext_b}
-C {devices/lab_pin.sym} 520 -160 0 1 {name=l_XC_d2s_ext_b sig_type=std_logic lab=d2s_ext_b}
-N 500 -140 520 -140 {lab=iref_oa}
-C {devices/lab_pin.sym} 520 -140 0 1 {name=l_XC_iref_oa sig_type=std_logic lab=iref_oa}
-N 500 -120 520 -120 {lab=iref_oa_b}
-C {devices/lab_pin.sym} 520 -120 0 1 {name=l_XC_iref_oa_b sig_type=std_logic lab=iref_oa_b}
-N 500 -100 520 -100 {lab=iref_bg}
-C {devices/lab_pin.sym} 520 -100 0 1 {name=l_XC_iref_bg sig_type=std_logic lab=iref_bg}
-N 500 -80 520 -80 {lab=iref_bg_b}
-C {devices/lab_pin.sym} 520 -80 0 1 {name=l_XC_iref_bg_b sig_type=std_logic lab=iref_bg_b}
-N 500 -760 520 -760 {lab=bus3c}
-C {devices/lab_pin.sym} 520 -760 0 1 {name=l_XC_bus3 sig_type=std_logic lab=bus3c}
+N 220 -980 200 -980 {lab=analog_bus3}
+C {devices/lab_pin.sym} 200 -980 0 0 {name=l_XC_analog_bus3 sig_type=std_logic lab=analog_bus3}
+N 500 -760 520 -760 {lab=irb_oa}
+C {devices/lab_pin.sym} 520 -760 0 1 {name=l_XC_irb_oa sig_type=std_logic lab=irb_oa}
+N 500 -740 520 -740 {lab=irb_oa_b}
+C {devices/lab_pin.sym} 520 -740 0 1 {name=l_XC_irb_oa_b sig_type=std_logic lab=irb_oa_b}
+N 500 -720 520 -720 {lab=irb_bg}
+C {devices/lab_pin.sym} 520 -720 0 1 {name=l_XC_irb_bg sig_type=std_logic lab=irb_bg}
+N 500 -700 520 -700 {lab=irb_bg_b}
+C {devices/lab_pin.sym} 520 -700 0 1 {name=l_XC_irb_bg_b sig_type=std_logic lab=irb_bg_b}
+N 500 -680 520 -680 {lab=irb_hb}
+C {devices/lab_pin.sym} 520 -680 0 1 {name=l_XC_irb_hb sig_type=std_logic lab=irb_hb}
+N 500 -660 520 -660 {lab=irb_hb_b}
+C {devices/lab_pin.sym} 520 -660 0 1 {name=l_XC_irb_hb_b sig_type=std_logic lab=irb_hb_b}
+N 500 -640 520 -640 {lab=irb_ext}
+C {devices/lab_pin.sym} 520 -640 0 1 {name=l_XC_irb_ext sig_type=std_logic lab=irb_ext}
+N 500 -620 520 -620 {lab=irb_ext_b}
+C {devices/lab_pin.sym} 520 -620 0 1 {name=l_XC_irb_ext_b sig_type=std_logic lab=irb_ext_b}
+N 500 -600 520 -600 {lab=s2d_oa}
+C {devices/lab_pin.sym} 520 -600 0 1 {name=l_XC_s2d_oa sig_type=std_logic lab=s2d_oa}
+N 500 -580 520 -580 {lab=s2d_oa_b}
+C {devices/lab_pin.sym} 520 -580 0 1 {name=l_XC_s2d_oa_b sig_type=std_logic lab=s2d_oa_b}
+N 500 -560 520 -560 {lab=s2d_bg}
+C {devices/lab_pin.sym} 520 -560 0 1 {name=l_XC_s2d_bg sig_type=std_logic lab=s2d_bg}
+N 500 -540 520 -540 {lab=s2d_bg_b}
+C {devices/lab_pin.sym} 520 -540 0 1 {name=l_XC_s2d_bg_b sig_type=std_logic lab=s2d_bg_b}
+N 500 -520 520 -520 {lab=s2d_hb}
+C {devices/lab_pin.sym} 520 -520 0 1 {name=l_XC_s2d_hb sig_type=std_logic lab=s2d_hb}
+N 500 -500 520 -500 {lab=s2d_hb_b}
+C {devices/lab_pin.sym} 520 -500 0 1 {name=l_XC_s2d_hb_b sig_type=std_logic lab=s2d_hb_b}
+N 500 -480 520 -480 {lab=s2d_ext}
+C {devices/lab_pin.sym} 520 -480 0 1 {name=l_XC_s2d_ext sig_type=std_logic lab=s2d_ext}
+N 500 -460 520 -460 {lab=s2d_ext_b}
+C {devices/lab_pin.sym} 520 -460 0 1 {name=l_XC_s2d_ext_b sig_type=std_logic lab=s2d_ext_b}
+N 500 -440 520 -440 {lab=d2s_oa}
+C {devices/lab_pin.sym} 520 -440 0 1 {name=l_XC_d2s_oa sig_type=std_logic lab=d2s_oa}
+N 500 -420 520 -420 {lab=d2s_oa_b}
+C {devices/lab_pin.sym} 520 -420 0 1 {name=l_XC_d2s_oa_b sig_type=std_logic lab=d2s_oa_b}
+N 500 -400 520 -400 {lab=d2s_bg}
+C {devices/lab_pin.sym} 520 -400 0 1 {name=l_XC_d2s_bg sig_type=std_logic lab=d2s_bg}
+N 500 -380 520 -380 {lab=d2s_bg_b}
+C {devices/lab_pin.sym} 520 -380 0 1 {name=l_XC_d2s_bg_b sig_type=std_logic lab=d2s_bg_b}
+N 500 -360 520 -360 {lab=d2s_hb}
+C {devices/lab_pin.sym} 520 -360 0 1 {name=l_XC_d2s_hb sig_type=std_logic lab=d2s_hb}
+N 500 -340 520 -340 {lab=d2s_hb_b}
+C {devices/lab_pin.sym} 520 -340 0 1 {name=l_XC_d2s_hb_b sig_type=std_logic lab=d2s_hb_b}
+N 500 -320 520 -320 {lab=d2s_ext}
+C {devices/lab_pin.sym} 520 -320 0 1 {name=l_XC_d2s_ext sig_type=std_logic lab=d2s_ext}
+N 500 -300 520 -300 {lab=d2s_ext_b}
+C {devices/lab_pin.sym} 520 -300 0 1 {name=l_XC_d2s_ext_b sig_type=std_logic lab=d2s_ext_b}
+N 500 -280 520 -280 {lab=iref_oa}
+C {devices/lab_pin.sym} 520 -280 0 1 {name=l_XC_iref_oa sig_type=std_logic lab=iref_oa}
+N 500 -260 520 -260 {lab=iref_oa_b}
+C {devices/lab_pin.sym} 520 -260 0 1 {name=l_XC_iref_oa_b sig_type=std_logic lab=iref_oa_b}
+N 500 -240 520 -240 {lab=iref_bg}
+C {devices/lab_pin.sym} 520 -240 0 1 {name=l_XC_iref_bg sig_type=std_logic lab=iref_bg}
+N 500 -220 520 -220 {lab=iref_bg_b}
+C {devices/lab_pin.sym} 520 -220 0 1 {name=l_XC_iref_bg_b sig_type=std_logic lab=iref_bg_b}
+N 500 -200 520 -200 {lab=bus3c}
+C {devices/lab_pin.sym} 520 -200 0 1 {name=l_XC_bus3 sig_type=std_logic lab=bus3c}
+N 500 -180 520 -180 {lab=sm_en_rxe}
+C {devices/lab_pin.sym} 520 -180 0 1 {name=l_XC_en_rxe sig_type=std_logic lab=sm_en_rxe}
+N 500 -160 520 -160 {lab=sm_en_rxh0}
+C {devices/lab_pin.sym} 520 -160 0 1 {name=l_XC_en_rxh0 sig_type=std_logic lab=sm_en_rxh0}
+N 500 -140 520 -140 {lab=sm_en_rxh1}
+C {devices/lab_pin.sym} 520 -140 0 1 {name=l_XC_en_rxh1 sig_type=std_logic lab=sm_en_rxh1}
+N 500 -120 520 -120 {lab=sm_rx_ext_in}
+C {devices/lab_pin.sym} 520 -120 0 1 {name=l_XC_rx_ext_in sig_type=std_logic lab=sm_rx_ext_in}
 C {bias_dist_pd.sym} 1480 -840 0 0 {name=XD}
 N 1480 -900 1480 -920 {lab=vdd_5v0}
 C {devices/lab_pin.sym} 1480 -920 0 1 {name=l_XD_vdd sig_type=std_logic lab=vdd_5v0}
@@ -589,18 +591,18 @@ N 1320 -800 1300 -800 {lab=vpg_bg}
 C {devices/lab_pin.sym} 1300 -800 0 0 {name=l_XD_vpg_bg sig_type=std_logic lab=vpg_bg}
 N 1320 -780 1300 -780 {lab=vpc_bg}
 C {devices/lab_pin.sym} 1300 -780 0 0 {name=l_XD_vpc_bg sig_type=std_logic lab=vpc_bg}
-N 1320 -760 1300 -760 {lab=vpg_h0}
-C {devices/lab_pin.sym} 1300 -760 0 0 {name=l_XD_vpg_h0 sig_type=std_logic lab=vpg_h0}
-N 1320 -740 1300 -740 {lab=vpc_h0}
-C {devices/lab_pin.sym} 1300 -740 0 0 {name=l_XD_vpc_h0 sig_type=std_logic lab=vpc_h0}
-N 1320 -720 1300 -720 {lab=vpg_h1}
-C {devices/lab_pin.sym} 1300 -720 0 0 {name=l_XD_vpg_h1 sig_type=std_logic lab=vpg_h1}
-N 1320 -700 1300 -700 {lab=vpc_h1}
-C {devices/lab_pin.sym} 1300 -700 0 0 {name=l_XD_vpc_h1 sig_type=std_logic lab=vpc_h1}
-N 1320 -680 1300 -680 {lab=vpg_e}
-C {devices/lab_pin.sym} 1300 -680 0 0 {name=l_XD_vpg_e sig_type=std_logic lab=vpg_e}
-N 1320 -660 1300 -660 {lab=vpc_e}
-C {devices/lab_pin.sym} 1300 -660 0 0 {name=l_XD_vpc_e sig_type=std_logic lab=vpc_e}
+N 1320 -760 1300 -760 {lab=ibias0}
+C {devices/lab_pin.sym} 1300 -760 0 0 {name=l_XD_iin_h0 sig_type=std_logic lab=ibias0}
+N 1320 -740 1300 -740 {lab=sm_en_rxh0}
+C {devices/lab_pin.sym} 1300 -740 0 0 {name=l_XD_en_h0 sig_type=std_logic lab=sm_en_rxh0}
+N 1320 -720 1300 -720 {lab=ibias1}
+C {devices/lab_pin.sym} 1300 -720 0 0 {name=l_XD_iin_h1 sig_type=std_logic lab=ibias1}
+N 1320 -700 1300 -700 {lab=sm_en_rxh1}
+C {devices/lab_pin.sym} 1300 -700 0 0 {name=l_XD_en_h1 sig_type=std_logic lab=sm_en_rxh1}
+N 1320 -680 1300 -680 {lab=sm_rx_ext_in}
+C {devices/lab_pin.sym} 1300 -680 0 0 {name=l_XD_iin_e sig_type=std_logic lab=sm_rx_ext_in}
+N 1320 -660 1300 -660 {lab=sm_en_rxe}
+C {devices/lab_pin.sym} 1300 -660 0 0 {name=l_XD_en_e sig_type=std_logic lab=sm_en_rxe}
 N 1640 -840 1660 -840 {lab=irb}
 C {devices/lab_pin.sym} 1660 -840 0 1 {name=l_XD_irb sig_type=std_logic lab=irb}
 N 1640 -800 1660 -800 {lab=rb_ivcm}

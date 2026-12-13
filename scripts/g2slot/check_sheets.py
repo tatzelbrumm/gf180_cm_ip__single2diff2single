@@ -13,7 +13,6 @@ SHEETS = [  # (sheet, source netlist, subckt)
      for c in ("bias_tree_rb", "vcm_rb", "vref_s2d_rb", "pad_ref_rb")] + [
     ("macros/bypass_cap/schematic/xschem/bypass_cap.sch", "macros/bypass_cap/netlist/source/bypass_cap.spice", "bypass_cap")] + [
     (f"macros/s16_ctrl/schematic/xschem/{c}.sch", "macros/s16_ctrl/netlist/source/s16_ctrl.spice", c) for c in ("s16_ls5", "s16_mode", "s16_ctrl")] + [
-    ("macros/s16_ctrl/schematic/xschem/s16_bias_rx.sch", "macros/s16_ctrl/netlist/source/s16_bias_rx.spice", "s16_bias_rx")] + [
     ("macros/slot_16/schematic/xschem/slot_16.sch", "macros/slot_16/netlist/source/slot_16.spice", "slot_16"),
     ("schematic/xschem/gf180_cm_ip__single2diff2single.sch", "netlist/source/gf180_cm_ip__single2diff2single.spice",
      "gf180_cm_ip__single2diff2single")]

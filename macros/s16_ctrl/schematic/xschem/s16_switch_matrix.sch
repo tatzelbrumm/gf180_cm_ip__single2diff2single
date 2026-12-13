@@ -363,28 +363,19 @@ sig_type=std_logic
 lab=ext_in_b}
 N 2340 4420 2820 4420 {lab=bus3}
 N 2340 4460 2780 4460 {lab=rx_ext_in}
-C {s16_bias_rx.sym} 2300 4600 0 0 {name=XRXE}
 N 1620 4580 2260 4580 {lab=en_rxe}
 C {devices/lab_wire.sym} 1680 4580 0 0 {name=lw57
 sig_type=std_logic
 lab=en_rxe}
 N 2340 4580 2780 4580 {lab=rx_ext_in}
-C {s16_bias_rx.sym} 2300 4760 0 0 {name=XRX0}
 N 1620 4740 2260 4740 {lab=en_rxh0}
 C {devices/lab_wire.sym} 1680 4740 0 0 {name=lw58
 sig_type=std_logic
 lab=en_rxh0}
-N 2340 4740 3040 4740 {lab=ibias0}
-C {devices/iopin.sym} 3040 4740 0 0 {name=p_ibias0
-lab=ibias0}
-C {s16_bias_rx.sym} 2300 4920 0 0 {name=XRX1}
 N 1620 4900 2260 4900 {lab=en_rxh1}
 C {devices/lab_wire.sym} 1680 4900 0 0 {name=lw59
 sig_type=std_logic
 lab=en_rxh1}
-N 2340 4900 3040 4900 {lab=ibias1}
-C {devices/iopin.sym} 3040 4900 0 0 {name=p_ibias1
-lab=ibias1}
 N 1380 5060 60 5060 {lab=en_s2d}
 C {devices/opin.sym} 60 5060 0 1 {name=p_en_s2d
 lab=en_s2d}
@@ -598,30 +589,6 @@ monitor load on the replica output; g2-slot
 checks it with the pad_ref_rb deck} 1640 1585 0 0 0.28 0.28 {layer=5}
 C {devices/title.sym} 160 5660 0 0 {name=l0
 author="l1-logic-macros"}
-N 2340 4600 2400 4600 {lab=vpg_e}
-C {devices/lab_pin.sym} 2400 4600 0 1 {name=l_XRXE_vpg_e sig_type=std_logic lab=vpg_e}
-N 2340 4620 2400 4620 {lab=vpc_e}
-C {devices/lab_pin.sym} 2400 4620 0 1 {name=l_XRXE_vpc_e sig_type=std_logic lab=vpc_e}
-N 2340 4760 2400 4760 {lab=vpg_h0}
-C {devices/lab_pin.sym} 2400 4760 0 1 {name=l_XRX0_vpg_h0 sig_type=std_logic lab=vpg_h0}
-N 2340 4780 2400 4780 {lab=vpc_h0}
-C {devices/lab_pin.sym} 2400 4780 0 1 {name=l_XRX0_vpc_h0 sig_type=std_logic lab=vpc_h0}
-N 2340 4920 2400 4920 {lab=vpg_h1}
-C {devices/lab_pin.sym} 2400 4920 0 1 {name=l_XRX1_vpg_h1 sig_type=std_logic lab=vpg_h1}
-N 2340 4940 2400 4940 {lab=vpc_h1}
-C {devices/lab_pin.sym} 2400 4940 0 1 {name=l_XRX1_vpc_h1 sig_type=std_logic lab=vpc_h1}
-C {devices/opin.sym} 3040 5460 0 0 {name=p_vpg_h0
-lab=vpg_h0}
-C {devices/opin.sym} 3040 5500 0 0 {name=p_vpg_h1
-lab=vpg_h1}
-C {devices/opin.sym} 3040 5540 0 0 {name=p_vpg_e
-lab=vpg_e}
-C {devices/opin.sym} 3040 5580 0 0 {name=p_vpc_h0
-lab=vpc_h0}
-C {devices/opin.sym} 3040 5620 0 0 {name=p_vpc_h1
-lab=vpc_h1}
-C {devices/opin.sym} 3040 5660 0 0 {name=p_vpc_e
-lab=vpc_e}
 C {devices/opin.sym} 3040 5700 0 0 {name=p_irb_oa
 lab=irb_oa}
 C {devices/opin.sym} 3040 5740 0 0 {name=p_irb_oa_b
@@ -681,4 +648,12 @@ lab=iref_bg_b}
 C {devices/iopin.sym} 3040 6820 0 0 {name=p_bus3
 lab=bus3}
 T {13 Dec (owner: per-channel bias sources): the 14 bias xgates (S2D_*, D2S_*, IRB_*, IOA, IBG) are gone; the select lines,
-the receivers' gate lines (vpg / vpc) and the current line bus3 leave the matrix for bias_dist_pd (g2-slot).} 1640 2140 0 0 0.25 0.25 {layer=5}
+the receiver enables en_rxe / en_rxh0 / en_rxh1, rx_ext_in and the current line bus3 leave the matrix; the receivers are in bias_dist_pd.} 1640 2140 0 0 0.25 0.25 {layer=5}
+C {devices/opin.sym} 3040 6900 0 0 {name=p_en_rxe
+lab=en_rxe}
+C {devices/opin.sym} 3040 6940 0 0 {name=p_en_rxh0
+lab=en_rxh0}
+C {devices/opin.sym} 3040 6980 0 0 {name=p_en_rxh1
+lab=en_rxh1}
+C {devices/iopin.sym} 3040 7020 0 0 {name=p_rx_ext_in
+lab=rx_ext_in}
