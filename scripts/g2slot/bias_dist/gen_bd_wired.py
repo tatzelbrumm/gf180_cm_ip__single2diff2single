@@ -57,6 +57,10 @@ def receiver(r, ox, oy):
     lw(460,-40,420,-40,vdd); lw(420,-40,420,-140,vdd)
     lw(460,-170,460,-200,vdd); lw(460,-140,420,-140,vdd); lw(420,-140,420,-200,vdd)
     lw(320,-170,320,-200,vdd); lw(320,-140,360,-140,vdd); lw(360,-140,360,-200,vdd)
+    # end dummies of the NMOS line (G = iin_r, D = S = B = vss): left of MN1, gates up to the iin line
+    for nm,dx in ((f'MDB_{r}',100),(f'MDA_{r}',180)):
+        lw(dx-20,110,dx-20,200,vss); lw(dx+20,140,dx+20,80,iin)
+        mos(nm,*L(dx,140),0,1)
     for nm,(x,y),fl in ((f'MN1_{r}',(300,140),1),(f'MN2_{r}',(440,140),0),(f'MSN_{r}',(440,60),0),
                         (f'MPR_{r}',(480,-140),1),(f'MPRC_{r}',(480,-40),1),(f'MSP_{r}',(300,-140),0)):
         mos(nm,*L(x,y),0,fl)

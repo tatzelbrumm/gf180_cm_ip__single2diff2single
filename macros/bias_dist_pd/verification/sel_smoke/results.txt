@@ -1,11 +1,11 @@
  27 C  BIN 00 BOUT 00 BRB 00 (all OA)     s2d   4.890  d2s   4.890  irb   4.890  ivcm   4.890 uA | en_oa 5.0 en_bg 0.0 | I5   18.8 uA
  27 C  BIN 01 BOUT 01 BRB 01 (all BG)     s2d   5.243  d2s   5.243  irb   5.243  ivcm   5.244 uA | en_oa 0.0 en_bg 5.0 | I5   28.2 uA
- 27 C  BIN 10 BOUT 10 BRB 10 (harness)    s2d   5.084  d2s   5.084  irb   5.084  ivcm   5.084 uA | en_oa 0.0 en_bg 0.0 | I5   26.9 uA
+ 27 C  BIN 10 BOUT 10 BRB 10 (harness)    s2d   5.084  d2s   5.084  irb   5.084  ivcm   5.085 uA | en_oa 0.0 en_bg 0.0 | I5   26.9 uA
  27 C  BIN 11 BOUT 11 BRB 11 (external)   s2d   5.084  d2s   5.084  irb   5.084  ivcm   5.085 uA | en_oa 0.0 en_bg 0.0 | I5   25.4 uA
- 27 C  BIN 00 BOUT 01 BRB 10 (mixed)      s2d   4.890  d2s   5.243  irb   5.084  ivcm   5.084 uA | en_oa 5.0 en_bg 5.0 | I5   35.7 uA
+ 27 C  BIN 00 BOUT 01 BRB 10 (mixed)      s2d   4.890  d2s   5.243  irb   5.084  ivcm   5.085 uA | en_oa 5.0 en_bg 5.0 | I5   35.7 uA
  27 C  BIN 01 BOUT 10 BRB 01 (OA off)     s2d   5.243  d2s   5.084  irb   5.243  ivcm   5.244 uA | en_oa 0.0 en_bg 5.0 | I5   33.1 uA
  27 C  BIN 11 BOUT 00 BRB 11 (BG off)     s2d   5.084  d2s   4.890  irb   5.084  ivcm   5.085 uA | en_oa 5.0 en_bg 0.0 | I5   28.5 uA
- 27 C  SIG 111 BIN 10 BOUT 10 BRB 10      s2d   0.000  d2s   0.000  irb   5.084  ivcm   5.084 uA | en_oa 0.0 en_bg 0.0 | I5   16.7 uA
+ 27 C  SIG 111 BIN 10 BOUT 10 BRB 10      s2d   0.000  d2s   0.000  irb   5.084  ivcm   5.085 uA | en_oa 0.0 en_bg 0.0 | I5   16.7 uA
  27 C  not valid                          s2d   0.000  d2s   0.000  irb   0.000  ivcm   0.000 uA | en_oa 0.0 en_bg 0.0 | I5   -3.6 uA
 125 C  BIN 00 BOUT 00 BRB 00 (all OA)     s2d   5.473  d2s   5.473  irb   5.473  ivcm   5.473 uA | en_oa 5.0 en_bg 0.0 | I5   21.3 uA
 125 C  BIN 01 BOUT 01 BRB 01 (all BG)     s2d   5.651  d2s   5.651  irb   5.651  ivcm   5.652 uA | en_oa 0.0 en_bg 5.0 | I5   30.5 uA

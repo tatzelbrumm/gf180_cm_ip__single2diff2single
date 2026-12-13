@@ -38,8 +38,12 @@ def devices():
             D.append((f'TP_{g}_{s}','pfet_06v0',vpc,f'{sel}_b',f'vpcl_{g}_{s}','vdd','1u','1u',1))
             D.append((f'PU_{g}_{s}','pfet_06v0',f'vpcl_{g}_{s}',sel,'vdd','vdd','1u','1u',1))
     for r in RX:
-        D+= [(f'MN1_{r}','nfet_06v0',f'iin_{r}',f'iin_{r}','vss','vss','6u','6u',1),
-             (f'MN2_{r}','nfet_06v0',f'n2_{r}',f'iin_{r}','vss','vss','6u','6u',1),
+        # l2-slot BACKANNOTATION section 11 (3ae022ef; l1-nmos-arrays bd_rx_nmos_sw 9556729f): MN1 / MN2 as two 3 um
+        # islands each (nf 2, common centroid MN1 MN2 MN2 MN1) and one end dummy per side (W 1u L 6u, G = iin)
+        D+= [(f'MN1_{r}','nfet_06v0',f'iin_{r}',f'iin_{r}','vss','vss','6u','6u',2),
+             (f'MN2_{r}','nfet_06v0',f'n2_{r}',f'iin_{r}','vss','vss','6u','6u',2),
+             (f'MDA_{r}','nfet_06v0','vss',f'iin_{r}','vss','vss','1u','6u',1),
+             (f'MDB_{r}','nfet_06v0','vss',f'iin_{r}','vss','vss','1u','6u',1),
              (f'MSN_{r}','nfet_06v0',f'vpc_{r}',f'en_{r}',f'n2_{r}','vss','1u','1u',1),
              (f'MPR_{r}','pfet_06v0',f'vpg_{r}',f'vpg_{r}','vdd','vdd','24u','4u',4),
              (f'MPRC_{r}','pfet_06v0',f'vpc_{r}',f'vpc_{r}',f'vpg_{r}','vdd','12u','1u',2),
