@@ -448,15 +448,28 @@ def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, group
     # groups (owner 13 Dec, "I want common centroid"): matched array cells (bd_prims.py) placed as they are, in rows
     # above the simple devices: (inst, cell, sheet devices it holds, {cell pin: net} where the pin is not the net)
     covered = {d for g in groups for d in g[2]}
-    gpins = lambda c: [p["name"] for p in json.load(open(os.path.join(ROOT, "macros", "l2_slot_primitives", "bd",  # noqa: E731
-                                                                      "layout", c + ".json")))["pins"]]
-    gsize = lambda c: json.load(open(os.path.join(ROOT, "macros", "l2_slot_primitives", "bd", "layout",  # noqa: E731
-                                                  c + ".json")))["size"]
+    glock = lambda c: P.BD if os.path.exists(os.path.join(ROOT, P.BD[1].format(c=c))) else P.BDN  # noqa: E731
+
+    def ggds(c):
+        import klayout.db as kdb
+        ly = kdb.Layout()
+        ly.read(os.path.join(ROOT, glock(c)[1].format(c=c)))
+        return ly, ly.top_cell()
+
+    def gpins(c):
+        ly, t = ggds(c)
+        return list(dict.fromkeys(s.text.string for li in ly.layer_indexes() if (ly.get_info(li).datatype == 10)
+                                  for s in t.shapes(li).each() if s.is_text()))
+
+    def gsize(c):
+        ly, t = ggds(c)
+        b = t.dbbox()
+        return [round(b.width(), 3), round(b.height(), 3)]
 
     def gen():
         import relayout_prims as RP
         for g in groups:
-            P.LOCK.setdefault(g[1], P.BD)
+            P.LOCK.setdefault(g[1], glock(g[1]))
         if groups:
             P.fetch(list(dict.fromkeys(g[1] for g in groups)))
         devs, _ = auto_devices(netlist, cell, drop_dummies, covered)
@@ -475,7 +488,7 @@ def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, group
         for _, _, gc, _, _ in devs:
             P.LOCK.setdefault(gc, P.WORKTREE)
         for g in groups:
-            P.LOCK.setdefault(g[1], P.BD)
+            P.LOCK.setdefault(g[1], glock(g[1]))
         snap = lambda v: round(math.ceil(v / 0.7 - 1e-6) * 0.7, 2)  # noqa: E731
         size = lambda gc: json.load(open(os.path.join(ROOT, "macros", "l2_slot_primitives", "layout", gc + ".json")))["size"]  # noqa: E731
         out, y, xmax, top = [], 3.5, 0.0, 3.5
@@ -530,9 +543,12 @@ block("s16_bias_rx", _RX_SRC, "s16_ctrl/s16_bias_rx", 38.5, 31.5, [
 # the hand placement above)
 # owner 13 Dec 04:45 ("I want common centroid"): MPR as a matched 2-slot array with end dummies (rx_mpr, the legs'
 # fingers), the rest simple
-_RX_DUM = ["XDUM_MPR_l vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4", "XDUM_MPR_r vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4"]
+# MN1 / MN2 on one NMOS gate line iin with 1 um end dummies (rx_mn, l1-nmos-arrays' generator)
+_RX_DUM = ["XDUM_MPR_l vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4", "XDUM_MPR_r vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4",
+           "XDUM_MN_l vss iin vss vss nfet_06v0 W=1u L=6u nf=1", "XDUM_MN_r vss iin vss vss nfet_06v0 W=1u L=6u nf=1"]
 auto_block("s16_bias_rx", _RX2_SRC, "s16_bias_rx", "s16_ctrl/s16_bias_rx", max_w=40.0,
-           groups=[("MPR", "rx_mpr", ("XMPR",), {"vpg_d": "vpg"})], add={"s16_bias_rx": _RX_DUM})
+           groups=[("MN", "rx_mn", ("XMN1", "XMN2"), {}), ("MPR", "rx_mpr", ("XMPR",), {"vpg_d": "vpg"})],
+           add={"s16_bias_rx": _RX_DUM})
 
 # bias_dist_pd redesigned (owner 13 Dec, via the coordinator; g2-slot 169c15ca): four cascoded legs per output (OA, BG,
 # harness, external), one-hot by cascode gate, 81 devices. Cutting corners (owner): the automatic placer, one generic

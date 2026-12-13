@@ -29,14 +29,14 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class s16_bias_rx (0):  Merged 11 parallel devices.
-Class s16_bias_rx (1):  Merged 1 parallel devices.
+Class s16_bias_rx (0):  Merged 12 parallel devices.
+Class s16_bias_rx (1):  Merged 2 parallel devices.
 Subcircuit summary:
 Circuit 1: s16_bias_rx                     |Circuit 2: s16_bias_rx                     
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (15->4)                          |pfet_06v0 (5->4)                           
-nfet_06v0 (3)                              |nfet_06v0 (3)                              
-Number of devices: 7                       |Number of devices: 7                       
+nfet_06v0 (5->4)                           |nfet_06v0 (5->4)                           
+Number of devices: 8                       |Number of devices: 8                       
 Number of nets: 7                          |Number of nets: 7                          
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
@@ -44,12 +44,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: s16_bias_rx                     |Circuit 2: s16_bias_rx                     
 -------------------------------------------|-------------------------------------------
-en                                         |en                                         
-vdd                                        |vdd                                        
-vss                                        |vss                                        
-vpg                                        |vpg                                        
 iin                                        |iin                                        
+en                                         |en                                         
 vpc                                        |vpc                                        
+vss                                        |vss                                        
+vdd                                        |vdd                                        
+vpg                                        |vpg                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes s16_bias_rx and s16_bias_rx are equivalent.

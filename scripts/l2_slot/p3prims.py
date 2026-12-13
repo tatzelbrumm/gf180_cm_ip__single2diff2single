@@ -27,7 +27,9 @@ MINE_RX = ("a9628c47", MINE[1], MINE[2])
 # committed (commit None), then pinned like the others
 WORKTREE = (None, MINE[1], MINE[2])
 # matched arrays of bias_dist_pd / s16_bias_rx (bd_prims.py, l1-pmos-arrays' generator 52fd4122)
-BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primitives/bd/netlist/schematic/{c}.cdl")    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primitives/bd/netlist/schematic/{c}.cdl")
+BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
+       "macros/l2_slot_primitives/bd_n/netlist/schematic/{c}_klayout.cdl")       # NMOS gate lines (rx_mn)    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)

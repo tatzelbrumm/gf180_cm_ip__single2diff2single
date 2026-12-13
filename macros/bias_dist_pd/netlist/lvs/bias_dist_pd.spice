@@ -1,4 +1,4 @@
-* bias_dist_pd: block reference from its sheet (169c15ca:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at ff47f737), written by scripts/l2_slot/p3block.py
+* bias_dist_pd: block reference from its sheet (169c15ca:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at f4a04a26), written by scripts/l2_slot/p3block.py
 * drawn, not on the sheet (BACKANNOTATION.md): 10 cards
 .subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg vpg_h0 vpc_h0 vpg_h1 vpc_h1 vpg_e vpc_e irb ivcm s2d_iref d2s_iref iref en_rb_b bch_s2d_b bch_d2s_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b iref_oa iref_oa_b iref_bg iref_bg_b
 XPM_irb_oa c_irb_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20

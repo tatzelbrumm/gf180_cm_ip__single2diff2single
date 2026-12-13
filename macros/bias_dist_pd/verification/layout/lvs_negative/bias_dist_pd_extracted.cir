@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 04:58
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 05:09
 
 .SUBCKT bias_dist_pd bch_d2s_b bch_s2d_b d2s_bg d2s_bg_b d2s_ext d2s_ext_b
 + d2s_hb d2s_hb_b d2s_iref d2s_oa d2s_oa_b en_rb_b irb irb_bg irb_bg_b irb_ext

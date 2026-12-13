@@ -1,6 +1,6 @@
 {
  "block": "bias_dist_pd",
- "sheets_commit": "ff47f737",
+ "sheets_commit": "f4a04a26",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/bias_dist_pd/verification/layout/drc/bias_dist_pd.klayout.drc/bias_dist_pd.lyrdb",
@@ -2333,6 +2333,16 @@
    "commit": null,
    "gds": "macros/l2_slot_primitives/layout/l2s_p_w20l1nf5.gds",
    "netlist": "macros/l2_slot_primitives/netlist/l2s_p_w20l1nf5.cdl"
+  },
+  "rx_mpr": {
+   "commit": null,
+   "gds": "macros/l2_slot_primitives/bd/layout/rx_mpr.gds",
+   "netlist": "macros/l2_slot_primitives/bd/netlist/schematic/rx_mpr.cdl"
+  },
+  "rx_mn": {
+   "commit": null,
+   "gds": "macros/l2_slot_primitives/bd_n/layout/gds/rx_mn.gds",
+   "netlist": "macros/l2_slot_primitives/bd_n/netlist/schematic/rx_mn_klayout.cdl"
   }
  }
 }
