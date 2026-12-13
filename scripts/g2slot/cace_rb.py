@@ -3,8 +3,9 @@
 ammeter Vam, ivcm = the bandgap leg), the dist's other two outputs into NMOS diodes, the slot-level bypass caps
 (macros/bypass_cap) on vcm / vref, pad_ref_rb on its own supply source Vb (its current without the reference).
 Reference select `ref`: 0 = OA (the bandgap always runs for vcm), 1 = bandgap (the OA core powered down), as slot_16.
-One transient per case: supply and enable ramp 0 -> vdd in 1 us, 40 us (start-up <= 3 us everywhere; a longer run
-only adds exposure to the cap_nmos_06v0_b timestep stall, seen once at 85 us); values = averages over 30 .. 40 us; start-up
+vcm / vref / currents: DC operating point (a transient of this bench stalls at random corners, cap_nmos_06v0_b);
+start-up: transient, supply and enable ramp 0 -> vdd in 1 us, 100 us, at the seven start-up cases of verification/v6;
+values = averages over 80 .. 100 us; start-up
 = first time vcm / vref reach 99 % of that value, counted from the end of the ramp.
 
 Writes
@@ -40,7 +41,7 @@ def p(inst, pin):
     return (x + dx, y + dy)
 
 
-def sheet(cace):
+def sheet(cace, analysis="tran"):
     s = Sheet()
     for n, (sym, x, y) in POS.items():
         if sym == "nfet":
@@ -88,10 +89,10 @@ def sheet(cace):
         stub(p(c, "c"), 0, -20, net, 1); gnd(p(c, "vss"))
     # source row
     Y, x0 = 0, 300
-    srcs = [("Vdd", "vdd", "PWL(0 0 \\{tr\\} \\{vdd\\})"), ("Vb", "vb", "PWL(0 0 \\{tr\\} \\{vdd\\})"),
-            ("Ven", "en", "PWL(0 0 \\{tr\\} \\{vdd\\})"), ("Venb", "en_b", "0"),
-            ("Voaen", "oaen", "PWL(0 0 \\{tr\\} \\{vdd*(1-ref)\\})"), ("Voaenb", "oaenb", "PWL(0 0 \\{tr\\} \\{vdd*ref\\})"),
-            ("Vsel", "sel", "PWL(0 0 \\{tr\\} \\{vdd*ref\\})"), ("Vselb", "selb", "PWL(0 0 \\{tr\\} \\{vdd*(1-ref)\\})"), ("Vz", "z", "0")]
+    srcs = [("Vdd", "vdd", "dc \\{vdd\\} PWL(0 0 \\{tr\\} \\{vdd\\})"), ("Vb", "vb", "dc \\{vdd\\} PWL(0 0 \\{tr\\} \\{vdd\\})"),
+            ("Ven", "en", "dc \\{vdd\\} PWL(0 0 \\{tr\\} \\{vdd\\})"), ("Venb", "en_b", "0"),
+            ("Voaen", "oaen", "dc \\{vdd*(1-ref)\\} PWL(0 0 \\{tr\\} \\{vdd*(1-ref)\\})"), ("Voaenb", "oaenb", "dc \\{vdd*ref\\} PWL(0 0 \\{tr\\} \\{vdd*ref\\})"),
+            ("Vsel", "sel", "dc \\{vdd*ref\\} PWL(0 0 \\{tr\\} \\{vdd*ref\\})"), ("Vselb", "selb", "dc \\{vdd*(1-ref)\\} PWL(0 0 \\{tr\\} \\{vdd*(1-ref)\\})"), ("Vz", "z", "0")]
     for k, (n, net, val) in enumerate(srcs):
         x = x0 + 160 * k
         s.inst("devices/vsource.sym", x, Y, 0, 0, f'name={n} value="{val}" savecurrent=false')
@@ -104,7 +105,7 @@ def sheet(cace):
            "(Ib = its current without the reference). XC / XB / XD: oa_core_pd, bg_core_pd, bias_dist_pd as in slot_16; iref = dist\n"
            "output 0 through the ammeter Vam; ivcm = the bandgap leg; outputs 1 / 2 into NMOS diodes (10 / 4 um). XCBM / XCBR: the slot's\n"
            "bypass_cap macros on vcm (576 um2) / vref (1296 um2). ref = 0: OA reference; ref = 1: bandgap (OA core powered down).\n"
-           "Supplies and enable ramp 0 -> vdd in tr = 1 us; values = averages over 30 .. 40 us; start-up = 99 % of the final value.",
+           "CACE: vcm / vref / currents at the DC operating point; start-up from the transient (ramp tr = 1 us, 99 % of the 80 .. 100 us value).",
            300, -1050, 0.35)
     if cace:
         model = ("* gf180mcuD: MOS and resistor corners independent; MOS-cap, BJT, diode typical\n"
@@ -118,7 +119,8 @@ def sheet(cace):
                  + "".join(f".include CACE\\{{root\\}}/../{m}/netlist/source/{m}.spice\n" for m in NEIGH)
                  + ".param vdd=CACE\\{vdd=5.0\\} ref=CACE\\{ref=0\\} tr=1u")
         fmt, head = "", ".include CACE\\{DUT_path\\}\n.temp CACE\\{temp=27\\}\n"
-        out = "echo $&Vcm $&Vref $&Ib $&Iref $&Tcm $&Tref > CACE\\{filename\\}_CACE\\{N\\}.data"
+        out = ("echo $&Vcm $&Vref $&Ib $&Iref $&Tcm $&Tref > CACE\\{filename\\}_CACE\\{N\\}.data" if analysis == "tran"
+               else "echo $&Vcm $&Vref $&Ib $&Iref > CACE\\{filename\\}_CACE\\{N\\}.data")
     else:
         model = ("* gf180mcuD, typical (the CACE deck varies the corners)\n.include $::180MCU_MODELS/design.ngspice\n"
                  ".lib $::180MCU_MODELS/sm141064.ngspice typical\n.lib $::180MCU_MODELS/sm141064.ngspice res_typical\n"
@@ -126,14 +128,22 @@ def sheet(cace):
                  ".lib $::180MCU_MODELS/sm141064.ngspice diode_typical\n.param vdd=5.0 ref=0 tr=1u")
         fmt, head = '\nformat="tcleval( @value )"', ".temp 27\n"
         out = "echo MEAS Vcm $&Vcm\necho MEAS Vref $&Vref\necho MEAS Ib $&Ib\necho MEAS Iref $&Iref\necho MEAS Tcm $&Tcm\necho MEAS Tref $&Tref"
-    ng = (head + "* rshunt 1 TOhm: without it the transient stalls (timestep too small) with the sheets' ad/as/pd/ps\n"
-          "* junction expressions; the slot benches use the same (vref differs by 0.15 mV at typical 5.0 V)\n"
-          ".option savecurrents=0 rshunt=1e12\n.control\ntran 0.1u 40u 0 0.2u\n"
-          "* a_*: a meas named like a node would shadow it\n"
-          + "".join(f"meas tran a_{n} avg {e} from=30u to=40u\n" for n, e in (("vcm", "v(vcm)"), ("vref", "v(vref)"), ("ib", "i(Vb)"), ("iref", "i(Vam)")))
-          + "let lcm = 0.99*a_vcm\nlet lref = 0.99*a_vref\nmeas tran a_tcm when v(vcm)=$&lcm cross=1\nmeas tran a_tref when v(vref)=$&lref cross=1\n"
-          "* SI units; CACE scales to the deck's units\nlet Vcm = a_vcm\nlet Vref = a_vref\nlet Ib = -a_ib\nlet Iref = a_iref\n"
-          "let Tcm = a_tcm - 1e-6\nlet Tref = a_tref - 1e-6\n" + out + "\n.endc")
+    if analysis == "op":
+        ng = (head + "* DC operating point (the sources' dc values): vcm, vref, currents. A transient of this bench stalls at\n"
+              "* random corners (cap_nmos_06v0_b, timestep too small or no progress); the op equals the transient at typical\n"
+              "* 5.0 V within 0.05 mV. Start-up: the transient template pad_ref_rb_tb_startup.sch.\n"
+              ".option savecurrents=0 rshunt=1e12\n.control\nop\n"
+              "* SI units; CACE scales to the deck's units\nlet Vcm = v(vcm)\nlet Vref = v(vref)\nlet Ib = -i(Vb)\nlet Iref = i(Vam)\n"
+              + out + "\n.endc")
+    else:
+        ng = (head + "* rshunt 1 TOhm: without it the transient stalls (timestep too small) with the sheets' ad/as/pd/ps\n"
+              "* junction expressions; the slot benches use the same (vref differs by 0.15 mV at typical 5.0 V)\n"
+              ".option savecurrents=0 rshunt=1e12\n.control\ntran 0.1u 100u 0 0.2u\n"
+              "* a_*: a meas named like a node would shadow it\n"
+              + "".join(f"meas tran a_{n} avg {e} from=80u to=100u\n" for n, e in (("vcm", "v(vcm)"), ("vref", "v(vref)"), ("ib", "i(Vb)"), ("iref", "i(Vam)")))
+              + "let lcm = 0.99*a_vcm\nlet lref = 0.99*a_vref\nmeas tran a_tcm when v(vcm)=$&lcm cross=1\nmeas tran a_tref when v(vref)=$&lref cross=1\n"
+              "* SI units; CACE scales to the deck's units\nlet Vcm = a_vcm\nlet Vref = a_vref\nlet Ib = -a_ib\nlet Iref = a_iref\n"
+              "let Tcm = a_tcm - 1e-6\nlet Tref = a_tref - 1e-6\n" + out + "\n.endc")
     s.inst("devices/code_shown.sym", 300, 120, 0, 0, f'name=MODEL only_toplevel=true{fmt}\nvalue="\n{model}\n"')
     s.inst("devices/code_shown.sym", 1500, 120, 0, 0, f'name=NGSPICE simulator=ngspice only_toplevel=true\nvalue="\n{ng}\n"')
     return "v {xschem version=3.4.8RC file_version=1.3}\nG {}\nK {}\nV {}\nS {}\nF {}\nE {}\n" + "\n".join(s.L) + "\n"
@@ -151,34 +161,48 @@ def res(name, disp, desc, unit, lo="any", hi="any"):
 
 def deck_yaml():
     tool = ("    tool:\n      ngspice:\n        template: pad_ref_rb_tb.sch\n        format: ascii\n        suffix: .data\n"
-            "        variables: [Vcm, Vref, Ib, Iref, Tcm, Tref]")
+            "        variables: [Vcm, Vref, Ib, Iref]")
+    tool_su = tool.replace("pad_ref_rb_tb.sch", "pad_ref_rb_tb_startup.sch").replace("[Vcm, Vref, Ib, Iref]", "[Vcm, Vref, Ib, Iref, Tcm, Tref]")
     corners = ("      corner_mos:\n        enumerate: [typical, ff, ss, sf, fs]\n      corner_r:\n        enumerate: [typical, ff, ss]\n"
-               "      temp:\n        enumerate: [-40, 27, 125]\n      ref:\n        enumerate: [0, 1]")
-    vref = res("Vref", "vref", f"vref band 0.47 .. 0.81 V: g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); kept "
-               f"until the owner decides on the hot end (coordinator 13 Dec); {LIM}", "V", 0.47, 0.81)
+               "      ref:\n        enumerate: [0, 1]")
+    VSRC = ("g2-input-pad's window band at vcm 1.12 V (3510adf9 section 9); at 125 C widened to 0.85 V (owner 13 Dec; "
+            "g2-input-pad 67dd4c07, docs/migration/g2-input-pad/vref125/README.md: vref 0.81 / 0.83 / 0.85 V inside the verified window)")
+    vref = lambda t: res("Vref", "vref", f"vref band at {t} C; {VSRC}; {LIM}", "V", 0.47, 0.85 if t == 125 else 0.81)
     ib = lambda hi, src: res("Ib", "replica current", f"pad_ref_rb's supply current without the reference; limit {src}", "uA", "any", hi)
     iref = res("Iref", "iref", "reference current into pad_ref_rb (dist output 0); reported, no limit (common rules)", "uA")
     tcm = res("Tcm", "start-up vcm", "vcm within 1 % of its final value, after the end of the 1 us ramp; no limit (v6 README: none)", "us")
     tref = res("Tref", "start-up vref", "vref within 1 % of its final value, after the end of the 1 us ramp; no limit", "us")
     P = []
-    for name, vdds, vlo, vhi, why in (("dc_3v0_params", "[3.0]", 1.03, 1.15, "3.0 V"), ("dc_hi_params", "[3.3, 5.0, 5.5]", 1.03, 1.25, "3.3 / 5.0 / 5.5 V")):
-        P.append(f"  {name}:\n    description: \"vcm, vref, replica current and start-up at vdd {why}, MOS x R independent, -40 / 27 / 125 C, "
-                 f"OA (ref 0) and bandgap (ref 1)\"\n    spec:\n"
-                 + "\n".join([res("Vcm", "vcm", f"SPEC pad_ref_rb vcm band at {why} (docs/SPEC.md; coordinator LIMIT_CHANGES.md)", "V", vlo, vhi),
-                              vref, ib(46, "SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"), iref, tcm, tref])
-                 + f"\n{tool}\n    conditions:\n      vdd:\n        enumerate: {vdds}\n{corners}")
+    for name, vdds, vlo, vhi, why in (("dc_3v0", "[3.0]", 1.03, 1.15, "3.0 V"), ("dc_hi", "[3.3, 5.0, 5.5]", 1.03, 1.25, "3.3 / 5.0 / 5.5 V")):
+        for t in (-40, 27, 125):   # one parameter per temperature: the vref band depends on it
+            tn = f"m{-t}" if t < 0 else str(t)
+            P.append(f"  {name}_{tn}C_params:\n    description: \"vcm, vref and replica current (DC operating point) at vdd {why}, {t} C, MOS x R independent, "
+                     f"OA (ref 0) and bandgap (ref 1)\"\n    spec:\n"
+                     + "\n".join([res("Vcm", "vcm", f"SPEC pad_ref_rb vcm band at {why} (docs/SPEC.md; coordinator LIMIT_CHANGES.md)", "V", vlo, vhi),
+                                  vref(t), ib(46, "SPEC <= 46 uA over all corners (owner, LIMIT_CHANGES 95f8bf7a)"), iref])
+                     + f"\n{tool}\n    conditions:\n      vdd:\n        enumerate: {vdds}\n      temp:\n        typical: {t}\n{corners}")
     P.append("  ib_typ_params:\n    description: \"replica current at typical / typical R / 27 C, 3.0 .. 5.5 V, both references\"\n    spec:\n"
              + "\n".join([ib(35, "SPEC <= 35 uA typical 27 C 3.0 .. 5.5 V (owner, LIMIT_CHANGES 95f8bf7a)"), iref])
-             + "\n" + tool.replace("[Vcm, Vref, Ib, Iref, Tcm, Tref]", "[null, null, Ib, Iref, null, null]")
+             + "\n" + tool.replace("[Vcm, Vref, Ib, Iref]", "[null, null, Ib, Iref]")
              + "\n    conditions:\n      vdd:\n        enumerate: [3.0, 3.3, 5.0, 5.5]\n      corner_mos:\n        typical: typical\n"
                "      corner_r:\n        typical: typical\n      temp:\n        typical: 27\n      ref:\n        enumerate: [0, 1]")
+    # start-up: the seven cases of verification/v6 (rb_v6.py startup), one parameter each (CACE takes cartesian products)
+    for mos, r, t, v in (("typical", "typical", 27, 3.3), ("typical", "typical", 27, 5.0), ("ss", "ss", -40, 3.0), ("ss", "ff", -40, 3.0),
+                         ("ff", "ss", -40, 3.0), ("ff", "ff", 125, 5.5), ("ss", "ss", 125, 3.0)):
+        tn = f"m{-t}" if t < 0 else str(t)
+        P.append(f"  startup_{mos}_{r}_{tn}C_{str(v).replace('.', 'v')}_params:\n    description: \"start-up (transient: supply and enable "
+                 f"ramp 0 -> vdd in 1 us), OA reference, {mos} / R {r}, {t} C, {v} V (the start-up set of {LIM})\"\n    spec:\n"
+                 + "\n".join([tcm, tref, res("Vcm", "vcm", "settled vcm, 80 .. 100 us (reported here; limited in dc_*)", "V"),
+                              res("Vref", "vref", "settled vref (reported here; limited in dc_*)", "V"), res("Ib", "replica current", "reported here", "uA"), iref])
+                 + f"\n{tool_su}\n    conditions:\n      vdd:\n        typical: {v}\n      corner_mos:\n        typical: {mos}\n"
+                   f"      corner_r:\n        typical: {r}\n      temp:\n        typical: {t}\n      ref:\n        typical: 0")
     head = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
 #--------------------------------------------------------------
 # CACE deck pad_ref_rb (g2-slot, 13 Dec 2026): the replica bias as a full macro (owner 13 Dec, via the coordinator).
 # Written by scripts/g2slot/cace_rb.py with its template; edit the generator. Structure of the existing decks
 # (macros/OgueyAebischerBias, macros/slot_16). Bench = scripts/g2slot/rb_v6.py drawn (templates/pad_ref_rb_tb.sch).
-# Limits and their sources: {LIM} (vref band 0.47 .. 0.81 V; vcm SPEC; replica current SPEC 35 uA typical /
+# Limits and their sources: {LIM} (vref band 0.47 .. 0.81 V, 0.47 .. 0.85 V at 125 C; vcm SPEC; replica current SPEC 35 uA typical /
 # 46 uA max; start-up reported). Replica state: BNC 1u/15u (owner 13 Dec, option (b)), F = 4 x CX.
 #--------------------------------------------------------------
 
@@ -270,7 +294,8 @@ def prim(path):
 
 
 def files():
-    f = {f"{TB}/pad_ref_rb_tb.sch": sheet(False), f"{TPL}/pad_ref_rb_tb.sch": sheet(True), f"{DECK}/pad_ref_rb.yaml": deck_yaml()}
+    f = {f"{TB}/pad_ref_rb_tb.sch": sheet(False), f"{TPL}/pad_ref_rb_tb.sch": sheet(True, "op"),
+         f"{TPL}/pad_ref_rb_tb_startup.sch": sheet(True, "tran"), f"{DECK}/pad_ref_rb.yaml": deck_yaml()}
     f.update({f"{TPL}/{n}.sym": prim(pth) for n, pth in NEIGH.items()})
     return f
 

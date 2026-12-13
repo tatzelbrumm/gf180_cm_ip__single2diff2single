@@ -102,28 +102,28 @@ C {devices/gnd.sym} 1800 -340 0 0 {name=g_1800_340 lab=0}
 N 1980 -460 1980 -480 {lab=vref}
 C {devices/lab_pin.sym} 1980 -480 0 1 {name=l_vref_1980_480 sig_type=std_logic lab=vref}
 C {devices/gnd.sym} 1980 -340 0 0 {name=g_1980_340 lab=0}
-C {devices/vsource.sym} 300 0 0 0 {name=Vdd value="PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
+C {devices/vsource.sym} 300 0 0 0 {name=Vdd value="dc \{vdd\} PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
 N 300 -30 300 -70 {lab=vdd}
 C {devices/lab_pin.sym} 300 -70 0 1 {name=l_vdd_300_70 sig_type=std_logic lab=vdd}
-C {devices/vsource.sym} 460 0 0 0 {name=Vb value="PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
+C {devices/vsource.sym} 460 0 0 0 {name=Vb value="dc \{vdd\} PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
 N 460 -30 460 -70 {lab=vb}
 C {devices/lab_pin.sym} 460 -70 0 1 {name=l_vb_460_70 sig_type=std_logic lab=vb}
-C {devices/vsource.sym} 620 0 0 0 {name=Ven value="PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
+C {devices/vsource.sym} 620 0 0 0 {name=Ven value="dc \{vdd\} PWL(0 0 \{tr\} \{vdd\})" savecurrent=false}
 N 620 -30 620 -70 {lab=en}
 C {devices/lab_pin.sym} 620 -70 0 1 {name=l_en_620_70 sig_type=std_logic lab=en}
 C {devices/vsource.sym} 780 0 0 0 {name=Venb value="0" savecurrent=false}
 N 780 -30 780 -70 {lab=en_b}
 C {devices/lab_pin.sym} 780 -70 0 1 {name=l_en_b_780_70 sig_type=std_logic lab=en_b}
-C {devices/vsource.sym} 940 0 0 0 {name=Voaen value="PWL(0 0 \{tr\} \{vdd*(1-ref)\})" savecurrent=false}
+C {devices/vsource.sym} 940 0 0 0 {name=Voaen value="dc \{vdd*(1-ref)\} PWL(0 0 \{tr\} \{vdd*(1-ref)\})" savecurrent=false}
 N 940 -30 940 -70 {lab=oaen}
 C {devices/lab_pin.sym} 940 -70 0 1 {name=l_oaen_940_70 sig_type=std_logic lab=oaen}
-C {devices/vsource.sym} 1100 0 0 0 {name=Voaenb value="PWL(0 0 \{tr\} \{vdd*ref\})" savecurrent=false}
+C {devices/vsource.sym} 1100 0 0 0 {name=Voaenb value="dc \{vdd*ref\} PWL(0 0 \{tr\} \{vdd*ref\})" savecurrent=false}
 N 1100 -30 1100 -70 {lab=oaenb}
 C {devices/lab_pin.sym} 1100 -70 0 1 {name=l_oaenb_1100_70 sig_type=std_logic lab=oaenb}
-C {devices/vsource.sym} 1260 0 0 0 {name=Vsel value="PWL(0 0 \{tr\} \{vdd*ref\})" savecurrent=false}
+C {devices/vsource.sym} 1260 0 0 0 {name=Vsel value="dc \{vdd*ref\} PWL(0 0 \{tr\} \{vdd*ref\})" savecurrent=false}
 N 1260 -30 1260 -70 {lab=sel}
 C {devices/lab_pin.sym} 1260 -70 0 1 {name=l_sel_1260_70 sig_type=std_logic lab=sel}
-C {devices/vsource.sym} 1420 0 0 0 {name=Vselb value="PWL(0 0 \{tr\} \{vdd*(1-ref)\})" savecurrent=false}
+C {devices/vsource.sym} 1420 0 0 0 {name=Vselb value="dc \{vdd*(1-ref)\} PWL(0 0 \{tr\} \{vdd*(1-ref)\})" savecurrent=false}
 N 1420 -30 1420 -70 {lab=selb}
 C {devices/lab_pin.sym} 1420 -70 0 1 {name=l_selb_1420_70 sig_type=std_logic lab=selb}
 C {devices/vsource.sym} 1580 0 0 0 {name=Vz value="0" savecurrent=false}
@@ -136,7 +136,7 @@ T {Written by scripts/g2slot/cace_rb.py: edit the generator, not this sheet. DUT
 (Ib = its current without the reference). XC / XB / XD: oa_core_pd, bg_core_pd, bias_dist_pd as in slot_16; iref = dist
 output 0 through the ammeter Vam; ivcm = the bandgap leg; outputs 1 / 2 into NMOS diodes (10 / 4 um). XCBM / XCBR: the slot's
 bypass_cap macros on vcm (576 um2) / vref (1296 um2). ref = 0: OA reference; ref = 1: bandgap (OA core powered down).
-Supplies and enable ramp 0 -> vdd in tr = 1 us; values = averages over 30 .. 40 us; start-up = 99 % of the final value.} 300 -1050 0 0 0.35 0.35 {}
+CACE: vcm / vref / currents at the DC operating point; start-up from the transient (ramp tr = 1 us, 99 % of the 80 .. 100 us value).} 300 -1050 0 0 0.35 0.35 {}
 C {devices/code_shown.sym} 300 120 0 0 {name=MODEL only_toplevel=true
 value="
 * gf180mcuD: MOS and resistor corners independent; MOS-cap, BJT, diode typical
@@ -157,27 +157,17 @@ C {devices/code_shown.sym} 1500 120 0 0 {name=NGSPICE simulator=ngspice only_top
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp=27\}
-* rshunt 1 TOhm: without it the transient stalls (timestep too small) with the sheets' ad/as/pd/ps
-* junction expressions; the slot benches use the same (vref differs by 0.15 mV at typical 5.0 V)
+* DC operating point (the sources' dc values): vcm, vref, currents. A transient of this bench stalls at
+* random corners (cap_nmos_06v0_b, timestep too small or no progress); the op equals the transient at typical
+* 5.0 V within 0.05 mV. Start-up: the transient template pad_ref_rb_tb_startup.sch.
 .option savecurrents=0 rshunt=1e12
 .control
-tran 0.1u 40u 0 0.2u
-* a_*: a meas named like a node would shadow it
-meas tran a_vcm avg v(vcm) from=30u to=40u
-meas tran a_vref avg v(vref) from=30u to=40u
-meas tran a_ib avg i(Vb) from=30u to=40u
-meas tran a_iref avg i(Vam) from=30u to=40u
-let lcm = 0.99*a_vcm
-let lref = 0.99*a_vref
-meas tran a_tcm when v(vcm)=$&lcm cross=1
-meas tran a_tref when v(vref)=$&lref cross=1
+op
 * SI units; CACE scales to the deck's units
-let Vcm = a_vcm
-let Vref = a_vref
-let Ib = -a_ib
-let Iref = a_iref
-let Tcm = a_tcm - 1e-6
-let Tref = a_tref - 1e-6
-echo $&Vcm $&Vref $&Ib $&Iref $&Tcm $&Tref > CACE\{filename\}_CACE\{N\}.data
+let Vcm = v(vcm)
+let Vref = v(vref)
+let Ib = -i(Vb)
+let Iref = i(Vam)
+echo $&Vcm $&Vref $&Ib $&Iref > CACE\{filename\}_CACE\{N\}.data
 .endc
 "}

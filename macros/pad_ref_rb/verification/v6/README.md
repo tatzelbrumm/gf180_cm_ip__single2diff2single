@@ -15,6 +15,15 @@ python3 scripts/g2slot/rb_v6.py startup macros/pad_ref_rb/verification/v6/startu
 
 (each grid about 5.5 min with 4 jobs; start-up seconds)
 
+**vref band since 13 Dec (owner, via the coordinator):** 0.47 .. 0.81 V at -40 / 27 C, **0.47 .. 0.85 V at 125 C**
+(g2-input-pad `claude/g2-input-pad` 67dd4c07, `docs/migration/g2-input-pad/vref125/README.md`: vref 0.81 / 0.83 / 0.85 V
+at 125 C inside the verified window, no failure). Re-evaluated without new simulation
+(`python3 scripts/g2slot/rb_v6.py recount macros/pad_ref_rb/verification/v6/corners.json`, `... corners_bg.json`):
+**OA 180 / 180 pass; bandgap 149 / 180** (-40 C 52 / 60: vref down to 0.443 V; 27 C 60 / 60; 125 C 37 / 60: vref up to
+0.994 V). The tables below use the band as it was when they were made (0.47 .. 0.81 V everywhere). The `pass` / `FAIL`
+column of `corners*.txt` is that older band too; the recount is the current one. Deck:
+`macros/pad_ref_rb/verification/cace/results/README.md` (same numbers).
+
 **Current state: owner's option (b), 13 Dec** (replica BNC 1u/15u, deliberately not a copy of the pad's 1u/6u;
 F = 4 x CX = 30u/3u nf 2 m 4). The tables below are this state. The re-sync with BNC copied (1u/6u) is kept further
 down as the run that led to the decision.

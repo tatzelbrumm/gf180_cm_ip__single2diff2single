@@ -3,9 +3,10 @@ vcm / vref / replica supply current over the joint corners with the MOS and the 
 and start-up. Bench: oa_core_pd + bg_core_pd + bias_dist_pd feed pad_ref_rb as in slot_16 (iref = dist output 0 from
 the OA reference, ivcm = the bandgap leg); the slot-level bypass caps (macros/bypass_cap, vcm 576 / vref 1296 um2) on
 the outputs; pad_ref_rb on its own supply source Vb (current without the reference, as the SPEC deck measures it).
-Limits: vref band 0.47 .. 0.81 V (g2-input-pad's window band at vcm 1.12 V, 3510adf9 section 9); vcm SPEC pad_ref_rb
+Limits: vref band 0.47 .. 0.81 V, at 125 C 0.47 .. 0.85 V (g2-input-pad 3510adf9 section 9; 67dd4c07 vref125); vcm SPEC pad_ref_rb
 1.03 .. 1.25 V (1.15 V at 3.0 V); replica current SPEC <= 35 uA typical 27 C, <= 46 uA all corners.
-Usage: python3 scripts/g2slot/rb_v6.py corners <out.json> [oa|bg]  (5 MOS x 3 R x 3 T x 4 supplies = 180 runs; iref from the OA
+Usage: python3 scripts/g2slot/rb_v6.py recount <grid.json>         (the stored grid against the current limits)
+       python3 scripts/g2slot/rb_v6.py corners <out.json> [oa|bg]  (5 MOS x 3 R x 3 T x 4 supplies = 180 runs; iref from the OA
                                                                  reference (default) or the bandgap, refsel)
        python3 scripts/g2slot/rb_v6.py startup <out.json>      (supply + enable ramp 0 -> V in 1 us, 7 corners)"""
 import json, os, sys
@@ -16,7 +17,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 INC = "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\n"
               for m in ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "bypass_cap"])
 MOS, RES, TEMPS, VDDS = ["typical", "ff", "ss", "sf", "fs"], ["typical", "ff", "ss"], [-40, 27, 125], [3.0, 3.3, 5.0, 5.5]
-VREF_BAND, ITYP, IMAX = (0.47, 0.81), 35e-6, 46e-6
+ITYP, IMAX = 35e-6, 46e-6
+# vref band: 0.47 .. 0.81 V; at 125 C 0.47 .. 0.85 V (owner 13 Dec; g2-input-pad 67dd4c07 docs/migration/g2-input-pad/vref125/README.md:
+# vref 0.81 / 0.83 / 0.85 V at 125 C inside the verified window, no failure)
+VREF_BAND = lambda t: (0.47, 0.85) if t == 125 else (0.47, 0.81)
 VCM_BAND = lambda v: (1.03, 1.15 if v == 3.0 else 1.25)
 
 
@@ -62,7 +66,7 @@ def run(case, startup=False):
 
 def check(row):
     f = []
-    lo, hi = VREF_BAND
+    lo, hi = VREF_BAND(row["temp"])
     if not lo <= row["vref"] <= hi:
         f.append(f"vref {row['vref']:.4f} outside {lo}..{hi}")
     lo, hi = VCM_BAND(row["vdd"])
@@ -77,6 +81,15 @@ def check(row):
 
 if __name__ == "__main__":
     what, out = sys.argv[1], sys.argv[2]
+    if what == "recount":   # re-evaluate a stored grid (json) against the current limits, no simulation
+        rows = json.load(open(out))
+        for r in rows:
+            r["fail"] = check(r)
+        for t in TEMPS:
+            x = [r for r in rows if r["temp"] == t]
+            print(f"{t:4d} C: {sum(not r['fail'] for r in x)} / {len(x)} pass, vref {min(r['vref'] for r in x):.4f} .. {max(r['vref'] for r in x):.4f} V, band {VREF_BAND(t)}")
+        print(f"{len(rows)} runs, {sum(not r['fail'] for r in rows)} pass")
+        sys.exit(0)
     if what == "corners":
         ref = sys.argv[3] if len(sys.argv) > 3 else "oa"
         cases = [(m, r, t, v, ref) for m in MOS for r in RES for t in TEMPS for v in VDDS]
