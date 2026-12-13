@@ -348,26 +348,24 @@ def bd_rxh0_pmos(cell_name="bd_rxh0_pmos"):
 
 
 def bd_rxh1_pmos(cell_name="bd_rxh1_pmos"):
-    m = _mirror("vpg_h1", {"I": ("PM_irb_hb", "c_irb_hb"), "V": ("PM_ivcm_hb", "c_ivcm_hb"),
-                           "R": ("MPR_h1", "vpg_h1")},
-                list("IVVIRR"), list("RRIVVI"))
-    pi, pv = ("PC_irb_hb", "c_irb_hb", "d_irb"), ("PC_ivcm_hb", "c_ivcm_hb", "ivcm")
+    # g2-slot 2ccae785 (owner, 13 Dec: vcm from the bandgap only): the ivcm leg (PM_ivcm_hb, PC_ivcm_hb) is gone
+    m = _mirror("vpg_h1", {"I": ("PM_irb_hb", "c_irb_hb"), "R": ("MPR_h1", "vpg_h1")},
+                list("IIRR"), list("RRII"))
     c = dict(l=1.0, w=6.0, segs=[
-        dict(gate="vpcl_irb_hb", islands=[pi, pv, pv, pi]),
+        dict(gate="vpcl_irb_hb", islands=[("PC_irb_hb", "c_irb_hb", "d_irb")] * 2),
         dict(gate="vpc_h1", islands=[("MPRC_h1", "vpg_h1", "vpc_h1")] * 2)])
-    return rx_stack(m, c, cell_name, port_order=["vpg_h1", "vpc_h1", "vpcl_irb_hb", "d_irb", "ivcm", "vdd"])
+    return rx_stack(m, c, cell_name, port_order=["vpg_h1", "vpc_h1", "vpcl_irb_hb", "d_irb", "vdd"])
 
 
 def bd_rxe_pmos(cell_name="bd_rxe_pmos"):
-    m = _mirror("vpg_e", {"I": ("PM_irb_ext", "c_irb_ext"), "V": ("PM_ivcm_ext", "c_ivcm_ext"),
-                          "S": ("PM_s2d_iref_ext", "c_s2d_iref_ext"), "D": ("PM_d2s_iref_ext", "c_d2s_iref_ext"),
-                          "R": ("MPR_e", "vpg_e")},
-                list("IVVISSDDRR"), list("RRDDSSIVVI"))
-    pi, pv = ("PC_irb_ext", "c_irb_ext", "d_irb"), ("PC_ivcm_ext", "c_ivcm_ext", "ivcm")
+    # g2-slot 2ccae785: the ivcm leg (PM_ivcm_ext, PC_ivcm_ext) is gone
+    m = _mirror("vpg_e", {"I": ("PM_irb_ext", "c_irb_ext"), "S": ("PM_s2d_iref_ext", "c_s2d_iref_ext"),
+                          "D": ("PM_d2s_iref_ext", "c_d2s_iref_ext"), "R": ("MPR_e", "vpg_e")},
+                list("IISSDDRR"), list("RRDDSSII"))
     c = dict(l=1.0, w=6.0, segs=[
-        dict(gate="vpcl_irb_ext", islands=[pi, pv, pv, pi]),
+        dict(gate="vpcl_irb_ext", islands=[("PC_irb_ext", "c_irb_ext", "d_irb")] * 2),
         dict(gate="vpcl_s2d_ext", islands=[("PC_s2d_iref_ext", "c_s2d_iref_ext", "d_s2d_iref")] * 2),
         dict(gate="vpcl_d2s_ext", islands=[("PC_d2s_iref_ext", "c_d2s_iref_ext", "d_d2s_iref")] * 2),
         dict(gate="vpc_e", islands=[("MPRC_e", "vpg_e", "vpc_e")] * 2)])
     return rx_stack(m, c, cell_name, port_order=["vpg_e", "vpc_e", "vpcl_irb_ext", "vpcl_s2d_ext", "vpcl_d2s_ext",
-                                                 "d_irb", "ivcm", "d_s2d_iref", "d_d2s_iref", "vdd"])
+                                                 "d_irb", "d_s2d_iref", "d_d2s_iref", "vdd"])

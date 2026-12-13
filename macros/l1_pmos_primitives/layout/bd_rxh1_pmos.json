@@ -4,8 +4,6 @@
  "mirror_rows": [
   [
    "I",
-   "V",
-   "V",
    "I",
    "R",
    "R"
@@ -14,8 +12,6 @@
    "R",
    "R",
    "I",
-   "V",
-   "V",
    "I"
   ]
  ],
@@ -23,10 +19,6 @@
   "I": [
    "PM_irb_hb",
    "c_irb_hb"
-  ],
-  "V": [
-   "PM_ivcm_hb",
-   "c_ivcm_hb"
   ],
   "R": [
    "MPR_h1",
@@ -38,8 +30,6 @@
    "gate": "vpcl_irb_hb",
    "islands": [
     "PC_irb_hb",
-    "PC_ivcm_hb",
-    "PC_ivcm_hb",
     "PC_irb_hb"
    ]
   },
@@ -113,65 +103,49 @@
  "bbox": [
   0.0,
   0.0,
-  48.88,
-  22.1
+  35.26,
+  20.12
  ],
  "size": [
-  48.88,
-  22.1
+  35.26,
+  20.12
  ],
  "pins": [
   {
    "name": "vdd",
    "layer": "m1",
-   "x": 24.44,
+   "x": 17.63,
    "y": 1.19
   },
   {
    "name": "vpg_h1",
    "layer": "m2",
-   "x": 46.5,
-   "y": 13.75
+   "x": 32.88,
+   "y": 12.1
   },
   {
    "name": "vpc_h1",
    "layer": "m2",
-   "x": 46.76,
-   "y": 3.11
+   "x": 33.14,
+   "y": 2.45
   },
   {
    "name": "d_irb",
    "layer": "m2",
-   "x": 6.73,
+   "x": 5.83,
    "y": 1.79
-  },
-  {
-   "name": "ivcm",
-   "layer": "m2",
-   "x": 13.09,
-   "y": 2.45
   },
   {
    "name": "vpcl_irb_hb",
    "layer": "m2",
-   "x": 4.22,
-   "y": 4.49
+   "x": 3.32,
+   "y": 3.83
   }
  ],
  "devices": [
   [
    "PM_irb_hb",
    "c_irb_hb",
-   "vpg_h1",
-   "vdd",
-   "vdd",
-   24.0,
-   4.0,
-   4
-  ],
-  [
-   "PM_ivcm_hb",
-   "c_ivcm_hb",
    "vpg_h1",
    "vdd",
    "vdd",
@@ -204,16 +178,6 @@
    "d_irb",
    "vpcl_irb_hb",
    "c_irb_hb",
-   "vdd",
-   12.0,
-   1.0,
-   2
-  ],
-  [
-   "PC_ivcm_hb",
-   "ivcm",
-   "vpcl_irb_hb",
-   "c_ivcm_hb",
    "vdd",
    12.0,
    1.0,

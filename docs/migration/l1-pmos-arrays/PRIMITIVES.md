@@ -105,9 +105,11 @@ island stub is a full-width via strip (11 vias), gate heads 7 (mirror) / 4 (casc
 | cell | outline um | mirror lines A / B | cascode line (segments) | LU.4 / LU.7 |
 | --- | --- | --- | --- | --- |
 | `bd_rxh0_pmos` | 50.28 x 22.10 | X X Y Y R R / R R Y Y X X (X = PM_s2d, Y = PM_d2s, R = MPR_h0) | PC_s2d x2 (vpcl_s2d_hb) / PC_d2s x2 (vpcl_d2s_hb) / MPRC_h0 x2 (vpc_h0) | 5.28 um / 5.0 % |
-| `bd_rxh1_pmos` | 48.88 x 22.10 | I V V I R R / R R I V V I (I = PM_irb, V = PM_ivcm) | PC_irb, PC_ivcm, PC_ivcm, PC_irb (vpcl_irb_hb) / MPRC_h1 x2 (vpc_h1) | 5.28 um / 4.9 % |
-| `bd_rxe_pmos` | 78.92 x 26.06 | I V V I S S D D R R / R R D D S S I V V I | PC_irb, PC_ivcm, PC_ivcm, PC_irb (vpcl_irb_ext) / PC_s2d x2 / PC_d2s x2 / MPRC_e x2 (vpc_e) | 5.38 um / 4.7 % |
+| `bd_rxh1_pmos` | 35.26 x 20.12 | I I R R / R R I I (I = PM_irb_hb) | PC_irb_hb x2 (vpcl_irb_hb) / MPRC_h1 x2 (vpc_h1) | 5.06 um / 5.3 % |
+| `bd_rxe_pmos` | 65.30 x 24.08 | I I S S D D R R / R R D D S S I I | PC_irb x2 (vpcl_irb_ext) / PC_s2d x2 / PC_d2s x2 / MPRC_e x2 (vpc_e) | 5.28 um / 4.8 % |
 
+- Update the same day (g2-slot 2ccae785, owner: vcm from the bandgap only): H1 and E lose their ivcm leg
+  (PM_ivcm_*, PC_ivcm_*, port ivcm); `bd_rxh0_pmos` unchanged.
 - Dummies (for the sheets and the LVS reference), per cell: DM, D = S = B = vdd, G = vpg_x, W 4u L 4u nf 4 (four 1 um
   islands, one at each end of both mirror lines); DCW, D = S = B = vdd, G = the first cascode segment's gate (vpcl_s2d_hb
   / vpcl_irb_hb / vpcl_irb_ext), W 1u L 1u nf 1; DCE, D = S = B = vdd, G = vpc_x, W 1u L 1u nf 1.
@@ -126,8 +128,8 @@ released `pmos_dda_pairs6` (41.64 x 28.52) and `pmos_dda_tails6` (40.12 x 42.58)
 | cell | outline | how it is narrower | latch-up (`lu_check.py --per-well`) |
 | --- | --- | --- | --- |
 | `bd_rxh0_pmos` | `bias_dist_pd`, receiver H0 (13 Dec): PM_s2d / PM_d2s_iref_hb + MPR_h0 (common centroid), cascodes PC_* + MPRC_h0, c_* local | 50.28 x 22.10 | review, 13 Dec |
-| `bd_rxh1_pmos` | `bias_dist_pd`, receiver H1: PM_irb / PM_ivcm_hb + MPR_h1, cascodes + MPRC_h1 | 48.88 x 22.10 | review, 13 Dec |
-| `bd_rxe_pmos` | `bias_dist_pd`, receiver E: four legs + MPR_e, cascodes + MPRC_e | 78.92 x 26.06 | review, 13 Dec |
+| `bd_rxh1_pmos` | `bias_dist_pd`, receiver H1: PM_irb_hb + MPR_h1, PC_irb_hb + MPRC_h1 (ivcm leg gone, g2-slot 2ccae785) | 35.26 x 20.12 | review, 13 Dec |
+| `bd_rxe_pmos` | `bias_dist_pd`, receiver E: legs irb, s2d, d2s + MPR_e, cascodes + MPRC_e (ivcm leg gone, 2ccae785) | 65.30 x 24.08 | review, 13 Dec |
 | `pmos_dda_pairs6_narrow` | 37.00 x 27.68 | each tub without a closed ring: one n+ tap strip (2 contact rows) on the side facing the other row, the outer source strips on Metal1 down onto it; the n-well 0.60 around the p+ COMP on the other sides; column pitch 6.30 (was 6.94); W / E margin 0.45 | each of the 12 tubs: LU.4 10.52 um, LU.7 3.9 % |
 | `pmos_dda_tails6_narrow` | 36.72 x 45.08 | no ring sides on W / E (the n-well 0.60 beyond the end dummies); taps: N / S ring sides (3 contact rows) and the middle strip (4 rows); the middle source strips reach vdd through the end dummies' plates; column gap 0.36 (was 0.40); W / E margin 0.50 (Dualgate 0.40 beyond the gate heads, DV.8) | one well: LU.4 9.53 um, LU.7 3.3 % (2.0 % with two rows) |
 | stacked, tails below pairs | 37.00 x 72.76 | `row_check.py --ns` | DRC 0, LVS match (nets kept apart) |

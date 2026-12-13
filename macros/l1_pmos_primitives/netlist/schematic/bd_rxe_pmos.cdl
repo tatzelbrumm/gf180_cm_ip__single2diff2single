@@ -1,13 +1,11 @@
 * bd_rxe_pmos: reference netlist written by scripts/primitives/pmos_arrays.py
-.subckt bd_rxe_pmos vpg_e vpc_e vpcl_irb_ext vpcl_s2d_ext vpcl_d2s_ext d_irb ivcm d_s2d_iref d_d2s_iref vdd
+.subckt bd_rxe_pmos vpg_e vpc_e vpcl_irb_ext vpcl_s2d_ext vpcl_d2s_ext d_irb d_s2d_iref d_d2s_iref vdd
 MPM_irb_ext c_irb_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
-MPM_ivcm_ext c_ivcm_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
 MPM_s2d_iref_ext c_s2d_iref_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
 MPM_d2s_iref_ext c_d2s_iref_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
 MMPR_e vpg_e vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
 MDM vdd vpg_e vdd vdd pfet_06v0 W=4u L=4u nf=4
 MPC_irb_ext d_irb vpcl_irb_ext c_irb_ext vdd pfet_06v0 W=12u L=1u nf=2
-MPC_ivcm_ext ivcm vpcl_irb_ext c_ivcm_ext vdd pfet_06v0 W=12u L=1u nf=2
 MPC_s2d_iref_ext d_s2d_iref vpcl_s2d_ext c_s2d_iref_ext vdd pfet_06v0 W=12u L=1u nf=2
 MPC_d2s_iref_ext d_d2s_iref vpcl_d2s_ext c_d2s_iref_ext vdd pfet_06v0 W=12u L=1u nf=2
 MMPRC_e vpc_e vpc_e vpg_e vdd pfet_06v0 W=12u L=1u nf=2

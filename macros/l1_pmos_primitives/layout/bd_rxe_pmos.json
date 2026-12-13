@@ -4,8 +4,6 @@
  "mirror_rows": [
   [
    "I",
-   "V",
-   "V",
    "I",
    "S",
    "S",
@@ -22,8 +20,6 @@
    "S",
    "S",
    "I",
-   "V",
-   "V",
    "I"
   ]
  ],
@@ -31,10 +27,6 @@
   "I": [
    "PM_irb_ext",
    "c_irb_ext"
-  ],
-  "V": [
-   "PM_ivcm_ext",
-   "c_ivcm_ext"
   ],
   "S": [
    "PM_s2d_iref_ext",
@@ -54,8 +46,6 @@
    "gate": "vpcl_irb_ext",
    "islands": [
     "PC_irb_ext",
-    "PC_ivcm_ext",
-    "PC_ivcm_ext",
     "PC_irb_ext"
    ]
   },
@@ -151,89 +141,73 @@
  "bbox": [
   0.0,
   0.0,
-  78.92,
-  26.06
+  65.3,
+  24.08
  ],
  "size": [
-  78.92,
-  26.06
+  65.3,
+  24.08
  ],
  "pins": [
   {
    "name": "vdd",
    "layer": "m1",
-   "x": 39.46,
+   "x": 32.65,
    "y": 1.19
   },
   {
    "name": "vpg_e",
    "layer": "m2",
-   "x": 76.54,
-   "y": 17.05
+   "x": 62.92,
+   "y": 15.4
   },
   {
    "name": "vpc_e",
    "layer": "m2",
-   "x": 76.8,
-   "y": 4.43
+   "x": 63.18,
+   "y": 3.77
   },
   {
    "name": "d_irb",
    "layer": "m2",
-   "x": 8.53,
+   "x": 7.63,
    "y": 1.79
-  },
-  {
-   "name": "ivcm",
-   "layer": "m2",
-   "x": 14.89,
-   "y": 2.45
   },
   {
    "name": "d_s2d_iref",
    "layer": "m2",
-   "x": 35.37,
-   "y": 3.11
+   "x": 21.75,
+   "y": 2.45
   },
   {
    "name": "d_d2s_iref",
    "layer": "m2",
-   "x": 49.49,
-   "y": 3.77
+   "x": 35.87,
+   "y": 3.11
   },
   {
    "name": "vpcl_irb_ext",
    "layer": "m2",
-   "x": 6.02,
-   "y": 5.81
+   "x": 5.12,
+   "y": 5.15
   },
   {
    "name": "vpcl_s2d_ext",
    "layer": "m2",
-   "x": 34.22,
-   "y": 5.81
+   "x": 20.6,
+   "y": 5.15
   },
   {
    "name": "vpcl_d2s_ext",
    "layer": "m2",
-   "x": 48.34,
-   "y": 5.81
+   "x": 34.72,
+   "y": 5.15
   }
  ],
  "devices": [
   [
    "PM_irb_ext",
    "c_irb_ext",
-   "vpg_e",
-   "vdd",
-   "vdd",
-   24.0,
-   4.0,
-   4
-  ],
-  [
-   "PM_ivcm_ext",
-   "c_ivcm_ext",
    "vpg_e",
    "vdd",
    "vdd",
@@ -286,16 +260,6 @@
    "d_irb",
    "vpcl_irb_ext",
    "c_irb_ext",
-   "vdd",
-   12.0,
-   1.0,
-   2
-  ],
-  [
-   "PC_ivcm_ext",
-   "ivcm",
-   "vpcl_irb_ext",
-   "c_ivcm_ext",
    "vdd",
    12.0,
    1.0,

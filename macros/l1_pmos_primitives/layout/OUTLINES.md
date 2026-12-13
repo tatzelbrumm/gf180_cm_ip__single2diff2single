@@ -106,31 +106,29 @@ agents move them freely, also away from the edges. Retired cells: layout/retired
 | `vpcl_s2d_hb` | m2 | - | 4.22 | 4.49 |
 | `vpcl_d2s_hb` | m2 | - | 19.7 | 4.49 |
 
-## `bd_rxh1_pmos`: 48.88 x 22.1 um, 1080 um2
+## `bd_rxh1_pmos`: 35.26 x 20.12 um, 709 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `vdd` | m1 | - | 24.44 | 1.19 |
-| `vpg_h1` | m2 | - | 46.5 | 13.75 |
-| `vpc_h1` | m2 | - | 46.76 | 3.11 |
-| `d_irb` | m2 | - | 6.73 | 1.79 |
-| `ivcm` | m2 | - | 13.09 | 2.45 |
-| `vpcl_irb_hb` | m2 | - | 4.22 | 4.49 |
+| `vdd` | m1 | - | 17.63 | 1.19 |
+| `vpg_h1` | m2 | - | 32.88 | 12.1 |
+| `vpc_h1` | m2 | - | 33.14 | 2.45 |
+| `d_irb` | m2 | - | 5.83 | 1.79 |
+| `vpcl_irb_hb` | m2 | - | 3.32 | 3.83 |
 
-## `bd_rxe_pmos`: 78.92 x 26.06 um, 2057 um2
+## `bd_rxe_pmos`: 65.3 x 24.08 um, 1572 um2
 
 | Pin | Layer | Edge | x | y |
 | --- | --- | --- | --- | --- |
-| `vdd` | m1 | - | 39.46 | 1.19 |
-| `vpg_e` | m2 | - | 76.54 | 17.05 |
-| `vpc_e` | m2 | - | 76.8 | 4.43 |
-| `d_irb` | m2 | - | 8.53 | 1.79 |
-| `ivcm` | m2 | - | 14.89 | 2.45 |
-| `d_s2d_iref` | m2 | - | 35.37 | 3.11 |
-| `d_d2s_iref` | m2 | - | 49.49 | 3.77 |
-| `vpcl_irb_ext` | m2 | - | 6.02 | 5.81 |
-| `vpcl_s2d_ext` | m2 | - | 34.22 | 5.81 |
-| `vpcl_d2s_ext` | m2 | - | 48.34 | 5.81 |
+| `vdd` | m1 | - | 32.65 | 1.19 |
+| `vpg_e` | m2 | - | 62.92 | 15.4 |
+| `vpc_e` | m2 | - | 63.18 | 3.77 |
+| `d_irb` | m2 | - | 7.63 | 1.79 |
+| `d_s2d_iref` | m2 | - | 21.75 | 2.45 |
+| `d_d2s_iref` | m2 | - | 35.87 | 3.11 |
+| `vpcl_irb_ext` | m2 | - | 5.12 | 5.15 |
+| `vpcl_s2d_ext` | m2 | - | 20.6 | 5.15 |
+| `vpcl_d2s_ext` | m2 | - | 34.72 | 5.15 |
 
 ## `pmos_dda_pairs6_narrow`: 37.0 x 27.68 um, 1024 um2
 
