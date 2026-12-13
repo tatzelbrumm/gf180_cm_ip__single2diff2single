@@ -10,8 +10,10 @@ south down the gap x 346.35 .. 366.95 between bias_dist_pd and the switch matrix
 
 Exits (the router makes the last hops and every crossing; the band is a router keep-out on Metal2 / Metal3 only, so
 routes cross it on Metal1, under the vss Metal2 plane):
-  ibias0 / ibias1 end at y 246.05 beside bias_dist_pd's iin pins: Metal3 -> Via2 -> Metal2 pad (cut out of the
-  plane) -> Via1 -> Metal1 terminal (cell p3_bsi); the router goes west on Metal1 under the bus lines.
+  ibias1 / ibias0 end at y 246.05 / 243.95 beside bias_dist_pd's iin pins: Metal3 -> Via2 -> Metal2 pad (cut out of
+  the plane) -> Via1 -> Metal1, west under the bus lines to x 344.05 (outside the band) -> Via1 -> Metal2 terminal
+  (cell p3_bsi), from where the router takes them to the iin pins (a Metal1 terminal inside the band was not
+  reachable: the router's pin access climbs to Metal2 / Metal3).
   vbias, analog_bus0..3 end below the band (y 47.95, cell p3_bsb, Metal3 terminals); the router takes them to the
   matrix's west-edge pins (slot y 24.85 .. 30.45).
 The Metal4 plane is cut where another supply's Metal4 crosses (the matrix's vdd_5v0 strap, PLANE_CUTS) and around the
@@ -33,7 +35,8 @@ YT0 = 377.65                                   # top segment: track j centre y =
 XD0 = 366.45                                   # drop: track j centre x = XD0 - 1.4 j (j = 0 east)
 PIN_X0 = 1268.0                                # pin zone: lines as tall as the wrapper pins east of here
 STUB_Y = (176.0, 206.75)                       # stub envelope (y)
-EXIT_Y = 246.05                                # ibias exit (Metal1 terminals), on the grid
+EXIT_Y = {"ibias1": 246.05, "ibias0": 243.95}   # ibias exits (on the grid); ibias0's Metal1 run passes below ibias1's pad
+X_TERM = 344.05                                # ibias terminals (Metal2), west of the band (west edge 346.35), on the grid
 END_Y, LAND_Y = 50.45, 47.95                   # envelope end of the drop; bus / vbias terminals (Metal3, on the grid)
 EXITS = {"ibias0", "ibias1"}
 PLANE_CUTS = [(346.0, 185.2, 367.3, 187.4)]    # Metal4: the matrix's vdd_5v0 strap (y 185.8 .. 186.8) crosses the drop
@@ -69,7 +72,7 @@ def signal_paths(pins):
         bb = pins[n]
         yc = round(round((bb.bottom + bb.top) / 2 / 0.005) * 0.005, 3)
         xv, yt, xd = XV0 + PITCH * j, YT0 + PITCH * j, XD0 - PITCH * j
-        yend = EXIT_Y if n in EXITS else LAND_Y
+        yend = EXIT_Y[n] if n in EXITS else LAND_Y
         out[n] = [(PIN_X0, yc), (xv, yc), (xv, yt), (xd, yt), (xd, yend)]
     return out
 
@@ -111,8 +114,9 @@ def geometry(pins):
         allsig += r
     guards = (env - allsig.sized(um(SPACE))).merged()
     guards = guards.sized(-um(0.15)).sized(um(0.15)) & env       # no slivers below 0.3 um
-    # ibias exits: Metal2 pad (1.0 x 1.4 under the line end) cut out of the plane, Via2 above it, Via1 below, Metal1 pad
-    m2pads, m1pads, v1, v2, term_m1 = db.Region(), db.Region(), [], [], {}
+    # ibias exits: Metal2 pad (1.0 x 1.4 under the line end) cut out of the plane, Via2 above it, Via1 below, a
+    # Metal1 run west under the band to X_TERM, Via1 up to a Metal2 terminal pad outside the band
+    m2pads, m1pads, v1, v2, term_m2, m2term, keep_m1 = db.Region(), db.Region(), [], [], {}, db.Region(), []
     for n, pts in signal_paths(pins).items():
         if n not in EXITS:
             continue
@@ -122,7 +126,15 @@ def geometry(pins):
         m1pads.insert(box(*pad))
         v2 += via_array(pad)
         v1 += via_array(pad)
-        term_m1[n] = (x, y)
+        run = (X_TERM - 0.5, y - 0.3, x, y + 0.3)
+        tpad = (X_TERM - 0.5, y - 0.5, X_TERM + 0.5, y + 0.5)
+        m1pads.insert(box(*run))
+        m1pads.insert(box(*tpad))
+        m2term.insert(box(*tpad))
+        v1 += via_array(tpad)
+        term_m2[n] = (X_TERM, y)
+        keep_m1 += [run, pad, tpad]
+    m1pads.merge()
     m2 = (env - m2pads.sized(um(0.5))).merged() + m2pads
     m4 = env.dup()
     for c in PLANE_CUTS:
@@ -151,11 +163,13 @@ def geometry(pins):
     v23r = db.Region()
     for q in v23:
         v23r.insert(box(*q))
+    plane2 = (env - m2pads.sized(um(0.5))).merged()
+    v23r = v23r.select_inside(plane2.sized(-um(0.06)))   # whole Via2 only, inside the Metal2 plane (not at the exit cuts)
     v3 = v23r.dup().select_inside(m4.sized(-um(0.06)))   # whole Via3 only, where the Metal4 plane covers them
     term_m3 = {n: (pts[-1][0], LAND_Y) for n, pts in signal_paths(pins).items() if n not in EXITS}
     keep = [b for b in env_boxes()] + [(PIN_X0 - W_LINE, STUB_Y[0], 1274.27, STUB_Y[1])]
     return dict(env=env, sig=sig, guards=guards, m2=m2, m4=m4, v1=v1, v2=v2, v23=v23r, v3=v3, m1pads=m1pads,
-                straps=straps, term_m1=term_m1, term_m3=term_m3, keep=keep)
+                m2term=m2term, straps=straps, term_m2=term_m2, term_m3=term_m3, keep=keep, keep_m1=keep_m1)
 
 
 def write_cell(ly, g, name="band_s"):
@@ -170,6 +184,7 @@ def write_cell(ly, g, name="band_s"):
     for b in g["straps"]:
         c.shapes(li["M4"]).insert(box(*b))
     c.shapes(li["M1"]).insert(g["m1pads"])
+    c.shapes(li["M2"]).insert(g["m2term"])
     for q in g["v1"]:
         c.shapes(li["V1"]).insert(box(*q))
     for q in g["v2"]:
@@ -180,13 +195,13 @@ def write_cell(ly, g, name="band_s"):
 
 
 def terminal_cells(ly_new, save, g):
-    """router terminals: p3_bsi (ibias0 / ibias1, Metal1 nodes at the exit pads), p3_bsb (vbias / analog_bus0..3,
+    """router terminals: p3_bsi (ibias0 / ibias1, Metal2 nodes west of the band), p3_bsb (vbias / analog_bus0..3,
     Metal3 nodes at the line ends below the band); returns {cell: DBox}"""
     out = {}
     ly, c = ly_new("p3_bsi")
-    for n, (x, y) in g["term_m1"].items():
-        c.shapes(ly.layer(*LAY["M1"])).insert(box(x - 0.19, y - 0.19, x + 0.19, y + 0.19))
-        c.shapes(ly.layer(*LAY["M1L"])).insert(db.Text(n, db.Trans(um(x), um(y))))
+    for n, (x, y) in g["term_m2"].items():
+        c.shapes(ly.layer(*LAY["M2"])).insert(box(x - 0.19, y - 0.19, x + 0.19, y + 0.19))
+        c.shapes(ly.layer(36, 10)).insert(db.Text(n, db.Trans(um(x), um(y))))
     save(ly, "p3_bsi")
     out["p3_bsi"] = c.bbox().to_dtype(DBU)
     ly, c = ly_new("p3_bsb")

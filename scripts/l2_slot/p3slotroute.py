@@ -669,7 +669,8 @@ def route(sheets):
     # the pads' Metal1 rails as fixed Metal1 (KEEPOUT blocks like metal: nodes and wires keep the Metal1 space)
     B.KEEPOUT, B.PORT_EDGE = list(KEEPOUT) + [(0, *r) for r in RAILS.values()] + strip_keepout(), "bottom"
     if BAND:                                           # band S: Metal2 / Metal3 keep-out (routes cross on Metal1)
-        B.KEEPOUT += [(k, *b) for b in BS.geometry(pins)["keep"] for k in (1, 2)]
+        _g = BS.geometry(pins)
+        B.KEEPOUT += [(k, *b) for b in _g["keep"] for k in (1, 2)] + [(0, *b) for b in _g["keep_m1"]]
     B.FIXED_M3 = [(0.0, y0 - STRIP_MARGIN, x1 + STRIP_MARGIN, y1 + STRIP_MARGIN) for _, y0, x1, y1 in STRIPS.values()]
     B.prim_gds = prim_gds
     B.prims = P
