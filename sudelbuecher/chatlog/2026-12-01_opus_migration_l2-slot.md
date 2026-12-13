@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:05; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-13 03:16; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -48077,12 +48077,942 @@ cd /home/user/sudel && head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_l
 
 </details>
 
-*[Re-export and redact the session chat log (in the cloud container).]*
+*[Re-export and redact the session chat log (in the cloud container; 11 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX && python3 -I $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && grep -c -i -E "claude-(opus|sonnet|haiku|fable)|opus 5|sonnet 5|[address]" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git --no-optional-locks diff --stat; sed -n 7,11p sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md
+```
+
+</details>
+
+Updating the notes branch (RUNLOG + chat log); a redaction check found 11 matches I need to look at before committing.
+
+*[Show the remaining model-identifier matches in the chat log (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -o -i -E ".{0,40}(claude-(opus|sonnet|haiku|fable)|opus 5|sonnet 5|[address]).{0,40}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -12
+```
+
+</details>
+
+These are only my own grep patterns in logged commands, no actual model identifiers (same as the previous export). Committing the notes.
+
+*[Commit and push the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/logs/migration/l2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -F - <<'EOF'
+l2-slot: RUNLOG pad cell with six DDA units, strip without M1 / M2; chat log re-exported
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); }; done; git log --oneline -1
+```
+
+</details>
+
+*[Check the clean rerun progress and notes push state (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bebe3zeb5.output 2>/dev/null; cd /home/user/sudel && git status -sb | head -1
+```
+
+</details>
+
+The notes are pushed (2e3eb848). The clean rerun is still running; checking where it is.
+
+*[Peek at the clean rerun logs (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/clean733; for f in $W.gf180mcu_IOPadSingle2Diff.log $W.s2d_slot.log; do echo "== $f"; grep -v "^|" $f 2>/dev/null | grep -v generated | tail -3 | cut -c1-200; done
+```
+
+</details>
+
+The pad cell rebuilt identically in the clean worktree and is in its checks; waiting for the strip and the XOR.
+
+*[Called ToolSearch (0 lines of output).]*
+
+Both cells are built, checked and pushed. The last step, a clean-worktree rerun of both blocks plus an XOR against the committed layouts, is still running in the background. The pad cell has already rebuilt the same way as before (same routing attempts, same notch fills). The strip and the XOR haven't finished. I'll send the coordinator the pin list and sizes once it's done.
+
+**Pad cell `gf180mcu_IOPadSingle2Diff`**
+- **Contents:** all six DDA units, built on the cdm_right pad as delivered. The outline is unchanged at 75 × 350 µm.
+- **Wiring:** Metal1 and Metal2 only.
+- **Floorplan:** the degeneration-resistor cell had to go at the bottom of the column. Its pins and Metal2 fan block every vertical track, so nine routing attempts failed while it sat between the tails and the pairs.
+- **Checks:** KLayout DRC 0, Magic DRC 0, netgen match on the whole pad, negative test fails as it should, latch-up OK.
+- **KLayout LVS caveat:** it matches only with the PDK deck's port check off. The deck doesn't extract the pad's ESD transistors and n+ diodes, so those are left out of its reference. It also can't name the pins one by one, because DVSS and VSS are one net through the substrate and the pad's VDD has no devices. Netgen does check the full pad and the pin list.
+
+**Core-edge pins** (Metal2, 0.4 µm wide); the strip's west pins sit at strip y = 75.005 − pad x:
+
+| net | pad x (µm) | strip y (µm) |
+| --- | ---: | ---: |
+| vbp | 2.45 | 72.555 |
+| outn | 6.65 | 68.355 |
+| outp | 13.65 | 61.355 |
+| y | 15.75 | 59.255 |
+| x | 21.35 | 53.655 |
+| vref | 26.95 | 48.055 |
+| yc | 34.65 | 40.355 |
+| xc | 37.45 | 37.555 |
+| vcm | 41.65 | 33.355 |
+
+**Strip `s2d_slot`**
+- **What changed:** it no longer holds any DDA unit, and xc and yc now cross over from the pad cell.
+- **Size:** 119.585 × 75 µm, down from 135.925.
+- **Latch-up fixes:**
+  - IP's well lost the tails' taps, so IP got its own tap bar.
+  - The removed resistor cell had carried a substrate tap strip, so I added one. The substrate tap-contact ratio went from 2.7 % to 3.3 %.
+- **Checks:** DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, latch-up OK.
+
+**Effect on other blocks**
+- I changed the LVS reference writer in `p3block.py`. Before the fix it shifted `pad` and `ana` in the pad subcircuit call. It also kept a dropped subcircuit in the strip's reference, which made the negative test hit a device that isn't drawn.
+- I regenerated every other block's reference: none changed.
+- `oa_core_pd`, `bg_core_pd` and `pad_ref_rb` rebuild with XOR 0 after the router change.
+
+**Not done**
+- No slot pass, so `slot_16` and the handoff package still use the old strip.
+- I didn't run the harness fork's pad-edge check or PEX, which the earlier pad build had.
+
+**Commits:** the layout is in 733e1d4e on `claude/l2-slot`. The RUNLOG and chat log are updated in 2e3eb848 on the notes branch. The write-up is in `docs/migration/l2-slot/STRETTO_PAD.md`, `STRETTO_S2D.md` and `BACKANNOTATION.md` sections 9 and 10.
+
+## Turn 153 — 2026-12-13 03:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>6 unread notifications (message from another Claude session: 6)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (60 lines of output).]*
+
+*[Fetch the referenced branches and list the thin-dummy cells (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot claude/l1-passives claude/l2-input-pad 2>&1 | tail -2; for c in 09c62bc3 b8244125; do git cat-file -t $c 2>&1; done; git log --oneline -1 origin/claude/g2-slot; git log --oneline -1 origin/claude/l1-passives; git log --oneline -3 origin/claude/l2-input-pad; git ls-tree --name-only b8244125 macros/passives/layout/gds/ | grep -i "rvcm\|deg_r2\|capb\|capl\|rtie\|deg_r6\|deg_r4"
+```
+
+</details>
+
+*[Show g2-slot's pad_ref_rb sheet changes since 88f27345 (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline 88f27345..origin/claude/g2-slot | head -20; echo ---; git diff 88f27345 origin/claude/g2-slot --stat -- macros/pad_ref_rb | tail -5; git diff 88f27345 origin/claude/g2-slot -- macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | head -80
+```
+
+</details>
+
+Replying to the coordinator before starting pad_ref_rb.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Read the clean rerun results (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bebe3zeb5.output
+```
+
+</details>
+
+The clean-worktree rerun of 733e1d4e passed: XOR 0 for both blocks, and all checks repeat. Updating the task list, then starting pad_ref_rb.
+
+*[Set task 36 to completed.  
+Created task "pad_ref_rb on g2-slot 6bfd2a92 + thin-dummy rvcm (l1-passives b8244125)".  
+Created task "Strip west pins from l2-input-pad's pin list".  
+Set task 37 to in_progress.]*
+
+*[Find the passive cells and BNC spec in the pad_ref_rb script (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "SRC\b\|SRC = \|prs_rvcm\|l2s_rvcm\|capb_cb\|PASSIVES\|b7ad4fa8\|prs_bnc\|\"prs_fold\"\|def specs" scripts/l2_slot/stretto_rb.py | head -30
+```
+
+</details>
+
+pad_ref_rb takes its rvcm from my own l2s_rvcm (b7ad4fa8), not from l1-passives. Comparing it with l1-passives' rvcm before and after the thin-dummy change.
+
+*[Compare l2s_rvcm with l1-passives' rvcm before and after (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb2; mkdir -p $S; git show b7ad4fa8:macros/s16_core/layout/klayout/prims/l2s_rvcm.gds > $S/l2s_rvcm.gds; git show ecd95c71:macros/passives/layout/gds/rvcm.gds > $S/rvcm_old.gds 2>/dev/null; git show b8244125:macros/passives/layout/gds/rvcm.gds > $S/rvcm_new.gds; git show b8244125:macros/passives/layout/gds/rvcm.json | head -60; python3 - <<EOF
+import klayout.db as db
+for f in ("l2s_rvcm", "rvcm_old", "rvcm_new"):
+    ly = db.Layout()
+    try: ly.read("$S/%s.gds" % f)
+    except Exception as e: print(f, e); continue
+    t = ly.top_cell(); pr = db.Region(t.shapes(ly.layer(0,0))).bbox()
+    labs = sorted((ly.get_info(li).layer, ly.get_info(li).datatype, s.text.string, round((s.text.x-pr.left)/1000,2), round((s.text.y-pr.bottom)/1000,2)) for li in ly.layer_indexes() for s in t.shapes(li).each() if s.is_text())
+    po = db.Region(t.begin_shapes_rec(ly.layer(30,0))).merged()
+    print(f, t.name, pr.to_dtype(0.001), "poly pieces", po.count(), labs)
+EOF
+```
+
+</details>
+
+*[Read the resistor and capacitor cards in the new pad_ref_rb sheet (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/g2-slot:macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | grep -n -i "rvcm\|ppolyf\|^\.subckt\|capb\|XCB" | head -40
+```
+
+</details>
+
+The sheet's RVCM is 26 stripes; l1-passives' rvcm reports 27 (with an extra "s" stripe), and my own l2s_rvcm has 26 plus 4 end dummies. Checking why I made l2s_rvcm and what the "s" stripe is.
+
+*[Inspect the rvcm stripe list and the origin of l2s_rvcm (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show b8244125:macros/passives/layout/gds/rvcm.json | python3 -c "
+import json,sys; d=json.load(sys.stdin)
+so=d['stripe_owner']; print(len(so), so.count('dummy'), [s for s in so if not s.startswith('RVCM.p')])
+print({k:v for k,v in d.items() if k not in ('stripe_owner','arrangement')})"; git log -1 --format=%B b7ad4fa8 | head -20; grep -rn "l2s_rvcm" docs/migration/l2-slot/*.md | head -5
+```
+
+</details>
+
+*[Find the generator of l2s_rvcm (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "l2s_rvcm" scripts/ | head; grep -rn "l2s_rvcm" scripts/l2_slot/*.py | head -10
+```
+
+</details>
+
+*[Read the l2s_rvcm generator call and l1-passives' generator files (in the cloud container; 81 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 95,135p scripts/l2_slot/extra_prims.py; git ls-tree -r --name-only b8244125 | grep -i "passives/.*bg_res\|scripts/primitives/passives" | head; git show b8244125 --stat | head -30
+```
+
+</details>
+
+I'll regenerate the 26-stripe RVCM with l1-passives' own generator at b8244125, so it gets thin dummies. Checking how the build pins generator sources by commit.
+
+*[Read the generator-source pinning and bg_res CLI options (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def gen_src" -A22 scripts/l2_slot/stretto_oa.py; grep -n "^GEN\b\|^GEN =" -A4 scripts/l2_slot/stretto_oa.py; git show b8244125:scripts/primitives/passives/bg_res.py | grep -n "add_argument\|def main\|dummy" | head -30
+```
+
+</details>
+
+*[Find how l1-passives generates rvcm at b8244125 (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n "rvcm" b8244125 -- scripts/primitives docs/migration/l1-passives/STEP1_REPORT.md | grep -v "\.png" | head -15
+```
+
+</details>
+
+*[Read the generator wrapper in l1-passives' run script (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show b8244125:scripts/primitives/passives/run_all.sh | sed -n 1,60p | grep -n "gen()\|^gen\|python\|-m passives\|neg()" ; git show b8244125:scripts/primitives/passives/run_all.sh | grep -n "capb_cb\|capl" | head
+```
+
+</details>
+
+*[Check whether the capacitor cells changed between the two l1-passives commits (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in capb_cb capl_pair; do a=$(git rev-parse ecd95c71:macros/passives/layout/gds/$f.gds); b=$(git rev-parse b8244125:macros/passives/layout/gds/$f.gds); echo "$f $([ $a = $b ] && echo same || echo CHANGED)"; done; git diff --stat ecd95c71 b8244125 -- scripts/primitives/passives/bg_res.py scripts/primitives/passives/rstripes.py | tail -3
+```
+
+</details>
+
+Only RVCM needs regenerating (both capacitor cells are unchanged). Reading pad_ref_rb's cell-copy code to plug the generated RVCM in.
+
+*[Read the head of the pad_ref_rb stretto script (in the cloud container; 133 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,135p scripts/l2_slot/stretto_rb.py
+```
+
+</details>
+
+*[Convert a MOS card with m=4 through the PDK converter (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb2; cat > $S/m.spice <<'EOF'
+.subckt t d g s b
+XF d g s b nfet_06v0 W=30u L=3u nf=2 m=4
+.ends t
+EOF
+python3 /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/gf180_xschem_klayout_spice_convert.py -o $S/m.cdl $S/m.spice && cat $S/m.cdl
+```
+
+</details>
+
+*[Read the converted card with KLayout's SPICE reader (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb2; python3 - <<EOF
+import klayout.db as db
+nl = db.Netlist()
+nl.read("$S/m.cdl", db.NetlistSpiceReader())
+for c in nl.each_circuit():
+    for d in c.each_device():
+        print(d.expanded_name(), d.device_class().name, {p.name: d.parameter(p.id()) for p in d.device_class().parameter_definitions()})
+EOF
+```
+
+</details>
+
+KLayout's reader multiplies W by m (120 µm), so emitting `m` on FET cards is correct. Now bringing in g2-slot's new sheet: trying a merge of origin/claude/g2-slot, as I did for 88f27345.
+
+*[Try merging g2-slot's branch without committing (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git merge --no-commit --no-ff origin/claude/g2-slot 2>&1 | tail -8; git diff --cached --stat | tail -3; git diff --name-only --diff-filter=U
+```
+
+</details>
+
+*[List the files the g2-slot merge brings in (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --cached --stat | grep -v "verification/v6\|cace" | head -40
+```
+
+</details>
+
+The merge is clean and only brings g2-slot's own files. Committing it.
+
+*[Commit the g2-slot merge (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -m "Merge claude/g2-slot 6bfd2a92 (pad_ref_rb: XF nf 2 m 4, replica BNC 1u/15u, thin-dummy RVCM) into claude/l2-slot
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git log --oneline -2
+```
+
+</details>
+
+Now the code: emit `m` on FET reference cards, regenerate RVCM from l1-passives b8244125 with thin dummies, and set BNC to L 15 µm.
+
+*[Apply the pad_ref_rb rework in the script and the m multiplier in references (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/p3block.py"
+s = open(p).read()
+old = '''        return (f"{pre}{base} {' '.join(nodes)} {model} W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
+                + sab)'''
+new = '''        m = p.get("m", 1)
+        mult = f" m={int(m)}" if isinstance(m, (int, float)) and m != 1 else ""      # XF 30u nf 2 m 4 (pad_ref_rb)
+        return (f"{pre}{base} {' '.join(nodes)} {model} W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
+                + mult + sab)'''
+assert old in s
+s = s.replace(old, new)
+open(p, "w").write(s)
+
+p = "scripts/l2_slot/stretto_rb.py"
+s = open(p).read()
+s = s.replace('''"""Stretto of pad_ref_rb, second form (owner, 13 Dec, via the coordinator: "pad_ref_rb should have the huge bypass
+capacitors split off as separate macros"; "Re-lay s2d_slot and pad_ref_rb (with separate bypass capacitors) together").
+Sheets: claude/g2-slot 88f27345 (bypass_rb removed: CBR / CBM are slot-level bypass_cap macros, scripts/l2_slot/
+bypass_cap.py; XF = 4 x CX = 120 / 3 um nf 8; XBNC 1 / 6 um).''', '''"""Stretto of pad_ref_rb, second form (owner, 13 Dec, via the coordinator: "pad_ref_rb should have the huge bypass
+capacitors split off as separate macros"; "Re-lay s2d_slot and pad_ref_rb (with separate bypass capacitors) together").
+Sheets: claude/g2-slot 6bfd2a92 (bypass_rb removed: CBR / CBM are slot-level bypass_cap macros, scripts/l2_slot/
+bypass_cap.py; XF = 4 x CX = 30 / 3 um nf 2 m 4; the replica's XBNC 1 / 15 um, deliberately not the pad's copy; RVCM's
+dummy stripes are l1-passives' thin floating poly lines, no devices, owner 13 Dec).''')
+s = s.replace('''    prs_bnc     BNC (vbnc, 1 / 6 um)      gate line, no ring''', '''    prs_bnc     BNC (vbnc, 1 / 15 um)     gate line, no ring''')
+s = s.replace('''    prs_ccb     capb_cb                   l1-passives ecd95c71 (CB, 12 x 12 um, the vcm buffer's compensation)
+    prs_rvcm    l2s_rvcm                  l2-slot b7ad4fa8 (RVCM 26 stripes + 4 end stripes, as the sheet), turned
+                                          by 90 degrees (stripes horizontal)''', '''    prs_ccb     capb_cb                   l1-passives b8244125 (CB, 12 x 12 um, the vcm buffer's compensation;
+                                          the same cell as at ecd95c71)
+    prs_rvcm    RVCM, 26 stripes          l1-passives' generator at b8244125 (bg_res, --dummy-w 0.2: thin floating
+                                          poly dummies), 26 stripes as the sheet (their rvcm has 27), turned by 90
+                                          degrees (stripes horizontal)''')
+s = s.replace('''import json
+import os
+import subprocess
+import sys
+''', '''import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+''')
+s = s.replace('''PASSIVES = "ecd95c71"
+PMOS = SO.GEN["p"]''', '''PASSIVES = "b8244125"     # l1-passives: thin poly dummies (owner 13 Dec); capb_cb unchanged from ecd95c71
+PMOS = SO.GEN["p"]''')
+s = s.replace('''    "prs_rvcm": ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/l2s_rvcm.gds", "l2s_rvcm", "ivcm vssv sub"),
+}
+GEN = ("prs_fold", "prs_bd", "prs_tree", "prs_sf", "prs_sw", "prs_bnc", "prs_tgp")
+CELLS = GEN + tuple(SRC)''', '''}
+GEN = ("prs_fold", "prs_bd", "prs_tree", "prs_sf", "prs_sw", "prs_bnc", "prs_tgp")
+RVCM = ("RVCM:ivcm:vssv:26", "7.90", "ivcm vssv sub")     # l1-passives bg_res: --res, --unit-l; ports
+CELLS = GEN + tuple(SRC) + ("prs_rvcm",)''')
+old = '''    top = ly.top_cell()
+    top.name = name
+    if name in TURN:                                    # turned; the outline's lower left back at the origin
+        top.transform(db.Trans({90: db.Trans.R90, 180: db.Trans.R180, 270: db.Trans.R270}[TURN[name]]))
+        pr = db.Region(top.shapes(ly.layer(0, 0))).bbox()
+        top.transform(db.Trans(-pr.left, -pr.bottom))
+    ly.write(P.path(name))
+    with open(P.path(name, "net"), "w") as f:
+        f.write(f"* {name}: {orig} at {commit} ({path}), renamed\\n.subckt {name} {ports}\\n.ends\\n")
+'''
+new = '''    finish(ly, name, f"{orig} at {commit} ({path}), renamed", ports)
+
+
+def finish(ly, name, origin, ports):
+    """rename the top cell, turn it (TURN; the outline's lower left back at the origin), write cell and port list"""
+    top = ly.top_cell()
+    top.name = name
+    if name in TURN:
+        top.transform(db.Trans({90: db.Trans.R90, 180: db.Trans.R180, 270: db.Trans.R270}[TURN[name]]))
+        pr = db.Region(top.shapes(ly.layer(0, 0))).bbox()
+        top.transform(db.Trans(-pr.left, -pr.bottom))
+    ly.write(P.path(name))
+    with open(P.path(name, "net"), "w") as f:
+        f.write(f"* {name}: {origin}\\n.subckt {name} {ports}\\n.ends\\n")
+
+
+def passives_src():
+    """l1-passives' generator sources at PASSIVES (git archive into the git-ignored cache)"""
+    d = os.path.join(SO.SRC, "passives")
+    mark = os.path.join(d, "COMMIT")
+    if not (os.path.exists(mark) and open(mark).read().strip() == PASSIVES):
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d)
+        tar = subprocess.run(["git", "-C", ROOT, "archive", PASSIVES, "scripts/primitives"], capture_output=True,
+                             check=True).stdout
+        subprocess.run(["tar", "-x", "-C", d], input=tar, check=True)
+        with open(mark, "w") as f:
+            f.write(PASSIVES + "\\n")
+    return os.path.join(d, "scripts", "primitives")
+
+
+def build_rvcm():
+    """RVCM: 26 stripes of 1 x 7.90 um (the sheet; l1-passives' rvcm has 27), l1-passives' bg_res generator at PASSIVES
+    with its thin dummies (--dummy-w 0.2: floating 0.2 um Poly2 lines, not devices; as their run_all.sh makes rvcm)"""
+    res, unit_l, ports = RVCM
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, "-m", "passives.bg_res", "--out", d, "--name", "prs_rvcm", "--unit-l", unit_l,
+                        "--res", res, "--dummy-w", "0.2"], cwd=passives_src(), check=True, stdout=subprocess.DEVNULL)
+        ly = db.Layout()
+        ly.read(os.path.join(d, "layout", "gds", "prs_rvcm.gds"))
+    os.makedirs(P.CACHE, exist_ok=True)
+    finish(ly, "prs_rvcm", f"l1-passives {PASSIVES} bg_res --res {res} --unit-l {unit_l} --dummy-w 0.2", ports)
+'''
+assert old in s
+s = s.replace(old, new)
+s = s.replace('''    out["prs_bnc"] = SO._spec(NA, LA, "prs_bnc", [dict(gate="vbnc", l=6.0, islands=[
+        I("BNC", 1.0, "vss", "vbnc")])], 1.0, 6.0, dict(SO.OFF))''', '''    out["prs_bnc"] = SO._spec(NA, LA, "prs_bnc", [dict(gate="vbnc", l=15.0, islands=[
+        I("BNC", 1.0, "vss", "vbnc")])], 1.0, 15.0, dict(SO.OFF))''')
+old = '''    for name in SRC:
+        copy_cell(name)
+        rep[name] = f"{SRC[name][0]} {SRC[name][1]}"
+    sz = sizes()'''
+new = '''    for name in SRC:
+        copy_cell(name)
+        rep[name] = f"{SRC[name][0]} {SRC[name][1]}"
+    build_rvcm()
+    rep["prs_rvcm"] = f"l1-passives {PASSIVES} bg_res.py --res {RVCM[0]} --dummy-w 0.2"
+    sz = sizes()'''
+assert old in s
+s = s.replace(old, new)
+s = s.replace('''        prov[name] = dict(commit=SRC[name][0] if name in SRC else SO.GEN["n"], source=rep[name], size=sz[name],''',
+              '''        prov[name] = dict(commit=SRC[name][0] if name in SRC else (PASSIVES if name == "prs_rvcm" else SO.GEN["n"]),
+                          source=rep[name], size=sz[name],''')
+open(p, "w").write(s)
+EOF
+grep -n "source=rep\[name\], size=sz\[name\]," -A2 scripts/l2_slot/stretto_rb.py; python3 -c "import ast,sys; ast.parse(open('scripts/l2_slot/stretto_rb.py').read())" && echo syntax ok
+```
+
+</details>
+
+Checking the `m` change leaves other blocks' references alone, then generating the new pad_ref_rb cells.
+
+*[Compare other blocks' references after the m change (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/pad; for b in s16_ctrl s16_mode s16_ls5 oa_core_pd bg_core_pd gf180mcu_IOPadSingle2Diff s2d_slot; do python3 - "$b" "$S/refs3_$b" <<'EOF' 2>&1 | grep -v Warning
+import sys
+sys.argv = [sys.argv[0], ".", sys.argv[1], sys.argv[2]]
+sys.path.insert(0, "scripts/l2_slot")
+import p3block as PB
+blk = PB.BLOCKS[sys.argv[2]]
+if callable(blk["place"]):
+    r = blk["place"](); blk["place"], blk["W"], blk["H"] = r[:3]
+PB.write_refs(".", blk, sys.argv[3])
+EOF
+d=$(python3 -c "import sys; sys.path.insert(0,'scripts/l2_slot'); import p3block as PB; print(PB.BLOCKS['$b']['macro'])" 2>/dev/null); for k in cdl spice; do if diff -q <(grep -v "^\*" macros/$d/netlist/lvs/$b.$k) <(grep -v "^\*" $S/refs3_$b/$b.$k) >/dev/null; then echo "$b.$k same"; else echo "$b.$k DIFFERS"; fi; done; done
+```
+
+</details>
+
+*[Generate the new pad_ref_rb cells and try the placement (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb2; git show HEAD:macros/pad_ref_rb/layout/pad_ref_rb.gds > $S/pad_ref_rb.prev.gds; timeout 900 python3 scripts/l2_slot/stretto_rb.py $S/prs_place.gds 2>&1 | tail -20
+```
+
+</details>
+
+*[Read pad_ref_rb's placement function (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^# ---- placement/,/^def exclude/p' scripts/l2_slot/stretto_rb.py
+```
+
+</details>
+
+*[Move BNC beside capb_cb and DRC the placement (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/stretto_rb.py"
+s = open(p).read()
+old = '''#   east:    BD (top) and the tree under it, both on F's east ring side (one NMOS ring: F + BD + tree); below them
+#            the switches and BNC on the tree's south ring side, capb_cb with SF beside it at the bottom'''
+new = '''#   east:    BD (top) and the tree under it, both on F's east ring side (one NMOS ring: F + BD + tree); below them
+#            the switches and SF on the tree's south ring side, over capb_cb; BNC (1 / 15 um since g2-slot 09c62bc3)
+#            upright beside capb_cb at the bottom'''
+assert old in s; s = s.replace(old, new)
+old = '''    w3 = max(wbd, wtr, wcc + wsf, wsw + wbn)
+    hlow = max(hcc, hsf) + max(hsw, hbn)                   # east column below the tree'''
+new = '''    w3 = max(wbd, wtr, wcc + wbn, wsw + wsf)
+    hlow = max(hcc + max(hsw, hsf), hbn)                   # east column below the tree'''
+assert old in s; s = s.replace(old, new)
+old = '''    ysw = round(ytr - max(hsw, hbn), 3)
+    assert ytr >= yfo - 1e-6, ("the tree hangs below F's east side", ytr, yfo)
+    assert ysw >= max(hcc, hsf) - 1e-6'''
+new = '''    ysw = round(ytr - max(hsw, hsf), 3)
+    assert ytr >= yfo - 1e-6, ("the tree hangs below F's east side", ytr, yfo)
+    assert ysw >= hcc - 1e-6 and hbn <= ytr + 1e-6'''
+assert old in s; s = s.replace(old, new)
+old = '''            ("BN", "prs_bnc", round(x3 + wsw, 3), ysw), ("CC", "prs_ccb", x3, 0.0),
+            ("SF", "prs_sf", round(x3 + wcc, 3), 0.0)], (W, H)'''
+new = '''            ("SF", "prs_sf", round(x3 + wsw, 3), ysw), ("CC", "prs_ccb", x3, 0.0),
+            ("BN", "prs_bnc", round(x3 + wcc, 3), 0.0)], (W, H)'''
+assert old in s; s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb2; timeout 900 python3 scripts/l2_slot/stretto_rb.py $S/prs_place.gds 2>&1 | tail -2 && timeout 1200 python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot/.cache/src_pmos_abut/scripts/primitives')
+import l1_checks
+n, per, rep = l1_checks.drc('$S/prs_place.gds', 'prs_place', '$S/drc')
+print('DRC', n, per)" 2>&1 | tail -1
+```
+
+</details>
+
+Placement is DRC-clean at 71.10 × 46.41 µm. Updating the block's detail window and routing.
+
+*[Route and check the reworked pad_ref_rb (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(36.0, 0.0, 71.32, 46.41))/access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(36.0, 0.0, 71.1, 46.41))/' scripts/l2_slot/p3block.py && grep -n 'detail=(36.0, 0.0, 71.1' scripts/l2_slot/p3block.py && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rb2; timeout 3000 python3 scripts/l2_slot/p3block.py . pad_ref_rb all > $S/a1.log 2>&1; grep -v "^|" $S/a1.log | grep -v generated | tail -6; grep "^|" $S/a1.log
+```
+
+</details>
+
+*[XOR against the previous build, render, and read the ports (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 scripts/l2_slot/xor_gds.py $SP/rb2/pad_ref_rb.prev.gds macros/pad_ref_rb/layout/pad_ref_rb.gds pad_ref_rb 2>&1 | tail -12; python3 $SP/render_win.py macros/pad_ref_rb/layout/pad_ref_rb.gds $SP/rb_new.png 0 0 72 47 pad_ref_rb && echo ok; python3 -c "
+import json; r=json.load(open('macros/pad_ref_rb/verification/layout/RESULTS.json')); print(len(r['metal3']), r['size'])
+rt=json.load(open('macros/pad_ref_rb/layout/pad_ref_rb_route.json')); print(rt['ports'])"
+```
+
+</details>
+
+*[Read rb_new.png (in the cloud container; image shown to the assistant).]*
+
+Layout looks right: RVCM on the west (now 42.4 µm high), BNC upright in the bottom-right corner. Updating the pad_ref_rb note and its back-annotation section.
+
+*[Find the places in the pad_ref_rb note that need updating (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^#\|^| \|outline\|46.41\|71.32\|3310\|BNC\|l2s_rvcm\|ecd95c71\|88f27345" docs/migration/l2-slot/STRETTO_RB.md | head -70; wc -l docs/migration/l2-slot/STRETTO_RB.md
+```
+
+</details>
+
+*[Collect the reworked pad_ref_rb's figures and read the note's head and tail (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, json
+ly = db.Layout(); ly.read("macros/pad_ref_rb/layout/pad_ref_rb.gds"); t = ly.cell("pad_ref_rb")
+po = db.Region(t.begin_shapes_rec(ly.layer(30,0))).merged(); co = db.Region(t.begin_shapes_rec(ly.layer(22,0))).merged()
+print("gate", round((po & co).area()*1e-6,1))
+cells = sum(db.Region(i.cell.shapes(ly.layer(0,0))).bbox().area()*1e-6 for i in t.each_inst())
+print("cells", round(cells,1), round(cells/(71.1*46.41)*100,1), "area", round(71.1*46.41,1))
+m2 = db.Region(t.begin_shapes_rec(ly.layer(36,0))).merged(); m3 = db.Region(t.begin_shapes_rec(ly.layer(42,0))).merged()
+print("M2", round(m2.area()*1e-6,1), "M3", round(m3.area()*1e-6,1), m3.count())
+nw = db.Region(t.begin_shapes_rec(ly.layer(21,0))).merged(); print("nwells", nw.count())
+rt = json.load(open("macros/pad_ref_rb/layout/pad_ref_rb_route.json")); print(rt["m3_access"])
+EOF
+sed -n 5,26p docs/migration/l2-slot/STRETTO_RB.md; sed -n 146,171p docs/migration/l2-slot/STRETTO_RB.md
+```
+
+</details>
+
+*[Read the result and floorplan sections of the pad_ref_rb note (in the cloud container; 85 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 27,112p docs/migration/l2-slot/STRETTO_RB.md
+```
+
+</details>
+
+*[Update the pad_ref_rb note for the third form (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/STRETTO_RB.md"
+s = open(p).read()
+old = s[s.index("Sheets: claude/g2-slot 88f27345, merged into claude/l2-slot."):s.index("The style is the one settled")]
+new = '''Sheets: claude/g2-slot 6bfd2a92, merged into claude/l2-slot (third form, 13 Dec, later). Against the second form
+(22040cb9, g2-slot 88f27345):
+- XF = 4 x CX = 30 / 3 um nf 2 m 4 (was 120 / 3 um nf 8: one 120 um device has no model bin). Drawn as before, 8
+  islands of 15 um; the reference writer now passes m on (KLayout multiplies W by m, netgen too).
+- The replica's XBNC is 1 / 15 um again (g2-slot 09c62bc3, owner's option (b): deliberately not the pad's 1 / 6 um, so
+  that vref stays in its band). `prs_bnc` grows to 3.32 x 17.82 um and stands upright beside capb_cb.
+- RVCM's dummy stripes are floating thin poly lines (owner 13 Dec: l1-passives' thin-dummy cells,
+  claude/l1-passives b8244125), not devices: XDRV0..3 are off the sheet. The 26-stripe RVCM is generated with
+  l1-passives' own generator at b8244125, as their `rvcm` (27 stripes) is made, with `--dummy-w 0.2`.
+
+Unchanged from the second form:
+- `bypass_rb` removed; CBR / CBM are slot-level `bypass_cap` macros (`BYPASS_CAPS.md`);
+- CB (12 x 12 um, the vcm buffer's compensation) stays in `vcm_rb`.
+
+'''
+s = s.replace(old, new)
+s = s.replace('''The cells come from the revised l1 libraries: nmos eb731a63, pmos 2fb8efe9, passives ecd95c71. The first stretto form
+with the two caps inside (86.70 x 61.58 um, 8c9205cc) is in the git history.''', '''The cells come from the revised l1 libraries: nmos eb731a63, pmos 2fb8efe9, passives b8244125 (capb_cb is the same
+cell as at ecd95c71). The first stretto form with the two caps inside (86.70 x 61.58 um, 8c9205cc) and the second form
+(71.32 x 46.41 um, 22040cb9) are in the git history.''')
+old = s[s.index("| | phase 3 / task R | first stretto"):s.index("The two bypass macros at their square shapes")]
+new = '''| | phase 3 / task R | first stretto (8c9205cc), caps inside | second form (22040cb9), caps outside | **now** (g2-slot 6bfd2a92, thin dummies) |
+| --- | ---: | ---: | ---: | ---: |
+| structure | parent + four sub-blocks | one flat block | one flat block | **one flat block** |
+| outline (um) | 126.06 x 93.98 | 86.70 x 61.58 | 71.32 x 46.41 | **71.10 x 46.41** |
+| area (um2) | 11847.1 | 5339.0 | 3310.0 | **3299.8** |
+| cells / block | | 91.3 % | 90.8 % | **90.5 %** (2984.8 um2 of cells) |
+| gate area incl. CB (um2) | 2584.8 (incl. CBR, CBM) | 2572.8 (incl. CBR, CBM) | 971.8 | **980.8** (BNC 15 um long) |
+| guard rings | NMOS 9, PMOS 3 | NMOS 1, PMOS 1 + tubs | NMOS 1, PMOS 1 + tubs | **NMOS 1 (F + BD + tree); PMOS 1 (tree mirror + tail) + the tubs' own ring on bt; single devices without any ring** |
+| n-wells | 6 | 5 | 3 | **3**: tree mirror + tail + TGP; tubs (bt); capb_cb |
+| Metal2 / Metal3, all levels (um2) | 568.4 / 72.9 (87) | 569.2 / 19.9 (20) | 530.6 / 20.1 (22) | **455.3 / 16.3** (18 pieces, section 4) |
+
+'''
+s = s.replace(old, new)
+s = s.replace('''- Rebuild: **XOR 0**.
+
+| region | rule | max distance to its tap (MV <= 15 um) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (41.1, 0.8; 8.3 x 13.0 um): tubs (bt) | LU.4 | 3.36 um (ok) | 9.4 % (ok) |
+| n-well 3 (14.2, 1.4; 29.5 x 20.3 um): tree mirror, tail, TGP | LU.4 | 9.53 um (ok) | 3.2 % (ok) |
+| substrate | LU.3 | 10.09 um (ok) | 6.1 % (ok) |''', '''- Rebuild: **XOR 0**. Against the second form (22040cb9) the XOR differs, as it must (RVCM, BNC and the east column
+  moved, the routing redone).
+
+| region | rule | max distance to its tap (MV <= 15 um) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (41.1, 0.8; 8.3 x 13.0 um): tubs (bt) | LU.4 | 3.36 um (ok) | 9.4 % (ok) |
+| n-well 3 (14.2, 1.4; 29.5 x 20.3 um): tree mirror, tail, TGP | LU.4 | 9.53 um (ok) | 3.2 % (ok) |
+| substrate | LU.3 | 10.09 um (ok) | 5.8 % (ok) |''')
+i = s.index("```\n y 46.41"); j = s.index("```", i + 3) + 3
+s = s[:i] + '''```
+ y 46.41 +--------+---------------------------------------+-----------------------+
+         |        |                                       | BD BM + MDM           |
+         | RVCM   |  F (vbnc, L 3): 4 lines of 2 x 15 um  |  (W side = F's E)     |
+ y 42.40 |--------+  closed ring; its east side serves    +-----------------------+ 34.67
+         | 26     |  BD and the tree                      | NI NBP + MDTN7        |
+         | stripes| ===================================== |  (W, N sides open)    |
+ y 23.99 | turned,+-------------------------------+-------+------+-------+--------+ 24.82
+         | thin   | tree mirror | tail      | tubs | TGP  | TDN SPD    | SF    |   |
+         | poly   | BP PBNC     | BT        | BA BB+------+ SPD / TGN  |       |BNC|
+         | dummies| MDPBN       | MDT0/1    | (bt) |      +------------+-------+1/ | 15.06
+         |        | (P2 joint)  |           |      |      | capb_cb (CB)       |15 |
+ y 0     +--------+-------------+-----------+------+------+--------------------+---+
+         x 0    13.30         25.26       40.22  50.20                       66.64 71.10
+```''' + s[j:]
+s = s.replace('''  - BNC (vbnc, 1 / 6 um);
+  - SF (ni, L 6, two 1 um islands).
+
+  They sit on the tree's south side and beside capb_cb's tap strip (LU.3 10.09 um).''', '''  - SF (ni, L 6, two 1 um islands);
+  - BNC (vbnc, 1 / 15 um), upright beside capb_cb.
+
+  The switches and SF sit on the tree's south side, BNC beside capb_cb's tap strip (LU.3 10.09 um).''')
+s = s.replace('''- **The resistor** `l2s_rvcm` is turned by 90 degrees (stripes horizontal), so it runs the full height on the west
+  edge. Its Metal2 is free, and the router reaches its pins over it.''', '''- **The resistor** RVCM (26 stripes, thin poly dummies) is turned by 90 degrees (stripes horizontal), so it runs up
+  the west edge (42.40 um of the 46.41). Its Metal2 is free, and the router reaches its pins over it.''')
+s = s.replace('''- The height is l2s_rvcm turned (46.20 um). The middle column (22.52 + 22.42 = 44.94) and the east column (15.06 +
+  9.76 + 9.85 + 11.74 = 46.41) fit within it, the east column exactly.
+- The width is l2s_rvcm + the PMOS row + capb_cb with SF beside it (13.30 + 36.90 + 21.12).
+- Cells fill 90.8 % of the block.''', '''- The height is the east column (15.06 + 9.76 + 9.85 + 11.74 = 46.41 um). RVCM turned (42.40) and the middle column
+  (22.52 + 22.42 = 44.94) fit within it.
+- The width is RVCM + the PMOS row + BD (13.30 + 36.90 + 20.90).
+- Cells fill 90.5 % of the block.''')
+s = s.replace('''- The ports (`vdd vss iref ivcm vcm vref en en_b`) are on the bottom edge, on Metal2, x 4.6 to 64.8.''',
+              '''- The ports are on the bottom edge, on Metal2: ivcm 4.55, vdd 24.85, vref 31.15, iref 40.25, vcm 44.45, en_b 50.05,
+  en 66.15, vss 66.85.''')
+s = s.replace("`KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match; 71.32 x 46.41 um; Metal3 shapes 22`.",
+              "`KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match; 71.1 x 46.41 um; Metal3 shapes 18`.")
+s = s.replace('''- `s2d_slot` (the other half of "re-lay together") is in progress.''', '''- `s2d_slot` (the other half of "re-lay together"): `STRETTO_S2D.md`.''')
+open(p, "w").write(s)
+EOF
+grep -n "| \`prs_bnc\`\|| \`prs_ccb\`\|| \`prs_rvcm\`" docs/migration/l2-slot/STRETTO_RB.md; sed -n '/^## 4. Metal3/,/^## 5/p' docs/migration/l2-slot/STRETTO_RB.md | head -12
+~~~~
+
+</details>
+
+*[Get the Metal3 figures per net for the note (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+rt = json.load(open("macros/pad_ref_rb/layout/pad_ref_rb_route.json"))
+m3 = {n: d.get("Metal3", 0) for n, d in rt["metal_um2"].items() if d.get("Metal3", 0)}
+m2 = sum(d.get("Metal2", 0) for d in rt["metal_um2"].values())
+print(sorted(m3.items(), key=lambda kv: -kv[1]), round(sum(m3.values()), 1), round(m2, 1))
+EOF
+```
+
+</details>
+
+*[Get the Metal3 figures per net with the right keys (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+rt = json.load(open("macros/pad_ref_rb/layout/pad_ref_rb_route.json"))
+k = next(iter(rt["metal_um2"].values())); print(k)
+m3 = {n: d.get("M3", 0) for n, d in rt["metal_um2"].items() if d.get("M3", 0)}
+m2 = sum(d.get("M2", 0) for d in rt["metal_um2"].values())
+print(sorted(m3.items(), key=lambda kv: -kv[1]), round(sum(m3.values()), 1), round(m2, 1))
+EOF
+```
+
+</details>
+
+Finishing the pad_ref_rb note (Metal3 and cell table), then committing and running a clean rerun.
+
+*[Finish the cell table and Metal3 section of the pad_ref_rb note (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/STRETTO_RB.md"
+s = open(p).read()
+s = s.replace("| `prs_bnc` | eb731a63 `LineArray`, no ring | 3.32 x 8.82 | XBNC (`bias_tree_rb`) |",
+              "| `prs_bnc` | eb731a63 `LineArray`, no ring | 3.32 x 17.82 | XBNC (`bias_tree_rb`, 1 / 15 um) |")
+s = s.replace("| `prs_ccb` | l1-passives ecd95c71 `capb_cb` | 16.44 x 15.06 | XCB (`vcm_rb`) |",
+              "| `prs_ccb` | l1-passives b8244125 `capb_cb` (same cell as at ecd95c71) | 16.44 x 15.06 | XCB (`vcm_rb`) |")
+s = s.replace("| `prs_rvcm` | l2-slot b7ad4fa8 `l2s_rvcm`, turned by 90 degrees | 13.30 x 46.20 | XRVCM_0..25, XDRV0..3 (`vcm_rb`). l1-passives' `rvcm` at ecd95c71 has 27 stripes (the sheet has 26), so it is not used |",
+              "| `prs_rvcm` | l1-passives' generator at b8244125 (`bg_res --unit-l 7.90 --res RVCM:ivcm:vssv:26 --dummy-w 0.2`), turned by 90 degrees | 13.30 x 42.40 | XRVCM_0..25 (`vcm_rb`); its two dummy stripes are floating 0.2 um poly lines, not devices. l1-passives' `rvcm` has 27 stripes (the sheet has 26), so it is not used |")
+old = s[s.index("The router weighs Metal3 at 300 times Metal2"):s.index("| Where | Nets (router um2) | Why |")]
+s = s.replace(old, '''The router weighs Metal3 at 300 times Metal2 and offers Metal3 pin accesses only to pins with no Metal1 / Metal2
+access. What remains is 18 short pieces, 16.3 um2 drawn (router per-net total 16.1 um2: vref 2.62, en 2.18, iref 1.60,
+bd 1.45, vcm 1.35, vdd 1.30, vbnc 1.28, bt 1.25, ni 1.03, en_b 0.76, vbp 0.67, vss 0.62; Metal2 routed 251.8 um2).
+The forced pin accesses (router `m3_access`) are the same ten as in the second form. The table below is the second
+form's breakdown; the reasons hold for the third.
+
+''')
+open(p, "w").write(s)
+EOF
+grep -n "^## 8" -A6 docs/migration/l2-slot/BACKANNOTATION.md | head -8
+```
+
+</details>
+
+*[Update back-annotation section 8 for the third form (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/BACKANNOTATION.md"
+s = open(p).read()
+old = '''Not yet in the schematics. Sheets: claude/g2-slot 88f27345 (bypass_rb removed, XF 120 / 3 um nf 8, XBNC 1 / 6 um). W,
+L and the nets are as in `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`. One dummy is not drawn; no active device
+is added or removed.'''
+new = '''Not yet in the schematics. Sheets: claude/g2-slot 6bfd2a92 (bypass_rb removed, XF 30 / 3 um nf 2 m 4, replica XBNC
+1 / 15 um, RVCM's dummies XDRV0..3 removed for l1-passives' thin floating poly dummies). W, L and the nets are as in
+`macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`. One dummy is not drawn; no active device is added or removed.'''
+assert old in s; s = s.replace(old, new)
+s = s.replace("| `vref_s2d_rb` XF | W 120 u, L 3 u, nf 8 | 8 islands of 15 um on 4 gate lines vbnc, 2 per line | nf 8 -> m 8 |",
+              "| `vref_s2d_rb` XF | W 30 u, L 3 u, nf 2, m 4 | 8 islands of 15 um on 4 gate lines vbnc, 2 per line | nf 2 m 4 -> m 8 (15 u each) |")
+s = s.replace("| `bias_tree_rb` XTGN, XTDN, XBNC (1 / 6 um), XTGP; `vcm_rb` XSPD; `vref_s2d_rb` XSPD | nf 1 |",
+              "| `bias_tree_rb` XTGN, XTDN, XBNC (1 / 15 um), XTGP; `vcm_rb` XSPD; `vref_s2d_rb` XSPD | nf 1 |")
+s = s.replace("| XCB; XRVCM_0..25, XDRV0..3 | as on the sheet | `capb_cb` (ecd95c71), `l2s_rvcm` (26 + 4 end stripes, turned), unchanged | none |",
+              "| XCB; XRVCM_0..25 | as on the sheet | `capb_cb` (b8244125 = ecd95c71); RVCM 26 stripes from l1-passives' generator at b8244125 with thin floating poly dummies (not devices), turned | none |")
+open(p, "w").write(s)
+EOF
+grep -n "XF\b.*nf 2 m 4\|1 / 15 um), XTGP\|XRVCM_0..25 |" docs/migration/l2-slot/BACKANNOTATION.md | cut -c1-90
+```
+
+</details>
+
+*[Show the working tree changes before committing (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -20
+```
+
+</details>
+
+*[Commit and push the pad_ref_rb rework (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-slot/BACKANNOTATION.md docs/migration/l2-slot/STRETTO_RB.md macros/pad_ref_rb scripts/l2_slot/p3block.py scripts/l2_slot/stretto_rb.py && git commit -q -F - <<'EOF'
+pad_ref_rb third form: g2-slot 6bfd2a92, thin-dummy RVCM (l1-passives b8244125)
+
+Coordinator / owner, 13 Dec: apply g2-slot 09c62bc3 (XF 30u/3u nf 2 m 4,
+replica BNC 1u/15u) and l1-passives' thin-dummy cells in pad_ref_rb.
+Sheets: g2-slot 6bfd2a92 (merged), which also drops XDRV0..3.
+
+- RVCM: 26 stripes from l1-passives' generator at b8244125 with
+  --dummy-w 0.2 (floating poly dummies, not devices), as their rvcm (27
+  stripes) is made; 13.30 x 42.40 turned (was 46.20).
+- BNC 1 / 15 um: 3.32 x 17.82, upright beside capb_cb; SF next to the
+  switches on capb_cb. XF drawn as before (8 x 15 um).
+- p3block: FET cards pass m on (KLayout and netgen multiply W).
+  No other block's reference changes.
+
+71.10 x 46.41 um (was 71.32). KLayout DRC 0, LVS match, negative fails,
+Magic DRC 0, netgen match, LU ok (substrate 5.8 %), Metal3 18 pieces.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q -u origin claude/l2-slot 2>&1 | tail -2 && break || sleep $((2**i)); done; git status -sb | head -1
+```
+
+</details>
+
+Pushed (32af3ed7). Running the clean-worktree rerun of pad_ref_rb plus the two bypass caps.
+
+*[Clean-worktree rebuild, check and XOR of pad_ref_rb (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/clean32a; rm -rf $W; git worktree prune; git worktree add -q --detach $W 32af3ed7 && cd $W && timeout 1200 python3 scripts/l2_slot/p3prims.py fetch > $W.fetch.log 2>&1 && git show HEAD:macros/pad_ref_rb/layout/pad_ref_rb.gds > $W.ref.gds && timeout 3000 python3 scripts/l2_slot/p3block.py . pad_ref_rb all > $W.log 2>&1; python3 scripts/l2_slot/xor_gds.py $W.ref.gds macros/pad_ref_rb/layout/pad_ref_rb.gds pad_ref_rb | tail -1; grep -E "KLayout DRC|Verdict" $W.log; for c in bypass_cap_1296 bypass_cap_576; do timeout 1200 python3 scripts/l2_slot/bypass_cap.py check $c 2>&1 | tail -1; done
+```
+
+</details>
+
+The clean rerun of 32af3ed7 passes: XOR 0, every check repeats, and both bypass caps still pass. Reporting to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 37 to completed.]*
+
+*[Update the RUNLOG and chat log on the notes branch and push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-13 (Europe/Berlin) coordinator: pad cell is l2-input-pad's; pad_ref_rb third form
+
+- Coordinator (owner, 13 Dec): narrow DDA cells and deg_r6_slim ordered from l1 for the pad's left column; thin-dummy
+  resistor cells (l1-passives b8244125) in exactly three blocks (input pad cell, s2d_slot, pad_ref_rb); then: the input
+  PAD CELL is l2-input-pad's, stop pad-cell work. Mine: the strip without M1 / M2 (west pins from l2-input-pad's
+  pin list) and pad_ref_rb on g2-slot 6bfd2a92 with the thin-dummy cells.
+- Clean-worktree rerun of 733e1d4e (pad cell + strip): XOR 0 both, all checks repeat. Told the coordinator the pad
+  cell exists on my branch (released cells, not the narrow ones), and that the strip holds no thin-dummy resistor
+  (deg_r2 went with M1 / M2).
+- Merged claude/g2-slot 6bfd2a92 (c5fa1f10). 32af3ed7: pad_ref_rb third form. RVCM 26 stripes from l1-passives'
+  generator at b8244125 with --dummy-w 0.2 (their rvcm has 27); BNC 1 / 15 um upright beside capb_cb; XF drawn as
+  before, reference cards now carry m (KLayout multiplies W). 71.10 x 46.41 um; DRC 0, LVS match, negative fails,
+  Magic DRC 0, netgen match, LU ok; clean rerun XOR 0. Reported.
+- Waiting: l2-input-pad's pad-to-strip pin list for the strip's west pins.
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX >/dev/null && python3 -I $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git add sudelbuecher/logs/migration/l2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG pad_ref_rb third form, pad cell handed back; chat log re-exported
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); }; done; git log --oneline -1
 ```
 
 </details>
