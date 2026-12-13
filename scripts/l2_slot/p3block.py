@@ -603,31 +603,28 @@ _BD_DUM = [f"XDUM_{g}_{e} vdd {g} vdd vdd pfet_06v0 W=4u L=4u nf=4" for g in ("v
 _BD3_SRC = os.environ.get("BD_SHEET", "2ccae785:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice")   # g2-slot, = the interim sheet (compared device by device)
 # g2-slot 2ccae785 (owner 13 Dec: vcm from the bandgap only): no ivcm leg from OA, H1 or EXT; PC_ivcm_bg on vpc_bg, so
 # the OA / BG cascode pair cells (shared select gate) are gone: PC_irb_oa, PC_irb_bg, PC_ivcm_bg are simple cells
-# rows (2ccae785, narrower l1 arrays): row 1 the OA mirror, bd_rxh0_pmos and h0's NMOS line with its switches stacked
-# on it; row 2 the BG mirror, bd_rxe_pmos, bd_rxh1_pmos, then e's and h1's NMOS lines with their switches stacked: no
-# row of NMOS lines of its own (it left ~50 x 13 um empty). The receivers' PMOS are l1 matched arrays (owner 13 Dec
-# 07:00; l1-pmos-arrays): MPR + legs (2-D common centroid), MPRC + the legs' cascodes, pins with the sheet's net names.
-# Each receiver's NMOS line: interim rx_mn until l1-nmos-arrays' combined array is settled; its switches simple cells
-# with a tap strip, no ring (owner: MSN has "ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING")
+# rows (2ccae785 + the combined NMOS array): row 1 the OA mirror, bd_rxh0_pmos and l1-nmos-arrays' bd_nmos (MN1 / MN2
+# of all three receivers on three gate lines, one ring; owner: MN1 / MN2 absorbed into one matched NMOS array); row 2
+# the BG mirror, bd_rxe_pmos, bd_rxh1_pmos, then the six receiver switches MSN / MSP stacked two high (simple cells with
+# a tap strip, no ring; owner: MSN has "ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING"). The receivers' PMOS are l1
+# matched arrays (l1-pmos-arrays 537fa1d4): MPR + legs (2-D common centroid), MPRC + the legs' cascodes
 _BD3_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "s2d_iref", "d2s_iref", "iref"))
                 + ("XDOA_l", "XDOA_r"), {}),
                ("RH0", "bd_rxh0_pmos", ("XPM_s2d_iref_hb", "XPM_d2s_iref_hb", "XMPR_h0", "XPC_s2d_iref_hb",
                                         "XPC_d2s_iref_hb", "XMPRC_h0", "XDM_h0", "XDCW_h0", "XDCE_h0"), {}),
-               ("N0", "rx_mn", ("XMN1_h0", "XMN2_h0", "XMDA_h0", "XMDB_h0"), {"iin": "iin_h0", "n2": "n2_h0"}),
-               ("SN0", "l2s_n_w1l1", ("XMSN_h0",), {"d": "vpc_h0", "g": "en_h0", "s": "n2_h0"}, {"above": "N0"}),
-               ("SP0", "l2s_p_w1l1", ("XMSP_h0",), {"d": "vpg_h0", "g": "en_h0", "s": "vdd"}, {"beside": "SN0"}),
+               ("NRX", "bd_nmos", tuple(f"X{d}_{x}" for x in ("h0", "h1", "e") for d in ("MN1", "MN2", "MDA", "MDB")), {}),
                ("ABG", "bd_bg_mirror", tuple(f"XPM_{c}_bg" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref"))
                 + ("XDBG_l", "XDBG_r"), {}, {"row": True}),
                ("RXE", "bd_rxe_pmos", tuple(f"XPM_{c}_ext" for c in ("irb", "s2d_iref", "d2s_iref")) + ("XMPR_e",)
                 + tuple(f"XPC_{c}_ext" for c in ("irb", "s2d_iref", "d2s_iref")) + ("XMPRC_e", "XDM_e", "XDCW_e", "XDCE_e"), {}),
                ("RH1", "bd_rxh1_pmos", ("XPM_irb_hb", "XMPR_h1", "XPC_irb_hb", "XMPRC_h1",
                                         "XDM_h1", "XDCW_h1", "XDCE_h1"), {}),
-               ("NE", "rx_mn", ("XMN1_e", "XMN2_e", "XMDA_e", "XMDB_e"), {"iin": "iin_e", "n2": "n2_e"}),
-               ("SNE", "l2s_n_w1l1", ("XMSN_e",), {"d": "vpc_e", "g": "en_e", "s": "n2_e"}, {"above": "NE"}),
-               ("SPE", "l2s_p_w1l1", ("XMSP_e",), {"d": "vpg_e", "g": "en_e", "s": "vdd"}, {"beside": "SNE"}),
-               ("N1", "rx_mn", ("XMN1_h1", "XMN2_h1", "XMDA_h1", "XMDB_h1"), {"iin": "iin_h1", "n2": "n2_h1"}),
-               ("SN1", "l2s_n_w1l1", ("XMSN_h1",), {"d": "vpc_h1", "g": "en_h1", "s": "n2_h1"}, {"above": "N1"}),
-               ("SP1", "l2s_p_w1l1", ("XMSP_h1",), {"d": "vpg_h1", "g": "en_h1", "s": "vdd"}, {"beside": "SN1"})]
+               ("SNE", "l2s_n_w1l1", ("XMSN_e",), {"d": "vpc_e", "g": "en_e", "s": "n2_e"}),
+               ("SPE", "l2s_p_w1l1", ("XMSP_e",), {"d": "vpg_e", "g": "en_e", "s": "vdd"}, {"above": "SNE"}),
+               ("SN1", "l2s_n_w1l1", ("XMSN_h1",), {"d": "vpc_h1", "g": "en_h1", "s": "n2_h1"}, {"beside": "SNE"}),
+               ("SP1", "l2s_p_w1l1", ("XMSP_h1",), {"d": "vpg_h1", "g": "en_h1", "s": "vdd"}, {"above": "SN1"}),
+               ("SN0", "l2s_n_w1l1", ("XMSN_h0",), {"d": "vpc_h0", "g": "en_h0", "s": "n2_h0"}, {"beside": "SN1"}),
+               ("SP0", "l2s_p_w1l1", ("XMSP_h0",), {"d": "vpg_h0", "g": "en_h0", "s": "vdd"}, {"above": "SN0"})]
 # the dummies, now on g2-slot's sheet (d86fbc7b, BACKANNOTATION 11.2: XDOA / XDBG, XDM / XDCW / XDCE, XMDA / XMDB) and
 # covered by their groups above; the cards below are kept for reference only (no longer added). Were: the OA / BG mirrors' end dummies; per receiver PMOS array its DM
 # (four 1 um islands, G vpg_x, W 4 nf 4), DCW (G the first cascode gate) and DCE (G vpc_x), 1/1 (l1-pmos-arrays

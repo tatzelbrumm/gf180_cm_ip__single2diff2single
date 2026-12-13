@@ -109,6 +109,10 @@ LOCK = {
     "s16_switch_matrix": SM,
 }
 LOCK.update({c: PMOS_RX for c in ("bd_rxh0_pmos", "bd_rxh1_pmos", "bd_rxe_pmos")})
+# l1-nmos-arrays' combined receiver NMOS array (owner OK 13 Dec ~09:38): MN1 / MN2 of h0, h1, e on three gate lines, one
+# ring, end dummies 2 x 1/6 per line (d7110607)
+NMOS_RX = ("d7110607", NMOS[1], NMOS[2])
+LOCK["bd_nmos"] = NMOS_RX
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
 
 

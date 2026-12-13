@@ -29,13 +29,13 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class bias_dist_pd (0):  Merged 174 parallel devices.
+Class bias_dist_pd (0):  Merged 180 parallel devices.
 Class bias_dist_pd (1):  Merged 5 parallel devices.
 Subcircuit summary:
 Circuit 1: bias_dist_pd                    |Circuit 2: bias_dist_pd                    
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (252->81)                        |pfet_06v0 (83->81)                         
-nfet_06v0 (29->26)                         |nfet_06v0 (29->26)                         
+nfet_06v0 (35->26)                         |nfet_06v0 (29->26)                         
 Number of devices: 107                     |Number of devices: 107                     
 Number of nets: 89                         |Number of nets: 89                         
 ---------------------------------------------------------------------------------------
@@ -44,6 +44,7 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: bias_dist_pd                    |Circuit 2: bias_dist_pd                    
 -------------------------------------------|-------------------------------------------
+vpc_oa                                     |vpc_oa                                     
 ivcm                                       |ivcm                                       
 irb                                        |irb                                        
 s2d_iref                                   |s2d_iref                                   
@@ -68,10 +69,9 @@ d2s_bg_b                                   |d2s_bg_b
 vpc_bg                                     |vpc_bg                                     
 vpg_bg                                     |vpg_bg                                     
 vss                                        |vss                                        
-iin_e                                      |iin_e                                      
 iin_h1                                     |iin_h1                                     
+iin_e                                      |iin_e                                      
 iin_h0                                     |iin_h0                                     
-vpg_oa                                     |vpg_oa                                     
 iref                                       |iref                                       
 irb_hb                                     |irb_hb                                     
 irb_ext                                    |irb_ext                                    
@@ -90,7 +90,7 @@ iref_bg                                    |iref_bg
 en_h0                                      |en_h0                                      
 en_h1                                      |en_h1                                      
 en_e                                       |en_e                                       
-vpc_oa                                     |vpc_oa                                     
+vpg_oa                                     |vpg_oa                                     
 vdd                                        |vdd                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
