@@ -1,0 +1,223 @@
+{
+ "picture_px": [
+  1536,
+  1024
+ ],
+ "cut_y": 890,
+ "ink_bbox_px": [
+  23,
+  21,
+  1512,
+  890
+ ],
+ "prototypes_rgb_angle": {
+  "red": [
+   [
+    182,
+    15,
+    44
+   ],
+   27.681061568485262
+  ],
+  "green": [
+   [
+    10,
+    120,
+    19
+   ],
+   138.14495746469802
+  ],
+  "orange": [
+   [
+    222,
+    108,
+    1
+   ],
+   58.781597235653635
+  ],
+  "purple": [
+   [
+    104,
+    30,
+    169
+   ],
+   -46.46880071438583
+  ],
+  "blue": [
+   [
+    0,
+    110,
+    195
+   ],
+   -83.418055344822
+  ],
+  "gold": [
+   [
+    215,
+    170,
+    5
+   ],
+   86.9059419410829
+  ]
+ },
+ "colours": {
+  "red": {
+   "area_px": 41614,
+   "bbox_px": [
+    48,
+    229,
+    1512,
+    679
+   ],
+   "width_px": {
+    "p5": 5.599999904632568,
+    "p25": 10.0,
+    "median": 14.0,
+    "p95": 19.599998474121094,
+    "skeleton_px": 2717
+   }
+  },
+  "blue": {
+   "area_px": 47587,
+   "bbox_px": [
+    23,
+    317,
+    1495,
+    813
+   ],
+   "width_px": {
+    "p5": 5.599999904632568,
+    "p25": 10.787599563598633,
+    "median": 13.18139934539795,
+    "p95": 19.181400299072266,
+    "skeleton_px": 3156
+   }
+  },
+  "green": {
+   "area_px": 42403,
+   "bbox_px": [
+    613,
+    21,
+    1039,
+    785
+   ],
+   "width_px": {
+    "p5": 2.0,
+    "p25": 2.0,
+    "median": 8.399999618530273,
+    "p95": 18.0,
+    "skeleton_px": 4376
+   }
+  },
+  "orange": {
+   "area_px": 12428,
+   "bbox_px": [
+    511,
+    497,
+    1450,
+    889
+   ],
+   "width_px": {
+    "p5": 2.0,
+    "p25": 2.0,
+    "median": 8.0,
+    "p95": 14.787599563598633,
+    "skeleton_px": 1020
+   }
+  },
+  "purple": {
+   "area_px": 7262,
+   "bbox_px": [
+    809,
+    523,
+    925,
+    714
+   ],
+   "width_px": {
+    "p5": 2.799999952316284,
+    "p25": 10.0,
+    "median": 15.981399536132812,
+    "p95": 20.393798828125,
+    "skeleton_px": 466
+   }
+  },
+  "gold": {
+   "area_px": 24586,
+   "bbox_px": [
+    528,
+    522,
+    1454,
+    890
+   ],
+   "width_px": {
+    "p5": 4.0,
+    "p25": 8.787599563598633,
+    "median": 12.0,
+    "p95": 16.0,
+    "skeleton_px": 1779
+   }
+  }
+ },
+ "contact_px": {
+  "red-blue": {
+   "within_1px": 23,
+   "within_3px": 260
+  },
+  "red-green": {
+   "within_1px": 1,
+   "within_3px": 132
+  },
+  "red-orange": {
+   "within_1px": 67,
+   "within_3px": 239
+  },
+  "red-purple": {
+   "within_1px": 0,
+   "within_3px": 0
+  },
+  "red-gold": {
+   "within_1px": 0,
+   "within_3px": 0
+  },
+  "blue-green": {
+   "within_1px": 0,
+   "within_3px": 66
+  },
+  "blue-orange": {
+   "within_1px": 0,
+   "within_3px": 0
+  },
+  "blue-purple": {
+   "within_1px": 3,
+   "within_3px": 33
+  },
+  "blue-gold": {
+   "within_1px": 0,
+   "within_3px": 61
+  },
+  "green-orange": {
+   "within_1px": 0,
+   "within_3px": 0
+  },
+  "green-purple": {
+   "within_1px": 0,
+   "within_3px": 0
+  },
+  "green-gold": {
+   "within_1px": 27,
+   "within_3px": 120
+  },
+  "orange-purple": {
+   "within_1px": 0,
+   "within_3px": 4
+  },
+  "orange-gold": {
+   "within_1px": 1212,
+   "within_3px": 4127
+  },
+  "purple-gold": {
+   "within_1px": 0,
+   "within_3px": 54
+  }
+ }
+}
