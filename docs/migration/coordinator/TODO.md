@@ -38,3 +38,9 @@ new pass by any session unless the owner asks for it. The coordinator only check
 primitives up; the l1 sessions change their primitives on the owner's word, on their own branches, without detailed
 reports, and the l2 sessions do not act on them now. Before any later re-layout of a block that uses l1 primitives, ask
 the l1 layout sessions (PMOS: l1-pmos-arrays; NMOS: l1-nmos-arrays; passives: l1-passives) for the current state first.
+
+## Queued by the owner (13 Dec)
+
+| Item | Trigger | Who | Owner's words |
+| --- | --- | --- | --- |
+| Move the input pad deck's defaults (`macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml`: `v_ref` 1.2 V, `v_cm` 1.2 V, used by `dc_3v3_params` and `tran_params`) to the slot's operating point (`vcm` 1.12 V, `vref` in the slot's band, about 0.47..0.81 V) and rerun those groups | once the input pad (re-layout of `s2d_slot`, l2-slot) and the reference generators (replica `pad_ref_rb` and `bypass_cap`, g2-slot / l2-slot) are revised and on `migration` | g1-test-decks | 13 Dec: "have g1-test-decks move the deck defaults to the slot's operating point once the input pad and the reference generators have been revised ... which is in progress." |
