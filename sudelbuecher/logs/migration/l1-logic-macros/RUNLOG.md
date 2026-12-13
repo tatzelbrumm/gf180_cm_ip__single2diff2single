@@ -352,3 +352,10 @@ Times UTC, 2026-12-01.
     to be checked with the `pad_ref_rb` macro).
   - **Messaged:** the coordinator (take MODES onto migration; 4 and 5 still open) and l2-slot (RB0 / RB1 closed;
     RB2 / RB3 check for `pad_ref_rb`).
+- **Coordinator, relaying the owner's decisions of 13 Dec: TO CONFIRM 4 and 5.**
+  - **TO CONFIRM 4:** read-back pages via PG = `dig_in[23:22]`: decoded state / `dig_in[11:0]` / `dig_in[23:12]` /
+    0xAAA. The mux ignores KEY / valid; `enable` does not gate it. Today `dig_out` is held low by XDO0..11.
+  - **TO CONFIRM 5:** l2-slot the layouts; g2-slot the full macros. RB2 / RB3 go to g2-slot's `pad_ref_rb` deck.
+  - **7c8cdedd:** recorded in MODES, SHEET doc, README and sheet. Checks clean; read-back = 12 `mux4_2` + 2 tie cells.
+  - **Gate-level `s16_sm_decoder`:** the owner asked whether I take charge. I offered schematic + logic verification
+    here, with the level-shifter rows to l2-slot; waiting for the owner's go (coordinator told).
