@@ -352,7 +352,9 @@ Harness: analog_ena[0], [1] for C to F.
 E / F tap the bus on the input-pad side with the
 existing sb switches (owner, 13 Dec, decision 2).
 Pad enables split: slot_16 gets en_3v3_s2d, en_3v3_d2s.
-Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k).""", X_PL, west[-1][7] + 260, 0.33, True)
+Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k).
+E / F simulated: stable at every corner, slower
+with the bus load (accepted by the owner, 13 Dec).""", X_PL, west[-1][7] + 260, 0.33, True)
 
 text("""Bit assignment (owner, 13 Dec: approved; fields kept in place)
  2:0  SIG    4:3 BIN    6:5 BOUT    8:7 BRB
@@ -408,7 +410,8 @@ def mark(s, x, yy, size=0.3):
 
 
 # TO CONFIRM 1 (priority order) and 2 (pull-down while not valid): confirmed by the owner, 13 Dec; markers removed.
-mark("TO CONFIRM 3: bus resistors RB0 / RB1 5 k,\nRB2 / RB3 2 k (were 50 k); check by\nsimulation", X_PL, yof["XSB1"] - 120, 0.28)
+# TO CONFIRM 3 for RB0 / RB1: closed 13 Dec (E / F stable, macros/s16_ctrl/verification/bus_resistors); RB2 / RB3 stay open.
+mark("TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):\nmonitor load on the replica output, not\nsimulated yet", X_CE, yof["XMVC"] - 95, 0.28)
 mark("TO CONFIRM 4: read-back map on dig_out (text column, top right)", X_CE, Y_LAST + 70)
 mark("TO CONFIRM 5: who builds the macros\npad_ref_rb, oa_core_pd, bg_core_pd (l2-slot?)", X_CE, yof["XRX0"] - 95)
 

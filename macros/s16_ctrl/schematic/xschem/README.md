@@ -22,7 +22,9 @@ brings in the glue cells.
 **Source.** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, revision 2, on this branch: the coordinator's
 draft, rewritten with the owner's decisions of 13 Dec.
 
-**Status.** Nothing on it is simulated. The points still to confirm are marked in red (TO CONFIRM 3 to 5; 1 and 2 were confirmed on 13 Dec).
+**Status.** The circuit is not simulated as a whole. The bus resistors RB0 / RB1 were simulated in modes E / F
+(`macros/s16_ctrl/verification/bus_resistors`). The points still to confirm are marked in red (TO CONFIRM 3 to 5;
+1 and 2 were confirmed on 13 Dec, and 3 now covers RB2 / RB3 only).
 
 **Full explanation:** `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`. It has:
 - every instance with its control, source and destination;
@@ -57,7 +59,7 @@ draft, rewritten with the owner's decisions of 13 Dec.
 
   In the real circuit the selection is by cascode gate; the xgates stand for it.
 
-*Bus resistors:* `RB0` / `RB1` 5 kΩ, `RB2` / `RB3` 2 kΩ (were 50 kΩ; TO CONFIRM 3).
+*Bus resistors:* `RB0` / `RB1` 5 kΩ (closed 13 Dec: stable in E / F), `RB2` / `RB3` 2 kΩ (TO CONFIRM 3); were 50 kΩ.
 
 *Wiring conventions:*
 - **Controls.** Every switch is controlled by `x` / `x_b` (xgate `ena` / `ena_b`). The decoder output sits at the

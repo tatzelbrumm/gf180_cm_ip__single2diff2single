@@ -601,7 +601,9 @@ Harness: analog_ena[0], [1] for C to F.
 E / F tap the bus on the input-pad side with the
 existing sb switches (owner, 13 Dec, decision 2).
 Pad enables split: slot_16 gets en_3v3_s2d, en_3v3_d2s.
-Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k).} 60 1620 0 0 0.33 0.33 {font=monospace}
+Bus 0 / 1 resistors RB0 / RB1: 5 k (were 50 k).
+E / F simulated: stable at every corner, slower
+with the bus load (accepted by the owner, 13 Dec).} 60 1620 0 0 0.33 0.33 {font=monospace}
 T {Bit assignment (owner, 13 Dec: approved; fields kept in place)
  2:0  SIG    4:3 BIN    6:5 BOUT    8:7 BRB
 10:9  IREF  14:13 VCM  16:15 VREF  18:17 MON
@@ -646,9 +648,9 @@ en_bg = valid AND (any channel = 01 OR IREF = 10 effective)
 en_rxh0 = valid AND (BIN or BOUT = 10); en_rxh1 = valid AND BRB = 10
 Bias cores become full macros: pad_ref_rb (the replica bias
 generator), oa_core_pd, bg_core_pd (owner, 13 Dec; builder TO CONFIRM 5).} 3340 2180 0 0 0.36 0.36 {font=monospace}
-T {TO CONFIRM 3: bus resistors RB0 / RB1 5 k,
-RB2 / RB3 2 k (were 50 k); check by
-simulation} 60 840 0 0 0.28 0.28 {layer=5}
+T {TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):
+monitor load on the replica output, not
+simulated yet} 1640 1585 0 0 0.28 0.28 {layer=5}
 T {TO CONFIRM 4: read-back map on dig_out (text column, top right)} 1640 4990 0 0 0.3 0.3 {layer=5}
 T {TO CONFIRM 5: who builds the macros
 pad_ref_rb, oa_core_pd, bg_core_pd (l2-slot?)} 1640 4665 0 0 0.3 0.3 {layer=5}

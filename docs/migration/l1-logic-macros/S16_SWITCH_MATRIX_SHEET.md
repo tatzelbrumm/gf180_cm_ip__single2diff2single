@@ -239,11 +239,19 @@ A placeholder subcircuit with no schematic behind it: the netlist contains an em
 - The new uses carry current or need bandwidth:
   - **Current line:** 10 to 50 µA through 50 kΩ drops 0.5 to 2.3 V. That is more than a reference-current branch
     on a 3.0 V supply can give. 2 kΩ drops under 0.1 V.
-  - **Signal lines:** with 50 pF of bus, 50 kΩ is a 64 kHz pole in modes C / D. 5 kΩ moves it to 640 kHz and keeps
-    some isolation of `outp` / `outn` from the bus capacitance in E / F.
+  - **Signal lines:** the bus capacitance loads the input pad in modes C, E and F.
 
-**To check by simulation** (TO CONFIRM 3):
-- the input pad's stability in E / F, with the bus capacitance behind 5 kΩ;
+**RB0 / RB1 in modes E / F, simulated 13 Dec** (`macros/s16_ctrl/verification/bus_resistors/README.md`):
+- Stable for any resistor from 0 to 500 kΩ and any bus capacitance from 10 pF to 1 nF, over all corners: phase margin
+  ≥ 89.7°, gain margin ≥ 41 dB (mode A: 75.0°).
+- Up to about 100 kΩ the value hardly matters. The bus capacitance becomes the input pad's load, and the pad slows to
+  about 125 kHz at 10 pF, 30 kHz at 50 pF, 1.6 kHz at 1 nF (mode A: 1.72 MHz). 50 kΩ isolated no better than 5 kΩ.
+- A 1 MΩ instrument on the bus costs 7 to 9.5 % of `outp - outn`, whatever RB is: E / F read-outs need a meter of at
+  least about 100 MΩ.
+- **Owner, 13 Dec:** a slower input pad is acceptable as long as the part stays stable. **RB0 / RB1 = 5 kΩ is closed.**
+
+**Still open** (TO CONFIRM 3, now RB2 / RB3 only):
+- the monitor loading the replica output with the bus capacitance (`pad_ref_rb` macro);
 - the fault current into an unpowered slot.
 
 The layout is to confirm the poly resistor's minimum length.
@@ -279,7 +287,7 @@ valid) were confirmed by the owner on 13 Dec and are no longer marked.
 
 | Mark | Item | Proposal | Where on the sheet |
 | --- | --- | --- | --- |
-| 3 | bus resistor values | 5 kΩ / 2 kΩ; check by simulation | west, above `XSB1` |
+| 3 | RB2 / RB3 2 kΩ (RB0 / RB1 5 kΩ closed 13 Dec) | monitor load on the replica output, not simulated yet | east control area, above `XMVC` |
 | 4 | read-back map on `dig_out` | section 5 | under the east column |
 | 5 | who builds the three macros | l2-slot | above `XRX0` |
 
