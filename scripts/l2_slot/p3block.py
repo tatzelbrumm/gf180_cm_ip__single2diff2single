@@ -39,7 +39,7 @@ BLOCKS = {}
 
 
 def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None, gen=None,
-          port_layer=2, access_m3=True, drop=(), add=None, extra_ports=None, kl_drop=(), kl_ports=True):
+          port_layer=2, access_m3=True, drop=(), add=None, extra_ports=None, kl_drop=(), kl_ports=True, fixed_m3=()):
     """place may be a function returning (place list, W, H) (blocks built from generated cells, stretto_oa.py); gen:
     a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs; drop:
     instances that the layout does not draw ("inst" of the block's own sheet, "sheet.inst" of a sub-sheet), left out of
@@ -54,6 +54,7 @@ def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detai
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
                         join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
                         add=dict(add or {}), extra_ports=dict(extra_ports or {}), kl_drop=list(kl_drop), kl_ports=kl_ports,
+                        fixed_m3=list(fixed_m3),
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -316,7 +317,9 @@ def _s2d_place():
             "BT": dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd"),
             "CL": dict(voutp="outp", voutn="outn", vss="vss"), "TP": dict(vss="vss"),
             "NS": None, "NE": None, "BN": None, "PS": None, "IP": None}
-    nets.update({"P_" + n: dict(p=n) for n in list(S2.WEST) + ["en_3v3_b"]})      # the pad pins (stretto_s2d)
+    nets.update({"P_" + n: dict(p=n) for n in S2.WEST})                    # the pad pins (stretto_s2d)
+    nets.update({"PE_" + n: dict(p=n) for n in S2.EAST})                   # the slot-side pins (task R interface)
+    nets.update({"PS_" + n: dict(p=n) for n in S2.SUPPLY_E})               # the supply landings
     keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
             for b in S2.bridge_boxes()]
     loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
@@ -328,11 +331,11 @@ def _west(y0):
 
 
 block("s2d_slot", [f"{_SPLIT}:{_S2D_SRC}{f}" for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
-      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {      # west pins: pin cells, not port windows
-          "vcm": ("right", 20.0, 50.0), "vref": ("right", 20.0, 50.0),
-          "outp": ("right", 40.0, 60.0), "outn": ("right", 40.0, 60.0),
-          "iref": ("right", 10.0, 45.0), "en_3v3": ("right", 10.0, 45.0),
-          "vdd": ("right", 55.0, 74.0), "vss": ("right", 1.0, 15.0)},
+      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {},      # every pin is a pin cell (stretto_s2d)
+      # in the slot (strip at slot (0, 257.355)): the harness wrapper's Metal3 strip over s16_an[0] (slot x 0.24 .. 4.24,
+      # y 272.695 .. 317.015) is foreign Metal3 (from x 0, 0.02 um larger; the router keeps the Metal3 space), and the
+      # pad's Metal1 rail along x <= 0.025 fixed Metal1 (M1.2a), as p3slotroute.STRIPS / RAILS
+      fixed_m3=[(0.0, 15.32, 4.26, 59.68)], keepout=[(0, -1.0, -1.0, 0.025, 76.0)],
       cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=S2.join, gen=S2.generate, port_layer=1,
       access_m3=False, drop=("XMDS1", "XMDS2"),
       add={"s2d_slot": [
@@ -740,6 +743,7 @@ def build(blk, out_dir, subs=None):
     B.BOX_W, B.BOX_H, B.CELL = blk["W"], blk["H"], blk["name"]
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = blk["ports"], "vss", None, True
     B.GLUE_COST, B.KEEPOUT, B.PORT_EDGE = blk["cost"], blk["keepout"], "bottom"
+    B.FIXED_M3 = list(blk.get("fixed_m3", []))     # foreign Metal3 (the harness's strip over the input pad's pin)
     B.PORT_LAYER = blk.get("port_layer", 2)
     B.ACCESS_M3 = blk.get("access_m3", True)
     B.prim_gds = block_gds

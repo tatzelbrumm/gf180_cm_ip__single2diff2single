@@ -171,6 +171,27 @@ def ptap_cell():
     return nx * ny
 
 
+def land_cell():
+    """s2s_land: a supply landing on the east edge (Metal2 and Metal3, 1.00 x 7.40 um, joined by a Via2 array; label
+    p): the slot's via stack abuts it (task R interface)"""
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell("s2s_land")
+    h = SUPPLY_E["vdd"][1] - SUPPLY_E["vdd"][0]
+    b = db.DBox(0, 0, LAND_W, h).to_itype(ly.dbu)
+    for L in ((36, 0), (42, 0), (0, 0)):
+        top.shapes(ly.layer(*L)).insert(b)
+    y = 0.20
+    while y + 0.26 <= h - 0.20 + 1e-9:          # Via2 0.26 at 0.28 space, 0.37 / 0.20 enclosure
+        top.shapes(ly.layer(38, 0)).insert(db.DBox(0.37, y, 0.63, y + 0.26).to_itype(ly.dbu))
+        y += 0.54
+    top.shapes(ly.layer(36, 10)).insert(db.Text("p", db.Trans(int(LAND_W * 500), int(h * 500))))
+    os.makedirs(P.CACHE, exist_ok=True)
+    ly.write(P.path("s2s_land"))
+    with open(P.path("s2s_land", "net"), "w") as f:
+        f.write("* s2s_land: a supply landing, scripts/l2_slot/stretto_s2d.py\n.subckt s2s_land p\n.ends\n")
+
+
 def pin_cell():
     """s2s_pin: one Metal2 pin (1.00 x 0.38 um, label p) with its outline; placed at each pad pin's height on the
     west edge (and for the unused port en_3v3_b on the east edge), so that the router routes to the exact height
@@ -192,6 +213,7 @@ def generate():
     NA, LA = SO._nmos()
     rep = {}
     pin_cell()
+    land_cell()
     ptap_cell()
     for name, s in specs().items():
         SB.write(name, LA.LineArray(s), pmos=(name in PMOS_GEN), loose=(name in LOOSE))
@@ -213,7 +235,7 @@ def generate():
 
 def sizes():
     out = {}
-    for c in CELLS + ("s2s_pin", "s2s_ptap"):
+    for c in CELLS + ("s2s_pin", "s2s_ptap", "s2s_land"):
         ly = db.Layout()
         ly.read(P.path(c))
         t = ly.top_cell()
@@ -234,7 +256,13 @@ XW = 1.40          # west margin: two router tracks free of cell metal for the p
                    # bus ends reach their outlines: the cascodes' vss Metal2 at y 55.3 blocked outn's row)
 XIP = 0.40         # IP's gap to column A
 XTAP = 1.50        # the substrate tap strip's gap to IP (its COMP 1.7 um from IP's n-well)
-EN3B_Y = 18.0      # the unused port en_3v3_b: a pin on the east edge (as the previous strip)
+XE = 1.40          # east margin: the slot-side pin cells and supply landings (task R interface)
+# the slot-side pins at the east end x = W (task R interface, agreed with the slot 8 Dec 17:30: p3slot.STRIP_PINS["in"],
+# strip y, Metal2 0.38 um) and the supply landings (Metal2 + Metal3, p3slot.STRIP_SUPPLY["in"]): the slot's stubs and
+# via stacks abut them
+EAST = {"outp": 58.0, "outn": 54.0, "vcm": 46.0, "vref": 42.0, "iref": 30.0, "en_3v3": 22.0, "en_3v3_b": 18.0}
+SUPPLY_E = {"vdd": (67.3, 74.7), "vss": (0.3, 7.7)}
+LAND_W = 1.00
 # the pad cell's core-edge pins (pad x, Metal2 0.4 um wide; macros/gf180mcu_IOPadSingle2Diff/pad75/layout/
 # gf180mcu_IOPadSingle2Diff_route.json, "ports"); on the strip's west edge at y = 75.005 - pad x
 PAD_X = {"vbp": 2.45, "outn": 6.65, "outp": 13.65, "y": 15.75, "x": 21.35, "vref": 26.95, "yc": 34.65, "xc": 37.45,
@@ -251,10 +279,10 @@ def place():
     xip = round(wa + XIP, 3)
     xb2 = round(xip + w["s2s_ip"], 3)
     wb2 = max(w["s2s_loads"], w["s2s_lcas"], w["s2s_btail"], w["s2s_capl"])
-    W = round(xb2 + wb2, 3)
+    W = round(xb2 + wb2 + XE, 3)
     yld = round(H - h["s2s_loads"], 3)
     ylc = round(yld - h["s2s_lcas"], 3)
-    xbt = round(W - max(w["s2s_btail"], w["s2s_capl"]), 3)
+    xbt = round(W - XE - max(w["s2s_btail"], w["s2s_capl"]), 3)
     ycl = round(h["s2s_btail"], 3)
     yps = round(ycl + h["s2s_capl"], 3)
     xns = round(XW + w["s2s_tree"], 3)
@@ -272,7 +300,8 @@ def place():
             ("BT", "s2s_btail", xbt, 0.0), ("CL", "s2s_capl", xbt, ycl), ("PS", "s2s_psw", xbt, yps),
             ("TP", "s2s_ptap", round(xb2 + XTAP, 3), 1.0)] + \
         [("P_" + n, "s2s_pin", 0.0, round(y0 - PIN_H / 2, 3)) for n, y0 in WEST.items()] + \
-        [("P_en_3v3_b", "s2s_pin", round(W - PIN_W, 3), round(EN3B_Y - PIN_H / 2, 3))], (W, H)
+        [("PE_" + n, "s2s_pin", round(W - PIN_W, 3), round(y0 - PIN_H / 2, 3)) for n, y0 in EAST.items()] + \
+        [("PS_" + n, "s2s_land", round(W - LAND_W, 3), y0) for n, (y0, y1) in SUPPLY_E.items()], (W, H)
 
 
 def exclude():
@@ -284,7 +313,8 @@ def exclude():
 
 
 def pins(gds, top_name):
-    """top-level labels on the pin cells: the pad pins at their exact heights on the west edge, en_3v3_b east"""
+    """top-level labels on the pin cells: the pad pins at their exact heights on the west edge, the slot-side pins and
+    supply landings on the east edge"""
     ly = db.Layout()
     ly.read(gds)
     top = ly.cell(top_name)
@@ -293,8 +323,9 @@ def pins(gds, top_name):
     W = db.Region(top.shapes(ly.layer(0, 0))).bbox().width() * ly.dbu
     have = {(sh.text.string, round(sh.text.x * ly.dbu, 2)) for sh in top.shapes(lab).each() if sh.is_text()}
     out = {}
-    for n, y0 in list(WEST.items()) + [("en_3v3_b", EN3B_Y)]:
-        x = 0.2 if n in WEST else round(W - 0.2, 3)
+    pts = [(n, 0.2, y0) for n, y0 in WEST.items()] + [(n, round(W - 0.2, 3), y0) for n, y0 in EAST.items()] + \
+        [(n, round(W - LAND_W / 2, 3), round((y0 + y1) / 2, 3)) for n, (y0, y1) in SUPPLY_E.items()]
+    for n, x, y0 in pts:
         if (n, round(x, 2)) not in have:
             top.shapes(lab).insert(db.Text(n, db.Trans(um(x), um(y0))))
         out[n] = (x, y0)
