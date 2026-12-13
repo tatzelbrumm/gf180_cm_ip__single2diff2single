@@ -1,0 +1,524 @@
+* s16_switch_matrix: xschem netlist of g2-slot's sheet macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch at
+* claude/g2-slot 899dbfd8 (xschem -n, top subckt uncommented; written by session l2-slot for the slot router's port
+* order and the three s16_bias_rx, which the layout places beside the block). Not an LVS reference.
+.subckt s16_switch_matrix vdd5 vdd3 vss enable  dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] ibias0 ibias1 en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b  dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] outp vinp outn vinn analog_bus0 analog_bus1 vcm_rb vcm vbias analog_bus2 vref_rb vref i_oa s2d_iref i_bg d2s_iref irb analog_bus3
+*.iopin vdd5
+*.iopin vdd3
+*.iopin vss
+*.ipin enable
+*.ipin
+*+ dig_in[23],dig_in[22],dig_in[21],dig_in[20],dig_in[19],dig_in[18],dig_in[17],dig_in[16],dig_in[15],dig_in[14],dig_in[13],dig_in[12],dig_in[11],dig_in[10],dig_in[9],dig_in[8],dig_in[7],dig_in[6],dig_in[5],dig_in[4],dig_in[3],dig_in[2],dig_in[1],dig_in[0]
+*.iopin ibias0
+*.iopin ibias1
+*.opin en_s2d
+*.opin en_d2s
+*.opin en_oa
+*.opin en_oa_b
+*.opin en_bg
+*.opin en_bg_b
+*.opin en_rb
+*.opin en_rb_b
+*.opin bch_s2d_b
+*.opin bch_d2s_b
+*.opin
+*+ dig_out[11],dig_out[10],dig_out[9],dig_out[8],dig_out[7],dig_out[6],dig_out[5],dig_out[4],dig_out[3],dig_out[2],dig_out[1],dig_out[0]
+*.iopin outp
+*.iopin vinp
+*.iopin outn
+*.iopin vinn
+*.iopin analog_bus0
+*.iopin analog_bus1
+*.iopin vcm_rb
+*.iopin vcm
+*.iopin vbias
+*.iopin analog_bus2
+*.iopin vref_rb
+*.iopin vref
+*.iopin i_oa
+*.iopin s2d_iref
+*.iopin i_bg
+*.iopin d2s_iref
+*.iopin irb
+*.iopin analog_bus3
+XDEC enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14]
++ dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1]
++ dig_in[0] ld ld_b lx lx_b sb sb_b bd bd_b vcm_rep vcm_rep_b vcm_hb vcm_hb_b vcm_ext vcm_ext_b vcm_off vref_rep vref_rep_b vref_hb vref_hb_b
++ vref_ext vref_ext_b vref_off mon_vcm mon_vcm_b mon_vref mon_vref_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b
++ d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b
++ iref_oa iref_oa_b iref_bg iref_bg_b ext_in ext_in_b en_rxe en_rxh0 en_rxh1 en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b
++ bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2]
++ dig_out[1] dig_out[0] vdd3 vdd5 vss s16_sm_decoder
+XLD1 ld_b vdd5 outp vinp vss ld xgate
+XLD2 ld_b vdd5 outn vinn vss ld xgate
+XLX1 lx_b vdd5 outp vinn vss lx xgate
+XLX2 lx_b vdd5 outn vinp vss lx xgate
+XSB1 sb_b vdd5 outp bus0 vss sb xgate
+XSB2 sb_b vdd5 outn bus1 vss sb xgate
+XBD1 bd_b vdd5 bus0 vinp vss bd xgate
+XBD2 bd_b vdd5 bus1 vinn vss bd xgate
+XVC1 vcm_rep_b vdd5 vcm_rb vcm vss vcm_rep xgate
+XVC2 vcm_hb_b vdd5 vbias vcm vss vcm_hb xgate
+XVC3 vcm_ext_b vdd5 bus2 vcm vss vcm_ext xgate
+XPDV vcm vcm_off vss vss nfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XVR1 vref_rep_b vdd5 vref_rb vref vss vref_rep xgate
+XVR2 vref_hb_b vdd5 vbias vref vss vref_hb xgate
+XVR3 vref_ext_b vdd5 bus2 vref vss vref_ext xgate
+XPDR vref vref_off vss vss nfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMVC mon_vcm_b vdd5 vcm_rb bus2 vss mon_vcm xgate
+XMVR mon_vref_b vdd5 vref_rb bus2 vss mon_vref xgate
+XS2D_OA s2d_oa_b vdd5 i_oa s2d_iref vss s2d_oa xgate
+XS2D_BG s2d_bg_b vdd5 i_bg s2d_iref vss s2d_bg xgate
+XS2D_HB s2d_hb_b vdd5 i_hb0 s2d_iref vss s2d_hb xgate
+XS2D_EXT s2d_ext_b vdd5 i_ext s2d_iref vss s2d_ext xgate
+XD2S_OA d2s_oa_b vdd5 i_oa d2s_iref vss d2s_oa xgate
+XD2S_BG d2s_bg_b vdd5 i_bg d2s_iref vss d2s_bg xgate
+XD2S_HB d2s_hb_b vdd5 i_hb0 d2s_iref vss d2s_hb xgate
+XD2S_EXT d2s_ext_b vdd5 i_ext d2s_iref vss d2s_ext xgate
+XIRB_OA irb_oa_b vdd5 i_oa irb vss irb_oa xgate
+XIRB_BG irb_bg_b vdd5 i_bg irb vss irb_bg xgate
+XIRB_HB irb_hb_b vdd5 i_hb1 irb vss irb_hb xgate
+XIRB_EXT irb_ext_b vdd5 i_ext irb vss irb_ext xgate
+XIOA iref_oa_b vdd5 i_oa bus3 vss iref_oa xgate
+XIBG iref_bg_b vdd5 i_bg bus3 vss iref_bg xgate
+XEXT ext_in_b vdd5 bus3 rx_ext_in vss ext_in xgate
+XRXE en_rxe rx_ext_in i_ext vdd5 vss s16_bias_rx
+XRX0 en_rxh0 ibias0 i_hb0 vdd5 vss s16_bias_rx
+XRX1 en_rxh1 ibias1 i_hb1 vdd5 vss s16_bias_rx
+XRB0 analog_bus0 bus0 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=5e-6
+XRB1 analog_bus1 bus1 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=5e-6
+XRB2 analog_bus2 bus2 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=2e-6
+XRB3 analog_bus3 bus3 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=2e-6
+.ends
+
+* expanding   symbol:  s16_sm_decoder.sym # of pins=75
+.subckt s16_sm_decoder enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15]
++ dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2]
++ dig_in[1] dig_in[0] ld ld_b lx lx_b sb sb_b bd bd_b vcm_rep vcm_rep_b vcm_hb vcm_hb_b vcm_ext vcm_ext_b vcm_off vref_rep vref_rep_b vref_hb
++ vref_hb_b vref_ext vref_ext_b vref_off mon_vcm mon_vcm_b mon_vref mon_vref_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext
++ s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext
++ irb_ext_b iref_oa iref_oa_b iref_bg iref_bg_b ext_in ext_in_b en_rxe en_rxh0 en_rxh1 en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb
++ en_rb_b bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3]
++ dig_out[2] dig_out[1] dig_out[0] vdd3 vdd5 vss
+*.opin en_s2d
+*.opin en_d2s
+*.opin ld
+*.opin ld_b
+*.opin lx
+*.opin lx_b
+*.opin sb
+*.opin sb_b
+*.opin bd
+*.opin bd_b
+*.opin s2d_oa
+*.opin s2d_oa_b
+*.opin s2d_bg
+*.opin s2d_bg_b
+*.opin s2d_hb
+*.opin s2d_hb_b
+*.opin s2d_ext
+*.opin s2d_ext_b
+*.opin d2s_oa
+*.opin d2s_oa_b
+*.opin d2s_bg
+*.opin d2s_bg_b
+*.opin d2s_hb
+*.opin d2s_hb_b
+*.opin d2s_ext
+*.opin d2s_ext_b
+*.opin irb_oa
+*.opin irb_oa_b
+*.opin irb_bg
+*.opin irb_bg_b
+*.opin irb_hb
+*.opin irb_hb_b
+*.opin irb_ext
+*.opin irb_ext_b
+*.opin vcm_rep
+*.opin vcm_rep_b
+*.opin vcm_hb
+*.opin vcm_hb_b
+*.opin vcm_ext
+*.opin vcm_ext_b
+*.opin vcm_off
+*.opin vref_rep
+*.opin vref_rep_b
+*.opin vref_hb
+*.opin vref_hb_b
+*.opin vref_ext
+*.opin vref_ext_b
+*.opin vref_off
+*.opin mon_vcm
+*.opin mon_vcm_b
+*.opin mon_vref
+*.opin mon_vref_b
+*.opin iref_oa
+*.opin iref_oa_b
+*.opin iref_bg
+*.opin iref_bg_b
+*.opin ext_in
+*.opin ext_in_b
+*.opin en_rxe
+*.opin en_rxh0
+*.opin en_rxh1
+*.opin en_oa
+*.opin en_oa_b
+*.opin en_bg
+*.opin en_bg_b
+*.opin en_rb
+*.opin en_rb_b
+*.opin bch_s2d_b
+*.opin bch_d2s_b
+*.ipin enable
+*.ipin
+*+ dig_in[23],dig_in[22],dig_in[21],dig_in[20],dig_in[19],dig_in[18],dig_in[17],dig_in[16],dig_in[15],dig_in[14],dig_in[13],dig_in[12],dig_in[11],dig_in[10],dig_in[9],dig_in[8],dig_in[7],dig_in[6],dig_in[5],dig_in[4],dig_in[3],dig_in[2],dig_in[1],dig_in[0]
+*.opin
+*+ dig_out[11],dig_out[10],dig_out[9],dig_out[8],dig_out[7],dig_out[6],dig_out[5],dig_out[4],dig_out[3],dig_out[2],dig_out[1],dig_out[0]
+*.iopin vdd3
+*.iopin vdd5
+*.iopin vss
+XG1 vdd3 vss enable dig_in[20] g_n std_nand2_2
+XG2 vdd3 vss g_n dig_in[21] valid std_nor2_2
+XG3 vdd3 vss valid vb std_inv_2
+XS1 vdd3 vss dig_in[0] s0_n std_inv_2
+XS2 vdd3 vss dig_in[1] s1_n std_inv_2
+XS3 vdd3 vss dig_in[2] s2_n std_inv_2
+XS4 vdd3 vss s1_n s0_n sig_x00_n std_nand2_2
+XS5 vdd3 vss sig_x00_n vb ld_3 std_nor2_2
+XS6 vdd3 vss s1_n dig_in[0] sig_x01_n std_nand2_2
+XS7 vdd3 vss sig_x01_n vb lx_3 std_nor2_2
+XS8 vdd3 vss s1_n s0_n sig_x11 std_nor2_2
+XS9 vdd3 vss sig_x11 vb en_s2d std_nor2_2
+XS10 vdd3 vss sig_x11 s2_n sig_011_n std_nand2_2
+XS11 vdd3 vss sig_011_n vb bd_3 std_nor2_2
+XS12 vdd3 vss dig_in[1] s0_n sig_x10_n std_nand2_2
+XS13 vdd3 vss sig_x10_n dig_in[2] sig_010 std_nor2_2
+XS14 vdd3 vss s2_n dig_in[1] sig_10x std_nor2_2
+XS15 vdd3 vss sig_010 sig_10x sb_raw_n std_nor2_2
+XS16 vdd3 vss sb_raw_n vb sb_3 std_nor2_2
+XS17 vdd3 vss sig_x11 dig_in[2] sig_111_n std_nand2_2
+XS18 vdd3 vss sig_111_n sig_111 std_inv_2
+XS19 vdd3 vss sig_010 sig_111 d2s_raw std_nor2_2
+XS20 vdd3 vss d2s_raw d2s_raw_n std_inv_2
+XS21 vdd3 vss d2s_raw_n vb en_d2s std_nor2_2
+Xbin_I0 vdd3 vss dig_in[3] bin_a0_n std_inv_2
+Xbin_I1 vdd3 vss dig_in[4] bin_a1_n std_inv_2
+Xbin_D00 vdd3 vss bin_a1_n bin_a0_n bin_00_n std_nand2_2
+Xbin_D01 vdd3 vss bin_a1_n dig_in[3] bin_01_n std_nand2_2
+Xbin_D10 vdd3 vss dig_in[4] bin_a0_n bin_10_n std_nand2_2
+Xbin_D11 vdd3 vss dig_in[4] dig_in[3] bin_11_n std_nand2_2
+Xbin_V00 vdd3 vss bin_00_n vb s2d_oa_3 std_nor2_2
+Xbin_V01 vdd3 vss bin_01_n vb s2d_bg_3 std_nor2_2
+Xbin_V10 vdd3 vss bin_10_n vb s2d_hb_3 std_nor2_2
+Xbin_V11 vdd3 vss bin_11_n vb s2d_ext_3 std_nor2_2
+Xbout_I0 vdd3 vss dig_in[5] bout_a0_n std_inv_2
+Xbout_I1 vdd3 vss dig_in[6] bout_a1_n std_inv_2
+Xbout_D00 vdd3 vss bout_a1_n bout_a0_n bout_00_n std_nand2_2
+Xbout_D01 vdd3 vss bout_a1_n dig_in[5] bout_01_n std_nand2_2
+Xbout_D10 vdd3 vss dig_in[6] bout_a0_n bout_10_n std_nand2_2
+Xbout_D11 vdd3 vss dig_in[6] dig_in[5] bout_11_n std_nand2_2
+Xbout_V00 vdd3 vss bout_00_n vb d2s_oa_3 std_nor2_2
+Xbout_V01 vdd3 vss bout_01_n vb d2s_bg_3 std_nor2_2
+Xbout_V10 vdd3 vss bout_10_n vb d2s_hb_3 std_nor2_2
+Xbout_V11 vdd3 vss bout_11_n vb d2s_ext_3 std_nor2_2
+Xbrb_I0 vdd3 vss dig_in[7] brb_a0_n std_inv_2
+Xbrb_I1 vdd3 vss dig_in[8] brb_a1_n std_inv_2
+Xbrb_D00 vdd3 vss brb_a1_n brb_a0_n brb_00_n std_nand2_2
+Xbrb_D01 vdd3 vss brb_a1_n dig_in[7] brb_01_n std_nand2_2
+Xbrb_D10 vdd3 vss dig_in[8] brb_a0_n brb_10_n std_nand2_2
+Xbrb_D11 vdd3 vss dig_in[8] dig_in[7] brb_11_n std_nand2_2
+Xbrb_V00 vdd3 vss brb_00_n vb irb_oa_3 std_nor2_2
+Xbrb_V01 vdd3 vss brb_01_n vb irb_bg_3 std_nor2_2
+Xbrb_V10 vdd3 vss brb_10_n vb irb_hb_3 std_nor2_2
+Xbrb_V11 vdd3 vss brb_11_n vb irb_ext_3 std_nor2_2
+XE1 vdd3 vss s2d_ext_3 d2s_ext_3 ext_sd_n std_nor2_2
+XE2 vdd3 vss irb_ext_3 irb_ext_n std_inv_2
+XE3 vdd3 vss ext_sd_n irb_ext_n ext_any_3 std_nand2_2
+XE4 vdd3 vss s2d_hb_3 d2s_hb_3 rxh0_n std_nor2_2
+XE5 vdd3 vss rxh0_n rxh0_3 std_inv_2
+XI1 vdd3 vss dig_in[9] iref_a0_n std_inv_2
+XI2 vdd3 vss dig_in[10] iref_a1_n std_inv_2
+XI3 vdd3 vss iref_a1_n dig_in[9] iref_01_n std_nand2_2
+XI4 vdd3 vss dig_in[10] iref_a0_n iref_10_n std_nand2_2
+XI5 vdd3 vss vb ext_any_3 iref_ok std_nor2_2
+XI6 vdd3 vss iref_ok iref_ok_n std_inv_2
+XI7 vdd3 vss iref_01_n iref_ok_n iref_oa_3 std_nor2_2
+XI8 vdd3 vss iref_10_n iref_ok_n iref_bg_3 std_nor2_2
+XI9 vdd3 vss iref_01_n iref_10_n iref_req std_nand2_2
+XC1 vdd3 vss s2d_oa_3 d2s_oa_3 oa_a_n std_nor2_2
+XC2 vdd3 vss irb_oa_3 iref_oa_3 oa_b_n std_nor2_2
+XC3 vdd3 vss oa_a_n oa_b_n en_oa_3 std_nand2_2
+XC4 vdd3 vss s2d_bg_3 d2s_bg_3 bg_a_n std_nor2_2
+XC5 vdd3 vss irb_bg_3 iref_bg_3 bg_b_n std_nor2_2
+XC6 vdd3 vss bg_a_n bg_b_n en_bg_3 std_nand2_2
+Xvcm_I0 vdd3 vss dig_in[13] vcm_a0_n std_inv_2
+Xvcm_I1 vdd3 vss dig_in[14] vcm_a1_n std_inv_2
+Xvcm_D00 vdd3 vss vcm_a1_n vcm_a0_n vcm_00_n std_nand2_2
+Xvcm_D01 vdd3 vss vcm_a1_n dig_in[13] vcm_01_n std_nand2_2
+Xvcm_D10 vdd3 vss dig_in[14] vcm_a0_n vcm_10_n std_nand2_2
+Xvcm_D11 vdd3 vss dig_in[14] dig_in[13] vcm_11_n std_nand2_2
+Xvcm_V00 vdd3 vss vcm_00_n vb vcm_rep_3 std_nor2_2
+Xvcm_V01 vdd3 vss vcm_01_n vb vcm_hb_3 std_nor2_2
+Xvcm_V10 vdd3 vss vcm_10_n vb vcm_ext_3 std_nor2_2
+XVCM_OFF vdd3 vss valid vcm_11_n vcm_off_3 std_nand2_2
+Xvref_I0 vdd3 vss dig_in[15] vref_a0_n std_inv_2
+Xvref_I1 vdd3 vss dig_in[16] vref_a1_n std_inv_2
+Xvref_D00 vdd3 vss dig_in[16] dig_in[15] vref_00 std_nor2_2
+Xvref_D01 vdd3 vss vref_a1_n dig_in[15] vref_01_n std_nand2_2
+Xvref_D10 vdd3 vss dig_in[16] vref_a0_n vref_10_n std_nand2_2
+Xvref_D11 vdd3 vss dig_in[16] dig_in[15] vref_11_n std_nand2_2
+Xvref_V01 vdd3 vss vref_01_n vb vref_hb_3 std_nor2_2
+XVREF_OFF vdd3 vss valid vref_11_n vref_off_3 std_nand2_2
+XVR1 vdd3 vss valid vcm_10_n vrx_n std_nand2_2
+XVR2 vdd3 vss vref_10_n vrx_n vref_ext_3 std_nor2_2
+XVR3 vdd3 vss vref_10_n vcm_10_n vv_conf std_nor2_2
+XVR4 vdd3 vss vref_00 vv_conf vrep_raw_n std_nor2_2
+XVR5 vdd3 vss vrep_raw_n vb vref_rep_3 std_nor2_2
+Xmon_I0 vdd3 vss dig_in[17] mon_a0_n std_inv_2
+Xmon_I1 vdd3 vss dig_in[18] mon_a1_n std_inv_2
+Xmon_D01 vdd3 vss mon_a1_n dig_in[17] mon_01_n std_nand2_2
+Xmon_D10 vdd3 vss dig_in[18] mon_a0_n mon_10_n std_nand2_2
+XM1 vdd3 vss vcm_10_n vref_10_n bus2_ext std_nand2_2
+XM2 vdd3 vss bus2_ext vb bus2_free std_nor2_2
+XM3 vdd3 vss bus2_free bus2_free_n std_inv_2
+XM4 vdd3 vss mon_01_n bus2_free_n mon_vcm_3 std_nor2_2
+XM5 vdd3 vss mon_10_n bus2_free_n mon_vref_3 std_nor2_2
+XM6 vdd3 vss mon_01_n mon_10_n mon_req std_nand2_2
+XB1 vdd3 vss mon_vcm_3 mon_vref_3 mon_any_n std_nor2_2
+XB2 vdd3 vss vcm_ext_3 vcm_ext_n std_inv_2
+XB3 vdd3 vss vcm_ext_n mon_any_n rb8 std_nand2_2
+XB4 vdd3 vss vref_ext_3 vref_ext_n std_inv_2
+XB5 vdd3 vss vref_ext_n mon_any_n rb9 std_nand2_2
+XB6 vdd3 vss iref_oa_3 iref_bg_3 rb10_n std_nor2_2
+XB7 vdd3 vss rb10_n rb10 std_inv_2
+XB8 vdd3 vss vv_conf vv_conf_n std_inv_2
+XB9 vdd3 vss bus2_ext mon_req pr2_n std_nand2_2
+XB10 vdd3 vss ext_any_3 iref_req pr3_n std_nand2_2
+XB11 vdd3 vss vv_conf_n pr2_n pr12 std_nand2_2
+XB12 vdd3 vss pr12 pr12_n std_inv_2
+XB13 vdd3 vss pr12_n pr3_n pr_any std_nand2_2
+XB14 vdd3 vss pr_any pr_any_n std_inv_2
+XB15 vdd3 vss pr_any_n vb rb11 std_nor2_2
+XT1 vdd3 vss tie_one std_tieh_4
+XT2 vdd3 vss tie_zero std_tiel_4
+XRB0 vdd3 vss valid dig_in[0] dig_in[12] tie_one dig_in[22] dig_in[23] dig_out[0] std_mux4_2
+XRB1 vdd3 vss en_s2d dig_in[1] dig_in[13] tie_zero dig_in[22] dig_in[23] dig_out[1] std_mux4_2
+XRB2 vdd3 vss en_d2s dig_in[2] dig_in[14] tie_one dig_in[22] dig_in[23] dig_out[2] std_mux4_2
+XRB3 vdd3 vss en_oa_3 dig_in[3] dig_in[15] tie_one dig_in[22] dig_in[23] dig_out[3] std_mux4_2
+XRB4 vdd3 vss en_bg_3 dig_in[4] dig_in[16] tie_zero dig_in[22] dig_in[23] dig_out[4] std_mux4_2
+XRB5 vdd3 vss rxh0_3 dig_in[5] dig_in[17] tie_one dig_in[22] dig_in[23] dig_out[5] std_mux4_2
+XRB6 vdd3 vss irb_hb_3 dig_in[6] dig_in[18] tie_zero dig_in[22] dig_in[23] dig_out[6] std_mux4_2
+XRB7 vdd3 vss ext_any_3 dig_in[7] dig_in[19] tie_one dig_in[22] dig_in[23] dig_out[7] std_mux4_2
+XRB8 vdd3 vss rb8 dig_in[8] dig_in[20] tie_one dig_in[22] dig_in[23] dig_out[8] std_mux4_2
+XRB9 vdd3 vss rb9 dig_in[9] dig_in[21] tie_one dig_in[22] dig_in[23] dig_out[9] std_mux4_2
+XRB10 vdd3 vss rb10 dig_in[10] dig_in[22] tie_zero dig_in[22] dig_in[23] dig_out[10] std_mux4_2
+XRB11 vdd3 vss rb11 dig_in[11] dig_in[23] tie_one dig_in[22] dig_in[23] dig_out[11] std_mux4_2
+XLS_ld vdd3 vdd5 vss ld_3 ld ld_b s16_ls5
+XLS_lx vdd3 vdd5 vss lx_3 lx lx_b s16_ls5
+XLS_sb vdd3 vdd5 vss sb_3 sb sb_b s16_ls5
+XLS_bd vdd3 vdd5 vss bd_3 bd bd_b s16_ls5
+XLS_s2d_oa vdd3 vdd5 vss s2d_oa_3 s2d_oa s2d_oa_b s16_ls5
+XLS_s2d_bg vdd3 vdd5 vss s2d_bg_3 s2d_bg s2d_bg_b s16_ls5
+XLS_s2d_hb vdd3 vdd5 vss s2d_hb_3 s2d_hb s2d_hb_b s16_ls5
+XLS_s2d_ext vdd3 vdd5 vss s2d_ext_3 s2d_ext s2d_ext_b s16_ls5
+XLS_d2s_oa vdd3 vdd5 vss d2s_oa_3 d2s_oa d2s_oa_b s16_ls5
+XLS_d2s_bg vdd3 vdd5 vss d2s_bg_3 d2s_bg d2s_bg_b s16_ls5
+XLS_d2s_hb vdd3 vdd5 vss d2s_hb_3 d2s_hb d2s_hb_b s16_ls5
+XLS_d2s_ext vdd3 vdd5 vss d2s_ext_3 d2s_ext d2s_ext_b s16_ls5
+XLS_irb_oa vdd3 vdd5 vss irb_oa_3 irb_oa irb_oa_b s16_ls5
+XLS_irb_bg vdd3 vdd5 vss irb_bg_3 irb_bg irb_bg_b s16_ls5
+XLS_irb_hb vdd3 vdd5 vss irb_hb_3 irb_hb irb_hb_b s16_ls5
+XLS_irb_ext vdd3 vdd5 vss irb_ext_3 irb_ext irb_ext_b s16_ls5
+XLS_vcm_rep vdd3 vdd5 vss vcm_rep_3 vcm_rep vcm_rep_b s16_ls5
+XLS_vcm_hb vdd3 vdd5 vss vcm_hb_3 vcm_hb vcm_hb_b s16_ls5
+XLS_vcm_ext vdd3 vdd5 vss vcm_ext_3 vcm_ext vcm_ext_b s16_ls5
+XLS_vcm_off vdd3 vdd5 vss vcm_off_3 vcm_off vcm_off_out_b_unused s16_ls5
+* noconn vcm_off_out_b_unused
+XLS_vref_rep vdd3 vdd5 vss vref_rep_3 vref_rep vref_rep_b s16_ls5
+XLS_vref_hb vdd3 vdd5 vss vref_hb_3 vref_hb vref_hb_b s16_ls5
+XLS_vref_ext vdd3 vdd5 vss vref_ext_3 vref_ext vref_ext_b s16_ls5
+XLS_vref_off vdd3 vdd5 vss vref_off_3 vref_off vref_off_out_b_unused s16_ls5
+* noconn vref_off_out_b_unused
+XLS_mon_vcm vdd3 vdd5 vss mon_vcm_3 mon_vcm mon_vcm_b s16_ls5
+XLS_mon_vref vdd3 vdd5 vss mon_vref_3 mon_vref mon_vref_b s16_ls5
+XLS_iref_oa vdd3 vdd5 vss iref_oa_3 iref_oa iref_oa_b s16_ls5
+XLS_iref_bg vdd3 vdd5 vss iref_bg_3 iref_bg iref_bg_b s16_ls5
+XLS_ext_in vdd3 vdd5 vss ext_any_3 ext_in ext_in_b s16_ls5
+XLS_en_rxe vdd3 vdd5 vss ext_any_3 en_rxe en_rxe_out_b_unused s16_ls5
+* noconn en_rxe_out_b_unused
+XLS_en_rxh0 vdd3 vdd5 vss rxh0_3 en_rxh0 en_rxh0_out_b_unused s16_ls5
+* noconn en_rxh0_out_b_unused
+XLS_en_rxh1 vdd3 vdd5 vss irb_hb_3 en_rxh1 en_rxh1_out_b_unused s16_ls5
+* noconn en_rxh1_out_b_unused
+XLS_en_oa vdd3 vdd5 vss en_oa_3 en_oa en_oa_b s16_ls5
+XLS_en_bg vdd3 vdd5 vss en_bg_3 en_bg en_bg_b s16_ls5
+XLS_en_rb vdd3 vdd5 vss valid en_rb en_rb_b s16_ls5
+XLS_bch_s2d vdd3 vdd5 vss en_s2d bch_s2d_out_unused bch_s2d_b s16_ls5
+* noconn bch_s2d_out_unused
+XLS_bch_d2s vdd3 vdd5 vss en_d2s bch_d2s_out_unused bch_d2s_b s16_ls5
+* noconn bch_d2s_out_unused
+.ends
+
+
+* expanding   symbol:  glue/xgate/schematic/xschem/xgate.sym # of pins=6
+.subckt xgate ena_b vdd in out vss ena
+*.iopin out
+*.iopin in
+*.iopin vdd
+*.iopin vss
+*.ipin ena_b
+*.ipin ena
+XM3 in ena out vss nfet_05v0 L=0.60u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XM4 in ena_b out vdd pfet_05v0 L=0.50u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+.ends
+
+
+* expanding   symbol:  s16_bias_rx.sym # of pins=5
+.subckt s16_bias_rx en iin iout vdd vss
+*.iopin vdd
+*.ipin en
+*.iopin iin
+*.iopin iout
+*.iopin vss
+XMN1 iin iin vss vss nfet_06v0 L=6u W=6u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMN2 n2 iin vss vss nfet_06v0 L=6u W=6u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMSN p1 en n2 vss nfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMP1 p1 p1 vdd vdd pfet_06v0 L=4u W=20u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMP2 iout p1 vdd vdd pfet_06v0 L=4u W=20u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMSP p1 en vdd vdd pfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+.ends
+
+
+* expanding   symbol:  glue/std_nand2_2/schematic/xschem/std_nand2_2.sym # of pins=5
+.subckt std_nand2_2 VDD VSS A B Y
+*.iopin VDD
+*.iopin VSS
+*.ipin A
+*.ipin B
+*.opin Y
+x1 VDD VDD VSS VSS Y B A gf180mcu_as_sc_mcu7t3v3__nand2_2
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
+.ends
+
+
+* expanding   symbol:  glue/std_nor2_2/schematic/xschem/std_nor2_2.sym # of pins=5
+.subckt std_nor2_2 VDD VSS A B Y
+*.iopin VDD
+*.iopin VSS
+*.ipin A
+*.ipin B
+*.opin Y
+x1 VDD VDD VSS VSS Y B A gf180mcu_as_sc_mcu7t3v3__nor2_2
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
+.ends
+
+
+* expanding   symbol:  glue/std_inv_2/schematic/xschem/std_inv_2.sym # of pins=4
+.subckt std_inv_2 VDD VSS A Y
+*.iopin VDD
+*.iopin VSS
+*.ipin A
+*.opin Y
+x1 VDD VDD VSS VSS Y A gf180mcu_as_sc_mcu7t3v3__inv_2
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
+.ends
+
+
+* expanding   symbol:  glue/std_tieh_4/schematic/xschem/std_tieh_4.sym # of pins=3
+.subckt std_tieh_4 VDD VSS ONE
+*.iopin VDD
+*.iopin VSS
+*.opin ONE
+x1 VDD VDD VSS VSS ONE gf180mcu_as_sc_mcu7t3v3__tieh_4
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
+.ends
+
+
+* expanding   symbol:  glue/std_tiel_4/schematic/xschem/std_tiel_4.sym # of pins=3
+.subckt std_tiel_4 VDD VSS ZERO
+*.iopin VDD
+*.iopin VSS
+*.opin ZERO
+x1 VDD VDD VSS VSS ZERO gf180mcu_as_sc_mcu7t3v3__tiel_4
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
+.ends
+
+
+* expanding   symbol:  glue/std_mux4_2/schematic/xschem/std_mux4_2.sym # of pins=9
+.subckt std_mux4_2 VDD VSS A B C D S0 S1 Y
+*.iopin VDD
+*.iopin VSS
+*.ipin A
+*.ipin B
+*.ipin C
+*.ipin D
+*.ipin S0
+*.ipin S1
+*.opin Y
+x1 VDD VDD VSS VSS C D Y B A S0 S1 gf180mcu_as_sc_mcu7t3v3__mux4_2
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
+.ends
+
+
+* expanding   symbol:  s16_ls5.sym # of pins=6
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+*.iopin vdd3
+*.iopin vdd5
+*.iopin vss
+*.ipin in
+*.opin out
+*.opin out_b
+XI vdd3 vss in in_b std_inv_2
+XL in in_b out_b vdd5 vss level_shift_5v
+XO vdd5 out_b out vss hv_inv_1
+.ends
+
+
+* expanding   symbol:  glue/level_shift_5v/schematic/xschem/level_shift_5v.sym # of pins=3
+.subckt level_shift_5v in_n in_p out vdd vss
+*.ipin in_n
+*.ipin in_p
+*.opin out
+*.iopin vss
+*.iopin vdd
+XM8 S1_P in_p vss vss nfet_05v0 L=0.6u W=4.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=2 par=2
+XM10 S1_P S1_N vdd vdd pfet_05v0 L=0.5u W=1.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=2 par=2
+XM2 out S2_N vdd vdd pfet_05v0 L=0.5u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=4 par=4
+XM9 S1_N S1_P vdd vdd pfet_05v0 L=0.5u W=1.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=2 par=2
+XM4 S2_N S1_N vdd vdd pfet_05v0 L=0.5u W=2.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=2 par=2
+XM1 S1_N in_n vss vss nfet_05v0 L=0.6u W=4.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=2 par=2
+XM3 S2_N S1_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=2 par=2
+XM5 out S2_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=4 par=4
+.ends
+
+
+* expanding   symbol:  glue/hv_inv_1/schematic/xschem/hv_inv_1.sym # of pins=4
+.subckt hv_inv_1 vdd A X vss
+*.ipin A
+*.iopin vdd
+*.iopin vss
+*.opin X
+XM3 X A vdd vdd pfet_05v0 L=0.50u W=2.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XM4 X A vss vss nfet_05v0 L=0.60u W=1.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+.ends
+
+.end

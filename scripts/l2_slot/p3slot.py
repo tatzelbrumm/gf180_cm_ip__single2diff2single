@@ -86,6 +86,14 @@ PLACE = [
     # agreed with the coordinator: lower left fixed, east edge x <= 1180, top y <= 372); it replaces XC, XDO and XRB,
     # which p3slotroute places only while the sheet has them; XSM only when the sheet has an s16_switch_matrix
     ("XSM", "s16_switch_matrix", 384.3, 21.0, None),
+    # with it (g2-slot 899dbfd8): the pads' en_3v3_b inverters XIS / XID (std_inv_2, 3.3 V) between bg_core_pd and the
+    # block, and the three bias receivers (s16_bias_rx, inside the matrix on the sheet, beside it in the layout) east
+    # of the block, above the harness pins' fan-in, their ports facing down
+    ("XIS", "std_inv_2", 364.0, 66.5, None),
+    ("XID", "std_inv_2", 371.0, 66.5, None),
+    ("XRX0", "s16_bias_rx", 1001.0, 238.0, None),
+    ("XRX1", "s16_bias_rx", 1050.0, 238.0, None),
+    ("XRXE", "s16_bias_rx", 1099.0, 238.0, None),
 ]
 CAP_CELL = {"XCBR": "bypass_cap_1296", "XCBM": "bypass_cap_576"}   # the sheet's bypass_cap area=1296 / 576
 HALO = 5.0      # routing room counted around every block for the free area

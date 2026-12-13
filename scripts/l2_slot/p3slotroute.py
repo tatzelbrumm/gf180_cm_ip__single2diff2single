@@ -87,7 +87,61 @@ PRESENT = {"l2s_pd": "XPDV", "l2s_do": "XDO0", "l2s_rbus": "XRB0"}
 # the switch matrix's supply pins (labels on its top or bottom edge, Metal3 or Metal4) and the slot supply each joins
 SM_SUPPLY = {"vdd3": "vdd_3v3", "vdd5": "vdd_5v0", "vss": "vss_5v0"}
 SM_SUPPLY_NETS = {"vdd_3v3", "vdd_5v0", "vss_5v0", "vss_3v3"}
+SM_SHEET = os.path.join(ROOT, "macros", "slot_16", "netlist", "lvs", "s16_switch_matrix_sheet.spice")
+RX_CELL = "s16_bias_rx"
 SM_EDGE = 3.0          # a supply pin within this distance of the block's bottom / top edge gets a strap to the trunk
+
+
+def _subckt(text, cell):
+    """(ports, [(inst, nodes, cell)]) of .subckt <cell> in a SPICE text"""
+    lines = text.replace("\n+", " ").splitlines()
+    ports, insts, inside = None, [], False
+    for ln in lines:
+        t = ln.split()
+        if not t:
+            continue
+        if t[0].lower() == ".subckt" and t[1] == cell:
+            ports, inside = [x for x in t[2:] if "=" not in x], True
+        elif inside and t[0].lower() == ".ends":
+            break
+        elif inside and t[0][:1] in "Xx":
+            nodes = [x for x in t[1:] if "=" not in x]
+            insts.append((t[0], nodes[:-1], nodes[-1]))
+    return ports, insts
+
+
+def sm_block_ports():
+    """ports of the switch-matrix block as drawn (l1-logic-macros' LVS netlist), else the sheet's"""
+    f = P.path(SM_CELL, "net")
+    if os.path.exists(f):
+        ports, _ = _subckt(open(f).read(), SM_CELL)
+        if ports:
+            return ports
+    return _subckt(open(SM_SHEET).read(), SM_CELL)[0]
+
+
+def sm_nets(smap):
+    """{block port: slot net} for the block as drawn: the sheet's port nets, "sm_<port>" for the nets the sheet keeps
+    inside (the receivers' nets, which the drawn block brings out)"""
+    return {p: (smap[p] if p in smap else "sm_" + p) for p in sm_block_ports()}
+
+
+def rx_insts(smap):
+    """the receivers of the sheet's switch matrix: {inst: {rx port: slot net}} (matrix ports -> their slot nets, the
+    matrix's inner nets -> "sm_<net>")"""
+    sp, insts = _subckt(open(SM_SHEET).read(), SM_CELL)
+    rports = ["en", "iin", "iout", "vdd", "vss"]
+    out = {}
+    for name, nodes, cell in insts:
+        if cell == RX_CELL:
+            out[name] = {p: (smap[n] if n in smap else "sm_" + n) for p, n in zip(rports, nodes)}
+    return out
+
+
+def sm_smap(inst):
+    """{matrix sheet port: slot net} from the slot sheet's instance of the matrix (dig_in[k] -> dig_ink etc.)"""
+    name = next(n for n, v in inst.items() if v["cell"] == SM_CELL)
+    return dict(zip(_subckt(open(SM_SHEET).read(), SM_CELL)[0], inst[name]["nodes"]))
 
 
 def sm_supply_pins(gds, at):
@@ -151,13 +205,23 @@ TAPS = {
     ("XDO", "g"): (1220.1, 128.1), ("XDO", "vss"): (1242.5, 125.3),
 }
 TAP_NET = {("XDO", "g"): "vdd_3v3", ("XDO", "vss"): "vss_3v3"}
+# switch-matrix mode: the inverters XIS / XID (vdd on the bottom trunk, vss by strap to the vss spine, y 82.1 .. 83.1
+# as s16_ctrl's was), the receivers' supplies by vertical drops beside them to the top trunks
+TAPS.update({("XIS", "VDD"): (364.0, 18.2), ("XIS", "VSS"): (364.0, 81.9),
+             ("XID", "VDD"): (371.0, 18.2), ("XID", "VSS"): (371.0, 81.9)})
+for _n, _x in (("XRX0", 1001.0), ("XRX1", 1050.0), ("XRXE", 1099.0)):
+    TAPS.update({(_n, "vdd"): (round(_x - 8.4, 2), 238.0), (_n, "vss"): (round(_x - 4.9, 2), 238.0)})
+TAP_NET.update({("XIS", "VDD"): "vdd_3v3", ("XIS", "VSS"): "vss_5v0", ("XID", "VDD"): "vdd_3v3",
+                ("XID", "VSS"): "vss_5v0"})
 TAP_ROUTE = {k: ("h" if k[0] in ("XC", "XPD", "XBG", "XOA", "XD") and k[1] != "vdd3" else "v") for k in TAPS}
+TAP_ROUTE.update({("XIS", "VSS"): "h", ("XID", "VSS"): "h"})
+SM_ONLY = ("XSM", "XIS", "XID", "XRX0", "XRX1", "XRXE")
 
 
 def taps(pad1=None):
     """the supply taps in use (task R: the strips are fed by via stacks, not taps); in switch-matrix mode without those
     of s16_ctrl, l2s_do and l2s_rbus"""
-    gone = ("XC", "XDO", "XRB") if SM else ("XSM",)
+    gone = ("XC", "XDO", "XRB") if SM else SM_ONLY
     return {k: v for k, v in TAPS.items() if k[0] not in gone}
 
 
@@ -241,9 +305,28 @@ def helper_cells(pins, pad1=None):
         ranks[n] = r
         prev = y
     g = R.Grid(0.35, 0.35, int((W - 0.35) / R.P) + 1, int((H - 0.35) / R.P) + 1)
+    # switch-matrix mode (37 used pins in one run): every landing on a grid row of its own, at or below its pin, rows
+    # given top down (the lower pins drop further); a Metal3 drop at the pin's column reaches it (no other stub
+    # crosses a column below its pin), so each landing is an on-grid node with a free Metal2 row to the west
+    rows, nxt = {}, None
+    for n, bb in reversed([t for t in run if t[0] in EAST_USED]):
+        jj = int(((bb.bottom + bb.top) / 2 - 0.35) / R.P + 1e-9)
+        jj = jj if nxt is None else min(jj, nxt - 1)
+        rows[n], nxt = jj, jj
     for n, bb in run:
         c.shapes(L(ly, 42, 0)).insert(db.Box(um(bb.left), um(bb.bottom), um(bb.right), um(bb.top)))
         if n not in EAST_USED:
+            continue
+        if SM:
+            yb5 = math.ceil(bb.bottom / 0.005 - 1e-6) * 0.005
+            yt5 = math.floor(bb.top / 0.005 + 1e-6) * 0.005
+            x = g.x(g.ci(bb.left) - 3 - 2 * ranks[n])
+            yg = g.y(rows[n])
+            c.shapes(L(ly, 42, 0)).insert(db.Box(um(x - 0.19), um(yb5), um(bb.left), um(yt5)))
+            c.shapes(L(ly, 42, 0)).insert(db.Box(um(x - 0.19), um(yg - 0.19), um(x + 0.19), um(yt5)))
+            c.shapes(L(ly, 38, 0)).insert(db.Box(um(x - 0.13), um(yg - 0.13), um(x + 0.13), um(yg + 0.13)))
+            c.shapes(L(ly, 36, 0)).insert(db.Box(um(x - 0.19), um(yg - 0.19), um(x + 0.19), um(yg + 0.19)))
+            c.shapes(L(ly, 36, 10)).insert(db.Text(n, db.Trans(um(x), um(yg))))
             continue
         yb5 = math.ceil(bb.bottom / 0.005 - 1e-6) * 0.005
         yt5 = math.floor(bb.top / 0.005 + 1e-6) * 0.005
@@ -298,12 +381,9 @@ def sheet_ports(sheets, cell):
         else:
             f = os.path.join(sheets, nl)
             txt = open(f).read().replace("\n+", " ")
-    elif cell == SM_CELL:                          # the switch matrix: its subcircuit in the slot sheet, else its own
-        f = os.path.join(sheets, SHEET)
+    elif cell == SM_CELL:                          # the switch matrix: the xschem netlist of g2-slot's sheet
+        f = SM_SHEET
         txt = open(f).read().replace("\n+", " ")
-        if not __import__("re").search(rf"^\.subckt\s+{cell}\b", txt, __import__("re").M | __import__("re").I):
-            f = P.path(cell, "net")
-            txt = open(f).read().replace("\n+", " ")
     else:
         f = os.path.join(sheets, "macros", SLOT_PARTS[cell], "netlist", "source", cell + ".spice")
         txt = open(f).read().replace("\n+", " ")
@@ -366,17 +446,24 @@ def placements(sheets, boxes, pad1=None):
     j = lambda n: JOIN.get(n, n)  # noqa: E731
     out = []
     parts = []                      # task R: the strips are not router instances (stubs p3_sin / p3_sout, keep-outs)
+    smap = {p: j(n) for p, n in sm_smap(inst).items()} if SM else {}
+    rx = rx_insts(smap) if SM else {}
     for name, cell, x, y, orient in SL.PLACE + parts:
-        sname = name
-        if cell == SM_CELL:                          # the sheet's instance of the switch matrix, whatever its name
-            hits = [n for n, v in inst.items() if v["cell"] == SM_CELL]
-            if not hits:
+        key = PRESENT.get(cell, name)
+        if cell == SM_CELL:                          # the sheet's instance of the switch matrix (XC in 899dbfd8)
+            if not SM:
                 continue
-            sname = hits[0]
-            nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[sname]["nodes"])}
-            nets = {p: n for p, n in nets.items() if n not in SM_SUPPLY_NETS}     # straps, not routes (supplies())
-        elif PRESENT.get(cell, name) not in inst:    # not in this sheet (switch-matrix mode: XC, XDO, XRB)
-            continue
+            nets = {p: (f"_{n}~XSM" if n in SM_SUPPLY_NETS else n) for p, n in sm_nets(smap).items()}  # "_": straps
+            nets.update({p: f"_{n}~XSM" for p, n in SM_SUPPLY.items()})     # (supplies()), not routed
+        elif cell == RX_CELL:                        # a receiver of the matrix, placed beside it
+            if name not in rx:
+                continue
+            nets = dict(rx[name])
+        elif key not in inst or (key == name and inst[name]["cell"] not in (cell, "bypass_cap")):
+            continue                                 # not in this sheet (switch-matrix mode: XC as s16_ctrl, XDO, XRB)
+        elif cell in P.LOCK and P.LOCK[cell] is P.GLUE:      # a standard cell of the sheet (XIS / XID)
+            gp = _subckt(open(P.path(cell, "net")).read(), cell)[0]
+            nets = {p: j(n) for p, n in zip(gp, inst[name]["nodes"])}
         elif cell in PB.BLOCKS or cell in SLOT_PARTS:
             nets = {p: j(n) for p, n in zip(sheet_ports(sheets, cell), inst[name]["nodes"])}
             if cell == "s16_ctrl":
@@ -393,14 +480,24 @@ def placements(sheets, boxes, pad1=None):
                 a, b = inst[f"XRB{k}"]["nodes"][:2]
                 nets[a] = a
                 nets[{0: "bus0_i", 1: "bus1_i", 2: "vcm", 3: "vref"}[k]] = j(b)
+        sup_tap = {}
         for (iname, port) in taps(pad1):          # supply ports: a net of their own, to the tap
             if iname == name:
                 nets[port] = tap_net(iname, port)
+                sup_tap[TAP_NET.get((iname, port)) or SUPPLY_PORT[port]] = tap_net(iname, port)
+        if SM and sup_tap:                        # other ports the sheet ties to a supply (bias_dist_pd's selbg, iout2,
+            sup_tap.setdefault("vss_3v3", sup_tap.get("vss_5v0"))   # en2_b): to the block's tap of that supply
+            nets = {p: (sup_tap.get(n) or n) for p, n in nets.items()}
         out.append((name, cell, x, y, orient, nets))
     for c, bb in boxes.items():
         if c == "p3_tap":
             continue
-        if c in ("p3_sin", "p3_sout"):
+        if c in ("p3_sin", "p3_sout") and SM:      # the strip ports' nets as the sheet has them (en_s2d / en_d2s)
+            k = "in" if c == "p3_sin" else "out"
+            cell, iname = ("s2d_slot", "XS2D") if k == "in" else ("d2s_slot", "XD2S")
+            pm = dict(zip(sheet_ports(sheets, cell), inst[iname]["nodes"]))
+            nets = {n: j(pm[SL.STRIP_PORT[k][n]]) for n in SL.STRIP_PINS[k]}
+        elif c in ("p3_sin", "p3_sout"):
             nets = {n: j(n) for n in SL.STRIP_PINS["in" if c == "p3_sin" else "out"]}
         elif c == "p3_pad0":
             nets = {n: j(n) for n in SL.PAD0}
@@ -825,8 +922,8 @@ def subckt_line(f, cell):
 
 
 def dedupe_subckts(text):
-    """keep the first definition of every .subckt; a later one must be the same (whitespace and case of the keywords
-    aside), else stop"""
+    """keep the first definition of every .subckt; a later different one (another dialect of the same cell: KLayout CDL
+    first, then the block's xschem netlist) is dropped and named on stderr"""
     import re
     out, seen, cur, name = [], {}, None, None
     norm = lambda b: re.sub(r"\s+", " ", "\n".join(b).lower()).strip()  # noqa: E731
@@ -839,7 +936,8 @@ def dedupe_subckts(text):
             cur.append(line)
             if t and t[0].lower() == ".ends":
                 if name in seen:
-                    assert seen[name] == norm(cur), f"two different definitions of {name}"
+                    if seen[name] != norm(cur):
+                        print(f"refs: second, different definition of {name} dropped", file=sys.stderr)
                 else:
                     seen[name] = norm(cur)
                     out += cur
@@ -873,13 +971,27 @@ def refs(sheets, d):
         flat = os.path.join(d, c + "_flat.spice")
         open(flat, "w").write(flatten_spice(open(part_refs[c]).read(), c))
         part_refs[c] = flat
-    lines = []
+    lines, glue = [], set()
+    if SM and SM_CELL in used:
+        blocks = blocks + [RX_CELL]
     for iname, ins in subs["slot_16"]["insts"].items():
         cell = ins["cell"]
         if cell == "vsource" or (cell in SLOT_PARTS and not STRIPS_DELIVERED[STRIP_OF[cell]]):
             continue
         if iname in SL.CAP_CELL:                       # bypass_cap area=... -> the drawn cell of that area
             lines.append(f"{iname} {' '.join(rn(n) for n in ins['nodes'])} {SL.CAP_CELL[iname]}")
+            continue
+        if SM and cell == SM_CELL:                     # the block as drawn, then the receivers beside it
+            smap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))
+            refp = subckt_line(part_refs[cell], cell)
+            bn = sm_nets(smap)
+            lines.append(f"{iname} {' '.join(rn(bn[p]) for p in refp)} {cell}")
+            for rname, rnets in rx_insts(smap).items():
+                lines.append(f"{rname} {' '.join(rn(rnets[p]) for p in ('en', 'iin', 'iout', 'vdd', 'vss'))} {RX_CELL}")
+            continue
+        if cell in P.LOCK and P.LOCK[cell] is P.GLUE:  # a standard cell of the sheet (XIS / XID)
+            lines.append(f"{iname} {' '.join(rn(n) for n in ins['nodes'])} {cell}")
+            glue.add(cell)
             continue
         if cell in BLOCK_CELLS or cell in part_refs:
             bmap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))
@@ -910,7 +1022,7 @@ def refs(sheets, d):
             fixed.append(line)
         return "\n".join(fixed) + "\n"
     caps = sorted(set(SL.CAP_CELL.values()))
-    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(blocks) | set(part_refs) | set(caps))]
+    cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(blocks) | set(part_refs) | set(caps) | glue)]
     spice = [top]
     for c, ref in part_refs.items():
         calls = set(re.findall(r"^\.subckt\s+(\S+)", open(ref).read(), re.M | re.I))
@@ -923,7 +1035,18 @@ def refs(sheets, d):
     for c in caps:
         cdl.insert(0, open(os.path.join(CAP_REF, c + ".cdl")).read())
         spice.insert(0, open(os.path.join(CAP_REF, c + ".spice")).read())
+    for c in sorted(glue):                             # slot-level standard cells: netgen (Magic) netlist (KLayout:
+        spice.insert(0, open(P.path(c, "mspice")).read())     # flattened into their devices, below)
     out = dict(cdl=os.path.join(d, "slot_16.cdl"), spice=os.path.join(d, "slot_16.spice"), rev=rev, ports=ports)
+    if SM:                                             # KLayout: glue cells flattened into their devices (p3block)
+        lib = "\n".join(open(P.path(c, "net")).read() for c in sorted(P.LOCK) if P.LOCK[c] is P.GLUE
+                        and os.path.exists(P.path(c, "net")))
+        cdl = [PB.flatten_glue(t, lib) for t in cdl]
+        # and no definition of a glue cell (or of its standard cells) left: KLayout flattens the layout's glue cells
+        # only when the reference has no counterpart
+        gl = set(re.findall(r"^\.subckt\s+(\S+)", lib, re.M | re.I))
+        cdl = [re.sub(r"^\.subckt\s+(\S+)\b.*?^\.ends\b[^\n]*\n?",
+                      lambda m: "" if m.group(1) in gl else m.group(0), t, flags=re.M | re.I | re.S) for t in cdl]
     if SM:                                             # one definition per subcircuit (shared glue / std cells)
         cdl, spice = [dedupe_subckts("\n".join(cdl))], [dedupe_subckts("\n".join(spice))]
     open(out["cdl"], "w").write("\n".join(cdl))
