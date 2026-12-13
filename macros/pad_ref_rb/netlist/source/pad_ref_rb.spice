@@ -77,7 +77,7 @@ XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
 XSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
-XMDM vss bd vss vss nfet_06v0 W=3u L=6u nf=2
+XMDM vss bd vss vss nfet_06v0 W=2u L=6u nf=2
 * layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
 XDRV0 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XDRV1 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
@@ -87,7 +87,7 @@ XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
-XF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=4
+XF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=1
 XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2
 XSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends vref_s2d_rb

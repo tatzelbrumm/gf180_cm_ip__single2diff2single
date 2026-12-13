@@ -8,6 +8,10 @@ folder `sudelbuecher/logs/migration/g2-input-pad/` (short name `LOG/`), results 
 Status 2026-12-01: schematic level, verified by simulation with ngspice and the PDK models (`sm141064.ngspice`,
 gf180mcuD). No layout; layout starts from `DEVICES.md`.
 
+**2026-12-12: floor redesign (section 9)** at vcm fixed 1.12 V: window -0.65 .. +0.66 V at 3.3 .. 5.5 V (was about
+-0.43 .. +0.45 V), -0.42 .. +0.45 V at 3.0 V; acceptance deck 91 of 92 pass. Sizes in `DEVICES.md` v6; the numbers in
+sections 1 .. 4 are those of v4 / v5 unless section 9 says otherwise. Notes: `LOG/floor/` (final results `LOG/floor/v8/`).
+
 ## Departures and assumptions (read first)
 
 1. **Unit cell:** the shared `unit_r2` as the common rules give it, with the tails fixed at `pfet_06v0` 20u/4u nf 2 by
@@ -286,12 +290,15 @@ which is now the pad part: until g1-test-decks switches the DUT to `s2d_sys` (as
 
 1. Area: probably over the free zone until the owner decides on moving the bias tree (section 5).
 2. Input gates at up to 6.27 V when the pad is driven above the ring (criterion 3).
-3. INL at 3.0 V over +-0.5 V (4.9 mV): limit change proposed (INL <= 2 mV over +-0.35 V at every supply, with vcm fixed at 1.12 V; section 4).
-4. Mismatch offset: extreme seeds slightly beyond +-20 mV.
+3. INL at 3.0 V over +-0.5 V (4.9 mV; v8 5.8 mV at ss -40 C, the 3.0 V window is ceiling-limited at about +-0.43 V): limit change proposed (INL <= 2 mV over +-0.35 V at every supply, with vcm fixed at 1.12 V; section 4). At 3.3 .. 5.5 V v7 meets 2 mV over +-0.5 V (<= 0.52 mV).
+4. Mismatch offset: extreme seeds slightly beyond +-20 mV (v4). **v8: all 200 seeds inside, -19.7 .. +14.3 mV** (section 9).
 5. Resistor mismatch: assumed, not modelled by the PDK.
 6. Stale files in the macro from October 2026: `testbenches/xschem/gf180mcu_IOPadSingle2Diff_tb_dc.sch` and
    `verification/cace/` (front end with `InputEnable`, old symbol). Not updated; the acceptance deck replaces them.
-7. Sheets are drafts (labels, not wires).
+7. Sheets are drafts (labels, not wires). (Obsolete: the sheets are drawn, section 6.)
+8. Floor redesign (section 9): layout of the resized sinks, cascodes and BN / BNK / BNC, the dummies MDS1 / MDS2 and
+   the LVS netlists derived from `s2d_slot` are layout work (l2-slot); `pad_ref_rb` and `s16_core` still copy the v5
+   cascode and BNC sizes.
 
 ## 8. Rerun everything
 
@@ -312,3 +319,112 @@ python3 scripts/acceptance/run_deck.py $D --model pexlincap -p enable_params tra
 ```
 
 `--model design` with `enable_params` does not finish (cap_nmos_06v0 in ngspice-47, section 2).
+
+## 9. Floor redesign (owner 12 Dec: "Lower the floor"; vcm fixed at 1.12 V)
+
+Why: at a fixed vcm of 1.12 V the window above 3.3 V was limited by the output floor (fold node + NMOS cascode CX;
+`DIFF_RANGE_ANALYSIS.md`), about -0.43 .. +0.46 V. The ceiling (vdd - |Vgs| of the PMOS units - tail headroom) only
+binds at 3.0 V. Final netlist **v8**; all numbers below are v8 unless marked. Notes and outputs: `LOG/floor/`
+(`v8/` = the final battery, `run_v8.sh` reruns it; `v6/`, `v7/` = the intermediate steps).
+
+**Changes** (netlists `s2d_mpdda.spice`, `s2d_slot.spice`, `s2d_pd.spice`; sheets `s2d_mpdda.sch`, `s2d_slot.sch`,
+`s2d_bias_diodes.sch`; all in the slot part `s2d_slot`, nothing in the 75 um pad part):
+
+| Device | v5 | v8 | Why |
+| --- | --- | --- | --- |
+| CX, CY, CXC, CYC | 10u / 2u nf 1 | 30u / 3u nf 2 | lower Vgs and Vdsat of the cascode: fold node and outputs can go lower |
+| SX, SY | 30u / 6u nf 5 | 60u / 6u nf 10 | lower Vdsat of the sinks (same current) |
+| SXC, SYC | 18u / 6u nf 3 | 36u / 6u nf 6 | same |
+| BN | 6u / 6u nf 1 | 12.15u / 6u nf 2, drain on `bnx` | mirror ratio to the sinks; 1.25 % wide: CM trim (below) |
+| BNC | 1u / 15u | 1u / 6u | lowers vbnc, the cascode gate |
+| **BNK** (new) | - | 30u / 3u nf 2 (= one CX), vbn / vbnc / bnx | cascodes BN, so BN sees the sinks' drain voltage |
+
+How the common mode was kept (variant scripts in `LOG/floor/`):
+1. v6 = cascodes + sinks + BNC only (`floor_sweep.py`, `sweep1..3.txt`; doubling the sinks without BN broke the
+   currents, so BN scales with them). The lower vbnc puts the sinks at a lower Vds than BN, and the output CM moved
+   by about +11 mV at every corner (3.3 V: typical 2.5 -> 10.8 mV, sf -40 C 16.4 -> 28.1 mV against +-30 mV;
+   `cm_sweep1.txt`: BNC alone +39 mV, cascodes and sinks alone -1 .. -3 mV).
+2. v7 = v6 + BNK (`lvc_test.txt`): BN and the sinks now both at Vds 0.29 V (devtable); BNK as one CX gives -14.2 ..
+   -0.6 mV (density-matched 6u / 3u over-corrects to -52 mV, CX carries 5 uA, not the sink's 25 uA). BNC L 5 um on top
+   (+0.02 V window) rejected: gain 1.9914 at 3.0 V, ss -40 C. The full deck on v7 (`v7/deck_lincap.log`) then failed
+   Vcm_dev (CM deviation during the step, no load, measured against vcm, so including the static error): 56.1 mV
+   against 50 mV at 3.0 V, ss, vcm = vref = 1.2 V.
+3. v8 = v7 + BN 12.15u (`trim_test.txt`): the systematic CM error is about 8 mV per 1 % sink current; +1.25 % centres
+   it (vcm 1.12 V: -3.5 .. +10.7 mV over six corners; vcm 1.2 V, 3.0 V, ss: -11 mV instead of -24 mV). BN's fingers
+   are 6.075 um against 6 um in the sinks: a deliberate ratio, keep it in layout.
+
+**Window** (2 mV, worst over 15 MOS x temperature corners, vcm 1.12 V; `rangecheck_v6.py`, output
+`v8/window_vcm1p12.txt`; "v5" = variant v0 of `sweep1.txt`, vref 0.65 V):
+
+| Ring | v5 | v8, vref 0.47 / 0.65 / 0.81 V | lower output at the limiting corner |
+| --- | --- | --- | --- |
+| 3.0 V | -0.415 .. +0.445 V | -0.42 .. +0.45 / +0.45 / +0.46 V | ss -40 C, outputs 0.65 .. 1.57 V (the upper one at the ceiling) |
+| 3.3 V | -0.430 .. +0.455 V | -0.65 .. +0.67 / +0.66 / +0.66 V | ss 125 C, 0.45 .. 0.48 V (v5: about 0.66 V) |
+| 5.0 V | -0.420 .. +0.445 V | -0.64 .. +0.66 / -0.65 .. +0.66 / -0.65 .. +0.66 V | ss 125 C, 0.46 .. 0.49 V |
+| 5.5 V | | -0.65 .. +0.66 / +0.65 / -0.64 .. +0.65 V | ss 125 C, 0.46 .. 0.49 V |
+
+No corner fails. (The `limit` column of that file still uses the v4 floor of 0.75 V and says `out-floor` everywhere;
+read the output voltages instead.) The lowest pad voltage is now vref - 0.65 V, i.e. -0.18 V (below DVSS) at vref 0.47 V.
+
+**Acceptance** (`accept.py <vdd> 1.12 0.65`, 45 joint corners each, `v8/accept_*.txt`):
+
+| | 3.0 V | 3.3 V | 5.0 V | 5.5 V | limit |
+| --- | --- | --- | --- | --- | --- |
+| gain | 1.992 .. 1.997 | 1.995 .. 1.997 | 1.996 .. 1.997 | 1.995 .. 1.997 | 1.99 .. 2.01 |
+| INL over +-0.5 V | <= 5.78 mV | <= 0.52 mV | <= 0.42 mV | <= 0.31 mV | 2 mV over +-0.35 V (deck) |
+| CM error (u = 0) | -4.0 .. +11.8 mV | -3.4 .. +12.6 mV | -1.5 .. +16.5 mV | -0.6 .. +19.6 mV | +-30 mV |
+| window 2 mV | -0.420 .. +0.450 | -0.650 .. +0.665 | -0.650 .. +0.660 | -0.650 .. +0.655 | |
+| ring current | <= 96.7 uA | <= 97.6 uA | <= 103.9 uA | <= 107.0 uA | 135 uA (3.3 V) |
+| -3 dB bandwidth | >= 1.34 MHz | >= 1.34 MHz | >= 1.35 MHz | >= 1.35 MHz | 1 MHz |
+| enable time | <= 1.61 us | <= 1.63 us | <= 1.67 us | <= 1.67 us | 3 us |
+| off: ring / pad current | <= 2.7 / 5.4 nA | <= 2.8 / 5.3 nA | <= 3.2 / 5.2 nA | <= 3.5 / 5.1 nA | 1000 / +-100 nA |
+
+INL over +-0.5 V at 3.0 V is beyond the 3.0 V window (+-0.42 .. 0.45 V); over the deck's +-0.35 V see the deck below.
+
+**Loop** (`loopsweep.py 3.0,3.3,5.0,5.5 0.001p,0.5p,2p`, `v8/loopsweep.txt`): differential PM >= 86.0 deg, common-mode
+PM >= 58.2 deg with no external load (v4: 45.4 deg), >= 74.0 deg at 0.5 pF; loop DC gain >= 56.6 dB (v5: 60.5 dB; the
+sinks run at a lower Vds); crossover 1.34 .. 2.11 MHz at 0.5 pF, as v5 (1.38 .. 2.18 MHz).
+
+**Mismatch Monte Carlo** (200 seeds, typical, 27 C, `mc.py 200 3.3` / `3.0`, vcm 1.2 V, vref 1.0 V as before;
+`v8/mc200_3v3.txt`, `mc200_3v0.txt`):
+
+| Supply | Offset | Gain | Output CM error |
+| --- | --- | --- | --- |
+| 3.3 V | sigma 6.8 mV, -19.7 .. +14.3 mV | 1.9956 .. 2.0005 | mean +0.7, sigma 13.7 mV, -37.7 .. +41.2 mV |
+| 3.0 V | sigma 6.8 mV, -19.6 .. +14.2 mV | 1.9949 .. 1.9998 | mean -0.4, sigma 13.7 mV, -38.6 .. +40.0 mV |
+
+The doubled sinks (the lever named in section 2) bring every seed inside the IHP offset limit +-20 mV (v4: sigma 7.5
+mV, -23.5 .. +21.0 mV). CM error inside +-60 mV.
+
+**vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V** (`vrefscan_inl.py 1.12 0.10 1.60 0.02`,
+`v8/vrefscan_inl_vcm1p12.txt`; as section 4, step 20 mV): lower end at 125 C now 0.14 V at every supply (v5: 0.35 ..
+0.37 V), at -40 / 27 C below the scan's 0.10 V; upper end unchanged (3.0 V: 1.14 / 1.20 / 1.26 V, 3.3 V: 1.42 / 1.48 /
+1.56 V at -40 / 27 / 125 C, 5.0 and 5.5 V beyond 1.60 V). The slot's vref bands (0.47 .. 0.80 V) sit in the middle.
+
+**Device voltages** (`stress.py 5.5`, `crit3_own.py`; `v8/stress_5v5.txt`, `crit3_own_devices.txt`): no FET above
+5.50 V, as v4; criterion 3 unchanged (the pad side is not touched).
+
+**Acceptance deck** (g1-test-decks' deck, `run_deck.py <deck> --model lincap -p <all 19 groups> -j 4`, 262 s;
+`v8/deck_lincap.log`, `verification/acceptance/results/lincap/`): **91 pass, 1 fail.** The `lincap` model is the
+source netlist with linear load capacitors, now on the unsplit amplifier (the models `lincap`, `src`, `srclin` had
+included the pad part since the split; fixed). The one fail: INL over +-0.35 V, 4.31 mV at 3.0 V, ss, -40 C, in
+`dc_3v3_params`, which runs at the deck's default v_ref = 1.2 V; at 3.0 V / -40 C the INL band ends at vref 1.14 V
+(input-pair ceiling, as in v5: 1.15 V), and the slot delivers 0.47 .. 0.80 V. Not a floor problem; the condition is the
+deck's (g1-test-decks). Transient cases at 3.0 V, no load (`--cases LOG/floor/tranop_cases.yaml --tag tranop`,
+`v8/deck_tranop.log`, `results/lincap_tranop/`): Vcm_dev 28.9 .. 38.0 mV at vcm 1.12 / vref 0.65 V, 37.4 .. 46.4 mV at
+the deck's vcm = vref = 1.2 V (limit 50 mV; v7: up to 56.1 mV).
+
+**Checks:** `check_xschem.py` 10 of 10 sheets equal to their netlists, `--unsplit` 1 of 1, `check_split.py --sheet`
+90 devices (v5: 89, + BNK), 60 nets, 0 mismatches. Sheet picture `LOG/floor/bias_diodes_bnk.png`.
+
+**For other sessions:**
+- **l2-slot (layout of `s2d_slot`):** resized sinks (32 fingers 6u x 6u in SX / SY / SXC / SYC, was 16), BN 2 fingers
+  of 6.075u x 6u (a deliberate 1.25 % ratio), five identical cascodes 30u / 3u nf 2 (CX, CY, CXC, CYC, BNK), BNC
+  1u / 6u, new net `bnx`; the dummies MDS1 / MDS2 model the v5 sink array and must be re-derived;
+  `netlist/lvs/s2d_slot_lvs.spice` and the pad75 LVS netlist need regenerating. Drawn gate area of `s2d_slot` about
+  +970 um2 (`DEVICES.md` section 7).
+- **g2-slot (`pad_ref_rb`) and `s16_core`:** they copy CX 10u / 2u and BNC 1u / 15u of v5. vcm 1.12 V stays right for
+  the new window (it is now symmetric about vcm at 3.3 .. 5.5 V); whether the replicas should follow is theirs.
+- **g1-test-decks:** `--model design` still netlists the pad-part sheet (section 6; `run_deck.py --design-top s2d_sys`
+  is the switch); `dc_3v3_params` and `tran_params` run at the default v_ref 1.2 V (tran also at v_cm 1.2 V), outside
+  the slot's band.

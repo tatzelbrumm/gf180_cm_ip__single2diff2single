@@ -14,12 +14,13 @@ Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0
 Cell pin lists are equivalent.
 Device classes pfet_06v0 and pfet_06v0 are equivalent.
 
-Class pmos_d2s_load_cascodes (0):  Merged 2 parallel devices.
+Class pmos_d2s_load_cascodes (0):  Merged 5 parallel devices.
+Class pmos_d2s_load_cascodes (1):  Merged 1 parallel devices.
 Subcircuit summary:
 Circuit 1: pmos_d2s_load_cascodes          |Circuit 2: pmos_d2s_load_cascodes          
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (4->2)                           |pfet_06v0 (2)                              
-Number of devices: 2                       |Number of devices: 2                       
+pfet_06v0 (8->3)                           |pfet_06v0 (4->3)                           
+Number of devices: 3                       |Number of devices: 3                       
 Number of nets: 6                          |Number of nets: 6                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
@@ -29,12 +30,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pmos_d2s_load_cascodes          |Circuit 2: pmos_d2s_load_cascodes          
 -------------------------------------------|-------------------------------------------
+pl                                         |pl                                         
+l2                                         |l2                                         
+pr                                         |pr                                         
+a                                          |a                                          
 vbpc                                       |vbpc                                       
 vdd                                        |vdd                                        
-a                                          |a                                          
-pr                                         |pr                                         
-l2                                         |l2                                         
-pl                                         |pl                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_d2s_load_cascodes and pmos_d2s_load_cascodes are equivalent.

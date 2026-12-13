@@ -1,6 +1,6 @@
 * NGSPICE file created from nab_d2s_pad.ext - technology: gf180mcuD
 
-.subckt nab_d2s_pad vss l2 a vcn2 ndl nda vabn l1 b dabn
+.subckt nab_d2s_pad vss l2 a vcn2 nda ndl vabn l1 b dabn
 X0 l1 vabn ndl vss nfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=1u
 X1 ndl vcn2 l2 vss nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=1u
 X2 vss vcn2 vss vss nfet_06v0 ad=0.48p pd=2.96u as=3.84p ps=23.68u w=1u l=1u

@@ -1580,3 +1580,88 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
 - Not merged: the branch adds the layout-forced port vref to `s2d_slot` (6a58a8c0). It must land together with
   slot_16's XS2D edit, otherwise the slot netlist has 11 nodes for 12 ports. It waits for the slot step, which the
   owner holds.
+
+## Owner's 12 Dec schematic hand edits, from claude/l1-logic-macros 4f7b3489 + 40d7537e (checked 12 Dec; merged by file)
+
+- Owner's request (12 Dec): propagate 4f7b3489 plus 40d7537e to migration. Nine files, taken together from 40d7537e:
+  - symbols `xgate.sym`, `std_inv_2.sym`, `std_nand2_2.sym`, `std_nor2_2.sym`, `s16_mode.sym`;
+  - sheets `level_shift_5v.sch`, `s16_ls5.sch`, `s16_mode.sch`, `s16_ctrl.sch`.
+- 40d7537e only deletes the duplicate label l51 (rc5_b, on top of l49) from `s16_ctrl.sch`, on the owner's request.
+- Rerun in two scratch worktrees of migration 2f44e8b7, without and with the set. xschem netlists of 14 sheets:
+  - level_shift_5v, s16_ls5, s16_ctrl, s16_ctrl_tb, slot_16, project top: same circuit. The only new lines are the
+    comments `*.iopin vss` and `*.iopin vdd` inside `.subckt level_shift_5v`; the `.subckt` lines are unchanged.
+  - s16_mode, d2s_slot and the six output-pad sheets in `xschem_draft`: identical.
+  - 0 missing symbols in all of them.
+  - Deleting l51 left the s16_ctrl netlist identical.
+- xschem messages:
+  - Gone: "Net shorted: en - bd" and "ld - oa" in `s16_ctrl.sch`; "overlapped instance l51 -> l49".
+  - New: `level_shift_5v.sym` "schematic pin vdd / vss not in symbol". The sheet draws the supplies as pins, while
+    the symbol passes them through `extra="vdd vss"`. Netlist not affected.
+- Applied with `git checkout 40d7537e -- <9 files>`, not as a merge. The rest of claude/l1-logic-macros is not on
+  migration.
+
+## Revised l1 primitives: claude/l1-nmos-arrays, claude/l1-pmos-arrays, claude/l1-passives (accepted and merged 12 Dec)
+
+- Owner's request (12 Dec): "propagate up the revised l1 primitives". This also releases the passives that
+  claude/l1-passives ecd95c71 held back ("nobody acts on it until the owner says so").
+- Rerun in detached scratch worktrees, one per branch, run in parallel:
+
+| Branch @ commit | Command | Result |
+| --- | --- | --- |
+| `claude/l1-nmos-arrays` @ eb731a63 | `python3 scripts/primitives/nmos/run_nmos.py all --out <tmp>` | rc 0; 18 cells: KLayout DRC, KLayout LVS, Magic DRC, netgen, negative test PASS |
+| `claude/l1-pmos-arrays` @ 2fb8efe9 | `python3 scripts/primitives/pmos_build.py`, then `... --magic` | rc 0; 24 cells: DRC clean, LVS match, negative test fails as expected; Magic DRC 0, netgen match |
+| `claude/l1-passives` @ ecd95c71 | `bash scripts/primitives/passives/run_all.sh` | rc 0; 16 cells: KLayout DRC (743 rules) and LVS PASS, Magic DRC 0, netgen match; negative tests PASS for 14 (`capm_pair`, `rser_pair` have none) |
+
+- Rebuilt GDS against the committed GDS, every layer, merged shapes: XOR 0 for all cells of the three branches.
+- Passives negative tests: where a marker layer is deleted, netgen still matches and only KLayout LVS catches it
+  (known: netgen does not see the marker). Accepted as before.
+- `git merge-tree` against migration: clean for each, checked again before each of the three merges.
+- Merged with `--no-ff` onto migration a73e21f5: nmos 67c060f4, pmos da85b71b, passives d0dc8e23.
+- Not included: the other commits of claude/l1-logic-macros. The l2 layout sessions still use their own copies
+  of these cells; claude/l2-slot is told.
+
+## bias_dist_pd and pad_ref_rb sheets from claude/l2-slot ff9ae96d (owner's request, 12 Dec; merged by file)
+
+- Owner (12 Dec): "merge claude/l2-slot's bias_dist_pd and pad_ref_rb sheets into migration".
+- ff9ae96d is the only l2-slot commit that touches these sheets and their source netlists. Taken with
+  `git checkout ff9ae96d -- <5 files>`, sheet and source netlist together, so that they agree on migration:
+  `bias_dist_pd.sch`, `bias_dist_pd.spice`, `vcm_rb.sch`, `vref_s2d_rb.sch`, `pad_ref_rb.spice`.
+- Changes: XDPOL removed; XMDM W 3 -> 2 um; XF nf 4 -> 1 (W 40 um, L 2 um unchanged).
+- Rerun on migration: `scripts/g2slot/check_sheets.py`, 13 sheets, TOTAL MISMATCHES 0. `sch_lint`: bias_dist_pd and
+  vref_s2d_rb clean; vcm_rb reports label `gh` on the node `rvcm_18` (two names, one node), as before on migration.
+- Commit 5158271c. Layouts not taken: migration's bias_dist_pd / pad_ref_rb layouts (3 Dec) still carry the old
+  dummies, so their LVS against these netlists is expected to report them (not run).
+
+## oa_core_pd and bg_core_pd stretto layouts from claude/l2-slot 560aa272 (owner, 12 Dec; merged by path)
+
+- Owner (12 Dec): "merge oa_core_pd and bg_core_pd into migration first".
+- Taken by path from claude/l2-slot 560aa272 (its tip): `macros/oa_core_pd`, `macros/bg_core_pd`, `scripts/l2_slot`,
+  `docs/migration/l2-slot/{BACKANNOTATION,STRETTO_OA,STRETTO_BG,NMOS_REWORK_9DEC,PMOS_REWORK_9DEC}.md`.
+  The rest of claude/l2-slot (pad_ref_rb, bias_dist_pd, slot-level layout, task R notes) is not taken.
+- Accepted earlier on claude/l2-slot by clean reruns: oa_core_pd 8a72c26b, a491129f, b64a59f5; bg_core_pd 560aa272.
+- Rerun on migration fa89fda1, clean worktree, `p3prims.py fetch; p3block.py . <block> all; xor_gds.py`:
+
+| Block | Size | Result |
+| --- | --- | --- |
+| oa_core_pd | 56.92 x 45.55 um (was 61.60 x 56.46) | KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.3 / LU.4 / LU.7 ok, XOR 0 |
+| bg_core_pd | 106.60 x 41.87 um (was 112.20 x 49.23) | same, XOR 0 |
+
+- `scripts/g2slot/check_sheets.py`: TOTAL MISMATCHES 0.
+- Open: slot_16's layout on migration still holds the old blocks; in the slot pass XBG goes MX -> R0 (bg_core_pd
+  ports now on the top edge); sheet dummies XDR2 / XDR3 of bg_core_pd listed for removal (BACKANNOTATION section 7).
+
+## Input pad floor redesign, claude/g2-input-pad 3510adf9 (owner approved 13 Dec; merged 54a0d32e)
+
+- Owner (12 Dec, to g2-input-pad): "Lower the floor. I need a finished design in 12h." Owner (13 Dec): approved.
+- Rerun in a clean worktree of 3510adf9 (13 Dec):
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Sheets | `check_xschem.py`, `--unsplit` | 10 of 10, 1 of 1 match |
+| Split | `check_split.py --sheet` | 90 devices, 60 nets, 0 mismatches |
+| Acceptance | `scripts/sim/accept.py <vdd> 1.12 0.65`, 3.0 / 3.3 / 5.0 / 5.5 V, 45 joint corners | dc gain 1.992..1.997, BW >= 1.343 MHz, enable 1.27..1.67 us; same as the session's v8 |
+| Window | `rangecheck_v6.py` (pointed at the worktree) | 3.0 V u -0.42..+0.45; 3.3 V -0.65..+0.66; 5.0 / 5.5 V -0.64..+0.66 (2 mV, 15 corners, vref 0.47..0.81 V); 0 fails |
+
+- Not rerun: MC200, loopsweep, stress, the full lincap deck (the session's v8 results on sudel_buecher
+  `sudelbuecher/logs/migration/g2-input-pad/floor/v8/`).
+- Open: s2d_slot layout (l2-slot), replica copies in pad_ref_rb (g2-slot), deck v_ref 1.2 V cases (g1-test-decks).

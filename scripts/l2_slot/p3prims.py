@@ -39,25 +39,52 @@ S2D = ("e28c3c62", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
 # cells in s16_ctrl, so KLayout would not flatten them inside d2s_slot)
 D2S = ("16c69ca0", "macros/gf180mcu_IOPadDiff2Single/layout/klayout/{c}.gds.gz",
        "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/{c}_sch_lvs.spice")
+# task R: l2-output-pad's re-joined strip d2s_slot (240 x 75 at slot (0, 87.355); final and clean on claude/l2-output-pad
+# 0a6e1678: DRC die coverage only, LVS match); its LVS reference is the strip's own schematic-hierarchy netlist
+D2S_R = ("0a6e1678", "macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/{c}.gds.gz",
+         "macros/gf180mcu_IOPadDiff2Single/verification/strip/lvs_src/{c}_sch_lvs.spice")
+# task R: l2-input-pad's re-joined strip s2d_slot (195 x 75 at slot (0, 257.355), claude/l2-input-pad 87e73f13; ports
+# now end in vref, the feed-through to the pad); used once S16_STRIP_IN=1 (p3slotroute.STRIPS_DELIVERED)
+S2D_R = ("87e73f13", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz",
+         "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/{c}_lvs.spice")
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
+# l2s_su_bg relaid by l1-pmos-arrays like l2s_su_oa (MS1A / MS1B under one 30 um gate, 34.42 x 6.92 um; was 67.30 x
+# 6.58), released by the owner for task R (migration a5f9c000, 8 Dec)
+# task R step 1 (owner's decisions 8 Dec, all on migration 163a80d9): l1-pmos-arrays P1 (pmos_oa_core_mirror E side
+# open + pmos_dist_oa_mirror W side open: one gate line across oa_core_pd | bias_dist_pd), P2 (pmos_tree_mirror E open +
+# pmos_vcm_tail W open, across bias_tree_rb | vcm_rb), P7 (pmos_rb_tubs one n-well, ports BA_g BA_d BB_d bt);
+# l1-nmos-arrays narrow end dummies (oa_npair_slot, nmirror_bd_slot, bg_npair_slot) and nfold_rb_slot's F as one
+# island; l1-passives P1 (bottom tap strip: bg_res, capb_*) and P3 (pnp8 without the outer ring)
+R1 = "163a80d9"
+PMOS_R = (R1, PMOS[1], PMOS[2])
+# P9 (l1-pmos-arrays 1bdf9f4d, 8 Dec, on l2-slot's request): bias_dist_pd's row with shared ring sides, the four cells
+# abutted: pmos_dist_oa_mirror 89.16 (W open for P1, E shared), pmos_oa_cascodes 9.62 x 20.20 and pmos_dist_bg_cascodes
+# 5.06 x 26.20 (both sides shared; sources / drains on N / S), pmos_dist_bg_mirror 41.12 (E shared)
+PMOS_P9 = ("1bdf9f4d", PMOS[1], PMOS[2])
+NMOS_R = (R1, NMOS[1], NMOS[2])
+PASS_R = (R1, PASS[1], PASS[2])
+SUBG = ("a5f9c000", "macros/l1_pmos_primitives/layout/{c}.gds", "macros/l1_pmos_primitives/netlist/schematic/{c}.cdl")
+# oa_core_pd stretto (owner 12 Dec, via the coordinator): the revised PMOS library, claude/l1-pmos-arrays 2fb8efe9
+# (pmos_oa_core_mirror 22.11 x 25.46, E side open for the P1 joint; drains / gate as Metal1 labels)
+PMOS_S = ("2fb8efe9", PMOS[1], PMOS[2])
 
 LOCK = {
     # PMOS (decisions 1-3)
-    "pmos_oa_core_mirror": PMOS2, "pmos_dist_oa_mirror": PMOS2, "pmos_oa_cascodes": PMOS, "pmos_dist_bg_mirror": PMOS2,
-    "pmos_dist_bg_cascodes": PMOS, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS,
-    "pmos_vcm_tail": PMOS, "pmos_rb_tubs": PMOS,
+    "pmos_oa_core_mirror": PMOS_S, "pmos_dist_oa_mirror": PMOS_P9, "pmos_oa_cascodes": PMOS_P9,
+    "pmos_dist_bg_mirror": PMOS_P9, "pmos_dist_bg_cascodes": PMOS_P9, "pmos_bg_mirror": PMOS, "pmos_bg_cascodes": PMOS, "pmos_tree_mirror": PMOS_R,
+    "pmos_vcm_tail": PMOS_R, "pmos_rb_tubs": PMOS_R,
     # NMOS
-    "oa_npair_slot": NMOS, "oa_triode_slot": NMOS, "bg_npair_slot": NMOS, "nmirror_bd_slot": NMOS,
-    "nfold_rb_slot": NMOS, "nmirror_tree_rb": NMOS_TREE,
+    "oa_npair_slot": NMOS_R, "oa_triode_slot": NMOS, "bg_npair_slot": NMOS_R, "nmirror_bd_slot": NMOS_R,
+    "nfold_rb_slot": NMOS_R, "nmirror_tree_rb": NMOS_TREE,
     # passives
-    "capb_cb": PASS, "capb_vcm": PASS, "capb_vref": PASS, "pnp8": PASS, "bg_res": PASS,
+    "capb_cb": PASS_R, "capb_vcm": PASS_R, "capb_vref": PASS_R, "pnp8": PASS_R, "bg_res": PASS_R,
     # l2-slot: single transistors and own cells
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
     "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,
-    "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
+    "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": SUBG, "l2s_rvcm": OLDMINE,
     # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
     "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
-    "s2d_slot": S2D, "d2s_slot": D2S,
+    "s2d_slot": S2D_R, "d2s_slot": D2S_R,
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
     "xgate": GLUE,

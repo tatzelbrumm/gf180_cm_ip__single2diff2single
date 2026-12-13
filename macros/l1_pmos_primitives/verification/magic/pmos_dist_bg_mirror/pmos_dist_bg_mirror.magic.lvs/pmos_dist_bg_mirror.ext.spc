@@ -1,6 +1,6 @@
 * NGSPICE file created from pmos_dist_bg_mirror.ext - technology: gf180mcuD
 
-.subckt pmos_dist_bg_mirror vdd vpg_bg cb2 cb0 cb1 cbv
+.subckt pmos_dist_bg_mirror vpg_bg cb2 cb0 cb1 cbv vdd
 X0 cbv vpg_bg vdd vdd pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
 X1 cb0 vpg_bg vdd vdd pfet_06v0 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=4u
 X2 vdd vpg_bg vdd vdd pfet_06v0 ad=0.44p pd=2.88u as=47.84p ps=0.24128m w=1u l=4u

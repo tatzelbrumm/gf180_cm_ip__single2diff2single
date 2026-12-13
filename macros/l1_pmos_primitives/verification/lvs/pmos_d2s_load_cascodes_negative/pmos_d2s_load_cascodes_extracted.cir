@@ -1,6 +1,7 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 18:02
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 16:30
 
 .SUBCKT pmos_d2s_load_cascodes a l2 pl pr vbpc vdd
-M$1 l2 vbpc pr vdd pfet_06v0 L=3U W=30U AS=10.5P AD=10.5P PS=46.4U PD=46.4U
-M$3 a vbpc pl vdd pfet_06v0 L=3U W=30U AS=10.5P AD=10.5P PS=46.4U PD=46.4U
+M$1 pr vbpc l2 vdd pfet_06v0 L=3U W=30U AS=13.2P AD=13.2P PS=61.76U PD=61.76U
+M$2 pl vbpc a vdd pfet_06v0 L=3U W=30U AS=13.2P AD=13.2P PS=61.76U PD=61.76U
+M$3 vdd vbpc vdd vdd pfet_06v0 L=3U W=4U AS=1.76P AD=1.76P PS=11.52U PD=11.52U
 .ENDS pmos_d2s_load_cascodes
