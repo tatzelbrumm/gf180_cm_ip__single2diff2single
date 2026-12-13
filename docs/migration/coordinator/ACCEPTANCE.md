@@ -1749,3 +1749,21 @@ To look at: Ivdd3 goes negative (−0.92 µA, was +1.32 µA) in one case, `B_ss_
 resistor ff, −40 °C, vdd_3v3 3.3 V, vdd_5v0 3.0 V, i.e. 5 V rail below the 3.3 V rail). The deck sets no limit on Ivdd3, so it passes.
 The docs step at the end of the run fails (KLayout looks for `sg13g2.lyp` in the gf180mcuD tech directory); it does not affect the results.
 The rcx view waits for a re-extraction of `slot_16`.
+
+## Switch-matrix decoder layout: claude/l1-logic-macros 9f3acbe4 (rerun 13 Dec; not merged, l2-slot takes it by path)
+
+`macros/s16_ctrl/layout/s16_sm_decoder.gds`, top cell s16_sm_decoder, 469.0 × 90.64 µm, Metal1 to Metal3 only, 109 Metal3 edge pins
+(top: 41 pins, 3.3 V side; bottom: 68 pins, 5 V side; list in `macros/s16_ctrl/layout/README_s16_sm_decoder.md`).
+247 cells: 136 logic cells in 4 rows, 37 level-shifter slices (std_inv_2, level_shift_5v, hv_inv_1) at 12.6 µm pitch.
+
+Clean rerun in a detached worktree: `python3 scripts/l2_slot/p3prims.py fetch` (the check library is needed; without it
+the script stops at `import l1_checks`), then `python3 macros/glue/scripts/layout_s16_sm_decoder.py all` (1 min 20 s).
+
+| Check | Result |
+| --- | --- |
+| KLayout DRC | 0 |
+| KLayout LVS against the sheet | match |
+| Negative LVS | fails, as it must |
+| Magic DRC / netgen LVS | 0 / match |
+| Latch-up LU.3 / LU.4 (≤ 15 µm) / LU.7 (> 3 %) | 0 over / 0 without tap / 0 below |
+| Rebuild vs committed GDS | XOR 0 (route JSON differs only in run time; lvsdb in ordering) |
