@@ -4,22 +4,34 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # The proposed slot 16 switch matrix: how to read `s16_switch_matrix.sch`
 
-**Sheet:** `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`, branch `claude/l1-logic-macros`, first commit
-f6a040a8 (12 Dec 2026). Renders: `render/s16_switch_matrix.png` and `render/s16_switch_matrix.pdf`, in the same
-folder.
+**Sheet:** `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`, branch `claude/l1-logic-macros`.
+- **Revision 2, 13 Dec 2026:** rewritten after the owner's decisions of 13 Dec.
+- **Revision 1:** f6a040a8, 12 Dec.
+- **Renders:** `render/s16_switch_matrix.png` and `render/s16_switch_matrix.pdf`, in the same folder.
 
 **Status: a proposal at functional level, drawn for the owner's review. It is not the final circuit, and nothing on
 it is simulated.**
 
-**What it draws.** The coordinator's draft `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, as written. The
-draft is on branch `migration` only (read at c6b9f34f; the file was last changed in e3d1d6a4).
-- It covers the draft's sections 2 to 6.
-- Its section 10 lists decisions that are still open. The sheet marks them in red, as OPEN 1 to 6 (section 9 below).
+**What it draws.** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, revision 2, on this branch ("MODES"
+below). That document holds the owner's decisions and the truth tables. The points still to confirm are marked in
+red on the sheet, as TO CONFIRM 1 to 5 (section 8).
 
 Labels used here:
-- [D] taken from the draft;
-- [I] inferred where the draft says "likewise" or leaves the point unstated;
+- [M] taken from MODES;
 - [S] a choice made for the drawing only.
+
+**Changes against revision 1, by the owner's instructions of 13 Dec:**
+- **Two switch columns:**
+  - west: the signals and bus 0 / 1;
+  - east: the bias voltages and currents and bus 2 / 3.
+- **One kind of signal per bus line:**
+  - bus 2 is the voltage line: external `vcm` or `vref` in, one monitor out;
+  - bus 3 is the current line: the external bias current in, one reference current out.
+- **Fewer switches.** The bus 3 copies of the voltage switches (`XVR3` on bus 3, `XMRF`), the four core-to-bus
+  switches and the bus selector `XEX2` / `XEX3` are gone. In their place: `XMVR`, `XIOA`, `XIBG` and `XEXT`.
+- **Smaller resistors:** RB0 / RB1 5 kΩ, RB2 / RB3 2 kΩ, instead of 50 kΩ (section 6).
+- **The decoder gains `dig_out[11:0]`** (read-back), and resolves the remaining bus conflicts by priority.
+- **Naming:** the replica-bias switches are renamed `XIRB_*`, so they no longer read like the resistors `RB<k>`.
 
 ## 1. Layout of the sheet
 
@@ -27,41 +39,42 @@ Left to right:
 
 | Column | What is there |
 | --- | --- |
-| Left edge | Ports `vdd5`, `vdd3` at the top, `enable`, `dig_in[23:0]`, and `vss` at the bottom. |
-| Decoder | One tall block, `XDEC` (`s16_sm_decoder.sym`). It stands for the whole 3.3 V decode plus the level shifters to `vdd_5v0`; neither is drawn. |
-| Switch column | All switches, one under the other: 34 `xgate`, 2 `nfet_06v0` pull-downs, 3 receiver blocks. |
-| Trunks | The analog nets as vertical lines right of the column. |
-| Bus resistors | `RB0` to `RB3`, between the internal bus nets and the `analog_bus` ports. |
-| Right edge | The analog and output ports. |
-| Text column | The bit assignment, at the height of the decoder inputs, and each band's truth table, beside that band. |
+| Left edge | Ports `vdd5`, `vdd3` at the top, `vss` at the bottom; the signal ports `outp`, `outn`, `vinp`, `vinn`, `analog_bus0`, `analog_bus1`; the pad enables `en_s2d`, `en_d2s`. |
+| West bus resistors | `RB0`, `RB1`, between `analog_bus0` / `analog_bus1` and the internal nets `bus0` / `bus1`. |
+| West trunks | `outp`, `outn`, `vinp`, `vinn`, `bus0`, `bus1`, as vertical lines. |
+| **Group A, west switch column** | The 8 signal xgates, mirrored (flip): analog pins to the west, controls to the east. |
+| Decoder | `XDEC` (`s16_sm_decoder.sym`), in the middle, with pins on both sides. It stands for the whole 3.3 V decode plus the level shifters to `vdd_5v0`; neither is drawn. |
+| **Groups B1 and B2, east switch column** | B1 above: the pad bias voltages and the monitor. B2 below: the bias currents and the reference current. |
+| East trunks | `vcm_rb`, `vref_rb`, `vbias`, `vcm`, `vref`, `bus2` (B1); `i_oa`, `i_bg`, `i_hb0`, `i_hb1`, `i_ext`, `s2d_iref`, `d2s_iref`, `irb`, `rx_ext_in`, `bus3` (B2). |
+| East bus resistors | `RB2`, `RB3`. |
+| Right edge | The bias ports, `analog_bus2` / `analog_bus3`, `enable`, `dig_in[23:0]`, `ibias0`, `ibias1`, `en_oa`, `en_bg`, `dig_out[11:0]`. |
+| Text column | The bit assignment and read-back map at the top, then each group's truth table beside the group. |
 
-**Top to bottom, the column has three bands**, each with a title above it:
-1. the signal crossbar;
-2. the pad bias voltages and the monitors;
-3. the bias currents.
+The signal-mode table (`SIG`) sits under the west column.
 
 **Conventions:**
 - **Controls.** Every switch is controlled by a pair `x` / `x_b`, which drives the xgate's `ena` / `ena_b`. `x` is
-  the decoded control at 5 V, and `x_b` its complement. The pull-downs take `x` alone.
-- **Straight control wires.** Each decoder output pair sits at its switch's height, so each control is one straight
-  wire from the decoder. Where one pair drives two switches (`ld`, `lx`, `sb`, `bd`), two short verticals tap the
-  second switch.
+  the decoded control at 5 V, and `x_b` its complement. The pull-downs and the receivers take `x` alone.
+- **Straight control wires.** Each decoder output sits at its switch's height, so each control is one straight wire
+  from the decoder. Where one pair drives two switches (`ld`, `lx`, `sb`, `bd`), two short verticals tap the second
+  switch.
 - **Switch direction.** On every xgate, `in` is the source side and `out` the destination: `in` → `out` is the
   direction of the signal or current.
-- **Trunks.** Each analog net is one vertical trunk. A dot marks every switch pin it serves, and one horizontal
-  runs to its port. Lines that cross without a dot are not connected.
-- **Supplies.** `vdd5` and `vss` run as straight verticals through the switch column, through the off-centre supply
-  pins of every xgate and receiver. This is the arrangement of the owner's `s16_ctrl` (12 Dec).
-- **Names.** Every net is named once: by its port, by a label at the decoder output (the controls), or by a label on
-  its trunk (`bus0` to `bus3`, `i_hb0`, `i_hb1`, `i_ext`, `rx_ext_in`).
-- **Instance names.**
-  - `X<consumer>_<source>` for the bias switches. The consumers are `S2D` (input pad), `D2S` (output pad) and `RB`
-    (replica bias generator). The sources are `OA`, `BG`, `HB` (harness bias) and `EXT` (external).
-  - **Naming wart [S]:** the replica-bias switches `XRB_OA` … `XRB_EXT` read much like the bus resistors `XRB0` …
-    `XRB3`. On the sheet the resistors are `RB0` to `RB3`; they become `XRB<k>` only in the netlist, by the PDK's
-    `spiceprefix`.
+- **Trunks.** Each analog net is one vertical trunk. A dot marks every switch pin it serves, and one horizontal runs
+  to its port. Lines that cross without a dot are not connected.
+- **Supplies.** In each column, `vdd5` and `vss` run as straight verticals through the off-centre supply pins of
+  every xgate and receiver.
+  - The supply rails run along the top: `vdd5` at y 0, `vdd3` at y 40 to the decoder.
+  - `vss` runs along the bottom.
+- **Names.** Every net is named once:
+  - by its port;
+  - by a label at the decoder output (the controls);
+  - or by a label on its trunk: `bus0` to `bus3`, `i_hb0`, `i_hb1`, `i_ext`, `rx_ext_in`.
+- **Instance names.** `X<consumer>_<source>` for the bias switches:
+  - consumers: `S2D` (input pad), `D2S` (output pad), `IRB` (replica bias generator);
+  - sources: `OA`, `BG`, `HB` (harness bias), `EXT` (external).
 
-## 2. Band 1: signal crossbar (`SIG`, draft section 3)
+## 2. Group A, west: signals and bus 0 / 1 (`SIG`, MODES section 3)
 
 | Instance | Control | in → out | Function |
 | --- | --- | --- | --- |
@@ -74,9 +87,9 @@ Left to right:
 | `XBD1` | `bd` / `bd_b` | `bus0` → `vinp` | analog bus to the output-pad inputs |
 | `XBD2` | `bd` / `bd_b` | `bus1` → `vinn` | |
 
-- `bus0` and `bus1` reach the ports `analog_bus0` and `analog_bus1` through `RB0` and `RB1`. These are the existing
-  50 kΩ resistors (`ppolyf_u_1k_6p0`, W 1 µm, L 50 µm, as in `slot_16.sch`).
-- **Modes [D]:**
+- **Bus resistors.** `bus0` and `bus1` reach `analog_bus0` and `analog_bus1` through `RB0` and `RB1`:
+  `ppolyf_u_1k_6p0`, W 1 µm, L 5 µm, about 5 kΩ (section 6).
+- **Modes [M]:**
 
   | `SIG` | Mode | Switches on | Pads enabled |
   | --- | --- | --- | --- |
@@ -89,160 +102,188 @@ Left to right:
   | 110 | isolate | none | both |
   | 111 | isolate | none | neither |
 
-- **Pad enables [D]:** the decoder outputs `en_s2d` and `en_d2s`. The draft splits today's single `en_3v3` into one
-  enable per pad.
+- **E and F tap the bus on the input-pad side, with the existing `sb` switches [M]** (decision 2). No switch is
+  added for them.
+- **Pad enables [M]:** the decoder outputs `en_s2d` and `en_d2s`. `slot_16` gets one enable per pad
+  (`en_3v3_s2d`, `en_3v3_d2s`) instead of today's single `en_3v3`.
 
-## 3. Band 2: pad bias voltages and monitors (`VCM`, `VREF`, `MCM`, `MREF`, draft section 6)
+## 3. Group B1, east: pad bias voltages and the monitor on bus 2 (`VCM`, `VREF`, `MON`, MODES section 6)
 
 | Instance | Control | in → out | Function |
 | --- | --- | --- | --- |
 | `XVC1` | `vcm_rep` / `vcm_rep_b` | `vcm_rb` → `vcm` | VCM = 00: the replica's `vcm` to both pads |
 | `XVC2` | `vcm_hb` / `vcm_hb_b` | `vbias` → `vcm` | VCM = 01: the harness `vbias` |
-| `XVC3` | `vcm_ext` / `vcm_ext_b` | `bus2` → `vcm` | VCM = 10: external voltage on analog bus 2 |
+| `XVC3` | `vcm_ext` / `vcm_ext_b` | `bus2` → `vcm` | VCM = 10: external voltage on the voltage line, bus 2 |
 | `XPDV` | `vcm_off` (gate) | pull-down on `vcm` | VCM = 11: `vcm` open and pulled to `vss` |
 | `XVR1` | `vref_rep` / `vref_rep_b` | `vref_rb` → `vref` | VREF = 00: the replica's `vref` to the input pad |
 | `XVR2` | `vref_hb` / `vref_hb_b` | `vbias` → `vref` | VREF = 01 |
-| `XVR3` | `vref_ext` / `vref_ext_b` | `bus3` → `vref` | VREF = 10: external, on analog bus 3 |
+| `XVR3` | `vref_ext` / `vref_ext_b` | `bus2` → `vref` | VREF = 10: external, also on bus 2 (revision 1: bus 3) |
 | `XPDR` | `vref_off` (gate) | pull-down on `vref` | VREF = 11 |
-| `XMCM` | `mcm` / `mcm_b` | `vcm_rb` → `bus2` | monitor: the replica's `vcm` to bus 2 |
-| `XMRF` | `mref` / `mref_b` | `vref_rb` → `bus3` | monitor: the replica's `vref` to bus 3 |
+| `XMVC` | `mon_vcm` / `mon_vcm_b` | `vcm_rb` → `bus2` | MON = 01: the replica's `vcm` to bus 2 |
+| `XMVR` | `mon_vref` / `mon_vref_b` | `vref_rb` → `bus2` | MON = 10: the replica's `vref` to bus 2 (revision 1: to bus 3) |
 
-- **Bus resistors [D].** `bus2` and `bus3` reach `analog_bus2` and `analog_bus3` through `RB2` and `RB3`. The draft
-  removes today's permanent links (bus 2 to `vcm`, bus 3 to `vref`); the resistors stay, now in front of the
-  switches.
-- **Pull-downs [S].** They are drawn like today's (`nfet_06v0`, W 1 µm, L 1 µm).
-- **What the monitor sees [D].** With VCM = 00 it sees the voltage the pads get; otherwise it sees the unloaded
+- **Bus resistor.** `bus2` reaches `analog_bus2` through `RB2`: W 1 µm, L 2 µm, about 2 kΩ.
+  - Today's permanent links (bus 2 to `vcm`, bus 3 to `vref`) are gone [M].
+- **Pull-downs [S]:** drawn like today's (`nfet_06v0`, W 1 µm, L 1 µm). On the sheet they are `PDV` / `PDR`; they
+  become `XPDV` / `XPDR` in the netlist, by the PDK's `spiceprefix`.
+- **What the monitor sees [M].** With the matching field = 00, the voltage the pads get; otherwise the unloaded
   replica.
-- **Trunks shared with band 3.** `bus2` and `bus3` continue as trunks into band 3.
+- **Priority on bus 2 [M]** (TO CONFIRM 1):
+  - VCM = 10 and VREF = 10: VCM wins, and VREF acts as 00 (replica);
+  - an external input (VCM or VREF = 10) wins over MON.
 
-## 4. Band 3: bias currents (`BIN`, `BOUT`, `BRB`, `OAB`, `BGB`, `XBL`, draft sections 4 and 5)
+## 4. Group B2, east: bias currents and the reference current on bus 3 (`BIN`, `BOUT`, `BRB`, `IREF`, MODES sections 4 and 5)
 
 | Instance | Control | in → out | Function |
 | --- | --- | --- | --- |
 | `XS2D_OA` | `s2d_oa` / `s2d_oa_b` | `i_oa` → `s2d_iref` | input pad from Oguey-Aebischer (BIN = 00) |
 | `XS2D_BG` | `s2d_bg` / `s2d_bg_b` | `i_bg` → `s2d_iref` | from the Banba bandgap (BIN = 01) |
-| `XS2D_HB` | `s2d_hb` / `s2d_hb_b` | `i_hb0` → `s2d_iref` | from the harness current, `ibias0` (BIN = 10) |
-| `XS2D_EXT` | `s2d_ext` / `s2d_ext_b` | `i_ext` → `s2d_iref` | external, via the bus (BIN = 11) |
+| `XS2D_HB` | `s2d_hb` / `s2d_hb_b` | `i_hb0` → `s2d_iref` | from the harness current `ibias0` (BIN = 10) |
+| `XS2D_EXT` | `s2d_ext` / `s2d_ext_b` | `i_ext` → `s2d_iref` | external, from the current line (BIN = 11) |
 | `XD2S_OA` … `XD2S_EXT` | `d2s_oa` … `d2s_ext` (+ `_b`) | `i_oa`, `i_bg`, `i_hb0`, `i_ext` → `d2s_iref` | output pad, BOUT = 00 … 11 |
-| `XRB_OA` … `XRB_EXT` | `rb_oa` … `rb_ext` (+ `_b`) | `i_oa`, `i_bg`, `i_hb1`, `i_ext` → `irb` | replica bias generator, BRB = 00 … 11 |
-| `XOA2`, `XOA3` | `oa_bus2`, `oa_bus3` (+ `_b`) | `i_oa` → `bus2`, `bus3` | OA reference current to bus 2 / bus 3 (OAB) |
-| `XBG2`, `XBG3` | `bg_bus2`, `bg_bus3` (+ `_b`) | `i_bg` → `bus2`, `bus3` | bandgap reference current to bus 2 / bus 3 (BGB) |
-| `XEX2`, `XEX3` | `ext_bus2`, `ext_bus3` (+ `_b`) | `bus2`, `bus3` → `rx_ext_in` | XBL: which bus line feeds the external receiver |
+| `XIRB_OA` … `XIRB_EXT` | `irb_oa` … `irb_ext` (+ `_b`) | `i_oa`, `i_bg`, `i_hb1`, `i_ext` → `irb` | replica bias generator, BRB = 00 … 11 |
+| `XIOA` | `iref_oa` / `iref_oa_b` | `i_oa` → `bus3` | IREF = 01: OA reference current to bus 3 |
+| `XIBG` | `iref_bg` / `iref_bg_b` | `i_bg` → `bus3` | IREF = 10: bandgap reference current to bus 3 |
+| `XEXT` | `ext_in` / `ext_in_b` | `bus3` → `rx_ext_in` | bus 3 to the external-current receiver |
 | `XRXE` | `en_rxe` | `rx_ext_in` → `i_ext` | receiver for the external current |
-| `XRX0` | `en_rxh0` | `ibias0` → `i_hb0` | receiver for harness line 0 (pads) |
-| `XRX1` | `en_rxh1` | `ibias1` → `i_hb1` | receiver for harness line 1 (replica generator) |
+| `XRX0` | `en_rxh0` | `ibias0` → `i_hb0` | receiver for harness line 0: the pads (decision 3) |
+| `XRX1` | `en_rxh1` | `ibias1` → `i_hb1` | receiver for harness line 1: the replica generator (decision 3) |
 
-- **Drawn as a crossbar, but the real selection is by cascode gate [D].** In the circuit, each consumer channel of
+- **Bus resistor.** `bus3` reaches `analog_bus3` through `RB3`: W 1 µm, L 2 µm, about 2 kΩ. At 50 µA it drops under
+  0.1 V.
+- **Drawn as a crossbar, but the real selection is by cascode gate [M].** In the circuit, each consumer channel of
   `bias_dist_pd` gets four cascoded PMOS branches, one per source. A source is selected by its branch's cascode gate:
   `vpc` of the source, or `vdd` for off. That is today's `selbg` scheme, extended from 1 of 2 to 1 of 4.
 - **What the drawn parts stand for:**
-  - The xgates in this band stand for that selection.
+  - The xgates in this group stand for that selection.
+  - `XIOA` / `XIBG` stand for one extra PMOS output branch per core.
   - `i_oa` and `i_bg` stand for the mirror gates of `oa_core_pd` and `bg_core_pd`.
-  - The receivers are placeholder blocks (`s16_bias_rx.sym`). In the draft each is an NMOS diode, turned to PMOS
-    gates [D].
-- **`ivcm` follows `irb` [D].** Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under the proposal it
+  - The receivers are placeholder blocks (`s16_bias_rx.sym`). In MODES each is an NMOS diode, turned to PMOS gates.
+- **One external current may serve several channels [M].** `XEXT` and `XRXE` are on if any channel selects 11.
+- **`ivcm` follows `irb` [M].** Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under the proposal it
   follows the replica generator's selection, BRB. It is not drawn separately.
+- **Priority on bus 3 [M]** (TO CONFIRM 1): an external current input (any channel = 11) wins over IREF.
 
 ## 5. The decoder block (`XDEC`, `s16_sm_decoder.sym`)
 
 A placeholder subcircuit with no schematic behind it: the netlist contains an empty `.subckt s16_sm_decoder`.
 
-**Pins** (74; `dig_in[23:0]` is one vector pin of 24 bits):
-- **Inputs:** `dig_in[23:0]`, `enable`.
-- **Outputs, 69:**
-  - 32 control pairs `x` / `x_b`: ld, lx, sb, bd; vcm_rep, vcm_hb, vcm_ext; vref_rep, vref_hb, vref_ext; mcm, mref;
-    s2d_oa … s2d_ext; d2s_oa … d2s_ext; rb_oa … rb_ext; oa_bus2, oa_bus3, bg_bus2, bg_bus3; ext_bus2, ext_bus3.
-  - The single lines `vcm_off`, `vref_off`, `en_rxe`, `en_rxh0`, `en_rxh1`, `en_s2d`, `en_d2s`, `en_oa`, `en_bg`.
-- **Supplies:** `vdd3`, `vdd5`, `vss`.
+**Pins:** 69 symbol pins; `dig_in[23:0]` and `dig_out[11:0]` are vector pins.
 
-**Bit assignment [D]:**
-
-| Bits | Field |
+| Kind | Pins |
 | --- | --- |
-| 2:0 | `SIG` |
-| 4:3 | `BIN` |
-| 6:5 | `BOUT` |
-| 8:7 | `BRB` |
-| 10:9 | `OAB` (9: bus 2, 10: bus 3) |
-| 12:11 | `BGB` (11: bus 2, 12: bus 3) |
-| 14:13 | `VCM` |
-| 16:15 | `VREF` |
-| 17 | `MCM` |
-| 18 | `MREF` |
-| 19 | `XBL` |
-| 21:20 | `KEY` (20 = 1, 21 = 0) |
-| 23:22 | spare |
+| Inputs, right side | `enable`, `dig_in[23:0]` |
+| West control pairs `x` / `x_b`, 4 | `ld`, `lx`, `sb`, `bd` |
+| East control pairs `x` / `x_b`, 19 | `vcm_rep`, `vcm_hb`, `vcm_ext`; `vref_rep`, `vref_hb`, `vref_ext`; `mon_vcm`, `mon_vref`; `s2d_oa` … `s2d_ext`; `d2s_oa` … `d2s_ext`; `irb_oa` … `irb_ext`; `iref_oa`, `iref_bg`; `ext_in` |
+| Single lines | `vcm_off`, `vref_off`, `en_rxe`, `en_rxh0`, `en_rxh1` |
+| Outputs that leave the sheet | west: `en_s2d`, `en_d2s`; east: `en_oa`, `en_bg`, `dig_out[11:0]` |
+| Supplies | `vdd3`, `vdd5`, `vss` |
 
-**Decode** (every line is ANDed with `valid = enable AND d20 AND NOT d21` [D]):
+**Bit assignment [M]** (approved, decision 1; fields that survive keep their bits):
 
-| Output | On when | |
-| --- | --- | --- |
-| `ld` / `lx` / `sb` / `bd` | SIG ∈ {000, 100} / {001, 101} / {010, 100, 101} / {011} | [D] |
-| `en_s2d`, `en_d2s` | SIG ∉ {011, 111}; SIG ∉ {010, 111} | [D] |
-| `vcm_rep` / `vcm_hb` / `vcm_ext` / `vcm_off` | VCM = 00 / 01 / 10 / 11 (`vref_*` likewise with VREF) | [D]; see section 9 for the not-valid state |
-| `mcm`, `mref` | d17, d18 | [D] |
-| `s2d_*` / `d2s_*` / `rb_*` | BIN / BOUT / BRB = 00 (oa), 01 (bg), 10 (hb), 11 (ext) | [D] |
-| `oa_bus2`, `oa_bus3`, `bg_bus2`, `bg_bus3` | d9, d10, d11, d12 | [D] |
-| `ext_bus2` / `ext_bus3` | any of BIN, BOUT, BRB = 11, and XBL = 0 / 1 | [I] |
-| `en_oa` | any channel = 00, or OAB ≠ 00 | [D] |
-| `en_bg` | any channel = 01, or BGB ≠ 00 | [D] |
-| `en_rxh0` / `en_rxh1` / `en_rxe` | BIN or BOUT = 10 / BRB = 10 / any channel = 11 | [I] (draft: "receivers likewise") |
+| Bits | Field | | Bits | Field |
+| --- | --- | --- | --- | --- |
+| 2:0 | `SIG` | | 14:13 | `VCM` |
+| 4:3 | `BIN` | | 16:15 | `VREF` |
+| 6:5 | `BOUT` | | 18:17 | `MON` |
+| 8:7 | `BRB` | | 21:20 | `KEY` (20 = 1, 21 = 0) |
+| 10:9 | `IREF` | | 12, 11, 19, 23, 22 | spare |
 
-**When the word is not valid [D]:** every switch is open, both pads are disabled and every bias core is off.
+**Decode** (every line is ANDed with `valid = enable AND d20 AND NOT d21` [M]):
 
-## 6. Ports of the sheet
+| Output | On when |
+| --- | --- |
+| `ld` / `lx` / `sb` / `bd` | SIG ∈ {000, 100} / {001, 101} / {010, 100, 101} / {011} |
+| `en_s2d`, `en_d2s` | SIG ∉ {011, 111}; SIG ∉ {010, 111} |
+| `vcm_rep` / `vcm_hb` / `vcm_ext` | VCM = 00 / 01 / 10 |
+| `vref_rep` / `vref_hb` / `vref_ext` | effective VREF = 00 / 01 / 10. Effective VREF: VREF, except 00 when VCM = 10 and VREF = 10 (priority). |
+| `vcm_off`, `vref_off` | VCM = 11, VREF = 11, or NOT valid (TO CONFIRM 2; the only lines not ANDed with `valid`) |
+| `mon_vcm` / `mon_vref` | MON = 01 / 10, and neither VCM nor VREF = 10 (priority) |
+| `s2d_*` / `d2s_*` / `irb_*` | BIN / BOUT / BRB = 00 (oa), 01 (bg), 10 (hb), 11 (ext) |
+| `ext_in`, `en_rxe` | any of BIN, BOUT, BRB = 11 |
+| `iref_oa` / `iref_bg` | IREF = 01 / 10, and no channel = 11 (priority) |
+| `en_rxh0` / `en_rxh1` | BIN or BOUT = 10 / BRB = 10 |
+| `en_oa` | any channel = 00, or `iref_oa` |
+| `en_bg` | any channel = 01, or `iref_bg` |
+
+**Read-back `dig_out[11:0]` [M]** (decision 5; the map is TO CONFIRM 4): 0 `valid`, 1 `en_s2d`, 2 `en_d2s`,
+3 `en_oa`, 4 `en_bg`, 5 `en_rxh0`, 6 `en_rxh1`, 7 `en_rxe`, 9:8 the user of bus 2 (00 none, 01 `vcm` external,
+10 `vref` external, 11 monitor), 10 bus 3 carries a reference current out, 11 a priority rule dropped a request.
+
+**When the word is not valid [M]:**
+- every switch is open;
+- both pads are disabled;
+- every bias core is off;
+- `vcm` and `vref` are pulled down.
+
+## 6. The bus resistors: why 50 kΩ, and why smaller now
+
+| Resistor | Line | Revision 1 | Revision 2 | `ppolyf_u_1k_6p0` |
+| --- | --- | --- | --- | --- |
+| `RB0`, `RB1` | signals | 50 kΩ | 5 kΩ | W 1 µm, L 5 µm |
+| `RB2` | voltages | 50 kΩ | 2 kΩ | W 1 µm, L 2 µm |
+| `RB3` | currents | 50 kΩ | 2 kΩ | W 1 µm, L 2 µm |
+
+**Why 50 kΩ.** g2-slot set the value on 1 Dec (criterion 3; the comment at XRB0..3 in
+`macros/slot_16/netlist/source/slot_16.spice`):
+- It protects a shared bus line from a slot whose `vdd_5v0` is off. That slot's switch PMOS drain-to-n-well diodes
+  would draw current from the line.
+- The figure behind it was `analog_switch_small`, which conducts about 7 mA unpowered.
+- All loads behind the resistors were gates, so 50 kΩ cost nothing at DC.
+
+**Why that no longer holds:**
+- The harness disconnects every slot that is not under test with its per-slot bus switch (`analog_ena`, register
+  0x51 bits 7:4).
+- The switches here are 2 µm xgates, which conduct about 0.26 mA unpowered (typical; `macros/glue/README.md`).
+- The new uses carry current or need bandwidth:
+  - **Current line:** 10 to 50 µA through 50 kΩ drops 0.5 to 2.3 V. That is more than a reference-current branch
+    on a 3.0 V supply can give. 2 kΩ drops under 0.1 V.
+  - **Signal lines:** with 50 pF of bus, 50 kΩ is a 64 kHz pole in modes C / D. 5 kΩ moves it to 640 kHz and keeps
+    some isolation of `outp` / `outn` from the bus capacitance in E / F.
+
+**To check by simulation** (TO CONFIRM 3):
+- the input pad's stability in E / F, with the bus capacitance behind 5 kΩ;
+- the fault current into an unpowered slot.
+
+The layout is to confirm the poly resistor's minimum length.
+
+## 7. Ports of the sheet
 
 | Side | Ports |
 | --- | --- |
-| Left | `vdd5`, `vdd3`, `vss`, `enable`, `dig_in[23:0]` |
-| Right, analog | `outp`, `outn`, `vinp`, `vinn`; `analog_bus0` … `analog_bus3`; `vcm_rb`, `vref_rb`, `vbias`, `vcm`, `vref`; `i_oa`, `i_bg`, `ibias0`, `ibias1`; `s2d_iref`, `d2s_iref`, `irb` |
-| Right, decoder outputs | `en_s2d`, `en_d2s`, `en_oa`, `en_bg` |
+| Left | `vdd5`, `vdd3`, `vss`; `outp`, `outn`, `vinp`, `vinn`, `analog_bus0`, `analog_bus1`; `en_s2d`, `en_d2s` |
+| Right | `vcm_rb`, `vref_rb`, `vbias`, `vcm`, `vref`, `analog_bus2`; `i_oa`, `i_bg`, `s2d_iref`, `d2s_iref`, `irb`, `analog_bus3`, `ibias0`, `ibias1`; `enable`, `dig_in[23:0]`; `en_oa`, `en_bg`, `dig_out[11:0]` |
 
-**Ports `slot_16` gains [D]:** `dig_in7` … `dig_in23`, `ibias0`, `ibias1`, `vbias`.
+**Ports `slot_16` gains [M]:**
+- `dig_in7` … `dig_in23`;
+- `dig_out0` … `dig_out11`, now driven;
+- `ibias0`, `ibias1`, `vbias`.
 
-## 7. What the sheet simplifies or leaves out
+## 8. What the sheet simplifies, and what is still to confirm
 
 **Simplified:**
-- **Decoder:** the 3.3 V gates and the level shifters are not drawn. The draft estimates about 33 `level_shift_5v`
+- **Decoder:** the 3.3 V gates and the level shifters are not drawn. MODES estimates about 34 `level_shift_5v`
   chains and a few dozen Avalon gates (section 8).
 - **Bias selection:** drawn as xgates switching currents. In the circuit, the cascode gates select (section 4).
 - **Receivers:** placeholder blocks.
-- **The extra PMOS output branch per core** for OAB / BGB: drawn as the switches `XOA2` … `XBG3`.
 
 **Left out:**
 - `ivcm`, which follows `irb`.
-- The cores `oa_core_pd` and `bg_core_pd` themselves: the sheet shows only their currents `i_oa`, `i_bg` and their
-  enables `en_oa`, `en_bg`.
 - The harness-side enables `analog_ena`, `ibias_ena` and `vbias_ena`. The harness sets them, not the slot.
-- The read-back on `dig_out`, and any hardware handling of bus conflicts: both are open (OPEN 5, OPEN 4).
+- **The bias blocks themselves.** The sheet shows only their currents and enables. MODES section 9: the owner wants
+  `pad_ref_rb`, `oa_core_pd` and `bg_core_pd` as full macros, each with its own sheets, testbench and CACE suite.
 
-## 8. Open points marked on the sheet
+**TO CONFIRM, in red on the sheet:**
 
-These are the draft's section 10. On the sheet they are red, next to the parts they concern, and repeated in the
-text tables.
+| Mark | Item | Proposal | Where on the sheet |
+| --- | --- | --- | --- |
+| 1 | priority order on bus 2 / bus 3 | the external input wins over monitor or reference current; VCM over VREF | east control area, above `XMVC` |
+| 2 | `vcm` / `vref` pull-down while the word is not valid | yes, as today | above `PDV` |
+| 3 | bus resistor values | 5 kΩ / 2 kΩ; check by simulation | west, above `XSB1` |
+| 4 | read-back map on `dig_out` | section 5 | under the east column |
+| 5 | who builds the three macros | l2-slot | above `XRX0` |
 
-| Mark | Decision | Where on the sheet |
-| --- | --- | --- |
-| OPEN 1 | bit assignment, the `KEY` guard, the two isolation codes | at the decoder |
-| OPEN 2 | E / F tap the bus on the input-pad side (sb, drawn) or the output-pad side (bd) | above `XSB1` |
-| OPEN 3 | `ibias0` to the pads and `ibias1` to the replica generator (drawn), or one harness line for all | above `XRX0` |
-| OPEN 4 | bus 2 / bus 3 conflicts: test script (proposed) or decoder priority | above `XMCM` |
-| OPEN 5 | read-back of the decoded state on `dig_out` | at the decoder, with OPEN 1 |
-| OPEN 6 | the `ReplicaBias` macro: name, and who builds it | above band 2 |
-
-**Bus conflicts in detail (draft section 7).** At most one function may use a bus line at a time:
-- **bus 2:** `OAB` bit 9, `BGB` bit 11, `VCM` = 10, `MCM`, and the external bias current with `XBL` = 0;
-- **bus 3:** the same with bit 10, bit 12, `VREF` = 10, `MREF` and `XBL` = 1.
-
-## 9. Found while writing this document, not yet on the sheet
-
-- **The pull-downs when the word is not valid.** The draft says only "every switch open". Today `XPDV` / `XPDR` have
-  their gates on `en5_b`, so `vcm` and `vref` are pulled down whenever the slot is disabled. If the proposal keeps
-  that, `vcm_off` is "VCM = 11 OR NOT valid" (likewise `vref_off`). To be decided with OPEN 1.
-- **The naming wart `XRB_*` / `XRB<k>`** (section 1). Renaming the replica-bias switches, for example to `XIRB_*`,
-  would change no connection.
-
-## 10. Regenerate, check, render
+## 9. Regenerate, check, render
 
 ```
 python3 macros/glue/scripts/gen_s16_switch_matrix.py <work_dir>      # sheet, both symbols, <work_dir>/s16_switch_matrix.expect
@@ -251,21 +292,26 @@ python3 -I sch_lint.py -v --lib macros/s16_ctrl/schematic/xschem --lib macros \
         macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch       # sudelbuecher/skills/xschem-analog-schematic/sch_lint.py
 ```
 
+Once the owner edits the sheet by hand, his version is the source: do not rerun the generator over it. Check it by
+netlist instead.
+
 **Render** (light colour scheme, as `scripts/g2slot/render_sheet.sh`). The tall window gives the sheet its portrait
 format:
 
 ```
 cd macros/s16_ctrl/schematic/xschem
-printf 'source %s/xschemrc\nset initial_geometry {1300x2200}\n' "$PWD" > /tmp/rc_tall
-xvfb-run -a -s "-screen 0 1600x2400x24" xschem -q --rcfile /tmp/rc_tall \
+printf 'source %s/xschemrc\nset initial_geometry {1500x2000}\n' "$PWD" > /tmp/rc_tall
+xvfb-run -a -s "-screen 0 1800x2200x24" xschem -q --rcfile /tmp/rc_tall \
   --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg out.svg; xschem exit closewindow force" \
   s16_switch_matrix.sch
 python3 -c "import cairosvg; cairosvg.svg2png(url='out.svg', write_to='render/s16_switch_matrix.png', output_width=2400, background_color='white'); cairosvg.svg2pdf(url='out.svg', write_to='render/s16_switch_matrix.pdf', background_color='white')"
 ```
 
-**Results at f6a040a8:**
-- **Netlist:** 0 "IS MISSING"; no `net<N>` in the top level. All 44 instances connect exactly as intended: 34 xgates,
-  3 receivers, 2 pull-downs, 4 resistors and the decoder.
-- **`sch_lint -v`:** no SHORT. It reports 72 "pin inside a wire", all intended: the supply pins of the 34 xgates and
-  3 receivers on the `vdd5` / `vss` trunks, less the two trunk ends. It also reports 199 crossings without a
-  junction, which is the trunk style.
+**Results, revision 2:**
+- **Netlist:** 0 "IS MISSING"; no `net<N>` in the top level. All 41 instances connect exactly as intended:
+  - 31 xgates: 8 west, 23 east;
+  - 3 receivers, 2 pull-downs, 4 resistors and the decoder.
+- **`sch_lint -v`:**
+  - no SHORT;
+  - 64 "pin inside a wire", all of them supply pins on the column trunks;
+  - crossings without a junction, which is the trunk style.
