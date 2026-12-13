@@ -137,6 +137,30 @@ boundary and another cell's p+ implant, PP.2).
 
 ![deg_r6_ab](img/deg_r6_ab.png)
 
+### `deg_r6_slim`: `deg_r6_ab` narrowed to 37.0 um (13 Dec)
+
+For the input pad's free left column (x 2.5 to 39.75 in pad coordinates, 37.25 um device keep-out, about 131 um high
+for `pmos_dda_pairs6` + `pmos_dda_tails6` + this cell; coordinator for the owner, 13 Dec). A new cell beside the
+released `deg_r6_ab`, which is unchanged. Same circuit, stripes (24 + 1 dummy per end, `ppolyf_u_1k_6p0` 1 x 36.30 um,
+150.3 kOhm per unit), pattern, channel tracks, via pairs and pins (all on the top edge) as `deg_r6_ab`.
+`deg_r.py --narrow` (`rstripes.build(..., strip=True, narrow=True)`):
+
+- the two dummies are tied to the tap strip by a 0.6 um Metal1 bar straight over their own stripe, from the strip to
+  the top head (`deg_r6_ab` has 0.4 um tie bars 0.5 um beside the row);
+- the tap strip COMP ends 0.3 um beyond the outer poly edges, its PPlus at the outline;
+- the open sides end 0.1 um beyond the RESISTOR layer, i.e. 0.5 um beyond the poly. A neighbour's COMP must keep
+  0.2 um from this outline (HRES.6: 0.3 um to RESISTOR); the Dualgate covers the whole outline.
+
+Size **37.00 x 43.65 um** (1615 um2; `deg_r6_ab` 38.00 x 43.65). Resistor bodies on y 2.35 to 38.65 um, stripe k at
+x = 0.5 + 1.4 k um (k = 0 is the left dummy). Pins (Metal2 stubs on the top edge, labels at y 43.45): a0 2.4, a1 5.2, a2
+8.0, a3 10.8, a4 13.6, a5 16.4, b5 19.2, b4 22.0, b3 24.8, b2 27.6, b1 30.4, b0 33.2. `vss`: tap strip, Metal1 label
+at (18.5, 0.6). Checks (`run_all.sh deg_r6_slim`): Magic DRC 0, netgen "Circuits match uniquely.", KLayout DRC nothing
+beyond the die-coverage rules, KLayout LVS "Netlists match", shared flow pass; negative test PASS (RES_MK of the
+stripe at x 17.3 deleted: netgen property errors, KLayout "Netlists don't match"). All layers inside the outline.
+**[V]**
+
+![deg_r6_slim](img/deg_r6_slim.png)
+
 ### `deg_r3`, `deg_r2`: one-sided blocks of 3 and 2 units
 
 For l1-pmos-arrays' compact stacks `pmos_unit_stack6` / `pmos_unit_stack4` (their PRIMITIVES.md section 1b): one block

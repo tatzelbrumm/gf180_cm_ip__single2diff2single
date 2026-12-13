@@ -55,13 +55,17 @@ def l_for_r(R, W, rsh=Ly.RSH_1K):
 
 def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True,
           ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True, margin=0.5,
-          crossings=None, strip=False):
+          crossings=None, strip=False, narrow=False):
     """Draw the array. stripes: list of (bottom net, top net); pins: {net: 'top' | 'bottom'}.
 
     origin_ll: move the cell so that the lower-left corner of its outline (PR boundary) is at (0, 0).
     margin: PR boundary beyond the ring's COMP (0.5 lets two such cells abut: PPlus 0.6 apart; 0.3 is the least).
     crossings: {net: (i, "L" | "R")}: the net's head at the TOP end of stripe i drops to the BOTTOM edge on a Metal2
     line (0.28 um) in the 0.40 um gap left or right of stripe i, not over any resistor body; pin on the bottom edge.
+    narrow (with strip; 13 Dec, for the 37.25 um column of the input pad): the dummies are tied to the tap strip by
+    Metal1 straight over their own stripe (no tie bars beside the row), the tap strip ends ring_gap_x beyond the
+    poly, and the open sides end 0.1 um beyond the RESISTOR layer (0.5 um beyond the poly; a neighbour's COMP keeps
+    its own 0.3 um to RESISTOR, HRES.6). Width = stripes + 1.0 um.
     Returns (Cell, info) with info = {'pins': {net: (layer, x, y)}, 'outline': (x1, y1, x2, y2), 'tracks': {...},
     'devices': [(name, a, b, sub, W, L)], 'stripe_x': [...]}.
     """
@@ -137,9 +141,9 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
         for net, idx, toring in bars:
             x1 = xs[idx[0]]
             x2 = xs[idx[-1]] + W
-            if toring == "left":
+            if toring == "left" and not narrow:
                 x1 = xl - ring_gap_x
-            elif toring == "right":
+            elif toring == "right" and not narrow:
                 x2 = xr + ring_gap_x
             c.box(Ly.METAL1, x1, hy[0], x2, hy[1])
         # tracks: left-edge packing
@@ -196,11 +200,20 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
         # tap strip on the bottom side only; the dummies' head bars are joined to it by Metal1 at both ends of the
         # row; the block supplies any further substrate tie
         outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides="b")
-        for xa in (rx1, rx2 - 0.4):
-            c.box(Ly.METAL1, xa, ry1, xa + 0.4, L + Ly.HEAD_M1[1])
-        # open sides: 0.3 beyond the RESISTOR layer (HRES.6 to a neighbour's COMP), at least the connectors + 0.1
-        ex1 = min(xl - Ly.HRES_RES_ENC - 0.3, rx1 - 0.1)
-        ex2 = max(xr + Ly.HRES_RES_ENC + 0.3, rx2 + 0.1)
+        if narrow:
+            # tie over the outermost dummy of each end, 0.6 um wide, from the strip to the top head
+            for i in (0, n - 1):
+                if stripes[i] != (sub, sub):
+                    raise ValueError("narrow needs a dummy at both ends of the row")
+                c.box(Ly.METAL1, xc[i] - 0.3, ry1 - ring_w / 2, xc[i] + 0.3, L + Ly.HEAD_M1[1])
+            ex1 = xl - Ly.HRES_RES_ENC - 0.1
+            ex2 = xr + Ly.HRES_RES_ENC + 0.1
+        else:
+            for xa in (rx1, rx2 - 0.4):
+                c.box(Ly.METAL1, xa, ry1, xa + 0.4, L + Ly.HEAD_M1[1])
+            # open sides: 0.3 beyond the RESISTOR layer (HRES.6 to a neighbour's COMP), at least the connectors + 0.1
+            ex1 = min(xl - Ly.HRES_RES_ENC - 0.3, rx1 - 0.1)
+            ex2 = max(xr + Ly.HRES_RES_ENC + 0.3, rx2 + 0.1)
         top = max(L + Ly.HEAD + Ly.HRES_RES_ENC + 0.3, L + chan_extent["top"][2] + 0.3)
         ox1, oy1, ox2, oy2 = ex1, outer[1] - 0.3, ex2, top
     else:

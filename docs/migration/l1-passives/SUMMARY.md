@@ -23,6 +23,10 @@ pass: `STEP1_REPORT.md` section 6.
 available to l2 and the coordinator, who are told not to act on them until the owner says so (`STEP1_REPORT.md`
 section 7).
 
+**`deg_r6_slim` (13 Dec 2026):** `deg_r6_ab` narrowed for the input pad's 37.25 um column (coordinator for the
+owner): 37.00 x 43.65 um, same circuit and pins, dummies tied over themselves; all checks and the negative test
+pass (`PRIMITIVES.md`, section 1). The released cells are unchanged (regenerated: XOR 0).
+
 ## Assumptions made
 
 1. **6 V variants everywhere:** every resistor is `ppolyf_u_1k_6p0` (Dualgate over the cell), every capacitor a 6 V

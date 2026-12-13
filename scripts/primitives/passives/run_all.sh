@@ -53,6 +53,9 @@ sel deg_r4 && gen deg_r4 deg_r --units 4 --l 36.3 && neg deg_r4
 # on the top edge and the routing left to l2. One dummy per end (owner, 9 Dec), via pairs at every pin and track.
 sel deg_r6_ab && gen deg_r6_ab deg_r --units 6 --l 36.3 --strip && neg deg_r6_ab
 sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --strip && neg deg_r4_ab
+# deg_r6_ab narrowed for the input pad's free left column (37.25 um wide; coordinator for the owner, 13 Dec): dummies
+# tied to the tap strip over themselves, tap strip and sides pulled in; same stripes, pattern, pins on the top edge
+sel deg_r6_slim && gen deg_r6_slim deg_r --units 6 --l 36.3 --narrow && neg deg_r6_slim
 # one-sided blocks of 3 and 2 units for l1-pmos-arrays' pmos_unit_stack6 / 4 (a block above and one below the stack,
 # pins facing it; the block above is this cell mirrored in y)
 sel deg_r3 && gen deg_r3 deg_r --units 3 --l 36.3 && neg deg_r3

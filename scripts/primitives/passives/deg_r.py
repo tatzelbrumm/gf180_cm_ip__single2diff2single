@@ -63,9 +63,10 @@ def pattern(U, S, n_dummy=1, sub="vss", ab=False):
 
 
 def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=1, hv=True, out="macros/passives", name=None, L=None,
-             ab=False, strip=False):
+             ab=False, strip=False, narrow=False):
     """L (um) given: use it (the device tables of the pad sessions say 36.3); else from r_unit by the model."""
     L = L if L else rstripes.l_for_r(r_unit / segs, W)
+    strip = strip or narrow             # narrow is a tap-strip variant
     name = name or f"deg_r{units}"
     stripes, owner, pins, crossings = pattern(units, segs, n_dummy, ab=ab)
     ly = kdb.Layout()
@@ -76,8 +77,10 @@ def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=1, hv=True, out="macr
         c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt", ring_w=0.5, ring_gap_x=0.9,
                                  ring_min_gap_y=1.45, margin=0.3, crossings=crossings, strip=strip)
     else:
-        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt",
-                                 ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6, strip=strip)
+        # narrow (13 Dec, input pad column 37.25 um): tap strip 0.3 um beyond the poly, dummies tied over themselves
+        gx = 0.3 if narrow else (0.9 if strip else 1.2)
+        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt", ring_gap_x=gx,
+                                 ring_min_gap_y=1.45 if strip else 1.6, strip=strip, narrow=narrow)
     ports = []
     for u in range(units):
         ports += [f"a{u}", f"b{u}"]
@@ -120,6 +123,8 @@ if __name__ == "__main__":
     ap.add_argument("--name", default=None)
     ap.add_argument("--ab", action="store_true", help="b pins dropped to the bottom edge (superseded 9 Dec: owner wants a and b on the top edge)")
     ap.add_argument("--strip", action="store_true", help="bottom tap strip only, no ring")
+    ap.add_argument("--narrow", action="store_true",
+                    help="tap strip, dummies tied over themselves, sides 0.5 um beyond the poly (width = stripes + 1.0)")
     a = ap.parse_args()
-    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab, a.strip)
+    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab, a.strip, a.narrow)
     print(json.dumps({k: m[k] for k in ("cell", "gds", "device", "W_um", "L_um", "R_unit_ohm", "size_um", "area_um2")}))
