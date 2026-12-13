@@ -1,0 +1,1674 @@
+{
+ "nets": {
+  "dig_out[8]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "irb_hb_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vdd5": {
+   "terminals": 32,
+   "ok": true
+  },
+  "d2s_ext_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "dig_out[9]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "irb_bg_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "irb_ext_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "irb_hb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "irb_oa_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vss": {
+   "terminals": 38,
+   "ok": true
+  },
+  "bus2": {
+   "terminals": 5,
+   "ok": true
+  },
+  "d2s_iref": {
+   "terminals": 4,
+   "ok": true
+  },
+  "i_bg": {
+   "terminals": 4,
+   "ok": true
+  },
+  "i_oa": {
+   "terminals": 4,
+   "ok": true
+  },
+  "irb": {
+   "terminals": 4,
+   "ok": true
+  },
+  "s2d_iref": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vcm": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vref": {
+   "terminals": 4,
+   "ok": true
+  },
+  "bus3": {
+   "terminals": 4,
+   "ok": true
+  },
+  "i_ext": {
+   "terminals": 3,
+   "ok": true
+  },
+  "outn": {
+   "terminals": 3,
+   "ok": true
+  },
+  "outp": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vinn": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vinp": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bd": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bd_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bus0": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bus1": {
+   "terminals": 3,
+   "ok": true
+  },
+  "i_hb0": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ld": {
+   "terminals": 3,
+   "ok": true
+  },
+  "ld_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "lx": {
+   "terminals": 3,
+   "ok": true
+  },
+  "lx_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vbias": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_rb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vref_rb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "analog_bus0": {
+   "terminals": 1,
+   "ok": true
+  },
+  "analog_bus1": {
+   "terminals": 1,
+   "ok": true
+  },
+  "analog_bus2": {
+   "terminals": 1,
+   "ok": true
+  },
+  "analog_bus3": {
+   "terminals": 1,
+   "ok": true
+  },
+  "bch_d2s_b": {
+   "terminals": 1,
+   "ok": true
+  },
+  "bch_s2d_b": {
+   "terminals": 1,
+   "ok": true
+  },
+  "d2s_bg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d2s_bg_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d2s_ext": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d2s_hb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d2s_hb_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d2s_oa": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d2s_oa_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "dig_in[0]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[10]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[11]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[12]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[13]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[14]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[15]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[16]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[17]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[18]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[19]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[1]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[20]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[21]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[22]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[23]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[2]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[3]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[4]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[5]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[6]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[7]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[8]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_in[9]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[0]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[10]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[11]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[1]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[2]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[3]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[4]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[5]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[6]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "dig_out[7]": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_bg": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_bg_b": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_d2s": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_oa": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_oa_b": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_rb": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_rb_b": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_rxe": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_rxh0": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_rxh1": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_s2d": {
+   "terminals": 1,
+   "ok": true
+  },
+  "enable": {
+   "terminals": 1,
+   "ok": true
+  },
+  "ext_in": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ext_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "i_hb1": {
+   "terminals": 1,
+   "ok": true
+  },
+  "irb_bg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "irb_ext": {
+   "terminals": 2,
+   "ok": true
+  },
+  "irb_oa": {
+   "terminals": 2,
+   "ok": true
+  },
+  "iref_bg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "iref_bg_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "iref_oa": {
+   "terminals": 2,
+   "ok": true
+  },
+  "iref_oa_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "mon_vcm": {
+   "terminals": 2,
+   "ok": true
+  },
+  "mon_vcm_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "mon_vref": {
+   "terminals": 2,
+   "ok": true
+  },
+  "mon_vref_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "rx_ext_in": {
+   "terminals": 1,
+   "ok": true
+  },
+  "s2d_bg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "s2d_bg_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "s2d_ext": {
+   "terminals": 2,
+   "ok": true
+  },
+  "s2d_ext_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "s2d_hb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "s2d_hb_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "s2d_oa": {
+   "terminals": 2,
+   "ok": true
+  },
+  "s2d_oa_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_ext": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_ext_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_hb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_hb_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_off": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_rep": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm_rep_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vdd3": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vref_ext": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vref_ext_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vref_hb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vref_hb_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vref_off": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vref_rep": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vref_rep_b": {
+   "terminals": 2,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "dig_out[8]",
+  "irb_hb_b",
+  "vdd5",
+  "d2s_ext_b",
+  "dig_out[9]",
+  "irb_bg_b",
+  "irb_ext_b",
+  "irb_hb",
+  "irb_oa_b",
+  "vss",
+  "bus2",
+  "d2s_iref",
+  "i_bg",
+  "i_oa",
+  "irb",
+  "s2d_iref",
+  "vcm",
+  "vref",
+  "bus3",
+  "i_ext",
+  "outn",
+  "outp",
+  "vinn",
+  "vinp",
+  "bd",
+  "bd_b",
+  "bus0",
+  "bus1",
+  "i_hb0",
+  "ld",
+  "ld_b",
+  "lx",
+  "lx_b",
+  "sb",
+  "sb_b",
+  "vbias",
+  "vcm_rb",
+  "vref_rb",
+  "analog_bus0",
+  "analog_bus1",
+  "analog_bus2",
+  "analog_bus3",
+  "bch_d2s_b",
+  "bch_s2d_b",
+  "d2s_bg",
+  "d2s_bg_b",
+  "d2s_ext",
+  "d2s_hb",
+  "d2s_hb_b",
+  "d2s_oa",
+  "d2s_oa_b",
+  "dig_in[0]",
+  "dig_in[10]",
+  "dig_in[11]",
+  "dig_in[12]",
+  "dig_in[13]",
+  "dig_in[14]",
+  "dig_in[15]",
+  "dig_in[16]",
+  "dig_in[17]",
+  "dig_in[18]",
+  "dig_in[19]",
+  "dig_in[1]",
+  "dig_in[20]",
+  "dig_in[21]",
+  "dig_in[22]",
+  "dig_in[23]",
+  "dig_in[2]",
+  "dig_in[3]",
+  "dig_in[4]",
+  "dig_in[5]",
+  "dig_in[6]",
+  "dig_in[7]",
+  "dig_in[8]",
+  "dig_in[9]",
+  "dig_out[0]",
+  "dig_out[10]",
+  "dig_out[11]",
+  "dig_out[1]",
+  "dig_out[2]",
+  "dig_out[3]",
+  "dig_out[4]",
+  "dig_out[5]",
+  "dig_out[6]",
+  "dig_out[7]",
+  "en_bg",
+  "en_bg_b",
+  "en_d2s",
+  "en_oa",
+  "en_oa_b",
+  "en_rb",
+  "en_rb_b",
+  "en_rxe",
+  "en_rxh0",
+  "en_rxh1",
+  "en_s2d",
+  "enable",
+  "ext_in",
+  "ext_in_b",
+  "i_hb1",
+  "irb_bg",
+  "irb_ext",
+  "irb_oa",
+  "iref_bg",
+  "iref_bg_b",
+  "iref_oa",
+  "iref_oa_b",
+  "mon_vcm",
+  "mon_vcm_b",
+  "mon_vref",
+  "mon_vref_b",
+  "rx_ext_in",
+  "s2d_bg",
+  "s2d_bg_b",
+  "s2d_ext",
+  "s2d_ext_b",
+  "s2d_hb",
+  "s2d_hb_b",
+  "s2d_oa",
+  "s2d_oa_b",
+  "vcm_ext",
+  "vcm_ext_b",
+  "vcm_hb",
+  "vcm_hb_b",
+  "vcm_off",
+  "vcm_rep",
+  "vcm_rep_b",
+  "vdd3",
+  "vref_ext",
+  "vref_ext_b",
+  "vref_hb",
+  "vref_hb_b",
+  "vref_off",
+  "vref_rep",
+  "vref_rep_b",
+  "ibias0",
+  "ibias1"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "dig_out[8]": [
+   "right",
+   110.95
+  ],
+  "vdd5": 100.45,
+  "dig_out[9]": [
+   "right",
+   112.35
+  ],
+  "vss": 206.15,
+  "d2s_iref": [
+   "left",
+   17.15
+  ],
+  "i_bg": [
+   "left",
+   14.35
+  ],
+  "i_oa": [
+   "left",
+   12.95
+  ],
+  "irb": [
+   "left",
+   18.55
+  ],
+  "s2d_iref": [
+   "left",
+   15.75
+  ],
+  "vcm": [
+   "left",
+   46.55
+  ],
+  "vref": [
+   "left",
+   47.95
+  ],
+  "i_ext": [
+   "left",
+   19.95
+  ],
+  "outn": [
+   "left",
+   45.15
+  ],
+  "outp": [
+   "left",
+   43.75
+  ],
+  "vinn": [
+   "left",
+   11.55
+  ],
+  "vinp": [
+   "left",
+   10.15
+  ],
+  "i_hb0": [
+   "left",
+   21.35
+  ],
+  "vbias": [
+   "right",
+   155.75
+  ],
+  "vcm_rb": [
+   "left",
+   49.35
+  ],
+  "vref_rb": [
+   "left",
+   50.75
+  ],
+  "analog_bus0": [
+   "right",
+   164.15
+  ],
+  "analog_bus1": [
+   "right",
+   162.75
+  ],
+  "analog_bus2": [
+   "right",
+   161.35
+  ],
+  "analog_bus3": [
+   "right",
+   159.95
+  ],
+  "bch_d2s_b": [
+   "left",
+   42.35
+  ],
+  "bch_s2d_b": [
+   "left",
+   40.95
+  ],
+  "dig_in[0]": [
+   "right",
+   116.55
+  ],
+  "dig_in[10]": [
+   "right",
+   130.55
+  ],
+  "dig_in[11]": [
+   "right",
+   131.95
+  ],
+  "dig_in[12]": [
+   "right",
+   133.35
+  ],
+  "dig_in[13]": [
+   "right",
+   134.75
+  ],
+  "dig_in[14]": [
+   "right",
+   136.15
+  ],
+  "dig_in[15]": [
+   "right",
+   137.55
+  ],
+  "dig_in[16]": [
+   "right",
+   138.95
+  ],
+  "dig_in[17]": [
+   "right",
+   140.35
+  ],
+  "dig_in[18]": [
+   "right",
+   141.75
+  ],
+  "dig_in[19]": [
+   "right",
+   143.15
+  ],
+  "dig_in[1]": [
+   "right",
+   117.95
+  ],
+  "dig_in[20]": [
+   "right",
+   144.55
+  ],
+  "dig_in[21]": [
+   "right",
+   145.95
+  ],
+  "dig_in[22]": [
+   "right",
+   147.35
+  ],
+  "dig_in[23]": [
+   "right",
+   148.75
+  ],
+  "dig_in[2]": [
+   "right",
+   119.35
+  ],
+  "dig_in[3]": [
+   "right",
+   120.75
+  ],
+  "dig_in[4]": [
+   "right",
+   122.15
+  ],
+  "dig_in[5]": [
+   "right",
+   123.55
+  ],
+  "dig_in[6]": [
+   "right",
+   124.95
+  ],
+  "dig_in[7]": [
+   "right",
+   126.35
+  ],
+  "dig_in[8]": [
+   "right",
+   127.75
+  ],
+  "dig_in[9]": [
+   "right",
+   129.15
+  ],
+  "dig_out[0]": [
+   "right",
+   99.75
+  ],
+  "dig_out[10]": [
+   "right",
+   113.75
+  ],
+  "dig_out[11]": [
+   "right",
+   115.15
+  ],
+  "dig_out[1]": [
+   "right",
+   101.15
+  ],
+  "dig_out[2]": [
+   "right",
+   102.55
+  ],
+  "dig_out[3]": [
+   "right",
+   103.95
+  ],
+  "dig_out[4]": [
+   "right",
+   105.35
+  ],
+  "dig_out[5]": [
+   "right",
+   106.75
+  ],
+  "dig_out[6]": [
+   "right",
+   108.15
+  ],
+  "dig_out[7]": [
+   "right",
+   109.55
+  ],
+  "en_bg": [
+   "left",
+   35.35
+  ],
+  "en_bg_b": [
+   "left",
+   36.75
+  ],
+  "en_d2s": [
+   "left",
+   31.15
+  ],
+  "en_oa": [
+   "left",
+   32.55
+  ],
+  "en_oa_b": [
+   "left",
+   33.95
+  ],
+  "en_rb": [
+   "left",
+   38.15
+  ],
+  "en_rb_b": [
+   "left",
+   39.55
+  ],
+  "en_rxe": [
+   "left",
+   25.55
+  ],
+  "en_rxh0": [
+   "left",
+   26.95
+  ],
+  "en_rxh1": [
+   "left",
+   28.35
+  ],
+  "en_s2d": [
+   "left",
+   29.75
+  ],
+  "enable": [
+   "right",
+   150.15
+  ],
+  "i_hb1": [
+   "left",
+   22.75
+  ],
+  "rx_ext_in": [
+   "left",
+   24.15
+  ],
+  "vdd3": 60.55
+ },
+ "metal_um2": {
+  "analog_bus0": {
+   "M2": 4.4,
+   "M3": 1.34
+  },
+  "analog_bus1": {
+   "M2": 4.19,
+   "M3": 1.34
+  },
+  "analog_bus2": {
+   "M2": 5.91,
+   "M3": 4.07
+  },
+  "analog_bus3": {
+   "M2": 4.4,
+   "M3": 5.37
+  },
+  "bch_d2s_b": {
+   "M2": 125.77,
+   "M3": 24.45
+  },
+  "bch_s2d_b": {
+   "M2": 61.93,
+   "M3": 23.8
+  },
+  "bd": {
+   "M3": 19.86
+  },
+  "bd_b": {
+   "M2": 2.5,
+   "M3": 27.8
+  },
+  "bus0": {
+   "M2": 79.99,
+   "M3": 33.64
+  },
+  "bus1": {
+   "M2": 78.52,
+   "M3": 39.18
+  },
+  "bus2": {
+   "M2": 148.53,
+   "M3": 32.59
+  },
+  "bus3": {
+   "M2": 134.37,
+   "M3": 31.45
+  },
+  "d2s_bg": {
+   "M3": 11.04
+  },
+  "d2s_bg_b": {
+   "M2": 1.25,
+   "M3": 17.91
+  },
+  "d2s_ext": {
+   "M3": 12.55
+  },
+  "d2s_ext_b": {
+   "M3": 18.44
+  },
+  "d2s_hb": {
+   "M3": 11.04
+  },
+  "d2s_hb_b": {
+   "M2": 1.04,
+   "M3": 17.35
+  },
+  "d2s_iref": {
+   "M2": 77.72,
+   "M3": 22.37
+  },
+  "d2s_oa": {
+   "M2": 1.04,
+   "M3": 13.21
+  },
+  "d2s_oa_b": {
+   "M2": 0.87,
+   "M3": 17.14
+  },
+  "dig_in[0]": {
+   "M2": 145.55,
+   "M3": 21.8
+  },
+  "dig_in[10]": {
+   "M2": 114.85,
+   "M3": 29.16
+  },
+  "dig_in[11]": {
+   "M2": 116.32,
+   "M3": 18.59
+  },
+  "dig_in[12]": {
+   "M2": 151.18,
+   "M3": 31.19
+  },
+  "dig_in[13]": {
+   "M2": 123.55,
+   "M3": 23.62
+  },
+  "dig_in[14]": {
+   "M2": 124.72,
+   "M3": 26.92
+  },
+  "dig_in[15]": {
+   "M2": 150.97,
+   "M3": 20.68
+  },
+  "dig_in[16]": {
+   "M2": 109.81,
+   "M3": 17.65
+  },
+  "dig_in[17]": {
+   "M2": 151.81,
+   "M3": 24.73
+  },
+  "dig_in[18]": {
+   "M2": 144.88,
+   "M3": 20.64
+  },
+  "dig_in[19]": {
+   "M2": 135.01,
+   "M3": 17.7
+  },
+  "dig_in[1]": {
+   "M2": 149.3,
+   "M3": 31.6
+  },
+  "dig_in[20]": {
+   "M2": 161.54,
+   "M3": 34.94
+  },
+  "dig_in[21]": {
+   "M2": 128.28,
+   "M3": 37.93
+  },
+  "dig_in[22]": {
+   "M2": 119.05,
+   "M3": 34.92
+  },
+  "dig_in[23]": {
+   "M2": 120.1,
+   "M3": 18.21
+  },
+  "dig_in[2]": {
+   "M2": 146.56,
+   "M3": 37.27
+  },
+  "dig_in[3]": {
+   "M2": 148.56,
+   "M3": 37.49
+  },
+  "dig_in[4]": {
+   "M2": 102.88,
+   "M3": 21.5
+  },
+  "dig_in[5]": {
+   "M2": 155.8,
+   "M3": 32.52
+  },
+  "dig_in[6]": {
+   "M2": 132.52,
+   "M3": 34.68
+  },
+  "dig_in[7]": {
+   "M2": 127.23,
+   "M3": 31.46
+  },
+  "dig_in[8]": {
+   "M1": 7.17,
+   "M2": 127.09,
+   "M3": 16.99
+  },
+  "dig_in[9]": {
+   "M2": 100.36,
+   "M3": 16.97
+  },
+  "dig_out[0]": {
+   "M2": 155.76,
+   "M3": 32.43
+  },
+  "dig_out[10]": {
+   "M2": 112.12,
+   "M3": 38.72
+  },
+  "dig_out[11]": {
+   "M2": 111.91,
+   "M3": 33.82
+  },
+  "dig_out[1]": {
+   "M2": 148.03,
+   "M3": 39.71
+  },
+  "dig_out[2]": {
+   "M2": 147.82,
+   "M3": 34.63
+  },
+  "dig_out[3]": {
+   "M2": 149.29,
+   "M3": 32.81
+  },
+  "dig_out[4]": {
+   "M2": 131.73,
+   "M3": 33.06
+  },
+  "dig_out[5]": {
+   "M2": 133.57,
+   "M3": 32.9
+  },
+  "dig_out[6]": {
+   "M2": 132.91,
+   "M3": 36.13
+  },
+  "dig_out[7]": {
+   "M2": 133.33,
+   "M3": 31.98
+  },
+  "dig_out[8]": {
+   "M2": 113.39,
+   "M3": 24.43
+  },
+  "dig_out[9]": {
+   "M2": 114.01,
+   "M3": 22.07
+  },
+  "en_bg": {
+   "M2": 73.07,
+   "M3": 18.73
+  },
+  "en_bg_b": {
+   "M2": 72.65,
+   "M3": 25.5
+  },
+  "en_d2s": {
+   "M2": 29.24,
+   "M3": 52.1
+  },
+  "en_oa": {
+   "M2": 50.39,
+   "M3": 19.57
+  },
+  "en_oa_b": {
+   "M2": 50.18,
+   "M3": 26.63
+  },
+  "en_rb": {
+   "M2": 20.15,
+   "M3": 17.89
+  },
+  "en_rb_b": {
+   "M2": 19.73,
+   "M3": 24.66
+  },
+  "en_rxe": {
+   "M2": 129.98,
+   "M3": 22.02
+  },
+  "en_rxh0": {
+   "M2": 137.54,
+   "M3": 21.59
+  },
+  "en_rxh1": {
+   "M2": 111.08,
+   "M3": 21.18
+  },
+  "en_s2d": {
+   "M2": 27.28,
+   "M3": 48.95
+  },
+  "enable": {
+   "M2": 161.05,
+   "M3": 30.01
+  },
+  "ext_in": {
+   "M3": 11.39
+  },
+  "ext_in_b": {
+   "M2": 1.25,
+   "M3": 17.35
+  },
+  "i_bg": {
+   "M2": 104.01,
+   "M3": 22.29
+  },
+  "i_ext": {
+   "M2": 123.03,
+   "M3": 21.4
+  },
+  "i_hb0": {
+   "M2": 68.86,
+   "M3": 18.33
+  },
+  "i_hb1": {
+   "M2": 117.17,
+   "M3": 14.71
+  },
+  "i_oa": {
+   "M2": 149.53,
+   "M3": 25.23
+  },
+  "irb": {
+   "M2": 122.75,
+   "M3": 20.1
+  },
+  "irb_bg": {
+   "M2": 0.83,
+   "M3": 12.3
+  },
+  "irb_bg_b": {
+   "M3": 17.94
+  },
+  "irb_ext": {
+   "M2": 0.83,
+   "M3": 12.3
+  },
+  "irb_ext_b": {
+   "M3": 17.94
+  },
+  "irb_hb": {
+   "M3": 12.21
+  },
+  "irb_hb_b": {
+   "M3": 17.94
+  },
+  "irb_oa": {
+   "M2": 0.83,
+   "M3": 12.3
+  },
+  "irb_oa_b": {
+   "M3": 17.94
+  },
+  "iref_bg": {
+   "M3": 11.04
+  },
+  "iref_bg_b": {
+   "M2": 1.04,
+   "M3": 17.35
+  },
+  "iref_oa": {
+   "M3": 11.04
+  },
+  "iref_oa_b": {
+   "M2": 1.04,
+   "M3": 17.35
+  },
+  "ld": {
+   "M2": 1.25,
+   "M3": 19.49
+  },
+  "ld_b": {
+   "M2": 2.54,
+   "M3": 24.41
+  },
+  "lx": {
+   "M2": 0.87,
+   "M3": 18.79
+  },
+  "lx_b": {
+   "M3": 25.72
+  },
+  "mon_vcm": {
+   "M3": 11.04
+  },
+  "mon_vcm_b": {
+   "M2": 1.04,
+   "M3": 17.35
+  },
+  "mon_vref": {
+   "M3": 11.87
+  },
+  "mon_vref_b": {
+   "M3": 18.23
+  },
+  "outn": {
+   "M2": 87.97,
+   "M3": 7.76
+  },
+  "outp": {
+   "M2": 85.87,
+   "M3": 16.11
+  },
+  "rx_ext_in": {
+   "M2": 134.6,
+   "M3": 12.03
+  },
+  "s2d_bg": {
+   "M3": 11.04
+  },
+  "s2d_bg_b": {
+   "M2": 1.04,
+   "M3": 17.78
+  },
+  "s2d_ext": {
+   "M3": 11.04
+  },
+  "s2d_ext_b": {
+   "M2": 1.04,
+   "M3": 17.35
+  },
+  "s2d_hb": {
+   "M3": 11.04
+  },
+  "s2d_hb_b": {
+   "M2": 1.04,
+   "M3": 17.35
+  },
+  "s2d_iref": {
+   "M2": 149.0,
+   "M3": 20.48
+  },
+  "s2d_oa": {
+   "M3": 11.39
+  },
+  "s2d_oa_b": {
+   "M2": 1.25,
+   "M3": 17.35
+  },
+  "sb": {
+   "M3": 19.78
+  },
+  "sb_b": {
+   "M2": 3.01,
+   "M3": 26.05
+  },
+  "vbias": {
+   "M2": 70.8,
+   "M3": 32.06
+  },
+  "vcm": {
+   "M2": 120.05,
+   "M3": 13.75
+  },
+  "vcm_ext": {
+   "M3": 11.39
+  },
+  "vcm_ext_b": {
+   "M2": 1.25,
+   "M3": 17.35
+  },
+  "vcm_hb": {
+   "M3": 11.39
+  },
+  "vcm_hb_b": {
+   "M2": 1.25,
+   "M3": 17.35
+  },
+  "vcm_off": {
+   "M3": 10.1
+  },
+  "vcm_rb": {
+   "M2": 93.01,
+   "M3": 7.75
+  },
+  "vcm_rep": {
+   "M3": 11.39
+  },
+  "vcm_rep_b": {
+   "M2": 1.25,
+   "M3": 17.35
+  },
+  "vdd3": {
+   "M2": 8.38,
+   "M3": 54.87
+  },
+  "vdd5": {
+   "M2": 144.34,
+   "M3": 100.57
+  },
+  "vinn": {
+   "M2": 87.12,
+   "M3": 18.71
+  },
+  "vinp": {
+   "M2": 85.23,
+   "M3": 24.13
+  },
+  "vref": {
+   "M2": 144.7,
+   "M3": 10.73
+  },
+  "vref_ext": {
+   "M3": 11.38
+  },
+  "vref_ext_b": {
+   "M3": 17.39
+  },
+  "vref_hb": {
+   "M3": 11.96
+  },
+  "vref_hb_b": {
+   "M3": 18.21
+  },
+  "vref_off": {
+   "M3": 10.38
+  },
+  "vref_rb": {
+   "M2": 77.98,
+   "M3": 6.45
+  },
+  "vref_rep": {
+   "M3": 11.38
+  },
+  "vref_rep_b": {
+   "M3": 17.39
+  },
+  "vss": {
+   "M2": 157.85,
+   "M3": 165.13
+  }
+ },
+ "time_s": 76.1,
+ "instances": {
+  "XDEC": {
+   "cell": "s16_sm_decoder",
+   "x": 39.2,
+   "y": 89.5
+  },
+  "XLD1": {
+   "cell": "xgate",
+   "x": 142.55,
+   "y": 60.8
+  },
+  "XLD2": {
+   "cell": "xgate",
+   "x": 148.85,
+   "y": 39.8
+  },
+  "XLX1": {
+   "cell": "xgate",
+   "x": 155.15,
+   "y": 60.8
+  },
+  "XLX2": {
+   "cell": "xgate",
+   "x": 161.45,
+   "y": 39.8
+  },
+  "XSB1": {
+   "cell": "xgate",
+   "x": 294.45,
+   "y": 60.8
+  },
+  "XSB2": {
+   "cell": "xgate",
+   "x": 300.75,
+   "y": 39.8
+  },
+  "XBD1": {
+   "cell": "xgate",
+   "x": 281.85,
+   "y": 60.8
+  },
+  "XBD2": {
+   "cell": "xgate",
+   "x": 288.15,
+   "y": 39.8
+  },
+  "XVC1": {
+   "cell": "xgate",
+   "x": 307.05,
+   "y": 60.8
+  },
+  "XVC2": {
+   "cell": "xgate",
+   "x": 332.25,
+   "y": 60.8
+  },
+  "XVC3": {
+   "cell": "xgate",
+   "x": 357.45,
+   "y": 60.8
+  },
+  "XPDV": {
+   "cell": "l2s_n_w1l1",
+   "x": 394.35,
+   "y": 60.8
+  },
+  "XVR1": {
+   "cell": "xgate",
+   "x": 118.75,
+   "y": 60.8
+  },
+  "XVR2": {
+   "cell": "xgate",
+   "x": 471.55,
+   "y": 60.8
+  },
+  "XVR3": {
+   "cell": "xgate",
+   "x": 55.75,
+   "y": 60.8
+  },
+  "XPDR": {
+   "cell": "l2s_n_w1l1",
+   "x": 483.25,
+   "y": 60.8
+  },
+  "XMVC": {
+   "cell": "xgate",
+   "x": 218.15,
+   "y": 60.8
+  },
+  "XMVR": {
+   "cell": "xgate",
+   "x": 255.95,
+   "y": 60.8
+  },
+  "XS2D_OA": {
+   "cell": "xgate",
+   "x": 496.05,
+   "y": 60.8
+  },
+  "XS2D_BG": {
+   "cell": "xgate",
+   "x": 41.75,
+   "y": 60.8
+  },
+  "XS2D_HB": {
+   "cell": "xgate",
+   "x": 79.55,
+   "y": 60.8
+  },
+  "XS2D_EXT": {
+   "cell": "xgate",
+   "x": 92.15,
+   "y": 60.8
+  },
+  "XD2S_OA": {
+   "cell": "xgate",
+   "x": 180.35,
+   "y": 60.8
+  },
+  "XD2S_BG": {
+   "cell": "xgate",
+   "x": 192.95,
+   "y": 60.8
+  },
+  "XD2S_HB": {
+   "cell": "xgate",
+   "x": 230.75,
+   "y": 60.8
+  },
+  "XD2S_EXT": {
+   "cell": "xgate",
+   "x": 269.25,
+   "y": 60.8
+  },
+  "XIRB_OA": {
+   "cell": "xgate",
+   "x": 319.65,
+   "y": 60.8
+  },
+  "XIRB_BG": {
+   "cell": "xgate",
+   "x": 344.85,
+   "y": 60.8
+  },
+  "XIRB_HB": {
+   "cell": "xgate",
+   "x": 382.65,
+   "y": 60.8
+  },
+  "XIRB_EXT": {
+   "cell": "xgate",
+   "x": 407.85,
+   "y": 60.8
+  },
+  "XIOA": {
+   "cell": "xgate",
+   "x": 104.75,
+   "y": 60.8
+  },
+  "XIBG": {
+   "cell": "xgate",
+   "x": 129.95,
+   "y": 60.8
+  },
+  "XEXT": {
+   "cell": "xgate",
+   "x": 445.65,
+   "y": 60.8
+  },
+  "XRBS": {
+   "cell": "sm_rb_sig",
+   "x": 554.2,
+   "y": 157.75,
+   "orient": "R270"
+  },
+  "XRBB": {
+   "cell": "sm_rb_bias",
+   "x": 554.2,
+   "y": 143.75,
+   "orient": "R270"
+  }
+ }
+}

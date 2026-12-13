@@ -11,10 +11,13 @@ Cells: the decoder s16_sm_decoder (macros/s16_ctrl/layout/s16_sm_decoder.gds, ch
 s16_bias_rx (placeholders on the sheet) are not drawn: their nets en_rxe, en_rxh0, en_rxh1, rx_ext_in, i_ext, i_hb0,
 i_hb1 are block pins, so the receivers can be placed beside the block later; they are left out of the LVS reference.
 
-Floorplan: the decoder at the top (its 3.3 V pins become the top-edge pins); below it the xgates (and pull-downs), each
-under the decoder output pair that drives it; then a wide channel; the bus resistors at the bottom; every other pin on
-the bottom edge; a side channel east of the decoder for vss. Routing: l2-slot's builder and router (imported
-unchanged), Metal1 to Metal3. Checks: as the decoder (p3block chain).
+Floorplan (pin edges agreed with l2-slot, 13 Dec): the decoder at the top; below it two xgate rows, each xgate under
+the decoder output pair that drives it (the second xgate of a pair one row down, 6.3 um east), the pull-downs in the
+upper row; the analog trunks in the channel below the rows; the bus resistors (R270) in the east channel. Pins:
+harness signals (dig_out, dig_in, enable, vbias, analog_bus) on the east edge, every other signal on the west edge,
+vdd3 on the bottom edge, vdd5 / vss on the top edge (3 x 1.4 um Metal3 pads). Each east / west pin is one grid node
+with a Metal3 lane kept free in front of it. Routing: l2-slot's builder and router (imported unchanged), Metal1 to
+Metal3. Checks: as the decoder (p3block chain).
 
     python3 macros/glue/scripts/layout_s16_switch_matrix.py [build|check|all|pins]
 """
@@ -25,6 +28,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout_s16_sm_decoder as D  # noqa: E402  (also sets up l2-slot's builder imports)
 
 B, PB = D.B, D.PB
+_route = B.R.Grid.route
+
+
+def _route_safe(self, k, tree, tgt, *a, **kw):
+    """an empty target set (a pin node taken or blocked) is a failed net, not a crash (l2-slot's router unchanged)"""
+    return _route(self, k, tree, tgt, *a, **kw) if tgt else None
+
+
+B.R.Grid.route = _route_safe
 NAME = "s16_switch_matrix"
 MAC = D.MAC
 SCH = os.path.join(MAC, "schematic", "xschem")
@@ -94,32 +106,57 @@ def sheet():
     return ports, subckts, top
 
 
-# ---- placement ------------------------------------------------------------------------------------------------------
+# ---- placement (pin edges agreed with l2-slot, 13 Dec: harness pins east, the rest west, vdd3 bottom, vdd5 / vss top)
 M = 1.4                    # margins
 DW, DH = 469.0, 90.64      # decoder outline
-SIDE = 14.0                # side channel east of the decoder
 XG_W, XG_H = 6.67, 4.90
-CH1, ROWP, CH2 = 14.0, 14.0, 28.0
-RB_H = 10.4
+G7 = 0.7
+# west channel (west pins, analog trunks), east channel (digital fan-in, resistors), channel below the xgates, row
+# pitch, xgates to decoder, above the decoder (its 3.3 V pins turn east there), east pins start this far above y_dec;
+# SMX_GEOM="WC,EC,CH0,ROWP,CH1,TOP_M,E_OFF" overrides (floorplan sweeps)
+WC, EC, CH0, ROWP, CH1, TOP_M, E_OFF = (float(v) for v in os.environ.get(
+    "SMX_GEOM", "39.2,70,39.8,21,23.8,30,10").split(","))
+# grid phase: the decoder's pins sit on its own 0.35 + 0.7 k grid, so WC must be a multiple of 0.7 (else its 0.7 um
+# pitch top pins land 0.1 um off the router grid and the middle one of three has no access); the xgate rows keep
+# the phase the first build routed with (CH0 = 0.6 mod 0.7, ROWP and CH1 multiples of 0.7)
+for _v, _ph in ((WC, 0.0), (CH0, 0.6), (ROWP, 0.0), (CH1, 0.0)):
+    assert abs((_v - _ph) / G7 - round((_v - _ph) / G7)) < 1e-6, f"SMX_GEOM: {_v} off the 0.7 um grid phase {_ph}"
+LANE = float(os.environ.get("SMX_LANE", "2.6"))      # Metal3 access lane depth at the east / west pins
+
+
+def gy(k):
+    return round(0.35 + G7 * k, 2)
+
+
+EAST = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(24)] + ["enable"]
+EAST2 = ["vbias", "ibias0", "ibias1", "analog_bus3", "analog_bus2", "analog_bus1", "analog_bus0"]
+WEST = (["vinp", "vinn", "i_oa", "i_bg", "s2d_iref", "d2s_iref", "irb", "i_ext", "i_hb0", "i_hb1", "rx_ext_in",
+         "en_rxe", "en_rxh0", "en_rxh1", "en_s2d", "en_d2s", "en_oa", "en_oa_b", "en_bg", "en_bg_b", "en_rb", "en_rb_b",
+         "bch_s2d_b", "bch_d2s_b", "outp", "outn", "vcm", "vref", "vcm_rb", "vref_rb"])
+K_W0 = 14                  # first west pin on grid row 14 (y 10.15)
+
+
+def k_e0():
+    """first east pin: E_OFF above the decoder's bottom edge (the digital nets come over the top and down the east
+    channel beside the decoder)"""
+    y_dec = CH0 + ROWP + XG_H + CH1
+    return int(round((y_dec + E_OFF - 0.35) / G7))
 
 
 def placement(ports, subckts, top):
     dec_pins = {p[2]: p[1] for p in D.pins_report(DEC_GDS) if p[0] == "bottom"}       # net -> x on the decoder
-    W = round(M + DW + SIDE + M, 2)
-    y_rb = 4.2
-    y_row2 = round(y_rb + RB_H + CH2, 2)
-    y_row1 = round(y_row2 + XG_H + ROWP - XG_H + XG_H, 2)
+    W = round(WC + DW + EC, 2)
+    y_row2 = CH0
     y_row1 = round(y_row2 + ROWP, 2)
     y_dec = round(y_row1 + XG_H + CH1, 2)
-    H = round(y_dec + DH + M, 2)
+    H = round(y_dec + DH + TOP_M, 2)
     place, used = [], {}
-    xg_order = []
     for iname, cell, nets, prm in top:
         if cell == "s16_bias_rx":
             continue
         if cell == "s16_sm_decoder":
             pins = dict(zip(subckts[cell], nets))
-            place.append(("XDEC", cell, M, y_dec, None, pins))
+            place.append(("XDEC", cell, WC, y_dec, None, pins))
         elif cell == "xgate":
             pins = dict(zip(subckts[cell], nets))
             x = dec_pins[pins["ena"]] - 0.6
@@ -127,38 +164,117 @@ def placement(ports, subckts, top):
             used[pins["ena"]] = row + 1
             # the second xgate of a pair (ld, lx, sb, bd) one row down and 6.3 um east: its pin column (all pins but
             # out on the west side, 0.7 um apart) must not sit under the first one's
-            place.append((iname, "xgate", round(M + x + (6.3 if row else 0.0), 2), y_row1 if row == 0 else y_row2,
+            place.append((iname, "xgate", round(WC + x + (6.3 if row else 0.0), 2), y_row1 if row == 0 else y_row2,
                           None, pins))
         elif cell == "nfet_06v0":
             d_, g_, s_, b_ = nets
             x = dec_pins[g_] - 1.5
-            place.append((iname, "l2s_n_w1l1", round(M + x, 2), y_row1, None, {"d": d_, "g": g_, "s": s_, "vss": b_}))
-    res = {n: nets for iname, cell, nets, prm in top if cell == "ppolyf_u_1k_6p0" for n in [iname]}
-    # RB0 / RB1 and RB2 / RB3: one cell each, R180 (analog_bus pins down, bus pins up), at the west / east end
-    place.append(("XRBS", "sm_rb_sig", 30.0, y_rb, "R180", {"analog_bus0": "analog_bus0", "bus0": "bus0",
-                                                            "analog_bus1": "analog_bus1", "bus1": "bus1", "sub": "vss"}))
-    place.append(("XRBB", "sm_rb_bias", round(W - 60.0, 2), y_rb, "R180",
+            place.append((iname, "l2s_n_w1l1", round(WC + x, 2), y_row1, None, {"d": d_, "g": g_, "s": s_, "vss": b_}))
+    res = {iname: nets for iname, cell, nets, prm in top if cell == "ppolyf_u_1k_6p0"}
+    for nm in ("XRB0", "XRB1", "XRB2", "XRB3"):
+        assert nm in res, nm
+    # the resistor cells in the east channel, R270: analog_bus pins east (toward their pins), bus pins west
+    xr = round(W - 24.0, 2)
+    K_E0 = k_e0()
+    place.append(("XRBS", "sm_rb_sig", xr, round(gy(K_E0 + 40 * 2) + 2.0, 2), "R270",
+                  {"analog_bus0": "analog_bus0", "bus0": "bus0", "analog_bus1": "analog_bus1", "bus1": "bus1",
+                   "sub": "vss"}))
+    place.append(("XRBB", "sm_rb_bias", xr, round(gy(K_E0 + 40 * 2) - 12.0, 2), "R270",
                   {"analog_bus2": "analog_bus2", "bus2": "bus2", "analog_bus3": "analog_bus3", "bus3": "bus3",
                    "sub": "vss"}))
-    for k, nm in ((0, "XRB0"), (1, "XRB1"), (2, "XRB2"), (3, "XRB3")):
-        assert nm in res, nm
     return place, W, H, res
 
 
 def ports_layout(ports, W, H):
+    """one grid node per pin (the window holds exactly one), in l2-slot's order"""
     P = {}
-    for p in ports + RX_NETS:
-        if p.startswith(("dig_in", "dig_out")) or p in ("enable", "en_s2d", "en_d2s", "vdd3"):
-            P[p] = ("top", M, round(W - M, 2))
-        else:
-            P[p] = ("bottom", M, round(W - M, 2))
+    win = lambda edge, y: (edge, round(y - 0.35, 2), round(y + 0.35, 2))   # noqa: E731
+    k = k_e0()
+    for n in EAST:
+        P[n] = win("right", gy(k)); k += 2
+    k += 6                                  # gap: 4.2 um more than the pitch
+    for n in EAST2:
+        P[n] = win("right", gy(k)); k += 2
+    k = K_W0
+    for n in WEST:
+        P[n] = win("left", gy(k)); k += 2
+    P["vdd3"] = ("bottom", 60.0, 70.0)
+    P["vdd5"] = ("top", 100.0, 110.0)
+    P["vss"] = ("top", 200.0, 210.0)
+    missing = [p for p in ports + RX_NETS if p not in P]
+    assert not missing, missing
     return P
+
+
+def edge_keepout(P, W, H):
+    """Keep the east / west edge columns free: block every grid node of the edge column on Metal1 / Metal2, and on
+    Metal3 every node but the pins' own, so no net runs along the edge or through another net's pin node (a pin
+    window holds one node; l2-slot's router fails on an empty target set)."""
+    ko = []
+    for edge, x1, x2, l1, l2 in (("left", 0.0, 0.5, 0.0, LANE), ("right", round(W - 0.5, 2), W, round(W - LANE, 2), W)):
+        ys = sorted((a + b) / 2 for (e, a, b) in P.values() if e == edge)
+        for lay in (0, 1):
+            ko.append((lay, x1, 0.0, x2, H))
+        # Metal3: a lane LANE um deep per pin, blocked between the pins, so no net runs vertically on Metal3 along
+        # the edge (the router prefers vertical Metal3) and shuts the next pins' only access off
+        lo = 0.0
+        for y in ys:
+            ko.append((2, l1, lo, l2, round(y - 0.65, 3)))     # the router blocks a halo (pad / 2 + space = 0.48)
+            lo = round(y + 0.65, 3)                            # around a box: keep 0.65 clear of the pin row
+        ko.append((2, l1, lo, l2, H))
+    return ko
+
+
+def m3_notch_fill(gds, top_name, space=0.28):
+    """D.m2_notch_fill on Metal3 (M3.2a): a gap narrower than the space rule inside ONE connected top-level Metal3
+    shape (a router pin-access jog folding back on its own wire) is filled; a gap between two shapes is only reported"""
+    import klayout.db as db
+    ly = db.Layout(); ly.read(gds)
+    top = ly.cell(top_name)
+    li = ly.layer(42, 0)
+    m3 = db.Region(top.shapes(li)).merged()
+    h = int(round(space / 2 / ly.dbu)) + 1
+    fills = (m3.sized(h).sized(-h) - m3).merged()
+    added, skipped = 0, []
+    for f in fills.each():
+        if m3.interacting(db.Region(f.sized(1))).count() == 1 and f.area() < int(1.0 / ly.dbu ** 2):
+            top.shapes(li).insert(f); added += 1
+        else:
+            skipped.append(f.bbox().to_dtype(ly.dbu).center().to_s())
+    ly.write(gds)
+    return {"m3_notch_fills": added, "m3_skipped": skipped}
+
+
+def supply_pads(gds, top_name, nets=("vdd3", "vdd5", "vss"), along=3.0, depth=1.4):
+    """Metal3 pads 3 um wide at the supply pins on the edge (l2-slot drops via stacks onto them)"""
+    import klayout.db as db
+    r = D.m2_notch_fill(gds, top_name)
+    r.update(m3_notch_fill(gds, top_name))
+    ly = db.Layout(); ly.read(gds)
+    top = ly.cell(top_name); box = top.bbox()
+    li = ly.layer(42, 0); lab = ly.find_layer(42, 10)
+    n = 0
+    for sh in top.shapes(lab).each():
+        if sh.is_text() and sh.text.string in nets:
+            x, y = sh.text.x, sh.text.y
+            a, dpt = int(round(along / 2 / ly.dbu)), int(round(depth / ly.dbu))     # int(1.4 / 0.001) = 1399
+            if abs(y - box.top) < 1000:
+                top.shapes(li).insert(db.Box(x - a, box.top - dpt, x + a, box.top))
+            elif abs(y - box.bottom) < 1000:
+                top.shapes(li).insert(db.Box(x - a, box.bottom, x + a, box.bottom + dpt))
+            n += 1
+    ly.write(gds)
+    r["supply_pads"] = n
+    return r
 
 
 def write_refs(ports, top, place, d):
     os.makedirs(d, exist_ok=True)
     resistor_cdl()
-    pl = list(dict.fromkeys(ports + RX_NETS))
+    # a sheet port no device of this block touches (ibias0 / ibias1 feed only the receivers, which are not drawn)
+    # gets no pin: its east slot stays empty, and the references leave it out (netgen fails on a pin it can't extract)
+    used = {n for _, _, _, _, _, nets in place for n in nets.values()}
+    pl = [p for p in dict.fromkeys(ports + RX_NETS) if p in used]
     lines = [f".subckt {NAME} {' '.join(pl)}"]
     for name, cell, x, y, o, nets in place:
         lines.append(f"X{name.lstrip('X')} " + " ".join(nets[p] for p in ports_of_cell(cell)) + f" {cell}")
@@ -194,7 +310,7 @@ def main():
     place, W, H, res = placement(ports, subckts, top)
     P = ports_layout(ports, W, H)
     blk = dict(name=NAME, W=W, H=H, place=place, ports=P, cost={0: (3.0, 3.0), 1: (1.0, 1.6), 2: (1.6, 1.0)},
-               keepout=[], port_layer=2, access_m3=True, detail=(0.0, 0.0, 120.0, 60.0), post=D.m2_notch_fill,
+               keepout=edge_keepout(P, W, H), port_layer=2, access_m3=True, detail=(0.0, 0.0, 140.0, 80.0), post=supply_pads,
                join={})
     print(f"{NAME}: {len(place)} cells, {W} x {H} um, {len(P)} ports", flush=True)
     refs = write_refs(ports, top, place, os.path.join(MAC, "netlist", "lvs"))
