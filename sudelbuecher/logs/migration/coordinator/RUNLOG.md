@@ -810,3 +810,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - CACE docs-step fault: CACE 2.11.0 `cace/common/common.py` get_klayout_layer_props looks for `<pdk>.lyp` (gf180mcuD.lyp), the PDK ships `gf180mcu.lyp`, so it falls back to `sg13g2.lyp`; get_klayout_techfile has the same naming fault (`gf180mcuD.lyt` vs `gf180mcu.lyt`). Upstream fossi-foundation/cace main is identical, so not fixed there. Needs an upstream fix; not patched locally.
 - Delivered layout: tatzelbrumm/gf180_cm_slot16 main 25f1f517, slot_16.gds md5 05e0f3ab (4 Dec, old blocks).
 - Refresh not started: slot pass by l2-slot (idle) needs the owner's go.
+- 03:11 UTC, owner's go: l2-slot starts the slot assembly (branch claude/l2-slot; new blocks from migration b0e1c0e8; decoder place reserved; fallback old s16_ctrl if the decoder isn't checked by about 06:15 UTC; package rebuilt, coordinator pushes to gf180_cm_slot16). l1-logic-macros told: decoder block by about 06:00 UTC.
