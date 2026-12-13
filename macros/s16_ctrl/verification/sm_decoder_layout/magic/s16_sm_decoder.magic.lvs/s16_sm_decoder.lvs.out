@@ -58,32 +58,32 @@ Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pfet_05v0 and pfet_05v0 are equivalent.
-Flattening unmatched subcell std_nand2_2 in circuit s16_sm_decoder (1)(44 instances)
-Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nand2_2[[0]] in circuit s16_sm_decoder (1)(44 instances)
+Flattening unmatched subcell std_nand2_2 in circuit s16_sm_decoder (1)(43 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nand2_2[[0]] in circuit s16_sm_decoder (1)(43 instances)
+Flattening unmatched subcell std_nor2_2 in circuit s16_sm_decoder (1)(46 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nor2_2[[1]] in circuit s16_sm_decoder (1)(46 instances)
 Flattening unmatched subcell std_inv_2 in circuit s16_sm_decoder (1)(67 instances)
 Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2[[0]] in circuit s16_sm_decoder (1)(67 instances)
-Flattening unmatched subcell std_nor2_2 in circuit s16_sm_decoder (1)(48 instances)
-Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nor2_2[[1]] in circuit s16_sm_decoder (1)(48 instances)
 Flattening unmatched subcell std_mux4_2 in circuit s16_sm_decoder (1)(12 instances)
 Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__mux4_2[[2]] in circuit s16_sm_decoder (1)(12 instances)
-Flattening unmatched subcell std_tieh_4 in circuit s16_sm_decoder (1)(1 instance)
-Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__tieh_4[[3]] in circuit s16_sm_decoder (1)(1 instance)
 Flattening unmatched subcell std_tiel_4 in circuit s16_sm_decoder (1)(1 instance)
 Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__tiel_4[[4]] in circuit s16_sm_decoder (1)(1 instance)
+Flattening unmatched subcell std_tieh_4 in circuit s16_sm_decoder (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__tieh_4[[3]] in circuit s16_sm_decoder (1)(1 instance)
 Flattening unmatched subcell level_shift_5v in circuit s16_sm_decoder (1)(37 instances)
 Flattening unmatched subcell hv_inv_1 in circuit s16_sm_decoder (1)(37 instances)
 
-Class s16_sm_decoder (0):  Merged 970 parallel devices.
-Class s16_sm_decoder (1):  Merged 526 parallel devices.
+Class s16_sm_decoder (0):  Merged 958 parallel devices.
+Class s16_sm_decoder (1):  Merged 514 parallel devices.
 Subcircuit summary:
 Circuit 1: s16_sm_decoder                  |Circuit 2: s16_sm_decoder                  
 -------------------------------------------|-------------------------------------------
-pfet_03v3 (672->409)                       |pfet_03v3 (672->409)                       
+nfet_03v3 (660->403)                       |nfet_03v3 (660->403)                       
+pfet_03v3 (660->403)                       |pfet_03v3 (660->403)                       
 nfet_05v0 (407->185)                       |nfet_05v0 (407->185)                       
 pfet_05v0 (407->185)                       |pfet_05v0 (407->185)                       
-nfet_03v3 (672->409)                       |nfet_03v3 (672->409)                       
-Number of devices: 1188                    |Number of devices: 1188                    
-Number of nets: 588                        |Number of nets: 588                        
+Number of devices: 1176                    |Number of devices: 1176                    
+Number of nets: 582                        |Number of nets: 582                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -92,115 +92,115 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: s16_sm_decoder                  |Circuit 2: s16_sm_decoder                  
 -------------------------------------------|-------------------------------------------
-dig_in[23]                                 |dig_in[23]                                 
-dig_in[22]                                 |dig_in[22]                                 
 dig_in[16]                                 |dig_in[16]                                 
 dig_in[15]                                 |dig_in[15]                                 
-enable                                     |enable                                     
-dig_in[11]                                 |dig_in[11]                                 
-dig_in[19]                                 |dig_in[19]                                 
-dig_in[12]                                 |dig_in[12]                                 
-dig_out[0]                                 |dig_out[0]                                 
-dig_out[11]                                |dig_out[11]                                
-dig_out[10]                                |dig_out[10]                                
-dig_out[8]                                 |dig_out[8]                                 
-dig_out[9]                                 |dig_out[9]                                 
-dig_out[5]                                 |dig_out[5]                                 
-dig_out[7]                                 |dig_out[7]                                 
-dig_out[1]                                 |dig_out[1]                                 
-dig_out[6]                                 |dig_out[6]                                 
-dig_out[2]                                 |dig_out[2]                                 
-dig_out[4]                                 |dig_out[4]                                 
-dig_out[3]                                 |dig_out[3]                                 
-en_rxh0                                    |en_rxh0                                    
-en_rxe                                     |en_rxe                                     
-ext_in                                     |ext_in                                     
-en_rb                                      |en_rb                                      
-irb_hb                                     |irb_hb                                     
-en_rxh1                                    |en_rxh1                                    
-irb_ext                                    |irb_ext                                    
-s2d_bg                                     |s2d_bg                                     
-s2d_oa                                     |s2d_oa                                     
-s2d_ext                                    |s2d_ext                                    
-s2d_hb                                     |s2d_hb                                     
-irb_oa                                     |irb_oa                                     
-irb_bg                                     |irb_bg                                     
-d2s_bg                                     |d2s_bg                                     
-d2s_oa                                     |d2s_oa                                     
-d2s_ext                                    |d2s_ext                                    
-d2s_hb                                     |d2s_hb                                     
-en_oa                                      |en_oa                                      
-en_bg                                      |en_bg                                      
-vcm_ext                                    |vcm_ext                                    
-vref_ext                                   |vref_ext                                   
-mon_vcm                                    |mon_vcm                                    
-mon_vref                                   |mon_vref                                   
-lx                                         |lx                                         
-vcm_rep                                    |vcm_rep                                    
-ld                                         |ld                                         
-sb                                         |sb                                         
-vcm_hb                                     |vcm_hb                                     
-vref_rep                                   |vref_rep                                   
-bd                                         |bd                                         
-vref_hb                                    |vref_hb                                    
-vref_off                                   |vref_off                                   
-vcm_off                                    |vcm_off                                    
-iref_oa                                    |iref_oa                                    
-iref_bg                                    |iref_bg                                    
+dig_in[22]                                 |dig_in[22]                                 
 vdd5                                       |vdd5                                       
 dig_in[0]                                  |dig_in[0]                                  
 dig_in[17]                                 |dig_in[17]                                 
 dig_in[9]                                  |dig_in[9]                                  
 dig_in[10]                                 |dig_in[10]                                 
 dig_in[18]                                 |dig_in[18]                                 
-vss                                        |vss                                        
-vdd3                                       |vdd3                                       
-dig_in[14]                                 |dig_in[14]                                 
-en_d2s                                     |en_d2s                                     
-en_s2d                                     |en_s2d                                     
-dig_in[1]                                  |dig_in[1]                                  
-dig_in[2]                                  |dig_in[2]                                  
-dig_in[13]                                 |dig_in[13]                                 
-dig_in[3]                                  |dig_in[3]                                  
-dig_in[7]                                  |dig_in[7]                                  
-dig_in[5]                                  |dig_in[5]                                  
-dig_in[4]                                  |dig_in[4]                                  
-dig_in[6]                                  |dig_in[6]                                  
-dig_in[8]                                  |dig_in[8]                                  
 dig_in[21]                                 |dig_in[21]                                 
 dig_in[20]                                 |dig_in[20]                                 
 iref_oa_b                                  |iref_oa_b                                  
-iref_bg_b                                  |iref_bg_b                                  
 irb_hb_b                                   |irb_hb_b                                   
 en_rb_b                                    |en_rb_b                                    
+en_bg_b                                    |en_bg_b                                    
 ld_b                                       |ld_b                                       
 lx_b                                       |lx_b                                       
 sb_b                                       |sb_b                                       
 bd_b                                       |bd_b                                       
 vcm_rep_b                                  |vcm_rep_b                                  
+d2s_bg_b                                   |d2s_bg_b                                   
+irb_bg_b                                   |irb_bg_b                                   
+s2d_bg_b                                   |s2d_bg_b                                   
 vcm_hb_b                                   |vcm_hb_b                                   
 vref_rep_b                                 |vref_rep_b                                 
 vref_hb_b                                  |vref_hb_b                                  
 d2s_oa_b                                   |d2s_oa_b                                   
-d2s_bg_b                                   |d2s_bg_b                                   
 d2s_hb_b                                   |d2s_hb_b                                   
 d2s_ext_b                                  |d2s_ext_b                                  
-en_bg_b                                    |en_bg_b                                    
 en_oa_b                                    |en_oa_b                                    
 bch_s2d_b                                  |bch_s2d_b                                  
 bch_d2s_b                                  |bch_d2s_b                                  
 vref_ext_b                                 |vref_ext_b                                 
 irb_oa_b                                   |irb_oa_b                                   
-irb_bg_b                                   |irb_bg_b                                   
 s2d_oa_b                                   |s2d_oa_b                                   
-s2d_bg_b                                   |s2d_bg_b                                   
 s2d_hb_b                                   |s2d_hb_b                                   
 s2d_ext_b                                  |s2d_ext_b                                  
 mon_vref_b                                 |mon_vref_b                                 
 mon_vcm_b                                  |mon_vcm_b                                  
 irb_ext_b                                  |irb_ext_b                                  
 vcm_ext_b                                  |vcm_ext_b                                  
+iref_bg_b                                  |iref_bg_b                                  
 ext_in_b                                   |ext_in_b                                   
+dig_in[23]                                 |dig_in[23]                                 
+vdd3                                       |vdd3                                       
+vss                                        |vss                                        
+dig_in[14]                                 |dig_in[14]                                 
+en_s2d                                     |en_s2d                                     
+dig_in[1]                                  |dig_in[1]                                  
+en_d2s                                     |en_d2s                                     
+dig_in[2]                                  |dig_in[2]                                  
+dig_in[3]                                  |dig_in[3]                                  
+dig_in[7]                                  |dig_in[7]                                  
+dig_in[5]                                  |dig_in[5]                                  
+dig_in[13]                                 |dig_in[13]                                 
+dig_in[8]                                  |dig_in[8]                                  
+dig_in[4]                                  |dig_in[4]                                  
+dig_in[6]                                  |dig_in[6]                                  
+enable                                     |enable                                     
+dig_in[11]                                 |dig_in[11]                                 
+dig_in[19]                                 |dig_in[19]                                 
+dig_in[12]                                 |dig_in[12]                                 
+dig_out[5]                                 |dig_out[5]                                 
+dig_out[6]                                 |dig_out[6]                                 
+dig_out[7]                                 |dig_out[7]                                 
+dig_out[0]                                 |dig_out[0]                                 
+dig_out[1]                                 |dig_out[1]                                 
+dig_out[4]                                 |dig_out[4]                                 
+dig_out[8]                                 |dig_out[8]                                 
+dig_out[9]                                 |dig_out[9]                                 
+dig_out[10]                                |dig_out[10]                                
+dig_out[3]                                 |dig_out[3]                                 
+dig_out[2]                                 |dig_out[2]                                 
+dig_out[11]                                |dig_out[11]                                
+en_rxh0                                    |en_rxh0                                    
+en_rxe                                     |en_rxe                                     
+ext_in                                     |ext_in                                     
+iref_oa                                    |iref_oa                                    
+en_rb                                      |en_rb                                      
+en_bg                                      |en_bg                                      
+irb_hb                                     |irb_hb                                     
+en_rxh1                                    |en_rxh1                                    
+lx                                         |lx                                         
+vcm_rep                                    |vcm_rep                                    
+ld                                         |ld                                         
+sb                                         |sb                                         
+irb_bg                                     |irb_bg                                     
+s2d_bg                                     |s2d_bg                                     
+d2s_bg                                     |d2s_bg                                     
+vcm_hb                                     |vcm_hb                                     
+vref_rep                                   |vref_rep                                   
+bd                                         |bd                                         
+vref_hb                                    |vref_hb                                    
+vref_off                                   |vref_off                                   
+vcm_off                                    |vcm_off                                    
+irb_ext                                    |irb_ext                                    
+s2d_oa                                     |s2d_oa                                     
+s2d_ext                                    |s2d_ext                                    
+s2d_hb                                     |s2d_hb                                     
+irb_oa                                     |irb_oa                                     
+d2s_oa                                     |d2s_oa                                     
+d2s_ext                                    |d2s_ext                                    
+d2s_hb                                     |d2s_hb                                     
+iref_bg                                    |iref_bg                                    
+en_oa                                      |en_oa                                      
+vcm_ext                                    |vcm_ext                                    
+vref_ext                                   |vref_ext                                   
+mon_vcm                                    |mon_vcm                                    
+mon_vref                                   |mon_vref                                   
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes s16_sm_decoder and s16_sm_decoder are equivalent.

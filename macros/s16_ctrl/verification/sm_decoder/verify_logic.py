@@ -97,7 +97,8 @@ def reference(b, en):
     r["iref_oa"] = valid & code(10, 9, 1) & ~ext_req                    # section 5 + priority (section 7)
     r["iref_bg"] = valid & code(10, 9, 2) & ~ext_req
     r["en_oa"] = (valid & (code(4, 3, 0) | code(6, 5, 0) | code(8, 7, 0))) | r["iref_oa"]
-    r["en_bg"] = (valid & (code(4, 3, 1) | code(6, 5, 1) | code(8, 7, 1))) | r["iref_bg"]
+    r["en_bg"] = valid             # owner 13 Dec ~07:55: "bandgap on whenever the replica runs" (was: any channel = BG
+    #                                or IREF = BG); g2-slot's sheet 5957df7b removed XC4 / XC5 / XC6
     vcm = [code(14, 13, c) for c in range(4)]; vref = [code(16, 15, c) for c in range(4)]   # section 6
     mon = [code(18, 17, c) for c in range(4)]
     r["vcm_rep"], r["vcm_hb"], r["vcm_ext"] = (valid & vcm[0], valid & vcm[1], valid & vcm[2])

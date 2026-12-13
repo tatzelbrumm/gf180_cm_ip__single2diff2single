@@ -1,12 +1,12 @@
 # s16_sm_decoder: exhaustive logic check
 
-Netlist: xschem of `s16_sm_decoder.sch`, 173 top-level instances; cell functions from `gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib`; s16_ls5 as out = in, out_b = NOT in.
+Netlist: xschem of `s16_sm_decoder.sch`, 170 top-level instances; cell functions from `gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30.lib`; s16_ls5 as out = in, out_b = NOT in.
 
 Vectors: all 33554432 combinations of `enable` and `dig_in[23:0]` (2^25). Outputs compared: 81.
 
 **Result: PASS**, 0 mismatching output bits.
 
-Run time: 1 s.
+Run time: 3 s.
 
 | Output | vectors where the reference is 1 | mismatches |
 | --- | --- | --- |
@@ -73,8 +73,8 @@ Run time: 1 s.
 | `en_d2s` | 3145728 | 0 |
 | `en_oa` | 2555904 | 0 |
 | `en_oa_b` | 30998528 | 0 |
-| `en_bg` | 2555904 | 0 |
-| `en_bg_b` | 30998528 | 0 |
+| `en_bg` | 4194304 | 0 |
+| `en_bg_b` | 29360128 | 0 |
 | `en_rb` | 4194304 | 0 |
 | `en_rb_b` | 29360128 | 0 |
 | `bch_s2d_b` | 30408704 | 0 |
@@ -86,7 +86,7 @@ Run time: 1 s.
 | `dig_out[7]` | 17383424 | 0 |
 | `dig_out[6]` | 8650752 | 0 |
 | `dig_out[5]` | 17235968 | 0 |
-| `dig_out[4]` | 9027584 | 0 |
+| `dig_out[4]` | 9437184 | 0 |
 | `dig_out[3]` | 17416192 | 0 |
 | `dig_out[2]` | 17563648 | 0 |
 | `dig_out[1]` | 9175040 | 0 |

@@ -17,11 +17,11 @@ SPDX-License-Identifier: Apache-2.0
 
 | Part | Cells |
 | --- | --- |
-| 3.3 V logic (`vdd3`) | **122 gates:** 30 `std_inv_2`, 44 `std_nand2_2`, 48 `std_nor2_2` |
+| 3.3 V logic (`vdd3`) | **119 gates:** 30 `std_inv_2`, 43 `std_nand2_2`, 46 `std_nor2_2` (122 before the `en_bg` change of 13 Dec) |
 | Read-back mux | 12 `std_mux4_2`, 1 `std_tieh_4`, 1 `std_tiel_4` |
 | Level-shifter interface rows | **37** `s16_ls5`, each one `std_inv_2` → `level_shift_5v` → `hv_inv_1`, with `out` = in and `out_b` = NOT in, both at `vdd5` |
 
-**Total:** 136 standard cells (122 + 12 + 2) plus 37 level-shifter chains.
+**Total:** 133 standard cells (119 + 12 + 2) plus 37 level-shifter chains.
 
 **Cells used.** Only glue-library cells whose symbols are drawn as gates are used: `std_inv_2`, `std_nand2_2` and
 `std_nor2_2` (the owner's symbols), the tie cells, and the new `std_mux4_2` (section 6).
@@ -47,7 +47,7 @@ labels, one per pin, as in `s16_mode.sch`.
 | BIN d4:3, BOUT d6:5, BRB d8:7 | 10 each | complements, active-low raw decodes `<f>_00_n` … `<f>_11_n`, and the validated selects `s2d_*`, `d2s_*`, `irb_*` (4) |
 | Receiver enables | 5 | `ext_any_3` (any channel 11) → `ext_in`, `en_rxe`; `rxh0_3` (BIN or BOUT 10) → `en_rxh0`; `en_rxh1` = `irb_hb_3` (4) |
 | IREF d10:9 | 9 | `iref_oa`, `iref_bg`, blocked by an external current; `iref_req` for the read-back (5, 7) |
-| Core enables | 6 | `en_oa_3`, `en_bg_3`: any channel on that core, or that core's reference current to bus 3 (4) |
+| Core enables | 3 | `en_oa_3`: any channel on that core, or its reference current to bus 3 (4). `en_bg` = `valid` since 13 Dec (owner, ~07:55: "bandgap on whenever the replica runs"; g2-slot 5957df7b removed XC4 / XC5 / XC6; read-back page 0 bit 4 repeats bit 0) |
 | VCM d14:13 | 10 | `vcm_rep`, `vcm_hb`, `vcm_ext`; `vcm_off` = VCM 11 OR NOT valid (6) |
 | VREF d16:15 | 13 | as VCM; VCM = 10 wins bus 2, and VREF then acts as 00 (`vv_conf`) (6, 7) |
 | MON d18:17 | 10 | `mon_vcm`, `mon_vref`, only while bus 2 carries no external input (`bus2_free`) (6, 7) |
@@ -120,7 +120,7 @@ is set by that block's redesign.
 | 31 | `XLS_en_rxh0` | `rxh0_3` | `en_rxh0` | unused (noconn) | receiver XRX0 enable (placeholder s16_bias_rx) |
 | 32 | `XLS_en_rxh1` | `irb_hb_3` | `en_rxh1` | unused (noconn) | receiver XRX1 enable (placeholder s16_bias_rx) |
 | 33 | `XLS_en_oa` | `en_oa_3` | `en_oa` | `en_oa_b` | oa_core_pd en / en_b |
-| 34 | `XLS_en_bg` | `en_bg_3` | `en_bg` | `en_bg_b` | bg_core_pd en / en_b |
+| 34 | `XLS_en_bg` | `valid` | `en_bg` | `en_bg_b` | bg_core_pd en / en_b |
 | 35 | `XLS_en_rb` | `valid` | `en_rb` | `en_rb_b` | pad_ref_rb en / en_b, bias_dist_pd replica channel en_b |
 | 36 | `XLS_bch_s2d` | `en_s2d` | unused (noconn) | `bch_s2d_b` | bias_dist_pd input-pad channel en_b (high: channel off) |
 | 37 | `XLS_bch_d2s` | `en_d2s` | unused (noconn) | `bch_d2s_b` | bias_dist_pd output-pad channel en_b (high: channel off) |

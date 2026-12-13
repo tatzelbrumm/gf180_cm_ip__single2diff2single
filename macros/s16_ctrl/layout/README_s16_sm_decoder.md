@@ -8,7 +8,8 @@ SPDX-License-Identifier: Apache-2.0
 It is 73 % of the area of the previous 469.0 × 90.64 µm (9f3acbe4), which is the one in `tatzelbrumm/gf180_cm_slot16`
 a3e981e.
 - **Schematic:** `macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch` (`docs/migration/l1-logic-macros/S16_SM_DECODER.md`):
-  g2-slot's hand redraw at `claude/g2-slot` 7af27bad, with the same instances and nets.
+  g2-slot's hand redraw, at `claude/g2-slot` 5957df7b: `en_bg` = `valid` (owner, 13 Dec ~07:55: "bandgap on whenever
+  the replica runs"); XC4 / XC5 / XC6 removed, so 133 standard cells.
 - **Assigned:** the owner, 13 Dec, via the coordinator: "clean up the HORRIFIC switch matrix layout and its
   s16_sm_decoder". Floorplan: `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_CLEANUP_PLAN.md`; the owner gave
   the GO at about 07:00.
@@ -20,7 +21,7 @@ Bottom-up, in signal-flow order:
 - **Level-shifter row B:** 20 slices at a 12.6 µm pitch, one per `s16_ls5`: `hv_inv_1` at the bottom,
   `level_shift_5v` R180, `std_inv_2` on top. Their 5 V outputs leave the bottom edge, each straight above the xgate
   it drives. The west end holds the five enable slices: en_oa, en_bg, en_rb, bch_s2d, bch_d2s.
-- **Logic:** the 3.3 V logic, 136 standard cells (30 `std_inv_2`, 44 `std_nand2_2`, 48 `std_nor2_2`, 12 `std_mux4_2`,
+- **Logic:** the 3.3 V logic, 133 standard cells (30 `std_inv_2`, 43 `std_nand2_2`, 46 `std_nor2_2`, 12 `std_mux4_2`,
   2 tie cells) in 4 abutted rows, with 7 µm channels. The rows are filled by an up / down score, and each row is sorted
   by an x target. Both come from a relaxation over the cell's connections, anchored at the slice inputs it drives, the
   east harness pins and the west en_s2d / en_d2s pins. A mux never ends a row (LU.3 / LU.4).
@@ -32,8 +33,8 @@ Both slice rows face their 3.3 V side toward the logic, so every gate → level-
 hop.
 
 **Routing.** l2-slot's builder and router, imported unchanged: Metal1 to Metal3 on a 0.70 µm grid. Every edge pin is one
-grid node with a 2.6 µm Metal3 lane in front of it (`edge_keepout`). `m2_notch_fill` fills 14 same-shape Metal2
-notches. The router completes in 4 attempts.
+grid node with a 2.6 µm Metal3 lane in front of it (`edge_keepout`). `m2_notch_fill` fills 17 same-shape Metal2
+notches. The router completes in 2 attempts.
 
 ## Pins (all Metal3, labelled at the edge; x or y in µm from the lower left corner)
 

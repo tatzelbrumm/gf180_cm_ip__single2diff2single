@@ -9,7 +9,7 @@ It is 36 % of the area of the previous version: dba6c16b, 578.2 × 210.14 µm, w
 `tatzelbrumm/gf180_cm_slot16` a3e981e.
 - **Schematic:** `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch` and `.sym`. These are g2-slot's, taken from
   `claude/g2-slot` 7af27bad: 17 xgates, the per-channel `bias_dist_pd`, the receivers inside `bias_dist_pd`, redrawn with
-  wires.
+  wires. The decoder's sheet is from 5957df7b (`en_bg` = `valid`).
 - **Assigned:** the owner, 13 Dec, via the coordinator: "clean up the HORRIFIC switch matrix layout and its
   s16_sm_decoder". He gave the GO for the floorplan sketch c48a9289 at about 07:00 ("isn't bullshit but looks very
   promising. Try it!").

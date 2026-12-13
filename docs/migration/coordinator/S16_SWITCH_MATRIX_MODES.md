@@ -112,7 +112,7 @@ when it is not valid.
 | 1 | `en_s2d`: input pad enabled | | 7 | `en_rxe`: external current receiver on (bus 3 is an input) |
 | 2 | `en_d2s`: output pad enabled | | 9:8 | user of bus 2: 00 none, 01 `vcm` external, 10 `vref` external, 11 monitor |
 | 3 | `en_oa`: Oguey-Aebischer core on | | 10 | bus 3 carries a reference current out |
-| 4 | `en_bg`: bandgap core on | | 11 | priority applied: the word asked for a conflicting use, and a request was dropped |
+| 4 | `en_bg`: bandgap core on; = `valid` since 13 Dec (owner, ~07:55: "bandgap on whenever the replica runs") | | 11 | priority applied: the word asked for a conflicting use, and a request was dropped |
 | 5 | `en_rxh0`: harness receiver 0 on (pads) | | | |
 
 ## 3. Signal modes, `SIG`

@@ -1,111 +1,106 @@
 * s16_sm_decoder: layout reference from s16_sm_decoder.sch (xschem netlist), written by layout_s16_sm_decoder.py
 .subckt s16_sm_decoder enable dig_in[23] dig_in[22] dig_in[21] dig_in[20] dig_in[19] dig_in[18] dig_in[17] dig_in[16] dig_in[15] dig_in[14] dig_in[13] dig_in[12] dig_in[11] dig_in[10] dig_in[9] dig_in[8] dig_in[7] dig_in[6] dig_in[5] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[0] ld ld_b lx lx_b sb sb_b bd bd_b vcm_rep vcm_rep_b vcm_hb vcm_hb_b vcm_ext vcm_ext_b vcm_off vref_rep vref_rep_b vref_hb vref_hb_b vref_ext vref_ext_b vref_off mon_vcm mon_vcm_b mon_vref mon_vref_b s2d_oa s2d_oa_b s2d_bg s2d_bg_b s2d_hb s2d_hb_b s2d_ext s2d_ext_b d2s_oa d2s_oa_b d2s_bg d2s_bg_b d2s_hb d2s_hb_b d2s_ext d2s_ext_b irb_oa irb_oa_b irb_bg irb_bg_b irb_hb irb_hb_b irb_ext irb_ext_b iref_oa iref_oa_b iref_bg iref_bg_b ext_in ext_in_b en_rxe en_rxh0 en_rxh1 en_s2d en_d2s en_oa en_oa_b en_bg en_bg_b en_rb en_rb_b bch_s2d_b bch_d2s_b dig_out[11] dig_out[10] dig_out[9] dig_out[8] dig_out[7] dig_out[6] dig_out[5] dig_out[4] dig_out[3] dig_out[2] dig_out[1] dig_out[0] vdd3 vdd5 vss
 XC3 vdd3 vss oa_a_n oa_b_n en_oa_3 std_nand2_2
-XC6 vdd3 vss bg_a_n bg_b_n en_bg_3 std_nand2_2
-XG3 vdd3 vss valid vb std_inv_2
 XVCM_OFF vdd3 vss valid vcm_11_n vcm_off_3 std_nand2_2
 XVR1 vdd3 vss valid vcm_10_n vrx_n std_nand2_2
 XG2 vdd3 vss g_n dig_in[21] valid std_nor2_2
 XVREF_OFF vdd3 vss valid vref_11_n vref_off_3 std_nand2_2
-XB2 vdd3 vss vcm_ext_3 vcm_ext_n std_inv_2
+XG3 vdd3 vss valid vb std_inv_2
 XM1 vdd3 vss vcm_10_n vref_10_n bus2_ext std_nand2_2
+XB2 vdd3 vss vcm_ext_3 vcm_ext_n std_inv_2
 XVR3 vdd3 vss vref_10_n vcm_10_n vv_conf std_nor2_2
 XB8 vdd3 vss vv_conf vv_conf_n std_inv_2
-XB9 vdd3 vss bus2_ext mon_req pr2_n std_nand2_2
 XVR4 vdd3 vss vref_00 vv_conf vrep_raw_n std_nor2_2
+XB9 vdd3 vss bus2_ext mon_req pr2_n std_nand2_2
 XB11 vdd3 vss vv_conf_n pr2_n pr12 std_nand2_2
+XRB0 vdd3 vss valid dig_in[0] dig_in[12] tie_one dig_in[22] dig_in[23] dig_out[0] std_mux4_2
+XRB4 vdd3 vss valid dig_in[4] dig_in[16] tie_zero dig_in[22] dig_in[23] dig_out[4] std_mux4_2
 XVR2 vdd3 vss vref_10_n vrx_n vref_ext_3 std_nor2_2
 Xvcm_D10 vdd3 vss dig_in[14] vcm_a0_n vcm_10_n std_nand2_2
-XRB0 vdd3 vss valid dig_in[0] dig_in[12] tie_one dig_in[22] dig_in[23] dig_out[0] std_mux4_2
 XM3 vdd3 vss bus2_free bus2_free_n std_inv_2
-XRB4 vdd3 vss en_bg_3 dig_in[4] dig_in[16] tie_zero dig_in[22] dig_in[23] dig_out[4] std_mux4_2
-XRB3 vdd3 vss en_oa_3 dig_in[3] dig_in[15] tie_one dig_in[22] dig_in[23] dig_out[3] std_mux4_2
+Xvref_D10 vdd3 vss dig_in[16] vref_a0_n vref_10_n std_nand2_2
 XB4 vdd3 vss vref_ext_3 vref_ext_n std_inv_2
 XB3 vdd3 vss vcm_ext_n mon_any_n rb8 std_nand2_2
-Xvref_D10 vdd3 vss dig_in[16] vref_a0_n vref_10_n std_nand2_2
 Xvcm_D11 vdd3 vss dig_in[14] dig_in[13] vcm_11_n std_nand2_2
-XB5 vdd3 vss vref_ext_n mon_any_n rb9 std_nand2_2
 Xvref_D11 vdd3 vss dig_in[16] dig_in[15] vref_11_n std_nand2_2
-XM6 vdd3 vss mon_01_n mon_10_n mon_req std_nand2_2
+XB5 vdd3 vss vref_ext_n mon_any_n rb9 std_nand2_2
+Xvref_I1 vdd3 vss dig_in[16] vref_a1_n std_inv_2
 XG1 vdd3 vss enable dig_in[20] g_n std_nand2_2
+XM6 vdd3 vss mon_01_n mon_10_n mon_req std_nand2_2
 XM4 vdd3 vss mon_01_n bus2_free_n mon_vcm_3 std_nor2_2
 XM5 vdd3 vss mon_10_n bus2_free_n mon_vref_3 std_nor2_2
 XB1 vdd3 vss mon_vcm_3 mon_vref_3 mon_any_n std_nor2_2
 Xmon_D10 vdd3 vss dig_in[18] mon_a0_n mon_10_n std_nand2_2
 Xmon_D01 vdd3 vss mon_a1_n dig_in[17] mon_01_n std_nand2_2
-XS21 vdd3 vss d2s_raw_n vb en_d2s std_nor2_2
-XS9 vdd3 vss sig_x11 vb en_s2d std_nor2_2
 XS5 vdd3 vss sig_x00_n vb ld_3 std_nor2_2
 XS7 vdd3 vss sig_x01_n vb lx_3 std_nor2_2
 XS16 vdd3 vss sb_raw_n vb sb_3 std_nor2_2
 XS11 vdd3 vss sig_011_n vb bd_3 std_nor2_2
 Xvcm_V00 vdd3 vss vcm_00_n vb vcm_rep_3 std_nor2_2
 Xvcm_V01 vdd3 vss vcm_01_n vb vcm_hb_3 std_nor2_2
-XVR5 vdd3 vss vrep_raw_n vb vref_rep_3 std_nor2_2
 Xvcm_V10 vdd3 vss vcm_10_n vb vcm_ext_3 std_nor2_2
+XVR5 vdd3 vss vrep_raw_n vb vref_rep_3 std_nor2_2
 Xvref_V01 vdd3 vss vref_01_n vb vref_hb_3 std_nor2_2
 XB12 vdd3 vss pr12 pr12_n std_inv_2
 Xvcm_D00 vdd3 vss vcm_a1_n vcm_a0_n vcm_00_n std_nand2_2
-XS8 vdd3 vss s1_n s0_n sig_x11 std_nor2_2
-XS4 vdd3 vss s1_n s0_n sig_x00_n std_nand2_2
 XRB1 vdd3 vss en_s2d dig_in[1] dig_in[13] tie_zero dig_in[22] dig_in[23] dig_out[1] std_mux4_2
 XRB2 vdd3 vss en_d2s dig_in[2] dig_in[14] tie_one dig_in[22] dig_in[23] dig_out[2] std_mux4_2
+XT2 vdd3 vss tie_zero std_tiel_4
+XRB3 vdd3 vss en_oa_3 dig_in[3] dig_in[15] tie_one dig_in[22] dig_in[23] dig_out[3] std_mux4_2
 XS6 vdd3 vss s1_n dig_in[0] sig_x01_n std_nand2_2
 Xvcm_D01 vdd3 vss vcm_a1_n dig_in[13] vcm_01_n std_nand2_2
 XT1 vdd3 vss tie_one std_tieh_4
-Xvcm_I0 vdd3 vss dig_in[13] vcm_a0_n std_inv_2
+XRB11 vdd3 vss rb11 dig_in[11] dig_in[23] tie_one dig_in[22] dig_in[23] dig_out[11] std_mux4_2
 XS1 vdd3 vss dig_in[0] s0_n std_inv_2
+Xvcm_I0 vdd3 vss dig_in[13] vcm_a0_n std_inv_2
 Xvcm_I1 vdd3 vss dig_in[14] vcm_a1_n std_inv_2
-Xvref_D01 vdd3 vss vref_a1_n dig_in[15] vref_01_n std_nand2_2
 XRB9 vdd3 vss rb9 dig_in[9] dig_in[21] tie_one dig_in[22] dig_in[23] dig_out[9] std_mux4_2
+Xvref_D01 vdd3 vss vref_a1_n dig_in[15] vref_01_n std_nand2_2
 XRB8 vdd3 vss rb8 dig_in[8] dig_in[20] tie_one dig_in[22] dig_in[23] dig_out[8] std_mux4_2
 Xvref_D00 vdd3 vss dig_in[16] dig_in[15] vref_00 std_nor2_2
-Xvref_I1 vdd3 vss dig_in[16] vref_a1_n std_inv_2
 Xvref_I0 vdd3 vss dig_in[15] vref_a0_n std_inv_2
-Xmon_I1 vdd3 vss dig_in[18] mon_a1_n std_inv_2
 Xmon_I0 vdd3 vss dig_in[17] mon_a0_n std_inv_2
+XS21 vdd3 vss d2s_raw_n vb en_d2s std_nor2_2
+XS9 vdd3 vss sig_x11 vb en_s2d std_nor2_2
 XB15 vdd3 vss pr_any_n vb rb11 std_nor2_2
 XM2 vdd3 vss bus2_ext vb bus2_free std_nor2_2
 XS20 vdd3 vss d2s_raw d2s_raw_n std_inv_2
-XI5 vdd3 vss vb ext_any_3 iref_ok std_nor2_2
 XB14 vdd3 vss pr_any pr_any_n std_inv_2
 XS10 vdd3 vss sig_x11 s2_n sig_011_n std_nand2_2
 XS15 vdd3 vss sig_010 sig_10x sb_raw_n std_nor2_2
 XB13 vdd3 vss pr12_n pr3_n pr_any std_nand2_2
 XS19 vdd3 vss sig_010 sig_111 d2s_raw std_nor2_2
+XS8 vdd3 vss s1_n s0_n sig_x11 std_nor2_2
 XS18 vdd3 vss sig_111_n sig_111 std_inv_2
+XS4 vdd3 vss s1_n s0_n sig_x00_n std_nand2_2
 Xbin_D00 vdd3 vss bin_a1_n bin_a0_n bin_00_n std_nand2_2
 XS17 vdd3 vss sig_x11 dig_in[2] sig_111_n std_nand2_2
-XT2 vdd3 vss tie_zero std_tiel_4
-Xbin_D01 vdd3 vss bin_a1_n dig_in[3] bin_01_n std_nand2_2
 Xbin_D10 vdd3 vss dig_in[4] bin_a0_n bin_10_n std_nand2_2
+Xbin_D01 vdd3 vss bin_a1_n dig_in[3] bin_01_n std_nand2_2
 XS13 vdd3 vss sig_x10_n dig_in[2] sig_010 std_nor2_2
 XS14 vdd3 vss s2_n dig_in[1] sig_10x std_nor2_2
-Xbrb_D01 vdd3 vss brb_a1_n dig_in[7] brb_01_n std_nand2_2
+XRB10 vdd3 vss rb10 dig_in[10] dig_in[22] tie_zero dig_in[22] dig_in[23] dig_out[10] std_mux4_2
 XS2 vdd3 vss dig_in[1] s1_n std_inv_2
+Xbrb_D01 vdd3 vss brb_a1_n dig_in[7] brb_01_n std_nand2_2
+Xbin_D11 vdd3 vss dig_in[4] dig_in[3] bin_11_n std_nand2_2
 XS3 vdd3 vss dig_in[2] s2_n std_inv_2
 XS12 vdd3 vss dig_in[1] s0_n sig_x10_n std_nand2_2
-Xbrb_D10 vdd3 vss dig_in[8] brb_a0_n brb_10_n std_nand2_2
-XRB11 vdd3 vss rb11 dig_in[11] dig_in[23] tie_one dig_in[22] dig_in[23] dig_out[11] std_mux4_2
-Xbin_D11 vdd3 vss dig_in[4] dig_in[3] bin_11_n std_nand2_2
-XRB10 vdd3 vss rb10 dig_in[10] dig_in[22] tie_zero dig_in[22] dig_in[23] dig_out[10] std_mux4_2
 Xbin_I1 vdd3 vss dig_in[4] bin_a1_n std_inv_2
-Xbin_I0 vdd3 vss dig_in[3] bin_a0_n std_inv_2
-XRB7 vdd3 vss ext_any_3 dig_in[7] dig_in[19] tie_one dig_in[22] dig_in[23] dig_out[7] std_mux4_2
 XRB5 vdd3 vss rxh0_3 dig_in[5] dig_in[17] tie_one dig_in[22] dig_in[23] dig_out[5] std_mux4_2
+XRB7 vdd3 vss ext_any_3 dig_in[7] dig_in[19] tie_one dig_in[22] dig_in[23] dig_out[7] std_mux4_2
+Xbin_I0 vdd3 vss dig_in[3] bin_a0_n std_inv_2
 Xbrb_D11 vdd3 vss dig_in[8] dig_in[7] brb_11_n std_nand2_2
-Xbrb_I0 vdd3 vss dig_in[7] brb_a0_n std_inv_2
 Xbrb_I1 vdd3 vss dig_in[8] brb_a1_n std_inv_2
+Xbrb_I0 vdd3 vss dig_in[7] brb_a0_n std_inv_2
+Xmon_I1 vdd3 vss dig_in[18] mon_a1_n std_inv_2
 XE2 vdd3 vss irb_ext_3 irb_ext_n std_inv_2
 XC1 vdd3 vss s2d_oa_3 d2s_oa_3 oa_a_n std_nor2_2
 XC2 vdd3 vss irb_oa_3 iref_oa_3 oa_b_n std_nor2_2
-XC4 vdd3 vss s2d_bg_3 d2s_bg_3 bg_a_n std_nor2_2
-XC5 vdd3 vss irb_bg_3 iref_bg_3 bg_b_n std_nor2_2
 Xbrb_V00 vdd3 vss brb_00_n vb irb_oa_3 std_nor2_2
 Xbrb_V01 vdd3 vss brb_01_n vb irb_bg_3 std_nor2_2
 Xbrb_V11 vdd3 vss brb_11_n vb irb_ext_3 std_nor2_2
-XE4 vdd3 vss s2d_hb_3 d2s_hb_3 rxh0_n std_nor2_2
 Xbin_V00 vdd3 vss bin_00_n vb s2d_oa_3 std_nor2_2
+XE4 vdd3 vss s2d_hb_3 d2s_hb_3 rxh0_n std_nor2_2
 Xbin_V01 vdd3 vss bin_01_n vb s2d_bg_3 std_nor2_2
 Xbin_V10 vdd3 vss bin_10_n vb s2d_hb_3 std_nor2_2
 Xbout_V00 vdd3 vss bout_00_n vb d2s_oa_3 std_nor2_2
@@ -113,8 +108,9 @@ Xbin_V11 vdd3 vss bin_11_n vb s2d_ext_3 std_nor2_2
 Xbout_V01 vdd3 vss bout_01_n vb d2s_bg_3 std_nor2_2
 Xbout_V10 vdd3 vss bout_10_n vb d2s_hb_3 std_nor2_2
 Xbrb_V10 vdd3 vss brb_10_n vb irb_hb_3 std_nor2_2
-XE1 vdd3 vss s2d_ext_3 d2s_ext_3 ext_sd_n std_nor2_2
 Xbout_V11 vdd3 vss bout_11_n vb d2s_ext_3 std_nor2_2
+XE1 vdd3 vss s2d_ext_3 d2s_ext_3 ext_sd_n std_nor2_2
+XI5 vdd3 vss vb ext_any_3 iref_ok std_nor2_2
 XB6 vdd3 vss iref_oa_3 iref_bg_3 rb10_n std_nor2_2
 XI6 vdd3 vss iref_ok iref_ok_n std_inv_2
 XI7 vdd3 vss iref_01_n iref_ok_n iref_oa_3 std_nor2_2
@@ -122,18 +118,19 @@ XI8 vdd3 vss iref_10_n iref_ok_n iref_bg_3 std_nor2_2
 XB7 vdd3 vss rb10_n rb10 std_inv_2
 XE5 vdd3 vss rxh0_n rxh0_3 std_inv_2
 Xbrb_D00 vdd3 vss brb_a1_n brb_a0_n brb_00_n std_nand2_2
-XE3 vdd3 vss ext_sd_n irb_ext_n ext_any_3 std_nand2_2
 Xbout_D00 vdd3 vss bout_a1_n bout_a0_n bout_00_n std_nand2_2
-XI9 vdd3 vss iref_01_n iref_10_n iref_req std_nand2_2
+XE3 vdd3 vss ext_sd_n irb_ext_n ext_any_3 std_nand2_2
 XRB6 vdd3 vss irb_hb_3 dig_in[6] dig_in[18] tie_zero dig_in[22] dig_in[23] dig_out[6] std_mux4_2
+XI9 vdd3 vss iref_01_n iref_10_n iref_req std_nand2_2
 Xbout_D10 vdd3 vss dig_in[6] bout_a0_n bout_10_n std_nand2_2
-XB10 vdd3 vss ext_any_3 iref_req pr3_n std_nand2_2
 Xbout_D01 vdd3 vss bout_a1_n dig_in[5] bout_01_n std_nand2_2
+Xbrb_D10 vdd3 vss dig_in[8] brb_a0_n brb_10_n std_nand2_2
+XB10 vdd3 vss ext_any_3 iref_req pr3_n std_nand2_2
 Xbout_D11 vdd3 vss dig_in[6] dig_in[5] bout_11_n std_nand2_2
 Xbout_I1 vdd3 vss dig_in[6] bout_a1_n std_inv_2
+Xbout_I0 vdd3 vss dig_in[5] bout_a0_n std_inv_2
 XI3 vdd3 vss iref_a1_n dig_in[9] iref_01_n std_nand2_2
 XI4 vdd3 vss dig_in[10] iref_a0_n iref_10_n std_nand2_2
-Xbout_I0 vdd3 vss dig_in[5] bout_a0_n std_inv_2
 XI2 vdd3 vss dig_in[10] iref_a1_n std_inv_2
 XI1 vdd3 vss dig_in[9] iref_a0_n std_inv_2
 XLS_irb_oa_I vdd3 vss irb_oa_3 XLS_irb_oa_in_b std_inv_2
@@ -191,8 +188,8 @@ XLS_en_oa_O vdd5 en_oa_b en_oa vss hv_inv_1
 XLS_en_oa_L en_oa_3 XLS_en_oa_in_b en_oa_b vdd5 vss level_shift_5v
 XLS_en_oa_I vdd3 vss en_oa_3 XLS_en_oa_in_b std_inv_2
 XLS_en_bg_O vdd5 en_bg_b en_bg vss hv_inv_1
-XLS_en_bg_L en_bg_3 XLS_en_bg_in_b en_bg_b vdd5 vss level_shift_5v
-XLS_en_bg_I vdd3 vss en_bg_3 XLS_en_bg_in_b std_inv_2
+XLS_en_bg_L valid XLS_en_bg_in_b en_bg_b vdd5 vss level_shift_5v
+XLS_en_bg_I vdd3 vss valid XLS_en_bg_in_b std_inv_2
 XLS_en_rb_O vdd5 en_rb_b en_rb vss hv_inv_1
 XLS_en_rb_L valid XLS_en_rb_in_b en_rb_b vdd5 vss level_shift_5v
 XLS_en_rb_I vdd3 vss valid XLS_en_rb_in_b std_inv_2
