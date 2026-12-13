@@ -455,8 +455,8 @@ def placements(sheets, boxes, pad1=None):
                 continue
             nets = {p: (f"_{n}~XSM" if n in SM_SUPPLY_NETS else n) for p, n in sm_nets(smap).items()}  # "_": straps
             nets.update({p: f"_{n}~XSM" for p, n in SM_SUPPLY.items()})     # (supplies()), not routed
-        elif cell == RX_CELL:                        # a receiver of the matrix, placed beside it
-            if name not in rx:
+        elif cell == RX_CELL and name not in inst:   # a receiver of the matrix, placed beside it (slot-level
+            if name not in rx:                       # receivers of a later sheet: the block branch below)
                 continue
             nets = dict(rx[name])
         elif key not in inst or (key == name and inst[name]["cell"] not in (cell, "bypass_cap")):
@@ -993,7 +993,7 @@ def refs(sheets, d):
             lines.append(f"{iname} {' '.join(rn(n) for n in ins['nodes'])} {cell}")
             glue.add(cell)
             continue
-        if cell in BLOCK_CELLS or cell in part_refs:
+        if cell in BLOCK_CELLS or cell in part_refs or (SM and cell == RX_CELL):
             bmap = dict(zip(sheet_ports(sheets, cell), ins["nodes"]))
             if cell == "s16_ctrl":
                 bmap = {p: (RN.get(n) if p in ("bg5", "bg5_b") else n) for p, n in bmap.items()}
