@@ -35,6 +35,7 @@ import make_harness_views as mhv  # noqa: E402
 # "Option (c)"): en_hvd (en_delay in the slot), vabp / vabn (10 uA feeds of the slot's tree), vcn2 (cascode bias),
 # a / b (the slot's folded-cascode nodes) are inputs; vfb (the pad's protected node `ana`) is an output.
 DIRS = {"outp": "input", "outn": "input", "vbp": "input", "vcm": "input", "vref": "input", "x": "output", "y": "output",
+        "xc": "output", "yc": "output",          # the input pad cell with all six DDA units (l2-slot, 13 Dec): M1 / M2 drains
         "iref": "inout", "en_3v3": "input", "en_3v3_b": "input", "vinp": "input", "vinn": "input",
         "en_hvd": "input", "vfb": "output", "vabp": "input", "a": "input", "vcn2": "input", "b": "input", "vabn": "input"}
 
