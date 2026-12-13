@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
-"""Stretto of pad_ref_rb (owner, 12 Dec: "start pad_ref_rb"), in the style settled for oa_core_pd and bg_core_pd:
-small transistors as ringless gate lines, one ring per well type where latch-up allows, shared ring sides and wells,
-no free columns. The four sub-sheets (bias_tree_rb, vcm_rb, vref_s2d_rb, bypass_rb) are placed as one flat block
-(one routing pass; the LVS references keep the sub-sheets, which KLayout's align and netgen flatten). Helpers from
-stretto_oa.py / stretto_bg.py. Cells, pinned by commit:
+"""Stretto of pad_ref_rb, second form (owner, 13 Dec, via the coordinator: "pad_ref_rb should have the huge bypass
+capacitors split off as separate macros"; "Re-lay s2d_slot and pad_ref_rb (with separate bypass capacitors) together").
+Sheets: claude/g2-slot 88f27345 (bypass_rb removed: CBR / CBM are slot-level bypass_cap macros, scripts/l2_slot/
+bypass_cap.py; XF = 4 x CX = 120 / 3 um nf 8; XBNC 1 / 6 um). Style of oa_core_pd and bg_core_pd: small transistors as
+ringless gate lines, one ring per well type where latch-up allows, shared ring sides and wells, no free columns. The four
+sub-sheets (bias_tree_rb, vcm_rb, vref_s2d_rb) are placed as one flat block (the LVS references keep the sub-sheets,
+which KLayout's align and netgen flatten). Helpers from stretto_oa.py / stretto_bg.py. Cells, pinned by commit:
 
-    prs_fold    nfold_rb_slot_line()      l1-nmos-arrays eb731a63 (F, one 40 um island), closed ring; its north
-                                          side is the south side of prs_bd and prs_tree
-    prs_bd      nmirror_bd_slot_line()    eb731a63 (BD / BM, dummies MDM), ring S off
-    prs_tree    nmirror_tree_rb (r2)      eb731a63 (NI / NBP, end dummies MDTN7; MDTN6 not drawn), ring S, W off
+    prs_fold    F (vbnc, L 3): 4 lines of 2 x 15 um (CX's fingers)   l1-nmos-arrays eb731a63 LineArray, closed ring;
+                                          its east side is the west side of prs_bd and prs_tree
+    prs_bd      nmirror_bd_slot_line()    eb731a63 (BD / BM, dummies MDM), ring W off
+    prs_tree    nmirror_tree_rb (r2)      eb731a63 (NI / NBP, end dummies MDTN7; MDTN6 not drawn), ring W, N off
     prs_sf      SF (ni, L 6, 2 x 1 um)    gate line, no ring
     prs_sw      TDN, SPD (vcm), SPD (vref) on en_b; TGN on en      two gate lines, no ring
-    prs_bnc     BNC (vbnc, 1 / 15 um)     gate line, no ring, turned by 90 degrees
+    prs_bnc     BNC (vbnc, 1 / 6 um)      gate line, no ring
     prs_tgp     TGP (en_b, 1 / 1 um)      gate line, no ring, made PMOS, in the tail's n-well
     prs_tmir    pmos_tree_mirror          l1-pmos-arrays 2fb8efe9 (BP, PBNC, MDPBN; east side open)
     prs_tail    pmos_vcm_tail             2fb8efe9 (BT, MDT0 / MDT1; west side open): P2 joint with prs_tmir
     prs_tubs    pmos_rb_tubs              2fb8efe9 (BA, BB in one n-well on bt)
-    prs_cvref   capb_vref                 l1-passives ecd95c71 (CBR, 36 x 36 um)
-    prs_cvcm    capb_vcm                  ecd95c71 (CBM, 24 x 24 um)
-    prs_ccb     capb_cb                   ecd95c71 (CB, 12 x 12 um)
-    prs_rvcm    l2s_rvcm                  l2-slot b7ad4fa8 (RVCM 26 stripes + 4 end stripes, as the sheet)
+    prs_ccb     capb_cb                   l1-passives ecd95c71 (CB, 12 x 12 um, the vcm buffer's compensation)
+    prs_rvcm    l2s_rvcm                  l2-slot b7ad4fa8 (RVCM 26 stripes + 4 end stripes, as the sheet), turned
+                                          by 90 degrees (stripes horizontal)
 
     python3 scripts/l2_slot/stretto_rb.py [placement.gds]
 """
@@ -43,15 +44,13 @@ SRC = {  # derived cell: (commit, path in the repository, cell name there, subck
     "prs_tmir": (PMOS, "macros/l1_pmos_primitives/layout/pmos_tree_mirror.gds", "pmos_tree_mirror", "vbp vbnc vdd"),
     "prs_tail": (PMOS, "macros/l1_pmos_primitives/layout/pmos_vcm_tail.gds", "pmos_vcm_tail", "bt vbp vdd"),
     "prs_tubs": (PMOS, "macros/l1_pmos_primitives/layout/pmos_rb_tubs.gds", "pmos_rb_tubs", "BA_g BA_d BB_d bt"),
-    "prs_cvref": (PASSIVES, "macros/passives/layout/gds/capb_vref.gds", "capb_vref", "vref vss"),
-    "prs_cvcm": (PASSIVES, "macros/passives/layout/gds/capb_vcm.gds", "capb_vcm", "vcm vss"),
     "prs_ccb": (PASSIVES, "macros/passives/layout/gds/capb_cb.gds", "capb_cb", "vcm vss"),
     "prs_rvcm": ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/l2s_rvcm.gds", "l2s_rvcm", "ivcm vssv sub"),
 }
 GEN = ("prs_fold", "prs_bd", "prs_tree", "prs_sf", "prs_sw", "prs_bnc", "prs_tgp")
 CELLS = GEN + tuple(SRC)
 LOOSE = ("prs_sf", "prs_sw", "prs_bnc", "prs_tgp")
-CAPS = ("prs_cvref", "prs_cvcm", "prs_ccb")
+TURN = {"prs_rvcm": 90}    # degrees, counter-clockwise (geometry unchanged otherwise)
 
 
 def copy_cell(name):
@@ -65,7 +64,12 @@ def copy_cell(name):
     ly = db.Layout()
     ly.read(tmp)
     os.remove(tmp)
-    ly.top_cell().name = name
+    top = ly.top_cell()
+    top.name = name
+    if name in TURN:                                    # turned; the outline's lower left back at the origin
+        top.transform(db.Trans({90: db.Trans.R90, 180: db.Trans.R180, 270: db.Trans.R270}[TURN[name]]))
+        pr = db.Region(top.shapes(ly.layer(0, 0))).bbox()
+        top.transform(db.Trans(-pr.left, -pr.bottom))
     ly.write(P.path(name))
     with open(P.path(name, "net"), "w") as f:
         f.write(f"* {name}: {orig} at {commit} ({path}), renamed\n.subckt {name} {ports}\n.ends\n")
@@ -75,13 +79,13 @@ def specs():
     NA, LA = SO._nmos()
     I = SO._isl
     out = {}
-    s = NA.nfold_rb_slot_line()                                         # closed ring
-    s.name = "prs_fold"
-    out["prs_fold"] = s
-    s = NA.nmirror_bd_slot_line(ring=dict(N=True, S=False, E=True, W=True))    # S: prs_fold's north side
+    F = lambda: I("F", 15.0, "vref", "vdd")   # noqa: E731
+    out["prs_fold"] = NA._line_spec("prs_fold", [dict(gate="vbnc", l=3.0, islands=[F(), F()]) for _ in range(4)],
+                                    15.0, 3.0, opts=dict(NA.COMPACT), **NA.CKW)      # closed ring
+    s = NA.nmirror_bd_slot_line(ring=dict(N=True, S=True, E=True, W=False))    # W: prs_fold's east side
     s.name = "prs_bd"
     out["prs_bd"] = s
-    s = NA.PRIMITIVES["nmirror_tree_rb"](ring=dict(N=True, S=False, E=True, W=False))   # W: prs_bd's east side
+    s = NA.PRIMITIVES["nmirror_tree_rb"](ring=dict(N=False, S=True, E=True, W=False))   # W: prs_fold; N: prs_bd
     s.name = "prs_tree"
     out["prs_tree"] = s
     out["prs_sf"] = SO._spec(NA, LA, "prs_sf", [dict(gate="ni", l=6.0, islands=[
@@ -90,8 +94,8 @@ def specs():
         dict(gate="en_b", l=1.0, islands=[I("TDN", 1.0, "vss", "ni"), I("SPDC", 1.0, "vss", "vcm"),
                                           I("SPDR", 1.0, "vss", "vref")]),
         dict(gate="en", l=1.0, islands=[I("TGN", 1.0, "ni", "iref")])], 1.0, 1.0, dict(SO.OFF))
-    out["prs_bnc"] = SO._spec(NA, LA, "prs_bnc", [dict(gate="vbnc", l=15.0, islands=[
-        I("BNC", 1.0, "vss", "vbnc")])], 1.0, 15.0, dict(SO.OFF), opts=dict(rotate=90))
+    out["prs_bnc"] = SO._spec(NA, LA, "prs_bnc", [dict(gate="vbnc", l=6.0, islands=[
+        I("BNC", 1.0, "vss", "vbnc")])], 1.0, 6.0, dict(SO.OFF))
     out["prs_tgp"] = SO._spec(NA, LA, "prs_tgp", [dict(gate="en_b", l=1.0, islands=[
         I("TGP", 1.0, "iref", "ni")])], 1.0, 1.0, dict(SO.OFF), ring_net="vdd")
     return out
@@ -130,64 +134,58 @@ def sizes():
 
 
 # ---- placement ------------------------------------------------------------------------------------------------------
-#   top row:     capb_vref | SF, BD (under capb_vcm) | TREE, BNC, switches, capb_cb   (column 3)
-#   bottom row:  tree mirror | tail (P2 joint) | tubs (TGP above) | l2s_rvcm, nfold above it (its north ring side
-#                under BD and TREE: one NMOS ring)
-# Caps unturned: their n-well (the vss plate) is 1.6 um above their outline's bottom, so the PMOS wells below stay
-# NW.2b_MV apart; their top-plate pins are on their top edges, reached over them in Metal2 (they have almost none).
+#   west:    l2s_rvcm, turned (stripes horizontal), full height
+#   middle:  F (top) over the PMOS row: tree mirror | tail (P2 joint) | tubs (TGP above them, in the tail's n-well)
+#   east:    BD (top) and the tree under it, both on F's east ring side (one NMOS ring: F + BD + tree); below them
+#            the switches and BNC on the tree's south ring side, capb_cb with SF beside it at the bottom
 NW_SEP = 1.71      # NW.2b_MV 1.70: TGP's n-well (0.10 beyond its outline) above the tubs' (0.85 inside their outline)
 
 
 def place():
     S = sizes()
+    wrv, hrv = S["prs_rvcm"]
     wtm, htm = S["prs_tmir"]
     wtl, htl = S["prs_tail"]
     wtu, htu = S["prs_tubs"]
-    wrv, hrv = S["prs_rvcm"]
     wfo, hfo = S["prs_fold"]
-    wca, hca = S["prs_cvref"]
-    wcb, hcb = S["prs_cvcm"]
-    wcc, hcc = S["prs_ccb"]
     wbd, hbd = S["prs_bd"]
     wtr, htr = S["prs_tree"]
+    wcc, hcc = S["prs_ccb"]
     wsf, hsf = S["prs_sf"]
     wsw, hsw = S["prs_sw"]
     wbn, hbn = S["prs_bnc"]
     wtg, htg = S["prs_tgp"]
-    h2 = max(htm, htl)                                     # bottom row
-    xtl = wtm
+    xm = wrv                                               # middle column
+    wmid = max(wtm + wtl + wtu, wfo)
+    x3 = round(xm + wmid, 3)                               # east column
+    w3 = max(wbd, wtr, wcc + wsf, wsw + wbn)
+    hlow = max(hcc, hsf) + max(hsw, hbn)                   # east column below the tree
+    H = round(max(hrv, htm + hfo, hlow + htr + hbd), 3)
+    W = round(x3 + w3, 3)
+    xtl = round(xm + wtm, 3)
     xtu = round(xtl + wtl, 3)
     ytg = round(htu - 0.85 + NW_SEP + 0.10, 3)
-    xrv = round(xtu + wtu, 3)
-    x3 = round(wca + wcb, 3)                               # column 3
-    w3 = max(wtr, wcc, wbn, wsw)
-    W = round(max(x3 + w3, xrv + wrv), 3)
-    xfo = round(W - wfo, 3)
-    xbd = round(x3 - wbd, 3)
-    y0 = h2
-    ybn = round(y0 + htr, 3)                               # BNC and the switches on the tree's ring (their
-    ysw = round(ybn + hbn, 3)                              # substrate taps: the caps have one strip each, at
-    ycc = round(ysw + hsw, 3)                              # their bottom), capb_cb above them
-    H = round(y0 + max(hca, hbd + hcb, htr + hcc + hbn + hsw, hsf), 3)
-    assert ytg + htg <= h2 + 1e-6, "TGP above the bottom row"
-    assert hrv <= h2 - hfo + 1e-6, "rvcm and nfold taller than the bottom row"
-    assert xfo >= xtu + wtu - 1e-6 and xfo <= xbd + 1e-6, ("nfold position", xfo, xbd)
-    assert wca + wsf <= xbd + 1e-6, "SF runs into BD"
-    assert hsf <= hbd + 1e-6
-    return [("TM", "prs_tmir", 0.0, 0.0), ("TL", "prs_tail", xtl, 0.0), ("TU", "prs_tubs", xtu, 0.0),
-            ("TG", "prs_tgp", xtu, ytg), ("RV", "prs_rvcm", xrv, 0.0), ("FO", "prs_fold", xfo, round(h2 - hfo, 3)),
-            ("CA", "prs_cvref", 0.0, y0), ("SF", "prs_sf", wca, y0), ("BD", "prs_bd", xbd, y0),
-            ("CB", "prs_cvcm", wca, round(y0 + hbd, 3)), ("TR", "prs_tree", x3, y0), ("CC", "prs_ccb", x3, ycc),
-            ("BN", "prs_bnc", x3, ybn), ("SW", "prs_sw", x3, ysw)], (W, H)
+    yfo = round(H - hfo, 3)
+    xfo = round(x3 - wfo, 3)                               # F's east side on the east column
+    ybd = round(H - hbd, 3)
+    ytr = round(ybd - htr, 3)
+    ysw = round(ytr - max(hsw, hbn), 3)
+    assert ytr >= yfo - 1e-6, ("the tree hangs below F's east side", ytr, yfo)
+    assert ysw >= max(hcc, hsf) - 1e-6
+    assert htm <= yfo + 1e-6 and ytg + htg <= htm + 1e-6
+    return [("RV", "prs_rvcm", 0.0, 0.0), ("TM", "prs_tmir", xm, 0.0), ("TL", "prs_tail", xtl, 0.0),
+            ("TU", "prs_tubs", xtu, 0.0), ("TG", "prs_tgp", xtu, ytg), ("FO", "prs_fold", xfo, yfo),
+            ("BD", "prs_bd", x3, ybd), ("TR", "prs_tree", x3, ytr), ("SW", "prs_sw", x3, ysw),
+            ("BN", "prs_bnc", round(x3 + wsw, 3), ysw), ("CC", "prs_ccb", x3, 0.0),
+            ("SF", "prs_sf", round(x3 + wcc, 3), 0.0)], (W, H)
 
 
 def exclude():
-    """join() keeps out of the caps (their n+ plate strips are not ring bars) and keeps the tubs' n-well (bt) apart"""
+    """join() keeps out of capb_cb (its n+ plate strips are not ring bars) and keeps the tubs' n-well (bt) apart"""
     pl, _ = place()
     S = sizes()
     box = lambda i: [(x, y, x + S[c][0], y + S[c][1]) for n, c, x, y in pl if n == i][0]  # noqa: E731
-    return {"tap": [box(i) for i in ("CA", "CB", "CC")], "nwell": [box(i) for i in ("CA", "CB", "CC")],
-            "nwell_keep": [box("TU")], "implant_seam": True}
+    return {"tap": [box("CC")], "nwell": [box("CC")], "nwell_keep": [box("TU")], "implant_seam": True}
 
 
 def join(gds, top_name):

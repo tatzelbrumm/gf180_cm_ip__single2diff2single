@@ -10,12 +10,14 @@ macro (cap_nmos_06v0_b), generated for a given capacitance with the aspect ratio
 parameter, so that the slot placement can choose the shape where it fits. Start the generator now; the values are those
 of bypass_rb today unless g2-slot changes them."
 
-The generator is `scripts/l2_slot/bypass_cap.py`; the macros are in `macros/bypass_caps/<name>/`. Slot placement of
-the macros belongs to the slot pass (not started).
+The generator is `scripts/l2_slot/bypass_cap.py`. It follows g2-slot's macro `macros/bypass_cap` (claude/g2-slot
+88f27345: sheet, symbol, `.subckt bypass_cap c vss area=576`; slot_16 instances XCBM on vcm_rb, area 576 um2, and
+XCBR on vref_rb, area 1296 um2). Layout cells are `macros/bypass_cap/layout/bypass_cap_<area>.gds`, one per area and
+shape. Slot placement of the macros belongs to the slot pass (not started).
 
 ## 1. The macro
 
-One macro is one capacitor of the sheet: gate net to plate net (`vss`), device `cap_nmos_06v0_b`.
+One macro is one capacitor of the sheet: port `c` (the gate) to `vss` (the plate), device `cap_nmos_06v0_b`.
 
 - **Geometry:** `units` parallel gates of W x L in **one n-well** (the plate), with shared n+ strips. A p+ tap strip
   runs along the bottom edge, and the plate (the substrate net) is tied to it. One Metal2 bar over the gate heads
@@ -24,7 +26,7 @@ One macro is one capacitor of the sheet: gate net to plate net (`vss`), device `
   neighbours share their S/D strip), strip mode. LVPWELL is then replaced by an n-well 0.60 um beyond the capacitor
   COMP (its kind "nb" enclosure). The released `capb_vref` / `capb_vcm` / `capb_cb` are its single-unit kind "nb"
   form: one well per capacitor, 2.0 um apart.
-- **Pins:** the gate net on Metal2 at the top edge (one stub per unit, all joined); `vss` on Metal1 on the bottom tap
+- **Pins:** `c` on Metal2 at the top edge (one stub per unit, all joined); `vss` on Metal1 on the bottom tap
   strip. The n-well is 0.26 um inside the top edge (as the released caps), 1.6 um above the bottom edge and 0.30 um
   inside the sides. A neighbouring well of another potential keeps 1.4 um beyond the outline (NW.2b_MV); its n+
   diffusion keeps 0.3 um (DF.16_MV).
@@ -37,17 +39,17 @@ One macro is one capacitor of the sheet: gate net to plate net (`vss`), device `
 
 ## 2. Built and checked
 
-| Macro | Gate net | Units x W x L (um) | Gate area (um2) | C (pF, 0 V .. large V) | Outline (um) | KLayout DRC | LVS | negative | Magic DRC | netgen |
+| Layout cell | Instance | Units x W x L (um) | Gate area (um2) | C (pF, 0 V .. large V) | Outline (um) | KLayout DRC | LVS | negative | Magic DRC | netgen |
 | --- | --- | --- | ---: | --- | --- | ---: | --- | --- | ---: | --- |
-| `bypass_vref` (sheet XCBR, 36 x 36) | vref | 2 x 36.00 x 18.0 | 1296.0 | 2.38 .. 2.79 | 39.76 x 39.06 | 0 | match | fails | 0 | match |
-| `bypass_vcm` (sheet XCBM, 24 x 24) | vcm | 2 x 24.00 x 12.0 | 576.0 | 1.06 .. 1.24 | 27.76 x 27.06 | 0 | match | fails | 0 | match |
-| range test (not kept) | vref | 4 x 10.80 x 30.0 | 1296.0 | | 124.80 x 13.86 | 0 | match | fails | 0 | match |
-| range test (not kept) | vcm | 1 x 96.00 x 6.0 | 576.0 | | 9.24 x 99.06 | 0 | match | fails | 0 | match |
+| `bypass_cap_1296` | XCBR (on vref_rb), area 1296 | 2 x 36.00 x 18.0 | 1296.0 | 2.38 .. 2.79 | 39.76 x 39.06 | 0 | match | fails | 0 | match |
+| `bypass_cap_576` | XCBM (on vcm_rb), area 576 | 2 x 24.00 x 12.0 | 576.0 | 1.06 .. 1.24 | 27.76 x 27.06 | 0 | match | fails | 0 | match |
+| range test (not kept) | | 4 x 10.80 x 30.0 | 1296.0 | | 124.80 x 13.86 | 0 | match | fails | 0 | match |
+| range test (not kept) | | 1 x 96.00 x 6.0 | 576.0 | | 9.24 x 99.06 | 0 | match | fails | 0 | match |
 
 There is no p+ diffusion in the n-well, so LU.4 / DF.13 do not apply. Renders:
-`macros/bypass_caps/<name>/layout/<name>.png`. Check results: `macros/bypass_caps/<name>/verification/RESULTS.json`.
+`macros/bypass_cap/layout/render/<cell>.png`. Check results: `macros/bypass_cap/verification/layout/<cell>/RESULTS.json`.
 
-The shapes of `bypass_vref` / `bypass_vcm` are placeholders. The slot pass rebuilds each with the shape it chooses
+The shapes of `bypass_cap_1296` / `bypass_cap_576` are placeholders. The slot pass rebuilds each with the shape it chooses
 (one command, below).
 
 ## 3. Shape range for the slot pass
@@ -77,15 +79,17 @@ shared n+ strip. Against the released cells: `capb_vref` 40.44 x 39.06 = 1579.6 
 
 ```
 python3 scripts/l2_slot/bypass_cap.py shapes 1296 --hmax 30           # shapes of the vref cap at most 30 um high
-python3 scripts/l2_slot/bypass_cap.py build bypass_vref vref 1296 2 18   # name gate area units L (W = area / units / L)
-python3 scripts/l2_slot/bypass_cap.py check bypass_vref                # KLayout DRC / LVS / negative, Magic DRC, netgen
+python3 scripts/l2_slot/bypass_cap.py build 1296 2 18          # area units L (W = area / units / L) -> bypass_cap_1296
+python3 scripts/l2_slot/bypass_cap.py check bypass_cap_1296     # KLayout DRC / LVS / negative, Magic DRC, netgen
 ```
 
 `check` prints one line, for example:
-`bypass_vref: 2 x 36.0 x 18.0 um, 39.76 x 39.06 um; KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match`.
+`bypass_cap_1296: 2 x 36.0 x 18.0 um, 39.76 x 39.06 um; KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match`.
 
 ## 5. Open
 
-- Values: CBR 1296 um2 (vref) and CBM 576 um2 (vcm), as `bypass_rb` today. g2-slot is moving the bypass caps to slot
-  level and may change them. CB (12 x 12 um, vcm, in `vcm_rb`) stays in `pad_ref_rb` unless g2-slot moves it too.
+- Values (g2-slot 88f27345): XCBR 1296 um2 on vref_rb, XCBM 576 um2 on vcm_rb, both to vss_5v0 in slot_16. CB
+  (12 x 12 um, vcm_rb's buffer compensation) stays in `pad_ref_rb`.
+- Slot-level LVS: the sheet's `bypass_cap` takes `area` as a subcircuit parameter; the slot reference will write each
+  instance as the chosen layout cell's unit cards (slot pass).
 - The sheet's m / c_width / c_length follow the shape the slot pass chooses (back-annotation then).

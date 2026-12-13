@@ -16,8 +16,11 @@ The model (sm141064.ngspice, cap_nmos_06v0_b) is area only: C = W L (1.293 + 0.8
 `m = units` with the unit's c_width / c_length (back-annotation).
 
     python3 scripts/l2_slot/bypass_cap.py shapes <gate area um2> [--hmax H] [--wmax W]   # the shape list
-    python3 scripts/l2_slot/bypass_cap.py build <name> <gate> <area> <units> <L> [--plate vss]   # W = area / units / L
-    python3 scripts/l2_slot/bypass_cap.py check <name>                                  # DRC, LVS, negative, Magic, netgen
+    python3 scripts/l2_slot/bypass_cap.py build <area> <units> <L> [--name N]   # W = area / units / L; cell bypass_cap_<area>
+    python3 scripts/l2_slot/bypass_cap.py check <name>                       # DRC, LVS, negative, Magic, netgen
+
+Interface (g2-slot 88f27345, macros/bypass_cap): ports c (gate, Metal2 on the top edge) and vss (plate and tap strip,
+Metal1 on the bottom edge); parameter area (um2). One layout cell per area and shape, named bypass_cap_<area>.
 """
 import argparse
 import json
@@ -39,7 +42,7 @@ SO.GEN.setdefault("c", PASSIVES)
 NW_ENC = 0.60                    # n-well beyond COMP (moscap.py NW_ENC, kind "nb")
 GRID = 0.01                      # W, L grid (um)
 DENS = (1.834, 2.156)            # fF/um2 at 0 V and at large V (model)
-OUT = os.path.join(ROOT, "macros", "bypass_caps")
+OUT = os.path.join(ROOT, "macros", "bypass_cap")    # g2-slot's macro (sheet: .subckt bypass_cap c vss area=576)
 
 
 def _moscap():
@@ -115,16 +118,25 @@ def spice(meta):
     return "\n".join(lines) + "\n"
 
 
-def build(name, gate, area, units, L, plate="vss"):
+def paths(name):
+    return dict(gds=os.path.join(OUT, "layout", name + ".gds"), json=os.path.join(OUT, "layout", name + ".json"),
+                png=os.path.join(OUT, "layout", "render", name + ".png"),
+                spice=os.path.join(OUT, "netlist", "lvs", name + ".spice"),
+                cdl=os.path.join(OUT, "netlist", "lvs", name + ".cdl"),
+                neg=os.path.join(OUT, "netlist", "lvs", name + "_negative.cdl"),
+                vdir=os.path.join(OUT, "verification", "layout", name))
+
+
+def build(area, units, L, name=None, gate="c", plate="vss"):
+    name = name or f"bypass_cap_{area:g}"
     ly, meta = make(name, gate, area, units, L, plate)
-    d = os.path.join(OUT, name)
-    for sub in ("layout", "netlist"):
-        os.makedirs(os.path.join(d, sub), exist_ok=True)
-    gds = os.path.join(d, "layout", name + ".gds")
-    ly.write(gds)
-    with open(os.path.join(d, "netlist", name + ".spice"), "w") as f:
+    p = paths(name)
+    for k in ("gds", "png", "spice"):
+        os.makedirs(os.path.dirname(p[k]), exist_ok=True)
+    ly.write(p["gds"])
+    with open(p["spice"], "w") as f:
         f.write(spice(meta))
-    with open(os.path.join(d, "layout", name + ".json"), "w") as f:
+    with open(p["json"], "w") as f:
         json.dump(meta, f, indent=1)
     return meta
 
@@ -133,15 +145,13 @@ def check(name):
     sys.path.insert(0, os.path.join(HERE, ".cache", "src_pmos_abut", "scripts", "primitives"))
     import l1_checks
     import relayout_prims as RP
-    d = os.path.join(OUT, name)
-    gds = os.path.join(d, "layout", name + ".gds")
-    meta = json.load(open(os.path.join(d, "layout", name + ".json")))
-    ref = os.path.join(d, "netlist", name + ".spice")
-    cdl = os.path.join(d, "netlist", name + ".cdl")
+    p = paths(name)
+    gds, ref, cdl = p["gds"], p["spice"], p["cdl"]
+    meta = json.load(open(p["json"]))
     conv = os.path.join(os.environ.get("PDK_ROOT", "/foss/pdks"), os.environ.get("PDK", "gf180mcuD"), "libs.tech",
                         "klayout", "tech", "lvs", "gf180_xschem_klayout_spice_convert.py")
     subprocess.run([sys.executable, conv, "-o", cdl, ref], check=True, capture_output=True)
-    neg = os.path.join(d, "netlist", name + "_negative.cdl")
+    neg = p["neg"]
     txt = open(cdl).read()
     w = f"{meta['W_um']}u"
     assert w in txt or f"{meta['W_um'] * 1e-6:g}" in txt or "c_width" in txt.lower(), txt[:400]
@@ -149,7 +159,7 @@ def check(name):
     m = re.search(r"(c_width|W)=([0-9.e+-]+)(u|e-6)?", txt, re.I)
     with open(neg, "w") as f:
         f.write(txt[:m.start(2)] + f"{float(m.group(2)) * 2:g}" + txt[m.end(2):])
-    vdir = os.path.join(d, "verification")
+    vdir = p["vdir"]
     shutil.rmtree(vdir, ignore_errors=True)
     n, per, rep = l1_checks.drc(gds, name, os.path.join(vdir, "drc"))
     ok, log = l1_checks.lvs(gds, name, cdl, os.path.join(vdir, "lvs"))
@@ -157,7 +167,7 @@ def check(name):
     mn, mok, mrpt, mout = l1_checks.magic_netgen(gds, name, ref, os.path.join(vdir, "magic"))
     lu = subprocess.run([sys.executable, os.path.join(HERE, "lu_check.py"), "--per-well", gds], capture_output=True,
                         text=True).stdout.strip()
-    RP.draw(gds, os.path.join(d, "layout", name + ".png"), top_labels_only=True)
+    RP.draw(gds, p["png"], top_labels_only=True)
     res = dict(meta, drc=n, drc_per=per, lvs=ok, negative_fails=not nok, magic_drc=mn, netgen=mok, lu_check=lu)
     with open(os.path.join(vdir, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)
@@ -176,12 +186,10 @@ if __name__ == "__main__":
     a.add_argument("--wmax", type=float)
     a.add_argument("--top", type=int, default=40)
     b = sp.add_parser("build")
-    b.add_argument("name")
-    b.add_argument("gate")
     b.add_argument("area", type=float)
     b.add_argument("units", type=int)
     b.add_argument("L", type=float)
-    b.add_argument("--plate", default="vss")
+    b.add_argument("--name")
     c = sp.add_parser("check")
     c.add_argument("name")
     o = ap.parse_args()
@@ -190,6 +198,6 @@ if __name__ == "__main__":
             print(f"units {s['units']}  W {s['W']:6.2f}  L {s['L']:5.1f}  outline {s['size'][0]:7.2f} x "
                   f"{s['size'][1]:6.2f} = {s['outline_um2']:7.1f} um2  (gate {s['gate_um2']})")
     elif o.cmd == "build":
-        print(json.dumps(build(o.name, o.gate, o.area, o.units, o.L, o.plate)))
+        print(json.dumps(build(o.area, o.units, o.L, o.name)))
     else:
         check(o.name)

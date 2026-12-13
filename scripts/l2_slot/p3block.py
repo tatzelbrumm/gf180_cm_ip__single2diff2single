@@ -248,15 +248,13 @@ block("oa_core_pd", "macros/oa_core_pd/netlist/source/oa_core_pd.spice", "oa_cor
       detail=(0.0, 14.0, 24.0, 42.0))
 
 
-# pad_ref_rb, stretto (owner 12 Dec, directly: "start pad_ref_rb"), in the style of oa_core_pd / bg_core_pd: one flat
-# block built by stretto_rb.py from the revised l1 cells (floorplan in its place()); the four sub-sheets are not
-# separate layout cells any more (their block definitions above stay for the record; pad_ref_rb does not use them).
-# Bottom row: pmos_tree_mirror | pmos_vcm_tail (P2 joint inside the block: one gate line vbp, one n-well, one ring),
-# pmos_rb_tubs (its own n-well on bt, TGP above it in the tail's n-well), l2s_rvcm with nfold_rb_slot above it. Top
-# row: capb_vref, SF (ringless), nmirror_bd_slot under capb_vcm, then nmirror_tree_rb, BNC and the switches
-# (ringless) and capb_cb. nfold's north ring side is the south side of BD and the tree: one NMOS ring. The caps and the
-# resistor have almost no Metal2: routes cross them. Ports on the bottom edge (Metal2). Phase 3 / task R parent
-# (four sub-blocks around a channel, 126.06 x 93.98): git history.
+# pad_ref_rb, stretto, second form (owner 13 Dec, via the coordinator: the bypass capacitors split off as slot-level
+# macros, scripts/l2_slot/bypass_cap.py; sheets claude/g2-slot 88f27345: bypass_rb removed, XF 120 / 3 um nf 8, XBNC
+# 1 / 6 um). One flat block built by stretto_rb.py (floorplan in its place()): l2s_rvcm turned on the west; F over the
+# PMOS row (pmos_tree_mirror | pmos_vcm_tail, the P2 joint, | pmos_rb_tubs, TGP above them in the tail's n-well); BD
+# and the tree on F's east ring side (one NMOS ring), the switches and BNC under them, capb_cb and SF at the bottom.
+# Ports on the bottom edge (Metal2). First stretto form (with capb_vref / capb_vcm, 86.70 x 61.58, 8c9205cc) and the
+# phase 3 / task R parent (four sub-blocks, 126.06 x 93.98): git history.
 import stretto_rb as SR  # noqa: E402
 
 
@@ -269,7 +267,7 @@ def _rb_place():
             "FO": dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss"),
             "BD": dict(bd="bd", vcm="vcm", vss="_vss_bd"),                 # ring joined to FO's
             "TR": dict(ni="ni", vbp="vbp", vss="_vss_tr"),                 # ring joined to FO's and BD's
-            "CA": dict(vref="vref", vss="vss"), "CB": dict(vcm="vcm", vss="vss"), "CC": dict(vcm="vcm", vss="vss"),
+            "CC": dict(vcm="vcm", vss="vss"),
             "SF": None, "SW": None, "BN": None, "TG": None}
     keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
             for b in SR.bridge_boxes()]
@@ -278,9 +276,9 @@ def _rb_place():
 
 
 block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb", None, None, _rb_place,
-      {n: ("bottom", 2.0, 84.0) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
+      {n: ("bottom", 2.0, 69.0) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
       cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SR.join, gen=SR.generate, port_layer=1,
-      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(24.0, 0.0, 70.0, 36.0))
+      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(36.0, 0.0, 71.32, 46.41))
 
 
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------

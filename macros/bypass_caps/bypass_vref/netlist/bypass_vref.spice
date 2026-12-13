@@ -1,5 +1,0 @@
-* bypass_vref: 2 x cap_nmos_06v0_b 36.0 x 18.0 um (1296.0 um2, 2.377 .. 2.794 pF), scripts/l2_slot/bypass_cap.py
-.subckt bypass_vref vref vss
-XC0 vref vss cap_nmos_06v0_b c_width=36.0u c_length=18.0u
-XC1 vref vss cap_nmos_06v0_b c_width=36.0u c_length=18.0u
-.ends bypass_vref
