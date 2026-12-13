@@ -1,0 +1,3 @@
+# Run 13 final chip GDS
+
+`gf180mcu_ocd_chipalooza_final.gds.gz`: Tim's main cce0874 + gf180_cm_slot16 main a3e981e, with fill, top cell gf180mcu_ocd_chipalooza, md5 in MD5SUMS. Same file as gds/gf180mcu_ocd_chipalooza_final.gds.gz on branch chipalooza_artifacts_run13 (63c2cd1, bundle in ../../fork_bundles/chipalooza_artifacts_run13/). check_chip_final.log: slot_16 and both pads XOR 0 against the package; art boxes read from the slot (aloisius_art: no fill; papst_text: 5 COMP fill cells in a gap of its own NDMY).
