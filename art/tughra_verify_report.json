@@ -1,0 +1,109 @@
+{
+ "xor": {
+  "layers": {
+   "0/0": 0,
+   "22/0": 0,
+   "31/0": 0,
+   "34/0": 0,
+   "36/0": 0,
+   "42/0": 0,
+   "42/10": 0,
+   "46/0": 0,
+   "81/0": 0,
+   "81/10": 0,
+   "111/5": 0,
+   "152/5": 0
+  },
+  "total": 0
+ },
+ "drc": {
+  "original": {
+   "DCF.1b": 1,
+   "PL.8": 1,
+   "M1.4": 1,
+   "M2.4": 1,
+   "M3.4": 1,
+   "M4.4": 1,
+   "M5.4": 1,
+   "MT.3": 1
+  },
+  "merged": {
+   "DCF.1b": 1,
+   "PL.8": 1,
+   "M1.4": 1,
+   "M2.4": 1,
+   "M3.4": 1,
+   "M4.4": 1,
+   "M5.4": 1,
+   "MT.3": 1
+  },
+  "new_rules_violated_by_art": [],
+  "marker_count_changes": {}
+ },
+ "fill": {
+  "with_markers": {
+   "tughra": {
+    "COMP": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Poly2": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal1": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal2": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal3": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal4": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal5": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    }
+   }
+  },
+  "control_no_markers": {
+   "tughra": {
+    "COMP": {
+     "shapes_inside": 294,
+     "area_um2": 6872.6
+    },
+    "Poly2": {
+     "shapes_inside": 1,
+     "area_um2": 31.4
+    },
+    "Metal1": {
+     "shapes_inside": 30,
+     "area_um2": 120.0
+    },
+    "Metal2": {
+     "shapes_inside": 30,
+     "area_um2": 120.0
+    },
+    "Metal3": {
+     "shapes_inside": 781,
+     "area_um2": 2999.2
+    },
+    "Metal4": {
+     "shapes_inside": 1148,
+     "area_um2": 4393.0
+    },
+    "Metal5": {
+     "shapes_inside": 1002,
+     "area_um2": 3876.0
+    }
+   }
+  }
+ }
+}

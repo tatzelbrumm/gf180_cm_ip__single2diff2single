@@ -74,7 +74,7 @@ def fill(tag, gds, boxes):
     """Run the harness' fill on gds; count dummy shapes (datatype 4) inside each box (um)."""
     out = os.path.join(a.work, f"filled_{tag}.gds")
     if not a.skip_runs:
-        subprocess.run(["klayout", "-zz", "-r", os.path.join(PDK_DRC, "filler_generation", "fill_all.rb"), "-rd", f"input={gds}", "-rd", f"output={out}"],
+        subprocess.run(["klayout", "-zz", "-r", os.path.join(os.environ.get("FILL_DIR", os.path.join(PDK_DRC, "filler_generation")), "fill_all.rb"), "-rd", f"input={gds}", "-rd", f"output={out}"],
                        capture_output=True, env=env, timeout=3000)
     ly = db.Layout(); ly.read(out); top = ly.cell(TOPC)
     names = {"COMP": (22, 4), "Poly2": (30, 4), "Metal1": (34, 4), "Metal2": (36, 4), "Metal3": (42, 4), "Metal4": (46, 4), "Metal5": (81, 4)}
