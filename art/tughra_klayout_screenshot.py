@@ -3,7 +3,7 @@
 usage: klayout_screenshot.py file.gds out.png [x0 y0 x1 y1 (um)] [--width W]"""
 import sys
 import klayout.db as db, klayout.lay as lay
-COL = {(22, 0): 0xe6ebef, (34, 0): 0xc89808, (36, 0): 0xb88868, (42, 0): 0x684818, (46, 0): 0xf8f8d8, (81, 0): 0x101010, (30, 0): 0x7a3db8}
+COL = {(22, 0): 0xe6ebef, (34, 0): 0x0898c8, (36, 0): 0x6888b8, (42, 0): 0x184868, (46, 0): 0xf0e8a0, (81, 0): 0x101010, (30, 0): 0x7a3db8}   # RGB: Metal1 sky blue, Metal2 steel, Metal3 navy, Metal4 cream, Metal5 black
 NAME = {(22, 0): "COMP 22/0 (active background)", (34, 0): "Metal1 34/0", (36, 0): "Metal2 36/0", (42, 0): "Metal3 42/0", (46, 0): "Metal4 46/0", (81, 0): "Metal5 81/0", (30, 0): "Poly2 30/0",
         (111, 5): "NDMY 111/5", (152, 5): "PMNDMY 152/5"}
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
