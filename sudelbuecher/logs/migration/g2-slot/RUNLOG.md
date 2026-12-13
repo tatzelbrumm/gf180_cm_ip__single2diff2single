@@ -338,3 +338,26 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
   a dropped variable in a generator edit. Stray label gh in vcm_rb removed.
 - oa_core_pd / bg_core_pd decks from the block testbenches (cace_cores.py): all pass (OA 180, BG 540 runs).
 - Commits 45d90660, 6bfd2a92, 7a03e694, a5b63c9c. Reported to the coordinator.
+
+## 2026-12-13 04:10 UTC: switch matrix into slot_16 (owner: "go for the new block. cut corners with the layout.")
+
+- Took `macros/s16_ctrl/` and `macros/glue/std_mux4_2` by path from claude/l1-logic-macros 9f3acbe4.
+- `s16_bias_rx` drawn as six devices behind the existing symbol (pins en iin iout vdd vss):
+  - NMOS diode MN1 6u/6u, mirror MN2, series switch MSN 1u/1u;
+  - PMOS mirror MP1/MP2 20u/4u nf 2, pull-up MSP 1u/1u;
+  - en is 5 V (from s16_ls5).
+- New `s16_switch_matrix.sym`.
+- slot_16:
+  - XC is now the matrix;
+  - removed: RB0..3, the RR dummies, XPDV/XPDR, XDO0..11;
+  - XIS/XID added (std_inv_2 for en_3v3_b);
+  - bias_dist_pd pins unchanged: selbg = 0, iout1 → i_oa, ivcm → i_bg, iout0 → the replica's ivcm, iout2 off.
+- Ports dig_in7..23, ibias0, ibias1, vbias appended in the slot and top sheet, symbol and netlist.
+- check_sheets: 14 sheets, 0 mismatches. Slot and top: 0 IS MISSING, no net<N>. Commit 899dbfd8.
+- Smoke check (typical, 27 / 125 °C, commit 32b4bae2):
+  - xgates fine: 5 mV drop, < 0.4 % change over temperature;
+  - receiver +5.2 %;
+  - a shared source net splits one leg: 2.56 µA each (−49 %). Reported; no redesign without the owner.
+- Open:
+  - 5 testbenches place the top symbol and now have 20 open pins (not touched);
+  - the slot CACE template drives only dig_in0..6, so the deck needs reworking for the matrix.
