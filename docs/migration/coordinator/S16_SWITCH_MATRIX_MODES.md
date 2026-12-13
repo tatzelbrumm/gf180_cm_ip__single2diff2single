@@ -1,56 +1,76 @@
 # Slot 16 switch matrix: test modes, bit budget, truth tables
 
-Draft for the owner's review, 12 Dec 2026 (coordinator). Basis for a detailed design; nothing here is drawn yet.
+**Revision 2, 13 Dec 2026: rewritten with the owner's decisions of 13 Dec** (section 10), by l1-logic-macros on the
+owner's request.
+- Revision 1 was the coordinator's draft of 12 Dec (`migration` e3d1d6a4).
+- The sheet that draws this revision: `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`, explained in
+  `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`.
 
-- **Asked by the owner (12 Dec):**
-  - signal modes A to F;
-  - bias source i to iv for each pad and the replica bias generator;
-  - reference current to the analog bus (v);
-  - pad bias voltages 1 to 3, and the replica-voltage monitor 4;
-  - the replica bias generator as a proper macro.
-- **Replaces** the 7-bit code of `s16_mode` (migration 9186f600).
+**What changed against revision 1:**
+- **Buses 2 and 3 now have one kind of signal each:**
+  - bus 2 is the voltage line (external `vcm` / `vref` in, one monitor out);
+  - bus 3 is the current line (external bias current in, one reference current out).
+- **XBL is gone,** and the monitor and the reference current to the bus are one field each.
+- **The bus series resistors are smaller:** 5 kΩ on bus 0 / 1 and 2 kΩ on bus 2 / 3, instead of 50 kΩ (section 7).
+- **Remaining bus conflicts are resolved in hardware, and the decoded state is read back on `dig_out`.**
+- **`pad_ref_rb`, `oa_core_pd` and `bg_core_pd` become full macros** (section 9).
+
+**Still to confirm** (marked TO CONFIRM on the sheet; section 10):
+- the order of the priority;
+- the pull-down state while the word is not valid;
+- the resistor values;
+- the read-back map;
+- who builds the macros.
 
 ## 1. Is there enough digital I/O?
 
 **Yes.** The harness gives slot 16 a **24-bit control word**, `dig_in[23:0]`.
 
-- **Each slot has its own copy.** Its `user_project_control` latches the bits, gated by the slot select
-  (harness `verilog/rtl/user_project_control.v`).
+- **Each slot has its own copy.** Its `user_project_control` latches the bits, gated by the slot select (harness
+  `verilog/rtl/user_project_control.v`).
 - **The word is held** while other slots are being programmed.
-- **The harness, not the slot, sets these enables per slot:** `enable`, `analog_ena[3:0]` (connects the slot to
-  analog bus line 0..3), `ibias_ena[1:0]` (harness current bias 0 / 1) and `vbias_ena` (harness voltage bias). None
-  of them costs a `dig_in` bit.
-- **Outputs:** the 12 `dig_out` bits are free for read-back. Today all are tied low.
+- **The harness, not the slot, sets these enables per slot:**
+  - `enable`;
+  - `analog_ena[3:0]`: connects the slot's analog pins to bus lines 0..3, through the harness's per-slot bus switch;
+  - `ibias_ena[1:0]`: harness current bias 0 / 1;
+  - `vbias_ena`: harness voltage bias.
+
+  None of them costs a `dig_in` bit.
+- **Outputs:** 12 `dig_out` bits. Revision 2 uses them for read-back (section 2).
 - **Power-up:** the latches come up random. The harness procedure zeroes a slot's word before deselecting it. Hence
-  the guard code in section 2: an all-zero or random word must leave the slot safe.
+  the guard code `KEY`: an all-zero or random word must leave the slot safe.
 
 | Field | Bits | Function |
 |---|---|---|
 | `SIG` | 3 | signal mode: A to F, plus 2 isolation codes |
 | `BIN`, `BOUT`, `BRB` | 3 × 2 | bias source of the input pad, the output pad and the replica bias generator: i to iv |
-| `OAB`, `BGB` | 2 × 2 | Oguey-Aebischer and Banba bandgap current to analog bus 2 / 3 / both / none (v) |
-| `VCM`, `VREF` | 2 × 2 | pad bias voltages: replica / harness `vbias` / external on the bus / off (1 to 3) |
-| `MCM`, `MREF` | 2 × 1 | replica `vcm_rb` / `vref_rb` to the external voltmeter on the bus (4) |
-| `XBL` | 1 | which bus line carries the external bias current (iv) |
+| `IREF` | 2 | reference current to the current line (bus 3): none / Oguey-Aebischer / bandgap |
+| `VCM`, `VREF` | 2 × 2 | pad bias voltages: replica / harness `vbias` / external on the voltage line (bus 2) / off |
+| `MON` | 2 | monitor on the voltage line (bus 2): none / replica `vcm_rb` / replica `vref_rb` |
 | `KEY` | 2 | guard: the decoder acts only on `KEY = 01` |
-| spare | 2 | |
-| **Total** | **24** | 22 used |
+| spare | 5 | |
+| **Total** | **24** | 19 used |
 
-## 2. Bit assignment (proposal)
+## 2. Bit assignment (approved, decision 1) and read-back (decision 5)
+
+The fields that survive from revision 1 keep their approved positions. Bits freed by merging fields become spares.
 
 | Bit(s) | Field | | Bit(s) | Field |
 |---|---|---|---|---|
 | 2:0 | `SIG` | | 16:15 | `VREF` |
-| 4:3 | `BIN` | | 17 | `MCM` |
-| 6:5 | `BOUT` | | 18 | `MREF` |
-| 8:7 | `BRB` | | 19 | `XBL` |
-| 10:9 | `OAB` (9: bus 2, 10: bus 3) | | 21:20 | `KEY` (20 = 1, 21 = 0) |
-| 12:11 | `BGB` (11: bus 2, 12: bus 3) | | 23:22 | spare |
+| 4:3 | `BIN` | | 18:17 | `MON` (revision 1: `MCM`, `MREF`) |
+| 6:5 | `BOUT` | | 19 | spare (revision 1: `XBL`) |
+| 8:7 | `BRB` | | 21:20 | `KEY` (20 = 1, 21 = 0) |
+| 10:9 | `IREF` (revision 1: `OAB`) | | 23:22 | spare |
+| 12:11 | spare (revision 1: `BGB`) | | | |
 | 14:13 | `VCM` | | | |
 
-- **Valid word:** `valid = enable AND d20 AND NOT d21`. This is the scheme of today's `s16_mode`
-  (`valid = d3 AND NOT d4`), moved.
-- **Not valid:** every switch is open, both pads are disabled and every bias core is off.
+- **Valid word:** `valid = enable AND d20 AND NOT d21`.
+- **Not valid:**
+  - every switch is open;
+  - both pads are disabled;
+  - every bias core is off;
+  - `vcm` and `vref` are pulled down (proposal, TO CONFIRM 2; section 6).
 - **Normal operation is a word with only `KEY` set:**
 
   | Item | Normal state |
@@ -58,14 +78,26 @@ Draft for the owner's review, 12 Dec 2026 (coordinator). Basis for a detailed de
   | Signal mode | A |
   | Bias of every consumer | Oguey-Aebischer |
   | Pad bias voltages | from the replica |
-  | Monitors and bus outputs | off |
+  | Monitor and bus 3 | off |
+
+**Read-back, `dig_out[11:0]`** (decision 5: yes; the map is a proposal, TO CONFIRM 4). It shows the decoded state
+after the priority:
+
+| Bit | Meaning | | Bit | Meaning |
+|---|---|---|---|---|
+| 0 | `valid` | | 6 | `en_rxh1`: harness receiver 1 on (replica generator) |
+| 1 | `en_s2d`: input pad enabled | | 7 | `en_rxe`: external current receiver on (bus 3 is an input) |
+| 2 | `en_d2s`: output pad enabled | | 9:8 | user of bus 2: 00 none, 01 `vcm` external, 10 `vref` external, 11 monitor |
+| 3 | `en_oa`: Oguey-Aebischer core on | | 10 | bus 3 carries a reference current out |
+| 4 | `en_bg`: bandgap core on | | 11 | priority applied: the word asked for a conflicting use, and a request was dropped |
+| 5 | `en_rxh0`: harness receiver 0 on (pads) | | | |
 
 ## 3. Signal modes, `SIG`
 
-Nets, as in `s16_ctrl`:
+Nets:
 - `outp`, `outn`: input-pad outputs (S2D);
 - `vinp`, `vinn`: output-pad inputs (D2S);
-- `bus0`, `bus1`: analog bus lines 0 and 1, behind the existing 50 kΩ series resistors XRB0 / XRB1.
+- `bus0`, `bus1`: analog bus lines 0 and 1, behind the series resistors RB0 / RB1 (5 kΩ, section 7).
 
 | `SIG` | Mode | ld (outp–vinp, outn–vinn) | lx (outp–vinn, outn–vinp) | sb (outp–bus0, outn–bus1) | bd (bus0–vinp, bus1–vinn) | input pad enable | output pad enable | Harness `analog_ena` |
 |---|---|---|---|---|---|---|---|---|
@@ -75,29 +107,20 @@ Nets, as in `s16_ctrl`:
 | 011 | **D** bus to output pad | off | off | off | on | **0** | 1 | 0, 1 |
 | 100 | **E** = A, tapped to bus | on | off | on | off | 1 | 1 | 0, 1 |
 | 101 | **F** = B, tapped to bus | off | on | on | off | 1 | 1 | 0, 1 |
-| 110 | isolate, pads on (proposed) | off | off | off | off | 1 | 1 | – |
-| 111 | isolate, pads off (proposed) | off | off | off | off | 0 | 0 | – |
+| 110 | isolate, pads on | off | off | off | off | 1 | 1 | – |
+| 111 | isolate, pads off | off | off | off | off | 0 | 0 | – |
 
-- **Pad enables are split.** Today `en_3v3` drives both pads. C and D disable one pad, so `slot_16` needs
-  `en_3v3_s2d` and `en_3v3_d2s`. A disabled pad also loses its bias: its channel `en<k>_b` goes high.
-- **E and F use the existing sb switches.**
-  - The bus therefore carries the input-pad polarity: in F, `bus0 = outp = vinn`.
-  - The alternative is the output-pad polarity (bd instead of sb). **Owner to decide.**
-- **Decode:**
-
-  | Switch | On when `valid` and `SIG` is |
-  |---|---|
-  | ld | A, E |
-  | lx | B, F |
-  | sb | C, E, F |
-  | bd | D |
-
+- **E and F use the existing sb switches** (decision 2). The bus carries the input-pad polarity: in F,
+  `bus0 = outp = vinn`. No switch is added.
+- **Pad enables are split.** `slot_16` needs `en_3v3_s2d` and `en_3v3_d2s`. A disabled pad also loses its bias: its
+  channel `en<k>_b` goes high.
+- **Decode** (each AND `valid`): ld on A, E; lx on B, F; sb on C, E, F; bd on D.
   - `en_s2d = valid AND NOT (D or 111)`;
   - `en_d2s = valid AND NOT (C or 111)`.
 
 ## 4. Bias current sources, `BIN` / `BOUT` / `BRB`
 
-There are three consumers. Each is one output channel of `bias_dist_pd`:
+Three consumers, each one output channel of `bias_dist_pd`:
 
 | Consumer | Net | Field |
 |---|---|---|
@@ -109,100 +132,159 @@ Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under `BRB` it follow
 
 | Code | Source | Block that provides the mirror gates | Harness setting needed |
 |---|---|---|---|
-| 00 | i Oguey-Aebischer | `oa_core_pd` (exists) | – |
-| 01 | ii Banba bandgap | `bg_core_pd` (exists) | – |
-| 10 | iii harness current bias | new receiver: NMOS diode, turned to PMOS gates. `ibias0` feeds the pads, `ibias1` the replica generator (proposal) | `ibias_ena[0]` or `[1]` |
-| 11 | iv external, via the analog bus | new receiver on bus 2 or bus 3 (`XBL`), same circuit | `analog_ena[2]` or `[3]` |
+| 00 | i Oguey-Aebischer | `oa_core_pd` (to become a full macro, section 9) | – |
+| 01 | ii Banba bandgap | `bg_core_pd` (to become a full macro) | – |
+| 10 | iii harness current bias | new receivers: an NMOS diode, turned to PMOS gates. `ibias0` feeds the pads, `ibias1` the replica generator (decision 3) | `ibias_ena[0]` or `[1]` |
+| 11 | iv external current | new receiver on the **current line, bus 3**, behind RB3; one switch connects it (`ext_in`) | `analog_ena[3]` |
 
 - **Branches:** each channel gets four cascoded PMOS branches into its drain node, one per source. Today it has two.
 - **Selecting a source** is done by its cascode gate (vpc of the source, or vdd for off). That is today's `selbg`
-  scheme, extended from 1 of 2 to 1 of 4. Decoded one-hot per channel: 12 lines.
-- **Core enables are derived, not stored:**
-  - OA core on = valid AND (any channel = 00 OR `OAB` ≠ 00);
-  - BG core on = valid AND (any channel = 01 OR `BGB` ≠ 00);
-  - receivers likewise.
-- **Harness lines:** both harness lines (`ibias0` / `ibias1`) *source* current into the slot (`idac1_source`,
-  `idac2_source`). `slot_16` has no ports for them yet; the wrapper does.
+  scheme, extended from 1 of 2 to 1 of 4. It is decoded one-hot per channel: 12 lines.
+- **One external current may serve several channels.** If two or three channels select iv, one receiver feeds all
+  their branches. This is not a bus conflict.
+- **Enables, derived, not stored:**
 
-## 5. Reference current to the analog bus, `OAB` / `BGB` (v)
+  | Line | Equation |
+  |---|---|
+  | `ext_in` = `en_rxe` | valid AND (BIN or BOUT or BRB = 11) |
+  | `en_rxh0` | valid AND (BIN or BOUT = 10) |
+  | `en_rxh1` | valid AND BRB = 10 |
+  | OA core on | valid AND (any channel = 00 OR effective IREF = 01) |
+  | BG core on | valid AND (any channel = 01 OR effective IREF = 10) |
 
-| Code (bit bus 3, bit bus 2) | Oguey-Aebischer current (`OAB`) / bandgap current (`BGB`) goes to | Harness `analog_ena` |
+- **Harness lines:** both `ibias0` and `ibias1` *source* current into the slot (`idac1_source`, `idac2_source`).
+  `slot_16` has no ports for them yet; the wrapper does.
+
+## 5. Reference current to the current line, `IREF`
+
+| Code | Goes to bus 3 | Harness `analog_ena` |
 |---|---|---|
 | 00 | none | – |
-| 01 | bus 2 | 2 |
-| 10 | bus 3 | 3 |
-| 11 | bus 2 and bus 3 in parallel (ties the two lines) | 2, 3 |
+| 01 | Oguey-Aebischer current | 3 |
+| 10 | bandgap current | 3 |
+| 11 | none (reserved) | – |
 
-- One extra PMOS output branch per core sources the current into the bus line.
-- The meter on the bus sinks it at a voltage inside the branch's compliance, to be set in the detailed design.
+- One extra PMOS output branch per core sources the current into bus 3, through RB3.
+- The meter on the bus sinks it at a voltage inside the branch's compliance. With RB3 = 2 kΩ, the resistor adds less
+  than 0.1 V at 50 µA (section 7).
 
-## 6. Pad bias voltages, `VCM` / `VREF`, and monitors `MCM` / `MREF`
+## 6. Pad bias voltages, `VCM` / `VREF`, and the monitor `MON`
 
 | Code | `vcm` to both pads (`VCM`) | `vref` to the input pad (`VREF`) | Harness setting needed |
 |---|---|---|---|
 | 00 | 1 replica `vcm_rb` | 1 replica `vref_rb` | – |
 | 01 | 2 harness `vbias` | 2 harness `vbias` | `vbias_ena` |
-| 10 | 3 external on bus 2 | 3 external on bus 3 | `analog_ena[2]` / `[3]` |
+| 10 | 3 external, on the **voltage line, bus 2** | 3 external, on the **voltage line, bus 2** | `analog_ena[2]` |
 | 11 | off: disconnected, pulled down (XPDV) | off: disconnected, pulled down (XPDR) | – |
 
-| Bit | Monitor | Harness `analog_ena` |
+| `MON` | Monitor on bus 2 | Harness `analog_ena` |
 |---|---|---|
-| `MCM` = 1 | replica `vcm_rb` to bus 2 | 2 |
-| `MREF` = 1 | replica `vref_rb` to bus 3 | 3 |
+| 00 | none | – |
+| 01 | replica `vcm_rb` | 2 |
+| 10 | replica `vref_rb` | 2 |
+| 11 | none (reserved) | – |
 
 - **What the monitor sees:**
-  - with `VCM` = 00, `MCM` measures the voltage the pads actually get;
-  - with `VCM` ≠ 00, it measures the unloaded replica.
+  - with the matching field = 00, the voltage the pads actually get;
+  - otherwise, the unloaded replica.
+- **Pull-downs while the word is not valid** (proposal, TO CONFIRM 2):
+  - `vcm_off = VCM = 11 OR NOT valid`, and `vref_off` likewise;
+  - this keeps today's behaviour: `XPDV` / `XPDR` sit on `en5_b`, so `vcm` / `vref` are pulled down whenever the slot
+    is off.
 - **`slot_16` changes:**
-  - **Remove** the permanent links of today: XRB2 (`analog_bus2` – `vcm`) and XRB3 (`analog_bus3` – `vref`). Their
-    50 kΩ resistors stay, now in front of the switches.
+  - **Remove** today's permanent links: bus 2 to `vcm` and bus 3 to `vref`. The resistors stay, now in front of the
+    switches, at their new values (section 7).
   - **Add a port** for `vbias`.
 
-## 7. Bus line conflicts (bus 2, bus 3)
+## 7. Bus lines: one use each, priority, series resistors
 
-At most **one** function may use a bus line at a time.
+| Line | Kind | Users |
+|---|---|---|
+| bus 0, bus 1 | signals | `SIG` only (C, D, E, F) |
+| bus 2 | voltages | `VCM` = 10 and `VREF` = 10 (inputs); `MON` ≠ 00 (output) |
+| bus 3 | currents | any of `BIN` / `BOUT` / `BRB` = 11 (input); `IREF` ≠ 00 (output) |
 
-| Line | Users |
+**Remaining conflicts: hardware priority** (decision 4). The decoder applies the priority and sets read-back bit 11.
+The order is a proposal (TO CONFIRM 1):
+
+| Line | Request | Result |
+|---|---|---|
+| bus 2 | `VCM` = 10 and `VREF` = 10 | `VCM` wins; `VREF` acts as 00 (replica), so the pads keep working |
+| bus 2 | an external input (`VCM` or `VREF` = 10) and `MON` ≠ 00 | the input wins; the monitor is off |
+| bus 3 | an external current (any channel = 11) and `IREF` ≠ 00 | the input wins; `IREF` is off |
+
+The cost is a handful of 3.3 V gates in the decoder.
+
+**Series resistors.** RB0 to RB3 sit between each `analog_bus` pin and the slot.
+
+| Item | |
 |---|---|
-| bus 2 | `OAB` bit 9, `BGB` bit 11, `VCM` = 10, `MCM`, external bias current with `XBL` = 0 |
-| bus 3 | `OAB` bit 10, `BGB` bit 12, `VREF` = 10, `MREF`, external bias current with `XBL` = 1 |
-| bus 0, bus 1 | `SIG` only |
+| Why 50 kΩ (g2-slot, 1 Dec, criterion 3) | Bus protection. If the slot's `vdd_5v0` is off while another slot or the tester drives a shared bus line, the switches' PMOS drain-to-n-well diodes would draw current from that line. The number came from `analog_switch_small`, which conducts about 7 mA unpowered. All loads behind the resistors were gates, so 50 kΩ cost nothing at DC (`slot_16.spice`, comment at XRB0..3). |
+| Why that no longer holds | The harness's per-slot bus switch (`analog_ena`, register 0x51 bits 7:4) disconnects the slot whenever it is not under test, and all slots share `vdd_5v0`. The switches here are small xgates, which conduct about 0.26 mA unpowered at 3.3 V even without a resistor (`macros/glue/README.md`). And the new uses carry current or need bandwidth. |
+| Current line (bus 3) | The bias currents are about 10 to 50 µA. `pad_ref_rb`'s test deck measures 10.7 to 11.6 µA, and the owner's limits are 35 / 46 µA. Through 50 kΩ that drops 0.5 to 2.3 V, more than a reference-current branch on a 3.0 V supply can give. **2 kΩ: under 0.1 V.** |
+| Voltage line (bus 2) | No DC current; the resistor sets only the settling and limits a fault. **2 kΩ.** |
+| Signal lines (bus 0 / 1) | A trade-off. A larger value isolates `outp` / `outn` from the bus capacitance in E / F. A smaller one gives more bandwidth in C / D: 50 kΩ with 50 pF is 64 kHz. **5 kΩ** gives ten times that, with some isolation left. |
 
-- **Exception:** `OAB` = 11 (or `BGB` = 11) uses both lines alone.
-- **Owner to decide:**
-  - (a) the test script rejects conflicting words, with no hardware cost; or
-  - (b) the decoder enforces a priority, at the cost of more 3.3 V gates.
-  - Recommendation: (a), plus read-back of the decoded state on `dig_out`.
+All three values are proposals (TO CONFIRM 3). They are to be checked by simulation: input-pad stability in E / F with
+the bus capacitance behind 5 kΩ, and the fault current into an unpowered slot. In `ppolyf_u_1k_6p0`, W 1 µm, they are
+L 5 µm and L 2 µm; the layout is to confirm the minimum length.
 
 ## 8. Size estimate (for the floorplan, not a design)
 
 | Item | Count |
 |---|---|
-| Level shifters (`level_shift_5v` chains) | about 33: 4 signal, 12 bias select, 4 core / receiver enable, 4 to-bus, 6 vcm / vref select, 2 monitor, 1 `XBL` |
-| Transmission gates (`xgate`) | about 22, plus 6 new cascoded bias branches (2 per channel) |
-| 3.3 V decoder | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates |
+| Level shifters (`level_shift_5v` chains) | about 34: 4 signal; 12 bias select; 5 core / receiver enables; 3 current-line switches (`iref_oa`, `iref_bg`, `ext_in`); 8 `vcm` / `vref` select, including the two pull-downs; 2 monitor |
+| Transmission gates (`xgate`) | about 17: 8 signal, 6 pad voltage, 2 monitor, 1 external-current input |
+| Cascoded PMOS branches, selected by cascode gate | 12 bias (4 per channel; 6 of them new), 2 reference-current outputs |
+| 3.3 V decoder with priority and read-back | a few dozen `gf180mcu_as_sc_mcu7t3v3` gates |
 
 - **Level-shifter area:** three rows of 12 in R. T. Edwards' arrangement (8.91 µm pitch, 16.3 µm high) take about
   110 × 50 µm.
-- **New `slot_16` ports:** `dig_in7..dig_in23`, `ibias0`, `ibias1`, `vbias`.
+- **New `slot_16` ports:** `dig_in7` … `dig_in23`, `dig_out0` … `dig_out11` (now driven), `ibias0`, `ibias1`, `vbias`.
 
-## 9. Replica bias generator as a macro (owner, 12 Dec)
+## 9. The bias blocks as full macros (owner, 13 Dec)
 
-`pad_ref_rb` is today a layout block: GDS, LVS netlists and xschem sheets. Unlike `OgueyAebischerBias` and
-`ClassABBias` / `ClassABBiasBG`, it has **no README, no testbench and no CACE suite**.
+Today these are layout blocks, each with GDS, LVS netlists and xschem sheets:
+- `pad_ref_rb`, the replica bias generator;
+- `oa_core_pd`, the Oguey-Aebischer core;
+- `bg_core_pd`, the bandgap core.
 
-**Proposal:** a macro, working name **`ReplicaBias`**, built like `OgueyAebischerBias`:
-- the circuit sheets, `bias_tree_rb` + `vcm_rb` + `vref_s2d_rb` + `bypass_rb`, with symbol and README;
-- a testbench and a CACE suite: `vcm` and `vref` over supply, temperature and corners; against `iref` / `ivcm`;
-  start-up; power-down.
-- `pad_ref_rb` stays its layout implementation, as `oa_core_pd` is for the Oguey-Aebischer bias.
-- The ports stay `iref`, `ivcm`, `vcm`, `vref`, `en`, `en_b`.
+Unlike `OgueyAebischerBias` and `ClassABBias` / `ClassABBiasBG`, they have **no README, no testbench and no CACE
+suite**.
 
-## 10. Decisions for the owner
+**Decision (owner, 13 Dec):** all three become full macros, built like `OgueyAebischerBias`. Each gets:
+- its circuit sheets, with symbol and README;
+- a testbench;
+- a CACE suite: outputs over supply, temperature and corners; against the reference currents; start-up; power-down.
 
-1. Bit assignment, the guard `KEY`, and the two isolation codes (sections 2 and 3).
-2. Bus polarity in E / F: input-pad side (sb, proposed) or output-pad side (bd).
-3. Harness current lines: `ibias0` to the pads and `ibias1` to the replica generator (proposed), or one line for all.
-4. Bus 2 / bus 3 conflicts: test script (proposed) or hardware priority.
-5. Read-back on `dig_out`: yes / no, and which bits.
-6. The `ReplicaBias` macro: name, and who builds it.
+**Names and ports stay.** `pad_ref_rb` is the replica-bias macro itself; revision 1's working name `ReplicaBias` is
+dropped (decision 6). Its ports stay `iref`, `ivcm`, `vcm`, `vref`, `en`, `en_b`.
+
+**Builder:** l2-slot, as the owner suggests. TO CONFIRM 5: the coordinator assigns it.
+
+## 10. Decisions (owner, 13 Dec) and what is still to confirm
+
+| # | Question of revision 1 | Decision |
+|---|---|---|
+| 1 | Bit assignment, the guard `KEY`, the two isolation codes | approved; surviving fields keep their bits (section 2) |
+| 2 | Bus polarity in E / F | input-pad side, with the existing sb switches |
+| 3 | Harness current lines | `ibias0` to the pads, `ibias1` to the replica generator, as proposed |
+| 4 | Bus 2 / bus 3 conflicts | reorder the lines first (bus 2 = voltages, bus 3 = currents); any remaining conflict by hardware priority |
+| 5 | Read-back on `dig_out` | yes, after the reordering |
+| 6 | The replica bias macro | `pad_ref_rb` is the macro; `oa_core_pd` and `bg_core_pd` too (section 9) |
+
+**Also decided by the owner, 13 Dec:**
+- one bus line for the external reference current, one for the external bias voltage, one for the monitor (`vcm` or
+  `vref`);
+- smaller bus resistors;
+- separate switch columns for the signals and for the bias currents and voltages.
+
+**To confirm** (marked TO CONFIRM on the sheet):
+
+| # | Item | Proposal |
+|---|---|---|
+| 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` |
+| 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today |
+| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3; check by simulation |
+| 4 | Read-back map (section 2) | the 12-bit map above |
+| 5 | Who builds the three macros (section 9) | l2-slot |
