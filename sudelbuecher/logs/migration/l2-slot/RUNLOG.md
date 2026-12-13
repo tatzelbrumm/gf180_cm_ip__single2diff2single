@@ -562,3 +562,29 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
 - KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, XOR 0, also from a clean worktree;
   oa_core_pd / bg_core_pd / pad_ref_rb rebuilt with XOR 0. Metal3 85.6 um2 in 87 pieces (28 forced pin accesses).
   Open: no supply rails (the previous strip had M1 + M2 + M3 rails for a 0.05 .. 0.45 Ohm vdd path).
+
+## 2026-12-13 (Europe/Berlin) pad cell with all six DDA units; strip without M1 / M2
+
+- Coordinator relayed the owner's answers (keep the strip shape; all six DDA input units in one block; s16_core_ref.py
+  retired; pad75 netlist and pad cell mine), then the decision "the PAD CELL holds all 6 DDA input pairs (M1 / M2 /
+  A1 / A2 / F1 / F2)": 59ec78bc's 4 + 2 is superseded.
+- scripts/l2_slot/stretto_pad.py, block gf180mcu_IOPadSingle2Diff (macros/gf180mcu_IOPadSingle2Diff/pad75): the
+  cdm_right pad as delivered, deg_r6_ab / pmos_dda_tails6 / pmos_dda_pairs6 in one column, rtie_pair, Via2 taps to the
+  pad's rails, Metal1 / Metal2 only. First floorplan (tails, deg, pairs) failed to route in nine attempts: deg_r6_ab's
+  pin fan (Metal2 bars, heads at 1.4 um) blocks every vertical track. With deg at the bottom (its pins facing the
+  tails) it routed on the fourth attempt. Tails at x 0.8 (DV.3 to the pad's edge ring; n-well 1.85 um from the pad's).
+- References: sub-sheet calls lost a join-merged port's node (Xp shifted pad / ana, fixed in card(), no other block
+  changes); the pad's four CDM diodes as cards (the sheet reader skips D); d_sab / s_sab on the ESD FETs; DVSS / VSS
+  one net (named VSS, as Magic names it); the PDK KLayout deck does not extract the ESD FETs or the n+ diodes
+  (kl_drop) and its port check cannot pass (two names on one substrate net, VDD without devices: kl_ports=False);
+  netgen checks the whole pad and the pin list. Dummies: tails6 16 x 1 um, deg_r6_ab and rtie_pair end stripes.
+- A 0.19 x 0.01 um M2.2a notch at two tails pin stubs: post step close_notches (fills touching one shape only).
+- Pad cell: DRC 0, LVS match (port check off), negative fails, Magic DRC 0, netgen match, LU ok (tails 9.53 um /
+  3.2 %). Core-edge pins (pad x): vbp 2.45, outn 6.65, outp 13.65, y 15.75, x 21.35, vref 26.95, yc 34.65, xc 37.45,
+  vcm 41.65.
+- Strip: tails2 / pairs2 / deg_r2 out, west pins at 75.005 - pad x (xc / yc new), IP with its own n-tap bar (its well
+  had lost the tails' taps: LU.4 49.6 um), a substrate tap strip (deg_r2's strip gone: LU.7 2.7 -> 3.3 %), XMDTV 8 um;
+  needed() now keeps a dropped instance's subcircuit out (the negative test had hit the unused unit_r2).
+  119.585 x 75 um (was 135.925). DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, Metal3 67.2 um2.
+- s16_core outline() takes a cell's subcell outline before its bbox (pad wrapper); oa / bg / pad_ref_rb XOR 0.
+- 733e1d4e pushed; notes STRETTO_PAD.md, STRETTO_S2D.md, BACKANNOTATION.md sections 9 / 10.
