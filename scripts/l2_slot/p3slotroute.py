@@ -96,10 +96,19 @@ ART_AT = (1003.9, 164.1)
 # there) with Via4 under the spine. Plate, strap and vias in their own cell PAPST_SHIELD (check: papst_check)
 PAPST_CELL, PAPST_SHIELD = "papst_text", "papst_shield"
 PAPST_AT = (340.0, 29.8)
-PAPST_PLATE = (336.9, 26.8, 798.25, 70.15)
+PAPST_BOX = (-0.1, 0.0, 455.25, 37.35)                 # papst_text's cell box
+PAPST_MARGIN = 3.0                                     # plate "a bit bigger than the text" (owner, 13 Dec 06:40)
+PAPST_PLATE = tuple(round(v, 3) for v in (PAPST_AT[0] + PAPST_BOX[0] - PAPST_MARGIN, PAPST_AT[1] + PAPST_BOX[1] -
+                    PAPST_MARGIN, PAPST_AT[0] + PAPST_BOX[2] + PAPST_MARGIN, PAPST_AT[1] + PAPST_BOX[3] + PAPST_MARGIN))
 # the plate as drawn: MSLOT4.1 allows Metal4 at most 30 um wide without slots, so two strips 21.2 / 21.15 um high
 # with a 1 um gap, joined by a 6 um bar at the west end (where the strap lands)
-PAPST_PLATE_SHAPES = [(336.9, 26.8, 798.25, 48.0), (336.9, 49.0, 798.25, 70.15), (336.9, 26.8, 342.9, 70.15)]
+_px0, _py0, _px1, _py1 = PAPST_PLATE
+PAPST_PLATE_SHAPES = [(_px0, _py0, _px1, round(_py0 + 21.2, 3)), (_px0, round(_py0 + 22.2, 3), _px1, _py1),
+                      (_px0, _py0, round(_px0 + 6.0, 3), _py1)]
+# owner, 13 Dec 06:40: "metal4 plate a bit bigger than the text, coincident with metal5 and above nofill, the fill
+# beneath doesn't matter then": the cell's no-fill markers (PMNDMY 152/5, NDMY 111/5; papst_text has both over its
+# own box) drawn again over the whole plate, in PAPST_SHIELD
+PAPST_NOFILL = {"PMNDMY": (152, 5), "NDMY": (111, 5)}
 PAPST_STRAP = (291.0, 45.0, 337.9, 51.0)
 PAPST_BAND = (326.0, 23.0, 1268.0, 73.0)
 if SM:
@@ -798,6 +807,8 @@ def supplies(routed, final, pad1=None):
         sh = ly.create_cell(PAPST_SHIELD)
         for b in PAPST_PLATE_SHAPES + [PAPST_STRAP]:
             sh.shapes(li["M4"]).insert(db.Box(*[um(v) for v in b]))
+        for lay in PAPST_NOFILL.values():
+            sh.shapes(ly.layer(*lay)).insert(db.Box(*[um(v) for v in PAPST_PLATE]))
         x0, x1 = SPINE["vss_5v0"]
         for q in via_array((max(x0, PAPST_STRAP[0]), PAPST_STRAP[1], x1, PAPST_STRAP[3]), enc=0.1):
             sh.shapes(li["V4"]).insert(db.Box(*[um(t) for t in q]))
@@ -856,8 +867,13 @@ def papst_check(gds):
         if not r.is_empty():
             hit[n] = round(r.area() * ly.dbu ** 2, 2)
     v4 = sh is not None and not db.Region(sh.begin_shapes_rec(ly.find_layer(*LAY["V4"]))).is_empty()
+    nofill = {}                                        # plate area not under each no-fill marker: must be 0
+    for n, lay in PAPST_NOFILL.items():
+        li = ly.find_layer(*lay)
+        cov = db.Region(top.begin_shapes_rec(li)) if li is not None else db.Region()
+        nofill[n] = round((plate - cov).area() * ly.dbu ** 2, 2)
     return dict(at=PAPST_AT, plate=PAPST_PLATE, strap=PAPST_STRAP, placed=placed, shield_v4=v4, shapes=hit,
-                ok=placed and v4 and not hit)
+                nofill_open=nofill, ok=placed and v4 and not hit and not any(nofill.values()))
 
 
 def check_pad_stubs(final, pad1=None):
@@ -1256,7 +1272,8 @@ def check(sheets):
     pc = papst_check(gds) if SM else None
     if pc is not None:
         print(f"slot_16: papst_text at {PAPST_AT} {'placed' if pc['placed'] else 'NOT PLACED'}, vss_5v0 plate "
-              f"{PAPST_PLATE} {'with Via4' if pc['shield_v4'] else 'WITHOUT Via4'}; other shapes: {pc['shapes'] or 'none'}",
+              f"{PAPST_PLATE} {'with Via4' if pc['shield_v4'] else 'WITHOUT Via4'}; other shapes: {pc['shapes'] or 'none'}; "
+              f"plate outside no-fill markers: {pc['nofill_open']}",
               flush=True)
     sc = strip_check(gds)
     print(f"slot_16: harness strips: Metal3 / Via2 within {M3_SPACE} um: {'none' if sc['ok'] else sc}", flush=True)
