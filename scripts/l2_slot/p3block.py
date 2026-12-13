@@ -418,6 +418,21 @@ block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 18.9, 17.0, [
 
 
 
+# s16_bias_rx (g2-slot 899dbfd8; slot pass 13 Dec, owner's option B): the harness / external bias current receiver, three
+# per slot beside s16_switch_matrix. Six devices in two rows: NMOS (MN1 / MN2 mirror 6/6, MSN switch 1/1) at the
+# bottom, PMOS (MP1 / MP2 mirror 20/4 nf 2, MSP pull-up 1/1) above; cells on the 0.7 grid, 2.0 .. 2.7 um apart; ports on
+# the bottom edge.
+_RX_SRC = "899dbfd8:macros/s16_ctrl/netlist/source/s16_bias_rx.spice"
+_RXN, _RXP = 3.5, 15.4
+block("s16_bias_rx", _RX_SRC, "s16_ctrl/s16_bias_rx", 38.5, 31.5, [
+    ("MN1", "l2s_n_w6l6", 2.1, _RXN, None, dict(d="iin", g="iin", s="vss", vss="vss")),
+    ("MN2", "l2s_n_w6l6", 13.3, _RXN, None, dict(d="n2", g="iin", s="vss", vss="vss")),
+    ("MSN", "l2s_n_w1l1", 24.5, _RXN, None, dict(d="p1", g="en", s="n2", vss="vss")),
+    ("MP1", "l2s_p_w20l4nf2", 2.1, _RXP, None, dict(d="p1", g="p1", s="vdd", vdd="vdd")),
+    ("MP2", "l2s_p_w20l4nf2", 16.8, _RXP, None, dict(d="iout", g="p1", s="vdd", vdd="vdd")),
+    ("MSP", "l2s_p_w1l1", 31.5, _RXP, None, dict(d="p1", g="en", s="vdd", vdd="vdd")),
+], {n: ("bottom", 1.0, 37.5) for n in ("en", "iin", "iout", "vdd", "vss")})
+
 # s16_mode: the mode decoder, 22 standard cells (PR 3.92 um) in four abutted rows, alternately mirrored (MX) so that
 # neighbouring rows share a rail: VSS at rows 0 / 1-2 / 3 top, VDD at rows 0-1 / 2-3. Cells abut within a row (rails
 # continuous). One supply pin per rail is routed (the row's first cell); the others are joined by abutment ("_" nets,

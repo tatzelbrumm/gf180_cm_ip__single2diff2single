@@ -21,7 +21,8 @@ NMOS = ("89ed17e7", "macros/nmos_primitives/layout/gds/{c}.gds",
 PASS = ("a242703", "macros/passives/layout/gds/{c}.gds", "macros/passives/netlist/source/{c}.spice")
 MINE = ("b7ad4fa8", "macros/l2_slot_primitives/layout/{c}.gds", "macros/l2_slot_primitives/netlist/{c}.cdl")
 MINE_SF = ("75230c7b", MINE[1], MINE[2])
-MINE_PBCV = ("797633ce", MINE[1], MINE[2])     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+MINE_PBCV = ("797633ce", MINE[1], MINE[2])
+MINE_RX = ("a9628c47", MINE[1], MINE[2])    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
@@ -80,7 +81,7 @@ LOCK = {
     "capb_cb": PASS_R, "capb_vcm": PASS_R, "capb_vref": PASS_R, "pnp8": PASS_R, "bg_res": PASS_R,
     # l2-slot: single transistors and own cells
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
-    "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,
+    "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF, "l2s_n_w6l6": MINE_RX, "l2s_p_w20l4nf2": MINE_RX,
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": SUBG, "l2s_rvcm": OLDMINE,
     # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
     "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
