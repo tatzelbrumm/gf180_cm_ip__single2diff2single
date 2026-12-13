@@ -790,3 +790,10 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - Coordinator clean rerun of l2-slot 8f87b826: pad cell 75 x 350 (KLayout DRC 0, LVS match with port check on / VDD exempt, negative fails, Magic DRC 0, netgen match, LU ok, no Metal3, XOR 0; CONTACT CHECK PASS, PDK CELLS SAME (16), EDGE_SUMMARY ok) and strip 119.585 x 75 (all checks, LU ok, XOR 0). Accepted. Merge waits: sheets of record l2-input-pad 5e599e47 add xc / yc ports to gf180mcu_IOPadSingle2Diff.sym and s2d_slot.sym; their instances slot_16.sch XS2D and the top sheet XP0 must be wired (slot step) before the sheets go onto migration. Asked the owner.
 - Owner: g2-slot wires xc / yc (and vref if crossing) in slot_16.sch XS2D and the top sheet XP0, taking l2-input-pad's split sheets 5e599e47 by path; check_sheets, check_xschem, check_split. Sent. Then sheets + pad cell + strip (l2-slot 8f87b826) go onto migration together.
 - g2-slot 443e1353 (xc / yc / vref wired, sheets 5e599e47 by path) rerun: check_sheets 0, check_xschem 10/10, check_split 0, top cells clean. Merged --no-ff 5e0fcb4f; pad cell + strip + scripts + docs by path from l2-slot 8f87b826 (dc058d3c). Clean rerun of the merged state: pad cell, strip, pad_ref_rb, oa_core_pd, bg_core_pd all checks, XOR 0. ACCEPTANCE added; migration pushed.
+
+## 13 Dec: gate-level switch-matrix decoder (l1-logic-macros 2f429bf4)
+
+- Rerun in a clean worktree: generator byte-identical (122 gates, 37 level shifters); verify_logic 2^25 combinations, 0 mismatches; spice_spot ss 125 °C 3.0/3.0 V, 0 wrong.
+- Taken onto `migration` (commit 1f1d9539): `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md` and an ACCEPTANCE entry. Decoder sheet, `macros/glue/std_mux4_2` and checks stay on `claude/l1-logic-macros`.
+- To the owner: PDK xschem symbol pin-order fault (mux4_2 and nine more), 37 level-shifter rows for l2-slot (needs a go).
+- Still waiting: owner's answer on running the slot CACE deck schematic view myself.
