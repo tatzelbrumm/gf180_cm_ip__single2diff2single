@@ -376,3 +376,37 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
   - Currents at 27 / 125 °C: OA 4.89 / 5.47 µA, BG 5.24 / 5.65 µA, harness and external 5.08 µA.
   - OA off keeps irb and ivcm.
 - Open: the testbenches and CACE templates of pad_ref_rb and bias_dist_pd still place the old bias_dist_pd symbol.
+
+## 2026-12-13 06:15–06:50 UTC: s16_bias_rx absorbed into bias_dist_pd; wired sheets (owner: "Wires, not labels")
+
+- bias_dist_pd now holds the receivers H0, H1 and E (99 devices). The ports iin_h0 en_h0 iin_h1 en_h1 iin_e en_e replace vpg_*/vpc_* in the same position.
+- Matrix: receivers removed; new ports en_rxe, en_rxh0, en_rxh1, rx_ext_in, in l2-slot's order.
+- Slot rewired. s16_bias_rx deleted. Commit 1c3f2489.
+- Wired sheets:
+  - bias_dist_pd: a58356d4.
+  - s16_sm_decoder: 235 nets, 0 labels; 132c903d.
+  - s16_switch_matrix: 90 nets, 0 labels; 0a9febc5.
+- Each sheet: 0 mismatches against the netlist from before its redraw. sel_smoke results unchanged.
+- Tools: scripts/g2slot/wiresheet (grid router that follows xschem's connection rules, plus level-column placement) and scripts/g2slot/bias_dist.
+- Open:
+  - l2-slot's layout folder macros/s16_ctrl/s16_bias_rx;
+  - the decoder sheet is dense around the cells;
+  - the matrix section titles are stale;
+  - the pad_ref_rb and bias_dist_pd testbenches use old symbols.
+
+## 2026-12-13 07:00–07:35 UTC: testbenches and CACE templates on the new symbols
+
+- pad_ref_rb (9a46751b):
+  - testbench and templates on bias_dist_pd 1c3f2489;
+  - fixed a select stub that sat on the ground wire (the symbol is taller now);
+  - netcheck now fails on any "shorted" message;
+  - deck: BG 149/180, OA 53/180 (vcm, because ivcm follows BRB).
+- bias_dist_pd testbench (d166062d): new spec; typical results all pass, except the supply regression row (4.7 %, receiver legs).
+- slot_16 deck (de6dc195):
+  - 24-bit code word;
+  - supply params renamed pv3/pv5: ngspice substituted the .param vdd3 for the matrix's net vdd3, so the decoder ran unpowered;
+  - BG 14/14, OA 3/17, disabled 3/4 (vdd_3v3 675 nA at ff 125 C).
+- Top testbenches and top symbol (cdc086ba):
+  - dig_in8 overlapped s16_an_0 (my 899dbfd8): fixed;
+  - key d20 set; mode sequence on the code word; results as expected.
+- Reported to the coordinator. Not mine, left for g1-test-decks: top CACE tb_ac / tb_dc.

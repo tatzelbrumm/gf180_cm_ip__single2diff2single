@@ -163,3 +163,10 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   margins 0.45 / 0.50 instead of 0.85 (the pairs' floor with 0.85 is 37.8). First tails build: DV.8 (heads 0.39 from
   Dualgate) and NP.5di (open strip ends) fixed; LU.7 2.0 % with two rows, 3.3 % with 3 + 4 rows. All checks clean,
   claude/l1-pmos-arrays 52fd4122; reported to the coordinator.
+- 13 Dec, about 07:00 to 07:12 UTC (owner via coordinator: "The s16_bias_rx must get absorbed into matched transistor
+  arrays on l1 level"; specs from l2-slot): `bd_rxh0_pmos` 50.28 x 22.10, `bd_rxh1_pmos` 48.88 x 22.10, `bd_rxe_pmos`
+  78.92 x 26.06 (new `pmos_rx.py`). First layout put the mirror islands on their own grid: a mirror drain stub had
+  no room beside the cascode sources below it (generator assert); fixed by the template's rule G18 (mirror islands in
+  the cascode columns, same leg per column). First DRC: PP.5a (implant 0.16 instead of 0.23 along the poly at the
+  dummies) fixed. All checks clean, single-row ring, LU.7 >= 4.7 %; claude/l1-pmos-arrays 3fec6251; reported to
+  l2-slot (pins, port order, dummies) and the coordinator.
