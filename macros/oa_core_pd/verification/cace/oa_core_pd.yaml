@@ -1,0 +1,185 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck oa_core_pd (g2-slot, 13 Dec 2026): the core as a full macro (owner 13 Dec, via the coordinator).
+# Written by scripts/g2slot/cace_cores.py; templates = the block testbench oa_core_pd_tb.sch (drawing unchanged) with CACE
+# model and measurement blocks. Limits (owner 13 Dec, Q1 (b)): disabled current <= 10 nA, disabled vdd - vpg <= 50 mV,
+# start-up <= 2 us; regression bands reported only. Corners (Q2): MOS x T x V (no resistor in the core).
+# Sources: macros/oa_core_pd/testbenches/xschem/results/oa_core_pd_tb_all.md (the testbench's all-corner run).
+#--------------------------------------------------------------
+
+name: oa_core_pd
+description: Oguey-Aebischer current reference core (5 uA units), 6 V devices
+PDK: gf180mcuD
+cace_format: 5.2
+
+authorship:
+  designer: Christoph Maier
+  creation_date: December 13, 2026
+  license: Apache-2.0
+
+paths:
+  root: ../..
+  schematic: schematic/xschem
+  netlist: verification/cace/netlist
+  templates: verification/cace/templates
+  documentation: verification/cace/_docs
+  runs: verification/cace/runs
+
+pins:
+  vdd:
+    description: Supply (vdd_5v0)
+    type: power
+    direction: inout
+  vss:
+    description: Ground
+    type: ground
+    direction: inout
+  vpg:
+    description: PMOS mirror gate line
+    type: signal
+    direction: output
+  vpc:
+    description: PMOS cascode gate line
+    type: signal
+    direction: output
+  en:
+    description: Enable, 5 V level
+    type: digital
+    direction: input
+  en_b:
+    description: Enable complement
+    type: digital
+    direction: input
+
+default_conditions:
+  vdd:
+    description: Supply (vdd_5v0)
+    display: vdd
+    unit: V
+    typical: 3.3
+  corner_mos:
+    description: MOS corner
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner, independent of the MOS corner
+    display: Corner R
+    typical: typical
+  temp:
+    description: Temperature
+    display: Temperature
+    unit: °C
+    typical: 27
+
+parameters:
+  on_params:
+    description: "enabled, DC operating point (60 runs)"
+    spec:
+      Iunit:
+        display: "unit current"
+        description: "copy of P0 / P0C into 2.0 V (a bias_dist_pd leg copies 20 x); regression band 0.195 .. 0.317 uA, typical 27 C 3.3 V 0.2440 uA +- 5 %, supply 3.0 -> 5.5 V within +- 2.5 % (reported only, owner 13 Dec; macros/oa_core_pd/testbenches/xschem/results/oa_core_pd_tb_all.md)"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Idut:
+        display: "core supply current"
+        description: "reported"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpg:
+        display: "vpg"
+        description: "reported"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vpc:
+        display: "vpc"
+        description: "reported"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: oa_core_pd_tb_on.sch
+        format: ascii
+        suffix: .data
+        variables: [Iunit, Idut, Vpg, Vpc]
+    conditions:
+      vdd:
+        enumerate: [3.0, 3.3, 5.0, 5.5]
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        typical: typical
+      temp:
+        enumerate: [-40, 27, 125]
+  off_params:
+    description: "disabled (en 0), DC operating point (60 runs)"
+    spec:
+      Idut:
+        display: "disabled supply current"
+        description: "proposed limit (OA-P1, macros/oa_core_pd/testbenches/xschem/results/oa_core_pd_tb_all.md; owner 13 Dec)"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 10}
+      Vgap:
+        display: "disabled vdd - vpg"
+        description: "SVPG holds the mirror off; proposed limit (OA-P2, macros/oa_core_pd/testbenches/xschem/results/oa_core_pd_tb_all.md; owner 13 Dec)"
+        unit: mV
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 50}
+    tool:
+      ngspice:
+        template: oa_core_pd_tb_off.sch
+        format: ascii
+        suffix: .data
+        variables: [Idut, Vgap]
+    conditions:
+      vdd:
+        enumerate: [3.0, 3.3, 5.0, 5.5]
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        typical: typical
+      temp:
+        enumerate: [-40, 27, 125]
+  startup_params:
+    description: "start-up transient: supply and enable ramp 0 -> vdd in 1 us (60 runs)"
+    spec:
+      T90:
+        display: "start-up"
+        description: "90 % of the final unit current after the end of the 1 us ramp; limit (OA-R4 / BG-R4 band, owner 13 Dec; macros/oa_core_pd/testbenches/xschem/results/oa_core_pd_tb_all.md)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 2}
+      Fin:
+        display: "final unit current (8 us)"
+        description: "reported"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: oa_core_pd_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [T90, Fin]
+    conditions:
+      vdd:
+        enumerate: [3.0, 3.3, 5.0, 5.5]
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        typical: typical
+      temp:
+        enumerate: [-40, 27, 125]

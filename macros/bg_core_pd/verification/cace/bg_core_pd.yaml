@@ -1,0 +1,171 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck bg_core_pd (g2-slot, 13 Dec 2026): the core as a full macro (owner 13 Dec, via the coordinator).
+# Written by scripts/g2slot/cace_cores.py; templates = the block testbench bg_core_pd_tb.sch (drawing unchanged) with CACE
+# model and measurement blocks. Limits (owner 13 Dec, Q1 (b)): disabled current <= 10 nA,
+# start-up <= 2 us; regression bands reported only. Corners (Q2): MOS x R independent x T x V.
+# Sources: macros/bg_core_pd/testbenches/xschem/results/bg_core_pd_tb_all.md (the testbench's all-corner run).
+#--------------------------------------------------------------
+
+name: bg_core_pd
+description: Bandgap current reference core, 6 V devices, ppolyf_u_1k resistors
+PDK: gf180mcuD
+cace_format: 5.2
+
+authorship:
+  designer: Christoph Maier
+  creation_date: December 13, 2026
+  license: Apache-2.0
+
+paths:
+  root: ../..
+  schematic: schematic/xschem
+  netlist: verification/cace/netlist
+  templates: verification/cace/templates
+  documentation: verification/cace/_docs
+  runs: verification/cace/runs
+
+pins:
+  vdd:
+    description: Supply (vdd_5v0)
+    type: power
+    direction: inout
+  vss:
+    description: Ground
+    type: ground
+    direction: inout
+  vpg:
+    description: PMOS mirror gate line
+    type: signal
+    direction: output
+  vpc:
+    description: PMOS cascode gate line
+    type: signal
+    direction: output
+  en:
+    description: Enable, 5 V level
+    type: digital
+    direction: input
+  en_b:
+    description: Enable complement
+    type: digital
+    direction: input
+
+default_conditions:
+  vdd:
+    description: Supply (vdd_5v0)
+    display: vdd
+    unit: V
+    typical: 3.3
+  corner_mos:
+    description: MOS corner
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner, independent of the MOS corner
+    display: Corner R
+    typical: typical
+  temp:
+    description: Temperature
+    display: Temperature
+    unit: °C
+    typical: 27
+
+parameters:
+  on_params:
+    description: "enabled, DC operating point (180 runs)"
+    spec:
+      VIR:
+        display: "I x R_unit"
+        description: "BG leg (PB / PBC 1 : 1) into the pads' unit resistor (4 x ppolyf 1 x 36.3 um); regression band 0.73 .. 0.83 V, temperature -2 .. +1.5 %, supply 3.0 -> 5.5 V within +- 5 % (reported only, owner 13 Dec; macros/bg_core_pd/testbenches/xschem/results/bg_core_pd_tb_all.md)"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Idut:
+        display: "core supply current"
+        description: "reported"
+        unit: uA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+      Vcas:
+        display: "vpg - vpc"
+        description: "reported"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: bg_core_pd_tb_on.sch
+        format: ascii
+        suffix: .data
+        variables: [VIR, Idut, Vcas]
+    conditions:
+      vdd:
+        enumerate: [3.0, 3.3, 5.0, 5.5]
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      temp:
+        enumerate: [-40, 27, 125]
+  off_params:
+    description: "disabled (en 0), DC operating point (180 runs)"
+    spec:
+      Idut:
+        display: "disabled supply current"
+        description: "proposed limit (BG-P1, macros/bg_core_pd/testbenches/xschem/results/bg_core_pd_tb_all.md; owner 13 Dec)"
+        unit: nA
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 10}
+    tool:
+      ngspice:
+        template: bg_core_pd_tb_off.sch
+        format: ascii
+        suffix: .data
+        variables: [Idut]
+    conditions:
+      vdd:
+        enumerate: [3.0, 3.3, 5.0, 5.5]
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      temp:
+        enumerate: [-40, 27, 125]
+  startup_params:
+    description: "start-up transient: supply and enable ramp 0 -> vdd in 1 us (180 runs)"
+    spec:
+      T90:
+        display: "start-up"
+        description: "90 % of the final I x R_unit after the end of the 1 us ramp; limit (OA-R4 / BG-R4 band, owner 13 Dec; macros/bg_core_pd/testbenches/xschem/results/bg_core_pd_tb_all.md)"
+        unit: us
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: 2}
+      Fin:
+        display: "final I x R_unit (8 us)"
+        description: "reported"
+        unit: V
+        minimum: {value: any}
+        typical: {value: any}
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: bg_core_pd_tb_startup.sch
+        format: ascii
+        suffix: .data
+        variables: [T90, Fin]
+    conditions:
+      vdd:
+        enumerate: [3.0, 3.3, 5.0, 5.5]
+      corner_mos:
+        enumerate: [typical, ff, ss, sf, fs]
+      corner_r:
+        enumerate: [typical, ff, ss]
+      temp:
+        enumerate: [-40, 27, 125]
