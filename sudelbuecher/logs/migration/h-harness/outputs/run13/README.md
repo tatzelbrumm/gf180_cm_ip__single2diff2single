@@ -7,3 +7,5 @@
 `lvs-top.log.xz`, `comp_gf180mcu_ocd_chipalooza.lvs-top.out.xz`: make lvs-top as committed (no workaround): runs to the end; Netlists do not match, layout 841 devices / 1905 nets, reference 757 / 1848.
 
 `lvs-top.padspice.log.xz`: lvs-top with the two slot 16 pads' spice read in as well (`padspice_applied.diff`, scratch only): same counts as without.
+
+`gf180mcu_padframe.extracted.spice.xz`, `comp_gf180mcu_padframe.out.xz`, logs: make extract-padframe (rc 0, 834 s) and make lvs-padframe as committed.
