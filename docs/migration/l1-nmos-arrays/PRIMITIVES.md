@@ -985,3 +985,86 @@ magic_drc  PASS  COUNT 0
 magic_lvs  PASS  verification/nmirror_rb_slot/magic/nmirror_rb_slot.magic_lvs.out
 ```
 - Files: `macros/nmos_primitives/layout/gds/nmirror_rb_slot.gds`, netlists `macros/nmos_primitives/netlist/schematic/nmirror_rb_slot_klayout.cdl` (KLayout LVS) and `nmirror_rb_slot_magic.spice` (netgen), reports `macros/nmos_primitives/verification/nmirror_rb_slot/`.
+
+## `bd_rx_nmos`
+
+Receiver mirror MN1 (diode on `iin`) / MN2 (drain `n2`), 6 / 6 um each as two islands of 3 um (layout split:
+nf 2 each), ONE gate line `iin`, L 6 um, common centroid: dummy MN1 MN2 MN2 MN1 dummy; end dummies 1 / 6 um,
+D = S = `vss`, G = `iin`, strapped. MSN (the enable switch, 1 / 1 um, gate `en`) is not in this cell (another size
+and gate; l2-slot places it); `n2` is a pin.
+
+- Outline (PR_bndry): **19.68 x 10.60 um**, area 208.61 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 3.0 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `iin` 6, `n2` 12.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `MN1` 2 fingers, dx 0.0 um, drow 0; `MN2` 2 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate iin): COMP x 1.94 to 17.74 um, y 1.3 to 8.26 um; S/D buses (y um) `n2` 9.33; gate buses `iin` 8.67.
+- Gate lines (one poly line each, bottom first): `iin` L 6.0 um through 6 islands. Patterns: `* MN1 MN2 MN2 MN1 *`.
+
+![bd_rx_nmos](../../../macros/nmos_primitives/render/bd_rx_nmos_legible.png)
+
+Gate abutment, zoom: ![bd_rx_nmos abutment](../../../macros/nmos_primitives/render/bd_rx_nmos_abutment.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `iin` | Metal2 | W | 1.370 | 8.670 | 0.38 |
+| `iin` | Metal2 | E | 18.310 | 8.670 | 0.38 |
+| `n2` | Metal2 | W | 6.870 | 9.330 | 0.38 |
+| `n2` | Metal2 | E | 12.810 | 9.330 | 0.38 |
+| `vss` | Metal1 ring | S | 9.840 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 9.840 | 10.010 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 5.300 | 0.38 |
+| `vss` | Metal1 ring | E | 19.090 | 5.300 | 0.38 |
+
+- Checks (`macros/nmos_primitives/verification/bd_rx_nmos/summary.txt`):
+
+```
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/bd_rx_nmos/magic/bd_rx_nmos.magic_lvs.out
+```
+- Files: `macros/nmos_primitives/layout/gds/bd_rx_nmos.gds`, netlists `macros/nmos_primitives/netlist/schematic/bd_rx_nmos_klayout.cdl` (KLayout LVS) and `bd_rx_nmos_magic.spice` (netgen), reports `macros/nmos_primitives/verification/bd_rx_nmos/`.
+
+## `bd_rx_nmos_sw`
+
+As `bd_rx_nmos`, with MSN (s `n2`, d `vpc`, g `en`, 1 / 1 um) on its own gate line `en` above the mirror, at
+the east end; `n2` is internal (no pin), `en` and `vpc` come out at the east end. Costs 3.44 um of cell height
+(19.68 x 14.04 instead of 19.68 x 10.60), most of it an empty band west of MSN.
+
+- Outline (PR_bndry): **19.68 x 14.04 um**, area 276.31 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 3.0 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
+- Vias per S/D stub (net, vias): `iin` 6, `n2` 2, `n2` 12, `vpc` 2.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `MN1` 2 fingers, dx 0.0 um, drow 0; `MN2` 2 fingers, dx 0.0 um, drow 0; `MSN` 1 fingers, dx 0.0 um, drow 0
+- Row 0 (up, gate iin): COMP x 1.94 to 17.74 um, y 1.3 to 8.26 um; S/D buses (y um) `n2` 9.33; gate buses `iin` 8.67.
+- Row 1 (up, gate en): COMP x 16.74 to 17.74 um, y 9.74 to 11.7 um; S/D buses (y um) `n2` 9.33, `vpc` 12.11; gate buses `en` 12.77.
+- Gate lines (one poly line each, bottom first): `iin` L 6.0 um through 6 islands; `en` L 1.0 um through 1 islands. Patterns: `* MN1 MN2 MN2 MN1 *` / `MSN (east)`.
+
+![bd_rx_nmos_sw](../../../macros/nmos_primitives/render/bd_rx_nmos_sw_legible.png)
+
+Gate abutment, zoom: ![bd_rx_nmos_sw abutment](../../../macros/nmos_primitives/render/bd_rx_nmos_sw_abutment.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `iin` | Metal2 | W | 1.370 | 8.670 | 0.38 |
+| `iin` | Metal2 | E | 18.310 | 8.670 | 0.38 |
+| `vpc` | Metal2 | W | 17.240 | 12.110 | 0.38 |
+| `en` | Metal2 | W | 16.170 | 12.770 | 0.38 |
+| `en` | Metal2 | E | 18.310 | 12.770 | 0.38 |
+| `vss` | Metal1 ring | S | 9.840 | 0.590 | 0.38 |
+| `vss` | Metal1 ring | N | 9.840 | 13.450 | 0.38 |
+| `vss` | Metal1 ring | W | 0.590 | 7.020 | 0.38 |
+| `vss` | Metal1 ring | E | 19.090 | 7.020 | 0.38 |
+
+- Checks (`macros/nmos_primitives/verification/bd_rx_nmos_sw/summary.txt`):
+
+```
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/bd_rx_nmos_sw/magic/bd_rx_nmos_sw.magic_lvs.out
+```
+- Files: `macros/nmos_primitives/layout/gds/bd_rx_nmos_sw.gds`, netlists `macros/nmos_primitives/netlist/schematic/bd_rx_nmos_sw_klayout.cdl` (KLayout LVS) and `bd_rx_nmos_sw_magic.spice` (netgen), reports `macros/nmos_primitives/verification/bd_rx_nmos_sw/`.

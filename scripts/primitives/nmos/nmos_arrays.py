@@ -1206,3 +1206,35 @@ PRIMITIVES.pop("nsink_s2d_narrow", None)
 # single transistors, so neither cell has a user.
 PRIMITIVES.pop("oa_nsmall_slot", None)
 PRIMITIVES.pop("nsw_rb_slot", None)
+
+
+# ---- receiver NMOS of bias_dist_pd (owner, 13 Dec: "The s16_bias_rx must get absorbed into matched transistor arrays
+# on l1 level"; spec from l2-slot). Sheet: claude/g2-slot 1c3f2489, macros/bias_dist_pd/netlist/source/bias_dist_pd.spice,
+# three receivers x = h0, h1, e: MN1_x (iin_x diode, 6/6), MN2_x (n2_x, gate iin_x, 6/6), MSN_x (vpc_x / en_x / n2_x,
+# 1/1). ONE receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot;
+# generic net names iin, n2, vpc, en, vss.
+def _rx_line():
+    M1, M2 = _isl("MN1", 3.0, "vss", "iin"), _isl("MN2", 3.0, "vss", "n2")
+    return dict(gate="iin", l=6.0, islands=[_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)])
+
+
+def bd_rx_nmos(**k):
+    """Receiver mirror MN1 (diode on `iin`) / MN2 (drain `n2`), 6 / 6 um each as two islands of 3 um (layout split:
+    nf 2 each), ONE gate line `iin`, L 6 um, common centroid: dummy MN1 MN2 MN2 MN1 dummy; end dummies 1 / 6 um,
+    D = S = `vss`, G = `iin`, strapped. MSN (the enable switch, 1 / 1 um, gate `en`) is not in this cell (another size
+    and gate; l2-slot places it); `n2` is a pin."""
+    return _line_spec("bd_rx_nmos", [_rx_line()], 3.0, 6.0, opts=dict(COMPACT, tb=0.22),
+                      meta=dict(pattern=["* MN1 MN2 MN2 MN1 *"]), **{**CKW, **k})
+
+
+def bd_rx_nmos_sw(**k):
+    """As `bd_rx_nmos`, with MSN (s `n2`, d `vpc`, g `en`, 1 / 1 um) on its own gate line `en` above the mirror, at
+    the east end; `n2` is internal (no pin), `en` and `vpc` come out at the east end. Costs 3.44 um of cell height
+    (19.68 x 14.04 instead of 19.68 x 10.60), most of it an empty band west of MSN."""
+    l1 = dict(gate="en", l=1.0, islands=[_isl("MSN", 1.0, "n2", "vpc")], align="east")
+    return _line_spec("bd_rx_nmos_sw", [_rx_line(), l1], 3.0, 6.0,
+                      opts=dict(COMPACT, orient=[1, 1], tb=0.22, internal=["n2"]),
+                      meta=dict(pattern=["* MN1 MN2 MN2 MN1 *", "MSN (east)"]), **{**CKW, **k})
+
+
+PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos, "bd_rx_nmos_sw": bd_rx_nmos_sw})

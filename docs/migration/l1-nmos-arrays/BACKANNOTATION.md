@@ -4,6 +4,15 @@ Rule 7 of `docs/launch/L2_REJOIN_STRETTO_TASK.md`: a finger split, a series devi
 by the layout is listed here, and goes into the block's xschem sheet. Total W and L of every device are those of the
 sheets unless a row says otherwise.
 
+## Receiver NMOS of bias_dist_pd (13 Dec; `bd_rx_nmos`, `bd_rx_nmos_sw`)
+
+| Cell | Device / sheet (`bias_dist_pd`, g2-slot 1c3f2489) | Change | Sheet action |
+| --- | --- | --- | --- |
+| both | MN1_x, MN2_x 6 / 6 nf 1 | two islands of 3 / 6 um each (common centroid MN1 MN2 MN2 MN1): **nf 2** (separate islands: m = 2) | nf 2 (or m 2) |
+| both | (new) end dummies | 2 x 1 / 6 um, D = S = `vss`, G = `iin_x`, per receiver | add, or leave to LVS (they merge to one device W 2 / L 6 per receiver) |
+| `bd_rx_nmos` | MSN_x 1 / 1 | not in the cell: l2-slot places it | none |
+| `bd_rx_nmos_sw` | MSN_x 1 / 1 | in the cell, on its own line | none |
+
 ## Second review of 9 Dec (dummies, placement, break-ups)
 
 | Cell | Device / sheet | Change | Sheet action |

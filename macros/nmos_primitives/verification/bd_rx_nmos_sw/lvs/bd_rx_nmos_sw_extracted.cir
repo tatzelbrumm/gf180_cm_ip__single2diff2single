@@ -1,0 +1,8 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 13/12/2026 07:00
+
+.SUBCKT bd_rx_nmos_sw en iin vpc vss
+M$1 vpc en \$3 vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$2 vss iin vss vss nfet_06v0 L=6U W=2U AS=0.96P AD=0.96P PS=5.92U PD=5.92U
+M$3 iin iin vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U PD=13.92U
+M$4 \$3 iin vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=13.92U PD=13.92U
+.ENDS bd_rx_nmos_sw

@@ -1,0 +1,7 @@
+* reference netlist of bd_rx_nmos_sw for Magic + netgen LVS (gf180prim)
+.subckt bd_rx_nmos_sw iin vpc en vss
+XM0 iin iin vss vss nfet_06v0 L=6u W=6u nf=2 m=1
+XM1 n2 en vpc vss nfet_06v0 L=1u W=1u nf=1 m=1
+XM2 n2 iin vss vss nfet_06v0 L=6u W=6u nf=2 m=1
+XM3 vss iin vss vss nfet_06v0 L=6u W=2u nf=2 m=1
+.ends

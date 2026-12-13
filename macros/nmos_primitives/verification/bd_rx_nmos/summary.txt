@@ -1,0 +1,4 @@
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/bd_rx_nmos/magic/bd_rx_nmos.magic_lvs.out

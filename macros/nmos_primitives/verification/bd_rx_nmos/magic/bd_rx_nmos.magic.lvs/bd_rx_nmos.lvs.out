@@ -1,0 +1,38 @@
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Class bd_rx_nmos (0):  Merged 3 parallel devices.
+Subcircuit summary:
+Circuit 1: bd_rx_nmos                      |Circuit 2: bd_rx_nmos                      
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (6->3)                           |nfet_06v0 (3)                              
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: bd_rx_nmos                      |Circuit 2: bd_rx_nmos                      
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+iin                                        |iin                                        
+n2                                         |n2                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes bd_rx_nmos and bd_rx_nmos are equivalent.
+
+Final result: Circuits match uniquely.
+.

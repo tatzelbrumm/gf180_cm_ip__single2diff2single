@@ -78,6 +78,7 @@ class LineArray(MosArray):
                                                   # facing lines differ in length by less than a via pitch, e.g. the
                                                   # v8 input sink with BN's 6.075 um fingers); off: cells as released
         TRIM = lo_.get("trim", True)              # buses only as long as their landings (owner, 9 Dec, 2nd review)
+        INTERNAL = set(lo_.get("internal", []))   # nets that get a bus but no pin (internal nodes, e.g. a switch node)
         TAPS = lo_.get("taps", False)             # a shared channel of the ring net only: P+ tap strip
         lines = s.lines
         nl = len(lines)
@@ -182,7 +183,9 @@ class LineArray(MosArray):
         # common x origin: centre the lines on the longest one
         xmax = max(p["ex1"] - p["ex0"] for p in plans)
         for p in plans:
-            p["dx"] = snap((xmax - (p["ex1"] - p["ex0"])) / 2) - p["ex0"]
+            al = lines[plans.index(p)].get("align", "centre")   # a line may sit at the west or east end instead
+            off = {"west": 0, "east": xmax - (p["ex1"] - p["ex0"])}.get(al, snap((xmax - (p["ex1"] - p["ex0"])) / 2))
+            p["dx"] = off - p["ex0"]
 
         # ---- stack the lines and place the buses (global y) -------------------------------------------
         yoff, busy = [], [dict(s={}, d={}) for _ in range(nl)]
@@ -605,6 +608,8 @@ class LineArray(MosArray):
                     if xs_:
                         bx0, bx1 = min(xs_), max(xs_)
                 self.box("m2", bx0, gy - BW // 2, bx1, gy + BW // 2)
+                if net in INTERNAL:                              # an internal node: a bus, but no label, no pin
+                    continue
                 ends = ((bx0, "W"), (bx1, "E")) if bx1 - bx0 >= 1200 else (((bx0 + bx1) // 2, "W"),)
                 for xe, side in ends:
                     dx_ = 0 if len(ends) == 1 else (200 if side == "W" else -200)
