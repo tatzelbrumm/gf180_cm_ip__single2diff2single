@@ -618,3 +618,34 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
 - Pad cell: DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, core-edge pins unchanged. Strip:
   reference from 5e599e47, layout XOR 0. Clean rerun of 8f87b826: XOR 0 both, all checks repeat. Reported.
 - vbp at strip y 72.555 kept (no rails in the strip). Open: PEX ana vs outp / outn / vcm (later); xc / yc at the slot step.
+
+## 2026-12-13 (Europe/Berlin) slot pass of slot_16 (owner's go 03:10 UTC, via the coordinator)
+
+- Merged migration b0e1c0e8 (1a7611f3). Strip s2d_slot rebuilt with the task R east interface (east pins + supply
+  landings) and kept off the harness Metal3 strip over s16_an[0] and the pad's Metal1 rail (aa0fea0f: DRC 0, LVS match,
+  Magic 0, netgen match, LU ok). Input pad views from pad75 (4e98f458: 9 core-edge pins, xc / yc added to make_pad_views).
+- Blocks placed (c0e7654d): s2d_slot, d2s_slot, pad_ref_rb 71.10 x 46.41, bypass caps 1296 / 576, oa_core_pd and
+  bg_core_pd as checked, XBG R0. The P1 joint oa_core_pd / bias_dist_pd was dropped: rows 12.29 um apart, width off grid.
+- Routed on the first attempt (6d1bc576): 67 nets, Metal1 170, Metal2 8465, Metal3 197 um2; supplies as task R.
+- Checks (83691efc): KLayout DRC 0, LVS match with ports, negative fails, rails and harness strips clean, strip probe
+  ok, Magic DRC 0, netgen match, LU ok. Clean-worktree rebuild byte-identical, XOR 0. stretto_pad.py checks: PASS.
+- rcx / pex re-extracted from the candidate (4fdfc328; rcx_slot16.py --source for a GDS not yet delivered).
+- Package (make_package.sh) with the old s16_ctrl: MAKE_PACKAGE ok, view LVS PASS both pads, interface DRC 0 items.
+  Not committed; held until the decoder question is settled.
+- Decoder s16_sm_decoder (l1-logic-macros 9f3acbe4, accepted f265fffd): it fits the reserved box at (384.3, 21.0);
+  decoder_fit.py shows shared cells identical, DRC 0 (d0089929). Not integrated: its outputs drive the switch matrix,
+  whose sheet is a functional draft (xgates for bias selection, s16_bias_rx symbol only, no slot sheet with it).
+  Reported to the coordinator as A (deliver with old s16_ctrl, switch matrix next pass) or B (switch matrix first).
+
+## 2026-12-13 (Europe/Berlin) option B: slot side of the switch matrix (owner 03:50 UTC "go for the new block")
+
+- Fallback package with the old s16_ctrl committed (923c8f10) and then dropped by the owner ("do not use the fallback").
+- Agreed with l1-logic-macros: s16_switch_matrix ~570 x 200 at (384.3, 21.0), harness pins on its east edge in the
+  wrapper's order, analog / enable pins west, vdd3 bottom, vdd5 / vss top; receivers outside the block (mine).
+- s16_bias_rx from g2-slot 899dbfd8 (f22b9e53): DRC 0, LVS match, Magic 0, netgen match (LU.7 guideline < 3 %).
+- Slot flow switch-matrix mode (354bb854, cc282525): g2-slot's slot sheet taken by path; receivers and XIS / XID
+  placed; strip nets from the sheet; supply-tied pins to the block taps; 37-pin fan-in on unique grid rows; Metal4
+  straps to the block's supply pads; KLayout reference with glue cells flattened. Dry run with a stand-in block:
+  routed first attempt, DRC 0, LVS match, Magic 0, netgen match.
+- Owner 04:10: bias_dist_pd is redesigned (4 branches per channel), receivers with PMOS outputs; sheets ~05:15.
+  Prepared: p3block automatic placer (463e5a9d; today's bias_dist_pd sheet -> 196.7 x 50.4, all checks pass).

@@ -338,3 +338,41 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
   a dropped variable in a generator edit. Stray label gh in vcm_rb removed.
 - oa_core_pd / bg_core_pd decks from the block testbenches (cace_cores.py): all pass (OA 180, BG 540 runs).
 - Commits 45d90660, 6bfd2a92, 7a03e694, a5b63c9c. Reported to the coordinator.
+
+## 2026-12-13 04:10 UTC: switch matrix into slot_16 (owner: "go for the new block. cut corners with the layout.")
+
+- Took `macros/s16_ctrl/` and `macros/glue/std_mux4_2` by path from claude/l1-logic-macros 9f3acbe4.
+- `s16_bias_rx` drawn as six devices behind the existing symbol (pins en iin iout vdd vss):
+  - NMOS diode MN1 6u/6u, mirror MN2, series switch MSN 1u/1u;
+  - PMOS mirror MP1/MP2 20u/4u nf 2, pull-up MSP 1u/1u;
+  - en is 5 V (from s16_ls5).
+- New `s16_switch_matrix.sym`.
+- slot_16:
+  - XC is now the matrix;
+  - removed: RB0..3, the RR dummies, XPDV/XPDR, XDO0..11;
+  - XIS/XID added (std_inv_2 for en_3v3_b);
+  - bias_dist_pd pins unchanged: selbg = 0, iout1 → i_oa, ivcm → i_bg, iout0 → the replica's ivcm, iout2 off.
+- Ports dig_in7..23, ibias0, ibias1, vbias appended in the slot and top sheet, symbol and netlist.
+- check_sheets: 14 sheets, 0 mismatches. Slot and top: 0 IS MISSING, no net<N>. Commit 899dbfd8.
+- Smoke check (typical, 27 / 125 °C, commit 32b4bae2):
+  - xgates fine: 5 mV drop, < 0.4 % change over temperature;
+  - receiver +5.2 %;
+  - a shared source net splits one leg: 2.56 µA each (−49 %). Reported; no redesign without the owner.
+- Open:
+  - 5 testbenches place the top symbol and now have 20 open pins (not touched);
+  - the slot CACE template drives only dig_in0..6, so the deck needs reworking for the matrix.
+
+## 2026-12-13 04:30 UTC: bias_dist_pd redesign, per-channel sources (owner: "DO NOT WASTE TIME WITH bias_dist_pd LEFT AS IT IS")
+
+- bias_dist_pd (81 devices):
+  - irb, ivcm, s2d_iref and d2s_iref each get four cascoded legs: OA, BG, harness receiver, external receiver;
+  - iref (bus 3) gets OA and BG legs;
+  - selection is one-hot by cascode gate (TN / TP / PU) from the decoder's 28 select lines;
+  - ivcm follows BRB.
+- s16_bias_rx outputs the gate lines vpg / vpc (MPR 24u/4u nf 4 + MPRC 12u/1u nf 2).
+- s16_switch_matrix.sch: the 14 bias xgates are gone; the select lines, gate lines and bus3 are now ports. The decoder is unchanged.
+- check_sheets 0. Commit 169c15ca.
+- Smoke check (bdadd2a1): each channel gets its own leg.
+  - Currents at 27 / 125 °C: OA 4.89 / 5.47 µA, BG 5.24 / 5.65 µA, harness and external 5.08 µA.
+  - OA off keeps irb and ivcm.
+- Open: the testbenches and CACE templates of pad_ref_rb and bias_dist_pd still place the old bias_dist_pd symbol.
