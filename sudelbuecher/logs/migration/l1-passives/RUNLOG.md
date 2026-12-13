@@ -197,3 +197,16 @@ across the compaction; 20 turns, 1 to 12 December, the compaction summary not ex
 `tools/redact_chatlog.py --keep-address` (header names no model, model identifiers -> `[model]`: 4 identifiers and
 41 names; no identifier left, only regex patterns of earlier redaction commands). Written over
 `sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md`; README entry extended to 12 December.
+
+## 2026-12-13
+
+**Coordinator, for the owner (13 Dec): narrow variant of `deg_r6_ab`** for the input pad's free left column (37.25 um
+device keep-out, about 131 um for `pmos_dda_pairs6` + `pmos_dda_tails6` + this cell); new cell, released one unchanged,
+width <= 37.0, height <= about 46.
+- `deg_r6_ab`'s 38.00 um = 36.00 um of stripes + 1.0 um per side (tie bars 0.5-0.9 um beside the row, boundary 0.1
+  beyond them). New `narrow` option in `rstripes.build` / `deg_r.py --narrow`: dummies tied to the tap strip by
+  0.6 um Metal1 over themselves, tap strip 0.3 um beyond the poly, sides 0.1 um beyond RESISTOR.
+- First run 43.80 high: `--narrow` without `--strip` took the ring's 1.6 um bottom gap; `deg_r.py` now sets strip
+  when narrow. Result `deg_r6_slim` 37.00 x 43.65 um: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS match,
+  shared flow pass, negative test PASS. All 16 released cells regenerated: XOR 0. Pushed `0aefceca`; cell name,
+  outline, pins and commit sent to the coordinator.
