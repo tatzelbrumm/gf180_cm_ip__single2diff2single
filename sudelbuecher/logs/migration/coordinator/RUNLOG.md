@@ -742,3 +742,4 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
   DEVICES v6, bypass-cap macro at slot level in slot_16.sch, replica verification runs approved.
 - Owner: re-lay s2d_slot and pad_ref_rb (with separate bypass caps) together. Sent to l2-slot: s2d_slot from 3510adf9,
   cap-macro generator with aspect ratio, pad_ref_rb after g2-slot's device list; slot pass not started.
+- Input pad redesign 3510adf9 accepted by rerun (check_xschem 10/10 + unsplit, check_split 0, accept.py 4 supplies, window identical to v8) and merged into migration 54a0d32e (ACCEPTANCE 2b0652ff). g2-slot and l2-slot told to merge migration.
