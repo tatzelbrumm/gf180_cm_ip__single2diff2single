@@ -1689,3 +1689,22 @@ netgen's wording "match ... with property errors". The output pad's view LVS rep
   unmerged blocks.
 - Open: bandgap-reference vref band at both ends; RB2 / RB3 bus loading on the replica (switch matrix TO CONFIRM 3);
   slot pass (slot_16 still holds the old blocks).
+
+## Input pad cell and strip with all six DDA units: claude/g2-slot 443e1353 (merged 5e0fcb4f) and claude/l2-slot 8f87b826 (by path, dc058d3c)
+
+- Owner (13 Dec): all DDA input transistors in ONE block, the pad cell; narrow PMOS cells and deg_r6_slim; thin-dummy
+  resistor cells; the slot side (l2-slot) owns pad cell and strip; sheets of record l2-input-pad 5e599e47; g2-slot
+  wires xc / yc / vref in slot_16 and the top sheet.
+- Reruns in clean worktrees (13 Dec):
+
+| Item | Commit | Result |
+| --- | --- | --- |
+| Sheets | g2-slot 443e1353 | check_sheets 0 (13 sheets); check_xschem 10 of 10; check_split 90 devices / 60 nets / 0 mismatches; slot_16 and top sheet: 0 IS MISSING, no net<N> in the top cells |
+| Pad cell 75 x 350 um, no Metal3 | l2-slot 8f87b826 and merged dc058d3c | KLayout DRC 0, LVS match (port check on, VDD exempt), negative fails, Magic DRC 0, netgen match (DVSS / VSS separate), LU ok, XOR 0; CONTACT CHECK PASS, PDK CELLS SAME (16), EDGE_SUMMARY ok |
+| Strip s2d_slot 119.585 x 75 um | l2-slot 8f87b826 and merged dc058d3c | all checks, LU ok, XOR 0 |
+| pad_ref_rb, oa_core_pd, bg_core_pd | merged dc058d3c | all checks, XOR 0 |
+
+- Not taken: l2-input-pad's own pad cell 0a35f1bd.
+- Open: the slot CACE deck (template has xc / yc, not rerun since the split); the delivered rcx slot_16 has no xc / yc
+  until re-extracted; pad testbench sheets (ESD templates, tb_input, tb_dc) leave xc / yc open; PEX coupling of ana;
+  slot pass.
