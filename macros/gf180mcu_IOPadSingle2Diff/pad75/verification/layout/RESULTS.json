@@ -1,12 +1,12 @@
 {
  "block": "gf180mcu_IOPadSingle2Diff",
- "sheets_commit": "32af3ed7",
+ "sheets_commit": "db20c46f",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/drc/gf180mcu_IOPadSingle2Diff.klayout.drc/gf180mcu_IOPadSingle2Diff.lyrdb",
  "lvs": true,
  "lvs_log": "macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/lvs/gf180mcu_IOPadSingle2Diff.lvs.log",
- "lvs_port_check": "off (kl_ports=False; netgen checks the pin list)",
+ "lvs_port_check": "on, without VDD (ports without devices; netgen checks them)",
  "negative": {
   "changed": "MTa",
   "fails": true,
@@ -16,7 +16,7 @@
  "netgen": true,
  "magic_report": "macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/magic/gf180mcu_IOPadSingle2Diff.magic.drc/gf180mcu_IOPadSingle2Diff.magic.drc.rpt",
  "netgen_report": "macros/gf180mcu_IOPadSingle2Diff/pad75/verification/layout/magic/gf180mcu_IOPadSingle2Diff.magic.lvs/gf180mcu_IOPadSingle2Diff.lvs.out",
- "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 4 (44.6, 280.1; 24.9 x 10.6 um) | LU.4 | 0.84 (ok) | - |\n| n-well 5 (1.7, 263.1; 38.4 x 40.9 um) | LU.4 | 9.53 (ok) | 3.2 % (ok) |\n| n-well 7 (3.4, 311.4; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 8 (10.3, 311.4; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 9 (17.2, 311.4; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 10 (24.2, 311.4; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 11 (31.1, 311.4; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 12 (38.1, 311.4; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 13 (3.4, 325.7; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 14 (10.3, 325.7; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 15 (17.2, 325.7; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 16 (24.2, 325.7; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 17 (31.1, 325.7; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| n-well 18 (38.1, 325.7; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |\n| substrate | LU.3 | 0.84 (ok) | - |\n| Latchup_MK diffusion: 2136.0 um2 in n-wells, 1798.2 um2 in the substrate (left out above) | IO.1-IO.4 | not checked | - |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %.",
+ "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| n-well 4 (44.6, 280.1; 24.9 x 10.6 um) | LU.4 | 0.84 (ok) | - |\n| n-well 5 (3.0, 262.5; 35.7 x 43.4 um) | LU.4 | 9.53 (ok) | 3.3 % (ok) |\n| n-well 7 (3.0, 312.1; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 8 (9.2, 312.1; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 9 (15.6, 312.1; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 10 (21.9, 312.1; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 11 (28.2, 312.1; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 12 (34.5, 312.1; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 13 (3.0, 325.9; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 14 (9.2, 325.9; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 15 (15.6, 325.9; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 16 (21.9, 325.9; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 17 (28.2, 325.9; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| n-well 18 (34.5, 325.9; 4.6 x 12.1 um) | LU.4 | 10.52 (ok) | 3.9 % (ok) |\n| substrate | LU.3 | 0.84 (ok) | - |\n| Latchup_MK diffusion: 2136.0 um2 in n-wells, 1798.2 um2 in the substrate (left out above) | IO.1-IO.4 | not checked | - |\n\n**Verdict:** LU.3 / LU.4 (rules, MV <= 15 um): 0 over the limit; 0 without a tap in the region. LU.7* (guideline, Design Manual 14.3.1, > 3 %): 0 below 3 %.",
  "size": [
   75.0,
   350.0
@@ -735,28 +735,28 @@
    "netlist": "-"
   },
   "s2p_tails": {
-   "commit": "2fb8efe9",
-   "source": "2fb8efe9 macros/l1_pmos_primitives/layout/pmos_dda_tails6.gds",
+   "commit": "52fd4122",
+   "source": "52fd4122 macros/l1_pmos_primitives/layout/pmos_dda_tails6_narrow.gds",
    "size": [
-    40.12,
-    42.58
+    36.72,
+    45.08
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",
    "netlist": "-"
   },
   "s2p_pairs": {
-   "commit": "2fb8efe9",
-   "source": "2fb8efe9 macros/l1_pmos_primitives/layout/pmos_dda_pairs6.gds",
+   "commit": "52fd4122",
+   "source": "52fd4122 macros/l1_pmos_primitives/layout/pmos_dda_pairs6_narrow.gds",
    "size": [
-    41.64,
-    28.52
+    37.0,
+    27.68
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",
    "netlist": "-"
   },
   "s2p_deg": {
    "commit": "b8244125",
-   "source": "b8244125 macros/passives/layout/gds/deg_r6_ab.gds",
+   "source": "b8244125 macros/passives/layout/gds/deg_r6_slim.gds",
    "size": [
     36.0,
     43.65

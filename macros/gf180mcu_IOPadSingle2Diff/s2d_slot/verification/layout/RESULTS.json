@@ -1,6 +1,6 @@
 {
  "block": "s2d_slot",
- "sheets_commit": "59ec78bc",
+ "sheets_commit": "db20c46f",
  "drc": 0,
  "drc_per": {},
  "drc_report": "macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/drc/s2d_slot.klayout.drc/s2d_slot.lyrdb",
@@ -895,7 +895,7 @@
    "source": "claude/l1-nmos-arrays eb731a63 line_array.py",
    "size": [
     3.32,
-    8.82
+    17.82
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_rb.py",
    "netlist": "-"
@@ -961,8 +961,8 @@
    "netlist": "-"
   },
   "prs_ccb": {
-   "commit": "ecd95c71",
-   "source": "ecd95c71 macros/passives/layout/gds/capb_cb.gds",
+   "commit": "b8244125",
+   "source": "b8244125 macros/passives/layout/gds/capb_cb.gds",
    "size": [
     16.44,
     15.06
@@ -971,11 +971,11 @@
    "netlist": "-"
   },
   "prs_rvcm": {
-   "commit": "b7ad4fa8",
-   "source": "b7ad4fa8 macros/s16_core/layout/klayout/prims/l2s_rvcm.gds",
+   "commit": "b8244125",
+   "source": "l1-passives b8244125 bg_res.py --res RVCM:ivcm:vssv:26 --dummy-w 0.2",
    "size": [
     13.3,
-    46.2
+    42.4
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_rb.py",
    "netlist": "-"
@@ -1131,40 +1131,40 @@
    "netlist": "-"
   },
   "s2p_tails": {
-   "commit": "2fb8efe9",
-   "source": "2fb8efe9 macros/l1_pmos_primitives/layout/pmos_dda_tails6.gds",
+   "commit": "52fd4122",
+   "source": "52fd4122 macros/l1_pmos_primitives/layout/pmos_dda_tails6_narrow.gds",
    "size": [
-    40.12,
-    42.58
+    36.72,
+    45.08
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",
    "netlist": "-"
   },
   "s2p_pairs": {
-   "commit": "2fb8efe9",
-   "source": "2fb8efe9 macros/l1_pmos_primitives/layout/pmos_dda_pairs6.gds",
+   "commit": "52fd4122",
+   "source": "52fd4122 macros/l1_pmos_primitives/layout/pmos_dda_pairs6_narrow.gds",
    "size": [
-    41.64,
-    28.52
+    37.0,
+    27.68
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",
    "netlist": "-"
   },
   "s2p_deg": {
-   "commit": "ecd95c71",
-   "source": "ecd95c71 macros/passives/layout/gds/deg_r6_ab.gds",
+   "commit": "b8244125",
+   "source": "b8244125 macros/passives/layout/gds/deg_r6_slim.gds",
    "size": [
-    38.0,
+    36.0,
     43.65
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",
    "netlist": "-"
   },
   "s2p_rtie": {
-   "commit": "ecd95c71",
-   "source": "ecd95c71 macros/passives/layout/gds/rtie_pair.gds",
+   "commit": "b8244125",
+   "source": "b8244125 macros/passives/layout/gds/rtie_pair.gds",
    "size": [
-    7.2,
+    5.2,
     8.73
    ],
    "gds": "generated / derived by scripts/l2_slot/stretto_pad.py",

@@ -10,12 +10,13 @@ the rail of their net. Free room (0.6 um from the pad's Metal1 / Metal2 / COMP /
 x 2.4 .. 55.5 for y 208 .. 270, x 2.5 .. 41.8 for y 270 .. 310, x 1.1 .. 64.6 above y 310, x 58.7 .. 71.5 for
 y 208 .. 265.
 
-Cells, pinned by commit (left column, bottom to top):
-    s2p_tails   pmos_dda_tails6 (l1-pmos-arrays 2fb8efe9): the twelve tail sources, vbp, vdd = DVDD
-    s2p_deg     deg_r6_ab (l1-passives b8244125, thin floating poly dummies, 36.00 x 43.65): the six units'
-                degeneration resistors, body DVSS
-    s2p_pairs   pmos_dda_pairs6 (2fb8efe9): the twelve input devices, one tub each; u0 / u1 = A1 / A2 (inner quad),
-                u2 / u3 = F2 / F1, u4 / u5 = M1 / M2
+Cells, pinned by commit (left column, bottom to top, inside the free device zone x 2.5 .. 39.75):
+    s2p_tails   pmos_dda_tails6_narrow (l1-pmos-arrays 52fd4122, 36.72 x 45.08): the twelve tail sources, vbp,
+                vdd = DVDD
+    s2p_deg     deg_r6_slim (l1-passives b8244125, thin floating poly dummies, 36.00 x 43.65): the six units'
+                degeneration resistors, body DVSS, under an ISOSUB box (its own substrate region)
+    s2p_pairs   pmos_dda_pairs6_narrow (52fd4122, 37.00 x 27.68): the twelve input devices, one tub each; u0 / u1 =
+                A1 / A2 (inner quad), u2 / u3 = F2 / F1, u4 / u5 = M1 / M2
     s2p_rtie    rtie_pair (b8244125, thin dummies, 5.20 x 8.73): the clamp gate ties RN (ng - DVSS) and RP
                 (pg - DVDD), body VSS
     s2p_pad     the pad, wrapped: its ana label at the wrapper's top level, the clamp gate-tie bars ng / pg of
@@ -24,6 +25,7 @@ Cells, pinned by commit (left column, bottom to top):
     s2p_tap_*   Via2 taps (Metal2 / Via2 / Metal3) under the DVDD, DVSS and VSS rails
 
     python3 scripts/l2_slot/stretto_pad.py [<dir>/s2p_place.gds]
+    python3 scripts/l2_slot/stretto_pad.py checks <harness fork checkout>     (after the p3block build)
 """
 import json
 import os
@@ -39,13 +41,16 @@ import p3prims as P  # noqa: E402
 ROOT = P.ROOT
 PAD_GDS = "macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz"
 PAD_CELL = "gf180_cm_io__asig_in_cdmr"
-PMOS, PASSIVES = "2fb8efe9", "b8244125"      # l1-passives b8244125: thin floating poly dummies (owner 13 Dec)
+# l1-pmos-arrays 52fd4122: the narrow DDA cells for the pad's left column (W / E n-well margins 0.45 / 0.50 um);
+# l1-passives b8244125: thin floating poly dummies (owner 13 Dec)
+PMOS, PASSIVES = "52fd4122", "b8244125"
 SRC = {
-    "s2p_tails": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_tails6.gds", "pmos_dda_tails6"),
-    "s2p_pairs": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_pairs6.gds", "pmos_dda_pairs6"),
-    "s2p_deg": (PASSIVES, "macros/passives/layout/gds/deg_r6_ab.gds", "deg_r6_ab"),
+    "s2p_tails": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_tails6_narrow.gds", "pmos_dda_tails6_narrow"),
+    "s2p_pairs": (PMOS, "macros/l1_pmos_primitives/layout/pmos_dda_pairs6_narrow.gds", "pmos_dda_pairs6_narrow"),
+    "s2p_deg": (PASSIVES, "macros/passives/layout/gds/deg_r6_slim.gds", "deg_r6_slim"),
     "s2p_rtie": (PASSIVES, "macros/passives/layout/gds/rtie_pair.gds", "rtie_pair"),
 }
+ISOSUB = (23, 5)   # substrate isolation marker: deg_r6_slim's body tap is DVSS, the substrate around it VSS
 TAPS = {"s2p_tap_DVDD": "DVDD", "s2p_tap_DVSS": "DVSS", "s2p_tap_VSS": "VSS"}
 CELLS = tuple(SRC) + ("s2p_pad",) + tuple(TAPS)
 W, H = 75.0, 350.0
@@ -68,6 +73,11 @@ def copy_cell(name):
     os.remove(tmp)
     top = ly.top_cell()
     top.name = name
+    if name == "s2p_deg":
+        # ISOSUB over the outline (l2-input-pad's review, via the coordinator): without it the DVSS body tap sits on
+        # the VSS substrate and the extraction merges DVSS into VSS, so LVS could not see a DVSS - VSS short. The pad
+        # keeps its own DVSS devices in ISOSUB too.
+        top.shapes(ly.layer(*ISOSUB)).insert(db.Region(top.shapes(ly.layer(0, 0))).bbox())
     ly.write(P.path(name))
     ports = sorted({sh.text.string for li in ly.layer_indexes() for sh in top.shapes(li).each() if sh.is_text()})
     with open(P.path(name, "net"), "w") as f:
@@ -106,8 +116,8 @@ PG_BAR = (11.54, 209.2, 65.49, 210.6)      # Metal1 over the PMOS stubs' Metal1 
 
 def gate_ties(ly, cell):
     """the clamp gate ties of l2-input-pad's s2d_pad_in / pad75 (build_pad_in.py): Metal2 combs over the two NMOS
-    stub groups with Via1 onto one Metal1 bar (ng), one Metal1 bar over the eight PMOS stub straps (pg); the pg bar
-    reaches rtie_pair's pg pin (RTIE_AT + 4.30). Labels ng / pg on the bars (router pins)."""
+    stub groups with Via1 onto one Metal1 bar (ng), one Metal1 bar over the eight PMOS stub straps (pg). Labels ng /
+    pg on the bars are router pins; the router joins them to rtie_pair's ng / pg pins (read from the cell's labels)."""
     u = lambda v: int(round(v * 1000))  # noqa: E731
     m1, m2, v1 = ly.layer(34, 0), ly.layer(36, 0), ly.layer(35, 0)
     for x1, x2 in NG_COMBS:
@@ -174,12 +184,13 @@ def sizes():
 
 
 # ---- placement (pad-local um) ---------------------------------------------------------------------------------------
-# Column, bottom to top: deg_r6_ab, tails6, pairs6. deg_r6_ab has all twelve pins on its top edge and a fan of Metal2
-# bars under them, so no vertical track crosses it: it sits at the bottom, its pins facing the tails; every sa / sb net
-# then runs up through the tails' free Metal2 columns to the pairs. The tails' n-well (DVDD) keeps 1.85 um from the pad's
-# n-wells at x 41.93 (y 266.6 .. 309.7), their Dualgate 0.33 um from the pad's edge guard ring (COMP x 0 .. 0.47, DV.3); the pairs' tubs
-# keep 1.7 um above the pad's n-well top (y 309.73), their Metal2 0.55 um above the pad's Metal2 (y 311.73).
-AT = {"DG": (2.50, 213.00), "TA": (0.80, 262.25), "PA": (2.50, 310.60)}
+# Column, bottom to top: deg_r6_slim, tails6_narrow, pairs6_narrow, all inside g1-pad-devices' free device zone D0'
+# (x 2.5 .. 39.75: devices 2 um from the side edges, for the abutting neighbour pads, which a cell-only DRC cannot see).
+# deg_r6_slim has all twelve pins on its top edge and a fan of Metal2 bars under them, so no vertical track crosses it:
+# it sits at the bottom, its pins facing the tails; every sa / sb net runs up through the tails' free Metal2 columns to
+# the pairs. The narrow cells keep a neighbouring n-well on another potential 1.25 (pairs) / 1.20 (tails) um outside
+# their W / E outline sides (l1-pmos-arrays' placement rule): the pad's n-wells at x 41.93 are 2.4 / 2.7 um away.
+AT = {"DG": (2.50, 213.00), "TA": (2.50, 261.65), "PA": (2.50, 311.23)}
 RTIE_AT = (61.0, 214.0)
 # taps at least 0.5 um from the pad's own Via2 and 0.35 um from its Metal2 (the first positions sat 0.11 um from
 # the pad's Via2 under its rails: V2.2a)
@@ -278,7 +289,39 @@ def assemble(gds, name="s2p_place"):
     return Ww, Hh
 
 
+MACRO = "macros/gf180mcu_IOPadSingle2Diff"
+
+
+def pad_checks(fork):
+    """the pad checks l2-input-pad ran on its pad part: contacts of the kept ESD blocks (check_pad_contacts.py, ana
+    internal), cell names against the PDK pad library (check_pdk_cells.py), and the harness fork's pad_edge_check.py
+    (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm, checked out at <fork>). Reports in
+    pad75/verification/pad_checks/; returns each report's last line."""
+    gds = "pad75/layout/gf180mcu_IOPadSingle2Diff.gds"
+    out = os.path.join(ROOT, MACRO, "pad75", "verification", "pad_checks")
+    os.makedirs(out, exist_ok=True)
+    runs = {
+        "contacts.txt": ["scripts/layout/check_pad_contacts.py", "../gf180_cm_io/layout/variants/cdm_right/"
+                         "gf180_cm_io__asig_in_cdmr.gds.gz", PAD_CELL, gds, "gf180mcu_IOPadSingle2Diff",
+                         "--internal", "ana"],
+        "pdk_cells.txt": ["scripts/layout/check_pdk_cells.py", gds],
+        "pad_edge_check.txt": [os.path.join(fork, "custom_pads", "tools", "pad_edge_check.py"), "--pins", gds,
+                               "gf180mcu_IOPadSingle2Diff"],
+    }
+    res = {}
+    for f, cmd in runs.items():
+        r = subprocess.run([sys.executable, "-I"] + cmd, cwd=os.path.join(ROOT, MACRO), capture_output=True, text=True)
+        txt = f"# python3 -I {' '.join(cmd)}  (in {MACRO})\n" + r.stdout + r.stderr
+        open(os.path.join(out, f), "w").write(txt)
+        res[f] = [ln for ln in txt.splitlines() if ln.strip()][-1]
+    return res
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "checks":
+        for k, v in pad_checks(sys.argv[2]).items():
+            print(f"{k}: {v}")
+        sys.exit(0)
     for k, v in generate().items():
         print(f"{k:14s} {v['size'][0]:7.2f} x {v['size'][1]:6.2f}  {v['source']}")
     if len(sys.argv) > 1:

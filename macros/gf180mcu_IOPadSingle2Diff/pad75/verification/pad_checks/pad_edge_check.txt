@@ -1,0 +1,6 @@
+# python3 -I /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/custom_pads/tools/pad_edge_check.py --pins pad75/layout/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff  (in macros/gf180mcu_IOPadSingle2Diff)
+core-edge pins: [('vbp', 2.45), ('outn', 6.65), ('outp', 13.65), ('y', 15.75), ('x', 21.35), ('vref', 26.95), ('yc', 34.65), ('xc', 37.45), ('vcm', 41.65)]
+cell gf180mcu_IOPadSingle2Diff bbox (-0.16,0;75.16,350) core-edge Metal2 [(2.25, 2.65), (6.45, 6.85), (13.45, 13.85), (15.55, 15.95), (21.15, 21.55), (26.75, 27.15), (34.45, 34.85), (37.25, 37.65), (41.45, 41.85)]
+EDGE_WARN side W layer 36/0 shifted but overlapping: [(245.85, 252.85), (317.85, 324.85)] vs PDK [(246.0, 253.0), (318.0, 325.0)]
+EDGE_WARN side E layer 36/0 shifted but overlapping: [(245.85, 252.85), (317.85, 324.85)] vs PDK [(246.0, 253.0), (318.0, 325.0)]
+EDGE_SUMMARY gf180mcu_IOPadSingle2Diff ok

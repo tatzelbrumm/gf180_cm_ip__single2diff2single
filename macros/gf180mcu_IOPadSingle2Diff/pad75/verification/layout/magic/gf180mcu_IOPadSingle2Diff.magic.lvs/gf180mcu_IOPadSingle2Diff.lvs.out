@@ -94,7 +94,7 @@ pfet_06v0_dss (12->1)                      |pfet_06v0_dss (12->1)
 diode_nd2ps_06v0 (2->1)                    |diode_nd2ps_06v0 (2->1)                    
 ppolyf_u (4->1)                            |ppolyf_u (4->1)                            
 Number of devices: 38                      |Number of devices: 38                      
-Number of nets: 27                         |Number of nets: 27                         
+Number of nets: 28                         |Number of nets: 28                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -104,18 +104,19 @@ Netlists match with 7 symmetries.
 Subcircuit pins:
 Circuit 1: gf180mcu_IOPadSingle2Diff       |Circuit 2: gf180mcu_IOPadSingle2Diff       
 -------------------------------------------|-------------------------------------------
-vbp                                        |vbp                                        
-DVDD                                       |DVDD                                       
+VSS                                        |VSS                                        
 vref                                       |vref                                       
-outn                                       |outn                                       
 outp                                       |outp                                       
+outn                                       |outn                                       
 xc                                         |xc                                         
 yc                                         |yc                                         
 pad                                        |pad                                        
 x                                          |x                                          
 y                                          |y                                          
 vcm                                        |vcm                                        
-VSS                                        |VSS                                        
+vbp                                        |vbp                                        
+DVDD                                       |DVDD                                       
+DVSS                                       |DVSS                                       
 VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

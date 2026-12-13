@@ -307,7 +307,7 @@
    "M3": 5.59
   }
  },
- "time_s": 18.2,
+ "time_s": 18.0,
  "instances": {
   "SK": {
    "cell": "s2s_sink",

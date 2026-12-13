@@ -1,0 +1,26 @@
+# python3 -I scripts/layout/check_pad_contacts.py ../gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz gf180_cm_io__asig_in_cdmr pad75/layout/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff --internal ana  (in macros/gf180mcu_IOPadSingle2Diff)
+DVDD       (net     3):  9883 contacts -> after net(s) ['DVDD,dvdd'], missing 0
+DVSS       (net     4):  7370 contacts -> after net(s) ['DVSS,dvss'], missing 0
+IP_IN,ana  (net    22):   356 contacts -> after net(s) ['IP_IN,ana,u0_gp,u1_gp'], missing 0
+PAD        (net     1):   854 contacts -> after net(s) ['PAD,pad'], missing 0
+VSS        (net     2):  2272 contacts -> after net(s) ['VSS'], missing 0
+ng0        (net     5):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+ng1        (net     6):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+ng2        (net     7):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+ng3        (net     8):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+ng4        (net     9):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+ng5        (net    10):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+ng6        (net    11):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+ng7        (net    12):     4 contacts -> after net(s) ['ng,ng0,ng1,ng2,ng3,ng4,ng5,ng6,ng7'], missing 0
+pg0        (net    13):     8 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+pg1        (net    14):     4 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+pg2        (net    15):     4 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+pg3        (net    16):     8 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+pg4        (net    17):     8 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+pg5        (net    18):     4 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+pg6        (net    19):     4 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+pg7        (net    20):     8 contacts -> after net(s) ['pg,pg0,pg1,pg2,pg3,pg4,pg5,pg6,pg7'], missing 0
+group ng: 8 stubs on 1 after net(s)
+group pg: 8 stubs on 1 after net(s)
+21 named nets of the gutted pad checked; 7 after nets
+CONTACT CHECK: PASS

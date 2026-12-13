@@ -1,7 +1,6 @@
-* s2d_slot: block reference from its sheet (['macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice', 'macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice', 'macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice'] at 59ec78bc), written by scripts/l2_slot/p3block.py
-* not drawn, left out (BACKANNOTATION.md): XMDS1 XMDS2 XM1 XM2
+* s2d_slot: block reference from its sheet (['5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice', '5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice', '5e599e47:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice'] at db20c46f), written by scripts/l2_slot/p3block.py
+* not drawn, left out (BACKANNOTATION.md): XMDS1 XMDS2
 * drawn, not on the sheet (BACKANNOTATION.md): 6 cards
-* ports the layout adds: {'s2d_slot': ['vref', 'xc', 'yc']}
 .subckt s2d_en vdd vss en_3v3 en_b
 XIN en_b en_3v3 vss vss nfet_06v0 W=2u L=1u nf=1
 XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1

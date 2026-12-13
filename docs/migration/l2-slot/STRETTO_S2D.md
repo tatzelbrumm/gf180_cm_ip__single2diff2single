@@ -13,7 +13,10 @@ Owner, 13 Dec (via the coordinator):
 - then: "the PAD CELL holds all 6 DDA input pairs (M1 / M2 / A1 / A2 / F1 / F2)".
 
 So this strip has **no DDA unit**: M1 / M2 (tails, pairs, degeneration resistors) are drawn in the pad cell
-(`STRETTO_PAD.md`). The 4 + 2 version (59ec78bc, 135.925 x 75 um) is superseded.
+(`STRETTO_PAD.md`). The 4 + 2 version (59ec78bc, 135.925 x 75 um) is superseded. Sheets of record (coordinator, owner
+13 Dec): l2-input-pad's split sheets at claude/l2-input-pad 5e599e47, read at that commit (`s2d_slot.spice` without
+XM1 / XM2, ports vref / xc / yc); the reference matches them device by device, and the layout is the one of 733e1d4e
+(XOR 0).
 
 The style is the one of `oa_core_pd` / `bg_core_pd` / `pad_ref_rb` (`STRETTO_OA.md`, `STRETTO_BG.md`,
 `STRETTO_RB.md`):
@@ -39,8 +42,8 @@ Built on claude/l2-slot with origin/migration merged in, as the coordinator aske
 Checks (`macros/gf180mcu_IOPadSingle2Diff/s2d_slot/verification/layout/RESULTS.json`):
 - KLayout DRC (PDK deck): **0**.
 - KLayout LVS against the sheets: **match**. The reference is
-  `macros/gf180mcu_IOPadSingle2Diff/s2d_slot/netlist/lvs/s2d_slot.cdl`, written from `s2d_slot.spice` and
-  `s2d_pd.spice`, without M1 / M2, with the drawn dummies (section 3) and the ports vref, xc, yc.
+  `macros/gf180mcu_IOPadSingle2Diff/s2d_slot/netlist/lvs/s2d_slot.cdl`, written from the sheets of record
+  (5e599e47: `s2d_slot.spice`, `s2d_units.spice`, `s2d_pd.spice`) with the drawn dummies (section 3).
 - Negative test: **fails as it must**.
 - Magic DRC: **0**.
 - Magic extraction + netgen: **match**.
@@ -147,7 +150,7 @@ The previous strip used 991 um2 of Metal3, for its supply rails.
 ## 5. Commands (acceptance by rerun from a clean worktree)
 
 ```
-git fetch origin claude/l2-slot claude/l1-nmos-arrays claude/l1-pmos-arrays claude/l1-passives
+git fetch origin claude/l2-slot claude/l1-nmos-arrays claude/l1-pmos-arrays claude/l1-passives claude/l2-input-pad
 git worktree add <dir> <commit of this note>
 cd <dir>
 python3 scripts/l2_slot/p3prims.py fetch
