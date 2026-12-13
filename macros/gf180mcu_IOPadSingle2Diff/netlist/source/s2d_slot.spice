@@ -8,11 +8,10 @@
 * Includes: s2d_units.spice s2d_pd.spice
 * vref: feed-through port, no device (layout-forced, task R: the 75 um strip s2d_slot carries vref from the pad
 * edge to the slot side; docs/migration/l2-input-pad/BACKANNOTATION.md)
-.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref
+* xc, yc: ports since 13 Dec (the CMFB units XM1 / XM2 moved into the pad part, l2-input-pad)
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref xc yc
 * --- CMFB units (same polarity), sinks, cascodes, loads, CMFB diode (s2d_mpdda)
 *     sizes after the floor redesign (12 Dec): see s2d_mpdda.spice
-XM1 xc yc outp vcm vdd vss vbp unit_r2
-XM2 xc yc outn vcm vdd vss vbp unit_r2
 XSX x vbn vss vss nfet_06v0 W=60u L=6u nf=10
 XSY y vbn vss vss nfet_06v0 W=60u L=6u nf=10
 XCX outp vbnc x vss nfet_06v0 W=30u L=3u nf=2

@@ -18,7 +18,6 @@ C {devices/opin.sym} 3800 -800 0 0 {name=p11 lab=outn}
 C {devices/iopin.sym} 60 -1100 0 1 {name=p_vref lab=vref}
 T {vref: feed-through only, no device (layout-forced, task R: the 75 um strip carries vref from the pad edge to the slot side; BACKANNOTATION.md)} 90 -1108 0 0 0.2 0.2 {}
 N 2820 -800 2860 -800 {lab=outn}
-N 1540 -1160 1840 -1160 {lab=vbp}
 N 2300 -600 2480 -600 {lab=vbnc}
 N 2360 -1200 2360 -1170 {lab=vdd}
 N 2360 -1140 2380 -1140 {lab=vdd}
@@ -34,8 +33,6 @@ N 2480 -1000 2500 -1000 {lab=vbpc}
 N 2480 -540 2500 -540 {lab=vbnc}
 N 2480 -280 2500 -280 {lab=vbn}
 N 2540 -280 2560 -280 {lab=vss}
-N 1380 -1040 1400 -1040 {lab=vcm}
-N 1680 -1040 1700 -1040 {lab=vcm}
 N 2200 -1200 2200 -1170 {lab=vdd}
 N 2180 -1140 2200 -1140 {lab=vdd}
 N 2180 -1200 2180 -1140 {lab=vdd}
@@ -109,14 +106,6 @@ N 2020 -1200 2020 -570 {lab=vdd}
 N 2280 -1140 2320 -1140 {lab=vcmfb}
 N 2480 -340 2480 -280 {lab=vbn}
 N 2300 -340 2480 -340 {lab=vbn}
-N 1380 -760 1680 -760 {lab=vcm}
-N 1680 -1040 1680 -760 {lab=vcm}
-N 1380 -1040 1380 -760 {lab=vcm}
-N 1660 -1080 1700 -1080 {lab=outn}
-N 1360 -1080 1400 -1080 {lab=outp}
-N 1660 -1080 1660 -800 {lab=outn}
-N 1500 -980 1500 -380 {lab=yc}
-N 1800 -980 1800 -380 {lab=yc}
 N 2300 -920 2480 -920 {lab=vbpc}
 N 2300 -340 2300 -280 {lab=vbn}
 N 2140 -340 2140 -280 {lab=vbn}
@@ -134,27 +123,18 @@ N 2360 -970 2360 -820 {lab=outp}
 N 2540 -970 2540 -800 {lab=outn}
 N 2700 -820 2860 -820 {lab=outp}
 N 2540 -800 2820 -800 {lab=outn}
-N 1840 -980 1840 -220 {lab=vss}
 N 1780 -220 1840 -220 {lab=vss}
-N 1540 -980 1540 -220 {lab=vss}
 N 880 -220 1180 -220 {lab=vss}
 N 580 -220 880 -220 {lab=vss}
 N 280 -220 580 -220 {lab=vss}
 N 60 -220 280 -220 {lab=vss}
-N 1460 -980 1460 -400 {lab=xc}
-N 1760 -980 1760 -400 {lab=xc}
 N 1460 -400 1760 -400 {lab=xc}
-N 1760 -1200 1760 -1140 {lab=vdd}
 N 1460 -1200 1760 -1200 {lab=vdd}
-N 1460 -1200 1460 -1140 {lab=vdd}
 N 1100 -1200 1460 -1200 {lab=vdd}
 N 800 -1200 1100 -1200 {lab=vdd}
 N 500 -1200 800 -1200 {lab=vdd}
 N 200 -1200 500 -1200 {lab=vdd}
 N 60 -1200 200 -1200 {lab=vdd}
-N 1840 -1160 1840 -1140 {lab=vbp}
-N 1540 -1160 1540 -1140 {lab=vbp}
-N 1180 -1160 1540 -1160 {lab=vbp}
 N 880 -1160 1180 -1160 {lab=vbp}
 N 580 -1160 880 -1160 {lab=vbp}
 N 280 -1160 580 -1160 {lab=vbp}
@@ -171,7 +151,6 @@ N 1660 -800 1960 -800 {lab=outn}
 N 1800 -380 2020 -380 {lab=yc}
 N 2020 -510 2020 -380 {lab=yc}
 N 1360 -820 1960 -820 {lab=outp}
-N 1360 -1080 1360 -820 {lab=outp}
 N 1640 -260 1640 -220 {lab=vss}
 N 1680 -260 1680 -220 {lab=vss}
 N 1640 -320 1640 -300 {lab=vbn}
@@ -222,15 +201,8 @@ C {devices/lab_pin.sym} 2480 -540 0 0 {name=l51 sig_type=std_logic lab=vbnc}
 C {devices/lab_pin.sym} 2480 -280 0 0 {name=l52 sig_type=std_logic lab=vbn}
 C {devices/lab_pin.sym} 2360 -820 0 0 {name=l53 sig_type=std_logic lab=outp}
 C {devices/lab_pin.sym} 2540 -800 0 0 {name=l54 sig_type=std_logic lab=outn}
-C {unit_r2.sym} 1500 -1060 0 0 {name=XM1}
-C {devices/lab_pin.sym} 1360 -1080 0 0 {name=l56 sig_type=std_logic lab=outp}
-C {devices/lab_pin.sym} 1380 -1040 0 0 {name=l57 sig_type=std_logic lab=vcm}
-C {unit_r2.sym} 1800 -1060 0 0 {name=XM2}
-C {devices/lab_pin.sym} 1840 -1160 0 1 {name=l59 sig_type=std_logic lab=vbp}
-C {devices/lab_pin.sym} 1660 -1080 0 0 {name=l60 sig_type=std_logic lab=outn}
-C {devices/lab_pin.sym} 1680 -1040 0 0 {name=l61 sig_type=std_logic lab=vcm}
-C {devices/lab_pin.sym} 1460 -400 0 0 {name=l63 sig_type=std_logic lab=xc}
-C {devices/lab_pin.sym} 1500 -380 0 0 {name=l64 sig_type=std_logic lab=yc}
+C {devices/iopin.sym} 1460 -400 0 1 {name=p_xc lab=xc}
+C {devices/iopin.sym} 1500 -380 0 1 {name=p_yc lab=yc}
 C {symbols/pfet_06v0.sym} 2220 -1140 0 1 {name=D L=4u W=24u nf=4 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
 C {symbols/pfet_06v0.sym} 2220 -1000 0 1 {name=DC L=2u W=10u nf=1 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
 C {symbols/nfet_06v0.sym} 2180 -540 0 0 {name=CXC L=3u W=30u nf=2 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X}
@@ -319,6 +291,8 @@ C {devices/lab_pin.sym} 3640 -940 0 1 {name=l10 sig_type=std_logic lab=vss}
 N 3020 -960 3620 -960 {lab=vcm}
 C {devices/lab_pin.sym} 3620 -960 0 1 {name=l11 sig_type=std_logic lab=vcm}
 T {s2d_slot: SLOT PART of the split input pad (owner 2026-12-03: input pair in the 75 um pad)} 60 -1440 0 0 0.5 0.5 {}
-T {the rest of s2d_mpdda (CMFB units M1 M2, folded cascode, loads, CMFB diode, CLP / CLN, sink dummies), the power-down switches of s2d_mpdda_pd, the enable Xe and the bias tree Xt; vdd / vss = DVDD / DVSS} 60 -1380 0 0 0.3 0.3 {}
+T {the rest of s2d_mpdda (folded cascode, loads, CMFB diode, CLP / CLN, sink dummies), the power-down switches of s2d_mpdda_pd, the enable Xe and the bias tree Xt; vdd / vss = DVDD / DVSS} 60 -1380 0 0 0.3 0.3 {}
 T {from the pad part (gf180mcu_IOPadSingle2Diff): x, y (fold nodes); to it: vbp, vcm, outp, outn. Derived from the drawn s2d_mpdda by scripts/split_sheets.py; netlist ../../netlist/source/s2d_slot.spice} 60 -1340 0 0 0.3 0.3 {}
 T {SPDX-FileCopyrightText: 2026 Christoph Maier   SPDX-License-Identifier: Apache-2.0} 60 0 0 0 0.2 0.2 {}
+
+T {CMFB units M1 M2: in the pad part since 13 Dec (owner: all six DDA units in one block in the pad); xc / yc are ports} 1440 -1120 0 0 0.25 0.25 {}
