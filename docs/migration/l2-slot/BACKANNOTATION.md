@@ -118,9 +118,9 @@ removed. Note: `docs/migration/l2-slot/STRETTO_BG.md`.
 
 ## 8. `pad_ref_rb` stretto (owner 12 / 13 Dec): layout-forced changes, for the sheets later
 
-Not yet in the schematics. Sheets: claude/g2-slot 88f27345 (bypass_rb removed, XF 120 / 3 um nf 8, XBNC 1 / 6 um). W,
-L and the nets are as in `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`. One dummy is not drawn; no active device
-is added or removed. The layout is one flat block; the sheets keep their sub-sheets (no change needed, LVS flattens
+Not yet in the schematics. Sheets: claude/g2-slot 6bfd2a92 (bypass_rb removed, XF 30 / 3 um nf 2 m 4, replica XBNC
+1 / 15 um, RVCM's dummies XDRV0..3 removed for l1-passives' thin floating poly dummies). W, L and the nets are as in
+`macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`. One dummy is not drawn; no active device is added or removed. The layout is one flat block; the sheets keep their sub-sheets (no change needed, LVS flattens
 them). Note: `docs/migration/l2-slot/STRETTO_RB.md`.
 
 | Device | Sheet | Drawn | Sheet action |
@@ -128,12 +128,12 @@ them). Note: `docs/migration/l2-slot/STRETTO_RB.md`.
 | `bias_tree_rb` XMDTN6 | W 2 u, L 6 u, nf 2, D = S = vss, G = ni | not drawn: l1-nmos-arrays' `nmirror_tree_rb` after the owner's second review of 9 Dec (one end dummy per side, the one with the matching width). Left out of both references (`p3block` `drop`) | remove XMDTN6 |
 | `bias_tree_rb` XMDTN7 | W 2.4 u, nf 2 | one 1.2 um island at each end of the ni line | nf 2 -> m 2 |
 | `bias_tree_rb` XNI, XNBP | nf 5, nf 2 | 5 / 2 islands of 1.2 um on the ni line | nf -> m (l1-nmos-arrays' rework rule) |
-| `vref_s2d_rb` XF | W 120 u, L 3 u, nf 8 | 8 islands of 15 um on 4 gate lines vbnc, 2 per line | nf 8 -> m 8 |
+| `vref_s2d_rb` XF | W 30 u, L 3 u, nf 2, m 4 | 8 islands of 15 um on 4 gate lines vbnc, 2 per line | nf 2 m 4 -> m 8 (15 u each) |
 | `vcm_rb` XBD, XBM, XMDM | nf 4, nf 4, nf 2 | 4 / 4 islands of 1.5 um, 2 end dummies of 1 um (`nmirror_bd_slot`) | nf -> m |
 | `vref_s2d_rb` XSF | W 2 u, L 6 u, nf 2 | two 1 um islands on its own ni line, no guard ring | nf 2 -> m 2 |
-| `bias_tree_rb` XTGN, XTDN, XBNC (1 / 6 um), XTGP; `vcm_rb` XSPD; `vref_s2d_rb` XSPD | nf 1 | one island each on a gate line of its own gate net, no guard ring (TDN and both SPD on one en_b line) | none |
+| `bias_tree_rb` XTGN, XTDN, XBNC (1 / 15 um), XTGP; `vcm_rb` XSPD; `vref_s2d_rb` XSPD | nf 1 | one island each on a gate line of its own gate net, no guard ring (TDN and both SPD on one en_b line) | none |
 | XBP, XPBNC, XMDPBN, XBT, XMDT0, XMDT1, XBA, XBB | as on the sheet | l1-pmos-arrays' `pmos_tree_mirror` / `pmos_vcm_tail` / `pmos_rb_tubs` (2fb8efe9), unchanged | none |
-| XCB; XRVCM_0..25, XDRV0..3 | as on the sheet | `capb_cb` (ecd95c71), `l2s_rvcm` (26 + 4 end stripes, turned), unchanged | none |
+| XCB; XRVCM_0..25 | as on the sheet | `capb_cb` (b8244125 = ecd95c71); RVCM 26 stripes from l1-passives' generator at b8244125 with thin floating poly dummies (not devices), turned | none |
 | slot_16 XCBR, XCBM (`bypass_cap`, area 1296 / 576) | one square cap_nmos_06v0_b each | the layout cell the slot pass chooses (`BYPASS_CAPS.md`); placeholders `bypass_cap_1296` / `_576`: 2 x 36 x 18 um / 2 x 24 x 12 um | W / L / m of the chosen shape (slot pass) |
 
 ## 9. `s2d_slot` stretto (owner 13 Dec, via the coordinator): layout-forced changes, for g2-input-pad's sheets

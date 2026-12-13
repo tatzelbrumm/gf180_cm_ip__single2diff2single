@@ -285,7 +285,7 @@ def _rb_place():
 block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb", None, None, _rb_place,
       {n: ("bottom", 2.0, 69.0) for n in ("vdd", "vss", "iref", "ivcm", "vcm", "vref", "en", "en_b")},
       cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=SR.join, gen=SR.generate, port_layer=1,
-      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(36.0, 0.0, 71.32, 46.41))
+      access_m3=False, drop=("bias_tree_rb.XMDTN6",), detail=(36.0, 0.0, 71.1, 46.41))
 
 
 # s2d_slot, stretto (owner 13 Dec, via the coordinator: input pad floor redesign approved, g2-input-pad 3510adf9 =
@@ -550,8 +550,10 @@ def card(blk, subs, iname, ins, pre):
     if "fet" in model:
         sab = (f" d_sab={fmt_um(p['d_sab'])} s_sab={fmt_um(p['s_sab'])}"      # ESD FETs: netgen compares them
                if model.endswith("_dss") and "d_sab" in p else "")
+        m = p.get("m", 1)
+        mult = f" m={int(m)}" if isinstance(m, (int, float)) and m != 1 else ""      # XF 30u nf 2 m 4 (pad_ref_rb)
         return (f"{pre}{base} {' '.join(nodes)} {model} W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
-                + sab)
+                + mult + sab)
     if "ppolyf" in model:
         return f"X{base} {' '.join(nodes)} {model} r_width={fmt_um(p['r_width'])} r_length={fmt_um(p['r_length'])}"
     if "cap" in model:
