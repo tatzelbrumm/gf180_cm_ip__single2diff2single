@@ -29,65 +29,64 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class bias_dist_pd (0):  Merged 217 parallel devices.
-Class bias_dist_pd (1):  Merged 8 parallel devices.
+Class bias_dist_pd (0):  Merged 205 parallel devices.
+Class bias_dist_pd (1):  Merged 5 parallel devices.
 Subcircuit summary:
 Circuit 1: bias_dist_pd                    |Circuit 2: bias_dist_pd                    
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (295->81)                        |pfet_06v0 (86->81)                         
+pfet_06v0 (289->87)                        |pfet_06v0 (89->87)                         
 nfet_06v0 (29->26)                         |nfet_06v0 (29->26)                         
-Number of devices: 107                     |Number of devices: 107                     
+Number of devices: 113                     |Number of devices: 113                     
 Number of nets: 92                         |Number of nets: 92                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
-Resolving symmetries by pin name.
 Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: bias_dist_pd                    |Circuit 2: bias_dist_pd                    
 -------------------------------------------|-------------------------------------------
-vpc_oa                                     |vpc_oa                                     
-vpc_bg                                     |vpc_bg                                     
 vss                                        |vss                                        
 ivcm                                       |ivcm                                       
-iin_e                                      |iin_e                                      
 iin_h0                                     |iin_h0                                     
+iin_e                                      |iin_e                                      
 iin_h1                                     |iin_h1                                     
-irb                                        |irb                                        
-d2s_iref                                   |d2s_iref                                   
 s2d_iref                                   |s2d_iref                                   
-en_rb_b                                    |en_rb_b                                    
-bch_d2s_b                                  |bch_d2s_b                                  
+d2s_iref                                   |d2s_iref                                   
+irb                                        |irb                                        
 bch_s2d_b                                  |bch_s2d_b                                  
-irb_bg_b                                   |irb_bg_b                                   
-irb_oa_b                                   |irb_oa_b                                   
+bch_d2s_b                                  |bch_d2s_b                                  
+en_rb_b                                    |en_rb_b                                    
 irb_hb_b                                   |irb_hb_b                                   
 irb_ext_b                                  |irb_ext_b                                  
 s2d_hb_b                                   |s2d_hb_b                                   
-d2s_hb_b                                   |d2s_hb_b                                   
-d2s_ext_b                                  |d2s_ext_b                                  
+irb_oa_b                                   |irb_oa_b                                   
+irb_bg_b                                   |irb_bg_b                                   
 s2d_ext_b                                  |s2d_ext_b                                  
-iref_bg_b                                  |iref_bg_b                                  
-iref_oa_b                                  |iref_oa_b                                  
-d2s_oa_b                                   |d2s_oa_b                                   
+d2s_ext_b                                  |d2s_ext_b                                  
+d2s_hb_b                                   |d2s_hb_b                                   
+s2d_bg_b                                   |s2d_bg_b                                   
 s2d_oa_b                                   |s2d_oa_b                                   
 d2s_bg_b                                   |d2s_bg_b                                   
-s2d_bg_b                                   |s2d_bg_b                                   
+d2s_oa_b                                   |d2s_oa_b                                   
+iref_oa_b                                  |iref_oa_b                                  
+iref_bg_b                                  |iref_bg_b                                  
+vpc_oa                                     |vpc_oa                                     
+vpc_bg                                     |vpc_bg                                     
 iref                                       |iref                                       
-irb_bg                                     |irb_bg                                     
-irb_oa                                     |irb_oa                                     
 irb_hb                                     |irb_hb                                     
 irb_ext                                    |irb_ext                                    
+irb_bg                                     |irb_bg                                     
+irb_oa                                     |irb_oa                                     
 s2d_hb                                     |s2d_hb                                     
-d2s_hb                                     |d2s_hb                                     
 s2d_ext                                    |s2d_ext                                    
 d2s_ext                                    |d2s_ext                                    
-d2s_bg                                     |d2s_bg                                     
+s2d_oa                                     |s2d_oa                                     
 s2d_bg                                     |s2d_bg                                     
 d2s_oa                                     |d2s_oa                                     
-s2d_oa                                     |s2d_oa                                     
-iref_bg                                    |iref_bg                                    
+d2s_bg                                     |d2s_bg                                     
+d2s_hb                                     |d2s_hb                                     
 iref_oa                                    |iref_oa                                    
+iref_bg                                    |iref_bg                                    
 en_h0                                      |en_h0                                      
 en_h1                                      |en_h1                                      
 en_e                                       |en_e                                       
