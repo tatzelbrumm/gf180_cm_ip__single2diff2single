@@ -92,6 +92,7 @@ PRESENT = {"l2s_pd": "XPDV", "l2s_do": "XDO0", "l2s_rbus": "XRB0"}
 SM_SUPPLY = {"vdd3": "vdd_3v3", "vdd5": "vdd_5v0", "vss": "vss_5v0"}
 SM_SUPPLY_NETS = {"vdd_3v3", "vdd_5v0", "vss_5v0", "vss_3v3"}
 SM_SHEET = os.path.join(ROOT, "macros", "slot_16", "netlist", "lvs", "s16_switch_matrix_sheet.spice")
+SM_CDL = (P.LOCK["s16_switch_matrix"][0], "macros/s16_ctrl/netlist/lvs/s16_switch_matrix.cdl")   # flattened to devices
 RX_CELL = "s16_bias_rx"
 SM_EDGE = 3.0          # a supply pin within this distance of the block's bottom / top edge gets a strap to the trunk
 
@@ -1055,6 +1056,11 @@ def refs(sheets, d):
     cdl = [convert(sp_top, os.path.join(d, "slot_16_top.cdl"), set(blocks) | set(part_refs) | set(caps) | glue)]
     spice = [top]
     for c, ref in part_refs.items():
+        if SM and c == SM_CELL:                        # the block's own KLayout reference (flattened), as its LVS used it
+            cdl.append(subprocess.run(["git", "-C", ROOT, "show", f"{SM_CDL[0]}:{SM_CDL[1]}"], capture_output=True,
+                                      check=True, text=True).stdout)
+            spice.append(open(ref).read())
+            continue
         calls = set(re.findall(r"^\.subckt\s+(\S+)", open(ref).read(), re.M | re.I))
         cdl.append(convert(ref, os.path.join(d, c + ".cdl"), calls))
         spice.append(open(ref).read())

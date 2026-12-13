@@ -28,6 +28,9 @@ MINE_RX = ("a9628c47", MINE[1], MINE[2])
 WORKTREE = (None, MINE[1], MINE[2])
 # matched arrays of bias_dist_pd / s16_bias_rx (bd_prims.py, l1-pmos-arrays' generator 52fd4122)
 BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primitives/bd/netlist/schematic/{c}.cdl")
+# l1-logic-macros' s16_switch_matrix (17 xgates, against g2-slot 169c15ca; ACCEPTANCE bb20468f on migration): GDS and its
+# hierarchical netgen reference; the KLayout reference is its flattened .cdl (p3slotroute.SM_CDL)
+SM = ("dba6c16b", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
 BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
        "macros/l2_slot_primitives/bd_n/netlist/schematic/{c}_klayout.cdl")       # NMOS gate lines (rx_mn)    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
@@ -96,6 +99,7 @@ LOCK = {
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
     "xgate": GLUE,
+    "s16_switch_matrix": SM,
 }
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
 
