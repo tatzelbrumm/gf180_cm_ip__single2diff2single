@@ -393,3 +393,20 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
   - the decoder sheet is dense around the cells;
   - the matrix section titles are stale;
   - the pad_ref_rb and bias_dist_pd testbenches use old symbols.
+
+## 2026-12-13 07:00–07:35 UTC: testbenches and CACE templates on the new symbols
+
+- pad_ref_rb (9a46751b):
+  - testbench and templates on bias_dist_pd 1c3f2489;
+  - fixed a select stub that sat on the ground wire (the symbol is taller now);
+  - netcheck now fails on any "shorted" message;
+  - deck: BG 149/180, OA 53/180 (vcm, because ivcm follows BRB).
+- bias_dist_pd testbench (d166062d): new spec; typical results all pass, except the supply regression row (4.7 %, receiver legs).
+- slot_16 deck (de6dc195):
+  - 24-bit code word;
+  - supply params renamed pv3/pv5: ngspice substituted the .param vdd3 for the matrix's net vdd3, so the decoder ran unpowered;
+  - BG 14/14, OA 3/17, disabled 3/4 (vdd_3v3 675 nA at ff 125 C).
+- Top testbenches and top symbol (cdc086ba):
+  - dig_in8 overlapped s16_an_0 (my 899dbfd8): fixed;
+  - key d20 set; mode sequence on the code word; results as expected.
+- Reported to the coordinator. Not mine, left for g1-test-decks: top CACE tb_ac / tb_dc.
