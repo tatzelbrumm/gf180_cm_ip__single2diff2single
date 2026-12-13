@@ -1888,3 +1888,22 @@ bias_dist_pd are unshielded.
 **Handed over (owner's go, 13 Dec 2026):** `tatzelbrumm/gf180_cm_slot16` main @ d5da80011c455b9f32a1eb98b2c14fc85a1ab24c,
 `final/gds/slot_16.gds` (top cell `slot_16`, md5 7ca0de4ab8ed755a7909422f9c0f8d12; previous main a3e981e). Frozen in this
 repository as branch `handoff/slot16-2026-12-13-final` (= `migration` 60a0245f).
+
+## 2026-12-13 17:40 UTC: slot_16 MSLOT5.1 fix (harness run 14), accepted
+
+**Finding:** harness run 14 (Tim's main cce0874 with `gf180_cm_slot16` d5da800; h-harness, outputs on `sudel_buecher`
+15a43702): one chip-DRC item inside slot 16, MSLOT5.1: the slot's `vdd_5v0` Metal5 riser and pin pad (28.25 um) merged
+with the frame's solid Metal5 into a 44.86 x 101.84 um plate without slots. Owner: fix it (13 Dec).
+
+**Accepted:** `claude/l2-slot` @ 35deb5ff (fix 24c56c7b, checked 8d67bc97): a 3 um gap in the riser at x 1263 .. 1266,
+y 262 .. 342, bridges below and above; Metal5 only. `slot_16.gds` md5 1c2fb82b05c582f259e5098158d187f5.
+
+**Coordinator clean rerun** (detached worktree at 35deb5ff, frame `gf180_cm_slot16` @ 0033b25): rebuild byte-identical
+(1c2fb82b, XOR 0); KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, ports ok, latch-up 0 over, art
+and papst ok; package MAKE_PACKAGE ok, view LVS PASS on both pads, interface DRC 0 design-rule items (27 fill / density).
+In context (`scripts/l2_slot/mslot_context.py`, frame Metal5 / Via4 / Metal4 cut from the run-14 chip GDS): new slot
+no MSLOT item; the previous slot 7ca0de4a still shows MSLOT5.1 = 1 at (1246, 251.145; 1290.86, 352.985).
+The merge changed only l2-slot's files (connectivity unchanged, Metal5 only), so the LVS of the merged sheets from the
+previous acceptance (rerun 2 at 93a5ae09) stands.
+
+**Not handed over yet:** `gf180_cm_slot16` main stays at d5da800 until the owner's go.
