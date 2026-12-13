@@ -732,3 +732,13 @@ Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session w
 - l1-logic-macros (owner's direct request): sheet explanation docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md and macros/s16_ctrl/schematic/xschem/README.md on claude/l1-logic-macros 29ee47de. Raised: pull-downs when the word is not valid (vcm_off = VCM=11 OR NOT valid?), and renaming XRB_* replica switches (clash with bus resistors XRB0..3). Passed to the owner.
 - g2-input-pad (owner directly: "Lower the floor. I need a finished design in 12h."): schematic floor redesign claude/g2-input-pad 3510adf9; window 3.3-5.5 V about +-0.65 V (was +-0.44), 3.0 V unchanged; accept.py pass, MC200 inside +-20 mV; deck 91/92 (INL 3.0 V ss -40 C at deck v_ref 1.2 V). Follow-ups named: l2-slot re-layout of s2d_slot parts, replica pad_ref_rb / s16_core copies (CX, BNC), g1-test-decks v_ref. Not rerun yet; passed to the owner.
 - l2-slot pad_ref_rb stretto (owner's direct go) 8c9205cc: 86.70 x 61.58 um (-54.9 % vs 126.06 x 93.98), one flat block. Coordinator rerun in a clean worktree: all checks pass, LU ok, XOR 0. Render sent. Caveat to the owner: built on the pre-floor-redesign replica sizes (CX 10u/2u, BNC L 15); g2-input-pad 3510adf9 changes them.
+
+## 13 Dec, coordinator
+
+- Owner: input pad floor redesign approved (claude/g2-input-pad 3510adf9). Coordinator acceptance rerun started in a
+  clean worktree (check_xschem, check_split, accept.py at 3.0 / 3.3 / 5.0 / 5.5 V, window check; background task).
+- Owner: update the replica; split the bypass capacitors off pad_ref_rb as separate macros (slot router places them,
+  free aspect ratio). Sent to g2-slot (session_01XU3KH6pTLucUWETDmtd5F9): merge migration, re-sync pad_ref_rb to
+  DEVICES v6, bypass-cap macro at slot level in slot_16.sch, replica verification runs approved.
+- Owner: re-lay s2d_slot and pad_ref_rb (with separate bypass caps) together. Sent to l2-slot: s2d_slot from 3510adf9,
+  cap-macro generator with aspect ratio, pad_ref_rb after g2-slot's device list; slot pass not started.
