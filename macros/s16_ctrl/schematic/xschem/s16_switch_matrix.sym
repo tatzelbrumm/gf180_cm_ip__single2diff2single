@@ -7,10 +7,10 @@ template="name=XC"
 V {}
 S {}
 E {}
-P 4 5 -140 -240 140 -240 140 240 -140 240 -140 -240 {}
+P 4 5 -140 -240 140 -240 140 880 -140 880 -140 -240 {}
 B 5 37.5 -242.5 42.5 -237.5 {name=vdd5 dir=inout}
 B 5 -42.5 -242.5 -37.5 -237.5 {name=vdd3 dir=inout}
-B 5 -2.5 237.5 2.5 242.5 {name=vss dir=inout}
+B 5 -2.5 897.5 2.5 902.5 {name=vss dir=inout}
 B 5 -142.5 -202.5 -137.5 -197.5 {name=enable dir=in}
 B 5 -142.5 -182.5 -137.5 -177.5 {name=dig_in[23:0] dir=in}
 B 5 -142.5 -162.5 -137.5 -157.5 {name=ibias0 dir=inout}
@@ -38,15 +38,45 @@ B 5 -142.5 -122.5 -137.5 -117.5 {name=vbias dir=inout}
 B 5 -142.5 -62.5 -137.5 -57.5 {name=analog_bus2 dir=inout}
 B 5 -142.5 -2.5 -137.5 2.5 {name=vref_rb dir=inout}
 B 5 137.5 117.5 142.5 122.5 {name=vref dir=inout}
-B 5 -142.5 17.5 -137.5 22.5 {name=i_oa dir=inout}
-B 5 137.5 137.5 142.5 142.5 {name=s2d_iref dir=inout}
-B 5 -142.5 37.5 -137.5 42.5 {name=i_bg dir=inout}
-B 5 137.5 157.5 142.5 162.5 {name=d2s_iref dir=inout}
-B 5 137.5 177.5 142.5 182.5 {name=irb dir=inout}
 B 5 -142.5 -42.5 -137.5 -37.5 {name=analog_bus3 dir=inout}
+B 5 137.5 157.5 142.5 162.5 {name=vpg_h0 dir=out}
+B 5 137.5 177.5 142.5 182.5 {name=vpg_h1 dir=out}
+B 5 137.5 197.5 142.5 202.5 {name=vpg_e dir=out}
+B 5 137.5 217.5 142.5 222.5 {name=vpc_h0 dir=out}
+B 5 137.5 237.5 142.5 242.5 {name=vpc_h1 dir=out}
+B 5 137.5 257.5 142.5 262.5 {name=vpc_e dir=out}
+B 5 137.5 277.5 142.5 282.5 {name=irb_oa dir=out}
+B 5 137.5 297.5 142.5 302.5 {name=irb_oa_b dir=out}
+B 5 137.5 317.5 142.5 322.5 {name=irb_bg dir=out}
+B 5 137.5 337.5 142.5 342.5 {name=irb_bg_b dir=out}
+B 5 137.5 357.5 142.5 362.5 {name=irb_hb dir=out}
+B 5 137.5 377.5 142.5 382.5 {name=irb_hb_b dir=out}
+B 5 137.5 397.5 142.5 402.5 {name=irb_ext dir=out}
+B 5 137.5 417.5 142.5 422.5 {name=irb_ext_b dir=out}
+B 5 137.5 437.5 142.5 442.5 {name=s2d_oa dir=out}
+B 5 137.5 457.5 142.5 462.5 {name=s2d_oa_b dir=out}
+B 5 137.5 477.5 142.5 482.5 {name=s2d_bg dir=out}
+B 5 137.5 497.5 142.5 502.5 {name=s2d_bg_b dir=out}
+B 5 137.5 517.5 142.5 522.5 {name=s2d_hb dir=out}
+B 5 137.5 537.5 142.5 542.5 {name=s2d_hb_b dir=out}
+B 5 137.5 557.5 142.5 562.5 {name=s2d_ext dir=out}
+B 5 137.5 577.5 142.5 582.5 {name=s2d_ext_b dir=out}
+B 5 137.5 597.5 142.5 602.5 {name=d2s_oa dir=out}
+B 5 137.5 617.5 142.5 622.5 {name=d2s_oa_b dir=out}
+B 5 137.5 637.5 142.5 642.5 {name=d2s_bg dir=out}
+B 5 137.5 657.5 142.5 662.5 {name=d2s_bg_b dir=out}
+B 5 137.5 677.5 142.5 682.5 {name=d2s_hb dir=out}
+B 5 137.5 697.5 142.5 702.5 {name=d2s_hb_b dir=out}
+B 5 137.5 717.5 142.5 722.5 {name=d2s_ext dir=out}
+B 5 137.5 737.5 142.5 742.5 {name=d2s_ext_b dir=out}
+B 5 137.5 757.5 142.5 762.5 {name=iref_oa dir=out}
+B 5 137.5 777.5 142.5 782.5 {name=iref_oa_b dir=out}
+B 5 137.5 797.5 142.5 802.5 {name=iref_bg dir=out}
+B 5 137.5 817.5 142.5 822.5 {name=iref_bg_b dir=out}
+B 5 137.5 137.5 142.5 142.5 {name=bus3 dir=inout}
 T {vdd5} 35 -246 0 1 0.15 0.15 {}
 T {vdd3} -35 -246 0 0 0.15 0.15 {}
-T {vss} -10 220 0 0 0.15 0.15 {}
+T {vss} -10 880 0 0 0.15 0.15 {}
 T {enable} -135 -206 0 0 0.15 0.15 {}
 T {dig_in[23:0]} -135 -186 0 0 0.15 0.15 {}
 T {ibias0} -135 -166 0 0 0.15 0.15 {}
@@ -74,11 +104,41 @@ T {vbias} -135 -126 0 0 0.15 0.15 {}
 T {analog_bus2} -135 -66 0 0 0.15 0.15 {}
 T {vref_rb} -135 -6 0 0 0.15 0.15 {}
 T {vref} 135 114 0 1 0.15 0.15 {}
-T {i_oa} -135 14 0 0 0.15 0.15 {}
-T {s2d_iref} 135 134 0 1 0.15 0.15 {}
-T {i_bg} -135 34 0 0 0.15 0.15 {}
-T {d2s_iref} 135 154 0 1 0.15 0.15 {}
-T {irb} 135 174 0 1 0.15 0.15 {}
 T {analog_bus3} -135 -46 0 0 0.15 0.15 {}
-T {switch matrix} -60 -20 0 0 0.3 0.3 {}
-T {@name} -140 250 0 0 0.2 0.2 {}
+T {vpg_h0} 135 154 0 1 0.15 0.15 {}
+T {vpg_h1} 135 174 0 1 0.15 0.15 {}
+T {vpg_e} 135 194 0 1 0.15 0.15 {}
+T {vpc_h0} 135 214 0 1 0.15 0.15 {}
+T {vpc_h1} 135 234 0 1 0.15 0.15 {}
+T {vpc_e} 135 254 0 1 0.15 0.15 {}
+T {irb_oa} 135 274 0 1 0.15 0.15 {}
+T {irb_oa_b} 135 294 0 1 0.15 0.15 {}
+T {irb_bg} 135 314 0 1 0.15 0.15 {}
+T {irb_bg_b} 135 334 0 1 0.15 0.15 {}
+T {irb_hb} 135 354 0 1 0.15 0.15 {}
+T {irb_hb_b} 135 374 0 1 0.15 0.15 {}
+T {irb_ext} 135 394 0 1 0.15 0.15 {}
+T {irb_ext_b} 135 414 0 1 0.15 0.15 {}
+T {s2d_oa} 135 434 0 1 0.15 0.15 {}
+T {s2d_oa_b} 135 454 0 1 0.15 0.15 {}
+T {s2d_bg} 135 474 0 1 0.15 0.15 {}
+T {s2d_bg_b} 135 494 0 1 0.15 0.15 {}
+T {s2d_hb} 135 514 0 1 0.15 0.15 {}
+T {s2d_hb_b} 135 534 0 1 0.15 0.15 {}
+T {s2d_ext} 135 554 0 1 0.15 0.15 {}
+T {s2d_ext_b} 135 574 0 1 0.15 0.15 {}
+T {d2s_oa} 135 594 0 1 0.15 0.15 {}
+T {d2s_oa_b} 135 614 0 1 0.15 0.15 {}
+T {d2s_bg} 135 634 0 1 0.15 0.15 {}
+T {d2s_bg_b} 135 654 0 1 0.15 0.15 {}
+T {d2s_hb} 135 674 0 1 0.15 0.15 {}
+T {d2s_hb_b} 135 694 0 1 0.15 0.15 {}
+T {d2s_ext} 135 714 0 1 0.15 0.15 {}
+T {d2s_ext_b} 135 734 0 1 0.15 0.15 {}
+T {iref_oa} 135 754 0 1 0.15 0.15 {}
+T {iref_oa_b} 135 774 0 1 0.15 0.15 {}
+T {iref_bg} 135 794 0 1 0.15 0.15 {}
+T {iref_bg_b} 135 814 0 1 0.15 0.15 {}
+T {bus3} 135 134 0 1 0.15 0.15 {}
+T {switch matrix} -100 200 0 0 0.3 0.3 {}
+T {@name} -140 890 0 0 0.2 0.2 {}

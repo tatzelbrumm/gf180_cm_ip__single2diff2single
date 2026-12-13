@@ -1,14 +1,15 @@
-* s16_bias_rx: harness / external bias current receiver, 5 V domain (switch matrix, slot 16).
-* Ports: en iin iout vdd vss (the order of s16_bias_rx.sym).
-* iin: current sourced into the slot sinks into the NMOS diode MN1; MN2 mirrors it 1:1 into the
-* PMOS diode MP1; MP2 sources the same current out of iout into the consumer's NMOS input diode.
-* en (5 V, level-shifted by s16_ls5) high: MSN on, MSP off. en low: MSN off, MSP pulls p1 to vdd,
-* so MP2 is off. MN1 loads iin whether enabled or not.
-.subckt s16_bias_rx en iin iout vdd vss
+* s16_bias_rx: bias current receiver (harness ibias0 / ibias1, or the external current line), 5 V domain.
+* Ports: en iin vpg vpc vdd vss (the order of s16_bias_rx.sym).
+* iin: current sourced into the slot sinks into the NMOS diode MN1; MN2 mirrors it 1:1 into the stacked PMOS diodes
+* MPR / MPRC, which set the gate lines vpg / vpc of the 1:1 cascoded PMOS legs in bias_dist_pd (leg = PB 24u/4u nf 4
+* + PBC 12u/1u nf 2, the bandgap leg size). Every selected leg carries its own copy of I(iin).
+* en (5 V, from s16_ls5) high: MSN on, MSP off. en low: MSN open, MSP pulls vpg to vdd, so every leg is off.
+* MN1 loads iin whether enabled or not.
+.subckt s16_bias_rx en iin vpg vpc vdd vss
 XMN1 iin iin vss vss nfet_06v0 W=6u L=6u nf=1
 XMN2 n2 iin vss vss nfet_06v0 W=6u L=6u nf=1
-XMSN p1 en n2 vss nfet_06v0 W=1u L=1u nf=1
-XMP1 p1 p1 vdd vdd pfet_06v0 W=20u L=4u nf=2
-XMP2 iout p1 vdd vdd pfet_06v0 W=20u L=4u nf=2
-XMSP p1 en vdd vdd pfet_06v0 W=1u L=1u nf=1
+XMSN vpc en n2 vss nfet_06v0 W=1u L=1u nf=1
+XMPR vpg vpg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XMPRC vpc vpc vpg vdd pfet_06v0 W=12u L=1u nf=2
+XMSP vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
 .ends s16_bias_rx
