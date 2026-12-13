@@ -84,6 +84,11 @@ SM = _sm_mode()
 # for Aloisius Art?", coordinator's proposal): east of the switch matrix, clear of the supply risers; the harness
 # fan-in runs below it. The art goes in at the end (owner, 3 Dec). Kept free on every layer (check: art_window_check)
 ART_WINDOW = (1000.0, 160.0, 1145.0, 375.0)
+# the art itself (owner 13 Dec: "Add Aloisius"): cell aloisius_art copied from the slot frame (slot_frame.SLOT16,
+# identical to art/aloisius_art.gds of branch art/aloisius-qsl), centred in ART_WINDOW. Its cell box is
+# (-0.1, 0; 137.3, 206.8), so it keeps 3.8 um (x) and 4.1 um (y) from the window edges
+ART_CELL = "aloisius_art"
+ART_AT = (1003.9, 164.1)
 if SM:
     KEEPOUT = [(k, *ART_WINDOW) for k in range(3)]
 # PLACE entries that stand for sheet instances of another name: placed only while the sheet has that instance
@@ -737,25 +742,39 @@ def supplies(routed, final, pad1=None):
     if STRIPS_DELIVERED["out"]:                        # top-level names of the output pad's nets at its pins (x 0)
         for n, y in zip(SL.PAD1_NETS[SL.PAD1_CUT], SL.PAD1_Y):
             top.shapes(ly.layer(36, 10)).insert(db.Text("s16_an_1_" + n, db.Trans(um(0.12), um(y))))
+    if SM:                                             # the art in its window
+        src = db.Layout()
+        src.read(F.SLOT16)
+        art = ly.create_cell(ART_CELL)
+        art.copy_tree(src.cell(ART_CELL))
+        top.insert(db.CellInstArray(art.cell_index(), db.Trans(um(ART_AT[0]), um(ART_AT[1]))))
     write_gds(ly, final)
     return {f"{n} {lay}": round(r.merged().area() * 1e-6, 1) for (n, lay), r in sorted(by.items())}
 
 
 def art_window_check(gds):
-    """shapes of the slot (all drawn layers, the wrapper's PR boundary excepted) inside ART_WINDOW: must be none"""
+    """shapes of the slot other than the art (all drawn layers, the wrapper's PR boundary excepted) inside
+    ART_WINDOW: must be none; the art: one instance of ART_CELL at ART_AT, its box inside ART_WINDOW"""
     ly = db.Layout()
     ly.read(gds)
     top = ly.cell("slot_16")
     win = db.Region(db.DBox(*ART_WINDOW).to_itype(ly.dbu))
+    art = ly.cell(ART_CELL)
     hit = {}
     for li in ly.layer_indexes():
         inf = ly.get_info(li)
         if inf.layer == 0 or inf.datatype not in (0,):
             continue
-        r = db.Region(top.begin_shapes_rec(li)) & win
+        it = top.begin_shapes_rec(li)
+        if art is not None:
+            it.unselect_cells([art.cell_index()])
+        r = db.Region(it) & win
         if not r.is_empty():
             hit[inf.to_s()] = round(r.area() * ly.dbu ** 2, 2)
-    return dict(window=ART_WINDOW, ok=not hit, shapes=hit)
+    insts = [i for i in top.each_inst() if art is not None and i.cell_index == art.cell_index]
+    placed = len(insts) == 1 and insts[0].dcplx_trans.disp == db.DVector(*ART_AT) and \
+        db.DBox(*ART_WINDOW).contains(insts[0].dbbox())
+    return dict(window=ART_WINDOW, ok=not hit and placed, shapes=hit, art=ART_CELL, art_at=ART_AT, art_placed=placed)
 
 
 def check_pad_stubs(final, pad1=None):
@@ -1147,7 +1166,8 @@ def check(sheets):
           f"{'fails as expected' if not neg['ok'] else 'DID NOT FAIL'}", flush=True)
     aw = art_window_check(gds) if SM else None
     if aw is not None:
-        print(f"slot_16: art window {ART_WINDOW}: {'empty' if aw['ok'] else aw['shapes']}", flush=True)
+        print(f"slot_16: art window {ART_WINDOW}: {ART_CELL} at {ART_AT} {'placed' if aw['art_placed'] else 'NOT PLACED'}; "
+              f"other shapes: {aw['shapes'] or 'none'}", flush=True)
     sc = strip_check(gds)
     print(f"slot_16: harness strips: Metal3 / Via2 within {M3_SPACE} um: {'none' if sc['ok'] else sc}", flush=True)
     sp = strip_probe(gds, r["cdl"], os.path.join(vd, "strip_probe"))
