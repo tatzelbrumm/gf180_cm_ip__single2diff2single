@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model lincap --tag tranop --cases /home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/floor/tranop_cases.yaml
+started 2026-12-12T23:21:58+00:00, CACE exit code 0

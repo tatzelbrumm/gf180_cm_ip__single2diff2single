@@ -16,10 +16,13 @@ XA2 x y vin vref vdd vss vbp unit_r2
 XF1 x y vcm vfbp vdd vss vbp unit_r2
 XF2 x y vfbn vcm vdd vss vbp unit_r2
 * --- folded cascode: 30 uA sinks (4 x 5 uA from the units + 10 uA branch) = 6 fingers of BN (6u / 6u at 5 uA)
-XSX x vbn vss vss nfet_06v0 W=30u L=6u nf=5
-XSY y vbn vss vss nfet_06v0 W=30u L=6u nf=5
-XCX voutp vbnc x vss nfet_06v0 W=10u L=2u nf=1
-XCY voutn vbnc y vss nfet_06v0 W=10u L=2u nf=1
+*     floor redesign (12 Dec, vcm fixed at 1.12 V): cascodes CX / CY / CXC / CYC 30u/3u nf 2 (were 10u/2u), sinks and
+*     their diode BN doubled in W (same mirror ratio), BNC 1u/6u (was 1u/15u) lowers vbnc; BN cascoded by BNK (s2d_pd.spice).
+*     Lowest output at the window edge about 0.46 V (v5: about 0.66 V) at ss 125 C; see docs/migration/g2-input-pad/SUMMARY.md, floor redesign.
+XSX x vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XSY y vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XCX voutp vbnc x vss nfet_06v0 W=30u L=3u nf=2
+XCY voutn vbnc y vss nfet_06v0 W=30u L=3u nf=2
 * --- PMOS loads (10 uA), cascoded, gates on vcmfb
 XLP lp vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
 XLN ln vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
@@ -28,10 +31,10 @@ XLNC voutn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
 * --- CMFB: two units, same polarity (20 uA sinks: 2 x 5 uA from the units + 10 uA branch)
 XM1 xc yc vfbp vcm vdd vss vbp unit_r2
 XM2 xc yc vfbn vcm vdd vss vbp unit_r2
-XSXC xc vbn vss vss nfet_06v0 W=18u L=6u nf=3
-XSYC yc vbn vss vss nfet_06v0 W=18u L=6u nf=3
-XCXC vcmfb vbnc xc vss nfet_06v0 W=10u L=2u nf=1
-XCYC vdd vbnc yc vss nfet_06v0 W=10u L=2u nf=1
+XSXC xc vbn vss vss nfet_06v0 W=36u L=6u nf=6
+XSYC yc vbn vss vss nfet_06v0 W=36u L=6u nf=6
+XCXC vcmfb vbnc xc vss nfet_06v0 W=30u L=3u nf=2
+XCYC vdd vbnc yc vss nfet_06v0 W=30u L=3u nf=2
 * CMFB diode: replica of a load with its cascode (gate at the cascode's drain)
 XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
 XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
@@ -40,6 +43,7 @@ CCLP voutp vss 2.177e-13
 CCLN voutn vss 2.177e-13
 * --- layout back-annotation (l2-input-pad BACKANNOTATION.md): loads LP LN D drawn as 4 fingers of 6 um (item 7);
 *     19 dummy sink fingers W 6 L 6 in nsink_s2d_el (item 6), gate vbn, source and drain on vss, here as two devices
+*     (from the layout before the floor redesign: the resized sinks change the array; layout to re-derive)
 *     (the model bins end at W 100 um per device)
 XMDS1 vss vbn vss vss nfet_06v0 W=60u L=6u nf=10
 XMDS2 vss vbn vss vss nfet_06v0 W=54u L=6u nf=9
