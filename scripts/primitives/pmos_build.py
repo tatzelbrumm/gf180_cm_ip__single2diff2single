@@ -26,6 +26,7 @@ import pmos_arrays  # noqa: E402
 import pmos_dda  # noqa: E402
 import pmos_slot  # noqa: E402
 import pmos_rework  # noqa: E402
+import pmos_rx  # noqa: E402
 import render  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -73,6 +74,12 @@ PRIMITIVES = {
     # the pad, x 2.5..39.75 = 37.25 um device keep-out; outline <= 37.0 um, pairs + tails <= about 85 um high): the
     # same circuits and quad grid; tubs with one tap strip on their inner side instead of a closed ring, tails without
     # ring sides on W / E (taps: N / S ring sides and the middle strip), column gap 0.36, W / E margin 0.45 um
+    # receiver PMOS arrays of bias_dist_pd (owner, 13 Dec 07:00: "The s16_bias_rx must get absorbed into matched
+    # transistor arrays on l1 level"; specs from l2-slot): legs + reference MPR common centroid on two mirror gate
+    # lines, the cascodes + MPRC on one segmented cascode line below, c_* inside the cell (pmos_rx.py)
+    "bd_rxh0_pmos": (pmos_rx.bd_rxh0_pmos, dict(cell_name="bd_rxh0_pmos"), ("d_s2d_iref", "vpcl_s2d_hb")),
+    "bd_rxh1_pmos": (pmos_rx.bd_rxh1_pmos, dict(cell_name="bd_rxh1_pmos"), ("d_irb", "vpcl_irb_hb")),
+    "bd_rxe_pmos": (pmos_rx.bd_rxe_pmos, dict(cell_name="bd_rxe_pmos"), ("d_irb", "vpcl_irb_ext")),
     "pmos_dda_pairs6_narrow": (pmos_dda.dda_pairs, dict(n_units=6, tap="side", margin_we=0.45,
                                                         cell_name="pmos_dda_pairs6_narrow"), ("u0_gp", "u0_gn")),
     # tails: W / E margin 0.50, so that the Dualgate (= outline) keeps 0.40 beyond the gate heads (DV.8)
