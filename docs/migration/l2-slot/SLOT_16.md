@@ -1,4 +1,152 @@
-# slot_16, phase 3 (session l2-slot): assembled, routed, checked
+# slot_16 (session l2-slot): assembled, routed, checked
+
+## Slot pass with the switch matrix (13 Dec 2026, owner's option B "go for the new block", 03:50 UTC)
+
+The deliverable is the slot with `s16_switch_matrix` only (owner, 03:55 UTC: the package with the old `s16_ctrl`,
+923c8f10, is not to be used). Sheets: g2-slot 169c15ca (slot sheet taken by path; `s16_switch_matrix` netlisted from its
+.sch by `scripts/l2_slot/sm_sheet.py` into `macros/slot_16/netlist/lvs/s16_switch_matrix_sheet.spice`).
+
+| inst | cell | source | size (um) | lower left (um) |
+| --- | --- | --- | --- | --- |
+| XSM (sheet XC) | `s16_switch_matrix` | l1-logic-macros dba6c16b (ACCEPTANCE bb20468f) | 578.2 x 210.14 | 384.3, 21.0 |
+| XD | `bias_dist_pd` | this session, common-centroid arrays (f4a04a26) | 198.8 x 92.4 | 392.0, 245.0 |
+| XRX0 / XRX1 / XRXE | `s16_bias_rx` | this session (603cf34e); inside the matrix on the sheet, beside it here | 23.8 x 65.8 | 602 / 651 / 700, 245.0 |
+| XIS / XID | `std_inv_2` | glue cell (the pads' en_3v3_b) | 4.2 x 4.8 | 364.0 / 371.0, 66.5 |
+| others | as in the pass below | | | |
+
+- **Switch matrix:** decoder, 17 xgates, pull-downs, bus resistors. Its harness pins are on its east edge in the wrapper's
+  order, its select lines on its top edge under bias_dist_pd, its analog pins on its west edge. Supplies: vdd3 pad
+  bottom, vdd5 / vss pads top. Each pad has a Metal4 strap to its Metal5 trunk, with Via3 on the pad only.
+- **bias_dist_pd:** four cascoded legs per output, one-hot by cascode gate (owner, 04:10). Common centroid (owner,
+  04:45): one `rot_mirror` of l1-pmos-arrays' generator per gate line, pinned 52fd4122 (`scripts/l2_slot/bd_prims.py`):
+
+  | gate line | legs x units |
+  | --- | --- |
+  | OA | 5 x 20 |
+  | BG | 5 x 4 |
+  | EXT | 4 x 4 |
+  | H1 / H0 | 2 x 4 each |
+
+  The arrays are point-symmetric with end dummies. The irb / ivcm cascodes of each source sit on one gate line. Single
+  cascodes, TN / TP / PU and PS are simple cells.
+- **s16_bias_rx:** MPR as a matched 2-slot array, MN1 / MN2 on one NMOS gate line, both with end dummies.
+- **Aloisius art window** (owner, 04:55 UTC): lower left (1000.0, 160.0), 145 x 215 um. It is kept free on every layer
+  (router keep-out, no supply metal; `art_window_check`). The harness fan-in runs below it. With the frame's
+  `aloisius_art` placed upright at (1003.8, 164.1) a copy has KLayout DRC 0. The art goes in at the end (owner, 3 Dec).
+- **Harness fan-in:** 37 landings, each on a grid row of its own.
+
+**Routing:** first attempt.
+
+**Checks** (`macros/slot_16/verification/layout/RESULTS.json`):
+- KLayout DRC: **0**.
+- LVS: **match**; ports ok.
+- Negative test: **fails as it must**.
+- Pad rails and harness strips: **clean**.
+- Art window: **empty**.
+- Strip probe: **LVS match**; 9 + 7 labels on their own nets.
+- Magic DRC: **0**.
+- netgen: **match**.
+- Latch-up: LU.3 / LU.4 **ok**; LU.7 no region below 3 %.
+
+**rcx / pex:** 3229 devices; rcx 12012 R and 17567 C (from the candidate 1ee7acbc, `--source`).
+
+Rerun:
+
+    python3 scripts/l2_slot/p3prims.py fetch; python3 scripts/l2_slot/bd_prims.py fetch
+    python3 scripts/l2_slot/p3slotroute.py . route; python3 scripts/l2_slot/p3slotroute.py . supplies
+    python3 scripts/l2_slot/p3slotroute.py . check
+    python3 scripts/l2_slot/rcx_slot16.py macros/slot_16/layout/slot_16.gds --source "<repo> @ <commit> <path>"
+    (blocks: python3 scripts/l2_slot/bd_prims.py; python3 scripts/l2_slot/bd_prims.py nmos rx_mn;
+     python3 scripts/l2_slot/p3block.py . bias_dist_pd all; python3 scripts/l2_slot/p3block.py . s16_bias_rx all)
+
+## Slot pass of 13 Dec 2026 (owner's go 03:10 UTC, via the coordinator)
+
+Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), against the sheet
+`macros/slot_16/netlist/source/slot_16.spice` of migration b0e1c0e8 (merged). Built by:
+- `scripts/l2_slot/p3slotroute.py . route`: router of the blocks, Metal1 to Metal3;
+- `p3slotroute.py . supplies`: the task R supply network (Metal4 / Metal5).
+
+Placement is in `p3slot.PLACE`, the strip lengths in `plan_r.STRIP_L`. The blocks are the checked ones on migration
+dc058d3c.
+
+| inst | cell | outline (um) | lower left (um) | orientation |
+| --- | --- | --- | --- | --- |
+| XS2D | `s2d_slot` (this session, aa0fea0f: task R east interface) | 120.985 x 75 | 0, 257.355 | R0 |
+| XD2S | `d2s_slot` (l2-output-pad 0a6e1678) | 240 x 75 | 0, 87.355 | R0 |
+| XC | `s16_ctrl` (old; the decoder's fallback) | 121.8 x 56.58 | 16.8, 16.8 | MY |
+| XPD | `l2s_pd` | 7.24 x 7.53 | 142.1, 63.0 | R0 |
+| XBG | `bg_core_pd` | 106.6 x 41.87 | 252.7, 21.0 | R0 (sheet; was MX) |
+| XOA | `oa_core_pd` | 56.92 x 45.55 | 104.3, 168.0 | R0 |
+| XD | `bias_dist_pd` | 162.34 x 31.3 | 165.9, 195.3 | R0 |
+| XR | `pad_ref_rb` | 71.10 x 46.41 | 8.4, 338.8 | R0 |
+| XCBR | `bypass_cap_1296` (vref_rb) | 39.76 x 39.06 | 84.0, 338.8 | R0 |
+| XCBM | `bypass_cap_576` (vcm_rb) | 27.76 x 27.06 | 128.1, 338.8 | R0 |
+| XDO, XRB | `l2s_do`, `l2s_rbus` | | east edge, unchanged | |
+
+- **oa_core_pd / bias_dist_pd: no abutment (P1 joint dropped).** The stretto oa_core_pd's mirror rows sit 12.29 um
+  below bias_dist_pd's, and its width (56.92 um) is off the 0.7 um grid, so abutting would put bias_dist_pd off the
+  routing grid in x and y. Both blocks pass DRC and latch-up alone; they stand 4.68 um apart.
+- **The input strip `s2d_slot`** now meets the slot at the task R interface (east pins and supply landings as agreed
+  on 8 Dec), and keeps its Metal3 / Via2 off the harness wrapper's Metal3 strip over s16_an[0] and its Metal1 off the
+  pad rail. Its west pins carry the top-level labels s16_an_0_{vbp, outn, outp, y, x, vref, yc, xc, vcm}, the input
+  pad cell's core-edge pins (pad75, 8f87b826).
+- **Bypass caps:** the sheet's `bypass_cap area=1296 / 576` are the cells of `scripts/l2_slot/bypass_cap.py`
+  (2 x 36 x 18 / 2 x 24 x 12 um). Plates north, routed to vref_rb / vcm_rb; their vss is tapped below them.
+- **Decoder reservation** (l1-logic-macros' s16_sm_decoder with its level shifters, any metal): box x 384.3 .. 864.3,
+  y 21.0 .. 171.0 (480 x 150 um, may grow east to x 1180). Its 5 V outputs on the bottom edge face the bottom corridor;
+  its 3.3 V pins on the top edge get a channel east to the harness digital pins. No supply trunk crosses it.
+- **Decoder delivered and accepted, but not integrated** (l1-logic-macros 9f3acbe4, 469.0 x 90.64 um, ACCEPTANCE f265fffd
+  on migration).
+  - **Trial fit:** `scripts/l2_slot/decoder_fit.py` puts it into a copy of the slot at (384.3, 21.0). The 20 cells it
+    shares with the slot are identical. No slot shape lies inside it (only the 0/0 boundary). KLayout DRC of the copy: 0.
+  - **Why not integrated:** its 67 outputs drive the new switch matrix (`s16_switch_matrix.sch`). That sheet is a
+    functional draft: xgates for the bias selection, where the plan has cascoded branches; `s16_bias_rx` exists as a
+    symbol only. No slot sheet instantiates it. With the decoder alone, the slot would match no reference.
+  - **Status:** reported to the coordinator at 03:50 UTC as options A (deliver with the old `s16_ctrl`) and B (the
+    switch matrix first). Until decided, the slot keeps the old `s16_ctrl`.
+
+Routing: all 67 nets on the first attempt (140 s). Metal1 170, Metal2 8465, Metal3 197 um2. Supplies (Metal4 /
+Metal5) as task R: trunks, spines, the strips' via stacks, taps.
+
+Checks (`macros/slot_16/verification/layout/RESULTS.json`):
+- KLayout DRC: **0**.
+- KLayout LVS: **match**. Ports by `port_check`; the one joined pin is vss_3v3 = vss_5v0, the sheet's substrate
+  join.
+- Negative test: **fails as it must**.
+- Pad rails: slot Metal1 within 0.23 um: **none**; the negative test fails.
+- Harness strips: slot Metal3 / Via2 within 0.28 um: **none**.
+- Strip probe (the strips inserted into a copy): **LVS match**. The labels' nets are unchanged; input pad 9 labels on
+  9 nets, output pad 7 on 7.
+- Magic DRC: **0**.
+- netgen: **match**.
+- Latch-up: **ok**.
+- Determinism: route and supplies rerun in a clean worktree at 83691efc. Result: **byte-identical**, XOR 0.
+- Pad edge and contacts (`scripts/l2_slot/stretto_pad.py checks <harness fork>`): **PASS**.
+  - CONTACT CHECK PASS.
+  - PDK CELLS SAME (16 common cells).
+  - EDGE_SUMMARY gf180mcu_IOPadSingle2Diff ok.
+
+Extraction: `macros/slot_16/netlist/rcx/slot_16.spice` (full RC) and `.../pex/slot_16.spice` (C), for the CACE
+rcx view. Both are extracted from this candidate (header: provenance and md5 ffaca20e...).
+- Devices: 1194.
+- rcx: 4360 R and 4538 C.
+- pex: 2552 C.
+- 24 floating groups, each tied to 0 by 1 TOhm.
+
+Command:
+
+    python3 scripts/l2_slot/rcx_slot16.py macros/slot_16/layout/slot_16.gds --source "<repo> @ <commit> <path>"
+
+Without `--source`, the script accepts only the delivered GDS (md5 check).
+
+Rerun (the slot frame from tatzelbrumm/gf180_cm_slot16 @ 0033b25, `SLOT16_GDS`):
+
+    python3 scripts/l2_slot/p3prims.py fetch
+    python3 scripts/l2_slot/p3slotroute.py . route
+    python3 scripts/l2_slot/p3slotroute.py . supplies
+    python3 scripts/l2_slot/p3slotroute.py . check
+
+## Phase 3 and task R (history)
 
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
 `scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), the two pads' slot parts s2d_slot

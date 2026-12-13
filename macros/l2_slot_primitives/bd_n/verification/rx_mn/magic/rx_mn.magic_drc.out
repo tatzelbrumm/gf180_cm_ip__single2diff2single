@@ -1,0 +1,17 @@
+[INFO] Running DRC of </home/user/gf180_cm_ip__single2diff2single/macros/l2_slot_primitives/bd_n/layout/gds/rx_mn.gds>.
+[INFO] Results are put into </home/user/gf180_cm_ip__single2diff2single/macros/l2_slot_primitives/bd_n/verification/rx_mn/magic>.
+[INFO] Launching Magic DRC...
+---
+[INFO] Magic DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <rx_mn> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!

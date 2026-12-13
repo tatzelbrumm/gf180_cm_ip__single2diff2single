@@ -39,7 +39,7 @@ BLOCKS = {}
 
 
 def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None, post=None, gen=None,
-          port_layer=2, access_m3=True, drop=(), add=None, extra_ports=None, kl_drop=(), kl_ports=True):
+          port_layer=2, access_m3=True, drop=(), add=None, extra_ports=None, kl_drop=(), kl_ports=True, fixed_m3=()):
     """place may be a function returning (place list, W, H) (blocks built from generated cells, stretto_oa.py); gen:
     a function run before the build that (re)generates such cells; port_layer: router layer of the port stubs; drop:
     instances that the layout does not draw ("inst" of the block's own sheet, "sheet.inst" of a sub-sheet), left out of
@@ -54,6 +54,7 @@ def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detai
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
                         join=join or {}, post=post, gen=gen, port_layer=port_layer, access_m3=access_m3, drop=list(drop),
                         add=dict(add or {}), extra_ports=dict(extra_ports or {}), kl_drop=list(kl_drop), kl_ports=kl_ports,
+                        fixed_m3=list(fixed_m3),
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -316,7 +317,9 @@ def _s2d_place():
             "BT": dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd"),
             "CL": dict(voutp="outp", voutn="outn", vss="vss"), "TP": dict(vss="vss"),
             "NS": None, "NE": None, "BN": None, "PS": None, "IP": None}
-    nets.update({"P_" + n: dict(p=n) for n in list(S2.WEST) + ["en_3v3_b"]})      # the pad pins (stretto_s2d)
+    nets.update({"P_" + n: dict(p=n) for n in S2.WEST})                    # the pad pins (stretto_s2d)
+    nets.update({"PE_" + n: dict(p=n) for n in S2.EAST})                   # the slot-side pins (task R interface)
+    nets.update({"PS_" + n: dict(p=n) for n in S2.SUPPLY_E})               # the supply landings
     keep = [(0, round(b.left - 0.5, 3), round(b.bottom - 0.5, 3), round(b.right + 0.5, 3), round(b.top + 0.5, 3))
             for b in S2.bridge_boxes()]
     loose = lambda c: {p: p.split("@")[0] for p in P.subckt_ports(c)}  # noqa: E731
@@ -328,11 +331,11 @@ def _west(y0):
 
 
 block("s2d_slot", [f"{_SPLIT}:{_S2D_SRC}{f}" for f in ("s2d_slot.spice", "s2d_units.spice", "s2d_pd.spice")],
-      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {      # west pins: pin cells, not port windows
-          "vcm": ("right", 20.0, 50.0), "vref": ("right", 20.0, 50.0),
-          "outp": ("right", 40.0, 60.0), "outn": ("right", 40.0, 60.0),
-          "iref": ("right", 10.0, 45.0), "en_3v3": ("right", 10.0, 45.0),
-          "vdd": ("right", 55.0, 74.0), "vss": ("right", 1.0, 15.0)},
+      "gf180mcu_IOPadSingle2Diff/s2d_slot", None, None, _s2d_place, {},      # every pin is a pin cell (stretto_s2d)
+      # in the slot (strip at slot (0, 257.355)): the harness wrapper's Metal3 strip over s16_an[0] (slot x 0.24 .. 4.24,
+      # y 272.695 .. 317.015) is foreign Metal3 (from x 0, 0.02 um larger; the router keeps the Metal3 space), and the
+      # pad's Metal1 rail along x <= 0.025 fixed Metal1 (M1.2a), as p3slotroute.STRIPS / RAILS
+      fixed_m3=[(0.0, 15.32, 4.26, 59.68)], keepout=[(0, -1.0, -1.0, 0.025, 76.0)],
       cost={0: (1.4, 1.4), 1: (1.0, 1.0), 2: (300.0, 300.0)}, post=S2.join, gen=S2.generate, port_layer=1,
       access_m3=False, drop=("XMDS1", "XMDS2"),
       add={"s2d_slot": [
@@ -414,6 +417,159 @@ block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 18.9, 17.0, [
     "vdd5": ("bottom", 10.0, 18.2), "out_b": ("bottom", 10.0, 18.2), "out": ("bottom", 12.0, 18.2)})
 
 
+
+def auto_devices(netlist, cell, drop_dummies=True, covered=()):
+    """the sheet's devices of <cell> as generic simple transistors: [(inst, pol, generic cell, {pin: net})]; pure
+    dummies (drain, source and bulk on one net) left out when drop_dummies"""
+    import relayout_prims as RP
+    subs, _ = load_sheet(ROOT, {"netlist": netlist})
+    out = []
+    for iname, ins in subs[cell]["insts"].items():
+        m = ins["cell"]
+        if m not in ("nfet_06v0", "pfet_06v0"):
+            raise SystemExit(f"auto_devices: {cell}.{iname} is {m}, not a 6 V MOS")
+        d, g, sn, b = ins["nodes"][:4]
+        if (drop_dummies and d == sn == b) or iname in covered:
+            continue
+        p = ins["params"]
+        w, l, nf = round(p["w"] * 1e6, 3), round(p["l"] * 1e6, 3), int(p.get("nf", 1) or 1)
+        pol = "n" if m.startswith("n") else "p"
+        out.append((iname, pol, RP.generic_name(pol, w, l, nf), dict(d=d, g=g, s=sn, **{"vss" if pol == "n" else "vdd": b}),
+                    (w, l, nf)))
+    return out, subs[cell]["ports"]
+
+
+def auto_block(name, netlist, cell, macro, max_w=200.0, drop_dummies=True, groups=(), **kw):
+    """a block from a transistor-level sheet, cutting corners (owner, 13 Dec): one generic simple transistor per device
+    (relayout_prims.ensure_generic builds and checks missing sizes; read from the working tree until committed), NMOS
+    rows at the bottom, PMOS rows above, devices in sheet order, rows wrapped at max_w, cells on the 0.7 grid 2.1 apart
+    (rows 2.8, NMOS to PMOS 3.5), ports on the bottom edge"""
+    import math
+    # groups (owner 13 Dec, "I want common centroid"): matched array cells (bd_prims.py) placed as they are, in rows
+    # above the simple devices: (inst, cell, sheet devices it holds, {cell pin: net} where the pin is not the net)
+    covered = {d for g in groups for d in g[2]}
+    glock = lambda c: P.BD if os.path.exists(os.path.join(ROOT, P.BD[1].format(c=c))) else P.BDN  # noqa: E731
+
+    def ggds(c):
+        import klayout.db as kdb
+        ly = kdb.Layout()
+        ly.read(os.path.join(ROOT, glock(c)[1].format(c=c)))
+        return ly, ly.top_cell()
+
+    def gpins(c):
+        ly, t = ggds(c)
+        return list(dict.fromkeys(s.text.string for li in ly.layer_indexes() if (ly.get_info(li).datatype == 10)
+                                  for s in t.shapes(li).each() if s.is_text()))
+
+    def gsize(c):
+        ly, t = ggds(c)
+        b = t.dbbox()
+        return [round(b.width(), 3), round(b.height(), 3)]
+
+    def gen():
+        import relayout_prims as RP
+        for g in groups:
+            P.LOCK.setdefault(g[1], glock(g[1]))
+        if groups:
+            P.fetch(list(dict.fromkeys(g[1] for g in groups)))
+        devs, _ = auto_devices(netlist, cell, drop_dummies, covered)
+        made = []
+        for _, pol, gc, _, (w, l, nf) in devs:
+            if gc not in made:
+                RP.ensure_generic(pol, w, l, nf)
+                made.append(gc)
+        for gc in made:
+            P.LOCK.setdefault(gc, P.WORKTREE)
+        P.fetch(made)
+        return made
+
+    def place():
+        devs, ports = auto_devices(netlist, cell, drop_dummies, covered)
+        for _, _, gc, _, _ in devs:
+            P.LOCK.setdefault(gc, P.WORKTREE)
+        for g in groups:
+            P.LOCK.setdefault(g[1], glock(g[1]))
+        snap = lambda v: round(math.ceil(v / 0.7 - 1e-6) * 0.7, 2)  # noqa: E731
+        size = lambda gc: json.load(open(os.path.join(ROOT, "macros", "l2_slot_primitives", "layout", gc + ".json")))["size"]  # noqa: E731
+        out, y, xmax, top = [], 3.5, 0.0, 3.5
+        for pol in ("n", "p"):
+            row = [d for d in devs if d[1] == pol]
+            if not row:
+                continue
+            x, rh = 2.1, 0.0
+            for iname, _, gc, nets, _ in row:
+                w, h = size(gc)
+                if x + w > max_w and x > 2.1:
+                    y, x, rh = snap(y + rh + 2.8), 2.1, 0.0
+                out.append((iname, gc, x, y, None, nets))
+                xmax, rh, top = max(xmax, x + w), max(rh, h), max(top, y + h)
+                x = snap(x + w + 2.1)
+            y = snap(y + rh + 3.5)
+        x, rh = 2.1, 0.0
+        for gi, gc, _, gmap in groups:                 # the matched arrays, rows wrapped at max_w
+            w, h = gsize(gc)
+            if x + w > max_w and x > 2.1:
+                y, x, rh = snap(y + rh + 2.8), 2.1, 0.0
+            out.append((gi, gc, x, y, None, {pn: gmap.get(pn, pn) for pn in gpins(gc)}))
+            xmax, rh, top = max(xmax, x + w), max(rh, h), max(top, y + h)
+            x = snap(x + w + 2.1)
+        W, H = snap(xmax + 2.1), snap(top + 2.1)
+        BLOCKS[name]["ports"] = {pn: ("bottom", 1.0, round(W - 1.0, 2)) for pn in ports}
+        if drop_dummies:                               # the dummies left out: out of both references too
+            subs, _ = load_sheet(ROOT, {"netlist": netlist})
+            placed = {d[0] for d in devs} | covered
+            BLOCKS[name]["drop"] = list(dict.fromkeys(list(BLOCKS[name]["drop"]) +
+                                                      [i for i in subs[cell]["insts"] if i not in placed]))
+        return out, W, H
+
+    block(name, netlist, macro, None, None, place, {}, gen=gen, **kw)
+
+# s16_bias_rx (g2-slot 899dbfd8; slot pass 13 Dec, owner's option B): the harness / external bias current receiver, three
+# per slot beside s16_switch_matrix. Six devices in two rows: NMOS (MN1 / MN2 mirror 6/6, MSN switch 1/1) at the
+# bottom, PMOS (MP1 / MP2 mirror 20/4 nf 2, MSP pull-up 1/1) above; cells on the 0.7 grid, 2.0 .. 2.7 um apart; ports on
+# the bottom edge.
+_RX_SRC = "899dbfd8:macros/s16_ctrl/netlist/source/s16_bias_rx.spice"
+_RX2_SRC = "169c15ca:macros/s16_ctrl/netlist/source/s16_bias_rx.spice"     # pins en iin vpg vpc vdd vss
+_RXN, _RXP = 3.5, 15.4
+block("s16_bias_rx", _RX_SRC, "s16_ctrl/s16_bias_rx", 38.5, 31.5, [
+    ("MN1", "l2s_n_w6l6", 2.1, _RXN, None, dict(d="iin", g="iin", s="vss", vss="vss")),
+    ("MN2", "l2s_n_w6l6", 13.3, _RXN, None, dict(d="n2", g="iin", s="vss", vss="vss")),
+    ("MSN", "l2s_n_w1l1", 24.5, _RXN, None, dict(d="p1", g="en", s="n2", vss="vss")),
+    ("MP1", "l2s_p_w20l4nf2", 2.1, _RXP, None, dict(d="p1", g="p1", s="vdd", vdd="vdd")),
+    ("MP2", "l2s_p_w20l4nf2", 16.8, _RXP, None, dict(d="iout", g="p1", s="vdd", vdd="vdd")),
+    ("MSP", "l2s_p_w1l1", 31.5, _RXP, None, dict(d="p1", g="en", s="vdd", vdd="vdd")),
+], {n: ("bottom", 1.0, 37.5) for n in ("en", "iin", "iout", "vdd", "vss")})
+# g2-slot 169c15ca: the receiver gives gate lines (vpg, vpc) for bias_dist_pd's legs; automatic placement (supersedes
+# the hand placement above)
+# owner 13 Dec 04:45 ("I want common centroid"): MPR as a matched 2-slot array with end dummies (rx_mpr, the legs'
+# fingers), the rest simple
+# MN1 / MN2 on one NMOS gate line iin with 1 um end dummies (rx_mn, l1-nmos-arrays' generator)
+_RX_DUM = ["XDUM_MPR_l vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4", "XDUM_MPR_r vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4",
+           "XDUM_MN_l vss iin vss vss nfet_06v0 W=1u L=6u nf=1", "XDUM_MN_r vss iin vss vss nfet_06v0 W=1u L=6u nf=1"]
+auto_block("s16_bias_rx", _RX2_SRC, "s16_bias_rx", "s16_ctrl/s16_bias_rx", max_w=40.0,
+           groups=[("MN", "rx_mn", ("XMN1", "XMN2"), {}), ("MPR", "rx_mpr", ("XMPR",), {"vpg_d": "vpg"})],
+           add={"s16_bias_rx": _RX_DUM})
+
+# bias_dist_pd redesigned (owner 13 Dec, via the coordinator; g2-slot 169c15ca): four cascoded legs per output (OA, BG,
+# harness, external), one-hot by cascode gate, 81 devices. Cutting corners (owner): the automatic placer, one generic
+# simple transistor per device; supersedes the hand placement above.
+_BD2_SRC = "169c15ca:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice"
+# owner 13 Dec 04:45 ("I want common centroid"): every source's mirror legs in one matched array on one gate line
+# (rot_mirror, point-symmetric, end dummies), the irb / ivcm cascodes of each source on one gate line (gate_stack);
+# the other cascodes (one select line each), TN / TP / PU and PS simple (bd_prims.py builds the arrays)
+_BD_GROUPS = [("AOA", "bd_oa_mirror", tuple(f"XPM_{c}_oa" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref")), {}),
+              ("COA", "bd_oa_casc", ("XPC_irb_oa", "XPC_ivcm_oa"), {}),
+              ("CBG", "bd_bg_casc", ("XPC_irb_bg", "XPC_ivcm_bg"), {}),
+              ("CHB", "bd_hb_casc", ("XPC_irb_hb", "XPC_ivcm_hb"), {}),
+              ("CEX", "bd_ext_casc", ("XPC_irb_ext", "XPC_ivcm_ext"), {}),
+              ("ABG", "bd_bg_mirror", tuple(f"XPM_{c}_bg" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref", "iref")), {}),
+              ("AEX", "bd_ext_mirror", tuple(f"XPM_{c}_ext" for c in ("irb", "ivcm", "s2d_iref", "d2s_iref")), {}),
+              ("AH1", "bd_h1_mirror", ("XPM_irb_hb", "XPM_ivcm_hb"), {}),
+              ("AH0", "bd_h0_mirror", ("XPM_s2d_iref_hb", "XPM_d2s_iref_hb"), {})]
+_BD_DUM = [f"XDUM_{g}_{e} vdd {g} vdd vdd pfet_06v0 W=4u L=4u nf=4" for g in ("vpg_oa", "vpg_bg", "vpg_e", "vpg_h1", "vpg_h0")
+           for e in ("l", "r")]
+auto_block("bias_dist_pd", _BD2_SRC, "bias_dist_pd", "bias_dist_pd", max_w=float(os.environ.get("BD_MAX_W", "200")),
+           groups=_BD_GROUPS, add={"bias_dist_pd": _BD_DUM})
 
 # s16_mode: the mode decoder, 22 standard cells (PR 3.92 um) in four abutted rows, alternately mirrored (MX) so that
 # neighbouring rows share a rail: VSS at rows 0 / 1-2 / 3 top, VDD at rows 0-1 / 2-3. Cells abut within a row (rails
@@ -740,6 +896,7 @@ def build(blk, out_dir, subs=None):
     B.BOX_W, B.BOX_H, B.CELL = blk["W"], blk["H"], blk["name"]
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = blk["ports"], "vss", None, True
     B.GLUE_COST, B.KEEPOUT, B.PORT_EDGE = blk["cost"], blk["keepout"], "bottom"
+    B.FIXED_M3 = list(blk.get("fixed_m3", []))     # foreign Metal3 (the harness's strip over the input pad's pin)
     B.PORT_LAYER = blk.get("port_layer", 2)
     B.ACCESS_M3 = blk.get("access_m3", True)
     B.prim_gds = block_gds

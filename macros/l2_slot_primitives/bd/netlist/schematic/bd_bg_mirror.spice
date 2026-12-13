@@ -1,0 +1,15 @@
+* bd_bg_mirror: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt bd_bg_mirror vpg_bg c_d2s_iref_bg c_ivcm_bg c_irb_bg c_s2d_iref_bg c_iref_bg vdd
+XPM_d2s_iref_bg_r0c0 c_d2s_iref_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_iref_bg_r1c0 c_iref_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_ivcm_bg_r0c1 c_ivcm_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_s2d_iref_bg_r1c1 c_s2d_iref_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_irb_bg_r0c2 c_irb_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_irb_bg_r1c2 c_irb_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_s2d_iref_bg_r0c3 c_s2d_iref_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_ivcm_bg_r1c3 c_ivcm_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_iref_bg_r0c4 c_iref_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPM_d2s_iref_bg_r1c4 c_d2s_iref_bg vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XDEL vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
+XDER vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

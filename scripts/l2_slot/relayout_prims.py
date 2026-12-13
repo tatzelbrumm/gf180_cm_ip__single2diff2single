@@ -500,7 +500,9 @@ GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_
            "l2s_p_w8l1nf2": ("p", 8.0, 1.0, 2),    # P8C (oa_core_pd), out of pmos_oa_cascodes (decision 2; 717ddc1a)
            "l2s_p_w12l1nf2": ("p", 12.0, 1.0, 2, "tap2"),  # PBCV (bias_dist_pd, gate vpc_bg; coordinator 01:48);
            # second tap contact row: LU.7 2.8 % < 3 % in bias_dist_pd (owner: "Second contact row", 02:21)
-           "l2s_n_w2l6nf2": ("n", 2.0, 6.0, 2, "s=bulk")}  # SF (vref_s2d_rb, source on vss; coordinator 02:09)
+           "l2s_n_w2l6nf2": ("n", 2.0, 6.0, 2, "s=bulk"),  # SF (vref_s2d_rb, source on vss; coordinator 02:09)
+           # s16_bias_rx (g2-slot 899dbfd8, slot pass 13 Dec): MN1 / MN2 (NMOS mirror), MP1 / MP2 (PMOS mirror)
+           "l2s_n_w6l6": ("n", 6.0, 6.0), "l2s_p_w20l4nf2": ("p", 20.0, 4.0, 2)}
 # Entries: (polarity, total W as on the sheet, L[, nf[, flags]]); each finger is W / nf wide; "s=bulk": the
 # source is the bulk net (ports d g <bulk>), its fingers go down to the tap strip; "tap2": two tap contact rows.
 # break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
@@ -527,6 +529,23 @@ def generic(cell):
     ports = ["d", "g", bulk] if sb else ["d", "g", "s", bulk]
     return build_simple(cell, pol, round(w / nf, 3), l, "d", "g", snet, bulk, ports, ("g", "d"), None, nf=nf,
                         name="M0", tap_rows=2 if "tap2" in rest[1:] else 1)
+
+
+def generic_name(pol, w, l, nf=1):
+    f = lambda v: (f"{v:g}").replace(".", "p")  # noqa: E731
+    return f"l2s_{pol}_w{f(w)}l{f(l)}" + (f"nf{int(nf)}" if nf > 1 else "")
+
+
+def ensure_generic(pol, w, l, nf=1):
+    """the generic simple transistor of these sizes (total W, L, nf); built and checked if it does not exist yet"""
+    cell = generic_name(pol, w, l, nf)
+    if cell not in GENERIC:
+        GENERIC[cell] = (pol, w, l, nf) if nf > 1 else (pol, w, l)
+        CELLS[cell] = lambda c=cell: generic(c)
+    if not os.path.exists(os.path.join(OUT, "layout", cell + ".gds")):
+        r = generic(cell)
+        print(f"{cell}: {r}", flush=True)
+    return cell
 
 
 def group_preview(group):

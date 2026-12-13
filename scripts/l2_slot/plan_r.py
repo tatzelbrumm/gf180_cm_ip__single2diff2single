@@ -23,7 +23,7 @@ DELIVERED = os.path.join(ROOT, "handoff", "gf180_cm_slot16", "final", "gds", "sl
 
 SLOT = (0.0, 0.0, 1274.27, 412.71)
 BANDS = {"in": (257.355, 332.355), "out": (87.355, 162.355)}   # pad frame: r270 at (26, 2088) / (26, 1918), slot at
-STRIP_L = {"in": 195.0, "out": 240.0}                          # (375.76, 1755.65); pad x -0.16 .. 75.16 = the rails
+STRIP_L = {"in": 120.985, "out": 240.0}                        # (375.76, 1755.65); pad x -0.16 .. 75.16 = the rails
 L_MAX = 245.0              # reserve: either strip may grow to this length without a change of the slot plan
 WEST = 380.0               # west zone x < 380: the slot circuits; x 380.5 .. 1189.5 is the art reserve
 ART1 = (380.5, 18.0, 1189.5, 378.0)          # phase 3: free on every layer, Metal4 and Metal5 included

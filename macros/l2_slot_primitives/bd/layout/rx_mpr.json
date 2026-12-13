@@ -1,0 +1,108 @@
+{
+ "cell": "rx_mpr",
+ "kind": "rot_mirror",
+ "devices_spec": [
+  [
+   "MPR",
+   "vpg_d",
+   4
+  ]
+ ],
+ "w": 6.0,
+ "l": 4.0,
+ "ncols": 1,
+ "placement": [
+  [
+   "MPR"
+  ],
+  [
+   "MPR"
+  ]
+ ],
+ "outline_fix": {},
+ "bbox": [
+  0.0,
+  0.0,
+  16.92,
+  24.22
+ ],
+ "size": [
+  16.92,
+  24.22
+ ],
+ "pins": [
+  {
+   "name": "vpg",
+   "layer": "m1",
+   "x": 2.45,
+   "y": 19.51
+  },
+  {
+   "name": "vpg_d",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 12.11
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 8.46,
+   "y": 1.44
+  }
+ ],
+ "devices": [
+  [
+   "MPR_r0c0",
+   "vpg_d",
+   "vpg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "MPR_r1c0",
+   "vpg_d",
+   "vpg",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "DEL",
+   "vdd",
+   "vpg",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ],
+  [
+   "DER",
+   "vdd",
+   "vpg",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ]
+ ],
+ "detail": [
+  0.85,
+  0.85,
+  13.06,
+  23.37
+ ],
+ "vias": {
+  "single": 12,
+  "grown": 12,
+  "cuts_added": 35,
+  "left_single": 0
+ },
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

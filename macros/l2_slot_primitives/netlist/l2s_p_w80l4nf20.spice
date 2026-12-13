@@ -1,0 +1,4 @@
+* l2s_p_w80l4nf20: reference netlist written by scripts/l2_slot/relayout_prims.py
+.subckt l2s_p_w80l4nf20 d g s vdd
+XM0 d g s vdd pfet_06v0 W=80u L=4u nf=20
+.ends

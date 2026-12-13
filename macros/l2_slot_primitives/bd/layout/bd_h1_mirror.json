@@ -1,0 +1,141 @@
+{
+ "cell": "bd_h1_mirror",
+ "kind": "rot_mirror",
+ "devices_spec": [
+  [
+   "PM_irb_hb",
+   "c_irb_hb",
+   4
+  ],
+  [
+   "PM_ivcm_hb",
+   "c_ivcm_hb",
+   4
+  ]
+ ],
+ "w": 6.0,
+ "l": 4.0,
+ "ncols": 2,
+ "placement": [
+  [
+   "PM_irb_hb",
+   "PM_ivcm_hb"
+  ],
+  [
+   "PM_ivcm_hb",
+   "PM_irb_hb"
+  ]
+ ],
+ "outline_fix": {},
+ "bbox": [
+  0.0,
+  0.0,
+  24.52,
+  24.84
+ ],
+ "size": [
+  24.52,
+  24.84
+ ],
+ "pins": [
+  {
+   "name": "vpg_h1",
+   "layer": "m1",
+   "x": 2.45,
+   "y": 20.13
+  },
+  {
+   "name": "c_irb_hb",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 12.11
+  },
+  {
+   "name": "c_ivcm_hb",
+   "layer": "m1",
+   "x": 2.4,
+   "y": 12.73
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 12.26,
+   "y": 1.44
+  }
+ ],
+ "devices": [
+  [
+   "PM_irb_hb_r0c0",
+   "c_irb_hb",
+   "vpg_h1",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_ivcm_hb_r1c0",
+   "c_ivcm_hb",
+   "vpg_h1",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_ivcm_hb_r0c1",
+   "c_ivcm_hb",
+   "vpg_h1",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "PM_irb_hb_r1c1",
+   "c_irb_hb",
+   "vpg_h1",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "DEL",
+   "vdd",
+   "vpg_h1",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ],
+  [
+   "DER",
+   "vdd",
+   "vpg_h1",
+   "vdd",
+   "vdd",
+   4.0,
+   4.0,
+   4
+  ]
+ ],
+ "detail": [
+  0.85,
+  0.85,
+  20.66,
+  23.99
+ ],
+ "vias": {
+  "single": 16,
+  "grown": 16,
+  "cuts_added": 47,
+  "left_single": 0
+ },
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

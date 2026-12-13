@@ -1,0 +1,6 @@
+* reference netlist of rx_mn for Magic + netgen LVS (gf180prim)
+.subckt rx_mn iin n2 vss
+XM0 iin iin vss vss nfet_06v0 L=6u W=6u nf=1 m=1
+XM1 n2 iin vss vss nfet_06v0 L=6u W=6u nf=1 m=1
+XM2 vss iin vss vss nfet_06v0 L=6u W=2u nf=2 m=1
+.ends

@@ -1,0 +1,4 @@
+* l2s_n_w6l6: reference netlist written by scripts/l2_slot/relayout_prims.py
+.subckt l2s_n_w6l6 d g s vss
+XM0 d g s vss nfet_06v0 W=6u L=6u nf=1
+.ends

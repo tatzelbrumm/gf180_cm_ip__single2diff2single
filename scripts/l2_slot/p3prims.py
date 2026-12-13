@@ -21,7 +21,18 @@ NMOS = ("89ed17e7", "macros/nmos_primitives/layout/gds/{c}.gds",
 PASS = ("a242703", "macros/passives/layout/gds/{c}.gds", "macros/passives/netlist/source/{c}.spice")
 MINE = ("b7ad4fa8", "macros/l2_slot_primitives/layout/{c}.gds", "macros/l2_slot_primitives/netlist/{c}.cdl")
 MINE_SF = ("75230c7b", MINE[1], MINE[2])
-MINE_PBCV = ("797633ce", MINE[1], MINE[2])     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
+MINE_PBCV = ("797633ce", MINE[1], MINE[2])
+MINE_RX = ("a9628c47", MINE[1], MINE[2])
+# generic cells made on demand by p3block's automatic placer (slot pass 13 Dec): read from the working tree until
+# committed (commit None), then pinned like the others
+WORKTREE = (None, MINE[1], MINE[2])
+# matched arrays of bias_dist_pd / s16_bias_rx (bd_prims.py, l1-pmos-arrays' generator 52fd4122)
+BD = (None, "macros/l2_slot_primitives/bd/layout/{c}.gds", "macros/l2_slot_primitives/bd/netlist/schematic/{c}.cdl")
+# l1-logic-macros' s16_switch_matrix (17 xgates, against g2-slot 169c15ca; ACCEPTANCE bb20468f on migration): GDS and its
+# hierarchical netgen reference; the KLayout reference is its flattened .cdl (p3slotroute.SM_CDL)
+SM = ("dba6c16b", "macros/s16_ctrl/layout/{c}.gds", "macros/s16_ctrl/netlist/lvs/{c}.spice")
+BDN = (None, "macros/l2_slot_primitives/bd_n/layout/gds/{c}.gds",
+       "macros/l2_slot_primitives/bd_n/netlist/schematic/{c}_klayout.cdl")       # NMOS gate lines (rx_mn)    # s16_bias_rx's mirrors (slot pass 13 Dec)     # l2s_p_w12l1nf2 with two tap contact rows (accepted 02:46)
 PMOS2 = ("fddad169", PMOS[1], PMOS[2])          # mirrors with a second contact row (owner, LU.7; accepted 02:36)
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
@@ -80,7 +91,7 @@ LOCK = {
     "capb_cb": PASS_R, "capb_vcm": PASS_R, "capb_vref": PASS_R, "pnp8": PASS_R, "bg_res": PASS_R,
     # l2-slot: single transistors and own cells
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
-    "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF,
+    "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE_PBCV, "l2s_n_w2l6nf2": MINE_SF, "l2s_n_w6l6": MINE_RX, "l2s_p_w20l4nf2": MINE_RX,
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": SUBG, "l2s_rvcm": OLDMINE,
     # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
     "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
@@ -88,6 +99,7 @@ LOCK = {
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
     "xgate": GLUE,
+    "s16_switch_matrix": SM,
 }
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
 
@@ -102,8 +114,11 @@ def fetch(cells=None):
     for cell in cells or LOCK:
         commit, gpath, npath = LOCK[cell]
         for kind, p in (("gds", gpath), ("net", npath)):
-            data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
-                                  check=True).stdout
+            if commit is None:                       # WORKTREE: the file as it is in the working tree
+                data = open(os.path.join(ROOT, p.format(c=cell)), "rb").read()
+            else:
+                data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{p.format(c=cell)}"], capture_output=True,
+                                      check=True).stdout
             if p.endswith(".gz"):
                 import gzip
                 data = gzip.decompress(data)

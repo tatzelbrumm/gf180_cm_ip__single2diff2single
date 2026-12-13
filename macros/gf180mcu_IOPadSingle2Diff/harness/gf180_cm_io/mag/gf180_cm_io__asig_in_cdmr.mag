@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 269493140
+timestamp 883798365
 << checkpaint >>
 rect -2042 -2010 17042 71978
 << metal2 >>
@@ -672,16 +672,157 @@ rect 0 14000 1000 17000
 rect 14000 14000 15000 17000
 rect 1500 400 13500 12400
 use 5LM_METAL_RAIL_PAD_60 5LM_METAL_RAIL_PAD_60_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
-timestamp 965293897
+timestamp 1284082840
 transform 1 0 0 0 1 0
 box -32 0 15032 69968
 use gf180_cm_io__asig_in_base_cdmr GF_NI_IN_C_BASE_0
-timestamp 1251840746
+timestamp 1740829325
 transform 1 0 -32 0 1 12400
 box 0 0 15064 57527
+<< labels >>
+flabel metal5 s 14000 66800 15000 68200 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 58800 15000 60200 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 55600 15000 57000 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 54000 15000 55400 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 52400 15000 53800 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 42800 15000 45800 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 41200 15000 42600 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 36400 15000 39400 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 33200 15000 36200 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 30000 15000 33000 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 26800 15000 29800 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 23600 15000 25000 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 66800 1000 68200 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 58800 1000 60200 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 55600 1000 57000 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 54000 1000 55400 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 52400 1000 53800 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 42800 1000 45800 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 41200 1000 42600 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 36400 1000 39400 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 33200 1000 36200 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 30000 1000 33000 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 26800 1000 29800 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 0 23600 1000 25000 0 FreeSans 2000 0 0 0 DVDD
+port 54 nsew
+flabel metal5 s 14000 68400 15000 69678 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 65200 15000 66600 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 60400 15000 61800 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 57200 15000 58600 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 46000 15000 49000 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 39600 15000 41000 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 25200 15000 26600 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 20400 15000 23400 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 17200 15000 20200 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 14000 14000 15000 17000 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 68400 1000 69678 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 65200 1000 66600 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 60400 1000 61800 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 57200 1000 58600 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 46000 1000 49000 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 39600 1000 41000 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 25200 1000 26600 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 20400 1000 23400 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 17200 1000 20200 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 0 14000 1000 17000 0 FreeSans 2000 0 0 0 DVSS
+port 55 nsew
+flabel metal5 s 1500 400 13500 12400 0 FreeSans 2000 0 0 0 PAD
+port 56 nsew
+flabel metal5 s 14000 62000 15000 63400 0 FreeSans 2000 0 0 0 VDD
+port 57 nsew
+flabel metal5 s 14000 50800 15000 52200 0 FreeSans 2000 0 0 0 VDD
+port 57 nsew
+flabel metal5 s 0 62000 1000 63400 0 FreeSans 2000 0 0 0 VDD
+port 57 nsew
+flabel metal5 s 0 50800 1000 52200 0 FreeSans 2000 0 0 0 VDD
+port 57 nsew
+flabel metal5 s 14000 63600 15000 65000 0 FreeSans 2000 0 0 0 VSS
+port 58 nsew
+flabel metal5 s 14000 49200 15000 50600 0 FreeSans 2000 0 0 0 VSS
+port 58 nsew
+flabel metal5 s 0 63600 1000 65000 0 FreeSans 2000 0 0 0 VSS
+port 58 nsew
+flabel metal5 s 0 49200 1000 50600 0 FreeSans 2000 0 0 0 VSS
+port 58 nsew
+rlabel metal2 s 11415 61921 11415 61921 4 ana
+port 59 nsew
+rlabel metal2 s 1025 41903 1025 41903 4 ng0
+port 60 nsew
+rlabel metal2 s 1205 41903 1205 41903 4 ng1
+port 61 nsew
+rlabel metal2 s 1385 41903 1385 41903 4 ng2
+port 62 nsew
+rlabel metal2 s 1569 41903 1569 41903 4 ng3
+port 63 nsew
+rlabel metal2 s 13433 41903 13433 41903 4 ng4
+port 64 nsew
+rlabel metal2 s 13617 41903 13617 41903 4 ng5
+port 65 nsew
+rlabel metal2 s 13797 41903 13797 41903 4 ng6
+port 66 nsew
+rlabel metal2 s 13977 41903 13977 41903 4 ng7
+port 67 nsew
+rlabel metal2 s 3554 41903 3554 41903 4 pg0
+port 68 nsew
+rlabel metal2 s 4161 41903 4161 41903 4 pg1
+port 69 nsew
+rlabel metal2 s 4966 41903 4966 41903 4 pg2
+port 70 nsew
+rlabel metal2 s 5920 41903 5920 41903 4 pg3
+port 71 nsew
+rlabel metal2 s 9080 41903 9080 41903 4 pg4
+port 72 nsew
+rlabel metal2 s 10034 41903 10034 41903 4 pg5
+port 73 nsew
+rlabel metal2 s 10839 41903 10839 41903 4 pg6
+port 74 nsew
+rlabel metal2 s 11448 41903 11448 41903 4 pg7
+port 75 nsew
 << properties >>
 string FIXED_BBOX 0 0 15000 70000
-string GDS_END 8555296
+string GDS_END 8559368
 string GDS_FILE ../gds/gf180mcu_IOPadSingle2Diff.gds
 string GDS_START 8537594
 << end >>

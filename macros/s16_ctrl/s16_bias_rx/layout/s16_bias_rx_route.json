@@ -1,0 +1,112 @@
+{
+ "nets": {
+  "vdd": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vpg": {
+   "terminals": 4,
+   "ok": true
+  },
+  "vpc": {
+   "terminals": 3,
+   "ok": true
+  },
+  "en": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vss": {
+   "terminals": 2,
+   "ok": true
+  },
+  "iin": {
+   "terminals": 1,
+   "ok": true
+  },
+  "n2": {
+   "terminals": 2,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "vdd",
+  "vpg",
+  "vpc",
+  "en",
+  "vss",
+  "iin",
+  "n2"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "vdd": 10.85,
+  "vpg": 15.75,
+  "vpc": 5.95,
+  "en": 6.65,
+  "vss": 4.55,
+  "iin": 16.45
+ },
+ "metal_um2": {
+  "en": {
+   "M1": 0.62,
+   "M2": 6.44,
+   "M3": 1.94
+  },
+  "iin": {
+   "M2": 11.58,
+   "M3": 1.15
+  },
+  "n2": {
+   "M2": 12.23,
+   "M3": 2.74
+  },
+  "vdd": {
+   "M2": 14.11,
+   "M3": 2.72
+  },
+  "vpc": {
+   "M2": 9.8,
+   "M3": 2.07
+  },
+  "vpg": {
+   "M1": 0.62,
+   "M2": 21.64,
+   "M3": 2.0
+  },
+  "vss": {
+   "M2": 10.83,
+   "M3": 0.65
+  }
+ },
+ "time_s": 1.5,
+ "instances": {
+  "XMSN": {
+   "cell": "l2s_n_w1l1",
+   "x": 2.1,
+   "y": 3.5
+  },
+  "XMPRC": {
+   "cell": "l2s_p_w12l1nf2",
+   "x": 2.1,
+   "y": 11.2
+  },
+  "XMSP": {
+   "cell": "l2s_p_w1l1",
+   "x": 10.5,
+   "y": 11.2
+  },
+  "MN": {
+   "cell": "rx_mn",
+   "x": 2.1,
+   "y": 25.2
+  },
+  "MPR": {
+   "cell": "rx_mpr",
+   "x": 2.1,
+   "y": 39.2
+  }
+ }
+}

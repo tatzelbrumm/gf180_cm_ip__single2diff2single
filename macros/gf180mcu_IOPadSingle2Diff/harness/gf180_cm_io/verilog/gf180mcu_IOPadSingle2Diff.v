@@ -1,5 +1,5 @@
 // gf180mcu_IOPadSingle2Diff: port directions as seen from the pad (read by the harness's scripts/parse_config.py)
-module gf180mcu_IOPadSingle2Diff (DVDD, DVSS, VDD, VSS, pad, outn, outp, vref, vbp, vcm, x, y);
+module gf180mcu_IOPadSingle2Diff (DVDD, DVSS, VDD, VSS, pad, outn, outp, vref, vbp, vcm, x, y, xc, yc);
     inout DVDD;
     inout DVSS;
     inout VDD;
@@ -12,4 +12,6 @@ module gf180mcu_IOPadSingle2Diff (DVDD, DVSS, VDD, VSS, pad, outn, outp, vref, v
     input vcm;
     output x;
     output y;
+    output xc;
+    output yc;
 endmodule
