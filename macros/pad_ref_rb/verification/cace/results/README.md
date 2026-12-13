@@ -14,6 +14,18 @@ cace pad_ref_rb.yaml -s schematic -j 4 --no-plot
 python3 scripts/g2slot/cace_rb.py --table <the CACE RUN directory> macros/pad_ref_rb/verification/cace/results
 ```
 
+## Rerun 13 Dec 07:55 UTC: ivcm from the bandgap whenever the replica runs (owner decision)
+
+The owner decided: the bandgap runs whenever the replica runs, and the replica's vcm leg takes the bandgap current.
+In bias_dist_pd, ivcm is one bandgap leg with its cascode gate on vpc_bg. In the decoder, en_bg = valid.
+
+| Reference | DC pass | Vcm | Vref |
+| --- | ---: | --- | --- |
+| OA (ref 0) | **180 / 180** | 1.088 .. 1.149 V | 0.492 .. 0.841 V |
+| bandgap (ref 1) | 149 / 180 (unchanged) | 1.088 .. 1.150 V | 0.443 .. 0.994 V (the known vref corners) |
+
+ib_typ 8 / 8, start-up 7 / 7. The 07:05 section below records the state with ivcm following BRB.
+
 ## Rerun 13 Dec 07:05 UTC: bias_dist_pd with per-channel legs (ivcm follows BRB)
 
 The bench now uses the redesigned `bias_dist_pd` (1c3f2489): every channel on the reference that `ref` selects, `ivcm`

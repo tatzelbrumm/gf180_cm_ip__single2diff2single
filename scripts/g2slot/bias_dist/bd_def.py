@@ -8,7 +8,7 @@ SRC = {  # source: (vpg, vpc, mirror W L nf, cascode W L nf)
 # outputs: (name, select group, receiver of hb, output switch gate or None, sources)
 OUT = [
  ('irb',  'irb', 'h1', 'en_rb_b',  ['oa','bg','hb','ext']),
- ('ivcm', 'irb', 'h1', None,       ['oa','bg','hb','ext']),
+ ('ivcm', 'vcm', None, None,       ['bg']),   # owner 13 Dec: vcm from the bandgap whenever the replica runs
  ('s2d_iref','s2d','h0','bch_s2d_b',['oa','bg','hb','ext']),
  ('d2s_iref','d2s','h0','bch_d2s_b',['oa','bg','hb','ext']),
  ('iref', 'iref', None, None,      ['oa','bg']),
@@ -28,7 +28,8 @@ def devices():
         for s in srcs:
             vpg,vpc=gates(s,hb); (mw,ml,mn),(cw,cl,cn)=SRC[s][2],SRC[s][3]
             D.append((f'PM_{out}_{s}','pfet_06v0',f'c_{out}_{s}',vpg,'vdd','vdd',mw,ml,mn))
-            D.append((f'PC_{out}_{s}','pfet_06v0',dnode,f'vpcl_{grp}_{s}',f'c_{out}_{s}','vdd',cw,cl,cn))
+            pcg = 'vpc_bg' if grp == 'vcm' else f'vpcl_{grp}_{s}'   # ivcm: cascode gate straight on vpc_bg
+            D.append((f'PC_{out}_{s}','pfet_06v0',dnode,pcg,f'c_{out}_{s}','vdd',cw,cl,cn))
         if sw: D.append((f'PS_{out}','pfet_06v0',out,sw,dnode,'vdd','4u','1u',1))
     for g,ss in GROUPS:
         for s in ss:

@@ -104,6 +104,7 @@ for s,outs,Xs in blocks:
         w(X-20,YPM,X-40,YPM,D[pm][3]); w(X-40,YPM,X-40,YVPG,D[pm][3])
         dnode=D[pc][2]; w(X+20,YPC+30,X+20,YBUS[o],dnode)
         w(X-20,YPC,X-40,YPC,D[pc][3])
+        if GRP[o]=='vcm': w(X-40,YPC,X-40,YVPC,'vpc_bg')   # ivcm: cascode gate on vpc_bg (no select cell)
     # gate lines (vpg) per segment
     segs={}
     for o in outs: segs.setdefault(src_net(s,o,'vpg'),[]).append(Xs[o]-40)

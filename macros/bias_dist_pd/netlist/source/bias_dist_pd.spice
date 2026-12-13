@@ -13,7 +13,8 @@
 * Selection, one-hot per channel by cascode gate: select line <g>_<src> high passes the source's vpc to vpcl_<g>_<src>
 * (TN / TP); low, PU pulls vpcl to vdd and the leg is off. Each selected leg carries its own copy of the source current.
 * Select lines are the decoder's (s16_sm_decoder, 5 V): irb_*, s2d_*, d2s_*, iref_* with complements.
-* Outputs (5 uA sourced into an NMOS diode): irb and ivcm (replica; both follow BRB, the irb_* lines), s2d_iref, d2s_iref,
+* Outputs (5 uA sourced into an NMOS diode): irb (replica tree; follows BRB, the irb_* lines), ivcm (replica vcm leg: one
+* bandgap leg, cascode gate on vpc_bg; owner 13 Dec: the bandgap runs whenever the replica runs), s2d_iref, d2s_iref,
 * iref (reference current onto the current line, bus 3; IREF: OA or BG). Output switches PS (gate 0 V = on): irb en_rb_b,
 * s2d_iref bch_s2d_b, d2s_iref bch_d2s_b. Supply: vdd_5v0.
 * Back-annotation (l2-slot BACKANNOTATION section 11, 3ae022ef): receiver MN1 / MN2 nf 2, NMOS line end dummies MDA / MDB.
@@ -29,14 +30,8 @@ XPC_irb_hb d_irb vpcl_irb_hb c_irb_hb vdd pfet_06v0 W=12u L=1u nf=2
 XPM_irb_ext c_irb_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
 XPC_irb_ext d_irb vpcl_irb_ext c_irb_ext vdd pfet_06v0 W=12u L=1u nf=2
 XPS_irb irb en_rb_b d_irb vdd pfet_06v0 W=4u L=1u nf=1
-XPM_ivcm_oa c_ivcm_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
-XPC_ivcm_oa ivcm vpcl_irb_oa c_ivcm_oa vdd pfet_06v0 W=20u L=1u nf=5
 XPM_ivcm_bg c_ivcm_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
-XPC_ivcm_bg ivcm vpcl_irb_bg c_ivcm_bg vdd pfet_06v0 W=12u L=1u nf=2
-XPM_ivcm_hb c_ivcm_hb vpg_h1 vdd vdd pfet_06v0 W=24u L=4u nf=4
-XPC_ivcm_hb ivcm vpcl_irb_hb c_ivcm_hb vdd pfet_06v0 W=12u L=1u nf=2
-XPM_ivcm_ext c_ivcm_ext vpg_e vdd vdd pfet_06v0 W=24u L=4u nf=4
-XPC_ivcm_ext ivcm vpcl_irb_ext c_ivcm_ext vdd pfet_06v0 W=12u L=1u nf=2
+XPC_ivcm_bg ivcm vpc_bg c_ivcm_bg vdd pfet_06v0 W=12u L=1u nf=2
 XPM_s2d_iref_oa c_s2d_iref_oa vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
 XPC_s2d_iref_oa d_s2d_iref vpcl_s2d_oa c_s2d_iref_oa vdd pfet_06v0 W=20u L=1u nf=5
 XPM_s2d_iref_bg c_s2d_iref_bg vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
