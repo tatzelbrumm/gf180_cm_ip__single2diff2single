@@ -373,3 +373,17 @@ Times UTC, 2026-12-01.
   - **Bug found by the spice check:** a tie cell's VSS label on `XRB0`'s VDD pin. Fixed by placing cells by their
     extent; the supply-pin assertion was added.
   - **Docs:** `S16_SM_DECODER.md` (with the level-shifter list) and MODES. Coordinator told.
+- **Decoder layout** (owner confirmed in session: full block here; later "time to finished layout is more important than
+  compactness"). Coordinator deadline ~06:00 UTC.
+  - **9f3acbe4, pushed 03:28:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, 469.0 × 90.64 µm.
+    - **Placement:** 37 slices (hv_inv_1 / level_shift_5v R180 / std_inv_2, 12.6 µm pitch) bottom; 136 std cells in 4
+      rows above.
+    - **Routing:** l2-slot's s16_core builder/router imported unchanged (OpenROAD via nix was refused by the permission
+      classifier; not pursued).
+    - **Variants:** the 4.2 µm row gap left 1-2 unroutable pins per attempt; 7.0 routed in 2 attempts.
+    - **Fixes:** muxes spread so no row ends with a mux (LU.4 18.7 µm → 0 over); same-net Metal2 notch fill at the
+      slice inverters' pin A (M2.2a 15 → 0).
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, lu_check clean, rebuild XOR 0.
+  - **Pins:** 109 Metal3 on the edges.
+  - **Side fix:** `verify_logic` read `sys.argv[1]` when imported (stray all/ build/ check/ folders, removed).
+  - Coordinator told.
