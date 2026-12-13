@@ -1,0 +1,269 @@
+diff -ru -x __pycache__ /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/bg_res.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/bg_res.py
+--- /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/bg_res.py	2026-12-01 17:30:15.655256195 +0000
++++ /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/bg_res.py	2026-12-08 16:58:14.507110382 +0000
+@@ -50,7 +50,7 @@
+     return seq + mid + seq[::-1]
+ 
+ 
+-def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub"):
++def generate(res, unit_l, out, name, W=1.0, n_dummy=2, hv=True, sub="sub", strip=False):
+     """res: list of (name, a, b, stripes). Even stripe count: a and b on the top edge. Odd: a on the top edge, b on the
+     bottom edge (the chain ends in a single stripe)."""
+     order = arrangement([(r[0], r[3]) for r in res])
+@@ -96,7 +96,8 @@
+                 raise ValueError(f"net {net} would need pins on both edges; swap the ends of an odd resistor")
+     ly = kdb.Layout()
+     ly.dbu = 0.001
+-    c, info = rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub)
++    c, info = rstripes.build(ly, name, stripes, W, unit_l, pins, hv=hv, sub=sub, strip=strip,
++                             ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6)
+     ports = []
+     for _, s_, e_, _ in res:
+         for p in (s_, e_):
+@@ -134,6 +135,7 @@
+     ap.add_argument("--w", type=float, default=1.0)
+     ap.add_argument("--dummies", type=int, default=2)
+     ap.add_argument("--lv", action="store_true")
++    ap.add_argument("--strip", action="store_true")
+     ap.add_argument("--out", default="macros/passives")
+     ap.add_argument("--name", default="bg_res")
+     a = ap.parse_args()
+@@ -141,6 +143,6 @@
+     for x in a.res.split(","):
+         nm, s_, e_, n = x.split(":")
+         res.append((nm, s_, e_, int(n)))
+-    m = generate(res, a.unit_l, a.out, a.name, a.w, a.dummies, not a.lv)
++    m = generate(res, a.unit_l, a.out, a.name, a.w, a.dummies, not a.lv, strip=a.strip)
+     print(json.dumps({k: m[k] for k in ("cell", "device", "R_unit_ohm", "resistors", "size_um", "area_um2")}))
+     print(" ".join(m["arrangement"]))
+diff -ru -x __pycache__ /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/deg_r.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/deg_r.py
+--- /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/deg_r.py	2026-12-01 17:34:04.187073565 +0000
++++ /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/deg_r.py	2026-12-08 16:58:14.506803208 +0000
+@@ -63,7 +63,7 @@
+ 
+ 
+ def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None,
+-             ab=False):
++             ab=False, strip=False):
+     """L (um) given: use it (the device tables of the pad sessions say 36.3); else from r_unit by the model."""
+     L = L if L else rstripes.l_for_r(r_unit / segs, W)
+     name = name or f"deg_r{units}"
+@@ -74,9 +74,10 @@
+         # a on the top edge, b on the bottom edge; compact ring (0.5 um COMP, 0.9 um to the stripes, 1.45 um to the
+         # bottom heads, boundary 0.3 um beyond the ring COMP) so that the extra channel row costs no height
+         c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt", ring_w=0.5, ring_gap_x=0.9,
+-                                 ring_min_gap_y=1.45, margin=0.3, crossings=crossings)
++                                 ring_min_gap_y=1.45, margin=0.3, crossings=crossings, strip=strip)
+     else:
+-        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt")
++        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt",
++                                 ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6, strip=strip)
+     ports = []
+     for u in range(units):
+         ports += [f"a{u}", f"b{u}"]
+@@ -118,6 +119,7 @@
+     ap.add_argument("--out", default="macros/passives")
+     ap.add_argument("--name", default=None)
+     ap.add_argument("--ab", action="store_true", help="a pins on the top edge, b pins on the bottom edge")
++    ap.add_argument("--strip", action="store_true", help="bottom tap strip only, no ring")
+     a = ap.parse_args()
+-    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab)
++    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab, a.strip)
+     print(json.dumps({k: m[k] for k in ("cell", "gds", "device", "W_um", "L_um", "R_unit_ohm", "size_um", "area_um2")}))
+diff -ru -x __pycache__ /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/moscap.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/moscap.py
+--- /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/moscap.py	2026-12-01 17:14:22.203767260 +0000
++++ /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/moscap.py	2026-12-08 17:01:02.786535683 +0000
+@@ -40,7 +40,7 @@
+ RING_GAP = 1.00     # p+ ring inner edge to n-well / COMP / Metal1
+ 
+ 
+-def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6):
++def build(layout, name, caps, kind, W, L, sub="vss", ring_w=0.6, strip=False):
+     """caps: list of (gate net, plate net). Returns (Cell, info)."""
+     c = Cell(layout, name)
+     dev = "cap_nmos_06v0" if kind == "n" else "cap_nmos_06v0_b"
+@@ -100,7 +100,8 @@
+     xl, xr = min(xs_all), max(xs_all)
+     if kind == "nb":
+         xl, xr = xl - NW_ENC, xr + NW_ENC
+-    rx1, rx2 = xl - RING_GAP, xr + RING_GAP
++    gapx = 0.6 if strip else RING_GAP
++    rx1, rx2 = xl - gapx, xr + gapx
+     nets = {}
+     for (xa, xb, net) in col_x:
+         nets.setdefault(net, []).append((xa, xb))
+@@ -119,9 +120,18 @@
+     # ring and boundary
+     top_in = W + 0.47 + 1.2
+     bot_in = ybar[0] - (1.2 if bottom_pins else 0.6)
+-    outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w)
+-    marg = 0.5
+-    ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
++    if strip:
++        # tap strip on the bottom only; the substrate-plate bar reaches down to it; the block supplies any further tie
++        if not bottom_pins:
++            bot_in = ybar[0]
++        outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w, sides="b")
++        bb = c.cell.bbox()
++        ox1, oy1 = bb.left * 0.001 - 0.3, outer[1] - 0.3
++        ox2, oy2 = bb.right * 0.001 + 0.3, W + ENDCAP + 0.3 + 0.1
++    else:
++        outer = p_ring(c, rx1, bot_in, rx2, top_in, w=ring_w)
++        marg = 0.5
++        ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
+     c.box(Ly.DUALGATE, ox1, oy1, ox2, oy2)
+     c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)
+     # gate pins: Metal2 bar over the head with Via1 row, stub to the top edge
+@@ -140,8 +150,12 @@
+         c.box(Ly.METAL2, xm - 0.19, oy1, xm + 0.19, ybar[1])
+         c.label(Ly.METAL2_LABEL, net, xm, oy1 + 0.2)
+         info["pins"][net] = ("Metal2", round(xm, 3), round(snap(oy1 + 0.2), 3))
+-    c.label(Ly.METAL1_LABEL, sub, snap(rx1 - ring_w / 2), snap((bot_in + top_in) / 2))
+-    info["pins"][sub] = ("Metal1", round(snap(rx1 - ring_w / 2), 3), round(snap((bot_in + top_in) / 2), 3))
++    if strip:
++        lx, lyy = snap((rx1 + rx2) / 2), snap(bot_in - ring_w / 2)
++    else:
++        lx, lyy = snap(rx1 - ring_w / 2), snap((bot_in + top_in) / 2)
++    c.label(Ly.METAL1_LABEL, sub, lx, lyy)
++    info["pins"][sub] = ("Metal1", round(lx, 3), round(lyy, 3))
+     info["outline"] = tuple(round(snap(v), 3) for v in (ox1, oy1, ox2, oy2))
+     # origin at the lower-left corner of the outline
+     dx, dy = -info["outline"][0], -info["outline"][1]
+@@ -166,10 +180,10 @@
+     return "\n".join(lines) + "\n"
+ 
+ 
+-def generate(kind, W, L, caps, out, name, sub="vss"):
++def generate(kind, W, L, caps, out, name, sub="vss", strip=False):
+     ly = kdb.Layout()
+     ly.dbu = 0.001
+-    c, info = build(ly, name, caps, kind, W, L, sub=sub)
++    c, info = build(ly, name, caps, kind, W, L, sub=sub, strip=strip)
+     ports = []
+     for g, p in caps:
+         for n in (g, p):
+@@ -202,9 +216,10 @@
+     ap.add_argument("--l", type=float, required=True)
+     ap.add_argument("--caps", required=True, help="gate:plate,gate:plate,...")
+     ap.add_argument("--sub", default="vss")
++    ap.add_argument("--strip", action="store_true")
+     ap.add_argument("--out", default="macros/passives")
+     ap.add_argument("--name", required=True)
+     a = ap.parse_args()
+     caps = [tuple(x.split(":")) for x in a.caps.split(",")]
+-    m = generate(a.kind, a.w, a.l, caps, a.out, a.name, a.sub)
++    m = generate(a.kind, a.w, a.l, caps, a.out, a.name, a.sub, a.strip)
+     print(json.dumps({k: m[k] for k in ("cell", "device", "W_um", "L_um", "size_um", "area_um2")}))
+diff -ru -x __pycache__ /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/pnp_array.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/pnp_array.py
+--- /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/pnp_array.py	2026-12-01 17:22:33.975758790 +0000
++++ /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/pnp_array.py	2026-12-08 17:01:16.338022197 +0000
+@@ -130,7 +130,8 @@
+             c.box(Ly.METAL1, a, b, e, f)
+         ox1, oy1, ox2, oy2 = outer[0] - 0.5, outer[1] - 0.5, outer[2] + 0.5, outer[3] + 0.5
+     else:
+-        ox1, oy1, ox2, oy2 = ax1, ay1, ax2, ay2
++        # no outer ring: boundary 0.2 beyond the PPlus of the cells (PP.2 with a neighbour's 0.2)
++        ox1, oy1, ox2, oy2 = ax1 - 0.2, ay1 - 0.2, ax2 + 0.2, ay2 + 0.2
+     c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)
+     # pins
+     xt = centers[(1, 2)][0]
+@@ -138,7 +139,11 @@
+     c.label(Ly.METAL2_LABEL, e2, xt, oy2 - 0.2)
+     c.box(Ly.METAL2, ea_x[0], oy1, ea_x[1], yq + h)
+     c.label(Ly.METAL2_LABEL, e1, (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2)
+-    lx, lyy = snap(ax1 - gap - 0.3), snap((ay1 + ay2) / 2)
++    if ring:
++        lx, lyy = snap(ax1 - gap - 0.3), snap((ay1 + ay2) / 2)
++    else:
++        # no outer ring: the label goes on the collector grid (left edge of the array, middle)
++        lx, lyy = snap(um(col_box[0]) + 0.2), snap((ay1 + ay2) / 2)
+     c.label(Ly.METAL1_LABEL, sub, lx, lyy)
+     pins = {e2: ("Metal2", xt, oy2 - 0.2), e1: ("Metal2", (ea_x[0] + ea_x[1]) / 2, oy1 + 0.2), sub: ("Metal1", lx, lyy)}
+     # origin at the lower-left corner
+diff -ru -x __pycache__ /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/rpair.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/rpair.py
+--- /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/rpair.py	2026-12-01 17:15:07.314180320 +0000
++++ /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/rpair.py	2026-12-08 17:01:02.786948402 +0000
+@@ -18,7 +18,7 @@
+ from . import rstripes
+ 
+ 
+-def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss"):
++def generate(W, L, res, out, name, n_dummy=1, hv=True, sub="vss", strip=False):
+     stripes = [(sub, sub)] * n_dummy + [(b, t) for b, t in res] + [(sub, sub)] * n_dummy
+     pins = {}
+     for b, t in res:
+@@ -26,7 +26,8 @@
+         pins[t] = "top"
+     ly = kdb.Layout()
+     ly.dbu = 0.001
+-    c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub)
++    c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, sub=sub, strip=strip,
++                             ring_gap_x=0.9 if strip else 1.2, ring_min_gap_y=1.45 if strip else 1.6)
+     ports = [n for bt in res for n in bt] + [sub]
+     os.makedirs(f"{out}/layout/gds", exist_ok=True)
+     os.makedirs(f"{out}/netlist/source", exist_ok=True)
+@@ -54,9 +55,10 @@
+     ap.add_argument("--res", required=True, help="bottom:top,bottom:top,... (one resistor each)")
+     ap.add_argument("--dummies", type=int, default=1)
+     ap.add_argument("--lv", action="store_true")
++    ap.add_argument("--strip", action="store_true")
+     ap.add_argument("--out", default="macros/passives")
+     ap.add_argument("--name", required=True)
+     a = ap.parse_args()
+     res = [tuple(x.split(":")) for x in a.res.split(",")]
+-    m = generate(a.w, a.l, res, a.out, a.name, a.dummies, not a.lv)
++    m = generate(a.w, a.l, res, a.out, a.name, a.dummies, not a.lv, strip=a.strip)
+     print(json.dumps({k: m[k] for k in ("cell", "device", "W_um", "L_um", "R_ohm", "size_um", "area_um2")}))
+diff -ru -x __pycache__ /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/rstripes.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/rstripes.py
+--- /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/passives/rstripes.py	2026-12-01 17:34:58.340319465 +0000
++++ /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/scratchpad/proto/passives/rstripes.py	2026-12-08 16:58:14.506391137 +0000
+@@ -41,7 +41,7 @@
+ 
+ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True,
+           ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True, margin=0.5,
+-          crossings=None):
++          crossings=None, strip=False):
+     """Draw the array. stripes: list of (bottom net, top net); pins: {net: 'top' | 'bottom'}.
+ 
+     origin_ll: move the cell so that the lower-left corner of its outline (PR boundary) is at (0, 0).
+@@ -178,10 +178,21 @@
+     # ---- guard ring (p+ substrate), inner box around the array and its channels
+     rx1, rx2 = xl - ring_gap_x, xr + ring_gap_x
+     ry1, ry2 = -chan_extent["bottom"][0], L + chan_extent["top"][0]
+-    outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides=ring_sides)
+-    # dualgate over everything for the 6 V variant
+-    marg = margin        # PPlus of the ring (0.2) + space
+-    ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
++    if strip:
++        # tap strip on the bottom side only; the dummies' head bars are joined to it by Metal1 at both ends of the
++        # row; the block supplies any further substrate tie
++        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides="b")
++        for xa in (rx1, rx2 - 0.4):
++            c.box(Ly.METAL1, xa, ry1, xa + 0.4, L + Ly.HEAD_M1[1])
++        # open sides: 0.3 beyond the RESISTOR layer (HRES.6 to a neighbour's COMP), at least the connectors + 0.1
++        ex1 = min(xl - Ly.HRES_RES_ENC - 0.3, rx1 - 0.1)
++        ex2 = max(xr + Ly.HRES_RES_ENC + 0.3, rx2 + 0.1)
++        top = max(L + Ly.HEAD + Ly.HRES_RES_ENC + 0.3, L + chan_extent["top"][2] + 0.3)
++        ox1, oy1, ox2, oy2 = ex1, outer[1] - 0.3, ex2, top
++    else:
++        outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides=ring_sides)
++        marg = margin        # PPlus of the ring (0.2) + space
++        ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
+     if hv:
+         c.box(Ly.DUALGATE, ox1, oy1, ox2, oy2)
+     c.box(Ly.PR_BNDRY, ox1, oy1, ox2, oy2)
+@@ -199,8 +210,12 @@
+         c.label(Ly.METAL2_LABEL, net, gx, oy1 + 0.2)
+         info["pins"][net] = ("Metal2", round(gx, 3), round(snap(oy1 + 0.2), 3))
+     # substrate pin label on the ring (left side, middle)
+-    c.label(Ly.METAL1_LABEL, sub, snap(rx1 - ring_w / 2), snap((ry1 + ry2) / 2))
+-    info["pins"][sub] = ("Metal1", round(snap(rx1 - ring_w / 2), 3), round(snap((ry1 + ry2) / 2), 3))
++    if strip:
++        lx, lyy = snap((rx1 + rx2) / 2), snap(ry1 - ring_w / 2)
++    else:
++        lx, lyy = snap(rx1 - ring_w / 2), snap((ry1 + ry2) / 2)
++    c.label(Ly.METAL1_LABEL, sub, lx, lyy)
++    info["pins"][sub] = ("Metal1", round(lx, 3), round(lyy, 3))
+     info["outline"] = tuple(round(snap(v), 3) for v in (ox1, oy1, ox2, oy2))
+     info["W"], info["L"], info["pitch"] = W, L, round(pitch, 3)
+     if origin_ll:

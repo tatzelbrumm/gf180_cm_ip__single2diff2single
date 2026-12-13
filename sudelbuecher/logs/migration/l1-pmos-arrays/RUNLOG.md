@@ -114,3 +114,59 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   export redacted model identifiers only. The address is not in the displayed conversation of this session; in the
   raw transcript it occurs only in two automatic session-context records (2026-12-01, 2026-12-03), which
   `export_chatlog.py` does not export for any session. No re-export needed; the exported file stands as pushed.
+- Evening (Berlin), owner directly: `l2s_su_bg` relaid like `l2s_su_oa` (6a3a2a6d), "Much better. Don't trigger a
+  re-layout quite yet." Owner's procedure: bottom-up layout review, l1 primitives first; the l1 sessions make and
+  record the changes, but do not tell the l2 sessions to act on them before the owner has finished the primitives
+  review. My hand-over request for `l2s_su_bg` to the coordinator was withdrawn.
+
+## 2026-12-08 (UTC): task R, compact primitives for the re-joined pads
+
+- 16:55 to 17:05 Step 1 report `TASK_R_STEP1.md` (1c453f38): inventory of 26 PMOS cells in the pads and the slot,
+  proposals P1-P9 with trial builds, LU per cell. Corrected the input pad's g53 line (b572b735). Answered
+  `l2-output-pad`'s questions (P8b found: second row on the tail rings' short sides only).
+- 17:20 Owner's go (P1, P2, P5, P7, P8 -> P8b, P9; not P3, P4, P6) and "make it faster". Built and pushed one by one:
+  P8b ce2ee98f, P1 767573d7, P2 e517f8b6, P5 0e6b5012, P7 8fc69261, P9 + docs 58d7c86c (17:37).
+- Problems on the way:
+  - Open sides first failed DRC (ring COMP, n-well, poly and Dualgate flush with the edge). Fixed: ring COMP stops
+    0.18 um short of the edge, Dualgate 0.40 um past it.
+  - The core mirror's east source-bus piece floated (its ring side was gone); fixed with an M2 tie to the outer source.
+  - P9's first demo pair failed: on a shared side the pin lines reached into the neighbour, and overlapping contact
+    grids merged (CO.1). Fixed: clip Metal2 on shared sides; contacts only on the N / E partner's side.
+- All 34 cells regenerate XOR-identical.
+- 17:40 to 18:05 l2-input-pad's P9 request: `pmos_s2d_load_cascodes` (E), `pmos_s2d_pd_switches` (E), `pmos_s2d_loads`
+  (W) with shared ring sides (2cb13549). The planned assembly first gave M2.2a: `switch_row`'s pin-joining bars sit on
+  the N / S outline (latent); `pad_ns` 0.20 for the switches; then the assembly is DRC 0, LVS match, LU.7 4.1 %.
+- Correction: the build has 33 cells, not 34 (the count included the XOR script's summary line); all 33 regenerate
+  XOR-identical. The XOR script first failed on the new `shared=` / `pad_ns=` options; fixed and rerun before
+  reporting.
+- 18:05 to 18:20 UTC l2-slot's P9 request for `bias_dist_pd`'s row (owner 18:20 "do stretto on the references to
+  compactify layouts"): `pmos_dist_oa_mirror` (E shared), `pmos_oa_cascodes`, `pmos_dist_bg_cascodes` (W and E
+  shared, pins moved to N / S by a new `gate_stack` mode), `pmos_dist_bg_mirror` (E shared, R180). Checked WIP pushed
+  at the coordinator's request (1bdf9f4d), docs 80ac4431. Row 144.96 x 26.20 (was 157.90), DRC 0, LVS match with each
+  cell's nets kept apart (new `row_check.py`), LU.7 4.6 %. Deviations from my plan message to l2-slot: OA cascodes'
+  sources on N (not S); row gap 1.45 (not 1.70); both cascode cells got two-row side rings so that shared sides are
+  equally wide (found while planning, before any build). All other 29 cells XOR-identical.
+- 9 Dec, about 15:50 to 16:35 UTC, owner's review of the PMOS primitives ("need massive revisions"; coordinate rules
+  and skills with the other l1 agents). Coordinator and the three l2 sessions told, at the owner's request, that the
+  cells are under review and not to be acted on, with the owner's note that pins are suggestions. Shared skill: l1-nmos-arrays'
+  `gate-line-mos-primitives` adopted (R10-R14 added there from this review); companions from this session (PMOS),
+  l1-logic-macros and l1-passives. Work split over two forks in worktrees (DDA split; loads / cascodes / start-up)
+  while this session wrote the via-doubling post-pass (multivia.py), removed the pin lines of the mirrors and tubs,
+  and fixed RP2_d. Error: on the mirrors the Metal2 gate line over the heads was also replaced by a poly strip; the
+  owner rejected it at once ("DO NOT REPLACE WITH ONLY POLY"), reverted within the hour and recorded as pitfall 5.
+  Commit message d5504423 says 26 cells rebuilt; it was 20. Result on claude/l1-pmos-arrays 80a384b8: every delivered
+  cell KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match; retired cells in layout/retired/.
+  Not reviewed by the owner yet.
+- 13 Dec, about 01:30 to 01:45 UTC (coordinator, owner's decision: all six DDA units in the input pad's free left
+  column, 37.25 um device keep-out): narrow variants `pmos_dda_pairs6_narrow` 37.00 x 27.68 (tubs with one inner tap
+  strip) and `pmos_dda_tails6_narrow` 36.72 x 45.08 (no W / E ring sides, more tap rows), stacked 37.00 x 72.76; W / E
+  margins 0.45 / 0.50 instead of 0.85 (the pairs' floor with 0.85 is 37.8). First tails build: DV.8 (heads 0.39 from
+  Dualgate) and NP.5di (open strip ends) fixed; LU.7 2.0 % with two rows, 3.3 % with 3 + 4 rows. All checks clean,
+  claude/l1-pmos-arrays 52fd4122; reported to the coordinator.
+- 13 Dec, about 07:00 to 07:12 UTC (owner via coordinator: "The s16_bias_rx must get absorbed into matched transistor
+  arrays on l1 level"; specs from l2-slot): `bd_rxh0_pmos` 50.28 x 22.10, `bd_rxh1_pmos` 48.88 x 22.10, `bd_rxe_pmos`
+  78.92 x 26.06 (new `pmos_rx.py`). First layout put the mirror islands on their own grid: a mirror drain stub had
+  no room beside the cascode sources below it (generator assert); fixed by the template's rule G18 (mirror islands in
+  the cascode columns, same leg per column). First DRC: PP.5a (implant 0.16 instead of 0.23 along the poly at the
+  dummies) fixed. All checks clean, single-row ring, LU.7 >= 4.7 %; claude/l1-pmos-arrays 3fec6251; reported to
+  l2-slot (pins, port order, dummies) and the coordinator.

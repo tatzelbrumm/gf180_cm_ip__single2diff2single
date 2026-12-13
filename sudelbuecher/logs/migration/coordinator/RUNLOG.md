@@ -540,3 +540,329 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Open:
   - row 7 round trip (g1-test-decks: schematic run finished 18:16, some 3.3 V DC / AC runs wrote no data; interim report requested by 18:45);
   - drc-final via4 / density / FEOL (h-harness, ~19:00–19:30).
+
+## 4 Dec 18:50–20:30 UTC: task V closed
+
+- Owner asked where Luis Henrique Rodovalho's checks are:
+  - Monte Carlo (mismatch only) is in the DIGEST mismatch rows;
+  - load stability per cload is in `results/{design,rcx}_sub_ac/LOAD_TABLE.md` on migration (not yet in the preview's sheets);
+  - topology: two stages, Miller-compensated.
+- Markdown data sheets in gf180_cm_slot16 exist only on `chipalooza3-documentation`.
+- Row 9 closed:
+  - h-harness ddef7bbd (merge 0bd31f1d): drc-final complete, 7599 items in 28 rules. The coordinator checked the merged lyrdb: 0 items in the 106 cells of the delivered slot and pads.
+  - Fork `chipalooza_artifacts_run12` fast-forwarded to fd5e104.
+- Row 7 closed (g1-test-decks):
+  - schematic full grid 4d722198 (merge 45e320d2), 360 runs, rerun identical;
+  - subset schematic + rcx 460b9cea (merge bdd7f81c), rerun identical.
+  - Results on both views: gain 0.996–0.999, offset ≤ 3.32 mV, INL ≤ 0.65 mV (rcx), f3dB rcx typ 1.50 / worst 1.14 MHz.
+  - Every fail is error max over the SPEC input window against the slot's vref 0.47–0.78 V.
+  - Corrected: the PDK corners do vary the 6 V FETs (06v0 corner parameters).
+- d-docs builds accepted by clean rebuild:
+  - abcb6a24 (c3f57d59);
+  - ad57f75d (b64cc4bd);
+  - 1d80ccf6 (5ada7fa5): all nine gap rows closed.
+  Preview cbfd804.
+- Open for the owner:
+  - round-trip input window around the slot's vref;
+  - power-up transient for the slot reference's zero-current state.
+- Proposal: remove the xschemrc UTF-8 BOM.
+
+## 8 Dec 2026, to 17:10 UTC: task R (re-join the pads, ask the l1 sessions first, then stretto)
+
+- Owner (after the design review passed):
+  - Tim Edwards asks to lengthen, not widen, the pads;
+  - Tim freezes around 13 Dec; the wafer.space submission deadline is 16 Dec;
+  - no further simulations while the design changes;
+  - the owner leads the bottom-up rework.
+- UTF-8 byte order mark removed from both xschemrc files (e4227f69); xschem netlists the top without errors.
+- Brief `docs/launch/L2_REJOIN_STRETTO_TASK.md` (e269f33a).
+  - Each pad: the 75 × 350 µm pad cell, plus a 75 µm strip cell in its band of the slot. Delivery form open with the owner.
+  - Steps and deadlines:
+    1. l1 reports 9 Dec 10:00, changes 9 Dec 20:00;
+    2. l2 floorplans 9 Dec 20:00;
+    3. stretto layout 11 Dec 18:00;
+    4. package and harness run 12 Dec 18:00.
+- Step 1 reports so far (no cell changed):
+
+  | Session | Report | Proposals |
+  |---|---|---|
+  | l1-nmos-arrays | STEP1_REPORT.md @ f04b9578 | five |
+  | l1-pmos-arrays | TASK_R_STEP1.md @ 1c453f38 | P1–P9; P8 needed under the owner's LU.7 rule (d2s_units4 tail wells at 2.9 %) |
+
+  Both proposal lists were relayed to the owner. Both sessions were told to change nothing until the owner decides.
+- Step 2 drafts:
+  - l2-input-pad: REJOIN_FLOORPLAN.md @ 63f5d48a;
+  - l2-output-pad: FLOORPLAN_REJOIN.md @ d7e388ce.
+- l2-slot:
+  - the delivered slot_16 has no nmirror_rb_slot and no s16_core; s16_core_route.json is the retired phase-2 assembly;
+  - the new floorplan keeps nmirror_tree_rb and l2s_n_w2l6nf2;
+  - s16_core gets a retired note in step 3 (nothing deleted). Relayed to l1-nmos-arrays.
+- Waiting for:
+  - l1-passives and l1-logic-macros reports (9 Dec 10:00);
+  - the l2-slot floorplan (9 Dec 20:00);
+  - the owner's choice of l1 proposals, and the delivery form.
+
+## 8 Dec 17:10–17:25 UTC: l2s_su_bg released; task R go
+
+- l1-passives (4e570e0f) and l1-logic-macros (b7d405f5) reported. All four l1 reports went to the owner in one table.
+- l2-output-pad: variant A2 (ffc5b78e), strip 229.8 um.
+- l2-input-pad (41bd3aac): strip length per case:
+
+  | Case | Strip length |
+  | --- | --- |
+  | Base | 210 um |
+  | Tested sizes | about 203 um |
+  | Plus the NMOS proposals | 175–185 um |
+  | Plus deg_r6_ab | about 140 um |
+
+- l1-pmos-arrays corrected its report (b572b735): the delivered input pad already has the two-row g53 array.
+- Owner, "Release l2s_su_bg.":
+  - rerun clean (KLayout DRC/LVS, negative test, Magic, netgen, XOR 0);
+  - merged as a5f9c000; record 77597e89.
+- Owner, "pad layouts plus strips in the slot … all other slot content will get moved out of the way … Go.":
+  - decisions written to the brief (2ee0ed12);
+  - every l1 and l2 session got its go with the confirmed items;
+  - the "your call" items are left out of this round (schematic or pad-cell changes, or new layouts near the freeze).
+
+## 8 Dec 17:25–18:20 UTC: task R at speed
+
+Owner, 17:25: "do P8b … Make it faster if you can, in particular for the next 90 minutes." The targets were moved to
+18:15 today (brief a395f552).
+
+Accepted by rerun and merged into `migration`:
+
+| Session | Commit | Content | Record |
+| --- | --- | --- | --- |
+| l1-passives | 1387a28a, 4423668d | P1 bottom tap strip, P3 pnp8 without outer ring, negative tests 8/8 | e82ea58a, 85dd9ccb |
+| l1-logic-macros | 2117c819 | s16_ls5 632 -> 321 um2 | 60233b57 |
+| l1-pmos-arrays | 8fc69261 | P8b, P1, P2, P5, P7 (pmos_rb_tubs port bt) | be8bace9 |
+| l1-pmos-arrays | 58d7c86c, 2cb13549 | P9; all 33 cells XOR 0; three input-pad cells | 14690cb9 |
+| l1-nmos-arrays | a2e2233c | narrow dummies, nfold one island, ringless nsw / nen, tree west-open | 163a80d9 |
+| l2-output-pad | 0a6e1678, e3e58f48 | output strip d2s_slot, 240 x 75 um: DRC die coverage only, LVS 3x match | 5d34765f, 3e785088 |
+
+Interface: input strip L 195 um, output strip L 240 um, slot reserve 245 um.
+
+Owner, 18:20: "hold off on the global placement … do stretto on the references … just 'compact'." (brief 61e9e678)
+- l2-slot stopped the slot_16 placement. The strip-placed slot is kept local, and its scripts are to be committed
+  switched off.
+- Back-annotation ff9ae96d (five dummy W, XF nf 1), not merged: the branch also carries an interim, strip-less
+  slot_16.
+- Reference stretto fe562ace: four top blocks 30446 -> 27715 um2 (-9 %). My rerun was running at 18:25.
+
+Owner, 18:25: 5-hour limit at 92 %, pause until about 21:50 UTC. Every session was told to push its current state.
+
+## 8 Dec 18:25–18:45 UTC: reference stretto finished (owner's pause; session quota at 99 %)
+
+- Reference stretto, l2-slot c25a6bc1:
+  - four reference blocks 30446 -> 25930 um2 (-14.8 %); s16_ctrl 9781 -> 6891 um2 (-30 %);
+  - first pass (fe562ace) checked by rerun, XOR 0 (record 8789679e);
+  - later passes (7713c863, 50901879, 1b9643ed, c25a6bc1) not yet rerun by the coordinator;
+  - not merged: the branch carries an interim, strip-less slot_16, and the global placement is on hold.
+- PMOS P9 cells for bias_dist_pd: l1-pmos-arrays 1bdf9f4d. Not merged; merge together with the l2-slot branch.
+- Input strip: claude/l2-input-pad d89745b3, WIP, 195 x 75 um, 2 terminals unrouted, no checks yet.
+- Next after the pause:
+  1. rerun and accept the later stretto passes and 1bdf9f4d;
+  2. accept the input strip;
+  3. the owner decides when to resume the global placement.
+
+## 12 Dec, coordinator: hand edits propagated, drawing rules, switch-matrix draft
+
+- Owner: deleted duplicate label l51 in s16_ctrl.sch on claude/l1-logic-macros (40d7537e) and claude/l2-slot
+  (9f7c425d); netlist unchanged.
+- Owner: propagated 4f7b3489 + 40d7537e (9 files) to migration as 9186f600; record in ACCEPTANCE.md.
+- Owner: drawing rules from the 12 Dec hand edits, with the owner's label rule ("every connection is labeled at
+  least once"): sudelbuecher/skills/xschem-analog-schematic/SKILL.md (40cc8385). Base is the newest skill copy
+  (sg13cmos5l sudel_buecher); the synced plugin copy is older. One unnamed net found: level_shift_5v, the XM8 / XM10
+  drain node.
+- Owner: switch-matrix modes, bit budget and truth tables: docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md
+  (migration e3d1d6a4). 22 of 24 latched dig_in bits used. Six decisions open; no session asked to build anything.
+
+## 12 Dec (later), coordinator: S1_P fix propagated, stretto task, l1 primitives merged
+
+- Owner fixed level_shift_5v.sch on migration (3be9a908, net S1_P); propagated to claude/l1-logic-macros 671dcb79
+  and claude/l2-slot c08a771c. Netlists of 6 sheets change only XM8 / XM9 / XM10 (net1 -> S1_P); lint clean.
+- Owner: start-up circuits stay as they are for this tapeout.
+- Owner: l2-slot redesigns oa_core_pd, then bg_core_pd, as a stretto (Metal1 / Metal2, Metal3 only if needed);
+  task sent to session_01XU3KH7nU4Eg7tuD35SU8t5; oa_core_pd first, report, wait for go.
+- Owner asked where the newest replica-bias / distribution sheets are: bias_dist_pd.sch, vcm_rb.sch,
+  vref_s2d_rb.sch newest on claude/l2-slot ff9ae96d (8 Dec, dummy back-annotation); migration has 3 Dec versions.
+- l1 primitives accepted by rerun (nmos eb731a63 18 cells, pmos 2fb8efe9 24 cells, passives ecd95c71 16 cells; all
+  checks PASS, XOR 0) and merged --no-ff into migration: 67c060f4, da85b71b, d0dc8e23; ACCEPTANCE 65c012ce.
+  l2-slot told to take the primitives from migration.
+- Owner a73e21f5 (s16_ctrl.sch labels flipped): netlist identical, no xschem messages; not propagated yet.
+- Owner: propagate a73e21f5 to both. s16_ctrl.sch from migration a73e21f5 applied to claude/l1-logic-macros
+  (490927f8) and claude/l2-slot (a79855dc); both branches had the parent version, so no other change.
+- Owner: update chat logs and logs every now and then while work runs. Coordinator chat log re-exported through
+  12 Dec 22:17 Berlin (874 turns, model identifiers redacted).
+- Owner: merge claude/l2-slot's bias_dist_pd and pad_ref_rb sheets into migration. Sheets plus source netlists from
+  ff9ae96d (5 files) as migration 5158271c; check_sheets.py TOTAL MISMATCHES 0; layouts not taken.
+- l2-slot reported the oa_core_pd stretto (claude/l2-slot 8a72c26b): 56.92 x 48.10 um, -21 % area. Coordinator
+  rerun in a clean worktree (STRETTO_OA.md section 5): KLayout DRC 0, LVS match, negative fails, Magic DRC 0,
+  netgen match, LU.3 / LU.4 / LU.7 ok, XOR 0. Render sent to the owner; bg_core_pd waits for the owner's go.
+- Owner: "rework oa_core_pd further first, close the empty space". Sent to l2-slot (shared ring sides, move the
+  PMOS singles and vbr / triode lines into the empty region, fold or shorten the start-up strip, outline-first
+  floorplan; same metal rules; report against 8a72c26b). bg_core_pd on hold.
+- Owner: missing xschemrc in pad_ref_rb etc. Added macros/{pad_ref_rb,bias_dist_pd,oa_core_pd,bg_core_pd}/schematic/
+  xschem/xschemrc on migration (c6b9f34f), s16_ctrl template. 8 sheets netlist from their folders, 0 missing.
+  Pre-existing xschem errors left: vcm_rb label gh on rvcm_18; bypass_rb.sym pin directions vcm / vref.
+- Owner: add the four xschemrc files to claude/l2-slot too: pushed as 4cf82c89 (identical to migration c6b9f34f; 8 sheets netlist, 0 missing); l2-slot told.
+- Owner asked what vcm_rb does and why the long poly: answered (vcm = I_BG x RVCM, resistor ratio times bandgap
+  voltage, 26 x 1 x 7.9 um = about 224 kOhm at 5 uA; replaced the IHP replica on 1 Dec, owner kept it 3 Dec).
+- l2-slot oa_core_pd rework a491129f: 56.92 x 45.55 um (-5.3 % vs 8a72c26b, -25.5 % vs 8 Dec). Coordinator rerun:
+  all checks pass, XOR 0. A mostly empty column (about 7 x 23 um) remains between the middle cells and the mirror
+  (the session calls it the routing channel). Further shrink needs owner options (a) narrower pair, (b) mirror
+  turned 90 deg (loses the P1 joint), (c) start-up gates folded (circuit change). Render sent; bg_core_pd on hold.
+- Owner: close the empty column in oa_core_pd first (options a-c not chosen). Sent to l2-slot; bg_core_pd on hold.
+- Owner instructed l2-slot directly ("break up the middle cells; the small transistors don't belong into the guard
+  ring"): b64a59f5, 56.92 x 45.55 um unchanged, single devices as ringless gate lines, NMOS 1 ring, PMOS 1 ring.
+  Coordinator rerun: KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok (LU.7 n-well 8.6 %,
+  substrate 4.8 %), XOR 0. Render sent. Also on l2-slot: docs/pad_diff_range/PAD_DIFF_RANGE.md (5f132f50).
+- Owner question relayed by l2-slot (input pad differential range; "what's the problem?"): hand-off to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg) blocked by the permission check (request came via another session); asking the owner to confirm.
+- Owner: "Go with bg_core_pd." Sent to l2-slot (stretto in the oa_core_pd style: small transistors ringless, one ring per well, Metal1/2, report and wait).
+- Owner confirmed directly: input pad differential-range analysis (items 1-3) sent to g2-input-pad (session_01XU3KH9tDeSTYVyEJmYgyyg); analysis only, no new runs; answer to docs/migration/g2-input-pad/DIFF_RANGE_ANALYSIS.md on claude/g2-input-pad.
+- Owner: human-readable schematic of the switch matrix, by l1-logic-macros (session_01XU3KH6qFhyAEUE5BXxRsEe), wires between instances where possible; sheet macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch on claude/l1-logic-macros; task sent.
+- g2-input-pad filed DIFF_RANGE_ANALYSIS.md (claude/g2-input-pad 50ab1c75): ceiling = PMOS feedback-unit |Vgs| (~4/5 of the loss vs IHP), floor = fold node + NMOS cascode; ESD load irrelevant; levers listed, none run. Passed to the owner.
+- l1-logic-macros: switch-matrix sheet f6a040a8 (claude/l1-logic-macros, macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch + 2 placeholder symbols, generator, check). Coordinator check: regenerated identical; check_s16_switch_matrix.py 44/44 instances, 0 pin mismatches, 0 missing, no net<N>; lint no short. PDF sent to the owner.
+- l2-slot bg_core_pd stretto 560aa272: 106.60 x 41.87 um (-19.2 % vs 112.20 x 49.23), rings 8 -> 2, Metal3 7.2 um2.
+  Coordinator rerun in a clean worktree: all checks pass, XOR 0. (First attempt: the worktree add failed on a stale
+  registration and the build ran in the migration checkout; only bg_core_pd build outputs changed, restored with
+  git checkout, nothing committed; worktree pruned and the rerun repeated.) Render sent. Slot needs later: XBG MX -> R0
+  (ports moved to the top edge); sheet dummies XDR2 / XDR3 listed for removal.
+- Owner: merge oa_core_pd and bg_core_pd into migration first. Taken by path from claude/l2-slot 560aa272 as migration fa89fda1 (blocks, scripts/l2_slot, notes); clean rerun on migration: both blocks all checks pass, XOR 0; check_sheets 0. ACCEPTANCE recorded. Owner: no need to mention the e-mail address.
+- l1-logic-macros (owner's direct request): sheet explanation docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md and macros/s16_ctrl/schematic/xschem/README.md on claude/l1-logic-macros 29ee47de. Raised: pull-downs when the word is not valid (vcm_off = VCM=11 OR NOT valid?), and renaming XRB_* replica switches (clash with bus resistors XRB0..3). Passed to the owner.
+- g2-input-pad (owner directly: "Lower the floor. I need a finished design in 12h."): schematic floor redesign claude/g2-input-pad 3510adf9; window 3.3-5.5 V about +-0.65 V (was +-0.44), 3.0 V unchanged; accept.py pass, MC200 inside +-20 mV; deck 91/92 (INL 3.0 V ss -40 C at deck v_ref 1.2 V). Follow-ups named: l2-slot re-layout of s2d_slot parts, replica pad_ref_rb / s16_core copies (CX, BNC), g1-test-decks v_ref. Not rerun yet; passed to the owner.
+- l2-slot pad_ref_rb stretto (owner's direct go) 8c9205cc: 86.70 x 61.58 um (-54.9 % vs 126.06 x 93.98), one flat block. Coordinator rerun in a clean worktree: all checks pass, LU ok, XOR 0. Render sent. Caveat to the owner: built on the pre-floor-redesign replica sizes (CX 10u/2u, BNC L 15); g2-input-pad 3510adf9 changes them.
+
+## 13 Dec, coordinator
+
+- Owner: input pad floor redesign approved (claude/g2-input-pad 3510adf9). Coordinator acceptance rerun started in a
+  clean worktree (check_xschem, check_split, accept.py at 3.0 / 3.3 / 5.0 / 5.5 V, window check; background task).
+- Owner: update the replica; split the bypass capacitors off pad_ref_rb as separate macros (slot router places them,
+  free aspect ratio). Sent to g2-slot (session_01XU3KH6pTLucUWETDmtd5F9): merge migration, re-sync pad_ref_rb to
+  DEVICES v6, bypass-cap macro at slot level in slot_16.sch, replica verification runs approved.
+- Owner: re-lay s2d_slot and pad_ref_rb (with separate bypass caps) together. Sent to l2-slot: s2d_slot from 3510adf9,
+  cap-macro generator with aspect ratio, pad_ref_rb after g2-slot's device list; slot pass not started.
+- Input pad redesign 3510adf9 accepted by rerun (check_xschem 10/10 + unsplit, check_split 0, accept.py 4 supplies, window identical to v8) and merged into migration 54a0d32e (ACCEPTANCE 2b0652ff). g2-slot and l2-slot told to merge migration.
+- g2-slot device list fixed (claude/g2-slot 88f27345): XF 120u/3u nf 8, XBNC 1u/6u, bypass_rb removed, CB stays, new macros/bypass_cap (c, vss, area), XCBM 576 / XCBR 1296 um2 in slot_16. Forwarded to l2-slot; verification runs pending at g2-slot.
+- Owner: g1-test-decks moves the input pad deck defaults (v_ref / v_cm 1.2 V) to the slot's operating point once the input pad and the reference generators are revised. Queued in TODO.md; sent when the trigger is met.
+- l2-slot bypass-cap generator (claude/l2-slot 7da09ed6, scripts/l2_slot/bypass_cap.py, docs/migration/l2-slot/BYPASS_CAPS.md): cap_nmos_06v0_b units in one n-well; bypass_vref 2 x 36 x 18 um = 39.76 x 39.06 um, bypass_vcm 2 x 24 x 12 um = 27.76 x 27.06 um; DRC/LVS/negative/Magic/netgen pass (reported, not yet rerun by the coordinator). Four s2d_slot questions (strip shape, 4 + 2 partition, s16_core_ref.py copies, pad75 LVS netlist owner) passed to the owner; l2-slot meanwhile generates the resized NMOS cells.
+- l1-logic-macros s16_switch_matrix revision 2 (claude/l1-logic-macros 17a7e3e4), per the owner's 13 Dec decisions given to that session directly: bus 2 voltage line, bus 3 current line, XBL gone, bus resistors 5 k / 2 k, read-back on dig_out[11:0], XIRB_* rename; open points TO CONFIRM 1-5. Coordinator rerun in a clean worktree: generator reproduces the committed sheet, check 41/41 instances, 0 IS MISSING, 0 pin mismatches, no unnamed nets; sch_lint no short. It asks to take docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md rev 2 onto migration (replacing e3d1d6a4) and to assign the builder of the three full macros (pad_ref_rb, oa_core_pd, bg_core_pd: sheets, testbench, CACE). Both passed to the owner; nothing merged.
+- l2-slot pad_ref_rb without bypass caps + bypass_cap macro interface (claude/l2-slot 22040cb9; carries g2-slot 88f27345 and migration). Coordinator rerun in a clean worktree: pad_ref_rb KLayout DRC 0, LVS match, negative (MTGN) fails, Magic DRC 0, netgen match, LU ok (LU.4 3.36 / 9.53 um, LU.3 10.09 um; LU.7 9.4 / 3.2 / 6.1 %), XOR 0; bypass_cap_1296 and bypass_cap_576 all checks pass. Only timestamp diffs. 71.32 x 46.41 um = 3310 um2. Merge into migration held until g2-slot's replica verification (88f27345) and the owner's go. l2-slot started s2d_slot on its own defaults (strip, 4 + 2 split, s16_core_ref.py retired, pad75 not its job); default 2 conflicts with the owner's 9 Dec one-block rule, flagged to the owner.
+- g2-slot replica verification (claude/g2-slot 06b82518, rb_v6.py, 180 runs per reference): vref FAILS the 0.47..0.81 V band (OA 0.31..0.52 V, bandgap 0.28..0.61 V; all fails low). Cause: BNC L 15 -> 6 um lowers vbnc, as in the pad's floor redesign; the replica copies it. vcm 1.088..1.150 V, current <= 16.3 uA, start-up <= 1.28 us: pass. XF now W 30u L 3u nf 2 m 4 (no ngspice bin for one 120u device). check_sheets 0 confirmed by the coordinator. Options for the owner: (a) g2-input-pad window battery at vref 0.28..0.47 V; (b) replica keeps BNC 1u/15u (+0.24 V, no longer a copy). Merge of 88f27345 / 06b82518 and of l2-slot 22040cb9 held; XF correction not yet forwarded to l2-slot.
+- g2-slot merged origin/migration (54a0d32e) into claude/g2-slot as 11bd3e73; input pad netlists unchanged vs 3510adf9, 06b82518 results stand, check_sheets 0 (reported).
+- Owner on s2d_slot: (1) strip OK; (2) HARD ORDER all DDA input transistors (M1/M2/A1/A2/F1/F2) in ONE block, no 4 + 2 split; (3) s16_core_ref.py marked retired; (4) pad75 LVS netlist / pad cell are l2-slot's to redesign. Sent to l2-slot; told to stop the split build and propose which block (pad cell or strip) for the owner.
+- l2-slot s2d_slot stretto (claude/l2-slot 59ec78bc): 135.925 x 75 um (-30.3 % vs 195 x 75), all checks pass (reported), built on its 4 + 2 default before it had read the owner's one-block hard order (my message delivered, not yet processed at 01:07). Not rerun by the coordinator: superseded by the one-block order. Open from it: vdd/vss supply resistance not evaluated (old strip had rails).
+- Owner: the pad cell holds all 6 DDA input pairs (M1/M2/A1/A2/F1/F2). Sent to l2-slot: s2d_slot loses M1/M2, 59ec78bc superseded, pad cell + pad75 LVS netlist to redesign, new west pin list to report.
+- l2-slot proposal (sent before the owner chose the pad cell): S strip (+3300 um2, pad cell keeps 1 signal pin, no new l1 cells, recommended) vs P pad cell (column 37.4 x 131 um; heights fit, but pmos_dda_pairs6 / tails6 / deg_r6_ab are 0.6..4.2 um too wide: narrower variants from l1-pmos-arrays / l1-passives or cdm_right moved by g1-pad-devices; pins 7 -> 9; strip ~100 um). Width problem passed to the owner.
+- Owner: vref option (b), the replica alone keeps BNC 1u/15u. Sent to g2-slot (claude/g2-slot, on 11bd3e73): change, rerun check_sheets + rb_v6 grids, document the deliberate difference.
+- Owner: "Can the CDM protection block be moved inside the pad? If so, do it." Coordinator check (claude/l2-slot, gf180_cm_io__asig_in_cdmr): pad 75 um wide, block comp018green_esd_cdm at x 41.33..72.275, y 266.56..309.725, already moved 19.6 um right (c36e9497); sideways room left about 0.7 um (device keep-out 2 um from the pad side), far below the 4.4 um the pairs6 cell needs. Toward the bond pad (shift -56 um) two of its five supply parts would short to the rails unless their taps are redrawn (docs/PAD_STRUCTURES.md section 16.3). Not a plain move, so not started; reported to the owner with alternatives.
+- g2-slot option (b) done (claude/g2-slot 09c62bc3): replica BNC 1u/15u, XF 30u/3u nf 2 m 4. vref vs 0.47..0.81 V: OA 144/180 (36 fails, all > 0.81 V at 125 C, up to +31 mV); bandgap 141/180 (31 high at 125 C up to +0.18 V, 8 low at -40 C up to -27 mV). vcm, current, start-up pass. Coordinator clean rerun started. Open for the owner: hot end (and bandgap cold end) vs the band.
+- Owner: narrower variants of pmos_dda_pairs6, pmos_dda_tails6 (l1-pmos-arrays) and deg_r6_ab (l1-passives) for the pad's left column (x 2.5..39.75, 37.25 x ~131 um), as new cells beside the released ones; width <= 37.0 um, pairs + tails <= ~85 um, deg_r6 <= ~46 um. Sent to both; l2-slot informed (pad-cell plan, hold pad_ref_rb rework).
+- Owner: g2-input-pad checks the input window at 125 C with vref 0.81 / 0.83 / 0.85 V, 3.0..5.5 V, v8 corners. Sent.
+- Owner: switch-matrix doc onto migration. Done by path: docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md rev 2 from claude/l1-logic-macros 17a7e3e4 -> migration eb6fbc51 (sheet stays on l1-logic-macros). Three full macros: layouts are l2-slot's (oa_core_pd, bg_core_pd on migration; pad_ref_rb 22040cb9 on claude/l2-slot), sheets and testbenches exist on migration (pad_ref_rb has no testbench yet); no CACE deck for any of the three. Asked the owner who writes them.
+- Owner: g2-slot makes pad_ref_rb, oa_core_pd, bg_core_pd full macros (pad_ref_rb testbench from rb_v6; CACE decks for all three, reusing existing deck structure; layouts stay l2-slot's). Sent.
+- Coordinator clean rerun of g2-slot 09c62bc3 (check_sheets + rb_v6 corners OA, corners bg, startup): check_sheets 0; all three result files reproduced byte for byte (git diff empty). Replica option (b) results confirmed.
+- l1-passives deg_r6_slim (claude/l1-passives 0aefceca): 37.00 x 43.65 um, same circuit; all checks pass (reported). Coordinator rerun running.
+- g2-slot asks the owner (oa_core_pd / bg_core_pd decks): Q1 limits (a) all rows as limits, labelled, or (b) proposed rows + start-up as limits, regression bands reported only; Q2 bg_core_pd corners (a) R tied to MOS, 60 runs, or (b) independent, 180 runs. g2-slot suggests (b)/(b). Passed to the owner.
+- Coordinator clean rerun of deg_r6_slim (claude/l1-passives 0aefceca): merge-tree clean; Magic DRC 0, netgen match, KLayout DRC 0 beyond die rules, KLayout LVS match, shared flow 743 rules pass; negative test (RES marker deleted) fails in KLayout as intended, netgen does not see the marker; XOR 0, 37.00 x 43.65 um. Accepted; held for forwarding together with l1-pmos-arrays' narrow cells.
+- g2-input-pad hot-end check (claude/g2-input-pad 67dd4c07): vref 0.81 / 0.83 / 0.85 V at 125 C inside the window at 3.0..5.5 V, no failure; window set by the output floor at ss, not by vref. Coordinator clean rerun running.
+- Owner: deck limits option (b) (proposed rows + start-up as limits, regression bands reported only); bg_core_pd corners MOS x R independent (180 runs); vref band at 125 C widened to 0.47..0.85 V (other temperatures 0.47..0.81 V). Sent to g2-slot with the source; bandgap reference still out at both ends, reported, no design change.
+- Coordinator clean rerun of l1-pmos-arrays 52fd4122 (pmos_dda_pairs6_narrow 37.00 x 27.68, pmos_dda_tails6_narrow 36.72 x 45.08): merge-tree clean; DRC clean, LVS match, negative fails, Magic DRC 0, netgen match; LU.4 10.52 / 9.53 um, LU.7 3.9 / 3.3 % ok; XOR 0. ring_check reports "NOT one ring per cell" by design (per-tub tap strips; tails without W/E ring sides). W/E margins 0.45 / 0.50 um: neighbour n-well rule 1.25 / 1.20 um. Accepted.
+- Sent to l2-slot: the three narrow cells (with deg_r6_slim 0aefceca), pins, placement rule; go for pad cell with all six units + pad75 netlist + strip without M1/M2; pad_ref_rb to apply g2-slot 09c62bc3 (XF nf 2 m 4, replica BNC 1u/15u) and recheck LVS.
+- Coordinator clean rerun of g2-input-pad 67dd4c07 (docs/migration/g2-input-pad/vref125/run.sh): window_125C, 12 accept files and summary reproduced byte for byte (git status clean). vref up to 0.85 V at 125 C inside the window confirmed; the widened band (LIMIT_CHANGES 58afa8a6) stands.
+- l1-passives b8244125 (owner directly to l1-passives: "if narrowing dummies helps to save desperately needed space, do it"): all 11 resistor arrays get floating 0.2 um poly dummies 0.7 um from the outer stripe, not devices; widths -1.0 um (ring cells) / -2.0 um (strip cells); schematics lose their dummy devices. deg_r6_slim now 36.00 x 43.65. Coordinator clean rerun of deg_r6_slim: all checks pass, negative fails, XOR 0; forwarded to l2-slot with new pins. The other 10 cells stay on hold (owner 11 Dec); adopting them touches accepted layouts and sheets (pad_ref_rb, bg_core_pd, strip deg_r2, check_sheets dummies). Question to the owner.
+- Owner: thin-dummy resistor cells (l1-passives b8244125) in the pad cell, the strip and pad_ref_rb only; bg_core_pd and other accepted blocks keep the old cells. Sent to l2-slot (layouts) and g2-slot (pad_ref_rb sheets lose the dummy resistors, check_sheets, typical spot rerun). The pad / strip sheets of g2-input-pad need the same edit: to be requested.
+- Owner: l2-input-pad does the pad cell (all six DDA units, narrow cells, thin-dummy deg_r6_ab / deg_r4_ab / rtie_pair) and both split sheets (M1/M2 into the pad part, thin-dummy resistor instances dropped; owner: 'I thought I had written NARROW the dummies ... very grudgingly agree' to the sheet edit, the dummies stay drawn as floating poly); l2-slot does the strip (v8 NMOS cells from stretto_s2d.py) and pad_ref_rb, stops pad-cell work. l1-nmos-arrays told to hold l2-input-pad's NMOS request. g2-input-pad not involved.
+- l2-slot 733e1d4e: before my correction it built a pad cell with all six DDA units on the RELEASED wide cells (pairs above the CDM block, tails shifted left beside it, deg_r6_ab at the bottom), 75 x 350 um, all checks pass (KLayout LVS with the deck's port check off), 9 core-edge pins; and the strip without M1/M2, 119.585 x 75 um, all checks pass. Not rerun. Old deg_r6_ab (not thin-dummy). Question to the owner: keep l2-slot's pad cell (A) or l2-input-pad's new build (B); coordinator recommends A. l2-slot started pad_ref_rb on g2-slot 6bfd2a92.
+- l1-nmos-arrays: holding the v8 request (prototypes only); builder fix gate_snap pushed a4277b51 (off by default, 18 cells XOR 0), told l2-slot.
+- l1-logic-macros 55d2d9a0 / 13f4758f: owner confirmed priority order and invalid-word pull-down; RB0/RB1 5 k closed (1953 runs stable; pad slows to ~30 kHz at 50 pF bus load, meter >= 100 MOhm for E/F read-outs). MODES doc taken onto migration 9ef69341. Told it TO CONFIRM 5 is settled (l2-slot layouts, g2-slot macros). Open: RB2/RB3, read-back map (owner).
+- l2-slot pad_ref_rb third form (claude/l2-slot 32af3ed7; sheets g2-slot 6bfd2a92 = 09c62bc3 + XDRV0..3 removed): RVCM 26 stripes with thin dummies from l1-passives' generator at b8244125, BNC 1/15 upright, XF m passed to the reference; 71.10 x 46.41 um; all checks pass, LU ok (reported). Coordinator rerun started; pad75 (733e1d4e) rerun also running. Strip 733e1d4e waits for the pad-to-strip pin list.
+- Coordinator clean rerun of pad_ref_rb 32af3ed7: KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, 71.10 x 46.41 um, Metal3 18, LU ok (LU.3 10.09, LU.4 3.36 / 9.53 um; LU.7 5.8 / 9.4 / 3.2 %), XOR 0. Accepted. Its sheets are identical to g2-slot's tip 6bfd2a92. Merge plan: when g2-slot reports its decks, merge claude/g2-slot (--no-ff) and take pad_ref_rb + bypass_cap layouts, l2-slot scripts and docs by path from l2-slot.
+- Coordinator clean rerun of l2-slot's pad cell 733e1d4e (macros/gf180mcu_IOPadSingle2Diff/pad75): KLayout DRC 0, LVS match (port check off, per its note), negative fails, Magic DRC 0, netgen match, LU ok (tails LU.4 9.53 um, tubs 1.84 um / 15.5 %, substrate 0.84 um; pad clamps IO.1-4 not checked), XOR 0. Built on released wide cells and old deg_r6_ab. Owner's A/B choice still open.
+- Owner: keep l2-slot's pad cell (733e1d4e). l2-input-pad stops its build, edits the split sheets (six DDA units in the pad part, thin-dummy instances dropped, l2-slot's pin list kept) and reviews l2-slot's pad cell; l2-slot then rebuilds it with thin-dummy deg_r6_ab b8244125. Owner: read-back 2-bit page select dig_in[23:22] (page 0 decoded state, 1 dig_in[11:0], 2 dig_in[23:12], 3 check pattern); sent to l1-logic-macros, TO CONFIRM 4 closed on delivery.
+- Owner asked whether l2-slot's pad cell holds all degenerated pairs: yes, 733e1d4e reference has XA1 XA2 XF1 XF2 XM1 XM2 as unit_r2 (tails, pair, 4 x 36.3 um degeneration), LVS matched. Owner: keep at it. l2-slot told to rebuild now with thin-dummy deg_r6_ab (dummies XRDM/XRDT out of its reference), pin list unchanged; l2-input-pad's sheets compared afterwards.
+- l2-input-pad 0a35f1bd (sheets 5e599e47): finished its own pad cell before the stop arrived: narrow cells + deg_r6_slim + new rtie_pair, 75 x 350, DRC 0, Magic+netgen LVS match (56 devices), negative mismatch, LU ok (reported, not rerun); core-edge pins differ from l2-slot's (xc 10, yc 15, vbp 35). Owner asked whether to stay with l2-slot's pad cell and use only l2-input-pad's sheets.
+- l1-logic-macros 7c8cdedd: read-back page select dig_in[23:22] (0xAAA check page), 12 x mux4_2 + 2 ties; TO CONFIRM 4 and 5 closed. Coordinator rerun: generator reproduces the sheet, 41/41, 0 IS MISSING, 0 pin mismatches. MODES doc onto migration bf04d52c. Gate-level s16_sm_decoder not started: l1-logic-macros waits for the owner's go (schematic + logic verification; level-shifter rows to l2-slot per 12 Dec).
+- Owner: the slot side (l2-slot) deals with the input pad cell (it has the context). l2-slot owns pad cell + strip, takes l2-input-pad's split sheets 5e599e47 as sheets of record (compare device by device). l2-input-pad's pad cell 0a35f1bd not used; l2-input-pad stopped.
+- l2-input-pad sheets 5e599e47 (M1/M2 into the pad part, xc/yc ports, check_xschem 10/10, check_split 90 devices 0 mismatches, no dummy resistors in the split sheets) and review of l2-slot's pad cell 733e1d4e: (1) DVSS/VSS merged, ISOSUB missing over deg_r6_ab; (2) port check then only VDD exempt; (3) tails at x 0.80 outside g1's device zone D0' (x 2.5..39.75), narrow cells fit inside; (5) rtie_pair b8244125 pin offsets; (7) contact / PDK-cell / pad-edge checks; (8) vbp vs strip rail. All forwarded to l2-slot with the order to use the narrow cells in D0'. 0a35f1bd not merged, no revert.
+- Owner: go for l1-logic-macros on the gate-level s16_sm_decoder (schematic + logic verification incl. read-back pages; level-shifter rows as interface rows for l2-slot). Sent.
+- Coordinator: g2-slot a5b63c9c CACE decks rerun (identical; pad_ref_rb OA 180/180, bandgap 149/180 known; cores all pass). Merged claude/g2-slot --no-ff (0dafbc36), pad_ref_rb / bypass_cap layouts + scripts/l2_slot + l2-slot docs by path from 32af3ed7 (04eea35b). Clean rerun of the merged state: check_sheets 0; pad_ref_rb, oa_core_pd, bg_core_pd all checks, XOR 0; both bypass caps pass. ACCEPTANCE b090873b; migration pushed.
+- Coordinator clean rerun of l2-slot 8f87b826: pad cell 75 x 350 (KLayout DRC 0, LVS match with port check on / VDD exempt, negative fails, Magic DRC 0, netgen match, LU ok, no Metal3, XOR 0; CONTACT CHECK PASS, PDK CELLS SAME (16), EDGE_SUMMARY ok) and strip 119.585 x 75 (all checks, LU ok, XOR 0). Accepted. Merge waits: sheets of record l2-input-pad 5e599e47 add xc / yc ports to gf180mcu_IOPadSingle2Diff.sym and s2d_slot.sym; their instances slot_16.sch XS2D and the top sheet XP0 must be wired (slot step) before the sheets go onto migration. Asked the owner.
+- Owner: g2-slot wires xc / yc (and vref if crossing) in slot_16.sch XS2D and the top sheet XP0, taking l2-input-pad's split sheets 5e599e47 by path; check_sheets, check_xschem, check_split. Sent. Then sheets + pad cell + strip (l2-slot 8f87b826) go onto migration together.
+- g2-slot 443e1353 (xc / yc / vref wired, sheets 5e599e47 by path) rerun: check_sheets 0, check_xschem 10/10, check_split 0, top cells clean. Merged --no-ff 5e0fcb4f; pad cell + strip + scripts + docs by path from l2-slot 8f87b826 (dc058d3c). Clean rerun of the merged state: pad cell, strip, pad_ref_rb, oa_core_pd, bg_core_pd all checks, XOR 0. ACCEPTANCE added; migration pushed.
+
+## 13 Dec: gate-level switch-matrix decoder (l1-logic-macros 2f429bf4)
+
+- Rerun in a clean worktree: generator byte-identical (122 gates, 37 level shifters); verify_logic 2^25 combinations, 0 mismatches; spice_spot ss 125 °C 3.0/3.0 V, 0 wrong.
+- Taken onto `migration` (commit 1f1d9539): `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md` and an ACCEPTANCE entry. Decoder sheet, `macros/glue/std_mux4_2` and checks stay on `claude/l1-logic-macros`.
+- To the owner: PDK xschem symbol pin-order fault (mux4_2 and nine more), 37 level-shifter rows for l2-slot (needs a go).
+- Still waiting: owner's answer on running the slot CACE deck schematic view myself.
+
+## 13 Dec: slot CACE deck schematic view (owner asked me to run it)
+
+- migration 1f1d9539, clean worktree, 31 s: 176/176 rows pass. Ivdd3 −0.92 µA in B_ss_ff_m40C_3v3_3v0 mode 0 (no limit; note for g2-slot). ACCEPTANCE entry on migration.
+- l2-slot idle (pad cell and s2d_slot done; PEX and slot pin work open). l1-logic-macros idle. Recommendation to owner: l1-logic-macros lays out decoder plus level shifters as one block.
+- Owner's go: l1-logic-macros lays out s16_sm_decoder with its 37 level shifters as one block (`macros/s16_ctrl/layout/`, branch claude/l1-logic-macros). Task sent; slot placement stays with l2-slot.
+
+## 13 Dec: status for a layout within 6 hours; CACE docs step; Ivdd3 question
+
+- Ivdd3 question sent to g2-slot (owner's go).
+- CACE docs-step fault: CACE 2.11.0 `cace/common/common.py` get_klayout_layer_props looks for `<pdk>.lyp` (gf180mcuD.lyp), the PDK ships `gf180mcu.lyp`, so it falls back to `sg13g2.lyp`; get_klayout_techfile has the same naming fault (`gf180mcuD.lyt` vs `gf180mcu.lyt`). Upstream fossi-foundation/cace main is identical, so not fixed there. Needs an upstream fix; not patched locally.
+- Delivered layout: tatzelbrumm/gf180_cm_slot16 main 25f1f517, slot_16.gds md5 05e0f3ab (4 Dec, old blocks).
+- Refresh not started: slot pass by l2-slot (idle) needs the owner's go.
+- 03:11 UTC, owner's go: l2-slot starts the slot assembly (branch claude/l2-slot; new blocks from migration b0e1c0e8; decoder place reserved; fallback old s16_ctrl if the decoder isn't checked by about 06:15 UTC; package rebuilt, coordinator pushes to gf180_cm_slot16). l1-logic-macros told: decoder block by about 06:00 UTC.
+- 03:12 UTC, g2-slot on Ivdd3: Ivdd3 = −i(V3), positive = slot draws. The −0.92 µA is a loose DC solution at ngspice default tolerances (reltol 1e-5, abstol 1e-14, vntol 1e-8 give +1319 nA, as on 4 Dec +1317 nA); no circuit path. Same case: Ivdd5 differs by 3 µA, Iring by 68 µA between the solutions. Proposed: tighter .option in scripts/g2slot/cace_slot16.py, rerun schematic view; same check for pad_ref_rb and core decks. Waits for the owner's go.
+- Owner's go: g2-slot adds the tight .option to the slot deck (scripts/g2slot/cace_slot16.py) and reruns the schematic view, updating results/schematic. Flag column, pad_ref_rb and core decks not in this go.
+- 03:15 UTC l1-logic-macros: decoder about 469 × 82 µm (247 cells: 37 level-shifter slices at 12.6 µm in one row, 136 logic cells in 4 rows), routing with s16_core router, 9 nets open; checked block aimed for 06:00, warning by 05:00 if not. Passed size and pin edges to l2-slot for a 480 × 90 µm reservation.
+- Owner: decoder may use regular routing patterns at the cost of area (slow logic, plenty of space). Passed to l1-logic-macros; l2-slot asked to keep the reservation flexible, up to about 480 × 150 µm.
+- Owner: the digital decoder block may use any layers (Metal4/Metal5 too). Passed to l1-logic-macros (report upper layers used); l2-slot asked to plan Metal4 supply trunks around the decoder box.
+- 03:25 UTC l2-slot milestone 1 (claude/l2-slot 1a7611f3 merge of migration): blocks placed, routing running. s2d_slot rebuilt aa0fea0f (Metal3/Via2 kept off the wrapper's s16_an[0] Metal3 strip; 733e1d4e had Metal3 there). XD bias_dist_pd 4.68 µm east of XOA, not abutted (grid; block change needed to restore). XC = old s16_ctrl at (16.8, 16.8) MY; decoder box location not yet reported.
+- 03:27 UTC l2-slot milestone 2: signal routing done first attempt (2 min 20 s); supplies on Metal4/Metal5; full checks running. New input pad harness views committed (4e98f458; 9 core-edge pins vbp outn outp y x vref yc xc vcm), so the harness's custom-pad verilog/LEF view changes. Decoder box location still not reported.
+- 03:28 UTC g2-slot: tight tolerances break the slot deck's DC op: 33/39, 6 non-converging (singular matrix at bandgap PNP x1.xbg.xq1). Ivdd3 ≥ 0 where it converges (+1319 nA at the questioned corner). Relaxed variants still fail 3-4 of 6, one gives I(vdd_5v0) −17 µA vs 443 µA vs 238 µA: DC op ill-conditioned (several DC states). Nothing committed. Proposal: power-up transient instead of op (about 1.5 min for 39 cases, charge-form cap model from claude/l2-output-pad f9467aae). Alternatives: default op plus a sanity flag; or relaxed tolerances and report non-converging cases. Asked owner.
+- 03:28 UTC l2-slot: decoder box x 384.3..864.3, y 21.0..171.0; no supply trunk crosses it.
+- 03:28 UTC l1-logic-macros: decoder layout done, claude/l1-logic-macros 9f3acbe4, `macros/s16_ctrl/layout/s16_sm_decoder.gds` 469.0 × 90.64 µm, M1–M3, 109 Metal3 edge pins; KLayout DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok, XOR 0. Passed to l2-slot for placement (supplies strapped where the pins are). My clean rerun (`layout_s16_sm_decoder.py all`) running.
+- Decoder layout rerun (9f3acbe4): KLayout DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok, XOR 0. Needs `p3prims.py fetch` first. ACCEPTANCE f265fffd on migration; l2-slot told to use it.
+- 03:33 UTC l2-slot milestone 3: slot with old s16_ctrl, claude/l2-slot 4fdfc328, all checks pass (KLayout DRC 0, LVS match with vss_3v3 = vss_5v0 join, negative fails, pad rails/harness strips clean, Magic 0, netgen match, LU ok, rebuild XOR 0, stretto_pad checks pass, rcx re-extracted 1194 devices). Now integrating the decoder (box at 384.3, 21.0); package after that.
+- 03:33 UTC: l2-slot and g2-slot stopped on the 5-hour usage limit ("out of usage credits", resets 04:20 UTC). l2-slot was starting the decoder integration; g2-slot was on the owner's direct go "yes go with the power up transient" (first run 0/39: qcap .param error "cvar1=$", uncommitted). Owner: resume all. Reminder set for 04:22 UTC to send both resume messages (sending earlier would fail on the same limit).
+- 03:43 UTC l2-slot (running again): blocker. The decoder alone can't replace s16_ctrl: s16_switch_matrix.sch is functional-level (31 xgates, s16_bias_rx symbol only, bias selection per MODES §8 changes bias_dist_pd/oa_core_pd/bg_core_pd pins), and no slot sheet uses it. Options: A deliver this pass with old s16_ctrl (package builds, view LVS pass, interface DRC 0; not committed), switch matrix next pass; B switch matrix now (needs three g2-slot sheets; not by 09:00). l2-slot recommends A. Asked owner.
+- ~03:50 UTC owner: "go for the new block. cut corners with the layout. you have space on the slot." (option B). Split: g2-slot schematics by ~05:00 (s16_bias_rx transistor level; slot sheet with s16_switch_matrix; xgate bias selection kept, so core pins stay; smoke check), parks the transient deck. l1-logic-macros lays out s16_switch_matrix as one block (decoder + switch columns + pull-downs + bus resistors) in l2-slot's box, warning by 05:30 if not by 07:00. l2-slot commits the old-s16_ctrl package as fallback (not pushed to gf180_cm_slot16), does the slot side. Quota reminder deleted (both sessions running again).
+- 03:48 UTC l2-slot: fallback package with old s16_ctrl committed 923c8f10 (claude/l2-slot); block outline proposal to l1-logic-macros (x 384.3..1180, y 21..372; east edge 44 harness pins; region x 380.5..1190, y 17..378 empty).
+- ~03:55 UTC owner: "Do not use the fallback package." 923c8f10 is not a candidate; l2-slot told. Delivery = slot with s16_switch_matrix only.
+- Owner asked what the cascoded branches are: explained (bias_dist_pd channels, mirror + cascode PMOS, selection by cascode gate, 4 per channel = 12, 6 new); open whether the xgate shortcut leaves bias_dist_pd pins unchanged, g2-slot to settle.
+- 03:55 UTC g2-slot: slot deck as power-up transient (owner's go in its session), 050096f8, 39/39, Ivdd3 ≥ 0 everywhere; linear MOS caps (charge form crawled at 4 corners). My clean rerun: 39/39, cases.csv byte-identical. Merged --no-ff 9b61880f, ACCEPTANCE 3273d9da, pushed.
+- 04:00 UTC l2-slot: agreed with l1-logic-macros: s16_switch_matrix ~570 × 200 µm at (384.3, 21.0), M1–M3, east edge harness pins, west edge pad/bias/enable nets. The three s16_bias_rx receivers drawn by l2-slot from g2-slot's sheet, placed east near ibias0/1. Slot side pushed df75fb09 (router switch-matrix mode, east fan-in 44 nets DRC 0, supply straps, LVS reference from block netlist). Its ask (s16_bias_rx with ports en, iin, iout, vdd, vss) is already in my 03:50 order to g2-slot.
+- Owner: "under the art" no longer current (art left out since 3 Dec; its former reserve now takes s16_switch_matrix). l2-slot session renamed "l2-slot: slot layout integration (stretto)" (owner's yes). Stale wording in docs/migration/l2-slot notes left until after delivery.
+- 04:06 UTC g2-slot 899dbfd8: s16_bias_rx (6 devices; en, iin, iout, vdd, vss) and slot/top sheets with XC = s16_switch_matrix (RB0..3, RR, XPDV/XPDR, XDO0..11 moved into the matrix; new ports dig_in7..23, ibias0/1, vbias; XIS/XID make en_3v3_b); check_sheets 0. Bias wiring cut: bias_dist_pd pins unchanged, selbg = 0, iout1 → i_oa, ivcm leg → i_bg, iout0 → replica ivcm (now an OA leg: vcm_rb needs the OA core on, which the decoder enables only when OA is selected), iout2 off, bch_*_b unconnected. 5 testbenches leave the 20 new pins open; slot CACE template drives only dig_in0..6. Forwarded to l2-slot and l1-logic-macros. OA-on dependency to owner.
+- 04:08 UTC g2-slot 32b4bae2 (macros/s16_ctrl/verification/sm_bias_smoke/): xgates acceptable (~5 mV at 5 µA, < 0.4 % 27→125 °C, no visible leakage). Not acceptable: shared source net — two channels selecting the same source split one 5 µA leg, 2.56 µA each (−49 %). Smoke check typical 27/125 °C: all routes reach the right consumer; s16_bias_rx 5.26 µA out for 5 µA in (+5.2 %); 5 V supply 20–36 µA by code. Fix needs per-channel sources (MODES §4 legs, or bias_dist_pd outputs per channel per source, pin change). To owner.
+- ~04:10 UTC owner: "DO NOT WASTE TIME WITH bias_dist_pd LEFT AS IT IS." → bias_dist_pd redesign with per-channel cascoded branches (MODES §4, 4 per channel, one-hot by cascode gate, decoder's 12 bias-select lines). g2-slot: sheet + s16_bias_rx with PMOS gate outputs, smoke check, target 05:15. l2-slot: re-layout of bias_dist_pd from the sheet. l1-logic-macros: bias xgates on shared nets drop out of its block, decoder unchanged.
+- 04:24 UTC l2-slot: slot side done for the matrix (s16_bias_rx layout f22b9e53 from the old sheet, all checks pass; g2-slot sheets taken by path 354bb854; dry run with stand-in block: routed, DRC 0, LVS match). Its report didn't mention the bias_dist_pd redesign; reminded (two blocks pending: switch matrix, new bias_dist_pd; s16_bias_rx likely changes).
+- 04:27 UTC g2-slot 169c15ca: bias_dist_pd redesign (81 devices; 4 cascoded legs per channel, iref OA/BG; one-hot by cascode gate TN/TP/PU; output switches PS; dummies dropped), s16_bias_rx with vpg/vpc outputs, s16_switch_matrix bias xgates removed (17 xgates remain; new ports vpg/vpc h0/h1/e, 28 select lines, bus3), slot_16 rewired; check_sheets 0. Smoke check running. Forwarded to l1-logic-macros and l2-slot. Not touched: pad_ref_rb testbench/CACE templates and bias_dist_pd_tb (old symbol).
+- 04:28 UTC g2-slot bdadd2a1 smoke check (macros/bias_dist_pd/verification/sel_smoke/), typical 27/125 °C, 9 codes, all at transistor level: each channel its own current (OA 4.89/5.47 µA, BG 5.24/5.65, harness 5.08/5.08, ext 5.08/5.08); no sharing; OA off with BRB=01 keeps irb/ivcm at 5.24 µA; SIG=111 pads 0, replica on; not valid all 0. Sheets for layout: 169c15ca.
+- 04:31 UTC l1-logic-macros: s16_switch_matrix rev 2 (31 xgates) routes completely, 578.2 × 210.14 µm, checks running, push ~05:15. Crossed with the 169c15ca change; told to build against 169c15ca (17 xgates, new select/vpg/vpc ports).
+- 04:37 UTC l2-slot 963da054: bias_dist_pd (199.5 × 98.0 µm, 81 devices) and s16_bias_rx (41.3 × 28.7) from 169c15ca: KLayout DRC 0, LVS match, negative fails, Magic 0, netgen match, LU.3/LU.4 ok; LU.7 guideline below 3 % (bias_dist_pd 18 n-wells 1.9–2.8 %; rx 1.9/2.1 %). New auto-placer: one simple transistor per device in rows, no common-centroid mirrors. Placement: bias_dist_pd at (392.0, 245.0), receivers at x 602/651/700, y 245, ports on bottom edge facing the matrix's top edge. My block reruns deferred to the slot acceptance.
+- 04:39 UTC l1-logic-macros 08858cf1: s16_switch_matrix (31-xgate rev 2) done, 578.2 × 210.14 µm, all checks pass (DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok, XOR 0). Owner asked why only 17 gates and said he wants the 31; explained (14 bias xgates replaced by the new bias_dist_pd's cascode selection; both together would double-select). Waiting for owner: 17 or 31.
+- ~04:45 UTC owner: "17 gates with the new bias_dist_pd." and "I want common centroid." l1-logic-macros: rebuild s16_switch_matrix against 169c15ca (14 bias xgates out, new ports on top edge), target 05:30. l2-slot: re-lay out bias_dist_pd with common-centroid/interdigitated arrays per source (PM and PC arrays, end dummies, reuse pmos_build.py / earlier gate-line cells), s16_bias_rx matched pairs; 963da054 placement not accepted.
+- 04:45 UTC l2-slot ff47f737: slot integrated on 169c15ca except the real matrix (bias_dist_pd simple placement at (392, 245), receivers at x 602/651/700); dry run with stand-in matrix routed 170 s, DRC 0, LVS match, Magic 0, netgen match. Crossed with the common-centroid order; its estimate pending.
+- 04:45 UTC l2-slot: common-centroid re-layout of bias_dist_pd with l1-pmos-arrays' generator pinned 52fd4122 (rot_mirror per gate line: OA 5 legs × 20 units, BG 5 × 4, EXT 4 × 4, HB split h1 (irb, ivcm) / h0 (s2d, d2s); cascodes per gate line, irb/ivcm shared; switches simple). s16_bias_rx: MPR 2-slot rot_mirror, MN1/MN2 on one gate line with dummies. Estimate 75–90 min, target ~06:20 UTC, bias_dist_pd ~230 × 120 µm. l1-logic-macros confirmed the 17-gate rebuild, push by 05:30.
+- Owner asked: room for aloisius_art? Measured in tatzelbrumm/gf180_cm_slot16 @ 0033b25 final/gds/slot_16.gds: cell aloisius_art 137.4 × 206.8 µm, layers 22/0 (6936 shapes), 31/0, 34/0, 36/0, 42/0, 46/0, 81/0, 152/5, so it needs an exclusive area. Candidate: east of the switch matrix, x ~962..1190, y 17..378 (227 × 361 µm), if l2-slot keeps the east harness fan-in out of a ~145 × 215 µm window. Asked owner whether to reserve it now.
+- 04:52 UTC l1-logic-macros dba6c16b: s16_switch_matrix 17 xgates against 169c15ca, 578.2 × 210.14 µm, top-edge select lines; DRC 0, LVS match, negative fails, Magic 0, netgen match (1228 devices), LU clean, XOR 0. My clean rerun (`layout_s16_switch_matrix.py all`) running.
+- ~04:55 UTC owner: "yes, reserve the art window east of the switch matrix." Sent to l2-slot: ~145 × 215 µm upright keep-out on all layers in x ~962..1190, fan-in routed around it, art itself added at the end.
+- Switch-matrix rerun (dba6c16b): DRC 0, LVS match, negative fails, Magic 0, netgen match, LU clean, XOR 0. ACCEPTANCE on migration.
+- 05:07 UTC l2-slot f4a04a26: bias_dist_pd common centroid (rot_mirror per gate line: OA 5×20, BG 5×4, EXT 4×4, H1/H0 2×4; end dummies, 2-row rings), 198.8 × 92.4 µm, DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok (no well below 3 %). s16_bias_rx MPR matched 2-slot with dummies, 30.1 × 56.7, checks pass; MN1/MN2 gate line building. Art window reserved x 1000–1145, y 160–375; fan-in below it; test with real aloisius_art at (1003.8, 164.1): DRC 0. Told to integrate dba6c16b now.
+- 05:10 UTC l2-slot 603cf34e: bias_dist_pd 198.8 × 92.4 and s16_bias_rx 23.8 × 65.8 (MPR 2-slot array, MN1/MN2 gate line, end dummies), all checks pass; Metal2 labels added over array Metal1 pins (no geometry change). Render sent to owner. Slot waits only for pinning dba6c16b.
+- 05:25 UTC l2-slot 29a7e536: package with the switch-matrix slot (switch matrix dba6c16b, common-centroid bias_dist_pd, 3 × s16_bias_rx, art window (1000, 160) 145 × 215 empty); KLayout DRC 0, LVS match, ports ok, negative fails; rails/harness strips clean; Magic 0, netgen match, LU ok; rebuild XOR 0; rcx 3229 devices; MAKE_PACKAGE ok, view LVS PASS both pads, interface DRC 0 design-rule items (48 fill/density items of the unfilled cut-out). slot_16.gds md5 7ea98b99…. Fixed on the way: Metal4 straps over whole Metal3 runs (Via3 errors, supply shorts), 180bb475. My clean rerun (route, supplies, check, XOR, make_package.sh) running.
+
+## 13 Dec: slot_16 accepted, merged into migration
+
+- Owner's emergency: claude/l2-slot pulled by accident into the local `~/EDA/gf180_cm_ip__single2diff2single_sudelbuecher` (not pushed). Remote `sudel_buecher` checked clean. Local fix given: `git merge --abort; git rebase --abort; git reset --hard ORIG_HEAD`.
+- Slot rerun (claude/l2-slot 29a7e536, frame gf180_cm_slot16 0033b25): DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok, XOR 0, md5 7ea98b99. Package rerun passed earlier.
+- Merged into `migration` (--no-ff): claude/l2-slot 29a7e536, claude/g2-slot bdadd2a1, claude/l1-logic-macros dba6c16b; README conflict resolved. ACCEPTANCE 6dd4f05a, pushed.
+- Open: push of `handoff/gf180_cm_slot16/` to `tatzelbrumm/gf180_cm_slot16` main awaits the owner's go.
+
+## 13 Dec: handoff with Aloisius and WIR SIND PAPST
+
+- Owner: "Add Aloisius"; then papst_text in band A with a vss_5v0 Metal4 plate. Placed by p3slotroute.py (claude/coordinator-aloisius 9a3c866d..15336b31). First full check: MSLOT4.1 (plate 43 um > 30 um without slots); plate split into two strips with a west bar.
+- Clean rerun at 15336b31: DRC 0, LVS match, negative fails, Magic 0, netgen match, LU ok, XOR 0 (md5 ab2b286b), package ok.
+- Pushed: tatzelbrumm/gf180_cm_slot16 main a3e981e; migration 280abaf1 (merge + ACCEPTANCE); freeze branch handoff/slot16-2026-12-13 = 280abaf1 (branch, no tag push).
+- Owner's go for the rework (06:15): l2-slot (bias_dist_pd absorbs s16_bias_rx, OA / Banba floorplans, slot placement), g2-slot (sheets, wires not labels), l1-logic-macros (switch matrix / decoder cleanup). l2-slot floorplan proposal 1ecd8d81. Owner (via l1-logic-macros, 06:20): art with nothing underneath; all placements movable except pads and pad layouts in the slot.
+- Harness: fork main 092d981 already has Tim's main cce0874; slot 16 pinned via config.txt s16_version + make projects-update SLOTS=16.

@@ -121,3 +121,30 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   names no model; model identifiers redacted (8 model ids, 53 model names, mostly commit trailers); no personal address
   found (only noreply@anthropic.com in commit trailers). No deck work since a8d24dcc (3 Dec): the last accepted result
   is d5973f80 (output pad on d2s_sys with XPS 40u nf 5, 98 / 1 / 0, same counts as unsplit).
+- 15:43 UTC task V (coordinator; owner: "close the verification gaps. All of them. With CACE testbench schematics."),
+  row 7: round trip on the delivered top, schematic view. Deck macros/gf180_cm_ip__single2diff2single/verification/cace/
+  (DUT = schematic/xschem/gf180_cm_ip__single2diff2single.sch via the deck's own xschemrc: the project rc has a UTF-8
+  BOM; xschem sheets tb_dc / tb_ac from gen_templates.py). Op convergence was the main work:
+  - reltol 1e-4 hangs at ss/sf -40 C.
+  - A sweep from pad_in = 0 lands on another solution at the window edge, so the sweeps now go outward from vref.
+  - KLU + rshunt 1e12 + nodeset on top-level nets, with the transient-op fallback off. With that, cold slow-NMOS
+    corners converge to the slot reference's zero-current state (flagged OPok -1 / -2).
+  - CACE errors a whole parameter when one run exits non-zero or misses a token. Fixes: placeholders for every
+    failed measure, and run_deck's ngspice wrapper (300 s timeout, exit 0 for finished runs).
+  Six full runs until clean. Result 70fafef4 (360 runs, 15 min): dc_3v3 50/31/2 no op/7 zero-current;
+  dc_5v0 0/90; ac 169/0/11. All failures are error max over the SPEC window: vref 0.47...0.81 V vs the window
+  0...1.0 V (IHP) and 0...1.515 V (PROPOSED). Gain, offset, ring current, bandwidth and peaking pass. Reported to
+  the coordinator with the BOM proposal and the rcx inputs needed (rows 1, 5).
+- 19:17 UTC: the coordinator's messages from 15:51–19:10 reached me only then: the subset instruction (owner: "a few
+  dozen cases"), the interim requests, the extracted netlists and the finding-3 correction (06v0 corner parameters do
+  vary; fixed in 4d722198). The 360-case full grid had already finished; it stays committed.
+- Representative subset, 24 cases (`subset.yaml`), the same on both views. `run_deck.py --cases` turns each case into
+  its own CACE parameter. rcx model: slot_16 rcx (l2-slot) + both pad-part extractions. With KLU and the fallback off
+  the extracted top finds no op; with Sparse and the fallback on, all 24 converge. The deck conditions `solver` and
+  `optran` set this; the schematic subset tables are byte-identical after the change. The schematic with the rcx
+  settings also finds working ops at c08, c10 and c23, so the zero-current results are solver-path dependent.
+  Result 460b9cea: rcx 14 pass / 10 fail (all error max, window) / 0 no op; rcx bandwidth about 16 % lower (worst
+  1.14 MHz).
+- 20:15 UTC: row 7 accepted by the coordinator (clean rerun identical apart from COMMAND.txt; merged into migration).
+  Chat log re-exported through 21:15 Berlin (67 turns): model ids redacted (8 ids, 53 names), no personal address
+  found, reasoning trace excluded by the script.

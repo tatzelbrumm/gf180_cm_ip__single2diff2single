@@ -1,0 +1,48 @@
+Netgen 1.5.332 compiled on Tue Dec  1 15:23:39 UTC 2026
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/capb_vcm/capb_vcm_ext.spice for /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/capb_vcm/capb_vcm_ext.spice capb_vcm
+Call to undefined subcircuit cap_nmos_06v0_b
+Creating placeholder cell definition.
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/passives/netlist/source/capb_vcm.spice for /home/user/gf180_cm_ip__single2diff2single/macros/passives/netlist/source/capb_vcm.spice capb_vcm
+Call to undefined subcircuit cap_nmos_06v0_b
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+No property par found for device cap_nmos_06v0_b
+No property NRD found for device cap_nmos_06v0_b
+No property NRS found for device cap_nmos_06v0_b
+No property as found for device cap_nmos_06v0_b
+No property ad found for device cap_nmos_06v0_b
+No property ps found for device cap_nmos_06v0_b
+No property pd found for device cap_nmos_06v0_b
+No property par found for device cap_nmos_06v0_b
+No property NRD found for device cap_nmos_06v0_b
+No property NRS found for device cap_nmos_06v0_b
+No property as found for device cap_nmos_06v0_b
+No property ad found for device cap_nmos_06v0_b
+No property ps found for device cap_nmos_06v0_b
+No property pd found for device cap_nmos_06v0_b
+Comparison output logged to file /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/capb_vcm/netgen_lvs.out
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/capb_vcm/netgen_lvs.out" enabled
+Circuit cap_nmos_06v0_b contains no devices.
+
+Contents of circuit 1:  Circuit: 'capb_vcm'
+Circuit capb_vcm contains 1 device instances.
+  Class: cap_nmos_06v0_b       instances:   1
+Circuit contains 2 nets.
+Contents of circuit 2:  Circuit: 'capb_vcm'
+Circuit capb_vcm contains 1 device instances.
+  Class: cap_nmos_06v0_b       instances:   1
+Circuit contains 2 nets.
+
+Circuit 1 contains 1 devices, Circuit 2 contains 1 devices.
+Circuit 1 contains 2 nets,    Circuit 2 contains 2 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/capb_vcm/netgen_lvs.out" disabled
+LVS Done.

@@ -325,3 +325,56 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   passes"; known deviation; widening both vdd_5v0 routes = item 1 of docs/migration/coordinator/TODO.md (a6e8cfc1).
   Not started. No pushes to claude/l2-input-pad until the coordinator has rerun and merged 696af646 / 84b31bf3 /
   d4c9313f (branch clean at d4c9313f). Standby.
+- 18:04 (coordinator): follow-ups 696af646 / 84b31bf3 / d4c9313f accepted by clean rerun, merged into migration
+  05818e2d (record f71ca325). Standby until after the review.
+- 21:58 (l1-pmos-arrays, on the owner's instruction): during the owner's bottom-up layout review the PMOS primitives I
+  use (macros/l1_pmos_primitives on claude/l1-pmos-arrays, e.g. pmos_unit_array4_g53, generator
+  pmos_arrays.unit_array) may change without detailed notice. Not acted on now. BEFORE ANY RE-LAYOUT (e.g. TODO item
+  1, the vdd widening): ask the l1 layout sessions (PMOS: l1-pmos-arrays; NMOS, passives likewise) for the current
+  state of their primitives first.
+
+## 2026-12-08 16:55 UTC -: task R (re-join, stretto), step 2 floorplan (coordinator; brief L2_REJOIN_STRETTO_TASK.md e269f33a)
+
+- Merged migration e269f33a. Floorplan proposal from today's outlines: docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md
+  (63f5d48a). Cells sum 10052 um2; strip 210 x 75 um (dense 203; stretto 175 .. 190 [I]); two rows (PMOS north under
+  vdd, NMOS south over vss), M12 rotated along the north row, loads at the east supply entry; west crossings fixed by
+  the pad pins (strip y 25 .. 55); slot-side pins proposed at the east end.
+- vdd_5v0: 3.5 um M1+M2 rail, entry -> loads about 0.3 Ohm (today about 62 Ohm); slot level l2-slot's. Linear scaling
+  of the task V what-ifs: 4x in both parts +4.3 .. +29.1 mV (0.9 mV margin at S08), 6x -1.2 .. +22.7: aim 6x.
+- Reported to the coordinator; three interface questions to l2-slot (pins edge, Metal3 in the strip, art over the band).
+  Next: redo the floorplan from the l1 step-1 reports (9 Dec 10:00), due 9 Dec 20:00. No layout commits before the
+  coordinator fixes the l1 state.
+- 17:00 coordinator's answers: art (232.0, 187.7)..(687.25, 225.05) outside the band; aim 6x; pins / Metal3 by l2-slot.
+- 17:10 l1 step-1 reports in (nmos a669b798, pmos 1c453f38, passives 4e570e0f, logic b7d405f5); base = today's cells.
+  Floorplan section 7 (41bd3aac): case B tested sizes 203 um; case C ~175..185 [I]; P4 (one 6-unit array, the six
+  units are the same device) takes M12 out of the strip -> ~140 um [I], wanted if the pad cell content may change.
+  Correction sent: the delivered pad has the two-row pmos_unit_array4_g53 (6cffbf50 ancestor of 76aaa1ec).
+- 17:18 owner GO (17:20): two cells per pad, pad cell unchanged (no P4), slot makes room; confirmed l1 changes only
+  (brief "Decisions" 2ee0ed12). Final plan, floorplan section 8 (6d7e682a): north row limited by M12 (121 um);
+  L 183 dense, 190 with Metal3 routing in the strip, about 200 with M1/M2 only. Requests: l1-nmos-arrays (ringless
+  nsw / nen, tree next to sink), l1-pmos-arrays (P9 open sides LC/PD east, LD west), l2-slot (length, pin edge,
+  Metal3). Reminder set for 9 Dec 18:00 UTC to finalize by 20:00.
+- 17:25 owner (via coordinator a395f552): "Make it faster if you can, in particular for the next 90 minutes." Pace:
+  settle strip length / pins / Metal3 with l2-slot by 18:15, then start the strip layout at once with today's cells.
+- 17:25 l2-slot's answers: strip y = slot y - 257.355; L = 195; east pins (M2, 0.38 x 1.2) outp 58.0, outn 54.0,
+  vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0, en_3v3_b 18.0; landings vdd y 67..75, vss y 0..8 (M2 + M3 exposed);
+  the strip owns all layers; harness Metal3 strip x 0.24..4.24, y 15.34..59.66 (my M3 >= 0.30 away), Metal1 x >= 0.255.
+  vref crosses the strip: layout-forced port. Confirmed to l2-slot and the coordinator.
+- 17:40 builder scripts/layout/build_strip.py (9d8145bd): two rows, rails M1+M2+M3, the vss rail with a P+ tap, M12
+  prefab rotated (s2d_m12r), l1 cells from migration 163a80d9. First full route: 6 open terminals (1.5 um channels
+  shared by four W/E pins each; the vss rail's only access node at its west end, a dead end).
+- 18:00 vref port (6a58a8c0): sheet + symbol + source + LVS netlists, s2d_sys; check_xschem 10/10, check_split 0;
+  BACKANNOTATION items 13 (vref), 14 (narrow ncasc end dummies). l2-slot told to append s16_an_0_vref to XS2D; the
+  coordinator to merge both together.
+- 18:05 fixes: 4 um channels between the south-row cells; vss rail metal y 0.3..2.6 (centre line within the router's
+  2-step jog reach of the free row y 3.15); loads' lp / dd / ln stubs north + an M2 keepout over the loads' east part
+  (their pins leave north instead of being walled in). Route: vss solved, dd open on the first variant; second variant
+  running.
+- 8 Dec 18:15-23:35: strip routed and checked; claude/l2-input-pad 87e73f13 (L 195, DRC 0, LVS match, negative
+  mismatch, LU ok, Metal1 rail straps: vdd wiring 0.05..0.45 Ohm vs 51..70 delivered; REJOIN_FLOORPLAN.md section 9
+  as built). Reported to the coordinator; paths sent to l2-slot; P9 not used (told l1-pmos-arrays).
+- 8 Dec 23:35 owner (via coordinator): no proactive higher-level layout; no layout work unless the owner asks directly.
+- 9 Dec: l1-nmos-arrays and l1-pmos-arrays rework their primitives at the owner's request (NMOS pushed 4b8c663b /
+  9f3c275b / 80be55da, not yet reviewed; PMOS in progress). Do not update the strip until the owner releases them.
+  Owner on pins: l1 pin positions are suggestions; l2 may move / shorten them and connect inside cells.
+- 9 Dec 18:00 reminder (finalize floorplan): already done (section 9, 87e73f13). Idle.

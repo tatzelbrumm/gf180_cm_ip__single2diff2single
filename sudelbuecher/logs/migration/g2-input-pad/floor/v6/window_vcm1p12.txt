@@ -1,0 +1,16 @@
+# worst case over 15 corners: u_lo (max over corners) .. u_hi (min over corners); lowest pad = vref + u_lo;
+# outputs at the limiting corner's edges; limit: 'out-floor' / 'out-ceil' if an output is within 0.15 V of
+# 0.75 V / vdd-1.55 V at that edge, else 'input'; '*' = window reaches the sweep end (vref -+ 1.0 V)
+vdd|vcm|vref|u_lo|u_hi|pad_lo|pad_hi|lo_edge: corner, outs, limit|hi_edge: corner, outs, limit|fails
+3.0|1.12|0.47|-0.40|+0.43|0.07|0.90|ss -40C 0.74/1.53 out-floor|ss -40C 0.71/1.56 out-floor|0
+3.0|1.12|0.65|-0.41|+0.43|0.24|1.08|ss -40C 0.73/1.54 out-floor|ss -40C 0.70/1.56 out-floor|0
+3.0|1.12|0.81|-0.41|+0.44|0.40|1.25|ss -40C 0.73/1.54 out-floor|ss -40C 0.69/1.56 out-floor|0
+3.3|1.12|0.47|-0.65|+0.67|-0.18|1.14|ss 125C 0.48/1.77 out-floor|ss 125C 0.45/1.79 out-floor|0
+3.3|1.12|0.65|-0.65|+0.67|0.00|1.32|ss 125C 0.48/1.77 out-floor|ss 125C 0.45/1.78 out-floor|0
+3.3|1.12|0.81|-0.65|+0.66|0.16|1.47|ss 125C 0.47/1.77 out-floor|ss 125C 0.46/1.77 out-floor|0
+5.0|1.12|0.47|-0.64|+0.67|-0.17|1.14|sf 125C 0.50/1.77 out-floor|ss 125C 0.46/1.79 out-floor|0
+5.0|1.12|0.65|-0.65|+0.66|0.00|1.31|ss 125C 0.48/1.77 out-floor|ss 125C 0.46/1.78 out-floor|0
+5.0|1.12|0.81|-0.65|+0.66|0.16|1.47|ss 125C 0.48/1.77 out-floor|ss 125C 0.46/1.78 out-floor|0
+5.5|1.12|0.47|-0.65|+0.66|-0.18|1.13|ss 125C 0.48/1.78 out-floor|ss 125C 0.47/1.78 out-floor|0
+5.5|1.12|0.65|-0.65|+0.66|0.00|1.31|ss 125C 0.48/1.77 out-floor|ss 125C 0.46/1.78 out-floor|0
+5.5|1.12|0.81|-0.65|+0.65|0.16|1.46|ss 125C 0.48/1.77 out-floor|ss 125C 0.47/1.77 out-floor|0

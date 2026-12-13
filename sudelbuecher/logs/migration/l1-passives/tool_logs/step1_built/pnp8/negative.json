@@ -1,0 +1,12 @@
+{
+ "cell": "pnp8",
+ "removed": {
+  "change": "marker 118/5 deleted and its DRC_BJT 127/5",
+  "box_um": "(10.52,10.52;15.52,15.52)"
+ },
+ "netgen": "Netlists do not match.",
+ "netgen_pass": false,
+ "klayout_lvs": "ERROR : Netlists don't match",
+ "klayout_lvs_pass": false,
+ "negative_test_passed": true
+}

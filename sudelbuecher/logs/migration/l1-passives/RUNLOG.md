@@ -122,3 +122,106 @@ primitives since 1 December 19:25; design branch unchanged at `a242703`.
 model identifiers redacted. `tools/redact_chatlog.py` got `--keep-address` (model identifiers only, header line
 "Redacted: model identifiers."); chat log re-exported with it; README entry says so. The note above about the address
 pieces in `61004be` / `d984ad4` is moot under this correction.
+
+## 2026-12-08
+
+**17:00-17:55 UTC, task R step 1** (coordinator's message; brief `docs/launch/L2_REJOIN_STRETTO_TASK.md`, `migration`
+`e269f33a`). Report `docs/migration/l1-passives/STEP1_REPORT.md` (design branch `4e570e0f`), no cell changed.
+- State: no passive cell changed since 1 Dec; the owner's 3 Dec remark on `capb_cb` (aspect ratio) went to l2-slot.
+  Placed cells found in the blocks' build scripts on `migration`: `deg_r4_ab`, `rtie_pair` (input pad part),
+  `deg_r2_ab` and `capl_pair` (input slot part; `deg_r2_ab` made by l2-input-pad with my generator), `deg_r4_ab`,
+  `d2s_cma/cmb`, `d2s_rsa/rsb` (output pad; the last four made by l2-output-pad with `moscap.py` / `rpair.py`), `pnp8`,
+  `bg_res`, `capb_cb`, `capb_vcm`, `capb_vref` (slot; l2-slot uses its own `l2s_rvcm`).
+- Prototype in a scratch copy of the generators (diff: `tool_logs/step1_prototype/generators.diff`): bottom tap strip
+  instead of the ring (`strip`), one dummy per end, `pnp8 --no-ring` with the label on the collector grid. Every
+  prototype cell through all checks: all pass (`tool_logs/step1_prototype/<cell>_summary.json`). Savings 10 to 50 %
+  per cell, totals input pad 2604 -> 2182, output pad 2885 -> 2403, slot 5922 -> 5045 um2.
+- Waiting for the coordinator's confirmation before changing cells (brief: changes due 9 Dec 20:00 UTC).
+
+**17:20-18:05 UTC, task R step 1 built** (owner's decision 8 Dec 17:20 via the coordinator: P1, P3, P5; not P2, P4;
+"make it faster"). Prototype options ported to the generators (`--strip`, `pnp_array --no-ring`; defaults unchanged).
+Eight placed cells regenerated with P1 / P3, dummies unchanged. New `negtest.py`: first version deleted the device
+marker nearest the centre; for the n-well capacitor Magic still found the varactor without MOS_CAP_MK (netgen
+matched), so capacitors now get their gate shortened by 2 um (netgen property error on c_length); for `pnp8` Magic
+takes either BJT marker, so both are deleted. All eight: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS
+match, negative test PASS (`tool_logs/step1_built/<cell>/`). Pushed `1387a28a` (cells), `e7ccfe2d` (pnp8 negative),
+docs; outlines sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
+
+## 2026-12-09
+
+**16:25-17:00 UTC.** l1-pmos-arrays relayed the owner's word of 9 Dec ("coordinate with the other l1 agents ... a common
+set of rules and skills") and the shared skill `.claude/skills/gate-line-mos-primitives/` (SKILL.md R1-R9 on
+`claude/l1-nmos-arrays`, `pmos_gf180mcuD.md` R10-R14 on `claude/l1-pmos-arrays`). Wrote the passives companion
+`passives_gf180mcuD.md` (P1-P10), pushed `ab852b3c`. Measured my placed cells against R2 / R10: single Via1 in every
+connection of the resistor arrays (`deg_r4_ab` 16, `bg_res` 78, `rtie_pair` 4); long Metal2 pin lines in `deg_r4_ab`
+(39.8 um) and `pnp8` (22.3 um). `multivia.py` on scratch copies: DRC / LVS clean, grows `bg_res` 12 / 78, `deg_r4_ab`
+10 / 16, `rtie_pair` 4 / 4. Proposed a generator fix (two vias along each track) and R10 labels to the coordinator;
+no cell changed, waiting for the word.
+
+**~19:00-20:40 UTC, owner review (direct from the owner, 9 Dec).** Requests: `deg_r4_ab` / `deg_r6_ab` without the long
+Metal2 lines taking b to the bottom (b at the top like a, l2 routes); one dummy per end on every resistor array; `pnp8`:
+share the p+ outer guard rings if legal; more than one via where space allows. Mid-turn question from the owner: "move
+the BJTs on top of each other? maybe overlapping guard rings? does this hurt DRC?"
+- `pnp8` shared rings (pitch 7.54, 23.76 um square): Magic DRC 0, netgen match, KLayout LVS shorts `ea|e2|vss` with one
+  merged DRC_BJT (collector terminal = extents of p+ in DRC_BJT). DRC_BJT per device cut on the shared segment (0.02 um
+  gap) with contacts drawn once: KLayout LVS match, but KLayout DRC BJT.2 x9 (DRC_BJT must cover all PCOM in psub it
+  touches, `drc_bjt.rb:41`) and DF.3c_LV x28 (0.32 COMP space inside DRC_BJT, broken at the cut). Verdict: not legal
+  under the KLayout deck; kept as opt-in `--share`.
+- Instead: separate rings 0.34 um apart (DF.3c_LV 0.32; PDK DRC_BJT 0.16 beyond COMP -> markers 0.02 apart, BJT.3 0.18),
+  p+ filled across the gaps (PP.2), pitch 8.30 (was 8.68): all checks pass, 26.04 -> 25.28 um square.
+- Via pairs in `rstripes`: first version with 0.38 um tall pads gave M2.2a x10 / M1.2a x4 on `deg_r6` (0.26 to the
+  next track, 0.21 notch over the heads); pads cut to the 0.30 um track width, clean.
+- Eleven cells regenerated (`deg_r6 deg_r4 deg_r6_ab deg_r4_ab deg_r3 deg_r2 rser_pair rtie_pair pnp8 bg_res rvcm`):
+  Magic DRC 0, netgen and KLayout LVS match, KLayout DRC clean beyond die rules, shared flow pass, negative tests pass
+  (resistors: netgen "match uniquely" + "Property errors were found" = fail, KLayout "Netlists don't match").
+  Areas -3 to -13 % (rser_pair / rtie_pair unchanged size, via pairs only). Pushed `3843234e` on `claude/l1-passives`
+  (after merging `migration` at `7e6b9e7b`); STEP1_REPORT.md section 6 has sizes and pins.
+
+## 2026-12-11
+
+**Owner: "yes, make the pnp8 ea pin a label on the emitter and then release your primitives for your higher-ups (l2
+and coordinator)"; mid-turn: "tell the higher ups that data is available, but they should not act on it until I tell
+them to."**
+- `pnp_array.py`: no `ea` line to the bottom edge; `ea` is a 2.4 x 2.4 um Metal2 pad (4 x 4 Via1) on the centre
+  emitter with its label at (12.64, 12.64); the Metal2 channel x 10.64-11.84 stays free (`ea_channel_x_um` in
+  `pnp8.json`). `run_all.sh pnp8`: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS match, shared flow pass,
+  negative test PASS (netgen "Netlists do not match.", KLayout "Netlists don't match"). Outline unchanged.
+- All 16 cells regenerated into scratch from `run_all.sh`'s own lines: KLayout XOR 0 shapes against the committed GDS.
+- STEP1_REPORT.md section 7 (release table, on hold), SUMMARY.md and the skill companion (R2, R10 applied) updated.
+  Pushed `ecd95c71`. Hold notice with the owner's words sent to the coordinator, l2-input-pad, l2-output-pad, l2-slot.
+
+## 2026-12-12
+
+**Owner: "export the chat log to sudel_buecher".** `export_chatlog.py` on the whole transcript (it follows the chain
+across the compaction; 20 turns, 1 to 12 December, the compaction summary not exported), then
+`tools/redact_chatlog.py --keep-address` (header names no model, model identifiers -> `[model]`: 4 identifiers and
+41 names; no identifier left, only regex patterns of earlier redaction commands). Written over
+`sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md`; README entry extended to 12 December.
+
+## 2026-12-13
+
+**Coordinator, for the owner (13 Dec): narrow variant of `deg_r6_ab`** for the input pad's free left column (37.25 um
+device keep-out, about 131 um for `pmos_dda_pairs6` + `pmos_dda_tails6` + this cell); new cell, released one unchanged,
+width <= 37.0, height <= about 46.
+- `deg_r6_ab`'s 38.00 um = 36.00 um of stripes + 1.0 um per side (tie bars 0.5-0.9 um beside the row, boundary 0.1
+  beyond them). New `narrow` option in `rstripes.build` / `deg_r.py --narrow`: dummies tied to the tap strip by
+  0.6 um Metal1 over themselves, tap strip 0.3 um beyond the poly, sides 0.1 um beyond RESISTOR.
+- First run 43.80 high: `--narrow` without `--strip` took the ring's 1.6 um bottom gap; `deg_r.py` now sets strip
+  when narrow. Result `deg_r6_slim` 37.00 x 43.65 um: Magic DRC 0, netgen match, KLayout DRC clean, KLayout LVS match,
+  shared flow pass, negative test PASS. All 16 released cells regenerated: XOR 0. Pushed `0aefceca`; cell name,
+  outline, pins and commit sent to the coordinator.
+
+**Owner: "export the chat log to sudel_buecher, and if narrowing dummies helps to save desperately needed space, do
+it."**
+- A RES_MK dummy is a device (HRES.2: 1 um). Plain Poly2 dummy (no RES_MK, contacts, Metal1): new `dummy_w` in
+  `rstripes`. Prototype 0.4 um poly at 0.4 um: KLayout DRC clean (HRES.5 exempts poly under SAB), LVS match in both
+  tools, but Magic DRC 2 x "High value resistor spacing to poly < 0.7um (HRES.6 + HRES.4)" and 4 x "Poly resistor
+  spacing to unrelated poly < 0.6um (PRES/LRES.4)" per cell. With 0.7 um: clean. Chosen: 0.2 um (PL.1_MV) at 0.7 um.
+- Applied to all 11 resistor arrays (`--dummy-w 0.2`); strip cells lose their tie bars (narrow sides). Widths -1.0 um
+  (ring cells) / -2.0 um (strip cells); `deg_r6_slim` 36.00 x 43.65 = `deg_r6_ab`. All 11: Magic DRC 0, netgen and
+  KLayout LVS match, KLayout DRC clean, shared flow pass, negative tests PASS (netgen now fails on topology).
+- Noted: the binding limit in the input pad column is height, which the dummies do not touch. Matching cost: the
+  outer stripes (u0) see poly at 0.7 um instead of 0.4 um.
+- Pushed `b8244125`; coordinator, l2-slot (slim changed: 36.00 wide, pins -0.5 um), l2-input-pad, l2-output-pad told
+  (released cells still on the owner's hold). Skill companion rule P11.
+- Chat log re-exported through now (below).

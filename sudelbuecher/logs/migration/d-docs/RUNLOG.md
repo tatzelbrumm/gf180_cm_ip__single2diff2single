@@ -40,3 +40,24 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
   Schematic appendix redone as vector SVG, one sheet per landscape page.
 - Build 47e92b16 accepted, merged into migration as 31516aae; preview copied to gf180_cm_slot16
   chipalooza3-documentation. Waiting for rows 7 and 9 and the owner's decision on the output CM error.
+
+## 2026-12-04, report 21: final DRC of run 12
+
+- Merged migration 0bd31f1d. DIGEST.md and the three digests: harness run 12 row now says final DRC complete, 19 of 19 groups,
+  7599 items in 28 rules elsewhere in the chip, none in slot 16 or the pads, M1.2a 0, density clean (source H2,
+  run12/README.md "drc-final (19 deck groups): complete").
+- Text 18b9d8c2, PDFs abcb6a24 (0 problems; 14 / 2 / 3 / 4 pages). Reported to the coordinator.
+
+## 2026-12-04, report 22: row 7 round trip (schematic)
+
+- Merged migration b2e84943. New source R1 (docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md). DIGEST.md: four
+  round-trip rows + footnote 5, verification subsection, open fail (error max vs SPEC window, owner's decision), gap
+  items (rcx running; reference start-up). Digests, ACHIEVED_VS_LIMITS, HOW_IT_WORKS updated.
+- Text 849e3707, PDFs ad57f75d (0 problems; 15 / 2 / 3 / 5 pages). Reported to the coordinator.
+
+## 2026-12-04, report 23: row 7 rcx, gap lists closed
+
+- Merged migration 5e89747c. DIGEST.md: rcx rows, footnote 5 (rcx model, 24-case subset), subset table in the round-trip
+  verification subsection, solver note, open-fail rcx numbers, gap list header "all nine rows closed".
+  Digests: verification row, Not-done header and items; fixed a stray "no" in the Not-done line of all three digests.
+- Text d99e4e83, PDFs 1d80ccf6 (0 problems; 15 / 2 / 3 / 5 pages). Reported to the coordinator.

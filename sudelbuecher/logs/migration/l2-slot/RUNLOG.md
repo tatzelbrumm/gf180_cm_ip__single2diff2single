@@ -408,3 +408,258 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   re-exported in full from the session transcript with export_chatlog.py (105 turns, through 4 Dec 16:09 Berlin);
   header names no model; model identifiers ("Claude [model]", "[model id]") and fragments of the owner's address
   ("[address]") redacted; the internal reasoning trace is not included. README entry updated.
+
+## 2026-12-05 to 2026-12-08 (Europe/Berlin) task V, task R, stretto R (summary; details in the repository)
+
+- Task V rows 4 / 5 (rcx netlist of slot_16, LU.7 question) answered.
+- Task R (owner, 8 Dec): pads re-joined as pad cell + 75 um strip; slot floorplan and vdd_5v0 network proposal
+  (docs/migration/l2-slot/FLOORPLAN_R.md, scripts/l2_slot/plan_r.py: input path 2.47 ohm, was 27.07); blocks re-placed
+  out of the bands; strip mode in the slot scripts, off by default; slot route stopped on the owner's word (18:20).
+- Stretto of the reference blocks (owner 8 Dec 18:20, "compact"): bg_core_pd, oa_core_pd, bias_dist_pd, pad_ref_rb
+  and its four sub-blocks, s16_ctrl (logic-macros P2); the four together -14.8 %; all checks pass
+  (docs/migration/l2-slot/STRETTO_R.md). Sheet back-annotation of the dummies (ff9ae96d, BACKANNOTATION.md section 5).
+- Owner, 8 Dec 23:35: stop proactive higher-level layout; claude/l2-slot at 9b52d605, nothing half-pushed.
+
+## 2026-12-09 to 2026-12-11 (Europe/Berlin) l1 reworks: data only, layout on hold
+
+- Owner via l1-nmos-arrays / l1-pmos-arrays: "update their data but not to start their layout". Notes on claude/l2-slot:
+  NMOS_REWORK_9DEC.md (e26ee530, 520b954c: pins stop short of the cell edges, nmirror_tree_rb narrower, MDTN6 off the
+  sheet; oa_nsmall_slot / nsw_rb_slot retired), PMOS_REWORK_9DEC.md (5f3052ea: mirrors narrower with Metal1 pins,
+  pmos_bg_cascodes redrawn, P1 pair 109.13, P9 row 139.98).
+- l1-passives (11 Dec): data available, owner: do not act until told. Nothing done.
+
+## 2026-12-12 (Europe/Berlin) owner's s16 sheet edits; oa_core_pd stretto
+
+- Owner asked for a sanity check of the hand edit 06ea285f (s16_ctrl.sch, s16_mode.sym): drawn for l1-logic-macros'
+  new xgate symbol, which claude/l2-slot did not have (s16_ctrl 10 mismatches). On the owner's word: the nine files of
+  claude/l1-logic-macros 4f7b3489 (four glue symbols, level_shift_5v.sch, s16_ls5 / s16_mode / s16_ctrl sheets,
+  s16_mode.sym) taken as 36b6276c: check_sheets 0 mismatches on all 13 sheets. The coordinator's 9f7c425d (duplicate
+  label), c08a771c (S1_P), a79855dc (label flip) merged; 0 mismatches each time.
+- oa_core_pd stretto (owner via the coordinator, 21:15 UTC): scripts/l2_slot/stretto_oa.py builds the block from the
+  revised l1 generators (nmos eb731a63, pmos 2fb8efe9; the same blobs as migration 65c012ce): one NMOS substrate region
+  with one ring, one n-well, singles on gate lines, ring gaps bridged by a post step. 56.92 x 48.10 um (was 61.60 x
+  56.46, -21.3 %), gate area 24.8 % (was 19.5 %); KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match,
+  LU ok, XOR 0, also from a clean worktree. Metal3 9.0 um2 of forced crossings. 3e969249, merged 8a72c26b; reported
+  to the coordinator; bg_core_pd waits for its go (docs/migration/l2-slot/STRETTO_OA.md).
+- Chat log re-exported in full with export_chatlog.py (137 turns, through 12 Dec 22:33 Berlin); header names no model;
+  model identifiers ("Claude [model]", "[model]", "[model id]") and fragments of the owner's address ("[address]")
+  redacted; the internal reasoning trace is not included.
+
+## 2026-12-12 late (Europe/Berlin) oa_core_pd rework: "close the empty space"
+
+- Coordinator's rerun of 8a72c26b identical (XOR 0); owner: "rework oa_core_pd further first, close the empty space";
+  bg_core_pd on hold.
+- Rework (f8d9c024, merged a491129f): PMOS outlines trimmed onto their n-wells (DF.17_MV 0.16 / DF.16_MV 0.60 matter
+  there, not the generators' 0.85 um margins); start-up row on the mirror with its south ring side bridged to the
+  mirror's north side, PMOS singles (unrotated, N open) hanging from it: one PMOS ring, one n-well; triode keeps its
+  E side, MS2 / MC10 on two vbr lines (SKS, MS3 lying) lean on it. The placement DRC check now places by outline, as
+  the router does (with trimmed outlines the two differ; the first routed try had 25 implant markers from that).
+- 56.92 x 45.55 um = 2592.7 um2 (8a72c26b 2737.9, -5.3 %; 8 Dec 3477.9, -25.5 %), gate area 26.2 %; KLayout DRC 0,
+  LVS match, negative fails, Magic DRC 0, netgen match, LU.4 9.80 um / 9.8 %, LU.3 6.27 um / 5.4 %, XOR 0, also from
+  a clean worktree. Metal3 11.2 um2 (listed in STRETTO_OA.md). Width = the l1 pair (56.92), height = pair + mirror +
+  start-up row; the 7.4 um left in the middle row is the routing channel. Further only by owner decisions (narrower
+  pair from l1, mirror turned (P1 joint lost), start-up gates folded (circuit change)). Reported; waiting for the go.
+
+## 2026-12-12 night (Europe/Berlin) oa_core_pd: middle cells broken up; pad range data sheet
+
+- Coordinator relayed "close the empty column"; l2-slot showed the outline is bound by the pair (width), mirror +
+  start-up row (height): 221 um2 of the middle row stay free in any arrangement. Owner directly: "BREAK UP THE MIDDLE
+  CELLS. THE SMALL TRANSISTORS DON'T BELONG INTO THE GUARD RING." / "move them wherever they fit".
+- b64a59f5: the single devices are ringless gate lines (MS2, MC10, MS3, SKS on four lines on the pair's tap; P8C /
+  P2C / P0C and SVPG under the start-up row in the mirror's n-well); split_pins() names every separate pin piece so
+  the router joins them (a first build left SKS / MS3's vss and ks open; LVS caught it). 56.92 x 45.55 um unchanged;
+  KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.3 7.25 um / 4.8 %, LU.4 9.80 um / 8.6 %,
+  XOR 0, also from a clean worktree; Metal3 10.8 um2.
+- Owner: "get me a data sheet of input and output pads that shows the problem of insufficient differential voltage
+  range": docs/pad_diff_range/PAD_DIFF_RANGE.md + figure (5f132f50), compiled from migration's summaries (research by
+  a sub-agent, key numbers re-checked against the sources): input pad vd about -0.8 .. +0.9 V at every supply, output
+  pad about +-1.4 V (3.0 V) / +-2 V (3.3 / 5 V); cause: input pad output floor 0.75 V / ceiling vdd - 1.55 V around
+  vcm 1.12 V. Owner asked which agent can give the pad data sheet: d-docs (documentation), g2-input-pad /
+  g2-output-pad (circuits and simulations), g1-test-decks (decks).
+
+## 2026-12-12 late night (Europe/Berlin) bg_core_pd stretto
+
+- Coordinator relayed the owner's "Go with bg_core_pd": redesign as a stretto in the oa_core_pd style (ringless small
+  transistors, one ring per well type, shared sides / wells / taps, no free columns), revised l1 cells, Metal1 /
+  Metal2, back-annotate, keep the slot's joints, report, then wait (no pad_ref_rb, no slot work).
+- 560aa272 (scripts/l2_slot/stretto_bg.py, docs/migration/l2-slot/STRETTO_BG.md, BACKANNOTATION.md section 7):
+  bg_res (ecd95c71) across the bottom; pnp8 outside Dualgate (its nine bases and collector rings kept apart from the
+  join step: the first placement had 340 DRC markers from merged bases, then ~370 MV markers from Dualgate over it);
+  the NA / NB pair with its closed ring, 0.20 um from pnp8 (PP.2); MS2 / MS3 / SKS as three ringless gate lines (their
+  implant seam closed: MS3 and SKS islands 0.22 apart, NP.2); mirror | cascodes | SPG in one n-well with joined
+  rings, the start-up row on the pair's north side bridged to the mirror. Ports on the top edge (Metal2), so the slot
+  places the block R0 instead of MX later.
+- 106.60 x 41.87 um = 4463.3 um2 (phase 3 112.20 x 49.23 = 5523.6, -19.2 %); gate area 11.3 % (was 9.1 %); KLayout
+  DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU.4 9.59 um / 7.0 %, LU.3 11.56 um / 20.1 %, XOR 0, also
+  from a clean worktree of 560aa272; oa_core_pd rebuilt with XOR 0 after the shared join() change. Metal3 7.2 um2 in
+  10 pieces (was 47.7 in 59). The mirror turned by 180 degrees (as in bias_dist_pd) needed more Metal3 (7.8 / 11):
+  not kept. The outline is bound: width = bg_res, height = bg_res + pnp8; bg_res's Metal2 bus leaves Metal2 crossings
+  only at its two ends, so the 8.3 um east column is the crossing. XDR2 / XDR3 (sheet dummies bg_res does not draw)
+  left out of the references (new p3block drop list).
+- Chat log: the redaction now also replaces address pieces that appear in pattern form (a line of the earlier export
+  showed the redaction regex itself; the pushed commit 34704696 still has it in history).
+
+## 2026-12-12/13 night (Europe/Berlin) pad_ref_rb stretto
+
+- Owner, directly: "start pad_ref_rb" (and: no need to rewrite history over the address in the chat log; the
+  pattern-form redaction pass is dropped again). Owner asked what slot-level work means: re-placing the new oa / bg /
+  pad_ref_rb outlines in slot_16 (bg R0, P1 offset), re-routing, slot DRC / LVS / LU / PEX, the handoff GDS.
+- 8c9205cc (scripts/l2_slot/stretto_rb.py, docs/migration/l2-slot/STRETTO_RB.md, BACKANNOTATION.md section 8):
+  pad_ref_rb as ONE flat block (the four sub-sheets as groups; the LVS reference keeps them, KLayout align and netgen
+  flatten). Bottom row: tree mirror | tail (P2 joint inside the block) | tubs (own n-well on bt; TGP ringless above,
+  merged into the tail's well) | l2s_rvcm with nfold above. Top row: capb_vref | SF + BD under capb_vcm | tree, BNC,
+  switches, capb_cb. nfold's north ring side serves BD and the tree: one NMOS ring. Caps unturned (their vss-plate
+  well 1.6 um above the outline keeps the PMOS wells 2.45 um away). Caps and resistor have almost no Metal2, so the
+  router crosses them.
+- First placement: DF.14_MV x4 (switches 19 um from a tap: the caps tap only at their bottom edge) -> BNC and the
+  switches moved onto the tree's ring, capb_cb on top; NW.2b_MV (TGP well 1.60 above the tubs') -> 1.71; PP.2 x10
+  (caps' p+ 0.10 inside their outline against the rings' p+ at theirs) -> join() implant_seam option. join() also
+  got nwell_keep (no n-well fill within 1.7 um of the tubs' bt well). Both opt-in; oa_core_pd / bg_core_pd XOR 0.
+- 86.70 x 61.58 um = 5339.0 um2 (was 126.06 x 93.98 = 11847.1, -54.9 %), cells 91.3 %; KLayout DRC 0, LVS match,
+  negative fails, Magic DRC 0, netgen match, LU.4 9.53 um / 3.2 % (vdd well), 3.36 um / 9.4 % (tubs), LU.3 6.61 um /
+  13.9 %, XOR 0, also from a clean worktree of 8c9205cc. Metal3 19.9 um2 in 20 pieces (was 72.9 in 87), mostly pin
+  accesses of the ringless cells. bias_tree_rb.XMDTN6 not drawn (l1 tree after the 9 Dec review): dropped from the
+  references. Height 61.58 fits above the input pad band in the slot (73.9 there). Old sub-block layouts left in place,
+  unused.
+
+## 2026-12-13 early (Europe/Berlin) bypass caps split off; pad_ref_rb second form; s2d_slot started
+
+- Coordinator relayed the owner's 13 Dec decisions: bypass caps of pad_ref_rb as separate macros (slot router free to
+  place them and vary the aspect ratio); input pad floor redesign approved (g2-input-pad 3510adf9, merged to migration
+  54a0d32e); re-lay s2d_slot and pad_ref_rb together.
+- 7da09ed6, then 22040cb9: scripts/l2_slot/bypass_cap.py. One sheet cap as `units` parallel cap_nmos_06v0_b gates in
+  one n-well with shared n+ strips (l1-passives moscap.py at ecd95c71, kind n + strip, LVPWELL -> n-well; the first
+  try grew the n-well over the p+ tap strip too: NW.2b_MV, fixed). `shapes <area>` lists the shapes for the slot pass;
+  g2-slot's interface (88f27345, macros/bypass_cap: c, vss, area): cells bypass_cap_1296 / bypass_cap_576 (2 x 36 x 18
+  and 2 x 24 x 12 um placeholders), all checks pass; 124.8 x 13.86 and 9.24 x 99.06 um test shapes pass too.
+- Merged origin/migration (4e37a488; conflicts only in my own files, where migration had my 560aa272 versions) and
+  g2-slot 88f27345 (0e18dcca) into claude/l2-slot.
+- 22040cb9: pad_ref_rb second form from the new sheets (bypass_rb gone, XF 120 / 3 um nf 8, XBNC 1 / 6 um): l2s_rvcm
+  turned on the west, F (8 x 15 um on 4 vbnc lines, 36.68 x 22.42 = the PMOS row's footprint) over the PMOS row, BD
+  and the tree on F's east ring side, switches / BNC / SF / capb_cb on the east. 71.32 x 46.41 um = 3310.0 um2 (first
+  stretto with the caps 5339.0, phase 3 11847.1), cells 90.8 %; DRC 0, LVS match, negative fails, Magic DRC 0, netgen
+  match, LU ok, XOR 0, also from a clean worktree of 22040cb9 (with both cap macros).
+- s2d_slot: resized NMOS cells tried (sink 4 x 9 with BN 2 x 6.075 um in one column whose dummies are 6.075 too, so
+  the shared buses stay aligned: 68.34 x 40.31; five 30 / 3 cascodes 68.56 x 22.4 or 41.68 x 34.32). Four questions
+  to the coordinator (strip form, 4 + 2 split, s16_core_ref.py copies, pad75 netlist) still open.
+
+## 2026-12-13 (Europe/Berlin) s2d_slot stretto
+
+- Built on the defaults announced to the coordinator (its answers to the four questions still open): the task-R strip
+  (75 um, pad cell's west pins fixed), the sheets' 4 + 2 split, s16_core_ref.py only marked retired, pad75 not mine.
+- 59ec78bc: scripts/l2_slot/stretto_s2d.py; 135.925 x 75 um = 10194.4 um2 (previous strip 195 x 75 = 14625, -30.3 %),
+  cells 87.1 %, sizes v8. NMOS column (4 x 9 cc_grid sink, BN's two 6.075 um fingers in one column whose dummies are
+  6.075 too so the shared buses stay aligned; sink end dummies 1.115 um so it is as wide as the cascodes; five 30 / 3
+  cascodes as 15 um islands with their own south bar (substrate LU.7 2.93 -> 3.2 %); tree, switches, keeper, BNC on
+  top), 2-unit DDA tails / pairs from l1-pmos-arrays' generator, IP upright (lifted 0.1 um: its n-well poked out of
+  the strip), loads, load cascodes, deg_r2, bias tails, capl_pair, PMOS singles.
+- Pad pins: first as port windows plus post-step jogs -> shorts (the jogs crossed other nets in the west margin) and
+  M2.2a notches; then pin cells at the exact heights, which the router routes to and keeps clear. 1.4 um west margin
+  (the cascodes' vss bus end at y 55.3 blocked outn).
+- Router: ports with several windows, feed-throughs without terminals (vref), empty windows reported. p3block: sheets
+  in several files, `add` (drawn dummies: sink W 21.07 replacing MDS1 / MDS2, cascodes 6 um, tree 2.4 um, PMOS
+  vbpc / vcmfb / vbp dummies, deg_r2 dummy stripes; all right on the first LVS), `extra_ports` (vref).
+- KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, XOR 0, also from a clean worktree;
+  oa_core_pd / bg_core_pd / pad_ref_rb rebuilt with XOR 0. Metal3 85.6 um2 in 87 pieces (28 forced pin accesses).
+  Open: no supply rails (the previous strip had M1 + M2 + M3 rails for a 0.05 .. 0.45 Ohm vdd path).
+
+## 2026-12-13 (Europe/Berlin) pad cell with all six DDA units; strip without M1 / M2
+
+- Coordinator relayed the owner's answers (keep the strip shape; all six DDA input units in one block; s16_core_ref.py
+  retired; pad75 netlist and pad cell mine), then the decision "the PAD CELL holds all 6 DDA input pairs (M1 / M2 /
+  A1 / A2 / F1 / F2)": 59ec78bc's 4 + 2 is superseded.
+- scripts/l2_slot/stretto_pad.py, block gf180mcu_IOPadSingle2Diff (macros/gf180mcu_IOPadSingle2Diff/pad75): the
+  cdm_right pad as delivered, deg_r6_ab / pmos_dda_tails6 / pmos_dda_pairs6 in one column, rtie_pair, Via2 taps to the
+  pad's rails, Metal1 / Metal2 only. First floorplan (tails, deg, pairs) failed to route in nine attempts: deg_r6_ab's
+  pin fan (Metal2 bars, heads at 1.4 um) blocks every vertical track. With deg at the bottom (its pins facing the
+  tails) it routed on the fourth attempt. Tails at x 0.8 (DV.3 to the pad's edge ring; n-well 1.85 um from the pad's).
+- References: sub-sheet calls lost a join-merged port's node (Xp shifted pad / ana, fixed in card(), no other block
+  changes); the pad's four CDM diodes as cards (the sheet reader skips D); d_sab / s_sab on the ESD FETs; DVSS / VSS
+  one net (named VSS, as Magic names it); the PDK KLayout deck does not extract the ESD FETs or the n+ diodes
+  (kl_drop) and its port check cannot pass (two names on one substrate net, VDD without devices: kl_ports=False);
+  netgen checks the whole pad and the pin list. Dummies: tails6 16 x 1 um, deg_r6_ab and rtie_pair end stripes.
+- A 0.19 x 0.01 um M2.2a notch at two tails pin stubs: post step close_notches (fills touching one shape only).
+- Pad cell: DRC 0, LVS match (port check off), negative fails, Magic DRC 0, netgen match, LU ok (tails 9.53 um /
+  3.2 %). Core-edge pins (pad x): vbp 2.45, outn 6.65, outp 13.65, y 15.75, x 21.35, vref 26.95, yc 34.65, xc 37.45,
+  vcm 41.65.
+- Strip: tails2 / pairs2 / deg_r2 out, west pins at 75.005 - pad x (xc / yc new), IP with its own n-tap bar (its well
+  had lost the tails' taps: LU.4 49.6 um), a substrate tap strip (deg_r2's strip gone: LU.7 2.7 -> 3.3 %), XMDTV 8 um;
+  needed() now keeps a dropped instance's subcircuit out (the negative test had hit the unused unit_r2).
+  119.585 x 75 um (was 135.925). DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, Metal3 67.2 um2.
+- s16_core outline() takes a cell's subcell outline before its bbox (pad wrapper); oa / bg / pad_ref_rb XOR 0.
+- 733e1d4e pushed; notes STRETTO_PAD.md, STRETTO_S2D.md, BACKANNOTATION.md sections 9 / 10.
+
+## 2026-12-13 (Europe/Berlin) coordinator: pad cell is l2-input-pad's; pad_ref_rb third form
+
+- Coordinator (owner, 13 Dec): narrow DDA cells and deg_r6_slim ordered from l1 for the pad's left column; thin-dummy
+  resistor cells (l1-passives b8244125) in exactly three blocks (input pad cell, s2d_slot, pad_ref_rb); then: the input
+  PAD CELL is l2-input-pad's, stop pad-cell work. Mine: the strip without M1 / M2 (west pins from l2-input-pad's
+  pin list) and pad_ref_rb on g2-slot 6bfd2a92 with the thin-dummy cells.
+- Clean-worktree rerun of 733e1d4e (pad cell + strip): XOR 0 both, all checks repeat. Told the coordinator the pad
+  cell exists on my branch (released cells, not the narrow ones), and that the strip holds no thin-dummy resistor
+  (deg_r2 went with M1 / M2).
+- Merged claude/g2-slot 6bfd2a92 (c5fa1f10). 32af3ed7: pad_ref_rb third form. RVCM 26 stripes from l1-passives'
+  generator at b8244125 with --dummy-w 0.2 (their rvcm has 27); BNC 1 / 15 um upright beside capb_cb; XF drawn as
+  before, reference cards now carry m (KLayout multiplies W). 71.10 x 46.41 um; DRC 0, LVS match, negative fails,
+  Magic DRC 0, netgen match, LU ok; clean rerun XOR 0. Reported.
+- Waiting: l2-input-pad's pad-to-strip pin list for the strip's west pins.
+
+## 2026-12-13 (Europe/Berlin) pad cell kept and rebuilt (thin dummies, narrow cells, ISOSUB, sheets 5e599e47)
+
+- Owner via the coordinator: my pad cell (733e1d4e) is kept, "keep at it"; the slot side owns the input pad cell and
+  the strip. db20c46f: thin-dummy deg_r6_ab / rtie_pair (b8244125), dummy resistors out of the reference, core-edge pins
+  pinned (each port window one track); clean rerun XOR 0.
+- l2-input-pad's review via the coordinator, applied in 8f87b826: pmos_dda_pairs6_narrow / tails6_narrow (52fd4122) and
+  deg_r6_slim (b8244125) at x 2.5 inside the free device zone D0' (x 2.5 .. 39.75); ISOSUB (23/5) over deg_r6_slim, so
+  DVSS and VSS are separate in KLayout and Magic (no join; KLayout port check on, VDD exempt only); rtie pins from the
+  cell; sheets of record l2-input-pad 5e599e47 read at the pinned commit (p3block "<commit>:<path>"), device by device
+  equal to my earlier references except DVSS now separate; pad checks (stretto_pad.py checks <fork>): CONTACT CHECK
+  PASS, PDK CELLS SAME (16), pad_edge_check EDGE_SUMMARY ok (harness fork ba94c12, cloned read-only).
+- Pad cell: DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, core-edge pins unchanged. Strip:
+  reference from 5e599e47, layout XOR 0. Clean rerun of 8f87b826: XOR 0 both, all checks repeat. Reported.
+- vbp at strip y 72.555 kept (no rails in the strip). Open: PEX ana vs outp / outn / vcm (later); xc / yc at the slot step.
+
+## 2026-12-13 (Europe/Berlin) slot pass of slot_16 (owner's go 03:10 UTC, via the coordinator)
+
+- Merged migration b0e1c0e8 (1a7611f3). Strip s2d_slot rebuilt with the task R east interface (east pins + supply
+  landings) and kept off the harness Metal3 strip over s16_an[0] and the pad's Metal1 rail (aa0fea0f: DRC 0, LVS match,
+  Magic 0, netgen match, LU ok). Input pad views from pad75 (4e98f458: 9 core-edge pins, xc / yc added to make_pad_views).
+- Blocks placed (c0e7654d): s2d_slot, d2s_slot, pad_ref_rb 71.10 x 46.41, bypass caps 1296 / 576, oa_core_pd and
+  bg_core_pd as checked, XBG R0. The P1 joint oa_core_pd / bias_dist_pd was dropped: rows 12.29 um apart, width off grid.
+- Routed on the first attempt (6d1bc576): 67 nets, Metal1 170, Metal2 8465, Metal3 197 um2; supplies as task R.
+- Checks (83691efc): KLayout DRC 0, LVS match with ports, negative fails, rails and harness strips clean, strip probe
+  ok, Magic DRC 0, netgen match, LU ok. Clean-worktree rebuild byte-identical, XOR 0. stretto_pad.py checks: PASS.
+- rcx / pex re-extracted from the candidate (4fdfc328; rcx_slot16.py --source for a GDS not yet delivered).
+- Package (make_package.sh) with the old s16_ctrl: MAKE_PACKAGE ok, view LVS PASS both pads, interface DRC 0 items.
+  Not committed; held until the decoder question is settled.
+- Decoder s16_sm_decoder (l1-logic-macros 9f3acbe4, accepted f265fffd): it fits the reserved box at (384.3, 21.0);
+  decoder_fit.py shows shared cells identical, DRC 0 (d0089929). Not integrated: its outputs drive the switch matrix,
+  whose sheet is a functional draft (xgates for bias selection, s16_bias_rx symbol only, no slot sheet with it).
+  Reported to the coordinator as A (deliver with old s16_ctrl, switch matrix next pass) or B (switch matrix first).
+
+## 2026-12-13 (Europe/Berlin) option B: slot side of the switch matrix (owner 03:50 UTC "go for the new block")
+
+- Fallback package with the old s16_ctrl committed (923c8f10) and then dropped by the owner ("do not use the fallback").
+- Agreed with l1-logic-macros: s16_switch_matrix ~570 x 200 at (384.3, 21.0), harness pins on its east edge in the
+  wrapper's order, analog / enable pins west, vdd3 bottom, vdd5 / vss top; receivers outside the block (mine).
+- s16_bias_rx from g2-slot 899dbfd8 (f22b9e53): DRC 0, LVS match, Magic 0, netgen match (LU.7 guideline < 3 %).
+- Slot flow switch-matrix mode (354bb854, cc282525): g2-slot's slot sheet taken by path; receivers and XIS / XID
+  placed; strip nets from the sheet; supply-tied pins to the block taps; 37-pin fan-in on unique grid rows; Metal4
+  straps to the block's supply pads; KLayout reference with glue cells flattened. Dry run with a stand-in block:
+  routed first attempt, DRC 0, LVS match, Magic 0, netgen match.
+- Owner 04:10: bias_dist_pd is redesigned (4 branches per channel), receivers with PMOS outputs; sheets ~05:15.
+  Prepared: p3block automatic placer (463e5a9d; today's bias_dist_pd sheet -> 196.7 x 50.4, all checks pass).
+
+## 2026-12-13 (Europe/Berlin) slot with the switch matrix: checked and packaged (05:25 UTC)
+
+- g2-slot 169c15ca (bias_dist_pd redesigned, receivers with gate lines): bias_dist_pd and s16_bias_rx first by the
+  automatic placer (963da054), rejected by the owner ("I want common centroid"); rebuilt with l1-pmos-arrays'
+  generator pinned 52fd4122 (bd_prims.py): one rot_mirror per gate line, irb / ivcm cascodes on one gate line, end
+  dummies; receiver MPR and MN1 / MN2 as matched pieces. bias_dist_pd 198.8 x 92.4, s16_bias_rx 23.8 x 65.8; all checks
+  pass (f4a04a26, 603cf34e).
+- Aloisius art window (owner 04:55): lower left (1000, 160), 145 x 215, kept free on all layers; DRC 0 with the real
+  art placed in a copy.
+- l1-logic-macros' s16_switch_matrix dba6c16b (accepted bb20468f) integrated: routed first attempt. First check found
+  Via3 errors and supply shorts from my straps covering the matrix's whole supply Metal3 runs; fixed to pad-only straps
+  (180bb475). Checks then all pass (7e1d7e65); rcx 3229 devices; clean rebuild byte-identical; package MAKE_PACKAGE ok
+  (29a7e536, interface DRC 0 design-rule items). Not pushed to gf180_cm_slot16. Reported to the coordinator.

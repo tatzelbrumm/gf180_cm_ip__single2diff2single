@@ -1,0 +1,12 @@
+{
+ "cell": "capb_vcm",
+ "removed": {
+  "change": "gate L shortened by 2 um",
+  "gate_box_um": "(2.22,1.74;26.22,26.66)"
+ },
+ "netgen": "Circuits match uniquely.",
+ "netgen_pass": false,
+ "klayout_lvs": "ERROR : Netlists don't match",
+ "klayout_lvs_pass": false,
+ "negative_test_passed": true
+}

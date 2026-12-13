@@ -495,3 +495,103 @@ names no model, model identifiers and personal addresses redacted, and no intern
   address is the attribution's noreply address);
 - its README entry updated;
 - this entry appended.
+
+## 2026-12-08, about 16:54 to 18:30: task R step 1 report
+
+Coordinator, task R (owner 8 Dec): the split pads are re-joined into one 75 um-wide rectangle per pad, then a stretto
+round. Step 1 (`docs/launch/L2_REJOIN_STRETTO_TASK.md`, migration e269f33a), due 9 Dec 10:00 UTC: per NMOS primitive
+used in the pads or the slot, its current outline, the changes since 4 Dec, proposed compactness improvements with
+sizes, and what the block must supply where a cell drops a guard structure (LU.*). No cell changes until confirmed.
+
+- **State:**
+  - no change since 4 Dec; the last change is 20604d0c, and the owner's last word to me was "Yes" on 3 Dec;
+  - `nmirror_tree_slot` is unused;
+  - `s16_core` on `migration` still places the retired `nmirror_rb_slot`.
+- **Sizes:** computed with a scratch copy of the builders, with experimental options: ring sides off (block
+  supplies the tap) and end dummies off (neighbour). Plus estimates of narrow 1 um gate-line dummies, F as one
+  island, and a gate-line form of the L 6 um finger-row pad arrays (sinks, trees), and latch-up figures for each.
+- **Main results:**
+  - narrow dummies: `bg_npair_slot` 628 -> 490 um2, `ncasc_s2d_pad` 505 -> 389 um2;
+  - gate-line form of the sinks and trees: 26 to 44 % smaller, but the sinks then need tap strips for LU.7;
+  - ring dropped: 1.3 to 1.8 um per direction; for the sinks it would make the block supply 144 to 200 um of
+    tap, so they should keep their ring except on sides shared with a neighbour.
+
+Report `docs/migration/l1-nmos-arrays/STEP1_REPORT.md` (f04b9578); sent to the coordinator with the question which of
+the five proposals to make. From now on the commit attribution line carries no model name ("No model identifiers in
+files or commits", task R brief).
+
+## 2026-12-08, about 17:02 to 17:31: task R step 1 built
+
+Owner decisions 8 Dec 17:20 (`L2_REJOIN_STRETTO_TASK.md`, "Decisions"): build proposals 1 (narrow end dummies) and
+2 (F of `nfold_rb_slot` as one island); proposals 4 and 5 on an l2 session's request; proposal 3 not in this round.
+Owner at 17:25: "Make it faster if you can": push each cell as soon as it passes.
+
+- **Narrow end dummies (1 um)**, e171c992 and 0e6bbdd3:
+  - `oa_npair_slot` 56.92, `nmirror_bd_slot` 21.88, `ncasc_d2s_pad` 39.34, `ncasc_s2d_pad` 26.96 um wide
+    (e171c992);
+  - `bg_npair_slot` 28.28, `nab_d2s_pad` 27.29 um wide (0e6bbdd3);
+  - heights unchanged.
+- **`nfold_rb_slot`:** F as one 40 um island, 43.88 x 6.84 (e171c992).
+- **l2-input-pad requests:**
+  - ringless `nsw_s2d_pad` 26.73 x 12.15 and `nen_s2d_pad` 28.95 x 13.65 (e551c772);
+  - `nmirror_tree_s2d_pad` without its west ring side, 29.85 x 22.61 (9b06492a).
+- **Shared tree/sink dummy:** not feasible (5 rows of W 1.5 against 3 rows of W 6, separate diffusions); l2-input-pad
+  took the shared ring side instead.
+- **A cell without a substrate tap fails on its own:** `DF.14_MV` (the deck's coded 15 um tap distance) and LVS (bulk
+  on `SUB`). New in `run_nmos.py`: a test fixture (the cell plus a one-row P+ ring tied to its `vss` pins) gets all
+  four checks and the negative test. The bare cell's DRC may show `DF.14_MV` only.
+- **Row builder:** at an open ring side, the adjacent ring bars stop 0.16 um inside the outline so that their P+
+  extends beyond COMP. The first build of the tree had failed `PP.5di`.
+- **Checks:** every changed cell passes all checks and its negative test. The cells the full run regenerated
+  without change are XOR 0 and were restored.
+- **Docs:** `BACKANNOTATION.md` started (F nf 4 -> 1, dummy W totals, earlier layout decisions); SUMMARY /
+  PRIMITIVES / STEP1_REPORT updated (a2e2233c).
+- Coordinator and the three l2 sessions have the commits and outlines.
+
+## 2026-12-08, 17:38: step 1 accepted
+
+The coordinator accepted a2e2233c by rerun (`run_nmos.py all`: 22 cells PASS, XOR 0 on all 25 GDS). It is merged
+into `migration` (merge 0ef1b7aa, record 163a80d9). Step 1 is closed; standing by for l2 requests (proposals 4 and 5
+on demand).
+
+## 2026-12-09: owner rejects the step-1 acceptance; rework
+
+Owner: "accepting your step-1 work was completely premature", with a list of corrections per cell, and "Also update
+your layout skills, learning from the corrections"; then: "there are layout drawing skills in
+sg13cmos5l_cm_ip__single2diff2single that you should have used as template".
+
+- **l2 sessions and coordinator told** (before any change) that the primitives are being reworked and not to start
+  updating yet.
+- **Template found**: IHP repository, branch `sudel_buecher`, `agents/A3_oa_nmos_primitives/out/skill` (rotated-row MOS
+  arrays) and `agents/A4_oa_pmos_primitives/out/skill` (compact MOS primitives), plus the block-assembly skill of
+  `bg_core_pd_2026-10-28`. Most corrections are rules there already (rotated fingers on one gate strip, up to three
+  vias per finger, pure rows / one track per line, coda for small devices, narrow strapped dummies, ties only where
+  latch-up needs them).
+- **Line builder** (4b8c663b): S/D stubs as wide as 2-4 vias; clash test with the islands' pads and Euclidean
+  corners (first DRC failure: M1.2a 0.215 um corner to corner in `nab_d2s_pad`); same-net landings bridged; options
+  for strapped dummies, P+ tap channels, local series nodes, open / absent ring sides. Nine gate-line cells
+  regenerated: same size, 2-4 vias, all checks pass.
+- **Rework of the other cells**: trees and sinks as gate lines in their old patterns, `nsw_rb_slot` two lines,
+  `nsw_s2d_pad` / `nen_s2d_pad` / `nmisc_d2s_pad` cut down to the same-size / series devices (the rest out, for the
+  l2 stages), gate heads per device in `oa_nsmall_slot` / `bg_nsmall_slot`. Failures on the way: `nsink_s2d_pad`
+  stubs collided (landing of the facing line 0.16 um from a pad: `tb` 0.22 for the reworked cells);
+  `nmirror_tree_s2d_pad` DV.8 at the open side (open margin 0.40); `nen_s2d_pad` LVS (the fixture did not know
+  S / N pins of a turned cell); `nsink_s2d_pad` LU.7 2.9 % (tap strip with two contact rows: 3.6 %).
+- **Skill**: `.claude/skills/gate-line-mos-primitives/` (SKILL.md: rules R1-R9 from the owner's corrections with
+  the template rule each matches; gf180mcuD.md: values, pitfalls).
+- **Full run** (`run_nmos.py all`): 21 cells + `nmirror_tree_rb` pass all checks and the negative test; the nine
+  multi-via cells XOR 0 against 4b8c663b. Commits on `claude/l1-nmos-arrays`: 4b8c663b (multi-via), 9f3c275b
+  (builders, specs, skill), 80be55da (cells, docs). Not reviewed by the owner; l2 sessions told to keep waiting.
+
+## 2026-12-09, later: owner's second review ("reviewing in detail")
+
+- Builder: via strips over the full contact line, same-net neighbours on one contact line, 2-3 vias on gate
+  connections, buses trimmed to their landings (owner: full-width Metal2 buses are a nuisance; l2 may move pins),
+  strapped dummies by default, shared buses ordered for the least crossing, crossing stubs split.
+- Cells: one end dummy per side with the matching width; NBPC at the array ends inside the dummies; BN out of both
+  tree cells; nmirror_tree_pad 2 x 4 legs (no inner dummy); nsink_d2s_pad two lines (no inner dummy, two-row ring for
+  LU.7); sink BN + full-size dummy in the middle; nmirror_tree_rb without MDTN6; nmirror_rb_slot rebuilt (owner gave
+  it instructions although retired on 3 Dec); oa_nsmall_slot = MC10 + MS2; bg_nsmall_slot retired; nsw_rb_slot a
+  staging cell for l2.
+- All 22 cells pass all checks (d1847cd2; builder and specs da9fe660). Skill R2, R3, R4, R7, R10 rewritten.
+- Peer review with l1-pmos-arrays (common skill, R10-R14 from the owner's PMOS review, c60dcd69).

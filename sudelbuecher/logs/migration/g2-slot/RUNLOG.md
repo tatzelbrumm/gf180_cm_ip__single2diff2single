@@ -314,3 +314,99 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
 - CACE unit scaling: data must be SI (CACE scales to the display unit); first run had doubled scaling (false fails).
 - Results: schematic 39/39 pass (51 s), rcx (l2-slot 1cb9d2af) 39/39 pass (2 min 29 s); clean-worktree rerun of e37ccae3
   reproduces both exactly. Commit e37ccae3 on claude/g2-slot.
+
+## 2026-12-13 — replica re-sync and bypass-cap macro (owner decisions of 13 Dec, via the coordinator)
+
+- Merged origin/migration (d612a14b). Pad sizes from claude/g2-input-pad 3510adf9 (DEVICES v6).
+- pad_ref_rb: F = 4 x CX (30u/3u nf 2 m 4; a single 120u device has no model bin), BNC 1u/6u; BNK / bnx: no counterpart.
+  bypass_rb removed; new macros/bypass_cap (area in um2), XCBM / XCBR in slot_16. check_sheets 0 mismatches.
+  Device list sent to the coordinator at 88f27345 (F later corrected to m 4).
+- Sheet placement: first spot overlapped XPDV / XPDR labels (free-space search ignored label text); moved to a free
+  area found with text extents; render checked.
+- rb_v6.py: 180 runs per reference (MOS x R independent). vref 0.28..0.61 V fails the 0.47..0.81 V band at -40 / 27 C;
+  cause BNC L 15 -> 6 (vbnc down about 0.24 V, as in the pad). vcm, current (<= 16.3 uA), start-up (<= 1.28 us) pass.
+  Bench bug found: bandgap mode must power down the OA core (both summed: iref 10 uA); fixed in the bench.
+- Commits 88f27345, 06b82518 on claude/g2-slot. Open: window at low vref (g2-input-pad) or a replica above the copy.
+
+## 2026-12-13 (night) — option (b), dummies, three macros as CACE decks
+
+- Owner option (b): replica BNC back to 1u/15u (deliberately not a copy). 09c62bc3: OA 144/180, BG 141/180 vs 0.47..0.81 V.
+- Owner: vref band 0.85 V at 125 C (g2-input-pad 67dd4c07). rb_v6 recount: OA 180/180, BG 149/180.
+- Owner: resistor dummies out of pad_ref_rb (6bfd2a92); typical unchanged.
+- pad_ref_rb testbench = rb_v6 drawn (cace_rb.py), deck (op + start-up), 375 runs. Trouble on the way: transient stalls
+  (ad/pd expressions -> rshunt; cap_nmos_06v0_b -> op for DC values), a parser that matched lines inside subckts,
+  a dropped variable in a generator edit. Stray label gh in vcm_rb removed.
+- oa_core_pd / bg_core_pd decks from the block testbenches (cace_cores.py): all pass (OA 180, BG 540 runs).
+- Commits 45d90660, 6bfd2a92, 7a03e694, a5b63c9c. Reported to the coordinator.
+
+## 2026-12-13 04:10 UTC: switch matrix into slot_16 (owner: "go for the new block. cut corners with the layout.")
+
+- Took `macros/s16_ctrl/` and `macros/glue/std_mux4_2` by path from claude/l1-logic-macros 9f3acbe4.
+- `s16_bias_rx` drawn as six devices behind the existing symbol (pins en iin iout vdd vss):
+  - NMOS diode MN1 6u/6u, mirror MN2, series switch MSN 1u/1u;
+  - PMOS mirror MP1/MP2 20u/4u nf 2, pull-up MSP 1u/1u;
+  - en is 5 V (from s16_ls5).
+- New `s16_switch_matrix.sym`.
+- slot_16:
+  - XC is now the matrix;
+  - removed: RB0..3, the RR dummies, XPDV/XPDR, XDO0..11;
+  - XIS/XID added (std_inv_2 for en_3v3_b);
+  - bias_dist_pd pins unchanged: selbg = 0, iout1 → i_oa, ivcm → i_bg, iout0 → the replica's ivcm, iout2 off.
+- Ports dig_in7..23, ibias0, ibias1, vbias appended in the slot and top sheet, symbol and netlist.
+- check_sheets: 14 sheets, 0 mismatches. Slot and top: 0 IS MISSING, no net<N>. Commit 899dbfd8.
+- Smoke check (typical, 27 / 125 °C, commit 32b4bae2):
+  - xgates fine: 5 mV drop, < 0.4 % change over temperature;
+  - receiver +5.2 %;
+  - a shared source net splits one leg: 2.56 µA each (−49 %). Reported; no redesign without the owner.
+- Open:
+  - 5 testbenches place the top symbol and now have 20 open pins (not touched);
+  - the slot CACE template drives only dig_in0..6, so the deck needs reworking for the matrix.
+
+## 2026-12-13 04:30 UTC: bias_dist_pd redesign, per-channel sources (owner: "DO NOT WASTE TIME WITH bias_dist_pd LEFT AS IT IS")
+
+- bias_dist_pd (81 devices):
+  - irb, ivcm, s2d_iref and d2s_iref each get four cascoded legs: OA, BG, harness receiver, external receiver;
+  - iref (bus 3) gets OA and BG legs;
+  - selection is one-hot by cascode gate (TN / TP / PU) from the decoder's 28 select lines;
+  - ivcm follows BRB.
+- s16_bias_rx outputs the gate lines vpg / vpc (MPR 24u/4u nf 4 + MPRC 12u/1u nf 2).
+- s16_switch_matrix.sch: the 14 bias xgates are gone; the select lines, gate lines and bus3 are now ports. The decoder is unchanged.
+- check_sheets 0. Commit 169c15ca.
+- Smoke check (bdadd2a1): each channel gets its own leg.
+  - Currents at 27 / 125 °C: OA 4.89 / 5.47 µA, BG 5.24 / 5.65 µA, harness and external 5.08 µA.
+  - OA off keeps irb and ivcm.
+- Open: the testbenches and CACE templates of pad_ref_rb and bias_dist_pd still place the old bias_dist_pd symbol.
+
+## 2026-12-13 06:15–06:50 UTC: s16_bias_rx absorbed into bias_dist_pd; wired sheets (owner: "Wires, not labels")
+
+- bias_dist_pd now holds the receivers H0, H1 and E (99 devices). The ports iin_h0 en_h0 iin_h1 en_h1 iin_e en_e replace vpg_*/vpc_* in the same position.
+- Matrix: receivers removed; new ports en_rxe, en_rxh0, en_rxh1, rx_ext_in, in l2-slot's order.
+- Slot rewired. s16_bias_rx deleted. Commit 1c3f2489.
+- Wired sheets:
+  - bias_dist_pd: a58356d4.
+  - s16_sm_decoder: 235 nets, 0 labels; 132c903d.
+  - s16_switch_matrix: 90 nets, 0 labels; 0a9febc5.
+- Each sheet: 0 mismatches against the netlist from before its redraw. sel_smoke results unchanged.
+- Tools: scripts/g2slot/wiresheet (grid router that follows xschem's connection rules, plus level-column placement) and scripts/g2slot/bias_dist.
+- Open:
+  - l2-slot's layout folder macros/s16_ctrl/s16_bias_rx;
+  - the decoder sheet is dense around the cells;
+  - the matrix section titles are stale;
+  - the pad_ref_rb and bias_dist_pd testbenches use old symbols.
+
+## 2026-12-13 07:00–07:35 UTC: testbenches and CACE templates on the new symbols
+
+- pad_ref_rb (9a46751b):
+  - testbench and templates on bias_dist_pd 1c3f2489;
+  - fixed a select stub that sat on the ground wire (the symbol is taller now);
+  - netcheck now fails on any "shorted" message;
+  - deck: BG 149/180, OA 53/180 (vcm, because ivcm follows BRB).
+- bias_dist_pd testbench (d166062d): new spec; typical results all pass, except the supply regression row (4.7 %, receiver legs).
+- slot_16 deck (de6dc195):
+  - 24-bit code word;
+  - supply params renamed pv3/pv5: ngspice substituted the .param vdd3 for the matrix's net vdd3, so the decoder ran unpowered;
+  - BG 14/14, OA 3/17, disabled 3/4 (vdd_3v3 675 nA at ff 125 C).
+- Top testbenches and top symbol (cdc086ba):
+  - dig_in8 overlapped s16_an_0 (my 899dbfd8): fixed;
+  - key d20 set; mode sequence on the code word; results as expected.
+- Reported to the coordinator. Not mine, left for g1-test-decks: top CACE tb_ac / tb_dc.

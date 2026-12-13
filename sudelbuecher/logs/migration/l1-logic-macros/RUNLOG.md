@@ -171,3 +171,276 @@ Times UTC, 2026-12-01.
   identifiers only. Re-exported (23 turns, through 16:11 Berlin) with the model redaction alone (41 identifiers); the
   full address never appears in the displayed conversation, only fragments in this session's own commands, which
   now stay as written.
+
+## 8 Dec 2026: task R step 1 (re-join and stretto round), report
+
+- 16:54 UTC, coordinator (owner, 8 Dec): report by 9 Dec 10:00 UTC, for each logic / glue macro used in the pads or the
+  slot: its outline, its changes since 4 Dec, compactness proposals with sizes before / after, and what the block
+  must supply. No cell change until the coordinator confirms.
+- Measured:
+  - `scripts/l2_slot/lu_check.py` on the six glue cells in use: LU.3 / LU.4 worst 4.14 um, LU.7 lowest 8.6 %, no
+    double ring.
+  - Tap contacts per `tap_2`: 3 n-tap, 2 p-tap.
+  - Instance positions in `s16_ctrl`, `s16_ls5` and `s16_mode` (migration e269f33a): `s16_ls5` is 32 % filled and
+    takes 52 % of `s16_ctrl`.
+- 17:30 UTC: `docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md`, `claude/l1-logic-macros` b7d405f5 (fast-forwarded
+  to migration e269f33a first). Proposals:
+  - P1: `s16_ls5` repack, 632 -> about 370 um2.
+  - P2: mirrored xgate stacking, 78 um2.
+  - P3: tapless std row cells plus `std_tap_2`, 69 to 88 um2.
+  - P4: pads unchanged.
+
+  Sent to the coordinator; waiting for confirmation. Changes are due 9 Dec 20:00.
+- 17:07 UTC, coordinator: report received; change nothing until the owner decides.
+- 17:17 UTC, coordinator, task R step 1 GO (owner, 8 Dec 17:20; migration 2ee0ed12, section "Decisions"): build P1.
+  `s16_ls5` is assigned to this session. P2 goes to l2-slot, P4 to l2-output-pad; P3 is not in this round.
+- 17:25 UTC, owner via the coordinator: "Make it faster if you can"; target 18:15 UTC.
+- 17:26 UTC: `s16_ls5` repacked, `claude/l1-logic-macros` 2117c819.
+  - Built with l2-slot's flow: `scripts/l2_slot/p3block.py`, with only the s16_ls5 entry changed; it reproduced the
+    old cell first (XOR 0).
+  - Size: 27.13 x 23.30 -> 18.90 x 17.00 um (632.1 -> 321.3 um2).
+  - Checks: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, lu_check ok, PNG.
+  - Abutment test (`macros/glue/scripts/s16_ls5_abut.py`: r0 r0, r0 MY, MY r0, r0 MX): KLayout DRC 0 in each case.
+  - The bottom channel went 3.5 -> 0.35 um. The router managed with every trial channel: 2.8, 2.1, 1.4, 0.7 and
+    0.35 um.
+  - W 18.7 -> 18.9: an outer-track Metal2 wire stuck out 0.05 um past the boundary.
+  - Commit and outline sent to the coordinator and l2-slot. l2-slot re-places `s16_ctrl`.
+
+## 9 Dec 2026
+
+- 16:25 UTC, l1-pmos-arrays relayed the owner's request of 9 Dec: the l1 agents share one set of rules and skills.
+  The shared skill is `.claude/skills/gate-line-mos-primitives/`: SKILL.md R1-R9 from l1-nmos-arrays, PMOS companion
+  R10-R14.
+  - Added `logic_gf180mcuD.md` (lessons L1-L9), `claude/l1-logic-macros` deac4706. Documentation only.
+  - R2 (more than one via per connection) on `s16_ls5`: its routing, from l2-slot's router, has 6 of 7 Via1 and 11 of
+    15 Via2 connections on a single cut.
+  - Asked the coordinator: fix it in `s16_ls5` (option a) or in l2-slot's router (option b). No cell changed.
+
+## 12 Dec 2026 (owner, directly in this session)
+
+- **xschemrc.** `macros/s16_ctrl/schematic/xschem/xschemrc` was already on `migration` (coordinator, 2f44e8b7). Merged
+  it into this branch: the three sheets netlist with 0 missing symbols.
+  - Testbenches rc: put on the project template, importing `../../schematic/xschem/xschemrc` (1d58eb04). The netlists
+    are identical, and the run scripts' `-o` folder is kept.
+  - A push was rejected because the owner had pushed hand edits of the s16 sheets to this branch this morning
+    (a932541e). Merged them (9ef62a41); the sheets still netlist with 0 missing symbols.
+- **`xgate.sym`.** Imported unchanged on 1 Dec from `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` 96a93f8 (eb83fc11).
+  Its sha256 still matches `PROVENANCE.md`.
+- **Owner's decision: retire `s16_ls5` as a layout primitive.** The owner is redesigning the switch matrix and the
+  control logic; the l2 layouters build arrays of `std_inv_2`, `level_shift_5v` and `hv_inv_1`.
+  - Measured Tim's pitches from his GDS: shifters at 8.91 um with overlapping rings, the 3.3 V row on the bit pitch,
+    `hv_inv_1` at 2.68 um.
+  - `scripts/array_test.py`, 4 bits: KLayout DRC 0 at 36.48 x 29.2 um, with a vdd5 Metal2 bridge between shifters and
+    one vdd5 n-well.
+  - README section 7 (a32e2081). Sent to the coordinator and l2-slot.
+- **Owner: "explore whether Tim's level shifter arrays mirror some of the macros".** Read
+  `gf180mcu_ocd_ip__biasgen` 96a93f8 from its Magic sources (converted to GDS).
+  - **Delivered bias generator** (`be0p` x3, `ben1um` x3, `ben250nm`, `fe`) and `voltgen`: shifters upright in one
+    orientation (r180), not mirrored; rings overlap 0.84 um at pitch 8.91 um.
+  - **`be0n` / `be1n` / `be1p`:** not instantiated anywhere; from the first IHP port. Shifters lie on their side,
+    alternately r270 / m135 (mirror images); vdd5 sides 0.14 um apart, vss sides overlapping 0.64 um.
+  - **Standard cells** are mirrored per bit group; `hv_inv_1` all m90.
+  - **Both rows checked with our copy** (4 shifters): KLayout DRC 0, LVS match, negative test fails.
+    - Upright: 36.48 x 16.31 um.
+    - Mirrored: 64.86 x 9.75 um; its seams need Metal1 / Metal2 / n-well / Dualgate joins on the vdd5 side and only
+      a Dualgate fill on the vss side.
+  - **Two test artefacts on the way, found and fixed:**
+    - glue cells must be flattened in the KLayout reference (the substrate becomes a sixth pin);
+    - a generic join across the vss overlap breaks LVS.
+  - README section 7, `scripts/array_mirror_test.py` (dbf65a56).
+- **Chat log re-exported** through the record stamped 2026-12-12 07:00 Berlin (33 turns). Header line without a
+  model name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in, as the owner asked
+  on 4 Dec.
+- **Owner's new `xgate.sym`** (3d12c397). Pins and order are unchanged; the pins moved. It disconnected all ten xgates
+  of the then-current `s16_ctrl.sch` (every pin on netN), without an xschem warning.
+- **No testbench schematics in this library.** All glue testbenches are SPICE decks written by Python; they include
+  the cell netlist and never read the symbol.
+- **Owner's instruction: push updates up, get `s16_ctrl.sch` from l2-slot, tell the agents above to update their
+  sheets.**
+  - Took the owner's `s16_ctrl.sch` and `s16_mode.sym` from `claude/l2-slot` 06ea285f into this branch (0fbdf22e).
+  - Netlisted every sheet using a changed symbol, old against new:
+    - same as before: `s16_ctrl` XT1-XT10, `d2s_slot`, both output-pad drafts;
+    - break: `level_shift_5v.sch`, PMOS supply pin renamed `vdd5` while the symbol's implicit port is `vdd`, so the
+      supply floats in every hierarchical netlist;
+    - break: `s16_mode.sch`, net `valid` merged into `vss`.
+  - Both breaks reported to the owner, not fixed.
+  - Messages to the coordinator, l2-slot and l2-output-pad.
+- **Owner fixed the `valid`/`vss` short in `s16_mode.sch`** (ed7c6998). Checked: `s16_mode` netlists exactly as before
+  the owner's edits. Every other affected sheet is unchanged too, apart from the still-open `level_shift_5v` supply.
+- **Propagated upward ("not vice versa").** The 8-file set (4 symbols, `s16_ls5.sch`, `s16_mode.sch`, `s16_ctrl.sch`,
+  `s16_mode.sym`) from c84dccc9 went to the coordinator and l2-slot.
+  - Tested on migration 2f44e8b7: all netlists are identical, up to the project top.
+  - The sheets without their symbols would leave 101 glue pins dangling.
+  - `level_shift_5v.sch` is held back: its supply break waits for the owner.
+- **Owner renamed the `level_shift_5v.sch` supply pin back to `vdd`** (d813bcd7) and realigned a text in `s16_ls5.sch`
+  (4f7b3489). Checked: no `vdd5` left.
+  - The 9-file set (the 8 files plus `level_shift_5v.sch`) on migration 2f44e8b7 gives netlists identical to
+    migration's: the cell, `s16_ls5`, `s16_mode`, `s16_ctrl`, `s16_ctrl_tb`, `slot_16`, the project top, `d2s_slot`
+    and the output-pad drafts. The branch as it stands is identical too.
+  - Propagated to the coordinator and l2-slot, replacing the 8-file message.
+- **Owner's corrections, relayed by the coordinator, all fetched and checked:**
+  - duplicate label `l51` deleted in `s16_ctrl.sch` (40d7537e);
+  - `S1_P` named in `level_shift_5v.sch` (671dcb79);
+  - label flip in `s16_ctrl.sch` (490927f8).
+
+  Every netlist is unchanged.
+- **Task from the coordinator (owner's request, 12 Dec): a human-readable xschem sheet of the proposed switch matrix**
+  (`docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, migration c6b9f34f).
+  - **Delivered** as f6a040a8:
+    - `macros/s16_ctrl/schematic/xschem/s16_switch_matrix.sch`;
+    - placeholder blocks `s16_sm_decoder.sym` and `s16_bias_rx.sym`;
+    - `render/s16_switch_matrix.png` and `.pdf`;
+    - generator `scripts/gen_s16_switch_matrix.py` and check `scripts/check_s16_switch_matrix.py`.
+  - **Content:** decoder block, then one xgate column in three bands (signal crossbar; pad voltages and monitors;
+    bias-current crossbar with receivers), then trunks. Each control is a straight wire from its decoder pin. Truth
+    tables, and OPEN 1-6 in red.
+  - **Checks:**
+    - 0 IS MISSING, no `net<N>`;
+    - 44 of 44 instances pin-exact;
+    - `sch_lint`: no SHORT, 72 intended THROUGH (supply pins on the column trunks).
+  - **Fixed on the way, after reading the render:**
+    - truth tables moved to a right column, in a larger font;
+    - markers moved out of wire areas;
+    - duplicate decoder pin names removed.
+  - Reported to the coordinator; waiting.
+- **Owner, 12-13 Dec: the full document and the sheet in the same branch.**
+  - 29ee47de: `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md` and a README next to the sheet.
+  - e2df6b18: the coordinator's draft `S16_SWITCH_MATRIX_MODES.md`, taken from migration onto this branch.
+- **Owner, 13 Dec: switch matrix revision 2.** The owner's instructions:
+  - use the existing sb switches;
+  - one bus line each for the external current, the external voltage and the monitor;
+  - smaller resistors ("why were they 50 kOhms?");
+  - `pad_ref_rb`, `oa_core_pd` and `bg_core_pd` become full macros;
+  - decisions 1-6;
+  - separate switch columns for signals and for bias.
+- **Delivered as 17a7e3e4:**
+  - **Sheet:** two columns.
+    - West, group A: signals, bus 0/1.
+    - East: group B1, voltages on bus 2 (VCM / VREF external, MON); group B2, currents on bus 3 (BIN / BOUT / BRB
+      external, IREF).
+    - Decoder in the middle, with pins on both sides and `dig_out[11:0]`.
+    - XBL, `XMRF`, `XOA2/3`, `XBG2/3` and `XEX2/3` are gone; new are `XMVR`, `XIOA`, `XIBG` and `XEXT`.
+    - `XRB_*` renamed `XIRB_*`.
+    - TO CONFIRM 1-5 in red.
+  - **Docs:** MODES rewritten as revision 2, with decisions, bit map, read-back map, priority, resistor rationale and
+    the macros section; SHEET doc and README rewritten.
+  - **Resistors:** RB0/RB1 5 k, RB2/RB3 2 k.
+    - Why 50 k: g2-slot's criterion 3 of 1 Dec, protection against an unpowered slot, based on analog_switch_small's
+      ~7 mA.
+    - Why it is moot: the harness bus switch, and the xgate's ~0.26 mA unpowered.
+    - At 10-50 µA of bias current, 50 k would drop 0.5-2.3 V.
+  - **Checks:** 0 IS MISSING, no `net<N>`, 41 of 41 instances pin-exact; `sch_lint` no SHORT, 64 THROUGH (supply pins
+    only).
+  - **Messaged:** the coordinator (take MODES rev 2 onto migration; assign the macro builder) and l2-slot (macro
+    request; resistor change pending).
+- **Owner, 13 Dec: TO CONFIRM 1 (priority order) and 2 (pull-down while not valid) confirmed.** "Simulate the bus resistors
+  in modes E and F."
+  - **55d2d9a0:** markers 1 and 2 removed from the sheet, docs updated, first simulation stages.
+  - **13f4758f: `macros/s16_ctrl/verification/bus_resistors`.**
+    - **Bench:** the input pad's own loop and closed-loop benches (g2-input-pad `scripts/sim`) plus the E / F bus branch.
+      The branch is the xgate, RB swept 0 to 500 k, the harness `analog_switch_med`, and Cbus 10 p to 1 n.
+      `analog_switch_med` is the harness's per-slot bus switch: `chipalooza_frame.sch` `x23[3:0]`, read from the
+      user's harness fork, cloned read-only to /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza.
+    - **Runs:** 1953, 0 errors.
+    - **Stability:** stable everywhere. Phase margin at least 89.7° (mode A 75.0°), gain margin at least 41 dB, no
+      overshoot.
+    - **Bandwidth:** up to about 100 k the value hardly matters, because gm·β is about 8 µS. The bus capacitance loads
+      the pad: 125 kHz at 10 p, 30 kHz at 50 p. 50 k and 200 k settle slower than 5 k.
+    - **Instrument:** 1 MΩ costs 7 to 9.5 % of the signal.
+  - **Owner, mid-turn:** "acceptable for the (already crappy) input pad to become slower ... as long as the part remains
+    stable". So RB0 / RB1 = 5 k is closed. TO CONFIRM 3 now covers RB2 / RB3 only (MON load on the replica output,
+    to be checked with the `pad_ref_rb` macro).
+  - **Messaged:** the coordinator (take MODES onto migration; 4 and 5 still open) and l2-slot (RB0 / RB1 closed;
+    RB2 / RB3 check for `pad_ref_rb`).
+- **Coordinator, relaying the owner's decisions of 13 Dec: TO CONFIRM 4 and 5.**
+  - **TO CONFIRM 4:** read-back pages via PG = `dig_in[23:22]`: decoded state / `dig_in[11:0]` / `dig_in[23:12]` /
+    0xAAA. The mux ignores KEY / valid; `enable` does not gate it. Today `dig_out` is held low by XDO0..11.
+  - **TO CONFIRM 5:** l2-slot the layouts; g2-slot the full macros. RB2 / RB3 go to g2-slot's `pad_ref_rb` deck.
+  - **7c8cdedd:** recorded in MODES, SHEET doc, README and sheet. Checks clean; read-back = 12 `mux4_2` + 2 tie cells.
+  - **Gate-level `s16_sm_decoder`:** the owner asked whether I take charge. I offered schematic + logic verification
+    here, with the level-shifter rows to l2-slot; waiting for the owner's go (coordinator told).
+- **Gate-level `s16_sm_decoder`** (owner's go via the coordinator; owner in session: check pattern 0xBAD, "symbols ... unless
+  you find a symbol library"). 2f429bf4, which also merges origin/migration (clean).
+  - **Cells:** 122 logic gates (30 inv, 44 nand2, 48 nor2), 12 `std_mux4_2`, 2 tie cells, 37 `s16_ls5` interface rows
+    for l2-slot. Generated by `gen_s16_sm_decoder.py` from a logic table.
+  - **Interface:** added 5 V outputs `en_oa_b`, `en_bg_b`, `en_rb` / `en_rb_b`, `bch_s2d_b`, `bch_d2s_b`; the symbol now
+    has 75 pins.
+  - **New glue cell `std_mux4_2`, and a PDK symbol fault.** The PDK xschem symbol `mux4_2.sym` has the wrong pin order
+    against its subckt (also `mux4_1`, `and3/4`, `or3/4`, `nor3b/bb`, `oa21`, `oa22`, `oai21`, `oai22`). Fixed with
+    `mux4_2_portfix.sym`; LVS match / match.
+  - **Checks:** exhaustive logic check, 2^25 vectors × 81 outputs, 0 mismatches (fault injection caught).
+    Transistor-level spot check, 38 × 81, 0 wrong at 4 corners / supply sets.
+  - **Bug found by the spice check:** a tie cell's VSS label on `XRB0`'s VDD pin. Fixed by placing cells by their
+    extent; the supply-pin assertion was added.
+  - **Docs:** `S16_SM_DECODER.md` (with the level-shifter list) and MODES. Coordinator told.
+- **Decoder layout** (owner confirmed in session: full block here; later "time to finished layout is more important than
+  compactness"). Coordinator deadline ~06:00 UTC.
+  - **9f3acbe4, pushed 03:28:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, 469.0 × 90.64 µm.
+    - **Placement:** 37 slices (hv_inv_1 / level_shift_5v R180 / std_inv_2, 12.6 µm pitch) bottom; 136 std cells in 4
+      rows above.
+    - **Routing:** l2-slot's s16_core builder/router imported unchanged (OpenROAD via nix was refused by the permission
+      classifier; not pursued).
+    - **Variants:** the 4.2 µm row gap left 1-2 unroutable pins per attempt; 7.0 routed in 2 attempts.
+    - **Fixes:** muxes spread so no row ends with a mux (LU.4 18.7 µm → 0 over); same-net Metal2 notch fill at the
+      slice inverters' pin A (M2.2a 15 → 0).
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, lu_check clean, rebuild XOR 0.
+  - **Pins:** 109 Metal3 on the edges.
+  - **Side fix:** `verify_logic` read `sys.argv[1]` when imported (stray all/ build/ check/ folders, removed).
+  - Coordinator told.
+- **Switch-matrix layout** (coordinator: "go for the new block. cut corners with the layout. you have space on the slot",
+  target ~09:00 UTC; owner confirmed in session; "do away with the art" for this digital block). Pin edges agreed with
+  l2-slot: harness pins east, the rest west, vdd3 bottom, vdd5 / vss top.
+  - **08858cf1, pushed ~04:40:** `macros/s16_ctrl/layout/s16_switch_matrix.gds`, 578.2 × 210.14 µm, 36 cells.
+    - **Contents:** decoder 9f3acbe4 (sub-block), 31 xgates in two rows under their decoder outputs, 2 pull-downs
+      (`l2s_n_w1l1`), RB0..RB3 (bg_res cells, R270, east channel).
+    - **Not included:** the receivers; their nets are west pins.
+  - **Routing faults found and fixed in the driver** (l2-slot's router unchanged):
+    - **Pin lanes:** the router prefers vertical Metal3, so the first nets ran along the edge column and cut every later
+      one-node pin window off (64 failures even with wide channels). Fix: a 2.6 µm Metal3 lane per pin, blocked between
+      pins.
+    - **Grid phase:** a decoder placed off the 0.7 µm grid left the middle one of three adjacent 0.7 µm pins
+      (`dig_out[2]`) without access. The decoder now sits on a multiple of 0.7.
+    - **Empty targets:** an empty port target now counts as a failure (the router crashed on it).
+    - **Small fixes:** a same-shape Metal3 notch filled; the supply pads were 1 nm off grid (`int(1.4 / 0.001)` gives
+      1399), now rounded.
+  - **netgen mismatch** on the earlier build: `ibias0` / `ibias1` touch no device here, so they got no extracted pin.
+    They are now not block pins, and the references leave them out.
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, latch-up clean, rebuild XOR 0.
+  - **Pins and outline:** sent to l2-slot at ~04:30, unchanged in the final block. Coordinator and l2-slot told.
+- **Chat log re-exported** through the record stamped 2026-12-13 05:41 Berlin (59 turns). Header line without a model
+  name. Model identifiers redacted: 4 IDs, 31 names, 0 left. The owner's e-mail stays in.
+- **Switch matrix rebuilt with 17 xgates** (owner via the coordinator, ~04:45: "17 gates with the new bias_dist_pd"). Seven
+  messages had queued while I built 08858cf1, so it was against the superseded rev 2.
+  - **dba6c16b, pushed ~04:52:** the sheet and symbol are g2-slot's, taken by path from `claude/g2-slot` 169c15ca, with
+    `s16_bias_rx.sch` / `.sym`. 22 cells: decoder, 17 xgates, 2 pull-downs, RB0..RB3.
+  - **Pins:**
+    - Top edge, as l2-slot / coordinator asked: the 28 select lines, en_rb_b and bch_* at x 8..50, bus3 at x 196.35,
+      en_rx* and rx_ext_in at x 219..223.
+    - West and east pins keep their 04:31 slots; supply pads and outline (578.2 × 210.14) unchanged.
+    - No pin for ibias0/1 or vpg_*/vpc_*: only the receivers touch them.
+  - **Driver changes:** top-edge Metal3 lanes; one-node supply windows; `block_pins()` drops untouched ports in the pin
+    plan and the references.
+  - **Checks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match (1228 devices), latch-up clean,
+    rebuild XOR 0. A local .gitignore covers the check intermediates.
+  - **Docs:** the sheet doc and xschem README now say `gen_s16_switch_matrix.py` writes rev 2 and must not be run over
+    g2-slot's sheet.
+  - l2-slot (commit + pin list + the symbol difference) and the coordinator told.
+- **Correction (owner, ~07:00):** I had said the 17-xgate block was not yet in `tatzelbrumm/gf180_cm_slot16`, without
+  checking. That was false. Its `main` a3e981e (06:20 UTC) `final/gds/slot_16.gds` holds `s16_switch_matrix`, which is
+  XOR 0 against dba6c16b. The coordinator had also said that 15336b31 contains it. Rule from now on: never state where
+  something is without reading it first.
+- **Clean re-layout** (owner: "clean up the HORRIFIC switch matrix layout and its s16_sm_decoder"; sketch c48a9289,
+  GO ~07:00). Pushed in cba81ac7 (verified as the remote head).
+  - **Decoder:** 262.5 × 118 µm.
+    - Rows: level-shifter row B (20 slices, outputs down), logic in 4 rows placed toward what it drives, row T (17
+      slices, mirrored, outputs up).
+  - **Matrix:** 272.3 × 162.8 µm.
+    - Rows: analog channel (RB0..RB3 at the west end, R90), xgate band (each xgate under its decoder output), decoder.
+  - **Both blocks:** DRC 0, LVS match, negative fails, Magic 0, netgen match, latch-up clean, XOR 0.
+  - **Edges:** from l2-slot. The west order is my proposal (1), not yet confirmed by l2-slot. No port changes (g2-slot
+    told).
+  - **Fixes on the way:**
+    - first slice too close to the west lanes (X0 3.5);
+    - logic jammed against the east edge (7 µm east margin);
+    - bottom-west pins inside the bottom edge's Metal3 band (west pins start at 3.85);
+    - xgate band too tight around the pairs (+4 µm).
