@@ -9,11 +9,15 @@
 * Pad pins DVDD DVSS VDD VSS pad; core-edge pins (to the slot) outn outp vref vbp vcm x y.
 * Rsub (VSS to DVSS through the p-substrate, 1 Ohm, lvs_ignore) stays here: the pad part is the only part with both.
 * Includes: s2d_units.spice s2d_pad_in.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice
-.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
+* xc, yc: the CMFB units XM1 / XM2 sit in the pad part since 13 Dec (owner: all six DDA units in one block in the
+* pad's free left column); their drains xc / yc cross to s2d_slot (l2-input-pad)
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y xc yc
 Xp DVDD DVSS VDD VSS pad ana s2d_pad_in
 XA1 x y ana vref DVDD DVSS vbp unit_r2
 XA2 x y ana vref DVDD DVSS vbp unit_r2
 XF1 x y vcm outp DVDD DVSS vbp unit_r2
 XF2 x y outn vcm DVDD DVSS vbp unit_r2
+XM1 xc yc outp vcm DVDD DVSS vbp unit_r2
+XM2 xc yc outn vcm DVDD DVSS vbp unit_r2
 Rsub DVSS VSS 1
 .ends gf180mcu_IOPadSingle2Diff

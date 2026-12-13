@@ -9,12 +9,14 @@
 *   macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
 * Subcircuits below the two tops renamed tbp_<name> (no clash with a DUT cell of the same name).
 * from macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice
-.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y xc yc
 Xp DVDD DVSS VDD VSS pad ana tbp_s2d_pad_in
 XA1 x y ana vref DVDD DVSS vbp tbp_unit_r2
 XA2 x y ana vref DVDD DVSS vbp tbp_unit_r2
 XF1 x y vcm outp DVDD DVSS vbp tbp_unit_r2
 XF2 x y outn vcm DVDD DVSS vbp tbp_unit_r2
+XM1 xc yc outp vcm DVDD DVSS vbp tbp_unit_r2
+XM2 xc yc outn vcm DVDD DVSS vbp tbp_unit_r2
 Rsub DVSS VSS 1
 .ends gf180mcu_IOPadSingle2Diff
 * from macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice

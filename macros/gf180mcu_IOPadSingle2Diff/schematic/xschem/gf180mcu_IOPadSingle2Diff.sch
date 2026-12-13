@@ -83,3 +83,22 @@ N 1080 -840 1800 -840 {lab=outp}
 N 1360 -820 1800 -820 {lab=outn}
 N 560 -460 1800 -460 {lab=x}
 N 600 -440 1800 -440 {lab=y}
+C {unit_r2.sym} 2100 -1060 0 0 {name=XM1}
+C {devices/lab_pin.sym} 2060 -980 0 1 {name=lm900 sig_type=std_logic lab=xc}
+C {devices/lab_pin.sym} 2100 -980 0 1 {name=lm901 sig_type=std_logic lab=yc}
+C {devices/lab_pin.sym} 2000 -1080 0 0 {name=lm902 sig_type=std_logic lab=outp}
+C {devices/lab_pin.sym} 2000 -1040 0 0 {name=lm903 sig_type=std_logic lab=vcm}
+C {devices/lab_pin.sym} 2060 -1140 0 1 {name=lm904 sig_type=std_logic lab=DVDD}
+C {devices/lab_pin.sym} 2140 -980 0 1 {name=lm905 sig_type=std_logic lab=DVSS}
+C {devices/lab_pin.sym} 2140 -1140 0 1 {name=lm906 sig_type=std_logic lab=vbp}
+C {unit_r2.sym} 2400 -1060 0 0 {name=XM2}
+C {devices/lab_pin.sym} 2360 -980 0 1 {name=lm907 sig_type=std_logic lab=xc}
+C {devices/lab_pin.sym} 2400 -980 0 1 {name=lm908 sig_type=std_logic lab=yc}
+C {devices/lab_pin.sym} 2300 -1080 0 0 {name=lm909 sig_type=std_logic lab=outn}
+C {devices/lab_pin.sym} 2300 -1040 0 0 {name=lm910 sig_type=std_logic lab=vcm}
+C {devices/lab_pin.sym} 2360 -1140 0 1 {name=lm911 sig_type=std_logic lab=DVDD}
+C {devices/lab_pin.sym} 2440 -980 0 1 {name=lm912 sig_type=std_logic lab=DVSS}
+C {devices/lab_pin.sym} 2440 -1140 0 1 {name=lm913 sig_type=std_logic lab=vbp}
+C {devices/iopin.sym} 1800 -420 0 0 {name=p_xc lab=xc}
+C {devices/iopin.sym} 1800 -400 0 0 {name=p_yc lab=yc}
+T {XM1 XM2: the CMFB units, in the pad part since 13 Dec (owner: all six DDA units in one block in the pad's free left column); drains xc / yc go to s2d_slot} 1950 -1200 0 0 0.25 0.25 {}

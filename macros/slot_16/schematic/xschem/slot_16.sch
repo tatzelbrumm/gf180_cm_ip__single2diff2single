@@ -1096,3 +1096,13 @@ N 2280 310 2260 310 {lab=vss_5v0}
 C {devices/lab_pin.sym} 2260 310 0 0 {name=lb_XCBR_vss_5v0 sig_type=std_logic lab=vss_5v0}
 T {bypass caps of vcm_rb / vref_rb: macros/bypass_cap
 (owner 13 Dec); area in um2, layout picks the shape} 2130 350 0 0 0.25 0.25 {}
+N 2420 -820 2400 -820 {lab=s16_an_0_vref}
+C {devices/lab_pin.sym} 2400 -820 0 0 {name=lx_vref sig_type=std_logic lab=s16_an_0_vref}
+N 2700 -600 2700 -560 {lab=s16_an_0_xc}
+C {devices/lab_pin.sym} 2700 -560 1 1 {name=lx_xc sig_type=std_logic lab=s16_an_0_xc}
+N 2740 -600 2740 -560 {lab=s16_an_0_yc}
+C {devices/lab_pin.sym} 2740 -560 1 1 {name=lx_yc sig_type=std_logic lab=s16_an_0_yc}
+C {devices/iopin.sym} 4320 -380 0 0 {name=p_s16_an_0_xc
+lab=s16_an_0_xc}
+C {devices/iopin.sym} 4320 -360 0 0 {name=p_s16_an_0_yc
+lab=s16_an_0_yc}

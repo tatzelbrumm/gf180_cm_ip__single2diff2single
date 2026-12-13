@@ -10,7 +10,7 @@ Reference: netlist/source/unsplit/gf180mcu_IOPadSingle2Diff.spice with s2d_units
 part gf180mcu_IOPadSingle2Diff.spice and the same leaf cells); with --sheet also xschem's netlist of the drawn sheet
 schematic/xschem/s2d_sys.sch (hierarchical, every sub-sheet netlisted by xschem).
 Both are flattened to primitive devices (the pad cell gf180_cm_io__asig_in counts as one leaf device). Each reference
-device is mapped to its candidate by instance path (Xa.Xs.XA1 -> Xpad.XA1, Xa.Xs.<dev> -> Xslot.<dev>,
+device is mapped to its candidate by instance path (Xa.Xs.XA1 / XM1 -> Xpad.XA1 / XM1, Xa.Xs.<dev> -> Xslot.<dev>,
 Xa.XT.. -> Xslot.XT.., Xe / Xt -> Xslot.Xe / Xslot.Xt, Xp / Rsub -> Xpad.Xp / Xpad.Rsub); per device the model, the
 sizes (as scripts/check_xschem.py) and the nets are compared, the nets through one net map that must be a bijection
 with the 12 ports mapped to themselves. Exit status 0 only if everything matches. Pure Python standard library.
@@ -25,7 +25,8 @@ import check_xschem as C
 SRC = G.SRC
 LEAF = {'gf180_cm_io__asig_in'}
 COMMON = ['s2d_units.spice', 's2d_mpdda.spice', 's2d_pd.spice', 's2d_pad_in.spice']
-MAP = [(r'^Xa\.Xs\.(X[AF][12])\.', r'Xpad.\1.'), (r'^Xa\.Xs\.', 'Xslot.'), (r'^Xa\.(XT..)$', r'Xslot.\1'),
+MAP = [(r'^Xa\.Xs\.(X[AFM][12])\.', r'Xpad.\1.'),   # XM1 XM2 in the pad part since 13 Dec
+       (r'^Xa\.Xs\.', 'Xslot.'), (r'^Xa\.(XT..)$', r'Xslot.\1'),
        (r'^Xe\.', 'Xslot.Xe.'), (r'^Xt\.', 'Xslot.Xt.'), (r'^Xp\.', 'Xpad.Xp.'), (r'^Xp$', 'Xpad.Xp'),
        (r'^Rsub$', 'Xpad.Rsub')]
 
