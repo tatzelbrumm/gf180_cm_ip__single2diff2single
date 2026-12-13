@@ -4577,7 +4577,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.73,11.32;0.73,12.32;26.69,12.32;26.69,11.32)</value>
+    <value>polygon: (2.25,2.52;2.25,3.52;28.21,3.52;28.21,2.52)</value>
    </values>
   </item>
   <item>
@@ -4589,19 +4589,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.73,6.78;0.73,7.78;26.69,7.78;26.69,6.78)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'DF.14_MV'</category>
-   <cell>nen_s2d_pad</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (0.73,2.52;0.73,4.52;2.69,4.52;2.69,2.52)</value>
+    <value>polygon: (2.25,1.16;2.25,2.16;28.21,2.16;28.21,1.16)</value>
    </values>
   </item>
  </items>

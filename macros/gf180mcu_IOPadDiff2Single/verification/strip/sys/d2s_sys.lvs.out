@@ -1,0 +1,266 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Circuit 1 cell nfet_06v0_dss and Circuit 2 cell nfet_06v0_dss are black boxes.
+Warning: Equate pins:  cell nfet_06v0_dss is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0_dss is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0_dss                   |Circuit 2: nfet_06v0_dss                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0_dss and nfet_06v0_dss are equivalent.
+
+Circuit 1 cell pfet_06v0_dss and Circuit 2 cell pfet_06v0_dss are black boxes.
+Warning: Equate pins:  cell pfet_06v0_dss is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0_dss is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0_dss                   |Circuit 2: pfet_06v0_dss                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0_dss and pfet_06v0_dss are equivalent.
+
+Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u                        
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u and ppolyf_u are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+Flattening unmatched subcell gf180_cm_io__asig_out in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_sp2k in circuit gf180mcu_IOPadDiff2Single (1)(2 instances)
+
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VDD
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VDD
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
+Class gf180mcu_IOPadDiff2Single (0):  Merged 15 parallel devices.
+Class gf180mcu_IOPadDiff2Single (1):  Merged 5 parallel devices.
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VDD
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VDD
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
+Subcircuit summary:
+Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
+-------------------------------------------|-------------------------------------------
+ppolyf_u (4->1)                            |ppolyf_u (4->1)                            
+diode_pd2nw_06v0 (4->3)                    |diode_pd2nw_06v0 (4->3)                    
+nfet_06v0 (15->9)                          |nfet_06v0 (9)                              
+pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
+pfet_06v0 (10->6)                          |pfet_06v0 (6)                              
+nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
+cap_nmos_06v0_b (2)                        |cap_nmos_06v0_b (2)                        
+ppolyf_u_1k_6p0 (2)                        |ppolyf_u_1k_6p0 (2)                        
+diode_nd2ps_06v0 (4->3)                    |diode_nd2ps_06v0 (4->3)                    
+Number of devices: 46                      |Number of devices: 46                      
+Number of nets: 18                         |Number of nets: 18                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 2 symmetries.
+
+Subcircuit pins:
+Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
+-------------------------------------------|-------------------------------------------
+b                                          |b                                          
+vcn2                                       |vcn2                                       
+a                                          |a                                          
+en_hvd                                     |en_hvd                                     
+DVSS                                       |DVSS                                       
+vabp                                       |vabp                                       
+vabn                                       |vabn                                       
+DVDD                                       |DVDD                                       
+PAD                                        |pad                                        
+vfb                                        |vfb                                        
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes gf180mcu_IOPadDiff2Single and gf180mcu_IOPadDiff2Single are equivalent.
+Flattening unmatched subcell std_inv_2 in circuit d2s_slot (1)(2 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2 in circuit d2s_slot (1)(2 instances)
+Flattening unmatched subcell bias_tree_pd in circuit d2s_slot (1)(1 instance)
+Flattening unmatched subcell en_delay in circuit d2s_slot (1)(1 instance)
+Flattening unmatched subcell d2s_amp_slot in circuit d2s_slot (1)(1 instance)
+Flattening unmatched subcell d2s_unit_r2 in circuit d2s_slot (1)(4 instances)
+
+Cell d2s_slot (0) disconnected node: en_3v3_b
+Cell d2s_slot (1) disconnected node: en_3v3_b
+Class d2s_slot (0):  Merged 173 parallel devices.
+Class d2s_slot (0):  Merged 12 series devices.
+Class d2s_slot (1):  Merged 17 parallel devices.
+Class d2s_slot (1):  Merged 12 series devices.
+Cell d2s_slot (0) disconnected node: en_3v3_b
+Cell d2s_slot (1) disconnected node: en_3v3_b
+Subcircuit summary:
+Circuit 1: d2s_slot                        |Circuit 2: d2s_slot                        
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (101->33)                        |nfet_06v0 (33)                             
+pfet_06v0 (136->38)                        |pfet_06v0 (48->38)                         
+ppolyf_u_1k_6p0 (20->5)                    |ppolyf_u_1k_6p0 (20->5)                    
+pfet_03v3 (4->2)                           |pfet_03v3 (4->2)                           
+nfet_03v3 (4->2)                           |nfet_03v3 (4->2)                           
+Number of devices: 80                      |Number of devices: 80                      
+Number of nets: 48                         |Number of nets: 48                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 7 symmetries.
+
+Subcircuit pins:
+Circuit 1: d2s_slot                        |Circuit 2: d2s_slot                        
+-------------------------------------------|-------------------------------------------
+en_3v3                                     |en_3v3                                     
+iref                                       |iref                                       
+vabp                                       |vabp                                       
+vabn                                       |vabn                                       
+en_hvd                                     |en_hvd                                     
+vfb                                        |vfb                                        
+vdd                                        |vdd                                        
+vdd3                                       |vdd3                                       
+vcn2                                       |vcn2                                       
+vref                                       |vref                                       
+vss                                        |vss                                        
+vinp                                       |vinp                                       
+vinn                                       |vinn                                       
+a                                          |a                                          
+b                                          |b                                          
+en_3v3_b                                   |en_3v3_b                                   
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes d2s_slot and d2s_slot are equivalent.
+
+Subcircuit summary:
+Circuit 1: d2s_sys                         |Circuit 2: d2s_sys                         
+-------------------------------------------|-------------------------------------------
+gf180mcu_IOPadDiff2Single (1)              |gf180mcu_IOPadDiff2Single (1)              
+d2s_slot (1)                               |d2s_slot (1)                               
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 18                         |Number of nets: 18                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: d2s_sys                         |Circuit 2: d2s_sys                         
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+pad                                        |pad                                        
+vinp                                       |vinp                                       
+vinn                                       |vinn                                       
+vref                                       |vref                                       
+iref                                       |iref                                       
+en_3v3                                     |en_3v3                                     
+en_3v3_b                                   |en_3v3_b                                   
+DVDD                                       |DVDD                                       
+DVSS                                       |DVSS                                       
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes d2s_sys and d2s_sys are equivalent.
+
+Final result: Circuits match uniquely.
+.

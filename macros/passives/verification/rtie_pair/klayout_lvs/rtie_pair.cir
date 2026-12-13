@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 08/12/2026 17:23
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 20:14
 
 .SUBCKT rtie_pair dvdd dvss ng pg vss
 R$1 ng dvss vss 5000 ppolyf_u_1k_6p0 L=5U W=1U

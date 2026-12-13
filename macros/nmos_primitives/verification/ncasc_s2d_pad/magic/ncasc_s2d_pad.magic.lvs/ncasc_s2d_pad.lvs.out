@@ -31,12 +31,12 @@ Circuit 1: ncasc_s2d_pad                   |Circuit 2: ncasc_s2d_pad
 -------------------------------------------|-------------------------------------------
 y                                          |y                                          
 voutn                                      |voutn                                      
+vcmfb                                      |vcmfb                                      
+xc                                         |xc                                         
 vdd                                        |vdd                                        
 yc                                         |yc                                         
 x                                          |x                                          
 voutp                                      |voutp                                      
-vcmfb                                      |vcmfb                                      
-xc                                         |xc                                         
 vbnc                                       |vbnc                                       
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------

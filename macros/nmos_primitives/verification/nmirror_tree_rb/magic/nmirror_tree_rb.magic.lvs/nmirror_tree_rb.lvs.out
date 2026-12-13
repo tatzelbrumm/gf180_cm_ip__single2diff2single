@@ -14,11 +14,11 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class nmirror_tree_rb (0):  Merged 8 parallel devices.
+Class nmirror_tree_rb (0):  Merged 6 parallel devices.
 Subcircuit summary:
 Circuit 1: nmirror_tree_rb                 |Circuit 2: nmirror_tree_rb                 
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (11->3)                          |nfet_06v0 (3)                              
+nfet_06v0 (9->3)                           |nfet_06v0 (3)                              
 Number of devices: 3                       |Number of devices: 3                       
 Number of nets: 3                          |Number of nets: 3                          
 ---------------------------------------------------------------------------------------
@@ -27,9 +27,9 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nmirror_tree_rb                 |Circuit 2: nmirror_tree_rb                 
 -------------------------------------------|-------------------------------------------
+vbp                                        |vbp                                        
 vss                                        |vss                                        
 ni                                         |ni                                         
-vbp                                        |vbp                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nmirror_tree_rb and nmirror_tree_rb are equivalent.

@@ -1,6 +1,13 @@
 # xschemrc of the slot_16 top sheet (g2-slot)
 if {![info exists ::env(PDK_ROOT)]} { set ::env(PDK_ROOT) /foss/pdks }
 set PDK_ROOT $env(PDK_ROOT)
+if {![info exists ::env(PDK)]} { set ::env(PDK) gf180mcuD }
+# the PDK's own xschemrc (model paths, GF180mcu menu), once: as in schematic/xschem/xschemrc, which sets PDK after it,
+# because re-sourcing it resets XSCHEM_LIBRARY_PATH
+if {![info exists PDK]} {
+    source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+    set PDK $env(PDK)
+}
 # xschem's own generic symbols (devices/lab_pin.sym, ipin, opin, title, ...)
 append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
 append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library

@@ -9,6 +9,7 @@ netlists (lvs_split.py).
 
     [SPLIT_CUT=g7] [SPLIT_PRIMS=<dir>] python3 scripts/l2_output_pad/lvs_ref_split.py pad    ->  netlist/layout/gf180mcu_IOPadDiff2Single_struct.spice
     python3 scripts/l2_output_pad/lvs_ref_split.py slot   ->  netlist/layout/d2s_slot_struct.spice
+    python3 scripts/l2_output_pad/lvs_ref_split.py strip  ->  netlist/layout/strip/d2s_slot_struct.spice (task R strip)
 """
 import importlib
 import os
@@ -27,7 +28,12 @@ PARTS = {
     "pad": dict(module="build_split_pad", top="gf180mcu_IOPadDiff2Single", ports=f"PAD {XING} DVDD DVSS VDD VSS"),
     "slot": dict(module="build_d2s_slot", top="d2s_slot",
                  ports=f"vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b {XING}"),
+    # task R: the strip cell d2s_slot (build_strip.py), its reference in netlist/layout/strip/
+    "strip": dict(module="build_strip", top="d2s_slot", out="strip",
+                  ports=f"vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b {XING}"),
 }
+# this round's l1 cells (build_strip.py)
+LR.NETLIST.setdefault("ncasc_d2s_pad", "macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_magic.spice")
 
 
 def struct(part):
@@ -53,8 +59,9 @@ def struct(part):
     txt = (f"* {top}: structural reference of the layout (scripts/l2_output_pad/lvs_ref_split.py {part})\n"
            + "".join(v if v.endswith("\n") else v + "\n" for v in defs.values())
            + f"\n.subckt {top} {cfg['ports']}\n" + "\n".join(inst) + f"\n.ends {top}\n")
-    path = os.path.join(LR.OUT, f"{top}_struct.spice")
-    os.makedirs(LR.OUT, exist_ok=True)
+    odir = os.path.join(LR.OUT, cfg["out"]) if cfg.get("out") else LR.OUT
+    path = os.path.join(odir, f"{top}_struct.spice")
+    os.makedirs(odir, exist_ok=True)
     open(path, "w").write(txt)
     return path
 

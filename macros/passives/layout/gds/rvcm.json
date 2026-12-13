@@ -32,7 +32,6 @@
  ],
  "stripe_owner": [
   "dummy",
-  "dummy",
   "RVCM.p0a",
   "RVCM.p0b",
   "RVCM.p1a",
@@ -60,29 +59,28 @@
   "RVCM.p11b",
   "RVCM.p12a",
   "RVCM.p12b",
-  "dummy",
   "dummy"
  ],
  "outline_um": [
   0.0,
   0.0,
-  47.6,
+  44.8,
   14.49
  ],
  "size_um": [
-  47.6,
+  44.8,
   14.49
  ],
- "area_um2": 689.7,
+ "area_um2": 649.2,
  "pins": {
   "vssv": [
    "Metal2",
-   22.4,
+   21.0,
    0.2
   ],
   "ivcm": [
    "Metal2",
-   5.6,
+   4.2,
    14.29
   ],
   "sub": [
@@ -95,15 +93,15 @@
   "RVCM_t6": [
    11.6,
    [
-    13,
-    15
+    12,
+    14
    ]
   ],
   "RVCM_t13": [
    12.2,
    [
-    14,
-    28
+    13,
+    27
    ]
   ]
  },

@@ -3,6 +3,88 @@
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-nmos-arrays` (from `migration`, merged
 again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md`.
 
+## Second review of 9 Dec ("reviewing in detail")
+
+Builder (all gate-line cells): via strips over the full contact line (no cap of 4 vias); same-net neighbours on one
+contact line with one via strip (array width where the pattern allows it); gate connections 2-3 vias where there is
+room; buses only from their first to their last landing (no full-width Metal2; pins are labels on the bus, l2 may
+move them); end dummies strapped by one Metal1 plate everywhere (no drain-side `vss` bus for them); shared buses
+ordered for the least crossing, crossing stubs share the overlap.
+
+| Cell | Owner | Now | W x H um |
+| --- | --- | --- | --- |
+| `nfold_rb_slot` | via strips over the full contact line; >1 via on the `vbnc` gate connections | 77 vias per side; 3 per gate end | 43.88 x 6.84 |
+| `nmirror_rb_slot` (back from RETIRED) | >1 via, full-width contacts; SF at the ends inside the dummies, dummies as narrow as SF | `* F IIPIPII F *`, dummies 1.0 um | 19.88 x 11.19 |
+| `nmirror_tree_rb` | one dummy per side, the one with matching width | MDTN7 (1.2 um) at each end, MDTN6 not drawn | 17.56 x 10.53 |
+| `nmirror_tree_s2d_pad` | NBPC at the array ends inside the dummies | `* C IIPPPPII C *` | 23.86 x 11.26 |
+| `nmirror_tree_slot` | NBPC symmetric inside the dummies; break up into upper and lower row | one `ni` line `* C AAIIPPAAAAPPIIAA C *`; BN (the upper row) out | 39.52 x 11.92 |
+| `nmirror_tree_pad` | explain; break up; review the dummies | ni mirror only: 2 x 4 legs `NI NABP NBP NABP` / `NABP NBP NABP NI`, NBPC at the ends, no inner dummy; BN out | 23.38 x 19.32 |
+| `nsink_d2s_pad` | why dummies in the middle? | two lines `SX SY SY SX` / `SY SX SX SY`, no inner dummy; ring with two contact rows (LU.7 5.6 %, 2.7 % with one) | 46.04 x 19.58 |
+| `nsink_s2d_pad`, `_narrow`, `_el` | full-size dummy at a row edge?; full-width contacts | BN and the dummy together in the middle; full-width via strips | 48.40 x 31.59, 29.32 x 56.44, 22.96 x 82.20 |
+| `oa_nsmall_slot` | different widths in one array make no sense | MC10 + MS2 (10 / 1, `vbr`) on one line; SKS, MS3 out | 24.24 x 6.64 |
+| `bg_nsmall_slot` | the same | retired (three single transistors for l2) | - |
+| `nsw_rb_slot` | l2 breaks it up | staging cell, unchanged apart from the builder | 7.60 x 10.36 |
+| `ncasc_d2s_pad`, `ncasc_s2d_pad`, `oa_npair_slot` | (builder) | strapped dummies: the `vss` bus in the centre channel is gone | 39.34 x 14.46, 26.96 x 13.78, 56.92 x 15.44 |
+
+Answers to the owner's questions:
+- `nmirror_tree_pad`, rationale: sizes from the sheet `bias_tree_pd` (branch `claude/g2-output-pad`,
+  `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6 nf 2, NBPC 2.4/6,
+  BN 6/6). The layout decisions were in `PRIMITIVES.md` ("Sizes and where they come from") and in the docstring of
+  `nmirror_tree_pad` in `scripts/primitives/nmos/nmos_arrays.py` (branch `claude/l1-nmos-arrays`); BN as one 6 um
+  finger: `claude/l2-output-pad`, `docs/migration/l2-output-pad/BACKANNOTATION.md` item 10. The cell held the `ni`
+  mirror in legs of 2 x 1.5 um (8 legs on a 3 x 3 grid placed for common centroids, the ninth position a dummy leg),
+  plus BN (the `vbn` diode, another gate) and NBPC (cascode bias, 1.2 um fingers) in extra rows. It is now the `ni`
+  mirror only (see the table); BN goes to the l2 stage.
+- `nsink_s2d_el`, `_narrow`: not ESD transistors; the same 17 sink fingers 6 / 6 um (`nfet_06v0`) as
+  `nsink_s2d_pad`. The row counts come from the strip widths of the input pad (l2-input-pad): EL at most 35.0 um
+  wide (2 per row: 22.96 um), the narrow strip 37 um (3 per row: 29.32 um). Four rows would take 5 per row: about
+  38 um with ring, just over both strips; two rows of 9 about 61 um. The one full-size dummy completes the 18-position
+  grid for 17 fingers; it now sits next to BN in the middle.
+  **Correction (l2-input-pad, 9 Dec, later):** the 35 / 37 um strips belonged to the old wide-pad build and are gone.
+  The current input design (75 um strip `s2d_slot`) uses only `nsink_s2d_pad`; `_el` and `_narrow` have no width
+  limit any more and are not instantiated. The south row there leaves about 38 um of height for the sink. So the row
+  counts of `_el` / `_narrow` have no reason left. **Owner: "retire nsink_s2d_el and nsink_s2d_narrow"** (done,
+  `macros/nmos_primitives/RETIRED.md`).
+- `oa_nsmall_slot`, `nsw_rb_slot`: l2-slot places MC10, MS2, SKS, MS3, TGN, TDN and SPD as its own single
+  transistors (l2-slot, 9 Dec). **Owner: "retire oa_nsmall_slot and nsw_rb_slot"** (done, `RETIRED.md`).
+
+## Rework after the owner's corrections of 9 Dec
+
+The owner: "accepting your step-1 work was completely premature", with a list of corrections per cell. Template now
+followed: the IHP primitive skills of the predecessor project (`sg13cmos5l_cm_ip__single2diff2single`, branch
+`sudel_buecher`, `agents/A3_oa_nmos_primitives/out/skill`, `agents/A4_oa_pmos_primitives/out/skill`). Lessons as
+a project skill: `.claude/skills/gate-line-mos-primitives/` (rules R1-R9, gf180mcuD values and pitfalls). Device
+changes for the sheets: `BACKANNOTATION.md`, first section. **None of this has been reviewed by the owner yet.**
+
+| Cell | Owner's correction | Now | W x H um before -> after | Vias per S/D stub |
+| --- | --- | --- | --- | --- |
+| `bg_npair_slot` | widen S/D for 3 or 4 vias | wide stubs | 28.28 x 17.32 (same) | 4 (dummies 2) |
+| `ncasc_d2s_pad`, `ncasc_s2d_pad` | the same | wide stubs | 39.34 x 15.12, 26.96 x 14.44 (same) | 4 (dummies 2) |
+| `nfold_rb_slot` | the same | wide stubs | 43.88 x 6.84 (same) | 4 |
+| `nab_d2s_pad` | widen if possible | wide stubs | 27.29 x 12.44 (same) | 4; seven stubs in the crossing centre channel 1 to 3 |
+| `nmirror_bd_slot` | widen if possible | wide stubs | 21.88 x 11.74 (same) | 3 (1.5 um islands) |
+| `nmirror_tree_rb` | widen if possible | wide stubs | 20.28 x 10.53 (same) | 2 (1.2 um islands) |
+| `oa_npair_slot` | widen if possible | wide stubs | 56.92 x 16.10 (same) | 4 (dummies 2) |
+| `oa_triode_slot` | widen if possible | wide stubs | 12.28 x 23.24 (same) | 2 (1 um islands) |
+| `nmirror_rb_slot` | widen if possible | retired since 3 Dec (`RETIRED.md`); not reworked | - | - |
+| `nmirror_tree_pad` | rotate 90 deg, poly by abutment | gate lines `ni` x 3 (same leg pattern) + `vbn` (BN); NBPC coda | 59.24 x 27.16 -> 22.96 x 37.22 (1609 -> 855 um2) | 2 to 4 |
+| `nmirror_tree_slot` | the same | gate lines `ni` (NBPC coda) and `vbn` (BN), drain sides facing | 164.00 x 10.71 -> 39.12 x 19.98 (1756 -> 782 um2) | 3 (NBPC 2) |
+| `nmirror_tree_s2d_pad` | the same | ONE gate line `ni` (I P P I in legs), NBPC coda; west side open as before | 29.85 x 22.61 -> 23.46 x 11.26 (675 -> 264 um2) | 3 (NBPC 2) |
+| `nsink_d2s_pad` | the same | three gate lines `vbn` (same leg pattern), P+ tap strip in the `vss` channel | 58.46 x 24.91 -> 37.84 x 28.50 (1456 -> 1078 um2) | 4 |
+| `nsink_s2d_pad` | the same | three gate lines (same cc_grid), tap strip with two contact rows (LU.7) | 62.18 x 35.79 -> 48.40 x 31.59 (2225 -> 1529 um2) | 3 to 4 |
+| `nsink_s2d_narrow` | the same | six gate lines, two tap strips | 41.66 x 64.10 -> 29.32 x 56.44 (2670 -> 1655 um2) | 4 |
+| `nsink_s2d_el` | the same | nine gate lines, four tap strips | 33.86 x 88.45 -> 22.96 x 82.20 (2995 -> 1887 um2) | 4 |
+| `nsw_rb_slot` | rotate, abutment, widen | gate lines `en_b` (TDN, SPD, SPD) and `en` (TGN), `ni` shared | 10.24 x 9.31 -> 7.60 x 10.36 | 2 (1 um islands) |
+| `nsw_s2d_pad` | rotate same-size devices, no duplicate M2, widen, break up | TDN, TPN, TNN on ONE line `en_3v3_b`, one bus per net; TGN, BNC out (l2) | 26.73 x 12.15 -> 6.04 x 6.46 | 2 |
+| `nen_s2d_pad` | gates by abutment, reverse one, short `kpm`, IN out | KP1, KP2 on ONE line `en_b`, `kpm` bridged (no pin); IN out (l2); turned 90 deg | 28.95 x 13.65 -> 28.83 x 4.68 | 2 |
+| `nmisc_d2s_pad` | the same, short ones out, no redundant M2 | PDE1, PDE2 on ONE line `en_3v3`, `pde` bridged (no pin); DC1-3, IEN, TGN, TDN, SABN, BNC out (l2); turned 90 deg | 58.60 x 24.31 -> 53.87 x 5.24 | 1 (0.5 um islands) |
+| `oa_nsmall_slot` | l2 breaks it up; no over-wide poly | gate heads per device (short devices' poly ends above their own COMP) | 13.66 x 18.31 (same) | - |
+| `bg_nsmall_slot` | (not listed; same builder) | the same | 11.34 x 17.41 (same) | - |
+
+Pins: same nets everywhere, except `nsw_s2d_pad` (no `en_3v3`, `iref`, `vbnc`), `nen_s2d_pad` (no `kpm`; pins now
+on S / N, turned) and `nmisc_d2s_pad` (only `en_3v3`, `vss` left). Latch-up (l2-slot's `lu_check.py`): LU.3 at most
+7.48 um in all cells, LU.7 3.0 % to 75 % (nsink_s2d_pad 3.6 % with the two-row strip, 2.9 % with one).
+
 ## At the top: assumptions and departures
 
 1. **Own array generator, not `gf180prim.mos`.** This session's generator,

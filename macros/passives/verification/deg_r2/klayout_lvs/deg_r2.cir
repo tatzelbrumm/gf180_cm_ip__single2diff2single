@@ -1,16 +1,14 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:44
+* Extracted by KLayout with GF180MCU LVS runset on : 09/12/2026 20:13
 
 .SUBCKT deg_r2 a0 a1 b0 b1 vss
-R$1 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$1 \$5 \$9 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
 R$2 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$3 \$5 b0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$4 \$5 \$10 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$5 \$4 b1 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$6 \$3 \$11 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$7 \$4 \$11 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$8 \$3 a1 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$9 \$2 a0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$10 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$11 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
-R$12 \$2 \$10 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$3 \$4 \$7 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$4 \$4 b1 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$5 \$5 b0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$6 \$3 \$7 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$7 \$2 a0 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$8 \$2 \$9 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$9 vss vss vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
+R$10 \$3 a1 vss 36300 ppolyf_u_1k_6p0 L=36.3U W=1U
 .ENDS deg_r2
