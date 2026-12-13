@@ -51,7 +51,7 @@ class Sheet:
     def write(self, path): open(path, 'w').write('\n'.join(self.E) + '\n')
 
 def build(orig_sch, netlist, cell, out_sch, supplies, rails, outdirs=('out',), col_of=None, gap=80, report=print,
-          keep_text=True, extra_right=()):
+          keep_text=True, extra_right=(), right=()):
     """rails: {cell symbol basename: [(pin, net, rail_dx, stub_dy)]}: each supply pin gets a stub stub_dy up/down, then
     right to a vertical rail at x + rail_dx."""
     text = open(orig_sch).read(); els = split_elems(text)
@@ -62,15 +62,25 @@ def build(orig_sch, netlist, cell, out_sch, supplies, rails, outdirs=('out',), c
             sym, x, y, r, f, p = parse_C(e); nm = prop(p, 'name')
             if sym.endswith(('ipin.sym', 'opin.sym', 'iopin.sym')): ports.append((sym.split('/')[-1][:-4], prop(p, 'lab')))
             elif sym.endswith(('lab_pin.sym', 'lab_wire.sym', 'noconn.sym', 'title.sym')): pass
-            else: insts[nm] = dict(sym=sym, props=p)
+            else: insts[nm] = dict(sym=sym, props=p, rf=(r, f))
         elif e.startswith('T ') and keep_text: texts.append(e)
     # nets per instance pin
     for nm, d in insts.items():
         key = 'X' + nm if ('X' + nm) in src['insts'] else nm
         if key not in src['insts']: key = next(k for k in src['insts'] if k.lstrip('Xx') == nm.lstrip('Xx'))
-        si = src['insts'][key]; pins = sym_pins(d['sym'])
-        assert len(pins) == len(si['nodes']), (nm, pins, si['nodes'])
-        d['pins'] = [(pn, px, py, di, net) for (pn, px, py, di), net in zip(pins, si['nodes'])]
+        si = src['insts'][key]; pins = sym_pins(d['sym']); r, f = d['rf']
+        nodes = list(si['nodes']); out_ = []
+        for pn, px, py, di in pins:
+            bits = expand(pn); grp = nodes[:len(bits)]; nodes = nodes[len(bits):]
+            net = pn if len(bits) > 1 and grp == bits else grp[0]
+            assert len(bits) == 1 or grp == bits, (nm, pn, grp)
+            if f: px = -px
+            if r == 1: px, py = -py, px
+            elif r == 2: px, py = -px, -py
+            elif r == 3: px, py = py, -px
+            out_.append((pn, px, py, di, net))
+        assert not nodes, (nm, nodes)
+        d['pins'] = out_
     # drivers / sinks
     drv = {}; sinks = {}
     for nm, d in insts.items():
@@ -79,8 +89,9 @@ def build(orig_sch, netlist, cell, out_sch, supplies, rails, outdirs=('out',), c
             if di == 'out' or pn in outdirs: drv[net] = nm
             else: sinks.setdefault(net, []).append(nm)
     portnets = {}
+    busnets = {net for d in insts.values() for _, _, _, _, net in d['pins'] if re.search(r'\[\d+:\d+\]$', net)}
     for kind, lab in ports:
-        for b in expand(lab): portnets[b] = kind
+        for b in ([lab] if lab in busnets else expand(lab)): portnets[b] = kind
     # levels
     lvl = {}
     def level(nm, stack=()):
@@ -106,7 +117,7 @@ def build(orig_sch, netlist, cell, out_sch, supplies, rails, outdirs=('out',), c
         return min(ys), max(ys), min(xs_), max(xs_)
     # order: inputs by first use, then barycentre passes
     ypos = {}
-    order_in = [b for kind, lab in ports for b in expand(lab) if kind != 'opin' and b not in supplies]
+    order_in = [b for kind, lab in ports for b in ([lab] if lab in busnets else expand(lab)) if kind != 'opin' and b not in supplies and b not in right]
     for i, b in enumerate(order_in): ypos[('port', b)] = i * 40
     def ysrc(net):
         if net in drv and drv[net] in ycell: return ycell[drv[net]]
@@ -163,7 +174,7 @@ def build(orig_sch, netlist, cell, out_sch, supplies, rails, outdirs=('out',), c
     for c, col in enumerate(cols):
         for nm in col:
             d = insts[nm]; X, Y = colx[c], ycell[nm]; d['xy'] = (X, Y)
-            sh.raw(f"C {{{d['sym']}}} {X} {Y} 0 0 {{{d['props']}}}")
+            sh.raw(f"C {{{d['sym']}}} {X} {Y} {d['rf'][0]} {d['rf'][1]} {{{d['props']}}}")
             y0, y1, x0, x1 = ext(nm); g.body(X + x0, Y + y0, X + x1, Y + y1)
             for pn, px, py, di, net in d['pins']:
                 pinxy[(nm, pn)] = (X + px, Y + py); g.pin(X + px, Y + py, net)
