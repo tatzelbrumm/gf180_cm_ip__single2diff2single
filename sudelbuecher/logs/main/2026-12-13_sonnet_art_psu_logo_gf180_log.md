@@ -62,12 +62,12 @@ Four tones (sky, steel, navy, cream), so no layers are shared. The "legend row" 
   Closed loops (holes): Metal1 0, Metal2 8, Metal3 3, Metal4 5 (counters of letters, holes in the plates). Left closed; same caveat as the Aloisius art (matters only next to an inductor).
 - Lost: the cheek hatching (one-pixel stripes) shows as bare cloth; anti-aliasing mixtures; colours (all aluminium).
 - Fill exclusion as in the Aloisius art: PMNDMY (152/5) over the box and a regular active background (COMP 22/0, 1.1 um squares on a 2.0 um grid, 64 x 64 = 4,096 squares, with one Pplus 31/0 rectangle).
-- Cell `tughra_art`, files `art/tughra_art.gds` and `art/slot16_with_art.gds` as the task named them; "tughra" is historical (the calligraphy), the content is the logo. Renaming is trivial.
+- Cell `tughra_art`, files `art/tughra_art.gds` and the merged slot `art/slot_with_sultan.gds` (named `slot16_with_art.gds` in the task; renamed on the user's request, top cell still `slot_16`); "tughra" is historical (the calligraphy), the content is the logo. Renaming is trivial.
 - No vias, no labels: electrically floating, touches no net.
 
 ## Verification (`art/tughra_verify_report.md`, `.json`; work dir was the session scratchpad)
 
-- **XOR**: `slot16_with_art.gds` with the cell `tughra_art` deleted against `source/slot16_base/slot_16_with_aloisius_papst.gds`, 12 layer/datatypes, flattened: **0 polygons**.
+- **XOR**: `slot_with_sultan.gds` with the cell `tughra_art` deleted against `source/slot16_base/slot_16_with_aloisius_papst.gds`, 12 layer/datatypes, flattened: **0 polygons**.
 - **DRC** (PDK `run_drc.py --variant=D --density --antenna`, KLayout 0.28.16 from apt): base and merged both violate exactly `DCF.1b, M1.4, M2.4, M3.4, M4.4, M5.4, MT.3, PL.8`
   (chip-level minimum densities of a bare slot, the harness fill meets them); **no rule newly violated, no marker count changed.** The art itself: independent Euclidean width and space check (width, 0.30 um spacing, minimum area, 5 nm grid): 0 violations on Metal1-Metal4.
   Min-density rules are chip-level and are not judged on the art alone; max-density, MSLOT.1 and the width/space rules show no marker.
@@ -89,5 +89,5 @@ Four tones (sky, steel, navy, cream), so no layers are shared. The "legend row" 
 3. Run the verification with KLayout >= 0.30 (fill scripts unpatched) and the wafer.space precheck on a full harness build.
 4. Optional: redraw the logo by hand in vector form (ligne claire style) to get rid of the 158 px staircase; resolve the cheek hatching; decide whether the white cloth should get an outline on Metal5 (Aloisius draws closed outlines around bare areas).
 5. The logo was used on the user's statement that it is their own; keep the statement with the design records.
-6. The calligraphy commits stay in history of the work branch; squash or drop them before any merge to `main` if unwanted. Note that `art/slot16_with_art.gds` collides by name with the same file on `art/aloisius-qsl`: do not merge both branches without renaming one.
+6. The calligraphy commits stay in history of the work branch; squash or drop them before any merge to `main` if unwanted. The merged file no longer collides by name with `art/slot16_with_art.gds` on `art/aloisius-qsl` after the rename; `art/artlib`-style helper names were prefixed `tughra_` for the same reason.
 7. The session's chat log was not exported to `chatlog/` (the exporter needs the session transcript, which this scheduled run does not expose here).
