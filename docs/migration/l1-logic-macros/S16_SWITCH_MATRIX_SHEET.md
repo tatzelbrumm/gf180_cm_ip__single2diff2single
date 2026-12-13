@@ -14,8 +14,8 @@ it is simulated.**
 
 **What it draws.** `docs/migration/coordinator/S16_SWITCH_MATRIX_MODES.md`, revision 2, on this branch ("MODES"
 below). That document holds the owner's decisions and the truth tables. The points still to confirm are marked in
-red on the sheet, as TO CONFIRM 3 to 5 (section 8). TO CONFIRM 1 and 2 were confirmed by the owner on 13 Dec and
-are no longer marked.
+red on the sheet; only TO CONFIRM 3 (RB2 / RB3) is left (section 8). The owner settled 1, 2, 4 and 5 on 13 Dec, and
+they are no longer marked.
 
 Labels used here:
 - [M] taken from MODES;
@@ -49,7 +49,7 @@ Left to right:
 | East trunks | `vcm_rb`, `vref_rb`, `vbias`, `vcm`, `vref`, `bus2` (B1); `i_oa`, `i_bg`, `i_hb0`, `i_hb1`, `i_ext`, `s2d_iref`, `d2s_iref`, `irb`, `rx_ext_in`, `bus3` (B2). |
 | East bus resistors | `RB2`, `RB3`. |
 | Right edge | The bias ports, `analog_bus2` / `analog_bus3`, `enable`, `dig_in[23:0]`, `ibias0`, `ibias1`, `en_oa`, `en_bg`, `dig_out[11:0]`. |
-| Text column | The bit assignment and read-back map at the top, then each group's truth table beside the group. |
+| Text column | The bit assignment and read-back pages at the top, then each group's truth table beside the group. |
 
 The signal-mode table (`SIG`) sits under the west column.
 
@@ -188,7 +188,8 @@ A placeholder subcircuit with no schematic behind it: the netlist contains an em
 | 4:3 | `BIN` | | 16:15 | `VREF` |
 | 6:5 | `BOUT` | | 18:17 | `MON` |
 | 8:7 | `BRB` | | 21:20 | `KEY` (20 = 1, 21 = 0) |
-| 10:9 | `IREF` | | 12, 11, 19, 23, 22 | spare |
+| 10:9 | `IREF` | | 23:22 | `PG`, read-back page (owner, 13 Dec) |
+| | | | 12, 11, 19 | spare |
 
 **Decode** (every line is ANDed with `valid = enable AND d20 AND NOT d21` [M]):
 
@@ -207,9 +208,18 @@ A placeholder subcircuit with no schematic behind it: the netlist contains an em
 | `en_oa` | any channel = 00, or `iref_oa` |
 | `en_bg` | any channel = 01, or `iref_bg` |
 
-**Read-back `dig_out[11:0]` [M]** (decision 5; the map is TO CONFIRM 4): 0 `valid`, 1 `en_s2d`, 2 `en_d2s`,
-3 `en_oa`, 4 `en_bg`, 5 `en_rxh0`, 6 `en_rxh1`, 7 `en_rxe`, 9:8 the user of bus 2 (00 none, 01 `vcm` external,
-10 `vref` external, 11 monitor), 10 bus 3 carries a reference current out, 11 a priority rule dropped a request.
+**Read-back `dig_out[11:0]` [M]**, in four pages (decision 5; pages decided by the owner on 13 Dec, TO CONFIRM 4
+closed). The page select `PG` = `dig_in[23:22]` acts regardless of `KEY` and `valid`, and `enable` does not gate it.
+
+| `PG` | `dig_out[11:0]` |
+| --- | --- |
+| 00 | the decoded state, after the priority: 0 `valid`, 1 `en_s2d`, 2 `en_d2s`, 3 `en_oa`, 4 `en_bg`, 5 `en_rxh0`, 6 `en_rxh1`, 7 `en_rxe`, 9:8 the user of bus 2 (00 none, 01 `vcm` external, 10 `vref` external, 11 monitor), 10 bus 3 carries a reference current out, 11 a priority rule dropped a request |
+| 01 | the latched `dig_in[11:0]` |
+| 10 | the latched `dig_in[23:12]` |
+| 11 | the check pattern 0xAAA (`1010 1010 1010`) |
+
+The read-back costs 12 `mux4_2` and 2 tie cells (MODES section 2). Today `slot_16` holds `dig_out` low through NMOS
+pull-downs.
 
 **When the word is not valid [M]:**
 - every switch is open;
@@ -282,14 +292,16 @@ The layout is to confirm the poly resistor's minimum length.
 - **The bias blocks themselves.** The sheet shows only their currents and enables. MODES section 9: the owner wants
   `pad_ref_rb`, `oa_core_pd` and `bg_core_pd` as full macros, each with its own sheets, testbench and CACE suite.
 
-**TO CONFIRM, in red on the sheet.** 1 (priority order) and 2 (`vcm` / `vref` pulled down while the word is not
-valid) were confirmed by the owner on 13 Dec and are no longer marked.
+**TO CONFIRM, in red on the sheet:** only 3 is left. The owner settled the others on 13 Dec, and they are no longer
+marked:
+- 1, the priority order;
+- 2, `vcm` / `vref` pulled down while the word is not valid;
+- 4, the read-back pages;
+- 5, the macro builders: l2-slot the layouts, g2-slot the full macros.
 
-| Mark | Item | Proposal | Where on the sheet |
+| Mark | Item | Status | Where on the sheet |
 | --- | --- | --- | --- |
-| 3 | RB2 / RB3 2 kΩ (RB0 / RB1 5 kΩ closed 13 Dec) | monitor load on the replica output, not simulated yet | east control area, above `XMVC` |
-| 4 | read-back map on `dig_out` | section 5 | under the east column |
-| 5 | who builds the three macros | l2-slot | above `XRX0` |
+| 3 | RB2 / RB3 2 kΩ (RB0 / RB1 5 kΩ closed 13 Dec) | monitor load on the replica output; g2-slot checks it with the `pad_ref_rb` deck | east control area, above `XMVC` |
 
 ## 9. Regenerate, check, render
 

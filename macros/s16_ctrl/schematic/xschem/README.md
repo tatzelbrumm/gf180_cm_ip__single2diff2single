@@ -23,8 +23,8 @@ brings in the glue cells.
 draft, rewritten with the owner's decisions of 13 Dec.
 
 **Status.** The circuit is not simulated as a whole. The bus resistors RB0 / RB1 were simulated in modes E / F
-(`macros/s16_ctrl/verification/bus_resistors`). The points still to confirm are marked in red (TO CONFIRM 3 to 5;
-1 and 2 were confirmed on 13 Dec, and 3 now covers RB2 / RB3 only).
+(`macros/s16_ctrl/verification/bus_resistors`). Only TO CONFIRM 3 is still marked in red: RB2 / RB3, which g2-slot
+checks with its `pad_ref_rb` deck. The owner settled 1, 2, 4 and 5 on 13 Dec.
 
 **Full explanation:** `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_SHEET.md`. It has:
 - every instance with its control, source and destination;

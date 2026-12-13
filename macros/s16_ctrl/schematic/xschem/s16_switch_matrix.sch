@@ -607,16 +607,17 @@ with the bus load (accepted by the owner, 13 Dec).} 60 1620 0 0 0.33 0.33 {font=
 T {Bit assignment (owner, 13 Dec: approved; fields kept in place)
  2:0  SIG    4:3 BIN    6:5 BOUT    8:7 BRB
 10:9  IREF  14:13 VCM  16:15 VREF  18:17 MON
-21:20 KEY (20 = 1, 21 = 0)    spare: 12, 11, 19, 23, 22
+21:20 KEY (20 = 1, 21 = 0)   23:22 PG   spare: 12, 11, 19
 valid = enable AND d20 AND NOT d21
 not valid: every switch open, both pads off, every core off
 Normal operation: only KEY set -> mode A, all bias from OA,
 pad voltages from the replica, monitor and bus 3 off.
-Read-back dig_out[11:0] (decision 5; map TO CONFIRM 4):
- 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg
+Read-back dig_out[11:0], page PG = d23:22, any KEY (owner, 13 Dec):
+ PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xAAA
+Page 0: 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg
  5 en_rxh0   6 en_rxh1   7 en_rxe (bus 3 = input)
  9:8 bus 2 user: 00 none, 01 vcm ext, 10 vref ext, 11 monitor
-10 bus 3 output (reference current)   11 priority applied} 3340 80 0 0 0.36 0.36 {font=monospace}
+10 bus 3 output (reference current)   11 priority applied} 3340 10 0 0 0.36 0.36 {font=monospace}
 T {code VCM: vcm to both pads     VREF: vref to the input pad   harness
 00   1 replica vcm_rb          1 replica vref_rb             -
 01   2 harness vbias           2 harness vbias               vbias_ena
@@ -647,12 +648,10 @@ en_oa = valid AND (any channel = 00 OR IREF = 01 effective)
 en_bg = valid AND (any channel = 01 OR IREF = 10 effective)
 en_rxh0 = valid AND (BIN or BOUT = 10); en_rxh1 = valid AND BRB = 10
 Bias cores become full macros: pad_ref_rb (the replica bias
-generator), oa_core_pd, bg_core_pd (owner, 13 Dec; builder TO CONFIRM 5).} 3340 2180 0 0 0.36 0.36 {font=monospace}
+generator), oa_core_pd, bg_core_pd (owner, 13 Dec): layouts
+by l2-slot, full macros (testbench, CACE) by g2-slot.} 3340 2180 0 0 0.36 0.36 {font=monospace}
 T {TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):
-monitor load on the replica output, not
-simulated yet} 1640 1585 0 0 0.28 0.28 {layer=5}
-T {TO CONFIRM 4: read-back map on dig_out (text column, top right)} 1640 4990 0 0 0.3 0.3 {layer=5}
-T {TO CONFIRM 5: who builds the macros
-pad_ref_rb, oa_core_pd, bg_core_pd (l2-slot?)} 1640 4665 0 0 0.3 0.3 {layer=5}
+monitor load on the replica output; g2-slot
+checks it with the pad_ref_rb deck} 1640 1585 0 0 0.28 0.28 {layer=5}
 C {devices/title.sym} 160 5420 0 0 {name=l0
 author="l1-logic-macros"}

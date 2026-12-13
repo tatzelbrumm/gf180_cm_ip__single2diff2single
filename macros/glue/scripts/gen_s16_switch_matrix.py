@@ -359,16 +359,17 @@ with the bus load (accepted by the owner, 13 Dec).""", X_PL, west[-1][7] + 260, 
 text("""Bit assignment (owner, 13 Dec: approved; fields kept in place)
  2:0  SIG    4:3 BIN    6:5 BOUT    8:7 BRB
 10:9  IREF  14:13 VCM  16:15 VREF  18:17 MON
-21:20 KEY (20 = 1, 21 = 0)    spare: 12, 11, 19, 23, 22
+21:20 KEY (20 = 1, 21 = 0)   23:22 PG   spare: 12, 11, 19
 valid = enable AND d20 AND NOT d21
 not valid: every switch open, both pads off, every core off
 Normal operation: only KEY set -> mode A, all bias from OA,
 pad voltages from the replica, monitor and bus 3 off.
-Read-back dig_out[11:0] (decision 5; map TO CONFIRM 4):
- 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg
+Read-back dig_out[11:0], page PG = d23:22, any KEY (owner, 13 Dec):
+ PG 00 decoded state  01 dig_in[11:0]  10 dig_in[23:12]  11 0xAAA
+Page 0: 0 valid   1 en_s2d   2 en_d2s   3 en_oa   4 en_bg
  5 en_rxh0   6 en_rxh1   7 en_rxe (bus 3 = input)
  9:8 bus 2 user: 00 none, 01 vcm ext, 10 vref ext, 11 monitor
-10 bus 3 output (reference current)   11 priority applied""", X_TXT, Y_DEC_TOP - 40, 0.36, True)
+10 bus 3 output (reference current)   11 priority applied""", X_TXT, Y_DEC_TOP - 110, 0.36, True)
 
 text("""code VCM: vcm to both pads     VREF: vref to the input pad   harness
 00   1 replica vcm_rb          1 replica vref_rb             -
@@ -401,7 +402,8 @@ en_oa = valid AND (any channel = 00 OR IREF = 01 effective)
 en_bg = valid AND (any channel = 01 OR IREF = 10 effective)
 en_rxh0 = valid AND (BIN or BOUT = 10); en_rxh1 = valid AND BRB = 10
 Bias cores become full macros: pad_ref_rb (the replica bias
-generator), oa_core_pd, bg_core_pd (owner, 13 Dec; builder TO CONFIRM 5).""",
+generator), oa_core_pd, bg_core_pd (owner, 13 Dec): layouts
+by l2-slot, full macros (testbench, CACE) by g2-slot.""",
      X_TXT, yof["XS2D_OA"] - 20, 0.36, True)
 
 
@@ -411,9 +413,8 @@ def mark(s, x, yy, size=0.3):
 
 # TO CONFIRM 1 (priority order) and 2 (pull-down while not valid): confirmed by the owner, 13 Dec; markers removed.
 # TO CONFIRM 3 for RB0 / RB1: closed 13 Dec (E / F stable, macros/s16_ctrl/verification/bus_resistors); RB2 / RB3 stay open.
-mark("TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):\nmonitor load on the replica output, not\nsimulated yet", X_CE, yof["XMVC"] - 95, 0.28)
-mark("TO CONFIRM 4: read-back map on dig_out (text column, top right)", X_CE, Y_LAST + 70)
-mark("TO CONFIRM 5: who builds the macros\npad_ref_rb, oa_core_pd, bg_core_pd (l2-slot?)", X_CE, yof["XRX0"] - 95)
+mark("TO CONFIRM 3: RB2 / RB3 2 k (were 50 k):\nmonitor load on the replica output; g2-slot\nchecks it with the pad_ref_rb deck", X_CE, yof["XMVC"] - 95, 0.28)
+# TO CONFIRM 4 (read-back pages) and 5 (macro builders): decided by the owner, 13 Dec; markers removed.
 
 comp("devices/title.sym", 160, Y_VSS + 80, 0, 0, 'name=l0\nauthor="l1-logic-macros"')
 with open(os.path.join(OUT, "s16_switch_matrix.sch"), "w") as f:
