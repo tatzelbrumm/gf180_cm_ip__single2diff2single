@@ -603,3 +603,36 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   before, reference cards now carry m (KLayout multiplies W). 71.10 x 46.41 um; DRC 0, LVS match, negative fails,
   Magic DRC 0, netgen match, LU ok; clean rerun XOR 0. Reported.
 - Waiting: l2-input-pad's pad-to-strip pin list for the strip's west pins.
+
+## 2026-12-13 (Europe/Berlin) pad cell kept and rebuilt (thin dummies, narrow cells, ISOSUB, sheets 5e599e47)
+
+- Owner via the coordinator: my pad cell (733e1d4e) is kept, "keep at it"; the slot side owns the input pad cell and
+  the strip. db20c46f: thin-dummy deg_r6_ab / rtie_pair (b8244125), dummy resistors out of the reference, core-edge pins
+  pinned (each port window one track); clean rerun XOR 0.
+- l2-input-pad's review via the coordinator, applied in 8f87b826: pmos_dda_pairs6_narrow / tails6_narrow (52fd4122) and
+  deg_r6_slim (b8244125) at x 2.5 inside the free device zone D0' (x 2.5 .. 39.75); ISOSUB (23/5) over deg_r6_slim, so
+  DVSS and VSS are separate in KLayout and Magic (no join; KLayout port check on, VDD exempt only); rtie pins from the
+  cell; sheets of record l2-input-pad 5e599e47 read at the pinned commit (p3block "<commit>:<path>"), device by device
+  equal to my earlier references except DVSS now separate; pad checks (stretto_pad.py checks <fork>): CONTACT CHECK
+  PASS, PDK CELLS SAME (16), pad_edge_check EDGE_SUMMARY ok (harness fork ba94c12, cloned read-only).
+- Pad cell: DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU ok, core-edge pins unchanged. Strip:
+  reference from 5e599e47, layout XOR 0. Clean rerun of 8f87b826: XOR 0 both, all checks repeat. Reported.
+- vbp at strip y 72.555 kept (no rails in the strip). Open: PEX ana vs outp / outn / vcm (later); xc / yc at the slot step.
+
+## 2026-12-13 (Europe/Berlin) slot pass of slot_16 (owner's go 03:10 UTC, via the coordinator)
+
+- Merged migration b0e1c0e8 (1a7611f3). Strip s2d_slot rebuilt with the task R east interface (east pins + supply
+  landings) and kept off the harness Metal3 strip over s16_an[0] and the pad's Metal1 rail (aa0fea0f: DRC 0, LVS match,
+  Magic 0, netgen match, LU ok). Input pad views from pad75 (4e98f458: 9 core-edge pins, xc / yc added to make_pad_views).
+- Blocks placed (c0e7654d): s2d_slot, d2s_slot, pad_ref_rb 71.10 x 46.41, bypass caps 1296 / 576, oa_core_pd and
+  bg_core_pd as checked, XBG R0. The P1 joint oa_core_pd / bias_dist_pd was dropped: rows 12.29 um apart, width off grid.
+- Routed on the first attempt (6d1bc576): 67 nets, Metal1 170, Metal2 8465, Metal3 197 um2; supplies as task R.
+- Checks (83691efc): KLayout DRC 0, LVS match with ports, negative fails, rails and harness strips clean, strip probe
+  ok, Magic DRC 0, netgen match, LU ok. Clean-worktree rebuild byte-identical, XOR 0. stretto_pad.py checks: PASS.
+- rcx / pex re-extracted from the candidate (4fdfc328; rcx_slot16.py --source for a GDS not yet delivered).
+- Package (make_package.sh) with the old s16_ctrl: MAKE_PACKAGE ok, view LVS PASS both pads, interface DRC 0 items.
+  Not committed; held until the decoder question is settled.
+- Decoder s16_sm_decoder (l1-logic-macros 9f3acbe4, accepted f265fffd): it fits the reserved box at (384.3, 21.0);
+  decoder_fit.py shows shared cells identical, DRC 0 (d0089929). Not integrated: its outputs drive the switch matrix,
+  whose sheet is a functional draft (xgates for bias selection, s16_bias_rx symbol only, no slot sheet with it).
+  Reported to the coordinator as A (deliver with old s16_ctrl, switch matrix next pass) or B (switch matrix first).
