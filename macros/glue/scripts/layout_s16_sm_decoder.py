@@ -4,15 +4,15 @@
 """Layout of s16_sm_decoder (macros/s16_ctrl/layout/s16_sm_decoder.gds) as one checked block, from the sheet
 macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch (its xschem netlist), with the glue cells of this branch.
 
-Placement (this script) and routing (l2-slot's builder and router, scripts/l2_slot/s16_core.py + router.py, glue mode,
-imported unchanged; Metal1 to Metal3 on a 0.70 um grid):
-- bottom: the level-shifter row, one slice per s16_ls5 of the sheet: hv_inv_1 (vdd5) at the bottom, level_shift_5v
-  R180 above it (its vdd5 n-well facing down, R. T. Edwards' orientation), std_inv_2 (vdd3) above that; the wells keep
-  their rule distances, so no join shapes are needed;
-- above a routing channel: the 3.3 V logic in rows of abutted standard cells (rails joined by abutment, one VDD / VSS
-  pin per row segment routed);
-- ports: dig_in, enable, dig_out, en_s2d, en_d2s, vdd3, vss on the top edge (3.3 V side); the 5 V outputs and vdd5 on
-  the bottom edge, each below its own slice.
+Placement (this script; the clean floorplan of 13 Dec, docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_CLEANUP_PLAN.md)
+and routing (l2-slot's builder and router, scripts/l2_slot/s16_core.py + router.py, glue mode, imported unchanged;
+Metal1 to Metal3 on a 0.70 um grid), bottom-up in signal-flow order:
+- level-shifter row B: 20 slices (hv_inv_1 / level_shift_5v R180 / std_inv_2), 5 V outputs DOWN on the bottom edge,
+  each straight above the xgate it drives in the switch matrix; the enable slices (en_oa, en_bg, en_rb, bch_*) at the
+  west end;
+- the 3.3 V logic: 136 standard cells in 4 abutted rows, each cell placed toward the slices and pins it connects to;
+- level-shifter row T: 17 slices, vertically mirrored, 5 V outputs UP on the top edge (the select lines and en_rx*);
+- pins: one grid node each with a Metal3 lane: harness pins east, en_s2d / en_d2s west, supplies on the bottom edge.
 Checks (p3block's chain, imported): KLayout DRC and LVS, negative LVS, Magic DRC + netgen, latch-up (lu_check.py).
 
     python3 macros/glue/scripts/layout_s16_sm_decoder.py [build|check|all]
@@ -68,87 +68,244 @@ def skip(n):
     return n.endswith("_unused")
 
 
-# ---- placement ------------------------------------------------------------------------------------------------------
+# ---- placement (clean floorplan, owner 13 Dec: "clean up the HORRIFIC switch matrix layout and its s16_sm_decoder";
+# floorplan docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_CLEANUP_PLAN.md, GO ~07:00) ----------------------------
+# bottom-up, in signal-flow order: level-shifter row B (5 V outputs DOWN to the xgates below the block), the 3.3 V logic,
+# level-shifter row T (5 V outputs UP, straight to the top edge: select lines and the other bias_dist_pd lines). Both
+# slice rows turn their 3.3 V input (std_inv_2) toward the logic, so every logic -> slice connection is a short hop.
 G = 0.7
 PLS = 12.6                      # level-shifter slice pitch (18 grid steps)
-X0 = 1.4                        # west / east margin
-Y_HV = 3.5                      # hv_inv_1 bottom (room for the bottom ports)
+X0 = 3.5                        # west margin (keeps the first slice's pins out of the west edge lanes)
+XE = 7.0                        # east margin: fan-in channel of the harness pins beside the logic rows
 HV_H, LS_H, INV_H, LS_W = 7.09, 16.30, 3.92, 9.75
 GAP_HV, GAP_INV = 1.8, 1.05
-Y_LS = round(Y_HV + HV_H + GAP_HV, 3)
-Y_INV = round(Y_LS + LS_H + GAP_INV, 3)
-CH = 14.0                       # channel between the level-shifter row and the logic
+SL_H = round(HV_H + GAP_HV + LS_H + GAP_INV + INV_H, 3)      # one slice, 30.16 um
+M_B = M_T = 3.5                 # room between a slice row and the top / bottom edge (port lanes)
+CH = float(os.environ.get("SMD_CH", 7.0))                   # channel between a slice row and the logic
 NROWS = int(os.environ.get("SMD_NROWS", 4))
-ROW_GAP = float(os.environ.get("SMD_ROW_GAP", 7.0))   # routing room between logic rows (10 tracks)
-TOP_M = 6.3                     # room above the logic for the top ports
+ROW_GAP = float(os.environ.get("SMD_ROW_GAP", 7.0))          # routing room between logic rows (10 tracks)
+LANE = 2.6                      # Metal3 lane kept free in front of every edge pin
+# slice order (west to east); the names are the sheet's XLS_<name>. ROW_T order = the order of bias_dist_pd's bottom
+# ports as far as agreed (sheet order otherwise); ROW_B order groups the xgates that share analog nets
+# (l2-slot, 13 Dec ~07:08: the select lines and en_rx* on the top edge, west end; every other enable west)
+ROW_T = ["irb_oa", "irb_bg", "irb_hb", "irb_ext", "s2d_oa", "s2d_bg", "s2d_hb", "s2d_ext", "d2s_oa", "d2s_bg",
+         "d2s_hb", "d2s_ext", "iref_oa", "iref_bg", "en_rxe", "en_rxh0", "en_rxh1"]
+ROW_B = ["en_oa", "en_bg", "en_rb", "bch_s2d", "bch_d2s", "ld", "lx", "sb", "bd", "vcm_rep", "vcm_hb", "vcm_ext",
+         "vcm_off", "vref_rep", "vref_hb", "vref_ext", "vref_off", "mon_vcm", "mon_vref", "ext_in"]
+EAST = [f"dig_out[{k}]" for k in range(12)] + [f"dig_in[{k}]" for k in range(24)] + ["enable"]
+
+
+def geometry():
+    W = round(X0 + max(len(ROW_T), len(ROW_B)) * PLS + XE, 2)
+    y_b = M_B
+    y_l0 = round(y_b + SL_H + CH, 3)
+    y_l1 = round(y_l0 + NROWS * INV_H + (NROWS - 1) * ROW_GAP, 3)
+    y_t = round(y_l1 + CH, 3)
+    H = round(y_t + SL_H + M_T, 2)
+    return W, H, y_b, y_l0, y_l1, y_t
+
+
+_PINS = {}
+
+
+def pin_pos(cell, orient, x, y, gds=None):
+    """label positions (um) of a glue cell placed like s16_core places it: (x, y) = lower left of the outline after
+    the orientation"""
+    import klayout.db as db
+    if cell not in _PINS:
+        ly = db.Layout(); ly.read(gds or gpath(cell))
+        t = ly.top_cell()
+        labs = []
+        for (ll, ld) in p3prims.LABEL_LAYERS:
+            li = ly.find_layer(ll, ld)
+            if li is not None:
+                labs += [(s.text.string, s.text.x, s.text.y) for s in t.shapes(li).each() if s.is_text()]
+        _PINS[cell] = (B.outline(t), labs, ly.dbu)
+    bb0, labs, dbu = _PINS[cell]
+    tro = db.Trans(*B.ORIENT[orient or "R0"], 0, 0)
+    bb = bb0.transformed(tro)
+    tr = db.Trans(db.Vector(int(round(x / dbu)) - bb.left, int(round(y / dbu)) - bb.bottom)) * tro
+    out = {}
+    for n, px, py in labs:
+        p = tr * db.Point(px, py)
+        out[n] = (round(p.x * dbu, 3), round(p.y * dbu, 3))
+    return out
+
+
+def slice_cells(name, pins, x0, y0, up):
+    """one s16_ls5 as three cells; up = row T (vertically mirrored: std_inv_2 at the bottom, hv_inv_1 at the top)"""
+    nb = f"{name}_in_b"
+    ob = pins["out_b"] if not skip(pins["out_b"]) else f"{name}_ob"      # LS out also drives hv A: always a net
+    hv = {"vdd": "vdd5", "A": ob, "X": "_" + pins["out"] if skip(pins["out"]) else pins["out"], "vss": "vss"}
+    lsn = {"in_n": pins["in"], "in_p": nb, "out": ob, "vdd": "vdd5", "vss": "vss"}
+    inv = {"A": pins["in"], "Y": nb, "VDD": "vdd3", "VSS": "vss"}
+    xi = round(x0 + LS_W - WIDTH["std_inv_2"], 2)
+    if not up:
+        return [(f"{name}_O", "hv_inv_1", x0, y0, None, hv),
+                (f"{name}_L", "level_shift_5v", x0, round(y0 + HV_H + GAP_HV, 3), "R180", lsn),
+                (f"{name}_I", "std_inv_2", xi, round(y0 + HV_H + GAP_HV + LS_H + GAP_INV, 3), None, inv)]
+    return [(f"{name}_I", "std_inv_2", xi, y0, "MX", inv),
+            (f"{name}_L", "level_shift_5v", x0, round(y0 + INV_H + GAP_INV, 3), "MY", lsn),
+            (f"{name}_O", "hv_inv_1", x0, round(y0 + INV_H + GAP_INV + LS_H + GAP_HV, 3), "MX", hv)]
+
+
+def logic_place(leaves, anchors, W, y_l0):
+    """rows of abutted standard cells. Each cell gets an x target and an up / down score from its connections
+    (relaxation: anchors are the slice inputs it drives, the east harness pins, the west en_s2d / en_d2s pins); the
+    cells nearest row T fill the top rows, each row is sorted by x target. A std_mux4_2 never ends a row (its only tap
+    sits at its west end; the next cell's tap ties its east end down: LU.3 / LU.4)."""
+    from collections import defaultdict
+    cells = {n: (c, p) for n, c, p in leaves}
+    on = defaultdict(list)
+    for n, (c, p) in cells.items():
+        for k, net in p.items():
+            if k not in ("VDD", "VSS"):
+                on[net].append(n)
+    x = {n: W / 2 for n in cells}
+    s = {n: 0.0 for n in cells}
+    for _ in range(80):
+        nx, ns = {}, {}
+        for n, (c, p) in cells.items():
+            xs, ss = [], []
+            for k, net in p.items():
+                if k in ("VDD", "VSS"):
+                    continue
+                for ax, asc, w in anchors.get(net, []):
+                    xs += [ax] * w
+                    ss += [asc] * w
+                for o in on[net]:
+                    if o != n:
+                        xs.append(x[o])
+                        ss.append(s[o])
+            nx[n] = sum(xs) / len(xs) if xs else x[n]
+            ns[n] = sum(ss) / len(ss) if ss else s[n]
+        x, s = nx, ns
+    order = sorted(cells, key=lambda n: -s[n])
+    total = sum(WIDTH[cells[n][0]] for n in cells)
+    rows, acc = [[] for _ in range(NROWS)], 0.0
+    for n in order:
+        r = min(NROWS - 1, int(acc / (total / NROWS)))
+        rows[NROWS - 1 - r].append(n)                      # highest score -> top row
+        acc += WIDTH[cells[n][0]]
+    place, xpos = [], {}
+    lim = W - XE
+    for r, row in enumerate(rows):
+        row.sort(key=lambda n: x[n])
+        if cells[row[-1]][0] == "std_mux4_2":
+            k = max(i for i, n in enumerate(row) if cells[n][0] != "std_mux4_2")
+            row.append(row.pop(k))
+        wid = sum(WIDTH[cells[n][0]] for n in row)
+        cen = sum(x[n] for n in row) / len(row)
+        x0 = min(max(X0 + 0.7, round((cen - wid / 2) / G) * G), lim - wid)
+        y = round(y_l0 + r * (INV_H + ROW_GAP), 3)
+        xc = x0
+        for k, n in enumerate(row):
+            c, p = cells[n]
+            nets = {q: v for q, v in p.items() if q not in ("VDD", "VSS")}
+            nets["VDD"] = "vdd3" if k == 0 else f"_{n}_VDD"        # rails joined by abutment
+            nets["VSS"] = "vss" if k == 0 else f"_{n}_VSS"
+            place.append((n, c, round(xc, 2), y, None, nets))
+            xc += WIDTH[c]
+        assert xc <= lim + 1e-6, (r, xc, lim)
+    return place, [[n for n in row] for row in rows]
 
 
 def placement(leaves, ls):
-    nls = len(ls)
-    W = round(2 * X0 + nls * PLS, 2)
-    y_logic0 = round(Y_INV + INV_H + CH, 3)
-    # logic rows: the sheet's order (blocks of the generator), filled row by row, abutted within a row. The 12
-    # std_mux4_2 (19.6 um, one tap at their west end) are spread over the rows, never at a row's east end: the next
-    # cell's tap then ties their east end down (LU.3 / LU.4 <= 15 um; LU.7 per row)
-    place, rows = [], [[] for _ in range(NROWS)]
-    small = [t for t in leaves if t[1] != "std_mux4_2"]
-    muxes = [t for t in leaves if t[1] == "std_mux4_2"]
-    per = -(-len(small) // NROWS)
-    for r in range(NROWS):
-        chunk = small[r * per:(r + 1) * per]
-        mine = muxes[r::NROWS]
-        step = max(1, len(chunk) // (len(mine) + 1))
-        row = []
-        for k, t in enumerate(chunk):
-            row.append(t)
-            if mine and (k + 1) % step == 0 and k < len(chunk) - 2:
-                row.append(mine.pop(0))
-        assert not mine, (r, len(mine))
-        rows[r] = row
-    xpos = {}
-    for r, row in enumerate(rows):
-        x = X0 + 0.7 * 2
-        y = round(y_logic0 + r * (INV_H + ROW_GAP), 3)
-        for k, (name, cell, pins) in enumerate(row):
-            nets = {p: n for p, n in pins.items() if p not in ("VDD", "VSS")}
-            nets["VDD"] = "vdd3" if k == 0 else f"_{name}_VDD"        # rails joined by abutment
-            nets["VSS"] = "vss" if k == 0 else f"_{name}_VSS"
-            place.append((name, cell, round(x, 2), y, None, nets))
-            xpos.update({n: x + WIDTH[cell] / 2 for p, n in pins.items() if p in ("Y", "ONE", "ZERO")})
-            x += WIDTH[cell]
-        assert x <= W - X0, (r, x, W)
-    H = round(y_logic0 + NROWS * INV_H + (NROWS - 1) * ROW_GAP + TOP_M, 2)
-    # level-shifter slices, ordered by the x of the gate that drives their input
-    order = sorted(ls, key=lambda t: (xpos.get(t[1]["in"], 0), t[0]))
-    slices = []
-    for k, (name, pins) in enumerate(order):
-        x0 = round(X0 + k * PLS, 2)
-        nb = f"{name}_in_b"
-        ob = pins["out_b"] if not skip(pins["out_b"]) else f"{name}_ob"      # LS out also drives hv A: always a net
-        place += [
-            (f"{name}_O", "hv_inv_1", x0, Y_HV, None,
-             {"vdd": "vdd5", "A": ob, "X": "_" + pins["out"] if skip(pins["out"]) else pins["out"], "vss": "vss"}),
-            (f"{name}_L", "level_shift_5v", x0, Y_LS, "R180",
-             {"in_n": pins["in"], "in_p": nb, "out": ob, "vdd": "vdd5", "vss": "vss"}),
-            (f"{name}_I", "std_inv_2", round(x0 + LS_W - WIDTH["std_inv_2"], 2), Y_INV, None,
-             {"A": pins["in"], "Y": nb, "VDD": "vdd3", "VSS": "vss"}),
-        ]
-        slices.append((name, x0, pins))
-    return place, W, H, slices, rows
+    W, H, y_b, y_l0, y_l1, y_t = geometry()
+    by = {name[len("XLS_"):]: (name, pins) for name, pins in ls}
+    assert sorted(by) == sorted(ROW_T + ROW_B), sorted(set(by) ^ set(ROW_T + ROW_B))
+    place, slices, anchors = [], [], {}
+    for row, up, y0 in ((ROW_T, True, y_t), (ROW_B, False, y_b)):
+        x_row = X0                         # both rows start at the west end (row B: en_oa / en_bg next to the west edge)
+        for k, key in enumerate(row):
+            name, pins = by[key]
+            x0 = round(x_row + k * PLS, 2)
+            cs = slice_cells(name, pins, x0, y0, up)
+            place += cs
+            inv = next(c for c in cs if c[1] == "std_inv_2")
+            ax = pin_pos("std_inv_2", inv[4], inv[2], inv[3])["A"][0]
+            anchors.setdefault(pins["in"], []).append((ax, 1.0 if up else -1.0, 3))
+            slices.append((name, key, x0, up, pins, cs))
+    for p in EAST:
+        anchors.setdefault(p, []).append((W, 0.0, 1))
+    for p in ("en_s2d", "en_d2s"):
+        anchors.setdefault(p, []).append((0.0, 0.0, 1))
+    lp, rows = logic_place(leaves, anchors, W, y_l0)
+    return lp + place, W, H, slices, rows
+
+
+def gx(x):
+    """nearest router grid coordinate"""
+    return round(0.35 + G * round((x - 0.35) / G), 2)
 
 
 def ports_of(ports, slices, W, H):
+    """one grid node per pin: row T outputs on the top edge straight above their pins, row B outputs on the bottom edge
+    straight below theirs, the harness pins on the east edge at the logic, en_s2d / en_d2s and the supplies west"""
+    _, _, y_b, y_l0, y_l1, y_t = geometry()
     P = {}
-    top = [p for p in ports if p.startswith(("dig_in", "dig_out")) or p in ("enable", "en_s2d", "en_d2s", "vdd3",
-                                                                              "vss")]
-    for p in top:
-        P[p] = ("top", 1.4, round(W - 1.4, 2))
-    for name, x0, pins in slices:
-        for k in ("out", "out_b"):
-            if not skip(pins[k]):
-                P[pins[k]] = ("bottom", round(x0, 2), round(x0 + PLS, 2))
-    P["vdd5"] = ("bottom", 1.4, round(W - 1.4, 2))
+    win = lambda edge, v: (edge, round(v - 0.35, 2), round(v + 0.35, 2))   # noqa: E731
+    for name, key, x0, up, pins, cs in slices:
+        hv = next(c for c in cs if c[1] == "hv_inv_1")
+        ls_ = next(c for c in cs if c[1] == "level_shift_5v")
+        xs = {}
+        if not skip(pins["out"]):
+            xs[pins["out"]] = pin_pos("hv_inv_1", hv[4], hv[2], hv[3])["X"][0]
+        if not skip(pins["out_b"]):
+            xs[pins["out_b"]] = pin_pos("level_shift_5v", ls_[4], ls_[2], ls_[3])["out"][0]
+        used = set()
+        for net, xp in sorted(xs.items(), key=lambda t: t[1]):
+            g = gx(xp)
+            while g in used:
+                g = round(g + G, 2)
+            used.add(g)
+            P[net] = win("top" if up else "bottom", g)
+    ym = (y_l0 + y_l1) / 2
+    k0 = int(round((ym - 0.35) / G)) - len(EAST) + 1          # 1.4 um pitch, centred on the logic
+    for i, n in enumerate(EAST):
+        P[n] = win("right", round(0.35 + G * (k0 + 2 * i), 2))
+    kw = int(round((ym - 0.35) / G))
+    P["en_s2d"] = win("left", round(0.35 + G * kw, 2))
+    P["en_d2s"] = win("left", round(0.35 + G * (kw + 2), 2))
+    # supplies on the bottom edge, in the gaps of the first row B slices (the enable slices: no xgate below them in the
+    # switch matrix), so the matrix takes them straight down / round its west side
+    for k, net in enumerate(("vdd5", "vss", "vdd3")):
+        P[net] = win("bottom", gx(X0 + k * PLS + 7.7))
+    missing = [p for p in ports if p not in P and not skip(p)]
+    assert not missing, missing
     return P
+
+
+def edge_keepout(P, W, H, lane=LANE):
+    """every edge with pins: Metal1 / Metal2 blocked along the edge (0.5 um), Metal3 blocked in a band `lane` deep
+    except a lane in front of each pin (the router prefers vertical Metal3 and would otherwise run along the edge and
+    shut the next pins off)"""
+    ko = []
+    for edge in ("left", "right", "top", "bottom"):
+        vs = sorted((a + b) / 2 for (e, a, b) in P.values() if e == edge)
+        if not vs:
+            continue
+        horiz = edge in ("top", "bottom")
+        L = W if horiz else H
+        if edge == "left":
+            e1, e2, l1, l2 = (0.0, 0.5, 0.0, lane)
+        elif edge == "right":
+            e1, e2, l1, l2 = (round(W - 0.5, 2), W, round(W - lane, 2), W)
+        elif edge == "bottom":
+            e1, e2, l1, l2 = (0.0, 0.5, 0.0, lane)
+        else:
+            e1, e2, l1, l2 = (round(H - 0.5, 2), H, round(H - lane, 2), H)
+
+        def box(layer, a, b, c, d):          # a..b along the edge, c..d across it
+            ko.append((layer, a, c, b, d) if horiz else (layer, c, a, d, b))
+        for lay in (0, 1):
+            box(lay, 0.0, L, e1, e2)
+        lo = 0.0
+        for v in vs:
+            box(2, lo, round(v - 0.65, 3), l1, l2)
+            lo = round(v + 0.65, 3)
+        box(2, lo, L, l1, l2)
+    return ko
 
 
 # ---- finishing step: Metal2 notches of the router's pin accesses ----------------------------------------------------
@@ -236,7 +393,8 @@ def main():
     place, W, H, slices, rows = placement(leaves, ls)
     P = ports_of(ports, slices, W, H)
     blk = dict(name=NAME, W=W, H=H, place=place, ports=P, cost={0: (3.0, 3.0), 1: (1.0, 1.6), 2: (1.6, 1.0)},
-               keepout=[], port_layer=2, access_m3=True, detail=(0.0, 0.0, 80.0, H), post=m2_notch_fill, join={})
+               keepout=edge_keepout(P, W, H), port_layer=2, access_m3=True, detail=(0.0, 0.0, 80.0, H),
+               post=m2_notch_fill, join={})
     print(f"{NAME}: {len(place)} cells ({len(leaves)} logic, {len(ls)} slices x 3), {W} x {H} um, "
           f"rows {[len(r) for r in rows]}", flush=True)
     refs = write_refs(ports, place, os.path.join(MAC, "netlist", "lvs"))

@@ -2,54 +2,51 @@
 SPDX-FileCopyrightText: 2026 Christoph Maier
 SPDX-License-Identifier: Apache-2.0
 -->
-# `s16_sm_decoder` layout
+# `s16_sm_decoder` layout (clean floorplan)
 
-**One checked block:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, top cell `s16_sm_decoder`, **469.0 × 90.64 µm**.
-- **Schematic:** `macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch` (`docs/migration/l1-logic-macros/S16_SM_DECODER.md`).
-- **Assigned:** the owner, 13 Dec, through the coordinator, confirmed in this session: "l1-logic-macros lays out decoder and
-  level shifters". Time to a finished layout came before compactness (owner, 13 Dec).
-- **Out of scope:** placement in `slot_16`, slot wiring and PEX stay with l2-slot.
+**One checked block:** `macros/s16_ctrl/layout/s16_sm_decoder.gds`, top cell `s16_sm_decoder`, **262.5 × 118.0 µm**.
+It is 73 % of the area of the previous 469.0 × 90.64 µm (9f3acbe4), which is the one in `tatzelbrumm/gf180_cm_slot16`
+a3e981e.
+- **Schematic:** `macros/s16_ctrl/schematic/xschem/s16_sm_decoder.sch` (`docs/migration/l1-logic-macros/S16_SM_DECODER.md`):
+  g2-slot's hand redraw, at `claude/g2-slot` 5957df7b: `en_bg` = `valid` (owner, 13 Dec ~07:55: "bandgap on whenever
+  the replica runs"); XC4 / XC5 / XC6 removed, so 133 standard cells.
+- **Assigned:** the owner, 13 Dec, via the coordinator: "clean up the HORRIFIC switch matrix layout and its
+  s16_sm_decoder". Floorplan: `docs/migration/l1-logic-macros/S16_SWITCH_MATRIX_CLEANUP_PLAN.md`; the owner gave
+  the GO at about 07:00.
+- **Used in:** `s16_switch_matrix` (`README_s16_switch_matrix.md`), where it sits right above the xgates it drives.
 
 ## Contents and floorplan
 
-**Bottom: the level-shifter row.** 37 slices at a 12.6 µm pitch, one per `s16_ls5` of the sheet:
-- `hv_inv_1` (vdd5) at the bottom;
-- `level_shift_5v` in R180 above it (its vdd5 n-well facing down, as in R. T. Edwards' arrays), 1.8 µm above the
-  inverter's well;
-- `std_inv_2` (vdd3) 1.05 µm above the shifter's NMOS half.
+Bottom-up, in signal-flow order:
+- **Level-shifter row B:** 20 slices at a 12.6 µm pitch, one per `s16_ls5`: `hv_inv_1` at the bottom,
+  `level_shift_5v` R180, `std_inv_2` on top. Their 5 V outputs leave the bottom edge, each straight above the xgate
+  it drives. The west end holds the five enable slices: en_oa, en_bg, en_rb, bch_s2d, bch_d2s.
+- **Logic:** the 3.3 V logic, 133 standard cells (30 `std_inv_2`, 43 `std_nand2_2`, 46 `std_nor2_2`, 12 `std_mux4_2`,
+  2 tie cells) in 4 abutted rows, with 7 µm channels. The rows are filled by an up / down score, and each row is sorted
+  by an x target. Both come from a relaxation over the cell's connections, anchored at the slice inputs it drives, the
+  east harness pins and the west en_s2d / en_d2s pins. A mux never ends a row (LU.3 / LU.4).
+- **Level-shifter row T:** 17 slices, vertically mirrored (`std_inv_2` MX at the bottom, `level_shift_5v` MY,
+  `hv_inv_1` MX on top). Their 5 V outputs, the 14 select pairs and en_rxe / en_rxh0 / en_rxh1, leave the top edge
+  straight above their pins.
 
-The wells keep their rule distances, so no join shapes are needed. The slices are ordered by the x position of the
-gate that drives their input.
+Both slice rows face their 3.3 V side toward the logic, so every gate → level-shifter connection is a short vertical
+hop.
 
-**Top: the 3.3 V logic.** 136 standard cells (30 `std_inv_2`, 44 `std_nand2_2`, 48 `std_nor2_2`, 12 `std_mux4_2`,
-`std_tieh_4`, `std_tiel_4`) in 4 rows of 34 cells:
-- cells abut within a row, so the rails join; one VDD / VSS pin per row is routed;
-- rows are 7.0 µm apart;
-- a 14 µm channel separates them from the level-shifter row.
+**Routing.** l2-slot's builder and router, imported unchanged: Metal1 to Metal3 on a 0.70 µm grid. Every edge pin is one
+grid node with a 2.6 µm Metal3 lane in front of it (`edge_keepout`). `m2_notch_fill` fills 17 same-shape Metal2
+notches. The router completes in 2 attempts.
 
-**Muxes.** The 12 `std_mux4_2` are spread over the rows and never end a row. A mux carries its only tap at its west
-end, so the next cell's tap ties down its east end (LU.3 / LU.4).
+## Pins (all Metal3, labelled at the edge; x or y in µm from the lower left corner)
 
-**Cells.** Only the glue cells of this branch, unchanged.
+**Top edge (31):** irb_oa_b 5.25, irb_oa 5.95, irb_bg_b 17.85, irb_bg 18.55, irb_hb_b 30.45, irb_hb 31.15, irb_ext_b 43.05, irb_ext 43.75, s2d_oa_b 55.65, s2d_oa 56.35, s2d_bg_b 68.25, s2d_bg 68.95, s2d_hb_b 80.85, s2d_hb 81.55, s2d_ext_b 93.45, s2d_ext 94.15, d2s_oa_b 106.05, d2s_oa 106.75, d2s_bg_b 118.65, d2s_bg 119.35, d2s_hb_b 131.25, d2s_hb 131.95, d2s_ext_b 143.85, d2s_ext 144.55, iref_oa_b 156.45, iref_oa 157.15, iref_bg_b 169.05, iref_bg 169.75, en_rxe 182.35, en_rxh0 194.95, en_rxh1 207.55
 
-**Routing.** l2-slot's builder and router (`scripts/l2_slot/s16_core.py`, `router.py`, glue mode), imported
-unchanged: Metal1 to Metal3 on a 0.70 µm grid, with the cells' metal as obstacles.
+**Bottom edge (39):** en_oa_b 5.25, en_oa 5.95, vdd5 11.55, en_bg_b 17.85, en_bg 18.55, vss 24.15, en_rb_b 30.45, en_rb 31.15, vdd3 36.75, bch_s2d_b 43.05, bch_d2s_b 55.65, ld_b 68.25, ld 68.95, lx_b 80.85, lx 81.55, sb_b 93.45, sb 94.15, bd_b 106.05, bd 106.75, vcm_rep_b 118.65, vcm_rep 119.35, vcm_hb_b 131.25, vcm_hb 131.95, vcm_ext_b 143.85, vcm_ext 144.55, vcm_off 157.15, vref_rep_b 169.05, vref_rep 169.75, vref_hb_b 181.65, vref_hb 182.35, vref_ext_b 194.25, vref_ext 194.95, vref_off 207.55, mon_vcm_b 219.45, mon_vcm 220.15, mon_vref_b 232.05, mon_vref 232.75, ext_in_b 244.65, ext_in 245.35
 
-**Finishing step.** `m2_notch_fill` fills 8 Metal2 notches narrower than 0.28 µm. They sit where a pin access meets
-its own wire corner to corner, at the slice inverters' A pins. A fill is drawn only inside one connected Metal2
-shape; LVS confirms it joins nothing.
+**East edge (37):** dig_out[0] 33.95, dig_out[1] 35.35, dig_out[2] 36.75, dig_out[3] 38.15, dig_out[4] 39.55, dig_out[5] 40.95, dig_out[6] 42.35, dig_out[7] 43.75, dig_out[8] 45.15, dig_out[9] 46.55, dig_out[10] 47.95, dig_out[11] 49.35, dig_in[0] 50.75, dig_in[1] 52.15, dig_in[2] 53.55, dig_in[3] 54.95, dig_in[4] 56.35, dig_in[5] 57.75, dig_in[6] 59.15, dig_in[7] 60.55, dig_in[8] 61.95, dig_in[9] 63.35, dig_in[10] 64.75, dig_in[11] 66.15, dig_in[12] 67.55, dig_in[13] 68.95, dig_in[14] 70.35, dig_in[15] 71.75, dig_in[16] 73.15, dig_in[17] 74.55, dig_in[18] 75.95, dig_in[19] 77.35, dig_in[20] 78.75, dig_in[21] 80.15, dig_in[22] 81.55, dig_in[23] 82.95, enable 84.35
 
-## Pins (all Metal3, on the block edges; x from the west edge in µm)
+**West edge (2):** en_s2d 59.15, en_d2s 60.55
 
-**Top edge, 3.3 V side** (41 pins):
-
-enable 2.45, vss 3.15, vdd3 5.95, dig_in[20] 8.05, dig_in[5] 19.25, dig_in[17] 26.25, dig_in[12] 35.35, dig_in[15] 36.05, dig_out[0] 37.45, dig_out[3] 41.65, dig_out[1] 45.85, dig_out[2] 46.55, dig_in[1] 47.25, dig_in[3] 48.65, dig_in[2] 50.75, en_s2d 51.45, en_d2s 53.55, dig_in[18] 56.35, dig_in[0] 61.95, dig_in[19] 89.25, dig_out[7] 94.85, dig_out[6] 96.25, dig_out[4] 99.75, dig_in[6] 100.45, dig_in[7] 101.85, dig_out[5] 103.25, dig_in[21] 103.95, dig_in[8] 108.85, dig_in[13] 117.25, dig_in[14] 123.55, dig_in[23] 138.95, dig_in[22] 141.75, dig_out[11] 145.25, dig_in[11] 151.55, dig_out[10] 153.65, dig_out[8] 154.35, dig_in[10] 155.05, dig_out[9] 157.15, dig_in[16] 173.95, dig_in[4] 195.65, dig_in[9] 204.05
-
-**Bottom edge, 5 V side** (68 pins), each output below its own slice:
-
-s2d_bg_b 1.75, s2d_bg 3.15, vref_ext 17.15, vref_ext_b 17.85, en_rb_b 26.95, en_rb 28.35, s2d_hb_b 39.55, s2d_hb 40.95, s2d_ext_b 52.15, s2d_ext 53.55, iref_oa_b 64.75, iref_oa 66.15, vref_rep 80.15, vref_rep_b 80.85, iref_bg_b 89.95, iref_bg 91.35, ld_b 102.55, ld 103.95, vdd5 115.15, lx 116.55, lx_b 117.95, en_oa_b 127.75, en_oa 129.15, d2s_oa_b 140.35, d2s_oa 141.75, d2s_bg_b 152.95, d2s_bg 154.35, bch_s2d_b 166.95, mon_vcm_b 178.15, mon_vcm 179.55, d2s_hb_b 190.75, d2s_hb 192.15, en_bg_b 203.35, en_bg 204.75, mon_vref_b 215.95, mon_vref 217.35, d2s_ext_b 228.55, d2s_ext 230.65, bd_b 241.15, bd 243.25, sb_b 253.75, sb 255.85, vcm_rep_b 266.35, vcm_rep 268.45, irb_oa_b 278.95, irb_oa 281.05, vcm_hb_b 291.55, vcm_hb 293.65, irb_bg_b 304.15, irb_bg 306.25, vcm_ext_b 316.75, vcm_ext 318.85, en_rxh1 331.45, irb_hb_b 341.95, irb_hb 344.05, vcm_off 356.65, irb_ext_b 367.15, irb_ext 369.25, bch_d2s_b 379.75, en_rxe 394.45, ext_in_b 404.95, ext_in 407.05, en_rxh0 419.65, vref_hb_b 430.15, vref_hb 432.95, vref_off 445.55, s2d_oa_b 455.35, s2d_oa 457.45
-
-Supplies: `vdd3` and `vss` on the top edge, `vdd5` on the bottom edge. The 109 labels are exactly the sheet's ports.
+The supplies are on the bottom edge, in the gaps of the west enable slices: vdd5 11.55, vss 24.15, vdd3 36.75.
 
 ## Checks (all pass, 13 Dec 2026)
 
@@ -57,30 +54,26 @@ Supplies: `vdd3` and `vss` on the top edge, `vdd5` on the bottom edge. The 109 l
 | --- | --- |
 | KLayout DRC (PDK deck) | **0** |
 | KLayout LVS against the sheet's netlist (glue cells flattened) | **match** |
-| Negative LVS (`MXG1_x1__M0` W doubled in the reference) | **fails, as it must** |
+| Negative LVS (`MXC3_x1__M0` W doubled in the reference) | **fails, as it must** |
 | Magic DRC | **0** |
 | Magic extraction + netgen LVS | **match** |
 | Latch-up (`lu_check.py --per-well`): LU.3 / LU.4 ≤ 15 µm, LU.7 > 3 % | **0 over the limit, 0 without a tap, 0 below 3 %** |
-| Rebuild (a second build in another folder, `xor_gds.py`) | **XOR 0**; the bytes differ only by the GDS timestamps |
+| Rebuild (a second build in another folder, `xor_gds.py`) | **XOR 0** |
 
 **Results:**
 - `macros/s16_ctrl/verification/sm_decoder_layout/RESULTS.json`, with the full latch-up table;
 - the reports beside it;
 - renders: `render/s16_sm_decoder.png`, `render/s16_sm_decoder_detail.png`.
 
-**References:** `macros/s16_ctrl/netlist/lvs/s16_sm_decoder.{cdl,spice}` and `s16_sm_decoder_negative.cdl`, written
-from the sheet's xschem netlist by the build script.
+**References:** `macros/s16_ctrl/netlist/lvs/s16_sm_decoder.{cdl,spice}` and `s16_sm_decoder_negative.cdl`.
 
 ## Rerun
 
 ```
 source .designinit; export USER=root
-python3 macros/glue/scripts/layout_s16_sm_decoder.py all       # build (place, route, fill) + every check above, ~5 min
+python3 macros/glue/scripts/layout_s16_sm_decoder.py all       # build (place, route, fill) + every check above
 python3 macros/glue/scripts/layout_s16_sm_decoder.py check     # checks only, on the committed GDS
 python3 macros/glue/scripts/layout_s16_sm_decoder.py pins      # pin list per edge
 SMD_OUT=/tmp/rb python3 macros/glue/scripts/layout_s16_sm_decoder.py build \
   && python3 scripts/l2_slot/xor_gds.py macros/s16_ctrl/layout/s16_sm_decoder.gds /tmp/rb/s16_sm_decoder.gds s16_sm_decoder
 ```
-
-The checks use l2-slot's check library: `scripts/l2_slot/p3block.py` → `.cache/src_pmos_abut/.../l1_checks.py`,
-plus `lu_check.py`.
