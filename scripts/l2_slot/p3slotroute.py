@@ -97,6 +97,9 @@ ART_AT = (1003.9, 164.1)
 PAPST_CELL, PAPST_SHIELD = "papst_text", "papst_shield"
 PAPST_AT = (340.0, 29.8)
 PAPST_PLATE = (336.9, 26.8, 798.25, 70.15)
+# the plate as drawn: MSLOT4.1 allows Metal4 at most 30 um wide without slots, so two strips 21.2 / 21.15 um high
+# with a 1 um gap, joined by a 6 um bar at the west end (where the strap lands)
+PAPST_PLATE_SHAPES = [(336.9, 26.8, 798.25, 48.0), (336.9, 49.0, 798.25, 70.15), (336.9, 26.8, 342.9, 70.15)]
 PAPST_STRAP = (291.0, 45.0, 337.9, 51.0)
 PAPST_BAND = (326.0, 23.0, 1268.0, 73.0)
 if SM:
@@ -762,7 +765,7 @@ def supplies(routed, final, pad1=None):
         pt.copy_tree(src.cell(PAPST_CELL))
         top.insert(db.CellInstArray(pt.cell_index(), db.Trans(um(PAPST_AT[0]), um(PAPST_AT[1]))))
         sh = ly.create_cell(PAPST_SHIELD)
-        for b in (PAPST_PLATE, PAPST_STRAP):
+        for b in PAPST_PLATE_SHAPES + [PAPST_STRAP]:
             sh.shapes(li["M4"]).insert(db.Box(*[um(v) for v in b]))
         x0, x1 = SPINE["vss_5v0"]
         for q in via_array((max(x0, PAPST_STRAP[0]), PAPST_STRAP[1], x1, PAPST_STRAP[3]), enc=0.1):
