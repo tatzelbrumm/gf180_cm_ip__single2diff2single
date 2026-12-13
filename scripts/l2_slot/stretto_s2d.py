@@ -4,13 +4,17 @@ approved, claude/g2-input-pad 3510adf9 = migration 54a0d32e; "Re-lay s2d_slot an
 capacitors) together"). Style of oa_core_pd / bg_core_pd / pad_ref_rb: small transistors as ringless gate lines, one
 ring per well type where latch-up allows, shared ring sides and wells, no free columns.
 
-Interface (task R, kept): a strip 75 um high in the input band at slot x 0, abutting the unchanged pad cell
-gf180mcu_IOPadSingle2Diff; its west edge carries the pad cell's core-edge pins at fixed heights (Metal2: y 25.0,
-x 30.0, vcm 35.2, vbp 38.03, vref 45.0, outp 50.0, outn 55.0); vref is a feed-through (no device in the strip). The
-length is free; every slot-side pin is on the east edge (positions for the slot pass).
+Owner, 13 Dec (via the coordinator): "the PAD CELL holds all 6 DDA input pairs (M1 / M2 / A1 / A2 / F1 / F2)". The
+strip has no DDA unit any more: M1 / M2 (their tails, pairs and degeneration resistors) moved into the pad cell
+(stretto_pad.py), so xc and yc cross the pad / strip edge, and vcm and vref only pass through the strip.
 
-Sheets (macros/gf180mcu_IOPadSingle2Diff/netlist/source): s2d_slot.spice with s2d_units.spice (unit_r2) and
-s2d_pd.spice (s2d_en, s2d_bias_tree, s2d_bias_diodes). Cells, pinned by commit:
+Interface (task R, kept): a strip 75 um high in the input band at slot x 0, abutting the pad cell
+gf180mcu_IOPadSingle2Diff (pad75, stretto_pad.py); its west edge carries the pad cell's core-edge pins (Metal2) at
+strip y = 75.005 - pad x (WEST); vcm and vref are feed-throughs (no device in the strip). The length is free; every
+slot-side pin is on the east edge (positions for the slot pass).
+
+Sheets (macros/gf180mcu_IOPadSingle2Diff/netlist/source): s2d_slot.spice with s2d_pd.spice (s2d_en, s2d_bias_tree,
+s2d_bias_diodes); its M1 / M2 (unit_r2) are drawn in the pad cell. Cells, pinned by commit:
 
     s2s_sink    SX 10, SY 10, SXC 6, SYC 6 fingers 6 / 6 um and BN 2 fingers 6.075 / 6 um (the 1.25 % ratio) on a
                 4 x 9 grid of vbn gate lines (cc_grid of l1-nmos-arrays eb731a63, BN and the two full dummies in one
@@ -24,13 +28,12 @@ s2d_pd.spice (s2d_en, s2d_bias_tree, s2d_bias_diodes). Cells, pinned by commit:
     s2s_bnc     BNC (vbnc diode, 1 / 6 um), no ring, turned
     s2s_psw     TPP, TNP on en_3v3 (1 / 1 um); BPC (vbpc diode, 2 / 6 um): two lines, no ring, made PMOS
     s2s_ip      IP (gate vss, 1 / 50 um), one line, no ring, made PMOS (upright)
-    s2s_pairs   pmos_dda_pairs2 (l1-pmos-arrays 2fb8efe9 pmos_dda.py, built here): M1 = u0, M2 = u1 input devices
-    s2s_tails   pmos_dda_tails2 (same): the four tail sources, under the pairs (same columns)
     s2s_loads   pmos_s2d_loads (2fb8efe9): LP, LN, D
     s2s_lcas    pmos_s2d_load_cascodes (2fb8efe9): LPC, LNC, DC
     s2s_btail   pmos_s2d_bias_tails (2fb8efe9): PBN, PBNC, BP
-    s2s_deg     deg_r2 (l1-passives ecd95c71): the two units' degeneration resistors
     s2s_capl    capl_pair (ecd95c71): CLP, CLN
+    s2s_pin     a Metal2 pin cell at each pad pin
+    s2s_ptap    a substrate tap strip (vss), 2 x 44 um
 
     python3 scripts/l2_slot/stretto_s2d.py [<dir>/s2s_place.gds]
 """
@@ -56,13 +59,10 @@ SRC = {
                  "voutp lp vcmfb dd voutn ln vbpc vdd"),
     "s2s_btail": (PMOS, "macros/l1_pmos_primitives/layout/pmos_s2d_bias_tails.gds", "pmos_s2d_bias_tails",
                   "vbn vbnc vbp vdd"),
-    "s2s_deg": (PASSIVES, "macros/passives/layout/gds/deg_r2.gds", "deg_r2", "a0 b0 a1 b1 vss"),
     "s2s_capl": (PASSIVES, "macros/passives/layout/gds/capl_pair.gds", "capl_pair", "voutp voutn vss"),
 }
-DDA = {"s2s_pairs": ("dda_pairs", dict(n_units=2, cell_name="s2s_pairs")),
-       "s2s_tails": ("dda_tails", dict(n_units=2, cell_name="s2s_tails"))}
 GEN = ("s2s_sink", "s2s_casc", "s2s_tree", "s2s_nen", "s2s_nsw", "s2s_bnc", "s2s_psw", "s2s_ip")
-CELLS = GEN + tuple(DDA) + tuple(SRC)
+CELLS = GEN + tuple(SRC)
 LOOSE = ("s2s_nen", "s2s_nsw", "s2s_bnc", "s2s_psw", "s2s_ip")
 PMOS_GEN = ("s2s_psw", "s2s_ip")
 
@@ -81,24 +81,6 @@ def copy_cell(name):
     ly.write(P.path(name))
     with open(P.path(name, "net"), "w") as f:
         f.write(f"* {name}: {orig} at {commit} ({path}), renamed\n.subckt {name} {ports}\n.ends\n")
-
-
-def build_dda(name):
-    """the 2-unit DDA cells with l1-pmos-arrays' generator at its pinned commit (pmos_build.finalize: outline,
-    Dualgate)"""
-    p = SO.gen_src("p")
-    if p not in sys.path:
-        sys.path.insert(0, p)
-    import pmos_dda
-    import pmos_build
-    fn, kw = DDA[name]
-    ly, top, info, ports = getattr(pmos_dda, fn)(**kw)
-    pmos_build.finalize(ly, top, info)
-    top.name = name
-    os.makedirs(P.CACHE, exist_ok=True)
-    ly.write(P.path(name))
-    with open(P.path(name, "net"), "w") as f:
-        f.write(f"* {name}: pmos_dda.{fn}({kw}) at {PMOS}\n.subckt {name} {' '.join(ports)}\n.ends\n")
 
 
 SINK_FIXED = {(1, 4): "B", (2, 4): "B", (0, 4): "*", (3, 4): "*"}
@@ -149,12 +131,44 @@ def specs():
     out["s2s_psw"] = SO._spec(NA, LA, "s2s_psw", [
         dict(gate="en_3v3", l=1.0, islands=[I("TPP", 1.0, "vcm", "outp"), I("TNP", 1.0, "vcm", "outn")]),
         dict(gate="vbpc", l=6.0, islands=[I("BPC", 2.0, "vdd", "vbpc")])], 2.0, 1.0, dict(SO.OFF), ring_net="vdd")
+    # IP's n-well no longer joins the DDA tails' well: its own n-tap bar on the east side (LU.4)
     out["s2s_ip"] = SO._spec(NA, LA, "s2s_ip", [dict(gate="vss", l=50.0, islands=[I("IP", 1.0, "vdd", "en_b")])],
-                             1.0, 50.0, dict(SO.OFF), ring_net="vdd")
+                             1.0, 50.0, dict(SO.OFF, E=True), ring_net="vdd")
     return out
 
 
 PIN_W, PIN_H = 1.00, 0.38
+TAP_W, TAP_H = 2.00, 44.0     # s2s_ptap: substrate tap strip (outline)
+
+
+def ptap_cell():
+    """s2s_ptap: a p+ substrate tap strip (vss) with a 3 x 87 contact array (0.22 um, 0.28 um apart). The removed
+    deg_r2 carried a tap strip; without it the substrate's LU.7 ratio (tap contacts / NMOS gate area) fell to 2.7 %"""
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell("s2s_ptap")
+    u = lambda v: int(round(v * 1000))  # noqa: E731
+    comp = (0.30, 0.30, TAP_W - 0.30, TAP_H - 0.30)
+    top.shapes(ly.layer(22, 0)).insert(db.Box(*[u(v) for v in comp]))
+    top.shapes(ly.layer(34, 0)).insert(db.Box(*[u(v) for v in comp]))
+    top.shapes(ly.layer(31, 0)).insert(db.Box(u(comp[0] - 0.23), u(comp[1] - 0.23), u(comp[2] + 0.23),
+                                              u(comp[3] + 0.23)))
+    top.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, u(TAP_W), u(TAP_H)))
+    pitch, c = 0.50, 0.22
+    nx = int((comp[2] - comp[0] - 0.14 + 0.28) / pitch + 1e-9)
+    ny = int((comp[3] - comp[1] - 0.14 + 0.28) / pitch + 1e-9)
+    x0 = (comp[0] + comp[2]) / 2 - (nx * pitch - 0.28) / 2
+    y0 = (comp[1] + comp[3]) / 2 - (ny * pitch - 0.28) / 2
+    for i in range(nx):
+        for j in range(ny):
+            x, y = x0 + i * pitch, y0 + j * pitch
+            top.shapes(ly.layer(33, 0)).insert(db.Box(u(x), u(y), u(x + c), u(y + c)))
+    top.shapes(ly.layer(34, 10)).insert(db.Text("vss", db.Trans(u(TAP_W / 2), u(TAP_H / 2))))
+    os.makedirs(P.CACHE, exist_ok=True)
+    ly.write(P.path("s2s_ptap"))
+    with open(P.path("s2s_ptap", "net"), "w") as f:
+        f.write("* s2s_ptap: substrate tap strip, scripts/l2_slot/stretto_s2d.py\n.subckt s2s_ptap vss\n.ends\n")
+    return nx * ny
 
 
 def pin_cell():
@@ -178,12 +192,10 @@ def generate():
     NA, LA = SO._nmos()
     rep = {}
     pin_cell()
+    ptap_cell()
     for name, s in specs().items():
         SB.write(name, LA.LineArray(s), pmos=(name in PMOS_GEN), loose=(name in LOOSE))
         rep[name] = f"claude/l1-nmos-arrays {SO.GEN['n']} line_array.py"
-    for name in DDA:
-        build_dda(name)
-        rep[name] = f"claude/l1-pmos-arrays {PMOS} pmos_dda.py"
     for name in SRC:
         copy_cell(name)
         rep[name] = f"{SRC[name][0]} {SRC[name][1]}"
@@ -191,7 +203,7 @@ def generate():
     pf = os.path.join(P.CACHE, "provenance.json")
     prov = json.load(open(pf)) if os.path.exists(pf) else {}
     for name in CELLS:
-        prov[name] = dict(commit=SRC[name][0] if name in SRC else (PMOS if name in DDA else SO.GEN["n"]),
+        prov[name] = dict(commit=SRC[name][0] if name in SRC else SO.GEN["n"],
                           source=rep[name], size=sz[name], gds="generated / derived by scripts/l2_slot/stretto_s2d.py",
                           netlist="-")
     with open(pf, "w") as f:
@@ -201,7 +213,7 @@ def generate():
 
 def sizes():
     out = {}
-    for c in CELLS + ("s2s_pin",):
+    for c in CELLS + ("s2s_pin", "s2s_ptap"):
         ly = db.Layout()
         ly.read(P.path(c))
         t = ly.top_cell()
@@ -214,14 +226,20 @@ def sizes():
 # ---- placement (strip coordinates: x from the pad cell's edge, y 0 .. 75) -------------------------------------------
 #   column A (NMOS, one ring): sink (bottom), cascodes on its north side, then the tree (on the cascodes' north side),
 #            the switches, the keeper and BNC (ringless) on top
-#   column B1: the DDA tails, the input pairs above them (same columns: each unit's tails under its devices)
-#   column IP: IP upright, in the tails' n-well
-#   column B2: load cascodes and loads at the top; deg_r2, the bias tails, capl_pair and the PMOS switches below
+#   column IP: IP upright, 0.4 um from column A (its n-well 0.7 um from column A's ring COMP)
+#   column B2: load cascodes and loads at the top; the bias tails, capl_pair and the PMOS switches below, at the east
+#            edge (capl_pair's n+ plates keep away from IP's n-well); a substrate tap strip next to IP
 H = 75.0
 XW = 1.40          # west margin: two router tracks free of cell metal for the pad pins' stubs and jogs (the l1 cells'
                    # bus ends reach their outlines: the cascodes' vss Metal2 at y 55.3 blocked outn's row)
+XIP = 0.40         # IP's gap to column A
+XTAP = 1.50        # the substrate tap strip's gap to IP (its COMP 1.7 um from IP's n-well)
 EN3B_Y = 18.0      # the unused port en_3v3_b: a pin on the east edge (as the previous strip)
-WEST = {"y": 25.0, "x": 30.0, "vcm": 35.2, "vbp": 38.03, "vref": 45.0, "outp": 50.0, "outn": 55.0}
+# the pad cell's core-edge pins (pad x, Metal2 0.4 um wide; macros/gf180mcu_IOPadSingle2Diff/pad75/layout/
+# gf180mcu_IOPadSingle2Diff_route.json, "ports"); on the strip's west edge at y = 75.005 - pad x
+PAD_X = {"vbp": 2.45, "outn": 6.65, "outp": 13.65, "y": 15.75, "x": 21.35, "vref": 26.95, "yc": 34.65, "xc": 37.45,
+         "vcm": 41.65}
+WEST = {n: round(75.005 - x, 3) for n, x in PAD_X.items()}
 
 
 def place():
@@ -230,42 +248,39 @@ def place():
     h = {c: S[c][1] for c in CELLS}
     wa = round(XW + max(w["s2s_sink"], w["s2s_casc"]), 3)
     ytop = round(h["s2s_sink"] + h["s2s_casc"], 3)                  # top strip of column A
-    xb1 = round(wa, 3)
-    wb1 = max(w["s2s_tails"], w["s2s_pairs"])
-    xpa = round(xb1 + 9.03 - 6.94, 3)       # pairs over the tails' device columns (tails x 6.33 / 11.73, pairs 3.47 / 10.41)
-    xip = round(xb1 + wb1, 3)
+    xip = round(wa + XIP, 3)
     xb2 = round(xip + w["s2s_ip"], 3)
-    wb2 = max(w["s2s_loads"], w["s2s_lcas"], w["s2s_deg"] + max(w["s2s_btail"], w["s2s_capl"]))
+    wb2 = max(w["s2s_loads"], w["s2s_lcas"], w["s2s_btail"], w["s2s_capl"])
     W = round(xb2 + wb2, 3)
     yld = round(H - h["s2s_loads"], 3)
     ylc = round(yld - h["s2s_lcas"], 3)
-    xbt = round(xb2 + w["s2s_deg"], 3)
+    xbt = round(W - max(w["s2s_btail"], w["s2s_capl"]), 3)
     ycl = round(h["s2s_btail"], 3)
     yps = round(ycl + h["s2s_capl"], 3)
     xns = round(XW + w["s2s_tree"], 3)
     xne = round(xns + w["s2s_nsw"], 3)
     assert ytop + max(h["s2s_tree"], h["s2s_nsw"], h["s2s_nen"] + h["s2s_bnc"]) <= H + 1e-6, "column A top strip"
-    assert h["s2s_tails"] + h["s2s_pairs"] <= H + 1e-6 and h["s2s_ip"] + 0.2 <= H
-    assert h["s2s_deg"] <= ylc + 1e-6 and yps + h["s2s_psw"] <= ylc + 1e-6, "column B2 lower part"
+    assert h["s2s_ip"] + 0.2 <= H
+    assert yps + h["s2s_psw"] <= ylc + 1e-6, "column B2 lower part"
+    assert 1.0 + TAP_H <= ylc - 2.0 and xb2 + XTAP + TAP_W <= xbt - 2.0, "substrate tap strip"
     assert xne + w["s2s_nen"] <= wa + 1e-6
     return [("SK", "s2s_sink", XW, 0.0), ("CA", "s2s_casc", XW, round(h["s2s_sink"], 3)),
             ("TR", "s2s_tree", XW, ytop), ("NS", "s2s_nsw", xns, ytop), ("NE", "s2s_nen", xne, ytop),
             ("BN", "s2s_bnc", xne, round(ytop + h["s2s_nen"], 3)),
-            ("TA", "s2s_tails", xb1, 0.0), ("PA", "s2s_pairs", xpa, round(h["s2s_tails"], 3)),
             ("IP", "s2s_ip", xip, 0.1),          # its n-well is 0.10 um beyond its outline (made PMOS): inside the strip
-            ("LD", "s2s_loads", xb2, yld), ("LC", "s2s_lcas", xb2, ylc), ("DG", "s2s_deg", xb2, 0.0),
-            ("BT", "s2s_btail", xbt, 0.0), ("CL", "s2s_capl", xbt, ycl), ("PS", "s2s_psw", xbt, yps)] + \
+            ("LD", "s2s_loads", xb2, yld), ("LC", "s2s_lcas", xb2, ylc),
+            ("BT", "s2s_btail", xbt, 0.0), ("CL", "s2s_capl", xbt, ycl), ("PS", "s2s_psw", xbt, yps),
+            ("TP", "s2s_ptap", round(xb2 + XTAP, 3), 1.0)] + \
         [("P_" + n, "s2s_pin", 0.0, round(y0 - PIN_H / 2, 3)) for n, y0 in WEST.items()] + \
         [("P_en_3v3_b", "s2s_pin", round(W - PIN_W, 3), round(EN3B_Y - PIN_H / 2, 3))], (W, H)
 
 
 def exclude():
-    """join() keeps out of capl_pair (cap_nmos_06v0: its n+ plate strips are not ring bars) and keeps the pairs'
-    tubs (n-wells on the units' sources) apart from the vdd wells"""
+    """join() keeps out of capl_pair (cap_nmos_06v0: its n+ plate strips are not ring bars)"""
     pl, _ = place()
     S = sizes()
     box = lambda i: [(x, y, x + S[c][0], y + S[c][1]) for n, c, x, y in pl if n == i][0]  # noqa: E731
-    return {"tap": [box("CL")], "nwell_keep": [box("PA")], "implant_seam": True}
+    return {"tap": [box("CL")], "implant_seam": True}
 
 
 def pins(gds, top_name):

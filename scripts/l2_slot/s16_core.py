@@ -119,7 +119,11 @@ def span(lo, hi, org, n):
 
 
 def outline(cell):
-    pr = db.Region(cell.begin_shapes_rec(cell.layout().layer(0, 0))).bbox()
+    """the cell's PR boundary (0/0): its own top-level shapes first (a wrapper around a cell with a boundary of its
+    own, e.g. stretto_pad's pad, gives its token outline), else the whole hierarchy's, else the bounding box"""
+    pr = db.Region(cell.shapes(cell.layout().layer(0, 0))).bbox()
+    if pr.empty():
+        pr = db.Region(cell.begin_shapes_rec(cell.layout().layer(0, 0))).bbox()
     return cell.bbox() if pr.empty() else pr
 
 

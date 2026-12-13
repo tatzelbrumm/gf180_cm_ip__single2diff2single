@@ -1,0 +1,313 @@
+{
+ "nets": {
+  "vref": {
+   "terminals": 2,
+   "ok": true
+  },
+  "outp": {
+   "terminals": 2,
+   "ok": true
+  },
+  "sa1": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb2": {
+   "terminals": 3,
+   "ok": true
+  },
+  "DVSS": {
+   "terminals": 4,
+   "ok": true
+  },
+  "sa0": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sa3": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sa5": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb3": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb4": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb5": {
+   "terminals": 3,
+   "ok": true
+  },
+  "yc": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vcm": {
+   "terminals": 4,
+   "ok": true
+  },
+  "x": {
+   "terminals": 4,
+   "ok": true
+  },
+  "y": {
+   "terminals": 4,
+   "ok": true
+  },
+  "DVDD": {
+   "terminals": 4,
+   "ok": true
+  },
+  "ana": {
+   "terminals": 3,
+   "ok": true
+  },
+  "outn": {
+   "terminals": 2,
+   "ok": true
+  },
+  "sa2": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sa4": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb0": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb1": {
+   "terminals": 3,
+   "ok": true
+  },
+  "xc": {
+   "terminals": 2,
+   "ok": true
+  },
+  "VSS": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ng": {
+   "terminals": 2,
+   "ok": true
+  },
+  "pg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vbp": {
+   "terminals": 1,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "vref",
+  "outp",
+  "sa1",
+  "sb2",
+  "DVSS",
+  "sa0",
+  "sa3",
+  "sa5",
+  "sb3",
+  "sb4",
+  "sb5",
+  "yc",
+  "vcm",
+  "x",
+  "y",
+  "DVDD",
+  "ana",
+  "outn",
+  "sa2",
+  "sa4",
+  "sb0",
+  "sb1",
+  "xc",
+  "VSS",
+  "ng",
+  "pg",
+  "vbp"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "vref": 26.95,
+  "outp": 13.65,
+  "yc": 34.65,
+  "vcm": 41.65,
+  "x": 21.35,
+  "y": 15.75,
+  "outn": 6.65,
+  "xc": 37.45,
+  "vbp": 2.45
+ },
+ "metal_um2": {
+  "DVDD": {
+   "M1": 2.55,
+   "M2": 21.99
+  },
+  "DVSS": {
+   "M1": 1.46,
+   "M2": 13.93
+  },
+  "VSS": {
+   "M1": 0.62,
+   "M2": 8.93
+  },
+  "ana": {
+   "M1": 3.76,
+   "M2": 20.35
+  },
+  "ng": {
+   "M2": 2.52
+  },
+  "outn": {
+   "M1": 7.13,
+   "M2": 17.41
+  },
+  "outp": {
+   "M1": 0.62,
+   "M2": 12.66
+  },
+  "pg": {
+   "M2": 7.6
+  },
+  "sa0": {
+   "M1": 2.3,
+   "M2": 29.21
+  },
+  "sa1": {
+   "M2": 21.59
+  },
+  "sa2": {
+   "M1": 1.29,
+   "M2": 27.75
+  },
+  "sa3": {
+   "M1": 2.12,
+   "M2": 21.69
+  },
+  "sa4": {
+   "M1": 7.94,
+   "M2": 35.0
+  },
+  "sa5": {
+   "M1": 0.62,
+   "M2": 22.33
+  },
+  "sb0": {
+   "M1": 13.36,
+   "M2": 27.8
+  },
+  "sb1": {
+   "M1": 15.21,
+   "M2": 33.65
+  },
+  "sb2": {
+   "M1": 0.62,
+   "M2": 25.43
+  },
+  "sb3": {
+   "M1": 3.97,
+   "M2": 29.63
+  },
+  "sb4": {
+   "M1": 1.29,
+   "M2": 22.16
+  },
+  "sb5": {
+   "M1": 3.37,
+   "M2": 29.81
+  },
+  "vbp": {
+   "M1": 1.46,
+   "M2": 14.03
+  },
+  "vcm": {
+   "M1": 10.34,
+   "M2": 20.27
+  },
+  "vref": {
+   "M2": 13.99
+  },
+  "x": {
+   "M1": 6.9,
+   "M2": 21.24
+  },
+  "xc": {
+   "M1": 0.62,
+   "M2": 13.97
+  },
+  "y": {
+   "M1": 3.8,
+   "M2": 24.64
+  },
+  "yc": {
+   "M2": 12.93
+  }
+ },
+ "time_s": 11.0,
+ "instances": {
+  "PW": {
+   "cell": "s2p_pad",
+   "x": 0.0,
+   "y": 0.0
+  },
+  "DG": {
+   "cell": "s2p_deg",
+   "x": 2.5,
+   "y": 213.0
+  },
+  "TA": {
+   "cell": "s2p_tails",
+   "x": 0.8,
+   "y": 262.25
+  },
+  "PA": {
+   "cell": "s2p_pairs",
+   "x": 2.5,
+   "y": 310.6
+  },
+  "RT": {
+   "cell": "s2p_rtie",
+   "x": 61.0,
+   "y": 214.0
+  },
+  "T_DVDD0": {
+   "cell": "s2p_tap_DVDD",
+   "x": 44.0,
+   "y": 263.6
+  },
+  "T_DVDD1": {
+   "cell": "s2p_tap_DVDD",
+   "x": 59.5,
+   "y": 225.0
+  },
+  "T_DVSS0": {
+   "cell": "s2p_tap_DVSS",
+   "x": 44.0,
+   "y": 240.0
+  },
+  "T_DVSS1": {
+   "cell": "s2p_tap_DVSS",
+   "x": 59.5,
+   "y": 231.0
+  },
+  "T_VSS0": {
+   "cell": "s2p_tap_VSS",
+   "x": 59.5,
+   "y": 247.0
+  }
+ }
+}
