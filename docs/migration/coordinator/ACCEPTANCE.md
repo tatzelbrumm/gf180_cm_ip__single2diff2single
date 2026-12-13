@@ -1884,3 +1884,7 @@ Recipe: `macros/slot_16/verification/power_down/README.md`, section "Reproduce".
 **Not handed over:** `tatzelbrumm/gf180_cm_slot16` main stays at a3e981e until the owner's go.
 Open, not a defect (l2-slot): the last ~20 um from band S to the matrix's vbias / bus pins and the ~10 um ibias hop into
 bias_dist_pd are unshielded.
+
+**Handed over (owner's go, 13 Dec 2026):** `tatzelbrumm/gf180_cm_slot16` main @ d5da80011c455b9f32a1eb98b2c14fc85a1ab24c,
+`final/gds/slot_16.gds` (top cell `slot_16`, md5 7ca0de4ab8ed755a7909422f9c0f8d12; previous main a3e981e). Frozen in this
+repository as branch `handoff/slot16-2026-12-13-final` (= `migration` 60a0245f).
