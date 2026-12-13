@@ -16,9 +16,8 @@ owner's request.
 - **`pad_ref_rb`, `oa_core_pd` and `bg_core_pd` become full macros** (section 9).
 
 **Still to confirm** (marked TO CONFIRM on the sheet; section 10):
-- the order of the priority;
-- the pull-down state while the word is not valid;
-- the resistor values;
+- RB2 / RB3 (section 7). RB0 / RB1 = 5 kΩ was closed on 13 Dec: simulated stable in modes E / F, and the owner accepts
+  the slower input pad there;
 - the read-back map;
 - who builds the macros.
 
@@ -70,7 +69,7 @@ The fields that survive from revision 1 keep their approved positions. Bits free
   - every switch is open;
   - both pads are disabled;
   - every bias core is off;
-  - `vcm` and `vref` are pulled down (proposal, TO CONFIRM 2; section 6).
+  - `vcm` and `vref` are pulled down (confirmed by the owner, 13 Dec; section 6).
 - **Normal operation is a word with only `KEY` set:**
 
   | Item | Normal state |
@@ -187,7 +186,7 @@ Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under `BRB` it follow
 - **What the monitor sees:**
   - with the matching field = 00, the voltage the pads actually get;
   - otherwise, the unloaded replica.
-- **Pull-downs while the word is not valid** (proposal, TO CONFIRM 2):
+- **Pull-downs while the word is not valid** (confirmed by the owner, 13 Dec):
   - `vcm_off = VCM = 11 OR NOT valid`, and `vref_off` likewise;
   - this keeps today's behaviour: `XPDV` / `XPDR` sit on `en5_b`, so `vcm` / `vref` are pulled down whenever the slot
     is off.
@@ -205,7 +204,7 @@ Today `ivcm` always comes from the bandgap (XPBV / XPBCV). Under `BRB` it follow
 | bus 3 | currents | any of `BIN` / `BOUT` / `BRB` = 11 (input); `IREF` ≠ 00 (output) |
 
 **Remaining conflicts: hardware priority** (decision 4). The decoder applies the priority and sets read-back bit 11.
-The order is a proposal (TO CONFIRM 1):
+The order was confirmed by the owner on 13 Dec:
 
 | Line | Request | Result |
 |---|---|---|
@@ -223,11 +222,14 @@ The cost is a handful of 3.3 V gates in the decoder.
 | Why that no longer holds | The harness's per-slot bus switch (`analog_ena`, register 0x51 bits 7:4) disconnects the slot whenever it is not under test, and all slots share `vdd_5v0`. The switches here are small xgates, which conduct about 0.26 mA unpowered at 3.3 V even without a resistor (`macros/glue/README.md`). And the new uses carry current or need bandwidth. |
 | Current line (bus 3) | The bias currents are about 10 to 50 µA. `pad_ref_rb`'s test deck measures 10.7 to 11.6 µA, and the owner's limits are 35 / 46 µA. Through 50 kΩ that drops 0.5 to 2.3 V, more than a reference-current branch on a 3.0 V supply can give. **2 kΩ: under 0.1 V.** |
 | Voltage line (bus 2) | No DC current; the resistor sets only the settling and limits a fault. **2 kΩ.** |
-| Signal lines (bus 0 / 1) | A trade-off. A larger value isolates `outp` / `outn` from the bus capacitance in E / F. A smaller one gives more bandwidth in C / D: 50 kΩ with 50 pF is 64 kHz. **5 kΩ** gives ten times that, with some isolation left. |
+| Signal lines (bus 0 / 1) | **5 kΩ, simulated in modes E / F** (13 Dec, `macros/s16_ctrl/verification/bus_resistors/README.md`). Stable for any value from 0 to 500 kΩ and any bus capacitance from 10 pF to 1 nF, over all corners: phase margin ≥ 89.7° (mode A: 75.0°). Up to about 100 kΩ the value hardly matters: the bus capacitance becomes the input pad's load, and the pad slows to about 125 kHz at 10 pF, 30 kHz at 50 pF, 1.6 kHz at 1 nF (mode A: 1.72 MHz). 50 kΩ isolated no better than 5 kΩ; only ≥ 500 kΩ would. **Owner, 13 Dec: slower is acceptable as long as the part stays stable.** A resistive instrument costs accuracy whatever RB is (1 MΩ: −7 to −9.5 %), so E / F read-outs need a meter of at least about 100 MΩ. |
 
-All three values are proposals (TO CONFIRM 3). They are to be checked by simulation: input-pad stability in E / F with
-the bus capacitance behind 5 kΩ, and the fault current into an unpowered slot. In `ppolyf_u_1k_6p0`, W 1 µm, they are
-L 5 µm and L 2 µm; the layout is to confirm the minimum length.
+**RB0 / RB1 = 5 kΩ: closed** (owner, 13 Dec, on the E / F simulation). **RB2 / RB3 = 2 kΩ: still a proposal** (TO
+CONFIRM 3). Not simulated yet:
+- the monitor (`MON`) loading the replica output with the bus capacitance, to be checked with the `pad_ref_rb` macro;
+- the fault current into an unpowered slot.
+
+In `ppolyf_u_1k_6p0`, W 1 µm, the values are L 5 µm and L 2 µm; the layout is to confirm the minimum length.
 
 ## 8. Size estimate (for the floorplan, not a design)
 
@@ -281,10 +283,10 @@ dropped (decision 6). Its ports stay `iref`, `ivcm`, `vcm`, `vref`, `en`, `en_b`
 
 **To confirm** (marked TO CONFIRM on the sheet):
 
-| # | Item | Proposal |
-|---|---|---|
-| 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` |
-| 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today |
-| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3; check by simulation |
+| # | Item | Proposal | Status |
+|---|---|---|---|
+| 1 | Priority order (section 7) | the external input wins over monitor or reference current; `VCM` wins over `VREF` | **confirmed**, owner, 13 Dec |
+| 2 | Pull-downs while the word is not valid (section 6) | `vcm` / `vref` pulled down, as today | **confirmed**, owner, 13 Dec |
+| 3 | Bus resistor values (section 7) | 5 kΩ on bus 0 / 1, 2 kΩ on bus 2 / 3 | bus 0 / 1 **closed** 13 Dec (E / F stable, slower accepted); bus 2 / 3 open |
 | 4 | Read-back map (section 2) | the 12-bit map above |
 | 5 | Who builds the three macros (section 9) | l2-slot |
