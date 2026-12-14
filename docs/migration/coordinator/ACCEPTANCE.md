@@ -1907,3 +1907,23 @@ The merge changed only l2-slot's files (connectivity unchanged, Metal5 only), so
 previous acceptance (rerun 2 at 93a5ae09) stands.
 
 **Not handed over yet:** `gf180_cm_slot16` main stays at d5da800 until the owner's go.
+
+## 2026-12-14: slot_16 vdd_5v0 Metal5 connection, Tim's way (interim patch), accepted and pushed
+
+**Request** (Tim Edwards, forwarded by the owner): the slot's Metal5 connection to the power supply, merged with the frame's
+Metal5, exceeds 30 x 30 um without slots (MSLOT5.1); move its bottom edge up so all of the wire is 20 um wide. Owner: "Redo
+Tim's way", then "yes, patch it and push".
+
+**Patch:** `scripts/l2_slot/patch_vdd5_m5_tim.py` on `gf180_cm_slot16` d5da800's slot (md5 7ca0de4a): Metal5 box x 1246..1274.25,
+y 251.145..332.985 um removed (2311.98 um2), label vdd_5v0 moved to (1273.095, 342.985). XOR against d5da800: Metal5 and that
+label only. Result md5 b4e548f2 (`claude/coordinator-tim-m5` 2b830790; package 30109593; merged as bf7432b9).
+
+**Checks** (`macros/slot_16/verification/layout/tim_m5_patch/`): KLayout DRC 0, LVS match, ports ok, negative LVS fails, pad
+rails / strips / strip probe clean, art and papst ok, Magic DRC 0, netgen match; in context with the run-14 frame Metal5: no
+MSLOT item (d5da800's slot: MSLOT5.1 = 1, the item Tim found). Package: MAKE_PACKAGE ok, view LVS PASS on both pads,
+interface DRC 0 design-rule items (27 fill / density).
+
+**Pushed:** `tatzelbrumm/gf180_cm_slot16` main 197fb68 (fast-forward from d5da800; only `final/gds/slot_16.gds`,
+`PROVENANCE.json`, `README.md` changed). Open: l2-slot draws the same shape in its generator; its rebuild must be XOR 0
+against b4e548f2. The verification outputs in `macros/slot_16/verification/layout/` other than `tim_m5_patch/` are still
+those of the 3 um gap fix until then.
