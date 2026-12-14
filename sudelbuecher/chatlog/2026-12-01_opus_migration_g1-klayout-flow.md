@@ -8,7 +8,7 @@ Session `session_01XU3KH9r6QXSVYCCsPUsmK9`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:13; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-14 18:43; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -948,7 +948,7 @@ repair_container.sh reruns the setup script's apt list plus KLayout's .deb, then
 netgen 1.5.332 as the setup script's src_build does. install_klayout_noapt.sh is the fallback when the
 Ubuntu mirror still refuses: KLayout's .deb unpacked, Qt and libgit2 from PyPI wheels, Ruby 3.2 from /opt.
 
-Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push -u origin claude/g1-klayout-flow 2>&1 | tail -1
 ```
 
@@ -1994,7 +1994,7 @@ KLayout DRC 0 violations (743 rules), KLayout LVS match (combine=true, check_por
 netlist simulates (same DC as the reference), Magic DRC 0, netgen match. Two wrong layouts (D1-D2
 short, one gate on the wrong strap) are DRC clean and fail both LVS paths.
 
-Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push origin claude/g1-klayout-flow 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -2048,7 +2048,7 @@ nfet_06v0 A B B A pair with split sources in a p+ ring: KLayout DRC 0, KLayout L
 netgen match. Sweep (DRC + KLayout LVS, all pass): nmos W4/L0.7/nf4, W1.2/L0.7/nf2; pmos_pair_res
 W8/L0.55/nf4 with 3 segments, W40/L2/nf2 with 1 segment of W 2 um.
 
-Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push origin claude/g1-klayout-flow 2>&1 | tail -1
 ```
 
@@ -2174,7 +2174,7 @@ FLOW.md section 0 and 7 point to the coordinator's scripts/env/repair_setup.sh a
 of the demonstration; install_klayout_noapt.sh stays as the fallback for a mirror that still refuses apt
 (the shared script needs apt). README updated accordingly.
 
-Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git push origin claude/g1-klayout-flow 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -2283,7 +2283,7 @@ EOF
 ```sh
 cd /home/user/sudel && git add sudelbuecher/logs/migration/g1-klayout-flow sudelbuecher/chatlog/README.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md && git status --short | head && git commit -q -m "logs/migration/g1-klayout-flow : RUNLOG, container and template-inverter evidence logs; chatlog of the session
 
-Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Co-Authored-By: [model] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git fetch origin sudel_buecher 2>&1 | tail -1; git merge --no-edit origin/sudel_buecher 2>&1 | tail -1; git push origin sudel_buecher 2>&1 | tail -1; git log --oneline -1
 ```
 
@@ -2391,7 +2391,7 @@ cd /home/user/sudel/sudelbuecher/chatlog && sed -n 6,14p 2026-12-01_opus_migrati
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel/sudelbuecher/chatlog && for p in "[model]" "[model]" "[model]" "[model]" "[model]" "[model]" "\[1m\]" "<model>" "model identifier redacted" "\[model\]"; do echo "$p: $(grep -c -i -- "$p" 2026-12-01_opus_migration_coordinator.md)"; done; grep -o -i ".\{40\}\(\[model\]\|<model>\|model redacted\|redacted model\).\{20\}" 2026-12-01_opus_migration_coordinator.md | head -5; grep -n "Berlin\|ZoneInfo\|Exported through\|tz" export_chatlog.py | head
+cd /home/user/sudel/sudelbuecher/chatlog && for p in "[model]" "[model]" "[model]" "claude-opus" "claude-sonnet" "claude-fable" "\[1m\]" "<model>" "model identifier redacted" "\[model\]"; do echo "$p: $(grep -c -i -- "$p" 2026-12-01_opus_migration_coordinator.md)"; done; grep -o -i ".\{40\}\(\[model\]\|<model>\|model redacted\|redacted model\).\{20\}" 2026-12-01_opus_migration_coordinator.md | head -5; grep -n "Berlin\|ZoneInfo\|Exported through\|tz" export_chatlog.py | head
 ```
 
 </details>
@@ -2410,7 +2410,7 @@ s = open(p).read()
 # header line written by export_chatlog.py
 s = re.sub(r"Claude \(configured model `[^`]*`; the serving model may differ\)\.",
            "Claude (model not named: no model identifiers in repository files).", s, count=1)
-s = s.replace("The internal reasoning trace is not included.",
+s = s.replace("The internal reasoning trace is not included. Redacted: model identifiers.",
               "The internal reasoning trace is not included. Redacted: the owner's e-mail address and model identifiers.", 1)
 n0 = len(s)
 pat_model = [
@@ -2649,7 +2649,7 @@ The chat log is re-exported through now, the running log is appended, and both a
 
 The script that does the redaction stays in my scratch folder, not the repository, because its search patterns would contain your address.
 
-My earlier commits carry "Claude [model]" in their attribution lines. In today's commit message I left out the model name to match your request; the session's default attribution line would have included it.
+My earlier commits carry "[model]" in their attribution lines. In today's commit message I left out the model name to match your request; the session's default attribution line would have included it.
 
 There has been no design work since the wrap-up on 1 December; the design branch is still at `42e4e76`.
 
@@ -2670,7 +2670,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 The owner now wants the address left in the chat log; model identifiers stay redacted. Changing the header wording in my script, then re-exporting without the address step.
 
-*[Re-export chat log with address kept, models redacted (in the cloud container).]*
+*[Re-export chat log with address kept, models redacted (in the cloud container; 9 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -2680,6 +2680,185 @@ import re, sys
 s = open(sys.argv[1]).read()
 print("model ids left", len(re.findall(r"claude-(?:opus|sonnet|haiku|fable)\b|\b(?:Opus|Sonnet|Haiku|Fable) [0-9]", s, re.I)))
 print("<redacted> markers", s.count("<redacted>"), "| configured-model header lines", s.count("configured model `"))
+EOF
+```
+
+</details>
+
+*[Verify header and address, update README and RUNLOG (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=/home/user/sudel/sudelbuecher/chatlog; F=$C/2026-12-01_opus_migration_g1-klayout-flow.md; grep -n "reasoning trace is not included" $F | head -2; grep -c "@gmail.com" $F; python3 - <<'EOF'
+p='/home/user/sudel/sudelbuecher/chatlog/README.md'
+s=open(p).read()
+old="no model named in the header, model identifiers and the owner's address redacted, reasoning trace left out."
+assert s.count(old)==1
+s=s.replace(old,"no model named in the header, model identifiers redacted, the owner's e-mail address left in (owner's correction of 2026-12-04), reasoning trace left out.")
+open(p,'w').write(s)
+EOF
+cat >> /home/user/sudel/sudelbuecher/logs/migration/g1-klayout-flow/RUNLOG.md <<'EOF'
+
+**15:14 Correction from the owner, relayed by the coordinator:** leave the owner's e-mail address in the chat log;
+model identifiers stay redacted. Re-exported the same way, but without the address step. The header now reads
+"Redacted: model identifiers." The earlier export (`25641a9`) with the address removed is replaced. The README entry
+is corrected.
+EOF
+echo ok
+```
+
+</details>
+
+*[Commit and push corrected chat log export (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md sudelbuecher/chatlog/README.md sudelbuecher/logs/migration/g1-klayout-flow/RUNLOG.md && git commit -q -m "g1-klayout-flow: chat log re-exported with the owner's e-mail address left in (owner's correction); model identifiers still redacted; README entry and RUNLOG updated
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9r6QXSVYCCsPUsmK9" && git log --oneline -1 && git fetch origin sudel_buecher 2>&1 | tail -1; git merge --no-edit origin/sudel_buecher 2>&1 | tail -1; git push origin sudel_buecher 2>&1 | tail -1; git log --oneline -2 --first-parent
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The chat log is exported again with your e-mail address left in, as you corrected. Model identifiers are still replaced by `[model]` (14 places, none left), and the header line now reads "Redacted: model identifiers."
+
+The fix is commit `46225fa`, merged with other sessions' newer work as `ea7dc59` and pushed to `sudel_buecher`. It replaces the earlier export (`25641a9`), the one with the address removed. I also corrected the README entry and added an entry to the running log, then sent the commit to the coordinator.
+
+The file is `sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md`. It covers the session up to the export command itself, so the README and running-log edits that came after it are not in this export.
+
+## Turn 7 — 2026-12-14 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+*[Check repo, notes worktree and transcript presence (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -1; git worktree list; ls ~/.claude/projects/*/*.jsonl; ls /home/user/sudel/sudelbuecher 2>&1 | head -3
+```
+
+</details>
+
+*[Fast-forward notes branch, read manifest and exporter (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -5; git fetch origin sudel_buecher 2>&1 | tail -1; git merge --ff-only origin/sudel_buecher 2>&1 | tail -1; git log --oneline -1; grep -n -i "g1-klayout-flow" sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md | head -5; git ls-remote origin "refs/heads/handover/slot16-d5da800/g1-klayout-flow" 2>&1 | head -2; sed -n 1,12p sudelbuecher/chatlog/export_chatlog.py | head -12; grep -n "model" sudelbuecher/chatlog/export_chatlog.py | head -10
+```
+
+</details>
+
+*[Check exporter for model redaction support (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -i "redact\|\[model\]\|opus\|sonnet" sudelbuecher/chatlog/export_chatlog.py | head; git log --oneline -3 -- sudelbuecher/chatlog/export_chatlog.py; head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_coordinator.md | tail -6
+```
+
+</details>
+
+*[Read RUNLOG tail, check redaction scripts (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -12 /home/user/sudel/sudelbuecher/logs/migration/g1-klayout-flow/RUNLOG.md; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/47594b64-8978-5ff6-90cc-226c2f33ec69/scratchpad/redact/ 2>&1; head -30 /home/user/sudel/sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py
+```
+
+</details>
+
+*[Read header handling of shared redaction script (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 30,120p /home/user/sudel/sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py | grep -n -E "sub\(|header|Redacted|configured|model" | head -20
+```
+
+</details>
+
+*[Append handover entries to RUNLOG (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> /home/user/sudel/sudelbuecher/logs/migration/g1-klayout-flow/RUNLOG.md <<'EOF'
+
+**15:16 Re-export with the address left in pushed.** My commit `46225fa`, merged with the newer origin state as
+`ea7dc59` on `sudel_buecher`. I reported it to the coordinator. No further work in this session until 2026-12-14.
+
+## 2026-12-14
+
+**18:43 (Berlin) Handover request from the coordinator (owner's request of 2026-12-14):** the slot 16 handover to
+Tim Edwards has happened and the harness is frozen (`tatzelbrumm/gf180_cm_slot16` commit `d5da800`). The coordinator
+froze this session's state as branch `handover/slot16-d5da800/g1-klayout-flow` at `42e4e763`. That is my last
+design commit, the wrap-up of 2026-12-01 (SUMMARY.md; repair through `scripts/env/repair_setup.sh`). Manifest:
+`sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md` (`bf07524`).
+
+- Checked: `git ls-remote origin refs/heads/handover/slot16-d5da800/g1-klayout-flow` gives `42e4e7631c78...`, the
+  same commit as my branch head.
+- Done as asked, and nothing else (no design work, no new runs):
+  - fast-forwarded `sudel_buecher` to `bf07524`;
+  - brought this RUNLOG up to date;
+  - re-exported the full chat log with the house exporter.
+- `sudelbuecher/chatlog/README.md` is left to the coordinator.
+
+**Chat log details:**
+
+- The exporter writes the configured model into its header. The shared post-processor
+  `sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py --keep-address` replaces that line ("model not
+  named") and turns model identifiers into `[model]`. The owner's address stays, per the owner's correction of
+  2026-12-04.
+- The reasoning trace is excluded by the exporter.
+- This session started no subagents, so there are no subagent transcripts.
+
+**Session state at the handover:**
+
+- Design branch `claude/g1-klayout-flow` at `42e4e76`, merged into `migration` through `4aec2da` (accepted on
+  2026-12-01) and the wrap-up.
+- Results in `docs/migration/g1-klayout-flow/FLOW.md` and `SUMMARY.md`: KLayout LVS works for plain 6 V devices with
+  `combine=true`; the `gf180prim` library is in `scripts/primitives/`; the first cell is `macros/g1_pmos_pair_res`.
+- Open items are as listed in SUMMARY.md.
+
+**Frozen at `handover/slot16-d5da800/g1-klayout-flow`.**
+EOF
+tail -3 /home/user/sudel/sudelbuecher/logs/migration/g1-klayout-flow/RUNLOG.md
+```
+
+</details>
+
+Exporting the full chat log with the house exporter, post-processing with the shared script in `--keep-address` mode, and checking the result.
+
+*[Export, redact model ids, and verify chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && J=$(ls ~/.claude/projects/*/47594b64-8978-5ff6-90cc-226c2f33ec69.jsonl); F=sudelbuecher/chatlog/2026-12-01_opus_migration_g1-klayout-flow.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $F "Migration session g1-klayout-flow: KLayout flow decision and the gf180prim library" session_01XU3KH9r6QXSVYCCsPUsmK9 "[model]" 2>&1 | tail -1 && python3 -I sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py $F --keep-address && sed -n 7,11p $F && python3 -I - "$F" <<'EOF'
+import re, sys
+s = open(sys.argv[1]).read()
+print("model ids left", len(re.findall(r"claude-(?:opus|sonnet|haiku|fable)-[0-9]|\b(?:Opus|Sonnet|Haiku|Fable)[ -][0-9]", s, re.I)))
+print("configured-model header", "configured model `" in "\n".join(s.splitlines()[:12]))
+print("turns", s.count("\n## Turn "), "bytes", len(s.encode()), "last turn header:", [l for l in s.splitlines() if l.startswith("## Turn ")][-1])
 EOF
 ```
 
