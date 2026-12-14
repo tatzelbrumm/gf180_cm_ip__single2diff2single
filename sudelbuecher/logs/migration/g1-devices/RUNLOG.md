@@ -36,3 +36,11 @@ Session `g1-devices`, branch `claude/g1-devices`. Cited outputs: `probes/` (spec
   model family as the request prescribes; its README entry from 2026-12-01 stays valid.
 - Nothing changed in the design branch `claude/g1-devices` since `770d714`.
 - Not done, on purpose: the coordinator's earlier message (2026-12-01) asked to run `scripts/env/repair_setup.sh`; this session needs only ngspice, so the script was not run.
+
+## 2026-12-14
+
+- Coordinator relayed the owner's request (handover to Tim done, harness frozen): bring the running log and chat log up to date through the handover. No design work, no new runs.
+- Design branch frozen as `handover/slot16-d5da800/g1-devices` in `tatzelbrumm/gf180_cm_ip__single2diff2single`, commit `770d714ae1a9` (same as `claude/g1-devices`, checked with `git ls-remote`).
+- Chat log re-exported with `export_chatlog.py` (no model named in the header, model identifiers redacted, no reasoning trace); no subagents were used in this session, so there are no subagent transcripts.
+- README index not edited (the coordinator updates it).
+- frozen at handover/slot16-d5da800/g1-devices
