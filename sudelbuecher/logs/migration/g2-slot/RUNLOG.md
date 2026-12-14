@@ -410,3 +410,84 @@ Lessons: a chained background job outlives a hold unless the chain itself checks
   - dig_in8 overlapped s16_an_0 (my 899dbfd8): fixed;
   - key d20 set; mode sequence on the code word; results as expected.
 - Reported to the coordinator. Not mine, left for g1-test-decks: top CACE tb_ac / tb_dc.
+
+## 2026-12-13 07:20–07:35 UTC: l2-slot back-annotations into bias_dist_pd
+
+- 037c271b: the receiver NMOS line (l2-slot BACKANNOTATION section 11).
+  - MN1 / MN2 are now nf 2.
+  - Gate dummies MDA_r / MDB_r added (nfet 1u/6u, D = S = B = vss, G = iin_r).
+- d86fbc7b: PMOS end dummies (l2-slot fabf2cc5), all with D = S = B = vdd:
+  - DM_r, DCW_r and DCE_r per receiver;
+  - DOA_l/r and DBG_l/r at the leg ends.
+- Netlist regenerated from bd_def.py, now 112 devices. Sheet and symbol regenerated; check_sheets reports 0 mismatches.
+- l2-slot pinned its layout to d86fbc7b and reported LVS/DRC passing (its 7dc101cc).
+
+## 2026-12-13 07:55–09:10 UTC: owner decision "bandgap on whenever the replica runs"; bias_dist_pd redraw
+
+- **Owner question** (relayed): with ivcm following BRB, vcm_rb is off whenever the bandgap is off.
+  - In the pad_ref_rb deck, OA scored 53/180, with vcm 0.773..1.442 V.
+  - I showed that resizing cannot fix this.
+- **Owner decision**: "Yes, bandgap on whenever the replica runs. change the logic accordingly."
+- 2ccae785:
+  - ivcm is now one bandgap leg in bias_dist_pd, with its PC gate on vpc_bg.
+  - pad_ref_rb deck: OA 180/180 (vcm 1.088..1.149 V), BG 149/180 (vref corners unchanged).
+  - ib_typ 8/8, start-up 7/7.
+  - bias_dist_pd testbench: DI-S3 (ivcm = BG) holds to 0.015..0.099 %. DI-R1 still fails at 4.7 % against the ±2 % limit, as reported before.
+- 5957df7b: decoder en_bg = valid.
+  - XC4 / XC5 / XC6 removed; XLS_en_bg and XRB4 now take valid as input.
+  - Sheet rewired; s16_sm_decoder_before.spice is now the reference.
+  - sel_smoke: en_bg is 5 V and ivcm 5.244 uA in every valid code. Channel currents are unchanged. OA I5 rises from 18.8 to 30.2 uA.
+  - l1-logic-macros: its layouts pass with en_bg (3c636399).
+- slot_16 CACE deck, 39 cases:
+  - OA 17/17, BG 14/14, modes 2–5 OK (ext vcm 1.250 V);
+  - disabled 3/4: vdd_3v3 656 nA at ff 125 C 3.6/5.5 V against 240 nA. This is finding 2, open.
+- Top testbenches (tran, mode, power-up) behave as before.
+- 03497088: owner's skill-style redraw of bias_dist_pd.sch (gen_bd_wired.py).
+  - Receivers sit above their blocks; the select / enable bundle runs at the bottom; labels are on the wires.
+  - check_sheets: 13 sheets, 0 mismatches.
+
+## 2026-12-13 09:20–10:00 UTC: power-down cases 1–3 (coordinator, owner go; one deck, no design change)
+
+- Deck: scripts/g2slot/pd_cases.py, 112 transients, 4.5 min on 4 cores.
+- Results: macros/slot_16/verification/power_down/README.md and cases.csv. Commit e52bb2ad.
+- **Supply-off model.** Each slot rail sits behind a switch (ron 1 Ohm):
+  - "0V": switch closed onto 0 V;
+  - "float": switch open, 100 MOhm to ground.
+- **Other conditions.**
+  - The harness stays powered: enable and dig_in at 3.3 V with the OA code.
+  - vbias 1 V through 1 Ohm, or open (case 1 only).
+  - Buses each have 100 MOhm to ground.
+- **Case 1: both rails off.**
+  - Pad leakage is at most 19.5 nA (ff 125 C), so it passes ±100 nA.
+  - en_hvd stays at 3.75 mV or below. The pads do not back-power the slot.
+  - **vbias does.** It forward-biases the PMOS p+/n-well junctions of the matrix xgates XVC2 / XVR2:
+    - rail at 0 V: 48.6 mA from an ideal 1 V source (ff 125 C), an upper bound;
+    - rail floating: vdd_5v0 lifted to 0.63 V and the buses to 0.9 V.
+    - With vbias open: 0.6 nA and 7.5 mV.
+- **Case 2: vdd_3v3 off, vdd_5v0 5.5 V.**
+  - I(vdd_5v0) is 559 nA at ff 125 C. Both-on disabled is 91 nA; the PROPOSED limit is 364 nA.
+  - enable has no effect, and the pad enables stay off.
+  - A floating vdd_3v3 reaches 0.12 V.
+- **Case 3: 5 V ramped first (1 us / 100 us), then 3.3 V.**
+  - Peak I(vdd_5v0) is 110 uA / 2.6 uA. There is no enable glitch (en_hvd at most 44 mV).
+  - After 3.3 V comes up, the slot starts normally in OA mode.
+  - The enable-0 end value of vdd_3v3, 0.52 uA, is finding 2.
+- Reported to the coordinator.
+- **Open for the owner:**
+  - (a) how the harness drives vbias while slot 16 is off;
+  - (b) whether 559 nA on vdd_5v0 is acceptable while vdd_3v3 is off.
+- RUNLOG entries before this one were caught up at the handover.
+
+## 2026-12-14 17:45 UTC: handover
+
+- Owner: "Handover to Tim has happened, harness is frozen."
+- My state is frozen at handover/slot16-d5da800/g2-slot = e52bb2ad. That branch was set by the coordinator; manifest: sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md.
+- Open at the freeze:
+  - finding 2 (decoder static current on vdd_3v3);
+  - power-down (a) vbias back-powering through XVC2 / XVR2;
+  - power-down (b) 559 nA on vdd_5v0 with vdd_3v3 off;
+  - DI-R1 regression row (4.7 %);
+  - the NMOS shared array from l2-slot, waiting for the owner's OK;
+  - top CACE tb_ac / tb_dc, which belong to g1-test-decks.
+- Chat log re-exported in full: sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md.
+- frozen at handover/slot16-d5da800/g2-slot
