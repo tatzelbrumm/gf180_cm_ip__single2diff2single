@@ -146,7 +146,10 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   cell's nets kept apart (new `row_check.py`), LU.7 4.6 %. Deviations from my plan message to l2-slot: OA cascodes'
   sources on N (not S); row gap 1.45 (not 1.70); both cascode cells got two-row side rings so that shared sides are
   equally wide (found while planning, before any build). All other 29 cells XOR-identical.
-- 9 Dec, about 15:50 to 16:35 UTC, owner's review of the PMOS primitives ("need massive revisions"; coordinate rules
+- 8 Dec 23:32 UTC: l2-input-pad: the P9 cells of 2cb13549 not used in this round (strip routed, length fixed). 23:33
+  coordinator, owner 23:35: no proactive layout work; the docs commit was already pushed (80ac4431); idle.
+- 9 Dec, 16:04 to about 17:10 UTC (times corrected at the handover; first written as "about 15:50 to 16:35"), owner's
+  review of the PMOS primitives ("need massive revisions"; coordinate rules
   and skills with the other l1 agents). Coordinator and the three l2 sessions told, at the owner's request, that the
   cells are under review and not to be acted on, with the owner's note that pins are suggestions. Shared skill: l1-nmos-arrays'
   `gate-line-mos-primitives` adopted (R10-R14 added there from this review); companions from this session (PMOS),
@@ -157,6 +160,27 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   Commit message d5504423 says 26 cells rebuilt; it was 20. Result on claude/l1-pmos-arrays 80a384b8: every delivered
   cell KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match; retired cells in layout/retired/.
   Not reviewed by the owner yet.
+- 9 Dec, 18:37 to 19:45 UTC, owner's review, second part (directly):
+  - "RETIRE pmos_unit_array6, ..._array4, ..._array4_g53, pmos_unit_stack2/4/6 ... The gap is complete crap. group the
+    input transistors together. group the ... loads? pmos current sources?? together": already done by the split
+    (pmos_dda_pairs / tails); explained what the tails are.
+  - "Break up into separate-well input transistors, and transistor array in a common well ... COMPLETELY MISPLACED if
+    it adds distance to the input transistors of the DDA": pmos_dda_pairs2 / tails2 retired (one pair block per DDA),
+    rule added to R14 of the skill companion (c7cd2c86).
+  - "the results have not arrived in my local pull": they were on claude/l1-pmos-arrays only (not merged); explained
+    git switch + pull ("No worktree bullshit": the worktree suggestion was unwanted).
+  - Second pass: "Why did you retire pmos_dda_pairs2 and pmos_dda_tails2?" (answered); rotated mirrors: no staggered
+    pin vias, no pin area, Metal1 tracks end to end, Metal1 pin labels; pmos_s2d_loads: equal-length dd / ln / lp
+    buses; the three switch rows retired (to be broken up by the l2 agents; device lists in PRIMITIVES.md);
+    pmos_slot_misc: MS1 out too (first build PL.5a / PL.5b / PP.5a at the first row, fixed). 2b480af5 (WIP), c707a2f6.
+    P1 pair and bias_dist_pd P9 row rechecked (DRC 0, LVS match).
+- 9 Dec, 22:30 to 22:40 UTC: owner asked why pmos_dist_oa_mirror is "sawed off" at the west and what the narrow
+  devices at the east are (P1 open side; end dummies DER); "keep it open, it's fine as a pair" (2fb8efe9). "ok looks
+  good enough. tell the l2 agents and the coordinator to update their data but not to start their layout quite yet":
+  told l2-slot, l2-input-pad, l2-output-pad (cell lists) and the coordinator.
+- 9 Dec (between the passes): peer exchange with l1-nmos-arrays on the common skill (R10-R14 added there, R10 with the
+  owner's "DO NOT REPLACE WITH ONLY POLY"; spot checks of each other's cells), l1-passives and l1-logic-macros
+  (their companion files passives_ / logic_gf180mcuD.md next to SKILL.md).
 - 13 Dec, about 01:30 to 01:45 UTC (coordinator, owner's decision: all six DDA units in the input pad's free left
   column, 37.25 um device keep-out): narrow variants `pmos_dda_pairs6_narrow` 37.00 x 27.68 (tubs with one inner tap
   strip) and `pmos_dda_tails6_narrow` 36.72 x 45.08 (no W / E ring sides, more tap rows), stacked 37.00 x 72.76; W / E
@@ -173,3 +197,9 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
 - 13 Dec, about 09:10 to 09:11 UTC (l2-slot, urgent: g2-slot 2ccae785, owner: vcm from the bandgap only; checked in the
   sheet first): `bd_rxh1_pmos` 35.26 x 20.12 and `bd_rxe_pmos` 65.30 x 24.08 without the ivcm leg; all checks clean;
   claude/l1-pmos-arrays 537fa1d4; reported to l2-slot and the coordinator.
+- 13 Dec 09:11 UTC to the handover: no further work in this session. 14 Dec 17:42 UTC, coordinator (owner, 14 Dec:
+  "Handover to Tim has happened, harness is frozen ... tag the state of all the agents involved at the time of
+  gf180_cm_slot16 d5da8001 ... log and chatlog each agents' activities"): run log brought up to date, chat log
+  re-exported with export_chatlog.py, then model identifiers and the owner's address redacted (as in the earlier
+  export of this log); the two forks of 9 Dec (subagents) exported beside it, the same way.
+- frozen at handover/slot16-d5da800/l1-pmos-arrays (commit 537fa1d4)
