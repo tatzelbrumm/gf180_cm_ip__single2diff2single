@@ -8,9 +8,9 @@ Session `session_01XU3KH9R2HKMeLLXTpMAPqo`, Claude (configured model `(not named
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 18:54; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-14 18:43; later turns are not in this file.
 
-## Turn 1 — 16:06
+## Turn 1 — 2026-12-04 16:06
 
 **User:**
 
@@ -546,7 +546,7 @@ Committed and pushed (`f68a987`). Waiting for the source readers.
 
 Input-pad sources are in (with several gaps to state openly: the extracted split run used the old INL window, and no settling or enable-time result exists for the split pad). Waiting for the output-pad and slot readers.
 
-## Turn 2 — 16:10
+## Turn 2 — 2026-12-04 16:10
 
 **User:**
 
@@ -566,7 +566,7 @@ Input-pad sources are in (with several gaps to state openly: the extracted split
 
 Output-pad sources are in. Key gap: the delivered output pad has no extracted simulation, only schematic. Waiting for the slot reader.
 
-## Turn 3 — 16:10
+## Turn 3 — 2026-12-04 16:10
 
 **User:**
 
@@ -2077,7 +2077,7 @@ The data sheet and the data book are built, pushed to `claude/d-docs` and report
 
 The summary is in `docs/migration/d-docs/SUMMARY.md`; the run log and chat log are on `sudel_buecher` (`726c8d5a`).
 
-## Turn 4 — 16:24
+## Turn 4 — 2026-12-04 16:24
 
 **User:**
 
@@ -2106,7 +2106,7 @@ git status --short | head; git fetch -q origin claude/d-docs && git log --onelin
 
 That was my earlier reminder firing late; the work it named is finished. All three source reports were checked against their files. `DIGEST.md` is written and its PDF is built, and so is the data book. Everything is pushed (`claude/d-docs` at `911a6d05`) with nothing left uncommitted. The coordinator has acknowledged it and forwarded the data sheet to the owner. Still not made: plots of the pads' results and schematic renders. Nothing else is open, so I'm waiting for the coordinator or the owner.
 
-## Turn 5 — 16:44
+## Turn 5 — 2026-12-04 16:44
 
 **User:**
 
@@ -2908,7 +2908,7 @@ The three items the owner asked for are done and pushed to `claude/d-docs`. Both
 
 Next, I rebuild both PDFs whenever the coordinator sends an accepted gap result; until then the gaps stay in the data sheet as written.
 
-## Turn 6 — 16:50
+## Turn 6 — 2026-12-04 16:50
 
 **User:**
 
@@ -2925,7 +2925,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 The coordinator accepted the `OPERATING_LIMITS.md` update (`82bf1c4b`) and merged it into `migration`. The pad curves and schematic renders it asks me to carry on with are already done, pushed at `89656e45` and described in my fifth report. Nothing else is open on my side. I rebuild both PDFs when an accepted gap result arrives.
 
-## Turn 7 — 16:50
+## Turn 7 — 2026-12-04 16:50
 
 **User:**
 
@@ -3012,7 +3012,7 @@ The owner's provisional limit is now in both documents. The enable-control `vdd_
 
 I merged `migration` first, then rebuilt both PDFs from one commit (`ce20d541`), pushed as `c8fb8cde`. The build reported no problems, and the coordinator has the report.
 
-## Turn 8 — 16:51
+## Turn 8 — 2026-12-04 16:51
 
 **User:**
 
@@ -3205,7 +3205,7 @@ The schematic appendix is redone as the coordinator asked, and both PDFs are reb
 
 The coordinator has the report. Next, I rebuild both PDFs when it sends an accepted gap result.
 
-## Turn 9 — 16:53
+## Turn 9 — 2026-12-04 16:53
 
 **User:**
 
@@ -3222,7 +3222,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 The coordinator agreed with report 6: the enable-control deck table keeps its 240 nA result, with the note, until that deck is rerun. The rebuild with the vector schematic appendix it asks for is already done and pushed (`40e62daa`). Nothing else is open on my side; I rebuild both PDFs when it sends an accepted gap result.
 
-## Turn 10 — 16:57
+## Turn 10 — 2026-12-04 16:57
 
 **User:**
 
@@ -3735,7 +3735,7 @@ LU.7 is updated and the three short digests are built and pushed (`441a3d43`). A
 - **Build checks:** the build fails if a digest goes over its page limit, or if it contains a number that isn't in the 11-page data sheet. That check caught two numbers (82 and 98 passing deck rows) the data sheet didn't state. I added a deck-results row to the data sheet rather than dropping them from the digests.
 - **5-page digest:** it uses 4 pages. I left the space rather than padding it, and asked the coordinator whether the owner wants it filled.
 
-## Turn 11 — 17:17
+## Turn 11 — 2026-12-04 17:17
 
 **User:**
 
@@ -3847,7 +3847,7 @@ The coordinator's view-LVS correction is now in all five PDFs and pushed. They w
 
 The coordinator asked for no separate PDF round for this, but I rebuilt anyway since it takes under a minute; the next batch rebuilds again. The coordinator has the report.
 
-## Turn 12 — 17:19
+## Turn 12 — 2026-12-04 17:19
 
 **User:**
 
@@ -3936,7 +3936,7 @@ The owner accepted the output pad's 300 pF peaking as a known deviation for now,
 
 The coordinator asked for this at the next build. I added it now because the digests' number check needs the numbers in the full data sheet first, and a rebuild takes under a minute. The coordinator has the report; I rebuild again with the gap results.
 
-## Turn 13 — 17:22
+## Turn 13 — 2026-12-04 17:22
 
 **User:**
 
@@ -4027,7 +4027,7 @@ The documents are now safe for outside readers. The coordinator has published my
 
 All five PDFs are rebuilt from `5aa9cedc` and pushed as `d1fd6ab8`; the build passed. The coordinator has the report.
 
-## Turn 14 — 17:28
+## Turn 14 — 2026-12-04 17:28
 
 **User:**
 
@@ -4279,7 +4279,7 @@ What changed for the output pad:
 
 Because the full data sheet grew to 12 pages, the digests now say "the full data sheet" instead of "the 11-page data sheet". The README gives it no page count. The coordinator has the report.
 
-## Turn 15 — 17:31
+## Turn 15 — 2026-12-04 17:31
 
 **User:**
 
@@ -4393,7 +4393,7 @@ The "slot disabled" wording is corrected and all five PDFs are rebuilt from `b19
 
 I'm waiting for the coordinator to accept the slot gap results before adding its two new rows: the disabled whole-slot current, and the enabled `vdd_3v3` current range. The coordinator has the report.
 
-## Turn 16 — 17:32
+## Turn 16 — 2026-12-04 17:32
 
 **User:**
 
@@ -4602,7 +4602,7 @@ The new results come from a representative subset of 39 cases, run on both the s
 - **Now stated as not covered:** slot start-up and the enable-control transients (this deck runs DC only), the reference currents themselves (internal, no port), and any case outside the subset. Page 1 and every digest now say that the output pad and the slot ran on extracted layout as representative subsets only, not the full corner grid.
 - **Exact figures:** I used the values from the results file rather than the rounded ones in the coordinator's message, and told it so.
 
-## Turn 17 — 17:56
+## Turn 17 — 2026-12-04 17:56
 
 **User:**
 
@@ -4818,7 +4818,7 @@ The results come from a representative subset of 41 cases, run on both the schem
 
 Both fails appear in the data sheet and in every digest. A rerun with the extracted slot (the real supply path) is running and may replace the 57.5 mV; I'll rebuild when the coordinator sends it.
 
-## Turn 18 — 17:59
+## Turn 18 — 2026-12-04 17:59
 
 **User:**
 
@@ -4942,7 +4942,7 @@ The whole-slot rerun is in, and all five PDFs are rebuilt from `5d564389` and pu
 - **INL:** the fails measured with an ideal 5 µA reference stay as they were. Beside them, the slot's own reference current gives 1.90 mV (ss resistor) and 0.98 mV (ff resistor) at ss, −40 °C, 3.0 V; both are under the 2 mV limit.
 - **Source:** cited as the input-pad branch at commit `84b31bf3`, marked "not yet on `migration`". I'll switch the citation once the coordinator merges it.
 
-## Turn 19 — 18:50
+## Turn 19 — 2026-12-04 18:50
 
 **User:**
 
@@ -5139,7 +5139,7 @@ The ESD results (gap row 8) are in, and all five PDFs are rebuilt from `c4c13722
   - a new ESD section in the achieved-against-limits table.
 - **Gap list:** "no ESD simulation" is replaced by a line saying the ESD run is a subset with models that cannot show snapback, and that the output pad's CDM is not shown.
 
-## Turn 20 — 18:54
+## Turn 20 — 2026-12-04 18:54
 
 **User:**
 
@@ -5156,7 +5156,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 Build accepted and merged; updating the run log and chat log on `sudel_buecher` while waiting.
 
-*[Update RUNLOG and chat log (in the cloud container).]*
+*[Update RUNLOG and chat log (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -5175,6 +5175,1087 @@ F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; python3 -I sudelbuec
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q origin sudel_buecher; git log --oneline -1
+```
+
+</details>
+
+The coordinator accepted the last build (`47e92b16`) and merged it into `migration`. A clean rebuild gave no problems and the same text in all five PDFs. The preview branch on `gf180_cm_slot16` now carries it.
+
+I updated the run log and re-exported the chat log on `sudel_buecher` (`b3fa7e54`).
+
+Three things are still pending, and I'll rebuild when each arrives:
+- the round-trip result (gap row 7);
+- harness run 12 with top-level LVS (gap row 9);
+- the owner's decision on the input pad's output common-mode error.
+
+## Turn 21 — 2026-12-04 19:01
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (18 lines of output).]*
+
+*[Merge; locate open-fail text (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; grep -n "18:20\|CM error\|common-mode" docs/migration/coordinator/LIMIT_CHANGES.md | tail -3 | cut -c1-300; ls docs/migration/coordinator/; cd docs/chipalooza3_as_delivered && grep -rn "Open fails\|open fail\|2.12\|2.23\|41.5\|beyond the accepted" DIGEST.md DIGEST_*page.md ACHIEVED_VS_LIMITS.md datasheets/gf180mcu_IOPadSingle2Diff.md README.md | cut -c1-170
+```
+
+</details>
+
+*[Read decision record and current blocks (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 30p docs/migration/coordinator/LIMIT_CHANGES.md | cut -c300-900; cd docs/chipalooza3_as_delivered && sed -n 395,425p DIGEST.md; sed -n 66,78p DIGEST_2page.md
+```
+
+</details>
+
+*[Apply owner decision across documents (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+def ed(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert a in s, (p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+CMDEV = ("- Input pad output common-mode error with the whole delivered slot extracted: 41.5 to 89.0 mV in all 10 DC cases\n"
+ "  against ±30 mV (worst ff MOS / typical resistor / −40 °C / 5.5 V; typical 3.3 V 53.3 mV; schematic −17 to +15 mV).\n"
+ "  Cause: `vdd_5v0` IR drop, about half in `s2d_slot`'s internal routing (about 62 Ω of Metal2 at 55 µA) and half on\n"
+ "  the slot-level path; with all slot `vdd_5v0` wiring ideal −12 to +10 mV. Owner 2026-12-04 ~18:20 UTC: \"accept for\n"
+ "  now, on the To-do list if design review passes\": known deviation, limit stays ±30 mV, delivered files unchanged;\n"
+ "  fix planned: wider `vdd_5v0` routing (both routes, `docs/migration/coordinator/TODO.md`) [I6], [L1].\n")
+ed('DIGEST.md',[
+("- Input pad INL: up to 4.31 mV (schematic) / 4.38 mV (rcx) over u = ±0.35 V at 3.0 V, −40 °C, ss MOS / ss resistor\n  (limit 2 mV); 86 of 90 schematic runs ≤ 1.98 mV.",
+ "- Input pad INL: up to 4.31 mV (schematic) / 4.38 mV (rcx) over u = ±0.35 V at 3.0 V, −40 °C, ss MOS / ss resistor\n  (limit 2 mV); 86 of 90 schematic runs ≤ 1.98 mV. At ss MOS / ff resistor 2.12 / 2.23 mV, the same mechanism, covered by\n  the same known limit of the input window (owner 3 Dec). With the slot's own reference current instead of the ideal\n  5 µA: 1.90 mV (ss resistor) and 0.98 mV (ff resistor), both below 2 mV [I6].\n"+CMDEV.rstrip("\n")),
+("**Open fails, owner's decision pending** [I5]:\n\n- Input pad INL 2.12 mV (schematic) / 2.23 mV (rcx) at ss MOS / ff resistor / −40 °C / 3.0 V, limit 2 mV: the same\n  mechanism as the accepted case, at another resistor corner. A fail; whether the deviation covers it is asked.\n  With the slot's own reference current instead of the ideal 5 µA: 1.90 mV (ss resistor) and 0.98 mV (ff resistor),\n  both below 2 mV [I6].\n- Input pad output common-mode error with the whole delivered slot extracted: all 10 DC cases fail, 41.5 to 89.0 mV\n  against ±30 mV (worst ff MOS / typical resistor / −40 °C / 5.5 V; typical 3.3 V 53.3 mV; schematic −17 to +15 mV).\n  Cause: the `vdd` routing in `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD).\n  Not a deviation [I6].\n",
+ "**Open fails** [E1]:\n\n"),
+])
+for f in ['DIGEST_2page.md','DIGEST_3page.md','DIGEST_5page.md']:
+    s=open(f).read()
+    s,n=re.subn(r"\*\*Open fails, owner's decision pending\*\* \[I5\], \[I6\]: input pad INL 2\.23 mV.*?\(limit ±30 mV; `s2d_slot` `vdd` routing\) · ESD",
+      "**Open fails** [E1]: ESD", s, flags=re.S)
+    assert n==1, f
+    a="input pad INL 4.31 mV (rcx 4.38 mV) at 3.0 V, −40 °C, ss (limit 2 mV)"
+    assert a in s
+    s=s.replace(a,"input pad INL 4.31 mV (rcx 4.38 mV) at 3.0 V, −40 °C, ss (limit 2 mV; 2.23 mV at ss MOS / ff resistor, same known limit)")
+    a="output pad peaking 4.041 dB at 300 pF without resistive load (limit 4 dB; extracted, ss / 125 °C / 3.0 V)."
+    assert a in s
+    s=s.replace(a,a[:-1]+" · input pad output common-mode error 41.5 to 89.0 mV on the extracted slot (limit ±30 mV; `vdd_5v0` IR drop), fix planned: wider `vdd_5v0` routing [I6], [L1].")
+    open(f,'w').write(s)
+s=open('ACHIEVED_VS_LIMITS.md').read()
+s=s.replace("| **fail** with the ideal 5 µA, beyond the accepted case; owner asked whether the deviation covers it |","| known deviation: covered by the known limit of the input window (owner 3 Dec); with the slot's own reference below 2 mV |")
+s,n=re.subn(r"(\| Output common-mode error \| ±30 mV \| pad part rcx \+ whole delivered `slot_16` rcx: 41\.5 to 89\.0 mV[^|]*\| )\*\*fail\*\*, open, owner's decision pending;[^|]*\|",
+ r"\1known deviation (owner 2026-12-04 ~18:20 UTC, \"accept for now\"); cause `vdd_5v0` IR drop, half in `s2d_slot`, half slot-level; fix planned: wider `vdd_5v0` routing (`docs/migration/coordinator/TODO.md`) |", s)
+assert n==1
+s=s.replace("rcx: INL ss / ff; output CM error (all 10 DC cases with the whole slot extracted); pending","0 (INL ss / ff and the output CM error are known deviations)")
+s=s.replace("| 1 case (INL ss / ss) + mismatch offset |","| INL ss / ss and ss / ff, output CM error, mismatch offset |")
+open('ACHIEVED_VS_LIMITS.md','w').write(s)
+ed('datasheets/gf180mcu_IOPadSingle2Diff.md',[
+("- INL 2.12 / 2.23 mV at ss / ff / −40 °C / 3.0 V: a fail beyond the accepted case; owner asked.","- INL 2.12 / 2.23 mV at ss / ff / −40 °C / 3.0 V: covered by the same known limit of the input window (owner 3 Dec)."),
+("typical 3.3 V 53.3 mV): open fail. Cause: the `vdd` routing in\n  `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads' sources 5.8 mV below DVDD).","typical 3.3 V 53.3 mV): known deviation (owner 4 Dec ~18:20 UTC, \"accept for now\"); fix planned:\n  wider `vdd_5v0` routing. Cause: `vdd_5v0` IR drop, about half in `s2d_slot` (about 62 Ω of Metal2 at 55 µA; the loads'\n  sources 5.8 mV below DVDD) and half on the slot-level path."),
+])
+print("ok")
+EOF
+grep -n "Open fails\|open fail\|pending" DIGEST.md datasheets/gf180mcu_IOPadSingle2Diff.md ACHIEVED_VS_LIMITS.md | cut -c1-150
+```
+
+</details>
+
+*[Mark deviation in subset paragraph; commit; build (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/(their real `vdd` path, the switch and the pad-to-slot wiring) all 10 DC cases fail, 41.5 to 89.0 mV \[I6\]/(its\nreal `vdd` path, the switch and the pad-to-slot wiring) all 10 DC cases fail, 41.5 to 89.0 mV [I6]/' docs/chipalooza3_as_delivered/DIGEST.md; grep -n "41.5 to 89.0 mV \[I6\]\. Cause" docs/chipalooza3_as_delivered/DIGEST.md | head -2; python3 - <<'EOF'
+p='docs/chipalooza3_as_delivered/DIGEST.md'; s=open(p).read()
+a="all 10 DC cases fail, 41.5 to 89.0 mV [I6]. Cause:"
+if a in s:
+    s=s.replace(a,"all 10 DC cases fail, 41.5 to 89.0 mV [I6]; owner-accepted as a known deviation for now, fix planned (section\n\"Limitations\"). Cause:")
+    open(p,'w').write(s); print('patched')
+EOF
+git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: input pad output CM error owner-accepted (4 Dec ~18:20), fix planned: wider vdd_5v0 routing; INL at ss/ff R under the input-window known limit
+
+migration a6e8cfc1 merged first.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -6
+```
+
+</details>
+
+*[Commit PDFs and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v pdf | head; SRC=$(git rev-parse --short HEAD) && git add docs/chipalooza3_as_delivered/pdf docs/chipalooza3_as_delivered/book/build_report.txt && git commit -qm "d-docs: all five PDFs built from $SRC
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The owner's decision on the input pad's output common-mode error is folded in. All five PDFs are rebuilt from `c6b92554` and pushed as `4d21065b`, well before the 19:00 UTC target. The build passed with no problems: the data sheet is 13 pages and the digests 2, 3 and 4. The coordinator has the report.
+
+- **Output common-mode error:** now reads "known deviation (owner, 4 Dec), fix planned: wider `vdd_5v0` routing" in the data sheet, every digest, the achieved-against-limits table and the input pad sheet.
+  - The numbers are kept: 41.5 to 89.0 mV in all 10 DC cases against ±30 mV, worst at 5.5 V, typical 53.3 mV at 3.3 V; the schematic gives −17 to +15 mV.
+  - The cause is now as the owner's record gives it: a voltage drop on the 5 V supply, about half inside the input pad's slot block and half on the slot-level path.
+- **INL at ss transistors / ff resistor (2.12 / 2.23 mV):** moved under the existing input-window known limit from the owner's 3 Dec record. The values with the slot's own reference (1.90 / 0.98 mV) stay beside it.
+- **Open fails:** now hold only the two ESD items, the HBM worst-corner oxide overshoot and the CDM finding.
+
+## Turn 22 — 2026-12-04 19:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge; verify follow-up on migration; find citations (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; ls macros/gf180mcu_IOPadSingle2Diff/verification/cace/results/ | grep rcx16; grep -n "Follow-up\|What-if" macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md | head; grep -rn "84b31bf3\|claude/l2-input-pad" docs/chipalooza3_as_delivered/*.md docs/chipalooza3_as_delivered/datasheets/*.md | cut -c1-200
+```
+
+</details>
+
+*[Switch I6 citation to migration, rebuild, push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && grep -n "84b31bf3" ACHIEVED_VS_LIMITS.md | cut -c1-80; python3 - <<'EOF'
+import re
+p='DIGEST.md'; s=open(p).read()
+s,n=re.subn(r"\| I6 \| [^\n]*\|", "| I6 | `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md` sections \"Follow-up: the whole delivered slot extracted\" and \"What-if\"; `results/rcx16_dc/`, `results/whatif_s2dvdd_dc/` |", s); assert n==1
+open(p,'w').write(s)
+p='datasheets/gf180mcu_IOPadSingle2Diff.md'; s=open(p).read()
+a="Source: `claude/l2-input-pad`\n  @ `84b31bf3`, `SUMMARY.md` follow-up section."
+assert a in s
+s=s.replace(a,"Source: `SUMMARY.md` sections\n  \"Follow-up\" and \"What-if\", `results/rcx16_dc/`.")
+open(p,'w').write(s)
+p='ACHIEVED_VS_LIMITS.md'; s=open(p).read()
+s=s.replace("; source `claude/l2-input-pad` @ `84b31bf3`","; source `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md` (follow-up, what-if)")
+open(p,'w').write(s)
+EOF
+grep -rn "84b31bf3\|claude/l2-input-pad" *.md datasheets/*.md | wc -l; cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: source I6 (input pad output CM error) now on migration (05818e2d)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -5 && SRC=$(git rev-parse --short HEAD) && git add docs/chipalooza3_as_delivered/pdf docs/chipalooza3_as_delivered/book/build_report.txt && git commit -qm "d-docs: all five PDFs built from $SRC
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The output common-mode error result is now cited from `migration` instead of the input-pad branch. All five PDFs are rebuilt from `8afd25fc` and pushed as `a3556dca`, which supersedes the previous build. The build passed and the page limits held.
+
+The citation now points to the input pad's verification summary ("Follow-up" and "What-if" sections) and its two result folders on `migration`. A search finds no remaining reference to the input-pad branch or its commit. I told the coordinator to use `a3556dca` for the preview.
+
+## Turn 23 — 2026-12-04 19:05
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted report 18 and updated the preview, but that copy (`f89c6d0`) is from the `4d21065b` build. The `migration` citation switch it says can wait for the next build is already in `a3556dca` (report 19), which has the same content otherwise. That newer build can go to the preview whenever it suits; no rebuild is needed for it. I'm waiting for the round-trip and harness gap results (rows 7 and 9).
+
+## Turn 24 — 2026-12-04 19:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted report 19 and merged the build into `migration`; the preview branch now carries it (`f50345b`). Nothing is open on my side. I'll rebuild when the round-trip and harness gap results (rows 7 and 9) are accepted.
+
+## Turn 25 — 2026-12-04 19:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+*[Merge migration; read run12 README (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; ls docs/migration/h-harness/run12/ | head; sed -n 1,60p docs/migration/h-harness/run12/README.md | cut -c1-250
+```
+
+</details>
+
+*[Find harness/LVS gap statements (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && grep -n -i "harness run\|full-chip LVS\|top-level LVS\|full harness" DIGEST.md DIGEST_*page.md README.md ACHIEVED_VS_LIMITS.md TEST_PLAN.md datasheets/slot_16_system.md | cut -c1-230
+```
+
+</details>
+
+*[Show exact lines (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 13,16p DIGEST.md; sed -n 376p DIGEST.md; sed -n 80,82p DIGEST_2page.md; sed -n 86,90p README.md; grep -n "Region LVS" DIGEST.md DIGEST_2page.md | cut -c1-120
+```
+
+</details>
+
+*[Apply harness run 12 facts (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def ed(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert a in s, (p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+H2="`docs/migration/h-harness/run12/README.md` (and `RUN12_CHANGES.md`, `logs/`), `scripts/harness/region_lvs.sh` results, `docs/migration/coordinator/ACCEPTANCE.md` (h-harness, run 12)"
+ed('DIGEST.md',[
+("> **Not done:** no silicon; no full harness run of the delivered slot (md5 `05e0f3ab`); no full-chip LVS in the\n> harness flow. Both",
+ "> **Not done:** no silicon; no chip-level LVS of slot 16's pads in the harness flow (harness run 12 with the delivered\n> package ran to the final GDS and extraction; its top-level LVS cannot compare custom pads). Both"),
+("| Harness run (Tim's harness, scratch clone, run 11) | run with the previous slot `e6867f65`: pads placed, XOR 0, 14 / 14 pad pins reach slot metal, one M1.2a item, fixed in `05e0f3ab`; **`05e0f3ab` not put through a full harness run** | | | ST |",
+ "| Harness run 12 (Tim's harness `main` `76eea2f`, scratch clone, the delivered package) | final chip GDS and extraction ran (rc 0); in the final chip GDS `slot_16` and both pads are identical to the delivered files (XOR 0); final DRC, 17 of 19 deck groups: nothing inside slot 16 or the pad boxes (via4, density and FEOL groups still running at the time of this build) | | | H2 |"),
+("| Full-chip LVS in the harness flow | **not run**: the harness top-level LVS does not run as committed | | | ST |",
+ "| Chip-level LVS in the harness flow | **does not cover slot 16's pads**: the harness's top-level LVS cannot compare custom pads at chip level; a fix needs harness changes (custom-pad signal and power names in `parse_config.py`, a slot wrapper or abstract that exports the 14 core-edge nets, LVS reading the custom pads' spice). The chip-level LVS does not match for harness blocks either (as in run 11). Region LVS above covers slot and pads as placed | | | H2 |"),
+("| H1 | ","| H2 | "+H2+" |\n| H1 | "),
+])
+for f in ['DIGEST_2page.md','DIGEST_3page.md','DIGEST_5page.md']:
+    ed(f,[("| Slot + pads as placed in harness run 11 | interface DRC 0 design-rule items [H1] |",
+           "| Slot + pads as placed in harness run 11 | interface DRC 0 design-rule items [H1] |\n| Harness run 12, delivered package | final chip GDS and extraction ran; slot and both pads XOR 0 against the delivered files; final DRC (17 of 19 deck groups): nothing inside slot 16 or the pad boxes [H2] |"),
+          ("no silicon · no full harness run of the delivered slot · no full-chip LVS ·","no silicon · no chip-level LVS of slot 16's pads (the harness's top-level LVS cannot compare custom pads; region LVS passes) ·")])
+ed('README.md',[("- No full harness run of the delivered slot `05e0f3ab`. Harness run 11 used the previous slot `e6867f65`; the\n  delivered slot differs from it only in the west lane (x 0.15 to 12.45, y 159 to 321 µm), where it fixes the one\n  design-rule item run 11 found (M1.2a).\n- No full-chip LVS in the harness flow: its top-level LVS does not run as committed.",
+"- Harness run 12 with the delivered package ran to the final chip GDS and extraction; slot and pads are identical to\n  the delivered files there. Its top-level LVS cannot compare slot 16's custom pads at chip level (it needs harness\n  changes); the region LVS (slot and both pads as placed, against the schematic top) passes\n  (`docs/migration/h-harness/run12/README.md`).")])
+print('ok')
+EOF
+grep -n "^| H1\|^| H2" DIGEST.md | cut -c1-80
+```
+
+</details>
+
+Updating for harness run 12; building now.
+
+*[Commit, build, push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: harness run 12 with the delivered package (row 9, accepted in part): final GDS XOR 0, region LVS pass, chip-level LVS limits stated
+
+migration a13223ef merged first.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -6 && SRC=$(git rev-parse --short HEAD) && git add docs/chipalooza3_as_delivered/pdf docs/chipalooza3_as_delivered/book/build_report.txt && git commit -qm "d-docs: all five PDFs built from $SRC
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git push -q 2>&1|tail -1; git log --oneline -2
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Harness run 12 is in the documents. All five PDFs are rebuilt from `3321de21` and pushed as `bffc07e3`, before 19:00 UTC. The build passed: the data sheet is now 14 pages and the digests 2, 3 and 4, within their limits. The coordinator has the report.
+
+- **Harness run:** run 12 used the delivered package and went through to the final chip GDS and extraction. In the final chip GDS, the slot and both pads are identical to the delivered files.
+- **Final DRC:** 17 of 19 deck groups found nothing inside slot 16 or the pad boxes. The last groups were still running at build time, and the documents say so.
+- **LVS:**
+  - The region LVS (slot and both pads as placed, against the schematic top) passes.
+  - The harness's top-level LVS cannot compare custom pads at chip level. The documents state what a fix needs in the harness. They also state that the chip-level LVS does not match for the harness's own blocks either, as in run 11.
+- **Gap wording:** "no full harness run; no full-chip LVS" is replaced on page 1, in the README and in every digest by "no chip-level LVS of slot 16's pads". Each digest's verification table gains a run-12 row.
+
+When the remaining DRC groups finish, I'll replace "still running" with their result. The round-trip result (gap row 7) is also still pending.
+
+## Turn 26 — 2026-12-04 19:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted report 20 and merged the build into `migration`; the preview branch now carries it (`ff2f47a`). Nothing is open on my side. I'll rebuild when the coordinator forwards the final DRC result from harness run 12 or the round-trip result (row 7).
+
+## Turn 27 — 2026-12-04 20:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+*[Merge; read drc-final section; find text to replace (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; sed -n '/drc-final (19 deck groups): complete/,/^## /p' docs/migration/h-harness/run12/README.md | head -30 | cut -c1-260; grep -n "17 of 19\|still running" docs/chipalooza3_as_delivered/*.md | cut -c1-160
+```
+
+</details>
+
+## Turn 28 — 2026-12-04 20:11
+
+**Assistant:**
+
+*[The context was compacted automatically at 20:11. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Show rows to edit and verify M1.2a/density (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && sed -n 376p DIGEST.md; sed -n 60p DIGEST_2page.md; grep -n "M1.2a\|density" ../migration/h-harness/run12/README.md | head; grep -rn "drc-final\|final DRC" README.md datasheets/*.md ACHIEVED_VS_LIMITS.md TEST_PLAN.md HOW_IT_WORKS.md | cut -c1-200
+```
+
+</details>
+
+*[Update DRC rows, commit, rebuild PDFs (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='DIGEST.md'; t=open(p).read()
+old="final DRC, 17 of 19 deck groups: nothing inside slot 16 or the pad boxes (via4, density and FEOL groups still running at the time of this build)"
+new="final DRC complete, 19 of 19 deck groups: 7599 items in 28 rules elsewhere in the chip (other slots, frame, fill), none in slot 16's cells or the pads; M1.2a 0 (the run 11 edge item fixed); density checks clean"
+assert t.count(old)==1; open(p,'w').write(t.replace(old,new))
+for p in ['DIGEST_2page.md','DIGEST_3page.md','DIGEST_5page.md']:
+    t=open(p).read(); old="final DRC (17 of 19 deck groups): nothing inside slot 16 or the pad boxes"
+    assert t.count(old)==1,p
+    open(p,'w').write(t.replace(old,"final DRC complete (19 of 19 deck groups): 7599 items elsewhere in the chip, none in slot 16 or the pads; density clean"))
+EOF
+grep -rn "17 of 19\|still running" . --include=*.md | cut -c1-150; cd ../.. && git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: final DRC of harness run 12 complete (19 of 19 groups)
+
+Source: docs/migration/h-harness/run12/README.md, section drc-final.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git rev-parse --short=8 HEAD && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -8
+```
+
+</details>
+
+*[Commit PDFs and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: all five PDFs built from 18b9d8c2
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git rev-parse --short=8 HEAD && git status --short | head -3; for i in 1 2 3 4; do git push -q -u origin claude/d-docs && break; sleep $((2**i)); done; git log --oneline -1 origin/claude/d-docs
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Locate notes worktree (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user && ls -d */ ; d=$(ls -d /home/user/*sudel* 2>/dev/null | head -1); echo "$d"; [ -n "$d" ] && ls $d/sudelbuecher/logs/migration/d-docs/
+```
+
+</details>
+
+*[Append run log entry and push notes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git pull -q --rebase origin sudel_buecher 2>&1|tail -1; tail -3 sudelbuecher/logs/migration/d-docs/RUNLOG.md | cut -c1-200; cat >> sudelbuecher/logs/migration/d-docs/RUNLOG.md <<'EOF'
+
+## 2026-12-04, report 21: final DRC of run 12
+
+- Merged migration 0bd31f1d. DIGEST.md and the three digests: harness run 12 row now says final DRC complete, 19 of 19 groups,
+  7599 items in 28 rules elsewhere in the chip, none in slot 16 or the pads, M1.2a 0, density clean (source H2,
+  run12/README.md "drc-final (19 deck groups): complete").
+- Text 18b9d8c2, PDFs abcb6a24 (0 problems; 14 / 2 / 3 / 4 pages). Reported to the coordinator.
+EOF
+git add -A && git commit -qm "d-docs RUNLOG: report 21 (final DRC of run 12)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break; sleep $((2**i)); git pull -q --rebase origin sudel_buecher; done; git log --oneline -1
+```
+
+</details>
+
+I've updated the slot 16 documents with the finished final DRC from harness run 12, rebuilt all five PDFs and sent the coordinator report 21.
+
+- **What changed:** the harness run 12 row in `DIGEST.md` and in the three short digests used to say "17 of 19 deck groups, still running". It now says the final DRC is complete, 19 of 19 groups. The 7599 items in 28 rules are all elsewhere in the chip, and none are in slot 16 or the pads. M1.2a is now 0 (last run's item at the slot 16 / input-pad edge is fixed), and the density checks are clean. I checked these numbers against `docs/migration/h-harness/run12/README.md`. No "17 of 19" or "still running" text is left anywhere in the set.
+- **Build:** text is in commit `18b9d8c2` and the PDFs in `abcb6a24`, both pushed to `claude/d-docs` after merging `migration` at `0bd31f1d`. The build reported 0 problems. The data sheet is 14 pages; the 2-, 3- and 5-page digests come out at 2, 3 and 4 pages.
+- **Notes:** the run log on `sudel_buecher` has the entry (`a8cd8566`).
+
+**Still open:** the row 7 round trip, once it is accepted.
+
+## Turn 29 — 2026-12-04 20:13
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted report 21 and merged it into `migration` as `c3f57d59`. They said the rebuild is identical to what I sent except for the commit reference. The preview copy that outside readers see is updated to `7edf25e`.
+
+The last open item is the row 7 round trip. Nothing on it has come in yet. When it does, I'll update the documents, rebuild the five PDFs and send the report.
+
+## Turn 30 — 2026-12-04 20:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Merge migration, read round-trip report (in the cloud container; 128 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; wc -l docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md; cat docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md | cut -c1-400
+```
+
+</details>
+
+*[Find round-trip mentions in docs (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && grep -n -i "round trip\|round-trip\|roundtrip\|end-to-end\|end to end" *.md datasheets/*.md | cut -c1-260
+```
+
+</details>
+
+*[Show DIGEST structure and key specs area (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^#" DIGEST.md; sed -n 236,252p DIGEST.md | cut -c1-250
+```
+
+</details>
+
+*[Show verification, limitations, sources sections (in the cloud container; 129 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 339,348p DIGEST.md | cut -c1-300; echo ----; sed -n 383,500p DIGEST.md | cut -c1-300
+```
+
+</details>
+
+Adding the row 7 round-trip results to the data sheet and digests now.
+
+*[Inspect 2-page digest and number check (in the cloud container; 88 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 50,90p DIGEST_2page.md | cut -c1-330; echo; grep -n "^\*\*\|^##" DIGEST_3page.md DIGEST_5page.md | cut -c1-120; grep -n "def check_digest_numbers" -A25 book/build_book.py | head -40
+```
+
+</details>
+
+*[Check results dir and other round-trip mentions (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls macros/gf180_cm_ip__single2diff2single/verification/cace/results/design/; grep -n "Round trip\|round trip" docs/chipalooza3_as_delivered/ACHIEVED_VS_LIMITS.md docs/chipalooza3_as_delivered/TEST_PLAN.md docs/chipalooza3_as_delivered/README.md docs/chipalooza3_as_delivered/datasheets/README.md | cut -c1-400
+```
+
+</details>
+
+*[Inspect summary and ACHIEVED/system sheet context (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,30p macros/gf180_cm_ip__single2diff2single/verification/cace/results/design/summary.md | cut -c1-200; sed -n 15,24p docs/chipalooza3_as_delivered/ACHIEVED_VS_LIMITS.md | cut -c1-200; grep -n "CACE TABLE" docs/chipalooza3_as_delivered/datasheets/slot_16_system.md; sed -n 78,90p docs/chipalooza3_as_delivered/datasheets/slot_16_system.md | cut -c1-250
+```
+
+</details>
+
+*[Check footnotes and tables formats (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && grep -n "⁵\|⁶\|⁴" DIGEST.md | cut -c1-120; sed -n 224,230p DIGEST.md | cut -c1-200; sed -n 366,382p DIGEST.md | cut -c1-200; sed -n 98,104p DIGEST_5page.md | cut -c1-200; sed -n 132,145p DIGEST_5page.md | cut -c1-120
+```
+
+</details>
+
+*[Apply round-trip edits across documents (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/s/276464741172/scratchpad/rt.py <<'EOF'
+import re
+def rep(p, old, new):
+    t = open(p, encoding='utf-8').read()
+    assert t.count(old) == 1, (p, old[:60], t.count(old))
+    open(p, 'w', encoding='utf-8').write(t.replace(old, new))
+
+RTC = "joint corners, 3.0 to 5.5 V, working operating point⁵"
+D = 'DIGEST.md'
+rep(D, "| Round-trip gain / offset (input pad → output pad) | same, default mode | | 0.997001 / −0.353 mV | | | sch | S7 |\n",
+ f"| Round-trip gain, delivered circuit (input pad → slot → output pad), default mode | {RTC} | 0.996 | 0.998 | 0.999 | | sch | R1 |\n"
+ f"| Round-trip offset at pad input = vref | same | | 0.034 | 3.21 | mV | sch | R1 |\n"
+ f"| Round-trip INL, u = ±0.35 V around vref | same | | 0.071 | 0.71 | mV | sch | R1 |\n"
+ f"| Round-trip bandwidth, 1 kΩ to vcm ∥ 100 pF / peaking | same | 1.37 / — | 1.79 / none | — / 2.3e-6 dB | MHz | sch | R1 |\n")
+rep(D, "⁴ Earlier layout of the same reference cells (block `s16_core`).",
+ "⁴ Earlier layout of the same reference cells (block `s16_core`).\n\n"
+ "⁵ Round trip [R1]: the whole delivered circuit, schematic view (extracted view running): `slot_16` with the pad parts of both "
+ "pads, the slot's own vcm and vref, no ideal bias source. 5 MOS × 3 resistor corners × −40 / 27 / 125 °C × 3.0 / 3.3 / 5.0 / 5.5 V, "
+ "360 runs; typical = typical / typical / 27 °C / 3.3 V. Ranges over the runs on the working operating point; for the runs where DC "
+ "analysis lands on the slot reference's zero-current state see \"Limitations\". The slot bench before the deck gave gain 0.997001, "
+ "offset −0.353 mV at typical 3.3 V [S7].")
+# verification subsection
+rep(D, "### ESD of the delivered pads (representative subset, owner 4 Dec)",
+ "### Round trip on the delivered circuit (schematic; extracted view running)\n\n"
+ "Input pad → `slot_16` (default mode) → output pad, the slot making vcm and vref itself; 360 runs (DC 3.0 / 3.3 V 90, "
+ "DC 5.0 / 5.5 V 90, AC 180), limits from `docs/SPEC.md`, \"Round trip\" [R1].\n\n"
+ "| Quantity | Limit | Working runs | Fail | Worst case |\n|---|---|---:|---:|---|\n"
+ "| Gain | 0.975 to 1.025 | 81 + 90 | 0 | 0.996 (3.0 V, fs, resistor ss, −40 °C) |\n"
+ "| Offset at pad input = vref | ±6 mV | 81 + 90 | 0 | 3.21 mV (5.5 V, ff, resistor ss, 125 °C) |\n"
+ "| Error max over the SPEC input window, 3.0 / 3.3 V (pad input 0 to 1.0 V) | 6.5 mV | 81 | **31** | **43.8 mV** (3.3 V, ff, resistor ss, 125 °C) |\n"
+ "| Error max over the SPEC input window, 5.0 / 5.5 V (0 to 1.515 V, proposed) | 6.5 mV | 90 | **90** | **189 mV** (5.0 V, sf, resistor ff, −40 °C); best 34 mV |\n"
+ "| INL, u = ±0.35 V around vref | none | 81 + 90 | – | 0.71 mV (3.3 V, ss, resistor ss, 125 °C) |\n"
+ "| Ring current | 535 µA (811 µA proposed at 5 V) | 81 + 90 | 0 | 359 µA (5.5 V, ff, resistor ff, 125 °C) |\n"
+ "| Bandwidth, 1 kΩ to vcm ∥ 100 pF | ≥ 0.64 MHz | 169 | 0 | 1.37 MHz (3.3 V, ss, resistor ss, −40 °C) |\n"
+ "| Peaking | ≤ 1 dB | 169 | 0 | none (2.3e-6 dB) |\n\n"
+ "The error-max fails are a window question, not a gain or offset one: the SPEC window is IHP's, centred on vref = 0.5 V "
+ "(at 5 V the proposed window assumes vref = 0.758 V), while the slot's vref moves from 0.47 V at −40 °C to 0.78 V at 125 °C. "
+ "Hot at 3.3 V, pad input 0 V means u = −0.78 V, past the input pad's range: 35 to 44 mV. Gain and offset pass in the same "
+ "runs. Not counted as working: DC 3.0 / 3.3 V 7 runs in the zero-current state and 2 with no operating point; AC 11 runs "
+ "(see \"Limitations\"). `summary.md` of the deck lists min / max over all runs, including the placeholder values of those "
+ "runs; `WORST_CASES.md` splits them.\n\n"
+ "### ESD of the delivered pads (representative subset, owner 4 Dec)")
+rep(D, "\n**Open for the owner** [ST]:\n",
+ "- Round trip, error max over the SPEC input window: 31 of 81 working runs at 3.0 / 3.3 V (35 to 44 mV at 125 °C, 3.3 V; "
+ "limit 6.5 mV) and all 90 at 5.0 / 5.5 V (34 to 189 mV). Cause: the window (IHP's 0 to 1.0 V; at 5 V the proposed 0 to "
+ "1.515 V) against the slot's vref of 0.47 to 0.78 V; gain and offset pass. The window is the owner's decision (open) [R1].\n"
+ "\n**Open for the owner** [ST]:\n")
+rep(D, "- Harness `config.txt` lines 169 / 170",
+ "- Round-trip input window: keep the SPEC window (IHP 0 to 1.0 V; proposed 0 to 1.515 V at 5 V) or define it around "
+ "the slot's vref [R1].\n- Harness `config.txt` lines 169 / 170")
+rep(D, "- Round trip input pad → slot → output pad on the delivered circuit: typical 3.3 V only (gain 0.997001); the\n  round-trip deck ran before both splits.\n",
+ "- Round trip input pad → slot → output pad on the delivered circuit: schematic view done (360 runs, section "
+ "\"Verification\"); extracted view running [R1].\n"
+ "- Slot reference start-up: DC analysis of the round trip lands on the reference's zero-current state at cold, slow-NMOS, "
+ "low-supply corners (7 DC and 11 AC runs; 2 with no operating point at ss / resistor ss / −40 °C, 3.0 and 3.3 V). A DC "
+ "deck cannot tell whether the circuit starts there; start-up is not verified (no power-up transient) [R1].\n")
+rep(D, "| H1 | `docs/migration/h-harness/interface_drc/README.md`",
+ "| R1 | `docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md`; deck `macros/gf180_cm_ip__single2diff2single/verification/cace/gf180_cm_ip__single2diff2single.yaml`, results `results/design/` (`WORST_CASES.md`, `summary.md`, `parameters/`) |\n"
+ "| H1 | `docs/migration/h-harness/interface_drc/README.md`")
+
+VROW = ("| Round trip, delivered circuit (schematic; extracted view running) | 360 runs: gain 0.996 to 0.999, offset ≤ 3.21 mV, "
+        "bandwidth ≥ 1.37 MHz, no peaking, INL ≤ 0.71 mV over u = ±0.35 V; error max over the SPEC input window fails "
+        "(31 of 81 runs at 3.0 / 3.3 V, all 90 at 5.0 / 5.5 V: window against vref, open) [R1] |\n")
+OPENW = (" · round-trip input window: SPEC window (IHP 0 to 1.0 V; 0 to 1.515 V proposed at 5 V) against the slot's vref of "
+         "0.47 to 0.78 V; error max 35 to 44 mV at 125 °C / 3.3 V and in all 90 runs at 5 V, gain and offset pass [R1]")
+for p in ['DIGEST_2page.md', 'DIGEST_3page.md', 'DIGEST_5page.md']:
+    t = open(p, encoding='utf-8').read()
+    i = t.index('| Device voltages at 5.5 V |')
+    t = t[:i] + VROW + t[i:]
+    assert t.count(' · harness `config.txt` placeholder pad names.') == 1
+    t = t.replace(' · harness `config.txt` placeholder pad names.', ' · harness `config.txt` placeholder pad names' + OPENW + '.')
+    old = ' · round trip typical 3.3 V only · '
+    assert t.count(old) == 1
+    t = t.replace(old, ' · round trip on extracted layout running; slot reference start-up not verified (DC lands in its zero-current state at cold / ss / low-supply corners, 7 DC + 11 AC runs) · ')
+    open(p, 'w', encoding='utf-8').write(t)
+rep('DIGEST_5page.md', "| Round-trip gain (input pad → output pad) | typical, 27 °C, 3.3 V | | 0.997001 | | | sch |",
+ "| Round-trip gain (input pad → slot → output pad) | joint corners, 3.0 to 5.5 V | 0.996 | 0.998 | 0.999 | | sch |\n"
+ "| Round-trip bandwidth, 1 kΩ ∥ 100 pF | same | 1.37 | 1.79 | | MHz | sch |")
+rep('ACHIEVED_VS_LIMITS.md', "| Round trip | `designsrc` (2026-12-02) | schematic, **before both splits** | 23 | 0 | 0 | **all rows** on the delivered circuit; the delivered slot's bench gives round-trip gain 0.997001, offset −0.353 mV at typical 3.3 V only (`docs/migration/g2-slot/results/split_d2s/tb_sheets.txt`) |",
+ "| Round trip | `design` (4 Dec), the delivered circuit, slot's own vcm / vref (`docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md`) | schematic, 360 runs | gain, offset, ring current, bandwidth, peaking: all working runs | error max over the SPEC window: 31 of 81 (3.0 / 3.3 V), 90 of 90 (5.0 / 5.5 V); window against vref, owner's decision | DC 7 + AC 11 runs in the reference's zero-current state, 2 with no operating point | extracted view (running); start-up transient |")
+rep('HOW_IT_WORKS.md', "(round-trip gain 0.997 at 3.3 V typical)", "(round-trip gain 0.998 at 3.3 V typical, 0.996 to 0.999 over the corners, schematic of the delivered circuit)")
+EOF
+python3 /var/tmp/claude-0/s/276464741172/scratchpad/rt.py && echo ok; sed -n 13,15p ACHIEVED_VS_LIMITS.md | cut -c1-200
+```
+
+</details>
+
+*[Fix achieved row, commit, rebuild (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='ACHIEVED_VS_LIMITS.md'; t=open(p).read()
+old=t[t.index("| Round trip | `design` (4 Dec)"):]; old=old[:old.index('\n')]
+new=("| Round trip | `design` (4 Dec), the delivered circuit, slot's own vcm / vref (`docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md`) | schematic, 360 runs "
+     "| gain, offset, ring current, bandwidth, peaking in every working run | — | error max over the SPEC input window: 31 of 81 (3.0 / 3.3 V), 90 of 90 (5.0 / 5.5 V); window against vref, owner's decision "
+     "| extracted view (running); start-up (DC 7 + AC 11 runs in the reference's zero-current state, 2 with no operating point) |")
+open(p,'w').write(t.replace(old,new))
+EOF
+cd ../.. && git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: round trip on the delivered circuit (row 7, schematic; extracted view running)
+
+Gain, offset, INL, bandwidth over 360 runs; error-max fails against the SPEC
+input window listed as open (owner's decision); zero-current state of the slot
+reference in DC at cold corners, start-up not verified. Source R1:
+docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git rev-parse --short=8 HEAD && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -7
+```
+
+</details>
+
+Build is clean and within all page limits; committing the PDFs and reporting.
+
+*[Commit PDFs and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: all five PDFs built from 849e3707
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git rev-parse --short=8 HEAD; for i in 1 2 3 4; do git push -q -u origin claude/d-docs && break; sleep $((2**i)); done; git log --oneline -1 origin/claude/d-docs; git log --oneline -1 origin/migration
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append run log and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git pull -q --rebase origin sudel_buecher; cat >> sudelbuecher/logs/migration/d-docs/RUNLOG.md <<'EOF'
+
+## 2026-12-04, report 22: row 7 round trip (schematic)
+
+- Merged migration b2e84943. New source R1 (docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md). DIGEST.md: four
+  round-trip rows + footnote 5, verification subsection, open fail (error max vs SPEC window, owner's decision), gap
+  items (rcx running; reference start-up). Digests, ACHIEVED_VS_LIMITS, HOW_IT_WORKS updated.
+- Text 849e3707, PDFs ad57f75d (0 problems; 15 / 2 / 3 / 5 pages). Reported to the coordinator.
+EOF
+git add -A && git commit -qm "d-docs RUNLOG: report 22 (row 7 round trip)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break; sleep $((2**i)); git pull -q --rebase origin sudel_buecher; done; git log --oneline -1
+```
+
+</details>
+
+I've added the input pad → slot → output pad round trip to the data sheet, data book and the three digests. It's marked "schematic; extracted view running". All five PDFs are rebuilt and I sent the coordinator report 22.
+
+**What the documents now say about the round trip:**
+- **Passing results:** the deck ran 360 cases over all supply, temperature and process corners. On the working operating point:
+  - gain is 0.996 to 0.999 (0.998 typical);
+  - offset is at most 3.21 mV (0.034 mV typical);
+  - linearity error is at most 0.71 mV over ±0.35 V;
+  - bandwidth is at least 1.37 MHz (1.79 MHz typical), with no peaking.
+
+  These replace the old row that had only one typical-case value.
+- **Fails, listed as open for the owner:** the error over the spec's input window fails in 31 of 81 cases at 3.0 / 3.3 V (35 to 44 mV at 125 °C) and in all 90 cases at 5 V. Gain and offset pass in those same cases. The cause is the window itself: it is centred on vref = 0.5 V (IHP's window), but the slot's vref moves from 0.47 V cold to 0.78 V hot. Whether to keep that window is the owner's decision. I put these under "Open fails" rather than accepted deviations, because they fail the spec until the owner decides. I told the coordinator they can ask me to move them.
+- **Start-up is not verified:** at cold, slow, low-supply corners the DC analysis lands on the slot reference's zero-current state. That happens in 7 DC and 11 AC runs, and 2 runs found no operating point at all. A DC deck can't tell whether the real circuit starts up there, and no power-up simulation was run. This is listed as a gap.
+
+The deck's `summary.md` shows its minimum and maximum over every run, including placeholder values from the runs that never reached the working point. That makes several rows look failed when they aren't, so the data sheet cites `WORST_CASES.md`, which separates those runs out.
+
+Where my numbers differ from the coordinator's message: I print the file's typical offset, 0.034 mV, where the coordinator wrote 0.03 mV.
+
+The build reported 0 problems. The data sheet grew to 15 pages, and the 5-page digest is now at its 5-page limit. Text is in commit `849e3707` and the PDFs in `ad57f75d` on `claude/d-docs`. The run log on `sudel_buecher` has the entry (`fb8132ea`).
+
+**Still open:** the extracted-layout run of the round trip, which I'll add when the coordinator accepts it.
+
+## Turn 31 — 2026-12-04 20:35
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (22 lines of output).]*
+
+The coordinator accepted report 22 without changes. They merged it into `migration` as `b64cc4bd`, and the preview copy outside readers see is updated to `448a458`.
+
+They also settled both points I raised:
+- **Offset:** the file's typical offset, 0.034 mV, is the right one to print.
+- **Window fails:** the round-trip window fails stay under "Open fails" until the owner decides on the window.
+
+The next item is the round trip on extracted layout (row 7's extracted view). It hasn't been accepted yet. When it is, I'll add it, rebuild all five PDFs and send the report.
+
+## Turn 32 — 2026-12-04 21:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Merge migration and read rcx section (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; R=macros/gf180_cm_ip__single2diff2single/verification/cace/results; ls $R; sed -n '/[Ee]xtracted view/,$p' docs/migration/g1-test-decks/ROUNDTRIP_DELIVERED.md | cut -c1-330 | head -80
+```
+
+</details>
+
+*[Show gap lists and running mentions (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/chipalooza3_as_delivered && sed -n '/^\*\*Gaps found/,/^## Files/p' DIGEST.md; grep -n "Not done" DIGEST_*page.md | cut -c1-80; sed -n '/^\*\*Not done/,$p' DIGEST_2page.md; grep -n "extracted view running\|gap closure\|V_gaps\|being closed" *.md datasheets/*.md | cut -c1-160
+```
+
+</details>
+
+*[Show current round-trip text blocks (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 250,258p DIGEST.md; sed -n 354,375p DIGEST.md; grep -n "Round trip, error max" DIGEST.md | cut -c1-80; grep -n "region LVS passes) · no$" DIGEST_*page.md
+```
+
+</details>
+
+*[Apply rcx round-trip edits (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 441,445p DIGEST.md; cat > /var/tmp/claude-0/s/276464741172/scratchpad/rcx.py <<'EOF'
+def rep(p, old, new, n=1):
+    t = open(p, encoding='utf-8').read()
+    assert t.count(old) == n, (p, old[:70], t.count(old))
+    open(p, 'w', encoding='utf-8').write(t.replace(old, new))
+D = 'DIGEST.md'
+rep(D, "| Round-trip bandwidth, 1 kΩ to vcm ∥ 100 pF / peaking | same | 1.37 / — | 1.79 / none | — / 2.3e-6 dB | MHz | sch | R1 |\n",
+ "| Round-trip bandwidth, 1 kΩ to vcm ∥ 100 pF / peaking | same | 1.37 / — | 1.79 / none | — / 2.3e-6 dB | MHz | sch | R1 |\n"
+ "| Round-trip gain, extracted | 24-case subset, 3.0 to 5.5 V⁵ | 0.996 | | 0.999 | | rcx | R1 |\n"
+ "| Round-trip offset / INL, extracted | same | | | 3.32 / 0.65 | mV | rcx | R1 |\n"
+ "| Round-trip bandwidth, extracted, 1 kΩ to vcm ∥ 100 pF | same | 1.14 | 1.50 | | MHz | rcx | R1 |\n")
+rep(D, "schematic view (extracted view running): `slot_16`", "schematic view: `slot_16`")
+rep(D, "offset −0.353 mV at typical 3.3 V [S7].",
+ "offset −0.353 mV at typical 3.3 V [S7]. Extracted (rcx): the delivered `slot_16` extraction (with `s2d_slot`, `d2s_slot` "
+ "and the top-level wiring), the input pad part rcx and the output pad part full-RC extraction, nothing estimated; the "
+ "24-case representative subset (owner 4 Dec: typical, the worst corner of each figure, ss / ff resistor and the reverse, "
+ "sf, fs, the input pad's INL corner, the corners where the schematic met the zero-current state), the same cases on both "
+ "views; typical of the rcx row is typical / 27 °C / 3.3 V.")
+rep(D, "### Round trip on the delivered circuit (schematic; extracted view running)",
+ "### Round trip on the delivered circuit (schematic full grid; schematic and extracted subset)")
+rep(D, "`WORST_CASES.md` splits them.\n",
+ "`WORST_CASES.md` splits them.\n\n"
+ "Representative subset, 24 cases, the same on both views (`results/design_subset`, `results/rcx_subset`, "
+ "`results/COMPARE_design_subset_vs_rcx_subset.md`) [R1]:\n\n"
+ "| Group | View | Cases | Pass | Fail | Gain | Offset max | Error max worst | INL max | f−3dB min |\n"
+ "|---|---|---:|---:|---:|---|---:|---:|---:|---:|\n"
+ "| DC 3.0 / 3.3 V | schematic | 10 | 4 | 4 (1 no op, 1 zero-current) | 0.996 to 0.999 | 2.52 mV | 43.8 mV | 0.71 mV | |\n"
+ "| DC 3.0 / 3.3 V | rcx | 10 | 6 | 4 | 0.996 to 0.999 | 2.56 mV | 32.7 mV | 0.65 mV | |\n"
+ "| DC 5.0 / 5.5 V | schematic | 6 | 0 | 6 | 0.997 to 0.998 | 3.21 mV | 189 mV | 0.45 mV | |\n"
+ "| DC 5.0 / 5.5 V | rcx | 6 | 0 | 6 | 0.997 to 0.998 | 3.32 mV | 244 mV | 0.28 mV | |\n"
+ "| AC | schematic | 8 | 7 | 0 (1 zero-current) | | | | | 1.37 MHz |\n"
+ "| AC | rcx | 8 | 8 | 0 | | | | | 1.14 MHz |\n\n"
+ "Every fail on both views is error max over the SPEC window. Extraction lowers the bandwidth by about 16 % (typical "
+ "1.79 → 1.50 MHz, worst 1.14 MHz against ≥ 0.64 MHz), raises the offset by about 0.04 mV and leaves the gain unchanged "
+ "to 0.001; no peaking. The extracted top converges only with the Sparse solver and ngspice's transient-op fallback on; "
+ "with those settings all 24 rcx cases are on the working point, and the schematic cases that were no op or zero-current "
+ "under the schematic settings (KLU, fallback off) find the working point too. So every subset case has a working "
+ "operating point on both views under one of the two solver settings. The zero-current state is still a DC solution of "
+ "the circuit: start-up is not verified (no power-up transient).\n")
+rep(D, "(34 to 189 mV). Cause:", "(34 to 189 mV); extracted subset 32.7 mV at 3.3 V and 244 mV at 5 V. Cause:")
+rep(D, "**Gaps found while writing this data sheet** (being closed by the owner's order of 4 Dec, `docs/launch/V_gaps_TASK.md`; each result enters this data sheet when the coordinator accepts it):",
+ "**Gaps found while writing this data sheet** (all nine rows of the owner's order of 4 Dec, `docs/launch/V_gaps_TASK.md`, are closed; what remains of each is stated here):")
+rep(D, "- Round trip input pad → slot → output pad on the delivered circuit: schematic view done (360 runs, section \"Verification\"); extracted view running [R1].",
+ "- Round trip input pad → slot → output pad on the delivered circuit: schematic full grid (360 runs) and a 24-case "
+ "representative subset on schematic and extracted layout (owner 4 Dec); the full grid was not run extracted [R1].")
+rep(D, "- Slot reference start-up: DC analysis of the round trip lands on the reference's zero-current state at cold, slow-NMOS, low-supply corners (7 DC and 11 AC runs; 2 with no operating point at ss / resistor ss / −40 °C, 3.0 and 3.3 V). A DC deck cannot tell whether the circuit starts there; start-up is not verified (no power-up transient) [R1].",
+ "- Slot reference start-up: the reference has a zero-current state as a DC solution. In the schematic full grid, DC "
+ "analysis lands there at cold, slow-NMOS, low-supply corners (7 DC and 11 AC runs; 2 with no operating point at ss / "
+ "resistor ss / −40 °C, 3.0 and 3.3 V); in the subset every case reaches the working point on both views under one of "
+ "the two solver settings. Start-up is not verified (no power-up transient) [R1].")
+VOLD = "| Round trip, delivered circuit (schematic; extracted view running) | 360 runs: gain 0.996 to 0.999, offset ≤ 3.21 mV, bandwidth ≥ 1.37 MHz, no peaking, INL ≤ 0.71 mV over u = ±0.35 V; error max over the SPEC input window fails (31 of 81 runs at 3.0 / 3.3 V, all 90 at 5.0 / 5.5 V: window against vref, open) [R1] |"
+VNEW = ("| Round trip, delivered circuit | schematic, 360 runs: gain 0.996 to 0.999, offset ≤ 3.21 mV, bandwidth ≥ 1.37 MHz, no "
+        "peaking, INL ≤ 0.71 mV over u = ±0.35 V; extracted, 24-case subset: gain 0.996 to 0.999, offset ≤ 3.32 mV, INL ≤ "
+        "0.65 mV, bandwidth 1.50 MHz typical, ≥ 1.14 MHz, no peaking; every fail is error max over the SPEC input window "
+        "(schematic 31 of 81 runs at 3.0 / 3.3 V, all 90 at 5.0 / 5.5 V; rcx 32.7 / 244 mV): window against vref, open [R1] |")
+for p in ['DIGEST_2page.md', 'DIGEST_3page.md', 'DIGEST_5page.md']:
+    rep(p, VOLD, VNEW)
+    rep(p, "**Not done** (gap closure under way):", "**Not done** (the nine gap rows of 4 Dec are closed; what remains):")
+    rep(p, "region LVS passes) · no\nboth pads and the slot on extracted layout", "region LVS passes) ·\nboth pads, the slot and the round trip on extracted layout")
+    rep(p, " · round trip on extracted layout running; slot reference start-up not verified (DC lands in its zero-current state at cold / ss / low-supply corners, 7 DC + 11 AC runs) · ",
+        " · slot reference start-up not verified (its zero-current state is a DC solution; every subset case reaches the working point under one of two solver settings) · ")
+rep('DIGEST_5page.md', "| Round-trip bandwidth, 1 kΩ ∥ 100 pF | same | 1.37 | 1.79 | | MHz | sch |",
+ "| Round-trip bandwidth, 1 kΩ ∥ 100 pF | same | 1.37 | 1.79 | | MHz | sch |\n"
+ "| Round-trip bandwidth, extracted | 24-case subset | 1.14 | 1.50 | | MHz | rcx |")
+A = 'ACHIEVED_VS_LIMITS.md'
+rep(A, "| schematic, 360 runs | gain, offset, ring current, bandwidth, peaking in every working run | — | error max over the SPEC input window: 31 of 81 (3.0 / 3.3 V), 90 of 90 (5.0 / 5.5 V); window against vref, owner's decision | extracted view (running); start-up (DC 7 + AC 11 runs in the reference's zero-current state, 2 with no operating point) |",
+ "| schematic, 360 runs; schematic + rcx, 24-case subset | gain, offset, ring current, bandwidth, peaking in every working run, both views | — | error max over the SPEC input window: 31 of 81 (3.0 / 3.3 V), 90 of 90 (5.0 / 5.5 V); rcx subset 10 of 24 (32.7 / 244 mV); window against vref, owner's decision | full grid on rcx; start-up (the reference's zero-current state is a DC solution; no power-up transient) |")
+EOF
+python3 /var/tmp/claude-0/s/276464741172/scratchpad/rcx.py && echo ok
+```
+
+</details>
+
+Adding the extracted round-trip subset results and closing the gap lists; fixing two table wordings, then rebuilding.
+
+*[Fix wording, commit, rebuild PDFs (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def rep(p, old, new):
+    t=open(p).read(); assert t.count(old)==1,(p,old); open(p,'w').write(t.replace(old,new))
+rep('DIGEST.md',"| 10 | 4 | 4 (1 no op, 1 zero-current) |","| 10 | 4 | 4; 1 no op, 1 zero-current |")
+rep('DIGEST.md',"| 8 | 7 | 0 (1 zero-current) |","| 8 | 7 | 0; 1 zero-current |")
+rep('ACHIEVED_VS_LIMITS.md',"rcx subset 10 of 24 (32.7 / 244 mV)","rcx subset 10 of 16 DC cases (32.7 / 244 mV)")
+EOF
+grep -rn "running\b" *.md datasheets/*.md | grep -i "extract\|rcx" | cut -c1-140; cd ../.. && git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: round trip on extracted layout (row 7 closed); gap lists closed
+
+24-case subset on schematic and rcx; every fail is error max over the SPEC
+window; working operating point on every subset case under one of two solver
+settings; start-up still unverified. Source R1.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git rev-parse --short=8 HEAD && python3 docs/chipalooza3_as_delivered/book/build_book.py 2>&1 | tail -7
+```
+
+</details>
+
+*[Commit PDFs and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A docs/chipalooza3_as_delivered && git commit -qm "d-docs: all five PDFs built from d99e4e83
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && git rev-parse --short=8 HEAD; for i in 1 2 3 4; do git push -q -u origin claude/d-docs && break; sleep $((2**i)); done; git log --oneline -1 origin/claude/d-docs; git log --oneline -1 origin/migration
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Append run log and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git pull -q --rebase origin sudel_buecher; cat >> sudelbuecher/logs/migration/d-docs/RUNLOG.md <<'EOF'
+
+## 2026-12-04, report 23: row 7 rcx, gap lists closed
+
+- Merged migration 5e89747c. DIGEST.md: rcx rows, footnote 5 (rcx model, 24-case subset), subset table in the round-trip
+  verification subsection, solver note, open-fail rcx numbers, gap list header "all nine rows closed".
+  Digests: verification row, Not-done header and items; fixed a stray "no" in the Not-done line of all three digests.
+- Text d99e4e83, PDFs 1d80ccf6 (0 problems; 15 / 2 / 3 / 5 pages). Reported to the coordinator.
+EOF
+git add -A && git commit -qm "d-docs RUNLOG: report 23 (row 7 rcx, gaps closed)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9R2HKMeLLXTpMAPqo" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break; sleep $((2**i)); git pull -q --rebase origin sudel_buecher; done; git log --oneline -1
+```
+
+</details>
+
+The documents now include the round trip on extracted layout (row 7), and all nine gap rows are marked closed. All five PDFs are rebuilt and I sent the coordinator report 23.
+
+**Extracted round trip (24 representative cases, the same cases as the schematic run):**
+- Gain is 0.996 to 0.999, offset at most 3.32 mV, linearity error at most 0.65 mV.
+- Bandwidth is about 16 % below the schematic: 1.50 MHz typical, 1.14 MHz worst, against the required 0.64 MHz. There is no peaking.
+- Every fail, on both views, is the error over the spec's input window: 32.7 mV at 3.3 V and 244 mV at 5 V extracted. That stays under "Open fails" until the owner decides on the window.
+- Every case reaches the normal operating point on both views, with one of the two simulator settings. The extracted circuit needed the other setting to converge at all.
+
+**Start-up:** still not verified. The zero-current state of the slot reference is a valid DC solution of the circuit, and no power-up simulation was run.
+
+**Gap lists:** in the full data sheet the gap list now says all nine rows are closed and states what remains of each. In the digests the "Not done" line is reworded the same way. One thing that remains is that the full set of corners was never run on extracted layout, only the representative subsets.
+
+**Fix:** the "Not done" line in all three digests had a stray "no" from an earlier edit. It read "· no both pads and the slot on extracted layout". That wording was also in the preview copy outside readers see, and it's corrected now.
+
+The build reported 0 problems. The data sheet is 15 pages and the digests are 2, 3 and 5 pages, all within their limits. Text is in commit `d99e4e83` and the PDFs in `1d80ccf6` on `claude/d-docs`. The run log on `sudel_buecher` has the entry (`5b476f34`).
+
+Nothing else is pending on my side.
+
+## Turn 33 — 2026-12-04 21:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted report 23 and merged it into `migration` as `5ada7fa5`. Their rebuild matched mine except for the commit reference and one blank line. The preview copy that outside readers see is updated to `cbfd804`, so it no longer has the stray "no" in the digests.
+
+That closes task V, the nine gap rows.
+
+The owner still has to decide two things:
+- **Input window:** keep the spec's window or define it around the slot's vref.
+- **Start-up:** the slot reference start-up has not been verified.
+
+When either decision comes in, I'll update the documents, rebuild the five PDFs and report it to the coordinator.
+
+## Turn 34 — 2026-12-14 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+*[Sync notes branch, inspect exporter and logs (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; git fetch -q origin sudel_buecher && git merge --ff-only origin/sudel_buecher 2>&1 | tail -1; ls sudelbuecher/chatlog/ | grep -i "d-docs\|export"; sed -n 1,60p sudelbuecher/chatlog/export_chatlog.py; tail -5 sudelbuecher/logs/migration/d-docs/RUNLOG.md; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ | head; git -C /home/user/gf180_cm_ip__single2diff2single ls-remote origin handover/slot16-d5da800/d-docs
+```
+
+</details>
+
+*[Inspect exporter redaction and existing chat log (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 60,400p sudelbuecher/chatlog/export_chatlog.py | grep [pattern] | head -30; F=sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md; wc -l $F; head -15 $F; grep -c "^## " $F; grep -n "^## " $F | tail -3; git log --oneline -3 -- $F
+```
+
+</details>
+
+*[Run exporter to scratch and compare (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5491f4ef-535d-5af8-b9a6-d930ea2cfda3.jsonl; wc -l $J; grep -c '"compact_boundary"\|"isCompactSummary":true' $J; S=/var/tmp/claude-0/s/276464741172/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $S/new.md "Migration session d-docs: documentation of slot 16 as delivered" session_01XU3KH9R2HKMeLLXTpMAPqo "(not named)"; wc -l $S/new.md; head -12 $S/new.md; grep -n "^## " $S/new.md | head -3; grep -n "^## " $S/new.md | tail -3; grep -c "^## Turn" $S/new.md; grep -n -i "Exported through" sudelbuecher/chatlog/export_chatlog.py | head
 ```
 
 </details>
