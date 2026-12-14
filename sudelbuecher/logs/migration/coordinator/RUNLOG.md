@@ -910,3 +910,14 @@ handoff/slot16-2026-12-13-final = 60a0245f. ACCEPTANCE note on migration.
 h-harness run 14: MSLOT5.1 in slot 16 (vdd_5v0 Metal5 + frame Metal5, 44.86 um). Owner: fix. l2-slot 35deb5ff (3 um gap in
 the riser), md5 1c2fb82b. Coordinator clean rerun: all pass, byte-identical; in context new slot none, old slot 1.
 Merged into migration and pushed (ACCEPTANCE). gf180_cm_slot16 main still d5da800: waiting for the owner.
+
+## 2026-12-14 — state of all agents frozen at the handover (gf180_cm_slot16 main d5da800)
+
+- Owner: "Handover to Tim has happened, harness is frozen. … tag the state of all the agents involved … and log and chatlog each agents' activities."
+- Tags refused by the session's git proxy (HTTP 403); 21 freeze branches `handover/slot16-d5da800/<agent>` pushed to
+  `tatzelbrumm/gf180_cm_ip__single2diff2single` instead. Manifest: `HANDOVER_d5da800_STATE.md` beside this file (commit bf075245).
+- Sent all 17 agent sessions the same request: bring their RUNLOG up to date, re-export their chat log with
+  `chatlog/export_chatlog.py`, push to `sudel_buecher`; README index left to the coordinator. Replies pending.
+- Coordinator chat log re-exported through 14 Dec 18:43 Berlin (1096 turns, model identifiers redacted, no subagents).
+- Not frozen: the owner's sessions outside the migration (for example "Chipalooza harness build"); their exports need the owner to ask them.
+- Open after handover: MSLOT5.1-fixed slot (`migration` 17542386) not pushed to `tatzelbrumm/gf180_cm_slot16`; owner's call.
