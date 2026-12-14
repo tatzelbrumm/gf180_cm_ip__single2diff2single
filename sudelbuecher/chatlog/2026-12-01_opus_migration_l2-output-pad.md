@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-08 18:56; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-14 18:43; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -29860,7 +29860,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git 
 
 Updating the notes branch (RUNLOG and chat log export) while the reproducibility build runs.
 
-*[Append RUNLOG, export chat log, push notes (in the cloud container).]*
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 6 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -29885,6 +29885,699 @@ S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a
 
 Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; }; done 2>&1 | tail -1
+```
+
+</details>
+
+The notes branch is updated and pushed; the address-fragment check came back clean. Waiting for the reproducibility build to finish.
+
+## Turn 105 — 2026-12-08 18:57
+
+**User:**
+
+<task-notification>
+<task-id>bw2dy6s9l</task-id>
+<tool-use-id>toolu_01FcwsrZ3jLSTEEFj5xLzN9H</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bw2dy6s9l.output</output-file>
+<status>completed</status>
+<summary>Background command "Rebuild to scratch and compare bytes" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Compare checksums of the two builds (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bw2dy6s9l.output
+```
+
+</details>
+
+The rebuild is byte-identical to the committed layout (same md5), so the build is deterministic as stated.
+
+*[Set task 26 to completed.]*
+
+*[Confirm clean working tree (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | wc -l; git log --oneline -1
+```
+
+</details>
+
+The output strip `d2s_slot` is finished: 240.0 × 75 µm, DRC- and LVS-clean (commit 0a6e1678 on `claude/l2-output-pad`). The pad cell itself is unchanged and the strip abuts it, so together they form one 75 µm-wide rectangle into the slot. A second build from scratch gave a byte-identical file.
+
+| Check | Result |
+| --- | --- |
+| KLayout DRC | only the die-coverage rules (expected for a single block); antenna clean |
+| Magic DRC | 11 "MV diffusion contact width" errors, the same known class the delivered split already had (15 there) |
+| LVS: layout vs. intended connections, vs. the design netlist, and pad + strip vs. `d2s_sys` | all match |
+| Latch-up | within limits |
+| Supply connectivity | every cell ring and strap reaches its supply pin |
+| Negative test (vinp and vinn shorted on purpose) | fails, as it must |
+
+- **Length is 240 µm, not the 226 µm planned.** At 235 µm the router could not close the west end, where the seven pad nets meet the fold cascodes, so I added routing channels there. l2-slot allows up to 245 µm; I told them, and their pin and supply positions on the east edge are unchanged.
+- **The cells are all of this round's l1 changes.** The only substitution is l1-nmos-arrays' accepted `ncasc_d2s_pad` in place of my own fold-cascode cell. It changes only dummy devices, which are recorded in `BACKANNOTATION.md`.
+- **A vdd–`en_bd` short came from the tap-placement code shared with the old split builder.** In the en_delay cell it put a vdd tap inside the cell, on `en_bd`'s metal. It is fixed in the strip builder. The old split builder has the same flaw; it didn't trigger in the delivered cells, which passed LVS, but could in a future rebuild.
+- **Possible gains not taken:** shortening the units' resistor channel could save about 4 µm, after a routed trial. Building the units array without l1-pmos-arrays' outline margin would save another 0.7 µm.
+
+The coordinator and l2-slot have the results. No simulations were run, as the brief requires.
+
+Files are in `docs/migration/l2-output-pad`:
+- STRIP.md
+- FLOORPLAN_REJOIN.md
+
+## Turn 106 — 2026-12-08 18:57
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fix the split builder; drop the strip's copy (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge -q --no-edit origin/migration 2>&1 | tail -1; python3 - <<'EOF'
+p='scripts/l2_output_pad/build_d2s_slot.py'
+t=open(p).read()
+old='''                    win = pr & db.Region(db.Box(um(0), um(y0 + 0.3), um(BOX[0]), um(y1 - 0.3)))
+                    for piece in win.each():'''
+new='''                    win = pr & db.Region(db.Box(um(0), um(y0 + 0.3), um(BOX[0]), um(y1 - 0.3)))
+                    # no slivers: a ring side touching the window by a few nm joined two sides into one U-shaped piece,
+                    # whose bounding box was then taken for one wide side (task R: a vdd tap across d2s_edp's interior
+                    # landed on en_bd's Metal1)
+                    win = win.sized(-um(0.13)).sized(um(0.13))
+                    for piece in win.each():'''
+assert t.count(old)==1; t=t.replace(old,new)
+old='''                            pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))
+                            if not (m2 & db.Region(pad.enlarged(um(0.29), um(0.29)))).is_empty():'''
+new='''                            pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))
+                            if not (db.Region(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+                                    - pr).is_empty():
+                                continue                    # the cut must sit on the ring's own Metal1
+                            if not (m2 & db.Region(pad.enlarged(um(0.29), um(0.29)))).is_empty():'''
+assert t.count(old)==1, t.count(old); t=t.replace(old,new)
+open(p,'w').write(t)
+p='scripts/l2_output_pad/build_strip.py'
+t=open(p).read()
+i0=t.index('    def supplies_direct(self):'); i1=t.index('    def ripup_reroute(self, rt, bad, rounds=None):')
+t=t[:i0]+t[i1:]
+open(p,'w').write(t)
+EOF
+python3 -m py_compile scripts/l2_output_pad/build_d2s_slot.py scripts/l2_output_pad/build_strip.py && echo ok; grep -n "def supplies_direct" scripts/l2_output_pad/build_strip.py scripts/l2_output_pad/build_d2s_slot.py
+```
+
+</details>
+
+*[Rebuild strip with the shared fix; compare bytes (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; python3 scripts/l2_output_pad/build_strip.py --out $S/strip/repro2/d2s_slot.gds.gz > $S/strip/repro2.log 2>&1; grep "supply check" $S/strip/repro2.log; md5sum macros/gf180mcu_IOPadDiff2Single/layout/klayout/strip/d2s_slot.gds.gz $S/strip/repro2/d2s_slot.gds.gz
+```
+
+</details>
+
+While that runs, checking whether the fix changes the split builder's own tap placement. I'm comparing the old and new tap stacks for the split `d2s_slot` (placement and taps only, no routing).
+
+*[Compare split-builder taps before/after the fix (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; rm -rf $S/oldsplit && mkdir -p $S/oldsplit && cp scripts/l2_output_pad/*.py $S/oldsplit/ && git show HEAD:scripts/l2_output_pad/build_d2s_slot.py > $S/oldsplit/build_d2s_slot.py; cat > $S/taps.py <<'EOF'
+import sys, os
+sys.path.insert(0, sys.argv[1])
+os.chdir('/home/user/gf180_cm_ip__single2diff2single')
+import build_d2s_slot as S
+b = S.SlotBuild(); b.place(); b.prewire(); b.ports()
+b.supplies_direct()
+li = b.ly.layer(38, 0)
+print(sorted((s.bbox().left, s.bbox().bottom) for s in b.top.shapes(li).each()))
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; python3 $S/taps.py $S/oldsplit 2>/dev/null | tail -1 > $S/taps_old.txt; python3 $S/taps.py scripts/l2_output_pad 2>/dev/null | tail -1 > $S/taps_new.txt; python3 - $S/taps_old.txt $S/taps_new.txt <<'EOF'
+import sys, ast
+a = set(map(tuple, ast.literal_eval(open(sys.argv[1]).read()))); b = set(map(tuple, ast.literal_eval(open(sys.argv[2]).read())))
+print('split d2s_slot Via2 after supplies_direct: old', len(a), 'new', len(b), 'only old', sorted(a - b)[:10], 'only new', sorted(b - a)[:10])
+EOF
+```
+
+</details>
+
+*[See why the old-builder run failed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; python3 $S/taps.py $S/oldsplit 2>&1 | tail -3 | cut -c1-300
+```
+
+</details>
+
+*[Compare split taps using the old builder in place (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; git show HEAD:scripts/l2_output_pad/build_d2s_slot.py > scripts/l2_output_pad/_old_build_d2s_slot.py; cat > $S/taps.py <<'EOF'
+import sys, importlib
+sys.path.insert(0, 'scripts/l2_output_pad')
+S = importlib.import_module(sys.argv[1])
+b = S.SlotBuild(); b.place(); b.prewire(); b.ports()
+b.supplies_direct()
+li = b.ly.layer(38, 0)
+print("RESULT", sorted((s.bbox().left, s.bbox().bottom) for s in b.top.shapes(li).each()))
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root PDKPATH=/foss/pdks/gf180mcuD; python3 $S/taps.py _old_build_d2s_slot 2>/dev/null | grep RESULT | sed 's/RESULT //' > $S/taps_old.txt; python3 $S/taps.py build_d2s_slot 2>/dev/null | grep RESULT | sed 's/RESULT //' > $S/taps_new.txt; rm -f scripts/l2_output_pad/_old_build_d2s_slot.py; python3 - $S/taps_old.txt $S/taps_new.txt <<'EOF'
+import sys, ast
+a = set(map(tuple, ast.literal_eval(open(sys.argv[1]).read()))); b = set(map(tuple, ast.literal_eval(open(sys.argv[2]).read())))
+print('split d2s_slot Via2 after supplies_direct: old', len(a), 'new', len(b), '| only old', sorted(a - b)[:10], '| only new', sorted(b - a)[:10])
+EOF
+git status --short
+```
+
+</details>
+
+The fix does change the split builder's taps. The old code had placed 6 tap stacks off their rings in the split `d2s_slot`, at x ≈ 6.6–7.3 and 51.1–51.8 µm. The delivered split passed LVS and DRC, so they landed on empty interior or same-net metal: harmless dangling supply stubs, not shorts. A rebuild with the fix would drop those 6 and add 2 correctly placed taps. Per the coordinator, the delivered files are not rebuilt. Waiting for the strip's reproducibility check.
+
+*[Commit the split-builder fix (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_output_pad/build_d2s_slot.py scripts/l2_output_pad/build_strip.py && git commit -q -m "l2-output-pad: build_d2s_slot.SlotBuild.supplies_direct: ring taps only on the ring's own metal (no window slivers; the cut must lie on the ring); the strip builder inherits it again
+
+The split builder had the same flaw as the strip's first build. On the split d2s_slot (taps only, no routing): the
+old code placed 6 of its 117 tap Via2 off their rings (x 6.6..7.3 / 51.1..51.8 um; harmless there: the delivered
+split is LVS / DRC clean), the fixed code drops them and places 2 others on the rings. The delivered files are not
+rebuilt (coordinator, 8 Dec).
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Compare strip rebuild checksums (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bf04d8bxz.output
+```
+
+</details>
+
+The strip rebuilt with the shared fix is byte-identical to the accepted one (same md5), so the de-duplication changes nothing there. Reporting to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Log the follow-up on the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md <<'EOF'
+- Coordinator accepted 0a6e1678 by rerun, merged into migration (record 5d34765f); asked for the ring-tap fix in the
+  split builder too. e3e58f48: build_d2s_slot.supplies_direct fixed (no window slivers, cut on the ring), the strip
+  builder inherits it (strip rebuild byte-identical, md5 28198c2f). On the split d2s_slot the old code had put 6 of
+  117 tap Via2 off their rings (harmless there, LVS / DRC clean); not rebuilt (coordinator).
+EOF
+git add sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md && git commit -q -m "l2-output-pad: RUNLOG (strip accepted; split builder ring-tap fix)
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3; do git push -q origin sudel_buecher && { echo pushed; break; } || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; }; done 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | wc -l
+```
+
+</details>
+
+The coordinator re-ran the checks on the strip `d2s_slot` (0a6e1678), accepted it and merged it into `migration`. As they asked, I fixed the same ring-tap flaw in the old split builder (e3e58f48, pushed).
+
+- **Fix:** the split builder (`build_d2s_slot.py`) now places a supply tap only where its via lies on the ring's own metal. The strip builder dropped its private copy of that code and uses the shared one again.
+- **Strip unchanged:** a rebuild with the shared code is byte-identical to the accepted strip, and every supply ring still reaches its supply.
+- **Effect on the old split cell:** its builder had placed 6 of 117 supply taps off their rings. They were harmless there (that cell passed DRC and LVS), but they were wrong. A future rebuild of the split would drop those 6 and place 2 correct ones instead. The coordinator asked not to rebuild the delivered files, so I didn't.
+- **Not started:** shortening the units' resistor channel (about 4 µm of strip length). The coordinator wants it only if l2-slot needs the length.
+
+The notes branch log is updated too.
+
+## Turn 107 — 2026-12-08 19:00
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator relayed the owner's decision (18:20 UTC): the global placement is on hold while l2-slot works on the reference blocks. I'm standing by and won't start the resistor-channel trial.
+
+Nothing is running here, and both my branch and the notes branch are pushed and clean. My last push is e3e58f48, the split-builder fix; the accepted strip is unchanged by it.
+
+## Turn 108 — 2026-12-08 19:12
+
+**User:**
+
+<task-notification>
+<task-id>bbjy0xadz</task-id>
+<summary>Monitor event: "strip variant v5 routing progress"</summary>
+<event>[Monitor expired after 30m with 3 events delivered. Re-arm it if you still need the watch.]</event>
+</task-notification>
+
+**Assistant:**
+
+The expired watch was for a routing run that finished long ago, so I'm not re-arming it. The reminder I set for 9 Dec 10:10 UTC, to finalize the floorplan after the l1 reports, is now obsolete: the floorplan is final and the strip is merged. I'll delete it so it doesn't restart finished work.
+
+*[Called mcp__claude-code-remote__delete_trigger (1 lines of output).]*
+
+I deleted my reminder for 9 Dec 10:10 UTC, which would have restarted the floorplan work. That work is done: the floorplan is final and the strip is accepted and merged.
+
+The watch that just expired was for a routing run that finished long ago, so I'm not re-arming it.
+
+Nothing is running and nothing else is scheduled; my branch and the notes branch are pushed and clean. I'm standing by as the coordinator asked.
+
+## Turn 109 — 2026-12-09 00:33
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check working tree state only (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | wc -l && git log --oneline -1 -- scripts/l2_output_pad/plan_rejoin.py
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator relayed the owner's instruction (23:35 UTC): no more higher-level layout work unless the owner asks for it directly. I've acknowledged it and am staying idle.
+
+Nothing is running or scheduled here. The working tree is clean, and the last push was e3e58f48.
+
+## Turn 110 — 2026-12-09 04:34
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l1-nmos-arrays reports that the owner is reworking their NMOS cells used in the output strip (`nsink_d2s_pad`, `nmirror_tree_pad`, `nmisc_d2s_pad`, `ncasc_d2s_pad`, `nab_d2s_pad`). They ask me not to update my layout to them until they announce the reworked cells as pushed and checked.
+
+That fits the coordinator's instruction to stay idle, so nothing changes here. It needs no reply, so I'm not sending one. I'll wait for their notice and for the owner to ask for layout work directly.
+
+## Turn 111 — 2026-12-09 05:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+l1-nmos-arrays has pushed the reworked NMOS cells used by the output strip (on `claude/l1-nmos-arrays`). This is for planning only: the owner hasn't reviewed them, so I'm not updating any layout.
+
+What would change for the strip later:
+
+| Cell | Change |
+| --- | --- |
+| `ncasc_d2s_pad`, `nab_d2s_pad` | more vias in their source/drain contacts; size and pins unchanged |
+| `nmirror_tree_pad` | 22.96 × 37.22 µm (was 59.24 × 27.16) |
+| `nsink_d2s_pad` | 37.84 × 28.50 µm (was 58.46 × 24.91) |
+| `nmisc_d2s_pad` | now holds only PDE1/PDE2 (53.87 × 5.24 µm, turned 90°); nine small transistors (DC1–3, IEN, TGN, TDN, SABN, BNC) would have to be placed in the strip as single devices |
+
+The strip uses `d2s_nmisc4`, my own cell derived from `nmisc_d2s_pad`, so that last change would affect it.
+
+The smaller tree and sink are close to the "gate-line" estimates I planned an alternative layout around earlier, which came out about 15 µm shorter. That re-plan is for whenever the owner asks.
+
+I'm staying idle and not replying, since the message asks for nothing.
+
+## Turn 112 — 2026-12-09 17:08
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (18 lines of output).]*
+
+l1-pmos-arrays says the owner is reviewing their PMOS cells used in the output strip, and substantial changes are coming:
+- **Unit array:** it will be split into input-pair and tail-source pieces.
+- **Loads and load cascodes:** rotated so their gates join by abutment.
+
+I'm not acting on any of it until the owner releases the reworked set. That fits the standing instruction to stay idle.
+
+They also passed on a note from the owner for future work: the pins on l1 cells (usually long Metal2 lines along a cell edge) are only suggestions. When compacting a block I may shorten or remove those lines and connect to a net wherever its bus or strap is, inside the cell too. I'll apply that when the owner asks me to do layout again.
+
+The message asks for nothing, so I'm not replying.
+
+## Turn 113 — 2026-12-09 21:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (19 lines of output).]*
+
+l1-passives has pushed changes from the owner's review. Two affect my cells:
+- **`deg_r4_ab` (in the units' channel):** now 26.80 × 42.45 µm. All eight a and b terminals are on the top edge; the b lines to the bottom are gone, so my level routes them.
+- **`d2s_rsa` / `d2s_rsb`:** the generator now draws two Via1 per pin connection; the outline is unchanged.
+
+This changes the units' channel routing whenever the strip is rebuilt. Under the standing hold I'm not touching any layout until the owner asks for it directly. The message needs no reply, so I'm not sending one.
+
+## Turn 114 — 2026-12-09 22:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+l1-nmos-arrays pushed a second round after the owner's review. It is still under review and the owner's hold stands, so I'm not updating any layout. For later planning:
+
+- **`nmirror_tree_pad`:** split up. It is now only the `ni` mirror, 23.38 × 19.32 µm. The vbn diode BN moves out, and I would place it myself.
+- **`nsink_d2s_pad`:** two gate lines with no dummies in the middle, a ring with two contact rows, 46.04 × 19.58 µm.
+- **`ncasc_d2s_pad`:** 39.34 × 14.46 µm, with the vss bus for the dummies removed.
+- **`nab_d2s_pad`:** same size, wider via strips.
+- **Owner on the buses:** the l2 layouts must get rid of full-width Metal2 buses at the latest, and pins may move anywhere, including inside a cell. This repeats the owner's pin note from l1-pmos-arrays.
+
+The message asks for nothing, so I'm not replying.
+
+## Turn 115 — 2026-12-09 23:07
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (17 lines of output).]*
+
+*[Read the reworked NMOS cells' outlines and notes (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-nmos-arrays migration && git log --oneline -1 origin/claude/l1-nmos-arrays && git merge-base --is-ancestor ce250b0a origin/migration && echo "on migration" || echo "not on migration"; for c in nmirror_tree_pad nsink_d2s_pad ncasc_d2s_pad nab_d2s_pad nmisc_d2s_pad; do git show ce250b0a:macros/nmos_primitives/layout/$c.json 2>/dev/null | python3 -c "
+import json,sys; d=json.load(sys.stdin); print('$c', d.get('width'), d.get('height'), sorted({p['net'] for p in d.get('pins',[])}))" ; done; git show ce250b0a:docs/migration/l1-nmos-arrays/BACKANNOTATION.md | sed -n 1,40p
+```
+
+</details>
+
+*[Wrote L1_STATE_9DEC.md (in the cloud container; 1 lines of output).]*
+
+*[Commit the planning data note (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-output-pad/L1_STATE_9DEC.md && git commit -q -m "l2-output-pad: planning data: the l1 state after the owner's reviews of 9 Dec (NMOS ce250b0a, passives 3843234e, PMOS pending); no layout change
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l1-nmos-arrays relayed the owner: "update their data but not to start their layout quite yet." I've recorded the 9 Dec l1 state as planning data in `docs/migration/l2-output-pad/L1_STATE_9DEC.md` (pushed, 6ba0d13a) and told the coordinator. No layout work started.
+
+What the note records for the output strip:
+- **NMOS cells:**
+  - The bias tree shrinks from 59.24 × 27.16 to 23.38 × 19.32 µm.
+  - The sink shrinks from 58.46 × 24.91 to 46.04 × 19.58 µm.
+  - The fold cascodes shrink slightly, to 39.34 × 14.46 µm.
+  - Nine small transistors move out of the cells and would have to be placed at my level as single devices: BN, DC1–3, IEN, TGN, TDN, SABN and BNC. SABN is in the pad part, not the strip.
+  - The smaller tree and sink would fit beside the units, so the two columns they take now could go when the strip is re-planned.
+- **Passives:** `deg_r4_ab` now has all eight terminals on its top edge.
+- **PMOS cells:** still under the owner's review, no outlines yet.
+- **Owner's rule for my level:** l1 pin positions are only suggestions, and long Metal2 buses are to be removed at the l2 level.
+
+The new NMOS cells are not yet on `migration`. I deliberately did not copy them into my branch: the accepted strip's builder would then no longer reproduce the layout that was merged. They come in when the owner releases the layout work. Until then I'm standing by.
+
+## Turn 116 — 2026-12-09 23:36
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (28 lines of output).  
+Edited L1_STATE_9DEC.md (in the cloud container; 1 lines of output).]*
+
+*[Commit the PMOS planning data (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^# l1 state for the output strip after the owner.s reviews of 9 Dec (planning data, no layout yet)/# l1 state for the output strip after the owner'"'"'s reviews of 9 Dec (planning data, no layout yet)/' docs/migration/l2-output-pad/L1_STATE_9DEC.md && git add docs/migration/l2-output-pad/L1_STATE_9DEC.md && git commit -q -m "l2-output-pad: planning data: PMOS state after the owner's review of 9 Dec (l1-pmos-arrays 2fb8efe9; d2s_units4 retired, dda pairs / tails, loads, load cascodes, single switch transistors); no layout change
+
+Co-Authored-By: Claude [model redacted] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin claude/l2-output-pad && git log --oneline -1
+```
+
+</details>
+
+l1-pmos-arrays relayed the same instruction from the owner for the PMOS cells: update the data, but don't start re-layout yet. I added the PMOS state to `docs/migration/l2-output-pad/L1_STATE_9DEC.md` (pushed, 6f29f4c4) without touching the layout.
+
+- **Unit array retired.** `d2s_units4`, whose 124.78 µm length set the strip's length, is gone. Its replacements:
+  - a pair block `pmos_dda_pairs4`, 27.76 × 28.52 µm;
+  - a tail block `pmos_dda_tails4`, 29.32 × 42.58 µm;
+  - the degeneration resistors, which I place myself. The owner's rule: the tails go beside the pairs, never between input transistors.
+- **Loads and load cascodes redrawn** as gate lines: 32.40 × 14.84 µm and 39.18 × 13.10 µm.
+- **Switch cell retired.** The switch transistors XIEP, XSA, XSABP and XBPC become single devices placed at my level.
+- **Bias tail cells:** only their vias changed.
+- **Back-annotation:** the new narrow end dummies in the loads and cascodes.
+
+Together with the smaller NMOS tree and sink, the strip should come out much shorter than its current 240 µm when it is re-planned. I haven't estimated how much. That re-plan waits for the owner to release the layout work. No other action, and I'm standing by.
+
+## Turn 117 — 2026-12-12 00:56
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (18 lines of output).]*
+
+l1-passives says its data is available on `claude/l1-passives` (ecd95c71), but the owner put it on hold (11 Dec): "tell the higher ups that data is available, but they should not act on it until I tell them to."
+
+I'm taking no action:
+- **No change:** I'm not placing, regenerating or rerunning anything.
+- **Nothing to record:** the substance (the 26.80 × 42.45 µm `deg_r4_ab` with all pins on top, and via pairs in my `d2s_rsa/rsb` calls) is already in my planning note `L1_STATE_9DEC.md`.
+
+The message asks for no reply, so I'm not sending one. I'm idle until the owner says otherwise.
+
+## Turn 118 — 2026-12-12 10:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+l1-logic-macros relays the owner's request: update the schematics that use the `std_inv_2` symbol redrawn on 12 Dec. In my area that is `d2s_slot.sch` (XI1, XI2), plus the draft and unsplit pad sheets.
+
+Nothing needs updating:
+- The symbol's pin names and order are unchanged.
+- They netlisted those sheets with both the old and the new symbol, and the netlists are identical, so no connection changed.
+- The only remaining item is optional: tidying wires to the new pin positions in xschem.
+
+I'm not doing that tidy-up. It changes nothing electrically, and the owner has asked us to avoid work that isn't needed. The redrawn symbol reaches my branch with the next merge of `migration`; I'll check those sheets' netlists then.
+
+The message asks for no reply, so I'm not sending one.
+
+## Turn 119 — 2026-12-13 02:48
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l1-passives sent another update, still on hold under the owner's 11 Dec instruction:
+- **What changed:** the owner asked for thin poly dummies to save space. `deg_r4_ab` is now 24.80 × 42.45 µm with its pins shifted, and `rser_pair` is 10.80 × 9.40 µm. The dummies are no longer devices in the netlists.
+- **For my `d2s_rsa` / `d2s_rsb`:** when the owner releases this, I pass `dummy_w=0.2` to `rpair.generate`.
+
+I'm not placing, regenerating or rerunning anything, and I'm not replying. Updating my planning note would count as acting on held data, so I'm leaving it as it is.
+
+## Turn 120 — 2026-12-14 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+The coordinator relays a direct owner request: log and export this session for the handover archive. This is notes-branch work only, no design work. Doing exactly the five steps.
+
+*[Fast-forward notes branch; locate transcripts and manifest (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -3; git fetch -q origin sudel_buecher && git merge --ff-only FETCH_HEAD 2>&1 | tail -1; git log --oneline -1; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ | head; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/ 2>/dev/null | head; tail -8 sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md | cut -c1-120; grep -n "l2-output-pad" sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md 2>/dev/null | head -5
+```
+
+</details>
+
+*[Check for subagent transcripts; confirm freeze branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c -maxdepth 2 | head; git -C /home/user/gf180_cm_ip__single2diff2single ls-remote origin "refs/heads/handover/slot16-d5da800/l2-output-pad" 2>/dev/null | cut -c1-12
+```
+
+</details>
+
+No subagent transcripts exist, and the freeze branch is at 6f29f4c4 as the manifest says. Updating the RUNLOG through the handover, then exporting the chat log.
+
+*[Update RUNLOG; export and check the chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-08 18:20 - 2026-12-14: stand-by, planning data, handover
+
+- 8 Dec 18:20, owner via the coordinator: global placement on hold, no r_gap trial; stand by. My own scheduled
+  follow-up for 9 Dec 10:10 (finalize the floorplan after the l1 reports) deleted as obsolete.
+- 8 Dec 23:35, owner via the coordinator: no proactive higher-level layout ("I can't afford it"); idle, no layout work
+  unless the owner asks directly. Acknowledged.
+- 9 Dec: the l1 sessions reworked their primitives after the owner's reviews and asked the l2 sessions not to act yet.
+  Owner (relayed by l1-nmos-arrays and l1-pmos-arrays): "update their data but not to start their layout quite yet".
+  Planning data only, `docs/migration/l2-output-pad/L1_STATE_9DEC.md`:
+  - 6ba0d13a: NMOS (claude/l1-nmos-arrays ce250b0a: tree 23.38 x 19.32 without BN, sink 46.04 x 19.58, ncasc 39.34 x
+    14.46, nmisc PDE1 / PDE2 only; BN, DC1-3, IEN, TGN, TDN, SABN, BNC to be placed at the l2 level) and passives
+    (3843234e: deg_r4_ab 26.80 x 42.45, all pins on top);
+  - 6f29f4c4: PMOS (claude/l1-pmos-arrays 2fb8efe9: d2s_units4 retired, pmos_dda_pairs4 27.76 x 28.52 and
+    pmos_dda_tails4 29.32 x 42.58, loads 32.40 x 14.84, load cascodes 39.18 x 13.10, pmos_d2s_switches retired:
+    XIEP / XSA / XSABP / XBPC as single transistors).
+  - The l1 cells were not taken into the branch, so that the accepted strip's builder keeps reproducing the merged
+    layout. Coordinator informed.
+  - The owner's rule recorded: l1 pin positions are suggestions; full-width Metal2 buses are removed at the l2 level
+    at the latest.
+- 11 Dec: l1-passives data on hold (ecd95c71; owner: "should not act on it until I tell them to"): no action.
+- 12 Dec: l1-logic-macros redrew std_inv_2.sym (a932541e; pin names and order unchanged). The d2s_slot / pad sheets'
+  netlists were identical with the old and the new symbol (l1-logic-macros' check): no change; the optional wire tidy was
+  not done (no electrical effect; owner's cost concern).
+- 13 Dec: l1-passives thin poly dummies (b8244125: deg_r4_ab 24.80 x 42.45, rser_pair 10.80 x 9.40, my rpair calls:
+  dummy_w = 0.2 when released), still on hold: no action.
+- 14 Dec: handover to Tim; harness frozen (gf180_cm_slot16 d5da800). The coordinator froze this session's state as
+  branch handover/slot16-d5da800/l2-output-pad at 6f29f4c4 (manifest
+  sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md). This log brought up to date and the chat log
+  re-exported (no subagent transcripts exist for this session).
+- frozen at handover/slot16-d5da800/l2-output-pad
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/chatlog; mkdir -p $S; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; python3 -I $S/redact.py sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md; head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md | cut -c1-160
 ```
 
 </details>
