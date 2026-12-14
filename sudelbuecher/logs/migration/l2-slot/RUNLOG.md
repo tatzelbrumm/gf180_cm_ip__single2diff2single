@@ -663,3 +663,101 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   Via3 errors and supply shorts from my straps covering the matrix's whole supply Metal3 runs; fixed to pad-only straps
   (180bb475). Checks then all pass (7e1d7e65); rcx 3229 devices; clean rebuild byte-identical; package MAKE_PACKAGE ok
   (29a7e536, interface DRC 0 design-rule items). Not pushed to gf180_cm_slot16. Reported to the coordinator.
+
+## 2026-12-13 (Europe/Berlin) bias cluster rework: receivers into bias_dist_pd (owner 06:15 UTC, via the coordinator)
+
+- Base: the coordinator's claude/coordinator-aloisius 15336b31 (my 29a7e536 plus aloisius_art in the art window and
+  papst_text with a split vss_5v0 Metal4 plate in band A, both placed by p3slotroute.py; the coordinator's commits
+  9a3c866d .. 15336b31). Owner: "why is it so HORRIBLY far away from the bias distribution block?", "Make the
+  abomination of s16_bias_rx COMPLETELY go away by absorbing the circuit into properly stretto laid out bias_dist_pd",
+  "fix the horrible floorplanning of the Oguey-Aebischer and Banba blocks".
+- 1ecd8d81 / 19ffc97e: first cluster proposal (cores beside bias_dist_pd above the switch matrix). Not taken: owner
+  06:30 "bias / reference blocks next to the pads" -> sketch v2 (a53112af): bias_dist_pd, bg_core_pd, oa_core_pd,
+  pad_ref_rb and the caps west beside the pad strips; matrix, papst_text (nothing underneath) and aloisius_art east.
+- 80373417: bias_dist_pd absorbs the three receivers on an interim sheet (169c15ca + s16_bias_rx flattened); each MPR
+  one more unit in its legs' array, MPRC a gate line beside it, MN1 / MN2 one NMOS line. 205.8 x 106.4 um, all checks
+  pass. 456917bb: pinned to g2-slot's sheet 1c3f2489 (receivers inside, 48 ports, 99 devices; identical to the
+  interim sheet); rebuilt, all checks pass.
+- Owner 06:40 on papst_text: "metal4 plate a bit bigger than the text, coincident with metal5 and above nofill, the
+  fill beneath doesn't matter then". 9d89a35b: no-fill markers over the whole plate; papst_check reports plate area
+  outside the markers (0 required).
+- Owner 06:50: cores "closer to the pads and to the distribution network"; "start worrying about the width and
+  shielding of analog lines". 27b4cefa: sketch v2 with the analog-line plan (plan_sketch.py): band S, a shielded
+  bundle of ibias0 / ibias1 / vbias / analog_bus0..3 (1.0 um Metal3, vss guards between, vss planes Metal2 below and
+  Metal4 above) from the east pins to the west cluster; line table (from / to, DC current, width, shielding).
+
+## 2026-12-13 (Europe/Berlin) floorplan v2 placed, routed, checked, packaged (owner GO 07:00 UTC)
+
+- Owner 07:00: GO on 27b4cefa, with "the bias blocks could move further west, as can bias_dist_pd" and "Papst can
+  move further northeast". Also: "bias_dist_pd is INSUFFICIENT. The s16_bias_rx must get absorbed into matched
+  transistor arrays on l1 level."
+- f4b13563 (place_v2.py): oa_core_pd R270 + bg_core_pd + both bypass caps between the pad strips, bias_dist_pd east of
+  the input strip (x 140), matrix at x 372.4 (26.6 um gap for band S), papst_text northeast beside the art (plate a
+  router keep-out, vertical strap to the vss trunk). Overlap check none. BACKANNOTATION 11 / 11.2 (102bbce4, 3ae022ef).
+- Receiver array specs sent to l1-pmos-arrays and l1-nmos-arrays; the list in BACKANNOTATION 11 for g2-slot.
+- 5638603c: routed on the first attempt. 531e8834 checks: KLayout DRC 0 (after one fix: a single NDMY box over the
+  whole papst plate broke DE.3, so PMNDMY over all of it and NDMY as the cell has it), LVS match with ports, negative
+  fails, Magic DRC 0, netgen match, LU.3 12.78 / LU.4 14.02 um, LU.7 7.7 / 7.6 %, art window and papst clean, strip
+  probe match. md5 984e4e9a. rcx 3205 X / 12362 R / 17998 C, pex 11854 C (31a5df20). Package f49be722 (MAKE_PACKAGE ok,
+  view LVS PASS both pads, interface DRC 0 design-rule items). Clean rebuild byte-identical (d79a26ea).
+
+## 2026-12-13 (Europe/Berlin) bias_dist_pd from l1 matched arrays
+
+- 4529550b / 1648bc01: receivers' PMOS from l1-pmos-arrays 3fec6251 (bd_rxh0_pmos / bd_rxh1_pmos / bd_rxe_pmos,
+  pinned in p3prims PMOS_RX); NMOS interim. 207.2 x 131.6 um, all checks pass. fabf2cc5: rows reordered, 207.2 x 106.4.
+- l1-nmos-arrays relayed the owner's verdict on the NMOS receiver cell ("the switch transistor in bd_rx_nmos_sw has
+  ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING", "bd_rx_nmos MUST NOT BE A SEPARATE MACRO"): bd_rx_nmos_sw retired,
+  MSN / MSP single transistors (mine), one combined NMOS array proposed.
+- Confirmed the PMOS end-dummy list to g2-slot; 7dc101cc: pinned to g2-slot d86fbc7b (all dummies on the sheet, no
+  added cards), layout XOR 0 against fabf2cc5, all checks pass.
+- Interim slot pass with this block started (25c25053) and stopped on the coordinator's word: one pass with all three
+  blocks. d08b50c5: s16_switch_matrix pinned to l1-logic-macros cba81ac7 (272.3 x 162.8 um; pin edges agreed by
+  message), placement render, no slot pass.
+- g2-slot 2ccae785 (vcm from the bandgap only): c9fb387a bd_oa_mirror with four legs x 20; 81d80882 bias_dist_pd with
+  l1-pmos-arrays 537fa1d4 (no ivcm legs) and placer options above / beside: 202.3 x 91.7 um, all checks pass.
+- 2561a22f: switch matrix pinned to 3c636399 (decoder en_bg = valid, g2-slot 5957df7b; outline and pins as cba81ac7).
+
+## 2026-12-13 (Europe/Berlin) final slot pass: band S, combined NMOS, matrix 3c636399 (owner 09:38 UTC)
+
+- Owner via the coordinator: band S option (a), all 7 lines, Metal1 crossings under the vss Metal2 plane; the
+  combined NMOS array OK; disabled-slot current 656 nA on vdd_3v3 accepted, no power gating.
+- 77ff1b6c / 053fab2e: band_s.py (15 tracks at 1.4 um, guards fill every gap, Metal2 / Metal4 vss planes, guard-plane
+  vias, Metal4 straps into the vss trunk; router keep-out on Metal2 / Metal3); exits p3_bsi / p3_bsb. Matrix at x 379.4.
+  15513ed2 / cc3afaea: ibias exits west on Metal1 to Metal2 terminals at x 344.05 (a Metal1 terminal inside the band
+  was unreachable for the router).
+- f6df593a: bias_dist_pd with l1-nmos-arrays bd_nmos d7110607: 202.3 x 93.8 um, all checks pass.
+- 096c3984: routed on the first attempt. First check failed: M2.1 / M2.2a x 10 and an ibias0 / ibias1 short (1 um
+  Metal2 terminal pads too close to the router's wires). d6e64fca: terminals equal to the router's 0.38 um node, one
+  Via1.
+- 912c4d91 checks: KLayout DRC 0, LVS match (ports, joined none), negative fails, Magic DRC 0, netgen match, LU.3
+  12.78 / LU.4 14.02 um, LU.7 7.6 / 7.5 %, art window / papst / pad rails / harness strips clean, strip probe match.
+  slot_16.gds md5 7ca0de4a.
+- 1a812330: rcx 3144 X / 11525 R / 14816 C, pex 9219 C; package MAKE_PACKAGE ok, view LVS PASS both pads, interface DRC
+  0 design-rule items (27 fill / density); clean rebuild byte-identical. Reported to the coordinator. Not pushed to
+  gf180_cm_slot16.
+
+## 2026-12-13 (Europe/Berlin) handover to Tim (gf180_cm_slot16 main d5da800, 10:53 UTC)
+
+- The owner handed over tatzelbrumm/gf180_cm_slot16 main d5da800: final/gds/slot_16.gds md5 7ca0de4a, i.e. this
+  session's 1a812330 slot, built from migration 60a0245f. Not my push.
+
+## 2026-12-13 (Europe/Berlin) MSLOT5.1 fix after the handover (owner go 16:48 UTC, via the coordinator)
+
+- Harness runs 13 / 14, chip DRC: inside slot 16 only MSLOT5.1. Cause: slot 16's vdd_5v0 Metal5 riser and pin pad
+  merge with the frame's solid Metal5 (to slot x 1290.86) into a 44.86 um plate with no slot.
+- 24c56c7b: a 3 um gap x 1263 .. 1266, y 262 .. 342 splits it (pad + frame 24.86 um, riser 17 um); bridges below and
+  above keep the connection (plan_r.py). mslot_context.py cuts the frame around slot 16 from the run-14 GDS and runs
+  KLayout decks=mslot: before 1 item (1246 .. 1290.86 x 251.145 .. 352.985), after none.
+- 8d67bc97 checks: KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, LU unchanged, art / papst /
+  rails / strips clean, strip probe match; md5 1c2fb82b. 35deb5ff: package OK, rcx / pex unchanged, clean rebuild
+  byte-identical. Reported. Accepted by the coordinator and merged into migration (17542386); not pushed to
+  gf180_cm_slot16 (main stays d5da800).
+
+## 2026-12-14 (Europe/Berlin) frozen at handover/slot16-d5da800/l2-slot
+
+- Owner (via the coordinator, 17:42 UTC): tag every agent's state at d5da800 and log / chat-log the activities. The
+  coordinator made the freeze branch handover/slot16-d5da800/l2-slot at 1a812330 (2026-12-13 10:22:12 UTC; the tag
+  push was refused by the git proxy); `git ls-remote` shows it at 1a8123301eab. claude/l2-slot tip 35deb5ff (the
+  MSLOT5.1 fix, after the handover). Manifest: sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md.
+- This RUNLOG brought up to date; chat log re-exported (main session and one subagent); no design work, no new runs.
+- Frozen at handover/slot16-d5da800/l2-slot.
