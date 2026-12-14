@@ -953,3 +953,11 @@ Merged into migration and pushed (ACCEPTANCE). gf180_cm_slot16 main still d5da80
 - Owner's e-mail address: present in 9 migration chat logs (coordinator, g1-klayout-flow, g1-pad-devices, g2-input-pad, g2-slot,
   l1-logic-macros, l1-nmos-arrays, l1-passives, l2-output-pad); absent from the others. h-harness, g2-output-pad, l1-pmos-arrays
   and l2-slot report that they redacted it, having no confirmation of the owner's keep-address ruling in their own chat.
+
+## 2026-12-15 (Berlin) — Tim's MSLOT5.1 request: vdd_5v0 Metal5 20 um wide, pushed to gf180_cm_slot16 main 197fb68
+
+- Tim: slot Metal5 supply connection + frame Metal5 > 30 x 30 um without slots; wants the bottom edge moved up, all wire 20 um wide.
+- Owner: "Redo Tim's way"; l2-slot ordered to change its generator. Owner then: "yes, patch it and push" (interim patch to save time).
+- Patch `scripts/l2_slot/patch_vdd5_m5_tim.py` on d5da800's slot: md5 b4e548f2; all slot checks pass; in-context MSLOT none.
+- Package ok; pushed `tatzelbrumm/gf180_cm_slot16` main 197fb68; design repository `migration` (merge bf7432b9 + ACCEPTANCE).
+- Open: l2-slot's generator rebuild must be XOR 0 against b4e548f2.
