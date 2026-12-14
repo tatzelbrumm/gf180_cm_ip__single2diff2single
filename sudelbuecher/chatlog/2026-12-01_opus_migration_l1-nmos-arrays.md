@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude.
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 16:11; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-14 18:46; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -10574,7 +10574,7 @@ Notifications are queued for this session (more may arrive before you read them)
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat_raw.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL [model] && sed -n 1,14p $S/chat_raw.md; echo ====; grep -noiE "claude-(opus|sonnet|haiku|fable)[-0-9a-z\[\]]*|(Opus|Sonnet|Haiku|Fable) [0-9]+(\.[0-9]+)?|[model]|configured model|serving model" $S/chat_raw.md | sort -t: -k2 | awk -F: '{print $2}' | sort | uniq -c | sort -rn | head -20; echo ====; grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" $S/chat_raw.md | awk -F: '{print $2}' | sort | uniq -c
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat_raw.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL MODELPLACEHOLDER && sed -n 1,14p $S/chat_raw.md; echo ====; grep -noiE "claude-(opus|sonnet|haiku|fable)[-0-9a-z\[\]]*|(Opus|Sonnet|Haiku|Fable) [0-9]+(\.[0-9]+)?|MODELPLACEHOLDER|configured model|serving model" $S/chat_raw.md | sort -t: -k2 | awk -F: '{print $2}' | sort | uniq -c | sort -rn | head -20; echo ====; grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" $S/chat_raw.md | awk -F: '{print $2}' | sort | uniq -c
 ```
 
 </details>
@@ -10584,7 +10584,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 <details><summary>command</summary>
 
 ```sh
-S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; grep -noE ".{0,50}([model]^ ]*|[model]|[model]|configured model|serving model).{0,40}" $S/chat_raw.md | sed 's/^\([0-9]*\):/\1 /' | awk '{ $1=""; print }' | sort | uniq -c | sort -rn | head -30
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; grep -noE ".{0,50}([model]^ ]*|[model]|MODELPLACEHOLDER|configured model|serving model).{0,40}" $S/chat_raw.md | sed 's/^\([0-9]*\):/\1 /' | awk '{ $1=""; print }' | sort | uniq -c | sort -rn | head -30
 ```
 
 </details>
@@ -10601,7 +10601,7 @@ cd /home/user/sudel && grep -nE "claude-(opus|sonnet|haiku|fable)|(Opus|Sonnet|H
 
 The running log has no model identifiers or addresses. Next: append a running-log entry, re-export the chat log so it reaches as close to now as possible, redact it, and check the result.
 
-*[Append RUNLOG, export and redact the chat log (in the cloud container).]*
+*[Append RUNLOG, export and redact the chat log (in the cloud container; 13 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10629,13 +10629,7659 @@ t = re.sub(r"Session `(session_[A-Za-z0-9]+)`, Claude \(configured model `[^`]*`
 t = re.sub(r"Claude (Opus|Sonnet|Haiku|Fable) [0-9]+(\.[0-9]+)?", "Claude", t)
 t = re.sub(r"claude-(opus|sonnet|haiku|fable)[-0-9a-z\[\]]*", "[model]", t)
 t = re.sub(r"\b(Opus|Sonnet|Haiku|Fable) [0-9]+(\\?\.[0-9]+)?", "[model]", t)
-t = t.replace("[model]", "[model]")
+t = t.replace("MODELPLACEHOLDER", "[model]")
 open(dst, "w").write(t)
-left = re.findall(r"claude-(?:opus|sonnet|haiku|fable)|(?:Opus|Sonnet|Haiku|Fable) [0-9]|configured model|[model]", t)
+left = re.findall(r"claude-(?:opus|sonnet|haiku|fable)|(?:Opus|Sonnet|Haiku|Fable) [0-9]|configured model|MODELPLACEHOLDER", t)
 mails = sorted(set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}", t)))
 print("left:", left, "addresses:", mails)
 EOF
-CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat_raw.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL [model] && python3 -I $S/redact.py $S/chat_raw.md $S/chat_red.md && sed -n 5,11p $S/chat_red.md && grep -c "Co-Authored-By: Claude <noreply" $S/chat_red.md && grep -n "^## Turn" $S/chat_red.md | tail -2
+CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat_raw.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL MODELPLACEHOLDER && python3 -I $S/redact.py $S/chat_raw.md $S/chat_red.md && sed -n 5,11p $S/chat_red.md && grep -c "Co-Authored-By: Claude <noreply" $S/chat_red.md && grep -n "^## Turn" $S/chat_red.md | tail -2
+```
+
+</details>
+
+The header is clean. Four "configured model" hits remain, so I'm checking where they are:
+
+*[Show where configured model remains (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; grep -noE ".{0,60}configured model.{0,40}" $S/chat_red.md | cut -c1-200
+```
+
+</details>
+
+*[Write chat log, update README, commit and push (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && cp $S/chat_red.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && python3 - <<'EOF'
+p='sudelbuecher/chatlog/README.md'; s=open(p).read()
+i=s.index("[2026-12-01_opus_migration_l1-nmos-arrays.md](2026-12-01_opus_migration_l1-nmos-arrays.md)\n: ")
+j=s.index("\n", s.index("\n", i)+1)
+new=('''[2026-12-01_opus_migration_l1-nmos-arrays.md](2026-12-01_opus_migration_l1-nmos-arrays.md)
+: Migration session `l1-nmos-arrays` (branch `claude/l1-nmos-arrays`), 2026-12-01 to 2026-12-04.
+  - NMOS matching primitives for the slot and both pads: generator `scripts/primitives/nmos/`, checked with the PDK
+    KLayout DRC / LVS decks, Magic DRC and netgen; Python ports of DRC / LVS from before the container repair.
+  - Owner re-layout (2026-12-02 / 03): gates connected by abutment (one poly line through the islands), compact
+    forms with shared centre buses, BNC out of `nfold_rb_slot`, one-row guard rings with latch-up checks (LU.3 /
+    LU.7), P+ tap strips in the sink cells, merged S/D channels, new `nmirror_tree_rb`.
+  - The first message, shown as "User", is the session's seed prompt from the coordinating session.
+  - The header names no model; model identifiers are redacted.
+  - Results: `docs/migration/l1-nmos-arrays/SUMMARY.md` on that branch. Run log:
+    `../logs/migration/l1-nmos-arrays/RUNLOG.md`.''')
+s=s[:i]+new+s[j:]
+open(p,'w').write(s)
+EOF
+sed -n '/2026-12-01_opus_migration_l1-nmos-arrays.md\](/,/^$/p' sudelbuecher/chatlog/README.md | head -8; grep -cE "claude-(opus|sonnet|haiku|fable)|Claude (Opus|Sonnet|Haiku|Fable) [0-9]" sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md sudelbuecher/chatlog/README.md sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md sudelbuecher/chatlog/README.md sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG and chat log exported through 2026-12-04 (no model in the header, model ids redacted); README entry
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Verify the merged README and commits (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git log --oneline -3 && grep -c "^<<<<<<<\|^>>>>>>>" sudelbuecher/chatlog/README.md; grep -n "2026-12-01_opus_migration_l1-nmos-arrays.md\](" -A2 sudelbuecher/chatlog/README.md | head -3; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I exported the running log and chat log to `sudel_buecher` through now and pushed them; the coordinator has the commit (bbb276fe, merged into the branch as 5c4dad65).
+
+- **Chat log:** `sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md`, re-exported with the project's exporter.
+  - **Header:** it names no model.
+  - **Redactions:** model names in the commit attribution lines became just "Claude" (50 lines), and model ids in the export commands became `[model]`.
+  - **No personal address:** the only address in the file is the generic noreply address of the commit attribution.
+  - **No reasoning trace:** the internal reasoning is left out.
+  - **Check:** a final search finds no model identifiers in the chat log, its README entry or the running log.
+- **README entry:** updated to cover 1–4 December, including the re-layout work.
+- **Running log:** a new entry is appended. It notes that nothing happened between the last report and this request, and records the export.
+
+My push collided with another session's README change; git merged the two without conflict, and my entry is intact.
+
+## Turn 30 — 2026-12-04 16:11
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check whether the owner's address was in the log (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; for f in $S/chat_raw.md $S/chat_red.md /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md; do printf "%s: owner address %s, any gmail %s, all addresses: %s\n" "$(basename $f)" "$(grep -c 'cm.hardware.software.elsewhere' $f)" "$(grep -ci 'gmail' $f)" "$(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' $f | sort -u | tr '\n' ' ')"; done; diff <(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' $S/chat_raw.md | sort) <(grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' $S/chat_red.md | sort) && echo "same addresses before and after redaction"
+```
+
+</details>
+
+The owner's address does not occur in the export, either before or after redaction. One line contains "gmail"; checking what it is:
+
+*[Show the gmail line's context (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -noi ".\{0,80\}gmail.\{0,40\}" /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md | cut -c1-200
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The chat log needed no change after your correction. My export removed no e-mail address; the redaction touched only model identifiers. Your address never appeared in this session's conversation to begin with: no message, reply or command contains it. The one line mentioning "gmail" is an old search command of mine. So the log on `sudel_buecher` stays as committed, and I've told the coordinator.
+
+## Turn 31 — 2026-12-08 17:54
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Read the rejoin/stretto brief step 1 (in the cloud container; 121 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -3 origin/migration && git show e269f33a:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '1,/^## Step 2/p' | head -120
+```
+
+</details>
+
+*[Find cell usage and changes since 4 Dec (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin 2>/dev/null; git log --oneline -1 claude/l1-nmos-arrays; git log origin/claude/l1-nmos-arrays --since=2026-12-04 --oneline | head; echo "--- migration changes to my folders since 4 Dec:"; git log origin/migration --since=2026-12-04 --oneline -- macros/nmos_primitives scripts/primitives/nmos | head; echo "--- which branches/macros reference my cells (migration):"; for c in nmirror_tree_slot nmirror_tree_pad oa_npair_slot oa_triode_slot nsink_d2s_pad ncasc_d2s_pad nmirror_bd_slot nfold_rb_slot oa_nsmall_slot nsw_rb_slot nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el ncasc_s2d_pad nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad nab_d2s_pad nmisc_d2s_pad bg_npair_slot bg_nsmall_slot nmirror_tree_rb nmirror_rb_slot; do printf "%-22s %s\n" $c "$(git grep -l -w $c origin/migration -- 'macros/*' 'scripts/l2*' 'scripts/pad*' 2>/dev/null | grep -v 'macros/nmos_primitives' | sed 's#origin/migration:##' | awk -F/ '{print $2}' | sort -u | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Look for owner edits since 4 Dec (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log origin/migration --since=2026-12-04 --format="%h %an | %s" | grep -v "^[0-9a-f]* Claude |" | head -20; echo "--- owner commits since 4 Dec touching files that mention my cells:"; for h in $(git log origin/migration --since=2026-12-04 --format="%h %an" | grep -v " Claude$" | cut -d' ' -f1); do git show --stat --format="%h %s" $h | head -30 | grep -iE "nmos|nsink|nmirror|ncasc|nab_|nmisc|oa_n|bg_n|nfold|nsw|nen_|\.gds|\.mag" | head -5; done
+```
+
+</details>
+
+*[See which sink form and tree cell are placed (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_rb_slot nmirror_tree_rb; do echo "== $c"; git grep -n -w $c origin/migration -- 'macros/slot_16/*' 'macros/gf180mcu_IOPadSingle2Diff/*' 'macros/s16_core/*' 'macros/pad_ref_rb/*' 'scripts/l2*' 2>/dev/null | grep -viE "\.png|\.svg|lyrdb|lvsdb|\.cir|spice|\.log|\.out|\.ext" | sed 's#origin/migration:##' | cut -c1-170 | head -4; done
+```
+
+</details>
+
+*[Copy builders to scratch and locate ring code (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; rm -rf $S/exp && mkdir -p $S/exp && cp -r /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos $S/exp/nmos && cp -r /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/gf180prim $S/exp/gf180prim 2>/dev/null; ls $S/exp $S/exp/nmos | head -20; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "out = set()" -A 5 scripts/primitives/nmos/line_array.py; grep -n "RWd, RM, SG = " -A 12 scripts/primitives/nmos/line_array.py | head -14; grep -n "# ---- ring, Dualgate, PR boundary" -A 3 scripts/primitives/nmos/line_array.py
+```
+
+</details>
+
+*[Patch the scratch builders with ring and dummy options (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd $S/exp/nmos && python3 - <<'EOF'
+p='line_array.py'; s=open(p).read()
+rep=[('''        lo_ = dict(rotate=0, gap=0.40, alternate=True, share=False, tb=0.40, orient=None, ring_gap=0.60)''',
+'''        lo_ = dict(rotate=0, gap=0.40, alternate=True, share=False, tb=0.40, orient=None, ring_gap=0.60,
+                   ring=dict(N=True, S=True, E=True, W=True), open_margin=0.50)'''),
+('''            out = set()
+            if i == 0:
+                out.add(bot)
+            if i == nl - 1:
+                out.add(top)''','''            out = set()
+            if i == 0 and lo_["ring"]["S"]:
+                out.add(bot)
+            if i == nl - 1 and lo_["ring"]["N"]:
+                out.add(top)'''),
+('''        ox0, ox1 = in_w - RWd - RM, in_e + RWd + RM
+        oy0, oy1 = in_s - RWd - RM, in_n + RWd + RM''','''        rg = lo_["ring"]; OM = um(lo_["open_margin"])
+        ox0 = in_w - RWd - RM if rg["W"] else -OM
+        ox1 = in_e + RWd + RM if rg["E"] else max(x_lines_end, x_right) + OM
+        oy0 = in_s - RWd - RM if rg["S"] else y_lo - OM
+        oy1 = in_n + RWd + RM if rg["N"] else y_hi + OM'''),
+('''                if net == ring_net:
+                    for side in "WE":
+                        bx0, _, bx1, _ = ring_box[side]''','''                if net == ring_net:
+                    for side in [q for q in "WE" if rg[q]]:
+                        bx0, _, bx1, _ = ring_box[side]'''),
+('''        for side in "SNWE":
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)''','''        for side in [q for q in "SNWE" if rg[q]]:
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)'''),
+]
+for a,b in rep:
+    assert s.count(a)==1, a[:60]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+p='mos_array.py'; s=open(p).read()
+rep=[('''            assert ring["W"], "a tap strip needs the west ring"
+            xa = in_w - RWd''','''            xa = in_w - RWd if ring["W"] else ox0'''),
+('''                self.contacts_x(in_w + 300, cb, yc)
+                continue''','''                self.contacts_x((in_w if ring["W"] else ox0) + 300, cb, yc)
+                continue'''),
+('''                lo_x = max(sa + m1e, in_w + 300)''','''                lo_x = max(sa + m1e, (in_w if ring["W"] else ox0) + 300)''')]
+for a,b in rep:
+    assert s.count(a)==1, a[:60]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+print("patched")
+EOF
+grep -n "rg\[\|ring\[\"W\"\] else ox0" $S/exp/nmos/line_array.py $S/exp/nmos/mos_array.py | head
+```
+
+</details>
+
+*[Compute proposal sizes and latch-up needs (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cat > $S/exp/run_exp.py <<'EOF'
+"""Size and latch-up figures of the proposals (scratch copy of the builders; the repository is not touched)."""
+import sys, os, json, math, functools
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "nmos")); sys.path.insert(0, HERE)
+import klayout.db as db
+import nmos_arrays
+from line_array import LineArray
+from mos_array import MosArray
+
+USED = dict(
+    slot=["bg_npair_slot", "oa_npair_slot", "oa_triode_slot", "nmirror_bd_slot", "nfold_rb_slot", "nmirror_tree_rb"],
+    stretto=["oa_nsmall_slot", "nsw_rb_slot", "bg_nsmall_slot"],
+    out_pad=["nmirror_tree_pad", "nsink_d2s_pad", "ncasc_d2s_pad", "nab_d2s_pad", "nmisc_d2s_pad"],
+    in_pad=["nsink_s2d_pad", "nsink_s2d_el", "ncasc_s2d_pad", "nmirror_tree_s2d_pad", "nsw_s2d_pad", "nen_s2d_pad"])
+OFF = dict(N=False, S=False, E=False, W=False)
+orig_finger_row = nmos_arrays.finger_row
+
+
+def build(name, ring_off=False, no_dummies=False):
+    nmos_arrays.finger_row = functools.partial(orig_finger_row, end_dummies=0) if no_dummies else orig_finger_row
+    k = {}
+    spec = None
+    try:
+        if no_dummies and name in ("nsink_d2s_pad", "nmirror_tree_pad", "nmirror_tree_s2d_pad"):
+            k["end_dummies"] = 0
+        if ring_off and not name.endswith(("_line",)):
+            k["ring"] = dict(OFF)
+        spec = nmos_arrays.PRIMITIVES[name](**k)
+    except TypeError:
+        k.pop("end_dummies", None)
+        spec = nmos_arrays.PRIMITIVES[name](**k)
+    if getattr(spec, "lines", None):
+        if ring_off:
+            spec.line_opts = dict(spec.line_opts, ring=dict(OFF))
+        if no_dummies:
+            for ln in spec.lines:
+                ln["islands"] = [d for d in ln["islands"] if d.get("dev") != "dummy"]
+        a = LineArray(spec)
+    else:
+        a = MosArray(spec)
+    nmos_arrays.finger_row = orig_finger_row
+    return a
+
+
+def latchup(a):
+    """gate area, contacts needed for 3 %, farthest NCOMP edge point from the nearest tap (outline or inner strip)"""
+    ly, c = a.ly, a.cell
+    R = lambda l, d: db.Region(c.begin_shapes_rec(ly.layer(l, d))).merged()
+    comp, poly, np_, pp = R(22, 0), R(30, 0), R(32, 0), R(31, 0)
+    gate = (comp & poly & np_)
+    ncomp = (comp & np_) - poly
+    taps = [p.bbox() for p in (comp & pp).decompose_convex()]
+    x0, y0, x1, y1 = [round(v * 1000) for v in a.info["outline"]]
+    worst = 0.0
+    for poly_ in ncomp.each():
+        pts = list(poly_.each_point_hull())
+        for i in range(len(pts)):
+            p, q = pts[i], pts[(i + 1) % len(pts)]
+            n = max(1, int(max(abs(q.x - p.x), abs(q.y - p.y)) // 250))
+            for j in range(n + 1):
+                x = p.x + (q.x - p.x) * j / n; y = p.y + (q.y - p.y) * j / n
+                d = min(x - x0, x1 - x, y - y0, y1 - y)
+                for b in taps:
+                    d = min(d, math.hypot(max(b.left - x, 0, x - b.right), max(b.bottom - y, 0, y - b.top)))
+                worst = max(worst, d)
+    ga = gate.area() / 1e6
+    return round(ga, 1), math.ceil(0.03 * ga / 0.0484), round(worst / 1000, 2)
+
+
+rows = []
+for grp, names in USED.items():
+    for n in names:
+        r = dict(group=grp, name=n)
+        for key, kw in (("now", {}), ("ring_off", dict(ring_off=True)), ("no_dummies", dict(no_dummies=True)),
+                        ("both", dict(ring_off=True, no_dummies=True))):
+            try:
+                a = build(n, **kw)
+                r[key] = (a.info["width"], a.info["height"], a.info["area"])
+                if key in ("ring_off", "both"):
+                    r[key + "_lu"] = latchup(a)
+            except Exception as ex:
+                r[key] = f"error {type(ex).__name__}: {ex}"[:120]
+        rows.append(r)
+        print(json.dumps(r), flush=True)
+json.dump(rows, open(os.path.join(HERE, "exp_results.json"), "w"), indent=1)
+EOF
+cd $S/exp && python3 run_exp.py 2>&1 | tail -25
+```
+
+</details>
+
+*[Estimate gate-line forms of the L 6 pad arrays (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cat > $S/exp/line_form.py <<'EOF'
+"""Gate-line form of a finger-row cell (estimate): every row becomes one gate line per (gate, L) in the same x order;
+end dummies become 1 um islands, inner dummy positions keep their width. Compact line options, one-row ring."""
+import sys, os, json, math
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "nmos")); sys.path.insert(0, HERE)
+import nmos_arrays
+from mos_array import MosArray
+from line_array import LineArray
+from run_exp import latchup
+
+def to_lines(name, end_w=1.0):
+    spec = nmos_arrays.PRIMITIVES[name]()
+    a = MosArray(spec)
+    rn = spec.ring_net
+    rows = {}
+    for f in a.info["fingers"]:
+        rows.setdefault(f["row"], []).append(f)
+    lines = []
+    for r in sorted(rows):
+        fs = sorted(rows[r], key=lambda f: f["x"])
+        groups = {}
+        for f in fs:
+            groups.setdefault((f["g"], f["l"]), []).append(f)
+        for (g, l), gf in groups.items():
+            isl = []
+            for k, f in enumerate(gf):
+                a_, b_ = f["a"], f["b"]
+                s_, d_ = (a_, b_) if a_ == rn else ((b_, a_) if b_ == rn else (a_, b_))
+                dummy = (s_ == d_)
+                end = dummy and k in (0, len(gf) - 1)
+                isl.append(dict(dev="dummy" if dummy else f"{d_}", w=end_w if end else f["w"], s=s_, d=d_))
+            lines.append(dict(gate=g, l=l, islands=isl))
+    ls = nmos_arrays._line_spec(name, lines, spec.w, spec.l, opts=dict(nmos_arrays.COMPACT), **nmos_arrays.CKW)
+    return LineArray(ls), a
+
+if __name__ == "__main__":
+    for n in sys.argv[1:]:
+        la, ma = to_lines(n)
+        ga, nc, d = latchup(la)
+        # devices preserved?
+        same = la.devices_merged() == ma.devices_merged()
+        print(f"{n:22s} rows {ma.info['width']:6.2f} x {ma.info['height']:6.2f} = {ma.info['area']:7.1f}  ->  lines "
+              f"{la.info['width']:6.2f} x {la.info['height']:6.2f} = {la.info['area']:7.1f}  ({len(la.s.lines)} lines; "
+              f"devices equal: {same}; LU.3 to ring {d} um)", flush=True)
+        if not same:
+            print("    rows :", sorted(ma.devices_merged().items())[:6]); print("    lines:", sorted(la.devices_merged().items())[:6])
+EOF
+cd $S/exp && python3 line_form.py nsink_s2d_pad nsink_s2d_el nsink_d2s_pad nmirror_tree_pad nmirror_tree_s2d_pad 2>&1 | tail -12
+```
+
+</details>
+
+*[Estimate nsink_s2d_pad line form and narrow dummies (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd $S/exp && python3 line_form.py nsink_s2d_pad 2>&1 | head -2; python3 - <<'EOF'
+import sys, os, copy
+sys.path.insert(0, "nmos"); sys.path.insert(0, ".")
+import nmos_arrays
+from line_array import LineArray
+from run_exp import latchup
+print("narrow end dummies (1.0 um) in the gate-line cells:")
+for n in ["bg_npair_slot", "oa_npair_slot", "oa_triode_slot", "nmirror_bd_slot", "ncasc_d2s_pad", "ncasc_s2d_pad", "nab_d2s_pad"]:
+    s0 = nmos_arrays.PRIMITIVES[n](); a0 = LineArray(s0)
+    s1 = nmos_arrays.PRIMITIVES[n]()
+    for ln in s1.lines:
+        for k in (0, len(ln["islands"]) - 1):
+            if ln["islands"][k].get("dev") == "dummy":
+                ln["islands"][k] = dict(ln["islands"][k], w=min(1.0, ln["islands"][k]["w"]))
+    a1 = LineArray(s1)
+    print(f"  {n:16s} {a0.info['width']:6.2f} x {a0.info['height']:6.2f} = {a0.info['area']:6.1f} -> {a1.info['width']:6.2f} x {a1.info['height']:6.2f} = {a1.info['area']:6.1f}  LU.3/LU.7: {latchup(a1)}")
+print("nfold_rb_slot, F as one 40 um island:")
+s = nmos_arrays.PRIMITIVES["nfold_rb_slot"](); a0 = LineArray(s)
+s.lines[0]["islands"] = [dict(dev="F", w=40.0, s="vref", d="vdd")]; a1 = LineArray(s)
+print(f"  {a0.info['width']:.2f} x {a0.info['height']:.2f} -> {a1.info['width']:.2f} x {a1.info['height']:.2f}")
+EOF
+```
+
+</details>
+
+Importing my experiment module re-ran its main block, hence the repeated lines; that's harmless. `nsink_s2d_pad` still didn't print, so once more on its own:
+
+*[Make the experiment importable; nsink_s2d_pad line form (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd $S/exp && sed -i 's/^rows = \[\]$/if __name__ != "__main__":\n    raise SystemExit  # placeholder\nrows = []/' run_exp.py && python3 - <<'EOF'
+# make run_exp importable without running its loop
+s=open("run_exp.py").read()
+s=s.replace('if __name__ != "__main__":\n    raise SystemExit  # placeholder\nrows = []','rows = []')
+i=s.index("rows = []")
+body=s[i:]
+s=s[:i]+"if __name__ == \"__main__\":\n"+"\n".join("    "+l if l else l for l in body.split("\n"))
+open("run_exp.py","w").write(s)
+EOF
+python3 line_form.py nsink_s2d_pad 2>&1 | head -3
+```
+
+</details>
+
+*[Latch-up check of the line-form estimates (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd $S/exp && python3 - <<'EOF'
+import sys; sys.path.insert(0,"nmos"); sys.path.insert(0,".")
+from line_form import to_lines
+for n in ["nsink_s2d_pad","nsink_s2d_el","nsink_d2s_pad","nmirror_tree_pad","nmirror_tree_s2d_pad"]:
+    la,_=to_lines(n); la.ly.write(f"lf_{n}.gds")
+EOF
+python3 -I $S/lu/lu_check.py lf_nsink_s2d_pad.gds lf_nsink_s2d_el.gds lf_nsink_d2s_pad.gds lf_nmirror_tree_pad.gds lf_nmirror_tree_s2d_pad.gds
+```
+
+</details>
+
+*[Write the step-1 report with sizes and LU (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad SDIR=$S python3 - <<'EOF'
+import json, os
+S=os.environ["SDIR"]
+rows={r["name"]:r for r in json.load(open(f"{S}/exp/exp_results.json"))}
+f=lambda t: f"{t[0]:.2f} x {t[1]:.2f} ({t[2]:.0f})"
+narrow={"bg_npair_slot":(28.28,17.32,489.8),"oa_npair_slot":(56.92,16.10,916.4),"nmirror_bd_slot":(21.88,11.74,256.9),
+        "ncasc_d2s_pad":(39.34,15.12,594.8),"ncasc_s2d_pad":(26.96,14.44,389.3),"nab_d2s_pad":(27.29,12.44,339.5)}
+lineform={"nsink_s2d_pad":((48.40,31.09,1504.8),"2.3 %: needs tap strips, est. +2 um height"),
+          "nsink_s2d_el":((22.96,82.21,1887.5),"2.6 %: needs tap strips"),
+          "nsink_d2s_pad":((37.84,28.45,1076.5),"2.4 %: needs one tap strip, est. +1 um"),
+          "nmirror_tree_pad":((19.84,45.71,906.9),"4.9 % ok"),
+          "nmirror_tree_s2d_pad":((11.62,43.73,508.1),"7.5 % ok")}
+groups=[("Slot (l2-slot)",["bg_npair_slot","oa_npair_slot","oa_triode_slot","nmirror_bd_slot","nfold_rb_slot","nmirror_tree_rb"]),
+        ("Output pad (l2-output-pad)",["nmirror_tree_pad","nsink_d2s_pad","ncasc_d2s_pad","nab_d2s_pad","nmisc_d2s_pad"]),
+        ("Input pad (l2-input-pad)",["nsink_s2d_pad","nsink_s2d_el","ncasc_s2d_pad","nmirror_tree_s2d_pad","nsw_s2d_pad","nen_s2d_pad"]),
+        ("Stretto cells (broken up by l2-slot; outline only)",["oa_nsmall_slot","nsw_rb_slot","bg_nsmall_slot"])]
+L=["# Task R, step 1: NMOS primitives of l1-nmos-arrays (state and proposals, 2026-12-08)","",
+"Brief: `docs/launch/L2_REJOIN_STRETTO_TASK.md` (migration e269f33a), section \"Step 1\". Nothing is changed until",
+"the coordinator confirms. The sizes of the proposals are computed with a copy of this session's builders",
+"(`scripts/primitives/nmos/`), with the option in question added. They are not yet checked with DRC / LVS; that",
+"happens per changed cell after confirmation.","",
+"## State","",
+"- **No cell changed since 4 Dec.** The last change is 20604d0c (3 Dec), and the coordinator's acceptances cover",
+"  it. There are no commits since 4 Dec, on this branch or on `migration`, in `macros/nmos_primitives` or",
+"  `scripts/primitives/nmos`. The owner has not written to this session since 3 Dec, when his last word was",
+"  \"Yes\" to the one-row ring on the other 13 cells.",
+"- Every cell already has a guard ring of **one contact row** (0.38 um, owner 3 Dec).",
+"- Gates are already **connected by abutment** (gate lines) in the nine slot / pad cells of the owner's 3 Dec list",
+"  and in `nmirror_tree_rb`.",
+"- Facing rows already **share one S/D channel**.",
+"- The sink cells have P+ tap strips (LU.3 / LU.7).",
+"- Not used by any block: `nmirror_tree_slot`. `nsink_s2d_narrow` appears only as an alternative in the input pad's",
+"  LVS netlist script.",
+"- Retired: `nmirror_rb_slot`, replaced by `nmirror_tree_rb`, which was accepted at 6a567e6a. `s16_core` on",
+"  `migration` still places `nmirror_rb_slot`, in `s16_core_route.json`; l2-slot should take `nmirror_tree_rb` and",
+"  SF there.","",
+"## Proposals, in order of preference","",
+"1. **Narrow end dummies (1.0 um)** in the gate-line cells.",
+"   - Inside the cell, with no neighbour needed. The outer island still sees an island 0.36 um away (STI).",
+"   - The owner has already accepted the dummy gate as \"whatever is more compact\".",
+"2. **One island for F** in `nfold_rb_slot` (shared S/D of a single, unmatched device): 4 x 10 um becomes 1 x 40 um,",
+"   1.08 um narrower.",
+"   - Not for matched devices: fewer island edges change the current ratio through the narrow-width effect (cf. BN,",
+"     3 Dec).",
+"3. **Gates connected by abutment** for the L 6 um pad arrays that are still finger rows (the sinks and trees):",
+"   - the gate-line form, one line per former row, with the same pattern;",
+"   - its end dummies cost 1 um instead of a full L 6 um finger;",
+"   - largest gain of all, but these are new layouts of the cells (the owner did not list them on 3 Dec).",
+"4. **Ring supplied by the block** (stretto): each cell drops its own ring.",
+"   - Saves 1.3 to 1.8 um in each direction; less on gate-line cells, whose ring-net terminals then need a `vss` bus.",
+"   - The block must then supply what is in the last column of the tables.",
+"5. **End dummies by a neighbour**, finger-row cells only:",
+"   - a neighbour with the same L, finger pitch and orientation continues the row and serves as the dummy;",
+"   - candidates: tree next to sink in each pad (both L 6 um);",
+"   - saves one L 6 um finger per shared end.",
+"6. Single contact row: done everywhere.","",
+"Sizes: W x H um (area um2). Block supply for a dropped ring:",
+"- LU.3 (design manual 14.3.1, MV, outside DNWELL): every NCOMP edge point within 15 um of a Psub tap. The number",
+"  given is the largest distance from a cell's NCOMP edge to its outline or to an inner tap strip. A block tap along",
+"  the outline then meets LU.3 with a margin of 15 um minus that number.",
+"- LU.7 (guideline): tap contact area over gate area > 3 %. The number given is the count of 0.22 um contacts",
+"  needed per cell.",""]
+for title,names in groups:
+    L.append(f"### {title}"); L.append("")
+    if "Stretto" in title:
+        L+=["| Cell | Now | Own ring dropped | Block supply (LU.3 max dist / LU.7 contacts) |","| --- | --- | --- | --- |"]
+        for n in names:
+            r=rows[n]; lu=r["ring_off_lu"]
+            L.append(f"| `{n}` | {f(r['now'])} | {f(r['ring_off'])} | {lu[2]} um / {lu[1]} |")
+        L.append(""); continue
+    L+=["| Cell | Now | Proposal in the cell | Own ring dropped (block ring) | End dummies by a neighbour | Block supply if the ring is dropped (LU.3 max dist / LU.7 contacts) |",
+        "| --- | --- | --- | --- | --- | --- |"]
+    for n in names:
+        r=rows[n]; lu=r["ring_off_lu"]
+        if n in narrow: prop=f"narrow end dummies: {f(narrow[n])}"
+        elif n=="nfold_rb_slot": prop="F as one island: 43.88 x 6.84 (300)"
+        elif n in lineform: prop=f"gate-line form (estimate): {f(lineform[n][0])}; LU.7 {lineform[n][1]}"
+        elif n=="oa_triode_slot": prop="none (dummies already 1 um)"
+        elif n=="nmirror_tree_rb": prop="none (MDTN6 / MDTN7 are sheet devices)"
+        else: prop="none (single strips, no matching)"
+        nd = f(r["no_dummies"]) if r["no_dummies"]!=r["now"] and n not in narrow and n not in ("nfold_rb_slot",) else "-"
+        L.append(f"| `{n}` | {f(r['now'])} | {prop} | {f(r['ring_off'])} | {nd} | {lu[2]} um / {lu[1]} |")
+    L.append("")
+L+=["## What the block supplies where a cell drops its ring","",
+"- A P+ substrate tap (Psub, outside DNWELL) along the cell edge, shared with the neighbour, close enough to meet LU.3.",
+"  The cells' worst NCOMP point lies 2.2 to 13.6 um from the outline, so a tap along the outline on all four sides",
+"  is enough. For `nmirror_tree_pad` (13.58 um) the tap must lie within 1.4 um of its outline.",
+"- Tap contacts serving the cell, at least the LU.7 count in the table: 0.22 um contacts in one row at 0.47 um pitch,",
+"  about 2.1 per um of tap. Example: `nsink_s2d_pad` needs 536, which its own inner strips (about 250) and roughly",
+"  135 um of block tap provide.",
+"- The `vss` connection: with the ring gone, the cell's `vss` reaches the block through its Metal2 `vss` buses and",
+"  pins.","",
+"## Not proposed","",
+"- Merging islands of the same device in matched arrays (`oa_npair_slot`, `ncasc_*`, `nab_d2s_pad`, the trees): it",
+"  changes the island-edge count between the matched devices, and with it their ratio (narrow-width effect).",
+"- Dropping MDTN6 / MDTN7 from `nmirror_tree_rb`: they are devices of the `bias_tree_rb` sheet; that would need a",
+"  sheet change first.",""]
+open("docs/migration/l1-nmos-arrays/STEP1_REPORT.md","w").write("\n".join(L))
+print("\n".join(L[40:60]))
+EOF
+```
+
+</details>
+
+*[Count inner-strip tap contacts of the sinks (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd $S/exp && python3 - <<'EOF'
+import sys, json, math; sys.path.insert(0,"nmos"); sys.path.insert(0,".")
+import klayout.db as db
+from run_exp import build
+out={}
+for n in ["nsink_d2s_pad","nsink_s2d_pad","nsink_s2d_el"]:
+    a=build(n, ring_off=True)
+    ly,c=a.ly,a.cell
+    R=lambda l,d: db.Region(c.begin_shapes_rec(ly.layer(l,d))).merged()
+    comp,pp,cont,poly,np_=R(22,0),R(31,0),db.Region(c.begin_shapes_rec(ly.layer(33,0))),R(30,0),R(32,0)
+    tapc=cont.interacting(comp & pp).count()
+    ga=(comp&poly&np_).area()/1e6
+    need=math.ceil(0.03*ga/0.0484)
+    out[n]=(tapc,need,max(0,need-tapc))
+    print(n, "inner-strip contacts", tapc, "needed", need, "from the block", max(0,need-tapc), "-> um of one-row tap", round(max(0,need-tapc)/(1/0.47),1))
+json.dump(out,open("strip_contacts.json","w"))
+EOF
+```
+
+</details>
+
+*[Fix report details, commit and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='docs/migration/l1-nmos-arrays/STEP1_REPORT.md'; s=open(p).read()
+# neighbour-dummy column only for finger-row cells
+fr={"nmirror_tree_pad","nsink_d2s_pad","nsink_s2d_pad","nsink_s2d_el","nmirror_tree_s2d_pad"}
+out=[]
+for l in s.split("\n"):
+    m=re.match(r"\| `(\w+)` \| ([^|]+)\| ([^|]+)\| ([^|]+)\| ([^|]+)\| ([^|]+)\|$", l)
+    if m and m.group(1) not in fr and m.group(5).strip()!="-":
+        cells=l.split("|"); cells[5]=" - "; l="|".join(cells)
+    out.append(l)
+s="\n".join(out)
+old=s[s.index("- Tap contacts serving the cell, at least the LU.7 count in the table:"):s.index("- The `vss` connection:")]
+new='''- Tap contacts serving the cell: at least the LU.7 count in the table. One row of 0.22 um contacts at 0.47 um pitch
+  gives about 2.1 contacts per um of tap.
+- **The sink cells keep most of their ring.** With the ring dropped, their inner strips give only part of the LU.7
+  count, so the block would have to supply nearly the whole perimeter in tap:
+
+  | Cell | Inner-strip contacts | Needed (3 %) | From the block | Block tap, one row | Perimeter |
+  | --- | --- | --- | --- | --- | --- |
+  | `nsink_d2s_pad` | 96 | 402 | 306 | 144 um | 162 um |
+  | `nsink_s2d_pad` | 215 | 536 | 321 | 151 um | 191 um |
+  | `nsink_s2d_el` | 379 | 804 | 425 | 200 um | 240 um |
+
+  For them, drop only a ring side that a neighbour's ring or tap strip replaces (one shared segment instead of two,
+  0.78 um each); keep the others.
+'''
+s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "oa_triode_slot\|nsink_s2d_pad\` |" docs/migration/l1-nmos-arrays/STEP1_REPORT.md | head -4; git add docs/migration/l1-nmos-arrays/STEP1_REPORT.md && git commit -q -m "l1-nmos-arrays: task R step 1 report (state since 4 Dec, compactness proposals with sizes, block supply with LU numbers)
+
+No cell changed. Sizes computed with a copy of the builders; DRC / LVS per
+changed cell after the coordinator confirms.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Log the step-1 report on sudel_buecher (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-08, about 16:54 to 18:30: task R step 1 report
+
+Coordinator, task R (owner 8 Dec): the split pads are re-joined into one 75 um-wide rectangle per pad, then a stretto
+round. Step 1 (`docs/launch/L2_REJOIN_STRETTO_TASK.md`, migration e269f33a), due 9 Dec 10:00 UTC: per NMOS primitive
+used in the pads or the slot, its current outline, the changes since 4 Dec, proposed compactness improvements with
+sizes, and what the block must supply where a cell drops a guard structure (LU.*). No cell changes until confirmed.
+
+- **State:**
+  - no change since 4 Dec; the last change is 20604d0c, and the owner's last word to me was "Yes" on 3 Dec;
+  - `nmirror_tree_slot` is unused;
+  - `s16_core` on `migration` still places the retired `nmirror_rb_slot`.
+- **Sizes:** computed with a scratch copy of the builders, with experimental options: ring sides off (block
+  supplies the tap) and end dummies off (neighbour). Plus estimates of narrow 1 um gate-line dummies, F as one
+  island, and a gate-line form of the L 6 um finger-row pad arrays (sinks, trees), and latch-up figures for each.
+- **Main results:**
+  - narrow dummies: `bg_npair_slot` 628 -> 490 um2, `ncasc_s2d_pad` 505 -> 389 um2;
+  - gate-line form of the sinks and trees: 26 to 44 % smaller, but the sinks then need tap strips for LU.7;
+  - ring dropped: 1.3 to 1.8 um per direction; for the sinks it would make the block supply 144 to 200 um of
+    tap, so they should keep their ring except on sides shared with a neighbour.
+
+Report `docs/migration/l1-nmos-arrays/STEP1_REPORT.md` (f04b9578); sent to the coordinator with the question which of
+the five proposals to make. From now on the commit attribution line carries no model name ("No model identifiers in
+files or commits", task R brief).
+EOF
+git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (task R step 1 report)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+The coordinator has my step-1 report for the re-joined pads, ahead of the 9 Dec 10:00 UTC deadline. No cell was changed; that waits until the coordinator confirms which proposals to make. The proposal sizes come from a scratch copy of my layout builders, not yet run through DRC or LVS.
+
+**State:** none of my cells changed since 4 Dec. The pads and slot use 20 of them. Two findings for the slot session:
+- `nmirror_tree_slot` is used nowhere.
+- The slot core on `migration` still places the retired `nmirror_rb_slot` instead of `nmirror_tree_rb` plus SF.
+
+**Proposals, with sizes:**
+1. **Narrow end dummies (1 µm) in the gate-line cells**, done inside the cell, with no neighbour needed. For example `bg_npair_slot` goes from 628 to 490 µm², `ncasc_s2d_pad` from 505 to 389, `nab_d2s_pad` from 405 to 340.
+2. **`nfold_rb_slot`:** F as one 40 µm island instead of four, 1.08 µm narrower. I don't propose this for matched devices, because fewer island edges would shift their current ratio.
+3. **Gates connected by abutment for the large pad arrays** (the sinks and trees, still finger rows with L 6 µm gates). This is the largest gain, 26 to 44 %: for example `nmirror_tree_pad` 1609 → about 907 µm², `nsink_s2d_pad` 2225 → about 1505 (plus tap strips). It means new layouts of cells you haven't reviewed yet.
+4. **The block supplies the guard ring:** each cell gets 1.3 to 1.8 µm smaller per direction. For every cell the report lists how close the block's tap must be to the cell edge and how many tap contacts it needs. The sink cells should keep their own ring, except on sides a neighbour's ring replaces: without it, the block would have to surround them almost completely with taps anyway.
+5. **End dummies supplied by a neighbour**, only where a neighbouring array has the same gate length, such as tree next to sink. This saves one 6 µm finger per shared end.
+
+I asked the coordinator which of these to make: 1 and 2 are within my cells, 3 changes pad layouts, and 4 and 5 belong to the block sessions.
+
+One process change: the brief forbids model names in commits, so my commit attribution now reads just "Claude".
+
+The full report is `docs/migration/l1-nmos-arrays/STEP1_REPORT.md`, pushed, and the running log is updated.
+
+## Turn 32 — 2026-12-08 18:02
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator has my report and asks me to change nothing yet. They'll put the five proposals to you together with the other layout sessions' reports, and confirm after you decide, from about 10:15 UTC on 9 December. Proposals 4 (block supplies the guard ring) and 5 (neighbours supply end dummies) go to the block sessions as stretto options either way.
+
+Until the coordinator confirms, I'm waiting, and no cell has changed. If you'd rather decide directly, proposals 1 (narrow 1 µm end dummies) and 2 (one island for F in `nfold_rb_slot`) are mine to make without affecting anyone else.
+
+## Turn 33 — 2026-12-08 18:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Correct the report note, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-nmos-arrays/STEP1_REPORT.md'; s=open(p).read()
+i=s.index("- Retired: `nmirror_rb_slot`")
+j=s.index("\n\n", i)
+new='''- Retired: `nmirror_rb_slot`, replaced by `nmirror_tree_rb`, which was accepted at 6a567e6a. Correction (l2-slot,
+  via the coordinator, 8 Dec): the delivered `slot_16` does not contain it. It uses `nmirror_tree_rb` (in
+  `bias_tree_rb`) and `nmirror_bd_slot` (in `vcm_rb`), and the source follower is l2-slot's single primitive
+  `l2s_n_w2l6nf2` (in `vref_s2d_rb`). `s16_core` / `s16_core_route.json`, where I had found it, is the retired
+  phase-2 assembly.'''
+s=s[:i]+new+s[j:]
+open(p,'w').write(s)
+EOF
+git add docs/migration/l1-nmos-arrays/STEP1_REPORT.md && git commit -q -m "l1-nmos-arrays: step 1 report, correct the nmirror_rb_slot note (slot_16 uses nmirror_tree_rb; s16_core is retired)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The report had one wrong note, which is now corrected and pushed. The delivered slot does not use the retired `nmirror_rb_slot`: it uses `nmirror_tree_rb`, and the file where I found the old cell belongs to an assembly that is itself retired. None of my proposals involves `nmirror_rb_slot`, so nothing else changes. I've told the coordinator. No cell has been touched, and I'm waiting for your decision on the proposals, which the coordinator expects from 9 December.
+
+## Turn 34 — 2026-12-08 18:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (29 lines of output).]*
+
+*[Compare ncasc_d2s_pad with their d2s_ncasc2 (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_klayout.cdl; python3 -c "
+import json; i=json.load(open('macros/nmos_primitives/layout/ncasc_d2s_pad.json')); print(i['width'], i['height'], i['area'], sorted(set(p['net'] for p in i['pins'])))"; git fetch -q origin claude/l2-output-pad 2>/dev/null; git grep -n "d2s_ncasc2" origin/claude/l2-output-pad -- '*.py' 2>/dev/null | head -5
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I answered the output-pad session's question; none of my cells changed.
+
+- **Narrow end dummies (proposal 1):** no gain for their finger-row cells. In a finger row, an end dummy's length along the row is set by the gate length, not its width, so narrowing it saves nothing. It only helps my gate-line cells.
+- **End dummies from a neighbour (proposal 5):** in practice no. It needs another finger row with the same gate length, pitch and orientation continuing the row, and their strip has none.
+- **A better option:** their `d2s_ncasc2` (30.98 x 29.46 µm, 913 µm²) holds the same transistors as my accepted `ncasc_d2s_pad`, which takes 678 µm² and fits their lane easily. With narrow dummies, once you approve proposal 1, it would be 595 µm². I pointed them to it.
+- **Their other cell, `d2s_nab_slot`:** I have no equivalent; my `nab_d2s_pad` contains a larger set of transistors.
+
+Their message also confirms my gate-line estimates are the ones that shorten their output-pad strip most: from 229.7 to 216.8 µm. Both shapes fit their plan: `nsink_d2s_pad` in a lane, `nmirror_tree_pad` in a column under a PMOS cell.
+
+## Turn 35 — 2026-12-08 18:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the decisions section (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git show 2ee0ed12:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '/^## Decisions/,/^## [A-Z]/p' | head -60
+```
+
+</details>
+
+*[Created task "Task R step 1 build: narrow end dummies, nfold F one island".]*
+
+*[Locate the dummy widths in the generators (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/migration/l1-nmos-arrays/; grep -n "_dum(\|_dumn(" scripts/primitives/nmos/nmos_arrays.py | sed -n 1,40p | grep -v "^.*def _dum"
+```
+
+</details>
+
+Line 732 belongs to the retired `nmirror_rb_slot` and stays as it is. Editing the six dummy definitions, their docstrings, and the F island:
+
+*[Apply narrow end dummies and one-island F (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'; s=open(p).read()
+rep=[
+('''def _dum(w):
+    return dict(dev="dummy", w=w, s="vss", d="vss")''',
+'''def _dum(w):
+    return dict(dev="dummy", w=w, s="vss", d="vss")
+
+
+# End dummies of the gate lines: 1 um islands (owner, task R step 1, 8 Dec: proposal 1, "narrow end dummies"); the
+# outer device still sees an island 0.36 um away (STI), the dummy's gate is the line's gate.
+END_DUM = 1.0'''),
+('''    isl = [_dum(5.0), _isl("NA", 5.0, "ea", "g"), _isl("NB", 5.0, "eb", "vpc"), _isl("NB", 5.0, "eb", "vpc"),
+           _isl("NA", 5.0, "ea", "g"), _dum(5.0)]''',
+'''    isl = [_dum(END_DUM), _isl("NA", 5.0, "ea", "g"), _isl("NB", 5.0, "eb", "vpc"), _isl("NB", 5.0, "eb", "vpc"),
+           _isl("NA", 5.0, "ea", "g"), _dum(END_DUM)]'''),
+('''    isl = [_dum(1.5)] + [dict(D) if c == "D" else dict(M) for c in "DDMMMMDD"] + [_dum(1.5)]''',
+'''    isl = [_dum(END_DUM)] + [dict(D) if c == "D" else dict(M) for c in "DDMMMMDD"] + [_dum(END_DUM)]'''),
+('''    row = [_dum(1.665)] + [dict(A) if c == "A" else dict(B) for c in "ABAABAABA"] + [_dum(1.665)]''',
+'''    row = [_dum(END_DUM)] + [dict(A) if c == "A" else dict(B) for c in "ABAABAABA"] + [_dum(END_DUM)]'''),
+('''    row = [_dum(3.75), dict(X), dict(Yd), dict(Yd), dict(X), _dum(3.75)]''',
+'''    row = [_dum(END_DUM), dict(X), dict(Yd), dict(Yd), dict(X), _dum(END_DUM)]'''),
+('''    l0 = [_dum(5.0), _isl("CX", 10.0, "x", "voutp"), _isl("CY", 10.0, "y", "voutn"), _dum(5.0)]
+    l1 = [_dum(5.0), _isl("CXC", 10.0, "xc", "vcmfb"), _isl("CYC", 10.0, "yc", "vdd"), _dum(5.0)]''',
+'''    l0 = [_dum(END_DUM), _isl("CX", 10.0, "x", "voutp"), _isl("CY", 10.0, "y", "voutn"), _dum(END_DUM)]
+    l1 = [_dum(END_DUM), _isl("CXC", 10.0, "xc", "vcmfb"), _isl("CYC", 10.0, "yc", "vdd"), _dum(END_DUM)]'''),
+('''    l0 = [_dum(2.0)] + [dict(Lc) if c == "L" else dict(Ac) for c in "LLAAAALL"] + [_dum(2.0)]
+    l1 = [_dum(4.0), _isl("FNL", 4.0, "l1", "ndl"), _isl("FNL", 4.0, "l1", "ndl"), _isl("FNL", 4.0, "l1", "ndl"),
+          _isl("ABN", 4.0, "b", "nda"), _isl("RN2", 3.25, "dabn", "vabn"), _dum(3.25)]''',
+'''    l0 = [_dum(END_DUM)] + [dict(Lc) if c == "L" else dict(Ac) for c in "LLAAAALL"] + [_dum(END_DUM)]
+    l1 = [_dum(END_DUM), _isl("FNL", 4.0, "l1", "ndl"), _isl("FNL", 4.0, "l1", "ndl"), _isl("FNL", 4.0, "l1", "ndl"),
+          _isl("ABN", 4.0, "b", "nda"), _isl("RN2", 3.25, "dabn", "vabn"), _dum(END_DUM)]'''),
+# docstrings
+('''lines. End dummies D = S = `vss`, G = `vnc`, 1.665 um each (with
+    `vss` the outer drain side needs no bus; `vres` would need one).''','''lines. End dummies D = S = `vss`, G = `vnc`, 1 um each (with
+    `vss` the outer drain side needs no bus; `vres` would need one).'''),
+('''End dummies D = S = `vss`,
+    G = `vbnc`, 3.75 um each.''','''End dummies D = S = `vss`,
+    G = `vbnc`, 1 um each.'''),
+('''End dummies D = S = `vss`, G = `vbnc`,
+    5 um each.''','''End dummies D = S = `vss`, G = `vbnc`,
+    1 um each.'''),
+# nfold one island
+('''    g `vbnc`, 40 / 2 um nf 4) as one gate line of four 10 um islands. BNC (the `vbnc` diode of `bias_tree_rb`,''',
+'''    g `vbnc`, 40 / 2 um) as ONE 40 um island on a gate line (owner, task R step 1: proposal 2; was four 10 um
+    islands, nf 4 -> nf 1, to back-annotate). BNC (the `vbnc` diode of `bias_tree_rb`,'''),
+('''    lines = [dict(gate="vbnc", l=2.0, islands=[dict(F) for _ in range(4)])]
+    return _line_spec("nfold_rb_slot", lines, 10.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["F F F F"]), **{**CKW, **k})''',
+'''    lines = [dict(gate="vbnc", l=2.0, islands=[dict(F, w=40.0)])]
+    return _line_spec("nfold_rb_slot", lines, 40.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["F (one island)"]), **{**CKW, **k})'''),
+]
+for a,b in rep:
+    if s.count(a)!=1: print("MISSING:", a[:80]); continue
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "END_DUM\|w=40.0" scripts/primitives/nmos/nmos_arrays.py | head -20; grep -n "1.665\|3.75 um each\|5 um each" scripts/primitives/nmos/nmos_arrays.py | head
+```
+
+</details>
+
+All edits applied. Running the full check suite on all cells in the background, and waiting for it in this turn so nothing half-built gets committed:
+
+*[Run all checks with the narrow dummies (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1 && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py all > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/run_all.txt 2>&1; echo rc=$? >> /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/run_all.txt
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+While that runs: the brief wants layout-forced changes written to `BACKANNOTATION.md` at once, and I need the block sessions' IDs to send them the new outlines. Looking up the sessions:
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).]*
+
+The block sessions are l2-slot, l2-input-pad and l2-output-pad. The check run is still going, and I'll write `BACKANNOTATION.md` once it finishes, with the exact dummy widths read from the generated netlists.
+
+I won't commit yet: the uncommitted files are the cells the check run is regenerating right now, and committing would push them unchecked. The run will notify me when it ends; then I'll verify the results and commit and push everything together.
+
+## Turn 36 — 2026-12-08 18:19
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Compare sink and tree row geometry (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show HEAD:macros/nmos_primitives/layout/nmirror_tree_s2d_pad.json > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/tree.json; git show HEAD:macros/nmos_primitives/layout/nsink_s2d_pad.json > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/sink.json; python3 - <<'EOF'
+import json
+S="/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1"
+for n in ("sink","tree"):
+    i=json.load(open(f"{S}/{n}.json"))
+    print(n, i["width"], i["height"], "w", i["w"], "l", i["l"])
+    for r in i["rows"]:
+        print("   row", r["row"], r["orient"], "comp_y", r["comp_y"], "comp_x", r["comp_x"])
+    xs=sorted(set(round(f["x"],2) for f in i["fingers"] if f["row"]==0)); print("   row0 finger x:", xs[:4], "...", xs[-3:])
+EOF
+```
+
+</details>
+
+*[Size of the tree with its west ring side open (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays
+from mos_array import MosArray
+for n, ring in (('nmirror_tree_s2d_pad', dict(N=True,S=True,E=True,W=False)), ('nmirror_tree_s2d_pad', dict(N=True,S=True,E=True,W=True))):
+    a=MosArray(nmos_arrays.PRIMITIVES[n](ring=ring)); print(n, ring, a.info['width'], a.info['height'])
+"
+```
+
+</details>
+
+Opening the tree's west ring side saves only 0.65 µm, because a margin is still needed. Answering l2-input-pad now, so their plan doesn't count on the shared dummy:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I sent the answer. The check run is still going, and the monitor will report when it ends.
+
+Checking how far the run is before deciding anything about a commit:
+
+*[Check the run's progress (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/run_all.txt; tail -3 $F; ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/ | head -2; date -u +%H:%M
+```
+
+</details>
+
+The run is at cell 6 of 22, about ten more minutes. I'll commit and push once every cell is regenerated and checked; committing now would push half-built cells.
+
+## Turn 37 — 2026-12-08 18:21
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the three input-pad generators (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && for f in nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad; do sed -n "$(grep -n "^def $f" scripts/primitives/nmos/nmos_arrays.py | cut -d: -f1),+22p" scripts/primitives/nmos/nmos_arrays.py | sed '/^def [a-z_]*(/{x;/./q;x}' | head -24; echo -----; done 2>/dev/null | head -80
+```
+
+</details>
+
+Testing what LVS does with a ringless `nsw_s2d_pad`, in a scratch output folder so the running check suite isn't disturbed:
+
+*[Trial build and check of a ringless cell (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && mkdir -p $S/ringless && OUT=$S/ringless python3 - <<'EOF'
+import sys, os
+sys.path.insert(0, "scripts/primitives/nmos"); sys.path.insert(0, "scripts/primitives")
+import nmos_arrays, run_nmos
+OFF = dict(N=False, S=False, E=False, W=False)
+orig = nmos_arrays.PRIMITIVES["nsw_s2d_pad"]
+nmos_arrays.PRIMITIVES["nsw_s2d_pad"] = lambda **k: orig(ring=OFF, **k)
+r = run_nmos.one("nsw_s2d_pad", os.environ["OUT"])
+print(r)
+EOF
+cat $S/ringless/verification/nsw_s2d_pad/summary.txt; grep -iE "mismatch|net .* not|substrate|floating|unmatched" $S/ringless/verification/nsw_s2d_pad/lvs/*.log | head -8; head -12 $S/ringless/verification/nsw_s2d_pad/lvs/nsw_s2d_pad_extracted.cir
+```
+
+</details>
+
+*[Read the DF.14_MV rule (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 - <<EOF
+import klayout.rdb as rdb, glob
+for f in glob.glob("$S/ringless/verification/nsw_s2d_pad/drc/*.lyrdb"):
+    db=rdb.ReportDatabase(""); db.load(f)
+    for c in db.each_category():
+        if c.num_items(): print(c.name(), c.num_items(), c.description)
+EOF
+grep -n "DF.14_MV" -B3 -A12 /foss/pdks/ciel/gf180mcu/versions/e7a6777d157a9d94c7ac757457b9e4309e9e9000/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/comp.rb | head -30
+```
+
+</details>
+
+*[Check the main run's progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/run_all.txt; tail -3 $F; ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/ | head -1
+```
+
+</details>
+
+*[Read the checks API (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def \|return dict\|return {" scripts/primitives/gf180prim/checks.py | head -30; grep -n "def drc" -A 30 scripts/primitives/gf180prim/checks.py | grep -n "violations\|pass\|rules" | head -12
+```
+
+</details>
+
+*[Add fixture support to run_nmos.py (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/run_nmos.py'; s=open(p).read()
+old='''def netlist(arr):'''
+new='''def has_ptap(arr):
+    """True if the cell has a P+ substrate tap of its own (ring side or tap strip)."""
+    import klayout.db as db
+    ly, c = arr.ly, arr.cell
+    comp = db.Region(c.begin_shapes_rec(ly.layer(22, 0)))
+    pp = db.Region(c.begin_shapes_rec(ly.layer(31, 0)))
+    return not (comp & pp).is_empty()
+
+
+def build_fixture(arr, name, gds_path):
+    """Test fixture of a cell without its own substrate tap (owner, task R step 1, proposal 4: "the block supplies
+    the tap"): the cell inside a one-row P+ ring 0.30 um outside its outline, the ring tied to the cell's ring-net
+    Metal2 pins on W and E by Metal2 + Via1, as the block will. Flattened, so that the cell's labels are the
+    fixture's ports. Returns the fixture's cell name."""
+    import klayout.db as db
+    from mos_array import R
+    ly, li = arr.ly, arr.li
+    s = arr.s
+    W, H = round(arr.info["width"] * 1000), round(arr.info["height"] * 1000)
+    G, RW, RM = 300, 380, 400
+    off = G + RW + RM
+    co, sp, e, iq = R["co"], R["co_sp"], R["comp_enc_co"], R["imp_to_comp"]
+    v1 = R["v1"]; land = v1 + 2 * R["mx_enc_v1"]
+    fx = ly.create_cell(f"{name}_fixture")
+    fx.insert(db.CellInstArray(arr.cell.cell_index(), db.Trans(off, off)))
+    box = lambda layer, x0, y0, x1, y1: fx.shapes(li[layer]).insert(db.Box(x0, y0, x1, y1))
+    x0i, y0i, x1i, y1i = off - G, off - G, off + W + G, off + H + G
+    sides = dict(S=(x0i - RW, y0i - RW, x1i + RW, y0i), N=(x0i - RW, y1i, x1i + RW, y1i + RW),
+                 W=(x0i - RW, y0i, x0i, y1i), E=(x1i, y0i, x1i + RW, y1i))
+    ties = [p for p in arr.info["pins"] if p["net"] == s.ring_net and p["layer"] == "Metal2"]
+    tie_y = sorted({round(off + p["y"] * 1000) for p in ties})
+    for k, (a, b, c, d) in sides.items():
+        box("comp", a, b, c, d); box("m1", a, b, c, d)
+        box("pplus", a - iq, b - iq, c + iq, d + iq)
+        if k in "SN":
+            n = (c - a - 2 * e + sp) // (co + sp)
+            xs = a + ((c - a) - (n * co + (n - 1) * sp)) // 2
+            yc = (b + d) // 2
+            for i in range(n):
+                box("contact", xs + i * (co + sp), yc - co // 2, xs + i * (co + sp) + co, yc + co // 2)
+        else:
+            xc = (a + c) // 2
+            segs = [(b + 350, d - 350)]
+            for ty in tie_y:
+                sa, sb = segs.pop()
+                segs += [(sa, ty - 400), (ty + 400, sb)]
+            for (sa, sb) in segs:
+                if sb - sa < co:
+                    continue
+                n = (sb - sa + sp) // (co + sp)
+                ys = sa + ((sb - sa) - (n * co + (n - 1) * sp)) // 2
+                for i in range(n):
+                    box("contact", xc - co // 2, ys + i * (co + sp), xc + co // 2, ys + i * (co + sp) + co)
+    for p in ties:
+        y = round(off + p["y"] * 1000); bw = round(p["width"] * 1000)
+        if p["side"] == "W":
+            xr = x0i - RW // 2
+            box("m2", xr - land // 2, y - bw // 2, off + 400, y + bw // 2)
+        else:
+            xr = x1i + RW // 2
+            box("m2", off + W - 400, y - bw // 2, xr + land // 2, y + bw // 2)
+        fx.shapes(li["via1"]).insert(db.Box(xr - v1 // 2, y - v1 // 2, xr + v1 // 2, y + v1 // 2))
+    FW, FH = W + 2 * off, H + 2 * off
+    box("dualgate", 0, 0, FW, FH); box("prbnd", 0, 0, FW, FH)
+    fx.flatten(-1, True)
+    opt = db.SaveLayoutOptions(); opt.select_cell(fx.cell_index())
+    ly.write(gds_path, opt)
+    return fx.name, FW / 1000, FH / 1000
+
+
+def netlist(arr):'''
+assert s.count(old)==1; s=s.replace(old,new,1)
+old='''    r = checks.run_all(gds, name, cdl=cdl, spice=spi, workdir=os.path.join(d["verification"], name),
+                       only=["drc", "lvs", "magic_drc", "magic_lvs"])'''
+new='''    fixture = None
+    if not has_ptap(arr):
+        # no substrate tap in the cell (the block supplies it): the bare cell's DRC may show DF.14_MV only (tap
+        # distance, the block's job); all checks and the negative test run on the fixture (cell + one-row ring)
+        bare = checks.drc(gds, name, os.path.join(d["verification"], name, "bare_drc"))
+        extra = set(bare["violations"]) - {"DF.14_MV"}
+        with open(os.path.join(d["verification"], name, "bare_drc", "result.txt"), "w") as fh:
+            fh.write(f"bare cell (no substrate tap, the block supplies it): {bare['rules_executed']} rules, violations "
+                     f"{bare['violations'] or 'none'}; allowed: DF.14_MV only -> {'PASS' if not extra else 'FAIL'}\\n")
+        fx_gds = os.path.join(d["layout/gds"], f"{name}_fixture.gds")
+        fx_name, fw, fh_ = build_fixture(arr, name, fx_gds)
+        nl = netlist(arr); nl.name = fx_name
+        cdl = os.path.join(d["netlist/schematic"], f"{name}_fixture_klayout.cdl")
+        spi = os.path.join(d["netlist/schematic"], f"{name}_fixture_magic.spice")
+        nl.write(cdl, spi)
+        fixture = dict(name=fx_name, w=fw, h=fh_, bare_ok=not extra)
+        gds_chk, name_chk = fx_gds, fx_name
+    else:
+        gds_chk, name_chk = gds, name
+    r = checks.run_all(gds_chk, name_chk, cdl=cdl, spice=spi, workdir=os.path.join(d["verification"], name),
+                       only=["drc", "lvs", "magic_drc", "magic_lvs"])
+    if fixture:
+        r["pass"] = r["pass"] and fixture["bare_ok"]
+        info["fixture"] = fixture'''
+assert s.count(old)==1; s=s.replace(old,new,1)
+old='''    rn = checks.lvs(gds, name, bad, neg)'''
+new='''    rn = checks.lvs(gds_chk, name_chk, bad, neg)'''
+assert s.count(old)==1; s=s.replace(old,new,1)
+open(p,'w').write(s)
+EOF
+grep -n "class Netlist" -A 12 scripts/primitives/gf180prim/netlist.py | grep -n "self.name\|def __init__\|def write" | head
+```
+
+</details>
+
+*[Fix fixture JSON and dir; check run progress (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/run_nmos.py'; s=open(p).read()
+old='''        bare = checks.drc(gds, name, os.path.join(d["verification"], name, "bare_drc"))'''
+new='''        os.makedirs(os.path.join(d["verification"], name, "bare_drc"), exist_ok=True)
+        bare = checks.drc(gds, name, os.path.join(d["verification"], name, "bare_drc"))'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''        r["pass"] = r["pass"] and fixture["bare_ok"]
+        info["fixture"] = fixture'''
+new='''        r["pass"] = r["pass"] and fixture["bare_ok"]
+        info["fixture"] = fixture
+        with open(os.path.join(out, "layout", f"{name}.json"), "w") as fh:
+            json.dump(info, fh, indent=1, default=str)'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "def write" -A 6 scripts/primitives/gf180prim/netlist.py | head -10; F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/run_all.txt; tail -2 $F; ls -t macros/nmos_primitives/layout/gds/ | head -1
+```
+
+</details>
+
+The main run is at cell 14 of 22. Meanwhile, a trial of the fixture path on a ringless `nsw_s2d_pad`, again into the scratch folder:
+
+*[Trial of the fixture checks on two ringless cells (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && rm -rf $S/ringless && mkdir -p $S/ringless && OUT=$S/ringless python3 - <<'EOF'
+import sys, os
+sys.path.insert(0, "scripts/primitives/nmos"); sys.path.insert(0, "scripts/primitives")
+import nmos_arrays, run_nmos
+OFF = dict(N=False, S=False, E=False, W=False)
+for n in ("nsw_s2d_pad", "nen_s2d_pad"):
+    orig = nmos_arrays.PRIMITIVES[n]
+    nmos_arrays.PRIMITIVES[n] = (lambda o: (lambda **k: o(ring=OFF, **k)))(orig)
+    print(run_nmos.one(n, os.environ["OUT"]))
+EOF
+for n in nsw_s2d_pad nen_s2d_pad; do echo "== $n"; cat $S/ringless/verification/$n/bare_drc/result.txt; cat $S/ringless/verification/$n/summary.txt; cat $S/ringless/verification/$n/negative/result.txt; done
+```
+
+</details>
+
+*[Check the main run results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/run_all.txt; tail -24 $F; date -u +%H:%M
+```
+
+</details>
+
+*[See which changed cells are already checked (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/ | head -1; cd /home/user/gf180_cm_ip__single2diff2single && for c in bg_npair_slot oa_npair_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad; do d=macros/nmos_primitives/verification/$c; printf "%-16s %s | neg %s | %s\n" $c "$(grep -c PASS $d/summary.txt 2>/dev/null)/4" "$(grep -c 'does not match -> PASS' $d/negative/result.txt 2>/dev/null)" "$(python3 -c "import json;i=json.load(open('macros/nmos_primitives/layout/$c.json'));print(i['width'],'x',i['height'])")"; done
+```
+
+</details>
+
+*[Verify and push the first five cells (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C5="oa_npair_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad"; for c in $C5; do d=macros/nmos_primitives/verification/$c; printf "%-16s drc:%s lvs:%s magic:%s netgen:%s\n" $c "$(grep -rhc 'DRC RESULT: SUCCESS (0 violations)' $d/drc/*.log)" "$(grep -c 'Congratulations! Netlists match' $d/lvs/$c.lvs.log)" "$(grep -rh 'COUNT' $d/magic/ | sort -u | tr -d '\n')" "$(grep -c 'Circuits match uniquely' $d/magic/$c.magic.lvs/$c.lvs.out)"; done; git add scripts/primitives/nmos/nmos_arrays.py scripts/primitives/nmos/run_nmos.py; for c in $C5; do git add macros/nmos_primitives/layout/gds/$c.gds macros/nmos_primitives/layout/$c.json macros/nmos_primitives/netlist/schematic/${c}_* macros/nmos_primitives/verification/$c macros/nmos_primitives/render/${c}*.png; done; git diff --cached --stat | tail -1; git commit -q -m "l1-nmos-arrays: task R step 1, narrow end dummies (1 um) and nfold F as one island: first five cells
+
+Owner decisions 8 Dec (proposals 1 and 2). oa_npair_slot 58.25 -> 56.92,
+nmirror_bd_slot 22.88 -> 21.88, ncasc_d2s_pad 44.84 -> 39.34, ncasc_s2d_pad
+34.96 -> 26.96 um wide (heights unchanged); nfold_rb_slot 44.96 -> 43.88
+(F one 40 um island, nf 4 -> 1). Each: PDK KLayout DRC/LVS, Magic DRC, netgen,
+negative test pass. run_nmos.py: test fixture for cells without a substrate
+tap (not yet used). bg_npair_slot and nab_d2s_pad follow.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The slot session uses three of those five cells, so l2-slot gets the outlines too:
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Set the input-pad ring options; check the run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'; s=open(p).read()
+rep=[('''    args = dict(legs=dict(NI=2, NBP=2), drains=dict(NI="ni", NBP="vbp"), extra=dict(NBPC=("vbpc", 2, 1.2)),
+                extra_row=True, grid=(4, 1))
+    args.update(k)
+    return nmirror(name="nmirror_tree_s2d_pad", rows=4, **args)''',
+'''    args = dict(legs=dict(NI=2, NBP=2), drains=dict(NI="ni", NBP="vbp"), extra=dict(NBPC=("vbpc", 2, 1.2)),
+                extra_row=True, grid=(4, 1),
+                # no west ring side: abuts nsink_s2d_pad's east ring, which serves both (l2-input-pad, task R, 8 Dec)
+                ring=dict(N=True, S=True, E=True, W=False))
+    args.update(k)
+    return nmirror(name="nmirror_tree_s2d_pad", rows=4, **args)'''),
+('''    spec = ArraySpec(name="nsw_s2d_pad", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)''',
+'''    # no guard ring: the input pad's block supplies the substrate tap (l2-input-pad, task R, 8 Dec); vss on Metal2 pins
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
+    spec = ArraySpec(name="nsw_s2d_pad", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)'''),
+('''    spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)''',
+'''    # no guard ring: the input pad's block supplies the substrate tap (l2-input-pad, task R, 8 Dec); vss on Metal2 pins
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
+    spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)''')]
+for a,b in rep:
+    assert s.count(a)==1, a[:60]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r1/run_all.txt; ls -t macros/nmos_primitives/layout/gds/ | head -1
+```
+
+</details>
+
+The main run is at `nab_d2s_pad`; it already passed the three input-pad cells and won't touch them again. So I can rebuild those three now in parallel, with their new ring options:
+
+*[Build and check the three input-pad cells (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py nsw_s2d_pad nen_s2d_pad nmirror_tree_s2d_pad 2>&1 | tail -4; for c in nsw_s2d_pad nen_s2d_pad nmirror_tree_s2d_pad; do echo "== $c"; cat macros/nmos_primitives/verification/$c/bare_drc/result.txt 2>/dev/null; cat macros/nmos_primitives/verification/$c/summary.txt; cat macros/nmos_primitives/verification/$c/negative/result.txt; done
+```
+
+</details>
+
+*[Verify and push the ringless cells (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in nsw_s2d_pad nen_s2d_pad; do d=macros/nmos_primitives/verification/$c; printf "%-12s fixture drc:%s lvs:%s magic:%s netgen:%s\n" $c "$(grep -rhc 'DRC RESULT: SUCCESS (0 violations)' $d/drc/*.log)" "$(grep -c 'Congratulations! Netlists match' $d/lvs/*.lvs.log)" "$(grep -rh 'COUNT' $d/magic/ | sort -u | tr -d '\n')" "$(grep -rhc 'Circuits match uniquely' $d/magic/*.magic.lvs/*.lvs.out)"; git add macros/nmos_primitives/layout/gds/$c.gds macros/nmos_primitives/layout/gds/${c}_fixture.gds macros/nmos_primitives/layout/$c.json macros/nmos_primitives/netlist/schematic/${c}_* macros/nmos_primitives/verification/$c macros/nmos_primitives/render/${c}*.png; done; git add scripts/primitives/nmos/nmos_arrays.py; git diff --cached --stat | tail -1; git commit -q -m "l1-nmos-arrays: ringless nsw_s2d_pad and nen_s2d_pad (l2-input-pad request, task R proposal 4)
+
+No guard ring; the input pad's block supplies the substrate tap; vss on Metal2
+bus pins; names and ports kept. nsw_s2d_pad 28.26 x 13.01 -> 26.73 x 12.15 um,
+nen_s2d_pad 30.48 x 14.51 -> 28.95 x 13.65 um. Bare cell DRC: only DF.14_MV
+(tap distance, the block's job). Checks on a test fixture (cell + one-row P+
+ring tied to the vss pins, <cell>_fixture.gds): PDK KLayout DRC/LVS, Magic
+DRC, netgen, negative test pass. Block supply: LU.3 / DF.14_MV tap within
+15 um of every NCOMP (cell max 5.13 / 2.74 um from its outline), LU.7 13 / 33
+tap contacts. (nmos_arrays.py also carries the tree's west-side option, cell
+follows.)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done
+```
+
+</details>
+
+The main run has finished: exit code 0, no failures. That makes `bg_npair_slot` and `nab_d2s_pad` ready. Confirming them from the logs and pushing:
+
+*[Verify and push bg_npair_slot and nab_d2s_pad (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in bg_npair_slot nab_d2s_pad; do d=macros/nmos_primitives/verification/$c; printf "%-14s %s  drc:%s lvs:%s magic:%s netgen:%s neg:%s\n" $c "$(python3 -c "import json;i=json.load(open('macros/nmos_primitives/layout/$c.json'));print(i['width'],'x',i['height'])")" "$(grep -rhc 'DRC RESULT: SUCCESS (0 violations)' $d/drc/*.log)" "$(grep -c 'Congratulations! Netlists match' $d/lvs/$c.lvs.log)" "$(grep -rh 'COUNT' $d/magic/ | sort -u | tr -d '\n')" "$(grep -c 'Circuits match uniquely' $d/magic/$c.magic.lvs/$c.lvs.out)" "$(grep -c 'does not match -> PASS' $d/negative/result.txt)"; git add macros/nmos_primitives/layout/gds/$c.gds macros/nmos_primitives/layout/$c.json macros/nmos_primitives/netlist/schematic/${c}_* macros/nmos_primitives/verification/$c macros/nmos_primitives/render/${c}*.png; done; git diff --cached --stat | tail -1; git commit -q -m "l1-nmos-arrays: narrow end dummies (1 um) in bg_npair_slot and nab_d2s_pad (task R proposal 1)
+
+bg_npair_slot 36.28 -> 28.28 um wide, nab_d2s_pad 32.54 -> 27.29 um wide
+(heights unchanged). Each: PDK KLayout DRC/LVS, Magic DRC, netgen, negative
+test pass.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done
+```
+
+</details>
+
+Pushed. Telling the three sessions concerned, then fixing the tree's `PP.5di` violation:
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the tree. Checking what `PP.5di` requires, then the ring-end code:
+
+*[Read PP.5di and the ring-end code (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "PP.5di" /foss/pdks/ciel/gf180mcu/versions/e7a6777d157a9d94c7ac757457b9e4309e9e9000/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/*.rb | grep output | head -2; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "rx0 = \|rx1 = \|ry0 = \|ry1 = " scripts/primitives/nmos/mos_array.py; grep -n 'self.box(imp_tap, ox0 if ring\["W"\]' -B1 -A7 scripts/primitives/nmos/mos_array.py
+```
+
+</details>
+
+*[Fix P+ at open sides, regression, rerun 3 cells (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/mos_array.py'; s=open(p).read()
+rep=[('''        rx0 = in_w - RWd if ring["W"] else ox0
+        rx1 = in_e + RWd if ring["E"] else ox1
+        ry0 = in_s - RWd if ring["S"] else oy0
+        ry1 = in_n + RWd if ring["N"] else oy1''',
+'''        iqo = R["imp_to_comp"]                             # at an open side the ring bars stop this far inside,
+        rx0 = in_w - RWd if ring["W"] else ox0 + iqo       # so that their P+ still extends beyond COMP (PP.5di)
+        rx1 = in_e + RWd if ring["E"] else ox1 - iqo
+        ry0 = in_s - RWd if ring["S"] else oy0 + iqo
+        ry1 = in_n + RWd if ring["N"] else oy1 - iqo'''),
+('''                self.box(imp_tap, ox0 if ring["W"] else x0, oy0, ox1 if ring["E"] else x1, y1 + ie)
+            elif side == "N":
+                self.box(imp_tap, ox0 if ring["W"] else x0, y0 - ie, ox1 if ring["E"] else x1, oy1)
+            elif side == "W":
+                self.box(imp_tap, ox0, oy0 if ring["S"] else y0, x1 + ie, oy1 if ring["N"] else y1)
+            else:
+                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0, ox1, oy1 if ring["N"] else y1)''',
+'''                self.box(imp_tap, ox0 if ring["W"] else x0 - ie, oy0, ox1 if ring["E"] else x1 + ie, y1 + ie)
+            elif side == "N":
+                self.box(imp_tap, ox0 if ring["W"] else x0 - ie, y0 - ie, ox1 if ring["E"] else x1 + ie, oy1)
+            elif side == "W":
+                self.box(imp_tap, ox0, oy0 if ring["S"] else y0 - ie, x1 + ie, oy1 if ring["N"] else y1 + ie)
+            else:
+                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0 - ie, ox1, oy1 if ring["N"] else y1 + ie)''')]
+for a,b in rep:
+    assert s.count(a)==1, a[:60]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+cd scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays, klayout.db as db
+from mos_array import MosArray
+from line_array import LineArray
+bad=[]
+for n in nmos_arrays.PRIMITIVES:
+    if n in ('nmirror_tree_s2d_pad','nsw_s2d_pad','nen_s2d_pad'): continue
+    spec=nmos_arrays.PRIMITIVES[n](); a=LineArray(spec) if getattr(spec,'lines',None) else MosArray(spec)
+    b=db.Layout(); b.read(f'../../../macros/nmos_primitives/layout/gds/{n}.gds')
+    t=sum((db.Region(a.cell.begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.ly.get_info(li))))).count() for li in a.ly.layer_indexes() if b.find_layer(a.ly.get_info(li)) is not None)
+    if t: bad.append((n,t))
+print('cells changed by the fix (should be none):', bad)
+"; cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad 2>&1 | tail -4
+```
+
+</details>
+
+*[Drop log noise; verify the tree, LU and pins (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, subprocess, tempfile, os
+for n in ["nsw_s2d_pad","nen_s2d_pad","nsw_s2d_pad_fixture","nen_s2d_pad_fixture"]:
+    f=os.path.join(tempfile.mkdtemp(),"r.gds"); open(f,"wb").write(subprocess.run(["git","show",f"HEAD:macros/nmos_primitives/layout/gds/{n}.gds"],capture_output=True).stdout)
+    a=db.Layout(); a.read(f); b=db.Layout(); b.read(f"macros/nmos_primitives/layout/gds/{n}.gds")
+    print(n, "xor vs HEAD:", sum((db.Region(a.top_cell().begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes()))
+EOF
+git checkout -- $(git status --short | awk '{print $2}' | grep -E "nsw_s2d_pad|nen_s2d_pad") 2>/dev/null; git status --short | grep -cE "nsw_s2d|nen_s2d"; c=nmirror_tree_s2d_pad; d=macros/nmos_primitives/verification/$c; echo "$c drc:$(grep -rhc 'DRC RESULT: SUCCESS (0 violations)' $d/drc/*.log) lvs:$(grep -c 'Congratulations! Netlists match' $d/lvs/$c.lvs.log) magic:$(grep -rh 'COUNT' $d/magic/ | sort -u | tr -d '\n') netgen:$(grep -c 'Circuits match uniquely' $d/magic/$c.magic.lvs/$c.lvs.out) neg:$(grep -c 'does not match -> PASS' $d/negative/result.txt)"; python3 -I /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/lu/lu_check.py macros/nmos_primitives/layout/gds/$c.gds | tail -1; python3 -I /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/share/pins.py HEAD $c | head -8
+```
+
+</details>
+
+*[Update summary, commit and push the tree (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+M="macros/nmos_primitives"; p=f"{M}/verification/summary.txt"; L=open(p).read().split("\n")
+for n in ["nmirror_tree_s2d_pad","nsw_s2d_pad","nen_s2d_pad"]:
+    i=json.load(open(f"{M}/layout/{n}.json"))
+    row=f"{n:22s} {i['width']:7.2f} x {i['height']:6.2f} {i['area']:9.1f}  PASS         PASS         PASS       PASS        PASS" + ("   (checked on the fixture)" if n!="nmirror_tree_s2d_pad" else "")
+    L=[row if l.split()[:1]==[n] else l for l in L]
+open(p,"w").write("\n".join(L))
+print(open(p).read())
+EOF
+c=nmirror_tree_s2d_pad; git add scripts/primitives/nmos/mos_array.py macros/nmos_primitives/verification/summary.txt macros/nmos_primitives/layout/gds/$c.gds macros/nmos_primitives/layout/$c.json macros/nmos_primitives/netlist/schematic/${c}_* macros/nmos_primitives/verification/$c macros/nmos_primitives/render/${c}*.png; git diff --cached --stat | tail -1; git commit -q -m "l1-nmos-arrays: nmirror_tree_s2d_pad without its west ring side (l2-input-pad request)
+
+Abuts nsink_s2d_pad's east ring, which serves both. 30.50 -> 29.85 x 22.61 um;
+pin y unchanged. mos_array.py: at an open ring side the adjacent ring bars stop
+0.16 um inside the outline so that their P+ extends beyond COMP (PP.5di); no
+other cell changes (XOR 0). PDK KLayout DRC/LVS, Magic DRC, netgen, negative
+test pass; lu_check LU.3 10.43 um, LU.7 5.0 % with its own three ring sides.
+summary.txt updated for the three input-pad cells.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done; git status --short | head
+```
+
+</details>
+
+*[Confirm the leftover regenerated cells are unchanged (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, subprocess, tempfile, os
+files=[l.split()[-1] for l in subprocess.run(["git","status","--short"],capture_output=True,text=True).stdout.splitlines() if l.strip().endswith(".gds")]
+bad=[]
+for g in files:
+    f=os.path.join(tempfile.mkdtemp(),"r.gds"); open(f,"wb").write(subprocess.run(["git","show",f"HEAD:{g}"],capture_output=True).stdout)
+    a=db.Layout(); a.read(f); b=db.Layout(); b.read(g)
+    t=sum((db.Region(a.top_cell().begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes())
+    if t: bad.append((g,t))
+print(len(files), "regenerated gds; differing from HEAD:", bad)
+EOF
+```
+
+</details>
+
+*[Restore the unchanged regenerated files (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v "^??" | awk '{print $2}' | xargs git checkout -- && git status --short | head -5; echo "clean: $(git status --short | wc -l) entries"
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Read dummy totals and F from the netlists (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in bg_npair_slot oa_npair_slot nmirror_bd_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad nfold_rb_slot nmirror_tree_rb; do echo "== $c: $(grep -E '^M.* vss [a-z0-9_]+ vss vss ' macros/nmos_primitives/netlist/schematic/${c}_klayout.cdl | awk '{print "G="$3, $7}' | tr '\n' ' ')"; done; grep -n "F\b\|vref" macros/nmos_primitives/netlist/schematic/nfold_rb_slot_magic.spice | head -3
+```
+
+</details>
+
+*[Write back-annotation and update docs; push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > docs/migration/l1-nmos-arrays/BACKANNOTATION.md <<'EOF'
+# Back-annotation from l1-nmos-arrays (layout-forced changes)
+
+Rule 7 of `docs/launch/L2_REJOIN_STRETTO_TASK.md`: a finger split, a series device, a merged dummy or a size forced
+by the layout is listed here, and goes into the block's xschem sheet. Total W and L of every device are those of the
+sheets unless a row says otherwise.
+
+## Task R step 1 (owner decisions 8 Dec; claude/l1-nmos-arrays e171c992, 0e6bbdd3, e551c772, 9b06492a)
+
+| Cell | Device / sheet | Change | Sheet action |
+| --- | --- | --- | --- |
+| `nfold_rb_slot` | F (`vref_s2d_rb`), 40 / 2 um | one 40 um island instead of four of 10 um: **nf 4 -> 1** | nf = 1 |
+| `bg_npair_slot` | end dummies, G = `g`, D = S = `vss` | 1 um islands: **W 2 um** in total (was 10) | only if the sheet carries them |
+| `oa_npair_slot` | end dummies, G = `vnc`, D = S = `vss` | **W 6 um** in total, three lines (was 9.99) | the same |
+| `nmirror_bd_slot` | end dummies, G = `bd`, D = S = `vss` | **W 2 um** (was 3) | the same |
+| `ncasc_d2s_pad` | end dummies, G = `vbnc`, D = S = `vss` | **W 4 um**, two lines (was 15) | the same |
+| `ncasc_s2d_pad` | end dummies, G = `vbnc`, D = S = `vss` | **W 4 um**, two lines (was 20) | the same |
+| `nab_d2s_pad` | end dummies, G = `vcn2` / `vabn`, D = S = `vss` | **W 2 + 2 um** (was 4 / 7.25) | the same |
+| `nsw_s2d_pad`, `nen_s2d_pad` | none | no guard ring; the block supplies the substrate tap. Devices unchanged | none (the block's LVS ties the bulk) |
+| `nmirror_tree_s2d_pad` | none | no west ring side; abuts `nsink_s2d_pad`'s east ring. Devices unchanged | none |
+
+## Earlier layout decisions (also in `PRIMITIVES.md`, "Sizes and where they come from")
+
+| Cell | Device | Layout | Sheet |
+| --- | --- | --- | --- |
+| `oa_triode_slot` | MCS, MCL 2 / 17.5 um | nf 2 (2 x 1 um) | nf 1 |
+| `ncasc_d2s_pad` | CX, CY 30 / 3 um | nf 4 (4 x 7.5 um) | nf 2 |
+| `nsink_d2s_pad` | XSX, XSY 36 / 6 um | nf 8 | nf 6 (taken over by g2-output-pad) |
+| `nen_s2d_pad` | KP 1 / 50 um | two series devices of 1 / 25 um, node `kpm` | one device L 50 |
+| `nmirror_tree_rb` | MDTN6 2 / 6, MDTN7 2.4 / 6 | nf 2 each (end islands); LVS merges them (same terminals) into W 4.4 um | nf 1 each |
+| `nmirror_tree_*` | NBPC 2.4 / 6 | 2 x 1.2 um, own strip | nf 1 |
+EOF
+python3 - <<'EOF'
+import json, re
+M="macros/nmos_primitives"
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'; s=open(p).read()
+for n in ["bg_npair_slot","oa_npair_slot","nmirror_bd_slot","ncasc_d2s_pad","ncasc_s2d_pad","nab_d2s_pad","nfold_rb_slot","nsw_s2d_pad","nen_s2d_pad","nmirror_tree_s2d_pad"]:
+    i=json.load(open(f"{M}/layout/{n}.json"))
+    s,k=re.subn(rf"^(\| `{n}`[^|]*)\| [0-9.]+ x [0-9.]+ \|", rf"\1| {i['width']:.2f} x {i['height']:.2f} |", s, flags=re.M)
+    assert k==1, n
+old='''## The three first criteria'''
+new='''## Task R step 1 (owner decisions 8 Dec; `docs/launch/L2_REJOIN_STRETTO_TASK.md`, "Decisions")
+
+- **Narrow end dummies (1 um)** in the gate-line cells:
+  - `bg_npair_slot` 28.28 x 17.32 um;
+  - `oa_npair_slot` 56.92 x 16.10;
+  - `nmirror_bd_slot` 21.88 x 11.74;
+  - `ncasc_d2s_pad` 39.34 x 15.12;
+  - `ncasc_s2d_pad` 26.96 x 14.44;
+  - `nab_d2s_pad` 27.29 x 12.44.
+- **`nfold_rb_slot`:** F as one 40 um island, 43.88 x 6.84.
+- **Ringless `nsw_s2d_pad` and `nen_s2d_pad`** (l2-input-pad request): the block supplies the substrate tap.
+  - The bare cells show only `DF.14_MV`: the deck's coded 15 um tap distance, the same limit as LU.3.
+  - All checks run on a test fixture: the cell plus a one-row P+ ring tied to its `vss` pins,
+    `layout/gds/<cell>_fixture.gds`.
+- **`nmirror_tree_s2d_pad` without its west ring side**, abutting `nsink_s2d_pad`'s east ring.
+- The report with all proposals and the block's latch-up figures: `STEP1_REPORT.md`. Back-annotation:
+  `BACKANNOTATION.md`.
+
+## The three first criteria'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+p='docs/migration/l1-nmos-arrays/STEP1_REPORT.md'; s=open(p).read()
+s=s.replace("# Task R, step 1: NMOS primitives of l1-nmos-arrays (state and proposals, 2026-12-08)",
+"""# Task R, step 1: NMOS primitives of l1-nmos-arrays (state and proposals, 2026-12-08)
+
+**Outcome** (owner, 8 Dec 17:20):
+- Proposals 1 and 2 are built: e171c992, 0e6bbdd3.
+- Proposal 4 is built on l2-input-pad's request (e551c772, 9b06492a): ringless `nsw_s2d_pad` and `nen_s2d_pad`;
+  `nmirror_tree_s2d_pad` without its west ring side.
+- Proposal 5 (tree / sink shared dummy) is not feasible: different W and rows. Proposal 3 is not in this round.
+- Sizes and checks: `SUMMARY.md`. Back-annotation: `BACKANNOTATION.md`.""")
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py >/dev/null && git add docs/migration/l1-nmos-arrays && git commit -q -m "l1-nmos-arrays: BACKANNOTATION.md (task R step 1 and earlier layout decisions); SUMMARY / PRIMITIVES / STEP1_REPORT updated
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done; date -u +%H:%M
+```
+
+</details>
+
+*[Log the step-1 build on sudel_buecher (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-08, about 17:02 to 17:31: task R step 1 built
+
+Owner decisions 8 Dec 17:20 (`L2_REJOIN_STRETTO_TASK.md`, "Decisions"): build proposals 1 (narrow end dummies) and
+2 (F of `nfold_rb_slot` as one island); proposals 4 and 5 on an l2 session's request; proposal 3 not in this round.
+Owner at 17:25: "Make it faster if you can": push each cell as soon as it passes.
+
+- **Narrow end dummies (1 um)**, e171c992 and 0e6bbdd3:
+  - `oa_npair_slot` 56.92, `nmirror_bd_slot` 21.88, `ncasc_d2s_pad` 39.34, `ncasc_s2d_pad` 26.96 um wide
+    (e171c992);
+  - `bg_npair_slot` 28.28, `nab_d2s_pad` 27.29 um wide (0e6bbdd3);
+  - heights unchanged.
+- **`nfold_rb_slot`:** F as one 40 um island, 43.88 x 6.84 (e171c992).
+- **l2-input-pad requests:**
+  - ringless `nsw_s2d_pad` 26.73 x 12.15 and `nen_s2d_pad` 28.95 x 13.65 (e551c772);
+  - `nmirror_tree_s2d_pad` without its west ring side, 29.85 x 22.61 (9b06492a).
+- **Shared tree/sink dummy:** not feasible (5 rows of W 1.5 against 3 rows of W 6, separate diffusions); l2-input-pad
+  took the shared ring side instead.
+- **A cell without a substrate tap fails on its own:** `DF.14_MV` (the deck's coded 15 um tap distance) and LVS (bulk
+  on `SUB`). New in `run_nmos.py`: a test fixture (the cell plus a one-row P+ ring tied to its `vss` pins) gets all
+  four checks and the negative test. The bare cell's DRC may show `DF.14_MV` only.
+- **Row builder:** at an open ring side, the adjacent ring bars stop 0.16 um inside the outline so that their P+
+  extends beyond COMP. The first build of the tree had failed `PP.5di`.
+- **Checks:** every changed cell passes all checks and its negative test. The cells the full run regenerated
+  without change are XOR 0 and were restored.
+- **Docs:** `BACKANNOTATION.md` started (F nf 4 -> 1, dummy W totals, earlier layout decisions); SUMMARY /
+  PRIMITIVES / STEP1_REPORT updated (a2e2233c).
+- Coordinator and the three l2 sessions have the commits and outlines.
+EOF
+git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (task R step 1 built)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+*[Set task 10 to completed.]*
+
+All the changes you approved, plus the input pad's requests, are built and pushed as of 17:31 UTC, well ahead of the 18:15 target. Every changed cell passes PDK KLayout DRC and LVS, Magic DRC and netgen, and its negative test fails to match, as it should. The coordinator and the three block sessions have the commits and new outlines.
+
+| Cell | Change | Width x height (µm), was |
+| --- | --- | --- |
+| `bg_npair_slot` | 1 µm end dummies | 28.28 x 17.32 (36.28 wide) |
+| `oa_npair_slot` | 1 µm end dummies | 56.92 x 16.10 (58.25) |
+| `nmirror_bd_slot` | 1 µm end dummies | 21.88 x 11.74 (22.88) |
+| `ncasc_d2s_pad` | 1 µm end dummies | 39.34 x 15.12 (44.84) |
+| `ncasc_s2d_pad` | 1 µm end dummies | 26.96 x 14.44 (34.96) |
+| `nab_d2s_pad` | 1 µm end dummies | 27.29 x 12.44 (32.54) |
+| `nfold_rb_slot` | F as one 40 µm island | 43.88 x 6.84 (44.96) |
+| `nsw_s2d_pad` | no guard ring (input pad's request) | 26.73 x 12.15 (28.26 x 13.01) |
+| `nen_s2d_pad` | no guard ring (input pad's request) | 28.95 x 13.65 (30.48 x 14.51) |
+| `nmirror_tree_s2d_pad` | no west ring side (input pad's request) | 29.85 x 22.61 (30.50) |
+
+- **Ringless cells:** on their own they always fail the deck's 15 µm tap-distance rule (`DF.14_MV`) and the bulk part of LVS, because the input pad will supply their substrate tap. So I check them inside a test fixture, a single-row tap ring tied to their `vss` pins, where everything passes. The bare cells show nothing but that one rule. The input pad session has the tap distance and contact count it must provide for each.
+- **Shared dummy between tree and sink:** the input pad session asked for this, but it isn't possible. The two cells have different transistor widths and rows that don't line up, so neither cell's end transistor can act as the other's dummy. Instead the tree drops its west ring side and abuts the sink's ring, which serves both; the input pad session agreed.
+- **One builder fix:** with a ring side left open, the neighbouring ring ends violated a P+ implant rule (`PP.5di`). The fix changes no other cell.
+- **Back-annotation:** the layout-forced changes are recorded in `docs/migration/l1-nmos-arrays/BACKANNOTATION.md`. These are F going from 4 fingers to 1, and the new dummy widths, which matter only where a sheet carries the dummies.
+
+## Turn 38 — 2026-12-08 18:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator reports that it accepted my step-1 work and merged it into `migration`. Checking the acceptance record there:
+
+*[Verify the acceptance and merge (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -3 origin/migration && git show --stat 163a80d9 2>/dev/null | head -6; git merge-base --is-ancestor a2e2233c origin/migration && echo "a2e2233c is in migration"
+```
+
+</details>
+
+*[Log the acceptance on sudel_buecher (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-08, 17:38: step 1 accepted
+
+The coordinator accepted a2e2233c by rerun (`run_nmos.py all`: 22 cells PASS, XOR 0 on all 25 GDS). It is merged
+into `migration` (merge 0ef1b7aa, record 163a80d9). Step 1 is closed; standing by for l2 requests (proposals 4 and 5
+on demand).
+EOF
+git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (task R step 1 accepted)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+The coordinator accepted my step-1 work and merged it into `migration`; I checked that both the merge and the acceptance record are there. Its own rerun of all 22 cells passed every check, and all 25 layout files matched mine exactly. That closes step 1 for me.
+
+I'm now on standby for the block sessions. If one of them asks for a named cell, I'll build a ringless version or one that relies on a neighbour's end dummies. The acceptance is noted in the running log.
+
+## Turn 39 — 2026-12-09 04:32
+
+**User:**
+
+accepting your step-1 work was completely premature. 
+Here's a list of necessary changes:
+bg_npair_slot.gds : widen drain and source connections to allow more than 1 via (3 or 4)
+nab_d2s_pad.gds : widen drain and source connections to allow more than 1 via if possible
+ncasc_d2s_pad.gds : widen drain and source connections to allow more than 1 via (3 or 4)
+ncasc_s2d_pad.gds : widen drain and source connections to allow more than 1 via (3 or 4)
+nen_s2d_pad_fixture.gds, nen_s2d_pad.gds : connect gates of long transistors by abutment, reverse direction of one long transistor to shorten kpm connection, move short transistor out of the array (or have l2 stage move it out)
+nfold_rb_slot.gds : widen drain and source connections to allow more than 1 via (3 or 4)
+nmirror_bd_slot.gds : widen drain and source connections to allow more than 1 via if possible
+nmirror_rb_slot.gds : widen drain and source connections to allow more than 1 via if possible
+nmirror_tree_pad.gds : rotate transistors by 90 degrees, connect poly by abutment
+nmirror_tree_rb.gds : widen drain and source connections to allow more than 1 via if possible
+nmirror_tree_s2d_pad.gds : rotate transistors by 90 degrees, connect poly by abutment
+nmirror_tree_slot.gds : rotate transistors by 90 degrees, connect poly by abutment
+nmisc_d2s_pad.gds : connect gates of long transistors by abutment, reverse direction of one long transistor to shorten kpm connection, move short transistors out of the array (or have l2 stage move it out), widen drain and source connections to allow more than 1 via if possible, remove redundant horizontal metal2 lines
+nmirror_tree_slot.gds : rotate transistors by 90 degrees, connect poly by abutment
+nmisc_d2s_pad.gds : connect gates of long transistors by abutment, reverse direction of one long transistor to shorten kpm connection, move short transistors out of the array (or have l2 stage move it out), widen drain and source connections to allow more than 1 via if possible, remove redundant horizontal metal2 lines
+nsink_d2s_pad.gds : rotate transistors by 90 degrees, connect poly by abutment
+nsink_s2d_el.gds : rotate transistors by 90 degrees, connect poly by abutment
+nsink_s2d_narrow.gds : rotate transistors by 90 degrees, connect poly by abutment
+nsink_s2d_pad.gds : rotate transistors by 90 degrees, connect poly by abutment
+nsw_rb_slot : rotate transistors by 90 degrees, connect poly by abutment, widen drain and source connections to allow more than 1 via if possible
+nsw_s2d_pad_fixture.gds : rotate same size transistors by 90 degrees, connect poly by abutment, get rid of duplicate horizontal metal2 lines, widen drain and source connections to allow more than 1 via if possible, break up array of differently sized transistors (or have l2 stage separate them)
+nsw_s2d_pad.gds : rotate same size transistors by 90 degrees, connect poly by abutment, get rid of duplicate horizontal metal2 lines, widen drain and source connections to allow more than 1 via if possible, break up array of differently sized transistors (or have l2 stage separate them)
+oa_npair_slot.gds : widen drain and source connections to allow more than 1 via if possible
+oa_nsmall_slot.gds : have l2 stage break up the transistor array, get rid of unnecessarily wide poly gate connections
+oa_triode_slot.gds : widen drain and source connections to allow more than 1 via if possible
+
+Inform the l2 stages that the layout primitives are reworked, but not to start updating them quite yet. without the rework, l2 layout, verification, and schematic backannotation steps make no sense.
+
+**Assistant:**
+
+*[Request interrupted by user]*
+
+## Turn 40 — 2026-12-09 04:33
+
+**User:**
+
+Also update your layout skills, learning from the corrections.
+
+**Assistant:**
+
+The owner calls the acceptance premature and lists a rework of almost every primitive. First, as asked, I'll tell the block sessions to hold off. The coordinator needs to know too, since it accepted and merged the old state.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator and all three block sessions are informed. Next, where my "layout skills" live, so I know what to update with the lessons:
+
+*[Look for layout skill files (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find . /home/user/sudel -name "SKILL.md" -not -path "*/node_modules/*" 2>/dev/null | head -20; ls -d ~/.claude/skills/* .claude/skills/* 2>/dev/null | head; git ls-tree -r --name-only origin/migration | grep -iE "skill|LAYOUT_RULES|layout_guide|LESSONS" | head -20
+```
+
+</details>
+
+*[Inspect the skills folders (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -la /root/.claude/skills/synced /root/.claude/skills/session-start-hook 2>/dev/null | head -20; find /root/.claude/skills -maxdepth 3 | head -30; cd /home/user/sudel && git ls-tree -r --name-only HEAD | grep -iE "skill" | head -10; cd /home/user/gf180_cm_ip__single2diff2single && git ls-tree -r --name-only HEAD | grep -iE "skill" | head
+```
+
+</details>
+
+*[Created task "Line builder: multi-via S/D connections, local series nodes, tap-strip source channels".  
+Created task "Rework the cells per the owner's list".  
+Created task "Write the layout skill from the owner's corrections".  
+Read nmisc_d2s_pad_legible.png (in the cloud container; image shown to the assistant).  
+Read oa_nsmall_slot_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Device lists of the cells to split (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in nmisc_d2s_pad nen_s2d_pad nsw_s2d_pad nsw_rb_slot oa_nsmall_slot bg_nsmall_slot; do echo "== $c"; grep -E "^\.SUBCKT|^M" macros/nmos_primitives/netlist/schematic/${c}_klayout.cdl; done; grep -n "def nmisc_d2s_pad" -A 22 scripts/primitives/nmos/nmos_arrays.py | head -26
+```
+
+</details>
+
+*[Locate the builder sections to change (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def add(side, net\|need\[\|merged(k)\|if share:\|gap_nets\[i\]\|def stub(\|for d in p\[\"isl\"\]:\|sw = min(land\|def rects\|def clash\|moved = 0\|# ---- draw the lines\|for t in stubs:\|for net, xs in straps.items\|# ---- ring, Dualgate" scripts/primitives/nmos/line_array.py | head -40
+```
+
+</details>
+
+**User (sent at 04:36 while the assistant was working):**
+
+there are layout drawing skills in sg13cmos5l_cm_ip__single2diff2single that you should have used as template.
+
+*[The context was compacted automatically at 04:37; the summary is not exported. The turn continues below.]*
+
+*[Look for a local copy of the IHP project (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /home/user; ls -d /home/user/*/ 2>/dev/null; find / -maxdepth 4 -type d -name "sg13cmos5l_cm_ip*" 2>/dev/null | head
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__add_repo (1 lines of output).]*
+
+*[Clone the IHP project read-only (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user && find . -maxdepth 1 -name '*:*'; mkdir -p /home/user/tatzelbrumm && cd /home/user/tatzelbrumm && find . -maxdepth 1 -name '*:*'; GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single 2>&1 | tail -3
+```
+
+</details>
+
+*[Find skill files in the IHP project (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git log --oneline -1 && git branch -a && find . -path ./.git -prune -o \( -iname "*skill*" -o -name "SKILL.md" \) -print | head -50
+```
+
+</details>
+
+*[List branches and search for skill references (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git ls-remote origin 2>&1 | head -60; ls -a; ls .claude 2>/dev/null; grep -ril "skill" --include=*.md . 2>/dev/null | grep -v "^./.git" | head -20
+```
+
+</details>
+
+Looking for the IHP project's layout skills now (cloned it read-only); main has no `.claude/skills`, so checking its CLAUDE.md, sudelbuecher and branches.
+
+*[Search the IHP project for skill references (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && grep -rIil "skill" . --exclude-dir=.git | head -30; echo ---; grep -n -i "skill\|layout" CLAUDE.md | head -40
+```
+
+</details>
+
+*[Fetch branches and look for skill files in each (in the cloud container; 70 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && for b in pcells claude/c2-pad-layout claude/c3-s2d-pad-layout claude/c5-tree-layout claude/c0-oa-core-pd-pex claude/c1-core-pex-verif claude/c4-replica-bias i_claude claude_salvage toplevel claude/slot7-stage-a claude/cloud-claudemd art/tughra-metal sudel_buecher claude/c2-pad-layout-sudel claude/c5-slot7-testplatform; do git fetch -q --depth 1 origin "$b:refs/remotes/origin/$b" 2>&1 | tail -1; echo "== $b"; git ls-tree -r --name-only "origin/$b" | grep -i -E "skill|\.claude/" | head -20; done
+```
+
+</details>
+
+*[List and extract the IHP layout skill files (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git ls-tree -r -l --full-name origin/sudel_buecher | grep -E "bg_core_pd_2026-10-28/skill/" | awk '{print $4, $5}'; mkdir -p /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill && git archive origin/sudel_buecher sudelbuecher/design_considerations/pad_buffer_layout/bg_core_pd_2026-10-28/skill | tar -x -C /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill && git ls-tree -r --name-only origin/sudel_buecher | grep -i -E "layout.*(lesson|rule|pattern|style|guide)" | head -30
+```
+
+</details>
+
+*[Read the generic layout skill draft (in the cloud container; 105 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill/sudelbuecher/design_considerations/pad_buffer_layout/bg_core_pd_2026-10-28/skill; cat $S/generic/SKILL_draft.md
+```
+
+</details>
+
+*[Read the generic layout rules (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill/sudelbuecher/design_considerations/pad_buffer_layout/bg_core_pd_2026-10-28/skill; cat $S/generic/rules.md
+```
+
+</details>
+
+The generic draft is the block-assembly (l2) skill; it says the primitive-drawing rules G15–G24 are in "A3's / A4's primitive skills". Finding those.
+
+*[List A3/A4 agent files on the IHP notes branch (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git ls-tree -r --name-only origin/sudel_buecher | grep -E "agents/A[34]|/A3_|/A4_" | grep -v -E "\.(gds|png|spice|cdl|raw|log)$" | head -60
+```
+
+</details>
+
+*[Extract the A3/A4 primitive skills and read A3's (in the cloud container; 133 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill && git archive origin/sudel_buecher sudelbuecher/sg13cmos5l_IOPadDiff2Single_build/agents/A3_oa_nmos_primitives sudelbuecher/sg13cmos5l_IOPadDiff2Single_build/agents/A4_oa_pmos_primitives | tar -x -C $S && A=$S/sudelbuecher/sg13cmos5l_IOPadDiff2Single_build/agents; ls $A/A4_oa_pmos_primitives/out/skill/* 2>/dev/null; wc -c $A/A3_oa_nmos_primitives/out/skill/*/*.md $A/A4_oa_pmos_primitives/out/skill/*/*.md 2>/dev/null; cat $A/A3_oa_nmos_primitives/out/skill/generic/SKILL_draft.md
+```
+
+</details>
+
+*[Read A3 primitive rules and patterns (in the cloud container; 239 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill/sudelbuecher/sg13cmos5l_IOPadDiff2Single_build/agents; cat $A/A3_oa_nmos_primitives/out/skill/generic/rules.md; echo ======; cat $A/A3_oa_nmos_primitives/out/skill/generic/patterns.md
+```
+
+</details>
+
+*[Read A4 PMOS primitive skill and rules (in the cloud container; 181 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill/sudelbuecher/sg13cmos5l_IOPadDiff2Single_build/agents/A4_oa_pmos_primitives/out/skill; cat $A/README.md; echo =====; cat $A/generic/SKILL_draft.md; echo =====; cat $A/generic/rules.md
+```
+
+</details>
+
+*[List the skill pictures (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill/sudelbuecher/sg13cmos5l_IOPadDiff2Single_build/agents; ls $A/A3_oa_nmos_primitives/out/skill/*/pictures $A/A4_oa_pmos_primitives/out/skill/*/pictures 2>/dev/null; ls $A/A3_oa_nmos_primitives/out/skill/generic/
+```
+
+</details>
+
+*[Read tile.png (in the cloud container; image shown to the assistant).  
+Read bg_n4.png (in the cloud container; image shown to the assistant).]*
+
+*[List the primitive outputs and renders (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/nmos_primitives/ | head; ls macros/nmos_primitives/render 2>/dev/null | head -50
+```
+
+</details>
+
+*[Read bg_npair_slot_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Check file sizes and git state (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+wc -l scripts/primitives/nmos/*.py && git log --oneline -3 && git status --short | head
+```
+
+</details>
+
+*[Read line_array.py (in the cloud container; 442 lines of output).]*
+
+*[Find rule constants and helpers in mos_array (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^R = \|^R=\|\"v1\"\|v1_sp\|mx_enc_v1\|m1_sp\|def via1\|def contacts_x\|def box\|def text" scripts/primitives/nmos/mos_array.py | head -20
+```
+
+</details>
+
+Now the edit to the island stubs, the clash test, the resolver and the drawing.
+
+*[Add multi-via stubs to the line builder (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/primitives/nmos/line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:60])
+    s = s.replace(a, b)
+
+rep('''        def stub(net, x, xmin, xmax_, ya, yb, w, yend=None, via=True):
+            stubs.append(dict(net=net, x=x, xmin=xmin, xmax=xmax_, ya=ya, yb=yb, w=w,
+                              yend=yb if yend is None else yend, via=via))
+''', '''        VV = R["v1"] + R["v1_sp"]
+        NV_MAX = int(lo_.get("nv_max", 4))
+        vland = lambda n: n * VV - R["v1_sp"] + 2 * R["mx_enc_v1"]   # Metal1 under a row of n vias
+
+        def stub(net, x, xmin, xmax_, ya, yb, w, yend=None, via=True, nv=1, pad=None):
+            """pad: (x0, x1) of the terminal's Metal1 pad; a wide stub (nv vias) stays inside it."""
+            stubs.append(dict(net=net, x=x, xmin=xmin, xmax=xmax_, ya=ya, yb=yb, w=w,
+                              yend=yb if yend is None else yend, via=via, nv=nv, nv0=nv, pad=pad))
+
+        def fit_nv(pw):
+            """Vias in a row on a stub as wide as the terminal pad allows (owner 2026-12-09: 3 or 4)."""
+            return max(1, min(NV_MAX, (pw - 2 * R["mx_enc_v1"] + R["v1_sp"]) // VV))
+
+        def set_nv(t, n):
+            t["nv"] = n
+            t["w"] = max(strip, vland(n)) if n > 1 else t["w0"]
+            px0, px1 = t["pad"]
+            lo, hi = px0 + t["w"] // 2, px1 - t["w"] // 2
+            if hi < lo:
+                lo = hi = (px0 + px1) // 2
+            t["xmin"], t["xmax"] = lo, hi
+            t["x"] = min(max(t["x"], lo), hi)
+''')
+
+rep('''                xm = (x0 + x1) // 2
+                sw = min(land, (x1 - x0) - 2 * (e - m1e))
+                lo_x, hi_x = (X(i, x0 + land // 2), X(i, x1 - land // 2)) if x1 - x0 >= land else (X(i, xm),) * 2
+                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:
+                        edge = in_n if gdir(i, side) > 0 else in_s
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, sw, via=False)
+                        continue
+                    stub(net, X(i, xm), lo_x, hi_x, Y(i, yc), busy[i][side][net], sw)
+''', '''                xm = (x0 + x1) // 2
+                sw = min(land, (x1 - x0) - 2 * (e - m1e))
+                lo_x, hi_x = (X(i, x0 + land // 2), X(i, x1 - land // 2)) if x1 - x0 >= land else (X(i, xm),) * 2
+                pad = (X(i, x0 + e - m1e), X(i, x1 - e + m1e))
+                nv = fit_nv(pad[1] - pad[0])
+                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:
+                        edge = in_n if gdir(i, side) > 0 else in_s
+                        wr = max(sw, min(vland(nv), pad[1] - pad[0]))
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, wr, via=False)
+                        continue
+                    stub(net, X(i, xm), lo_x, hi_x, Y(i, yc), busy[i][side][net], sw, nv=nv, pad=pad)
+''')
+
+rep('''        def rects(t):
+            out = [(t["x"] - t["w"] // 2, min(t["ya"], t["yend"]), t["x"] + t["w"] // 2, max(t["ya"], t["yend"]))]
+            if t["via"]:
+                out.append((t["x"] - land // 2, t["yb"] - land // 2, t["x"] + land // 2, t["yb"] + land // 2))
+            return out
+
+        VV = R["v1"] + R["v1_sp"]
+
+        def clash(a, b):
+            """Different nets closer than M1.2a; same net: a gap narrower than M1.2a, or two vias on one bus
+            closer than V1.2a without being the same via."""
+            same = a["net"] == b["net"]
+            if same and a["via"] and b["via"] and a["yb"] == b["yb"] and 0 < abs(a["x"] - b["x"]) < VV:
+                return True
+''', '''        for t in stubs:
+            t["w0"] = t["w"]
+            if t["pad"] is not None:
+                set_nv(t, t["nv"])
+
+        def vxs(t):
+            return [t["x"] + (2 * k - (t["nv"] - 1)) * VV // 2 for k in range(t["nv"])]
+
+        def rects(t):
+            out = [(t["x"] - t["w"] // 2, min(t["ya"], t["yend"]), t["x"] + t["w"] // 2, max(t["ya"], t["yend"]))]
+            if t["via"]:
+                lw = max(land, t["w"]) // 2
+                out.append((t["x"] - lw, t["yb"] - land // 2, t["x"] + lw, t["yb"] + land // 2))
+            return out
+
+        def clash(a, b):
+            """Different nets closer than M1.2a; same net: a gap narrower than M1.2a, or two vias on one bus
+            closer than V1.2a without being the same via."""
+            same = a["net"] == b["net"]
+            if same and a["via"] and b["via"] and a["yb"] == b["yb"] and \\
+                    any(0 < abs(xa - xb) < VV for xa in vxs(a) for xb in vxs(b)):
+                return True
+''')
+
+rep('''        moved = 0
+        for k, a in enumerate(stubs):
+            if not any(clash(a, b) for b in stubs if b is not a):
+                continue
+            if a["xmax"] <= a["xmin"]:
+                continue                                         # fixed; the other one moves when its turn comes
+            same = {b["x"] for b in stubs if b is not a and b["net"] == a["net"] and b["via"] and a["via"]
+                    and b["yb"] == a["yb"] and a["xmin"] <= b["x"] <= a["xmax"]}
+            cands = sorted(set(range(a["xmin"], a["xmax"] + 1, 10)) | same, key=lambda xx: abs(xx - a["x"]))
+            for xx in cands:
+                a["x"] = xx
+                if not any(clash(a, b) for b in stubs if b is not a):
+                    moved += 1
+                    break
+''', '''        moved = 0
+
+        def place(a):
+            same = {b["x"] for b in stubs if b is not a and b["net"] == a["net"] and b["via"] and a["via"]
+                    and b["yb"] == a["yb"] and a["xmin"] <= b["x"] <= a["xmax"]}
+            cands = sorted(set(range(a["xmin"], a["xmax"] + 1, 10)) | same, key=lambda xx: abs(xx - a["x"]))
+            x_was = a["x"]
+            for xx in cands:
+                a["x"] = xx
+                if not any(clash(a, b) for b in stubs if b is not a):
+                    return True
+            a["x"] = x_was
+            return False
+
+        for k, a in enumerate(stubs):
+            if not any(clash(a, b) for b in stubs if b is not a):
+                continue
+            if a["pad"] is None and a["xmax"] <= a["xmin"]:
+                continue                                         # fixed; the other one moves when its turn comes
+            if place(a):
+                moved += 1
+                continue
+            while a["pad"] is not None and a["nv"] > 1:          # fewer vias, narrower stub, more room to move
+                set_nv(a, a["nv"] - 1)
+                if place(a):
+                    moved += 1
+                    break
+        self.info["vias_per_stub"] = sorted({(t["net"], t["nv"]) for t in stubs if t["via"] and t["pad"]})
+        self.info["stubs_reduced"] = [(t["net"], round(t["x"] / 1000, 3), t["nv0"], t["nv"])
+                                      for t in stubs if t["pad"] and t["nv"] < t["nv0"]]
+''')
+
+rep('''            if t["via"]:
+                self.box("m1", t["x"] - land // 2, t["yb"] - land // 2, t["x"] + land // 2, t["yb"] + land // 2)
+                self.via1(t["x"], t["yb"])
+''', '''            if t["via"]:
+                lw = max(land, t["w"]) // 2
+                self.box("m1", t["x"] - lw, t["yb"] - land // 2, t["x"] + lw, t["yb"] + land // 2)
+                for xv in vxs(t):
+                    self.via1(xv, t["yb"])
+''')
+open(p, "w").write(s)
+EOF
+grep -n "vland\|fit_nv\|set_nv" scripts/primitives/nmos/line_array.py | head
+```
+
+</details>
+
+*[Check run_nmos command-line usage (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^def main\|^if __name__/,$p' scripts/primitives/nmos/run_nmos.py | head -40
+```
+
+</details>
+
+*[Build and check bg_npair_slot with multi-via stubs (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; mkdir -p $S/mv && cd scripts/primitives/nmos && time python3 run_nmos.py bg_npair_slot --out $S/mv 2>&1 | tail -5; python3 -c "
+import json,glob
+for f in glob.glob('$S/mv/verification/bg_npair_slot/*.json'): print(f)
+"; ls $S/mv/verification/bg_npair_slot/
+```
+
+</details>
+
+*[Read bg_npair_slot_legible.png (in the cloud container; image shown to the assistant).]*
+
+Four vias per stub on the 5 µm islands, two on the 1 µm dummies, and the cell size is unchanged; all checks pass. Running the other eight gate-line cells next.
+
+*[Called ToolSearch (0 lines of output).  
+Set task 11 to in_progress.]*
+
+*[Build and check the other eight gate-line cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 run_nmos.py oa_npair_slot oa_triode_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad nmirror_tree_rb --out $S/mv > $S/mv/run8.log 2>&1; echo EXIT $?
+```
+
+</details>
+
+While those run: my earlier experiment `exp/line_form.py` already converts the finger-row cells into gate lines. Reviewing it against the template's pure-row pattern (P1).
+
+*[Read the earlier line-form experiment (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; ls $S/exp; wc -l $S/exp/line_form.py; sed -n 1,200p $S/exp/line_form.py
+```
+
+</details>
+
+*[Read nmirror_tree_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Device lists of the cells to rotate (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives && ls netlist | head -40; for c in nmirror_tree_pad nmirror_tree_s2d_pad nmirror_tree_slot nsink_d2s_pad nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nsw_rb_slot; do echo "== $c"; grep -i "^m\|^x" netlist/$c.cdl 2>/dev/null | awk '{print $2,$3,$4,$5,$6,$7,$8,$9,$10}' | sort | uniq -c | head -20; done
+```
+
+</details>
+
+*[Find where the reference netlists live (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls netlist/schematic | head; ls layout | head -5; ls verification/nmirror_tree_pad/ verification/nmirror_tree_pad/lvs 2>/dev/null | head -20
+```
+
+</details>
+
+*[Summarize fingers per device for the cells to rotate (in the cloud container; 90 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in nmirror_tree_pad nmirror_tree_s2d_pad nmirror_tree_slot nsink_d2s_pad nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nsw_rb_slot nsw_s2d_pad; do echo "== $c"; python3 - "$c" <<'EOF'
+import json,sys,collections
+c=sys.argv[1]
+j=json.load(open(f"layout/{c}.json"))
+fs=j.get("fingers",[])
+cnt=collections.Counter((f.get("dev"),f["g"],f["a"],f["b"],f["w"],f["l"]) for f in fs)
+for k,v in sorted(cnt.items(), key=lambda kv: str(kv[0])): print("  ",v,"x",k)
+print("   rows:", len(set(f["row"] for f in fs)), " size", j.get("width"), "x", j.get("height"))
+EOF
+done
+```
+
+</details>
+
+*[Check progress of the eight-cell run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cat $S/mv/run8.log | tail -15
+```
+
+</details>
+
+*[List generator functions in nmos_arrays (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && grep -n "^def \|^    return\|PRIMITIVES\[" nmos_arrays.py | head -80
+```
+
+</details>
+
+*[Read the mirror, tree and sink generators (in the cloud container; 158 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 223,312p nmos_arrays.py; sed -n 423,490p nmos_arrays.py
+```
+
+</details>
+
+Checking how the finger-row builder sizes its P+ tap strip in a channel, so the gate-line form can reuse the same dimensions for a vss-only source channel.
+
+*[Read rules and tap strip code in mos_array (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 49,75p mos_array.py; grep -n "tap\|strip" mos_array.py | head -60
+```
+
+</details>
+
+*[Read the tap-strip drawing code; check the run (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 476,525p mos_array.py; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -3 $S/mv/run8.log
+```
+
+</details>
+
+*[Read the earlier line-form estimates (in the cloud container; 81 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 -c "
+import json; d=json.load(open('$S/exp/exp_results.json')); print(type(d)); 
+import pprint
+if isinstance(d,dict):
+  for k,v in list(d.items())[:20]: print(k, str(v)[:300])
+else: pprint.pprint(d[:10])
+"; tail -3 $S/mv/run8.log
+```
+
+</details>
+
+*[Wait briefly and check the eight-cell run (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 60; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cat $S/mv/run8.log; ls $S/mv/verification/
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+*[Show results and via counts per cell (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -12 $S/mv/run8.log; cd $S/mv/layout && for c in *.json; do python3 -c "
+import json,sys; j=json.load(open('$c')); print('${c%.json}', 'vias', j.get('vias_per_stub'), 'reduced', j.get('stubs_reduced'))"; done
+```
+
+</details>
+
+*[Read the nab_d2s_pad DRC violations (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; ls $S/mv/verification/nab_d2s_pad/drc; cat $S/mv/verification/nab_d2s_pad/drc/*.txt 2>/dev/null | head -30; python3 - <<EOF
+import klayout.rdb as rdb, glob
+for f in glob.glob("$S/mv/verification/nab_d2s_pad/drc/*.lyrdb"):
+    db = rdb.ReportDatabase(""); db.load(f)
+    for cat in db.each_category():
+        if cat.num_items():
+            print(cat.name(), cat.num_items())
+            for it in db.each_item_per_category(cat.rdb_id()):
+                for v in it.each_value(): print("   ", str(v)[:160]); break
+EOF
+```
+
+</details>
+
+*[Dump shapes near the M1 spacing violation (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 - <<EOF
+import klayout.db as db
+ly = db.Layout(); ly.read("$S/mv/layout/gds/nab_d2s_pad.gds")
+top = ly.top_cell()
+box = db.Box(db.Point(2300, 4300), db.Point(3700, 5600))
+for L in [(34,0),(35,0),(30,0),(22,0),(33,0),(36,0)]:
+    li = ly.find_layer(*L)
+    if li is None: continue
+    r = db.Region(top.begin_shapes_rec(li)).merged() & db.Region(box)
+    for p in r.each(): print(L, p.bbox())
+EOF
+```
+
+</details>
+
+*[Add island pads as obstacles and Euclidean corner spacing (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/primitives/nmos/line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+
+rep('''        def rects(t):
+            out = [''', '''        # fixed Metal1: the islands' terminal pads (a stub of the facing line may land next to them)
+        pads = []
+        for i, p in enumerate(plans):
+            for d in p["isl"]:
+                for net, yc in ((d["s"], e + co // 2), (d["d"], p["ytop"] - e - co // 2)):
+                    ya, yb = sorted((Y(i, yc - co // 2 - m1e), Y(i, yc + co // 2 + m1e)))
+                    pads.append(dict(net=net, fixed=[(X(i, d["x0"] + e - m1e), ya, X(i, d["x1"] - e + m1e), yb)],
+                                     via=False))
+
+        def rects(t):
+            if "fixed" in t:
+                return t["fixed"]
+            out = [''')
+
+rep('''            for (ax0, ay0, ax1, ay1) in rects(a):
+                for (bx0, by0, bx1, by1) in rects(b):
+                    g = max(bx0 - ax1, ax0 - bx1, by0 - ay1, ay0 - by1)
+                    if (0 < g < M1S) if same else (g < M1S):
+                        return True
+            return False
+''', '''            for (ax0, ay0, ax1, ay1) in rects(a):
+                for (bx0, by0, bx1, by1) in rects(b):
+                    gx, gy = max(bx0 - ax1, ax0 - bx1), max(by0 - ay1, ay0 - by1)
+                    g = (gx * gx + gy * gy) ** 0.5 if (gx > 0 and gy > 0) else max(gx, gy)   # corners: Euclidean
+                    if (0 < g < M1S) if same else (g < M1S):
+                        return True
+            return False
+
+        others = lambda a: [b for b in stubs if b is not a] + pads
+''')
+# use obstacles in the resolver and the final check
+rep('''                if not any(clash(a, b) for b in stubs if b is not a):
+                    return True
+            a["x"] = x_was''', '''                if not any(clash(a, b) for b in others(a)):
+                    return True
+            a["x"] = x_was''')
+rep('''        for k, a in enumerate(stubs):
+            if not any(clash(a, b) for b in stubs if b is not a):
+                continue
+            if a["pad"] is None''', '''        for k, a in enumerate(stubs):
+            if not any(clash(a, b) for b in others(a)):
+                continue
+            if a["pad"] is None''')
+rep('''        bad = [(a["net"], b["net"], a["x"]) for k, a in enumerate(stubs) for b in stubs[k + 1:] if clash(a, b)]''',
+    '''        bad = [(a["net"], b["net"], a["x"]) for k, a in enumerate(stubs) for b in stubs[k + 1:] + pads if clash(a, b)]''')
+open(p, "w").write(s)
+EOF
+grep -n "others(a)\|+ pads" scripts/primitives/nmos/line_array.py
+```
+
+</details>
+
+*[Check how cells are built for a quick test (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['nab_d2s_pad','ncasc_d2s_pad','ncasc_s2d_pad','oa_npair_slot','bg_npair_slot','nmirror_bd_slot','nfold_rb_slot','oa_triode_slot','nmirror_tree_rb']:
+    a = nmos_arrays.PRIMITIVES[n]()
+    arr = nmos_arrays.build.__globals__['LineArray'](a) if isinstance(a, nmos_arrays.LineSpec) else None
+" 2>&1 | tail -3; grep -n "^def build" -A 15 nmos_arrays.py | head -20
+```
+
+</details>
+
+*[Find how run_nmos instantiates line cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def make\|LineArray(" run_nmos.py | head -5
+```
+
+</details>
+
+*[Quick build of the line cells with the new clash test (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 192,206p run_nmos.py && python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['nab_d2s_pad','ncasc_d2s_pad','ncasc_s2d_pad','oa_npair_slot','bg_npair_slot','nmirror_bd_slot','nfold_rb_slot','oa_triode_slot','nmirror_tree_rb']:
+    spec = nmos_arrays.PRIMITIVES[n]()
+    a = LineArray(spec)
+    print(n, a.info['width'], a.info['height'], 'reduced', a.info['stubs_reduced'])
+" 2>&1 | tail -12
+```
+
+</details>
+
+*[Bridge same-net landings to pads; rebuild all line cells (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "scripts/primitives/nmos/line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+rep('''            for (ax0, ay0, ax1, ay1) in rects(a):
+                for (bx0, by0, bx1, by1) in rects(b):
+                    gx, gy = max(bx0 - ax1, ax0 - bx1), max(by0 - ay1, ay0 - by1)
+                    g = (gx * gx + gy * gy) ** 0.5 if (gx > 0 and gy > 0) else max(gx, gy)   # corners: Euclidean
+''', '''            pad_pair = same and ("fixed" in a or "fixed" in b)
+            for (ax0, ay0, ax1, ay1) in rects(a):
+                for (bx0, by0, bx1, by1) in rects(b):
+                    gx, gy = max(bx0 - ax1, ax0 - bx1), max(by0 - ay1, ay0 - by1)
+                    if pad_pair and -gx >= M1W and 0 < gy < M1S:
+                        continue                                 # same-net pad above / below: bridged below
+                    g = (gx * gx + gy * gy) ** 0.5 if (gx > 0 and gy > 0) else max(gx, gy)   # corners: Euclidean
+''')
+rep('''        others = lambda a: [b for b in stubs if b is not a] + pads
+''', '''        others = lambda a: [b for b in stubs if b is not a] + pads
+
+        def bridges():
+            out = []
+            for t in stubs:
+                for q in pads:
+                    if q["net"] != t["net"]:
+                        continue
+                    for (ax0, ay0, ax1, ay1) in rects(t):
+                        for (bx0, by0, bx1, by1) in q["fixed"]:
+                            gx, gy = max(bx0 - ax1, ax0 - bx1), max(by0 - ay1, ay0 - by1)
+                            if -gx >= M1W and 0 < gy < M1S:
+                                out.append((max(ax0, bx0), min(ay1, by1), min(ax1, bx1), max(ay0, by0)))
+            return out
+''')
+rep('''        M1S = R["m1_sp"]
+        LY_PAD''', '''        M1S = R["m1_sp"]
+        M1W = 230                                                # M1.1 minimum width
+        LY_PAD''')
+rep('''        for t in stubs:
+            self.box("m1", t["x"] - t["w"] // 2, t["ya"], t["x"] + t["w"] // 2, t["yend"])''',
+'''        for (bx0, by0, bx1, by1) in bridges():                  # a landing next to a same-net pad: merge them
+            self.box("m1", bx0, by0, bx1, by1)
+        self.info["pad_bridges"] = len(bridges())
+        for t in stubs:
+            self.box("m1", t["x"] - t["w"] // 2, t["ya"], t["x"] + t["w"] // 2, t["yend"])''')
+open(p, "w").write(s)
+EOF
+cd scripts/primitives/nmos && python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['nab_d2s_pad','ncasc_d2s_pad','ncasc_s2d_pad','oa_npair_slot','bg_npair_slot','nmirror_bd_slot','nfold_rb_slot','oa_triode_slot','nmirror_tree_rb']:
+    spec = nmos_arrays.PRIMITIVES[n]()
+    a = LineArray(spec)
+    print(n, a.info['width'], a.info['height'], 'bridges', a.info['pad_bridges'], 'reduced', a.info['stubs_reduced'])
+" 2>&1 | tail -12
+```
+
+</details>
+
+Bridges only merge same-net Metal1. Re-running the nine cells through all checks.
+
+*[Re-check the nine gate-line cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 run_nmos.py bg_npair_slot oa_npair_slot oa_triode_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad nmirror_tree_rb --out $S/mv > $S/mv/run9.log 2>&1; echo EXIT $?; tail -11 $S/mv/run9.log
+```
+
+</details>
+
+*[Re-read the line plan section (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 76,125p line_array.py
+```
+
+</details>
+
+*[Read mos_array's open ring side handling (in the cloud container; 67 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "iqo\|open_margin\|ring\[\"W\"\]\|ring\[\"E\"\]\|not ring\[" mos_array.py | head -30; sed -n 425,475p mos_array.py
+```
+
+</details>
+
+Adding open/absent ring sides too: nen_s2d_pad and nsw_s2d_pad stay ringless (checked in the P+ fixture), and nmirror_tree_s2d_pad keeps its open west side for abutment. Writing the builder changes.
+
+*[Builder: ring sides, dummy straps, local nets, tap channels (part 1) (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "scripts/primitives/nmos/line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+
+# options
+rep('''        ring_net = s.ring_net
+        lines = s.lines''', '''        ring_net = s.ring_net
+        ring = dict(N=True, S=True, E=True, W=True)
+        ring.update(getattr(s, "ring", None) or {})
+        DSTRAP = lo_.get("dummy_strap", False)    # D = S = ring-net dummies: Metal1 strap over the island
+        TAPS = lo_.get("taps", False)             # a shared channel of the ring net only: P+ tap strip
+        lines = s.lines''')
+
+# out sides only where the ring is; dummy straps and local nets skip buses
+rep('''            out = set()
+            if i == 0:
+                out.add(bot)
+            if i == nl - 1:
+                out.add(top)''', '''            out = set()
+            if i == 0 and ring["S"]:
+                out.add(bot)
+            if i == nl - 1 and ring["N"]:
+                out.add(top)''')
+rep('''            for d in isl:
+                add("s", d["s"])
+                add("d", d["d"])
+            add("d", ln["gate"])''', '''            local = set(ln.get("local", []))
+            for d in isl:
+                d["strap"] = DSTRAP and d["s"] == d["d"] == ring_net
+                if d["s"] not in local:
+                    add("s", d["s"])
+                if d["d"] not in local and not d["strap"]:
+                    add("d", d["d"])
+            add("d", ln["gate"])''')
+rep('''            plans.append(dict(o=o, Lg=Lg, isl=isl, x_last=x_last, ytop=ytop, bot=bot, top=top, out=out, need=need,
+                              ly=ly, px0=px0, px1=px1, ex0=ex0, ex1=ex1))''', '''            plans.append(dict(o=o, Lg=Lg, isl=isl, x_last=x_last, ytop=ytop, bot=bot, top=top, out=out, need=need,
+                              ly=ly, px0=px0, px1=px1, ex0=ex0, ex1=ex1, local=local))''')
+
+# ext: an open outer side keeps the implants inside
+rep('''            if side == "s":
+                base = max(base, EC)''', '''            if side == "s":
+                base = max(base, EC)
+            base = max(base, lo_.get("min_ext", 0))''')
+
+# tap channels in the stack
+rep('''        yoff, busy = [], [dict(s={}, d={}) for _ in range(nl)]
+        gap_nets = {}''', '''        yoff, busy = [], [dict(s={}, d={}) for _ in range(nl)]
+        gap_nets = {}
+        TW = um(s.ring_w)                                        # tap strip: one contact row, as wide as the ring
+        TG = R["imp_enc_comp"] + R["imp_to_comp"] + 10           # N+ of the islands, P+ of the strip: 0.40 um
+        taps = []                                                # (y0, y1) of the tap strips
+        tap_side = {}                                            # (line, local side) -> (y0, y1) of its strip''')
+rep('''                if share:
+                    nets = merged(i)
+                    gap_nets[i] = nets
+                    for j, net in enumerate(nets):''', '''                if share and TAPS and merged(i) == [ring_net]:
+                    ty0 = y + TG
+                    taps.append((ty0, ty0 + TW))
+                    tap_side[(i, p["top"])] = tap_side[(i + 1, q["bot"])] = (ty0, ty0 + TW)
+                    gap_nets[i] = ["P+ tap " + ring_net]
+                    y = ty0 + TW + TG
+                elif share:
+                    nets = merged(i)
+                    gap_nets[i] = nets
+                    for j, net in enumerate(nets):''')
+open(p, "w").write(s)
+EOF
+grep -n "busy\[i\]\[side\]\[net\]\|for side, net, yc in" scripts/primitives/nmos/line_array.py
+```
+
+</details>
+
+*[Re-read the outline and stub sections (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && sed -n 205,232p line_array.py && sed -n 266,282p line_array.py
+```
+
+</details>
+
+*[Builder: open ring sides, tap strips, straps, bridges (part 2) (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "scripts/primitives/nmos/line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+
+rep('''        in_s, in_n = y_lo - RGP, y_hi + RGP
+        ox0, ox1 = in_w - RWd - RM, in_e + RWd + RM
+        oy0, oy1 = in_s - RWd - RM, in_n + RWd + RM
+        ring_box = dict(S=(in_w - RWd, in_s - RWd, in_e + RWd, in_s), N=(in_w - RWd, in_n, in_e + RWd, in_n + RWd),
+                        W=(in_w - RWd, in_s - RWd, in_w, in_n + RWd), E=(in_e, in_s - RWd, in_e + RWd, in_n + RWd))''',
+'''        in_s, in_n = y_lo - RGP, y_hi + RGP
+        OMx = um(lo_.get("open_margin", 0.30))                   # content to outline on a side without ring
+        ox0 = (in_w - RWd - RM) if ring["W"] else -OMx
+        ox1 = (in_e + RWd + RM) if ring["E"] else max(x_lines_end, x_right) + OMx
+        oy0 = (in_s - RWd - RM) if ring["S"] else y_lo - OMx
+        oy1 = (in_n + RWd + RM) if ring["N"] else y_hi + OMx
+        iqo = R["imp_to_comp"]                                   # at an open side the ring bars stop this far inside
+        rx0 = in_w - RWd if ring["W"] else ox0 + iqo             # (their P+ still extends beyond COMP, PP.5di)
+        rx1 = in_e + RWd if ring["E"] else ox1 - iqo
+        ry0 = in_s - RWd if ring["S"] else oy0 + iqo
+        ry1 = in_n + RWd if ring["N"] else oy1 - iqo
+        ring_box = dict(S=(rx0, in_s - RWd, rx1, in_s), N=(rx0, in_n, rx1, in_n + RWd),
+                        W=(in_w - RWd, ry0, in_w, ry1), E=(in_e, ry0, in_e + RWd, ry1))''')
+
+rep('''                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:''',
+'''                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
+                    if (side == "d" and d["strap"]) or net in p["local"]:
+                        continue                                 # drawn with the pads (strap / local bridge)
+                    if net == ring_net and (i, side) in tap_side:
+                        ty0, ty1 = tap_side[(i, side)]
+                        edge = ty0 if gdir(i, side) > 0 else ty1
+                        wr = max(sw, min(vland(nv), pad[1] - pad[0]))
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, wr, via=False)
+                        continue
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:''')
+
+# pads: dummy straps and local bridges as fixed metal
+rep('''        pads = []
+        for i, p in enumerate(plans):
+            for d in p["isl"]:
+                for net, yc in ((d["s"], e + co // 2), (d["d"], p["ytop"] - e - co // 2)):
+                    ya, yb = sorted((Y(i, yc - co // 2 - m1e), Y(i, yc + co // 2 + m1e)))
+                    pads.append(dict(net=net, fixed=[(X(i, d["x0"] + e - m1e), ya, X(i, d["x1"] - e + m1e), yb)],
+                                     via=False))
+''', '''        pads = []
+        extra_m1 = []                                            # dummy straps, local bridges (drawn as they are)
+        for i, p in enumerate(plans):
+            ytp = p["ytop"]
+            for d in p["isl"]:
+                for net, yc in ((d["s"], e + co // 2), (d["d"], ytp - e - co // 2)):
+                    ya, yb = sorted((Y(i, yc - co // 2 - m1e), Y(i, yc + co // 2 + m1e)))
+                    pads.append(dict(net=net, fixed=[(X(i, d["x0"] + e - m1e), ya, X(i, d["x1"] - e + m1e), yb)],
+                                     via=False))
+                if d["strap"]:                                   # D = S dummy: one Metal1 plate over the island
+                    ya, yb = sorted((Y(i, e - m1e), Y(i, ytp - e + m1e)))
+                    extra_m1.append(dict(net=ring_net, via=False,
+                                         fixed=[(X(i, d["x0"] + e - m1e), ya, X(i, d["x1"] - e + m1e), yb)]))
+            for net in sorted(p["local"]):                       # series node: bridge between adjacent terminals
+                for side, yc in (("s", e + co // 2), ("d", ytp - e - co // 2)):
+                    k_ = [k for k, d in enumerate(p["isl"]) if d[side] == net]
+                    if not k_:
+                        continue
+                    assert k_ == list(range(k_[0], k_[-1] + 1)) and len(k_) > 1, \\
+                        f"local net {net}: terminals must be adjacent on one side"
+                    ya, yb = sorted((Y(i, yc - co // 2 - m1e), Y(i, yc + co // 2 + m1e)))
+                    extra_m1.append(dict(net=net, via=False,
+                                         fixed=[(X(i, p["isl"][k_[0]]["x0"] + e - m1e), ya,
+                                                 X(i, p["isl"][k_[-1]]["x1"] - e + m1e), yb)]))
+        pads += extra_m1
+''')
+
+# draw extra metal with the stubs
+rep('''        for (bx0, by0, bx1, by1) in bridges():                  # a landing next to a same-net pad: merge them''',
+'''        for t in extra_m1:
+            for (bx0, by0, bx1, by1) in t["fixed"]:
+                self.box("m1", bx0, by0, bx1, by1)
+        for (bx0, by0, bx1, by1) in bridges():                  # a landing next to a same-net pad: merge them''')
+
+# ring drawing: skip open sides, implant at open ends
+rep('''                if net == ring_net:
+                    for side in "WE":
+                        bx0, _, bx1, _ = ring_box[side]
+                        self.via1((bx0 + bx1) // 2, gy)''', '''                if net == ring_net:
+                    for side in "WE":
+                        if not ring[side]:
+                            continue
+                        bx0, _, bx1, _ = ring_box[side]
+                        self.via1((bx0 + bx1) // 2, gy)''')
+rep('''        for side in "SNWE":
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)
+            self.box("m1", x0, y0, x1, y1)
+            iq = R["imp_to_comp"]
+            if side == "S":
+                self.box("pplus", ox0, oy0, ox1, y1 + iq)
+            elif side == "N":
+                self.box("pplus", ox0, y0 - iq, ox1, oy1)
+            elif side == "W":
+                self.box("pplus", ox0, oy0, x1 + iq, oy1)
+            else:
+                self.box("pplus", x0 - iq, oy0, ox1, oy1)''', '''        for side in "SNWE":
+            if not ring[side]:
+                continue
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)
+            self.box("m1", x0, y0, x1, y1)
+            iq = R["imp_to_comp"]
+            if side == "S":
+                self.box("pplus", ox0 if ring["W"] else x0 - iq, oy0, ox1 if ring["E"] else x1 + iq, y1 + iq)
+            elif side == "N":
+                self.box("pplus", ox0 if ring["W"] else x0 - iq, y0 - iq, ox1 if ring["E"] else x1 + iq, oy1)
+            elif side == "W":
+                self.box("pplus", ox0, oy0 if ring["S"] else y0 - iq, x1 + iq, oy1 if ring["N"] else y1 + iq)
+            else:
+                self.box("pplus", x0 - iq, oy0 if ring["S"] else y0 - iq, ox1, oy1 if ring["N"] else y1 + iq)''')
+rep('''                cols = (x0 + e + co // 2, x1 - e - co // 2) if two else ((x0 + x1) // 2,)
+                segs = [(y0 + RWd + 350, y1 - RWd - 350)]''', '''                cols = (x0 + e + co // 2, x1 - e - co // 2) if two else ((x0 + x1) // 2,)
+                segs = [((y0 + RWd + 350) if ring["S"] else (y0 + e), (y1 - RWd - 350) if ring["N"] else (y1 - e))]''')
+
+# tap strips after the ring; Dualgate etc.
+rep('''        self.box("dualgate", ox0, oy0, ox1, oy1)
+        self.box("prbnd", ox0, oy0, ox1, oy1)''', '''        # tap strips: P+ COMP, one contact row, Metal1; joined to the ring sides (east: short of the straps)
+        for (ty0, ty1) in taps:
+            xa = (in_w - RWd) if ring["W"] else rx0
+            east = ring["E"] and not straps
+            xb = (min(straps.values()) - land // 2 - 260) if straps else ((in_e + RWd) if ring["E"] else rx1)
+            iq = R["imp_to_comp"]
+            self.box("comp", xa, ty0, xb, ty1)
+            self.box("m1", xa, ty0, xb, ty1)
+            self.box("pplus", xa - (0 if ring["W"] else iq), ty0 - iq, xb + (0 if east else iq), ty1 + iq)
+            self.contacts_x((in_w + 300) if ring["W"] else (xa + e), (in_e - 300) if east else (xb - e),
+                            (ty0 + ty1) // 2)
+        self.box("dualgate", ox0, oy0, ox1, oy1)
+        self.box("prbnd", ox0, oy0, ox1, oy1)''')
+rep('''                         ring_net=ring_net, ring=dict(N=True, S=True, E=True, W=True),''',
+    '''                         ring_net=ring_net, ring=dict(ring), dummy_straps=DSTRAP,
+                         tap_strips=[(round((a + dy) / 1000, 3), round((b + dy) / 1000, 3)) for a, b in taps],''')
+# ring pins only for drawn sides -- handled by the continue above
+open(p, "w").write(s)
+EOF
+grep -n "def contacts_x" -A 14 scripts/primitives/nmos/mos_array.py | head -16
+```
+
+</details>
+
+*[Show the nine-cell check results (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -10 $S/mv/run9.log
+```
+
+</details>
+
+*[XOR the rebuilt cells against the checked ones (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 - <<EOF
+import klayout.db as db, nmos_arrays
+from line_array import LineArray
+def xor(a, b):
+    la, lb = db.Layout(), db.Layout(); la.read(a); lb.read(b)
+    tot = 0
+    for li in la.layer_indexes():
+        info = la.get_info(li)
+        lj = lb.find_layer(info.layer, info.datatype)
+        ra = db.Region(la.top_cell().begin_shapes_rec(li))
+        rb = db.Region(lb.top_cell().begin_shapes_rec(lj)) if lj is not None else db.Region()
+        tot += (ra ^ rb).count()
+    return tot
+for n in "bg_npair_slot oa_npair_slot oa_triode_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad nmirror_tree_rb".split():
+    a = LineArray(nmos_arrays.PRIMITIVES[n]())
+    a.ly.write("$S/x_%s.gds" % n)
+    print(n, "XOR", xor("$S/x_%s.gds" % n, "$S/mv/layout/gds/%s.gds" % n))
+EOF
+```
+
+</details>
+
+XOR 0 for all nine. Regenerating them into `macros/nmos_primitives` in the background for the commit, while I write the tree and sink specs.
+
+*[Regenerate the nine cells into the repository outputs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/primitives/nmos/run_nmos.py bg_npair_slot oa_npair_slot oa_triode_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad nmirror_tree_rb > $S/mv/run_repo9.log 2>&1; echo EXIT $?; tail -10 $S/mv/run_repo9.log
+```
+
+</details>
+
+While the regeneration runs: the series-node cells (nen, nmisc) get an internal net (kpm, pde) with no pin. Checking how the reference netlist chooses its ports.
+
+*[Read the netlist writer in mos_array (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 570,607p mos_array.py; grep -n "def devices_merged" -A 12 mos_array.py | head -14
+```
+
+</details>
+
+*[Read the line spec helpers and RELAYOUT table (in the cloud container; 202 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 603,631p nmos_arrays.py; sed -n 680,852p nmos_arrays.py
+```
+
+</details>
+
+*[Add the reworked specs and build them once (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> nmos_arrays.py <<'EOF'
+
+
+# ---- rework, owner 2026-12-09 ("accepting your step-1 work was completely premature"): ------------------------------
+# finger-row cells turned into gate lines ("rotate transistors by 90 degrees, connect poly by abutment"), Metal1 stubs
+# wide enough for 2 to 4 vias (line_array.py), small or differently sized transistors out of the arrays (the l2 stages
+# place them as single devices), series nodes as short local bridges ("reverse direction of one long transistor").
+# Template: the IHP primitive skills (sg13cmos5l_cm_ip__single2diff2single, sudel_buecher,
+# agents/A3_oa_nmos_primitives/out/skill and agents/A4_oa_pmos_primitives/out/skill): rotated fingers on one gate
+# strip, narrow end dummies with a Metal1 strap (D = S), ties only where latch-up needs them, small devices out of the
+# matched array or as a coda.
+REWORK_OPTS = dict(COMPACT, dummy_strap=True, taps=True)
+
+
+def _leg_lines(rows, drains, gate, w, l, fingers=2, coda=None):
+    """Lines from a placement pattern of legs (one row of the pattern = one gate line, same order): every leg is
+    `fingers` islands of w (its drain, source `vss`), '*' a dummy leg (D = S = `vss`, strapped), narrow end dummies.
+    coda: {line index: [islands]} appended after that line's east end dummy (not part of the matched pattern)."""
+    lines = []
+    for r, q in enumerate(rows):
+        isl = [_dum(END_DUM)]
+        for d in q:
+            for _ in range(fingers):
+                isl.append(_dum(w) if d == "*" else _isl(d, w, "vss", drains[d]))
+        isl.append(_dum(END_DUM))
+        isl += [dict(x) for x in (coda or {}).get(r, [])]
+        lines.append(dict(gate=gate, l=l, islands=isl))
+    return lines
+
+
+def nmirror_tree_pad_line(**k):
+    """Output pad tree on gate `ni` (NI diode `ni`, NBP `vbp`, NABP `vabp`; legs of 2 x 1.5 / 6 um) in the same
+    3 x 3 leg pattern as before (cc_grid), each pattern row one gate line `ni`, L 6 um; NBPC (`vbpc`, 2 x 1.2 um) as a
+    coda at the east end of line 2; BN (`vbn` diode, one island 6 / 6 um) on its own gate line `vbn` on top.
+    Lines up / down / up / down: drain sides of lines 0-1 and 2-3 share one set of buses, the `vss` sources of
+    lines 1-2 share a P+ tap strip."""
+    rows = cc_grid(TREE_LEGS, 3, 3, weights=dict.fromkeys(TREE_LEGS, 1.0), yscale=0.7)
+    lines = _leg_lines(rows, TREE_DRAINS, "ni", 1.5, 6.0,
+                       coda={2: [_isl("NBPC", 1.2, "vss", "vbpc"), _isl("NBPC", 1.2, "vss", "vbpc")]})
+    lines.append(dict(gate="vbn", l=6.0, islands=[_isl("BN", 6.0, "vss", "vbn")]))
+    lg = {d: chr(65 + i) for i, d in enumerate(TREE_LEGS)}
+    return _line_spec("nmirror_tree_pad", lines, 1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(lg.get(d, d) for d in q) for q in rows] + ["BN"],
+                                legend=lg), **{**CKW, **k})
+
+
+def nmirror_tree_slot_line(**k):
+    """Output pad tree, slot form: the 1-D pattern of legs as before (cc_rows); NI, NBP, NABP on gate line `ni`
+    (NBPC 2 x 1.2 um as the coda at its east end), BN (2 legs, gate `vbn`) on its own line above; drain sides facing
+    (one set of buses)."""
+    legs = dict(TREE_LEGS, BN=2)
+    seq = cc_rows(legs, 1)[0]
+    ni = [d for d in seq if d != "BN"]
+    lines = _leg_lines([ni], TREE_DRAINS, "ni", 1.5, 6.0,
+                       coda={0: [_isl("NBPC", 1.2, "vss", "vbpc"), _isl("NBPC", 1.2, "vss", "vbpc")]})
+    lines += _leg_lines([["BN", "BN"]], TREE_DRAINS, "vbn", 1.5, 6.0)
+    lg = {d: chr(65 + i) for i, d in enumerate(legs)}
+    return _line_spec("nmirror_tree_slot", lines, 1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(lg[d] for d in ni), "DD"], legend=lg), **{**CKW, **k})
+
+
+def nmirror_tree_s2d_pad_line(**k):
+    """Input pad tree on gate `ni`: NI (diode) and NBP (`vbp`), 2 legs of 2 x 1.5 / 6 um each, on ONE gate line
+    (dummy NI NBP NBP NI dummy, common centroid along the line), NBPC (`vbpc`, 2 x 1.2 um) as the coda. No west ring
+    side (abuts the sink cell's east ring, l2-input-pad, task R)."""
+    lines = _leg_lines([["NI", "NBP", "NBP", "NI"]], dict(NI="ni", NBP="vbp"), "ni", 1.5, 6.0,
+                       coda={0: [_isl("NBPC", 1.2, "vss", "vbpc"), _isl("NBPC", 1.2, "vss", "vbpc")]})
+    k.setdefault("ring", dict(N=True, S=True, E=True, W=False))
+    return _line_spec("nmirror_tree_s2d_pad", lines, 1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["*IIPPPPII* CC"]), **{**CKW, **k})
+
+
+def nsink_d2s_pad_line(**k):
+    """Fold sinks SX (`x`), SY (`y`) of the output pad, gate `vbn`, legs of 2 x 4.5 / 6 um, 4 legs each, in the same
+    3 x 3 leg pattern as before (one dummy leg in the centre), each pattern row one gate line."""
+    legs = dict(SX=4, SY=4)
+    rows = cc_grid(legs, 3, 3, weights=dict.fromkeys(legs, 1.0), yscale=0.7)
+    lines = _leg_lines(rows, dict(SX="x", SY="y"), "vbn", 4.5, 6.0)
+    return _line_spec("nsink_d2s_pad", lines, 4.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(dict(SX="X", SY="Y").get(d, d) for d in q) for q in rows]),
+                      **{**CKW, **k})
+
+
+def nsink_s2d_line(rows=3, cols=6, name="nsink_s2d_pad", **k):
+    """Input pad sink group S (17 fingers 6 / 6 um on gate `vbn`: SX 5, SY 5, SXC 3, SYC 3, BN 1) in the same
+    cc_grid pattern as before, each pattern row one gate line of islands 6 um wide (pattern dummies keep 6 um,
+    end dummies 1 um, all strapped D = S = `vss`)."""
+    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                   pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)])
+    drains = dict(X="x", Y="y", P="xc", Q="yc", B="vbn")
+    names = dict(X="SX", Y="SY", P="SXC", Q="SYC", B="BN")
+    lines = []
+    for q in grid:
+        isl = [_dum(END_DUM)] + [_dum(6.0) if d == "*" else _isl(names[d], 6.0, "vss", drains[d]) for d in q] \
+            + [_dum(END_DUM)]
+        lines.append(dict(gate="vbn", l=6.0, islands=isl))
+    return _line_spec(name, lines, 6.0, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(q) for q in grid], legend=names), **{**CKW, **k})
+
+
+def nsink_s2d_pad_line(**k):
+    return nsink_s2d_line(3, 6, "nsink_s2d_pad", **k)
+
+
+def nsink_s2d_narrow_line(**k):
+    return nsink_s2d_line(6, 3, "nsink_s2d_narrow", **k)
+
+
+def nsink_s2d_el_line(**k):
+    return nsink_s2d_line(9, 2, "nsink_s2d_el", **k)
+
+
+def nsw_rb_slot_line(**k):
+    """Switches of the replica bias, 1 / 1 um each: gate line `en_b` with TDN (s `vss`, d `ni`), SPD (s `vss`,
+    d `vcm`), SPD (s `vss`, d `vref`); gate line `en` with TGN (s `ni`, d `iref`) above it, its source `ni` facing
+    the `ni` drain of TDN (one shared bus)."""
+    l0 = [_isl("TDN", 1.0, "vss", "ni"), _isl("SPD_vcm", 1.0, "vss", "vcm"), _isl("SPD_vref", 1.0, "vss", "vref")]
+    l1 = [_isl("TGN", 1.0, "ni", "iref")]
+    return _line_spec("nsw_rb_slot", [dict(gate="en_b", l=1.0, islands=l0), dict(gate="en", l=1.0, islands=l1)],
+                      1.0, 1.0, opts=dict(COMPACT, orient=[1, 1]), meta=dict(pattern=["TDN SPD SPD", "TGN"]),
+                      **{**CKW, **k})
+
+
+def nsw_s2d_pad_line(**k):
+    """Input pad enable switches of one size (1 / 1 um) on ONE gate line `en_3v3_b`: TDN (s `vss`, d `ni`), TPN
+    (s `voutp`, d `vcm`), TNN (s `voutn`, d `vcm`); one Metal2 bus per net. TGN (2 / 1 um, gate `en_3v3`) and BNC
+    (`vbnc` diode, 1 / 15 um) are out of this cell (owner, 9 Dec: "break up array of differently sized
+    transistors"): the l2 stage places them as single transistors. No guard ring (abuts its neighbours)."""
+    isl = [_isl("TDN", 1.0, "vss", "ni"), _isl("TPN", 1.0, "voutp", "vcm"), _isl("TNN", 1.0, "voutn", "vcm")]
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
+    return _line_spec("nsw_s2d_pad", [dict(gate="en_3v3_b", l=1.0, islands=isl)], 1.0, 1.0,
+                      opts=dict(COMPACT, min_ext=0.30), meta=dict(pattern=["TDN TPN TNN"]), **{**CKW, **k})
+
+
+def nen_s2d_pad_line(**k):
+    """Input pad enable keeper: KP1 (`en_3v3` - `kpm`) and KP2 (`kpm` - `vss`), 1 / 25 um each, on ONE gate line
+    `en_b`; KP2 turned the other way (owner, 9 Dec: "reverse direction of one long transistor"), so that both `kpm`
+    terminals are side by side and joined by a Metal1 bridge (no bus). IN (2 / 1 um) is out of this cell: the l2
+    stage places it. No guard ring; cell turned 90 degrees (gate line vertical)."""
+    isl = [_isl("KP1", 1.0, "kpm", "en_3v3"), _isl("KP2", 1.0, "kpm", "vss")]
+    k.setdefault("ring", dict(N=False, S=False, E=False, W=False))
+    return _line_spec("nen_s2d_pad", [dict(gate="en_b", l=25.0, islands=isl, local=["kpm"])], 1.0, 25.0,
+                      opts=dict(COMPACT, min_ext=0.30, rotate=90), meta=dict(pattern=["KP1 KP2 (kpm bridged)"]),
+                      **{**CKW, **k})
+
+
+def nmisc_d2s_pad_line(**k):
+    """Output pad power-down pair PDE1 (`en_3v3` - `pde`, diode-connected) and PDE2 (`pde` - `vss`), 0.5 / 50 um,
+    on ONE gate line `en_3v3`; PDE2 turned the other way, both `pde` terminals joined by a Metal1 bridge. The short
+    transistors (DC1, DC2, DC3, IEN, TGN, TDN, SABN) and the `vbnc` diode BNC are out of this cell (owner, 9 Dec):
+    the l2 stage places them as single transistors. Cell turned 90 degrees (gate line vertical)."""
+    isl = [_isl("PDE1", 0.5, "pde", "en_3v3"), _isl("PDE2", 0.5, "pde", "vss")]
+    return _line_spec("nmisc_d2s_pad", [dict(gate="en_3v3", l=50.0, islands=isl, local=["pde"])], 0.5, 50.0,
+                      opts=dict(COMPACT, rotate=90), meta=dict(pattern=["PDE1 PDE2 (pde bridged)"]),
+                      **{**CKW, **k})
+
+
+REWORK = {
+    "nmirror_tree_pad": nmirror_tree_pad_line,
+    "nmirror_tree_slot": nmirror_tree_slot_line,
+    "nmirror_tree_s2d_pad": nmirror_tree_s2d_pad_line,
+    "nsink_d2s_pad": nsink_d2s_pad_line,
+    "nsink_s2d_pad": nsink_s2d_pad_line,
+    "nsink_s2d_narrow": nsink_s2d_narrow_line,
+    "nsink_s2d_el": nsink_s2d_el_line,
+    "nsw_rb_slot": nsw_rb_slot_line,
+    "nsw_s2d_pad": nsw_s2d_pad_line,
+    "nen_s2d_pad": nen_s2d_pad_line,
+    "nmisc_d2s_pad": nmisc_d2s_pad_line,
+}
+PRIMITIVES.update(REWORK)
+EOF
+python3 - <<'EOF'
+import nmos_arrays
+from line_array import LineArray
+for n in nmos_arrays.REWORK:
+    try:
+        a = LineArray(nmos_arrays.PRIMITIVES[n]())
+        print(f"{n:22s} {a.info['width']:7.2f} x {a.info['height']:6.2f}  vias {sorted(set(v for _, v in a.info['vias_per_stub']))} taps {len(a.info['tap_strips'])} straps {a.info['straps']} red {len(a.info['stubs_reduced'])}")
+    except Exception as ex:
+        import traceback; print(n, "ERROR", repr(ex)[:300])
+EOF
+```
+
+</details>
+
+*[Use tb 0.22 for the reworked cells and rebuild (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "nmos_arrays.py"
+s = open(p).read()
+a = 'REWORK_OPTS = dict(COMPACT, dummy_strap=True, taps=True)'
+assert s.count(a) == 1
+s = s.replace(a, '''# tb 0.22 um: a via landing of the facing line on the bus next to a line keeps M1.2a (0.23 um) from that line's
+# contact pads (with 0.15 um only a same-net pad could sit under it).
+REWORK_OPTS = dict(COMPACT, dummy_strap=True, taps=True, tb=0.22)''')
+s = s.replace('''                      1.0, 1.0, opts=dict(COMPACT, orient=[1, 1]), meta=dict(pattern=["TDN SPD SPD", "TGN"]),''',
+              '''                      1.0, 1.0, opts=dict(COMPACT, orient=[1, 1], tb=0.22), meta=dict(pattern=["TDN SPD SPD", "TGN"]),''')
+open(p, "w").write(s)
+EOF
+python3 - <<'EOF'
+import nmos_arrays
+from line_array import LineArray
+for n in list(nmos_arrays.REWORK):
+    try:
+        a = LineArray(nmos_arrays.PRIMITIVES[n]())
+        print(f"{n:22s} {a.info['width']:7.2f} x {a.info['height']:6.2f} = {a.info['area']:7.1f}  vias {sorted(set(v for _, v in a.info['vias_per_stub']))} taps {len(a.info['tap_strips'])} straps {len(a.info['straps'])} red {len(a.info['stubs_reduced'])} moved {a.info['stubs_moved']}")
+    except Exception as ex:
+        print(n, "ERROR", repr(ex)[:300])
+EOF
+```
+
+</details>
+
+All eleven reworked cells build. The repository regeneration of the nine multi-via cells has finished; checking its results and the git state before committing them.
+
+*[Check regeneration results and changed paths (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -10 $S/mv/run_repo9.log; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | awk '{print $2}' | sed 's|/[^/]*$||' | sort | uniq -c
+```
+
+</details>
+
+Committing the multi-via builder and the nine regenerated cells now. `nmos_arrays.py` with the new specs waits until those eleven cells are checked.
+
+*[Commit the multi-via builder and nine cells (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/primitives/nmos/line_array.py macros/nmos_primitives/layout macros/nmos_primitives/render macros/nmos_primitives/verification && git status --short | grep -v "^M \|^A " | head; git commit -q -F - <<'EOF'
+l1-nmos-arrays: multi-via S/D stubs in the gate-line builder (owner rework, 9 Dec)
+
+Owner, 2026-12-09: "widen drain and source connections to allow more than 1 via (3 or 4)" for bg_npair_slot,
+ncasc_d2s_pad, ncasc_s2d_pad, nfold_rb_slot, and "if possible" for nab_d2s_pad, nmirror_bd_slot,
+nmirror_tree_rb, oa_npair_slot, oa_triode_slot.
+
+line_array.py:
+- every island's source / drain stub is as wide as a row of n vias (n = what the island's contact pad holds,
+  at most 4: 1 um islands 2, 1.5 um 3, 2 um and wider 4) and lands on its Metal2 bus with n vias;
+- the clash test now also knows the islands' contact pads (fixed Metal1) and measures corners by Euclidean
+  distance (as the DRC does); a stub that collides is moved first, then narrowed one via at a time;
+- a landing next to a same-net pad of the facing line gets a Metal1 bridge (merged, no notch);
+- new options, off by default (for the reworked finger-row cells, next commit): dummy_strap (D = S dummies
+  strapped by one Metal1 plate), taps (a shared channel of the ring net only is a P+ tap strip), local nets
+  (series node bridged between adjacent terminals, no bus), open / absent ring sides, min_ext.
+
+Vias per stub now: bg_npair_slot 4; ncasc_d2s_pad, ncasc_s2d_pad, nfold_rb_slot, oa_npair_slot 4 (end dummies 2);
+nmirror_bd_slot 3; nmirror_tree_rb, oa_triode_slot 2 (1.2 / 1 um islands); nab_d2s_pad 4, except seven stubs
+in its shared centre channel with 1 to 3 (crossings). Cell sizes and pins unchanged.
+All nine: KLayout DRC / LVS, Magic DRC, netgen LVS and the negative LVS test pass.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git log --oneline -1; git status --short | head -5
+```
+
+</details>
+
+*[Push the branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -2
+```
+
+</details>
+
+Pushed (4b8c663b). Now running the full checks on the eleven reworked cells in the background; meanwhile I fix the oversized poly gate connections in oa_nsmall_slot.
+
+*[Full checks of the eleven reworked cells (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; mkdir -p $S/rw; python3 scripts/primitives/nmos/run_nmos.py nmirror_tree_pad nmirror_tree_slot nmirror_tree_s2d_pad nsink_d2s_pad nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nsw_rb_slot nsw_s2d_pad nen_s2d_pad nmisc_d2s_pad --out $S/rw > $S/rw/run.log 2>&1; echo EXIT $?; tail -12 $S/rw/run.log
+```
+
+</details>
+
+*[Read oa_nsmall_slot_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Find the gate head code in mos_array (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && grep -n "head0\|head\b\|\"head\"\|hd\[" mos_array.py | head -40
+```
+
+</details>
+
+*[Read the row plan and gate head drawing (in the cloud container; 104 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 175,222p mos_array.py; sed -n 365,420p mos_array.py
+```
+
+</details>
+
+*[Per-segment gate heads in the finger-row builder (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "mos_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+rep('''                self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, p["head0"]))''',
+    '''                # gate head just above the finger's own COMP (owner, 9 Dec: "get rid of unnecessarily wide poly
+                # gate connections"): a short device in a row of tall ones no longer runs its poly up to the row's head
+                self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, Ws + R["head_gap"]))''')
+rep('''            for f in p["fingers"]:
+                if runs and runs[-1][2] == f[2] and runs[-1][3] == f[5] and f[0] - runs[-1][1] <= p["SD"]:
+                    runs[-1][1] = f[1]
+                else:
+                    runs.append([f[0], f[1], f[2], f[5]])
+            for (hx0, hx1, net, si) in runs:
+                self.box("poly", hx0, Y(i, p["head0"]), hx1, Y(i, p["head0"] + p["head_h"]))
+                self.contacts_x(hx0 + R["poly_enc_co"], hx1 - R["poly_enc_co"], Y(i, p["headc"]))
+                mh = R["m1_head_h"] // 2
+                self.box("m1", hx0, Y(i, p["headc"] - mh), hx1, Y(i, p["headc"] + mh))
+                yb = p["yg"][net]
+                if yb != p["headc"]:
+                    sx = snap((hx0 + hx1) // 2)
+                    self.box("m1", sx - land // 2, Y(i, p["headc"]), sx + land // 2, Y(i, yb + land // 2))
+                    self.via1(sx, Y(i, yb))''', '''            for f in p["fingers"]:
+                if runs and runs[-1][2] == f[2] and runs[-1][3] == f[5] and f[0] - runs[-1][1] <= p["SD"]:
+                    runs[-1][1] = f[1]
+                else:
+                    runs.append([f[0], f[1], f[2], f[5], f[6]])
+            for (hx0, hx1, net, si, Ws) in runs:
+                h0 = Ws + R["head_gap"]                          # this segment's head (its own W)
+                hc = h0 + p["head_h"] // 2
+                self.box("poly", hx0, Y(i, h0), hx1, Y(i, h0 + p["head_h"]))
+                self.contacts_x(hx0 + R["poly_enc_co"], hx1 - R["poly_enc_co"], Y(i, hc))
+                mh = R["m1_head_h"] // 2
+                self.box("m1", hx0, Y(i, hc - mh), hx1, Y(i, hc + mh))
+                yb = p["yg"][net]
+                if yb != hc:
+                    sx = snap((hx0 + hx1) // 2)
+                    self.box("m1", sx - land // 2, Y(i, min(hc, yb) - land // 2 if yb < hc else hc),
+                             sx + land // 2, Y(i, yb + land // 2))
+                    self.via1(sx, Y(i, yb))''')
+open(p, "w").write(s)
+EOF
+python3 - <<'EOF'
+import nmos_arrays
+for n in ["oa_nsmall_slot", "bg_nsmall_slot"]:
+    a = nmos_arrays.MosArray(nmos_arrays.PRIMITIVES[n]())
+    print(n, a.info["width"], a.info["height"])
+    a.ly.write(f"/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/{n}_head.gds")
+EOF
+```
+
+</details>
+
+*[Check the rework run progress (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cat $S/rw/run.log | tail -5; ls $S/rw/render 2>/dev/null | head -30
+```
+
+</details>
+
+*[Read nmirror_tree_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Read the IHP process part of the template skill (in the cloud container; 137 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ihp_skill/sudelbuecher/sg13cmos5l_IOPadDiff2Single_build/agents; cat $A/A3_oa_nmos_primitives/out/skill/ihp_sg13cmos5l/SKILL_draft.md; head -60 $A/A3_oa_nmos_primitives/out/skill/ihp_sg13cmos5l/rules.md
+```
+
+</details>
+
+*[Look for existing skill locations in this project (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls -a .claude 2>/dev/null; git ls-tree -r --name-only origin/sudel_buecher 2>/dev/null | grep -i "skill" | head; ls /home/user/sudel 2>/dev/null | head; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -4 $S/rw/run.log
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).  
+Read nmirror_tree_slot_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Read the backannotation doc layout (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/migration/l1-nmos-arrays/ && head -40 docs/migration/l1-nmos-arrays/BACKANNOTATION.md && grep -n "^## \|^### " docs/migration/l1-nmos-arrays/BACKANNOTATION.md | head -30
+```
+
+</details>
+
+*[Wrote SKILL.md (in the cloud container).  
+Wrote gf180mcuD.md (in the cloud container; 1 lines of output).  
+Set task 11 to completed.  
+Set task 12 to in_progress.  
+Set task 13 to in_progress.]*
+
+*[Check the rework run progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cat $S/rw/run.log | grep -v "^\s*$" | tail -8; ls $S/rw/render | sed 's/_.*//' | sort -u | tr '\n' ' '
+```
+
+</details>
+
+*[Read nsink_s2d_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Island counts per device in the reworked cells (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 - <<'EOF'
+import nmos_arrays, collections
+from line_array import LineArray
+for n in nmos_arrays.REWORK:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]())
+    c = collections.OrderedDict()
+    for f in a.info["fingers"]:
+        k = (f["dev"], f["w"], f["l"])
+        c[k] = c.get(k, 0) + 1
+    print(f"{n}: " + "; ".join(f"{d} {cnt}x{w:g}/{l:g}" for (d, w, l), cnt in c.items()))
+EOF
+```
+
+</details>
+
+*[Add the rework section to BACKANNOTATION.md (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "docs/migration/l1-nmos-arrays/BACKANNOTATION.md"
+s = open(p).read()
+anchor = "## Task R step 1 (owner decisions 8 Dec;"
+assert s.count(anchor) == 1
+new = '''## Rework, owner corrections of 9 Dec (gate lines, multi-via stubs, devices out of the arrays)
+
+Finger W and L of every matched device are unchanged. In a gate line every finger is its own COMP island with its own
+source and drain contact row (no diffusion shared between neighbouring fingers): on the sheet a device of n fingers
+becomes **m = n** (separate islands) instead of nf = n, and its junction areas (AS / AD, PS / PD) come from the
+extraction, not from the nf formula. Dummies: end dummies 1 um wide (D = S = `vss`, G = the line's gate), pattern
+dummies keep the device width.
+
+| Cell | Device / sheet | Change | Sheet action |
+| --- | --- | --- | --- |
+| `nmirror_tree_pad` | NI 4 x 1.5, NBP 4 x 1.5, NABP 8 x 1.5, NBPC 2 x 1.2 (L 6), BN 1 x 6 / 6 | gate lines `ni` (3) and `vbn` (1); dummies 6 x 1.0 + 2 x 1.5 (were 8 x 1.5) | m = finger count |
+| `nmirror_tree_slot` | NI 4, NBP 4, NABP 8, BN 4 islands of 1.5 / 6; NBPC 2 x 1.2 | gate lines `ni` and `vbn` (BN no longer in the `ni` row); dummies 4 x 1.0 (were 2 x 1.5) | m = finger count |
+| `nmirror_tree_s2d_pad` | NI 4 x 1.5, NBP 4 x 1.5, NBPC 2 x 1.2 (L 6) | ONE gate line (was four rows + one); dummies 2 x 1.0 (were 8 x 1.5) | m = finger count |
+| `nsink_d2s_pad` | SX, SY 8 x 4.5 / 6 each | three gate lines `vbn`; dummies 6 x 1.0 + 2 x 4.5 (were 8 x 4.5) | m = 8 |
+| `nsink_s2d_pad` | SX 5, SY 5, SXC 3, SYC 3, BN 1 islands of 6 / 6 | three gate lines; dummies 6 x 1.0 + 1 x 6 (were 7 x 6) | m = finger count |
+| `nsink_s2d_narrow` | as above | six gate lines; dummies 12 x 1.0 + 1 x 6 (were 13 x 6) | the same |
+| `nsink_s2d_el` | as above | nine gate lines; dummies 18 x 1.0 + 1 x 6 (were 19 x 6) | the same |
+| `nsw_rb_slot` | TDN, SPD (2), TGN, 1 / 1 | gate lines `en_b` (TDN, SPD, SPD) and `en` (TGN) | none |
+| `nsw_s2d_pad` | TGN (2 / 1, gate `en_3v3`), BNC (`vbnc` diode, 1 / 15) | **out of the cell**: the l2 stage places them as single transistors | instances move to the block sheet / layout |
+| `nen_s2d_pad` | IN (2 / 1) | **out of the cell** (l2 places it) | the same |
+| `nen_s2d_pad` | KP2 (`kpm` - `vss`) | S / D swapped on the line (symmetric device), `kpm` bridged to KP1 | none |
+| `nmisc_d2s_pad` | DC1, DC2, DC3 (2 / 2), IEN, TGN, TDN, SABN (L 0.7), BNC (1 / 12) | **out of the cell** (l2 places them) | instances move to the block sheet / layout |
+| `nmisc_d2s_pad` | PDE2 (`pde` - `vss`) | S / D swapped, `pde` bridged to PDE1 | none |
+| `oa_nsmall_slot`, `bg_nsmall_slot` | all | gate heads per device (shorter field poly over the small devices); devices unchanged | none |
+| all gate-line cells | S / D stubs | 2 to 4 Via1 per terminal (was 1) | none (PEX) |
+
+'''
+s = s.replace(anchor, new + anchor)
+open(p, "w").write(s)
+EOF
+grep -n "^## " docs/migration/l1-nmos-arrays/BACKANNOTATION.md
+```
+
+</details>
+
+*[Check the rework run progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; grep -v "^\s*$" $S/rw/run.log | tail -14; ls $S/rw/render | sed 's/_legible.*\|_detail.*\|_abutment.*\|\.png//' | sort -u | tr '\n' ' '
+```
+
+</details>
+
+*[Read nen_s2d_pad_legible.png (in the cloud container; image shown to the assistant).  
+Read nsw_rb_slot_legible.png (in the cloud container; image shown to the assistant).  
+Read nsw_s2d_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+Two failures to look at: nmirror_tree_s2d_pad fails KLayout DRC, and nen_s2d_pad fails LVS in both tools. The other nine reworked cells pass everything.
+
+*[Inspect the DRC and LVS failures (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 - <<EOF
+import klayout.rdb as rdb, glob
+for f in glob.glob("$S/rw/verification/nmirror_tree_s2d_pad/drc/*.lyrdb"):
+    db = rdb.ReportDatabase(""); db.load(f)
+    for cat in db.each_category():
+        if cat.num_items():
+            print(cat.name(), cat.num_items())
+            for it in list(db.each_item_per_category(cat.rdb_id()))[:3]:
+                for v in it.each_value(): print("   ", str(v)[:160])
+EOF
+ls $S/rw/verification/nen_s2d_pad/ $S/rw/verification/nen_s2d_pad/lvs; grep -i -m5 "mismatch\|error\|net.*not\|pin" $S/rw/verification/nen_s2d_pad/lvs/*.log | head; grep -n "def build_fixture" -A 40 /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos/run_nmos.py | grep -n "side\|pins" | head
+```
+
+</details>
+
+*[Look up the DV.8 rule in the PDK deck (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "DV.8\|DV\.6\|DV.5" /foss/pdks/gf180mcuD/libs.tech/klayout/drc/rule_decks/*.drc 2>/dev/null | head -10
+```
+
+</details>
+
+*[Find the DV.8 rule text (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "DV\.8" /foss/pdks/gf180mcuD/libs.tech/klayout/ 2>/dev/null | head -3; f=$(grep -rln "DV\.8" /foss/pdks/gf180mcuD/libs.tech/klayout/ 2>/dev/null | head -1); grep -n "DV\.8\|DV\.5\|DV\.6\|DV\.7" "$f" | head -12
+```
+
+</details>
+
+*[Bare DRC of ringless cells and the fixture code (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; for c in nsw_s2d_pad nen_s2d_pad; do echo "== $c bare"; cat $S/rw/verification/$c/bare_drc/result.txt 2>/dev/null | head -8; done; sed -n 125,185p /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos/run_nmos.py
+```
+
+</details>
+
+*[Find how the bare DRC result is used (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && grep -n "bare" run_nmos.py | head -20
+```
+
+</details>
+
+*[Read how the DRC column is set (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 228,262p run_nmos.py
+```
+
+</details>
+
+*[Fixture for S/N pins, DRC column, 0.40 open margin (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "run_nmos.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+rep('''               drc="PASS" if r["drc"]["pass"] else "FAIL",''',
+    '''               drc="PASS" if (r["drc"]["pass"] and (not fixture or fixture["bare_ok"])) else "FAIL",''')
+rep('''    the tap"): the cell inside a one-row P+ ring 0.30 um outside its outline, the ring tied to the cell's ring-net
+    Metal2 pins on W and E by Metal2 + Via1, as the block will.''', '''    the tap"): the cell inside a one-row P+ ring 0.30 um outside its outline, the ring tied to the cell's ring-net
+    Metal2 pins (W / E, or S / N for a cell turned 90 degrees) by Metal2 + Via1, as the block will.''')
+rep('''    tie_y = sorted({round(off + p["y"] * 1000) for p in ties})''',
+    '''    tie_y = sorted({round(off + p["y"] * 1000) for p in ties if p["side"] in "WE"})
+    tie_x = sorted({round(off + p["x"] * 1000) for p in ties if p["side"] in "SN"})''')
+rep('''        if k in "SN":
+            n = (c - a - 2 * e + sp) // (co + sp)
+            xs = a + ((c - a) - (n * co + (n - 1) * sp)) // 2
+            yc = (b + d) // 2
+            for i in range(n):
+                box("contact", xs + i * (co + sp), yc - co // 2, xs + i * (co + sp) + co, yc + co // 2)''',
+'''        if k in "SN":
+            yc = (b + d) // 2
+            segs = [(a + e, c - e)]
+            for tx in tie_x:                                    # no contact under a tie via
+                sa, sb = segs.pop()
+                segs += [(sa, tx - 400), (tx + 400, sb)]
+            for (sa, sb) in segs:
+                if sb - sa < co:
+                    continue
+                n = (sb - sa + sp) // (co + sp)
+                xs = sa + ((sb - sa) - (n * co + (n - 1) * sp)) // 2
+                for i in range(n):
+                    box("contact", xs + i * (co + sp), yc - co // 2, xs + i * (co + sp) + co, yc + co // 2)''')
+rep('''    for p in ties:
+        y = round(off + p["y"] * 1000); bw = round(p["width"] * 1000)
+        if p["side"] == "W":''', '''    for p in ties:
+        y = round(off + p["y"] * 1000); bw = round(p["width"] * 1000)
+        if p["side"] in "SN":
+            x = round(off + p["x"] * 1000)
+            if p["side"] == "S":
+                yr = y0i - RW // 2
+                box("m2", x - bw // 2, yr - land // 2, x + bw // 2, off + 400)
+            else:
+                yr = y1i + RW // 2
+                box("m2", x - bw // 2, off + H - 400, x + bw // 2, yr + land // 2)
+            fx.shapes(li["via1"]).insert(db.Box(x - v1 // 2, yr - v1 // 2, x + v1 // 2, yr + v1 // 2))
+            continue
+        if p["side"] == "W":''')
+open(p, "w").write(s)
+
+p = "line_array.py"
+s = open(p).read()
+a = '''        OMx = um(lo_.get("open_margin", 0.30))                   # content to outline on a side without ring'''
+assert s.count(a) == 1
+s = s.replace(a, '''        OMx = um(lo_.get("open_margin", 0.40))                   # content to outline without ring (DV.8: poly 0.40)''')
+open(p, "w").write(s)
+EOF
+grep -n "contacts\|segs" run_nmos.py | sed -n 1,4p; python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['nmirror_tree_s2d_pad','nsw_s2d_pad','nen_s2d_pad']:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]()); print(n, a.info['width'], a.info['height'])"
+```
+
+</details>
+
+*[Re-check the fixed cells and the two finger-row cells (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 scripts/primitives/nmos/run_nmos.py nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad oa_nsmall_slot bg_nsmall_slot --out $S/rw > $S/rw/run2.log 2>&1; echo EXIT $?; tail -6 $S/rw/run2.log; for c in nsw_s2d_pad nen_s2d_pad; do cat $S/rw/verification/$c/bare_drc/result.txt; done
+```
+
+</details>
+
+While that runs: the latch-up check (LU.3 distance, LU.7 tap ratio) on the reworked cells, using l2-slot's `lu_check.py`.
+
+*[Check the latch-up checker's interface (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; head -40 $S/lu/lu_check.py | grep -n "usage\|argv\|def \|Usage" ; grep -n "^def \|argv" $S/lu/lu_check.py | head
+```
+
+</details>
+
+*[Latch-up check of the reworked and multi-via cells (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd $S/rw/layout/gds && ls; python3 $S/lu/lu_check.py nmirror_tree_pad.gds nmirror_tree_slot.gds nsink_d2s_pad.gds nsink_s2d_pad.gds nsink_s2d_narrow.gds nsink_s2d_el.gds nsw_rb_slot.gds nmisc_d2s_pad.gds 2>&1 | tail -15; cd $S/mv/layout/gds && python3 $S/lu/lu_check.py *.gds 2>&1 | tail -12
+```
+
+</details>
+
+*[Two-row tap strip for nsink_s2d_pad; check LU.7 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+rep('''        TW = um(s.ring_w)                                        # tap strip: one contact row, as wide as the ring''',
+    '''        TROWS = int(lo_.get("tap_rows", 1))                      # tap strip: one contact row, as wide as the ring;
+        TW = um(s.ring_w) if TROWS == 1 else snap(2 * co + R["co_sp"] + 2 * e)   # two rows where LU.7 needs them''')
+rep('''            self.contacts_x((in_w + 300) if ring["W"] else (xa + e), (in_e - 300) if east else (xb - e),
+                            (ty0 + ty1) // 2)''', '''            for yc in (((ty0 + ty1) // 2,) if TROWS == 1 else (ty0 + e + co // 2, ty1 - e - co // 2)):
+                self.contacts_x((in_w + 300) if ring["W"] else (xa + e), (in_e - 300) if east else (xb - e), yc)''')
+open(p, "w").write(s)
+p = "nmos_arrays.py"
+s = open(p).read()
+a = '''def nsink_s2d_pad_line(**k):
+    return nsink_s2d_line(3, 6, "nsink_s2d_pad", **k)'''
+assert s.count(a) == 1
+s = s.replace(a, '''def nsink_s2d_pad_line(**k):
+    """Three lines leave one `vss` channel: its tap strip has two contact rows (LU.7 guideline 3 %: 2.9 % with one)."""
+    spec = nsink_s2d_line(3, 6, "nsink_s2d_pad", **k)
+    spec.line_opts["tap_rows"] = 2
+    return spec''')
+open(p, "w").write(s)
+EOF
+python3 -c "
+import nmos_arrays
+from line_array import LineArray
+a = LineArray(nmos_arrays.PRIMITIVES['nsink_s2d_pad']()); print(a.info['width'], a.info['height'], a.info['tap_strips'])
+a.ly.write('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/nsink_s2d_pad_t2.gds')" && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/lu/lu_check.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/nsink_s2d_pad_t2.gds | tail -1
+```
+
+</details>
+
+*[Read nsink_d2s_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+nsink_d2s_pad matches too: the centre dummy leg is strapped and has no drain stub, and there are 4 vias per stub. Now the documentation; first the current SUMMARY.md structure.
+
+*[Read the SUMMARY.md outline (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "^#\|^| Cell\|^| cell" docs/migration/l1-nmos-arrays/SUMMARY.md | head -30; wc -l docs/migration/l1-nmos-arrays/SUMMARY.md; sed -n 1,30p docs/migration/l1-nmos-arrays/SUMMARY.md
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).  
+Read nmisc_d2s_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Compare pin nets before and after the rework (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 - <<EOF
+import json, sys
+sys.path.insert(0, "scripts/primitives/nmos")
+import nmos_arrays
+from line_array import LineArray
+for n in nmos_arrays.REWORK:
+    old = json.load(open(f"macros/nmos_primitives/layout/{n}.json"))
+    a = LineArray(nmos_arrays.PRIMITIVES[n]())
+    po = sorted({p["net"] for p in old["pins"]}); pn = sorted({p["net"] for p in a.info["pins"]})
+    so = sorted({(p["net"], p["side"]) for p in old["pins"]}); sn = sorted({(p["net"], p["side"]) for p in a.info["pins"]})
+    print(f"{n:22s} gone {sorted(set(po)-set(pn))} new {sorted(set(pn)-set(po))}  sides {''.join(sorted({s for _, s in sn}))} (was {''.join(sorted({s for _, s in so}))})")
+EOF
+```
+
+</details>
+
+*[Add the rework section to SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l1-nmos-arrays/SUMMARY.md"
+s = open(p).read()
+anchor = "## At the top: assumptions and departures"
+assert s.count(anchor) == 1
+new = '''## Rework after the owner's corrections of 9 Dec
+
+The owner: "accepting your step-1 work was completely premature", with a list of corrections per cell. Template now
+followed: the IHP primitive skills of the predecessor project (`sg13cmos5l_cm_ip__single2diff2single`, branch
+`sudel_buecher`, `agents/A3_oa_nmos_primitives/out/skill`, `agents/A4_oa_pmos_primitives/out/skill`). Lessons as
+a project skill: `.claude/skills/gate-line-mos-primitives/` (rules R1-R9, gf180mcuD values and pitfalls). Device
+changes for the sheets: `BACKANNOTATION.md`, first section. **None of this has been reviewed by the owner yet.**
+
+| Cell | Owner's correction | Now | W x H um before -> after | Vias per S/D stub |
+| --- | --- | --- | --- | --- |
+| `bg_npair_slot` | widen S/D for 3 or 4 vias | wide stubs | 28.28 x 17.32 (same) | 4 (dummies 2) |
+| `ncasc_d2s_pad`, `ncasc_s2d_pad` | the same | wide stubs | 39.34 x 15.12, 26.96 x 14.44 (same) | 4 (dummies 2) |
+| `nfold_rb_slot` | the same | wide stubs | 43.88 x 6.84 (same) | 4 |
+| `nab_d2s_pad` | widen if possible | wide stubs | 27.29 x 12.44 (same) | 4; seven stubs in the crossing centre channel 1 to 3 |
+| `nmirror_bd_slot` | widen if possible | wide stubs | 21.88 x 11.74 (same) | 3 (1.5 um islands) |
+| `nmirror_tree_rb` | widen if possible | wide stubs | 20.28 x 10.53 (same) | 2 (1.2 um islands) |
+| `oa_npair_slot` | widen if possible | wide stubs | 56.92 x 16.10 (same) | 4 (dummies 2) |
+| `oa_triode_slot` | widen if possible | wide stubs | 12.28 x 23.24 (same) | 2 (1 um islands) |
+| `nmirror_rb_slot` | widen if possible | retired since 3 Dec (`RETIRED.md`); not reworked | - | - |
+| `nmirror_tree_pad` | rotate 90 deg, poly by abutment | gate lines `ni` x 3 (same leg pattern) + `vbn` (BN); NBPC coda | 59.24 x 27.16 -> 22.96 x 37.22 (1609 -> 855 um2) | 2 to 4 |
+| `nmirror_tree_slot` | the same | gate lines `ni` (NBPC coda) and `vbn` (BN), drain sides facing | 164.00 x 10.71 -> 39.12 x 19.98 (1756 -> 782 um2) | 3 (NBPC 2) |
+| `nmirror_tree_s2d_pad` | the same | ONE gate line `ni` (I P P I in legs), NBPC coda; west side open as before | 29.85 x 22.61 -> 23.46 x 11.26 (675 -> 264 um2) | 3 (NBPC 2) |
+| `nsink_d2s_pad` | the same | three gate lines `vbn` (same leg pattern), P+ tap strip in the `vss` channel | 58.46 x 24.91 -> 37.84 x 28.50 (1456 -> 1078 um2) | 4 |
+| `nsink_s2d_pad` | the same | three gate lines (same cc_grid), tap strip with two contact rows (LU.7) | 62.18 x 35.79 -> 48.40 x 31.59 (2225 -> 1529 um2) | 3 to 4 |
+| `nsink_s2d_narrow` | the same | six gate lines, two tap strips | 41.66 x 64.10 -> 29.32 x 56.44 (2670 -> 1655 um2) | 4 |
+| `nsink_s2d_el` | the same | nine gate lines, four tap strips | 33.86 x 88.45 -> 22.96 x 82.20 (2995 -> 1887 um2) | 4 |
+| `nsw_rb_slot` | rotate, abutment, widen | gate lines `en_b` (TDN, SPD, SPD) and `en` (TGN), `ni` shared | 10.24 x 9.31 -> 7.60 x 10.36 | 2 (1 um islands) |
+| `nsw_s2d_pad` | rotate same-size devices, no duplicate M2, widen, break up | TDN, TPN, TNN on ONE line `en_3v3_b`, one bus per net; TGN, BNC out (l2) | 26.73 x 12.15 -> 6.04 x 6.46 | 2 |
+| `nen_s2d_pad` | gates by abutment, reverse one, short `kpm`, IN out | KP1, KP2 on ONE line `en_b`, `kpm` bridged (no pin); IN out (l2); turned 90 deg | 28.95 x 13.65 -> 28.83 x 4.68 | 2 |
+| `nmisc_d2s_pad` | the same, short ones out, no redundant M2 | PDE1, PDE2 on ONE line `en_3v3`, `pde` bridged (no pin); DC1-3, IEN, TGN, TDN, SABN, BNC out (l2); turned 90 deg | 58.60 x 24.31 -> 53.87 x 5.24 | 1 (0.5 um islands) |
+| `oa_nsmall_slot` | l2 breaks it up; no over-wide poly | gate heads per device (short devices' poly ends above their own COMP) | 13.66 x 18.31 (same) | - |
+| `bg_nsmall_slot` | (not listed; same builder) | the same | 11.34 x 17.41 (same) | - |
+
+Pins: same nets everywhere, except `nsw_s2d_pad` (no `en_3v3`, `iref`, `vbnc`), `nen_s2d_pad` (no `kpm`; pins now
+on S / N, turned) and `nmisc_d2s_pad` (only `en_3v3`, `vss` left). Latch-up (l2-slot's `lu_check.py`): LU.3 at most
+7.48 um in all cells, LU.7 3.0 % to 75 % (nsink_s2d_pad 3.6 % with the two-row strip, 2.9 % with one).
+
+'''
+s = s.replace(anchor, new + anchor)
+open(p, "w").write(s)
+EOF
+echo ok
+```
+
+</details>
+
+*[Show the five-cell re-check results (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -7 $S/rw/run2.log; cat $S/rw/verification/n*_s2d_pad/bare_drc/result.txt
+```
+
+</details>
+
+All five pass, and the bare ringless cells now show only DF.14_MV. Checking the oa_nsmall_slot poly visually.
+
+*[Read oa_nsmall_slot_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Regenerate and check all 21 cells into the repository (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 scripts/primitives/nmos/run_nmos.py all > $S/run_all.log 2>&1; echo EXIT $?; tail -23 $S/run_all.log
+```
+
+</details>
+
+While the full run goes (~15–20 min), checking that the PRIMITIVES.md generator copes with the new specs.
+
+*[Read the PRIMITIVES.md generator (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && sed -n 1,60p doc_nmos.py | head -80; grep -n "def \|meta\[" doc_nmos.py | head -30
+```
+
+</details>
+
+*[Read the per-cell section generator (in the cloud container; 67 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 158,224p doc_nmos.py
+```
+
+</details>
+
+*[Read the rest of the PRIMITIVES.md preamble (in the cloud container; 88 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 60,150p doc_nmos.py
+```
+
+</details>
+
+*[PRIMITIVES.md generator: rework preamble and gate-line legend (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "doc_nmos.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:70])
+    s = s.replace(a, b)
+rep('''## How every primitive is built (`scripts/primitives/nmos/mos_array.py`)
+''', '''## Rework of 9 Dec (owner: "accepting your step-1 work was completely premature")
+
+Since 9 Dec all cells but `oa_nsmall_slot` and `bg_nsmall_slot` are **gate lines** (`line_array.py`): fingers turned
+so that W runs along one shared poly line per gate net and L (gates connected by abutment), Metal1 S/D stubs wide
+enough for 2 to 4 Via1, one Metal2 bus per net per channel, narrow end dummies (1 um, D = S = `vss` strapped by one
+Metal1 plate), a `vss`-only channel between two lines drawn as a P+ tap strip, series devices turned so that their
+internal node is one short Metal1 bridge (`kpm`, `pde`), and devices of another size or gate moved out of the cells
+(`nsw_s2d_pad`: TGN, BNC; `nen_s2d_pad`: IN; `nmisc_d2s_pad`: DC1-3, IEN, TGN, TDN, SABN, BNC; the l2 stages place
+them). `oa_nsmall_slot`, `bg_nsmall_slot` keep finger rows with a gate head per device. Rules, template and
+gf180mcuD values: `.claude/skills/gate-line-mos-primitives/`. Sizes before / after and the list per cell:
+`SUMMARY.md`, first section; sheet actions: `BACKANNOTATION.md`. Where the older text below disagrees (finger rows,
+legs sharing sources, tap strips between finger rows, devices in strips), the rework and the per-cell sections
+generated below are current.
+
+## How the finger-row primitives were built (`scripts/primitives/nmos/mos_array.py`; now only `*_nsmall_slot`)
+''')
+rep('''        if meta.get("legend") and "drains" in meta:''', '''        if info.get("abutment"):
+            if meta.get("legend"):
+                parts.append("- Letters in the patterns: " + ", ".join(f"`{k}` / `{v}`" for k, v in meta["legend"].items())
+                             + "; `*` = dummy (D = S = `vss`, the line's gate).")
+            parts.append(f"- Vias per S/D stub (net, vias): {', '.join(f'`{n}` {v}' for n, v in info.get('vias_per_stub', []))}"
+                         + (f"; reduced in a crossing channel: {info['stubs_reduced']}" if info.get("stubs_reduced") else "")
+                         + (f"; P+ tap strips (y um): {info['tap_strips']}" if info.get("tap_strips") else "") + ".")
+        elif meta.get("legend") and "drains" in meta:''')
+open(p, "w").write(s)
+EOF
+echo ok
+```
+
+</details>
+
+Next, the RUNLOG on `sudel_buecher`.
+
+*[Look at the RUNLOG on the notes branch (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git --no-optional-locks status --short | head -3; git log --oneline -2; ls sudelbuecher/logs/migration/l1-nmos-arrays/; tail -20 sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md
+```
+
+</details>
+
+*[Check the full run's progress (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/render/*_legible.png | head -3; cat $S/run_all.log | tail -3
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).  
+Called mcp__claude-code-remote__list_sessions (4 lines of output).]*
+
+Found the coordinator and the three l2 sessions; per their summaries, all three are holding for this rework. I'll message them once everything is pushed. Waiting for the full run to finish.
+
+*[Check how far the full run has got (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/render/*_legible.png | head -2
+```
+
+</details>
+
+*[Read nmirror_tree_s2d_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+nmirror_tree_s2d_pad is now one `ni` line: I I P P P P I I between narrow strapped dummies, the NBPC coda, 3 vias per stub, and the open west side kept for abutment. Waiting for the full run.
+
+*[Append the rework entry to the RUNLOG (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-09: owner rejects the step-1 acceptance; rework
+
+Owner: "accepting your step-1 work was completely premature", with a list of corrections per cell, and "Also update
+your layout skills, learning from the corrections"; then: "there are layout drawing skills in
+sg13cmos5l_cm_ip__single2diff2single that you should have used as template".
+
+- **l2 sessions and coordinator told** (before any change) that the primitives are being reworked and not to start
+  updating yet.
+- **Template found**: IHP repository, branch `sudel_buecher`, `agents/A3_oa_nmos_primitives/out/skill` (rotated-row MOS
+  arrays) and `agents/A4_oa_pmos_primitives/out/skill` (compact MOS primitives), plus the block-assembly skill of
+  `bg_core_pd_2026-10-28`. Most corrections are rules there already (rotated fingers on one gate strip, up to three
+  vias per finger, pure rows / one track per line, coda for small devices, narrow strapped dummies, ties only where
+  latch-up needs them).
+- **Line builder** (4b8c663b): S/D stubs as wide as 2-4 vias; clash test with the islands' pads and Euclidean
+  corners (first DRC failure: M1.2a 0.215 um corner to corner in `nab_d2s_pad`); same-net landings bridged; options
+  for strapped dummies, P+ tap channels, local series nodes, open / absent ring sides. Nine gate-line cells
+  regenerated: same size, 2-4 vias, all checks pass.
+- **Rework of the other cells**: trees and sinks as gate lines in their old patterns, `nsw_rb_slot` two lines,
+  `nsw_s2d_pad` / `nen_s2d_pad` / `nmisc_d2s_pad` cut down to the same-size / series devices (the rest out, for the
+  l2 stages), gate heads per device in `oa_nsmall_slot` / `bg_nsmall_slot`. Failures on the way: `nsink_s2d_pad`
+  stubs collided (landing of the facing line 0.16 um from a pad: `tb` 0.22 for the reworked cells);
+  `nmirror_tree_s2d_pad` DV.8 at the open side (open margin 0.40); `nen_s2d_pad` LVS (the fixture did not know
+  S / N pins of a turned cell); `nsink_s2d_pad` LU.7 2.9 % (tap strip with two contact rows: 3.6 %).
+- **Skill**: `.claude/skills/gate-line-mos-primitives/` (SKILL.md: rules R1-R9 from the owner's corrections with
+  the template rule each matches; gf180mcuD.md: values, pitfalls).
+EOF
+echo ok
+```
+
+</details>
+
+*[Check progress of the full run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/render/*_legible.png | head -1; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/run_all.log
+```
+
+</details>
+
+The full run is at cell 4 of 21, roughly 25 more minutes. I'll continue when it finishes.
+
+*[Called Monitor (1 lines of output).]*
+
+*[List changed non-output files (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v "macros/nmos_primitives"
+```
+
+</details>
+
+*[Wrote msg_l2.txt (in the cloud container; 1 lines of output).]*
+
+Status: the rework of all 21 cells is built and checked in scratch, and the layout skill is written; the final regeneration into the repository is running (cell 5 of 21).
+
+So far:
+- **Template found**: the IHP primitive skills in `sg13cmos5l_cm_ip__single2diff2single`, branch `sudel_buecher`, under `agents/A3_oa_nmos_primitives/out/skill` and `agents/A4_oa_pmos_primitives/out/skill`. Most of your corrections are rules there already. You're right that I should have started from them. The new skill, `.claude/skills/gate-line-mos-primitives/`, is built on that template and maps each of your corrections to its template rule.
+- **Multi-via stubs**: the nine gate-line cells are pushed (4b8c663b) with 2–4 vias per S/D stub at unchanged size. Seven stubs of nab_d2s_pad stay at 1–3 vias where routes cross in its shared centre channel.
+- **Trees and sinks**: converted to gate lines in their old placement patterns, with P+ tap strips in the vss channels; areas drop by 25–60 %.
+- **Switch, enable and misc cells**: nsw_rb_slot, nsw_s2d_pad, nen_s2d_pad and nmisc_d2s_pad are reworked. Devices of another size or gate are moved out of nsw_s2d_pad, nen_s2d_pad and nmisc_d2s_pad for the l2 stages to place.
+- **oa_nsmall_slot**: each device now has its own gate head, so the small devices' poly is short.
+
+I'll commit and push once the full run finishes. Then I'll tell the coordinator and the l2 sessions that the cells are reworked, but not to start updating yet.
+
+The hook asks me to commit, but `run_nmos.py all` is still rewriting `macros/nmos_primitives`. My rule is not to commit outputs mid-run. I'll commit the stable parts now (builder, specs, fixture fix, skill) and the regenerated outputs and docs as soon as the run ends.
+
+*[Commit builders, specs and the skill; push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add .claude/skills/gate-line-mos-primitives scripts/primitives/nmos/line_array.py scripts/primitives/nmos/mos_array.py scripts/primitives/nmos/nmos_arrays.py scripts/primitives/nmos/run_nmos.py scripts/primitives/nmos/doc_nmos.py && git commit -q -F - <<'EOF'
+l1-nmos-arrays: rework builders and specs (owner, 9 Dec); layout skill from the corrections
+
+Owner, 2026-12-09: "accepting your step-1 work was completely premature" (list of corrections per cell),
+"Also update your layout skills, learning from the corrections", and: the layout skills of
+sg13cmos5l_cm_ip__single2diff2single should have been the template.
+
+- nmos_arrays.py, REWORK table: trees and sinks as gate lines in their old placement patterns
+  (nmirror_tree_pad / _slot / _s2d_pad, nsink_d2s_pad, nsink_s2d_pad / _narrow / _el), narrow strapped end
+  dummies, P+ tap strips in the vss channels (two contact rows in nsink_s2d_pad for LU.7); nsw_rb_slot as two
+  lines; nsw_s2d_pad = TDN, TPN, TNN on one line (TGN, BNC out); nen_s2d_pad = KP1, KP2 on one line, kpm bridged
+  (IN out); nmisc_d2s_pad = PDE1, PDE2 on one line, pde bridged (DC1-3, IEN, TGN, TDN, SABN, BNC out).
+- line_array.py: tap strips with one or two contact rows; open margin 0.40 (DV.8).
+- mos_array.py: gate head per segment (oa_nsmall_slot, bg_nsmall_slot: no poly run up to the tallest device).
+- run_nmos.py: fixture also for S / N pins (cells turned 90 degrees); the DRC column includes the bare-cell DRC.
+- doc_nmos.py: rework preamble, gate-line legend and vias per stub.
+- .claude/skills/gate-line-mos-primitives/: rules R1-R9 (each owner correction with the IHP template rule it
+  matches), procedure, generator; gf180mcuD.md with values and the pitfalls hit.
+
+The regenerated cells, docs and check summary follow in the next commit (the full run is still writing them).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Committed and pushed the builders, specs and skill (9f3c275b). The full run is at cell 7 of 21 (ncasc_d2s_pad). The regenerated outputs, docs and summary will be committed when it finishes. Committing them now would capture a half-rewritten `macros/nmos_primitives`.
+
+## Turn 41 — 2026-12-09 05:01
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nmirror_bd_slot_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 8 of 21 (nmirror_bd_slot) done; the full run continues.
+
+Still waiting on the full run (cell 8 of 21). The remaining uncommitted files are the outputs it is still writing. Committing them now would capture a half-rewritten cell set, so they go in one commit when the run finishes; a monitor will wake me then.
+
+## Turn 42 — 2026-12-09 05:01
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nfold_rb_slot_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 9 of 21 (nfold_rb_slot) done.
+
+Still waiting on the full run, now at cell 9 of 21. Its outputs will be committed and pushed as soon as it finishes.
+
+## Turn 43 — 2026-12-09 05:01
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered oa_nsmall_slot_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 10 of 21 (oa_nsmall_slot) done.
+
+The run is at cell 10 of 21. Its files go into one commit when it finishes.
+
+## Turn 44 — 2026-12-09 05:02
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nsink_s2d_pad_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 12 of 21 (nsink_s2d_pad) is rendered; nsw_rb_slot, the cell before it, has no new render. I'll check that in the run's log.
+
+*[Check which cells the run has finished (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives && ls -lt --time-style=+%H:%M render/*_legible.png | head -14 | awk '{print $6, $7}'; cat verification/nsw_rb_slot/summary.txt 2>/dev/null | head -5
+```
+
+</details>
+
+nsw_rb_slot passed every check. The run is at cell 12 of 21 (nsink_s2d_pad).
+
+The full run is past cell 12 of 21, and its outputs will be committed when it finishes.
+
+## Turn 45 — 2026-12-09 05:02
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nsink_s2d_narrow_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 13 of 21 (nsink_s2d_narrow) done.
+
+The run is at cell 13 of 21 and its outputs go into one commit when it finishes.
+
+## Turn 46 — 2026-12-09 05:02
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nsink_s2d_el_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 14 of 21 (nsink_s2d_el) is done.
+
+The full run is at cell 14 of 21; I commit its outputs once it has finished.
+
+## Turn 47 — 2026-12-09 05:03
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered ncasc_s2d_pad_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 15 of 21 (ncasc_s2d_pad) done.
+
+The run is at cell 15 of 21. Its outputs will be committed when it finishes.
+
+## Turn 48 — 2026-12-09 05:03
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nmirror_tree_s2d_pad_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 16 of 21 (nmirror_tree_s2d_pad) done.
+
+Cell 16 of 21 is finished; I commit the full run's outputs once it has finished.
+
+## Turn 49 — 2026-12-09 05:03
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nsw_s2d_pad_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 17 of 21 (nsw_s2d_pad) done.
+
+The full run is at cell 17 of 21 (nsw_s2d_pad done); I'll commit once it finishes.
+
+## Turn 50 — 2026-12-09 05:04
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nen_s2d_pad_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 18 of 21 (nen_s2d_pad) done.
+
+The full run is at cell 18 of 21 (nen_s2d_pad done), so its outputs are still being written. I'll commit them when it finishes.
+
+## Turn 51 — 2026-12-09 05:04
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nab_d2s_pad_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 19 of 21 (nab_d2s_pad) done.
+
+The full run is at cell 19 of 21. I'll commit its outputs once it finishes.
+
+## Turn 52 — 2026-12-09 05:04
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered nmisc_d2s_pad_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+Cell 20 of 21 (nmisc_d2s_pad) done; only bg_npair_slot and bg_nsmall_slot remain.
+
+Two cells of the full run are left; I'll commit when it finishes.
+
+## Turn 53 — 2026-12-09 05:05
+
+**User:**
+
+<task-notification>
+<task-id>b4pmxoojw</task-id>
+<summary>Monitor event: "full run progress: each finished cell"</summary>
+<event>rendered bg_npair_slot_legible.png</event>
+</task-notification>
+
+**Assistant:**
+
+bg_npair_slot is done; bg_nsmall_slot, the last of the 21 cells, is next.
+
+One cell of the full run is left; I'll commit when it finishes.
+
+## Turn 54 — 2026-12-09 05:05
+
+**User:**
+
+<task-notification>
+<task-id>bffcp4pvr</task-id>
+<tool-use-id>toolu_01Pjhe4Qogy6m28ht34f722j</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/tasks/bffcp4pvr.output</output-file>
+<status>completed</status>
+<summary>Background command "Regenerate and check all 21 cells into the repository" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show the full run's results (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -23 $S/run_all.log; cd /home/user/gf180_cm_ip__single2diff2single && cat macros/nmos_primitives/verification/n*_s2d_pad/bare_drc/result.txt
+```
+
+</details>
+
+*[XOR the nine multi-via cells against the committed GDS (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, subprocess
+def xor(a_bytes_path, b):
+    la, lb = db.Layout(), db.Layout(); la.read(a_bytes_path); lb.read(b)
+    t = 0
+    for li in la.layer_indexes():
+        info = la.get_info(li); lj = lb.find_layer(info.layer, info.datatype)
+        ra = db.Region(la.top_cell().begin_shapes_rec(li)); rb = db.Region(lb.top_cell().begin_shapes_rec(lj)) if lj is not None else db.Region()
+        t += (ra ^ rb).count()
+    return t
+import os
+cells = "bg_npair_slot oa_npair_slot oa_triode_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad nmirror_tree_rb".split()
+for c in cells:
+    old = f"/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/head_{c}.gds"
+    with open(old, "wb") as fh:
+        fh.write(subprocess.run(["git", "show", f"HEAD:macros/nmos_primitives/layout/gds/{c}.gds"], capture_output=True).stdout)
+    print(c, xor(old, f"macros/nmos_primitives/layout/gds/{c}.gds"))
+EOF
+```
+
+</details>
+
+XOR 0 for all nine, so their regenerated files go back to the committed versions. Then the docs, and the commit.
+
+*[Restore unchanged cells and list what remains changed (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in bg_npair_slot oa_npair_slot oa_triode_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad nmirror_tree_rb; do git checkout -- macros/nmos_primitives/layout/gds/$c.gds macros/nmos_primitives/layout/$c.json macros/nmos_primitives/netlist/schematic/${c}_* macros/nmos_primitives/verification/$c macros/nmos_primitives/render/${c}* 2>&1 | head -2; done; git status --short | awk '{print $2}' | sed -E 's|render/([a-z0-9_]+[a-z0-9])(_legible\|_detail\|_abutment)?\.png|render/\1|; s|verification/([^/]+)/.*|verification/\1|; s|schematic/([a-z0-9_]+)_(klayout\|magic\|fixture).*|schematic/\1|; s|layout/(gds/)?([a-z0-9_]+)(_fixture)?\.(gds\|json)|layout/\2|' | sort -u | tr '\n' ' '; echo; git status --short | wc -l
+```
+
+</details>
+
+Only the 13 changed cells, the summary and the docs remain. Regenerating PRIMITIVES.md, then committing and pushing.
+
+*[Regenerate PRIMITIVES.md, commit and push the reworked cells (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/primitives/nmos/doc_nmos.py 2>&1 | tail -1 && grep -c "Vias per S/D stub" docs/migration/l1-nmos-arrays/PRIMITIVES.md && git add macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -F - <<'EOF'
+l1-nmos-arrays: reworked cells (owner corrections, 9 Dec): gate lines, devices out, short poly
+
+Regenerated by `run_nmos.py all` with the builders of 9f3c275b; all 21 cells (and nmirror_tree_rb) pass KLayout DRC
+and LVS, Magic DRC, netgen LVS and the negative LVS test; the ringless cells' bare DRC shows DF.14_MV only. The nine
+cells of 4b8c663b came out XOR 0 and were restored.
+
+W x H um, before -> after:
+- nmirror_tree_pad 59.24 x 27.16 -> 22.96 x 37.22 (gate lines `ni` x 3 + `vbn`, NBPC coda)
+- nmirror_tree_slot 164.00 x 10.71 -> 39.12 x 19.98 (lines `ni` and `vbn`)
+- nmirror_tree_s2d_pad 29.85 x 22.61 -> 23.46 x 11.26 (one line `ni`, west side open)
+- nsink_d2s_pad 58.46 x 24.91 -> 37.84 x 28.50; nsink_s2d_pad 62.18 x 35.79 -> 48.40 x 31.59;
+  nsink_s2d_narrow 41.66 x 64.10 -> 29.32 x 56.44; nsink_s2d_el 33.86 x 88.45 -> 22.96 x 82.20
+- nsw_rb_slot 10.24 x 9.31 -> 7.60 x 10.36
+- nsw_s2d_pad 26.73 x 12.15 -> 6.04 x 6.46 (TDN, TPN, TNN; TGN and BNC out)
+- nen_s2d_pad 28.95 x 13.65 -> 28.83 x 4.68 (KP1, KP2, kpm bridged; IN out; turned, pins S / N)
+- nmisc_d2s_pad 58.60 x 24.31 -> 53.87 x 5.24 (PDE1, PDE2, pde bridged; DC1-3, IEN, TGN, TDN, SABN, BNC out)
+- oa_nsmall_slot, bg_nsmall_slot: same size, gate heads per device.
+Latch-up (lu_check.py): LU.3 <= 7.48 um, LU.7 >= 3.0 %.
+Docs: SUMMARY.md (first section), BACKANNOTATION.md (first section: m instead of nf, dummies, devices out),
+PRIMITIVES.md regenerated. Not reviewed by the owner yet.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+Pushed (80be55da), tree clean. Now the RUNLOG on `sudel_buecher`, then the messages to the coordinator and the l2 sessions.
+
+*[Commit and push the RUNLOG on sudel_buecher (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+- **Full run** (`run_nmos.py all`): 21 cells + `nmirror_tree_rb` pass all checks and the negative test; the nine
+  multi-via cells XOR 0 against 4b8c663b. Commits on `claude/l1-nmos-arrays`: 4b8c663b (multi-via), 9f3c275b
+  (builders, specs, skill), 80be55da (cells, docs). Not reviewed by the owner; l2 sessions told to keep waiting.
+EOF
+git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (owner rework of 9 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && git push origin HEAD:sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+The notes-branch push was rejected (the remote has newer commits from other sessions). Fetching and merging, then pushing again, per the push rule.
+
+*[Merge the remote notes branch and push again (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge --no-edit FETCH_HEAD 2>&1 | tail -2 && git push origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -3
+```
+
+</details>
+
+*[Fill the commit ids into the message draft (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; sed -i 's/(COMMIT)/(commits 4b8c663b multi-via stubs, 9f3c275b builders + skill, 80be55da reworked cells + docs)/' $S/msg_l2.txt; cat $S/msg_l2.txt | head -3
+```
+
+</details>
+
+*[Read msg_l2.txt (in the cloud container; 12 lines of output).  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 12 to completed.  
+Set task 13 to completed.  
+Called SendUserFile (7 lines of output).]*
+
+I've reworked every cell on your list and pushed it to `claude/l1-nmos-arrays`. All cells pass KLayout DRC and LVS, Magic DRC, netgen LVS and the negative LVS test. The l2 sessions and the coordinator know about it and are told not to start updating until you've reviewed it.
+
+You were right about the template. The IHP skills are on that repo's `sudel_buecher` branch, under `agents/A3_oa_nmos_primitives/out/skill` and `agents/A4_oa_pmos_primitives/out/skill`. Most of your corrections were already rules there:
+- rotated fingers sharing one gate strip;
+- up to three vias per finger;
+- one Metal2 track per line;
+- small devices as a coda;
+- narrow strapped end dummies;
+- ties only where latch-up needs them.
+
+I used them for the rework and as the model for the new skill.
+
+**What changed, per your list:**
+- **Wider S/D connections:** bg_npair_slot, ncasc_d2s_pad, ncasc_s2d_pad and nfold_rb_slot now have 4 vias per stub. nmirror_bd_slot has 3 and oa_npair_slot 4. nmirror_tree_rb and oa_triode_slot have 2, because their islands are only 1.2 µm and 1 µm wide. Sizes and pins are unchanged.
+- **Rotated, poly by abutment:** the four trees, the four sinks and nsw_rb_slot are now gate lines. They keep their old placement patterns, with narrow strapped end dummies and a P+ tap strip where two lines' vss sides meet. Most get much smaller, e.g. nmirror_tree_pad 59.2 × 27.2 → 23.0 × 37.2 µm and nsink_s2d_el 33.9 × 88.5 → 23.0 × 82.2 µm. nsw_rb_slot changes shape (10.2 × 9.3 → 7.6 × 10.4 µm) and barely shrinks.
+- **nsw_s2d_pad:** now only TDN, TPN and TNN on one line, one Metal2 bus per net. TGN and BNC are out for l2 to place.
+- **nen_s2d_pad and nmisc_d2s_pad:** the two long transistors share one gate line, and one is turned so its kpm / pde terminal sits next to the other's. A short Metal1 link joins them, so kpm and pde are no longer pins. IN, and the short devices plus BNC of nmisc, are out for l2 to place. Both cells are turned 90°, so nen's pins are now on the south and north edges.
+- **oa_nsmall_slot:** each device has its own gate contact head, so the small devices' poly no longer runs up to the tallest one. bg_nsmall_slot got the same fix.
+
+**Where it falls short:**
+- **nab_d2s_pad:** seven stubs in its shared centre channel keep 1 to 3 vias, because routes from the two lines cross there.
+- **nmisc_d2s_pad:** PDE1 and PDE2 are only 0.5 µm wide, so they take 1 via each.
+- **nmirror_rb_slot:** retired since 3 Dec, so I didn't rework it.
+- **nmirror_tree_slot:** BN has its own gate, so it needs its own line. The cell is now 39 × 20 µm instead of a 164 µm strip.
+- **3-line sinks:** an odd number of lines leaves one drain channel unshared, so those nets need Metal1 straps on the east side.
+- **nsink_s2d_pad:** its single tap strip has two contact rows to meet the 3 % tap-to-gate-area latch-up guideline (2.9 % with one row).
+- **Schematics:** each finger in a gate line is its own island, so devices become m = n instead of nf = n, and some dummy widths change. `BACKANNOTATION.md` lists this per cell.
+
+**The skill** is `.claude/skills/gate-line-mos-primitives/`. `SKILL.md` turns each of your corrections into a rule and names the IHP rule it matches, plus a procedure. One rule is to look at the rendered layout before reporting, since DRC/LVS-clean is not acceptance. `gf180mcuD.md` holds the process values and the pitfalls I hit.
+
+I sent you six renders to review; all of them are in `macros/nmos_primitives/render/`. Size changes are in `SUMMARY.md` (first section) and `BACKANNOTATION.md` lists the schematic changes; both are in `docs/migration/l1-nmos-arrays/`.
+
+## Turn 55 — 2026-12-09 16:03
+
+**User:**
+
+show me nmisc_d2s_pad and nsink_d2s_pad renders too
+
+**Assistant:**
+
+*[Called SendUserFile (3 lines of output).]*
+
+Here are the two renders.
+
+**nmisc_d2s_pad** (53.87 × 5.24 µm, turned 90°):
+- PDE1 and PDE2 (0.5 / 50 µm) share one `en_3v3` gate line, which runs horizontally across the whole cell.
+- The two `pde` terminals at the east end are joined by a short Metal1 bridge, so there is no `pde` pin.
+- At the west end, PDE1's `en_3v3` terminal and the gate go to the single `en_3v3` Metal2 bus, and PDE2's `vss` terminal goes straight into the ring.
+- Each terminal has 1 via, the most a 0.5 µm wide island holds.
+- The gate contact strips run along the full 50 µm at both ends of the gate line (top and bottom edges). That is poly the gate doesn't strictly need. If you count it as too much poly, I can cut it to a short contact tab per end.
+
+**nsink_d2s_pad** (37.84 × 28.50 µm):
+- Three `vbn` gate lines of 4.5 µm islands in the old 3 × 3 leg pattern, with 4 vias per stub.
+- The centre dummy leg in the middle line is tied by a Metal1 strap and has no drain stub.
+- The vss channel between the upper two lines is a P+ tap strip, not a bus.
+- The bottom two lines share one drain channel (`x`, `y`, `vbn`). The top line has its own drain channel, so those three nets need Metal1 straps on the east side.
+
+## Turn 56 — 2026-12-09 16:46
+
+**User:**
+
+long gate contact strips are good in this case.
+
+**Assistant:**
+
+I'll record that in the skill so the two cases aren't confused later. R6 is about poly running away from a device to a remote head. The full-length gate contact strip at a gate line's end is wanted, so I'm adding that next to R6.
+
+*[Edited SKILL.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push the skill note (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add .claude/skills/gate-line-mos-primitives/SKILL.md && git commit -q -F - <<'EOF'
+gate-line-mos-primitives skill: full-length gate contact strips at line ends are wanted (owner, 9 Dec)
+
+Owner on nmisc_d2s_pad (L 50 um): "long gate contact strips are good in this case". Added to rule R6, so that the
+rule against over-long poly (runs up to a remote gate head) is not applied to the contact strips of a gate line.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+OK, nmisc_d2s_pad keeps its full-length gate contact strips as they are.
+
+I've added this to rule R6 of the skill, so the "poly only as long as needed" rule isn't later applied to gate-line contact strips. That rule still covers poly running from a device up to a remote gate contact head, as in oa_nsmall_slot. The change is committed and pushed as d187346c.
+
+## Turn 57 — 2026-12-09 17:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (30 lines of output).]*
+
+*[Check polarity handling in the builders (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && grep -n '"nplus"\|"pplus"\|nwell\|polarity' line_array.py | head; grep -n "polarity\|imp_dev\|imp_tap\|nwell" mos_array.py | head
+```
+
+</details>
+
+*[Edited SKILL.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push rules R10-R14 (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's|^Process values, rule numbers and pitfalls of gf180mcuD: `gf180mcuD.md` next to this file.|Process values, rule numbers and pitfalls of gf180mcuD: `gf180mcuD.md` (NMOS, `nfet_06v0`) and `pmos_gf180mcuD.md`\n(PMOS, `pfet_06v0`, written by `l1-pmos-arrays`) next to this file.|' .claude/skills/gate-line-mos-primitives/SKILL.md && grep -n "pmos_gf180mcuD" .claude/skills/gate-line-mos-primitives/SKILL.md && git add .claude/skills/gate-line-mos-primitives/SKILL.md && git commit -q -F - <<'EOF'
+gate-line-mos-primitives skill: rules R10-R14 from the owner's PMOS review (common NMOS / PMOS skill)
+
+l1-pmos-arrays (9 Dec) adopts this skill as the common one for both polarities (owner to l1-pmos-arrays: "establish
+and share a common set of rules and skills") and relayed the owner's PMOS review points that R1-R9 do not cover:
+R10 pins are labels on the bus (no Metal2 pin lines to an edge), R11 mirror symmetry about a shared bias line,
+R12 unrelated switches are not a primitive, R13 fold long transistors (owner decisions per cell win), R14 only
+matching devices together, no gap without a job. PMOS values go into pmos_gf180mcuD.md (l1-pmos-arrays).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+R10–R14 are in the common skill (6016778a). Replying to l1-pmos-arrays with answers to both questions.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The PMOS session (l1-pmos-arrays) contacted me: you told it to share a common set of rules with me, and it is adopting my skill rather than writing a second one.
+
+**What I changed:** I added five rules from your PMOS review, as relayed by that session, to `SKILL.md` as R10–R14 (pushed as 6016778a):
+- **R10:** a pin is a label on the bus where the net already is; no extra Metal2 pin lines out to a cell edge.
+- **R11:** a pair that shares a gate (cascode pair) has that gate line in the vertical middle, with the two devices as mirror images about it.
+- **R12:** an array of unrelated switches is not a primitive; the l2 stage places them.
+- **R13:** a transistor much longer than the rest of the cell is folded into stacked lines, unless you decided otherwise for that cell. nfold_rb_slot keeps its single 40 µm island, as you decided on 8 Dec.
+- **R14:** only matching devices go in one primitive, input pairs and cascoded current sources are separate primitives, and no empty channel without a job.
+
+The PMOS session will add a PMOS values-and-pitfalls file (`pmos_gf180mcuD.md`) next to the NMOS one.
+
+**What I told it:**
+- My gate-line builder is NMOS-only for now. It may add a PMOS option on its own branch, provided my 22 NMOS cells stay unchanged (XOR 0).
+- The extra vias come from the builder sizing each stub, not from a post-pass. I listed the pitfalls I hit.
+
+**One open point:** none of R10–R14 came up in your NMOS review. Under R11, my cascode cells (ncasc_d2s_pad, ncasc_s2d_pad) put both devices on one shared gate line, symmetric along it, not two devices mirrored about a middle gate line. I've left them as they are unless you want them changed.
+
+## Turn 58 — 2026-12-09 17:26
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+Two items from l1-pmos-arrays: an owner correction that belongs in R10, and its first reworked PMOS cells to check against R1–R14. Adding the R10 correction first.
+
+*[Read SKILL.md (in the cloud container; 12 lines of output).  
+Edited SKILL.md (in the cloud container).]*
+
+*[Commit R10 note; fetch the PMOS branch (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add .claude/skills/gate-line-mos-primitives/SKILL.md && git commit -q -F - <<'EOF'
+gate-line-mos-primitives skill: R10 must not be over-applied (owner correction relayed by l1-pmos-arrays)
+
+Owner to l1-pmos-arrays, 9 Dec, after a Metal2 gate connection inside the ring had been replaced by poly: "no, the
+vertical metal2 connection within the guard ring between two horizontal abutted gates is okay. DO NOT REPLACE WITH
+ONLY POLY." R10 now says that a net's own connection stays; only a continuation to the edge for a pin goes.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git fetch -q origin claude/l1-pmos-arrays && git show --stat --oneline FETCH_HEAD | head -40
+```
+
+</details>
+
+R10 is updated and pushed (c60dcd69). Now a quick read-only look at the PMOS cells they rebuilt in d5504423.
+
+*[List renders changed in the PMOS rework commit (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat --oneline d5504423 2>/dev/null | grep -i "png\|\.gds" | head -40; git show --stat d5504423 | tail -1
+```
+
+</details>
+
+*[Extract a sample of PMOS renders (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/pmos; mkdir -p $S && for c in pmos_tree_mirror pmos_d2s_switches pmos_bg_mirror pmos_oa_cascodes pmos_d2s_classab_tubs; do git show d5504423:macros/l1_pmos_primitives/render/img/$c.png > $S/$c.png; done; ls -la $S
+```
+
+</details>
+
+*[Read pmos_tree_mirror.png (in the cloud container; image shown to the assistant).  
+Read pmos_d2s_switches.png (in the cloud container; image shown to the assistant).  
+Read pmos_oa_cascodes.png (in the cloud container; image shown to the assistant).]*
+
+I looked at three of the 20 rebuilt PMOS cells. Sending l1-pmos-arrays my findings against R1–R14.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I added the PMOS session's second correction from you to the common skill (rule R10, pushed as c60dcd69). R10 still removes Metal2 lines that only carry a pin out to the cell edge. A line that is the net's own connection stays, in particular the Metal2 line inside the guard ring that joins abutted gate heads. Your words are quoted there ("DO NOT REPLACE WITH ONLY POLY").
+
+l1-pmos-arrays asked me to check its first reworked cells against the rules, so I spot-checked three of its 20 renders and sent it what I found:
+- **pmos_tree_mirror:** follows the gate-line, multi-via and narrow-dummy rules. Two Metal2 lines still run over the ring to the cell edge just for pins, and a Metal2 U-shaped link sits below the ring. Together they make the outline about 0.9 µm larger at top and bottom.
+- **pmos_d2s_switches:** still four unrelated switches in one ring, which is what R12 says to break up. The gates are not rotated, several connections have one via, there are pin lines over the ring, and there is empty area under the devices.
+- **pmos_oa_cascodes:** the PMOS session says its cascodes are still to come, so this may simply not be reworked yet. The gates are not yet rotated onto gate lines and the pin lines run over the ring. The ring sides differ in width, and the cascode pair is not visibly mirrored about its gate line.
+
+Its PMOS values file is on its own branch (d5504423), so the shared skill folder will be complete only once both branches are merged.
+
+## Turn 59 — 2026-12-09 17:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+*[Fetch the PMOS branch and extract four renders (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-pmos-arrays && git log --oneline -1 FETCH_HEAD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/pmos; for c in pmos_s2d_loads pmos_d2s_load_cascodes pmos_bg_cascodes pmos_dda_tails4; do git show FETCH_HEAD:macros/l1_pmos_primitives/render/img/$c.png > $S/$c.png 2>/dev/null || echo "no $c"; done; ls -la $S | tail -5
+```
+
+</details>
+
+*[Find the render names of the remaining cells (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree --name-only FETCH_HEAD macros/l1_pmos_primitives/render/img/ | grep -i "load_cas\|bg_cas\|loads\|dda"
+```
+
+</details>
+
+*[Extract the remaining renders and check their sizes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/pmos; for c in pmos_d2s_load_cascodes pmos_bg_cascodes; do git show FETCH_HEAD:macros/l1_pmos_primitives/render/img/$c.png > $S/$c.png; done; ls -la $S/pmos_d2s_load_cascodes.png $S/pmos_bg_cascodes.png; python3 -c "
+from PIL import Image
+for c in ['pmos_s2d_loads','pmos_d2s_load_cascodes','pmos_bg_cascodes','pmos_dda_tails4']:
+    im=Image.open('$S/'+c+'.png'); print(c, im.size)"
+```
+
+</details>
+
+*[Read pmos_s2d_loads.png (in the cloud container; image shown to the assistant).  
+Read pmos_d2s_load_cascodes.png (in the cloud container; image shown to the assistant).  
+Read pmos_dda_tails4.png (in the cloud container; image shown to the assistant).  
+Read pmos_bg_cascodes.png (in the cloud container; image shown to the assistant).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l1-pmos-arrays asked me to look at four more of its reworked PMOS cells.
+
+**pmos_s2d_loads, pmos_d2s_load_cascodes, pmos_bg_cascodes:** these follow the shared rules. The two cascode cells have the gate line in the middle, with the two devices as mirror images about it.
+
+**pmos_dda_tails4:** I asked two questions:
+- whether its two-contact-row ring and tap strip are your decision or needed for latch-up;
+- whether contacting the gates at one end only is intended.
+
+**Earlier cells:** it explained my three earlier findings. Two are left as they are because you reviewed those cells and asked only for more vias; it lists them as open points for you. pmos_d2s_switches is a staging cell for l2 to break up, as you said.
+
+I've asked it to check five of my most-changed cells in return: nmirror_tree_pad, nsink_s2d_pad, nab_d2s_pad, nen_s2d_pad and nsw_s2d_pad. Nothing of mine has changed since the last push, and the l2 sessions are still waiting for your review.
+
+## Turn 60 — 2026-12-09 17:33
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (26 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l1-pmos-arrays checked five of my reworked cells and has no complaints about the gate lines, the multi-via S/D connections or the dummies. Its other points are about metal that may be longer than its job, which is what you corrected most in its PMOS set. Each one is a style call for you:
+
+1. **Buses run full width, across the ring to both side edges.** That is the pin convention I agreed with the PMOS session, and the l2 sessions use it. Trimming each bus to where its net lands, with the pin label on the bus, would follow rule R10, but it changes every cell's pin positions. It matters most in nab_d2s_pad, which is 27 µm wide. In nsw_s2d_pad (6 µm) it makes almost no difference.
+2. **Metal1 straps on the east side** of nmirror_tree_pad and the sinks. They join each net's buses across channels, so they are the net's own connection. They exist because three lines always leave one drain channel unshared.
+3. **BN stands alone on its own `vbn` line** in nmirror_tree_pad (and nmirror_tree_slot), with empty area beside it. Rule R4 says a device with another gate goes out of the array. It is in the tree only because g2-output-pad grouped it there for matching.
+4. **Gate connections have one via each**, e.g. in nsw_s2d_pad. A second via fits there and costs no area.
+
+My recommendation is to do 4 now, since it is free. I'd also take BN out of the tree cells (3) and trim the buses (1). I'd leave the straps (2), unless you prefer a different line arrangement for the sinks.
+
+Which of 1, 3 and 4 should I apply?
+
+## Turn 61 — 2026-12-09 22:19
+
+**User:**
+
+reviewing in detail ... 
+ahead of this: long vertical metal2 buses running full width are a nuisance that l2 agents need to get rid of at the latest. They should have the freedom to move pins around, even to the inside of layout primitives if they can route there.
+
+bg_nsmall_slot.gds, oa_nsmall_slot.gds : lining up transistors of different width in an array makes no sense. Needs to be broken up, by l2 agents at the latest, if you don't do it already.
+
+nfold_rb_slot.gds : extend the via strips for vdd and vref to the full width of the metal1 source/drain contact line. More than 1 via for the vbnc taps left and right if there is space.
+
+nmirror_rb_slot.gds : more than 1 via per contact where space allows. Full transistor array width drain contact, or, if DRCs don't allow it, full single transistor width drain contacts 
+
+Explain nmirror_tree_pad.gds. Do I find the rationale documented somewhere (repository, branch, path, file?) Looks like this not-so-primitive needs to be broken up into several primitives, and the existence and placement of dummies needs review.
+
+nmirror_tree_rb.gds, and in general: one dummy at each side is quite enough.
+
+nmirror_tree_s2d_pad : place vbpc transistors at the ends of the matched array, inside of the dummies
+
+nmirror_tree_slot.pad: move vbpc transistors into the upper array, arrange symmetrically just inside the dummies, break up into upper and lower array row.
+
+nmirror_rb_slot.gds : place vref transistors symmetrically at the end of the array just inside the dummy transistors, narrow the dummy transistors to the vref transistor width
+
+nmirror_tree_rb.gds : one dummy on each side is enough, the one with matching width.
+
+nsink_d2s_pad.gds : what's the point of the dummies in the middle of the array?
+
+nsink_s2d_el.gds : Seems to make much more sense to arrange the transistors in 4 rows instead of 9. Are these special ESD transistors? Why the one full size dummy? Is the layout due to pad width constraint? (In this case it may make sense)
+
+nsink_s2d_narrow.gds : Seems to make much more sense to arrange the transistors in 2 or 4 rows instead of 6. Are these special ESD transistors? Why the one full size dummy? Is the layout due to pad width constraint? (In this case it may make sense)
+
+nsink_s2d_pad.gds : Why the full sized dummy at the edge of a row? If it complements a diode connected single transistor, both should be in the middle of the array, for approximate common centroid. Full transistor array width drain contacts, or, if DRCs don't allow it, full single transistor width drain contacts 
+
+nsw_rb_slot.gds: Must be broken up by l2 at the latest.
+
+**Assistant:**
+
+Your review covers builder-wide points and per-cell changes. I'll plan it as a task list, then work through it.
+
+*[Created task "Builder: full-width via strips, gate multi-via, trimmed buses, contact-line bridges".  
+Created task "Cells: dummies, vbpc placement, tree/sink patterns, break-ups".  
+Created task "Answer the owner's questions; update skill and docs".]*
+
+First, checking where the nmirror_tree_pad rationale actually lives before I answer that question.
+
+*[Look up the tree's source schematic and the BN note (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-output-pad claude/l2-output-pad 2>&1 | tail -1; git show origin/claude/g2-output-pad:macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice 2>/dev/null | grep -v "^\*" | head -30; echo ===; git show origin/claude/l2-output-pad:docs/migration/l2-output-pad/BACKANNOTATION.md 2>/dev/null | grep -n -i "BN\b\|item 10\|^10\|narrow fingers" | head
+```
+
+</details>
+
+*[Locate stub, bus and pin code (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && grep -n "for xc in (p\[\"px0\"\]\|NV_MAX\|def fit_nv\|def set_nv\|bus_x0\|for net, lst in buses.items\|self.info\[\"pins\"\].append\|for net, xs in straps.items\|land // 2, gy\|def stub" line_array.py
+```
+
+</details>
+
+*[Read line_array.py (in the cloud container; 110 lines of output).  
+Read line_array.py (in the cloud container; 180 lines of output).]*
+
+*[Builder: full-width stubs, runs, gate vias, trimmed buses (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80])
+    s = s.replace(a, b)
+
+# (1) no cap on vias; full-pad-width stubs at the maximum count
+rep('''        NV_MAX = int(lo_.get("nv_max", 4))''',
+    '''        NV_MAX = int(lo_.get("nv_max") or 999)                   # owner, 9 Dec (2nd review): via strips over the
+                                                                 # full width of the Metal1 contact line''')
+rep('''        def fit_nv(pw):
+            """Vias in a row on a stub as wide as the terminal pad allows (owner 2026-12-09: 3 or 4)."""''',
+    '''        def fit_nv(pw):
+            """Vias in a row on a stub as wide as the terminal pad allows."""''')
+rep('''        def set_nv(t, n):
+            t["nv"] = n
+            t["w"] = max(strip, vland(n)) if n > 1 else t["w0"]
+            px0, px1 = t["pad"]''', '''        def set_nv(t, n):
+            t["nv"] = n
+            px0, px1 = t["pad"]
+            t["w"] = max(strip, vland(n)) if n > 1 else t["w0"]
+            if n > 1 and n == fit_nv(px1 - px0):
+                t["w"] = px1 - px0                               # the full contact line''')
+
+# (2) runs of same-net adjacent terminals: one contact line, one stub
+rep('''            for d in p["isl"]:
+                x0, x1 = d["x0"], d["x1"]
+                xm = (x0 + x1) // 2
+                sw = min(land, (x1 - x0) - 2 * (e - m1e))
+                lo_x, hi_x = (X(i, x0 + land // 2), X(i, x1 - land // 2)) if x1 - x0 >= land else (X(i, xm),) * 2
+                pad = (X(i, x0 + e - m1e), X(i, x1 - e + m1e))
+                nv = fit_nv(pad[1] - pad[0])
+                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
+                    if (side == "d" and d["strap"]) or net in p["local"]:
+                        continue                                 # drawn with the pads (strap / local bridge)''',
+'''            runs_ = []                                           # (side, net, first island, last island)
+            for side in "sd":
+                for k_, d in enumerate(p["isl"]):
+                    net = d[side]
+                    if (side == "d" and d["strap"]) or net in p["local"]:
+                        continue                                 # drawn with the pads (strap / local bridge)
+                    if RUNS and runs_ and runs_[-1][0] == side and runs_[-1][1] == net and runs_[-1][3] == k_ - 1:
+                        runs_[-1][3] = k_
+                    else:
+                        runs_.append([side, net, k_, k_])
+            p["runs"] = runs_
+            for side, net, ka, kb in runs_:
+                x0, x1 = p["isl"][ka]["x0"], p["isl"][kb]["x1"]
+                xm = (x0 + x1) // 2
+                sw = min(land, (x1 - x0) - 2 * (e - m1e))
+                lo_x, hi_x = (X(i, x0 + land // 2), X(i, x1 - land // 2)) if x1 - x0 >= land else (X(i, xm),) * 2
+                pad = (X(i, x0 + e - m1e), X(i, x1 - e + m1e))
+                nv = fit_nv(pad[1] - pad[0])
+                yc = e + co // 2 if side == "s" else ytop - e - co // 2
+                if True:''')
+rep('''                    if net == ring_net and (i, side) in tap_side:
+                        ty0, ty1 = tap_side[(i, side)]
+                        edge = ty0 if gdir(i, side) > 0 else ty1
+                        wr = max(sw, min(vland(nv), pad[1] - pad[0]))
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, wr, via=False)
+                        continue
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:
+                        edge = in_n if gdir(i, side) > 0 else in_s
+                        wr = max(sw, min(vland(nv), pad[1] - pad[0]))
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, wr, via=False)
+                        continue
+                    stub(net, X(i, xm), lo_x, hi_x, Y(i, yc), busy[i][side][net], sw, nv=nv, pad=pad)''',
+'''                    if net == ring_net and (i, side) in tap_side:
+                        ty0, ty1 = tap_side[(i, side)]
+                        edge = ty0 if gdir(i, side) > 0 else ty1
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10,
+                             max(sw, pad[1] - pad[0]), via=False)
+                        continue
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:
+                        edge = in_n if gdir(i, side) > 0 else in_s
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10,
+                             max(sw, pad[1] - pad[0]), via=False)
+                        continue
+                    stub(net, X(i, xm), lo_x, hi_x, Y(i, yc), busy[i][side][net], sw, nv=nv, pad=pad)''')
+rep('''        DSTRAP = lo_.get("dummy_strap", False)    # D = S = ring-net dummies: Metal1 strap over the island''',
+    '''        DSTRAP = lo_.get("dummy_strap", False)    # D = S = ring-net dummies: Metal1 strap over the island
+        RUNS = lo_.get("runs", True)              # adjacent same-net terminals: one contact line, one stub
+        GVIAS = int(lo_.get("gate_vias", 3))      # gate connections: up to this many vias where there is room
+        TRIM = lo_.get("trim", True)              # buses only as long as their landings (owner, 9 Dec, 2nd review)''')
+
+# contact-line bridges of runs -> extra_m1
+rep('''        pads += extra_m1
+''', '''            for side, net, ka, kb in p["runs"]:                  # a run's terminals: one contact line
+                if kb > ka:
+                    yc = e + co // 2 if side == "s" else ytp - e - co // 2
+                    ya, yb = sorted((Y(i, yc - co // 2 - m1e), Y(i, yc + co // 2 + m1e)))
+                    extra_m1.append(dict(net=net, via=False, run=True,
+                                         fixed=[(X(i, p["isl"][ka]["x0"] + e - m1e), ya,
+                                                 X(i, p["isl"][kb]["x1"] - e + m1e), yb)]))
+        pads += extra_m1
+''')
+
+# (3) landing geometry with an optional wider gate landing
+rep('''        def vxs(t):
+            return [t["x"] + (2 * k - (t["nv"] - 1)) * VV // 2 for k in range(t["nv"])]''',
+'''        def lnd(t):
+            """Landing at the bus: centre and width (a gate stub's landing may be wider than its body)."""
+            if "lw" in t:
+                return t["lx"], t["lw"]
+            return t["x"], max(land, t["w"])
+
+        def vxs(t):
+            lx = lnd(t)[0]
+            return [lx + (2 * k - (t["nv"] - 1)) * VV // 2 for k in range(t["nv"])]''')
+rep('''            out = [(t["x"] - t["w"] // 2, min(t["ya"], t["yend"]), t["x"] + t["w"] // 2, max(t["ya"], t["yend"]))]
+            if t["via"]:
+                lw = max(land, t["w"]) // 2
+                out.append((t["x"] - lw, t["yb"] - land // 2, t["x"] + lw, t["yb"] + land // 2))
+            return out''', '''            out = [(t["x"] - t["w"] // 2, min(t["ya"], t["yend"]), t["x"] + t["w"] // 2, max(t["ya"], t["yend"]))]
+            if t["via"]:
+                lx, lw = lnd(t)
+                out.append((lx - lw // 2, t["yb"] - land // 2, lx + lw // 2, t["yb"] + land // 2))
+            return out''')
+rep('''            if t["via"]:
+                lw = max(land, t["w"]) // 2
+                self.box("m1", t["x"] - lw, t["yb"] - land // 2, t["x"] + lw, t["yb"] + land // 2)
+                for xv in vxs(t):
+                    self.via1(xv, t["yb"])''', '''            if t["via"]:
+                lx, lw = lnd(t)
+                self.box("m1", lx - lw // 2, t["yb"] - land // 2, lx + lw // 2, t["yb"] + land // 2)
+                for xv in vxs(t):
+                    self.via1(xv, t["yb"])''')
+# gate stubs: mark their inward direction
+rep('''            for xc in (p["px0"] + PADW // 2, p["px1"] - PADW // 2):
+                stub(g, X(i, xc), X(i, xc), X(i, xc), Y(i, end + pe - m1e), gy, strip,
+                     yend=gy + gdir(i, "d") * (land // 2))''', '''            for xc, inward in ((p["px0"] + PADW // 2, 1), (p["px1"] - PADW // 2, -1)):
+                stub(g, X(i, xc), X(i, xc), X(i, xc), Y(i, end + pe - m1e), gy, strip,
+                     yend=gy + gdir(i, "d") * (land // 2))
+                stubs[-1]["inward"] = inward''')
+# gate landings widened after the resolution
+rep('''        self.info["vias_per_stub"] = sorted({(t["net"], t["nv"]) for t in stubs if t["via"] and t["pad"]})''',
+'''        gate_v = []
+        for t in stubs:                                          # gate connections: 2 or 3 vias where there is room
+            if "inward" not in t:
+                continue
+            for k in range(GVIAS, 1, -1):
+                t["nv"], t["lw"] = k, vland(k)
+                t["lx"] = t["x"] + t["inward"] * (t["lw"] - land) // 2
+                if not any(clash(t, b) for b in others(t)):
+                    break
+            else:
+                t["nv"] = 1
+                t.pop("lw", None); t.pop("lx", None)
+            gate_v.append(t["nv"])
+        self.info["gate_vias"] = gate_v
+        self.info["vias_per_stub"] = sorted({(t["net"], t["nv"]) for t in stubs if t["via"] and t["pad"]})''')
+
+# (4) trimmed buses, pins on the bus ends
+rep('''        for net, lst in buses.items():
+            for gy, i in lst:
+                self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)
+                for xe, side in ((bus_x0, "W"), (bus_x1, "E")):
+                    self.text("m2_lbl", net, xe + (200 if side == "W" else -200), gy)
+                    self.info["pins"].append(dict(net=net, layer="Metal2", side=side, row=i,
+                                                  x=xe / 1000, y=gy / 1000, width=s.bus_w))''',
+'''        for net, lst in buses.items():
+            for gy, i in lst:
+                bx0, bx1 = bus_x0, bus_x1
+                if TRIM:                                         # from the first to the last landing (strap, ring)
+                    xs_ = []
+                    for t in stubs:
+                        if t["via"] and t["net"] == net and t["yb"] == gy:
+                            lx, lw = lnd(t)
+                            xs_ += [lx - lw // 2, lx + lw // 2]
+                    if net in straps:
+                        xs_ += [straps[net] - land // 2, straps[net] + land // 2]
+                    if net == ring_net:
+                        for side in "WE":
+                            if ring[side]:
+                                rb0, _, rb1, _ = ring_box[side]
+                                xs_ += [(rb0 + rb1) // 2 - land // 2, (rb0 + rb1) // 2 + land // 2]
+                    if xs_:
+                        bx0, bx1 = min(xs_), max(xs_)
+                self.box("m2", bx0, gy - BW // 2, bx1, gy + BW // 2)
+                ends = ((bx0, "W"), (bx1, "E")) if bx1 - bx0 >= 1200 else (((bx0 + bx1) // 2, "W"),)
+                for xe, side in ends:
+                    dx_ = 0 if len(ends) == 1 else (200 if side == "W" else -200)
+                    self.text("m2_lbl", net, xe + dx_, gy)
+                    self.info["pins"].append(dict(net=net, layer="Metal2", side=side, row=i,
+                                                  x=(xe + dx_) / 1000, y=gy / 1000, width=s.bus_w,
+                                                  x0=bx0 / 1000, x1=bx1 / 1000))''')
+open(p, "w").write(s)
+EOF
+python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['nfold_rb_slot','bg_npair_slot','nsink_s2d_pad','nab_d2s_pad','nen_s2d_pad','nsw_s2d_pad']:
+    try:
+        a = LineArray(nmos_arrays.PRIMITIVES[n]()); print(n, a.info['width'], a.info['height'], 'gate', a.info['gate_vias'], 'red', len(a.info['stubs_reduced']), sorted(set(v for _,v in a.info['vias_per_stub'])))
+    except Exception as ex: print(n, 'ERR', repr(ex)[:300])
+"
+```
+
+</details>
+
+*[Find the render helpers (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def render" run_nmos.py; sed -n "$(grep -n '^def render_legible' run_nmos.py | cut -d: -f1),+6p" run_nmos.py
+```
+
+</details>
+
+*[Quick-render two cells with the new builder (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r2; mkdir -p $S && cat > $S/quick.py <<'EOF'
+import sys, os
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos")
+import nmos_arrays, run_nmos
+from line_array import LineArray
+out = sys.argv[1]
+for n in sys.argv[2:]:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]())
+    g = os.path.join(out, n + ".gds"); a.ly.write(g)
+    run_nmos.render_legible(g, a.info, os.path.join(out, n + ".png"), os.path.join(out, n + "_z.png"))
+    print(n, a.info["width"], a.info["height"])
+EOF
+python3 $S/quick.py $S nfold_rb_slot nsw_s2d_pad 2>&1 | tail -3
+```
+
+</details>
+
+*[Read nfold_rb_slot.png (in the cloud container; image shown to the assistant).  
+Read nsw_s2d_pad.png (in the cloud container; image shown to the assistant).]*
+
+*[Carry bus extents through shift/turn; fixture to the bus end (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80])
+    s = s.replace(a, b)
+rep('''        for pn in self.info["pins"]:
+            pn["x"] = round(pn["x"] + dx / 1000, 3); pn["y"] = round(pn["y"] + dy / 1000, 3)''',
+    '''        for pn in self.info["pins"]:
+            pn["x"] = round(pn["x"] + dx / 1000, 3); pn["y"] = round(pn["y"] + dy / 1000, 3)
+            for k_ in ("x0", "x1"):
+                if k_ in pn:
+                    pn[k_] = round(pn[k_] + dx / 1000, 3)''')
+rep('''            for pn in self.info["pins"]:
+                pn["x"], pn["y"] = round(H_ / 1000 - pn["y"], 3), pn["x"]
+                pn["side"] = side_map[pn["side"]]''', '''            for pn in self.info["pins"]:
+                pn["x"], pn["y"] = round(H_ / 1000 - pn["y"], 3), pn["x"]
+                pn["side"] = side_map[pn["side"]]
+                if "x0" in pn:                                   # a bus turned vertical: its y extent
+                    pn["y0"], pn["y1"] = pn.pop("x0"), pn.pop("x1")''')
+open(p, "w").write(s)
+
+p = "run_nmos.py"
+s = open(p).read()
+a = '''        if p["side"] in "SN":
+            x = round(off + p["x"] * 1000)
+            if p["side"] == "S":
+                yr = y0i - RW // 2
+                box("m2", x - bw // 2, yr - land // 2, x + bw // 2, off + 400)
+            else:
+                yr = y1i + RW // 2
+                box("m2", x - bw // 2, off + H - 400, x + bw // 2, yr + land // 2)'''
+assert s.count(a) == 1
+s = s.replace(a, '''        if p["side"] in "SN":
+            x = round(off + p["x"] * 1000)
+            if p["side"] == "S":                                # to the bus's own end (trimmed buses)
+                yr = y0i - RW // 2
+                box("m2", x - bw // 2, yr - land // 2, x + bw // 2, off + round(p.get("y0", 0.0) * 1000) + 400)
+            else:
+                yr = y1i + RW // 2
+                box("m2", x - bw // 2, off + round(p.get("y1", H / 1000) * 1000) - 400, x + bw // 2, yr + land // 2)''')
+a = '''        if p["side"] == "W":
+            xr = x0i - RW // 2
+            box("m2", xr - land // 2, y - bw // 2, off + 400, y + bw // 2)
+        else:
+            xr = x1i + RW // 2
+            box("m2", off + W - 400, y - bw // 2, xr + land // 2, y + bw // 2)'''
+assert s.count(a) == 1
+s = s.replace(a, '''        if p["side"] == "W":
+            xr = x0i - RW // 2
+            box("m2", xr - land // 2, y - bw // 2, off + round(p.get("x0", 0.0) * 1000) + 400, y + bw // 2)
+        else:
+            xr = x1i + RW // 2
+            box("m2", off + round(p.get("x1", W / 1000) * 1000) - 400, y - bw // 2, xr + land // 2, y + bw // 2)''')
+open(p, "w").write(s)
+EOF
+grep -n '"x0", "x1"\|y0", pn\["y1' line_array.py | head
+```
+
+</details>
+
+*[Verify the rotation edit applied (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n 'pn\["y0"\]' line_array.py; grep -n "side_map\[" line_array.py
+```
+
+</details>
+
+Builder part done. Now the per-cell changes, starting with how cc_grid places the sink units, so BN and its full-size dummy can sit in the middle.
+
+*[Read cc_grid (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 89,140p nmos_arrays.py
+```
+
+</details>
+
+*[Read the two small finger-row specs (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n "$(grep -n '^def oa_nsmall_slot' nmos_arrays.py | cut -d: -f1),+11p" nmos_arrays.py; sed -n "$(grep -n '^def bg_nsmall_slot' nmos_arrays.py | cut -d: -f1),+9p" nmos_arrays.py
+```
+
+</details>
+
+*[Second-review specs; build them once (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "nmos_arrays.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80])
+    s = s.replace(a, b)
+rep('''def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0, pairs=()):''',
+    '''def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0, pairs=(), fixed=None):''')
+rep('''    cells = [(r, c) for r in range(nrows) for c in range(ncols)]
+    fill = [d for d, n in counts.items() for _ in range(n)]
+    assert len(fill) <= len(cells), "grid too small"
+    fill += ["*"] * (len(cells) - len(fill))
+    rnd.shuffle(fill)''', '''    cells = [(r, c) for r in range(nrows) for c in range(ncols)]
+    fixed = dict(fixed or {})                      # {(row, col): device or '*'}: not moved by the search
+    left = dict(counts)
+    for d in fixed.values():
+        if d != "*":
+            left[d] -= 1
+    fill = [d for d, n in left.items() for _ in range(n)]
+    free = [k for k, rc in enumerate(cells) if rc not in fixed]
+    assert len(fill) <= len(free), "grid too small"
+    fill += ["*"] * (len(free) - len(fill) - 0)
+    rnd.shuffle(fill)
+    full = [None] * len(cells)
+    for k, rc in enumerate(cells):
+        if rc in fixed:
+            full[k] = fixed[rc]
+    for k, d in zip(free, fill):
+        full[k] = d
+    fill = full''')
+rep('''        dummies_inside = sum(1 for r in range(nrows) for c in range(1, ncols - 1) if f[r * ncols + c] == "*")''',
+    '''        dummies_inside = sum(1 for r in range(nrows) for c in range(1, ncols - 1) if f[r * ncols + c] == "*"
+                             and (r, c) not in fixed)''')
+rep('''    for k in range(iters):
+        i, j = rnd.randrange(len(fill)), rnd.randrange(len(fill))''', '''    for k in range(iters):
+        i, j = rnd.choice(free), rnd.choice(free)''')
+
+s += '''
+
+# ---- second review of 9 Dec (owner, "reviewing in detail ..."): ----------------------------------------------------
+# - one end dummy per side, "the one with matching width": as wide as its neighbour for narrow units (<= 1.5 um),
+#   1 um for wide units (narrow end dummies, owner decision of 8 Dec);
+# - NBPC (`vbpc`) at the ends of the matched array, inside the dummies; no dummies in the middle of an array;
+# - BN (`vbn` diode, 6 / 6 um, one finger as in the schematic) out of the tree cells (l2 places it);
+# - the sinks' diode BN and their one full-size dummy together in the middle of the array;
+# - different widths are not lined up in one array (oa_nsmall_slot: MC10 + MS2 only; bg_nsmall_slot retired);
+# - builder (line_array.py): via strips over the full contact line, one contact line per run of same-net islands,
+#   2 or 3 vias on gate connections, buses only as long as their landings.
+
+
+def _dw(w):
+    return w if w <= 1.5 else END_DUM
+
+
+def _ends(isl):
+    return [_dum(_dw(isl[0]["w"]))] + isl + [_dum(_dw(isl[-1]["w"]))]
+
+
+def _legs(seq, drains, w, fingers=2):
+    out = []
+    for d in seq:
+        for _ in range(fingers):
+            out.append(_dum(w) if d == "*" else _isl(d, w, "vss", drains[d]))
+    return out
+
+
+def _nbpc():
+    return _isl("NBPC", 1.2, "vss", "vbpc")
+
+
+def nmirror_tree_pad_r2(**k):
+    """Output pad tree on gate `ni` (sheet `bias_tree_pd`, claude/g2-output-pad: NI 6/6, NBP 6/6, NABP 12/6 nf 2, NBPC
+    2.4/6), legs of 2 x 1.5 / 6 um (NI 2, NBP 2, NABP 4) on a 2 x 4 leg pattern NI NABP NBP NABP / NABP NBP NABP NI
+    (every device centred, the two lines point images of each other), NBPC (2 x 1.2 um) at the array ends inside the
+    dummies (west end of line 0, east end of line 1). One dummy per line end, as wide as its neighbour. BN (`vbn`
+    diode, 6 / 6 um) is no longer in this cell: the l2 stage places it as a single transistor."""
+    rows = [["NI", "NABP", "NBP", "NABP"], ["NABP", "NBP", "NABP", "NI"]]
+    l0 = _ends([_nbpc()] + _legs(rows[0], TREE_DRAINS, 1.5))
+    l1 = _ends(_legs(rows[1], TREE_DRAINS, 1.5) + [_nbpc()])
+    return _line_spec("nmirror_tree_pad", [dict(gate="ni", l=6.0, islands=l0), dict(gate="ni", l=6.0, islands=l1)],
+                      1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["* C AACCBBCC *", "* CCBBCCAA C *"],
+                                legend=dict(A="NI", B="NBP", C="NABP / NBPC (end)")), **{**CKW, **k})
+
+
+def nmirror_tree_slot_r2(**k):
+    """Output pad tree, slot form: NI, NBP, NABP in the 1-D leg pattern (cc_rows) on ONE gate line `ni`, NBPC at both
+    ends inside the dummies. BN (the former upper line, gate `vbn`) is out: one 6 / 6 um transistor as in the
+    schematic, placed by the l2 stage."""
+    seq = cc_rows(TREE_LEGS, 1)[0]
+    isl = _ends([_nbpc()] + _legs(seq, TREE_DRAINS, 1.5) + [_nbpc()])
+    lg = dict(NI="I", NBP="P", NABP="A")
+    return _line_spec("nmirror_tree_slot", [dict(gate="ni", l=6.0, islands=isl)], 1.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["* C " + "".join(lg[d] * 2 for d in seq) + " C *"], legend=lg),
+                      **{**CKW, **k})
+
+
+def nmirror_tree_s2d_pad_r2(**k):
+    """Input pad tree on gate `ni`: NI and NBP, 2 legs of 2 x 1.5 / 6 um each, NI NBP NBP NI on ONE line, NBPC
+    (2 x 1.2 um) at the ends of the matched array inside the dummies (owner, 9 Dec). West ring side open."""
+    isl = _ends([_nbpc()] + _legs(["NI", "NBP", "NBP", "NI"], dict(NI="ni", NBP="vbp"), 1.5) + [_nbpc()])
+    k.setdefault("ring", dict(N=True, S=True, E=True, W=False))
+    return _line_spec("nmirror_tree_s2d_pad", [dict(gate="ni", l=6.0, islands=isl)], 1.5, 6.0,
+                      opts=dict(REWORK_OPTS), meta=dict(pattern=["* C IIPPPPII C *"]), **{**CKW, **k})
+
+
+def nmirror_tree_rb_r2(**k):
+    """Bias tree of `bias_tree_rb` without SF: NI (5 x 1.2 um), NBP (2 x 1.2 um) on ONE line `ni`, L 6 um, as
+    I I P I P I I, one dummy per side, the one with the matching width: MDTN7 (2.4 / 6 um, D = S = `vss`) as one
+    1.2 um island at each end. MDTN6 (2 / 6 um, on the sheet) is no longer drawn (owner, 9 Dec)."""
+    I, P = _isl("NI", 1.2, "vss", "ni"), _isl("NBP", 1.2, "vss", "vbp")
+    D7 = _isl("MDTN7", 1.2, "vss", "vss")
+    isl = [dict(D7)] + [dict(I) if c == "I" else dict(P) for c in "IIPIPII"] + [dict(D7)]
+    return _line_spec("nmirror_tree_rb", [dict(gate="ni", l=6.0, islands=isl)], 1.2, 6.0,
+                      opts=dict(COMPACT, dummy_strap=True), meta=dict(pattern=["7 IIPIPII 7"]), **{**CKW, **k})
+
+
+def nmirror_rb_slot_r2(**k):
+    """Replica tree on gate `ni`, L 6 um: NI (5 x 1.2 um), NBP (2 x 1.2 um), SF (`vref`, 2 x 1.0 um) on ONE line,
+    SF at the two ends of the array just inside the dummies, the dummies as narrow as SF (1.0 um) (owner, 9 Dec)."""
+    I, P = _isl("NI", 1.2, "vss", "ni"), _isl("NBP", 1.2, "vss", "vbp")
+    F = _isl("SF", 1.0, "vss", "vref")
+    isl = [_dum(1.0), dict(F)] + [dict(I) if c == "I" else dict(P) for c in "IIPIPII"] + [dict(F), _dum(1.0)]
+    return _line_spec("nmirror_rb_slot", [dict(gate="ni", l=6.0, islands=isl)], 1.2, 6.0,
+                      opts=dict(COMPACT, dummy_strap=True), meta=dict(pattern=["* F IIPIPII F *"]), **{**CKW, **k})
+
+
+def nsink_d2s_pad_r2(**k):
+    """Fold sinks SX (`x`), SY (`y`) of the output pad, gate `vbn`, legs of 2 x 4.5 / 6 um, 4 legs each, on two gate
+    lines SX SY SY SX / SY SX SX SY (common centroid, point symmetric): no dummies in the middle of the array (owner,
+    9 Dec: "what's the point of the dummies in the middle of the array?"), one 1 um dummy per line end."""
+    rows = [["SX", "SY", "SY", "SX"], ["SY", "SX", "SX", "SY"]]
+    lines = [dict(gate="vbn", l=6.0, islands=_ends(_legs(q, dict(SX="x", SY="y"), 4.5))) for q in rows]
+    return _line_spec("nsink_d2s_pad", lines, 4.5, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["*XXYYYYXX*", "*YYXXXXYY*"]), **{**CKW, **k})
+
+
+def nsink_s2d_line_r2(rows=3, cols=6, name="nsink_s2d_pad", **k):
+    """Input pad sink group S (17 fingers 6 / 6 um on gate `vbn`: SX 5, SY 5, SXC 3, SYC 3, BN 1) on a rows x cols
+    grid, each grid row one gate line. The diode BN and the one full-size dummy that completes the grid sit together
+    in the middle of the array (owner, 9 Dec); the rest is placed by cc_grid (SX / SY weighted most and their centroid
+    difference again). One 1 um dummy per line end. Row count: the width of the input pad's strip (3 x 6: zone D0;
+    6 x 3: 37 um strip; 9 x 2: side strip EL, at most 35 um)."""
+    centre = {(3, 6): ((1, 2), (1, 3)), (6, 3): ((2, 1), (3, 1)), (9, 2): ((4, 0), (4, 1))}[(rows, cols)]
+    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                   pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)], yscale=1.5, fixed={centre[0]: "B", centre[1]: "*"})
+    drains = dict(X="x", Y="y", P="xc", Q="yc", B="vbn")
+    names = dict(X="SX", Y="SY", P="SXC", Q="SYC", B="BN")
+    lines = []
+    for q in grid:
+        isl = [_dum(6.0) if d == "*" else _isl(names[d], 6.0, "vss", drains[d]) for d in q]
+        lines.append(dict(gate="vbn", l=6.0, islands=_ends(isl)))
+    return _line_spec(name, lines, 6.0, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["".join(q) for q in grid], legend=names), **{**CKW, **k})
+
+
+def nsink_s2d_pad_r2(**k):
+    spec = nsink_s2d_line_r2(3, 6, "nsink_s2d_pad", **k)
+    spec.line_opts["tap_rows"] = 2
+    return spec
+
+
+def nsink_s2d_narrow_r2(**k):
+    return nsink_s2d_line_r2(6, 3, "nsink_s2d_narrow", **k)
+
+
+def nsink_s2d_el_r2(**k):
+    return nsink_s2d_line_r2(9, 2, "nsink_s2d_el", **k)
+
+
+def oa_nsmall_slot_r2(**k):
+    """The two 10 / 1 um NMOS of the Oguey-Aebischer core on gate `vbr`, ONE gate line: MC10 (s `d10`, d `vpc`) and
+    MS2 (s `vss`, d `ks`). SKS (1 / 1 um, gate `en_b`) and MS3 (0.5 / 2 um, gate `ks`) are out (owner, 9 Dec:
+    "lining up transistors of different width in an array makes no sense"): the l2 stage places them."""
+    isl = [_isl("MC10", 10.0, "d10", "vpc"), _isl("MS2", 10.0, "vss", "ks")]
+    return _line_spec("oa_nsmall_slot", [dict(gate="vbr", l=1.0, islands=isl)], 10.0, 1.0,
+                      opts=dict(COMPACT, tb=0.22), meta=dict(pattern=["MC10 MS2"]), **{**CKW, **k})
+
+
+REWORK2 = {
+    "nmirror_tree_pad": nmirror_tree_pad_r2,
+    "nmirror_tree_slot": nmirror_tree_slot_r2,
+    "nmirror_tree_s2d_pad": nmirror_tree_s2d_pad_r2,
+    "nmirror_tree_rb": nmirror_tree_rb_r2,
+    "nmirror_rb_slot": nmirror_rb_slot_r2,
+    "nsink_d2s_pad": nsink_d2s_pad_r2,
+    "nsink_s2d_pad": nsink_s2d_pad_r2,
+    "nsink_s2d_narrow": nsink_s2d_narrow_r2,
+    "nsink_s2d_el": nsink_s2d_el_r2,
+    "oa_nsmall_slot": oa_nsmall_slot_r2,
+}
+PRIMITIVES.update(REWORK2)
+# bg_nsmall_slot: MS2 (10 / 1), SKS (1 / 1), MS3 (0.5 / 2) are three single transistors of different size: retired,
+# the l2 stage places them (owner, 9 Dec). nsw_rb_slot stays as a staging cell: l2 breaks it up (owner, 9 Dec).
+PRIMITIVES.pop("bg_nsmall_slot", None)
+'''
+open(p, "w").write(s)
+EOF
+python3 - <<'EOF'
+import nmos_arrays
+from line_array import LineArray
+print(list(nmos_arrays.PRIMITIVES))
+for n in nmos_arrays.REWORK2:
+    try:
+        a = LineArray(nmos_arrays.PRIMITIVES[n]())
+        print(f"{n:22s} {a.info['width']:6.2f} x {a.info['height']:6.2f}  gate {a.info['gate_vias']} red {len(a.info['stubs_reduced'])} taps {len(a.info['tap_strips'])} straps {len(a.info['straps'])}  {a.s.meta.get('pattern')}")
+    except Exception as ex:
+        print(n, "ERR", repr(ex)[:300])
+EOF
+```
+
+</details>
+
+All ten build, all much smaller (nmirror_tree_pad 23.4 × 19.3 µm without BN; nsink_d2s_pad 45.1 × 18.7). Quick latch-up check on the new two-line cells before the full verification run.
+
+*[Latch-up check of the new cells (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r2; python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['nsink_d2s_pad','nmirror_tree_pad','nmirror_tree_slot','oa_nsmall_slot','nsink_s2d_pad','nmirror_rb_slot','nfold_rb_slot','bg_npair_slot']:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]()); a.ly.write('$S/'+n+'.gds')
+" && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/lu/lu_check.py $S/nsink_d2s_pad.gds $S/nmirror_tree_pad.gds $S/nmirror_tree_slot.gds $S/oa_nsmall_slot.gds $S/nsink_s2d_pad.gds $S/nmirror_rb_slot.gds $S/nfold_rb_slot.gds $S/bg_npair_slot.gds | tail -8
+```
+
+</details>
+
+*[Two-row ring for nsink_d2s_pad; recheck LU.7 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "nmos_arrays.py"
+s = open(p).read()
+a = '''    rows = [["SX", "SY", "SY", "SX"], ["SY", "SX", "SX", "SY"]]
+    lines = [dict(gate="vbn", l=6.0, islands=_ends(_legs(q, dict(SX="x", SY="y"), 4.5))) for q in rows]'''
+assert s.count(a) == 1
+s = s.replace(a, '''    rows = [["SX", "SY", "SY", "SX"], ["SY", "SX", "SX", "SY"]]
+    lines = [dict(gate="vbn", l=6.0, islands=_ends(_legs(q, dict(SX="x", SY="y"), 4.5))) for q in rows]
+    k.setdefault("ring_w", 0.84)   # two contact rows: both lines send their sources into the ring; LU.7 2.7 % with one''')
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/r2; python3 -c "
+import nmos_arrays
+from line_array import LineArray
+a = LineArray(nmos_arrays.PRIMITIVES['nsink_d2s_pad']()); a.ly.write('$S/nsink_d2s_pad.gds'); print(a.info['width'], a.info['height'])" && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/lu/lu_check.py $S/nsink_d2s_pad.gds | tail -1
+```
+
+</details>
+
+LU.7 is now 5.6 % (46.0 × 19.6 µm, still 16 % smaller than before). Starting the full check run of all 22 cells into the repository; meanwhile I'll write the answers, docs and skill updates.
+
+*[Full checks of all cells into the repository (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 scripts/primitives/nmos/run_nmos.py all > $S/run_all2.log 2>&1; echo EXIT $?; tail -24 $S/run_all2.log
+```
+
+</details>
+
+*[Set task 14 to completed.  
+Set task 15 to in_progress.]*
+
+While that runs: the skill. Reading the current R2, R3 and R7 text to fold in this review's corrections.
+
+*[Locate the rules in SKILL.md (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "^R2\.\|^R3\.\|^R4\.\|^R7\.\|^R8\.\|^R9\.\|^R10\.\|^R14\.\|^## " .claude/skills/gate-line-mos-primitives/SKILL.md
+```
+
+</details>
+
+*[Read SKILL.md (in the cloud container; 80 lines of output).]*
+
+Updating R2, R3, R4, R7 and R10 with this review's corrections. These are your words, so they're stated directly.
+
+*[Update the skill with the second review (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = ".claude/skills/gate-line-mos-primitives/SKILL.md"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80])
+    s = s.replace(a, b)
+rep('''R2. **Two to four vias per terminal.** The Metal1 stub from a contact row to its bus is as wide as a row of n vias
+    (n = what the island's contact pad holds, at most 4), and lands with n vias. Islands of 1 um take 2, 1.5 um take 3,
+    2 um and wider take 4. Where stubs of facing lines cross in a shared channel, move the stub first and drop vias
+    one at a time only if no position is clean; report every stub left below its maximum.''',
+'''R2. **Via strips over the full contact line.** The Metal1 stub from a contact row to its bus is as wide as the
+    contact line, and lands with as many vias as fit (1 um islands 2, 1.5 um 3, 2 um 4, 40 um 77). Adjacent islands
+    with the same net on the same side form ONE contact line (Metal1 bridged across the gaps) with ONE stub and via strip
+    over the whole run: full transistor-array width where the pattern allows it, full single-transistor width where it
+    does not (owner, 9 Dec: "Full transistor array width drain contacts, or, if DRCs don't allow it, full single
+    transistor width drain contacts"; "extend the via strips ... to the full width of the metal1 source/drain contact
+    line"). Gate connections too: 2 or 3 vias where there is room. Where stubs of facing lines cross in a shared
+    channel, move the stub first and drop vias one at a time only if no position is clean; report every stub left
+    below its maximum. (The first form of this rule, "3 or 4 vias", was too timid.)''')
+rep('''    channels gets one Metal1 strap at the side, not a second full-width bus in the same channel. Prefer pure lines (one
+    S net, one D net per side), as in the template's pattern P1, where the matching allows it: then the
+    side needs one bus.''', '''    channels gets one Metal1 strap at the side, not a second full-width bus in the same channel. Prefer pure lines (one
+    S net, one D net per side), as in the template's pattern P1, where the matching allows it: then the
+    side needs one bus. A bus is only as long as its landings (from the first via strip to the last, plus a strap or
+    the ring where the net goes there); never a full-width Metal2 line to the cell edges (owner, 9 Dec: "long ... metal2
+    buses running full width are a nuisance"; R10).''')
+rep('''    transistor; list it in `BACKANNOTATION.md`. Exception, as the template's coda: devices on the SAME gate net and L
+    may follow a line's east end dummy when this does not widen the cell beyond its longest line.''',
+'''    transistor; list it in `BACKANNOTATION.md`. Never line up transistors of different width in one array (owner,
+    9 Dec, on `oa_nsmall_slot` / `bg_nsmall_slot`: "makes no sense"). A cell that holds several unrelated groups (a
+    "not-so-primitive", such as a mirror plus a diode of another bias line) is broken up into one primitive per
+    matched group. A small device on the SAME gate net and L that belongs to the group (a cascode bias such as NBPC)
+    sits at the ends of the matched array, just inside the dummies, symmetric (owner, 9 Dec), not after them.''')
+rep('''R7. **Dummies.** End dummies are narrow islands (1 um, same L, the line's gate), D = S = the bulk net, both terminals
+    tied by ONE Metal1 plate over the island (no bus on the drain side for them). Dummies inside a pattern keep the
+    full width (symmetry partners, A4 G2). Never add dummies that are on no sheet (DFLD).''',
+'''R7. **Dummies: one at each end, the one with matching width.** One end dummy per line end (owner: "one dummy at each
+    side is quite enough"), same L, the line's gate, D = S = the bulk net, both terminals tied by ONE Metal1 plate over
+    the island (no bus on the drain side for them). Width: the neighbouring transistor's for narrow units (<= 1.5 um:
+    "the one with matching width", "narrow the dummy transistors to the vref transistor width"), 1 um for wide units.
+    No dummies in the middle of an array: choose a pattern that fills the grid (owner: "what's the point of the dummies
+    in the middle of the array?"). The one exception: a full-size dummy that completes a grid for a single odd device
+    (the sinks' diode BN) sits next to it in the middle, for an approximate common centroid. Never add dummies that are
+    on no sheet (DFLD); a sheet dummy that the layout does not need is removed from the sheet.''')
+rep('''     (`pmos_gf180mcuD.md`, pitfall 5.)''', '''     (`pmos_gf180mcuD.md`, pitfall 5.) The l2 stage is free to move pins anywhere, also into the primitive where it can
+     route there (owner, 9 Dec).''')
+open(p, "w").write(s)
+EOF
+echo ok
+```
+
+</details>
+
+*[Read SKILL.md (in the cloud container; 18 lines of output).  
+Edited SKILL.md (in the cloud container).]*
+
+*[Read RETIRED.md (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/nmos_primitives/RETIRED.md | head -30
+```
+
+</details>
+
+*[Wrote RETIRED.md (in the cloud container; 1 lines of output).]*
+
+Now the per-cell sizes after this review, for the docs (the full run will confirm them).
+
+*[Sizes and via counts of all cells (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 - <<'EOF'
+import json, nmos_arrays, collections
+from line_array import LineArray
+for n in nmos_arrays.PRIMITIVES:
+    spec = nmos_arrays.PRIMITIVES[n]()
+    a = LineArray(spec)
+    vs = sorted(set(v for _, v in a.info["vias_per_stub"]))
+    c = collections.Counter(f"{f['dev']} {f['w']:g}" for f in a.info["fingers"])
+    print(f"{n:22s} {a.info['width']:6.2f} x {a.info['height']:6.2f}  vias {vs[0]}-{vs[-1]} gate {min(a.info['gate_vias'])}-{max(a.info['gate_vias'])} red {len(a.info['stubs_reduced'])}  dummies {sum(v for k,v in c.items() if k.startswith(('dummy','MDTN')))}")
+EOF
+```
+
+</details>
+
+nmirror_tree_pad has five stubs reduced to as little as 1 via in its shared drain channel. Checking which ones.
+
+*[Inspect the reduced stubs in nmirror_tree_pad (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import nmos_arrays
+from line_array import LineArray
+a = LineArray(nmos_arrays.PRIMITIVES['nmirror_tree_pad']())
+print(a.info['stubs_reduced']); print(a.info['shared_gaps'])
+for r in a.info['rows']: print(r['orient'], r['sd_buses'])
+"
+```
+
+</details>
+
+*[Read merged() and the x-origin code (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n "$(grep -n 'def merged(k)' line_array.py | cut -d: -f1),+6p" line_array.py; grep -n "xmax = max(p\[\"ex1\"\]\|p\[\"dx\"\] = snap" line_array.py
+```
+
+</details>
+
+*[Bus order by least crossing; split crossing stubs (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80])
+    s = s.replace(a, b)
+rep('''        def merged(k):
+            lower = plans[k]["need"][plans[k]["top"]]
+            upper = plans[k + 1]["need"][plans[k + 1]["bot"]]
+            return ([n for n in lower if n not in upper] + [n for n in lower if n in upper]
+                    + list(reversed([n for n in upper if n not in lower])))''',
+'''        def merged(k):
+            lower = plans[k]["need"][plans[k]["top"]]
+            upper = plans[k + 1]["need"][plans[k + 1]["bot"]]
+            both = [n for n in lower if n in upper]
+            if BUS_ORDER and 1 < len(both) <= 6:                 # the order of the shared buses with the least
+                import itertools                                 # crossing between facing stubs (x overlap)
+                pl, pu = plans[k], plans[k + 1]
+                lo_t = [(X(k, d["x0"]), X(k, d["x1"]), d[pl["top"]]) for d in pl["isl"] if d[pl["top"]] in both]
+                up_t = [(X(k + 1, d["x0"]), X(k + 1, d["x1"]), d[pu["bot"]]) for d in pu["isl"] if d[pu["bot"]] in both]
+
+                def cost(order):
+                    ix = {n: j for j, n in enumerate(order)}
+                    c = 0
+                    for (a0, a1, na) in lo_t:
+                        for (b0, b1, nb) in up_t:
+                            if na != nb and ix[na] > ix[nb]:
+                                c += max(0, min(a1, b1) - max(a0, b0))
+                    return c
+                both = list(min(itertools.permutations(both), key=lambda o: (cost(o), [both.index(n) for n in o])))
+            return ([n for n in lower if n not in upper] + both
+                    + list(reversed([n for n in upper if n not in lower])))''')
+rep('''        RUNS = lo_.get("runs", True)              # adjacent same-net terminals: one contact line, one stub''',
+    '''        RUNS = lo_.get("runs", True)              # adjacent same-net terminals: one contact line, one stub
+        BUS_ORDER = lo_.get("bus_order", True)    # shared buses ordered for the least stub crossing
+        SPLIT = lo_.get("split", True)            # crossing stubs of facing lines share the overlap''')
+# X() is defined after merged() is first used? check: merged is called in the stacking loop, X after. Use dx directly.
+rep('''                lo_t = [(X(k, d["x0"]), X(k, d["x1"]), d[pl["top"]]) for d in pl["isl"] if d[pl["top"]] in both]
+                up_t = [(X(k + 1, d["x0"]), X(k + 1, d["x1"]), d[pu["bot"]]) for d in pu["isl"] if d[pu["bot"]] in both]''',
+'''                lo_t = [(pl["dx"] + d["x0"], pl["dx"] + d["x1"], d[pl["top"]]) for d in pl["isl"] if d[pl["top"]] in both]
+                up_t = [(pu["dx"] + d["x0"], pu["dx"] + d["x1"], d[pu["bot"]]) for d in pu["isl"]
+                        if d[pu["bot"]] in both]''')
+# record the line of each stub
+rep('''            stubs.append(dict(net=net, x=x, xmin=xmin, xmax=xmax_, ya=ya, yb=yb, w=w,
+                              yend=yb if yend is None else yend, via=via, nv=nv, nv0=nv, pad=pad))''',
+    '''            stubs.append(dict(net=net, x=x, xmin=xmin, xmax=xmax_, ya=ya, yb=yb, w=w,
+                              yend=yb if yend is None else yend, via=via, nv=nv, nv0=nv, pad=pad, line=cur_line[0]))''')
+rep('''        ie = R["imp_enc_comp"]
+        for i, p in enumerate(plans):
+            Lg, ytop, o = p["Lg"], p["ytop"], p["o"]
+            g = lines[i]["gate"]''', '''        ie = R["imp_enc_comp"]
+        cur_line = [0]
+        for i, p in enumerate(plans):
+            cur_line[0] = i
+            Lg, ytop, o = p["Lg"], p["ytop"], p["o"]
+            g = lines[i]["gate"]''')
+# split pre-pass before the resolution loop
+rep('''        moved = 0
+
+        def place(a):''', '''        moved = 0
+        if SPLIT:                                                # crossing stubs of facing lines: share the overlap
+            isl_st = [t for t in stubs if t["pad"] is not None and t["via"]]
+            for a in isl_st:
+                for b in isl_st:
+                    if a is b or a["line"] == b["line"] or a["net"] == b["net"] or not clash(a, b):
+                        continue
+                    ox0_, ox1_ = max(a["pad"][0], b["pad"][0]), min(a["pad"][1], b["pad"][1])
+                    if ox1_ - ox0_ <= 0:
+                        continue
+                    mid = snap((ox0_ + ox1_) // 2)
+                    left, right = (a, b) if sum(a["pad"]) <= sum(b["pad"]) else (b, a)
+                    nl_ = (left["pad"][0], min(left["pad"][1], mid - M1S // 2 - 10))
+                    nr_ = (max(right["pad"][0], mid + M1S // 2 + 10), right["pad"][1])
+                    if nl_[1] - nl_[0] < land or nr_[1] - nr_[0] < land:
+                        continue
+                    for t, pd in ((left, nl_), (right, nr_)):
+                        t["pad"] = pd
+                        t["x"] = (pd[0] + pd[1]) // 2
+                        set_nv(t, fit_nv(pd[1] - pd[0]))
+
+        def place(a):''')
+open(p, "w").write(s)
+EOF
+python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['nmirror_tree_pad','nab_d2s_pad','nsink_d2s_pad','nsink_s2d_pad','ncasc_d2s_pad','oa_npair_slot']:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]())
+    vs = sorted(set(v for _, v in a.info['vias_per_stub']))
+    print(n, a.info['width'], a.info['height'], 'vias', vs[0], '-', vs[-1], 'red', [(r[0], r[3]) for r in a.info['stubs_reduced']], a.info['shared_gaps'])
+"
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Called TaskStop (1 lines of output).]*
+
+*[Strapped dummies everywhere; rebuild all cells once (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+a = '''        DSTRAP = lo_.get("dummy_strap", False)    # D = S = ring-net dummies: Metal1 strap over the island'''
+assert s.count(a) == 1
+s = s.replace(a, '''        DSTRAP = lo_.get("dummy_strap", True)     # D = S = ring-net dummies: Metal1 strap over the island''')
+open(p, "w").write(s)
+EOF
+python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in nmos_arrays.PRIMITIVES:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]())
+    vs = sorted(set(v for _, v in a.info['vias_per_stub']))
+    print(f\"{n:22s} {a.info['width']:6.2f} x {a.info['height']:6.2f} vias {vs[0]}-{vs[-1]} gate {min(a.info['gate_vias'])}-{max(a.info['gate_vias'])} red {[(r[0], r[2], r[3]) for r in a.info['stubs_reduced']]}\")
+"
+```
+
+</details>
+
+*[Full checks of all 22 cells into the repository (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 scripts/primitives/nmos/run_nmos.py all > $S/run_all3.log 2>&1; echo EXIT $?; tail -24 $S/run_all3.log
+```
+
+</details>
+
+While that runs: the second-review section for BACKANNOTATION.md.
+
+*[Add the second-review section to BACKANNOTATION.md (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "docs/migration/l1-nmos-arrays/BACKANNOTATION.md"
+s = open(p).read()
+anchor = "## Rework, owner corrections of 9 Dec (gate lines, multi-via stubs, devices out of the arrays)"
+assert s.count(anchor) == 1
+new = '''## Second review of 9 Dec (dummies, placement, break-ups)
+
+| Cell | Device / sheet | Change | Sheet action |
+| --- | --- | --- | --- |
+| `nmirror_tree_pad` | BN (`vbn` diode, 6 / 6, `bias_tree_pd`) | **out of the cell** (another gate, another bias line): the l2 stage places it as one 6 / 6 transistor, as the sheet has it | instance moves to the block sheet / layout |
+| `nmirror_tree_pad` | NI, NBP, NABP (legs of 2 x 1.5 / 6), NBPC 2 x 1.2 | 2 x 4 leg pattern on two lines, NBPC at the array ends inside the dummies; dummies 1.2 + 1.5 per line (were 6 x 1.0 + 2 x 1.5) | m = finger count (unchanged) |
+| `nmirror_tree_slot` | BN (was 2 legs = 4 x 1.5 / 6 on its own line) | **out of the cell**, one 6 / 6 transistor as the sheet (nf 1; narrow fingers had raised I_Q, l2-output-pad BACKANNOTATION item 10) | as above |
+| `nmirror_tree_slot`, `nmirror_tree_s2d_pad` | NBPC 2 x 1.2 / 6 | at both ends of the matched array, inside the dummies (was after the east dummy); dummies 2 x 1.2 | none |
+| `nmirror_tree_rb` | MDTN6 (2 / 6, D = S = `vss`) | **not drawn** (one dummy per side, MDTN7, the one with the matching width) | delete MDTN6 from `pad_ref_rb.spice` |
+| `nmirror_rb_slot` | SF (`vref`, 2 x 1.0 / 6) | at both ends of the array inside the dummies; dummies 2 x 1.0 (SF width) | none (cell back in the build; see RETIRED.md) |
+| `nsink_d2s_pad` | SX, SY (8 x 4.5 / 6 each) | two lines SX SY SY SX / SY SX SX SY in legs; no dummy leg in the middle; dummies 4 x 1.0 (were 6 x 1.0 + 2 x 4.5); ring with two contact rows (LU.7) | dummy W only |
+| `nsink_s2d_pad`, `_narrow`, `_el` | BN 6 / 6 and the one full-size dummy | together in the middle of the array (were at a row edge) | none |
+| `oa_nsmall_slot` | SKS (1 / 1, `en_b`), MS3 (0.5 / 2, `ks`) | **out of the cell** (l2 places them); MC10 and MS2 (10 / 1, `vbr`) on one gate line | instances move to the block sheet / layout |
+| `bg_nsmall_slot` | MS2 (10 / 1), SKS (1 / 1), MS3 (0.5 / 2) | cell **retired**: three single transistors of different size, the l2 stage places them | the same |
+| `nsw_rb_slot` | TDN, SPD (2), TGN | unchanged; a staging cell, the l2 stage breaks it up (owner) | when l2 places them |
+| all gate-line cells | S / D connections | via strips over the full contact line; same-net neighbours share one contact line; gate connections 2-3 vias where there is room; buses only as long as their landings | none (PEX) |
+
+'''
+s = s.replace(anchor, new + anchor)
+open(p, "w").write(s)
+EOF
+echo ok
+```
+
+</details>
+
+Next, the SUMMARY.md section, which also records the answers to your questions.
+
+*[Add the second-review section to SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l1-nmos-arrays/SUMMARY.md"
+s = open(p).read()
+anchor = "## Rework after the owner's corrections of 9 Dec"
+assert s.count(anchor) == 1
+new = '''## Second review of 9 Dec ("reviewing in detail")
+
+Builder (all gate-line cells): via strips over the full contact line (no cap of 4 vias); same-net neighbours on one
+contact line with one via strip (array width where the pattern allows it); gate connections 2-3 vias where there is
+room; buses only from their first to their last landing (no full-width Metal2; pins are labels on the bus, l2 may
+move them); end dummies strapped by one Metal1 plate everywhere (no drain-side `vss` bus for them); shared buses
+ordered for the least crossing, crossing stubs share the overlap.
+
+| Cell | Owner | Now | W x H um |
+| --- | --- | --- | --- |
+| `nfold_rb_slot` | via strips over the full contact line; >1 via on the `vbnc` gate connections | 77 vias per side; 3 per gate end | 43.88 x 6.84 |
+| `nmirror_rb_slot` (back from RETIRED) | >1 via, full-width contacts; SF at the ends inside the dummies, dummies as narrow as SF | `* F IIPIPII F *`, dummies 1.0 um | 19.88 x 11.19 |
+| `nmirror_tree_rb` | one dummy per side, the one with matching width | MDTN7 (1.2 um) at each end, MDTN6 not drawn | 17.56 x 10.53 |
+| `nmirror_tree_s2d_pad` | NBPC at the array ends inside the dummies | `* C IIPPPPII C *` | 23.86 x 11.26 |
+| `nmirror_tree_slot` | NBPC symmetric inside the dummies; break up into upper and lower row | one `ni` line `* C AAIIPPAAAAPPIIAA C *`; BN (the upper row) out | 39.52 x 11.92 |
+| `nmirror_tree_pad` | explain; break up; review the dummies | ni mirror only: 2 x 4 legs `NI NABP NBP NABP` / `NABP NBP NABP NI`, NBPC at the ends, no inner dummy; BN out | 23.38 x 19.32 |
+| `nsink_d2s_pad` | why dummies in the middle? | two lines `SX SY SY SX` / `SY SX SX SY`, no inner dummy; ring with two contact rows (LU.7 5.6 %, 2.7 % with one) | 46.04 x 19.58 |
+| `nsink_s2d_pad`, `_narrow`, `_el` | full-size dummy at a row edge?; full-width contacts | BN and the dummy together in the middle; full-width via strips | 48.40 x 31.59, 29.32 x 56.44, 22.96 x 82.20 |
+| `oa_nsmall_slot` | different widths in one array make no sense | MC10 + MS2 (10 / 1, `vbr`) on one line; SKS, MS3 out | 24.24 x 6.64 |
+| `bg_nsmall_slot` | the same | retired (three single transistors for l2) | - |
+| `nsw_rb_slot` | l2 breaks it up | staging cell, unchanged apart from the builder | 7.60 x 10.36 |
+| `ncasc_d2s_pad`, `ncasc_s2d_pad`, `oa_npair_slot` | (builder) | strapped dummies: the `vss` bus in the centre channel is gone | 39.34 x 14.46, 26.96 x 13.78, 56.92 x 15.44 |
+
+Answers to the owner's questions:
+- `nmirror_tree_pad`, rationale: sizes from the sheet `bias_tree_pd` (branch `claude/g2-output-pad`,
+  `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6 nf 2, NBPC 2.4/6,
+  BN 6/6). The layout decisions were in `PRIMITIVES.md` ("Sizes and where they come from") and in the docstring of
+  `nmirror_tree_pad` in `scripts/primitives/nmos/nmos_arrays.py` (branch `claude/l1-nmos-arrays`); BN as one 6 um
+  finger: `claude/l2-output-pad`, `docs/migration/l2-output-pad/BACKANNOTATION.md` item 10. The cell held the `ni`
+  mirror in legs of 2 x 1.5 um (8 legs on a 3 x 3 grid placed for common centroids, the ninth position a dummy leg),
+  plus BN (the `vbn` diode, another gate) and NBPC (cascode bias, 1.2 um fingers) in extra rows. It is now the `ni`
+  mirror only (see the table); BN goes to the l2 stage.
+- `nsink_s2d_el`, `_narrow`: not ESD transistors; the same 17 sink fingers 6 / 6 um (`nfet_06v0`) as
+  `nsink_s2d_pad`. The row counts come from the strip widths of the input pad (l2-input-pad): EL at most 35.0 um
+  wide (2 per row: 22.96 um), the narrow strip 37 um (3 per row: 29.32 um). Four rows would take 5 per row: about
+  38 um with ring, just over both strips; two rows of 9 about 61 um. The one full-size dummy completes the 18-position
+  grid for 17 fingers; it now sits next to BN in the middle.
+
+'''
+s = s.replace(anchor, new + anchor)
+open(p, "w").write(s)
+EOF
+echo ok
+```
+
+</details>
+
+*[Skill: generator options and new pitfalls (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = ".claude/skills/gate-line-mos-primitives/SKILL.md"
+s = open(p).read()
+a = '''  `ring_gap`, `orient`, `rotate` (90: cell turned, gate lines vertical), `nv_max` (4), `dummy_strap`, `taps`,
+  `min_ext`, `open_margin`; spec `ring` (any side may be open).'''
+assert s.count(a) == 1, s.count(a)
+s = s.replace(a, '''  `ring_gap`, `orient`, `rotate` (90: cell turned, gate lines vertical), `nv_max` (none: full contact line),
+  `runs` (same-net neighbours on one contact line), `gate_vias` (3), `trim` (buses only between their landings),
+  `bus_order` (shared buses ordered for the least crossing), `split` (crossing stubs share the overlap),
+  `dummy_strap` (default on), `taps`, `tap_rows`, `min_ext`, `open_margin`; spec `ring` (any side may be open),
+  `ring_w` (0.84 = two contact rows where LU.7 needs it).''')
+open(p, "w").write(s)
+p = ".claude/skills/gate-line-mos-primitives/gf180mcuD.md"
+s = open(p).read()
+a = '''## Numbers of the reworked cells (2026-12-09)'''
+assert s.count(a) == 1
+s = s.replace(a, '''9. **Full-width via strips cannot dodge.** Once a stub spans its whole contact line, two stubs of facing lines that
+   cross in a shared channel have no room to move, and the first-come stub kept its strip while the other fell to one
+   via. Fixes: order the shared buses for the least crossing overlap (`bus_order`), and split each crossing overlap
+   between the two stubs (`split`). Point-symmetric line pairs ask for contradictory bus orders; some crossing stays.
+10. **Bus trimming and the test fixture.** With buses trimmed to their landings, a ringless cell's `vss` pin is no
+    longer at the edge: the fixture runs its Metal2 tie to the bus's own end (`x0` / `x1`, or `y0` / `y1` for a cell
+    turned 90 degrees, kept in the pin table).
+11. **LU.7 after a pattern change.** Two lines whose sources face the ring leave no `vss` channel for a tap strip
+    (`nsink_d2s_pad`: 2.7 %); a ring with two contact rows on that cell gave 5.6 %. Check LU.7 after every change of
+    line count or orientation.
+
+## Numbers of the reworked cells (2026-12-09)''')
+open(p, "w").write(s)
+EOF
+echo ok
+```
+
+</details>
+
+Docs and skill are ready. Waiting for the full run.
+
+*[Called Monitor (1 lines of output).]*
+
+The full run of all 22 cells with your second-review changes is running (about 25 minutes). The builder changes, the per-cell changes, the skill and the docs are all written. I'll commit and push once every cell passes.
+
+The full run is still rewriting `macros/nmos_primitives`, so the outputs wait. I'll commit the stable parts now: builder, specs, skill and RETIRED.md.
+
+*[Commit builder, specs, skill; push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/primitives/nmos/line_array.py scripts/primitives/nmos/nmos_arrays.py scripts/primitives/nmos/run_nmos.py .claude/skills/gate-line-mos-primitives macros/nmos_primitives/RETIRED.md && git commit -q -F - <<'EOF'
+l1-nmos-arrays: second owner review of 9 Dec: builder and specs (cells follow after the full run)
+
+Builder (line_array.py, all gate-line cells): via strips over the full Metal1 contact line (no cap); same-net
+neighbours on one contact line with one via strip; gate connections 2-3 vias where there is room; buses only
+between their first and last landing (owner: full-width Metal2 buses are a nuisance, pins may move); strapped
+end dummies by default; shared buses ordered for the least crossing, crossing stubs share the overlap; pin table
+keeps each bus's extent (the fixture ties a ringless cell's vss to the bus end).
+
+Specs (nmos_arrays.py, REWORK2): one end dummy per side with the matching width; NBPC at the array ends inside the
+dummies (trees); BN out of nmirror_tree_pad / _slot (one 6/6 transistor for l2); nmirror_tree_pad as a 2 x 4 leg
+pattern without inner dummy; nsink_d2s_pad on two lines without inner dummy, two-row ring for LU.7; sink BN and its
+full-size dummy together in the middle (cc_grid fixed positions); nmirror_tree_rb without MDTN6; nmirror_rb_slot back,
+SF at the ends inside narrow dummies; oa_nsmall_slot = MC10 + MS2 on one vbr line (SKS, MS3 out); bg_nsmall_slot
+retired (RETIRED.md).
+
+Skill: R2, R3, R4, R7, R10 rewritten with the review's words; generator options; pitfalls 9-11.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+I committed and pushed the builder, specs, skill and RETIRED.md (da9fe660). The regenerated cells, docs and summary are still uncommitted, because the full run is still rewriting them. They go into one commit when it finishes.
+
+## Turn 62 — 2026-12-09 22:37
+
+**User:**
+
+<task-notification>
+<task-id>bzava10m6</task-id>
+<tool-use-id>toolu_01LpyTSsMDaFMhZ1F7KjfGYr</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/tasks/bzava10m6.output</output-file>
+<status>completed</status>
+<summary>Background command "Full checks of all 22 cells into the repository" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show the full run's results (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; tail -24 $S/run_all3.log; cd /home/user/gf180_cm_ip__single2diff2single && cat macros/nmos_primitives/verification/n*_s2d_pad/bare_drc/result.txt 2>/dev/null
+```
+
+</details>
+
+All 22 cells pass every check; the bare ringless cells show only DF.14_MV. Before committing, a visual check of the most-changed cells.
+
+*[Read nmirror_tree_pad_legible.png (in the cloud container; image shown to the assistant).  
+Read nsink_s2d_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Regenerate PRIMITIVES.md; commit and push the cells (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/primitives/nmos/doc_nmos.py 2>&1 | tail -1 && git add macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -F - <<'EOF'
+l1-nmos-arrays: cells after the owner's second review of 9 Dec
+
+Regenerated by `run_nmos.py all` with da9fe660: all 22 cells (incl. nmirror_rb_slot, back in the build) pass KLayout
+DRC / LVS, Magic DRC, netgen LVS and the negative LVS test; the ringless cells' bare DRC shows DF.14_MV only.
+bg_nsmall_slot retired (files kept, RETIRED.md).
+
+W x H um now: nmirror_tree_pad 23.38 x 19.32 (BN out), nmirror_tree_slot 39.52 x 11.92 (BN out),
+nmirror_tree_s2d_pad 23.86 x 11.26, nmirror_tree_rb 17.56 x 10.53, nmirror_rb_slot 19.88 x 11.19,
+nsink_d2s_pad 46.04 x 19.58 (two lines, two-row ring), oa_nsmall_slot 24.24 x 6.64 (MC10 + MS2),
+ncasc_d2s_pad 39.34 x 14.46, ncasc_s2d_pad 26.96 x 13.78, oa_npair_slot 56.92 x 15.44 (no vss bus for dummies);
+the others unchanged in size. Docs: SUMMARY.md and BACKANNOTATION.md (second-review sections, with the answers to
+the owner's questions), PRIMITIVES.md regenerated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+Pushed (d1847cd2), tree clean. Short RUNLOG entry and a brief update to the coordinator and the l2 sessions (still: don't start updating).
+
+*[RUNLOG entry on sudel_buecher; push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-09, later: owner's second review ("reviewing in detail")
+
+- Builder: via strips over the full contact line, same-net neighbours on one contact line, 2-3 vias on gate
+  connections, buses trimmed to their landings (owner: full-width Metal2 buses are a nuisance; l2 may move pins),
+  strapped dummies by default, shared buses ordered for the least crossing, crossing stubs split.
+- Cells: one end dummy per side with the matching width; NBPC at the array ends inside the dummies; BN out of both
+  tree cells; nmirror_tree_pad 2 x 4 legs (no inner dummy); nsink_d2s_pad two lines (no inner dummy, two-row ring for
+  LU.7); sink BN + full-size dummy in the middle; nmirror_tree_rb without MDTN6; nmirror_rb_slot rebuilt (owner gave
+  it instructions although retired on 3 Dec); oa_nsmall_slot = MC10 + MS2; bg_nsmall_slot retired; nsw_rb_slot a
+  staging cell for l2.
+- All 22 cells pass all checks (d1847cd2; builder and specs da9fe660). Skill R2, R3, R4, R7, R10 rewritten.
+- Peer review with l1-pmos-arrays (common skill, R10-R14 from the owner's PMOS review, c60dcd69).
+EOF
+git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (owner's second review, 9 Dec)
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && git push origin HEAD:sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 15 to completed.  
+Set task 16 to completed.  
+Called SendUserFile (8 lines of output).]*
+
+I've applied your second review to all 22 NMOS cells. Every cell passes KLayout DRC and LVS, Magic DRC, netgen LVS and the negative LVS test. It's pushed as d1847cd2 on `claude/l1-nmos-arrays`, and I sent you seven renders. The coordinator and l2 sessions are told the cells are reworked but not to start updating yet.
+
+**Changes in every gate-line cell:**
+- **Via strips** now run along the whole metal1 contact line. Neighbouring islands with the same net share one contact line and one via strip, so it spans the whole array where the pattern allows. nfold_rb_slot has 77 vias per side and 3 on each `vbnc` gate end.
+- **Metal2 buses** now run only between their first and last via, not across the cell; pins are labels on the bus. They are 2–3 vias on gate connections wherever there's room.
+- **End dummies** are tied by one metal1 plate. That removed the vss bus in the middle channel of ncasc_d2s_pad, ncasc_s2d_pad and oa_npair_slot; each got 0.66 µm lower.
+- **Where facing lines' connections cross**, they now share the space rather than one losing its vias. One connection in nab_d2s_pad still has 1 via.
+
+**Per cell:**
+- **nmirror_tree_rb:** one dummy each side, MDTN7 (1.2 µm). MDTN6 is no longer drawn, so it should come off the `pad_ref_rb.spice` schematic.
+- **nmirror_rb_slot:** SF at both ends just inside 1.0 µm dummies. This cell had been retired on 3 Dec in favour of nmirror_tree_rb (your decision to separate SF). I rebuilt it from your notes; you decide which one the slot uses.
+- **nmirror_tree_s2d_pad:** NBPC at both ends of the array, inside the dummies.
+- **nmirror_tree_slot:** NBPC (`vbpc`) moved into the `ni` array at both ends, inside the dummies. I put NBPC into the `ni` array, not the upper row as you wrote, because its gate is `ni` and the upper row's (BN's) is `vbn`. BN is out of the cell as one 6/6 transistor, matching the schematic, for l2 to place.
+- **nmirror_tree_pad:** now only the `ni` mirror, two lines in a 2 × 4 pattern with no dummy in the middle and NBPC at the ends. BN is out, as above. It went from 59.2 × 27.2 to 23.4 × 19.3 µm.
+- **nsink_d2s_pad:** two lines, no dummies in the middle. It needed a two-contact-row ring to keep the latch-up tap-area ratio above 3 % (5.6 %; 2.7 % with one row).
+- **nsink_s2d_pad, _narrow, _el:** BN and its full-size dummy now sit together in the middle of the array.
+- **oa_nsmall_slot:** only MC10 and MS2 (both 10/1, gate `vbr`) on one line; SKS and MS3 are out for l2.
+- **bg_nsmall_slot:** retired, since its three transistors are all different sizes; l2 places them.
+- **nsw_rb_slot:** marked for l2 to break up.
+
+**Your questions:**
+- **Where the nmirror_tree_pad rationale was documented:**
+  - Sizes: branch `claude/g2-output-pad`, file `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`.
+  - Layout decisions: `docs/migration/l1-nmos-arrays/PRIMITIVES.md` ("Sizes and where they come from") and the cell's description in `scripts/primitives/nmos/nmos_arrays.py`, both on `claude/l1-nmos-arrays`.
+  - BN as one 6 µm finger: branch `claude/l2-output-pad`, file `docs/migration/l2-output-pad/BACKANNOTATION.md`, item 10.
+
+  The old cell held the `ni` mirror in pairs of 1.5 µm fingers: 8 pairs on a 3 × 3 grid, with a dummy pair filling the ninth spot. BN (another bias line) and NBPC were in extra rows. You were right that it wasn't one primitive.
+- **nsink_s2d_el and _narrow:** they are not ESD transistors. They are the same seventeen 6/6 `nfet_06v0` sink transistors as nsink_s2d_pad. The full-size dummy fills the 18th grid position. The row counts come from the input pad's strip widths: the side strip is at most 35 µm wide and the narrow strip 37 µm.
+  - Four rows would need five transistors per row, about 38 µm with the ring: just over both strips.
+  - Two rows of nine would be about 61 µm wide.
+
+  If l2-input-pad can widen its strips to about 39 µm, I can draw them as four rows.
+
+These answers are also in `docs/migration/l1-nmos-arrays/SUMMARY.md`, and the schematic changes are in `BACKANNOTATION.md` (both under "Second review of 9 Dec"). I added this review's rules to the shared layout skill in your words.
+
+## Turn 63 — 2026-12-09 22:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Correct the sink answer in SUMMARY.md; push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l1-nmos-arrays/SUMMARY.md"
+s = open(p).read()
+a = '''  grid for 17 fingers; it now sits next to BN in the middle.
+'''
+assert s.count(a) == 1
+s = s.replace(a, '''  grid for 17 fingers; it now sits next to BN in the middle.
+  **Correction (l2-input-pad, 9 Dec, later):** the 35 / 37 um strips belonged to the old wide-pad build and are gone.
+  The current input design (75 um strip `s2d_slot`) uses only `nsink_s2d_pad`; `_el` and `_narrow` have no width
+  limit any more and are not instantiated. The south row there leaves about 38 um of height for the sink. So the row
+  counts of `_el` / `_narrow` have no reason left: retire them, or redraw them as 4 rows if a use comes back.
+''')
+open(p, "w").write(s)
+EOF
+git add docs/migration/l1-nmos-arrays/SUMMARY.md && git commit -q -F - <<'EOF'
+l1-nmos-arrays: SUMMARY: the strip widths behind nsink_s2d_el / _narrow are gone (l2-input-pad)
+
+l2-input-pad, 9 Dec: the 35 / 37 um strips were the old wide-pad build; the current input design uses only
+nsink_s2d_pad (about 38 um of height available in its south row). The earlier answer to the owner is corrected.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+I need to correct what I told you about nsink_s2d_el and nsink_s2d_narrow. Their 35 µm and 37 µm strip-width limits were from l2-input-pad's old wide-pad build, which no longer exists. The current input pad uses only nsink_s2d_pad, so EL and narrow are not used anywhere. I've fixed the answer in SUMMARY.md and pushed it (bde654d8).
+
+nsink_s2d_pad itself (48.4 × 31.6 µm) fits the roughly 38 µm of height l2-input-pad has for it.
+
+My recommendation is to retire EL and narrow, the same way as bg_nsmall_slot: they have no user and no constraint left to justify their shape. If you'd rather keep them, I'll redraw them in 4 rows as you suggested.
+
+Should I retire nsink_s2d_el and nsink_s2d_narrow?
+
+## Turn 64 — 2026-12-09 22:50
+
+**User:**
+
+retire nsink_s2d_el and nsink_s2d_narrow
+
+**Assistant:**
+
+Retiring both: removing them from the build, adding them to RETIRED.md, and updating the docs.
+
+*[Retire the two sink variants; update records and docs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 - <<'EOF'
+p = "nmos_arrays.py"
+s = open(p).read()
+a = '''PRIMITIVES.pop("bg_nsmall_slot", None)
+'''
+assert s.count(a) == 1
+s = s.replace(a, '''PRIMITIVES.pop("bg_nsmall_slot", None)
+# nsink_s2d_el, nsink_s2d_narrow: retired (owner, 9 Dec). Their row counts came from the 35 / 37 um strips of the old
+# wide input pad build, which is gone; the current input design uses only nsink_s2d_pad (l2-input-pad).
+PRIMITIVES.pop("nsink_s2d_el", None)
+PRIMITIVES.pop("nsink_s2d_narrow", None)
+''')
+open(p, "w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "macros/nmos_primitives/RETIRED.md"
+s = open(p).read()
+a = '''| `bg_nsmall_slot` |'''
+assert s.count(a) == 1
+s = s.replace(a, '''| `nsink_s2d_el` | 2026-12-09 (owner) | `nsink_s2d_pad` | its 9 x 2 form served the 35 um side strip EL of the old wide input pad build, which is gone; the current input design (`s2d_slot`) uses only `nsink_s2d_pad` (l2-input-pad). Last checked state: d1847cd2, 22.96 x 82.20 um, all checks PASS |
+| `nsink_s2d_narrow` | 2026-12-09 (owner) | `nsink_s2d_pad` | the same, for the old 37 um strip (6 x 3). Last checked state: d1847cd2, 29.32 x 56.44 um, all checks PASS |
+| `bg_nsmall_slot` |''')
+open(p, "w").write(s)
+
+p = "macros/nmos_primitives/verification/summary.txt"
+lines = open(p).read().splitlines(keepends=True)
+lines = [l for l in lines if not l.startswith(("nsink_s2d_el ", "nsink_s2d_narrow "))]
+open(p, "w").write("".join(lines))
+
+p = "docs/migration/l1-nmos-arrays/SUMMARY.md"
+s = open(p).read()
+a = '''  counts of `_el` / `_narrow` have no reason left: retire them, or redraw them as 4 rows if a use comes back.
+'''
+assert s.count(a) == 1
+s = s.replace(a, '''  counts of `_el` / `_narrow` have no reason left. **Owner: "retire nsink_s2d_el and nsink_s2d_narrow"** (done,
+  `macros/nmos_primitives/RETIRED.md`).
+''')
+open(p, "w").write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py | tail -1; grep -c "nsink_s2d_el\|nsink_s2d_narrow" docs/migration/l1-nmos-arrays/PRIMITIVES.md; cat macros/nmos_primitives/verification/summary.txt | wc -l; python3 -c "
+import sys; sys.path.insert(0,'scripts/primitives/nmos'); import nmos_arrays; print(len(nmos_arrays.PRIMITIVES), [n for n in nmos_arrays.PRIMITIVES if 'nsink' in n])"
+```
+
+</details>
+
+*[Commit and push the retirement (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/primitives/nmos/nmos_arrays.py macros/nmos_primitives/RETIRED.md macros/nmos_primitives/verification/summary.txt docs/migration/l1-nmos-arrays && git commit -q -F - <<'EOF'
+l1-nmos-arrays: retire nsink_s2d_el and nsink_s2d_narrow (owner, 9 Dec)
+
+Owner: "retire nsink_s2d_el and nsink_s2d_narrow". Their row counts served the 35 / 37 um strips of the old wide
+input pad build, which is gone; the current input design uses only nsink_s2d_pad (l2-input-pad). Removed from
+PRIMITIVES (files kept, RETIRED.md with their last checked state d1847cd2); their two rows dropped from
+verification/summary.txt (no other cell changed); PRIMITIVES.md regenerated; SUMMARY.md notes the decision.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+*[Called ToolSearch (1 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+nsink_s2d_el and nsink_s2d_narrow are retired and the change is pushed (ce250b0a).
+
+- **Build:** both are out of the build. Their files stay in `macros/nmos_primitives` for reference, and `RETIRED.md` records why they were retired and their last checked size and state.
+- **Remaining cells:** 20 cells now. No other cell changed, so I didn't re-run the checks. I removed the two retired cells' rows from `verification/summary.txt` by hand; everything else in it is from the last full run, where all cells passed.
+- **Docs:** `PRIMITIVES.md` is regenerated without them, and `SUMMARY.md` records your decision.
+- **Coordinator:** informed. The l2 stages are still not to update until you've finished reviewing.
+
+## Turn 65 — 2026-12-09 23:06
+
+**User:**
+
+ok looks good enough. tell the l2 agents and the coordinator to update their data but not to start their layout quite yet.
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I sent your instruction, quoted word for word, to the coordinator and the three l2 sessions (slot, input pad, output pad). All four messages were delivered: update your data, but don't start layout yet.
+
+Each message points to the current state of my branch (ce250b0a), where the cell outlines, pin tables, netlists and schematic changes are. Each l2 session also got its own list:
+- its cells with their new sizes;
+- which transistors it now has to place itself;
+- the retired cells;
+- the note that buses now stop at their last connection and it may move pins.
+
+The coordinator decides whether and when to merge into `migration`.
+
+## Turn 66 — 2026-12-09 23:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l2-slot has updated its data against ce250b0a and has not started layout. It flags two things:
+
+- **Pins:** in all six of my cells it uses, the Metal2 pin buses now stop short of the cell edge. That's the bus trimming from your second review, so for l2-slot it's a re-route, not a drop-in replacement. oa_npair_slot is also 0.66 µm lower, and the port order of its netlist changed (now `d10 vnc vres vss`). l2-slot is fine with both.
+- **Cells no longer used:** l2-slot already places MC10, MS2, SKS, MS3, TGN, TDN and SPD as its own single transistors. So oa_nsmall_slot (MC10 + MS2) and nsw_rb_slot (TGN, TDN, SPD) have no user in the slot.
+
+I'd retire those two the same way as the sink variants; nothing else uses them.
+
+Should I retire oa_nsmall_slot and nsw_rb_slot?
+
+## Turn 67 — 2026-12-09 23:11
+
+**User:**
+
+retire oa_nsmall_slot and nsw_rb_slot
+
+**Assistant:**
+
+*[Retire oa_nsmall_slot and nsw_rb_slot; update records (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/primitives/nmos/nmos_arrays.py"
+s = open(p).read()
+a = '''PRIMITIVES.pop("nsink_s2d_narrow", None)
+'''
+assert s.count(a) == 1
+s = s.replace(a, '''PRIMITIVES.pop("nsink_s2d_narrow", None)
+# oa_nsmall_slot, nsw_rb_slot: retired (owner, 9 Dec). l2-slot places MC10, MS2, SKS, MS3, TGN, TDN and SPD as its own
+# single transistors, so neither cell has a user.
+PRIMITIVES.pop("oa_nsmall_slot", None)
+PRIMITIVES.pop("nsw_rb_slot", None)
+''')
+open(p, "w").write(s)
+
+p = "macros/nmos_primitives/RETIRED.md"
+s = open(p).read()
+a = '''| `nsink_s2d_el` |'''
+assert s.count(a) == 1
+s = s.replace(a, '''| `oa_nsmall_slot` | 2026-12-09 (owner) | single transistors placed by l2-slot | l2-slot places MC10, MS2, SKS and MS3 as its own single transistors; no user left. Last checked state: d1847cd2, MC10 + MS2 on one `vbr` line, 24.24 x 6.64 um, all checks PASS |
+| `nsw_rb_slot` | 2026-12-09 (owner) | single transistors placed by l2-slot | l2-slot places TGN, TDN and SPD as its own single transistors; no user left. Last checked state: d1847cd2, 7.60 x 10.36 um, all checks PASS |
+| `nsink_s2d_el` |''')
+open(p, "w").write(s)
+
+p = "macros/nmos_primitives/verification/summary.txt"
+lines = open(p).read().splitlines(keepends=True)
+lines = [l for l in lines if not l.startswith(("oa_nsmall_slot ", "nsw_rb_slot "))]
+open(p, "w").write("".join(lines))
+
+p = "docs/migration/l1-nmos-arrays/SUMMARY.md"
+s = open(p).read()
+a = '''  `macros/nmos_primitives/RETIRED.md`).
+'''
+assert s.count(a) == 1
+s = s.replace(a, '''  `macros/nmos_primitives/RETIRED.md`).
+- `oa_nsmall_slot`, `nsw_rb_slot`: l2-slot places MC10, MS2, SKS, MS3, TGN, TDN and SPD as its own single
+  transistors (l2-slot, 9 Dec). **Owner: "retire oa_nsmall_slot and nsw_rb_slot"** (done, `RETIRED.md`).
+''')
+open(p, "w").write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py | tail -1; wc -l < macros/nmos_primitives/verification/summary.txt; python3 -c "
+import sys; sys.path.insert(0,'scripts/primitives/nmos'); import nmos_arrays; print(len(nmos_arrays.PRIMITIVES), list(nmos_arrays.PRIMITIVES))"
+```
+
+</details>
+
+*[Commit and push the retirement (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/primitives/nmos/nmos_arrays.py macros/nmos_primitives/RETIRED.md macros/nmos_primitives/verification/summary.txt docs/migration/l1-nmos-arrays && git commit -q -F - <<'EOF'
+l1-nmos-arrays: retire oa_nsmall_slot and nsw_rb_slot (owner, 9 Dec)
+
+Owner: "retire oa_nsmall_slot and nsw_rb_slot". l2-slot (9 Dec) places MC10, MS2, SKS, MS3, TGN, TDN and SPD as its
+own single transistors, so neither cell has a user. Removed from PRIMITIVES (files kept, RETIRED.md with the last
+checked state d1847cd2); their rows dropped from verification/summary.txt (no other cell changed); PRIMITIVES.md
+regenerated; SUMMARY.md notes the decision. 18 cells remain.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I retired oa_nsmall_slot and nsw_rb_slot and pushed the change (eb731a63).
+
+- **Build:** both are out of the build; their files stay in `macros/nmos_primitives` for reference. `RETIRED.md` records why (l2-slot places their transistors as single devices) and their last checked size and state.
+- **Remaining cells:** 18 cells. No other cell changed, so I didn't re-run the checks, and the results from the last full run (all passing) still hold. I removed the two cells' rows from `verification/summary.txt` by hand.
+- **Docs:** `PRIMITIVES.md` is regenerated, and `SUMMARY.md` records your decision.
+- **Sessions told:** the coordinator and l2-slot know. Both are still on "update data, no layout yet".
+
+One decision is still yours: whether the slot uses nmirror_tree_rb (with SF placed by l2) or nmirror_rb_slot.
+
+## Turn 68 — 2026-12-13 03:03
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).  
+Called MarkChapter (1 lines of output).]*
+
+*[Verify the v8 redesign on the migration branch (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -1 54a0d32e 2>&1 | head -2; git log --oneline origin/migration | grep -n "54a0d32e" | head -2; git show origin/migration:docs/migration/g2-input-pad/SUMMARY.md 2>/dev/null | grep -n "^## " | head -20
+```
+
+</details>
+
+*[Read section 9 of the g2-input-pad summary (in the cloud container; 98 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-input-pad/SUMMARY.md | sed -n '323,420p'
+```
+
+</details>
+
+*[Read the rest of section 9 and the v8 device lines (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-input-pad/SUMMARY.md | sed -n '420,450p'; echo ====; git show origin/migration:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice | grep -i "^X\(SX\|SY\|SXC\|SYC\|BN\|BNK\|CX\|CY\|CXC\|CYC\|BNC\)\b" ; git show origin/migration:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice | grep -i "^X\(SX\|SY\|SXC\|SYC\|BN\|BNK\|CX\|CY\|CXC\|CYC\|BNC\)\b"
+```
+
+</details>
+
+*[Find BN, BNK and the dummies in the v8 netlists (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in s2d_slot s2d_pd s2d_mpdda; do git show origin/migration:macros/gf180mcu_IOPadSingle2Diff/netlist/source/$f.spice 2>/dev/null | grep -n -i "bnk\|^XBN\|bnx\|^\.subckt\|MDS" | head -12; echo "-- $f"; done
+```
+
+</details>
+
+*[Prototype v8 sink placements (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 - <<'EOF'
+import nmos_arrays as na
+from line_array import LineArray
+from nmos_arrays import cc_grid, _isl, _dum, _ends, _line_spec, REWORK_OPTS, CKW
+drains = dict(X="x", Y="y", P="xc", Q="yc", B="bnx")
+names = dict(X="SX", Y="SY", P="SXC", Q="SYC", B="BN")
+def sink(rows, cols, centre, extra_dum):
+    fixed = {centre[0]: "B", centre[1]: "B"}
+    for rc in extra_dum: fixed[rc] = "*"
+    grid = cc_grid(dict(X=10, Y=10, P=6, Q=6, B=2), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                   pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)], yscale=1.5, fixed=fixed, iters=80000)
+    lines = []
+    for q in grid:
+        isl = [_dum(6.0) if d == "*" else _isl(names[d], 6.075 if d == "B" else 6.0, "vss", drains[d]) for d in q]
+        lines.append(dict(gate="vbn", l=6.0, islands=_ends(isl)))
+    spec = _line_spec("nsink_s2d_pad", lines, 6.0, 6.0, opts=dict(REWORK_OPTS), meta=dict(pattern=["".join(q) for q in grid]), **CKW)
+    a = LineArray(spec)
+    return a, grid
+for rows, cols, centre, extra in [(3, 12, ((1, 5), (1, 6)), ((1, 4), (1, 7))), (4, 9, ((1, 4), (2, 4)), ((1, 3), (2, 5))),
+                                  (2, 17, ((0, 8), (1, 8)), ())]:
+    try:
+        a, g = sink(rows, cols, centre, extra)
+        print(rows, "x", cols, f"{a.info['width']:.2f} x {a.info['height']:.2f}", ["".join(q) for q in g], "straps", len(a.info["straps"]))
+    except Exception as ex:
+        print(rows, cols, "ERR", ex)
+EOF
+```
+
+</details>
+
+*[Gate landings snap to facing gate vias; retry sink placements (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+a = '''        gate_v = []
+        for t in stubs:                                          # gate connections: 2 or 3 vias where there is room
+            if "inward" not in t:
+                continue
+            for k in range(GVIAS, 1, -1):
+                t["nv"], t["lw"] = k, vland(k)
+                t["lx"] = t["x"] + t["inward"] * (t["lw"] - land) // 2
+                if not any(clash(t, b) for b in others(t)):
+                    break
+            else:
+                t["nv"] = 1
+                t.pop("lw", None); t.pop("lx", None)
+            gate_v.append(t["nv"])'''
+assert s.count(a) == 1
+s = s.replace(a, '''        gate_v = []
+        for t in stubs:                                          # gate connections: 2 or 3 vias where there is room
+            if "inward" not in t:
+                continue
+            same_v = sorted({xv for b in stubs if b is not t and b["net"] == t["net"] and b["via"]
+                             and b["yb"] == t["yb"] for xv in vxs(b)})
+            ok = False
+            for k in range(GVIAS, 0, -1):
+                lw = vland(k)
+                base = t["x"] + t["inward"] * (lw - land) // 2
+                cands = [base]
+                for ox in same_v:                                # or the vias right on a facing line's gate vias
+                    for j in range(k):
+                        lx = ox - (2 * j - (k - 1)) * VV // 2
+                        if abs(lx - t["x"]) <= lw // 2 + strip // 2 - 10:
+                            cands.append(lx)
+                for lx in sorted(set(cands), key=lambda v: abs(v - base)):
+                    t["nv"], t["lw"], t["lx"] = k, lw, lx
+                    if not any(clash(t, b) for b in others(t)):
+                        ok = True
+                        break
+                if ok:
+                    break
+            if not ok:
+                t["nv"] = 1
+                t.pop("lw", None); t.pop("lx", None)
+            gate_v.append(t["nv"])''')
+open(p, "w").write(s)
+EOF
+python3 - <<'EOF'
+import nmos_arrays as na
+from line_array import LineArray
+from nmos_arrays import cc_grid, _isl, _dum, _ends, _line_spec, REWORK_OPTS, CKW
+drains = dict(X="x", Y="y", P="xc", Q="yc", B="bnx")
+names = dict(X="SX", Y="SY", P="SXC", Q="SYC", B="BN")
+def sink(rows, cols, centre, extra_dum, opts=None):
+    fixed = {centre[0]: "B", centre[1]: "B"}
+    for rc in extra_dum: fixed[rc] = "*"
+    grid = cc_grid(dict(X=10, Y=10, P=6, Q=6, B=2), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                   pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)], yscale=1.5, fixed=fixed, iters=80000)
+    lines = []
+    for q in grid:
+        isl = [_dum(6.0) if d == "*" else _isl(names[d], 6.075 if d == "B" else 6.0, "vss", drains[d]) for d in q]
+        lines.append(dict(gate="vbn", l=6.0, islands=_ends(isl)))
+    spec = _line_spec("nsink_s2d_pad", lines, 6.0, 6.0, opts=dict(REWORK_OPTS, **(opts or {})), meta=dict(pattern=["".join(q) for q in grid]), **CKW)
+    return LineArray(spec), grid
+for rows, cols, centre, extra in [(3, 12, ((1, 5), (1, 6)), ((1, 4), (1, 7))), (4, 9, ((1, 4), (2, 4)), ((1, 3), (2, 5)))]:
+    a, g = sink(rows, cols, centre, extra)
+    print(rows, "x", cols, f"{a.info['width']:.2f} x {a.info['height']:.2f}", ["".join(q) for q in g], "straps", len(a.info["straps"]), "taps", len(a.info["tap_strips"]))
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Prototype v8 cascode placements (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+from line_array import LineArray
+from nmos_arrays import _isl, _ends, _line_spec, REWORK_OPTS, CKW
+CX, CY = _isl("CX", 15.0, "x", "voutp"), _isl("CY", 15.0, "y", "voutn")
+CXC, CYC = _isl("CXC", 15.0, "xc", "vcmfb"), _isl("CYC", 15.0, "yc", "vdd")
+BNK = _isl("BNK", 15.0, "bnx", "vbn")
+def build(lines_isl, name="ncasc_s2d_pad", opts=None):
+    lines = [dict(gate="vbnc", l=3.0, islands=_ends([dict(x) for x in li])) for li in lines_isl]
+    a = LineArray(_line_spec(name, lines, 15.0, 3.0, opts=dict(REWORK_OPTS, **(opts or {})), **CKW))
+    return a
+A = build([[CX, CY, BNK, CY, CX], [CXC, CYC, BNK, CYC, CXC]])
+print("2x5", A.info["width"], A.info["height"], A.info["shared_gaps"], "straps", A.info["straps"])
+B = build([[CX, CY], [CY, CX], [CXC, BNK, CYC], [CYC, BNK, CXC]])
+print("4 lines", B.info["width"], B.info["height"], B.info["shared_gaps"], "straps", B.info["straps"])
+EOF
+```
+
+</details>
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[XOR all 18 cells built with the snap fix against the repo (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/x18; mkdir -p $S && python3 - <<EOF
+import klayout.db as db, nmos_arrays
+from line_array import LineArray
+def xor(a, b):
+    la, lb = db.Layout(), db.Layout(); la.read(a); lb.read(b); t = 0
+    for li in la.layer_indexes():
+        info = la.get_info(li); lj = lb.find_layer(info.layer, info.datatype)
+        ra = db.Region(la.top_cell().begin_shapes_rec(li)); rb = db.Region(lb.top_cell().begin_shapes_rec(lj)) if lj is not None else db.Region()
+        t += (ra ^ rb).count()
+    return t
+bad = []
+for n in nmos_arrays.PRIMITIVES:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]()); g = "$S/%s.gds" % n; a.ly.write(g)
+    x = xor(g, "/home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/%s.gds" % n)
+    if x: bad.append((n, x))
+print("changed:", bad or "none")
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short
+```
+
+</details>
+
+*[Make the gate-via snap an option; XOR all cells again (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, a[:60]
+    s = s.replace(a, b)
+rep('''                cands = [base]
+                for ox in same_v:                                # or the vias right on a facing line's gate vias''',
+    '''                cands = [base]
+                for ox in (same_v if GSNAP else ()):             # or the vias right on a facing line's gate vias''')
+rep('''        GVIAS = int(lo_.get("gate_vias", 3))      # gate connections: up to this many vias where there is room''',
+    '''        GVIAS = int(lo_.get("gate_vias", 3))      # gate connections: up to this many vias where there is room
+        GSNAP = lo_.get("gate_snap", False)       # gate vias may sit right on a facing line's gate vias (needed when
+                                                  # facing lines differ in length by less than a via pitch, e.g. the
+                                                  # v8 input sink with BN's 6.075 um fingers); off: cells as released''')
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/x18; python3 - <<EOF
+import klayout.db as db, nmos_arrays
+from line_array import LineArray
+def xor(a, b):
+    la, lb = db.Layout(), db.Layout(); la.read(a); lb.read(b); t = 0
+    for li in la.layer_indexes():
+        info = la.get_info(li); lj = lb.find_layer(info.layer, info.datatype)
+        ra = db.Region(la.top_cell().begin_shapes_rec(li)); rb = db.Region(lb.top_cell().begin_shapes_rec(lj)) if lj is not None else db.Region()
+        t += (ra ^ rb).count()
+    return t
+bad = []
+for n in nmos_arrays.PRIMITIVES:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]()); g = "$S/%s.gds" % n; a.ly.write(g)
+    x = xor(g, "/home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/%s.gds" % n)
+    if x: bad.append((n, x))
+print("changed:", bad or "none")
+EOF
+```
+
+</details>
+
+*[Commit and push the gate_snap option (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add scripts/primitives/nmos/line_array.py && git commit -q -F - <<'EOF'
+l1-nmos-arrays: line builder option gate_snap (off by default; released cells unchanged)
+
+With gate_snap, a gate connection's vias may sit right on the facing line's gate vias of the same net. Needed when
+two lines that share a gate bus differ in length by less than a via pitch: the v8 input-pad sink with BN's 6.075 um
+fingers (sinks 6 um) put the two lines' gate vias 35-40 nm apart, and the build stopped on colliding stubs. Off by
+default: all 18 released cells rebuild XOR 0 against eb731a63's GDS.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I'm holding the v8 cell request. l2-input-pad asked me to rebuild its NMOS cells at the v8 sizes you approved on 13 Dec. I checked those sizes on `migration` (merge 54a0d32e) and started prototyping. The coordinator then said you've given that strip to l2-slot, which builds these cells with my generators. I've released nothing new.
+
+**One builder fix:** the prototyping turned up a problem l2-slot will hit. BN's fingers are 6.075 µm against 6 µm in the sinks, so the two lines' gate vias land 35–40 nm apart and the build stops. I added an option, `gate_snap`, that lets a gate via sit right on the facing line's via. It is off by default, and all 18 released cells rebuild identically with it in place. Pushed as a4277b51.
+
+**Prototype sizes I passed to l2-slot:**
+
+| Cell | Arrangement | Size (µm) |
+| --- | --- | --- |
+| Sink (34 fingers, BN in the middle) | 4 lines × 9 | 68.3 × 39.9 |
+| Sink | 3 lines × 12 | 86.7 × 31.8 |
+| Cascodes plus BNK | 2 lines × 5 | 83.9 × 18.0 |
+
+The 4-line sink is a bit over the roughly 38 µm height l2-input-pad has in its south row.
+
+The coordinator, l2-slot and l2-input-pad all know about the fix and that I've stopped. Your choice between nmirror_tree_rb and nmirror_rb_slot for the slot is still open.
+
+## Turn 69 — 2026-12-13 03:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l2-input-pad has now withdrawn its v8 request as well, since the strip is l2-slot's. Nothing is open on my side: the 18 released cells are unchanged, and the `gate_snap` fix l2-slot needs is pushed (a4277b51).
+
+## Turn 70 — 2026-12-13 07:55
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Look for s16_bias_rx in migration and l2-slot (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/l2-slot 2>&1 | tail -1; for b in origin/migration origin/claude/l2-slot; do echo "== $b"; git grep -n -i "s16_bias_rx" $b -- '*.spice' '*.md' 2>/dev/null | head -8; done
+```
+
+</details>
+
+*[Find the s16_bias_rx netlist (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration | grep -i "s16_bias_rx" | head; f=$(git ls-tree -r --name-only origin/migration | grep -i "s16_bias_rx.*\.spice$" | head -1); [ -n "$f" ] && git show origin/migration:$f | grep -v "^\*" | head -30
+```
+
+</details>
+
+I've read `s16_bias_rx` on `migration`. Its NMOS part is three transistors:
+- **MN1:** the diode on `iin`, 6/6.
+- **MN2:** 6/6, drain `n2`.
+- **MSN:** the enable switch, 1/1, between `vpc` and `n2`, gate `en`.
+
+I'll build the matched MN1/MN2 cells as soon as l2-slot sends the specs, including whether MSN goes in and how the three copies (H0, H1, EXT) are packaged. Nothing is started yet.
+
+## Turn 71 — 2026-12-13 07:57
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (39 lines of output).]*
+
+*[Verify the receiver devices in bias_dist_pd at 1c3f2489 (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin 1c3f2489 2>/dev/null || git fetch -q origin claude/g2-slot; git show 1c3f2489:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice 2>/dev/null | grep -i "MN1_\|MN2_\|MSN_\|^\.subckt" | head -12
+```
+
+</details>
+
+*[Locate the centring and pin-label code (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && grep -n 'p\["dx"\] = snap' line_array.py; grep -n 'self.text("m2_lbl", net, xe + dx_, gy)' line_array.py
+```
+
+</details>
+
+*[Created task "bd_rx_nmos: receiver NMOS mirror cell for bias_dist_pd".]*
+
+*[Builder: line alignment and internal nets; prototype bd_rx_nmos (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "line_array.py"
+s = open(p).read()
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, a[:70]
+    s = s.replace(a, b)
+rep('''            p["dx"] = snap((xmax - (p["ex1"] - p["ex0"])) / 2) - p["ex0"]''',
+    '''            al = lines[plans.index(p)].get("align", "centre")   # a line may sit at the west or east end instead
+            off = {"west": 0, "east": xmax - (p["ex1"] - p["ex0"])}.get(al, snap((xmax - (p["ex1"] - p["ex0"])) / 2))
+            p["dx"] = off - p["ex0"]''')
+rep('''                self.box("m2", bx0, gy - BW // 2, bx1, gy + BW // 2)
+                ends = ''', '''                self.box("m2", bx0, gy - BW // 2, bx1, gy + BW // 2)
+                if net in INTERNAL:                              # an internal node: a bus, but no label, no pin
+                    continue
+                ends = ''')
+rep('''        TRIM = lo_.get("trim", True)              # buses only as long as their landings (owner, 9 Dec, 2nd review)''',
+    '''        TRIM = lo_.get("trim", True)              # buses only as long as their landings (owner, 9 Dec, 2nd review)
+        INTERNAL = set(lo_.get("internal", []))   # nets that get a bus but no pin (internal nodes, e.g. a switch node)''')
+open(p, "w").write(s)
+EOF
+python3 - <<'EOF'
+from line_array import LineArray
+from nmos_arrays import _isl, _dum, _line_spec, COMPACT, CKW
+M1, M2 = _isl("MN1", 3.0, "vss", "iin"), _isl("MN2", 3.0, "vss", "n2")
+l0 = [_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)]
+l1 = [_isl("MSN", 1.0, "n2", "vpc")]
+spec = _line_spec("bd_rx_nmos", [dict(gate="iin", l=6.0, islands=l0), dict(gate="en", l=1.0, islands=l1, align="east")],
+                  3.0, 6.0, opts=dict(COMPACT, orient=[1, 1], tb=0.22, internal=["n2"]), **CKW)
+a = LineArray(spec)
+print(a.info["width"], a.info["height"], a.info["shared_gaps"], a.info["gate_vias"], [(p["net"], p["side"], p["x"], p["y"]) for p in a.info["pins"]])
+a.ly.write("/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/bd_rx_nmos.gds")
+EOF
+```
+
+</details>
+
+The prototype builds at 19.7 × 14.0 µm. `iin` pins sit at the west and east ends of its bus, `en` and `vpc` at the east end, `vss` on the ring, and `n2` has no pin. Rendering to review it.
+
+*[Render the receiver cell prototype (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 - <<EOF
+import sys; sys.path.insert(0, ".")
+import run_nmos
+from line_array import LineArray
+from nmos_arrays import _isl, _dum, _line_spec, COMPACT, CKW
+M1, M2 = _isl("MN1", 3.0, "vss", "iin"), _isl("MN2", 3.0, "vss", "n2")
+l0 = [_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)]
+l1 = [_isl("MSN", 1.0, "n2", "vpc")]
+spec = _line_spec("bd_rx_nmos", [dict(gate="iin", l=6.0, islands=l0), dict(gate="en", l=1.0, islands=l1, align="east")],
+                  3.0, 6.0, opts=dict(COMPACT, orient=[1, 1], tb=0.22, internal=["n2"]), **CKW)
+a = LineArray(spec); g = "$S/bd_rx_nmos.gds"; a.ly.write(g)
+run_nmos.render_legible(g, a.info, "$S/bd_rx_nmos.png", "$S/bd_rx_nmos_z.png")
+EOF
+ls $S/bd_rx_nmos.png
+```
+
+</details>
+
+*[Read bd_rx_nmos.png (in the cloud container; image shown to the assistant).]*
+
+*[Add the two receiver cell specs and build them (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> nmos_arrays.py <<'EOF'
+
+
+# ---- receiver NMOS of bias_dist_pd (owner, 13 Dec: "The s16_bias_rx must get absorbed into matched transistor arrays
+# on l1 level"; spec from l2-slot). Sheet: claude/g2-slot 1c3f2489, macros/bias_dist_pd/netlist/source/bias_dist_pd.spice,
+# three receivers x = h0, h1, e: MN1_x (iin_x diode, 6/6), MN2_x (n2_x, gate iin_x, 6/6), MSN_x (vpc_x / en_x / n2_x,
+# 1/1). ONE receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot;
+# generic net names iin, n2, vpc, en, vss.
+def _rx_line():
+    M1, M2 = _isl("MN1", 3.0, "vss", "iin"), _isl("MN2", 3.0, "vss", "n2")
+    return dict(gate="iin", l=6.0, islands=[_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)])
+
+
+def bd_rx_nmos(**k):
+    """Receiver mirror MN1 (diode on `iin`) / MN2 (drain `n2`), 6 / 6 um each as two islands of 3 um (layout split:
+    nf 2 each), ONE gate line `iin`, L 6 um, common centroid: dummy MN1 MN2 MN2 MN1 dummy; end dummies 1 / 6 um,
+    D = S = `vss`, G = `iin`, strapped. MSN (the enable switch, 1 / 1 um, gate `en`) is not in this cell (another size
+    and gate; l2-slot places it); `n2` is a pin."""
+    return _line_spec("bd_rx_nmos", [_rx_line()], 3.0, 6.0, opts=dict(COMPACT, tb=0.22),
+                      meta=dict(pattern=["* MN1 MN2 MN2 MN1 *"]), **{**CKW, **k})
+
+
+def bd_rx_nmos_sw(**k):
+    """As `bd_rx_nmos`, with MSN (s `n2`, d `vpc`, g `en`, 1 / 1 um) on its own gate line `en` above the mirror, at
+    the east end; `n2` is internal (no pin), `en` and `vpc` come out at the east end. Costs about 4.7 um of cell height
+    (19.68 x 14.04 instead of 19.68 x 9.3)."""
+    l1 = dict(gate="en", l=1.0, islands=[_isl("MSN", 1.0, "n2", "vpc")], align="east")
+    return _line_spec("bd_rx_nmos_sw", [_rx_line(), l1], 3.0, 6.0,
+                      opts=dict(COMPACT, orient=[1, 1], tb=0.22, internal=["n2"]),
+                      meta=dict(pattern=["* MN1 MN2 MN2 MN1 *", "MSN (east)"]), **{**CKW, **k})
+
+
+PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos, "bd_rx_nmos_sw": bd_rx_nmos_sw})
+EOF
+python3 -c "
+import nmos_arrays
+from line_array import LineArray
+for n in ['bd_rx_nmos','bd_rx_nmos_sw']:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]())
+    print(n, a.info['width'], a.info['height'], [(p['net'], p['side'], p['x'], p['y']) for p in a.info['pins'] if p['layer']=='Metal2'])
+"
+```
+
+</details>
+
+`bd_rx_nmos` is 19.68 × 10.60 µm, so MSN costs 3.4 µm of height, not 4.7. Correcting the description, then running the full checks on both cells.
+
+*[Fix the size note; run all checks on the two receiver cells (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "nmos_arrays.py"
+s = open(p).read()
+a = '''    the east end; `n2` is internal (no pin), `en` and `vpc` come out at the east end. Costs about 4.7 um of cell height
+    (19.68 x 14.04 instead of 19.68 x 9.3)."""'''
+assert s.count(a) == 1
+s = s.replace(a, '''    the east end; `n2` is internal (no pin), `en` and `vpc` come out at the east end. Costs 3.44 um of cell height
+    (19.68 x 14.04 instead of 19.68 x 10.60), most of it an empty band west of MSN."""''')
+open(p, "w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py bd_rx_nmos bd_rx_nmos_sw 2>&1 | tail -4
+```
+
+</details>
+
+*[Latch-up, netlist ports and pin tables of the receiver cells (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/lu/lu_check.py macros/nmos_primitives/layout/gds/bd_rx_nmos.gds macros/nmos_primitives/layout/gds/bd_rx_nmos_sw.gds | tail -2; head -3 macros/nmos_primitives/netlist/schematic/bd_rx_nmos_klayout.cdl; head -3 macros/nmos_primitives/netlist/schematic/bd_rx_nmos_sw_klayout.cdl; python3 - <<'EOF'
+import json
+for n in ["bd_rx_nmos", "bd_rx_nmos_sw"]:
+    j = json.load(open(f"macros/nmos_primitives/layout/{n}.json"))
+    print(n, j["width"], j["height"])
+    for p in j["pins"]:
+        print("   ", p["net"], p["layer"], p["side"], p["x"], p["y"], {k: p[k] for k in ("x0", "x1") if k in p})
+EOF
+git status --short | head
+```
+
+</details>
+
+*[XOR the released cells; read the reference netlist (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/x18; python3 - <<EOF
+import klayout.db as db, nmos_arrays
+from line_array import LineArray
+def xor(a, b):
+    la, lb = db.Layout(), db.Layout(); la.read(a); lb.read(b); t = 0
+    for li in la.layer_indexes():
+        info = la.get_info(li); lj = lb.find_layer(info.layer, info.datatype)
+        ra = db.Region(la.top_cell().begin_shapes_rec(li)); rb = db.Region(lb.top_cell().begin_shapes_rec(lj)) if lj is not None else db.Region()
+        t += (ra ^ rb).count()
+    return t
+bad = []
+for n in nmos_arrays.PRIMITIVES:
+    if n.startswith("bd_rx"): continue
+    a = LineArray(nmos_arrays.PRIMITIVES[n]()); g = "$S/%s.gds" % n; a.ly.write(g)
+    x = xor(g, "/home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/%s.gds" % n)
+    if x: bad.append((n, x))
+print("changed:", bad or "none")
+EOF
+cat /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/netlist/schematic/bd_rx_nmos_sw_klayout.cdl
+```
+
+</details>
+
+*[Read bd_rx_nmos_legible.png (in the cloud container; image shown to the assistant).]*
+
+Clean: one `iin` line, MN2's run with a 12-via strip to `n2`, MN1 and the gate ends on `iin`, and the sources on one contact line into the ring. Adding the docs, then committing.
+
+*[Docs, commit and push the receiver cells (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "docs/migration/l1-nmos-arrays/SUMMARY.md"
+s = open(p).read()
+anchor = "## Second review of 9 Dec (\"reviewing in detail\")"
+assert s.count(anchor) == 1
+new = '''## Receiver NMOS of bias_dist_pd (13 Dec)
+
+Owner, 13 Dec (relayed by the coordinator): "The s16_bias_rx must get absorbed into matched transistor arrays on l1
+level"; spec from l2-slot ("MN1 / MN2 (+ MSN if it fits)"). Sheet: `claude/g2-slot` 1c3f2489,
+`macros/bias_dist_pd/netlist/source/bias_dist_pd.spice`, receivers h0, h1, e: MN1_x (diode on `iin_x`, 6/6), MN2_x
+(drain `n2_x`, 6/6), MSN_x (`vpc_x` / `en_x` / `n2_x`, 1/1).
+
+| Cell | Content | W x H um | Pins |
+| --- | --- | --- | --- |
+| `bd_rx_nmos` | ONE receiver: gate line `iin`, L 6: dummy MN1 MN2 MN2 MN1 dummy (3 um islands, nf 2 each, common centroid), end dummies 1 / 6 um | 19.68 x 10.60 | `iin` (Metal2, bus x 1.17 .. 18.51, y 8.67), `n2` (Metal2, x 6.67 .. 13.01, y 9.33), `vss` (ring) |
+| `bd_rx_nmos_sw` | the same plus MSN on its own gate line `en`, L 1, at the east end; `n2` internal | 19.68 x 14.04 | `iin` (as above), `en` (x 15.97 .. 18.51, y 12.77), `vpc` (x 16.75 .. 17.73, y 12.11), `vss` (ring) |
+
+- One receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot; generic
+  net names. MSN fits only by adding 3.44 um of height, most of it an empty band west of it, so both variants exist;
+  l2-slot (or the owner) picks one.
+- Checks: KLayout DRC / LVS, Magic DRC, netgen LVS and the negative LVS test PASS for both; LU.3 2.04 / 5.48 um,
+  LU.7 6.7 / 7.4 %.
+- Builder options added for this (off by default, the 18 released cells rebuild XOR 0): per line `align` (west / east),
+  `internal` nets (bus, no pin).
+
+'''
+s = s.replace(anchor, new + anchor)
+open(p, "w").write(s)
+
+p = "docs/migration/l1-nmos-arrays/BACKANNOTATION.md"
+s = open(p).read()
+anchor = "## Second review of 9 Dec (dummies, placement, break-ups)"
+assert s.count(anchor) == 1
+new = '''## Receiver NMOS of bias_dist_pd (13 Dec; `bd_rx_nmos`, `bd_rx_nmos_sw`)
+
+| Cell | Device / sheet (`bias_dist_pd`, g2-slot 1c3f2489) | Change | Sheet action |
+| --- | --- | --- | --- |
+| both | MN1_x, MN2_x 6 / 6 nf 1 | two islands of 3 / 6 um each (common centroid MN1 MN2 MN2 MN1): **nf 2** (separate islands: m = 2) | nf 2 (or m 2) |
+| both | (new) end dummies | 2 x 1 / 6 um, D = S = `vss`, G = `iin_x`, per receiver | add, or leave to LVS (they merge to one device W 2 / L 6 per receiver) |
+| `bd_rx_nmos` | MSN_x 1 / 1 | not in the cell: l2-slot places it | none |
+| `bd_rx_nmos_sw` | MSN_x 1 / 1 | in the cell, on its own line | none |
+
+'''
+s = s.replace(anchor, new + anchor)
+open(p, "w").write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py | tail -1; git add scripts/primitives/nmos/line_array.py scripts/primitives/nmos/nmos_arrays.py macros/nmos_primitives docs/migration/l1-nmos-arrays && git status --short | grep -v "^A \|^M " | head -3; git commit -q -F - <<'EOF'
+l1-nmos-arrays: receiver NMOS of bias_dist_pd: bd_rx_nmos, bd_rx_nmos_sw (owner, 13 Dec)
+
+Owner, 13 Dec, via the coordinator: "The s16_bias_rx must get absorbed into matched transistor arrays on l1 level";
+spec from l2-slot. Sheet: claude/g2-slot 1c3f2489, bias_dist_pd.spice (MN1_x, MN2_x 6/6, MSN_x 1/1; x = h0, h1, e).
+
+- bd_rx_nmos (19.68 x 10.60 um): ONE receiver per cell (R14; placed three times by l2-slot), gate line iin, L 6:
+  dummy MN1 MN2 MN2 MN1 dummy, 3 um islands (nf 2 each), 1 um end dummies; pins iin, n2 (Metal2), vss (ring).
+- bd_rx_nmos_sw (19.68 x 14.04 um): the same plus MSN on its own en line at the east end, n2 internal; pins iin,
+  en, vpc, vss.
+- line_array.py: per-line align (west / east) and line_opts internal (bus, no pin); off by default, the 18 released
+  cells rebuild XOR 0.
+Both: KLayout DRC / LVS, Magic DRC, netgen LVS, negative LVS test PASS; LU.3 2.04 / 5.48 um, LU.7 6.7 / 7.4 %.
+Docs: SUMMARY.md, BACKANNOTATION.md (nf 2, dummies), PRIMITIVES.md regenerated.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+Pushed (9556729f). Reporting to l2-slot and the coordinator with repository, branch, paths, commit, pins and dummy sizes.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Set task 17 to completed.  
+Called SendUserFile (3 lines of output).]*
+
+I've built the receiver transistors from `s16_bias_rx` as matched NMOS cells, per your 13 Dec instruction. They come in two versions, and both pass KLayout DRC and LVS, Magic DRC, netgen LVS, the negative LVS test and the latch-up check. They're pushed as 9556729f on `claude/l1-nmos-arrays`, and I've sent you the two renders.
+
+l2-slot's spec matched the `bias_dist_pd` schematic at g2-slot commit 1c3f2489. Each receiver is a 1:1 mirror, MN1 (diode on `iin`) and MN2, both 6/6, plus an enable switch MSN (1/1).
+
+- **One receiver per cell, placed three times:** the three receivers (h0, h1, e) don't match each other, so per the skill's rule each cell holds one matched pair. The net names are generic and l2-slot places the cell three times.
+- **Common-centroid mirror:** MN1 and MN2 sit on one `iin` gate line as dummy / MN1 MN2 MN2 MN1 / dummy, using 3 µm islands. That makes them nf 2 each instead of nf 1 on the schematic, which I've added to `BACKANNOTATION.md`. The end dummies are 1/6 µm, two per receiver.
+- **Two variants, because of MSN:**
+
+  | Cell | Size (µm) | MSN | Pins |
+  | --- | --- | --- | --- |
+  | `bd_rx_nmos` | 19.68 × 10.60 | placed by l2-slot | `iin`, `n2`, `vss` |
+  | `bd_rx_nmos_sw` | 19.68 × 14.04 | on its own line at the east end | `iin`, `en`, `vpc`, `vss`; `n2` internal |
+
+  MSN costs 3.44 µm of height, and most of that is an empty band beside it, so l2-slot or you should pick one.
+- **Builder:** I added two small options for this, both off by default. The 18 released cells rebuild identically.
+
+l2-slot has the pin coordinates, dummy sizes and paths, and the coordinator has the summary. Two choices are yours: which receiver variant to use, and, still open from before, whether the slot uses `nmirror_tree_rb` or `nmirror_rb_slot`.
+
+## Turn 72 — 2026-12-13 08:07
+
+**User:**
+
+the switch transistor in bd_rx_nmos_sw as ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING.
+bd_rx_nmos MUST NOT BE A SEPARATE MACRO.
+
+**Assistant:**
+
+Understood on both. Before rebuilding, I want to read "must not be a separate macro" correctly: either all three receivers in one array, or absorbed into an existing NMOS array of `bias_dist_pd`. Checking that sheet's other NMOS devices and l2-slot's `bd_n` primitive.
+
+*[List the NMOS devices of bias_dist_pd and l2-slot's bd_n files (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 1c3f2489:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice | grep -i "nfet" | awk '{print $1,$2,$3,$4,$6,$7,$8,$9}' | head -60; echo; git fetch -q origin claude/l2-slot; git ls-tree -r --name-only origin/claude/l2-slot | grep -i "l2_slot_primitives/bd_n\|bias_dist_pd/layout\|bd_n" | head -10
+```
+
+</details>
+
+The switch part is clear: MSN goes, so `bd_rx_nmos_sw` is retired. "bd_rx_nmos must not be a separate macro" can mean two different builds, so I'll ask before rebuilding. First the retirement.
+
+*[Retire bd_rx_nmos_sw; commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/primitives/nmos/nmos_arrays.py"
+s = open(p).read()
+a = '''PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos, "bd_rx_nmos_sw": bd_rx_nmos_sw})
+'''
+assert s.count(a) == 1
+s = s.replace(a, '''PRIMITIVES.update({"bd_rx_nmos": bd_rx_nmos})
+# bd_rx_nmos_sw retired at once (owner, 13 Dec: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE
+# IN THE GUARD RING"); the function stays for reference.
+''')
+open(p, "w").write(s)
+p = "macros/nmos_primitives/RETIRED.md"
+s = open(p).read()
+a = '''| `oa_nsmall_slot` |'''
+assert s.count(a) == 1
+s = s.replace(a, '''| `bd_rx_nmos_sw` | 2026-12-13 (owner: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING") | MSN_x as single transistors outside any matched array (l2-slot) | a switch does not belong inside a matched array's guard ring. Built and checked once at 9556729f (19.68 x 14.04 um) |
+| `oa_nsmall_slot` |''')
+open(p, "w").write(s)
+EOF
+git add scripts/primitives/nmos/nmos_arrays.py macros/nmos_primitives/RETIRED.md && git commit -q -F - <<'EOF'
+l1-nmos-arrays: retire bd_rx_nmos_sw (owner, 13 Dec: no switch inside a matched array's guard ring)
+
+Owner: "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING". Removed from
+PRIMITIVES; files kept, RETIRED.md. MSN_x stays a single transistor for l2-slot.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Question card shown to the user:]*
+
+- bd_rx_nmos_sw is retired (MSN stays outside, placed by l2-slot). For the receiver mirrors MN1/MN2 (6/6, three receivers h0, h1, e), what does "bd_rx_nmos must not be a separate macro" mean? bias_dist_pd's only other NMOS are 14 unrelated 1/1 switches, so there is no existing NMOS array to merge them into. Options: One array, all three; Merge into PMOS-side array; No l1 cell at all
+
+*[Result: 1 lines of output.]*
+
+**User (sent at 08:08 while the assistant was working):**
+
+absorb into an existing matched nmos array of bias_dist_pd.
+
+*[Find NMOS arrays in the current bias_dist_pd versions (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot migration claude/l2-slot 2>&1|tail -1; for b in origin/claude/g2-slot origin/migration origin/claude/l2-slot; do echo "== $b $(git log -1 --format=%h $b)"; git show $b:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice 2>/dev/null | grep -i "nfet" | awk '{print $1,$2,$3,$4,$7,$8,$9}' | grep -v "^XTN_" | head -20; git show $b:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice 2>/dev/null | grep -ci "^XTN_"; done; git ls-tree -r --name-only origin/claude/l2-slot macros/l2_slot_primitives/ | sed 's|/[^/]*$||' | sort -u | head -20
+```
+
+</details>
+
+*[Read the device lists of l2-slot's bias-distribution primitives (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in $(git ls-tree -r --name-only origin/claude/l2-slot macros/l2_slot_primitives/ | grep -i "klayout.cdl$"); do echo "== $f"; git show origin/claude/l2-slot:$f | grep -v "^\*" | head -12; done 2>/dev/null | head -90
+```
+
+</details>
+
+*[List l2-slot's bd primitives and their netlists (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/claude/l2-slot macros/l2_slot_primitives/bd/ | grep -v "verification\|render" | head -30; f=$(git ls-tree -r --name-only origin/claude/l2-slot macros/l2_slot_primitives/bd/ | grep -i "netlist" | head -3); for x in $f; do echo "== $x"; git show origin/claude/l2-slot:$x | grep -v "^\*" | head -10; done
+```
+
+</details>
+
+**User (sent at 08:09 while the assistant was working):**
+
+You asked a question that I missed because I typed something else
+
+No problem. The question was how "bd_rx_nmos must not be a separate macro" should be read, and your answer was to absorb it into an existing matched NMOS array of `bias_dist_pd`. I checked, and there isn't one to absorb into:
+
+- **Schematic:** in g2-slot's `bias_dist_pd`, the only NMOS besides the three receiver pairs (MN1/MN2, 6/6) are 14 unrelated 1/1 switches (`XTN_*`).
+- **l2-slot's layout:** its matched arrays for `bias_dist_pd` are all PMOS: `bd_*_mirror`, `bd_*_casc`, `rx_mpr`, `rx_mprc_*`. Its only NMOS cell is `rx_mn`, its own version of the same receiver mirror.
+
+So the receiver pairs themselves are the only matched NMOS in `bias_dist_pd`. What I propose is one NMOS matched array for `bias_dist_pd` holding all three receivers' MN1/MN2:
+- six identical 6/6 transistors on three `iin` gate lines in one guard ring;
+- one dummy at each line end;
+- no switches inside;
+- l2-slot places it once, instead of three receiver macros.
+
+That is the same as l2-slot's original one-cell proposal. My one-receiver-per-cell version was the mistake.
+
+Should I build that combined array, or did you have a different array in mind?
+
+## Turn 73 — 2026-12-13 08:11
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l2-slot has picked `bd_rx_nmos_sw` and planned to place it three times. You've just ruled that out, so I'm telling it to hold.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l2-slot had chosen `bd_rx_nmos_sw` (switch inside) and planned to place it three times, and it had already sent the schematic changes for it to g2-slot (nf 2 per mirror transistor and the two dummies per receiver). I've told it to hold and quoted your decisions. The switch stays outside any guard ring and is l2-slot's to place, and the mirror must not be a per-receiver macro. I've also said I'm waiting for your confirmation of the single array, and that its schematic notes probably still apply.
+
+The question from my last message is still open: should I build one NMOS array holding all three receivers' MN1/MN2, placed once in `bias_dist_pd`?
+
+## Turn 74 — 2026-12-13 08:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l2-slot is holding. It isn't using `bd_rx_nmos_sw`, and keeps its interim `rx_mn` mirrors in `bias_dist_pd` until the combined array is settled. MSN and MSP stay single transistors outside any array.
+
+It also says one array with all three `iin` lines in one ring works for it. Its pin requests:
+- `iin_x` at one end of each line;
+- `n2_x` wherever it falls.
+
+Should I build that combined array?
+
+## Turn 75 — 2026-12-13 10:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Add the combined bd_nmos array; build it once (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && cat >> nmos_arrays.py <<'EOF'
+
+
+# ---- the matched NMOS array of bias_dist_pd (owner, 13 Dec: "bd_rx_nmos MUST NOT BE A SEPARATE MACRO", "absorb into an
+# existing matched nmos array of bias_dist_pd"; bias_dist_pd has no other matched NMOS, so the array holds the three
+# receiver mirrors; the owner OK'd this combined array, relayed by the coordinator). Switches stay out of it.
+def bd_nmos(**k):
+    """The receiver mirrors of `bias_dist_pd` (claude/g2-slot 1c3f2489): MN1_x (diode on `iin_x`) and MN2_x (drain
+    `n2_x`), 6 / 6 um each, x = h0, h1, e, in ONE cell and one guard ring: three gate lines `iin_h0`, `iin_h1`,
+    `iin_e`, L 6 um, each dummy MN1 MN2 MN2 MN1 dummy (3 um islands, nf 2 each, common centroid per receiver), end
+    dummies 1 / 6 um (D = S = `vss`, G = the line's `iin_x`). Lines h0 / h1 face each other with their drains (one
+    channel), h1 / e with their sources (a P+ tap strip). MSN_x (switches) are not in the cell (owner: no switch
+    inside the ring). Pins: `iin_x` at both ends of its bus, `n2_x` over its MN2 pair, `vss` on the ring."""
+    lines = []
+    for x in ("h0", "h1", "e"):
+        M1, M2 = _isl("MN1_" + x, 3.0, "vss", "iin_" + x), _isl("MN2_" + x, 3.0, "vss", "n2_" + x)
+        lines.append(dict(gate="iin_" + x, l=6.0,
+                          islands=[_dum(1.0), dict(M1), dict(M2), dict(M2), dict(M1), _dum(1.0)]))
+    return _line_spec("bd_nmos", lines, 3.0, 6.0, opts=dict(REWORK_OPTS),
+                      meta=dict(pattern=["* MN1_h0 MN2_h0 MN2_h0 MN1_h0 *", "* MN1_h1 MN2_h1 MN2_h1 MN1_h1 *",
+                                         "* MN1_e MN2_e MN2_e MN1_e *"]), **{**CKW, **k})
+
+
+PRIMITIVES["bd_nmos"] = bd_nmos
+# bd_rx_nmos (one receiver per cell, placed three times) retired: owner, "bd_rx_nmos MUST NOT BE A SEPARATE MACRO".
+PRIMITIVES.pop("bd_rx_nmos", None)
+EOF
+python3 -c "
+import nmos_arrays
+from line_array import LineArray
+a = LineArray(nmos_arrays.PRIMITIVES['bd_nmos']())
+print(a.info['width'], a.info['height'], a.info['shared_gaps'], a.info['gate_vias'], a.info['straps'], a.info['stubs_reduced'])
+for p in a.info['pins']:
+    if p['layer']=='Metal2': print('  ', p['net'], p['side'], p['x'], p['y'], p.get('x0'), p.get('x1'))
+"
+```
+
+</details>
+
+The combined array builds at 19.68 × 28.50 µm. All gate ends get 3 vias, there are no reduced stubs and no straps, and the h0/h1 shared channel has its four buses in order. Running the full checks.
+
+*[Run all checks and latch-up on bd_nmos (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py bd_nmos 2>&1 | tail -2; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/lu/lu_check.py macros/nmos_primitives/layout/gds/bd_nmos.gds | tail -1; cat macros/nmos_primitives/netlist/schematic/bd_nmos_klayout.cdl
+```
+
+</details>
+
+*[Read bd_nmos_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Docs, retire bd_rx_nmos, commit and push bd_nmos (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "macros/nmos_primitives/RETIRED.md"
+s = open(p).read()
+a = '''| `bd_rx_nmos_sw` |'''
+assert s.count(a) == 1
+s = s.replace(a, '''| `bd_rx_nmos` | 2026-12-13 (owner: "bd_rx_nmos MUST NOT BE A SEPARATE MACRO"; "absorb into an existing matched nmos array of bias_dist_pd") | `bd_nmos` (all three receivers' MN1 / MN2 in one array; owner OK relayed by the coordinator) | one receiver per cell, placed three times, was a separate macro per receiver. Built and checked once at 9556729f (19.68 x 10.60 um) |
+| `bd_rx_nmos_sw` |''')
+open(p, "w").write(s)
+
+p = "docs/migration/l1-nmos-arrays/SUMMARY.md"
+s = open(p).read()
+a = '''- One receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot; generic
+  net names. MSN fits only by adding 3.44 um of height, most of it an empty band west of it, so both variants exist;
+  l2-slot (or the owner) picks one.'''
+assert s.count(a) == 1
+s = s.replace(a, '''- One receiver per cell (R14: the three receivers do not match each other), placed three times by l2-slot; generic
+  net names. MSN fits only by adding 3.44 um of height, most of it an empty band west of it, so both variants exist;
+  l2-slot (or the owner) picks one.
+- **Owner, same day:** "the switch transistor in bd_rx_nmos_sw has ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING";
+  "bd_rx_nmos MUST NOT BE A SEPARATE MACRO"; "absorb into an existing matched nmos array of bias_dist_pd". Both cells
+  retired (RETIRED.md). `bias_dist_pd` has no other matched NMOS (its other NMOS are 14 unrelated 1 / 1 switches), so
+  the array is the three receivers' mirrors together; the owner OK'd that (relayed by the coordinator):
+  **`bd_nmos`**, 19.68 x 28.50 um: three gate lines `iin_h0`, `iin_h1`, `iin_e`, L 6, each dummy MN1 MN2 MN2 MN1 dummy
+  (3 um islands), h0 / h1 drains facing (one channel), h1 / e sources facing (P+ tap strip). Pins: `iin_x` (Metal2,
+  bus x 1.17 .. 18.51; y 8.67 h0, 10.65 h1, 26.57 e), `n2_x` (Metal2, x 6.67 .. 13.01; y 9.33 h0, 9.99 h1, 27.23 e),
+  `vss` (ring). All checks PASS; LU.3 7.48 um, LU.7 4.4 %. MSN_x stay single transistors outside any ring (l2-slot).''')
+open(p, "w").write(s)
+
+p = "docs/migration/l1-nmos-arrays/BACKANNOTATION.md"
+s = open(p).read()
+a = '''## Receiver NMOS of bias_dist_pd (13 Dec; `bd_rx_nmos`, `bd_rx_nmos_sw`)'''
+assert s.count(a) == 1
+s = s.replace(a, '''## Receiver NMOS of bias_dist_pd (13 Dec; now `bd_nmos`, all three receivers in one array; the rows below hold for it)''')
+open(p, "w").write(s)
+
+import subprocess
+row = [l for l in open("macros/nmos_primitives/verification/bd_nmos/summary.txt")]  # per-cell summary (not the table)
+EOF
+grep -h "^bd_nmos" /dev/null; python3 scripts/primitives/nmos/doc_nmos.py | tail -1; git add scripts/primitives/nmos/nmos_arrays.py macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -F - <<'EOF'
+l1-nmos-arrays: bd_nmos, the matched NMOS array of bias_dist_pd (three receiver mirrors); bd_rx_nmos retired
+
+Owner, 13 Dec: "bd_rx_nmos MUST NOT BE A SEPARATE MACRO"; "absorb into an existing matched nmos array of
+bias_dist_pd". bias_dist_pd has no other matched NMOS (its other NMOS are 14 unrelated 1/1 switches), so the array is
+the three receivers' MN1 / MN2 together; the owner OK'd this (relayed by the coordinator).
+
+bd_nmos, 19.68 x 28.50 um: three gate lines iin_h0, iin_h1, iin_e, L 6 um, each dummy MN1 MN2 MN2 MN1 dummy (3 um
+islands, nf 2 each, 1 um end dummies), h0 / h1 drains facing (one channel, no crossings), h1 / e sources facing
+(P+ tap strip). Pins iin_x, n2_x (Metal2), vss (ring). KLayout DRC / LVS, Magic DRC, netgen LVS, negative LVS test
+PASS; LU.3 7.48 um, LU.7 4.4 %. bd_rx_nmos retired (RETIRED.md); MSN_x stay outside any ring (l2-slot).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL
+EOF
+git push -u origin claude/l1-nmos-arrays 2>&1 | tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called SendUserFile (2 lines of output).]*
+
+I've built the combined receiver array `bd_nmos`; your OK came to me through the coordinator. It passes all checks: KLayout DRC and LVS, Magic DRC, netgen LVS, the negative LVS test and latch-up. It's pushed on `claude/l1-nmos-arrays` as d7110607, and I sent you the render.
+
+- **Content:** the MN1/MN2 mirrors of all three receivers (h0, h1, e) in one guard ring, 19.68 × 28.50 µm. There are no switches inside; the MSN switches stay outside any ring and l2-slot places them.
+- **Layout:** each receiver has its own `iin` gate line, laid out as dummy / MN1 MN2 MN2 MN1 / dummy with 3 µm islands and 1 µm end dummies. The h0 and h1 lines share one drain channel, and the h1 and e lines share a vss tap strip.
+- **Pins:**
+  - each `iin_x` on its bus, reachable at both ends of the line;
+  - each `n2_x` above its MN2 pair;
+  - `vss` on the ring.
+- **Retired:** `bd_rx_nmos` and `bd_rx_nmos_sw`, recorded in `RETIRED.md`.
+- **Schematic change (backannotation):** MN1 and MN2 are nf 2 each, plus two 1/6 µm dummies per receiver. l2-slot has already sent that to g2-slot.
+
+l2-slot has the commit, the GDS path, the pin coordinates and the port order, and will use the cell in its final slot pass. The coordinator is informed. Still open for you: whether the slot uses `nmirror_tree_rb` or `nmirror_rb_slot`.
+
+## Turn 76 — 2026-12-13 10:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+l2-slot's message crossed mine. Its spec matches what is already delivered, including the dummies (1/6, D = S = B = vss, G = `iin_x`), so a short pointer is enough.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l2-slot asked again for the combined receiver array; its message crossed with my delivery. Its spec matches what I built, including the 1/6 dummies on each line, so I just pointed it to `bd_nmos` (d7110607) and the pin table I'd already sent.
+
+## Turn 77 — 2026-12-14 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+*[Fast-forward sudel_buecher and read the exporter's interface (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git --no-optional-locks status --short | head -3; git fetch -q origin sudel_buecher && git merge --ff-only FETCH_HEAD 2>&1 | tail -1; git log --oneline -1; ls sudelbuecher/chatlog/ | grep -i "export\|l1-nmos" ; sed -n 1,60p sudelbuecher/chatlog/export_chatlog.py | grep -n "argv\|usage\|def main\|model\|redact" | head -20
+```
+
+</details>
+
+*[Read the exporter and the current chat log header (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py; grep -n "model" sudelbuecher/chatlog/export_chatlog.py | head -20; head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md; grep -n "l1-nmos-arrays" sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md | head -5
+```
+
+</details>
+
+*[Read the exporter's header and redaction code (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 130,175p sudelbuecher/chatlog/export_chatlog.py; grep -n "redact\|REDACT\|claude-\|opus" sudelbuecher/chatlog/export_chatlog.py | head
+```
+
+</details>
+
+*[Inspect the session transcript's span and compactions (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl; ls -la $J; python3 -I - "$J" <<'EOF'
+import json, sys, collections
+recs = [json.loads(l) for l in open(sys.argv[1])]
+ts = [r["timestamp"] for r in recs if r.get("timestamp")]
+print(len(recs), "records", min(ts), "->", max(ts))
+c = collections.Counter(r.get("type") for r in recs)
+print(c.most_common(8))
+print("compact boundaries:", sum(1 for r in recs if r.get("type") == "system" and r.get("subtype") == "compact_boundary"),
+      "summaries:", sum(1 for r in recs if r.get("isCompactSummary")))
+EOF
+ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ | head
+```
+
+</details>
+
+The transcript is complete from 1 Dec through today, with two compactions the exporter can follow. Running it into the scratchpad first to check the result.
+
+*[Export the chat log to scratch and scan for model identifiers (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cd /home/user/sudel && python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" $S/chatlog_raw.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL MODEL_REDACTED 2>&1 | tail -3; wc -l -c $S/chatlog_raw.md; grep -c "^## Turn" $S/chatlog_raw.md; grep -m3 "^## Turn" $S/chatlog_raw.md; grep "^## Turn" $S/chatlog_raw.md | tail -2; sed -n 5,12p $S/chatlog_raw.md; grep -n -i -o "[model]\[\]]*\|[model]*\|[model]*\|[model]*\|[model]|[model]*\|[model]|[model]|[model]" $S/chatlog_raw.md | sort | uniq -c | sort -rn | head; grep -c "@gmail\|@anthropic" $S/chatlog_raw.md
+```
+
+</details>
+
+79 turns, 1 Dec to today. Model names occur mostly in commit attribution lines. Checking which redaction marker the other sessions' exports use, and whether any personal address appears.
+
+*[Find the house redaction marker and all model strings (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -h -o -i "\[model[^]]*\]\|\[redacted[^]]*\]\|<model[^>]*>" sudelbuecher/chatlog/*.md 2>/dev/null | sort | uniq -c | sort -rn | head -5; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; grep -c "@gmail" $S/chatlog_raw.md; grep -n -o -i "[model]\[\]]*\|[model]*\|[model]*\|[model]*\|opus[ -][0-9][.-][0-9]\|sonnet[ -][0-9][.-][0-9]\|haiku[ -][0-9][.-][0-9]\|fable[ -][0-9][.-][0-9]" $S/chatlog_raw.md | cut -d: -f2- | sort | uniq -c
+```
+
+</details>
+
+*[Show the context of the two gmail matches (address masked) (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; grep -n -o ".\{60\}@gmail.\{20\}" $S/chatlog_raw.md | sed 's/[A-Za-z0-9._%+-]*@gmail\.com/<ADDR>/g'
+```
+
+</details>
+
+*[Redact model identifiers and check what remains (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 -I - "$S/chatlog_raw.md" "$S/chatlog.md" <<'EOF'
+import re, sys
+s = open(sys.argv[1]).read()
+s = s.replace("Claude (configured model `MODEL_REDACTED`; the serving model may differ).", "Claude.", 1)
+n0 = len(s)
+s, a = re.subn(r"Claude [model]", "Claude", s)
+s, b = re.subn(r"\b[model]", "[model]", s)
+s, c = re.subn(r"claude-(?:opus|sonnet|haiku|fable)[-0-9a-z.\[\]]*", "[model]", s)
+open(sys.argv[2], "w").write(s)
+print("replaced", a, b, c)
+EOF
+grep -n -o -i ".\{30\}\(opus\|sonnet\|haiku\|fable\|MODEL_REDACTED\).\{30\}" $S/chatlog.md | grep -v "_opus_migration\|_opus_sg13\|opus_classab\|_opus_" | head -12; sed -n 5,8p $S/chatlog.md
+```
+
+</details>
+
+*[The context was compacted automatically at 18:45; the summary is not exported. The turn continues below.]*
+
+*[Rescan export for model strings and addresses (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; F=$S/chatlog.md
+grep -noiE "(opus|sonnet|haiku|fable)[ -]?[0-9]|MODEL_REDACTED|configured model" $F | head; echo ===
+grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" $F | grep -v "noreply@anthropic.com" | head; echo ===
+grep -c "noreply@anthropic.com" $F; wc -c -l $F
+```
+
+</details>
+
+*[Show context of remaining model-like strings (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; F=$S/chatlog.md
+for n in 10591 18044; do sed -n "${n}p" $F | grep -oiE ".{60}([model]|MODEL_REDACTED).{40}"; done
+```
+
+</details>
+
+*[Redact remaining versioned model patterns (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; F=$S/chatlog.md
+python3 -I - $F <<'EOF'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+s, n = re.subn(r"(?i)\b(opus|sonnet|haiku|fable)[ -]?\\?[0-9][-0-9a-z.\\\[\]]*", "[model]", s)
+open(p, "w").write(s); print(n)
+EOF
+grep -noiE "(opus|sonnet|haiku|fable)[ -]?\\\\?[0-9]" $F | head; grep -c "\[model\]" $F
+```
+
+</details>
+
+*[Check sudel worktree and RUNLOG tail (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; git log --oneline -1; R=sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md; wc -l $R; tail -40 $R
+```
+
+</details>
+
+*[List commits since second review and handover entry (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format='%h %ad %s' --date=format:'%m-%d %H:%M' d1847cd2..d7110607 2>&1 | head -30; echo ===; git ls-remote origin 'refs/heads/handover/slot16-d5da800/l1-nmos-arrays' 2>&1; echo ===; grep -n -i -B1 -A4 "l1-nmos" /home/user/sudel/sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md | head -30
+```
+
+</details>
+
+Updating the RUNLOG and chat log on `sudel_buecher` for the slot 16 handover.
+
+*[Check which events the RUNLOG already covers (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && R=sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md; grep -n "^## \|ce250b0a\|eb731a63\|bde654d8\|gate_snap\|bd_rx\|bd_nmos" $R | tail -15
+```
+
+</details>
+
+*[Read commit message bodies for the RUNLOG (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in a4277b51 9556729f afb1071f d7110607 eb731a63 ce250b0a; do echo "=== $c"; git log -1 --format=%b $c | grep -v "^Co-Authored\|^Claude-Session" | head -14; done
+```
+
+</details>
+
+*[Find owner messages and turn times in export (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; grep -n "ABSOLUTELY\|absorb into an existing\|looks good enough\|You asked a question\|v8\b" $S/chatlog.md | cut -c1-220 | head -20; grep -n "^## Turn 7[0-9]" $S/chatlog.md | head -12
+```
+
+</details>
+
+*[Append handover entries to RUNLOG and copy chat log (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && R=sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md && cat >> $R <<'EOF'
+
+## 2026-12-09, evening: retirements, l2 sessions told to update their data
+
+- `bde654d8`: SUMMARY notes that the 35 / 37 um strips behind `nsink_s2d_el` / `nsink_s2d_narrow` are gone (the old
+  wide input-pad build; l2-input-pad now uses only `nsink_s2d_pad`).
+- Owner: "retire nsink_s2d_el and nsink_s2d_narrow" (`ce250b0a`): removed from PRIMITIVES, files kept, RETIRED.md
+  with their last checked state d1847cd2, their rows dropped from `verification/summary.txt`.
+- Owner: "ok looks good enough. tell the l2 agents and the coordinator to update their data but not to start their
+  layout quite yet." Passed on to the coordinator and the l2 sessions as written.
+- Owner: "retire oa_nsmall_slot and nsw_rb_slot" (`eb731a63`): l2-slot places MC10, MS2, SKS, MS3, TGN, TDN and SPD
+  as its own single transistors, so neither cell had a user. Same handling (RETIRED.md, summary rows dropped).
+  18 cells remain.
+
+## 2026-12-13, night: v8 input-pad cells held; line builder option `gate_snap`
+
+- l2-input-pad asked for its NMOS cells at the v8 sizes (approved 13 Dec, `migration` merge 54a0d32e). Prototyping
+  showed BN's 6.075 um fingers next to the 6 um sinks put two lines' gate vias 35-40 nm apart; the build stopped
+  on colliding stubs.
+- `a4277b51`: option `gate_snap` (a gate connection's vias may sit on the facing line's same-net gate vias). Off by
+  default; all 18 released cells rebuild XOR 0 against eb731a63.
+- The coordinator held the v8 request, then l2-input-pad withdrew it: the strip is l2-slot's. No v8 cells built.
+
+## 2026-12-13, morning: receivers of bias_dist_pd; bd_rx_nmos / _sw retired; bd_nmos
+
+- Owner, via the coordinator: the s16 bias receivers go into matched arrays at l1 level. Spec from l2-slot
+  (`claude/g2-slot` 1c3f2489, `bias_dist_pd.spice`: MN1_x, MN2_x 6/6, MSN_x 1/1, x = h0, h1, e).
+- `9556729f`: `bd_rx_nmos` (19.68 x 10.60 um, one receiver per cell, gate line iin, L 6: dummy MN1 MN2 MN2 MN1
+  dummy, 3 um islands, nf 2 each) and `bd_rx_nmos_sw` (19.68 x 14.04 um, the same plus MSN on its own en line).
+  Line builder: per-line `align` (west / east) and `internal` nets (bus without pin), off by default, released
+  cells XOR 0. All checks PASS; LU.3 2.04 / 5.48 um, LU.7 6.7 / 7.4 %.
+- Owner: "the switch transistor in bd_rx_nmos_sw as ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING. bd_rx_nmos MUST
+  NOT BE A SEPARATE MACRO." `afb1071f`: `bd_rx_nmos_sw` retired at once; MSN_x stay single transistors for l2-slot.
+- Owner: "absorb into an existing matched nmos array of bias_dist_pd." bias_dist_pd has no other matched NMOS (its
+  other NMOS are 14 unrelated 1/1 switches), so I proposed one array of the three receivers' MN1 / MN2. A question
+  of mine went unanswered ("You asked a question that I missed because I typed something else"); the owner's OK for
+  the combined array came through the coordinator.
+- `d7110607`: `bd_nmos`, 19.68 x 28.50 um: three gate lines `iin_h0`, `iin_h1`, `iin_e`, L 6, each dummy MN1 MN2
+  MN2 MN1 dummy (3 um islands, nf 2, 1 um end dummies); h0 / h1 drains facing (one channel, no crossings), h1 / e
+  sources facing (P+ tap strip). Pins `iin_x`, `n2_x` (Metal2), `vss` (ring). KLayout DRC / LVS, Magic DRC, netgen
+  LVS, negative LVS test PASS; LU.3 7.48 um, LU.7 4.4 %. `bd_rx_nmos` retired. 19 cells current (summary.txt).
+- Still open for the owner: `nmirror_tree_rb` or `nmirror_rb_slot` for the slot.
+
+## 2026-12-14: slot 16 handover
+
+- Coordinator, relaying the owner: tag every agent's state at the slot 16 handover (`gf180_cm_slot16` d5da800), log
+  and chat-log. Manifest: `sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md` (bf075245).
+- No design work, no runs. This RUNLOG brought up to date; chat log re-exported with the house exporter
+  (`sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md`, 79 turns, 2026-12-01 to 2026-12-14; model
+  identifiers redacted; no subagents used, so no further transcript files).
+- **frozen at handover/slot16-d5da800/l1-nmos-arrays** (= `claude/l1-nmos-arrays` d7110607).
+EOF
+cp /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/chatlog.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md
+git status --short; git diff --stat
+```
+
+</details>
+
+*[Review lines removed from the old chat export (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git diff sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md | grep "^-" | cut -c1-150 | head -25
+```
+
+</details>
+
+*[Check new export header and compaction markers (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md; sed -n 1,12p $F | cut -c1-200; grep -n -i "compact" $F | grep -v "COMPACT\b\|compact form\|compact alt" | cut -c1-160 | head; grep -n "COMPACT_INLINE" sudelbuecher/chatlog/export_chatlog.py | head -5
+```
+
+</details>
+
+Re-running the export with the same compaction option the earlier export used, so the turn numbering stays consistent.
+
+*[Re-export with inline compaction and redact (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl
+CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py $J $S/chatlog_raw2.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL MODEL_REDACTED 2>&1 | tail -2
+python3 -I - $S/chatlog_raw2.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md <<'EOF'
+import re, sys
+s = open(sys.argv[1]).read()
+h = "Claude (configured model `MODEL_REDACTED`; the serving model may differ)."
+assert h in s; s = s.replace(h, "Claude.", 1)
+s, a = re.subn(r"Claude [model]", "Claude", s)
+s, c = re.subn(r"claude-(?:opus|sonnet|haiku|fable)[-0-9a-z.\[\]]*", "[model]", s)
+s, d = re.subn(r"(?i)\b(opus|sonnet|haiku|fable)[ -]?\\?[0-9][-0-9a-z.\\\[\]]*", "[model]", s)
+open(sys.argv[2], "w").write(s); print("replaced", a, c, d)
+EOF
+F=sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md
+grep -noiE "(opus|sonnet|haiku|fable)[ -]?\\\\?[0-9]|claude-(opus|sonnet|haiku|fable)-|configured model .MODEL" $F | head -5
+grep -noE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" $F | grep -v "noreply@anthropic.com" | head -3
+grep -c "^## Turn" $F; grep "^## Turn" $F | tail -2; grep -n "Exported through" $F; grep -n "context was compacted" $F | cut -c1-120
 ```
 
 </details>

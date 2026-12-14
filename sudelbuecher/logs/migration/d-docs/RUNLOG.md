@@ -61,3 +61,21 @@ Session `d-docs` of the gf180mcuD migration. Design-repository branch `claude/d-
   verification subsection, solver note, open-fail rcx numbers, gap list header "all nine rows closed".
   Digests: verification row, Not-done header and items; fixed a stray "no" in the Not-done line of all three digests.
 - Text d99e4e83, PDFs 1d80ccf6 (0 problems; 15 / 2 / 3 / 5 pages). Reported to the coordinator.
+
+## 2026-12-04, after report 23
+
+- Coordinator accepted report 23 (merged into migration as 5ada7fa5, preview cbfd804); task V closed. Stood by for
+  the owner's decisions on the round-trip input window and the slot reference start-up. No further changes to the
+  document set after 1d80ccf6.
+
+## 2026-12-14, handover
+
+- Owner request via the coordinator: tag the state of every session at gf180_cm_slot16 d5da800 and log / chat-log
+  each session's activities. No design work, no new runs.
+- Chat log re-exported in full (34 turns, 2026-12-04 16:06 to 2026-12-14) with the house exporter, model identifiers
+  and search patterns redacted as before: `sudelbuecher/chatlog/2026-12-04_opus_migration_d-docs.md`. The three
+  background sub-agents of 4 Dec (number collection with sources: input pad, output pad, slot system) exported beside
+  it as `..._subagent_1_input_pad_numbers_with_sources.md`, `_2_output_pad_...`, `_3_slot_system_...`.
+- Open at handover (owner's decisions): round-trip input window (SPEC window against the slot's vref); slot reference
+  start-up (zero-current DC solution, no power-up transient).
+- Frozen at handover/slot16-d5da800/d-docs (1d80ccf6).

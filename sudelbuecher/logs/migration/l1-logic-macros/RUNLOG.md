@@ -452,3 +452,39 @@ Times UTC, 2026-12-01.
     sharing scratch files; it was discarded and rerun in separate folders.
   - **Layouts:** decoder and matrix rebuilt, same floorplan; the pin list is byte-identical. All checks pass, XOR 0.
   - **Told:** l2-slot (pin 3c636399), g2-slot, coordinator.
+- **13 Dec 09:31 UTC:** l2-slot pinned 3c636399 (`claude/l2-slot` 2561a22f) for the final slot pass. Coordinator's
+  heads-up of 09:10 (update to g2-slot's en_bg sheet) was already done in 3c636399.
+- **No further work on `claude/l1-logic-macros` after 3c636399.**
+  - It was the branch tip when gf180_cm_slot16 d5da800 was handed over (2026-12-13 10:53:33 UTC).
+  - It still is on 14 Dec.
+
+## 14 Dec 2026: handover freeze
+
+**Owner's request,** given in the coordinator session and relayed to me on 14 Dec, 17:42 UTC: "Handover to Tim has
+happened, harness is frozen. Now's the time to tag the state of all the agents involved at the time of
+https://github.com/tatzelbrumm/gf180_cm_slot16/commit/d5da80011c455b9f32a1eb98b2c14fc85a1ab24c and to log and chatlog
+each agents' activities as completely and exhaustively as Anthropic policy allows."
+
+**What I did:** only what the coordinator asked. No design work and no new runs.
+- **Freeze branch:** `handover/slot16-d5da800/l1-logic-macros` in `tatzelbrumm/gf180_cm_ip__single2diff2single`. Read
+  back with `git ls-remote`: it points at 3c636399, which matches the coordinator's manifest
+  `sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md`.
+- **Slot package:** I did not check whether `slot_16.gds` at d5da800 holds exactly the 3c636399 decoder / switch
+  matrix. The manifest says it was built from `migration` @ 60a0245f. The last package I compared myself was
+  a3e981e (old matrix dba6c16b, XOR 0).
+- **This branch's state at the handover:** `claude/l1-logic-macros` @ 3c636399.
+  - **Clean `s16_sm_decoder`:** 262.5 × 118 µm, 133 standard cells and 37 level-shifter slices.
+  - **Clean `s16_switch_matrix`:** 272.3 × 162.8 µm, with 17 xgates, 2 pull-downs and RB0..RB3.
+  - **Checks, both blocks:** KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, latch-up clean, rebuild
+    XOR 0.
+  - **Logic:** exhaustive check 2^25 × 81 PASS; transistor-level spot check, 4 corners, 0 wrong.
+  - **Sheets:** g2-slot's, `claude/g2-slot` 5957df7b (decoder) and 7af27bad (matrix).
+- **Chat log:** re-exported in full with `export_chatlog.py`, overwriting
+  `sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md`.
+  - **Post-processing:** the exporter itself does not redact, so the same step as on 4 and 12 Dec was applied: header
+    line without a model name, model identifiers replaced by `[model]`. The owner's e-mail stays in, as he asked on
+    4 Dec.
+  - **Subagents:** none ran in this session, so there are no subagent transcripts.
+  - **Index:** `sudelbuecher/chatlog/README.md` is not touched (the coordinator keeps the index).
+
+frozen at handover/slot16-d5da800/l1-logic-macros

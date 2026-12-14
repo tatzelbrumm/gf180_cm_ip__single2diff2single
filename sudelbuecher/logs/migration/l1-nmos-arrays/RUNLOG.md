@@ -595,3 +595,53 @@ sg13cmos5l_cm_ip__single2diff2single that you should have used as template".
   staging cell for l2.
 - All 22 cells pass all checks (d1847cd2; builder and specs da9fe660). Skill R2, R3, R4, R7, R10 rewritten.
 - Peer review with l1-pmos-arrays (common skill, R10-R14 from the owner's PMOS review, c60dcd69).
+
+## 2026-12-09, evening: retirements, l2 sessions told to update their data
+
+- `bde654d8`: SUMMARY notes that the 35 / 37 um strips behind `nsink_s2d_el` / `nsink_s2d_narrow` are gone (the old
+  wide input-pad build; l2-input-pad now uses only `nsink_s2d_pad`).
+- Owner: "retire nsink_s2d_el and nsink_s2d_narrow" (`ce250b0a`): removed from PRIMITIVES, files kept, RETIRED.md
+  with their last checked state d1847cd2, their rows dropped from `verification/summary.txt`.
+- Owner: "ok looks good enough. tell the l2 agents and the coordinator to update their data but not to start their
+  layout quite yet." Passed on to the coordinator and the l2 sessions as written.
+- Owner: "retire oa_nsmall_slot and nsw_rb_slot" (`eb731a63`): l2-slot places MC10, MS2, SKS, MS3, TGN, TDN and SPD
+  as its own single transistors, so neither cell had a user. Same handling (RETIRED.md, summary rows dropped).
+  18 cells remain.
+
+## 2026-12-13, night: v8 input-pad cells held; line builder option `gate_snap`
+
+- l2-input-pad asked for its NMOS cells at the v8 sizes (approved 13 Dec, `migration` merge 54a0d32e). Prototyping
+  showed BN's 6.075 um fingers next to the 6 um sinks put two lines' gate vias 35-40 nm apart; the build stopped
+  on colliding stubs.
+- `a4277b51`: option `gate_snap` (a gate connection's vias may sit on the facing line's same-net gate vias). Off by
+  default; all 18 released cells rebuild XOR 0 against eb731a63.
+- The coordinator held the v8 request, then l2-input-pad withdrew it: the strip is l2-slot's. No v8 cells built.
+
+## 2026-12-13, morning: receivers of bias_dist_pd; bd_rx_nmos / _sw retired; bd_nmos
+
+- Owner, via the coordinator: the s16 bias receivers go into matched arrays at l1 level. Spec from l2-slot
+  (`claude/g2-slot` 1c3f2489, `bias_dist_pd.spice`: MN1_x, MN2_x 6/6, MSN_x 1/1, x = h0, h1, e).
+- `9556729f`: `bd_rx_nmos` (19.68 x 10.60 um, one receiver per cell, gate line iin, L 6: dummy MN1 MN2 MN2 MN1
+  dummy, 3 um islands, nf 2 each) and `bd_rx_nmos_sw` (19.68 x 14.04 um, the same plus MSN on its own en line).
+  Line builder: per-line `align` (west / east) and `internal` nets (bus without pin), off by default, released
+  cells XOR 0. All checks PASS; LU.3 2.04 / 5.48 um, LU.7 6.7 / 7.4 %.
+- Owner: "the switch transistor in bd_rx_nmos_sw as ABSOLUTELY NO BUSINESS TO BE IN THE GUARD RING. bd_rx_nmos MUST
+  NOT BE A SEPARATE MACRO." `afb1071f`: `bd_rx_nmos_sw` retired at once; MSN_x stay single transistors for l2-slot.
+- Owner: "absorb into an existing matched nmos array of bias_dist_pd." bias_dist_pd has no other matched NMOS (its
+  other NMOS are 14 unrelated 1/1 switches), so I proposed one array of the three receivers' MN1 / MN2. A question
+  of mine went unanswered ("You asked a question that I missed because I typed something else"); the owner's OK for
+  the combined array came through the coordinator.
+- `d7110607`: `bd_nmos`, 19.68 x 28.50 um: three gate lines `iin_h0`, `iin_h1`, `iin_e`, L 6, each dummy MN1 MN2
+  MN2 MN1 dummy (3 um islands, nf 2, 1 um end dummies); h0 / h1 drains facing (one channel, no crossings), h1 / e
+  sources facing (P+ tap strip). Pins `iin_x`, `n2_x` (Metal2), `vss` (ring). KLayout DRC / LVS, Magic DRC, netgen
+  LVS, negative LVS test PASS; LU.3 7.48 um, LU.7 4.4 %. `bd_rx_nmos` retired. 19 cells current (summary.txt).
+- Still open for the owner: `nmirror_tree_rb` or `nmirror_rb_slot` for the slot.
+
+## 2026-12-14: slot 16 handover
+
+- Coordinator, relaying the owner: tag every agent's state at the slot 16 handover (`gf180_cm_slot16` d5da800), log
+  and chat-log. Manifest: `sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md` (bf075245).
+- No design work, no runs. This RUNLOG brought up to date; chat log re-exported with the house exporter
+  (`sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md`, 77 turns, 2026-12-01 to 2026-12-14; model
+  identifiers redacted; no subagents used, so no further transcript files).
+- **frozen at handover/slot16-d5da800/l1-nmos-arrays** (= `claude/l1-nmos-arrays` d7110607).
