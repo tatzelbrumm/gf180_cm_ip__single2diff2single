@@ -148,3 +148,13 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
 - 20:15 UTC: row 7 accepted by the coordinator (clean rerun identical apart from COMMAND.txt; merged into migration).
   Chat log re-exported through 21:15 Berlin (67 turns): model ids redacted (8 ids, 53 names), no personal address
   found, reasoning trace excluded by the script.
+- 21:16 UTC: chat-log export commit reported to the coordinator (first with a wrong id, 6ab44a64, corrected to
+  3bcbd9b4 from git log). No further work after that: no runs, no commits on claude/g1-test-decks after 460b9cea.
+
+## 2026-12-14
+
+- 17:42 UTC (owner via coordinator): handover to Tim done, harness frozen. This session's state is frozen as
+  `handover/slot16-d5da800/g1-test-decks` = 460b9cea (`claude/g1-test-decks`, unchanged since 4 Dec; manifest
+  `sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md`). Chat log re-exported in full; no subagent
+  transcripts (none were used).
+- frozen at handover/slot16-d5da800/g1-test-decks
