@@ -421,3 +421,34 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   split builder too. e3e58f48: build_d2s_slot.supplies_direct fixed (no window slivers, cut on the ring), the strip
   builder inherits it (strip rebuild byte-identical, md5 28198c2f). On the split d2s_slot the old code had put 6 of
   117 tap Via2 off their rings (harmless there, LVS / DRC clean); not rebuilt (coordinator).
+
+## 2026-12-08 18:20 - 2026-12-14: stand-by, planning data, handover
+
+- 8 Dec 18:20, owner via the coordinator: global placement on hold, no r_gap trial; stand by. My own scheduled
+  follow-up for 9 Dec 10:10 (finalize the floorplan after the l1 reports) deleted as obsolete.
+- 8 Dec 23:35, owner via the coordinator: no proactive higher-level layout ("I can't afford it"); idle, no layout work
+  unless the owner asks directly. Acknowledged.
+- 9 Dec: the l1 sessions reworked their primitives after the owner's reviews and asked the l2 sessions not to act yet.
+  Owner (relayed by l1-nmos-arrays and l1-pmos-arrays): "update their data but not to start their layout quite yet".
+  Planning data only, `docs/migration/l2-output-pad/L1_STATE_9DEC.md`:
+  - 6ba0d13a: NMOS (claude/l1-nmos-arrays ce250b0a: tree 23.38 x 19.32 without BN, sink 46.04 x 19.58, ncasc 39.34 x
+    14.46, nmisc PDE1 / PDE2 only; BN, DC1-3, IEN, TGN, TDN, SABN, BNC to be placed at the l2 level) and passives
+    (3843234e: deg_r4_ab 26.80 x 42.45, all pins on top);
+  - 6f29f4c4: PMOS (claude/l1-pmos-arrays 2fb8efe9: d2s_units4 retired, pmos_dda_pairs4 27.76 x 28.52 and
+    pmos_dda_tails4 29.32 x 42.58, loads 32.40 x 14.84, load cascodes 39.18 x 13.10, pmos_d2s_switches retired:
+    XIEP / XSA / XSABP / XBPC as single transistors).
+  - The l1 cells were not taken into the branch, so that the accepted strip's builder keeps reproducing the merged
+    layout. Coordinator informed.
+  - The owner's rule recorded: l1 pin positions are suggestions; full-width Metal2 buses are removed at the l2 level
+    at the latest.
+- 11 Dec: l1-passives data on hold (ecd95c71; owner: "should not act on it until I tell them to"): no action.
+- 12 Dec: l1-logic-macros redrew std_inv_2.sym (a932541e; pin names and order unchanged). The d2s_slot / pad sheets'
+  netlists were identical with the old and the new symbol (l1-logic-macros' check): no change; the optional wire tidy was
+  not done (no electrical effect; owner's cost concern).
+- 13 Dec: l1-passives thin poly dummies (b8244125: deg_r4_ab 24.80 x 42.45, rser_pair 10.80 x 9.40, my rpair calls:
+  dummy_w = 0.2 when released), still on hold: no action.
+- 14 Dec: handover to Tim; harness frozen (gf180_cm_slot16 d5da800). The coordinator froze this session's state as
+  branch handover/slot16-d5da800/l2-output-pad at 6f29f4c4 (manifest
+  sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md). This log brought up to date and the chat log
+  re-exported (no subagent transcripts exist for this session).
+- frozen at handover/slot16-d5da800/l2-output-pad
