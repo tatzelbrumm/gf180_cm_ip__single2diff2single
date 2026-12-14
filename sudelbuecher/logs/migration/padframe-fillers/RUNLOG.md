@@ -139,3 +139,15 @@
   identifiers replaced by `[model id]` / `[model]`, any personal e-mail address by `[owner's address]` (none found);
   reasoning trace not included (the script never reads it). README entry updated.
 - 2026-12-04 (correction from the owner): re-exported with no e-mail address redaction (there was none in this transcript); header and README now say only model identifiers are redacted.
+
+## 2026-12-04 15:15 UTC to 2026-12-14: handover
+
+- 2026-12-04: chat log re-exported per the owner's correction (only model identifiers redacted; sudel_buecher `9c5c9ed`).
+- No design work after the delivery of 2026-12-02 (both pad forms, report `2880b32` on `claude/padframe-fillers`). The
+  fork patch series in `docs/migration/padframe-fillers/fork_patches/` were applied and pushed to
+  `tatzelbrumm/gf180mcu_ocd_chipalooza` by the coordinator; this session never pushed to the fork (its push access was
+  refused on 2026-12-01).
+- 2026-12-14: harness handed over to the harness maintainer and frozen (owner). Coordinator's manifest:
+  `sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md` (state at `tatzelbrumm/gf180_cm_slot16` `d5da800`).
+  Chat log re-exported in full through the handover; no subagents were used by this session.
+- frozen at handover/slot16-d5da800/padframe-fillers (commit `2880b327` of `claude/padframe-fillers`).
