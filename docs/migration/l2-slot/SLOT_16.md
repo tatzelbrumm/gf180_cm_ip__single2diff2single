@@ -16,6 +16,9 @@ the wire is 20um wide?" This replaces the 3 um gap of the MSLOT5.1 fix below (24
 - **XOR against 35deb5ff**: Metal5 only, inside x 1246 .. 1274.25, y 251.145 .. 342 (2099 um2 removed, 27 um2 added
   where the gap was). Routing unchanged (routed GDS geometry XOR 0; no Via4 / Metal4 in x 1240 .. 1274.27, y 240 .. 400).
 - **In context** (`mslot_context.py`, run-14 frame cut): MSLOT none.
+- **Against the coordinator's interim patch** (`patch_vdd5_m5_tim.py` on d5da800, md5 b4e548f2, `migration` 5372ff9f,
+  gf180_cm_slot16 main 197fb68): XOR 0 on every layer, all 4282 labels equal (layer, text, position), same 107 cells
+  and 35 top instances. The bytes differ (other writer), the layout is the same.
 - **Checks** (`slot_16.gds` md5 9b79433c): KLayout DRC 0, LVS match (ports, joined none), negative fails, Magic DRC 0,
   netgen match, LU.3 12.78 / LU.4 14.02 um, LU.7 7.6 / 7.5 % (report identical), art window / papst / pad rails /
   harness strips clean, strip probe match. Clean-worktree rebuild of 8e24d450 (prims fetch, route, supplies)
