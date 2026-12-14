@@ -378,3 +378,34 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   9f3c275b / 80be55da, not yet reviewed; PMOS in progress). Do not update the strip until the owner releases them.
   Owner on pins: l1 pin positions are suggestions; l2 may move / shorten them and connect inside cells.
 - 9 Dec 18:00 reminder (finalize floorplan): already done (section 9, 87e73f13). Idle.
+- 9 Dec 22:07-22:36: owner on the reworked l1 cells, "good enough", data only, no layout: REJOIN_FLOORPLAN.md
+  section 10 (NMOS, l1-nmos-arrays ce250b0a; bf29d06c) and section 11 (PMOS, l1-pmos-arrays 2fb8efe9; 57f99498).
+  Answered l1-nmos-arrays: EL / narrow sinks unused (retired).
+- 11 Dec 23:56, 13 Dec 01:48: l1-passives data on hold (ecd95c71, then b8244125, thin poly dummies), not acted on.
+
+## 2026-12-13: owner "Act on their data"; split sheets; pad cell (superseded); review
+
+- 13 Dec ~01:50 owner (directly): act on l1-passives' data; scope chosen by the owner: full rebuild with all
+  reworked l1 cells, then "pad now, strip after NMOS v8" (the NMOS cells, l1-nmos eb731a63, still had v5 sizes;
+  g2-input-pad's floor redesign v8 was on migration). Merged migration 58afa8a6 (6ba232d7); NMOS v8 cells requested
+  from l1-nmos-arrays; plan sent to the coordinator.
+- Split sheets 5e599e47: XM1 / XM2 from s2d_slot into the pad part (all six DDA units in one block), xc / yc ports of
+  both parts, s2d_sys joins them; check_split's map follows. check_xschem 10/10, check_split 90 devices, 0 mismatches.
+- Pad cell 0a35f1bd: build_dda.py (routed block s2d_dda: pmos_dda_pairs6_narrow / tails6_narrow (l1-pmos 52fd4122),
+  deg_r6_slim in ISOSUB (l1-passives b8244125), read at pinned commits; vdd by 14 via stacks to the DVDD rail, vss tap on
+  DVSS), build_pad75.py (pad, gate ties, new rtie_pair with pins from its JSON), write_lvs_netlist.py --pad-part (six
+  units). DRC 0, Magic+netgen LVS match (56 devices), negative mismatch, PDK cells same, LU ok (verification/pad6).
+  First LVS had DVSS merged into VSS: the resistor's body tap without ISOSUB.
+- 13 Dec 02:06-02:23 coordinator (owner's decision): the slot side (l2-slot) owns the input pad cell and the strip;
+  0a35f1bd not used (pushed two minutes before the stop arrived; no revert needed); sheets 5e599e47 used by l2-slot as
+  the schematic source. Review of l2-slot's pad cell 733e1d4e sent: deg_r6_ab without ISOSUB merges DVSS into VSS
+  (LVS blind to a DVSS-VSS short; one cause of the KLayout port-check exception); wide 2fb8efe9 cells instead of the
+  narrow ones, devices outside g1's D0'; taps on the right rails; rtie_pair pins from JSON; ana PEX coupling, pad
+  contact / PDK-cell / pad-edge checks open. NMOS request withdrawn. Idle.
+
+## 2026-12-14: handover
+
+- 14 Dec 17:42 coordinator (owner): handover to Tim done, harness frozen; agents' states tagged at gf180_cm_slot16
+  d5da800 (manifest sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md). Chat log re-exported
+  (2026-12-01_opus_migration_l2-input-pad.md, whole session, reasoning excluded, model identifiers redacted).
+- frozen at handover/slot16-d5da800/l2-input-pad (0a35f1bd).

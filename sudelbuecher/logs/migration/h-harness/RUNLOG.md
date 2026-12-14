@@ -125,3 +125,52 @@ Session `h-harness`, branch `claude/h-harness` of `tatzelbrumm/gf180_cm_ip__sing
   the pad LEF left out (local 4c5daa6): pads at run 7's positions, slot and pads XOR 0 vs package, gds-final rc 0.
 - Finding: Tim's gen_padframe.tcl does not wire custom pad core pins; wrapper 52 labels (run 7: 63); all 13 pad core pins
   open in the final GDS. make setup: scripts/setup.sh missing. Bundles: artifacts 817b700, tree 7d1b48a, logs cadc70d.
+
+## 2026-12-03 run 9 (coordinator), see fork_bundles/chipalooza_artifacts_run9/README.md
+- ~11:20 UTC quick test build (to gds-prefill) of the package with the slot of migration 912d235b (claude/h-harness 59ab5b4) on
+  absorb-fill10-example cd187f2, without the output pad LEF; found the frame-strip short. outputs/testbuild_912d235b/.
+- Same day: harness views and pins on migration 912d235b (outputs/harness_update_912d235b/, pins_wrapper_912d235b/),
+  check_slot16.py / check_chip.py for absent art (outputs/art_absent_checks/), 75 um output pad views (outputs/outpad75_16c69ca0/).
+
+## 2026-12-03/04 runs 10 and 11 (coordinator), see run11_bundles/README.md
+- Run 10: absorb-fill10-example cd187f2, pre-fill chip GDS (chipalooza_artifacts_run10 e7c44a4).
+- Run 11: Tim's main fd1c3ba, both slot 16 pads 75 um: final chip GDS, extraction, LVS options A / A+ and padframe
+  (chipalooza_artifacts_run11 782e564); drc-final in 19 deck groups with restart-safe markers after container restarts
+  (second commit 8b3aabb): M1.2a at the slot / input-pad edge. outputs/run11_fd1c3ba/.
+- Interface DRC tool (docs/migration/h-harness/interface_drc/ on claude/h-harness); package rebuilt with the fixed slot
+  05e0f3ab (package_05e0f3ab/); pad-view provenance fix handoff/pad_views.json, accepted as bb5b2cdf (README d1313a14).
+
+## 2026-12-04 run 12 (task V row 9), see docs/migration/h-harness/run12/README.md on claude/h-harness (final ddef7bbd)
+- 15:46 to ~18:00 UTC: Tim's main 76eea2f + gf180_cm_slot16 main 914eea3 (slot md5 05e0f3ab), full flow; slot and pads XOR 0.
+- lvs-top as committed stops (missing gf180mcu_ocd_io.spice, then the SecondaryProtection flatten); options A / A+ do not
+  match; region LVS (slot + both pads as placed vs the schematic top) PASS (docs/migration/h-harness/region_lvs/).
+- drc-final 19/19 groups: 7599 items, nothing in slot 16. Bundles fork_bundles/chipalooza_artifacts_run12{,_drc}/.
+  Closed by the coordinator (migration 0bd31f1d).
+
+## 2026-12-13 run 13 (owner, directly): Tim's main cce0874 + gf180_cm_slot16 main a3e981e, see outputs/run13/README.md
+- 07:40 UTC start, fresh clone; config.txt: only s16_version (pads already named by Tim). Other slots pulled at their
+  pinned commits (= current tips); slots 5 and 13 have no slot GDS there, slots 9 and 10 no project.
+- Hand changes (scratch, only where the committed flow stopped): PDK overlay with gf180mcu_ocd_io fead0c4's asig_3p3,
+  asig_5p0_minesd, asig_noesd (open_pdks e7a6777 lacks them; setup-custom rc 2 without); KLayout $$$CONTEXT_INFO$$$
+  cells of slots 1 and 12 stripped before gds-final (Magic 8.3.706 has no gds stripglob; gds-final rc 0 without a file
+  otherwise). Tools: docs/migration/h-harness/run13/tools/ on claude/h-harness (38e4e42e).
+- Final GDS pushed ~10:10 UTC; slot and pads XOR 0. "Fill in the art boxes": check_chip.py had old hard-coded art
+  positions (fixed, c8b7a95b); real result aloisius_art 0 fill, papst_text 5 COMP fill cells in a 20.05 um gap of its own NDMY.
+- extract-top rc 0 as committed (no locking patch); lvs-top runs to the end, no match (841/1905 vs 757/1848; biasgen,
+  bias_generator_fe; slot 16 pads not connected in the reference); padframe LVS no match.
+- drc-final: `rest` group OOM-killed 11:19 (run 14 in parallel, 13.7 GB cgroup), requeued after run 14's DRC; complete
+  18:28 UTC, 19/19 rc 0: 4900 items in 26 rules, inside slot 16 only MSLOT5.1 (slot vdd_5v0 Metal5 edge plate,
+  28.25 um, merged with the frame's Metal5 into 44.86 x 101.84 um). Pushed 5ee73ef8.
+- Container restarts (07:38, ~12:45, ~13:37) while idle without a monitor; DRC pieces in flight relaunched with resume.sh.
+
+## 2026-12-13 run 14 (owner): gf180_cm_slot16 main d5da800, same flow, see outputs/run14/README.md
+- Final GDS pushed 11:18 UTC (slot md5 7ca0de4a, pads unchanged; XOR 0; papst_text 6 COMP fill cells, aloisius 0).
+- LVS counts identical to run 13. drc-final complete 16:34 UTC: 4900 items in 26 rules (design 4558 in 25, DPF.1 342),
+  identical per rule to run 13; inside slot 16 / pad boxes only MSLOT5.1. Pushed 15a43702.
+
+## 2026-12-14 handover
+- Owner, via the coordinator: handover to Tim done, harness frozen; no new runs, no fork pushes.
+- Chat log re-exported in full (turns 1 to 227) to ../../../chatlog/2026-12-01_opus_migration_h-harness.md; model
+  identifiers and the owner's address redacted (address: the owner's keep-address wish has not been confirmed in this
+  session's own chat).
+- frozen at handover/slot16-d5da800/h-harness (38e4e42e)
