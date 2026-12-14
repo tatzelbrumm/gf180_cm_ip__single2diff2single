@@ -1,5 +1,5 @@
 * slot_16, extracted (pex): C with coupling, no resistance (sak-pex.sh -m 2)
-* layout: tatzelbrumm/gf180_cm_ip__single2diff2single claude/l2-slot @ 8d67bc97 macros/slot_16/layout/slot_16.gds (MSLOT5.1 fix, not yet delivered) (candidate, not yet delivered) (md5 1c2fb82b05c582f259e5098158d187f5); extracted from macros/slot_16/layout/slot_16.gds
+* layout: tatzelbrumm/gf180_cm_ip__single2diff2single claude/l2-slot @ 8e24d450 macros/slot_16/layout/slot_16.gds (vdd_5v0 Metal5 20 um, Tim 14 Dec; not yet delivered) (candidate, not yet delivered) (md5 9b79433cf653d599ecd4badbb50e3073); extracted from macros/slot_16/layout/slot_16.gds
 * written by scripts/l2_slot/rcx_slot16.py (session l2-slot, task V row 5)
 * devices 3144, resistors 0, capacitors 9219; 106 floating groups tied to 0 by 1 TOhm (Rfloat*)
 * wrapper pins = the slot_16 sheet's pins (macros/slot_16/netlist/source/slot_16.spice); layout pins not on the sheet: reset clk
@@ -9,7 +9,7 @@ Rnc_reset nc_reset 0 1e12
 Rnc_clk nc_clk 0 1e12
 .ends slot_16
 
-* PEX produced on Sun Dec 13 16:56:44 UTC 2026 using /usr/local/bin/sak-pex.sh with m=2 and s=1
+* PEX produced on Mon Dec 14 23:49:30 UTC 2026 using /usr/local/bin/sak-pex.sh with m=2 and s=1
 * NGSPICE file created from slot_16.ext - technology: gf180mcuD
 
 .subckt slot_16_pex s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp
@@ -11527,7 +11527,7 @@ C8349 s16_an_0_outp vss_5v0 27.7789f
 C8350 s16_an_0_vcm vss_5v0 51.4704f
 C8351 s16_an_0_vbp vss_5v0 12.1616f
 C8352 vdd_3v3 vss_5v0 0.51847p
-C8353 vdd_5v0 vss_5v0 3.52002p
+C8353 vdd_5v0 vss_5v0 3.50173p
 C8354 m5_220470_35610# vss_5v0 2.11189f ; **FLOATING
 C8355 m5_217890_32900# vss_5v0 2.3507f ; **FLOATING
 C8356 m5_208720_32910# vss_5v0 3.18087f ; **FLOATING
