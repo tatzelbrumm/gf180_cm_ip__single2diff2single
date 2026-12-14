@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 17:52; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-14 18:44; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -16422,7 +16422,7 @@ grep -n "mails\|address" $S/redact_chatlog.py
 
 </details>
 
-*[Append RUNLOG and re-export the chat log (in the cloud container).]*
+*[Append RUNLOG and re-export the chat log (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -16449,6 +16449,5884 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   4df0fa67, c9186524, 4e119472, eec6e79d.
 EOF
 F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl $F "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE - && python3 -I /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/redact_chatlog.py $F; grep "^## Turn" $F | tail -1; grep -o "Exported through the record stamped [0-9: -]*" $F | head -1
+```
+
+</details>
+
+*[Update README entry and push the notes (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && python3 -I - <<'EOF'
+p = "sudelbuecher/chatlog/README.md"
+L = open(p).read().split("\n")
+i = L.index("[2026-12-01_opus_migration_l2-input-pad.md](2026-12-01_opus_migration_l2-input-pad.md)")
+e = L[i + 1]
+assert e.startswith(": Migration session l2-input-pad")
+e = e.replace("1–4 Dec 2026, 53 turns, exported through 4 Dec 16:11 Berlin", "1–4 Dec 2026, 62 turns, exported through 4 Dec 17:52 Berlin")
+e = e.replace(", rerun commands moved to `--model design`.", ", rerun commands moved to `--model design`; task V (4 Dec): the delivered pad part and `s2d_slot` extracted with R and C from the hand-off package, LVS-matched, DVSS / VSS join of Magic's R extraction and a C-only variant, the deck as a representative subset (owner) on schematic and rcx with charge-form load capacitors for the transients, and the rcx output common-mode failure traced to `s2d_slot`'s `vdd` routing.")
+L[i + 1] = e
+open(p, "w").write("\n".join(L))
+EOF
+git diff --stat | cat; git add sudelbuecher/chatlog/README.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (task V: rcx, DVSS/VSS, subset, results, CM cause), chat log through 4 Dec 17:52 Berlin (62 turns), README entry
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat; git ls-remote origin refs/heads/sudel_buecher | cut -c1-8
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 18 to completed.]*
+
+*[Confirm a clean tree and no stray runs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -2; pgrep -a ngspice | head -2; echo done
+```
+
+</details>
+
+Task V rows 1 and 2 are finished and reported to the coordinator, ahead of the 19:00 review. The rcx view fails a check the schematic passes: the output common-mode error goes over ±30 mV in 5 of 10 DC cases. The cause is my `s2d_slot` layout. Everything is on `claude/l2-input-pad` at eec6e79d, and the tree is clean.
+
+The deck runs a representative subset of 41 cases, the same on the schematic and on the extracted (R+C) view, as the owner asked. No full-grid results exist; the full grid is kept as a file but was not run.
+
+| View | Cases | Rows pass / fail | Failures |
+| --- | ---: | --- | --- |
+| Schematic | 41 | 233 / 2 | INL 4.31 mV (limit 2 mV) at ss MOS / ss R / −40 °C / 3.0 V; 2.12 mV at ss MOS / ff R / −40 °C / 3.0 V |
+| Extracted (delivered pad and slot part) | 41 | 228 / 7 | the same two INL rows, plus output common-mode error up to 57.5 mV (limit ±30 mV) |
+
+- **INL failures:** they appear on the schematic as well, and g1-test-decks' earlier schematic run already showed them. This is a design limit, not a layout effect.
+- **Common-mode failure, extracted view only:** in `s2d_slot` I routed the supply to the output loads with minimum-width router tracks. The slot draws 55 µA through about 62 Ω of that wiring, so the loads lose 3.4 mV of drive, and the common-mode loop turns that into roughly +30 mV. Shorting only those supply resistors brings the error back to −2.2 mV. Nothing was changed; a wider supply route would be a separate proposal, and I offered one. In the chip the drop can only be larger, since the slot's supply also passes l2-slot's routing and the enable switch.
+- **Settling and enable time (row 2):** all pass on both views. Settling is at most 438 ns (limit 1000 ns), enable time at most 1.27 µs (limit 3 µs).
+  - These six runs use a charge-form copy of the output load capacitor. With the PDK's own form, ngspice gives no transient result at all: one extracted case had not finished after 40 minutes, and one schematic case aborted after 0.3 ns.
+  - The copy gives the same capacitance at all 75 bias and corner points I checked.
+  - The substitution is stated in the deck README, as the coordinator asked.
+- **DVSS/VSS short:** Magic's R+C extraction connects the pad's two grounds. I committed a C-only pad netlist that keeps them apart, for the ESD work. The only rows affected are PSRR DVSS: with the C-only pad they move by at most 0.3 dB and pass at 107 dB (limit 60 dB).
+
+Still open: the wiring between the pad and the slot is an estimate (20 fF per output) until l2-slot's extraction of the whole slot exists, and Monte Carlo was not rerun because results already exist.
+
+The tables and causes are in `macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md`. The case list with reasons is in `README.md` in the same folder. The running log and chat log are pushed to `sudel_buecher` (03c2f039), with model identifiers redacted and the owner's e-mail address left in.
+
+## Turn 63 — 2026-12-04 17:52
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+*[Merge migration and inspect the slot_16 rcx netlist (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge-base --is-ancestor 1cb9d2af origin/migration && echo "1cb9d2af on migration"; git merge --no-edit origin/migration 2>&1 | tail -2; git log --oneline -1 | cat; F=macros/slot_16/netlist/rcx/slot_16.spice; ls -la $F macros/slot_16/netlist/rcx/ | head; head -40 $F | cut -c1-200; grep -n "^\.subckt" $F | head; wc -l $F
+```
+
+</details>
+
+*[Read the slot_16 rcx README (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/slot_16/netlist/rcx/README.md; ls macros/slot_16/ macros/slot_16/verification 2>/dev/null | head -30
+```
+
+</details>
+
+*[Find the slot_16 control-pin meanings (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -30 macros/slot_16/netlist/source/slot_16.spice | cut -c1-220; grep -rn -i "dig_in\[\?[0-6]\]\?\b.*\(en\|sel\|ref\)" docs/migration/*/ macros/slot_16/*.md macros/slot_16/verification/acceptance/*.md 2>/dev/null | head -15
+```
+
+</details>
+
+*[Read the slot control table (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 120,150p docs/migration/g2-slot/INTERFACE.md
+```
+
+</details>
+
+*[Wrote slot16_rcx_model.py (in the cloud container; 1 lines of output).]*
+
+*[Write the whole-slot rcx DUT model (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/slot16_rcx_model.py && head -12 macros/gf180mcu_IOPadSingle2Diff/verification/cace/models/gf180mcu_IOPadSingle2Diff_rcx16.spice | cut -c1-200; sed -n 6,9p macros/slot_16/netlist/rcx/slot_16.spice | cut -c1-80; grep -c "" macros/slot_16/netlist/rcx/slot_16.spice
+```
+
+</details>
+
+The pin order matches the slot's 42 pins. Running the 10 DC cases (S01–S10) on this model.
+
+*[Run the 10 DC cases on the whole-slot rcx model (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M:%S; timeout 1500 python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml --model rcx16 --tag dc -p dc_3v3_params__S01 dc_3v3_params__S02 dc_3v3_params__S03 dc_3v3_params__S04 dc_3v3_params__S05 dc_5v0_params__S06 dc_5v0_params__S07 dc_5v0_params__S08 dc_5v0_params__S09 dc_iref_params__S10 -j 4 2>&1 | grep -E "^\| S(0[1-9]|10) " | awk -F'|' '{printf "%-50s %14s %10s\n", $2, $6, $11}'; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Operating point of the whole-slot model at S01 (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/op16; mkdir -p $S; cd /home/user/gf180_cm_ip__single2diff2single && python3 - "$S" <<'EOF'
+import os, re, subprocess, sys
+S = sys.argv[1]
+sys.path.insert(0, "scripts/acceptance"); sys.path.insert(0, "macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2")
+import run_deck, short_nets
+dut = run_deck.expand("macros/gf180mcu_IOPadSingle2Diff/verification/cace/models/gf180mcu_IOPadSingle2Diff_rcx16.spice")
+v = short_nets.op(dut, S, "s01")
+flat = dut.replace("\n+", " ")
+m = re.search(r"^\.subckt\s+slot_16_rcx\s.*$", flat, re.M); body = flat[m.end():flat.index(".ends", m.end())]
+print("S01 whole slot: CM error %.2f mV, outp-outn %.3f mV" % short_nets.cm(v))
+rows = []
+for l in body.splitlines():
+    if l[:1] == "X" and "pfet_06v0" in l and "w=6u" in l and "l=4u" in l:
+        p = [x for x in l.split() if "=" not in x]
+        d, g, s, b = p[1:5]
+        vs = v.get(f"xdut.xslot.xrcx.{s}".lower()); vb = v.get(f"xdut.xslot.xrcx.{b}".lower()); vg = v.get(f"xdut.xslot.xrcx.{g}".lower())
+        rows.append((p[0], s, vs, b, vb, g, vg))
+print("DVDD", v["dvdd"], "; pfet 6/4 (loads and others):", len(rows))
+for r in sorted(rows, key=lambda r: (r[4] or 9))[:8]:
+    print("  %s S %s=%s B %s=%s G %s=%s" % r)
+EOF
+```
+
+</details>
+
+*[Tabulate the comparison and commit (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; python3 - <<'EOF'
+import re
+def vals(path):
+    out = {}
+    for l in open(path):
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        if len(c) >= 10 and re.match(r"S\d\d ", c[0]):
+            out[(c[0].split()[0], c[0].split(" ", 1)[1])] = (c[6], c[9].split()[0])
+    return out
+a = vals("macros/gf180mcu_IOPadSingle2Diff/verification/cace/results/rcx/summary.md")
+b = vals("macros/gf180mcu_IOPadSingle2Diff/verification/cace/results/rcx16_dc/summary.md")
+for k in sorted(b):
+    if "common-mode" in k[1] or "CM error" in k[1] or "Integral" in k[1] or "INL" in k[1]:
+        print(k[0], k[1][:32], "| rcx (s2d_slot + 20 fF):", a.get(k), "| whole slot:", b[k])
+EOF
+git add $M/scripts/sim_l2/slot16_rcx_model.py $M/verification/cace/models/gf180mcu_IOPadSingle2Diff_rcx16.spice $M/verification/cace/results/rcx16_dc && git commit -q -F - <<'EOF'
+l2-input-pad, task V follow-up: the 10 DC cases with the whole delivered slot_16 extracted (rcx16)
+
+Coordinator 16:53: rerun S01-S10 with l2-slot's extracted delivered slot_16 (1cb9d2af, R + C, contains s2d_slot,
+its real vdd path and the slot-edge routing) instead of the s2d_slot rcx and the 20 fF estimate, with the delivered
+pad part rcx. slot16_rcx_model.py writes models/..._rcx16.spice (pin mapping in its docstring; default mode, the
+deck still forces vcm / vref at the pad edge, iref absorbed, the slot makes its own).
+Output CM error 41.5 .. 89.0 mV in all 10 cases, all Fail (s2d_slot rcx alone: 17.3 .. 57.5 mV, 5 Fail). Operating
+point at S01: the output loads' sources 5.8 mV below DVDD (3.4 mV with s2d_slot alone), CM error 53.3 mV (26.7).
+Ring-current rows here include the whole slot's DVDD current, not comparable; INL and offset change because iref
+comes from the slot's own reference.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat; git status --short | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Before stopping, I'll record the follow-up in the deck's `SUMMARY.md`, since it replaces the open item about the wiring estimate.
+
+*[Record the follow-up in SUMMARY.md and commit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/cace && python3 - <<'EOF'
+p = "SUMMARY.md"
+s = open(p).read()
+old = """## Open
+
+- The wiring between the pad part and `s2d_slot` (slot_16 top level) is still an estimate in the rcx model (20 fF per
+  output, 1 fF on x y vbp vcm). l2-slot's extracted `slot_16` (task V row 5) replaces it; g1-test-decks' round trip
+  (row 7) uses that."""
+new = """## Follow-up: the whole delivered slot extracted (coordinator 16:53) [V]
+
+The 10 DC cases S01-S10 with l2-slot's extracted delivered `slot_16` (`macros/slot_16/netlist/rcx/slot_16.spice`,
+`claude/l2-slot` `1cb9d2af`, R + C; it contains `s2d_slot`, its real `vdd` path and the routing from the slot edge)
+in place of the `s2d_slot` rcx and the 20 fF estimate, with the delivered pad part rcx: model `rcx16`
+(`scripts/sim_l2/slot16_rcx_model.py`, pin mapping in its docstring), `results/rcx16_dc/`.
+
+| Case (MOS/R/T/DVDD) | Output CM error, rcx (`s2d_slot` + 20 fF) | Output CM error, whole slot |
+| --- | ---: | ---: |
+| S01 tt/tt/27/3.3 | 26.7 mV | **53.3 mV Fail** |
+| S02 ss/ss/-40/3.0 | 36.1 mV Fail | **57.3 mV Fail** |
+| S03 fs/ss/125/3.0 | 17.3 mV | **53.1 mV Fail** |
+| S04 ss/ff/-40/3.0 | 25.8 mV | **41.5 mV Fail** |
+| S05 ff/ss/125/3.3 | 23.3 mV | **65.9 mV Fail** |
+| S06 tt/tt/27/5.0 | 32.2 mV Fail | **61.1 mV Fail** |
+| S07 ss/ss/125/5.5 | 27.6 mV | **56.1 mV Fail** |
+| S08 sf/ss/-40/5.5 | 57.5 mV Fail | **86.5 mV Fail** |
+| S09 ff/tt/-40/5.5 | 47.4 mV Fail | **89.0 mV Fail** |
+| S10 ss/tt/27/3.3 | 37.7 mV Fail | **45.6 mV Fail** |
+
+The chip figure is larger: all 10 fail, worst 89.0 mV. The mechanism is the same with a larger drop: at S01 the output
+loads' sources sit 5.8 mV below DVDD in the whole slot (3.4 mV in `s2d_slot` alone). Differences of this DUT: the
+slot makes its own iref (default mode, Oguey-Aebischer reference), so INL and offset move (S02 INL 1.90 mV, S04 0.98 mV;
+S10's i_ref condition does not apply); the ring-current rows include the whole slot's DVDD current (not comparable);
+the deck still forces vcm and vref at the pad edge, so the CM error keeps its definition.
+
+## Open"""
+assert old in s
+s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSingle2Diff/verification/cace/SUMMARY.md && git commit -q -m "l2-input-pad, task V: SUMMARY.md, follow-up with the whole delivered slot (output CM error 41.5 .. 89.0 mV, all 10 DC cases fail)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat; git status --short | cat
+```
+
+</details>
+
+*[Log the follow-up on the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 16:53 follow-up (coordinator): the 10 DC cases with l2-slot's whole delivered slot_16 rcx (1cb9d2af) + my pad-part
+  rcx (model rcx16, slot16_rcx_model.py): output CM error 41.5 .. 89.0 mV, all 10 fail (s2d_slot rcx alone 17.3 ..
+  57.5 mV). Loads' sources 5.8 mV below DVDD at S01 (3.4 mV before). Commits 696af646, 84b31bf3; reported.
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (whole-slot follow-up)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+With the whole delivered slot extracted, the output common-mode error is worse than in my earlier rcx run: **41.5–89.0 mV, failing all 10 DC cases** against the ±30 mV limit. So the 57.5 mV I reported earlier was not the chip's worst case.
+
+| Case (MOS/R/T/DVDD) | `s2d_slot` rcx alone + 20 fF estimate | Whole delivered slot |
+| --- | ---: | ---: |
+| S01 tt/tt/27/3.3 | 26.7 mV | 53.3 mV |
+| S02 ss/ss/−40/3.0 | 36.1 mV | 57.3 mV |
+| S03 fs/ss/125/3.0 | 17.3 mV | 53.1 mV |
+| S04 ss/ff/−40/3.0 | 25.8 mV | 41.5 mV |
+| S05 ff/ss/125/3.3 | 23.3 mV | 65.9 mV |
+| S06 tt/tt/27/5.0 | 32.2 mV | 61.1 mV |
+| S07 ss/ss/125/5.5 | 27.6 mV | 56.1 mV |
+| S08 sf/ss/−40/5.5 | 57.5 mV | 86.5 mV |
+| S09 ff/tt/−40/5.5 | 47.4 mV | 89.0 mV |
+| S10 ss/tt/27/3.3 | 37.7 mV | 45.6 mV |
+
+The schematic gives −17 to +15 mV in the same cases.
+
+- **Same mechanism, bigger drop:** at S01 the output loads' sources sit 5.8 mV below DVDD in the whole slot, against 3.4 mV in `s2d_slot` alone. The common-mode error roughly doubles with it, from 26.7 to 53.3 mV.
+- **Same definition as before:** the deck still forces vcm and vref at the pad edge, so the error is measured against the same reference as in the earlier runs.
+- **iref:** the reference current now comes from the slot's own reference instead of an ideal 5 µA. That moves INL: S02 drops to 1.90 mV (was 4.38 mV, a fail) and S04 to 0.98 mV (was 2.23 mV). S10's iref setting no longer applies.
+- **Ring-current rows:** in this setup they include the whole slot's supply current, so they don't compare with the earlier runs.
+
+As the coordinator instructed, nothing in the layout was changed. The new model and results are on `claude/l2-input-pad` (696af646), and the comparison table is in the deck's `SUMMARY.md` (84b31bf3). The running log on `sudel_buecher` is updated (36c66729), and the coordinator has the 10 values for the ~19:00 review.
+
+## Turn 64 — 2026-12-04 17:57
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).  
+Wrote whatif_vdd.py (in the cloud container; 1 lines of output).]*
+
+*[Run the three what-ifs on the 10 DC cases (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+printf 'models/*_whatif_*.spice\n' >> macros/gf180mcu_IOPadSingle2Diff/verification/cace/.gitignore && python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/whatif_vdd.py && P="dc_3v3_params__S01 dc_3v3_params__S02 dc_3v3_params__S03 dc_3v3_params__S04 dc_3v3_params__S05 dc_5v0_params__S06 dc_5v0_params__S07 dc_5v0_params__S08 dc_5v0_params__S09 dc_iref_params__S10"; for m in whatif_s2dvdd whatif_16vdd whatif_16vddvss; do timeout 1200 python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/cace/gf180mcu_IOPadSingle2Diff.yaml --model $m --tag dc -p $P -j 4 > /dev/null 2>&1; echo "$m: $(grep -E '^\| S[01][0-9] (Output common-mode error|Output CM error vs iref)' macros/gf180mcu_IOPadSingle2Diff/verification/cace/results/${m}_dc/summary.md | awk -F'|' '{printf "%s %s; ", substr($2,2,3), $6}')"; done; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Split the CM error between slot-level and s2d_slot vdd (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/cace && python3 - <<'EOF' | tee /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/whatif.md
+import re
+def cm(d):
+    out = {}
+    for l in open(f"results/{d}/summary.md"):
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        if len(c) >= 10 and re.match(r"S\d\d (Output common-mode error|Output CM error vs iref)", c[0]):
+            out[c[0][:3]] = float(c[6].split()[0])
+    return out
+rcx, s2dv, r16, r16v = cm("rcx"), cm("whatif_s2dvdd_dc"), cm("rcx16_dc"), cm("whatif_16vdd_dc")
+print("| Case | whole slot now | s2d_slot vdd ideal (est.) | slot level vdd ideal (est.) | both ideal (sim.) |")
+print("| --- | ---: | ---: | ---: | ---: |")
+for k in sorted(r16):
+    internal = rcx[k] - s2dv[k]; total = r16[k] - r16v[k]
+    print(f"| {k} | {r16[k]:.1f} | {r16[k] - internal:.1f} | {r16v[k] + internal:.1f} | {r16v[k]:.1f} |")
+EOF
+```
+
+</details>
+
+*[Commit the what-if results and summary section (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+t = open("/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/whatif.md").read()
+p = "SUMMARY.md"
+s = open(p).read()
+sec = f"""## What-if: what brings the output CM error inside +-30 mV (coordinator 16:57; estimate, nothing changed)
+
+`scripts/sim_l2/whatif_vdd.py`: the extracted resistors of a supply net set to 1 mOhm (an upper bound for a wider route),
+the 10 DC cases on each (`results/whatif_*_dc/`). "s2d_slot vdd ideal" = the whole-slot value minus the share of
+`s2d_slot`'s own vdd wiring (rcx minus `whatif_s2dvdd`); "slot level vdd ideal" = `whatif_16vdd` plus that share
+[I: additive estimate; S10 less sure, since its iref differs between the two models]. "Both ideal" is simulated
+(`whatif_16vdd`: all 1569 `vdd_5v0` resistors of slot_16 shorted; with `vss_5v0` too, `whatif_16vddvss`, the same to
+0.02 mV, so vss plays no part). Output CM error in mV, limit +-30:
+
+{t}
+The slot has no switch in this path: the loads' sources are on `vdd_5v0` itself (the power gate is the harness's).
+Neither part alone is enough; both together leave -12 .. +10 mV.
+
+## Open"""
+s = s.replace("## Open", sec, 1)
+open(p, "w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && M=macros/gf180mcu_IOPadSingle2Diff; git add $M/verification/cace/.gitignore $M/scripts/sim_l2/whatif_vdd.py $M/verification/cace/results/whatif_s2dvdd_dc $M/verification/cace/results/whatif_16vdd_dc $M/verification/cace/results/whatif_16vddvss_dc $M/verification/cace/SUMMARY.md && git status --short | cat && git commit -q -m "l2-input-pad, task V: what-if on the output CM error (vdd wiring shorted): both s2d_slot and slot-level vdd needed
+
+whatif_vdd.py (models git-ignored, generated): s2d_slot vdd ideal alone leaves S05 / S08 / S09 at 36 .. 46 mV;
+slot-level vdd ideal alone leaves five cases above 30 mV (worst 58 mV, S08); both: -12.0 .. +10.0 mV (simulated).
+vss_5v0 plays no part; no switch in the path. Estimate only; nothing changed.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Rechecking the per-part ranges in that message against the data before leaving them.
+
+*[Recompute the per-part shares (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/cace && python3 - <<'EOF'
+import re
+def cm(d):
+    out = {}
+    for l in open(f"results/{d}/summary.md"):
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        if len(c) >= 10 and re.match(r"S\d\d (Output common-mode error|Output CM error vs iref)", c[0]):
+            out[c[0][:3]] = float(c[6].split()[0])
+    return out
+rcx, s2dv, r16, r16v = cm("rcx"), cm("whatif_s2dvdd_dc"), cm("rcx16_dc"), cm("whatif_16vdd_dc")
+inn = {k: rcx[k] - s2dv[k] for k in r16}; slot = {k: (r16[k] - r16v[k]) - inn[k] for k in r16}
+print("s2d_slot share", {k: round(v, 1) for k, v in inn.items()}, round(min(inn.values()), 1), round(max(inn.values()), 1))
+print("slot-level share", {k: round(v, 1) for k, v in slot.items()}, round(min(slot.values()), 1), round(max(slot.values()), 1))
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Log the estimate on the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 16:57 estimate (coordinator): what-ifs with vdd wiring at 1 mOhm (whatif_vdd.py, 10 DC cases): s2d_slot vdd share
+  27 .. 48 mV, slot-level vdd_5v0 share 3 .. 45 mV per case; both ideal (simulated): -12.0 .. +10.0 mV; vss no part;
+  no switch in the path. Neither part alone suffices. Options and hours sent (d4c9313f; a correction of the share
+  ranges sent right after).
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (CM what-if estimate)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat; cd /home/user/gf180_cm_ip__single2diff2single && git status -sb | head -1
+```
+
+</details>
+
+I sent the coordinator the estimate. Getting the output common-mode error inside ±30 mV in all 10 cases needs lower supply wiring resistance both inside `s2d_slot` and on the slot-level `vdd_5v0` path; neither fix alone is enough.
+
+The figures come from what-if runs with the wiring resistors set to 1 mΩ, so they are upper bounds for ideal wiring. Values are the output common-mode error in mV, limit ±30:
+
+| Case | Now | `s2d_slot` supply ideal | Slot-level supply ideal | Both ideal |
+| --- | ---: | ---: | ---: | ---: |
+| S01 | 53 | 24 | 27 | −2 |
+| S05 | 66 | **36** | 21 | −8 |
+| S08 | 87 | **39** | **58** | 10 |
+| S09 | 89 | **46** | **47** | 5 |
+
+- **Cause:** all of the excess is supply IR drop. With all slot supply wiring ideal the error falls to −12 … +10 mV, and shorting the ground wiring as well changes nothing.
+- **No switch:** the loads sit on `vdd_5v0` directly, since the power gate is in the harness, not in the slot.
+- **Split:** per case, the wiring inside `s2d_slot` accounts for 27–48 mV and the slot-level `vdd_5v0` path for 3–45 mV. The two middle columns are additive estimates; only "both ideal" was simulated. My first message gave these ranges slightly wrong, and I sent a correction right after.
+- **Options and effort:**
+  - **Widen the supply route inside `s2d_slot`:** my part, about 3–4 h, with the cell outline and pins unchanged. l2-slot would then re-import the cell and h-harness repackage, perhaps 2–3 h more on their side.
+  - **The slot-level supply path:** l2-slot's part, and it is needed as well.
+  - **A circuit change** that makes the design less sensitive to the drop: about 9 mV of error per mV of drop today. That is g2-input-pad's design question, likely 1–2 days, and I have not simulated it.
+- **Recommendation:** fix both supply paths together, cutting the effective resistance by at least about 4× in each.
+
+Nothing in the layout was changed, as instructed. The what-if script and results are on `claude/l2-input-pad` (d4c9313f) and summarised in the deck's `SUMMARY.md`. The running log on `sudel_buecher` is updated (d087c84c).
+
+## Turn 65 — 2026-12-04 19:01
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check the branch is clean and pushed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -5; git log --oneline -1 | cat; git fetch -q origin claude/l2-input-pad && git rev-parse --short origin/claude/l2-input-pad
+```
+
+</details>
+
+*[Log the owner decision on the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 18:01 (coordinator): owner, about 18:20 UTC: output CM error "accept for now, on the To-do list if design review
+  passes"; known deviation; widening both vdd_5v0 routes = item 1 of docs/migration/coordinator/TODO.md (a6e8cfc1).
+  Not started. No pushes to claude/l2-input-pad until the coordinator has rerun and merged 696af646 / 84b31bf3 /
+  d4c9313f (branch clean at d4c9313f). Standby.
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (owner accepts the CM error for now; standby)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+The owner has accepted the output common-mode error for now, as a known deviation. Widening both supply routes is item 1 on the coordinator's to-do list (`docs/migration/coordinator/TODO.md`), to start only if the design review passes.
+
+- **Widening:** not started; the coordinator will ask after the review.
+- **My branch:** clean at d4c9313f, which matches `origin/claude/l2-input-pad`. I'll push nothing there until the coordinator has rerun and merged the follow-ups (696af646, 84b31bf3, d4c9313f).
+- **Notes:** the decision is in my running log on `sudel_buecher` (e1c1a8f0).
+
+I'm standing by.
+
+## Turn 66 — 2026-12-04 19:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator reran my three follow-ups (696af646, 84b31bf3, d4c9313f) from a clean checkout. All four result sets came out identical, and they are merged into `migration` (05818e2d). Pushes to `claude/l2-input-pad` are allowed again. Nothing is open for this session, so I'm standing by until after the design review.
+
+## Turn 67 — 2026-12-04 22:58
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Note the primitive-review caveat in the running log (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 18:04 (coordinator): follow-ups 696af646 / 84b31bf3 / d4c9313f accepted by clean rerun, merged into migration
+  05818e2d (record f71ca325). Standby until after the review.
+- 21:58 (l1-pmos-arrays, on the owner's instruction): during the owner's bottom-up layout review the PMOS primitives I
+  use (macros/l1_pmos_primitives on claude/l1-pmos-arrays, e.g. pmos_unit_array4_g53, generator
+  pmos_arrays.unit_array) may change without detailed notice. Not acted on now. BEFORE ANY RE-LAYOUT (e.g. TODO item
+  1, the vdd widening): ask the l1 layout sessions (PMOS: l1-pmos-arrays; NMOS, passives likewise) for the current
+  state of their primitives first.
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (merge accepted; l1 primitives may change during the owner's review, ask before re-layout)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+l1-pmos-arrays says the owner's layout review may change the PMOS primitives my layouts use, without detailed notice. That includes `pmos_unit_array4_g53`. Nothing to act on now.
+
+I recorded a reminder in my running log on `sudel_buecher` (c44d919a). Before any re-layout, such as the supply-route widening on the to-do list, I'll ask the l1 layout sessions for the current state of their primitives.
+
+The same log entry also records that the coordinator merged my earlier follow-ups into `migration`. Nothing is open for this session, so I'm standing by.
+
+## Turn 68 — 2026-12-08 17:54
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+The coordinator has a new task, R. Step 2 only for now: a floorplan proposal for re-joining the input pad and `s2d_slot` into one 75 µm-wide strip. Reading the brief in full first.
+
+*[Fetch migration and read the task R brief (in the cloud container; 121 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -1 && git fetch -q origin migration && git log --oneline -1 origin/migration | cat && git merge-base --is-ancestor e269f33a origin/migration && echo "e269f33a on migration"; git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md
+```
+
+</details>
+
+*[Merge migration and read the to-do list (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1 | cat; wc -l docs/launch/PRIMITIVE_RELAYOUT_TASK.md docs/migration/coordinator/TODO.md; git log --oneline -3 -- docs/launch/COMMON_RULES.md docs/launch/L2_integration_TASK.md | cat; sed -n 1,60p docs/migration/coordinator/TODO.md
+```
+
+</details>
+
+*[Read the primitive re-layout rules (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/launch/PRIMITIVE_RELAYOUT_TASK.md
+```
+
+</details>
+
+*[Read the compact s2d_slot placement (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -n "BOX_C\|PLACE_C\|SOUTH_C\|^BOX\b\|^PLACE\b" scripts/layout/build_slot.py | head; sed -n "$(grep -n '^PLACE_C' scripts/layout/build_slot.py | cut -d: -f1),+40p" scripts/layout/build_slot.py
+```
+
+</details>
+
+*[Find where s2d_slot's cell sources come from (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def cell_path\|\.gds\|json\|def load_cell\|CELLS\b\|PRIM" scripts/layout/build_slot.py | head -20; grep -n "def \|gds" scripts/layout/l2lib.py | head -30
+```
+
+</details>
+
+*[List cached cells and primitive libraries (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls .cache/ 2>/dev/null | head; ls ../ | grep -i "l1_\|prim" | cat
+```
+
+</details>
+
+*[Find primitive source paths (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 50,66p scripts/layout/build_slot.py; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cat > $S/sizes.py <<'EOF'
+import sys, os, klayout.db as db
+for p in sys.argv[1:]:
+    if not os.path.exists(p): print("missing", p); continue
+    ly = db.Layout(); ly.read(p); t = ly.top_cells()[0]; b = t.bbox().to_dtype(ly.dbu)
+    print(f"{os.path.basename(p):32s} {b.width():7.2f} x {b.height():7.2f}  = {b.width()*b.height():8.1f} um2")
+EOF
+python3 - <<'EOF'
+import re, subprocess
+src = open("scripts/layout/build_slot.py").read()
+ns = {}
+for line in src.splitlines()[:70]:
+    if re.match(r"^(N|P|PS|OWN|MAC|ROOT)\s*=", line): print(line)
+EOF
+```
+
+</details>
+
+*[Measure the outlines of s2d_slot's cells (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && N=macros/nmos_primitives/layout/gds; P=macros/l1_pmos_primitives/layout; PS=macros/passives/layout/gds; O=macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/sizes.py $N/nsw_s2d_pad.gds $N/nen_s2d_pad.gds $N/nsink_s2d_pad.gds $N/ncasc_s2d_pad.gds $P/pmos_s2d_bias_tails.gds $PS/capl_pair.gds $P/pmos_s2d_load_cascodes.gds $P/pmos_s2d_pd_switches.gds $P/pmos_s2d_loads.gds $N/nmirror_tree_s2d_pad.gds $O/pmos_s2d_ip.gds $O/pmos_unit_array2_g50.gds $O/passives/layout/gds/deg_r2_ab.gds macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/s2d_m12.gds macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/s2d_cas.gds macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/s2d_ld.gds 2>&1
+```
+
+</details>
+
+*[Locate slot supply labels and blocks near the input band (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read("handoff/gf180_cm_slot16/final/gds/slot_16.gds")
+top = ly.cell("slot_16")
+seen = {}
+for li in ly.layer_indexes():
+    info = ly.get_info(li)
+    for s in top.shapes(li).each():
+        if s.is_text() and s.text.string in ("vdd_5v0", "vss_5v0", "vdd_3v3", "vss_3v3", "enable"):
+            seen.setdefault((s.text.string, f"{info.layer}/{info.datatype}"), []).append(s.text.trans.disp.to_dtype(ly.dbu))
+for k, v in sorted(seen.items()):
+    print(k, len(v), [f"({p.x:.1f},{p.y:.1f})" for p in v[:8]])
+print("child instances near the input band (y 200..412):")
+for inst in top.each_inst():
+    b = inst.dbbox()
+    if b.top > 200 and b.left < 400:
+        print(f"  {inst.cell.name:28s} x {b.left:7.1f}..{b.right:7.1f}  y {b.bottom:7.1f}..{b.top:7.1f}")
+EOF
+```
+
+</details>
+
+*[Find metal sheet resistances in the Magic tech (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+T=/foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.tech; awk '/^ *resist/ || /^ *areacap/ {next} 1' $T >/dev/null; grep -n -E "^\s*resist\s+(m1|m2|m3|m4|m5|metal1|metal2|metal3|metal4|metal5|mt|metaltop)" $T | head; sed -n "$(grep -n '^extract' $T | head -1 | cut -d: -f1),+60p" $T | grep -i -E "resist|style" | head -20
+```
+
+</details>
+
+*[Search the Magic tech file for resistance values (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+T=/foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.tech; ls -la $T 2>&1 | head -2; grep -n -i "resist" $T | head -30
+```
+
+</details>
+
+*[Look for metal sheet resistance in PDK tech files (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -i -E "metal2.*(rsh|sheet|resist)|rsh.*metal2|\"metal2\".*ohm" /foss/pdks/gf180mcuD/libs.tech/ 2>/dev/null | grep -v "\.gds\|\.lyp" | head -8; ls /foss/pdks/gf180mcuD/libs.tech/magic/ | head; grep -rn -i "resist.*metal\|metal.*resist" /foss/pdks/gf180mcuD/libs.tech/magic/*.tech 2>/dev/null | grep -v "poly_resist" | head
+```
+
+</details>
+
+*[Wrote REJOIN_FLOORPLAN.md (in the cloud container; 1 lines of output).]*
+
+Checking the 4× projection: the per-case `vdd` shares are 41–84 mV, not 27–84 mV as I wrote. Recomputing the projected error per case.
+
+*[Project the CM error at 4x and 6x lower vdd resistance (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/cace && python3 - <<'EOF'
+import re
+def cm(d):
+    out = {}
+    for l in open(f"results/{d}/summary.md"):
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        if len(c) >= 10 and re.match(r"S\d\d (Output common-mode error|Output CM error vs iref)", c[0]):
+            out[c[0][:3]] = float(c[6].split()[0])
+    return out
+r16, r16v = cm("rcx16_dc"), cm("whatif_16vdd_dc")
+for f in (4, 6):
+    v = {k: r16v[k] + (r16[k] - r16v[k]) / f for k in r16}
+    print(f, {k: round(x, 1) for k, x in v.items()}, round(min(v.values()), 1), round(max(v.values()), 1))
+print("shares", round(min(r16[k]-r16v[k] for k in r16), 1), round(max(r16[k]-r16v[k] for k in r16), 1))
+EOF
+```
+
+</details>
+
+*[Edited REJOIN_FLOORPLAN.md (in the cloud container; 1 lines of output).  
+Edited REJOIN_FLOORPLAN.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push the floorplan proposal (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -F - <<'EOF'
+l2-input-pad, task R step 2: floorplan proposal for the re-joined input pad (no layout)
+
+docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md, from today's primitive outlines (redone after the l1 step-1 reports):
+- pad cell 75 x 350 unchanged; s2d_slot becomes a strip L x 75 at slot x = 0, band y 257.35 .. 332.35, merge-ready;
+- two rows (PMOS under a north vdd rail, NMOS over a south vss rail), M12 rotated along the north row, loads LD next
+  to the east supply entry, TL / IP at the east end; L = 210 um (15750 um2, today 14896), 175 .. 190 after stretto [I];
+- west crossings fixed by the pad pins (strip y 25.0 .. 55.0); slot-side pins proposed at the east end;
+- vdd_5v0: 3.5 um M1+M2 rail, entry -> loads about 0.3 Ohm (today about 62 Ohm); slot-level target >= 4x, aim 6x
+  (4x leaves 0.9 mV margin at S08 by linear scaling of the task V what-ifs); questions to l2-slot listed.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat; git status --short | cat
+```
+
+</details>
+
+The floorplan is committed as 63f5d48a. Reporting it to the coordinator, and sending l2-slot the interface questions, since they own the slot side of the abutment.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Created task "R2: floorplan of the re-joined input pad from the l1 step-1 state (due 9 Dec 20:00)".]*
+
+*[Log task R step 2 on the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-08 16:55 UTC -: task R (re-join, stretto), step 2 floorplan (coordinator; brief L2_REJOIN_STRETTO_TASK.md e269f33a)
+
+- Merged migration e269f33a. Floorplan proposal from today's outlines: docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md
+  (63f5d48a). Cells sum 10052 um2; strip 210 x 75 um (dense 203; stretto 175 .. 190 [I]); two rows (PMOS north under
+  vdd, NMOS south over vss), M12 rotated along the north row, loads at the east supply entry; west crossings fixed by
+  the pad pins (strip y 25 .. 55); slot-side pins proposed at the east end.
+- vdd_5v0: 3.5 um M1+M2 rail, entry -> loads about 0.3 Ohm (today about 62 Ohm); slot level l2-slot's. Linear scaling
+  of the task V what-ifs: 4x in both parts +4.3 .. +29.1 mV (0.9 mV margin at S08), 6x -1.2 .. +22.7: aim 6x.
+- Reported to the coordinator; three interface questions to l2-slot (pins edge, Metal3 in the strip, art over the band).
+  Next: redo the floorplan from the l1 step-1 reports (9 Dec 10:00), due 9 Dec 20:00. No layout commits before the
+  coordinator fixes the l1 state.
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (task R step 2 floorplan proposal)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+I've written the floorplan for re-joining the input pad (task R, step 2), committed it as 63f5d48a in `docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md`, and sent it to the coordinator. No layout was committed. It uses today's primitive sizes; I'll redo it once the l1 sessions report on 9 Dec at 10:00, still ahead of the 9 Dec 20:00 deadline.
+
+- **Shape:** the pad cell stays 75 × 350 µm and does not move. `s2d_slot` keeps its name and ports and becomes a strip 75 µm high, running from the slot's west edge into the input pad's band. It abuts the pad cell edge to edge, so the two can later be merged into one cell without changes.
+- **Length:** today's cells add up to about 10,050 µm². The proposed strip is 210 × 75 µm, or 203 µm packed tightly. Today's 112 × 133 µm block is 14,896 µm². After the compaction round I expect about 175–190 µm, but that is an estimate.
+- **Layout:** two rows. The PMOS row runs under a supply rail along the north edge, with the long matched transistor array lying lengthwise and the output loads next to where the supply enters. The NMOS row runs over a ground rail along the south edge, with the current sink at the west end where the pad's x/y nets come in.
+- **Nets at the pad edge:** their positions are fixed by the pad cell's pins, between 25 and 55 µm up from the strip's south edge. I propose putting all connections to the rest of the slot at the strip's east end.
+- **Supply (`vdd_5v0`):** inside the strip, a 3.5 µm two-layer rail gives about 0.3 Ω from the supply entry to the loads, against about 62 Ω today. The slot-level part of the path belongs to l2-slot.
+  - The brief's minimum is 4× less resistance in both parts. Scaling the earlier what-ifs linearly, 4× would put the common-mode error at +4 to +29 mV, only 0.9 mV inside the ±30 mV limit at the worst case.
+  - 6× would give −1 to +23 mV, so I recommend aiming for 6×.
+- **Questions sent to l2-slot:**
+  1. Should the slot-side connections be at the east end, or on the south edge?
+  2. May the strip use Metal3?
+  3. Does the input band lie under the art, so that Metal4 and Metal5 must stay free?
+- **Step 3 effort:** about 8 hours once the l1 primitive state is fixed.
+
+The running log on `sudel_buecher` is updated (8f54b360). I'm waiting for the l1 reports and l2-slot's answers.
+
+## Turn 69 — 2026-12-08 18:00
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Record the coordinator's answers in the floorplan (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md"
+s = open(p).read()
+old = "## 6. Questions before step 3\n"
+new = """## 6. Questions before step 3
+
+Coordinator's answers, 8 Dec 17:00 UTC:
+- the art (`papst_text`) is (232.0, 187.7) .. (687.25, 225.05) um in `slot_16`, outside the band, so its Metal4 / Metal5
+  restriction does not apply to the strip (question 3);
+- vdd_5v0: aim at 6x (l2-slot told the same);
+- pins and Metal3 inside the strip: l2-slot decides in its floorplan (questions 1, 2).
+"""
+assert old in s
+open(p, "w").write(s.replace(old, new, 1))
+EOF
+git add docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -m "l2-input-pad, task R: floorplan, the coordinator's answers (art outside the band, aim 6x; pins / Metal3 by l2-slot)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat; git status --short | cat
+```
+
+</details>
+
+I added the coordinator's answers to the floorplan's question list and pushed it to `claude/l2-input-pad` (cf699c96).
+
+- **Art:** the input band lies outside the art box, so the strip doesn't need to keep Metal4 and Metal5 free on that account.
+- **Supply resistance:** the target is 6× less resistance than today, as I recommended; l2-slot has been told the same.
+- **Still open:** where the slot-side connections go (east end or south edge) and whether the strip may use Metal3. l2-slot decides both in its own floorplan.
+
+I'm waiting for l2-slot's floorplan and the l1 primitive reports (9 Dec 10:00). Then I'll redo the floorplan in time for the 9 Dec 20:00 deadline.
+
+## Turn 70 — 2026-12-08 18:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fetch the l1 branches and locate the reports (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for b in l1-nmos-arrays l1-pmos-arrays l1-passives l1-logic-macros; do git fetch -q origin claude/$b 2>&1 | tail -1; done; for spec in "a669b798:STEP1_REPORT" "1c453f38:TASK_R_STEP1" "4e570e0f:STEP1_REPORT" "b7d405f5:RELAYOUT_PROPOSAL"; do c=${spec%%:*}; n=${spec##*:}; echo "== $c"; git show --stat --oneline $c | grep -i "$n" | head -3; done
+```
+
+</details>
+
+*[Find the input-pad cells in the NMOS report (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show a669b798:docs/migration/l1-nmos-arrays/STEP1_REPORT.md | grep -n -i -E "s2d|^#|tested|\[V\]" | head -40
+```
+
+</details>
+
+*[Read the NMOS proposals and table header (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show a669b798:docs/migration/l1-nmos-arrays/STEP1_REPORT.md | sed -n 27,56p; git show a669b798:docs/migration/l1-nmos-arrays/STEP1_REPORT.md | sed -n 77,82p; git show a669b798:docs/migration/l1-nmos-arrays/STEP1_REPORT.md | sed -n 96,120p
+```
+
+</details>
+
+*[Read the NMOS report header (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show a669b798:docs/migration/l1-nmos-arrays/STEP1_REPORT.md | sed -n 1,26p
+```
+
+</details>
+
+*[Find the input-pad cells in the PMOS report (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 1c453f38:docs/migration/l1-pmos-arrays/TASK_R_STEP1.md | sed -n 1,146p | grep -n -i -E "s2d|unit_array|^#|\[V\]|tested|^\| " | head -60
+```
+
+</details>
+
+*[Find the input-pad passives in the passives report (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 4e570e0f:docs/migration/l1-passives/STEP1_REPORT.md | grep -n -i -E "capl|deg_r|P4|^#|\[V\]|input pad|six|6-unit|rtie" | head -40
+```
+
+</details>
+
+*[Read the passives proposals, P4, and check the logic report (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 4e570e0f:docs/migration/l1-passives/STEP1_REPORT.md | sed -n 36,56p; git show 4e570e0f:docs/migration/l1-passives/STEP1_REPORT.md | sed -n 78,92p; git show b7d405f5:docs/migration/l1-logic-macros/RELAYOUT_PROPOSAL.md | grep -n -i "s2d\|input pad\|nen_\|pmos_s2d" | head
+```
+
+</details>
+
+*[Verify which 4-unit array the delivered pad uses (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -n "ARR4\s*=" scripts/layout/build_pad75.py | head -3; git log --oneline -3 -- layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz | cat; head -20 verification/gf180mcu_IOPadSingle2Diff/lu_check_per_well.md 2>/dev/null | grep -i -E "tail|well|%" | head -8; git log --oneline -1 af5c76d1 | cat; git merge-base --is-ancestor af5c76d1 76aaa1ec && echo "af5c76d1 is an ancestor of 76aaa1ec"
+```
+
+</details>
+
+*[Look for a 6-unit array outline in the PMOS report (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git show 1c453f38:docs/migration/l1-pmos-arrays/TASK_R_STEP1.md | grep -n -i -E "array6|6-unit|six|unit_array" | head; git show 1c453f38:docs/migration/l1-pmos-arrays/TASK_R_STEP1.md | sed -n 66,82p
+```
+
+</details>
+
+*[Compare the unit devices of the two arrays (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -i -E "^X?M?(A1|A2|F1|F2|M1|M2)\b|^X(A|F|M)[12] " netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice netlist/lvs/s2d_slot_lvs.spice 2>/dev/null | cut -c1-200 | head -12; grep -n -i "g53\|g50" scripts/layout/*.py ../l1_pmos_primitives/*.md 2>/dev/null | head -6
+```
+
+</details>
+
+*[Compare unit device sizes of the two arrays (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in netlist/lvs/s2d_slot_lvs.spice netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice; do awk '/^\.subckt pmos_unit_array/{p=1} p{print} /^\.ends/{if(p){p=0; print "---"}}' $f | grep -E "subckt|pfet|ppolyf|---" | awk '{print $1, $(NF-4), $(NF-3), $(NF-2), $(NF-1), $NF}' | sort | uniq -c | head -12; done
+```
+
+</details>
+
+*[Add the l1 cases and P4 to the floorplan, commit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md"
+s = open(p).read()
+s = s.replace("""| Slot part | `s2d_slot` 112 x 133 um = 14896 um2, at (4.2, 225.4); 58 um of its height lies outside the band | strip **210 x 75 um = 15750 um2** (dense packing 203 um; 7 um kept for routing channels) | about 175 .. 190 x 75 um (13100 .. 14300 um2): shared guard rings / tap rows between abutting cells, single contact rows (owner 3 Dec); the l1 step-1 savings not counted |""",
+"""| Slot part | `s2d_slot` 112 x 133 um = 14896 um2, at (4.2, 225.4); 58 um of its height lies outside the band | strip **210 x 75 um = 15750 um2** (dense packing 203 um; 7 um kept for routing channels) | about 180 .. 195 x 75 um: shared ring sides (l1-pmos-arrays P9), tap strips (l1-passives P1), single contact rows. The north row cannot get shorter than M12 (121 um) + loads + cascodes, about 166 um. Section 7 has the l1 cases |""")
+s = s.replace("""| Pad + slot part, as one rectangle | (two shapes) | 75 x (350 + 210) um | 75 x (350 + 175 .. 190) um |""",
+"""| Pad + slot part, as one rectangle | (two shapes) | 75 x (350 + 210) um | 75 x (350 + 180 .. 195) um |""")
+s += """
+## 7. The l1 step-1 reports (coordinator 17:10: today's cells stay the base case)
+
+Reports: l1-nmos-arrays `STEP1_REPORT.md` @ `a669b798`, l1-pmos-arrays `TASK_R_STEP1.md` @ `1c453f38`, l1-passives
+`STEP1_REPORT.md` @ `4e570e0f`, l1-logic-macros `RELAYOUT_PROPOSAL.md` @ `b7d405f5` (it lists no cell of the input
+pad: `s2d_en` is drawn at device level in `nen_s2d_pad`). No cell of this strip changed since 4 Dec, per the three
+reports.
+
+**Correction to l1-pmos-arrays' table [V]:** the delivered pad cell does contain the two-row `pmos_unit_array4_g53`
+(`af5c76d1`). The pad part was rebuilt with it in `6cffbf50` (tail wells LU.7 6.0 %,
+`verification/gf180mcu_IOPadSingle2Diff/lu_check_per_well.md`). `af5c76d1` is an ancestor of `76aaa1ec`, from which
+the package's pad view was made (`handoff/gf180_cm_slot16/PROVENANCE.json`).
+
+### Case B: the tested [V] sizes (PMOS trial builds, passives prototypes); NMOS as today
+
+The NMOS sizes are computed by the builder, not yet DRC / LVS checked (`a669b798`), so they are not in this case.
+
+| Block | Today | Case B | Source |
+| --- | --- | --- | --- |
+| LD (`pmos_s2d_loads` + stub) | 44.02 x 25.62 | 33.26 x 25.96 | PMOS P3 (`rot_mirror`; dummy change on the sheet) |
+| LC (`pmos_s2d_load_cascodes`) | 15.38 x 15.62 | 8.94 x 22.10 | PMOS P4 (finger split nf 2 x 5 um: back-annotation) |
+| TL (`pmos_s2d_bias_tails`) | 26.48 x 22.52 | 22.72 x 22.52 | PMOS P5 |
+| IP (`pmos_s2d_ip`) | 55.22 x 5.94 | 29.42 x 8.20 | PMOS P6 (two series halves, layout-forced: back-annotation) |
+| CL (`capl_pair`) | 25.76 x 15.77 | 23.76 x 13.06 | passives P1 |
+| M12 (`deg_r2_ab` inside) | 24.14 x 120.78 | unchanged (the array sets the outline; `deg_r2_ab` with P1 is 15.60 x 41.90) | - |
+
+Packing: the same two rows, the PD switches beside LC (LC is now 22.10 um tall). IP rotated (8.20 wide) ends the north
+row.
+- North: M12 120.8 + LC 8.9 + PD 17.4 + LD 33.3 + IP 8.2 + gaps = 196 um.
+- South: SNK 62.2 + CAS / EN 39.0 + SW / CL 28.3 + TR 30.5 + TL 22.7 + gaps = 189 um.
+- **L = 196 um dense, about 203 um with the routing reserve** (15200 um2), against 210 for case A.
+
+The PMOS savings shorten mostly the north row, which M12 dominates.
+
+### Case C [I]: with the NMOS proposals, computed but untested
+
+`ncasc_s2d_pad` with narrow end dummies (26.96 wide), `nmirror_tree_s2d_pad` next to the sink with shared end dummies
+(17.30 wide, and the sink about 55 wide), `nsw` / `nen` without their own ring. The south row shrinks to about 160 um.
+Moving PD south gives a north row of about 166 um. **L about 175 .. 185 um** with the routing reserve. The north row
+(M12) is then the limit.
+
+### P4 (l1-passives, the block's choice): one 6-unit array for all input-pad units [I]
+
+- Electrically consistent: the pad part's four units (A1 A2 F1 F2) and the slot part's two (M1 M2) are the same device.
+  Inputs W 20 L 1 nf 2, tails W 20 L 4 nf 4 [V, `netlist/lvs/*_lvs.spice`].
+- `deg_r6_ab` with P1 + P2 is 38.00 x 44.30 um [V, l1-passives]. The 6-unit PMOS array around it would be about 45.5 x 128
+  um [I], against today's 4-unit array, 37.42 x 125.78, in the pad cell at pad x 2.0 .. 39.4. I generate these arrays
+  myself (`unit_array` of l1-pmos-arrays), so `pmos_unit_array6` would be mine to build.
+- **Effect: M12 (121 um) leaves the strip.** The strip falls to about **135 um dense, about 140 um** with the routing
+  reserve (case B sizes; [I]), 60 to 70 um shorter.
+- Cost:
+  - the pad cell's content changes. The owner keeps the pad cell unchanged until he decides the delivery form;
+  - the 6-unit array must fit the pad cell's free zone, about 8 um wider than today's array [I, to check];
+  - two more nets cross the pad / strip edge (`xc`, `yc`, the drains of M1 / M2 to the sink and cascodes), unless the
+    two cells are delivered as one;
+  - pad cell DRC / LVS / contact check / PDK-cell XOR again.
+- **My answer: yes, I want P4**, if the owner allows the pad cell's content to change (or chooses one cell). It is
+  the largest single saving for this pad. Otherwise the base case stands.
+"""
+open(p, "w").write(s)
+EOF
+git add docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -m "l2-input-pad, task R: floorplan with the l1 step-1 reports (case B tested sizes 203 um, case C ~180, P4 6-unit array ~140 um)
+
+Base case today's cells 210 um. Case B (PMOS P3-P6, passives P1 [V]): 196 dense / about 203 um. Case C (+ NMOS
+computed, untested): about 175 .. 185 um; M12 (121 um) limits the north row. P4: the six input-pad units are the same
+device; one 6-unit array (in the pad cell) takes M12 out of the strip -> about 140 um; needs the pad cell content to
+change, a fit check, 2 more edge crossings unless one cell. Correction: the delivered pad does contain the two-row
+pmos_unit_array4_g53 (6cffbf50, ancestor of 76aaa1ec).
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat; git status --short | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Log the l1 cases on the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 17:00 coordinator's answers: art (232.0, 187.7)..(687.25, 225.05) outside the band; aim 6x; pins / Metal3 by l2-slot.
+- 17:10 l1 step-1 reports in (nmos a669b798, pmos 1c453f38, passives 4e570e0f, logic b7d405f5); base = today's cells.
+  Floorplan section 7 (41bd3aac): case B tested sizes 203 um; case C ~175..185 [I]; P4 (one 6-unit array, the six
+  units are the same device) takes M12 out of the strip -> ~140 um [I], wanted if the pad cell content may change.
+  Correction sent: the delivered pad has the two-row pmos_unit_array4_g53 (6cffbf50 ancestor of 76aaa1ec).
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (task R: answers, l1 reports, floorplan cases, P4)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+I've added the l1 reports to the input-pad floorplan, committed it as 41bd3aac, and sent the coordinator the cases and my answer on P4. The coordinator asked to keep today's cells as the base case and offered P4, one shared six-unit array, as my choice.
+
+Strip length (the strip is 75 µm high) under each assumption:
+
+| Case | What changes | Strip length |
+| --- | --- | --- |
+| A (base) | today's cells | 210 µm |
+| B | the size reductions already checked by trial builds (PMOS loads, cascodes, tails, IP; the load capacitor pair) | about 203 µm |
+| C | B plus the NMOS proposals, which are computed but not yet checked | about 175–185 µm (estimate) |
+| P4 | one six-unit array in the pad cell instead of the 4-unit and 2-unit arrays | about 140 µm (estimate) |
+
+- **What limits B and C:** the 2-unit array is 121 µm long and dominates one row. It is a matched pair, so I don't split it.
+- **P4:** I told the coordinator I want it if the owner allows the pad cell's content to change, or chooses to deliver one merged cell.
+  - It moves the 121 µm array out of the strip, which makes it the largest single saving for this pad.
+  - The six units are the same device, so one common-centroid array is electrically sound. I generate these arrays myself.
+  - Costs: the new array, about 45.5 × 128 µm (estimate), must still be checked for fit in the pad cell. Unless the two cells are merged, two more nets cross the pad edge. The pad cell's DRC and LVS have to be redone.
+  - Without that permission, case A or B stands.
+- **Correction to l1-pmos-arrays:** their report says the delivered pad lacks the two-row version of its 4-unit array. It does contain it: the pad cell was rebuilt with it, and that build is in the package's history. I told the coordinator.
+
+The running log on `sudel_buecher` is updated (2c629e74). The final floorplan is due 9 Dec 20:00 UTC. I'm waiting on l2-slot's answers about pin placement and Metal3, and on the owner's decisions about the delivery form and P4.
+
+## Turn 71 — 2026-12-08 18:13
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Called mcp__claude-code-remote__send_later (1 lines of output).]*
+
+Until the owner answers, I'm planning cases A (210 µm) and B (about 203 µm) with the pad cell unchanged. The six-unit array (P4) goes to the owner with the delivery-form question. The coordinator checked my correction about the delivered 4-unit array and passed it on to l1-pmos-arrays.
+
+I scheduled a reminder for 9 Dec at 18:00 UTC to finalize `docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md`, two hours before the 20:00 deadline. By then I'll include l2-slot's answers on pin placement and Metal3, and the owner's decision if it has come. I'm standing by until then.
+
+## Turn 72 — 2026-12-08 18:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the brief's Decisions section (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -1 origin/migration | cat && git merge-base --is-ancestor 2ee0ed12 origin/migration && echo ok; git show origin/migration:docs/launch/L2_REJOIN_STRETTO_TASK.md | sed -n '/^## Decisions/,/^## [A-Z]/p'
+```
+
+</details>
+
+*[Write the final plan section and commit (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1 | cat; python3 - <<'EOF'
+p = "docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md"
+s = open(p).read()
+s = s.replace("""**Primitive outlines are today's**""", """**Final plan: section 8** (owner's decisions, 8 Dec 17:20 UTC: two cells per pad, pad cell unchanged, the confirmed l1
+changes only). Sections 1 to 7 are the proposal and the cases that led to it.
+
+**Primitive outlines are today's**""", 1)
+s += """
+## 8. Final plan (owner, 8 Dec 17:20 UTC; brief section "Decisions", `2ee0ed12`)
+
+Owner: "pad layouts plus strips in the slot. Assume that all other slot content will get moved out of the way as
+necessary. Go."
+- Pad cell unchanged: no `deg_r6_ab` / 6-unit array, so P4 is out.
+- The strip cell `s2d_slot` is 75 um wide at slot x = 0, band y 257.35 .. 332.35, as long as necessary.
+- The slot makes room.
+
+### Cells, with the confirmed l1 changes only
+
+| Block | Cell | Outline for the plan (um) | Change | Status |
+| --- | --- | --- | --- | --- |
+| M12 | `s2d_m12` (2-unit array + `deg_r2_ab`) | 24.14 x 120.78, rotated | none (`deg_r2_ab` P1 / P5 inside the array's channel, outline unchanged) | today |
+| SNK + TR | `nsink_s2d_pad` + `nmirror_tree_s2d_pad`, abutted, one shared end dummy | about 55.2 + 23.9 [I] (today 62.18 + 30.50) | NMOS proposal 5, on request (asked of l1-nmos-arrays) | to confirm |
+| CAS | `s2d_cas` (`ncasc_s2d_pad` + bus extensions) | 30.96 x 14.44 (26.96 + 4 um extensions) | NMOS proposal 1, narrow end dummies (confirmed) | builder value |
+| EN | `nen_s2d_pad` ringless | 28.95 x 13.65 | NMOS proposal 4, on request; the block supplies the tap | builder value |
+| SW | `nsw_s2d_pad` ringless | 26.73 x 12.15 | NMOS proposal 4, on request | builder value |
+| CL | `capl_pair` | 23.76 x 13.06 | passives P1, bottom tap strip (confirmed) | [V] prototype |
+| TL | `pmos_s2d_bias_tails` | 22.72 x 22.52 | PMOS P5 (confirmed) | [V] trial build |
+| LD | `s2d_ld` (`pmos_s2d_loads` + stub) | 44.02 x 25.62 | P3 not this round; P9 shared ring side with LC / PD | today |
+| LC, PD | `pmos_s2d_load_cascodes`, `pmos_s2d_pd_switches` | 15.38 x 15.62, 17.38 x 8.60 | P4 not this round; P9 east sides open | today |
+| IP | `pmos_s2d_ip` | 55.22 x 5.94, horizontal | P6 not this round | today |
+
+### Placement (strip coordinates; [I] until the cells are built)
+
+| Row | Blocks, west -> east | x (um) | y (um) |
+| --- | --- | --- | --- |
+| rail | vss, M1 + M2, 3.5 um | 0 .. L | 0 .. 3.5 |
+| south (NMOS) | SNK, TR abutted on SNK's east end | 1.0 .. 56.2, 56.2 .. 80.1 | 3.5 .. 39.3, 3.5 .. 26.1 |
+| | CAS under EN | 81.6 .. 112.6 | 3.5 .. 17.9 / 18.4 .. 32.1 |
+| | SW under CL | 114.1 .. 140.8 | 3.5 .. 15.7 / 16.2 .. 29.3 |
+| | IP, horizontal across the two columns above | 85.6 .. 140.8 | 33.6 .. 39.5 |
+| | TL | 142.3 .. 165.0 | 3.5 .. 26.0 |
+| channel | vref, vcm, vbp, outn return, x / y to CAS | 0 .. L | 39.6 .. 42.3 |
+| north (PMOS) | M12, rotated (outp gate at the west end) | 1.0 .. 121.8 | 44.0 .. 68.1 |
+| | LC under PD (east sides open, P9) | 123.3 .. 140.7 | 42.5 .. 58.1 / 59.6 .. 68.2 |
+| | LD, its west ring side shared with LC / PD (P9, -2.38 um) | 138.3 .. 182.3 | 44.0 .. 69.6 |
+| rail | vdd, M1 + M2, 3.5 um; entry and pins at x = L | 0 .. L | 71.5 .. 75 |
+
+- **Length.** The north row ends at 182.3 um: M12 (121 um, a matched pair) is the limit. The south row ends at 165 um.
+  - L = 183 um dense.
+  - **L = 190 um** with routing over the cells in Metal3 (if l2-slot allows Metal3 inside the strip).
+  - **About 200 um** with Metal1 / Metal2 only, as today's router; there the routing reserve goes into wider gaps between
+    the columns.
+- **Area:** 190 x 75 = 14250 um2 (today `s2d_slot` 14896 um2, -4 %); 200 x 75 = 15000 um2.
+- **The pad cell plus the strip form one rectangle 75 x (350 + 190 .. 200) um.**
+- **Crossings:** section 4 unchanged. West crossings at strip y 25.0 / 30.0 / 35.2 / 38.03 / 45.0 / 50.0 / 55.0, set by
+  the pad pins. The slot-side pins are proposed at the east end. Length and pins are to be agreed with l2-slot.
+- **vdd_5v0:** section 5 unchanged. Strip entry -> loads about 0.3 Ohm, so the slot-level path must reach 6x.
+
+### Requests sent (8 Dec)
+
+- **l1-nmos-arrays** (proposals 4 and 5, "when an l2 session asks"):
+  - ringless `nsw_s2d_pad`, `nen_s2d_pad`;
+  - `nmirror_tree_s2d_pad` abutting `nsink_s2d_pad` on the sink's east end, sharing one end dummy;
+  - exact widths and the tap the block must supply.
+- **l1-pmos-arrays (P9):** open sides are `pmos_s2d_load_cascodes` east, `pmos_s2d_pd_switches` east and
+  `pmos_s2d_loads` west, all n-wells on `vdd`.
+- **l2-slot:** the strip length and the east-end pins.
+"""
+open(p, "w").write(s)
+EOF
+git add docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -m "l2-input-pad, task R: final floorplan plan with the owner's decisions (pad cell unchanged, confirmed l1 changes): strip 190 .. 200 x 75 um
+
+Section 8: confirmed l1 changes only (PMOS P5, P9; NMOS narrow end dummies, ringless nsw / nen and tree-next-to-sink on
+request; passives P1). North row limited by M12 (121 um): L 183 dense, 190 with Metal3 routing in the strip, about 200
+with Metal1 / Metal2 only. Crossings and vdd plan unchanged; requests to l1-nmos-arrays, l1-pmos-arrays, l2-slot.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 19 to in_progress.  
+Created task "R3: stretto layout of the input strip s2d_slot (due 11 Dec 18:00)".]*
+
+*[Log the GO and plan on the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 17:18 owner GO (17:20): two cells per pad, pad cell unchanged (no P4), slot makes room; confirmed l1 changes only
+  (brief "Decisions" 2ee0ed12). Final plan, floorplan section 8 (6d7e682a): north row limited by M12 (121 um);
+  L 183 dense, 190 with Metal3 routing in the strip, about 200 with M1/M2 only. Requests: l1-nmos-arrays (ringless
+  nsw / nen, tree next to sink), l1-pmos-arrays (P9 open sides LC/PD east, LD west), l2-slot (length, pin edge,
+  Metal3). Reminder set for 9 Dec 18:00 UTC to finalize by 20:00.
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad: RUNLOG (task R GO, final plan, requests)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin HEAD:sudel_buecher 2>&1; then break; fi; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done; git log --oneline -1 | cat
+```
+
+</details>
+
+The owner's go is in, and I've turned it into a floorplan for the input strip, committed as 6d7e682a (section 8 of `REJOIN_FLOORPLAN.md`). Some sizes come from cells l1 hasn't built yet. It is final once l2-slot answers.
+
+The pad cell stays as it is, so the six-unit array is out this round. The strip lies along the slot's west edge in the input band and uses only the l1 changes the owner confirmed.
+
+- **Length:** the strip needs 183 µm packed tightly. That becomes about 190 µm if I may route in Metal3 inside the strip, or about 200 µm with Metal1 and Metal2 only. Today's block takes 14,896 µm²; the strip takes 14,250–15,000 µm².
+- **What sets it:** the 121 µm 2-unit array in the north row. It is a matched pair, so I don't split it.
+- **Connections and supply:** unchanged from the earlier proposal. The pad-side nets are fixed by the pad cell's pins, and the slot-side pins are proposed at the strip's east end. Inside the strip the supply path to the output loads is about 0.3 Ω; the slot-level part must reach 6× less resistance than today.
+- **Requests sent:**
+  - l1-nmos-arrays: the ringless switch and enable cells, and the tree placed against the sink so the two share an end dummy. These two NMOS sizes are still estimates until they're built.
+  - l1-pmos-arrays: which ring sides to open, so the load cascodes and switches share one ring segment with the loads.
+  - l2-slot: the strip length, which edge the slot-side pins go on, and whether Metal3 is allowed in the strip.
+
+The coordinator has the plan. The running log is updated (43d1f208), and the reminder for 9 Dec 18:00 UTC stands. Once l2-slot answers I'll finalize the floorplan before 20:00. The stretto layout itself is due 11 Dec 18:00, after the l1 cells are built.
+
+## Turn 73 — 2026-12-08 18:21
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).  
+Called mcp__claude-code-remote__send_message.]*
+
+*[Update the plan with l1-nmos-arrays' answer and commit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md"
+s = open(p).read()
+rep = [
+("| SNK + TR | `nsink_s2d_pad` + `nmirror_tree_s2d_pad`, abutted, one shared end dummy | about 55.2 + 23.9 [I] (today 62.18 + 30.50) | NMOS proposal 5, on request (asked of l1-nmos-arrays) | to confirm |",
+ "| SNK + TR | `nsink_s2d_pad` + `nmirror_tree_s2d_pad` without its west ring side, abutted to the sink's east ring | 62.18 + 29.85 (today 62.18 + 30.50) | NMOS proposal 4, one side, on request (agreed with l1-nmos-arrays 8 Dec 17:21). A shared end dummy is not feasible: the two cells' diffusion rows differ in W and pitch | builder value |"),
+("| south (NMOS) | SNK, TR abutted on SNK's east end | 1.0 .. 56.2, 56.2 .. 80.1 | 3.5 .. 39.3, 3.5 .. 26.1 |",
+ "| south (NMOS) | SNK, TR abutted on SNK's east ring | 1.0 .. 63.2, 63.2 .. 93.0 | 3.5 .. 39.3, 3.5 .. 26.1 |"),
+("| | CAS under EN | 81.6 .. 112.6 | 3.5 .. 17.9 / 18.4 .. 32.1 |", "| | CAS under EN | 94.5 .. 125.5 | 3.5 .. 17.9 / 18.4 .. 32.1 |"),
+("| | SW under CL | 114.1 .. 140.8 | 3.5 .. 15.7 / 16.2 .. 29.3 |", "| | SW under CL | 127.0 .. 153.7 | 3.5 .. 15.7 / 16.2 .. 29.3 |"),
+("| | IP, horizontal across the two columns above | 85.6 .. 140.8 | 33.6 .. 39.5 |", "| | IP, horizontal across the two columns above | 98.5 .. 153.7 | 33.6 .. 39.5 |"),
+("| | TL | 142.3 .. 165.0 | 3.5 .. 26.0 |", "| | TL | 155.2 .. 177.9 | 3.5 .. 26.0 |"),
+("The south row ends at 165 um.", "The south row ends at 177.9 um."),
+]
+for a, b in rep:
+    assert a in s, a[:50]
+    s = s.replace(a, b)
+s = s.replace("""- **l1-nmos-arrays** (proposals 4 and 5, "when an l2 session asks"):
+  - ringless `nsw_s2d_pad`, `nen_s2d_pad`;
+  - `nmirror_tree_s2d_pad` abutting `nsink_s2d_pad` on the sink's east end, sharing one end dummy;
+  - exact widths and the tap the block must supply.""", """- **l1-nmos-arrays** (proposal 4, "when an l2 session asks"; answered 8 Dec 17:21):
+  - ringless `nsw_s2d_pad` (26.73 x 12.15; block tap within 9.87 um of its outline, 13 LU.7 contacts) and
+    `nen_s2d_pad` (28.95 x 13.65; within 12.26 um, 33 contacts), vss on Metal2 bus pins;
+  - the tree without its west ring side (29.85 x 22.61) abutting the sink's east ring; proposal 5, a shared end
+    dummy, is withdrawn as not feasible;
+  - `ncasc_s2d_pad` narrow end dummies: being built.""")
+open(p, "w").write(s)
+EOF
+git add docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -m "l2-input-pad, task R: floorplan, sink + tree with a shared ring side (end-dummy sharing not feasible, l1-nmos-arrays); L unchanged
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat; git status --short | cat
+```
+
+</details>
+
+l1-nmos-arrays withdrew one of its proposals: the current tree and sink cells can't share an end dummy, because their diffusion rows differ in width and pitch. The strip length is unchanged.
+
+- **Sink and tree:** I accepted their alternative, the tree without its west ring side (29.85 µm instead of 30.5), placed against the sink's ring. With that, the south row ends at about 178 µm, still inside the north row's 183 µm.
+- **Switch and enable cells:** they will build ringless versions, 26.73 × 12.15 and 28.95 × 13.65 µm. They gave the substrate-tap distances and contact counts my strip must provide, and I'll supply those taps.
+- **Cascode cell:** the narrow-dummy version is being built; they'll send the commit when its checks pass.
+
+The floorplan is updated with these sizes and positions (545654af on `claude/l2-input-pad`), and I confirmed the choices to l1-nmos-arrays. Still waiting for:
+- l2-slot's answers on pin placement and Metal3;
+- l1-pmos-arrays' confirmation of the shared ring sides.
+
+The 9 Dec 18:00 UTC reminder is still set to finalize by 20:00.
+
+The owner wants speed, particularly in the next 90 minutes. The coordinator says my plan stands; I'm to settle strip length, pins and Metal3 with l2-slot by 18:15 UTC, then start the strip layout at once with today's cells, swapping in l1 cells as they are pushed. First, what changed in the brief, and a short nudge to l2-slot.
+
+*[Show the brief changes since the decisions (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -3 origin/migration | cat; git diff 2ee0ed12 a395f552 -- docs/launch/L2_REJOIN_STRETTO_TASK.md | grep "^[+-]" | grep -v "^+++\|^---" | head -40; date -u +%H:%M
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Read build_slot.py header, constants and pin setup (in the cloud container; 103 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && sed -n 1,48p scripts/layout/build_slot.py; sed -n 66,75p scripts/layout/build_slot.py; sed -n 186,230p scripts/layout/build_slot.py
+```
+
+</details>
+
+*[Check the router's place() and orientation support (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && C=.cache/l2slot_eea9710f; ls $C; grep -n "^def place\|orient\|def build\|def pins_of\|PORT_EDGE\|KEEPOUT\|GLUE\b" $C/s16_core.py | head -40
+```
+
+</details>
+
+*[Read the router's orientation table and build setup (in the cloud container; 100 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=.cache/l2slot_eea9710f; grep -n "^ORIENT\|ORIENT =" -A3 $C/s16_core.py | head -8; sed -n 105,200p $C/s16_core.py
+```
+
+</details>
+
+*[Read the pin cell builder (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def pin_cell" -A22 build_slot.py; grep -n "^def m12_cell\|^def ext_cell\|^def cas_cell" build_slot.py
+```
+
+</details>
+
+*[Read the 2-unit array prefab's pin labels (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly = db.Layout(); ly.read(".cache/s2d_m12.gds"); t = ly.top_cells()[0]
+print(t.name, t.bbox().to_dtype(ly.dbu))
+for li in ly.layer_indexes():
+    inf = ly.get_info(li)
+    for s in t.shapes(li).each():
+        if s.is_text():
+            print(inf, s.text.string, s.text.trans.disp.to_dtype(ly.dbu))
+EOF
+grep -n "def read_pins" -A12 build_slot.py | head -16; sed -n 1,40p l2lib.py | grep -n "class Builder\|def write\|def __init__"
+```
+
+</details>
+
+*[Read the layout helper library (in the cloud container; 69 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,90p l2lib.py
+```
+
+</details>
+
+Now writing the strip builder.
+
+*[Wrote build_strip.py (in the cloud container; 1 lines of output).]*
+
+*[Try the strip placement without routing (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && date -u +%H:%M; timeout 900 python3 scripts/layout/build_strip.py --place-only 2>&1 | tail -8
+```
+
+</details>
+
+*[Shift cells east and retry placement (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/layout/build_strip.py"
+s = open(p).read()
+s = s.replace("""    place = list(PLACE)
+    for net, y in WEST.items():""", """    place = [(i, c, x + DX, y, o, n) for i, c, x, y, o, n in PLACE]
+    for net, y in WEST.items():""")
+s = s.replace("""Y_S, Y_N = RAIL + 1.2, 42.2           # first row y of the south (NMOS) and north (PMOS) rows""",
+"""Y_S, Y_N = RAIL + 1.2, 42.2           # first row y of the south (NMOS) and north (PMOS) rows
+DX = 3.0                              # west routing column between the pins (x 0 .. 1.2) and the first cells""")
+open(p, "w").write(s)
+EOF
+timeout 900 python3 scripts/layout/build_strip.py --place-only 2>&1 | tail -4
+```
+
+</details>
+
+Placement fits, and even the single attempt of the placement-only run routed all but five terminals (on `en_b`, `vbnc`, `dd`). Running the full build with retries.
+
+*[Route the strip with retries (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M:%S; timeout 1500 python3 scripts/layout/build_strip.py 2>&1 | grep -E "^attempt|^wrote" | cut -c1-300; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Wait for the routing run to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "^wrote" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b9r29pb0s.output 2>/dev/null; do sleep 10; done; grep -E "^attempt|^wrote" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b9r29pb0s.output | cut -c1-260; date -u +%H:%M:%S
+```
+
+</details>
+
+The strip routing is still running in the background.
+
+So far:
+- **Builder:** `scripts/layout/build_strip.py`, a new script; the old `s2d_slot` build is untouched.
+- **Strip:** 200 × 75 µm, with today's cells in two rows and the 2-unit array rotated along the north row.
+- **Supply:** rails along the north and south edges, Metal1 and Metal2 with vias.
+- **Pins:** on the west edge at the pad's pin positions, and the slot-side pins on the east edge.
+- **First routing attempt:** all but five terminals connected, all in the densely packed east part of the strip. The retry loop routes failed nets first.
+
+l2-slot hasn't answered yet on length, pin edge or Metal3. If no answer comes by 18:15 UTC, the build stays as it is: 200 µm, pins at the east end, Metal1 and Metal2 only. I'll report the routing result when it finishes.
+
+## Turn 74 — 2026-12-08 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>7 unread notifications (message from another Claude session: 7)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (82 lines of output).]*
+
+*[Stop the old route, merge migration, measure new cells (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b9r29pb0s.output | grep -E "^attempt|^wrote" | cut -c1-200; pkill -f build_strip.py; pkill -f "until grep -q \"\\^wrote\""; cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin migration && git log --oneline -1 origin/migration | cat && git merge -q --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1 | cat; N=macros/nmos_primitives/layout/gds; python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/sizes.py $N/ncasc_s2d_pad.gds $N/nsw_s2d_pad.gds $N/nen_s2d_pad.gds $N/nmirror_tree_s2d_pad.gds $N/nsink_s2d_pad.gds macros/l1_pmos_primitives/layout/pmos_s2d_bias_tails.gds macros/passives/layout/gds/capl_pair.gds
+```
+
+</details>
+
+*[Find tap and contact helpers in the primitive library (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/gf180prim && ls; grep -n "^def " route.py geom.py | head -30; grep -n "def .*tap\|pplus\|'comp'\|\"comp\"" *.py | head -15
+```
+
+</details>
+
+*[Read the guard-ring and contact helpers (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 20,70p guard.py; sed -n 50,62p route.py; grep -n "dualgate\|\"dg\"\|v5x" tech.py | head -5
+```
+
+</details>
+
+*[Check dualgate coverage on the fixture's tap ring (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import klayout.db as db
+for f in ("macros/nmos_primitives/layout/gds/nsw_s2d_pad_fixture.gds", "macros/nmos_primitives/layout/gds/nsw_s2d_pad.gds"):
+    ly = db.Layout(); ly.read(f); t = ly.top_cells()[0]
+    print(f.split("/")[-1], t.name, t.bbox().to_dtype(ly.dbu))
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li)
+        if (inf.layer, inf.datatype) in ((55, 0), (22, 0), (31, 0), (0, 0)):
+            r = db.Region(t.begin_shapes_rec(li)).merged()
+            print("  ", inf, r.bbox().to_dtype(ly.dbu), r.count())
+EOF
+```
+
+</details>
+
+*[Update the strip builder for the new cells and rails (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && python3 - <<'EOF'
+p = "scripts/layout/build_strip.py"
+s = open(p).read()
+# origin: slot y 257.355 (the pad cell's edge; l2-slot's frame)
+s = s.replace("""- West pins (x = 0): at the pad's core-edge pins, y = 75.005 - pad x. vref (pad x 30, y 45.0) is not a port of
+  s2d_slot; l2-slot routes it above the strip, so x 0 .. 0.6 is kept clear there on every layer.
+- East pins (x = L): the slot-side nets outp outn vcm iref en_3v3 en_3v3_b.""",
+"""- Strip y = slot y - 257.355 (the pad cell's edge; l2-slot's frame, 8 Dec 17:25).
+- West pins (x = 0): at the pad's core-edge pins, y = 75.0 - pad x.
+- East pins (x = L, agreed with l2-slot 8 Dec 17:25): outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0,
+  en_3v3 22.0, en_3v3_b 18.0. vref crosses the strip (nothing of the slot may), so it is a feed-through net of the
+  strip: a layout-forced port of s2d_slot (BACKANNOTATION.md).""")
+s = s.replace("""- vdd / vss: rails along the north / south edge, Metal1 + Metal2 with Via1, entered at the east end. They are the
+  vdd_5v0 path inside the strip (target: at least 6x less resistance than the delivered s2d_slot, TODO item 1).""",
+"""- vdd / vss: rails along the north / south edge, Metal1 + Metal2 + Metal3 with Via1 / Via2, entered at the east end
+  through landings 8 um high (vdd y 67 .. 75, vss y 0 .. 8) with Metal2 and Metal3 at the edge, where l2-slot's
+  landings abut. They are the vdd_5v0 path inside the strip (target: at least 6x less resistance than the delivered
+  s2d_slot, TODO item 1). The vss rail carries a P+ substrate tap (under dualgate) for the ringless nsw / nen.""")
+s = s.replace("""Routing: l2-slot's glue-mode block router (as build_slot.py, same pinned revision), Metal1 / Metal2 only; Metal3 is
+left to l2-slot (pending its answer on Metal3 inside the strip).
+
+Cells: today's (migration), swapped for the confirmed l1 cells as they are pushed (CELLS below).""",
+"""Routing: l2-slot's glue-mode block router (as build_slot.py, same pinned revision), Metal1 / Metal2. The strip owns
+every layer in its footprint (l2-slot); constraints at x = 0: the harness Metal3 strip (x 0.24 .. 4.24, strip y
+15.34 .. 59.66; Metal3 / Via2 >= 0.30 um from it) and Metal1 at x >= 0.255.
+
+Cells: the confirmed l1 cells on migration (163a80d9): ncasc_s2d_pad narrow end dummies, nsw / nen ringless,
+nmirror_tree_s2d_pad west side open (abutted to the sink's east ring), capl_pair P1, pmos_s2d_bias_tails P5.""")
+s = s.replace("""LENGTH = 200.0
+RAIL = 2.8                      # rail height (Metal1 + Metal2)
+PAD_X = {"outn": 20.0, "outp": 25.0, "vbp": 36.97, "vcm": 39.8, "x": 45.0, "y": 50.0}
+WEST = {n: round(75.005 - x, 3) for n, x in PAD_X.items()}
+VREF_Y = round(75.005 - 30.0, 3)
+EAST = {"outp": 58.0, "outn": 54.0, "vcm": 46.0, "iref": 30.0, "en_3v3": 22.0, "en_3v3_b": 18.0}""",
+"""LENGTH = 195.0
+RAIL = 2.8                      # rail height (Metal1 + Metal2 + Metal3)
+LAND_W, LAND_H = 3.5, 8.0       # east-end landings (l2-slot: vdd y 67 .. 75, vss y 0 .. 8)
+PAD_X = {"outn": 20.0, "outp": 25.0, "vref": 30.0, "vbp": 36.97, "vcm": 39.8, "x": 45.0, "y": 50.0}
+WEST = {n: round(75.0 - x, 3) for n, x in PAD_X.items()}
+EAST = {"outp": 58.0, "outn": 54.0, "vcm": 46.0, "vref": 42.0, "iref": 30.0, "en_3v3": 22.0, "en_3v3_b": 18.0}""")
+# rail cell with landing, M3, tap
+old_rail = s[s.index("def rail_cell("):s.index("def epin_cell(")]
+new_rail = '''def rail_cell(path, net, length, height, land_y1, land_y2, tap=False):
+    """A supply rail: Metal1 + Metal2 + Metal3 (Via1 / Via2) over 0..length x 0..height, and at the east end a landing
+    LAND_W wide over land_y1 .. land_y2 (cell frame) with the same metals; label on Metal2 at the landing. tap: a P+
+    substrate tap (COMP, Pplus, contacts) under the rail west of the landing, dualgate over it. Outline = the rail."""
+    from gf180prim import route
+    from gf180prim.tech import R as TR
+    b = L.Builder(f"s2dpin_{net}")
+    for bx in (Box(0, 0, length, height), Box(length - LAND_W, land_y1, length, land_y2)):
+        L.via(b, bx, "m1", "m2")
+        L.via(b, bx, "m2", "m3")
+    if tap:
+        cb = Box(0.4, 0.6, length - LAND_W - 0.6, height - 0.6)
+        b.box("comp", cb)
+        b.box("pplus", cb.grow(TR["imp_enc_comp"]))
+        route.contacts(b, cb)
+        b.box("dualgate", Box(0, 0, length - LAND_W - 0.2, height))
+    L.label(b, "m2", length - LAND_W / 2, (land_y1 + land_y2) / 2, net)
+    b.cell.shapes(b.layout.layer(0, 0)).insert(kdb.DBox(0, 0, length, height))
+    b.write(path)
+    return path
+
+
+'''
+s = s.replace(old_rail, new_rail)
+# placement with the new cells
+old_place = s[s.index("# ---- placement with today's cells"):s.index("def finish(")]
+new_place = '''# ---- placement (x, y = lower left of the outline; x before the shift DX) -------------------------------------------
+Y_S, Y_N = RAIL + 1.2, 42.2           # first row y of the south (NMOS) and north (PMOS) rows
+DX = 3.0                              # west routing column between the pins (x 0 .. 1.2) and the first cells
+SNK_W = 62.18
+PLACE = [
+    ("SNK", "nsink_s2d_pad", 1.0, Y_S, None, dict(x="x", y="y", xc="xc", yc="yc", vbn="vbn", vss="vss")),
+    ("TR", "nmirror_tree_s2d_pad", 1.0 + SNK_W, Y_S, None, dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="vss")),
+    ("EN", "nen_s2d_pad", 94.5, Y_S, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
+    ("CAS", "s2d_cas", 94.5, 18.2, None, dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn",
+                                               y="y", yc="yc", vdd="vdd", vss="vss", vbnc="vbnc")),
+    ("SW", "nsw_s2d_pad", 127.0, Y_S, None, dict(iref="iref", ni="ni", voutp="outp", vcm="vcm", voutn="outn",
+                                                 vbnc="vbnc", en_3v3="en_3v3", en_3v3_b="en_b", vss="vss")),
+    ("CL", "capl_pair", 127.0, 16.7, None, dict(voutp="outp", voutn="outn", vss="vss")),
+    ("TL", "pmos_s2d_bias_tails", 155.2, Y_S, None, dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd")),
+    ("IP", "pmos_s2d_ip", 122.7, 34.0, None, dict(vss="vss", en_b="en_b", vdd="vdd")),
+    ("M12", "s2d_m12r", 1.0, 43.2, None, dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u1_gp="outn",
+                                               u1_gn="vcm", u1_x="xc", u1_y="yc", vdd="vdd", vbp="vbp", vss="vss")),
+    ("LC", "pmos_s2d_load_cascodes", 123.3, Y_N, None, dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd",
+                                                             voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd")),
+    ("PD", "pmos_s2d_pd_switches", 123.3, 59.2, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
+                                                            vbpc="vbpc", vcm="vcm", vdd="vdd")),
+    ("LD", "s2d_ld", 142.2, Y_N, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
+]
+
+
+'''
+s = s.replace(old_place, new_place)
+# rails placement call
+s = s.replace("""    rl = length - 1.0                                     # rails from x 1.0 (clear of the pad cell) to the east edge
+    for net, y in (("vss", 0.0), ("vdd", BAND - RAIL)):
+        gds[f"s2dpin_{net}"] = rail_cell(os.path.join(C, f"s2dpin_rail_{net}.gds"), net, rl, RAIL, rl - 0.4)
+        place.append((f"PR_{net}", f"s2dpin_{net}", 1.0, y, None, {net: net}))""",
+"""    rl = length - 1.0                                     # rails from x 1.0 (clear of the pad cell) to the east edge
+    for net, y, ly1, ly2, tap in (("vss", 0.0, 0.0, LAND_H, True), ("vdd", BAND - RAIL, RAIL - LAND_H, RAIL, False)):
+        gds[f"s2dpin_{net}"] = rail_cell(os.path.join(C, f"s2dpin_rail_{net}.gds"), net, rl, RAIL, ly1, ly2, tap)
+        place.append((f"PR_{net}", f"s2dpin_{net}", 1.0, y, None, {net: net}))""")
+s = s.replace("""    B.KEEPOUT = [(2, 0.0, 0.0, box[0], box[1]),                                   # no Metal3 from the router
+                 (1, 0.0, RAIL, 0.6, BAND - RAIL),                               # west edge: pins only
+                 (0, 0.0, VREF_Y - 0.45, 0.6, VREF_Y + 0.45)]                    # vref access (l2-slot's)""",
+"""    B.KEEPOUT = [(2, 0.0, 0.0, box[0], box[1]),                                   # no Metal3 from the router
+                 (1, 0.0, RAIL, 0.6, BAND - RAIL),                               # west edge: pins only
+                 (0, 0.0, 0.0, 0.6, BAND)]                                       # Metal1 clear of the pad's rail""")
+open(p, "w").write(s)
+EOF
+grep -n "VREF_Y\|75.005" scripts/layout/build_strip.py; timeout 300 python3 -c "
+import sys; sys.path.insert(0,'scripts/layout'); import build_strip as T, os
+print(T.WEST, T.EAST)
+T.rail_cell('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/rail_test.gds','vss',194.0,2.8,0.0,8.0,True)
+print('rail ok')"
+```
+
+</details>
+
+The rail cell builds, and the pins are at the agreed positions: west 25.0 … 55.0, east as agreed with l2-slot. Starting the full build and route in the background.
+
+*[Build and route the strip with the new cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M:%S; timeout 2400 python3 scripts/layout/build_strip.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; grep -E "^attempt|^wrote|Error|Traceback|assert" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log | cut -c1-300; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log | cut -c1-300
+```
+
+</details>
+
+While the route runs, I'll confirm the interface to l2-slot and the coordinator, and commit the builder.
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Commit the strip builder and check progress (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_strip.py && git status --short | cat && git commit -q -m "l2-input-pad, task R: build_strip.py, s2d_slot as the 75 um strip (195 x 75 um, today's l1 cells from migration 163a80d9)
+
+Interface agreed with l2-slot (8 Dec 17:25): strip y = slot y - 257.355, east pins at x = L (outp 58.0 outn 54.0
+vcm 46.0 vref 42.0 iref 30.0 en_3v3 22.0 en_3v3_b 18.0), landings vdd y 67..75 / vss y 0..8 with Metal2 + Metal3;
+the strip owns all layers. Rails Metal1/2/3 along the north / south edges, P+ tap under dualgate on the vss rail for
+the ringless nsw / nen; s2d_m12 rotated (s2d_m12r) along the north row; vref as a feed-through net. Routing: l2-slot's
+glue-mode router (Metal1 / Metal2). Layout not yet committed.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1; then break; fi; sleep $((2**i)); done; git log --oneline -1 | cat; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log | cut -c1-250
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 19 to completed.  
+Set task 20 to in_progress.]*
+
+*[Read how the LVS netlist script builds s2d_slot (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -n "slot.part\|slot_part\|def \|\.spice\|NETS\|prim" scripts/layout/write_lvs_netlist.py | head -40
+```
+
+</details>
+
+*[Read the LVS netlist script's main (in the cloud container; 97 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 94,190p scripts/layout/write_lvs_netlist.py
+```
+
+</details>
+
+## Turn 75 — 2026-12-08 18:47
+
+**Assistant:**
+
+*[The context was compacted automatically at 18:47. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check the strip build progress (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b4llqmdh8.output; echo ---; tail -5 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log | cut -c1-400; date -u +%H:%M
+```
+
+</details>
+
+*[Find port lists and the s2d_slot sheet (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "SLOT_PART_PORTS\|PAD_PART_PORTS" scripts/layout/write_lvs_netlist.py | head; ls xschem/ 2>/dev/null | head -30; grep -rln "s2d_slot" --include=*.sch --include=*.sym . | head; git log --oneline -3; git status --short | head
+```
+
+</details>
+
+*[Inspect the s2d_slot sheet pins (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls schematic/xschem/ | grep -i s2d_slot; grep -n "lab=\|name=p\|ipin\|opin\|iopin" schematic/xschem/s2d_slot.sch | head -40; wc -l schematic/xschem/s2d_slot.sch; ls schematic/xschem/*.sym | head; git log --oneline -3 -- schematic/xschem/s2d_slot.sch
+```
+
+</details>
+
+*[Inspect the symbol and its instances (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat schematic/xschem/s2d_slot.sym; grep -n "s2d_slot" schematic/xschem/s2d_sys.sch schematic/xschem/gf180mcu_IOPadSingle2Diff.sch; grep -rn "s2d_slot\.sym\|s2d_slot " --include=*.sch /home/user/gf180_cm_ip__single2diff2single | grep -v "^/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/schematic" | head
+```
+
+</details>
+
+*[Read the system sheet wiring (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p schematic/xschem/s2d_sys.sch; grep -n "vref" schematic/xschem/s2d_slot.sch | head
+```
+
+</details>
+
+*[Check build log and m12 cell (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -c 600 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log; echo; grep -n "def m12_cell" -A30 scripts/layout/build_slot.py | head -45
+```
+
+</details>
+
+*[Check the build process is running (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps aux | grep -c "[b]uild_strip"; ls -la /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/ | grep strip
+```
+
+</details>
+
+Running. Now the sheet, symbol and LVS-reference edits for the `vref` feed-through.
+
+*[Add vref feed-through port to sheet, symbol, LVS script (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p = "schematic/xschem/s2d_slot.sym"
+t = open(p).read()
+add = """L 4 -180 -40 -160 -40 {}
+T {vref} -155 -47 0 0 0.2 0.2 {}
+B 5 -182.5 -42.5 -177.5 -37.5 {name=vref dir=inout}
+"""
+assert "name=vref" not in t
+t = t.rstrip("\n") + "\n" + add
+open(p, "w").write(t)
+p = "schematic/xschem/s2d_slot.sch"
+t = open(p).read()
+assert "lab=vref" not in t
+lines = t.split("\n")
+i = [k for k, l in enumerate(lines) if "name=p11 lab=outn" in l][0]
+lines.insert(i + 1, "C {devices/iopin.sym} 60 -1100 0 1 {name=p_vref lab=vref}")
+lines.insert(i + 2, "T {vref: feed-through only, no device (layout-forced, task R: the 75 um strip carries vref from the pad edge to the slot side; BACKANNOTATION.md)} 90 -1108 0 0 0.2 0.2 {}")
+open(p, "w").write("\n".join(lines))
+p = "schematic/xschem/s2d_sys.sch"
+t = open(p).read()
+t = t.replace("N 700 -540 680.0 -540.0 {lab=vref}\n", "N 700 -540 680.0 -540.0 {lab=vref}\nN 700 -540 920 -540 {lab=vref}\n")
+open(p, "w").write(t)
+p = "scripts/layout/write_lvs_netlist.py"
+t = open(p).read()
+t = t.replace('SLOT_PART_PORTS = "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"',
+              'SLOT_PART_PORTS = "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref"  # vref: feed-through (task R strip)')
+open(p, "w").write(t)
+EOF
+grep -n "vref" schematic/xschem/s2d_sys.sch schematic/xschem/s2d_slot.sch scripts/layout/write_lvs_netlist.py | head; which xschem; ls netlist/ ; ls netlist/source 2>/dev/null | head
+```
+
+</details>
+
+*[Check how source netlists are generated (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -5 netlist/source/s2d_slot.spice netlist/source/s2d_sys.spice; ls schematic/xschem/xschemrc xschemrc 2>/dev/null; grep -rn "netlist/source" scripts/*.sh scripts/*.py Makefile 2>/dev/null | head -5
+```
+
+</details>
+
+*[Find s2d_slot subckt and instance lines (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^\.subckt s2d_slot\|^+" netlist/source/s2d_slot.spice | head -5; grep -n "Xslot\|^\.subckt" -A2 netlist/source/s2d_sys.spice | head -20; grep -rn "s2d_slot" /home/user/gf180_cm_ip__single2diff2single --include=*.spice -l | grep -v "/macros/gf180mcu_IOPadSingle2Diff/" | head
+```
+
+</details>
+
+*[Find s2d_slot instances in other netlists (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "s2d_slot$\|s2d_slot " macros/slot_16/netlist/source/slot_16.spice netlist/source/gf180_cm_ip__single2diff2single.spice macros/slot_16/netlist/standins/pads_behavioural.spice | head; grep -n "XS2D" -B2 -A2 macros/slot_16/netlist/source/slot_16.spice | head -20
+```
+
+</details>
+
+*[Find the slot's vref net name (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -on "s16_an_0_vref\|\bvref\b" macros/slot_16/netlist/source/slot_16.spice | sort | uniq -c | head; grep -n "^\.subckt slot_16" macros/slot_16/netlist/source/slot_16.spice | cut -c1-300
+```
+
+</details>
+
+*[Read the slot ports and vref line (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 15,18p macros/slot_16/netlist/source/slot_16.spice | cut -c1-400; sed -n 33p macros/slot_16/netlist/source/slot_16.spice | cut -c1-300
+```
+
+</details>
+
+Adding the `vref` port to the hand-written source netlists, then I'll check the route.
+
+*[Update source netlists and run sheet/split checks (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && python3 - <<'EOF'
+p = "netlist/source/s2d_slot.spice"
+t = open(p).read()
+old = ".subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn\n"
+assert old in t
+t = t.replace(old, "* vref: feed-through port, no device (layout-forced, task R: the 75 um strip s2d_slot carries vref from the pad\n"
+              "* edge to the slot side; docs/migration/l2-input-pad/BACKANNOTATION.md)\n"
+              ".subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref\n")
+open(p, "w").write(t)
+p = "netlist/source/s2d_sys.spice"
+t = open(p).read()
+old = "Xslot DVDD DVSS iref en_3v3 en_3v3_b vcm vbp x y outp outn s2d_slot\n"
+assert old in t
+t = t.replace(old, "Xslot DVDD DVSS iref en_3v3 en_3v3_b vcm vbp x y outp outn vref s2d_slot\n")
+open(p, "w").write(t)
+EOF
+python3 scripts/check_xschem.py 2>&1 | tail -8; python3 scripts/check_split.py 2>&1 | tail -4
+```
+
+</details>
+
+*[Regenerate s2d_slot LVS reference, show diff (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/layout/write_lvs_netlist.py --slot-part && git diff --stat; grep -n "^.subckt s2d_slot" netlist/lvs/s2d_slot_lvs.spice; git diff netlist/lvs/s2d_slot_lvs.spice | grep "^[-+]" | grep -v "^[-+][-+]" | cut -c1-150 | head -30; tail -c 400 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log
+```
+
+</details>
+
+*[Identify which primitive's dummy changed (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^\* ---\|XM4 vss vbnc" netlist/lvs/s2d_slot_lvs.spice | grep -B1 "XM4 vss vbnc"; grep -rn "W=20u\|W=4u" ../nmos_primitives/netlist/schematic/ncasc_s2d_pad*.spice 2>/dev/null | head -3; ls ../nmos_primitives/netlist/schematic/ | grep ncasc
+```
+
+</details>
+
+LVS reference regenerated (it also picks up l1-nmos-arrays' narrower ncasc end dummies, W 20 → 4 µm, and the new nsw/nen port orders). Checking the route now.
+
+*[Read the strip build log (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log | cut -c1-300 | tail -20; date -u +%H:%M
+```
+
+</details>
+
+*[Inspect the back-annotation file layout (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls docs/migration/l2-input-pad/; grep -n "^#\|^|" docs/migration/l2-input-pad/BACKANNOTATION.md | head -40
+```
+
+</details>
+
+*[Read the end of the back-annotation table (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 22,30p docs/migration/l2-input-pad/BACKANNOTATION.md | cut -c1-200
+```
+
+</details>
+
+*[Add back-annotation rows for vref and dummies (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-input-pad/BACKANNOTATION.md"
+t = open(p).read()
+anchor = "\n\nThe layout-forced changes for the sheets are items 1, 2, 5, 6, 7 and 8."
+i = t.index(anchor)
+row13 = ("\n| 13 | `vref` through `s2d_slot` (task R, 2026-12-08) | `vref` runs from the pad part to the slot beside `s2d_slot` | "
+         "the strip `s2d_slot` (195 x 75 um at slot x 0 in the input band, `build_strip.py`) fills the band between the pad and "
+         "the slot, so `vref` crosses it on Metal2 as a feed-through: pin at the west edge (y 45.0, from the pad) and at the east edge "
+         "(y 42.0, to the slot), no device on it | wiring R and C of about 200 um of Metal2 on `vref` (a reference input, low "
+         "impedance) [I] | DONE here: new port `vref` on `s2d_slot` (last in the port list), `s2d_sys` connects it; "
+         "slot_16's `XS2D` must connect it to `s16_an_0_vref` (l2-slot) | s2d_slot.sch / .sym (pin `vref`, no device), "
+         "s2d_sys.sch |\n"
+         "| 14 | ncasc end dummies (l1-nmos-arrays `e171c992`) | not in the source (dummies) | the narrow end dummies of "
+         "`ncasc_s2d_pad`: W 4 L 2 nf 4 (was W 20), gate `vbnc`, the rest on vss | less gate capacitance on `vbnc` [I] | none | none |")
+t = t[:i] + row13 + t[i:]
+t = t.replace("The layout-forced changes for the sheets are items 1, 2, 5, 6, 7 and 8.",
+              "The layout-forced changes for the sheets are items 1, 2, 5, 6, 7, 8 and 13 (13 done in the sheets on `claude/l2-input-pad`).")
+t = t.replace("Items 3, 4, 9, 10, 11 and 12 need no change in a sheet.", "Items 3, 4, 9, 10, 11, 12 and 14 need no change in a sheet.")
+open(p, "w").write(t)
+EOF
+grep -n "^| 1[34]" docs/migration/l2-input-pad/BACKANNOTATION.md | cut -c1-120; ls -la /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log
+```
+
+</details>
+
+*[Read the strip build log (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log
+```
+
+</details>
+
+*[Inspect the router's terminal error and grid (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && ls .cache/l2slot_eea9710f/; grep -n "no path to terminal" -B5 .cache/l2slot_eea9710f/router.py | head -30; grep -n "GRID\s*=\|def to_grid\|def g(\|ORIGIN" .cache/l2slot_eea9710f/router.py | head
+```
+
+</details>
+
+First route attempt left 6 terminals unconnected (vss, en_b, vbnc, y); I'm locating them in the placement to fix it.
+
+*[Find error source in router (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "no path to terminal" .cache/l2slot_eea9710f/*.py | head; grep -n "^GRID\|PITCH\s*=\|^G\s*=\|0\.70\|0\.7\b" .cache/l2slot_eea9710f/router.py | head
+```
+
+</details>
+
+*[Read router terminal handling (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 560,610p .cache/l2slot_eea9710f/s16_core.py; grep -n "def gx\|def snap\|def to_g\|origin" .cache/l2slot_eea9710f/s16_core.py | head
+```
+
+</details>
+
+*[Inspect route report and grid origin (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; d=json.load(open('.cache/s2d_slot_strip_route.json')); print(list(d.keys())); print({k:(v if not isinstance(v,(list,dict)) or len(str(v))<400 else str(v)[:400]) for k,v in d.items()})" | head -30; grep -n "x0\s*=\|y0\s*=\|def node_xy\|def xy(" .cache/l2slot_eea9710f/s16_core.py .cache/l2slot_eea9710f/router.py | head
+```
+
+</details>
+
+*[Check the place-only path and router origin (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "place.only\|place_only" -A6 build_strip.py | head -30; grep -n "def node\|def xy\|self.x0\|self.ox\|ORG" .cache/l2slot_eea9710f/router.py | head
+```
+
+</details>
+
+*[Read grid creation and the build main loop (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "Grid(" .cache/l2slot_eea9710f/s16_core.py | head -3; sed -n 160,202p build_strip.py
+```
+
+</details>
+
+*[Read placement table in build_strip (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 100,152p build_strip.py
+```
+
+</details>
+
+Locating the failed terminals by dumping each placed cell's pin labels for the failing nets.
+
+*[List label positions of failing nets (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_labels.py <<'EOF'
+import os, sys
+sys.path.insert(0, os.getcwd())
+import klayout.db as kdb
+import build_strip as T
+S = T.S
+C = S.CACHE
+gds = dict(S.GDS)
+gds["s2d_m12r"] = os.path.join(C, "s2d_m12r.gds")
+gds["s2d_cas"] = os.path.join(C, "s2d_cas.gds")
+gds["s2d_ld"] = os.path.join(C, "s2d_ld.gds")
+want = set(sys.argv[1:])
+for i, c, x, y, o, n in T.PLACE:
+    x += T.DX
+    ly = kdb.Layout(); ly.read(gds[c])
+    top = ly.top_cells()[0] if len(ly.top_cells()) == 1 else ly.cell(c)
+    ob = kdb.Region(top.begin_shapes_rec(ly.layer(0, 0))).bbox()
+    print(f"{i:4s} {c:24s} at ({x:.2f},{y:.2f}) outline {ob.width()*ly.dbu:.2f} x {ob.height()*ly.dbu:.2f} (ll {ob.left*ly.dbu:.2f},{ob.bottom*ly.dbu:.2f})")
+    for li in ly.layer_indexes():
+        info = ly.get_info(li)
+        for s in top.shapes(li).each(kdb.Shapes.STexts):
+            t = s.text
+            net = n.get(t.string, t.string)
+            if net in want:
+                print(f"      {t.string:8s}->{net:6s} L{info.layer}/{info.datatype} ({x + t.x*ly.dbu:.2f}, {y + t.y*ly.dbu:.2f})")
+EOF
+python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_labels.py vss en_b vbnc y 2>&1 | head -60
+```
+
+</details>
+
+*[Find ground and port handling in router (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "GROUND\|PORT_EDGE\|def port_point" .cache/l2slot_eea9710f/s16_core.py | head -30
+```
+
+</details>
+
+*[Read terminal collection and access code (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 170,200p .cache/l2slot_eea9710f/s16_core.py; sed -n 515,560p .cache/l2slot_eea9710f/s16_core.py
+```
+
+</details>
+
+*[Read the glue access generator (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def glue_accesses" -A60 .cache/l2slot_eea9710f/s16_core.py | head -90
+```
+
+</details>
+
+*[Compare router config of the old slot build (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "GROUND\|SHIELD\|KEEPOUT\|M2_PIN_JOG\|GLUE" build_slot.py | head -20; grep -n "M2_PIN_JOG" -B2 -A25 .cache/l2slot_eea9710f/s16_core.py | grep -n "def \|JOG\|node=(1" | head
+```
+
+</details>
+
+*[Read old slot rails and M2 jog access code (in the cloud container; 67 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 284,320p build_slot.py; sed -n 416,445p .cache/l2slot_eea9710f/s16_core.py; grep -n "^JOGS" -A3 .cache/l2slot_eea9710f/s16_core.py
+```
+
+</details>
+
+*[Read router loader and centroid (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def load_router" -A16 build_slot.py; grep -n "def centroid" -A8 .cache/l2slot_eea9710f/s16_core.py; git check-ignore -v .cache/l2slot_eea9710f/s16_core.py
+```
+
+</details>
+
+*[Check route attempts so far (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log | cut -c1-400; date -u +%H:%M
+```
+
+</details>
+
+*[Make an instrumented router copy for debugging (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+nproc; D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/dbg_router; mkdir -p $D; cp /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l2slot_eea9710f/*.py $D/; cd $D && python3 - <<'EOF'
+p = "s16_core.py"
+t = open(p).read()
+old = 'tl.append(ok["node"])'
+assert t.count(old) == 1
+t = t.replace(old, 'tl.append(ok["node"]); TERM_OWNER[ok["node"]] = (inst, round(ok["x"], 2), round(ok["y"], 2))')
+old2 = 'rep["failed"].append(f"{net}: no path to terminal {t}")'
+assert t.count(old2) == 1
+t = t.replace(old2, 'rep["failed"].append(f"{net}: no path to terminal {t} {TERM_OWNER.get(t)}")')
+t = t.replace("GROUND = \"vss\"", "TERM_OWNER = {}\nGROUND = \"vss\"", 1)
+open(p, "w").write(t)
+EOF
+grep -n "TERM_OWNER" s16_core.py | head
+```
+
+</details>
+
+*[Run an instrumented single route attempt (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cat > $SP/dbg_strip.py <<EOF
+import importlib, os, sys
+L = "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout"
+sys.path.insert(0, L)
+import build_strip as T
+S = T.S
+S.CACHE = "$SP/dbg_cache"
+os.makedirs(S.CACHE, exist_ok=True)
+def load_router():
+    sys.path.insert(0, "$SP/dbg_router")
+    return importlib.import_module("s16_core")
+S.load_router = load_router
+sys.argv = [sys.argv[0], "$SP/dbg_strip.gds.gz", "--place-only"] + sys.argv[1:]
+sys.exit(T.main())
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && (timeout 900 python3 $SP/dbg_strip.py > $SP/dbg_strip.log 2>&1; echo "exit $?" >> $SP/dbg_strip.log) &
+sleep 5; cat $SP/dbg_strip.log
+```
+
+</details>
+
+*[Wait and read both route logs (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 150; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/dbg_strip.log | cut -c1-900; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log | cut -c1-500
+```
+
+</details>
+
+*[Read the instrumented route result (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cat $SP/dbg_strip.log | cut -c1-1200; echo; cat $SP/strip_build.log | cut -c1-600
+```
+
+</details>
+
+The debug route is still running (detached); the main run is on attempt 2. Checking processes.
+
+*[List running Python processes (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps aux | grep "[p]ython3" | cut -c1-200; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Widen the south-row channels to 4 um (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+rep = [('("EN", "nen_s2d_pad", 94.5, Y_S,', '("EN", "nen_s2d_pad", 97.03, Y_S,'),
+       ('("CAS", "s2d_cas", 94.5, 18.2,', '("CAS", "s2d_cas", 97.03, 18.2,'),
+       ('("SW", "nsw_s2d_pad", 127.0, Y_S,', '("SW", "nsw_s2d_pad", 129.98, Y_S,'),
+       ('("CL", "capl_pair", 127.0, 16.7,', '("CL", "capl_pair", 131.5, 16.7,'),
+       ('("TL", "pmos_s2d_bias_tails", 155.2, Y_S,', '("TL", "pmos_s2d_bias_tails", 160.71, Y_S,')]
+for a, b in rep:
+    assert t.count(a) == 1, a
+    t = t.replace(a, b)
+t = t.replace("SNK_W = 62.18\n", "SNK_W = 62.18\n# 4.0 um channels between the south-row cells (TR|EN, EN|SW, SW|TL): their W/E pins share them\n", 1)
+open(p, "w").write(t)
+EOF
+grep -n '"EN"\|"CAS"\|"SW"\|"CL"\|"TL"' build_strip.py | cut -c1-80
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).]*
+
+*[Wait for the debug route's first result (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; until [ -s $SP/dbg_strip.log ]; do sleep 5; done; cut -c1-1500 $SP/dbg_strip.log; cut -c1-600 $SP/strip_build.log
+```
+
+</details>
+
+While the debug route runs, I'm preparing the DRC/LVS check run for the strip.
+
+*[List layout scripts and verification dirs (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && ls scripts/layout/ | head -50; ls scripts/*.sh 2>/dev/null; ls verification/ | head
+```
+
+</details>
+
+*[Read the check runner script (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p scripts/layout/run_checks.sh; ls verification/s2d_slot/
+```
+
+</details>
+
+*[Read the earlier s2d_slot results format (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat verification/s2d_slot/RESULTS.txt | head -40; ls verification/s2d_slot/negative verification/s2d_slot/render
+```
+
+</details>
+
+*[Wait for the debug route result (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; until [ -s $SP/dbg_strip.log ] || ! pgrep -f dbg_strip.py >/dev/null; do sleep 5; done; cut -c1-1500 $SP/dbg_strip.log; echo ---; cut -c1-600 $SP/strip_build.log
+```
+
+</details>
+
+*[Read pin polygon collection and rail cell (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && sed -n 150,170p .cache/l2slot_eea9710f/s16_core.py; grep -n "def rail_cell" -A40 build_strip.py | head -50
+```
+
+</details>
+
+*[Called TaskStop (1 lines of output).]*
+
+*[Set rail height 2.6 and fixed south row y (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = "RAIL = 2.8                      # rail height (Metal1 + Metal2 + Metal3)"
+assert a in t
+t = t.replace(a, "RAIL = 2.6                      # rail height (Metal1 + Metal2 + Metal3); 2.6 keeps the router's grid row\n"
+                 "                                # y 3.15 free beside the vss rail (its only access row below the cells)")
+a = "Y_S, Y_N = RAIL + 1.2, 42.2"
+assert a in t
+t = t.replace(a, "Y_S, Y_N = 4.0, 42.2")
+open(p, "w").write(t)
+EOF
+grep -n "^RAIL\|^Y_S" build_strip.py; pgrep -f build_strip.py || echo none
+```
+
+</details>
+
+*[Run the full instrumented strip route (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; sed -i 's/"--place-only"\] + sys.argv\[1:\]/] + sys.argv[1:]/' $SP/dbg_strip.py; grep -n "sys.argv =" $SP/dbg_strip.py; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && date -u +%H:%M:%S; timeout 2700 python3 $SP/dbg_strip.py > $SP/dbg_strip.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; cut -c1-1200 $SP/dbg_strip.log
+```
+
+</details>
+
+While it routes: committing the `vref` port changes and telling l2-slot about the extra `XS2D` node.
+
+*[Commit and push the vref port changes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/s2d_slot.sch macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/s2d_slot.sym macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/s2d_sys.sch macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_sys.spice macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice macros/gf180mcu_IOPadSingle2Diff/scripts/layout/write_lvs_netlist.py docs/migration/l2-input-pad/BACKANNOTATION.md && git commit -q -F - <<'EOF'
+l2-input-pad, task R: vref feed-through port on s2d_slot (layout-forced by the 75 um strip)
+
+The strip s2d_slot fills the input band between the pad and the slot, so vref crosses it on Metal2
+(west pin y 45.0 from the pad, east pin y 42.0 to the slot), no device on it. New last port vref on
+s2d_slot: sheet + symbol + source netlist; s2d_sys connects it; LVS reference regenerated (also picks up
+l1-nmos-arrays' narrow ncasc end dummies and the new nsw/nen port orders). check_xschem: 10 of 10 sheets
+match; check_split: 0 mismatches. BACKANNOTATION.md items 13 and 14. slot_16's XS2D needs the extra node
+(s16_an_0_vref; l2-slot's file).
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push -q -u origin claude/l2-input-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git ls-remote origin claude/l2-input-pad
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Scan the floorplan doc for values to update (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^#\|195\|200\|257\|origin" docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md | head -40; wc -l docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md
+```
+
+</details>
+
+*[Read the final-plan section (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 219,279p docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md
+```
+
+</details>
+
+*[Wait for the first attempt of the new route (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; until [ -s $SP/dbg_strip.log ] || ! pgrep -f dbg_strip.py >/dev/null; do sleep 5; done; cut -c1-1500 $SP/dbg_strip.log; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Read fixed metal blocking and JOGS (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && sed -n 120,150p .cache/l2slot_eea9710f/s16_core.py; grep -n "^JOGS\|JOGS =" .cache/l2slot_eea9710f/*.py
+```
+
+</details>
+
+*[List pins of the north-row cells (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 $SP/strip_labels.py dd lp ln vcmfb vdd outp outn vbpc 2>&1 | sed -n '/^LC\|^PD\|^LD/,$p' | grep -v "^SNK\|^TR\|^EN\|^CAS\|^SW\|^CL\|^TL\|^IP\|^M12"
+```
+
+</details>
+
+*[Read the pin stub extension helper (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def ext_cell" -A32 build_slot.py
+```
+
+</details>
+
+*[Raise vss rail centre line and stub the loads' dd pin (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f dbg_strip.py; python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+rep = [
+ ('def rail_cell(path, net, length, height, land_y1, land_y2, tap=False):',
+  'def rail_cell(path, net, length, height, land_y1, land_y2, tap=False, y0=0.0):'),
+ ('substrate tap (COMP, Pplus, contacts) under the rail west of the landing, dualgate over it. Outline = the rail."""',
+  'substrate tap (COMP, Pplus, contacts) under the rail west of the landing, dualgate over it. y0: the rail\'s metal starts\n'
+  '    there (the vss rail: 0.3, so that its centre line lies 2 grid steps below the router\'s free row y 3.15, the reach of\n'
+  '    the router\'s pin jogs). Outline = 0..length x 0..height."""'),
+ ('    for bx in (Box(0, 0, length, height), Box(length - LAND_W, land_y1, length, land_y2)):',
+  '    for bx in (Box(0, y0, length, height), Box(length - LAND_W, land_y1, length, land_y2)):'),
+ ('        cb = Box(0.4, 0.6, length - LAND_W - 0.6, height - 0.6)',
+  '        cb = Box(0.4, y0 + 0.6, length - LAND_W - 0.6, height - 0.6)'),
+ ('    for net, y, ly1, ly2, tap in (("vss", 0.0, 0.0, LAND_H, True), ("vdd", BAND - RAIL, RAIL - LAND_H, RAIL, False)):\n'
+  '        gds[f"s2dpin_{net}"] = rail_cell(os.path.join(C, f"s2dpin_rail_{net}.gds"), net, rl, RAIL, ly1, ly2, tap)',
+  '    for net, y, ly1, ly2, tap, y0 in (("vss", 0.0, 0.0, LAND_H, True, 0.3),\n'
+  '                                      ("vdd", BAND - RAIL, RAIL - LAND_H, RAIL, False, 0.0)):\n'
+  '        gds[f"s2dpin_{net}"] = rail_cell(os.path.join(C, f"s2dpin_rail_{net}.gds"), net, rl, RAIL, ly1, ly2, tap, y0)'),
+ ('    gds["s2d_ld"] = S.ext_cell(os.path.join(C, "s2d_ld.gds"), os.path.join(S.P, "pmos_s2d_loads.gds"),\n'
+  '                               "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5)])',
+  '    gds["s2d_ld"] = S.ext_cell(os.path.join(C, "s2d_ld_strip.gds"), os.path.join(S.P, "pmos_s2d_loads.gds"),\n'
+  '                               "pmos_s2d_loads", "s2d_ld", [("lp", "N", 1.5), ("dd", "N", 1.5)])   # dd: to the north channel'),
+]
+for a, b in rep:
+    assert t.count(a) == 1, a[:60]
+    t = t.replace(a, b)
+open(p, "w").write(t)
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; sed -i 's/s2d_ld.gds")/s2d_ld_strip.gds")/' $SP/strip_labels.py; python3 -c "import ast;ast.parse(open('build_strip.py').read())" && echo ok
+```
+
+</details>
+
+*[Rerun the instrumented strip route (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && date -u +%H:%M:%S; timeout 2700 python3 $SP/dbg_strip.py > $SP/dbg_strip.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; cut -c1-1500 $SP/dbg_strip.log
+```
+
+</details>
+
+*[See how the earlier negative test was made (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -n "^Xa2" -A3 netlist/lvs/s2d_slot_lvs.spice | head; grep -n "^Xa2" -A3 verification/s2d_slot/negative/s2d_slot_wrong_u0_xy.spice | head; head -3 verification/s2d_slot/negative/s2d_slot_wrong_u0_xy.spice
+```
+
+</details>
+
+*[Prepare the strip check script (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cat > $SP/check_strip.sh <<'EOF'
+#!/bin/bash
+# checks of the strip s2d_slot (task R): DRC, Magic+netgen LVS, negative test
+set -u
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff
+V=verification/s2d_slot_strip
+mkdir -p $V/negative
+date -u +%H:%M:%S
+bash scripts/layout/run_checks.sh layout/klayout/s2d_slot_strip.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice $V
+sed 's/^Xa2 outp yc a2_u0_sa vcm xc a2_u0_sb /Xa2 outp xc a2_u0_sa vcm yc a2_u0_sb /' netlist/lvs/s2d_slot_lvs.spice > $V/negative/s2d_slot_wrong_u0_xy.spice
+cmp -s netlist/lvs/s2d_slot_lvs.spice $V/negative/s2d_slot_wrong_u0_xy.spice && echo "negative: sed did not change the netlist"
+bash ../gf180_cm_io/scripts/lvs_magic.sh "$(realpath layout/klayout/s2d_slot_strip.gds.gz)" s2d_slot "$(realpath $V/negative/s2d_slot_wrong_u0_xy.spice)" s2d_slot "$(realpath -m $V/negative/magic_lvs)" | sed 's/^/negative: /'
+date -u +%H:%M:%S
+EOF
+chmod +x $SP/check_strip.sh; ls ../gf180_cm_io/scripts/lvs_magic.sh
+```
+
+</details>
+
+Route attempt with the rail and dd-stub fixes is running; check script for DRC/LVS/negative test is ready. Waiting for the first attempt result.
+
+*[Wait for the first attempt result (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; until [ -s $SP/dbg_strip.log ] || ! pgrep -f dbg_strip.py >/dev/null; do sleep 5; done; cut -c1-1500 $SP/dbg_strip.log; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Read router keepout semantics (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && grep -n "def block_box" -A12 .cache/l2slot_eea9710f/router.py; grep -n "def block_region" -A14 .cache/l2slot_eea9710f/router.py | head -20
+```
+
+</details>
+
+*[Add LD keepout and ln stub, make second runner (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = '[("lp", "N", 1.5), ("dd", "N", 1.5)])   # dd: to the north channel'
+assert a in t
+t = t.replace(a, '[("lp", "N", 1.5), ("dd", "N", 1.5), ("ln", "N", 1.5)])   # to the north channel')
+a = "                 (0, 0.0, 0.0, 0.6, BAND)]                                       # Metal1 clear of the pad's rail"
+assert a in t
+t = t.replace(a, "                 (0, 0.0, 0.0, 0.6, BAND),                                       # Metal1 clear of the pad's rail\n"
+                 "                 (1, LD_X + DX + 38.0, Y_N, LD_X + DX + 44.02, Y_N + 21.3)]      # LD's east part: its pins (lp, dd, ln)\n"
+                 "                                                                               # leave north, not walled in")
+a = '    ("LD", "s2d_ld", 142.2, Y_N,'
+assert a in t
+t = t.replace(a, '    ("LD", "s2d_ld", LD_X, Y_N,')
+a = "SNK_W = 62.18\n"
+t = t.replace(a, "SNK_W = 62.18\nLD_X = 142.2\n", 1)
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('build_strip.py').read())" && grep -n "LD_X" build_strip.py
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; sed -e "s#dbg_cache\"#dbg_cache2\"#" -e "s#dbg_strip.gds.gz#dbg_strip2.gds.gz#" $SP/dbg_strip.py > $SP/dbg_strip2.py; grep -n "cache2\|strip2" $SP/dbg_strip2.py
+```
+
+</details>
+
+*[Run variant with LD keepout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && date -u +%H:%M:%S; timeout 2700 python3 $SP/dbg_strip2.py > $SP/dbg_strip2.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; cut -c1-1500 $SP/dbg_strip2.log
+```
+
+</details>
+
+*[Check notes worktree and RUNLOG tail (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -5; git log --oneline -2; tail -30 sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md | cut -c1-250
+```
+
+</details>
+
+*[Append RUNLOG entries and push notes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 17:25 owner (via coordinator a395f552): "Make it faster if you can, in particular for the next 90 minutes." Pace:
+  settle strip length / pins / Metal3 with l2-slot by 18:15, then start the strip layout at once with today's cells.
+- 17:25 l2-slot's answers: strip y = slot y - 257.355; L = 195; east pins (M2, 0.38 x 1.2) outp 58.0, outn 54.0,
+  vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0, en_3v3_b 18.0; landings vdd y 67..75, vss y 0..8 (M2 + M3 exposed);
+  the strip owns all layers; harness Metal3 strip x 0.24..4.24, y 15.34..59.66 (my M3 >= 0.30 away), Metal1 x >= 0.255.
+  vref crosses the strip: layout-forced port. Confirmed to l2-slot and the coordinator.
+- 17:40 builder scripts/layout/build_strip.py (9d8145bd): two rows, rails M1+M2+M3, the vss rail with a P+ tap, M12
+  prefab rotated (s2d_m12r), l1 cells from migration 163a80d9. First full route: 6 open terminals (1.5 um channels
+  shared by four W/E pins each; the vss rail's only access node at its west end, a dead end).
+- 18:00 vref port (6a58a8c0): sheet + symbol + source + LVS netlists, s2d_sys; check_xschem 10/10, check_split 0;
+  BACKANNOTATION items 13 (vref), 14 (narrow ncasc end dummies). l2-slot told to append s16_an_0_vref to XS2D; the
+  coordinator to merge both together.
+- 18:05 fixes: 4 um channels between the south-row cells; vss rail metal y 0.3..2.6 (centre line within the router's
+  2-step jog reach of the free row y 3.15); loads' lp / dd / ln stubs north + an M2 keepout over the loads' east part
+  (their pins leave north instead of being walled in). Route: vss solved, dd open on the first variant; second variant
+  running.
+EOF
+git add -A && git commit -q -m "l2-input-pad: RUNLOG (task R, strip interface, first routes, vref port)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3; do git push -q origin HEAD:sudel_buecher 2>&1 | tail -2 && break; done; git fetch -q origin sudel_buecher && git merge-base --is-ancestor HEAD FETCH_HEAD && echo pushed || echo "NOT pushed"
+```
+
+</details>
+
+*[Merge remote notes branch and push again (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD 2>&1 | tail -2; git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git fetch -q origin sudel_buecher && git merge-base --is-ancestor HEAD FETCH_HEAD && echo pushed || echo "NOT pushed"
+```
+
+</details>
+
+*[Wait for the second variant's first attempt (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; until { [ -s $SP/dbg_strip2.log ] || ! pgrep -f dbg_strip2.py >/dev/null; } ; do sleep 5; done; echo "== run1"; cut -c1-800 $SP/dbg_strip.log; echo "== run2"; cut -c1-800 $SP/dbg_strip2.log; date -u +%H:%M:%S
+```
+
+</details>
+
+Variant 2 (keepout) made it worse, so I'm dropping it. Variant 1 solved dd on its second attempt (only vbpc open now) and keeps iterating.
+
+*[Revert keepout variant, keep run-1 configuration (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f dbg_strip2.py; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = '[("lp", "N", 1.5), ("dd", "N", 1.5), ("ln", "N", 1.5)])   # to the north channel'
+assert a in t
+t = t.replace(a, '[("lp", "N", 1.5), ("dd", "N", 1.5)])   # dd: to the north channel')
+a = ("                 (0, 0.0, 0.0, 0.6, BAND),                                       # Metal1 clear of the pad's rail\n"
+     "                 (1, LD_X + DX + 38.0, Y_N, LD_X + DX + 44.02, Y_N + 21.3)]      # LD's east part: its pins (lp, dd, ln)\n"
+     "                                                                               # leave north, not walled in")
+assert a in t
+t = t.replace(a, "                 (0, 0.0, 0.0, 0.6, BAND)]                                       # Metal1 clear of the pad's rail")
+open(p, "w").write(t)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git diff --stat; git diff macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_strip.py | grep "^[-+]" | cut -c1-140
+```
+
+</details>
+
+*[Run variant with LC/PD shifted east 1.4 um (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; sed -e "s#dbg_cache\"#dbg_cache3\"#" -e "s#dbg_strip.gds.gz#dbg_strip3.gds.gz#" $SP/dbg_strip.py > $SP/dbg_strip3.py; python3 - <<EOF
+p = "$SP/dbg_strip3.py"
+t = open(p).read()
+t = t.replace("S.load_router = load_router\n", "S.load_router = load_router\nT.PLACE = [(i, c, x + (1.4 if i in ('LC', 'PD') else 0.0), y, o, n) for i, c, x, y, o, n in T.PLACE]\n")
+open(p, "w").write(t)
+EOF
+grep -n "T.PLACE" $SP/dbg_strip3.py; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && date -u +%H:%M:%S; timeout 2700 python3 $SP/dbg_strip3.py > $SP/dbg_strip3.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; cut -c1-1500 $SP/dbg_strip3.log
+```
+
+</details>
+
+*[Confirm the variant 3 run started (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; head -20 $SP/dbg_strip3.log; grep -n "T.PLACE" $SP/dbg_strip3.py; pgrep -f dbg_strip3.py | head -2
+```
+
+</details>
+
+*[Wait for next route result from either run (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; until [ "$(grep -c '' $SP/dbg_strip.log)" -ge 3 ] || [ -s $SP/dbg_strip3.log ] || ! pgrep -f "dbg_strip.py" >/dev/null; do sleep 5; done; echo "== run1"; cut -c1-700 $SP/dbg_strip.log; echo "== run3"; cut -c1-700 $SP/dbg_strip3.log; date -u +%H:%M:%S
+```
+
+</details>
+
+The coordinator asks for a WIP push now. I'll package the latest routed state (attempt 2: 2 open terminals) as the WIP layout with the builder.
+
+*[Snapshot the latest routed raw layout (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; ls -la --time-style=+%H:%M:%S $SP/dbg_cache/s2d_slot_strip_routed.gds $SP/dbg_cache/s2d_slot_strip_route.json; cp $SP/dbg_cache/s2d_slot_strip_routed.gds $SP/wip_raw.gds; cp $SP/dbg_cache/s2d_slot_strip_route.json $SP/wip_route.json; python3 -c "import json;print(json.load(open('$SP/wip_route.json'))['failed'])"
+```
+
+</details>
+
+*[Write the WIP strip layout from the snapshot (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<EOF
+import json, sys, os
+sys.path.insert(0, os.getcwd())
+import build_strip as T
+r = json.load(open("$SP/wip_route.json"))
+T.finish("$SP/wip_raw.gds", "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz", r, (T.LENGTH, T.BAND))
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && ls -la layout/klayout/s2d_slot_strip.gds.gz && python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read("layout/klayout/s2d_slot_strip.gds.gz")
+t = ly.top_cells(); print([c.name for c in t], [ (c.dbbox().width(), c.dbbox().height()) for c in t])
+EOF
+```
+
+</details>
+
+*[Commit and push the WIP strip layout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_strip.py macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz && git commit -q -F - <<'EOF'
+l2-input-pad, task R: WIP strip s2d_slot (195 x 75 um), 2 open terminals, NOT checked
+
+WIP for the owner's review (coordinator 18:15). layout/klayout/s2d_slot_strip.gds.gz, cell s2d_slot,
+195 x 75 um, from build_strip.py at this commit (route attempt 2 of the current run, finished with
+finish()). Today's l1 cells from migration 163a80d9.
+
+Checked: outline 195 x 75 (PR boundary 0/0), pins west (outn 55.0, outp 50.0, vref 45.0, vbp 38.03,
+vcm 35.2, x 30.0, y 25.0) and east (outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0,
+en_3v3_b 18.0) as agreed with l2-slot; rails vss (bottom, with P+ tap) and vdd (top) M1+M2+M3 with the
+east landings; Metal3 only in rails/landings + 3 router shapes.
+NOT complete: 2 terminals unrouted (vdd at PD 134.81/61.25, lp at LC 128.65/43.75), so LVS will not
+match yet. NOT run: DRC, LVS, negative test, render.
+
+Builder changes since 9d8145bd: 4 um channels between the south-row cells (EN, CAS, SW, CL, TL moved
+east); vss rail metal y 0.3..2.6 and rails 2.6 um (the router's pin jogs reach 2 grid steps, the free row
+is y 3.15); loads' dd pin stubbed north like lp.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l2-input-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1; git ls-remote origin claude/l2-input-pad
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Running a DRC on the WIP layout meanwhile, to catch placement-level spacing problems early.
+
+*[DRC the WIP strip layout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; mkdir -p $SP/wip_drc; K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech; cd $SP/wip_drc && date -u +%H:%M:%S && klayout -b -r $K/drc/gf180mcu.drc -rd input=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz -rd topcell=s2d_slot -rd report=$SP/wip_drc/s.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=2 -rd decks=all,-density,-antenna > $SP/wip_drc/drc.log 2>&1; date -u +%H:%M:%S; python3 -c "
+import klayout.rdb as r,sys; d=r.ReportDatabase(''); d.load('$SP/wip_drc/s.lyrdb'); c={x.name(): x.num_items() for x in d.each_category() if x.num_items()}; print(sum(c.values()), c)"
+```
+
+</details>
+
+*[Find how the earlier render was made (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format="%h %s" -1 -- macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot/render/s2d_slot.png | cut -c1-150; grep -rln "render" macros/gf180mcu_IOPadSingle2Diff/scripts/*.py macros/gf180mcu_IOPadSingle2Diff/scripts/layout/*.py 2>/dev/null | head; ls scripts/ | grep -i render
+```
+
+</details>
+
+*[Search for the render tool used earlier (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "render\|png" /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl 2>/dev/null | grep -o "[a-zA-Z0-9_./-]*render[a-zA-Z0-9_./-]*\.py" | sort | uniq -c | head; ls ~/.claude 2>/dev/null | head -3; find / -name "sak-render.py" -not -path "*/proc/*" 2>/dev/null | head -2
+```
+
+</details>
+
+*[Read DRC and route variant results (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/be250kac1.output; echo ==3; cut -c1-1200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bmnoa95c0.output; echo ==1; cut -c1-700 $SP/dbg_strip.log
+```
+
+</details>
+
+Variant 3 (LC/PD shifted 1.4 µm east) routed completely on the first attempt. Adopting it, stopping the other run, and checking DRC: the WIP had 432 via-rule items (V1.1/V1.2a/V2.1/V2.2a) to trace.
+
+*[Adopt LC/PD shift and inspect WIP via DRC items (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "dbg_strip.py" ; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+for a, b in (('("LC", "pmos_s2d_load_cascodes", 123.3, Y_N,', '("LC", "pmos_s2d_load_cascodes", 124.7, Y_N,'),
+             ('("PD", "pmos_s2d_pd_switches", 123.3, 59.2,', '("PD", "pmos_s2d_pd_switches", 124.7, 59.2,')):
+    assert t.count(a) == 1, a
+    t = t.replace(a, b)
+t = t.replace("# 4.0 um channels between the south-row cells (TR|EN, EN|SW, SW|TL): their W/E pins share them\n",
+              "# 4.0 um channels between the south-row cells (TR|EN, EN|SW, SW|TL): their W/E pins share them;\n"
+              "# LC / PD 2.92 um east of M12 (the column for vbpc, lp and vdd into the north row)\n")
+open(p, "w").write(t)
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 - <<EOF
+import klayout.rdb as r
+d = r.ReportDatabase(''); d.load('$SP/wip_drc/s.lyrdb')
+for cat in d.each_category():
+    if not cat.num_items(): continue
+    xs = []
+    for it in d.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            s = v.to_string()
+            xs.append(s[:90])
+    print(cat.name(), cat.num_items(), xs[:3])
+EOF
+```
+
+</details>
+
+*[Print WIP DRC item locations (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 - <<EOF
+import klayout.rdb as r
+d = r.ReportDatabase(''); d.load('$SP/wip_drc/s.lyrdb')
+for cat in d.each_category():
+    if not cat.num_items(): continue
+    xs = []
+    for it in d.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            xs.append(str(v)[:80])
+    print(cat.name(), cat.num_items(), cat.description()[:70], xs[:2])
+EOF
+```
+
+</details>
+
+*[Print WIP DRC item locations (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 - <<EOF
+import klayout.rdb as r
+d = r.ReportDatabase(''); d.load('$SP/wip_drc/s.lyrdb')
+for cat in d.each_category():
+    if not cat.num_items(): continue
+    xs = []
+    for it in d.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            xs.append(str(v)[:80])
+    print(cat.name(), cat.num_items(), str(cat.description)[:70], xs[:2])
+EOF
+```
+
+</details>
+
+The via errors are only where the rail's and the landing's via arrays overlap at the east end (x 192..195). Fixing `rail_cell` so the two via arrays don't overlap while the metal stays continuous.
+
+*[Read via and metal box helpers (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && grep -n "^def via\|^def m_box" -A14 l2lib.py | head -40; grep -n "^import\|^from\|^L = \|import l2lib" build_strip.py | head
+```
+
+</details>
+
+*[Fix rail via overlap and run the real build (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = ("    for bx in (Box(0, y0, length, height), Box(length - LAND_W, land_y1, length, land_y2)):\n"
+     "        L.via(b, bx, \"m1\", \"m2\")\n"
+     "        L.via(b, bx, \"m2\", \"m3\")\n")
+assert a in t
+t = t.replace(a,
+     "    rail, land = Box(0, y0, length, height), Box(length - LAND_W, land_y1, length, land_y2)\n"
+     "    for m in (\"m1\", \"m2\", \"m3\"):\n"
+     "        b.box(m, rail)\n"
+     "    # via arrays: the rail west of the landing (0.5 um apart, so the two arrays keep the via spacing) and the landing\n"
+     "    for bx in (Box(0, y0, length - LAND_W - 0.5, height), land):\n"
+     "        L.via(b, bx, \"m1\", \"m2\")\n"
+     "        L.via(b, bx, \"m2\", \"m3\")\n")
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('build_strip.py').read())" && echo ok; date -u +%H:%M:%S; timeout 2400 python3 build_strip.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; cut -c1-600 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log
+```
+
+</details>
+
+Real build running (same configuration as variant 3, plus the via fix). Meanwhile DRC on variant 3's output to catch other issues (e.g. the 0.12 µm PD–LD gap).
+
+*[DRC the fully routed variant 3 (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; mkdir -p $SP/v3_drc; K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech; cd $SP/v3_drc && klayout -b -r $K/drc/gf180mcu.drc -rd input=$SP/dbg_strip3.gds.gz -rd topcell=s2d_slot -rd report=$SP/v3_drc/s.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=3 -rd decks=all,-density,-antenna > $SP/v3_drc/drc.log 2>&1; python3 - <<EOF
+import klayout.rdb as r
+d = r.ReportDatabase(''); d.load('$SP/v3_drc/s.lyrdb')
+for cat in d.each_category():
+    if not cat.num_items(): continue
+    xs = []
+    for it in d.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            xs.append(str(v)[:80])
+    print(cat.name(), cat.num_items(), str(cat.description)[:60], xs[:2])
+EOF
+```
+
+</details>
+
+Besides the via overlap (fixed), the only DRC item is DV.2: dualgate gap 0.12 µm between PD and LD. Adding a dualgate closing (gaps < 0.6 µm merged; all devices here are 6 V) to `finish()`.
+
+*[Add dualgate gap merge to finish() (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = "    fills = S.fill_notches(ly, top)\n"
+assert a in t
+t = t.replace(a, a + "    # DV.2: Dualgate gaps below the space rule between neighbouring cells (PD | LD 0.12 um) are merged; every device\n"
+                     "    # of the strip is a 6 V device under Dualgate\n"
+                     "    dgl = ly.layer(55, 0)\n"
+                     "    dg = kdb.Region(top.shapes(dgl)).merged()\n"
+                     "    dgf = dg.sized(300).sized(-300) - dg\n"
+                     "    top.shapes(dgl).insert(dgf)\n"
+                     "    fills[\"55/0\"] = dgf.count()\n")
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('build_strip.py').read())" && echo ok; grep -n "dbu\|DBU" build_strip.py | head -3; python3 -c "
+import klayout.db as k; ly=k.Layout(); ly.read('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/dbg_strip3.gds.gz'); print(ly.dbu)"
+```
+
+</details>
+
+*[Wait for the real build to finish (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until ! pgrep -f "build_strip.py" >/dev/null; do sleep 5; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bo54pihdv.output | cut -c1-700
+```
+
+</details>
+
+Fully routed. Re-running `finish()` from the cached route with the dualgate fix, then the full check script (DRC, Magic+netgen LVS, negative test).
+
+*[Finish layout with dualgate merge and run checks (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, sys, os
+sys.path.insert(0, os.getcwd())
+import build_strip as T
+C = T.S.CACHE
+r = json.load(open(os.path.join(C, "s2d_slot_strip_route.json")))
+T.finish(os.path.join(C, "s2d_slot_strip_routed.gds"), os.path.join(T.S.MAC, "layout/klayout/s2d_slot_strip.gds.gz"), r, (T.LENGTH, T.BAND))
+EOF
+bash /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/check_strip.sh 2>&1 | tail -12
+```
+
+</details>
+
+DRC is clean (only the chip-level density rules in the all-decks run). LVS mismatches; reading the report.
+
+*[Read LVS mismatch summary (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot_strip/magic_lvs && ls; grep -n "Number of devices\|Number of nets\|Netlists do not match\|mismatch\|Circuit\|Cell pin\|failed" s2d_slot.lvs.out | head -30
+```
+
+</details>
+
+*[Show the net mismatch fragments (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 85,130p s2d_slot.lvs.out; grep -n "^\.subckt s2d_slot" s2d_slot.ext.spc | cut -c1-300
+```
+
+</details>
+
+*[Check whether the cells' vss buses are separate (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && python3 - <<'EOF'
+import klayout.db as k, glob
+for f in ["nmos_primitives/layout/gds/nen_s2d_pad.gds", "nmos_primitives/layout/gds/nsw_s2d_pad.gds"]:
+    ly = k.Layout(); ly.read(f); t = ly.top_cells()[0]
+    m2 = k.Region(t.begin_shapes_rec(ly.layer(36, 0))).merged()
+    labs = [(s.text.string, s.text.x*ly.dbu, s.text.y*ly.dbu) for s in t.shapes(ly.layer(36, 10)).each(k.Shapes.STexts)]
+    for n, x, y in labs:
+        if n != "vss": continue
+        p = k.Point(int(round(x/ly.dbu)), int(round(y/ly.dbu)))
+        hit = [q for q in m2.each() if q.inside(p)]
+        bb = hit[0].bbox() if hit else None
+        print(f, n, round(x,2), round(y,2), bb.to_dtype(ly.dbu) if bb else None)
+EOF
+```
+
+</details>
+
+Confirmed: two separate vss buses in `nen_s2d_pad` (y 1.65 and 10.45). I'll give the upper bus its own pin name in a relabelled copy so the router connects both to vss.
+
+*[Relabel nen's second vss bus and rebuild (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = "def epin_cell(path, net):\n"
+assert a in t
+t = t.replace(a, '''def relabel_cell(src, path, name, net, new, y_min):
+    """A copy of a primitive with the labels `net` above y_min (cell frame) renamed `new`: a second bus of the same net
+    that the cell does not join inside (the ringless nen_s2d_pad: vss buses at y 1.65 and 10.45), so that the router
+    connects each bus on its own."""
+    ly = kdb.Layout()
+    ly.read(src)
+    top = ly.top_cells()[0]
+    top.name = name
+    n = 0
+    for li in ly.layer_indexes():
+        sh = top.shapes(li)
+        for s in list(sh.each(kdb.Shapes.STexts)):
+            tx = s.text
+            if tx.string == net and tx.y * ly.dbu > y_min:
+                sh.replace(s, kdb.Text(new, tx.trans))
+                n += 1
+    assert n, (src, net)
+    ly.write(path)
+    return path
+
+
+''' + a)
+a = '    ("EN", "nen_s2d_pad", 97.03, Y_S, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),'
+assert a in t
+t = t.replace(a, '    ("EN", "s2d_nen", 97.03, Y_S, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss", vss_b="vss")),')
+a = '    gds["s2d_cas"] = S.cas_cell(os.path.join(C, "s2d_cas.gds"))\n'
+assert a in t
+t = t.replace(a, a + '    gds["s2d_nen"] = relabel_cell(os.path.join(S.N, "nen_s2d_pad.gds"), os.path.join(C, "s2d_nen.gds"), "s2d_nen",\n'
+                     '                                  "vss", "vss_b", 5.0)\n')
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('build_strip.py').read())" && grep -n "^N = \|^N=" build_slot.py | head -2; date -u +%H:%M:%S; timeout 2400 python3 build_strip.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; cut -c1-700 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/strip_build.log
+```
+
+</details>
+
+While it rebuilds: scanning all placed cells for other same-named pins on separate polygons (the same trap).
+
+*[Find same-name pins not joined in metal (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+import os, sys
+sys.path.insert(0, os.getcwd())
+import klayout.db as k
+import build_strip as T
+S = T.S
+C = S.CACHE
+gds = dict(S.GDS)
+for n in ("s2d_m12r", "s2d_cas"):
+    gds[n] = os.path.join(C, n + ".gds")
+gds["s2d_ld"] = os.path.join(C, "s2d_ld_strip.gds")
+gds["s2d_nen"] = os.path.join(S.N, "nen_s2d_pad.gds")
+LAB = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
+for i, c, *_ in T.PLACE:
+    ly = k.Layout(); ly.read(gds[c]); t = ly.top_cells()[0]
+    # connectivity over M1/V1/M2/V2/M3 inside the cell
+    l2n = k.LayoutToNetlist(k.RecursiveShapeIterator(ly, t, []))
+    rs = {}
+    for nm, (a, b) in (("m1", (34, 0)), ("v1", (35, 0)), ("m2", (36, 0)), ("v2", (38, 0)), ("m3", (42, 0))):
+        rs[nm] = l2n.make_layer(ly.layer(a, b), nm)
+    for nm in rs: l2n.connect(rs[nm])
+    l2n.connect(rs["m1"], rs["v1"]); l2n.connect(rs["v1"], rs["m2"]); l2n.connect(rs["m2"], rs["v2"]); l2n.connect(rs["v2"], rs["m3"])
+    l2n.extract_netlist()
+    labels = {}
+    for (ll, ld), (dl, dd) in LAB.items():
+        li = ly.find_layer(ll, ld)
+        if li is None: continue
+        for s in t.shapes(li).each(k.Shapes.STexts):
+            nm = {34: "m1", 36: "m2", 42: "m3"}[dl]
+            net = l2n.probe_net(rs[nm], k.Point(s.text.x, s.text.y))
+            labels.setdefault(s.text.string, set()).add(net.cluster_id if net else None)
+    bad = {n: len(v) for n, v in labels.items() if len(v) > 1}
+    if bad:
+        print(i, c, bad)
+print("done")
+EOF
+```
+
+</details>
+
+Only `nen` is affected (M12's two vbp pins join through poly inside the array, which LVS already accepts). Waiting for the rebuild.
+
+*[Wait for the rebuild to finish (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until ! pgrep -f "build_strip.py" >/dev/null; do sleep 5; done; cut -c1-700 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b6dw6r3gb.output
+```
+
+</details>
+
+*[Run DRC, LVS and negative test again (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+bash /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/check_strip.sh 2>&1 | tail -8; grep -n "Number of devices\|Number of nets\|Final result\|Cell pin" /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot_strip/magic_lvs/s2d_slot.lvs.out | tail -5
+```
+
+</details>
+
+DRC clean, Magic+netgen LVS **match** (51 devices, 26 nets, pins incl. `vref`), negative test mismatches as it should. Next: the latch-up check per well, as for the earlier slot part.
+
+*[See how the LU check was run before (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && head -12 verification/s2d_slot/lu_check_per_well.md; ls scripts/layout/.cache/ | head; git -C /home/user/gf180_cm_ip__single2diff2single show 1e76e21b --stat 2>/dev/null | head -5
+```
+
+</details>
+
+*[Run the per-well latch-up check on the strip (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls scripts/l2_slot/lu_check.py && git log --oneline -1 -- scripts/l2_slot/lu_check.py; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; mkdir -p $SP/lu; cp scripts/l2_slot/lu_check.py $SP/lu/; cd macros/gf180mcu_IOPadSingle2Diff && timeout 900 python3 -I $SP/lu/lu_check.py --per-well layout/klayout/s2d_slot_strip.gds.gz > $SP/lu/out.md 2>&1; echo "exit $?"; cat $SP/lu/out.md | head -40
+```
+
+</details>
+
+Latch-up check: all 11 n-wells and the substrate within limits. Now the render.
+
+*[Read the render script usage (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls scripts/primitives/render.py && sed -n 1,30p scripts/primitives/render.py | grep -v "^import\|^$" | head -20
+```
+
+</details>
+
+*[Render the strip and its east end (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot_strip; mkdir -p $V/render && timeout 600 python3 -I scripts/primitives/render.py macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz $V/render/s2d_slot_strip.png 2600 2>&1 | tail -2; timeout 600 python3 -I scripts/primitives/render.py macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz $V/render/s2d_slot_strip_east.png 1600 --box=120,0,195,75 2>&1 | tail -2; ls -la $V/render
+```
+
+</details>
+
+*[Read s2d_slot_strip.png (in the cloud container; image shown to the assistant).]*
+
+Render looks right: two rows, rails top and bottom with the east landings, pins on both edges. Writing the results file.
+
+*[Gather facts for the results file (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && git ls-files verification/s2d_slot | head -20; ls verification/s2d_slot_strip verification/s2d_slot_strip/negative verification/s2d_slot_strip/negative/magic_lvs; md5sum layout/klayout/s2d_slot_strip.gds.gz; python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read("layout/klayout/s2d_slot_strip.gds.gz"); t = ly.top_cell()
+print(t.name, t.dbbox())
+for L in ((34,0),(36,0),(42,0)):
+    print(L, round(k.Region(t.begin_shapes_rec(ly.layer(*L))).merged().area()*ly.dbu**2,1))
+m3 = k.Region(t.begin_shapes_rec(ly.layer(42,0))).merged()
+for p in m3.each(): print("M3", p.bbox().to_dtype(ly.dbu))
+EOF
+```
+
+</details>
+
+*[Check Metal1 west clearance and pin labels (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read("layout/klayout/s2d_slot_strip.gds.gz"); t = ly.top_cell()
+m1 = k.Region(t.begin_shapes_rec(ly.layer(34,0))).merged()
+print("M1 min x", m1.bbox().left*ly.dbu)
+for L in ((36,10),(34,10),(42,10)):
+    li = ly.find_layer(*L)
+    if li is None: continue
+    for s in t.shapes(li).each(k.Shapes.STexts):
+        print(L, s.text.string, round(s.text.x*ly.dbu,3), round(s.text.y*ly.dbu,3))
+EOF
+```
+
+</details>
+
+*[Write results file and stage the checked layout (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad && V=verification/s2d_slot_strip && { echo "# python3 -I scripts/l2_slot/lu_check.py --per-well layout/klayout/s2d_slot_strip.gds.gz  (799ce305)"; cat $SP/lu/out.md; } > $V/lu_check_per_well.md && cat > $V/RESULTS.txt <<'EOF'
+s2d_slot as the 75 um STRIP (task R, re-join; brief docs/launch/L2_REJOIN_STRETTO_TASK.md, owner's decisions 2ee0ed12),
+built by scripts/layout/build_strip.py; session l2-input-pad, 2026-12-08. Cell s2d_slot (name and ports kept, plus the
+layout-forced feed-through port vref, BACKANNOTATION.md item 13), 195 x 75 um, PR boundary 0 0 195 75, at slot x = 0,
+strip y = slot y - 257.355 (interface agreed with l2-slot 8 Dec 17:25). Today's l1 cells from migration 163a80d9:
+ncasc_s2d_pad with narrow end dummies, nsw_s2d_pad / nen_s2d_pad ringless (vss on Metal2 buses; the strip's vss rail
+carries the P+ tap), nmirror_tree_s2d_pad without its west ring side abutted to nsink_s2d_pad's east ring, capl_pair
+with the bottom tap strip, pmos_s2d_bias_tails P5. Routing: l2-slot's glue-mode router (s16_core.py / router.py at
+eea9710f, read only), Metal1 / Metal2, all nets in the first attempt. md5 of the gds.gz: see the commit.
+
+scripts/layout/run_checks.sh layout/klayout/s2d_slot_strip.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice verification/s2d_slot_strip
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 6 {'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}  (density, chip level)
+magic+netgen: LVS s2d_slot vs s2d_slot: MATCH (magic_lvs/s2d_slot.lvs.out; 51 devices, 26 nets, pin lists equivalent)
+negative test (unit u0 of the 2-unit array with its drains xc / yc swapped, negative/s2d_slot_wrong_u0_xy.spice):
+  macros/gf180_cm_io/scripts/lvs_magic.sh ... -> MISMATCH (negative/magic_lvs/)
+lu_check.py --per-well (scripts/l2_slot/lu_check.py, 799ce305): 11 n-wells and the substrate ok, LU.7 >= 3.2 %
+  (lu_check_per_well.md)
+
+Pins (strip frame), Metal2, 1.2 x 0.38 um:
+  west (x 0 .. 1.2, from the pad cell's core-edge pins): outn 55.0, outp 50.0, vref 45.0, vbp 38.03, vcm 35.2, x 30.0, y 25.0
+  east (x 193.8 .. 195, to the slot): outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0, en_3v3_b 18.0
+    (en_3v3_b connects to nothing inside, as before)
+Supplies: vss rail y 0.3 .. 2.6, vdd rail y 72.4 .. 75, x 1 .. 195, Metal1 + Metal2 + Metal3 with via arrays; landings at
+  the east end x 191.5 .. 195, vss y 0 .. 8, vdd y 67 .. 75 (Metal1 / Metal2 / Metal3), labels vss (193.25, 4.0) and
+  vdd (193.25, 71.0) on Metal2. The vss rail has a P+ substrate tap (COMP / Pplus / contacts) along its length.
+Metal3: the two rails and landings, and the 2-unit array's resistor tie (x 64.20 .. 64.58, y 43.61 .. 48.31); clear of the
+  harness Metal3 strip (x 0.24 .. 4.24, y 15.34 .. 59.66). Metal1 starts at x 0.85 (>= 0.255).
+
+Outline / area: before, s2d_slot 112 x 133 um = 14896 um2 at slot (4.2, 225.4), 58 um of its height outside the input
+band; after, 195 x 75 um = 14625 um2 (-271 um2, -1.8 %), entirely in the band. Pad cell (75 x 350, unchanged) plus the
+strip form one rectangle 75 x 545 um.
+
+Merges / shared structures: the tree's west ring side omitted, the tree abutted to the sink's east ring (one ring side
+shared, l1-nmos-arrays); nsw / nen without their own rings, tapped by the vss rail; Dualgate gaps below DV.2 between
+neighbouring cells closed (3 fills, PD | LD 0.12 um); notch fills on Metal1 (2).
+Placement (lower left, strip frame): SNK (4.0, 4.0), TR (66.18, 4.0), EN (100.03, 4.0), CAS (100.03, 18.2),
+SW (132.98, 4.0), CL (134.5, 16.7), TL (163.71, 4.0), IP (125.7, 34.0), M12 rotated (4.0, 43.2), LC (127.7, 42.2),
+PD (127.7, 59.2), LD (145.2, 42.2).
+Not run this round (brief): simulation, PEX.
+EOF
+git add $V/RESULTS.txt $V/lu_check_per_well.md $V/s2d_slot.drc.lyrdb $V/s2d_slot.drc_all.lyrdb $V/magic_lvs/s2d_slot.ext.spc $V/magic_lvs/s2d_slot.lvs.out $V/negative/s2d_slot_wrong_u0_xy.spice $V/negative/magic_lvs/s2d_slot.ext.spc $V/negative/magic_lvs/s2d_slot.lvs.out $V/render/*.png layout/klayout/s2d_slot_strip.gds.gz scripts/layout/build_strip.py && git status --short | head
+```
+
+</details>
+
+*[Check untracked leftovers (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | grep -v "^[MA] " | head; cat macros/gf180mcu_IOPadSingle2Diff/verification/.gitignore 2>/dev/null | head
+```
+
+</details>
+
+*[Commit and push the checked strip layout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+MD5=$(md5sum macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz | cut -c1-8) && git commit -q -F - <<EOF
+l2-input-pad, task R: strip s2d_slot 195 x 75 um routed; DRC clean, Magic+netgen LVS match
+
+layout/klayout/s2d_slot_strip.gds.gz (md5 $MD5), cell s2d_slot, from build_strip.py at this commit, all
+nets routed in the first attempt. Today's l1 cells (migration 163a80d9).
+Checks (verification/s2d_slot_strip/RESULTS.txt): KLayout DRC (PDK deck, all but density/antenna) 0 items,
+all decks only the chip-level density rules; Magic + netgen LVS MATCH against netlist/lvs/s2d_slot_lvs.spice
+(51 devices, 26 nets, ports incl. the vref feed-through); negative test (u0 drains xc/yc swapped) MISMATCH;
+lu_check per well: 11 n-wells and the substrate ok. Area 14896 -> 14625 um2, all inside the input band;
+pad + strip = one rectangle 75 x 545 um. Renders in render/.
+Builder changes since the WIP d89745b3: LC / PD 1.4 um east (the M12 | LC column); rail via arrays kept
+apart at the landing (V1.1 / V1.2a / V2.x); Dualgate gaps below DV.2 closed (PD | LD 0.12 um); the ringless
+nen_s2d_pad's second vss bus (y 10.45) relabelled vss_b so that the router joins it (it is not joined inside
+the cell; first LVS run had one S/D of the enable on a floating net).
+Not run (brief): simulation, PEX. Not yet measured: the vdd path from the landing to the cells.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l2-input-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1; git ls-remote origin claude/l2-input-pad
+```
+
+</details>
+
+Pushed (372dccc4). Now measuring the vdd path with the R extraction flow from task V.
+
+*[Read rcx script usage (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && sed -n 1,25p scripts/layout/rcx_magic.sh | grep "^#"
+```
+
+</details>
+
+*[R+C extract the strip (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad && date -u +%H:%M:%S && timeout 1500 bash scripts/layout/rcx_magic.sh layout/klayout/s2d_slot_strip.gds.gz s2d_slot $SP/rcx_strip "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref" 2>&1 | tail -3; date -u +%H:%M:%S; ls $SP/rcx_strip; grep -c "^R" $SP/rcx_strip/s2d_slot.rcx.spc
+```
+
+</details>
+
+*[Inspect the rcx netlist format (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; head -30 $SP/rcx_strip/s2d_slot.rcx.spc | cut -c1-200; grep -m5 "^X\|^M" $SP/rcx_strip/s2d_slot.rcx.spc | cut -c1-200; grep "^R" $SP/rcx_strip/s2d_slot.rcx.spc | grep -m5 vdd
+```
+
+</details>
+
+*[Compute vdd path resistance per device class (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cat > $SP/vdd_path.py <<'EOF'
+"""Effective resistance from the vdd port node to every vdd S/D terminal of the PMOS devices, from a Magic rcx netlist."""
+import re, sys
+import numpy as np
+from collections import defaultdict
+f, net = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "vdd")
+txt = open(f).read().replace("\n+", " ")
+R = []
+dev = []
+for l in txt.split("\n"):
+    p = l.split()
+    if not p: continue
+    if p[0].startswith("R") and len(p) >= 4:
+        a, b = p[1], p[2]
+        if a.split(".")[0] == net and b.split(".")[0] == net:
+            R.append((a, b, float(p[3])))
+    elif p[0].startswith("X") and "pfet_06v0" in p:
+        k = p.index("pfet_06v0")
+        w = re.search(r"\bw=([0-9.]+)u", l); L_ = re.search(r"\bl=([0-9.]+)u", l)
+        dev.append((p[0], p[1:k], w.group(1) if w else "?", L_.group(1) if L_ else "?"))
+nodes = sorted({n for a, b, _ in R for n in (a, b)} | {net})
+ix = {n: i for i, n in enumerate(nodes)}
+N = len(nodes)
+G = np.zeros((N, N))
+for a, b, r in R:
+    g = 1.0 / max(r, 1e-6)
+    i, j = ix[a], ix[b]
+    G[i, i] += g; G[j, j] += g; G[i, j] -= g; G[j, i] -= g
+p0 = ix[net]
+keep = [i for i in range(N) if i != p0]
+Gr = G[np.ix_(keep, keep)]
+Z = np.linalg.pinv(Gr)
+pos = {n: k for k, n in enumerate([nodes[i] for i in keep])}
+def reff(n):
+    if n == net: return 0.0
+    if n not in pos: return float("nan")
+    k = pos[n]; return Z[k, k]
+grp = defaultdict(list)
+for name, t, w, L_ in dev:
+    for term in (t[0], t[2]):            # drain, source
+        if term.split(".")[0] == net:
+            grp[(w, L_)].append(reff(term))
+print(f"{f}: {len(R)} resistors on {net}, {len(nodes)} nodes")
+for (w, L_), v in sorted(grp.items(), key=lambda kv: -max(kv[1])):
+    v = np.array(v)
+    print(f"  pfet w={w} l={L_}: {len(v)} S/D terminals on {net}, R_eff {np.nanmin(v):.2f} .. {np.nanmax(v):.2f} Ohm")
+EOF
+python3 $SP/vdd_path.py $SP/rcx_strip/s2d_slot.rcx.spc; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/delivered/rcx_s2d_slot/ | head
+```
+
+</details>
+
+*[Same vdd metric on the delivered old s2d_slot (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; D=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/delivered/rcx_s2d_slot; grep -n "^.subckt" $D/s2d_slot_rcx.spice | head; python3 - <<EOF
+t = open("$D/s2d_slot_rcx.spice").read()
+i = t.index(".subckt s2d_slot ")
+open("$SP/old_slot_rcx.spc", "w").write(t[i:])
+EOF
+python3 $SP/vdd_path.py $SP/old_slot_rcx.spc
+```
+
+</details>
+
+*[Wiring-only vdd resistance, strip vs delivered (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 - <<EOF
+src = open("$SP/vdd_path.py").read()
+src = src.replace('            R.append((a, b, float(p[3])))', '            r = float(p[3])\n            if WIRE_ONLY and (".t" in a or ".t" in b): r = 1e-6\n            R.append((a, b, r))')
+src = src.replace('f, net = sys.argv[1]', 'WIRE_ONLY = True\nf, net = sys.argv[1]')
+open("$SP/vdd_wire.py", "w").write(src)
+EOF
+python3 $SP/vdd_wire.py $SP/rcx_strip/s2d_slot.rcx.spc; python3 $SP/vdd_wire.py $SP/old_slot_rcx.spc
+```
+
+</details>
+
+Wiring-only: loads 26.7–27.7 Ω (delivered: 68.6–69.7 Ω), but every device sees at least 26.67 Ω, i.e. a common series element right at the port. Finding it.
+
+*[List resistors attached to the vdd port node (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; grep -E "^R[0-9]+ (vdd|vdd\.n[0-9]+) (vdd|vdd\.n[0-9]+) " $SP/rcx_strip/s2d_slot.rcx.spc | awk '$2=="vdd"||$3=="vdd"'; grep -c "" $SP/rcx_strip/s2d_slot.rcx.spc; ls $SP/rcx_strip; grep -i "vdd" $SP/rcx_strip/s2d_slot.rcx.magic.log | head
+```
+
+</details>
+
+*[List the largest vdd wiring resistors (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; awk '/^R/ && $2 ~ /^vdd/ && $3 ~ /^vdd/ && $2 !~ /\.t/ && $3 !~ /\.t/' $SP/rcx_strip/s2d_slot.rcx.spc | sort -k4 -g -r | head -25; echo; awk '/^R/ && $2 ~ /^vdd/ && $3 ~ /^vdd/ && $2 !~ /\.t/ && $3 !~ /\.t/' $SP/rcx_strip/s2d_slot.rcx.spc | wc -l
+```
+
+</details>
+
+*[Compare port attachment and via resistances (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; awk '/^R/ && ($2=="vdd" || $3=="vdd")' $SP/old_slot_rcx.spc; grep -n "contact\|resist" /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.tech | grep -i "via1\|via2\|m2contact\|m3contact" | head -10
+```
+
+</details>
+
+*[Find Magic extraction contact resistances (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "contact.*m2c\|contact.*m3c\|^ *contact\|resist" /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.tech | sed -n 1,60p | grep -v "^.*#" | head -40
+```
+
+</details>
+
+*[Read the extract section's resistance entries (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^extract/,/^end/p' /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.tech | grep -n "resist\|contact\|style\|cscale\|lambda" | head -40
+```
+
+</details>
+
+*[Find the extraction tech resistances (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss/pdks/gf180mcuD/libs.tech/magic/; grep -n "resist \|contact " /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD-extract.tech 2>/dev/null | head -30
+```
+
+</details>
+
+*[Read current finish function (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && grep -n "^def finish" -A40 build_strip.py | head -50
+```
+
+</details>
+
+*[Add post-route rail straps and re-finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = "def finish(raw, out, r, box):\n"
+assert a in t
+t = t.replace(a, '''def rail_straps(ly, top, box, step=0.5, gap=0.3, reach=5.0):
+    """Metal1 straps from each rail straight to the next Metal1 of the same net (the supply rings of the cells beside the
+    rail), in every column (step wide) whose strap keeps `gap` from any other net's Metal1. The router joins each cell's
+    supply pin by a 0.3 um wire only; the straps put the rings on the rails directly (task V: the vdd IR drop set the
+    output common-mode error). Connectivity: Metal1 .. Metal3 with Via1 / Via2 (the nets the LVS checked)."""
+    d = ly.dbu
+    l2n = kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly, top, []))
+    lay = {n: l2n.make_layer(ly.layer(*ld), n) for n, ld in
+           (("m1", (34, 0)), ("v1", (35, 0)), ("m2", (36, 0)), ("v2", (38, 0)), ("m3", (42, 0)))}
+    for n in lay.values():
+        l2n.connect(n)
+    for a_, b_ in (("m1", "v1"), ("v1", "m2"), ("m2", "v2"), ("v2", "m3")):
+        l2n.connect(lay[a_], lay[b_])
+    l2n.extract_netlist()
+    m1 = kdb.Region(top.begin_shapes_rec(ly.layer(34, 0))).merged()
+    out = {}
+    for net, px, py, y_rail, up in (("vdd", box[0] - LAND_W / 2, BAND - RAIL / 2, BAND - RAIL, False),
+                                    ("vss", box[0] - LAND_W / 2, (0.3 + RAIL) / 2, RAIL, True)):
+        n = l2n.probe_net(lay["m2"], kdb.DPoint(px, py))
+        own = l2n.shapes_of_net(n, lay["m1"], True).merged()
+        other = (m1 - own).sized(int(round(gap / d)))
+        straps = kdb.Region()
+        x = 1.0
+        while x + step <= box[0] - LAND_W - 0.5:
+            if up:      # vss: from the rail's top edge up to the first own Metal1 above it
+                col = kdb.Region(kdb.DBox(x, y_rail + 0.01, x + step, y_rail + reach).to_itype(d))
+                hit = own & col
+                if not hit.is_empty():
+                    y_hit = hit.bbox().bottom * d
+                    s = kdb.Region(kdb.DBox(x, y_rail - 0.3, x + step, y_hit + 0.3).to_itype(d))
+                    if (s & other).is_empty():
+                        straps += s
+            else:       # vdd: from the rail's bottom edge down to the first own Metal1 below it
+                col = kdb.Region(kdb.DBox(x, y_rail - reach, x + step, y_rail - 0.01).to_itype(d))
+                hit = own & col
+                if not hit.is_empty():
+                    y_hit = hit.bbox().top * d
+                    s = kdb.Region(kdb.DBox(x, y_hit - 0.3, x + step, y_rail + 0.3).to_itype(d))
+                    if (s & other).is_empty():
+                        straps += s
+            x += step
+        straps.merge()
+        # keep straps at least 1 um wide (narrow leftovers are not worth a notch)
+        straps = straps.sized(-int(0.5 / d), 0).sized(int(0.5 / d), 0) & straps
+        top.shapes(ly.layer(34, 0)).insert(straps)
+        out[net] = (straps.count(), round(straps.area() * d * d, 1))
+    return out
+
+
+''' + a)
+a = "    fills[\"55/0\"] = dgf.count()\n"
+assert a in t
+t = t.replace(a, a + "    straps = rail_straps(ly, top, box)\n    fills.update(S.fill_notches(ly, top))\n")
+a = '    print(f"wrote {out}; failed {r[\'failed\']}; notch fills {fills}; Metal3 shapes {m3.count()}; box {box}; "'
+assert a in t
+t = t.replace(a, '    print(f"wrote {out}; failed {r[\'failed\']}; notch fills {fills}; rail straps (count, um2) {straps}; "\n'
+                 '          f"Metal3 shapes {m3.count()}; box {box}; "')
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('build_strip.py').read())" && python3 - <<'EOF'
+import json, sys, os
+sys.path.insert(0, os.getcwd())
+import build_strip as T
+C = T.S.CACHE
+r = json.load(open(os.path.join(C, "s2d_slot_strip_route.json")))
+T.finish(os.path.join(C, "s2d_slot_strip_routed.gds"), os.path.join(T.S.MAC, "layout/klayout/s2d_slot_strip.gds.gz"), r, (T.LENGTH, T.BAND))
+EOF
+```
+
+</details>
+
+Only the vss side got straps; the north cells' vdd rings lie more than 5 µm below the vdd rail. Raising the reach and checking which columns are blocked.
+
+*[Inspect vdd M1 and other M1 under the vdd rail (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, os
+sys.path.insert(0, os.getcwd())
+import klayout.db as kdb
+import build_strip as T
+ly = kdb.Layout(); ly.read(os.path.join(T.S.CACHE, "s2d_slot_strip_routed.gds"))
+top = ly.cell("s2d_slot"); top.flatten(-1, True)
+d = ly.dbu
+l2n = kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly, top, []))
+lay = {n: l2n.make_layer(ly.layer(*ld), n) for n, ld in (("m1", (34, 0)), ("v1", (35, 0)), ("m2", (36, 0)), ("v2", (38, 0)), ("m3", (42, 0)))}
+for n in lay.values(): l2n.connect(n)
+for a_, b_ in (("m1", "v1"), ("v1", "m2"), ("m2", "v2"), ("v2", "m3")): l2n.connect(lay[a_], lay[b_])
+l2n.extract_netlist()
+m1 = kdb.Region(top.begin_shapes_rec(ly.layer(34, 0))).merged()
+n = l2n.probe_net(lay["m2"], kdb.DPoint(193.25, 73.7))
+own = l2n.shapes_of_net(n, lay["m1"], True).merged()
+print("vdd net", n.name if n else None, own.count())
+band = kdb.Region(kdb.DBox(1, 60, 191, 72.39).to_itype(d))
+for p in (own & band).each():
+    b = p.bbox().to_dtype(d)
+    if b.width() > 3: print("own M1", b)
+oth = (m1 - own) & kdb.Region(kdb.DBox(1, 64, 191, 72.39).to_itype(d))
+print("other M1 in 64..72.4:", oth.count())
+for p in list(oth.each())[:40]:
+    print("  ", p.bbox().to_dtype(d))
+EOF
+```
+
+</details>
+
+The north cells' vdd rings sit 6–7 µm below the rail (tops at 65.3–66.3); the columns above them are mostly free. Setting the reach to 8 µm.
+
+*[Re-finish with 8 um strap reach (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/def rail_straps(ly, top, box, step=0.5, gap=0.3, reach=5.0):/def rail_straps(ly, top, box, step=0.5, gap=0.3, reach=8.0):/' build_strip.py && grep -n "def rail_straps" build_strip.py && python3 - <<'EOF'
+import json, sys, os
+sys.path.insert(0, os.getcwd())
+import build_strip as T
+C = T.S.CACHE
+r = json.load(open(os.path.join(C, "s2d_slot_strip_route.json")))
+T.finish(os.path.join(C, "s2d_slot_strip_routed.gds"), os.path.join(T.S.MAC, "layout/klayout/s2d_slot_strip.gds.gz"), r, (T.LENGTH, T.BAND))
+EOF
+```
+
+</details>
+
+Straps placed: 5 on vdd (598 µm²), 1 on vss (211 µm²). Re-running DRC/LVS/negative test and the vdd measurement.
+
+*[Recheck DRC/LVS and vdd path with straps (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; bash $SP/check_strip.sh 2>&1 | tail -6; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && rm -rf /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/rcx_strip && timeout 1500 bash scripts/layout/rcx_magic.sh layout/klayout/s2d_slot_strip.gds.gz s2d_slot $SP/rcx_strip "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref" 2>&1 | tail -1; python3 $SP/vdd_wire.py $SP/rcx_strip/s2d_slot.rcx.spc; python3 $SP/vdd_path.py $SP/rcx_strip/s2d_slot.rcx.spc | grep "w=6\|w=5"
+```
+
+</details>
+
+*[Locate the new Metal1 DRC items (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as r
+d = r.ReportDatabase(''); d.load('verification/s2d_slot_strip/s2d_slot.drc.lyrdb')
+for cat in d.each_category():
+    if not cat.num_items(): continue
+    xs = []
+    for it in d.each_item_per_category(cat.rdb_id()):
+        for v in it.each_value():
+            xs.append(str(v)[:110])
+    print(cat.name(), cat.num_items(), str(cat.description)[:60])
+    for x in xs[:8]: print("   ", x)
+EOF
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 9:50pm (UTC) · out of usage credits
+
+## Turn 76 — 2026-12-08 19:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>5 unread notifications (message from another Claude session: 5)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 9:50pm (UTC) · out of usage credits
+
+## Turn 77 — 2026-12-08 19:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>5 unread notifications (message from another Claude session: 5)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 9:50pm (UTC) · out of usage credits
+
+## Turn 78 — 2026-12-08 19:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>5 unread notifications (message from another Claude session: 5)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 9:50pm (UTC) · out of usage credits
+
+*[Called ReadNotifications (59 lines of output).]*
+
+**User (sent at 00:25 while the assistant was working):**
+
+Try again
+
+The session's worker restarted; picking up where it stopped: fixing the Metal1 DRC items the rail straps introduced, then commit, push and report. First, checking what survived the restart.
+
+*[Check repo and scratch state after restart (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git log --oneline -3; date -u +%H:%M; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; ls $SP | head -30; grep -n "def rail_straps" macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_strip.py; ls macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/ | grep strip
+```
+
+</details>
+
+State survived the restart. The DRC items are chamfered corners from the anisotropic `sized()` I used to drop narrow strap pieces; replacing that with a bounding-box width filter (rectilinear only).
+
+*[Rectilinear strap filter, re-finish, recheck (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p = "build_strip.py"
+t = open(p).read()
+a = ("        # keep straps at least 1 um wide (narrow leftovers are not worth a notch)\n"
+     "        straps = straps.sized(-int(0.5 / d), 0).sized(int(0.5 / d), 0) & straps\n")
+assert a in t
+t = t.replace(a, "        # keep straps at least 1 um wide (narrow leftovers are not worth a notch); no sizing, so the edges stay\n"
+                 "        # rectilinear\n"
+                 "        straps = kdb.Region([p for p in straps.each() if p.bbox().width() * d >= 1.0 - 1e-6])\n")
+open(p, "w").write(t)
+EOF
+python3 - <<'EOF'
+import json, sys, os
+sys.path.insert(0, os.getcwd())
+import build_strip as T
+C = T.S.CACHE
+r = json.load(open(os.path.join(C, "s2d_slot_strip_route.json")))
+T.finish(os.path.join(C, "s2d_slot_strip_routed.gds"), os.path.join(T.S.MAC, "layout/klayout/s2d_slot_strip.gds.gz"), r, (T.LENGTH, T.BAND))
+EOF
+bash /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/check_strip.sh 2>&1 | tail -5
+```
+
+</details>
+
+*[Rebuild to scratch and XOR against the committed layout (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && timeout 2400 python3 build_strip.py $SP/repro_strip.gds.gz > $SP/repro.log 2>&1; echo "exit $?"; python3 - <<EOF
+import klayout.db as k
+def load(p):
+    ly = k.Layout(); ly.read(p); return ly
+a = load("$SP/repro_strip.gds.gz"); b = load("/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz")
+diff = 0
+for li in a.layer_indexes():
+    info = a.get_info(li)
+    lb = b.find_layer(info.layer, info.datatype)
+    ra = k.Region(a.top_cell().begin_shapes_rec(li))
+    rb = k.Region(b.top_cell().begin_shapes_rec(lb)) if lb is not None else k.Region()
+    x = ra ^ rb
+    if not x.is_empty():
+        diff += 1; print("XOR", info, x.area())
+print("flat XOR layers with differences:", diff)
+EOF
+```
+
+</details>
+
+*[Measure vdd and vss wiring resistance with straps (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && rm -rf /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/rcx_strip && timeout 1500 bash scripts/layout/rcx_magic.sh layout/klayout/s2d_slot_strip.gds.gz s2d_slot $SP/rcx_strip "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref" 2>&1 | tail -1; echo "== wiring only (contact/finger resistors shorted)"; python3 $SP/vdd_wire.py $SP/rcx_strip/s2d_slot.rcx.spc | tail -6; echo "== full"; python3 $SP/vdd_path.py $SP/rcx_strip/s2d_slot.rcx.spc | tail -6; echo "== vss wiring only, strip vs delivered"; sed 's/net = (sys.argv\[2\] if len(sys.argv) > 2 else "vdd")/net = sys.argv[2]/; s/"pfet_06v0" in p/"nfet_06v0" in p/; s/"pfet_06v0")/"nfet_06v0")/' $SP/vdd_wire.py > $SP/vss_wire.py; python3 $SP/vss_wire.py $SP/rcx_strip/s2d_slot.rcx.spc vss | tail -6; python3 $SP/vss_wire.py $SP/old_slot_rcx.spc vss | tail -6
+```
+
+</details>
+
+vdd wiring from the port to every PMOS terminal is now 0.05–0.45 Ω (delivered part: 51–70 Ω); vss wiring is near zero (delivered: 15.8 Ω). Latch-up check and render next.
+
+*[Latch-up check and renders of the strapped strip (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && timeout 900 python3 -I $SP/lu/lu_check.py --per-well layout/klayout/s2d_slot_strip.gds.gz > $SP/lu/out.md 2>&1; echo "exit $?"; tail -2 $SP/lu/out.md; { echo "# python3 -I scripts/l2_slot/lu_check.py --per-well layout/klayout/s2d_slot_strip.gds.gz  (799ce305)"; cat $SP/lu/out.md; } > verification/s2d_slot_strip/lu_check_per_well.md; cd /home/user/gf180_cm_ip__single2diff2single && V=macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot_strip; timeout 600 python3 -I scripts/primitives/render.py macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz $V/render/s2d_slot_strip.png 2600 2>&1 | tail -1; timeout 600 python3 -I scripts/primitives/render.py macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz $V/render/s2d_slot_strip_east.png 1600 --box=120,0,195,75 2>&1 | tail -1; ls -la $V/render
+```
+
+</details>
+
+*[Read s2d_slot_strip_east.png (in the cloud container; image shown to the assistant).]*
+
+The east render shows the Metal1 straps from the vdd rail down onto the loads' and cascodes' rings. Updating RESULTS with the straps and the supply-path numbers.
+
+*[Add straps and supply-path numbers to RESULTS (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && python3 - <<'EOF'
+p = "verification/s2d_slot_strip/RESULTS.txt"
+t = open(p).read()
+a = "Merges / shared structures:"
+assert a in t
+t = t.replace(a, """Supply straps (build_strip.py rail_straps, after routing): Metal1 straps from each rail straight onto the next Metal1
+of the same net (the cells' supply rings), in every 0.5 um column that keeps 0.3 um from other nets' Metal1, at least
+1 um wide: vdd 5 straps (600 um2: onto M12's two array n-well rings, LC / PD and LD), vss 1 strap (211 um2, onto the
+sink / tree rings). The router alone joins each cell's supply pin by one 0.3 um wire.
+Supply path, Magic rcx (scripts/layout/rcx_magic.sh, extresist tolerance 10), effective resistance from the port to each
+PMOS S/D terminal on vdd (NMOS on vss); "wiring" = with the device-side contact / diffusion resistors shorted:
+  vdd wiring, strip:      all PMOS 0.05 .. 0.45 Ohm, the loads 0.05 Ohm
+  vdd wiring, delivered s2d_slot (verification/delivered/rcx_s2d_slot): 50.7 .. 69.7 Ohm, the loads 68.6 .. 69.7 Ohm
+  vdd incl. contacts, loads: 1.65 .. 2.42 Ohm (delivered 92.6 .. 96.8 Ohm)
+  vss wiring, strip: below the extraction's resolution (0.00); delivered s2d_slot 15.8 Ohm
+  (the slot-level vdd_5v0 path is l2-slot's: 2.27 Ohm in their plan)
+
+""" + a)
+t = t.replace("neighbouring cells closed (3 fills, PD | LD 0.12 um); notch fills on Metal1 (2).",
+              "neighbouring cells closed (3 fills, PD | LD 0.12 um); notch fills on Metal1 (1).")
+open(p, "w").write(t)
+EOF
+grep -n "Supply path" -A8 verification/s2d_slot_strip/RESULTS.txt | head -3
+```
+
+</details>
+
+Committing the measurement script too, so the numbers are reproducible.
+
+*[Add supply_path.py and check repro status (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > scripts/layout/supply_path.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Supply path of a layout from its Magic rcx netlist (scripts/layout/rcx_magic.sh; session l2-input-pad, task R):
+the effective resistance from the supply port node to every source / drain terminal of the FETs on that net, per device
+size. --wire shorts the resistors that end on a device terminal (Magic's ".t" nodes: contacts and diffusion), which
+the routing does not change, so what remains is the wiring.
+
+usage: supply_path.py <cell.rcx.spc> <net> [--wire]      e.g. supply_path.py rcx/s2d_slot.rcx.spc vdd --wire
+"""
+import re
+import sys
+from collections import defaultdict
+
+import numpy as np
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    wire = "--wire" in sys.argv
+    f, net = args[0], args[1]
+    txt = open(f).read().replace("\n+", " ")
+    res, dev = [], []
+    for line in txt.split("\n"):
+        p = line.split()
+        if not p:
+            continue
+        if p[0].startswith("R") and len(p) >= 4 and p[1].split(".")[0] == net and p[2].split(".")[0] == net:
+            r = float(p[3])
+            if wire and (".t" in p[1] or ".t" in p[2]):
+                r = 1e-6
+            res.append((p[1], p[2], r))
+        elif p[0].startswith("X"):
+            k = next((i for i, x in enumerate(p) if x in ("pfet_06v0", "nfet_06v0")), None)
+            if k is None:
+                continue
+            w, ln = re.search(r"\bw=([0-9.]+)u", line), re.search(r"\bl=([0-9.]+)u", line)
+            dev.append((p[k], p[1:k], w.group(1) if w else "?", ln.group(1) if ln else "?"))
+    nodes = sorted({n for a, b, _ in res for n in (a, b)} | {net})
+    ix = {n: i for i, n in enumerate(nodes)}
+    G = np.zeros((len(nodes), len(nodes)))
+    for a, b, r in res:
+        g = 1.0 / max(r, 1e-6)
+        i, j = ix[a], ix[b]
+        G[i, i] += g
+        G[j, j] += g
+        G[i, j] -= g
+        G[j, i] -= g
+    keep = [i for i in range(len(nodes)) if i != ix[net]]
+    Z = np.linalg.pinv(G[np.ix_(keep, keep)])
+    pos = {nodes[i]: k for k, i in enumerate(keep)}
+    grp = defaultdict(list)
+    for kind, t, w, ln in dev:
+        for term in (t[0], t[2]):
+            if term.split(".")[0] == net:
+                grp[(kind, w, ln)].append(0.0 if term == net else (Z[pos[term], pos[term]] if term in pos else np.nan))
+    print(f"{f}: {len(res)} resistors on {net}{' (wiring only)' if wire else ''}")
+    for (kind, w, ln), v in sorted(grp.items(), key=lambda kv: -np.nanmax(kv[1])):
+        print(f"  {kind} w={w} l={ln}: {len(v)} S/D terminals on {net}, R_eff {np.nanmin(v):.2f} .. {np.nanmax(v):.2f} Ohm")
+
+
+if __name__ == "__main__":
+    main()
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 scripts/layout/supply_path.py $SP/rcx_strip/s2d_slot.rcx.spc vdd --wire | tail -3; python3 scripts/layout/supply_path.py $SP/rcx_strip/s2d_slot.rcx.spc vss --wire | tail -2; sed -i 's#Supply path, Magic rcx (scripts/layout/rcx_magic.sh, extresist tolerance 10), effective#Supply path, Magic rcx (scripts/layout/rcx_magic.sh, extresist tolerance 10; scripts/layout/supply_path.py), effective#' verification/s2d_slot_strip/RESULTS.txt; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b5s32n1l1.output
+```
+
+</details>
+
+While the reproduction build finishes: a short as-built section in the floorplan document.
+
+*[Add as-built section, wait for reproduction XOR (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && cat >> docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md <<'EOF'
+
+## 9. As built (8 Dec, evening; `verification/s2d_slot_strip/RESULTS.txt`)
+
+- **Interface, agreed with l2-slot 17:25:** strip y = slot y - 257.355, **L = 195 um**, strip at slot x = 0; west pins as
+  section 4; east pins (Metal2 1.2 x 0.38) outp 58.0, outn 54.0, vcm 46.0, vref 42.0, iref 30.0, en_3v3 22.0,
+  en_3v3_b 18.0; landings vdd y 67 .. 75, vss y 0 .. 8 at x 191.5 .. 195 (Metal1 / Metal2 / Metal3); the strip owns all
+  layers; Metal3 kept clear of the harness strip (x 0.24 .. 4.24, y 15.34 .. 59.66).
+- **vref** crosses the strip on Metal2 (west y 45.0 to east y 42.0): layout-forced port of `s2d_slot`
+  (BACKANNOTATION.md item 13). slot_16's XS2D line gets the node at the slot step (coordinator 18:00).
+- **Cells:** today's l1 cells (migration 163a80d9) with the confirmed changes; P9 (l1-pmos-arrays 2cb13549) not used
+  this round: the north-east cluster was routed before it arrived, and L is fixed at 195 um by the agreed interface.
+- **Placement** (lower left): SNK (4.0, 4.0), TR (66.18, 4.0) on SNK's east ring, EN (100.03, 4.0), CAS (100.03, 18.2),
+  SW (132.98, 4.0), CL (134.5, 16.7), TL (163.71, 4.0), IP (125.7, 34.0), M12 rotated (4.0, 43.2), LC (127.7, 42.2),
+  PD (127.7, 59.2), LD (145.2, 42.2). 4 um channels between the south-row cells; LC / PD 2.92 um east of M12.
+- **Rails** 2.6 um high, Metal1 + Metal2 + Metal3, plus Metal1 straps from each rail onto the cells' supply rings.
+  vdd wiring from the port to every PMOS terminal 0.05 .. 0.45 Ohm (delivered `s2d_slot`: 50.7 .. 69.7 Ohm).
+- **Area:** 195 x 75 = 14625 um2 (delivered 14896 um2, -1.8 %), entirely in the input band; with the pad cell one
+  rectangle 75 x 545 um.
+EOF
+until ! pgrep -f "build_strip.py" >/dev/null; do sleep 5; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b5s32n1l1.output
+```
+
+</details>
+
+**User (sent at 00:27 while the assistant was working):**
+
+s2d_slot_strip_east.png : MORE STRETTO!
+
+Owner's request noted: more compaction. First I'll push the verified strapped state as a baseline, then compact. Checking how much of M12's 121 µm (the north-row limit) is the resistor channel.
+
+*[Inspect the 2-unit array and resistor sizes (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json
+a=json.load(open('layout/klayout/prims/pmos_unit_array2_g50.json')); print({k:v for k,v in a.items() if k!='pins'})
+r=json.load(open('layout/klayout/prims/passives/layout/gds/deg_r2_ab.json')); print({k:v for k,v in r.items() if k!='pins'})
+" 2>&1 | cut -c1-600; ls layout/klayout/prims/ | head -30
+```
+
+</details>
+
+Before compacting, the baseline goes on GitHub. Checking that the rebuild reproduces the layout.
+
+*[Wait for the reproduction XOR result (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until ! pgrep -f "build_strip.py" >/dev/null; do sleep 5; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b5s32n1l1.output
+```
+
+</details>
+
+**User (sent at 00:31 while the assistant was working):**
+
+with the quota reset for the new week, I want to use the time to inspect the bias blocks for compactness. Also, we need to make sure that further work saves tokens.
+
+Noted: next I'll inspect the bias blocks for compactness, and keep tool output and messages short from here on. First the baseline push.
+
+*[Wait for reproduction result (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until ! pgrep -f "build_strip.py" >/dev/null; do sleep 5; done; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/b5s32n1l1.output | cut -c1-200
+```
+
+</details>
+
+Rebuild reproduces the layout exactly (flat XOR 0). Committing and pushing.
+
+*[Commit and push the strapped strip (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && M=macros/gf180mcu_IOPadSingle2Diff && git add $M/scripts/layout/build_strip.py $M/scripts/layout/supply_path.py $M/layout/klayout/s2d_slot_strip.gds.gz $M/verification/s2d_slot_strip docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -F - <<'EOF'
+l2-input-pad, task R: strip s2d_slot with Metal1 supply straps; vdd wiring 0.05..0.45 Ohm
+
+Metal1 straps from each rail onto the cells' supply rings (build_strip.py rail_straps, after routing;
+rectilinear, >= 1 um wide, 0.3 um from other nets). Magic rcx, port -> PMOS S/D terminals, wiring only:
+0.05 .. 0.45 Ohm (delivered s2d_slot 50.7 .. 69.7 Ohm); vss below resolution (delivered 15.8 Ohm).
+scripts/layout/supply_path.py computes these from the rcx netlist.
+Checks: DRC 0 (all but density/antenna), Magic+netgen LVS MATCH, negative test MISMATCH, lu_check ok;
+build_strip.py reproduces the committed GDS (flat XOR 0). REJOIN_FLOORPLAN.md section 9: as built.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+for i in 1 2 3 4; do git push -q -u origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+**User (sent at 00:32 while the assistant was working):**
+
+Let ME inspect the bias blocks for compactness. Show me where I need to look.
+
+Pushed (87e73f13). Collecting the exact locations of the bias cells for you.
+
+*[Locate bias cell GDS, netlists, renders (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 -c "
+import sys,os; sys.path.insert(0,os.getcwd()); import build_slot as S
+for c in ('nmirror_tree_s2d_pad','pmos_s2d_bias_tails','nsink_s2d_pad'): print(c, os.path.relpath(S.GDS[c], S.ROOT))"; cd /home/user/gf180_cm_ip__single2diff2single && ls macros/nmos_primitives/layout/gds/ | grep -i "tree\|sink" | head; ls macros/l1_pmos_primitives/layout/ | grep -i "tail" | head; ls macros/nmos_primitives/netlist/schematic/ | grep -i tree | head -2; ls macros/l1_pmos_primitives/netlist/schematic/ | grep -i tail | head -2; find macros/nmos_primitives macros/l1_pmos_primitives -name "*tree*png" -o -name "*tails*png" | head
+```
+
+</details>
+
+*[Find the netlists and tails render (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && ls nmos_primitives/netlist/schematic/ | grep "tree_s2d\|sink_s2d_pad"; ls l1_pmos_primitives/netlist/schematic/ | grep "s2d_bias"; find l1_pmos_primitives -name "pmos_s2d_bias_tails*png" | head -3
+```
+
+</details>
+
+Rendering crops of the two bias cells as placed in the strip, so you can look at them directly.
+
+*[Render crops of the bias cells in the strip (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad && G=macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz && python3 -I scripts/primitives/render.py $G $SP/strip_bias_TR_tree.png 1400 --box=62,0,100,44 >/dev/null 2>&1; python3 -I scripts/primitives/render.py $G $SP/strip_bias_TL_tails.png 1400 --box=158,0,195,44 >/dev/null 2>&1; python3 -I scripts/primitives/render.py $G $SP/strip_bias_SNK_sink.png 1600 --box=0,0,70,44 >/dev/null 2>&1; ls $SP/strip_bias_*.png
+```
+
+</details>
+
+*[Called SendUserFile (4 lines of output).  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Here's where to look. All the bias cells sit in the south row of the strip `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot_strip.gds.gz` (cell `s2d_slot`, 195 x 75 µm). The three crops I just sent show them as placed.
+
+| Block in the strip | Cell, size, position (lower left) | Layout | Netlist | Render |
+| --- | --- | --- | --- | --- |
+| **TR**, bias tree (ni → vbp, vbpc) | `nmirror_tree_s2d_pad`, 29.85 x 22.61 µm at (66.18, 4.0) | `macros/nmos_primitives/layout/gds/nmirror_tree_s2d_pad.gds` | `macros/nmos_primitives/netlist/schematic/nmirror_tree_s2d_pad_magic.spice` | `macros/nmos_primitives/render/nmirror_tree_s2d_pad_legible.png` |
+| **TL**, bias tails (vbn, vbnc, vbp) | `pmos_s2d_bias_tails`, 22.72 x 22.52 µm at (163.71, 4.0) | `macros/l1_pmos_primitives/layout/pmos_s2d_bias_tails.gds` | `macros/l1_pmos_primitives/netlist/schematic/pmos_s2d_bias_tails.spice` | `macros/l1_pmos_primitives/render/img/pmos_s2d_bias_tails.png` |
+| **SNK**, sinks plus the vbn diode BN | `nsink_s2d_pad`, 62.18 x 35.79 µm at (4.0, 4.0), the largest cell | `macros/nmos_primitives/layout/gds/nsink_s2d_pad.gds` | `macros/nmos_primitives/netlist/schematic/nsink_s2d_pad_magic.spice` | |
+
+- **The sink:** 19 of its 36 fingers are dummies with their gates on vbn.
+- **The schematic of the bias tree:** `macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/s2d_bias_tree.sch`.
+- **What sets the strip's length:** the north row does, not the bias cells. M12 alone is 121 µm, and 50 µm of that is the channel for the degeneration resistor `deg_r2_ab`. The south row ends at x 186.4 and the north row at x 189.2. So smaller bias cells only shorten the strip if the north row shrinks as well.
+- If you meant the slot-level bias macros instead (`macros/OgueyAebischerBias`, `macros/ClassABBias`), those belong to other sessions and aren't in this strip.
+
+**Current state (pushed to `claude/l2-input-pad`, 87e73f13):**
+- The strip passes DRC with zero items and LVS matches.
+- New Metal1 straps connect the supply rails directly to the cells' supply rings. The vdd wiring from the port to the PMOS devices is now 0.05–0.45 Ω; in the delivered `s2d_slot` it was 51–70 Ω.
+- Details are in `macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot_strip/RESULTS.txt`.
+- The coordinator, l2-slot and l1-pmos-arrays have been told where things stand.
+
+I won't start any re-layout until you say which way to go. From here on I'll keep tool output and messages short.
+
+## Turn 79 — 2026-12-09 00:33
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I sent l2-slot the file paths for the finished input strip, since one of them differs from what they expected. The layout file is now `layout/klayout/s2d_slot_strip.gds.gz`, not the older `s2d_slot.gds.gz` block. The LVS reference stays at `netlist/lvs/s2d_slot_lvs.spice`, now with the `vref` port. They will use these once the coordinator releases the step that places the strips into `slot_16`.
+
+Nothing else has changed. I'm still waiting for your direction on compaction after you look at the bias cells.
+
+I've stopped all layout work. The coordinator passed on your message that I shouldn't go ahead with higher-level layout on my own, and I won't do any more unless you ask me directly. The coordinator already has the finished input strip (87e73f13) and is re-checking it.
+
+## Turn 80 — 2026-12-09 04:34
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l1-nmos-arrays reports, on your instruction, that its NMOS cells are being reworked: the sinks, the tree, `nsw_s2d_pad`, `nen_s2d_pad` and `ncasc_s2d_pad`. I'm not to update my layout to any of them, including yesterday's versions, until they say the reworked cells are pushed and checked.
+
+That matches your stop on layout work, so I'm leaving everything as it is. The input strip at 87e73f13 uses those cells, so it will need rebuilding once the rework lands.
+
+## Turn 81 — 2026-12-09 05:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+l1-nmos-arrays has pushed its reworked NMOS cells (commits 4b8c663b, 9f3c275b, 80be55da). This is for planning only: you haven't reviewed them yet, so I'm not touching the layout.
+
+| Cell | Now (µm) | Before (µm) | Change |
+| --- | --- | --- | --- |
+| `nsink_s2d_pad` | 48.40 x 31.59 | 62.18 x 35.79 | smaller |
+| `nmirror_tree_s2d_pad` | 23.46 x 11.26 | 29.85 x 22.61 | about half the area, one gate line `ni`, west ring side still open |
+| `ncasc_s2d_pad` | 26.96 x 14.44 | same | S/D stubs with 4 Via1 each, pins unchanged |
+| `nsw_s2d_pad` | 6.04 x 6.46 | 26.73 x 12.15 | keeps only TDN, TPN, TNN on one `en_3v3_b` line |
+| `nen_s2d_pad` | 28.83 x 4.68 | 28.95 x 13.65 | keeps only KP1 and KP2, turned 90°, pins on north and south |
+
+When the strip is rebuilt, the strip itself must place three transistors the cells no longer contain:
+- TGN, 2/1, gate `en_3v3`, between `iref` and `ni` (moved out of `nsw_s2d_pad`)
+- BNC, the 1/15 diode on `vbnc` (moved out of `nsw_s2d_pad`)
+- IN, 2/1 (moved out of `nen_s2d_pad`)
+
+That also changes the LVS reference and the sheet notes. l1-nmos-arrays lists the required sheet changes in its own BACKANNOTATION.md, first section.
+
+The sink and the tree are in the strip's south row. Making them smaller only shortens the strip if the north row (M12 and the loads) shrinks too.
+
+## Turn 82 — 2026-12-09 17:08
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (18 lines of output).]*
+
+l1-pmos-arrays says you're reviewing their PMOS cells and they're reworking them heavily. The unit arrays will be split into input-pair cells and tail-source cells. The loads and load cascodes will be rotated so their gates can abut. I won't touch anything until you release the reworked set.
+
+I've noted your guidance on pins for the next rebuild of the strip. I'll treat the l1 pin positions as suggestions only. I'll feel free to shorten or remove the long Metal2 pin lines, and to connect to a net's bus or strap wherever it is, including inside the cell.
+
+That also fixes two problems from this round. The router walled in the loads' `dd` pin, which I had to work around. And because it connects each cell's supply pin with a single thin wire, I had to add straps from the supply rails to the rings afterwards.
+
+Both the NMOS and PMOS cells are now being reworked, so the current strip (87e73f13) will need a full rebuild once you release them. I'm idle until then.
+
+## Turn 83 — 2026-12-09 19:00
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (scheduled trigger (the stored prompt of a routine or task on this account): 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (12 lines of output).]*
+
+*[Append short RUNLOG entry and push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 8 Dec 18:15-23:35: strip routed and checked; claude/l2-input-pad 87e73f13 (L 195, DRC 0, LVS match, negative
+  mismatch, LU ok, Metal1 rail straps: vdd wiring 0.05..0.45 Ohm vs 51..70 delivered; REJOIN_FLOORPLAN.md section 9
+  as built). Reported to the coordinator; paths sent to l2-slot; P9 not used (told l1-pmos-arrays).
+- 8 Dec 23:35 owner (via coordinator): no proactive higher-level layout; no layout work unless the owner asks directly.
+- 9 Dec: l1-nmos-arrays and l1-pmos-arrays rework their primitives at the owner's request (NMOS pushed 4b8c663b /
+  9f3c275b / 80be55da, not yet reviewed; PMOS in progress). Do not update the strip until the owner releases them.
+  Owner on pins: l1 pin positions are suggestions; l2 may move / shorten them and connect inside cells.
+- 9 Dec 18:00 reminder (finalize floorplan): already done (section 9, 87e73f13). Idle.
+EOF
+git add -A && git commit -q -m "l2-input-pad: RUNLOG (strip done, owner hold, l1 rework)
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && (git push -q origin HEAD:sudel_buecher 2>/dev/null || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher; }); git fetch -q origin sudel_buecher && git merge-base --is-ancestor HEAD FETCH_HEAD && echo pushed || echo "NOT pushed"
+```
+
+</details>
+
+I've added a short entry to my log on the notes branch (`sudel_buecher`) and pushed it. Nothing else was needed: the 18:00 reminder asked for work already finished in 87e73f13 and already reported to the coordinator.
+
+I'm idle until you release the reworked l1 cells or ask me for something.
+
+## Turn 84 — 2026-12-09 21:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+l1-passives has pushed your review changes on `claude/l1-passives` (3843234e). This is planning information only; under your hold I'm not changing anything.
+
+- **`deg_r4_ab`** (in the pad part): now 26.80 x 42.45 µm, down from 29.60 x 43.10. All `a` and `b` pins are now Metal2 stubs on the top edge. The `b` lines down to the bottom are gone; the routing of `b` is now my job at the l2 level.
+- **`deg_r2_ab`** (in the strip, I generate it myself): at the next rebuild, run the generator without `--ab` so the `b` pins sit on top, and keep `--strip`. The generator now puts one dummy at each end and two vias per connection by default.
+- **`rtie_pair`**: same size and pins as before; the vias are now doubled.
+- **`deg_r6_ab`**: available at 38.00 x 43.65 µm, but only relevant if the six input-pad units go into one array. That was option P4, which this round rules out because the pad cell stays unchanged.
+
+So far the NMOS, PMOS and passive cells are all changing. I'll keep waiting until you release them before any rebuild of the pad part or the strip.
+
+## Turn 85 — 2026-12-09 22:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l1-nmos-arrays pushed a second round of NMOS cell changes after your review (d1847cd2). As before, it's for planning only and I'm not acting on it until you release the cells. The main changes:
+
+- **Full-width Metal2 buses:** the cells now keep each bus only as long as its landing. Your instruction that I get rid of such buses and may place pins anywhere, including inside a cell, is noted.
+- **Sinks:** same sizes; the vbn diode (BN) and the full-size dummy now sit together in the middle.
+- **Tree:** now 23.86 x 11.26 µm.
+- **`ncasc_s2d_pad`:** now 26.96 x 13.78 µm, without the vss bus for its dummies.
+
+They also asked whether my layout could take a 4-row version of the two other sink variants (EL and narrow), about 38 µm tall. I replied that those variants are no longer used. The 35/37 µm strips they were made for came from the earlier wide-pad build. The current input strip uses only `nsink_s2d_pad`, and its south row has about 38 µm of height, so a sink up to that size fits.
+
+## Turn 86 — 2026-12-09 23:07
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (17 lines of output).]*
+
+*[Verify reworked NMOS cell sizes on their branch (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-nmos-arrays && for c in nsink_s2d_pad ncasc_s2d_pad nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad; do f=$(git ls-tree -r --name-only FETCH_HEAD macros/nmos_primitives/layout | grep "/$c.json$" | head -1); echo "$c $f $(git show FETCH_HEAD:$f 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("size_um") or d.get("size") or d.get("outline_um") or list(d)[:6])')"; done; git rev-parse --short FETCH_HEAD
+```
+
+</details>
+
+*[Read outlines from the reworked GDS files (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in nsink_s2d_pad ncasc_s2d_pad nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad; do git show FETCH_HEAD:macros/nmos_primitives/layout/$c.gds > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/n_$c.gds 2>/dev/null; python3 -c "
+import klayout.db as k,sys; ly=k.Layout(); ly.read(sys.argv[1]); t=ly.top_cells()[0]; b=k.Region(t.begin_shapes_rec(ly.layer(0,0))).bbox().to_dtype(ly.dbu); print(sys.argv[2], round(b.width(),2), 'x', round(b.height(),2))" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/n_$c.gds $c; done
+```
+
+</details>
+
+The reworked GDS files aren't where I looked. Rather than spend more on checking, I'll record the outlines as l1-nmos-arrays reported them (ce250b0a), labelled as such.
+
+*[Record reworked NMOS data in floorplan, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md <<'EOF'
+
+## 10. Reworked NMOS cells (l1-nmos-arrays `ce250b0a`, owner 9 Dec: "good enough"; data only, no layout yet)
+
+Outlines as reported by l1-nmos-arrays (data: `macros/nmos_primitives/layout/<cell>.json`, netlists
+`netlist/schematic/*`, sheet actions `docs/migration/l1-nmos-arrays/BACKANNOTATION.md`); not yet checked here.
+
+| Cell | Outline (um), was | Change for the strip |
+| --- | --- | --- |
+| `nsink_s2d_pad` | 48.40 x 31.59, was 62.18 x 35.79 | gate lines; BN and one dummy in the middle; fits the south row (38 um) |
+| `nmirror_tree_s2d_pad` | 23.86 x 11.26, was 29.85 x 22.61 | one gate line `ni`, NBPC at the ends; west side open |
+| `ncasc_s2d_pad` | 26.96 x 13.78, was 26.96 x 14.44 | S/D stubs with 4 Via1, no vss bus for the dummies |
+| `nsw_s2d_pad` | 6.04 x 6.46, was 26.73 x 12.15 | TDN, TPN, TNN only; **TGN (2/1, en_3v3, iref-ni) and BNC (vbnc diode 1/15) placed by the strip** |
+| `nen_s2d_pad` | 28.83 x 4.68, was 28.95 x 13.65 | KP1, KP2 only, turned 90 deg, kpm inside; **IN (2/1) placed by the strip** |
+
+Owner (9 Dec): l1 pin positions are suggestions; buses are only as long as their landings; the strip may move pins and
+connect inside a cell. `nsink_s2d_el` / `_narrow` retired. PMOS (l1-pmos-arrays) and passives (l1-passives `3843234e`:
+`deg_r2_ab` without `--ab`, b pins on top) are being reworked as well; the strip is rebuilt when the owner releases them.
+EOF
+git add docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -m "l2-input-pad: REJOIN_FLOORPLAN section 10, reworked NMOS cell data (l1-nmos-arrays ce250b0a), no layout
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+I've recorded the reworked NMOS cell data in a new section 10 of `docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md` and pushed it to `claude/l2-input-pad` (bf29d06c). I haven't started any layout.
+
+The outlines in that table are as l1-nmos-arrays reported them; I haven't checked them against the cells myself. The new section has:
+
+- **Cells:** new versus old outline of the five NMOS cells in the strip, with what each change means for placement.
+- **Transistors the strip now places itself:** TGN and BNC, which left `nsw_s2d_pad`, and IN, which left `nen_s2d_pad`.
+- **Your pin rule:** l1 pin positions are only suggestions, and the strip may move pins and connect inside a cell.
+- **Pending:** the PMOS and passive cells are still being reworked.
+
+I'm waiting for you to release the full set before rebuilding.
+
+## Turn 87 — 2026-12-09 23:36
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (27 lines of output).]*
+
+*[Record reworked PMOS data in floorplan, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md <<'EOF'
+
+## 11. Reworked PMOS cells (l1-pmos-arrays `2fb8efe9`, owner 9 Dec: "good enough"; data only, no layout yet)
+
+As reported by l1-pmos-arrays (pins: `macros/l1_pmos_primitives/layout/OUTLINES.md`; changes: their PRIMITIVES.md
+"Owner's review of 9 Dec 2026", REWORK_DDA.md); not yet checked here.
+
+| Cell | Outline (um) | Note |
+| --- | --- | --- |
+| `pmos_dda_pairs6` (new) | 41.64 x 28.52 | all six units' input transistors, 2 x 2 common-centroid quads, one well each; replaces `pmos_unit_array4_g53` + the 2-unit array (retired) |
+| `pmos_dda_tails6` (new) | 40.12 x 42.58 | the six tail sources in one well, same column order; ports u<i>_sa/_sb, vbp, vdd |
+| `pmos_s2d_loads` | 45.12 x 15.50 | redrawn, two gate lines; P9 gone |
+| `pmos_s2d_load_cascodes` | 39.12 x 9.98 | redrawn, one gate line; P9 gone |
+| `pmos_s2d_bias_tails` | 22.72 x 22.52 | vias only |
+| `pmos_s2d_pd_switches` | retired | **TPP, TNP (1/1, gate en_3v3) and BPC (2/6 diode, vbpc) placed by the strip** |
+
+Owner's rule: all DDA input transistors stay in ONE block (no 4 + 2 split); the tails, the degeneration resistors
+(`deg_r6_ab` 38.00 x 43.65, l1-passives) and anything else go beside it, never between input transistors.
+Consequence for the next layout [I]: the 4 + 2 split between pad part and strip ends; the 121 um M12 that set the strip
+length goes away, so the strip can get much shorter; where the DDA block sits (pad cell or strip) is the owner's call.
+New narrow end dummies (D = S = vdd) in loads / load cascodes: back-annotation item when the strip is rebuilt.
+EOF
+git add docs/migration/l2-input-pad/REJOIN_FLOORPLAN.md && git commit -q -m "l2-input-pad: REJOIN_FLOORPLAN section 11, reworked PMOS cell data (l1-pmos-arrays 2fb8efe9), no layout
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+You approved l1-pmos-arrays' reworked PMOS cells for data only, and I've recorded that data in a new section 11 of the floorplan document. It's pushed to `claude/l2-input-pad` (57f99498); I haven't touched the layout.
+
+The figures are as l1-pmos-arrays reported them; I haven't checked them against the cells.
+
+**What changes:**
+- **Input transistors:** all six units' input transistors are now in one block, `pmos_dda_pairs6` (41.64 x 28.52 µm). The old 4-unit and 2-unit arrays are retired.
+- **Tail sources:** the six tail current sources sit in a separate block beside it, `pmos_dda_tails6` (40.12 x 42.58 µm).
+- **Loads and load cascodes:** redrawn and much flatter: 45.12 x 15.50 µm and 39.12 x 9.98 µm.
+- **Power-down switches:** that cell is retired. The strip must place its three transistors (TPP, TNP and the vbpc diode BPC) itself.
+
+**What it means for the next layout:** you now want all six units' input transistors in one block. That ends the 4 + 2 split between the pad cell and the strip. It also removes the 121 µm M12 array that set the strip's length, so the strip can get much shorter.
+
+**Decision for you:** whether the input-transistor block, with its tails and resistors, sits in the pad cell or in the strip. Until you decide and release the cells, I'm waiting.
+
+## Turn 88 — 2026-12-12 00:56
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (18 lines of output).]*
+
+l1-passives says its updated cells are ready on `claude/l1-passives` (ecd95c71). Your instruction, passed on word for word, is that the data is available but no one should act on it until you say so. So I've done nothing with it — no placing, regenerating or re-running, and no updates to my docs either.
+
+Apart from final pass results (all checks and negative tests pass, files regenerate exactly), the contents are what they reported on 9 Dec, with `capl_pair` unchanged. I'm still idle until you release the cells.
+
+## Turn 89 — 2026-12-13 02:48
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l1-passives sent another update. You asked on 11 Dec that no one act on their data until you say so, so I haven't touched anything.
+
+What changed (on `claude/l1-passives` at b8244125): you asked for thin poly dummies to save space, and the resistor cells shrank.
+
+| Cell | Was (µm) | Now (µm) |
+| --- | --- | --- |
+| `deg_r4_ab` | 26.80 x 42.45 | 24.80 x 42.45 |
+| `rtie_pair` | 7.20 x 8.73 | 5.20 x 8.73 |
+| `deg_r6_ab` (now also called `deg_r6_slim`) | 38.00 x 43.65 | 36.00 x 43.65 |
+
+The dummy stripes are no longer counted as devices. When you release this, the LVS references will need updating to match.
+
+I generate `deg_r2_ab` myself. Once released, the generator call gets `--dummy-w 0.2` added and `--ab` dropped.
+
+## Turn 90 — 2026-12-13 02:59
+
+**User:**
+
+Act on their data.
+
+**Assistant:**
+
+Acting on l1-passives' data (b8244125) means using their new resistor cells in my layouts. First I'll check whether those cells have reached `migration`, the only branch I take other sessions' work from.
+
+*[Check whether migration carries the passives update (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/l1-passives && git merge-base --is-ancestor b8244125 origin/migration && echo "b8244125 in migration" || echo "b8244125 NOT in migration"; git log --oneline -1 origin/migration; git log --oneline -1 origin/claude/l1-passives; git merge-base --is-ancestor origin/migration HEAD && echo "migration already merged here" || echo "migration has new commits"
+```
+
+</details>
+
+*[Question card shown to the user:]*
+
+- Acting on l1-passives' new resistors: how far should I go? The new 2-unit resistor I generate sits inside the old 2-unit PMOS array in the strip, and the new 4-unit resistor inside the old 4-unit array in the pad part. Your PMOS rework retires both arrays (one 6-unit block with deg_r6 instead), so a passives-only rebuild with the old arrays will mostly be replaced later. Options: Full rebuild, all reworked l1 cells (Recommended); Passives only, current layouts; Prepare only, no re-layout
+
+*[Result: 1 lines of output.]*
+
+*[Called MarkChapter (1 lines of output).]*
+
+*[Latest l1 heads and pad free-zone facts (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-nmos-arrays claude/l1-pmos-arrays claude/l1-passives && for b in l1-nmos-arrays l1-pmos-arrays l1-passives; do echo "$b $(git log --format='%h %ad %s' --date=format:'%d %H:%M' -1 origin/claude/$b | cut -c1-120)"; done; grep -n "free zone\|free-zone\|freezone" docs/migration/l2-input-pad/PAD_PART.md | head -8
+```
+
+</details>
+
+l1-pmos-arrays added narrow DDA variants "for the input pad" today, which points to the input block going into the pad cell. Reading that commit and the pad's free-zone map.
+
+*[Read the narrow-DDA commit and pad room notes (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format=%B -1 origin/claude/l1-pmos-arrays | head -30; sed -n 40,52p docs/migration/l2-input-pad/PAD_PART.md | cut -c1-400
+```
+
+</details>
+
+*[Look for a new brief on migration (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format='%h %ad %s' --date=format:'%d %H:%M' -12 origin/migration -- docs/launch | cut -c1-140; git grep -l -i "left column\|free left column\|37.25" origin/migration -- docs | head -8
+```
+
+</details>
+
+*[Read the latest task-R brief change (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat --format=%B 61e9e678 | head -25 | cut -c1-200; git show 61e9e678 -- docs/launch | grep "^+" | grep -i -n "input\|l2-input\|strip\|aspect" | head -15 | cut -c1-220
+```
+
+</details>
+
+No new brief; the decision is recorded in l1-pmos-arrays' commit (owner, 13 Dec: all six input units in the pad's free left column). Locating that column in my pad free-zone notes.
+
+*[Find the pad's free left column dimensions (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "left column\|left half\|x 0\.\.\|0 \.\. 37\|37\.25\|keep-out" docs/migration/l2-input-pad/PAD75_PROPOSAL.md docs/migration/l2-input-pad/PAD_PART.md docs/migration/l2-input-pad/FLOORPLAN.md | head -12 | cut -c1-300; git log --format='%h %s' -3 origin/claude/l1-pmos-arrays -- docs | cut -c1-120
+```
+
+</details>
+
+*[Read D0' zone and check the floor-redesign merge (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 36,37p docs/migration/l2-input-pad/PAD75_PROPOSAL.md | cut -c1-500; git log --format='%h %ad %s' --date=format:'%d %H:%M' -6 origin/migration | cut -c1-130; git log --oneline origin/migration --grep="floor redesign" -3
+```
+
+</details>
+
+*[Merge migration and read the redesign summary (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration 2>&1 | tail -3; git status --short | head -5; git log --oneline -1; f=$(git ls-files docs/migration/g2-input-pad | grep -i summary | head -1); echo "$f"; awk '/^## 9/{p=1} p{print} /^## 10/{exit}' "$f" | head -45 | cut -c1-240
+```
+
+</details>
+
+*[Check vref port and NMOS cell sizes vs v8 (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; grep -c "vref" $M/netlist/source/s2d_slot.spice $M/schematic/xschem/s2d_slot.sch; grep -n "^\.subckt s2d_slot" $M/netlist/source/s2d_slot.spice | cut -c1-160; for c in nsink_s2d_pad ncasc_s2d_pad; do f=$(git ls-tree -r --name-only origin/claude/l1-nmos-arrays macros/nmos_primitives/netlist/schematic | grep "/${c}_magic.spice$\|/${c}.spice$" | head -1); echo "== $c ($f)"; git show origin/claude/l1-nmos-arrays:$f | grep -i "^X\|^M" | awk '{for(i=1;i<=NF;i++) if($i ~ /^(W|L|w|l|nf)=/) printf "%s ", $i; print ""}' | sort | uniq -c | head -6; done
+```
+
+</details>
+
+*[Question card shown to the user:]*
+
+- The reworked NMOS cells (l1-nmos-arrays, 9 Dec) still have the pre-redesign sizes (sinks 30u nf5, cascodes 10u/2u); your approved redesign v8 (13 Dec) needs sinks 60u nf10, cascodes 30u/3u nf2, BN 12.15u and a new BNK. Also, all six input units in the pad moves the two CMFB units from s2d_slot into the pad part, which changes both split sheets. How do I proceed? Options: Pad now, strip after NMOS v8 (Recommended); I place v8 NMOS myself; Wait for a coordinator brief
+
+*[Result: 1 lines of output.]*
+
+Plan agreed: pad cell now, strip once l1-nmos-arrays delivers cells with the redesign's sizes. Sending that request and a note to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Created task "S1: split sheets with all 6 DDA units in the pad part".  
+Created task "P1: pad cell with pairs6_narrow + tails6_narrow + deg_r6 in D0'".  
+Created task "T1: strip rebuild after v8 NMOS cells arrive".  
+Set task 20 to completed.  
+Set task 21 to in_progress.]*
+
+*[Read the pad-part and slot-part source netlists (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && cat netlist/source/gf180mcu_IOPadSingle2Diff.spice | grep -v "^\*" | head -30; grep -n "^X\|^\.subckt\|^\.ends" netlist/source/s2d_slot.spice | head -40 | cut -c1-200
+```
+
+</details>
+
+Moving the two common-mode feedback units (XM1, XM2) into the pad part: source netlists first, then the sheets. In the netlists, XM1/XM2 leave `s2d_slot`, and `xc`/`yc` become ports of both parts.
+
+*[Move XM1/XM2 in netlists, inspect sheets (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p = "netlist/source/gf180mcu_IOPadSingle2Diff.spice"; t = open(p).read()
+a = ".subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y\n"
+assert a in t
+t = t.replace(a, "* xc, yc: the CMFB units XM1 / XM2 sit in the pad part since 13 Dec (owner: all six DDA units in one block in the\n"
+                 "* pad's free left column); their drains xc / yc cross to s2d_slot (l2-input-pad)\n"
+                 ".subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y xc yc\n")
+a = "XF2 x y outn vcm DVDD DVSS vbp unit_r2\n"
+assert a in t
+t = t.replace(a, a + "XM1 xc yc outp vcm DVDD DVSS vbp unit_r2\nXM2 xc yc outn vcm DVDD DVSS vbp unit_r2\n")
+open(p, "w").write(t)
+p = "netlist/source/s2d_slot.spice"; t = open(p).read()
+a = ".subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref\n"
+assert a in t
+t = t.replace(a, "* xc, yc: ports since 13 Dec (the CMFB units XM1 / XM2 moved into the pad part, l2-input-pad)\n"
+                 ".subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn vref xc yc\n")
+for l in ("XM1 xc yc outp vcm vdd vss vbp unit_r2\n", "XM2 xc yc outn vcm vdd vss vbp unit_r2\n"):
+    assert l in t; t = t.replace(l, "")
+open(p, "w").write(t)
+p = "netlist/source/s2d_sys.spice"; t = open(p).read()
+for a, b in (("Xpad DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y gf180mcu_IOPadSingle2Diff\n",
+              "Xpad DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y xc yc gf180mcu_IOPadSingle2Diff\n"),
+             ("Xslot DVDD DVSS iref en_3v3 en_3v3_b vcm vbp x y outp outn vref s2d_slot\n",
+              "Xslot DVDD DVSS iref en_3v3 en_3v3_b vcm vbp x y outp outn vref xc yc s2d_slot\n")):
+    assert a in t, a; t = t.replace(a, b)
+open(p, "w").write(t)
+EOF
+grep -n "XM1\|XM2\|xc\b" schematic/xschem/s2d_slot.sch | head -12 | cut -c1-160; grep -n "XA1\|XF2\|name=p.*lab=y\b\|lab=x}" schematic/xschem/gf180mcu_IOPadSingle2Diff.sch | head -10 | cut -c1-160
+```
+
+</details>
+
+*[Find unit_r2 pins and wires around XM1/XM2 (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem && grep -n "^B 5" unit_r2.sym | sed 's/dir=.*//' | cut -c1-90; awk '/^N /{print NR": "$0}' s2d_slot.sch | awk -F'[ {]' '{x1=$3;y1=$4;x2=$5;y2=$6; if ((x1>=1400&&x1<=1900&&y1<=-960&&y1>=-1200)||(x2>=1400&&x2<=1900&&y2<=-960&&y2>=-1200)) print}' | cut -c1-80; grep -n "lab=yc" s2d_slot.sch | head -5 | cut -c1-120
+```
+
+</details>
+
+*[Find the gate wire branches of XM1 (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^N 1360 \|^N 1380 \|^N 1180 -1160\|1180 -1160}" s2d_slot.sch | cut -c1-80; grep -n "1180 -1160\|1360 -820\|1380 -760" s2d_slot.sch | cut -c1-90
+```
+
+</details>
+
+*[Inspect lines around XM1/XM2 instances (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '224,233p' s2d_slot.sch | cut -c1-120; grep -n "^T .*M1\|^T .*M2\|CMFB" s2d_slot.sch | head -5 | cut -c1-140
+```
+
+</details>
+
+*[Remove XM1/XM2 from the s2d_slot sheet, add xc/yc pins (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "s2d_slot.sch"
+L = open(p).read().split("\n")
+dele = {21, 37, 38, 112, 113, 114, 115, 116, 117, 118, 119, 137, 139, 144, 145, 147, 149, 155, 156, 157, 174,
+        225, 226, 227, 228, 229, 230, 231}
+chk = {225: "name=XM1", 228: "name=XM2", 232: "lab=xc", 233: "lab=yc", 21: "lab=vbp", 174: "lab=outp", 157: "lab=vbp"}
+for n, s in chk.items():
+    assert s in L[n - 1], (n, L[n - 1])
+L[231] = "C {devices/iopin.sym} 1460 -400 0 1 {name=p_xc lab=xc}"
+L[232] = "C {devices/iopin.sym} 1500 -380 0 1 {name=p_yc lab=yc}"
+L[321] = L[321].replace("the rest of s2d_mpdda (CMFB units M1 M2, folded cascode",
+                        "the rest of s2d_mpdda (folded cascode")
+out = [l for i, l in enumerate(L, 1) if i not in dele]
+out.append("T {CMFB units M1 M2: in the pad part since 13 Dec (owner: all six DDA units in one block in the pad); xc / yc are ports} 1440 -1120 0 0 0.25 0.25 {}")
+open(p, "w").write("\n".join(out))
+EOF
+grep -c "unit_r2" s2d_slot.sch; grep -n "p_xc\|p_yc\|CMFB units M1" s2d_slot.sch | cut -c1-100
+```
+
+</details>
+
+Now the pad-part sheet (XM1/XM2 added, with net labels) and the two symbols.
+
+*[Read symbol pins and pad sheet supply labels (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^B 5" gf180mcu_IOPadSingle2Diff.sym | sed 's/ dir=.*//' | cut -c1-80; grep -n "^P \|^B 5.*name=y\b" s2d_slot.sym | head -3 | cut -c1-80; grep -n "XF2\|lab=DVDD\|lab=DVSS\|lab=vbp" gf180mcu_IOPadSingle2Diff.sch | head -8 | cut -c1-110
+```
+
+</details>
+
+*[Update pad sheet, symbols, system sheet; run checks (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def lp(x, y, lab, n, rot="0 0"):
+    return f"C {{devices/lab_pin.sym}} {x} {y} {rot} {{name={n} sig_type=std_logic lab={lab}}}"
+# pad-part sheet: XM1, XM2 with net labels on every pin
+p = "gf180mcu_IOPadSingle2Diff.sch"
+t = open(p).read().rstrip("\n").split("\n")
+add = []
+k = 900
+for name, x0, gp in (("XM1", 2100, "outp"), ("XM2", 2400, "outn")):
+    y0 = -1060
+    add.append(f"C {{unit_r2.sym}} {x0} {y0} 0 0 {{name={name}}}")
+    for (dx, dy, lab, rot) in ((-40, 80, "xc", "0 1"), (0, 80, "yc", "0 1"), (-100, -20, gp, "0 0"), (-100, 20, "vcm", "0 0"),
+                               (-40, -80, "DVDD", "0 1"), (40, 80, "DVSS", "0 1"), (40, -80, "vbp", "0 1")):
+        add.append(lp(x0 + dx, y0 + dy, lab, f"lm{k}", rot)); k += 1
+add += ["C {devices/iopin.sym} 1800 -420 0 0 {name=p_xc lab=xc}",
+        "C {devices/iopin.sym} 1800 -400 0 0 {name=p_yc lab=yc}",
+        "T {XM1 XM2: the CMFB units, in the pad part since 13 Dec (owner: all six DDA units in one block in the pad's free left column); drains xc / yc go to s2d_slot} 1950 -1200 0 0 0.25 0.25 {}"]
+open(p, "w").write("\n".join(t + add) + "\n")
+# symbols: xc / yc on the bottom edge
+def pin(x, lab, d="out"):
+    return [f"L 4 {x} 160 {x} 180 {{}}", f"T {{{lab}}} {x - 4} 140 0 0 0.2 0.2 {{}}",
+            f"B 5 {x - 2.5} 177.5 {x + 2.5} 182.5 {{name={lab} dir={d}}}"]
+for p, xs in (("gf180mcu_IOPadSingle2Diff.sym", (120, 80)), ("s2d_slot.sym", (100, 140))):
+    t = open(p).read().rstrip("\n").split("\n")
+    assert "name=xc" not in "\n".join(t)
+    t += pin(xs[0], "xc", "out" if "IOPad" in p else "in") + pin(xs[1], "yc", "out" if "IOPad" in p else "in")
+    open(p, "w").write("\n".join(t) + "\n")
+# system sheet: join them by label
+p = "s2d_sys.sch"
+t = open(p).read().rstrip("\n").split("\n")
+t += [lp(620, -320, "xc", "lxc1", "0 1"), lp(580, -320, "yc", "lyc1", "0 1"),
+      lp(1200, -320, "xc", "lxc2", "0 1"), lp(1240, -320, "yc", "lyc2", "0 1")]
+open(p, "w").write("\n".join(t) + "\n")
+EOF
+cd ../.. && python3 ../../macros/gf180mcu_IOPadSingle2Diff/scripts/check_xschem.py 2>&1 | tail -4; python3 scripts/check_split.py 2>&1 | tail -2
+```
+
+</details>
+
+The sheets match their netlists. `check_split` reports devices "in the split only", most likely because XM1/XM2 changed their hierarchy path (`Xslot.` → `Xpad.`). Checking.
+
+*[Inspect the split check mismatch (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/check_split.py 2>&1 | grep -v "^    " | head -8; python3 scripts/check_split.py 2>&1 | grep -c "in the split only"; python3 scripts/check_split.py 2>&1 | grep -c "in the reference only"; grep -n "Xslot\|XM1\|path\|def norm" scripts/check_split.py | head -12 | cut -c1-140
+```
+
+</details>
+
+The check's path map still sends XM1/XM2 to `Xslot`. Updating the map to match the new split.
+
+*[Map XM1/XM2 to the pad part in check_split (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i "s/MAP = \[(r'^Xa\\\\.Xs\\\\.(X\[AF\]\[12\])\\\\.', r'Xpad.\\\\1.'),/MAP = [(r'^Xa\\\\.Xs\\\\.(X[AFM][12])\\\\.', r'Xpad.\\\\1.'),   # XM1 XM2 in the pad part since 13 Dec\n      /" scripts/check_split.py && sed -n 28,30p scripts/check_split.py && sed -i 's/(Xa.Xs.XA1 -> Xpad.XA1,/(Xa.Xs.XA1 \/ XM1 -> Xpad.XA1 \/ XM1,/' scripts/check_split.py && python3 scripts/check_split.py 2>&1 | grep -v "^    " | head -3
+```
+
+</details>
+
+Split check passes: 90 devices, 0 mismatches against the unsplit amplifier. Committing the sheet change.
+
+*[Commit and push the split sheet change (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && M=macros/gf180mcu_IOPadSingle2Diff && git add $M/netlist/source $M/schematic/xschem $M/scripts/check_split.py && git commit -q -F - <<'EOF'
+l2-input-pad: split sheets, all six DDA units in the pad part (owner, 13 Dec)
+
+The CMFB units XM1 / XM2 move from s2d_slot into the pad part (gf180mcu_IOPadSingle2Diff), so that all six
+DDA units form one block in the pad's free left column (owner's decision, 13 Dec). Their drains xc / yc
+become ports of both parts; s2d_sys joins them. Sheets, symbols and source netlists; check_split's path map
+follows (XM1 / XM2 -> Xpad). check_xschem: 10 of 10 sheets match; check_split: 90 devices, 0 mismatches.
+Not mine, needed at the slot step: the pad instance in the top netlist and slot_16's XS2D get xc / yc
+(s16_an_0_xc / s16_an_0_yc), next to the vref node.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Set task 21 to completed.]*
+
+Sheets pushed (5e599e47). Now the pad cell. Reading how `build_pad75.py` places the current 4-unit array, to swap in the 6-unit block.
+
+*[Outline the pad builder structure (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && wc -l build_pad75.py; grep -n "^def \|^[A-Z_]* = \|^class \|Router\|array4\|deg_r4\|rtie" build_pad75.py | head -60 | cut -c1-150
+```
+
+</details>
+
+*[Read the pad builder (in the cloud container; 175 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,37p build_pad75.py; sed -n 79,216p build_pad75.py
+```
+
+</details>
+
+The pad cell's routing is hand-planned, so the new block needs new routing. Reading the pin sides and unit order of the narrow input-pair and tail cells.
+
+*[Read narrow DDA cells' pin tables (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && B=origin/claude/l1-pmos-arrays; git show $B:macros/l1_pmos_primitives/layout/OUTLINES.md | grep -n -A14 "pairs6_narrow\|tails6_narrow" | head -60 | cut -c1-230
+```
+
+</details>
+
+*[Rest of pin tables and unit assignment (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=origin/claude/l1-pmos-arrays; git show $B:macros/l1_pmos_primitives/layout/OUTLINES.md | sed -n '112,137p;153,170p' | cut -c1-120; git show $B:docs/migration/l1-pmos-arrays/REWORK_DDA.md | grep -n -i "unit\b\|u0\|assign\|A1\|M1\|order" | head -15 | cut -c1-220
+```
+
+</details>
+
+*[Map pad Metal3-5 usage over the free column (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+t = ly.top_cell()
+box = k.Region(k.DBox(2.5, 209.75, 39.75, 346.75).to_itype(ly.dbu))
+for name, ld in (("M3", (42, 0)), ("M4", (46, 0)), ("M5", (81, 0)), ("MT", (53, 0))):
+    li = ly.find_layer(*ld)
+    if li is None: print(name, "none"); continue
+    r = k.Region(t.begin_shapes_rec(li)).merged() & box
+    ys = sorted({(round(p.bbox().bottom*ly.dbu,2), round(p.bbox().top*ly.dbu,2), round(p.bbox().left*ly.dbu,2), round(p.bbox().right*ly.dbu,2)) for p in r.each()})
+    print(name, len(ys), [y for y in ys if y[3]-y[2] > 20][:12])
+EOF
+```
+
+</details>
+
+*[Cache the narrow DDA cells at pinned commits (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework; mkdir -p $C && for f in macros/l1_pmos_primitives/layout/pmos_dda_pairs6_narrow.gds macros/l1_pmos_primitives/layout/pmos_dda_pairs6_narrow.json macros/l1_pmos_primitives/layout/pmos_dda_tails6_narrow.gds macros/l1_pmos_primitives/layout/pmos_dda_tails6_narrow.json; do git show 52fd4122:$f > $C/$(basename $f) || echo "MISSING $f"; done; git ls-tree -r --name-only b8244125 macros/passives/layout/gds | grep -i "deg_r6\|rtie_pair" ; git ls-tree -r --name-only 52fd4122 macros/l1_pmos_primitives/netlist | grep -i "pairs6_narrow\|tails6_narrow"
+```
+
+</details>
+
+*[Cache resistor cells, show deg_r6 pins, render pairs (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework; for f in deg_r6_slim.gds deg_r6_slim.json rtie_pair.gds rtie_pair.json; do git show b8244125:macros/passives/layout/gds/$f > $C/$f; done; for f in pmos_dda_pairs6_narrow.spice pmos_dda_tails6_narrow.spice; do git show 52fd4122:macros/l1_pmos_primitives/netlist/schematic/$f > $C/$f; done; git ls-tree -r --name-only b8244125 macros/passives/netlist | grep -i "deg_r6_slim\|rtie_pair" | head; python3 -c "
+import json; d=json.load(open('$C/deg_r6_slim.json')); print({k:v for k,v in d.items() if k in ('size_um','outline_um','stripes','dummies_per_end')}); print({k:v for k,v in d['pins'].items()})" | cut -c1-600; python3 -I scripts/primitives/render.py $C/pmos_dda_pairs6_narrow.gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/pairs6n.png 900 >/dev/null 2>&1; echo ok
+```
+
+</details>
+
+*[Read pairs6n.png (in the cloud container; image shown to the assistant).]*
+
+*[Read the rail band helper and ana stub refs (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && grep -n "def band_y" -A16 build_pad_wide.py | head -24; grep -n "ana_stub\|ANA_STUB\|X_ANA_N" build_pad75.py build_pad_in.py | head -8 | cut -c1-160
+```
+
+</details>
+
+*[Read the supply band tables (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^DVDD_BANDS\|^DVSS_BANDS" -A3 build_pad_wide.py | head -10
+```
+
+</details>
+
+*[List pad M1/M2 inside the routing box (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read("macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz")
+t = ly.top_cell(); d = ly.dbu
+box = k.Region(k.DBox(1.0, 212.5, 52.0, 350.0).to_itype(d))
+for name, ld in (("M1", (34, 0)), ("M2", (36, 0)), ("V1", (35, 0))):
+    r = k.Region(t.begin_shapes_rec(ly.layer(*ld))).merged() & box
+    bbs = sorted([(round(p.bbox().left*d,2), round(p.bbox().bottom*d,2), round(p.bbox().right*d,2), round(p.bbox().top*d,2)) for p in r.each()], key=lambda b: (b[1], b[0]))
+    print(name, len(bbs)); [print("  ", b) for b in bbs[:14]]
+EOF
+```
+
+</details>
+
+*[Read port orders of the new cells (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+C=macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework; git show b8244125:macros/passives/netlist/source/deg_r6_slim.spice > $C/deg_r6_slim.spice; git show b8244125:macros/passives/netlist/source/rtie_pair.spice > $C/rtie_pair.spice; for f in pmos_dda_pairs6_narrow pmos_dda_tails6_narrow deg_r6_slim rtie_pair; do grep -m1 -A3 "^\.subckt" $C/$f.spice | tr '\n' ' ' | sed 's/ + / /g' | cut -c1-330; echo; done; grep -c "^X\|^M\|^R" $C/deg_r6_slim.spice
+```
+
+</details>
+
+*[Wrote build_dda.py (in the cloud container; 1 lines of output).]*
+
+*[Build and route the DDA sub-block (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && date -u +%H:%M:%S; timeout 3000 python3 build_dda.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/dda.log 2>&1; echo "exit $?"; date -u +%H:%M:%S; grep -E "^attempt|^wrote|Error|Traceback|assert" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/dda.log | cut -c1-600; tail -4 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/dda.log | cut -c1-300
+```
+
+</details>
+
+While it routes: the pad part's LVS reference must change too (input pairs, tails and 6-unit resistor instead of the old 4-unit array). Reading the relevant part of `write_lvs_netlist.py`.
+
+*[Read the LVS writer's source table (in the cloud container; 67 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && sed -n 25,92p write_lvs_netlist.py
+```
+
+</details>
+
+Adding a 6-unit pad-part mode to the LVS writer, with the new cells read from the pinned cache.
+
+*[Add the 6-unit pad-part LVS mode (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "write_lvs_netlist.py"
+t = open(p).read()
+a = 'UNIT4 = {"u0": ("ana", "vref", "x", "y"), "u1": ("ana", "vref", "x", "y"),\n'
+assert a in t
+t = t.replace(a, '''# 6-unit DDA in the pad part (owner, 13 Dec): cells read at pinned commits into .cache/l1_rework (build_dda.py)
+RW = os.path.join(M, "gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework")
+SRC6 = {"pmos_dda_pairs6_narrow": f"{RW}/pmos_dda_pairs6_narrow.spice",
+        "pmos_dda_tails6_narrow": f"{RW}/pmos_dda_tails6_narrow.spice",
+        "deg_r6_slim": f"{RW}/deg_r6_slim.spice", "rtie_pair": f"{RW}/rtie_pair.spice"}
+UNIT6 = {"u0": ("ana", "vref", "x", "y"), "u1": ("ana", "vref", "x", "y"),            # A1, A2
+         "u2": ("voutp", "vcm", "xc", "yc"), "u3": ("voutn", "vcm", "xc", "yc"),      # M1, M2
+         "u4": ("vcm", "voutp", "x", "y"), "u5": ("voutn", "vcm", "x", "y")}          # F1, F2
+''' + a)
+a = 'PAD_PART = ("gf180_cm_io__asig_in", "rtie_pair", "pmos_unit_array4_g53", "deg_r4_ab")\n'
+assert a in t
+t = t.replace(a, 'PAD_PART = ("gf180_cm_io__asig_in", "rtie_pair", "pmos_dda_pairs6_narrow", "pmos_dda_tails6_narrow", "deg_r6_slim")\n')
+a = 'PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"\n'
+assert a in t
+t = t.replace(a, 'PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y xc yc"   # xc yc: the CMFB units, 13 Dec\n')
+a = "    keep = PAD_PART if pad_part else None\n"
+assert a in t
+t = t.replace(a, "    keep = PAD_PART if pad_part else None\n    if pad_part:\n        SRC.update(SRC6)\n")
+a = "    L = []\n    if slot_part:\n        return slot(L, blocks, out, sink)\n"
+assert a in t
+t = t.replace(a, a + "    if pad_part:\n        return pad6(L, blocks, out)\n")
+a = "def slot(L, blocks, out, sink):\n"
+assert a in t
+t = t.replace(a, '''def pad6(L, blocks, out):
+    """Pad part with the six DDA units (build_pad75.py + build_dda.py): pad, gate ties, input pairs, tails, resistors."""
+    pad = {"PAD": "pad", "ana": "ana", "DVDD": "DVDD", "DVSS": "DVSS", "VDD": "VDD", "VSS": "VSS"}
+    pad.update({f"ng{k}": "ng" for k in range(8)})
+    pad.update({f"pg{k}": "pg" for k in range(8)})
+    L.append(inst("pad", "gf180_cm_io__asig_in", pad, blocks))
+    L.append(inst("tie", "rtie_pair", dict(ng="ng", dvss="DVSS", pg="pg", dvdd="DVDD", vss="VSS"), blocks))
+    c = {}
+    for u, (gp, gn, xn, yn) in UNIT6.items():
+        c.update({f"{u}_gp": gp, f"{u}_gn": gn, f"{u}_x": xn, f"{u}_y": yn, f"{u}_sa": f"{u}_sa", f"{u}_sb": f"{u}_sb"})
+    L.append(inst("pairs", "pmos_dda_pairs6_narrow", c, blocks))
+    tc = {f"{u}_{s}": f"{u}_{s}" for u in UNIT6 for s in ("sa", "sb")}
+    tc.update(vbp="vbp", vdd="DVDD")
+    L.append(inst("tails", "pmos_dda_tails6_narrow", tc, blocks))
+    rc = {f"{a}{u[1]}": f"{u}_s{a}" for u in UNIT6 for a in ("a", "b")}
+    rc["vss"] = "DVSS"
+    L.append(inst("res", "deg_r6_slim", rc, blocks))
+    return finish(L, blocks, out, PAD_PART_PORTS, "pad part with the six DDA units (build_pad75.py, build_dda.py)")
+
+
+''' + a)
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('write_lvs_netlist.py').read())" && echo ok; grep -n "gf180_cm_io__asig_in\b" write_lvs_netlist.py | head -3
+```
+
+</details>
+
+*[Read the DDA route result (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cut -c1-700 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/ba9os43zj.output
+```
+
+</details>
+
+Routed completely on the second attempt. But no vdd via stack fitted on the tail cell's bottom vdd bar. Checking the bar and the Metal2 above it.
+
+*[Inspect the tails' vdd bar and Metal2 above it (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read(".cache/s2d_dda.gds"); t = ly.top_cell(); d = ly.dbu
+X, Y = 1.5, 261.0 - 213.2
+m1 = k.Region(t.begin_shapes_rec(ly.layer(34, 0))).merged()
+m2 = k.Region(t.begin_shapes_rec(ly.layer(36, 0))).merged()
+p = [q for q in m1.each() if q.inside(k.Point(int((X + 18.36) / d), int((Y + 1.69) / d)))]
+bb = p[0].bbox().to_dtype(d); print("vdd M1 polygon bbox", bb, "pts", p[0].num_points())
+band = k.Region(k.DBox(X, Y, X + 36.72, Y + 4.0).to_itype(d))
+print("M2 over bottom 4 um of tails:", [(round(q.bbox().left*d,2), round(q.bbox().right*d,2), round(q.bbox().bottom*d,2), round(q.bbox().top*d,2)) for q in (m2 & band).each()][:20])
+# horizontal M1 pieces of the vdd polygon near the bottom
+pb = k.Region(p[0]) & band
+print("vdd M1 in bottom band:", [(round(q.bbox().left*d,2), round(q.bbox().right*d,2), round(q.bbox().bottom*d,2), round(q.bbox().top*d,2)) for q in pb.each()][:10])
+EOF
+```
+
+</details>
+
+*[Inspect the tails' vdd bar, s2d_dda top cell (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read(".cache/s2d_dda.gds"); print([c.name for c in ly.top_cells()]); t = ly.cell("s2d_dda"); d = ly.dbu
+X, Y = 1.5, 261.0 - 213.2
+m1 = k.Region(t.begin_shapes_rec(ly.layer(34, 0))).merged()
+m2 = k.Region(t.begin_shapes_rec(ly.layer(36, 0))).merged()
+p = [q for q in m1.each() if q.inside(k.Point(int((X + 18.36) / d), int((Y + 1.69) / d)))]
+print("vdd M1 polygon bbox", p[0].bbox().to_dtype(d) if p else None)
+band = k.Region(k.DBox(X, Y, X + 36.72, Y + 4.0).to_itype(d))
+print("M2 over bottom 4 um:", [(round(q.bbox().left*d,2), round(q.bbox().right*d,2), round(q.bbox().bottom*d,2), round(q.bbox().top*d,2)) for q in (m2 & band).each()][:16])
+if p:
+    pb = k.Region(p[0]) & band
+    print("vdd M1 in band:", [(round(q.bbox().left*d,2), round(q.bbox().right*d,2), round(q.bbox().bottom*d,2), round(q.bbox().top*d,2)) for q in pb.each()][:8])
+EOF
+```
+
+</details>
+
+*[Fix vdd bar extent and prune obstacle cell (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "build_dda.py"
+t = open(p).read()
+a = "    bb = bar[0].bbox()\n    y1, y2 = bb.bottom * d, bb.top * d\n"
+assert a in t
+t = t.replace(a, "    bb = bar[0].bbox()                   # the n-well ring: its bottom bar is centred on the vdd pin\n"
+                 "    y1 = bb.bottom * d\n    y2 = 2 * yb - y1\n")
+a = ("    for inst in list(top.each_inst()):\n        if inst.cell.name == \"s2d_padobs\":\n            inst.delete()\n")
+assert a in t
+t = t.replace(a, a + "    ly.prune_cell(ly.cell(\"s2d_padobs\").cell_index(), -1)\n")
+open(p, "w").write(t)
+EOF
+python3 - <<'EOF'
+import json, sys, os
+sys.path.insert(0, os.getcwd())
+import build_dda as D
+C = D.S.CACHE
+D.finish(os.path.join(C, "s2d_dda_routed.gds"), os.path.join(C, "s2d_dda.gds"), json.load(open(os.path.join(C, "s2d_dda_route.json"))))
+EOF
+```
+
+</details>
+
+14 vdd via stacks fitted. Now `build_pad75.py`: it will place `s2d_dda`, extend the core-edge pins to y = 350, and use the new `rtie_pair`. Checking how `build_pad_in` loads `rtie_pair`.
+
+*[Find rtie_pair handling in build_pad_in (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "rtie" build_pad_in.py | head -20 | cut -c1-170
+```
+
+</details>
+
+*[Read rtie placement code and compare pin tables (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 60,102p build_pad_in.py; python3 -c "
+import json; o=json.load(open('/home/user/gf180_cm_ip__single2diff2single/macros/passives/layout/gds/rtie_pair.json')); n=json.load(open('.cache/l1_rework/rtie_pair.json')); print('old', o.get('size_um'), o['pins']); print('new', n.get('size_um'), n['pins'])" | cut -c1-400
+```
+
+</details>
+
+*[Make build_pad_in read rtie_pair pins from JSON (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "build_pad_in.py"
+t = open(p).read()
+a = 'def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_riser=True, drop=(), rtie_at=RTIE_AT):\n'
+assert a in t
+t = t.replace(a, 'def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_riser=True, drop=(), rtie_at=RTIE_AT,\n'
+                 '          rtie_gds=RTIE_GDS):\n')
+a = '    rt = L.load_cell(b, RTIE_GDS, "rtie_pair")\n'
+assert a in t
+t = t.replace(a, '    rt = L.load_cell(b, rtie_gds, "rtie_pair")\n'
+                 '    rj = json.load(open(os.path.splitext(rtie_gds)[0] + ".json"))      # pin table next to the GDS\n'
+                 '    rp, rh = rj["pins"], rj["size_um"][1]\n')
+a = ("    ng_x, pg_x = ox + 4.2, ox + 5.6\n    dvss_x, dvdd_x = ox + 4.2, ox + 5.6\n    top = oy + 10.4\n")
+assert a in t
+t = t.replace(a, "    ng_x, pg_x = ox + rp[\"ng\"][1], ox + rp[\"pg\"][1]\n"
+                 "    dvss_x, dvdd_x = ox + rp[\"dvss\"][1], ox + rp[\"dvdd\"][1]\n"
+                 "    top = oy + rh\n")
+a = "    L.m_box(b, \"m1\", min(11.54, ox + 5.6 - 0.19), pg_bar_y[0], max(63.485, ox + 5.6 + 0.19), pg_bar_y[1])\n"
+assert a in t
+t = t.replace(a, "    L.m_box(b, \"m1\", min(11.54, ox + rp[\"pg\"][1] - 0.19), pg_bar_y[0], max(63.485, ox + rp[\"pg\"][1] + 0.19),\n"
+                 "            pg_bar_y[1])\n")
+if "\nimport json\n" not in t:
+    t = t.replace("\nimport os\n", "\nimport json\nimport os\n", 1)
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('build_pad_in.py').read())" && grep -n "^import" build_pad_in.py
+```
+
+</details>
+
+Now the new pad build step in `build_pad75.py`, plus a callable `build()` in `build_dda.py`.
+
+*[Rewrite pad build step around s2d_dda (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+# build_dda: callable build()
+p = "build_dda.py"
+t = open(p).read()
+a = ("def main():\n    args = sys.argv[1:]\n    place_only = \"--place-only\" in args\n    args = [a for a in args if not a.startswith(\"--\")]\n"
+     "    out = args[0] if args else os.path.join(S.CACHE, \"s2d_dda.gds\")\n")
+assert a in t
+t = t.replace(a, "def main():\n    args = sys.argv[1:]\n    place_only = \"--place-only\" in args\n    args = [a for a in args if not a.startswith(\"--\")]\n"
+                 "    return build(args[0] if args else os.path.join(S.CACHE, \"s2d_dda.gds\"), place_only)\n\n\n"
+                 "def build(out, place_only=False):\n")
+open(p, "w").write(t)
+
+# build_pad75: new build step
+p = "build_pad75.py"
+t = open(p).read()
+i, j = t.index("class Pad75:"), t.index("    def flatten_primitives(self):")
+new = '''class Pad75:
+    def __init__(self):
+        self.b = L.Builder(TOP)
+        self.r = Router(self.b)
+        self.i = {}
+
+    def build(self):
+        """Pad + gate ties + rtie_pair (l1-passives b8244125) + the routed six-unit DDA block s2d_dda (build_dda.py)
+        at pad (OX, OY); its top pins run on to the core edge (y 350) over the tap ring."""
+        b = self.b
+        build_pad_in.build(b, pad_gds=PAD, pad_cell=PAD_CELL, ana_riser=False, drop=("ana", "IP_IN"),
+                           rtie_at=RTIE_AT, rtie_gds=os.path.join(build_dda.RW, "rtie_pair.gds"))
+        for li in b.layout.layer_indexes():
+            sh = b.cell.shapes(li)
+            for s in list(sh.each(kdb.Shapes.STexts)):
+                if s.text_string == "PAD":
+                    t = s.text
+                    t.string = "pad"
+                    sh.replace(s, t)
+        dda_gds = os.path.join(build_dda.S.CACHE, "s2d_dda.gds")
+        assert build_dda.build(dda_gds) == 0, "s2d_dda not fully routed"
+        dda = L.load_cell(b, dda_gds, "s2d_dda")
+        for li in b.layout.layer_indexes():                 # the pad's labels name the nets (vss tap = DVSS)
+            sh = dda.shapes(li)
+            for s in list(sh.each(kdb.Shapes.STexts)):
+                sh.erase(s)
+        dda.shapes(b.layout.layer(0, 0)).clear()
+        L.place(b, dda, build_dda.OX, build_dda.OY)
+        ytop = build_dda.OY + build_dda.BOX[1]
+        for net, xc in build_dda.CORE.items():
+            L.m_box(b, "m2", xc - HW, ytop - 0.4, xc + HW, 350.0)
+            L.label(b, "m2", xc, 349.75, net)
+        self.core = dict(build_dda.CORE)
+
+'''
+t = t[:i] + new + t[j:]
+t = t.replace("from l2route import Inst, Router, PITCH, HW  # noqa: E402\n",
+              "from l2route import Inst, Router, PITCH, HW  # noqa: E402\nimport build_dda  # noqa: E402\n")
+open(p, "w").write(t)
+EOF
+python3 -c "import ast;ast.parse(open('build_pad75.py').read()); ast.parse(open('build_dda.py').read())" && echo ok; grep -n "^import build_pad_in\|^import build_pad_wide\|^import l2lib\|^import\|^from" build_pad75.py | head
+```
+
+</details>
+
+*[Build the pad cell and its LVS reference (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 1500 python3 build_pad75.py 2>&1 | grep -v "^attempt" | tail -3 | cut -c1-400; python3 write_lvs_netlist.py --pad-part 2>&1 | tail -1; grep -n "^.subckt gf180mcu_IOPadSingle2Diff_pad75\|^X" ../../netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice | tail -6 | cut -c1-160
+```
+
+</details>
+
+Pad cell built (0 spacing findings; core-edge pins xc 10, yc 15, outn 20, outp 25, vref 30, vbp 35, vcm 39.8, x 45, y 50). Running DRC and Magic+netgen LVS against the new reference.
+
+*[DRC and LVS of the new pad cell (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && timeout 2400 bash scripts/layout/run_checks.sh layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice verification/pad6 2>&1 | tail -4 | cut -c1-300
+```
+
+</details>
+
+*[Read the pad LVS mismatch (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/pad6/magic_lvs && grep -n "Number of devices\|Number of nets\|Final result\|Mismatch\|no matching" gf180mcu_IOPadSingle2Diff.lvs.out | tail -12 | cut -c1-120; awk '/NET mismatches/{p=1} p' gf180mcu_IOPadSingle2Diff.lvs.out | head -40 | cut -c1-110
+```
+
+</details>
+
+*[Read the isosub drawing in l2route (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && grep -n "isosub" -A6 l2route.py | head -20
+```
+
+</details>
+
+Adding the ISOSUB region (layer 23/5) over the resistor's outline in `build_dda.finish`, as the old builder did, then rebuilding and re-checking.
+
+*[Add ISOSUB, rebuild, recheck pad cell (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "build_dda.py"
+t = open(p).read()
+a = "    nst = vdd_stacks(ly, top, X_DEV, Y_T)\n"
+assert a in t
+t = t.replace(a, a + "    # ISOSUB over the resistors (as build_pad75 did for deg_r4_ab): their body tap goes to DVSS, not to the pad's\n"
+                 "    # VSS substrate\n"
+                 "    top.shapes(ly.layer(23, 5)).insert(kdb.DBox(X_DEV, Y_R, X_DEV + 36.0, Y_R + 43.65))\n")
+open(p, "w").write(t)
+EOF
+timeout 1500 python3 build_pad75.py 2>&1 | grep "^wrote" | tail -1 | cut -c1-160; cd ../.. && timeout 2400 bash scripts/layout/run_checks.sh layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice verification/pad6 2>&1 | tail -3 | cut -c1-200
+```
+
+</details>
+
+The pad cell passes: DRC 0 (the all-decks run shows only the die-coverage rules DCF.1a and PL.8), and Magic+netgen LVS matches. Running the negative test, the PDK-cell check, latch-up and a render.
+
+*[Negative test, PDK cells, LU check, render (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/pad6 && mkdir -p $V/negative && sed 's/^Xpairs ana vref x y u0_sa/Xpairs ana vref y x u0_sa/' netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice > $V/negative/pad6_wrong_u0_xy.spice && ! cmp -s netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice $V/negative/pad6_wrong_u0_xy.spice && bash ../gf180_cm_io/scripts/lvs_magic.sh "$(realpath layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz)" gf180mcu_IOPadSingle2Diff "$(realpath $V/negative/pad6_wrong_u0_xy.spice)" gf180mcu_IOPadSingle2Diff "$(realpath -m $V/negative/magic_lvs)" | sed 's/^/negative: /' | cut -c1-90; python3 scripts/layout/check_pdk_cells.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz 2>&1 | tail -1 | cut -c1-120; timeout 900 python3 -I /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/lu/lu_check.py --per-well layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz > $V/lu_check_per_well.md 2>&1; tail -1 $V/lu_check_per_well.md | cut -c1-200; mkdir -p $V/render && python3 -I ../../scripts/primitives/render.py layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $V/render/pad6_dda.png 1100 --box=0,205,75,350 >/dev/null 2>&1; ls $V/render
+```
+
+</details>
+
+*[Read pad6_dda.png (in the cloud container; image shown to the assistant).]*
+
+The render shows the six-unit block in the pad's left column, as planned: input pairs at the top, tail cell in the middle, resistor at the bottom, all routed. Writing the results file and committing.
+
+*[Write pad6 results and check status (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/pad6 && cat > $V/RESULTS.txt <<'EOF'
+gf180mcu_IOPadSingle2Diff, pad part with all six DDA units (owner, 13 Dec: "all six DDA units in the input pad's free
+left column"; full rebuild with the reworked l1 cells). Session l2-input-pad, 13 Dec.
+Builders: scripts/layout/build_pad75.py (pad, gate ties, rtie_pair, core-edge pins) + build_dda.py (block s2d_dda,
+routed with l2-slot's glue-mode router at eea9710f, Metal1 / Metal2). Pad outline unchanged, 75 x 350 um.
+
+Cells (read at pinned commits into scripts/layout/.cache/l1_rework, not merged):
+  pmos_dda_pairs6_narrow 37.00 x 27.68 at pad (2.5, 312.3)   l1-pmos-arrays 52fd4122
+  pmos_dda_tails6_narrow 36.72 x 45.08 at pad (2.5, 261.0)   l1-pmos-arrays 52fd4122
+  deg_r6_slim            36.00 x 43.65 at pad (2.5, 213.85), in ISOSUB (body on DVSS)   l1-passives b8244125
+  rtie_pair              5.20 x 8.73 at pad (59.5, 214.0)                                 l1-passives b8244125
+Units: u0 = A1, u1 = A2 (inner quad), u2 = M1, u3 = M2 (west quad), u4 = F1, u5 = F2 (east quad).
+Supplies: tails' bottom vdd bar -> 14 Via1/Via2 stacks onto the pad's DVDD rail (Metal3, y 262 .. 285); resistor body ->
+a tap pin on the DVSS rail (y 230 .. 245). ana: the pad's own Metal2 plate (x 39.33 .. 52, y 273.5 .. 304.4).
+Core-edge pins (Metal2 0.38 um to y 350): xc 10.0, yc 15.0, outn 20.0, outp 25.0, vref 30.0, vbp 35.0, vcm 39.8,
+x 45.0, y 50.0 (xc / yc new: the CMFB units' drains to s2d_slot).
+
+scripts/layout/run_checks.sh layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice verification/pad6
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 3 {'DCF.1a': 2, 'PL.8': 1}  (die coverage, as before)
+magic+netgen: MATCH (56 devices; magic_lvs/)
+negative test (A1 = u0 drains x / y swapped, negative/pad6_wrong_u0_xy.spice): MISMATCH
+check_pdk_cells.py: PDK CELLS: SAME (16 common cells)
+lu_check.py --per-well (scripts/l2_slot/lu_check.py 799ce305): 0 over the limit, LU.7 0 below 3 % (lu_check_per_well.md)
+Render: render/pad6_dda.png. Not run (no simulation this round).
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -20
+```
+
+</details>
+
+The builder reads the l1 cells from a git-ignored cache that I filled by hand. Adding an automatic fetch at the pinned commits, as `load_router` does, so the build reproduces from a clean checkout.
+
+*[Add pinned-commit fetch and verify it matches (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p = "build_dda.py"
+t = open(p).read()
+a = 'RW = os.path.join(S.CACHE, "l1_rework")\n'
+assert a in t
+t = t.replace(a, a + '''PINNED = {"52fd4122": [f"macros/l1_pmos_primitives/{d}/{c}.{e}" for c in ("pmos_dda_pairs6_narrow", "pmos_dda_tails6_narrow")
+                        for d, e in (("layout", "gds"), ("layout", "json"), ("netlist/schematic", "spice"))],
+          "b8244125": [f"macros/passives/{d}/{c}.{e}" for c in ("deg_r6_slim", "rtie_pair")
+                       for d, e in (("layout/gds", "gds"), ("layout/gds", "json"), ("netlist/source", "spice"))]}
+
+
+def fetch_l1():
+    """The reworked l1 cells at their pinned commits (owner's release, 13 Dec), read with git show, not merged."""
+    import subprocess
+    os.makedirs(RW, exist_ok=True)
+    for rev, files in PINNED.items():
+        for f in files:
+            dst = os.path.join(RW, os.path.basename(f))
+            if not os.path.exists(dst):
+                data = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=S.ROOT, capture_output=True, check=True).stdout
+                open(dst, "wb").write(data)
+''')
+a = "def build(out, place_only=False):\n"
+assert a in t
+t = t.replace(a, a + "    fetch_l1()\n")
+open(p, "w").write(t)
+EOF
+D=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework; mv $D ${D}_old && python3 -c "
+import sys,os; sys.path.insert(0,'.'); import build_dda as B; B.fetch_l1(); print(sorted(os.listdir(B.RW)))" && for f in $(ls ${D}_old); do cmp -s $D/$f ${D}_old/$f || echo "DIFF $f"; done; rm -rf /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/l1_rework_old
+```
+
+</details>
+
+The fetch reproduces the cached files byte for byte. Adding a short back-annotation entry, then committing and pushing.
+
+*[Commit and push the six-unit pad cell (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "docs/migration/l2-input-pad/BACKANNOTATION.md"
+t = open(p).read()
+anchor = "\n\nThe layout-forced changes for the sheets are items"
+i = t.index(anchor)
+row = ("\n| 15 | Six DDA units in the pad part (owner, 13 Dec) | XM1 / XM2 in s2d_slot | all six units in one block in the pad's "
+       "left column: `pmos_dda_pairs6_narrow` (input pairs, 2 x 2 quads; u0 A1, u1 A2, u2 M1, u3 M2, u4 F1, u5 F2), "
+       "`pmos_dda_tails6_narrow` under it, `deg_r6_slim` (ISOSUB, body on DVSS) at the bottom (`build_dda.py`) | CMFB units "
+       "now matched with the signal units by placement (item 3 resolved) [I] | DONE: sheets and netlists, XM1 / XM2 in the pad "
+       "part, xc / yc ports (5e599e47) | gf180mcu_IOPadSingle2Diff.sch, s2d_slot.sch, s2d_sys.sch |")
+t = t[:i] + row + t[i:]
+open(p, "w").write(t)
+EOF
+M=macros/gf180mcu_IOPadSingle2Diff && git add $M/scripts/layout/build_dda.py $M/scripts/layout/build_pad75.py $M/scripts/layout/build_pad_in.py $M/scripts/layout/write_lvs_netlist.py $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice $M/verification/pad6 docs/migration/l2-input-pad/BACKANNOTATION.md && git commit -q -F - <<'EOF'
+l2-input-pad: pad cell with all six DDA units in its left column; DRC clean, LVS match
+
+Owner, 13 Dec: full rebuild with the reworked l1 cells, all six DDA units in the pad's free left column.
+build_dda.py builds the routed block s2d_dda: pmos_dda_pairs6_narrow (top), pmos_dda_tails6_narrow,
+deg_r6_slim in ISOSUB (bottom), units u0 A1, u1 A2, u2 M1, u3 M2, u4 F1, u5 F2; cells read at pinned
+commits (l1-pmos-arrays 52fd4122, l1-passives b8244125) into a git-ignored cache, not merged. The pad's own
+metal is a fixed obstacle, its Metal2 ana plate the ana terminal; vdd by 14 via stacks to the DVDD rail,
+the resistor body by a tap on the DVSS rail. build_pad75.py places it with the pad, gate ties and the new
+rtie_pair (pins now read from its JSON in build_pad_in.py); core-edge pins xc 10, yc 15, outn 20, outp 25,
+vref 30, vbp 35, vcm 39.8, x 45, y 50. LVS reference: write_lvs_netlist.py --pad-part (six units).
+Checks (verification/pad6/RESULTS.txt): DRC 0 (all decks: die coverage only), Magic+netgen LVS MATCH
+(56 devices), negative test MISMATCH, PDK cells same, lu_check ok. BACKANNOTATION item 15.
+
+Co-Authored-By: Claude [model] <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE
+EOF
+git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Set task 22 to completed.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The pad cell now holds all six input units in its left column. Its outline is unchanged at 75 x 350 µm. It passes DRC (only the die-coverage rules, as before) and Magic+netgen LVS (56 devices); a deliberately broken netlist fails as it should, and the latch-up check is clean. It's pushed to `claude/l2-input-pad` (0a35f1bd).
+
+**Layout:** input pairs at the top, tail current sources under them, the 6-unit resistor at the bottom. The two units' roles are placed as u0/u1 = signal pair (inner quad), u2/u3 = common-mode feedback units, u4/u5 = the remaining pair. I read the reworked cells from l1-pmos-arrays (52fd4122) and l1-passives (b8244125) at those commits, without merging their branches.
+
+**Schematic change (5e599e47):** the two common-mode feedback units moved from the strip (`s2d_slot`) into the pad part, so their drains `xc` and `yc` are new ports on both. All sheets match their netlists, and the split still equals the unsplit amplifier device by device.
+
+**New pins on the pad's core edge:** `xc` at 10 µm and `yc` at 15 µm. `vbp` moved from about 37 to 35 µm; the other pins are where they were. The strip rebuild must match these.
+
+**Not done yet:**
+- **Strip (`s2d_slot`):** waits for l1-nmos-arrays to deliver NMOS cells at the redesign's sizes. I've asked them and will rebuild when they arrive.
+- **Higher-level netlists:** the pad instance in the top netlist and `slot_16`'s `XS2D` line need the new `xc`/`yc` nodes (plus `vref`). Those files belong to other sessions; this waits for the step that places the strips into `slot_16`.
+- **Strip LVS reference:** `netlist/lvs/s2d_slot_lvs.spice` still holds the old strip contents. I'll regenerate it with the strip.
+
+The coordinator has the details.
+
+## Turn 91 — 2026-12-13 03:20
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (49 lines of output).]*
+
+*[Find dummy resistor instances in the sheets (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -n "ppolyf\|^R\|^X" netlist/source/s2d_pad_in.spice netlist/source/s2d_units.spice 2>/dev/null | grep -v "^\*" | cut -c1-150 | head -20; grep -ln "dumm" schematic/xschem/*.sch
+```
+
+</details>
+
+*[Confirm no dummy resistors in the sheets (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -c "ppolyf" netlist/source/*.spice; grep -n -i "dumm" schematic/xschem/s2d_slot.sch schematic/xschem/s2d_mpdda.sch | cut -c1-140 | head -6
+```
+
+</details>
+
+*[Read l2-slot's pad cell note (in the cloud container; 120 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin claude/l2-slot && git show 733e1d4e:docs/migration/l2-slot/STRETTO_PAD.md | head -120 | cut -c1-260
+```
+
+</details>
+
+Reading the rest of their LVS section, and checking which pad rail their VSS tap (59.5, 247.0) lands on. Band 246–253 is in neither my DVDD nor my DVSS table, so it could be VDD or VSS.
+
+*[Rest of LVS section and pad rail labels by y (in the cloud container; 82 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 733e1d4e:docs/migration/l2-slot/STRETTO_PAD.md | sed -n '120,175p' | cut -c1-240; python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read("macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz")
+t = ly.top_cell(); d = ly.dbu
+it = t.begin_shapes_rec_touching(-1, k.DBox(-1, 195, 80, 350).to_itype(d)) if False else None
+seen = {}
+for li in ly.layer_indexes():
+    info = ly.get_info(li)
+    r = t.begin_shapes_rec(li)
+    while not r.at_end():
+        s = r.shape()
+        if s.is_text():
+            p = r.trans() * k.Point(s.text.x, s.text.y)
+            y = p.y * d
+            if 195 <= y <= 350:
+                seen.setdefault((s.text.string, f"{info.layer}/{info.datatype}"), []).append(round(y, 1))
+        r.next()
+for (n, l), ys in sorted(seen.items()):
+    print(n, l, sorted(set(ys))[:8])
+EOF
+```
+
+</details>
+
+Their taps are on the right rails: band 246–253 is VSS (label at y 249.7), so the VSS tap at 247.0 is correct. One more fact for the review: which versions of the l1 cells their build uses.
+
+*[Check l2-slot's cell versions and ISOSUB use (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 733e1d4e:scripts/l2_slot/p3prims.py | grep -n "52fd4122\|b8244125\|2fb8efe9\|ecd95c71\|3843234e\|pairs6\|tails6\|deg_r6\|rtie_pair" | head -14 | cut -c1-170; git show 733e1d4e:scripts/l2_slot/stretto_pad.py | grep -n -i "isosub\|23, 5\|23/5" | head -5; git log -1 --format='%h %ad' --date=format:'%d %H:%M' 733e1d4e
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Set task 23 to deleted.]*
+
+The coordinator passed on a newer decision from you: l2-slot builds the input pad cell and the strip. So my own pad cell is superseded. My part is the split sheets plus a review of l2-slot's pad cell, and both are delivered.
+
+**My pad cell (0a35f1bd)** was pushed about two minutes before that message reached me. It passes DRC and LVS, but it's superseded and must not be merged. I've told the coordinator and offered to revert it on my branch; I'm waiting for their answer.
+
+**Split sheets (5e599e47), sent to the coordinator and l2-slot:**
+- The two common-mode feedback units (XM1, XM2) now sit in the pad part, and their drains `xc`/`yc` are ports of both parts.
+- Port names match l2-slot's core edge.
+- There were no dummy resistors to drop: the sheets only contain functional resistors.
+- All 10 sheets match their netlists, and the split still equals the unsplit amplifier device by device.
+
+**Review of l2-slot's pad cell (733e1d4e), sent to the coordinator:**
+1. **DVSS and VSS are merged into one net.** The 6-unit resistor has no ISOSUB region, so its body tap (on DVSS) lands on the pad's VSS substrate. I reproduced this today and fixed it with an ISOSUB box over the resistor. As it stands, their LVS cannot detect a metal short between DVSS and VSS. It's also one of the two reasons they had to switch off KLayout's port check.
+2. **The port-check exception for VDD** (a port with no devices) is fair.
+3. **They used the older, wider PMOS cells (9 Dec)** instead of the narrow variants made for this column, and a resistor whose end dummies count as devices. As a result, devices sit outside g1's agreed device-free zone on both sides. DRC is clean, but the narrow stack fits inside that zone; I built it today.
+4. **Supply taps** are on the correct rails.
+5. **Clamp gate ties** are confirmed connected by their LVS.
+6. **`ana` (the high-impedance input)** needs a parasitic coupling check against `outp`/`outn`/`vcm`; they haven't run it.
+7. **Checks open on their side:** the pad contact check and the PDK-cell check (both available on my branch), plus the harness fork's pad-edge check.
+8. **Interface:** their `vbp` pin maps into the band where the strip's vdd rail used to be. That's their strip, so their call.
+
+I also withdrew my NMOS cell request to l1-nmos-arrays.
+
+## Turn 92 — 2026-12-13 03:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator has confirmed your decision. l2-slot owns the input pad cell and the strip. My pad cell (0a35f1bd) won't be used, and they didn't ask me to revert it, so it stays on my branch. My split sheets (5e599e47) are what l2-slot now uses as the schematic source.
+
+I've stopped all pad-cell and strip work. Nothing more is asked of me unless the coordinator comes back.
+
+## Turn 93 — 2026-12-13 03:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator forwarded my whole review of the pad cell to l2-slot and confirmed that no revert of 0a35f1bd is needed; it simply won't be merged. There's nothing further for me for now.
+
+## Turn 94 — 2026-12-14 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+Housekeeping for the handover freeze: fast-forward the notes branch, bring my log up to the handover, re-export my chat log with the house exporter, then commit and push.
+
+*[Fast-forward notes branch, inspect exporter (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -3; git fetch -q origin sudel_buecher && git merge -q --ff-only FETCH_HEAD && git log --oneline -1; ls sudelbuecher/chatlog/export_chatlog.py && sed -n 1,30p sudelbuecher/chatlog/export_chatlog.py | grep -v "^#!" | head -24; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ | head; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451 2>/dev/null | head
+```
+
+</details>
+
+*[Trial export and compare with existing log (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad && J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl && head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md | cut -c1-200; grep -c "^## Turn\|^### Turn" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $SP/chat_test.md "Migration session l2-input-pad (gf180mcuD): input pad split, verification, re-join, handover" session_01XU3KH9Y3CqVN3kg7ddedhE [model] 2>&1 | tail -2; grep -c "^## Turn\|^### Turn" $SP/chat_test.md; head -12 $SP/chat_test.md | cut -c1-200; ls -la sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md $SP/chat_test.md | awk '{print $5, $9}'
+```
+
+</details>
+
+*[Find model-redaction handling in exporter (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n "not named\|configured model\|redact\|model_id\|MODEL" sudelbuecher/chatlog/export_chatlog.py | head -12 | cut -c1-200
+```
+
+</details>
+
+*[Check the redaction script (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; ls -la $SP/redact_chatlog.py && sed -n 1,40p $SP/redact_chatlog.py
+```
+
+</details>
+
+The script is still there. Exporting with the original title, redacting, and appending the log entries through the handover.
+
+*[Export, redact chat log; append RUNLOG through handover (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad && J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && python3 -I sudelbuecher/chatlog/export_chatlog.py $J $F "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE [model] 2>&1 | tail -1 && python3 -I $SP/redact_chatlog.py $F && grep -c "configured model\|[model]\|[model]" $F; sed -n 7,8p $F | cut -c1-120; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 9 Dec 22:07-22:36: owner on the reworked l1 cells, "good enough", data only, no layout: REJOIN_FLOORPLAN.md
+  section 10 (NMOS, l1-nmos-arrays ce250b0a; bf29d06c) and section 11 (PMOS, l1-pmos-arrays 2fb8efe9; 57f99498).
+  Answered l1-nmos-arrays: EL / narrow sinks unused (retired).
+- 11 Dec 23:56, 13 Dec 01:48: l1-passives data on hold (ecd95c71, then b8244125, thin poly dummies), not acted on.
+
+## 2026-12-13: owner "Act on their data"; split sheets; pad cell (superseded); review
+
+- 13 Dec ~01:50 owner (directly): act on l1-passives' data; scope chosen by the owner: full rebuild with all
+  reworked l1 cells, then "pad now, strip after NMOS v8" (the NMOS cells, l1-nmos eb731a63, still had v5 sizes;
+  g2-input-pad's floor redesign v8 was on migration). Merged migration 58afa8a6 (6ba232d7); NMOS v8 cells requested
+  from l1-nmos-arrays; plan sent to the coordinator.
+- Split sheets 5e599e47: XM1 / XM2 from s2d_slot into the pad part (all six DDA units in one block), xc / yc ports of
+  both parts, s2d_sys joins them; check_split's map follows. check_xschem 10/10, check_split 90 devices, 0 mismatches.
+- Pad cell 0a35f1bd: build_dda.py (routed block s2d_dda: pmos_dda_pairs6_narrow / tails6_narrow (l1-pmos 52fd4122),
+  deg_r6_slim in ISOSUB (l1-passives b8244125), read at pinned commits; vdd by 14 via stacks to the DVDD rail, vss tap on
+  DVSS), build_pad75.py (pad, gate ties, new rtie_pair with pins from its JSON), write_lvs_netlist.py --pad-part (six
+  units). DRC 0, Magic+netgen LVS match (56 devices), negative mismatch, PDK cells same, LU ok (verification/pad6).
+  First LVS had DVSS merged into VSS: the resistor's body tap without ISOSUB.
+- 13 Dec 02:06-02:23 coordinator (owner's decision): the slot side (l2-slot) owns the input pad cell and the strip;
+  0a35f1bd not used (pushed two minutes before the stop arrived; no revert needed); sheets 5e599e47 used by l2-slot as
+  the schematic source. Review of l2-slot's pad cell 733e1d4e sent: deg_r6_ab without ISOSUB merges DVSS into VSS
+  (LVS blind to a DVSS-VSS short; one cause of the KLayout port-check exception); wide 2fb8efe9 cells instead of the
+  narrow ones, devices outside g1's D0'; taps on the right rails; rtie_pair pins from JSON; ana PEX coupling, pad
+  contact / PDK-cell / pad-edge checks open. NMOS request withdrawn. Idle.
+
+## 2026-12-14: handover
+
+- 14 Dec 17:42 coordinator (owner): handover to Tim done, harness frozen; agents' states tagged at gf180_cm_slot16
+  d5da800 (manifest sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md). Chat log re-exported
+  (2026-12-01_opus_migration_l2-input-pad.md, whole session, reasoning excluded, model identifiers redacted).
+- frozen at handover/slot16-d5da800/l2-input-pad (0a35f1bd).
+EOF
+tail -3 sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md | cut -c1-100
 ```
 
 </details>
