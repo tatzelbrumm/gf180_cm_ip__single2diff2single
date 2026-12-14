@@ -8,7 +8,7 @@ Session `session_01XU3KH7CNTL6zGpgZqFcbwB`, Claude (model not named: no model id
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Redacted: model identifiers.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-13 02:48; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-14 18:43; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -8142,7 +8142,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 Now the run log and the chat log export, in one commit to `sudel_buecher`.
 
-*[Append RUNLOG, export and redact the chat log, update README (in the cloud container).]*
+*[Append RUNLOG, export and redact the chat log, update README (in the cloud container; 6 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8165,6 +8165,112 @@ it."**
 - Chat log re-exported through now (below).
 EOF
 J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl; L=sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $L "Migration session l1-passives: matched passive primitives (resistors, MOS capacitors, PNP array)" session_01XU3KH7CNTL6zGpgZqFcbwB "model" && python3 -I sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py $L --keep-address; grep -c "^## Turn" $L; sed -n 11p $L; grep -n -i -o ".\{20\}\(claude-\(opus\|sonnet\|haiku\|fable\)-[0-9]\|\(Opus\|Sonnet\|Haiku\|Fable\) [0-9]\).\{20\}" $L | head -5; sed -i "s/1 to 12 December:/1 to 13 December:/; s/Exported through 12 December on the owner's request;/13 December: \`deg_r6_slim\` (37.00 um wide for the input pad column), thin poly dummies on every resistor array. Exported through 13 December on the owner's request;/" sudelbuecher/chatlog/README.md; grep -c "Exported through 13 December" sudelbuecher/chatlog/README.md
+```
+
+</details>
+
+*[Commit and push chat log and RUNLOG; confirm design tree clean (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md sudelbuecher/chatlog/README.md sudelbuecher/logs/migration/l1-passives/RUNLOG.md && git commit -q -m "chatlog: l1-passives exported through 13 Dec (deg_r6_slim, thin poly dummies); RUNLOG
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -1; git log --oneline -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
+```
+
+</details>
+
+Both jobs are done. I narrowed the dummies on all 11 resistor arrays, which saves 1–2 µm of width per array, and exported the chat log. The cells are pushed to `claude/l1-passives` (`b8244125`) and the chat log to `sudel_buecher` (`4eedfdb7`).
+
+**What changed in the dummies**
+- **Old dummy:** a full 1.0 µm resistor stripe, 0.4 µm from the array. It has to be that wide because it counts as a resistor device.
+- **New dummy:** a plain 0.2 µm poly line, unconnected, 0.7 µm from the outer stripe. It is no longer a device and needs no tie. On cells with a tap strip, the tie bars at the sides go too.
+- **Why 0.7 µm and not 0.4 µm:** KLayout accepts 0.4 µm, but Magic's DRC wants 0.7 µm between the resistor and any other poly and flagged 6 errors per cell. At 0.7 µm both are clean.
+- **Checks:** all 11 cells pass Magic DRC, netgen and KLayout LVS, KLayout DRC, the shared flow, and the negative tests.
+
+| Cell | Before (µm) | After (µm) |
+| --- | --- | --- |
+| `deg_r6_slim` | 37.00 × 43.65 | 36.00 × 43.65 (now identical to `deg_r6_ab`) |
+| `deg_r4_ab` | 26.80 × 42.45 | 24.80 × 42.45 |
+| `rtie_pair` | 7.20 × 8.73 | 5.20 × 8.73 (−28 %) |
+| `rser_pair` | 13.80 × 9.40 | 10.80 × 9.40 (−22 %) |
+| `bg_res` | 106.60 × 16.59 | 104.60 × 16.59 |
+| `rvcm` | 44.80 × 14.49 | 43.80 × 14.49 |
+| `deg_r6` / `deg_r4` / `deg_r3` / `deg_r2` | 40.60 / 29.40 / 23.80 / 18.20 wide | 1.0 µm narrower each |
+
+**Costs:**
+- **Matching:** the two outermost stripes, which belong to unit u0 in the degeneration arrays, now have their nearest poly at 0.7 µm instead of 0.4 µm. It's a weaker dummy, accepted for the space.
+- **Schematics:** the dummy devices have to come out of the schematics, for example `bg_res` DR0..DR3.
+- **Height:** the dummies only affect width. In the input pad column, height is what's short (the 131 µm stack), so `deg_r6_slim` only gains width margin there (36.00 in a 37.25 µm column).
+
+**Who was told:**
+- The coordinator and l2-slot got the new `deg_r6_slim` outline and pins; the pins moved 0.5 µm left. That's the one cell the coordinator asked for placement.
+- l2-input-pad and l2-output-pad got their new outlines, with a reminder that your 11 December hold on the released cells still applies.
+
+**Chat log:** re-exported through now (23 turns, 1–13 December), redacted as before: no model identifiers, your address left in. The README entry and run log are updated.
+
+## Turn 24 — 2026-12-14 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+*[Verify freeze branch, fast-forward notes, find manifest and subagents (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git ls-remote origin "refs/heads/handover/slot16-d5da800/l1-passives" "refs/heads/claude/l1-passives"; cd /home/user/sudel && git status --short | head -3; git fetch -q origin sudel_buecher && git merge --ff-only FETCH_HEAD 2>&1 | tail -1; git log --oneline -1; ls sudelbuecher/logs/migration/coordinator/ | grep -i handover; grep -n "l1-passives" sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md | head -5; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410/ 2>/dev/null | head
+```
+
+</details>
+
+*[Append handover RUNLOG entry, export and redact the chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l1-passives/RUNLOG.md <<'EOF'
+
+## 2026-12-14
+
+**Coordinator, for the owner (handover to the harness maintainer; harness frozen at `gf180_cm_slot16` d5da800):** tag
+the state of every agent and log and chat-log each agent's activities. My state is frozen by the coordinator as
+branch `handover/slot16-d5da800/l1-passives` = `claude/l1-passives` @ `b8244125` (checked with `git ls-remote`;
+manifest `sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md`). No design work and no runs after
+`b8244125`.
+
+State at the handover (`claude/l1-passives` @ `b8244125`):
+- 17 cells in `macros/passives/`: resistor arrays `deg_r6`, `deg_r4`, `deg_r6_ab`, `deg_r4_ab`, `deg_r6_slim`,
+  `deg_r3`, `deg_r2`, `bg_res`, `rvcm`, `rser_pair`, `rtie_pair` (one thin poly dummy per end, via pairs, a and b pins
+  on the top edge); MOS capacitors `capl_pair`, `capm_pair`, `capb_vref`, `capb_vcm`, `capb_cb`; PNP array `pnp8`
+  (rings 0.34 um apart, `ea` a label on the centre emitter). Each passes Magic DRC, netgen, KLayout DRC and LVS and
+  the shared flow; negative tests pass where a block places the cell.
+- Released to l2 and the coordinator on 11 Dec and on hold by the owner's word ("they should not act on it until I
+  tell them to"), except `deg_r6_slim`, which the coordinator requested for the input pad on 13 Dec.
+- Open for the schematics (g2 / l2), not done here: dummy devices to be removed from the sheets (`bg_res` DR0..DR3
+  and the others); `deg_r2_ab` (generated by l2-input-pad) to drop `--ab` and add `--dummy-w 0.2`.
+- Documents: `docs/migration/l1-passives/SUMMARY.md`, `PRIMITIVES.md`, `STEP1_REPORT.md` (sections 5 to 8), skill
+  companion `.claude/skills/gate-line-mos-primitives/passives_gf180mcuD.md` (P1-P11).
+
+Chat log re-exported through this entry with `export_chatlog.py`, then `tools/redact_chatlog.py --keep-address`
+(model identifiers redacted, the owner's address left in as the owner ruled on 4 Dec); README index left to the
+coordinator. No subagent transcripts exist for this session.
+
+Frozen at handover/slot16-d5da800/l1-passives.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/0b5d16b4-be8c-5eeb-bcbf-35884a95f410.jsonl; L=sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $L "Migration session l1-passives: matched passive primitives (resistors, MOS capacitors, PNP array)" session_01XU3KH7CNTL6zGpgZqFcbwB "model" && python3 -I sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py $L --keep-address; sed -n 7,11p $L; grep -c "^## Turn" $L; grep -n -o "\(claude-\(opus\|sonnet\|haiku\|fable\)-[0-9][0-9a-z.-]*\|\(Opus\|Sonnet\|Haiku\|Fable\) [0-9][0-9.]*\)" $L | head -5; tail -n 3 sudelbuecher/logs/migration/l1-passives/RUNLOG.md
 ```
 
 </details>

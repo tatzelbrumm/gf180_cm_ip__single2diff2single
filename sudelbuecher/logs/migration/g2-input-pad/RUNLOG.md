@@ -189,3 +189,17 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   accept.py optional temperatures; docs/migration/g2-input-pad/vref125/run.sh (398 s). Result: inside, 0 fails; window
   unchanged by vref (3.0 V -0.560..+0.595, 3.3 V -0.650..+0.660, 5.0 -0.650..+0.655, 5.5 -0.645..+0.650), gain >= 1.9965,
   BW >= 1.450 MHz, INL +-0.35 <= 0.30 mV (v8 vrefscan). JSON in vref125/. Commit 5428e9ef (+ header fix).
+- Coordinator informed (send_message): vref 0.85 V at 125 C inside, commit 67dd4c07, table per supply. Branch
+  claude/g2-input-pad last commit 67dd4c07 (2026-12-13 01:39 UTC); no further design work after it.
+- Owner on 13 Dec (via coordinator): floor redesign 3510adf9 merged into migration as 54a0d32e; this branch fast-forwarded
+  to it before the vref check. Open hand-offs as sent on 12/13 Dec: l2-slot re-lays s2d_slot (sinks, 5 cascodes,
+  BN 12.15u / BNK / BNC, dummies MDS1 / MDS2, LVS netlists); g2-slot pad_ref_rb and s16_core keep the v5 cascode /
+  BNC copies (owner: replica BNC back to 1u/15u, the pad keeps 1u/6u); g1-test-decks: dc_3v3 / tran at v_ref 1.2 V,
+  --design-top s2d_sys.
+
+## 2026-12-14
+
+- Owner (via coordinator): handover to Tim has happened, harness frozen. State tagged at gf180_cm_slot16 d5da800:
+  frozen at handover/slot16-d5da800/g2-input-pad (67dd4c07). This RUNLOG and the chat log re-exported (full session,
+  plus the one subagent transcript, the 1 Dec fork "Draw xschem schematics for input pad"); no design work, no new runs.
+- frozen at handover/slot16-d5da800/g2-input-pad
