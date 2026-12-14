@@ -149,3 +149,41 @@ README entry is updated.
 model identifiers stay redacted. Re-exported the same way, but without the address step. The header now reads
 "Redacted: model identifiers." The earlier export (`25641a9`) with the address removed is replaced. The README entry
 is corrected.
+
+**15:16 Re-export with the address left in pushed.** My commit `46225fa`, merged with the newer origin state as
+`ea7dc59` on `sudel_buecher`. I reported it to the coordinator. No further work in this session until 2026-12-14.
+
+## 2026-12-14
+
+**18:43 (Berlin) Handover request from the coordinator (owner's request of 2026-12-14):** the slot 16 handover to
+Tim Edwards has happened and the harness is frozen (`tatzelbrumm/gf180_cm_slot16` commit `d5da800`). The coordinator
+froze this session's state as branch `handover/slot16-d5da800/g1-klayout-flow` at `42e4e763`. That is my last
+design commit, the wrap-up of 2026-12-01 (SUMMARY.md; repair through `scripts/env/repair_setup.sh`). Manifest:
+`sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md` (`bf07524`).
+
+- Checked: `git ls-remote origin refs/heads/handover/slot16-d5da800/g1-klayout-flow` gives `42e4e7631c78...`, the
+  same commit as my branch head.
+- Done as asked, and nothing else (no design work, no new runs):
+  - fast-forwarded `sudel_buecher` to `bf07524`;
+  - brought this RUNLOG up to date;
+  - re-exported the full chat log with the house exporter.
+- `sudelbuecher/chatlog/README.md` is left to the coordinator.
+
+**Chat log details:**
+
+- The exporter writes the configured model into its header. The shared post-processor
+  `sudelbuecher/logs/migration/l1-passives/tools/redact_chatlog.py --keep-address` replaces that line ("model not
+  named") and turns model identifiers into `[model]`. The owner's address stays, per the owner's correction of
+  2026-12-04.
+- The reasoning trace is excluded by the exporter.
+- This session started no subagents, so there are no subagent transcripts.
+
+**Session state at the handover:**
+
+- Design branch `claude/g1-klayout-flow` at `42e4e76`, merged into `migration` through `4aec2da` (accepted on
+  2026-12-01) and the wrap-up.
+- Results in `docs/migration/g1-klayout-flow/FLOW.md` and `SUMMARY.md`: KLayout LVS works for plain 6 V devices with
+  `combine=true`; the `gf180prim` library is in `scripts/primitives/`; the first cell is `macros/g1_pmos_pair_res`.
+- Open items are as listed in SUMMARY.md.
+
+**Frozen at `handover/slot16-d5da800/g1-klayout-flow`.**
