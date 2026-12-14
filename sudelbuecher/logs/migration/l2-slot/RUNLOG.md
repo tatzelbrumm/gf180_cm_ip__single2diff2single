@@ -761,3 +761,21 @@ Times in coordinator messages below are UTC (Berlin = UTC + 1).
   MSLOT5.1 fix, after the handover). Manifest: sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md.
 - This RUNLOG brought up to date; chat log re-exported (main session and one subagent); no design work, no new runs.
 - Frozen at handover/slot16-d5da800/l2-slot.
+
+## 2026-12-15 (Europe/Berlin) vdd_5v0 Metal5 connection 20 um wide in the generator (Tim; owner "Redo Tim's way", coordinator 23:36 UTC)
+
+- Tim: "move the bottom edge of that connection up so that all of the wire is 20um wide" (the slot's vdd_5v0 Metal5
+  riser + pin pad with the frame's Metal5 over 30 x 30 um without slots). On claude/l2-slot from 35deb5ff, generator only
+  (plan_r.py, p3slotroute.supplies): the 3 um gap of 24c56c7b dropped; pin bar x 1246 .. 1274.25, y 332.985 .. 352.985;
+  riser x 1246 .. 1266 from y 332.985 to the trunk; the wrapper's Metal5 pin (x 1269.94 .. 1274.25, y 251.145 .. 352.985)
+  drawn only where the bar is (plan_r.M5_PIN_Y); label vdd_5v0 at (1273.095, 342.985), inside the bar and the wrapper pin.
+- 8e24d450 (fix, md5 9b79433c), a2f696a8 (checks, package), 4e79dbd5 (SLOT_16.md). Frame SLOT16_GDS gf180_cm_slot16 @
+  0033b25. Route re-run: routed GDS geometry XOR 0 against 35deb5ff (only GDS timestamps and time_s differed, so the
+  committed routed files stay those of 35deb5ff); XOR of slot_16 against 35deb5ff: Metal5 only, x 1246 .. 1274.25,
+  y 251.145 .. 342.
+- Checks: KLayout DRC 0, LVS match (ports True, joined none), negative fails, Magic DRC 0, netgen match, LU.3 12.78 /
+  LU.4 14.02 um, LU.7 7.6 / 7.5 % (report identical), art / papst / rails / strips clean, strip probe match; in-context
+  MSLOT (run-14 frame cut) none; clean-worktree rebuild byte-identical; rcx 3144 X / 11525 R / 14816 C, pex 9219 C;
+  package MAKE_PACKAGE ok, view LVS PASS both pads, interface DRC 0 design-rule items.
+- Against the coordinator's interim patch (b4e548f2, gf180_cm_slot16 main 197fb68): XOR 0 on every layer, all 4282
+  labels equal, same cells and top instances; bytes differ (other writer). Not pushed to gf180_cm_slot16 or migration.
