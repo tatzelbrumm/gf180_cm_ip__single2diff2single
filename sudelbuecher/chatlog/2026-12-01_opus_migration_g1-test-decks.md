@@ -8,7 +8,7 @@ Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude (configured model `REDACTED`;
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-04 21:15; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-14 18:43; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -14622,7 +14622,7 @@ cd /home/user/sudel && sed -n 10615,10645p sudelbuecher/chatlog/2026-12-01_opus_
 
 Re-exporting with the same command and redaction as at 15:09, after checking the export still contains all the earlier turns.
 
-*[Ran a command (in the cloud container).]*
+*[Ran a command (in the cloud container; 12 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -14642,6 +14642,106 @@ open(p, "w").write(s)
 print(n)
 EOF
 P=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/chatlog_prev.md; echo "turns prev $(grep -c '^## Turn' $P) now $(grep -c '^## Turn' $F)"; grep -n "^## Turn" $F | head -1; grep -n "^## Turn" $F | tail -1; sed -n 9,10p $F; grep -n -i "opus\|sonnet\|haiku\|fable" $F | grep -v "_opus_migration_\|opus_classab\|opus_reference\|\[model\]\|(?:Opus" | head -5; grep -c -i "thinking" $F
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md; sed -n 7,11p $F; grep -o "[A-Za-z0-9._%+-]*@[A-Za-z0-9.-]*\.[a-z]\{2,\}" $F | sort | uniq -c; grep -n -i "thinking" $F | cut -c1-120
+```
+
+</details>
+
+Clean: no model identifiers, no personal addresses, no reasoning trace. Committing.
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'EOF'
+- 20:15 UTC: row 7 accepted by the coordinator (clean rerun identical apart from COMMAND.txt; merged into migration).
+  Chat log re-exported through 21:15 Berlin (67 turns): model ids redacted (8 ids, 53 names), no personal address
+  found, reasoning trace excluded by the script.
+EOF
+git add sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md && git commit -q -m "g1-test-decks: chat log through 2026-12-04 21:15 (row 7 accepted), model identifiers redacted
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin HEAD:sudel_buecher; git fetch -q origin sudel_buecher; git log --oneline -1 origin/sudel_buecher
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I quoted the wrong commit id in that message; the real one is `3bcbd9b4`. Correcting it.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator accepted row 7: their clean rerun of both subset views gave identical results apart from the command-line file, and it is merged into `migration`.
+
+As they asked, I exported this session's chat log to `sudel_buecher` (commit `3bcbd9b4`). It is `sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md`: 67 turns, up to 21:15 Berlin time. Model identifiers are redacted (8 IDs and 53 names), no personal address appears in it, and the export script leaves out the reasoning trace. The running log is updated in the same commit.
+
+In the message announcing the export I first gave a wrong commit ID, then sent the coordinator a correction with `3bcbd9b4`.
+
+Nothing is open for me now. The coordinator has passed the window-limit and start-up findings to the owner, and is handling the xschemrc byte-order-mark proposal separately.
+
+## Turn 68 — 2026-12-14 18:42
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+*[Ran a command (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -3; git fetch -q origin sudel_buecher && git merge --ff-only -q origin/sudel_buecher && git log --oneline -1; git ls-remote origin refs/heads/handover/slot16-d5da800/g1-test-decks; grep -n "g1-test-decks" sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md | head -3; tail -4 sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'EOF'
+- 21:16 UTC: chat-log export commit reported to the coordinator (first with a wrong id, 6ab44a64, corrected to
+  3bcbd9b4 from git log). No further work after that: no runs, no commits on claude/g1-test-decks after 460b9cea.
+
+## 2026-12-14
+
+- 17:42 UTC (owner via coordinator): handover to Tim done, harness frozen. This session's state is frozen as
+  `handover/slot16-d5da800/g1-test-decks` = 460b9cea (`claude/g1-test-decks`, unchanged since 4 Dec; manifest
+  `sudelbuecher/logs/migration/coordinator/HANDOVER_d5da800_STATE.md`). Chat log re-exported in full; no subagent
+  transcripts (none were used).
+- frozen at handover/slot16-d5da800/g1-test-decks
+EOF
+F=sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md; python3 -I sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl $F "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 REDACTED >/dev/null && python3 - "$F" <<'EOF'
+import re, sys
+p = sys.argv[1]; s = open(p).read(); n = {}
+for pat, rep in ((r"claude-(?:opus|sonnet|haiku|fable)-\d+(?:-\d+)*(?:\[1m\])?", "[model id]"),
+                 (r"Claude (?:Opus|Sonnet|Haiku|Fable) \d+(?:\.\d+)?", "Claude"),
+                 (r"\b(?:Opus|Sonnet|Haiku|Fable) \d+\.\d+\b", "[model]")):
+    s, n[pat] = re.subn(pat, rep, s)
+open(p, "w").write(s); print(list(n.values()))
+EOF
+grep -c "^## Turn" $F; grep -n "^## Turn" $F | tail -1; sed -n 7,11p $F; grep -o "[A-Za-z0-9._%+-]*@[A-Za-z0-9.-]*\.[a-z]\{2,\}" $F | grep -v "^@\|noreply@anthropic.com" | sort -u; ls ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/subagents 2>/dev/null | head
 ```
 
 </details>
