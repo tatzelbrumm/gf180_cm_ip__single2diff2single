@@ -28626,7 +28626,7 @@ cd /home/user/sudel && git show --stat 35577645 | head -20; ls /root/.claude/pro
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -c "Co-Authored-By" $F; grep -m3 "Co-Authored-By\|model id omitted" $F | cut -c1-120; grep -ci "[model id]\|opus 5\|claude-opus\|fable\|sonnet" $F; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_full.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 "not recorded here" 2>&1 | tail -2; grep -n "^## Turn" $S/chat_full.md | tail -12 | cut -c1-80; grep -n "^## Turn 7[5-9]\b" $S/chat_full.md | cut -c1-60
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -c "Co-Authored-By" $F; grep -m3 "Co-Authored-By\|model id omitted" $F | cut -c1-120; grep -ci "[model id]\|[model]\|claude-opus\|fable\|sonnet" $F; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_full.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 "not recorded here" 2>&1 | tail -2; grep -n "^## Turn" $S/chat_full.md | tail -12 | cut -c1-80; grep -n "^## Turn 7[5-9]\b" $S/chat_full.md | cut -c1-60
 ```
 
 </details>
@@ -29153,7 +29153,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --ff-on
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && C=sudelbuecher/chatlog/2026-12-01_opus_migration_coordinator.md; sed -n 1,14p $C | cut -c1-250; grep -m3 -o "Co-Authored-By:[^<]*<[^>]*>" $C; grep -c "model id omitted\|model omitted" $C; grep -o -i "claude opus[ 0-9.]*\|opus 5[.0-9]*" $C | sort | uniq -c | head -3; git log -3 --format="%h %s" -- $C sudelbuecher/chatlog/README.md | head -3; git show da069a95 --stat | head -8; git show da069a95 | grep "^[-+]" | grep -i "README" -A0 | head -3; git show da069a95 -- sudelbuecher/chatlog/README.md | grep "^[-+]" | cut -c1-250 | head -8
+cd /home/user/sudel && C=sudelbuecher/chatlog/2026-12-01_opus_migration_coordinator.md; sed -n 1,14p $C | cut -c1-250; grep -m3 -o "Co-Authored-By:[^<]*<[^>]*>" $C; grep -c "model id omitted\|model omitted" $C; grep -o -i "claude opus[ 0-9.]*\|[model][.0-9]*" $C | sort | uniq -c | head -3; git log -3 --format="%h %s" -- $C sudelbuecher/chatlog/README.md | head -3; git show da069a95 --stat | head -8; git show da069a95 | grep "^[-+]" | grep -i "README" -A0 | head -3; git show da069a95 -- sudelbuecher/chatlog/README.md | grep "^[-+]" | cut -c1-250 | head -8
 ```
 
 </details>
@@ -41328,7 +41328,7 @@ cd /home/user/sudel && head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_l2
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -3; python3 $S/redact.py $S/chat_raw.md $S/chat_red.md; head -12 $S/chat_red.md | tail -6; grep -c "^## Turn\|^### Turn" $S/chat_red.md; grep -n "^### Turn\|^## Turn" $S/chat_red.md | tail -3; grep -n "^### Turn\|^## Turn" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | tail -2; grep -ciE "elsewhere|opus 5|claude-opus|[address]" $S/chat_red.md
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -3; python3 $S/redact.py $S/chat_raw.md $S/chat_red.md; head -12 $S/chat_red.md | tail -6; grep -c "^## Turn\|^### Turn" $S/chat_red.md; grep -n "^### Turn\|^## Turn" $S/chat_red.md | tail -3; grep -n "^### Turn\|^## Turn" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | tail -2; grep -ciE "elsewhere|[model]|claude-opus|[address]" $S/chat_red.md
 ```
 
 </details>
@@ -41340,7 +41340,7 @@ Updating the logs now. The chat log is re-exported, and I'm checking the redacti
 <details><summary>command</summary>
 
 ```sh
-S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -noiE ".{30}(elsewhere|opus 5|claude-opus|[address]).{20}" $S/chat_red.md | head -25
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -noiE ".{30}(elsewhere|[model]|claude-opus|[address]).{20}" $S/chat_red.md | head -25
 ```
 
 </details>
@@ -42275,7 +42275,7 @@ cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2s
   references. Height 61.58 fits above the input pad band in the slot (73.9 there). Old sub-block layouts left in place,
   unused.
 EOF
-python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -1; python3 $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -ciE "claude-opus|opus 5\.|sonnet 5|\bfable 5" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -F - <<'EOF'
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX 2>&1 | tail -1; python3 $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -ciE "claude-opus|[model]\.|[model]|\b[model]" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git add sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md sudelbuecher/logs/migration/l2-slot/RUNLOG.md && git commit -q -F - <<'EOF'
 l2-slot: RUNLOG pad_ref_rb stretto; chat log re-exported (model ids redacted)
 
 Co-Authored-By: Claude [model] <noreply@anthropic.com>
@@ -42291,7 +42291,7 @@ for i in 1 2 3; do git push origin sudel_buecher 2>&1 | tail -1 && break; git fe
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -noiE ".{40}(claude-opus|opus 5\.|sonnet 5|\bfable 5).{30}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -10
+cd /home/user/sudel && grep -noiE ".{40}(claude-opus|[model]\.|[model]|\b[model]).{30}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -10
 ```
 
 </details>
@@ -48082,7 +48082,7 @@ cd /home/user/sudel && head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_l
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX && python3 -I $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && grep -c -i -E "claude-(opus|sonnet|haiku|fable)|opus 5|sonnet 5|[address]" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git --no-optional-locks diff --stat; sed -n 7,11p sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl $S/chat_raw.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 MODELX && python3 -I $S/redact.py $S/chat_raw.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && grep -c -i -E "claude-(opus|sonnet|haiku|fable)|[model]|[model]|[address]" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; git --no-optional-locks diff --stat; sed -n 7,11p sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md
 ```
 
 </details>
@@ -48094,7 +48094,7 @@ Updating the notes branch (RUNLOG + chat log); a redaction check found 11 matche
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -n -o -i -E ".{0,40}(claude-(opus|sonnet|haiku|fable)|opus 5|sonnet 5|[address]).{0,40}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -12
+cd /home/user/sudel && grep -n -o -i -E ".{0,40}(claude-(opus|sonnet|haiku|fable)|[model]|[model]|[address]).{0,40}" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | head -12
 ```
 
 </details>

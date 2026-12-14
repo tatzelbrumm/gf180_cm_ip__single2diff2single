@@ -921,3 +921,35 @@ Merged into migration and pushed (ACCEPTANCE). gf180_cm_slot16 main still d5da80
 - Coordinator chat log re-exported through 14 Dec 18:43 Berlin (1096 turns, model identifiers redacted, no subagents).
 - Not frozen: the owner's sessions outside the migration (for example "Chipalooza harness build"); their exports need the owner to ask them.
 - Open after handover: MSLOT5.1-fixed slot (`migration` 17542386) not pushed to `tatzelbrumm/gf180_cm_slot16`; owner's call.
+
+## 2026-12-14 — handover chat logs: all 17 agent sessions reported
+
+| Agent | sudel_buecher commit | Chat log |
+|---|---|---|
+| g1-test-decks | e3210232 | 68 turns |
+| g1-devices | 65a94fb1 | 5 turns |
+| padframe-fillers | 9cf4288 | 11 turns |
+| g2-output-pad | 73d08d39 | 69 turns |
+| l2-output-pad | 72892916 | 120 turns |
+| g1-klayout-flow | c52aeb1 | 7 turns |
+| g1-pad-devices | bd25ac8d | 44 turns |
+| l1-passives | 477d5f8c | 24 turns |
+| g2-input-pad | 401b460f | 61 turns + subagent_1_draw_xschem_sheets (2 turns, new index entry needed) |
+| h-harness | bd829732 | 227 turns (email redacted) |
+| l2-input-pad | 642da196 | 94 turns |
+| g2-slot | 174020c1 | 125 turns |
+| l1-logic-macros | 2d92c14e | 74 turns |
+| d-docs | c8ac40c1 | 34 turns + 3 subagents (index entries needed) |
+| l1-pmos-arrays | 138c28ba | 65 turns + 2 forks (index entries needed) |
+| l1-nmos-arrays | 1334e8ba | 77 turns |
+| l2-slot | f04db8fb | 202 turns + subagent_1_gather_pad_differential_range_data |
+
+- 7 new subagent logs indexed in `chatlog/README.md` (g2-input-pad 1, l1-pmos-arrays 2 forks, l2-slot 1, d-docs 3), plus one note above the migration entries.
+- Check over all 25 migration chat logs: no model identifier left in any header or text; four search-pattern fragments in old commands
+  (coordinator, l2-slot, padframe-fillers) masked by the coordinator.
+- Found: `chatlog/export_chatlog.py` does not redact model identifiers and writes the model argument into the header; every session
+  post-processed its own export. Two copies of a redaction filter now exist: `logs/migration/l1-passives/tools/redact_chatlog.py`
+  and `logs/migration/g1-pad-devices/tools/redact_chatlog.py`. Not merged into the exporter (owner's call).
+- Owner's e-mail address: present in 9 migration chat logs (coordinator, g1-klayout-flow, g1-pad-devices, g2-input-pad, g2-slot,
+  l1-logic-macros, l1-nmos-arrays, l1-passives, l2-output-pad); absent from the others. h-harness, g2-output-pad, l1-pmos-arrays
+  and l2-slot report that they redacted it, having no confirmation of the owner's keep-address ruling in their own chat.

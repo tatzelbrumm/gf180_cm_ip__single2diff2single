@@ -6002,7 +6002,7 @@ cd /home/user/sudel/sudelbuecher/chatlog && git show --stat HEAD | head -12; f=$
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel/sudelbuecher/chatlog && sed -n 5,12p 2026-12-01_opus_migration_coordinator.md; grep -c -iE 'claude-opus|opus 5|sonnet|fable|haiku|claude-[a-z]+-[0-9]' 2026-12-01_opus_migration_coordinator.md; grep -c -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' 2026-12-01_opus_migration_coordinator.md; grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' 2026-12-01_opus_migration_coordinator.md | sort | uniq -c | head; grep -oE '\[[a-z ]*redacted[a-z ]*\]' 2026-12-01_opus_migration_coordinator.md | sort | uniq -c | head
+cd /home/user/sudel/sudelbuecher/chatlog && sed -n 5,12p 2026-12-01_opus_migration_coordinator.md; grep -c -iE 'claude-opus|[model]|sonnet|fable|haiku|claude-[a-z]+-[0-9]' 2026-12-01_opus_migration_coordinator.md; grep -c -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' 2026-12-01_opus_migration_coordinator.md; grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' 2026-12-01_opus_migration_coordinator.md | sort | uniq -c | head; grep -oE '\[[a-z ]*redacted[a-z ]*\]' 2026-12-01_opus_migration_coordinator.md | sort | uniq -c | head
 ```
 
 </details>
@@ -6012,7 +6012,7 @@ cd /home/user/sudel/sudelbuecher/chatlog && sed -n 5,12p 2026-12-01_opus_migrati
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel/sudelbuecher/chatlog && grep -n -iE 'claude-opus|opus 5|sonnet|fable|haiku' 2026-12-01_opus_migration_coordinator.md | cut -c1-160; grep -oE '<[a-z -]*(model|address|e-mail)[a-z -]*>|\[[A-Za-z -]*(model|e-mail|address)[A-Za-z -]*\]' 2026-12-01_opus_migration_coordinator.md | sort | uniq -c
+cd /home/user/sudel/sudelbuecher/chatlog && grep -n -iE 'claude-opus|[model]|sonnet|fable|haiku' 2026-12-01_opus_migration_coordinator.md | cut -c1-160; grep -oE '<[a-z -]*(model|address|e-mail)[a-z -]*>|\[[A-Za-z -]*(model|e-mail|address)[A-Za-z -]*\]' 2026-12-01_opus_migration_coordinator.md | sort | uniq -c
 ```
 
 </details>
