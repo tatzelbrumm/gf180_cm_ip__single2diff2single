@@ -69,23 +69,27 @@ def strips(L):
     return {k: (0.0, BANDS[k][0], L[k], BANDS[k][1]) for k in BANDS}
 
 
+# the part of a wrapper Metal5 pin (y range) that the slot draws; the frame's pin is the full box (vdd_5v0: x 1269.94 ..
+# 1274.25, y 251.145 .. 352.985), and in the chip the frame's own Metal5 covers it from x 1271.94 east
+M5_PIN_Y = {"vdd_5v0": (332.985, 352.985)}
+
+
 def supplies(L):
     """(net, layer, name, box) of the proposed supply network for the strip lengths L"""
     li, lo = L["in"], L["out"]
     yi0, yi1 = BANDS["in"]
     yo0, yo1 = BANDS["out"]
     s = [
-        # vdd_5v0: pin pad and riser (east zone, free rectangle 3), top trunk 19.5 um, input feed plate 28 um (Metal5
-        # wider than 30 um needs slots, MSLOT5.1: the riser + pin pad is 28.25 um, the feed plate 28 um),
+        # vdd_5v0: pin bar and riser (east zone, free rectangle 3), top trunk 19.5 um, input feed plate 28 um (Metal5
+        # wider than 30 um needs slots, MSLOT5.1: pin bar and riser 20 um, the feed plate 28 um),
         # spine 15 um down to R1, output feed on Metal4 (it crosses the vss spine)
-        ("vdd_5v0", "M5", "pin pad", (1266.0, 251.145, 1274.25, 352.985)),
-        # MSLOT5.1 in the chip (harness run 14): the frame's solid Metal5 continues the pin pad east to slot x 1290.86,
-        # so riser + pad + frame made one 44.86 um plate. A 3 um gap (x 1263 .. 1266, y 262 .. 342) splits it: east of
-        # the gap pad + frame 24.86 um, west of it the riser 17 um; the bridges below / above the gap (10.9 / 11 um
-        # high, full width above the pad) carry the current, no 30 um square fits anywhere (mslot_context.py)
-        ("vdd_5v0", "M5", "riser", (1246.0, 251.145, 1263.0, 398.0)),
-        ("vdd_5v0", "M5", "riser bridge low", (1263.0, 251.145, 1266.0, 262.0)),
-        ("vdd_5v0", "M5", "riser bridge high", (1263.0, 342.0, 1266.0, 398.0)),
+        # MSLOT5.1 in the chip (harness runs 13 / 14): the frame's solid Metal5 continues the pin east to slot x 1290.86,
+        # and the old riser + pin pad (x 1246 .. 1274.25, y 251.145 .. 352.985) made one plate with it. Tim (14 Dec):
+        # "move the bottom edge of that connection up so that all of the wire is 20um wide". So the connection starts
+        # at y 352.985 - 20: a 20 um pin bar across to the pin and a 20 um riser up to the trunk (it replaces the 3 um gap
+        # of 24c56c7b); the wrapper's Metal5 pin is drawn only where the bar is (M5_PIN_Y)
+        ("vdd_5v0", "M5", "pin bar", (1246.0, 332.985, 1274.25, 352.985)),
+        ("vdd_5v0", "M5", "riser", (1246.0, 332.985, 1266.0, 398.0)),
         ("vdd_5v0", "M5", "trunk", (0.5, 378.5, 1266.0, 398.0)),
         ("vdd_5v0", "M5", "input feed", (li + KEEP, yi1 - 8.0, li + KEEP + 28.0, 398.0)),
         ("vdd_5v0", "M5", "spine", (310.0, 20.0, 325.0, 378.5)),
