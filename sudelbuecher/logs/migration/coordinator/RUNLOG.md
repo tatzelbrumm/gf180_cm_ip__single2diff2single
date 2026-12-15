@@ -961,3 +961,5 @@ Merged into migration and pushed (ACCEPTANCE). gf180_cm_slot16 main still d5da80
 - Patch `scripts/l2_slot/patch_vdd5_m5_tim.py` on d5da800's slot: md5 b4e548f2; all slot checks pass; in-context MSLOT none.
 - Package ok; pushed `tatzelbrumm/gf180_cm_slot16` main 197fb68; design repository `migration` (merge bf7432b9 + ACCEPTANCE).
 - Open: l2-slot's generator rebuild must be XOR 0 against b4e548f2.
+- l2-slot generator (4e79dbd5, slot 9b79433c) draws the same shape: coordinator rebuild byte-identical, XOR 0 against the pushed b4e548f2.
+  Merged into migration (5c5929f7, ACCEPTANCE). gf180_cm_slot16 stays at 197fb68 (same geometry, not re-pushed). Interim patch closed.
