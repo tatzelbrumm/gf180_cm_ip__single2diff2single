@@ -741,6 +741,10 @@ def supplies(routed, final, pad1=None):
     every tap, the wrapper's Metal5 pins and labels, and the strips (placeholders until delivered). Checks: Metal4 /
     Metal5 of different supplies at least 0.3 / 0.5 um apart"""
     pins, m5 = wrapper()
+    for n, (y0, y1) in PR.M5_PIN_Y.items():            # a wrapper Metal5 pin drawn only in part (vdd_5v0: the pin bar)
+        bb = m5[n]
+        assert bb.bottom <= y0 < y1 <= bb.top, (n, bb, y0, y1)
+        m5[n] = db.DBox(bb.left, y0, bb.right, y1)
     ly = db.Layout()
     ly.read(routed)
     top = ly.cell("slot_16")

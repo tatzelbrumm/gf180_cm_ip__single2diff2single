@@ -1927,3 +1927,13 @@ interface DRC 0 design-rule items (27 fill / density).
 `PROVENANCE.json`, `README.md` changed). Open: l2-slot draws the same shape in its generator; its rebuild must be XOR 0
 against b4e548f2. The verification outputs in `macros/slot_16/verification/layout/` other than `tim_m5_patch/` are still
 those of the 3 um gap fix until then.
+
+## 2026-12-15: l2-slot generator draws Tim's vdd_5v0 shape, accepted (closes the interim patch)
+
+`claude/l2-slot` @ 4e79dbd5 (fix 8e24d450: `plan_r.py`, `p3slotroute.supplies`; wrapper pin drawn only where the 20 um bar
+is). Coordinator rebuild in a detached worktree (prims fetch, route, supplies; frame `gf180_cm_slot16` @ 0033b25):
+`slot_16.gds` md5 9b79433c, byte-identical to the branch; XOR 0 on every layer and labels equal against b4e548f2, the
+patched slot checked and pushed on 14 Dec (`gf180_cm_slot16` main 197fb68), so those checks carry over. l2-slot's own
+checks and package pass (see its report in SLOT_16.md). Merged with `--theirs` for the slot and the package files:
+`migration` now holds the generator's bytes (9b79433c); `gf180_cm_slot16` keeps b4e548f2, the same geometry (not re-pushed).
+`scripts/l2_slot/patch_vdd5_m5_tim.py` is no longer needed for a rebuild; kept as the record of 197fb68.

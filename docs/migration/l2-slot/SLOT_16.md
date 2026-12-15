@@ -1,6 +1,31 @@
 # slot_16 (session l2-slot): assembled, routed, checked
 
-## MSLOT5.1 fix (13 Dec 2026, owner's go via the coordinator; harness run 14)
+## vdd_5v0 Metal5 connection 20 um wide (14 Dec 2026, Tim's request; owner: "Redo Tim's way")
+
+Tim: "When including the metal5 area inside the harness core, your metal5 connection to the power supply now exceeds
+the 30 x 30 um maximum area without slotting. Can you please move the bottom edge of that connection up so that all of
+the wire is 20um wide?" This replaces the 3 um gap of the MSLOT5.1 fix below (24c56c7b).
+
+- **Geometry** (`scripts/l2_slot/plan_r.py`, Metal5 81/0, slot coordinates): pin bar x 1246 .. 1274.25, y 332.985 ..
+  352.985 (20 um, the top 20 um of the wrapper's pin); riser x 1246 .. 1266 from y 332.985 up into the trunk (y 378.5 ..
+  398). Before: riser x 1246 .. 1263 and pin pad x 1266 .. 1274.25 from y 251.145, bridges across the gap.
+- **The wrapper pin**: the frame's vdd_5v0 Metal5 pin is x 1269.94 .. 1274.25, y 251.145 .. 352.985. The slot now draws
+  only its top 20 um (`plan_r.M5_PIN_Y`), so no part of the connection is narrower or wider than 20 um. In the chip the
+  frame's own Metal5 covers the pin from x 1271.94 east (run-14 frame cut). Label vdd_5v0 at (1273.095, 342.985): on the
+  bar, inside the wrapper's pin box; the LVS port check finds it (ports True, joined none).
+- **XOR against 35deb5ff**: Metal5 only, inside x 1246 .. 1274.25, y 251.145 .. 342 (2099 um2 removed, 27 um2 added
+  where the gap was). Routing unchanged (routed GDS geometry XOR 0; no Via4 / Metal4 in x 1240 .. 1274.27, y 240 .. 400).
+- **In context** (`mslot_context.py`, run-14 frame cut): MSLOT none.
+- **Against the coordinator's interim patch** (`patch_vdd5_m5_tim.py` on d5da800, md5 b4e548f2, `migration` 5372ff9f,
+  gf180_cm_slot16 main 197fb68): XOR 0 on every layer, all 4282 labels equal (layer, text, position), same 107 cells
+  and 35 top instances. The bytes differ (other writer), the layout is the same.
+- **Checks** (`slot_16.gds` md5 9b79433c): KLayout DRC 0, LVS match (ports, joined none), negative fails, Magic DRC 0,
+  netgen match, LU.3 12.78 / LU.4 14.02 um, LU.7 7.6 / 7.5 % (report identical), art window / papst / pad rails /
+  harness strips clean, strip probe match. Clean-worktree rebuild of 8e24d450 (prims fetch, route, supplies)
+  byte-identical (9b79433c). rcx 3144 X, 11525 R, 14816 C; pex 9219 C (unchanged). Package (`make_package.sh`):
+  MAKE_PACKAGE ok, view LVS PASS on both pads, interface DRC 0 design-rule items (27 fill / density).
+
+## MSLOT5.1 fix (13 Dec 2026, owner's go via the coordinator; harness run 14; replaced 14 Dec, section above)
 
 The chip's final DRC (harness run 14: Tim's main cce0874 with gf180_cm_slot16 main d5da800, slot md5 7ca0de4a) had
 one item inside slot 16, MSLOT5.1: the slot's vdd_5v0 Metal5 riser + pin pad (x 1246 .. 1274.25, 28.25 um) merged with
